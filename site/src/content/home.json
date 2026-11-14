@@ -395,22 +395,12 @@
     },
     "arms": {
       "eyebrow": "How aipolicy Works",
-      "title": "Four arms, two purposes.",
-      "p1": "The Registry and Research publish their evidence and earn nothing from it; the Intelligence Hub and Advisory are paid services that fund the institute. A firewall keeps the money away from the findings — clients can use what we publish, never shape it.",
-      "p1Link": {
-        "label": "How that works →",
-        "href": "/methodology/"
-      },
-      "p2": "All four also answer one shared question: does a deployed system do what it was certified to do?",
-      "p2Link": {
-        "label": "The alignment programme →",
-        "href": "/alignment/"
-      },
+      "title": "Four arms, one purpose: fair AI for all.",
       "more": {
         "label": "See the full service portfolio →",
         "href": "/services/"
       },
-      "flow": "One line of evidence runs through all four. The Registry records what happens to people; Research tests why, with experiments across the jurisdictions in scope; the Intelligence Hub tracks what the law requires; Advisory applies all three for clients."
+      "flow": "The Registry collects real-life reports of AI bias. Research runs experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form. Advisory draws on all three, which puts it in a unique position to advise."
     },
     "problem": {
       "eyebrow": "The Problem",
