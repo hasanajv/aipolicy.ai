@@ -299,7 +299,6 @@
   "workCycle": [
     {
       "num": "1",
-      "group": "WE PUBLISH",
       "name": "Registry",
       "desc": "Collects and analyses real-life reports of AI bias — anonymous by default, verified before publication.",
       "href": "/registry/",
@@ -308,7 +307,6 @@
     },
     {
       "num": "2",
-      "group": "WE PUBLISH",
       "name": "Research",
       "desc": "Runs experiments with respondents across the jurisdictions in scope, and turns the evidence into studies with a stated method.",
       "href": "/research/",
@@ -317,16 +315,14 @@
     },
     {
       "num": "3",
-      "group": "WE PROVIDE",
       "name": "Intelligence Hub",
-      "desc": "Tracks the latest AI regulation and policy measures as they happen — and the trends they form.",
+      "desc": "Tracks the latest AI regulation and policy measures — and the trends they form.",
       "href": "/intelligence-hub/",
       "color": "#2F5D62",
       "role": "Law & policy"
     },
     {
       "num": "4",
-      "group": "WE PROVIDE",
       "name": "Advisory",
       "desc": "Applies what the other three arms publish — audits, conformity assessment and mandated research.",
       "href": "/advisory/",
@@ -371,7 +367,7 @@
         {
           "value": "4",
           "countTo": 4,
-          "label": "arms, two purposes"
+          "label": "arms, one purpose"
         },
         {
           "value": "CH",

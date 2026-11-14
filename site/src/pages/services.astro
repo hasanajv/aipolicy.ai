@@ -2,11 +2,12 @@
 // Recreated from design reference pages/Services.dc.html
 import BaseLayout from '../layouts/BaseLayout.astro';
 import services from '../content/services.json';
+import home from '../content/home.json';
 const v = {
   arms: services.arms.map((a) => ({ ...a, accentTint: a.accent + '14', accentShadow: a.accent + '40', nameRest: a.name.replace(/^aipolicy/i, '') })),
 };
 ---
-<BaseLayout title={"Services — aipolicy"} description={"Two arms we publish — the AI bias Registry and Research. Two we provide — the Intelligence Hub and Advisory. Separated by a published firewall."} active="services">
+<BaseLayout title={"Services — aipolicy"} description={"Four arms, one purpose: fair AI for all. The AI bias Registry, Research, the Intelligence Hub and Advisory."} active="services">
 <div>
   
 
@@ -23,22 +24,13 @@ const v = {
     </svg>
     <div style="position:relative;">
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:22px;">Services</div>
-      <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.6vw,40px); line-height:1.08; margin:0;">Two things we publish.<br />Two things we provide.</h1>
+      <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.6vw,40px); line-height:1.08; margin:0;">Four arms.<br />One purpose: fair AI for all.</h1>
     </div>
   </section>
 
   <section style="max-width:1000px; margin:0 auto; padding:0 32px 44px;">
-    <div style="border-top:1px solid #DCD6C8; padding-top:32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:32px;">
-      <div style="border-left:3px solid #8E2E24; padding-left:18px;">
-        <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:8px;">WE PUBLISH — NO CLIENT, NO FEE</div>
-        <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">The <strong style="color:#161A22;">Registry</strong> records what happened to people. <strong style="color:#161A22;">Research</strong> argues what is true. Nobody pays for either, which is the only reason to believe them.</p>
-      </div>
-      <div style="border-left:3px solid #2F5D62; padding-left:18px;">
-        <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:8px;">WE PROVIDE — PAID ENGAGEMENTS</div>
-        <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">The <strong style="color:#161A22;">Intelligence Hub</strong> tracks what the law is. <strong style="color:#161A22;">Advisory</strong> judges a specific system at a specific date. These fund the institute.</p>
-      </div>
-    </div>
-    <p style="font-size:14px; line-height:1.6; color:#4A4F5C; margin:22px 0 0;">A firewall runs between the two halves: registry findings never reach advisory clients ahead of publication, and we decline engagements from organisations under open investigation. <a href="/methodology/">How that works →</a></p>
+    <p style="border-top:1px solid #DCD6C8; padding-top:32px; font-size:17px; line-height:1.6; color:#161A22; font-weight:500; margin:0; text-align:center;">{home.page.arms.flow}</p>
+    <p style="font-size:14px; line-height:1.6; color:#4A4F5C; margin:18px auto 0; text-align:center; max-width:760px;">A firewall runs between the arms: registry findings never reach advisory clients ahead of publication, and we decline engagements from organisations under open investigation. <a href="/methodology/">How that works →</a></p>
   </section>
 
   <section style="max-width:1440px; margin:0 auto; padding:0 32px 24px;">
@@ -75,7 +67,6 @@ const v = {
             <div style={`position:absolute; top:-6px; left:-6px; font-family:'Sora', sans-serif; font-weight:800; font-size:11px; color:${arm?.accent ?? ""}; background:#F6F3EC; border:1px solid #DCD6C8; border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center;`}>{arm?.num}</div>
           </div>
           <div>
-            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:7px;">{arm?.group}</div>
             <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:17px; margin:0 0 4px;"><span style="color:#B23B2E;">ai</span>policy{arm?.nameRest}</h2>
             <p style={`font-size:14.5px; font-weight:700; color:${arm?.accent ?? ""}; margin:0 0 8px;`}>{arm?.verb}</p>
             <p style="font-size:14px; line-height:1.5; color:#4A4F5C; margin:0 0 12px;">{arm?.desc}</p>

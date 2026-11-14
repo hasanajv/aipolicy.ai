@@ -2,7 +2,6 @@
   "arms": [
     {
       "num": "01",
-      "group": "WE PUBLISH",
       "verb": "Records what happens to people.",
       "cta": "Report AI bias →",
       "name": "aipolicy Registry",
@@ -18,7 +17,6 @@
     },
     {
       "num": "02",
-      "group": "WE PUBLISH",
       "verb": "Tests why it happens.",
       "cta": "Read the research →",
       "name": "aipolicy Research",
@@ -34,23 +32,21 @@
     },
     {
       "num": "03",
-      "group": "WE PROVIDE",
       "verb": "Tracks what the law requires.",
       "cta": "Search the database →",
       "name": "aipolicy Intelligence Hub",
-      "desc": "The latest AI regulation and policy measures, tracked as they happen — current state and trends, not commentary.",
+      "desc": "The latest AI regulation and policy measures — current state and trends, not commentary.",
       "href": "/intelligence-hub/",
       "highlights": [
-        "Regulatory alerts by country",
+        "Regulatory alerts by country (in build)",
         "Standards crosswalks",
-        "'Ask aipolicy' assistant"
+        "'Ask aipolicy' assistant (in build)"
       ],
       "accent": "#2F5D62",
       "isHub": true
     },
     {
       "num": "04",
-      "group": "WE PROVIDE",
       "verb": "Applies all three.",
       "cta": "Talk to Advisory →",
       "name": "aipolicy Advisory",

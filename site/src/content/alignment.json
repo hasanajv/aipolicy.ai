@@ -104,6 +104,15 @@
     },
     {
       "kind": "theory",
+      "kindLabel": "THEORY · FAIRNESS",
+      "status": "Noted",
+      "statusColor": "#4A4F5C",
+      "title": "Fairness definitions that cannot all hold",
+      "body": "Results by Kleinberg, Mullainathan and Raghavan (2016) and Chouldechova (2017) show that when base rates differ between groups, a risk score cannot be both calibrated and equal in its error rates. Some definition of fairness always gives way.",
+      "consequence": "A system described as fair must say which definition it meets, and which it gives up."
+    },
+    {
+      "kind": "theory",
       "kindLabel": "THEORY · LIMITS",
       "status": "Noted",
       "statusColor": "#4A4F5C",
@@ -119,6 +128,15 @@
       "title": "Frontier-model duties in force",
       "body": "General-purpose AI obligations, systemic-risk thresholds and voluntary lab frameworks are converging into something enforceable — with definitions borrowed from alignment research but drafted for courts.",
       "consequence": "Terminology drift between a safety framework and a statute is now a compliance risk."
+    },
+    {
+      "kind": "policy",
+      "kindLabel": "POLICY · STANDARDS",
+      "status": "Tracked",
+      "statusColor": "#2F5D62",
+      "title": "Harmonised standards for the EU AI Act",
+      "body": "CEN-CENELEC's joint technical committee JTC 21 is drafting the standards that would give compliance with the AI Act's high-risk requirements a presumption of conformity. Their timetable has slipped, and the Commission has proposed linking high-risk deadlines to their availability.",
+      "consequence": "Until standards are cited, conformity rests on each provider's own reading of the Act."
     }
   ],
   "ledger": [
