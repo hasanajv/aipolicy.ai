@@ -1,0 +1,20 @@
+{
+  "name": "aipolicy-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Native iOS/Android shell for the aipolicy app. The UI is the site's app build (../site/app-dist).",
+  "scripts": {
+    "web": "cd ../site && npm run build:app",
+    "sync": "npm run web && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2"
+  }
+}

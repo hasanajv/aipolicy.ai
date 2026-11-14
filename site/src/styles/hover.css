@@ -1,0 +1,26 @@
+/* :hover states lifted from the references' style-hover attributes (inline styles need !important). */
+/* ArmPage */
+.hv-armpag-1:hover{transform:translateY(-4px) !important;box-shadow:0 12px 28px rgba(22,26,34,0.1) !important;background:#F6F3EC !important}
+.hv-armpag-2:hover{background:rgba(22,26,34,0.03) !important}
+.hv-armpag-3:hover{transform:translateY(-3px) !important;box-shadow:0 8px 24px rgba(22,26,34,0.06) !important}
+.hv-armpag-4:hover{background:#F6F3EC !important;transform:translateY(-4px) !important;box-shadow:0 12px 28px rgba(22,26,34,0.1) !important}
+/* Registry */
+.hv-regist-1:hover{transform:translateY(-2px) !important}
+/* Alignment */
+.hv-alignm-1:hover{transform:translateY(-3px) !important;box-shadow:0 16px 32px rgba(22,26,34,0.1) !important}
+.hv-alignm-2:hover{transform:translateY(-3px) !important;box-shadow:0 16px 32px rgba(22,26,34,0.1) !important}
+.hv-alignm-3:hover{transform:translateY(-3px) !important;box-shadow:0 16px 32px rgba(22,26,34,0.1) !important}
+/* About */
+.hv-about-1:hover{background:#EFEAE0 !important}
+.hv-about-2:hover{border-color:#B23B2E !important;transform:translateY(-3px) !important;box-shadow:0 14px 28px rgba(22,26,34,0.1) !important}
+/* Services */
+.hv-servic-1:hover{box-shadow:0 16px 36px var(--hv-servic-1-0) !important;background:var(--hv-servic-1-1) !important;border-color:var(--hv-servic-1-2) !important;transform:translateY(-3px) !important}
+.hv-servic-2:hover{background:#8E2E24 !important}
+/* Home */
+.hv-home-1:hover{background:#8E2E24 !important;transform:translateY(-2px) !important;box-shadow:0 14px 36px rgba(178,59,46,0.36) !important}
+.hv-home-2:hover{background:#000000 !important;transform:translateY(-2px) !important;box-shadow:0 14px 36px rgba(22,26,34,0.3) !important}
+.hv-home-3:hover{transform:scale(1.08) !important;background:#B23B2E !important;border-color:#B23B2E !important;color:#F6F3EC !important;box-shadow:0 8px 20px rgba(178,59,46,0.3) !important}
+.hv-home-4:hover{background:#EFEAE0 !important;border-color:#B23B2E !important;transform:translateY(-3px) !important;box-shadow:0 14px 28px rgba(22,26,34,0.1) !important}
+.hv-home-5:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}
+.hv-home-6:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}
+.hv-home-7:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}

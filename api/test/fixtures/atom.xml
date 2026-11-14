@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Standards body</title>
+<entry><title type="html">New AI management system standard published</title><link rel="alternate" href="/news/iso-ai"/><updated>2026-11-12T09:00:00Z</updated><summary>A new ISO standard for artificial intelligence management systems.</summary></entry>
+<entry><title>Duplicate of the hiring fine</title><link href="https://regulator.example/news/fine"/><updated>2026-11-12T10:00:00Z</updated><summary>AI hiring fine.</summary></entry>
+</feed>

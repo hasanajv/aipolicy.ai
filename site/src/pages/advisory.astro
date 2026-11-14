@@ -1,0 +1,21 @@
+---
+// Recreated from design reference pages/Advisory.dc.html
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArmPage from '../components/ArmPage.jsx';
+import arm from '../content/arms/advisory.json';
+import '../styles/arm-visuals.css';
+const v = {};
+---
+<BaseLayout title={"aipolicy Advisory — Independent AI Bias Audits"} description={"Independent, methodology-driven AI bias audits and regulatory conformity assessments for institutions worldwide."} active="services">
+<div>
+  
+
+  
+
+  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats} />
+  
+
+  
+</div>
+
+</BaseLayout>

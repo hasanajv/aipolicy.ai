@@ -1,0 +1,17 @@
+{
+  "_readme": "Official sources for AI Policy News. Add each publisher's RSS or Atom feed URL in \"feed\" (find it on the publisher's news or press page) and set active to true. Items from sources with aiOnly=false are kept only when they mention AI. jurisdiction is the default tag for every item from that source.",
+  "sources": [
+    { "id": "eu-commission", "name": "European Commission", "homepage": "https://commission.europa.eu", "feed": "", "jurisdiction": "EU", "aiOnly": false, "active": false },
+    { "id": "eu-ai-office", "name": "EU AI Office", "homepage": "https://digital-strategy.ec.europa.eu", "feed": "", "jurisdiction": "EU", "aiOnly": true, "active": false },
+    { "id": "edpb", "name": "European Data Protection Board", "homepage": "https://www.edpb.europa.eu", "feed": "", "jurisdiction": "EU", "aiOnly": false, "active": false },
+    { "id": "council-of-europe", "name": "Council of Europe", "homepage": "https://www.coe.int", "feed": "", "jurisdiction": "INT", "aiOnly": false, "active": false },
+    { "id": "oecd-ai", "name": "OECD.AI", "homepage": "https://oecd.ai", "feed": "", "jurisdiction": "INT", "aiOnly": true, "active": false },
+    { "id": "unesco", "name": "UNESCO", "homepage": "https://www.unesco.org", "feed": "", "jurisdiction": "INT", "aiOnly": false, "active": false },
+    { "id": "uk-dsit", "name": "UK Department for Science, Innovation and Technology", "homepage": "https://www.gov.uk", "feed": "", "jurisdiction": "UK", "aiOnly": false, "active": false },
+    { "id": "uk-ico", "name": "UK Information Commissioner's Office", "homepage": "https://ico.org.uk", "feed": "", "jurisdiction": "UK", "aiOnly": false, "active": false },
+    { "id": "us-nist", "name": "US NIST", "homepage": "https://www.nist.gov", "feed": "", "jurisdiction": "US", "aiOnly": false, "active": false },
+    { "id": "us-ftc", "name": "US Federal Trade Commission", "homepage": "https://www.ftc.gov", "feed": "", "jurisdiction": "US", "aiOnly": false, "active": false },
+    { "id": "ch-fdpic", "name": "Swiss FDPIC (EDÖB)", "homepage": "https://www.edoeb.admin.ch", "feed": "", "jurisdiction": "CH", "aiOnly": false, "active": false },
+    { "id": "ch-ofcom", "name": "Swiss Federal Office of Communications", "homepage": "https://www.bakom.admin.ch", "feed": "", "jurisdiction": "CH", "aiOnly": false, "active": false }
+  ]
+}

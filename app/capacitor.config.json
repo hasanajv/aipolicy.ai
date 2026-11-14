@@ -1,0 +1,12 @@
+{
+  "appId": "ai.aipolicy.app",
+  "appName": "aipolicy",
+  "webDir": "../site/app-dist",
+  "backgroundColor": "#F6F3EC",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "backgroundColor": "#F6F3EC" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 0 }
+  }
+}

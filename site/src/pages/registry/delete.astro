@@ -1,0 +1,46 @@
+---
+// Self-service deletion of an anonymous report (linked from the Privacy and Data Request pages).
+// Wording comes from content/system-messages.json and is a DRAFT awaiting owner approval.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import msgs from '../../content/system-messages.json';
+const m = msgs.deletePage;
+const field = "width:100%; box-sizing:border-box; font-family:'Sora'; font-size:15px; padding:13px; border:1px solid #DCD6C8; background:#EFEAE0; color:#161A22;";
+---
+<BaseLayout title={`${m.title} — aipolicy`} noindex>
+  <section style="max-width:640px; margin:0 auto; padding:88px 32px 120px;">
+    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">{m.eyebrow}</div>
+    <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(30px,4.4vw,44px); line-height:1.1; margin:0 0 20px;">{m.title}</h1>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0 0 32px; text-wrap:pretty;">{m.intro}</p>
+    <form data-delete-form style="display:flex; flex-direction:column; gap:16px; border:1px solid #DCD6C8; padding:28px; background:#EFEAE0;">
+      <div>
+        <label for="ref-id" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">{m.label}</label>
+        <input id="ref-id" name="ref" required autocomplete="off" spellcheck="false" placeholder={m.placeholder} style={`${field} background:#F6F3EC; font-family:'SF Mono','Roboto Mono',monospace; letter-spacing:0.03em;`} />
+      </div>
+      <label style="display:flex; align-items:flex-start; gap:10px; font-size:14px; color:#3A3F4B;"><input type="checkbox" name="confirm" required style="margin-top:3px;" />{m.confirm}</label>
+      <p data-error role="alert" hidden style="font-size:14.5px; color:#B23B2E; margin:0;"></p>
+      <button type="submit" style="align-self:flex-start; font-family:'Sora'; font-size:14.5px; font-weight:700; padding:14px 26px; background:#161A22; color:#F6F3EC; border:none; border-radius:2px; cursor:pointer;">{m.button}</button>
+    </form>
+    <p data-done role="status" hidden style="font-size:16px; line-height:1.6; border-left:4px solid #B23B2E; padding:16px 20px; background:#EFEAE0; margin:0;">{m.done}</p>
+  </section>
+</BaseLayout>
+
+<script>
+  import { apiEnabled, apiPost } from '../../lib/api.js';
+  import msgs from '../../content/system-messages.json';
+  const form = document.querySelector<HTMLFormElement>('[data-delete-form]')!;
+  const err = form.querySelector<HTMLElement>('[data-error]')!;
+  const done = document.querySelector<HTMLElement>('[data-done]')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const claimCode = String(new FormData(form).get('ref') || '').trim();
+    if (!apiEnabled) { err.textContent = msgs.errors.offline; err.hidden = false; return; }
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    const res = await apiPost('/v1/reports', { claimCode }, { method: 'DELETE' });
+    button.disabled = false;
+    if (res.ok) { form.hidden = true; done.hidden = false; return; }
+    err.textContent = res.status === 404 ? msgs.deletePage.notFound : res.status === 429 ? msgs.errors.rateLimited : res.status === 0 ? msgs.errors.offline : msgs.errors.generic;
+    err.hidden = false;
+  });
+</script>

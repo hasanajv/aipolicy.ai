@@ -1,0 +1,9 @@
+---
+// App-only "AI Bias" tab (removed from the website build): report, cases, sectors.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppBias from '../../components/AppBias.jsx';
+import app from '../../content/app.json';
+---
+<BaseLayout title={`${app.aiBias.title} — aipolicy`} noindex>
+  <AppBias client:load title={app.aiBias.title} />
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+/**
+ * Photo slot. Renders the photo when `src` is set (in content/about.json). Until photos are supplied it
+ * shows a designed emblem instead of an editor placeholder: a monogram for a person, a location mark otherwise.
+ */
+interface Props { src?: string | null; alt: string; monogram?: string; shape?: 'circle' | 'rect' }
+const { src, alt, monogram, shape = 'circle' } = Astro.props;
+const radius = shape === 'circle' ? '50%' : '0';
+---
+{src ? (
+  <img src={src} alt={alt} loading="lazy" decoding="async" style={`width:100%; height:100%; display:block; object-fit:cover; border-radius:${radius};`} />
+) : monogram ? (
+  <div role="img" aria-label={alt} class="emblem emblem--mono" style={`border-radius:${radius};`}>
+    <span aria-hidden="true">{monogram}</span>
+  </div>
+) : (
+  <div role="img" aria-label={alt} class="emblem emblem--place" style={`border-radius:${radius};`}>
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <path d="M20 35s11-10.2 11-18.5C31 10.2 26.1 5 20 5S9 10.2 9 16.5C9 24.8 20 35 20 35Z" stroke="#161A22" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M20 11.5v10M15 16.5h10" stroke="#B23B2E" stroke-width="2.6" stroke-linecap="square" />
+    </svg>
+  </div>
+)}
+
+<style>
+  .emblem { width: 100%; height: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+  .emblem--mono {
+    background: radial-gradient(circle at 30% 25%, #2A2F3A 0%, #161A22 70%);
+    box-shadow: inset 0 0 0 1px rgba(246, 243, 236, 0.08);
+  }
+  .emblem--mono span {
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; color: #F6F3EC;
+    position: relative;
+  }
+  .emblem--mono span::after {
+    content: ""; position: absolute; right: -9px; top: 3px; width: 7px; height: 7px; background: #E8785A; transform: rotate(45deg);
+  }
+  .emblem--place { background: #F6F3EC; box-shadow: inset 0 0 0 1px #DCD6C8; }
+</style>

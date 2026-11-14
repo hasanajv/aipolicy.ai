@@ -1,0 +1,60 @@
+{
+  "_status": "DRAFT — new wording for AI Policy News, awaiting owner approval.",
+  "eyebrow": "Newsroom",
+  "title": "AI Policy News",
+  "lede": "The latest AI policy developments from official sources — legislation, enforcement, guidance and standards — collected continuously and linked to the original.",
+  "method": "Headlines are collected automatically from official feeds and link to the original publisher. aipolicy does not edit or endorse them; inclusion is not analysis.",
+  "all": "All",
+  "jurisdictionsLabel": "Jurisdiction",
+  "topicsLabel": "Topic",
+  "jurisdictions": {
+    "EU": "EU",
+    "UK": "UK",
+    "US": "US",
+    "CH": "Switzerland",
+    "INT": "International",
+    "CA": "Canada",
+    "CN": "China",
+    "SG": "Singapore",
+    "BR": "Brazil",
+    "IN": "India",
+    "JP": "Japan",
+    "KR": "South Korea",
+    "AU": "Australia"
+  },
+  "featuredJurisdictions": [
+    "EU",
+    "UK",
+    "US",
+    "CH",
+    "INT"
+  ],
+  "topics": {
+    "legislation": "Legislation",
+    "enforcement": "Enforcement",
+    "guidance": "Guidance",
+    "standards": "Standards",
+    "rights": "Rights & fairness"
+  },
+  "search": "Search headlines",
+  "loadMore": "Load more",
+  "loading": "Loading…",
+  "empty": "No headlines match these filters yet.",
+  "error": "We could not load the news right now. Please try again shortly.",
+  "specimenTag": "Specimen",
+  "specimen": "Specimen layout — not live news. Headlines appear here as soon as the newsroom feed is connected.",
+  "readAt": "Read at",
+  "live": "Live feed",
+  "experiment": {
+    "eyebrow": "Experiments",
+    "title": "Take part as a respondent",
+    "body": "Short games and surveys on how people experience automated decisions. Your answers help research on fair AI.",
+    "cta": "Participate",
+    "href": "/app/experiments/",
+    "webHref": "/experiments/"
+  },
+  "heroLink": {
+    "tag": "AI Policy News",
+    "text": "The latest AI law, enforcement and guidance"
+  }
+}

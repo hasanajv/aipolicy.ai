@@ -1,0 +1,14 @@
+{
+  "_status": "DRAFT — wording for the website's app band, awaiting owner approval. Store links: fill iosUrl and androidUrl when the app is published; /get-app/ then sends each phone to the right store.",
+  "eyebrow": "The aipolicy app",
+  "titleLead": "Fair AI,",
+  "titleAccent": "in your pocket.",
+  "body": "Everything on aipolicy.ai — the three-minute report, the registry, research and the Intelligence Hub — rebuilt as an app for your phone.",
+  "download": "Download the app for free",
+  "benefit": "Get up-to-date information for free",
+  "qr": "Scan to download",
+  "downloadPath": "/get-app/",
+  "iosUrl": "",
+  "androidUrl": "",
+  "screenAlt": "The aipolicy app, showing the live engine preview"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "aipolicy-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/drop-app-pages.mjs && node scripts/og-images.mjs && node scripts/security-headers.mjs && node scripts/check-no-internal.mjs",
+    "preview": "astro preview",
+    "check:internal": "node scripts/check-no-internal.mjs",
+    "build:app": "PUBLIC_APP=1 astro build --outDir app-dist && node scripts/app-postbuild.mjs && node scripts/check-no-internal.mjs app-dist"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.5",
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource/sora": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "astro": "^7.4.11",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "qrcode": "^1.5.4",
+    "satori": "^0.63.2"
+  },
+  "overrides": {
+    "fflate": "^0.8.2"
+  }
+}

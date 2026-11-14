@@ -1,0 +1,17 @@
+---
+// Recreated from design reference pages/IntelligenceHub.dc.html
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArmPage from '../components/ArmPage.jsx';
+import HubSearch from '../components/HubSearch.jsx';
+import HubCharts from '../components/HubCharts.astro';
+import arm from '../content/arms/intelligence-hub.json';
+import '../styles/arm-visuals.css';
+---
+<BaseLayout title={"aipolicy Intelligence Hub — Global AI Law & Standards Database"} description={"A searchable knowledge base of AI regulation, enforcement and standards, built to cover 100+ jurisdictions."} active="services">
+<div>
+  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats} />
+  <HubCharts />
+  <HubSearch client:idle />
+</div>
+
+</BaseLayout>

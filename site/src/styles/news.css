@@ -1,0 +1,43 @@
+/* AI Policy News feed */
+.nf { display:flex; flex-direction:column; gap:22px; }
+.nf-filters { display:flex; flex-direction:column; gap:12px; }
+.nf-search { display:flex; align-items:center; gap:10px; background:#FFFFFF; border:1px solid var(--rule); border-radius:14px; padding:0 14px; color:var(--muted); }
+.nf-search:focus-within { border-color:var(--ink); }
+.nf-search input { flex:1; border:0 !important; background:transparent !important; box-shadow:none !important; font-family:'Sora'; font-size:15px; padding:13px 0; color:var(--ink); outline:none; min-width:0; }
+.nf-chiprow { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+.nf-chiprow::-webkit-scrollbar { display:none; }
+.nf-chip { flex-shrink:0; font-family:'Sora'; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:#FFFFFF; color:var(--ink); cursor:pointer; white-space:nowrap; }
+.nf-chip:hover { border-color:var(--ink); }
+.nf-chip.is-on { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.nf-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap:14px; }
+.nf--app .nf-list { grid-template-columns:1fr; }
+.nf-item { background:#FFFFFF; border:1px solid var(--rule); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s, transform .15s; }
+.nf-item:hover { border-color:var(--ink); }
+.nf-item--lead { grid-column:1 / -1; background:var(--ink); border-color:var(--ink); color:var(--paper); padding:24px; }
+.nf-item--lead .nf-title a { color:var(--paper); }
+.nf-item--lead .nf-title { font-size:clamp(20px, 2.4vw, 28px); }
+.nf-item--lead .nf-summary, .nf-item--lead .nf-meta { color:#C9C4B8; }
+.nf-item--lead .nf-tag { border-color:#3A4152; color:#E8E3D8; }
+.nf-meta { display:flex; justify-content:space-between; gap:10px; font-size:12px; font-weight:600; color:var(--muted); }
+.nf-source { text-transform:uppercase; letter-spacing:.06em; font-size:11px; color:var(--red); }
+.nf-item--lead .nf-source { color:#E8785A; }
+.nf-title { margin:0; font-size:17px; font-weight:800; line-height:1.3; letter-spacing:-.01em; }
+.nf-title a { color:var(--ink); text-decoration:none; }
+.nf-title a:hover { text-decoration:underline; text-underline-offset:3px; }
+.nf-title a::after { content:" ↗"; font-weight:400; color:var(--muted); }
+.nf-summary { margin:0; font-size:14px; line-height:1.55; color:var(--body); }
+.nf-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+.nf-tag { font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); }
+.nf-tag--j { font-family:var(--mono); letter-spacing:.04em; }
+.nf-state { grid-column:1 / -1; text-align:center; color:var(--muted); font-size:14px; margin:12px 0; }
+.nf-more { grid-column:1 / -1; justify-self:center; font-family:'Sora'; font-size:14px; font-weight:700; padding:12px 24px; border-radius:12px; border:1px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer; }
+.nf-method { font-size:12px; line-height:1.55; color:var(--muted); margin:0; padding-top:14px; border-top:1px solid var(--rule); }
+/* Specimen (no feed connected) */
+.nf-specimen { grid-column:1 / -1; display:flex; align-items:center; gap:10px; margin:0; font-size:13px; color:var(--muted); }
+.nf-specimen__tag { font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--red); border:1px solid currentColor; border-radius:4px; padding:2px 6px; }
+.nf-item--ghost { min-height:150px; }
+.nf-bar { display:block; height:10px; border-radius:6px; background:linear-gradient(90deg, #EDE8DB 0%, #F6F3EC 50%, #EDE8DB 100%); background-size:200% 100%; animation:nfShimmer 1.6s ease-in-out infinite; }
+.nf-bar--title { height:16px; margin-top:4px; }
+.nf-item--lead .nf-bar { background:linear-gradient(90deg, #232835 0%, #2E3442 50%, #232835 100%); background-size:200% 100%; }
+@keyframes nfShimmer { 0% { background-position:100% 0; } 100% { background-position:-100% 0; } }
+@media (prefers-reduced-motion: reduce) { .nf-bar { animation:none; } }

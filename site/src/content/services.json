@@ -1,0 +1,85 @@
+{
+  "arms": [
+    {
+      "num": "01",
+      "group": "WE PUBLISH",
+      "verb": "Records what happened.",
+      "cta": "Report AI bias →",
+      "name": "aipolicy Registry",
+      "desc": "First-person accounts of unfair automated treatment, verified before anything is published.",
+      "href": "/registry/",
+      "highlights": [
+        "Anonymous by default",
+        "Independent verification",
+        "Legal & advocacy referral"
+      ],
+      "accent": "#8E2E24",
+      "isRegistry": true
+    },
+    {
+      "num": "02",
+      "group": "WE PUBLISH",
+      "verb": "Argues what is true.",
+      "cta": "Read the research →",
+      "name": "aipolicy Research",
+      "desc": "Peer-reviewable studies, policy briefs and mandated research built on that evidence base.",
+      "href": "/research/",
+      "highlights": [
+        "Method stated up front",
+        "Mandated research",
+        "Monthly briefing"
+      ],
+      "accent": "#7A5C3E",
+      "isResearch": true
+    },
+    {
+      "num": "03",
+      "group": "WE PROVIDE",
+      "verb": "Tracks what the law is.",
+      "cta": "Search the database →",
+      "name": "aipolicy Intelligence Hub",
+      "desc": "A living reference for AI law, enforcement and standards — current state, not commentary.",
+      "href": "/intelligence-hub/",
+      "highlights": [
+        "Regulatory alerts by country",
+        "Standards crosswalks",
+        "'Ask aipolicy' assistant"
+      ],
+      "accent": "#2F5D62",
+      "isHub": true
+    },
+    {
+      "num": "04",
+      "group": "WE PROVIDE",
+      "verb": "Judges one system, at one date.",
+      "cta": "Talk to Advisory →",
+      "name": "aipolicy Advisory",
+      "desc": "Independent bias audits and conformity assessment for private and public institutions.",
+      "href": "/advisory/",
+      "highlights": [
+        "Pre-deployment audits",
+        "EU AI Act conformity",
+        "Expert reports"
+      ],
+      "accent": "#B23B2E",
+      "isAdvisory": true
+    }
+  ],
+  "scenarios": [
+    {
+      "situation": "We’re deploying a hiring or credit model and need it audited before launch.",
+      "arm": "aipolicy Advisory",
+      "href": "/advisory/"
+    },
+    {
+      "situation": "We need citable, peer-reviewable evidence of bias in a specific sector.",
+      "arm": "aipolicy Research",
+      "href": "/research/"
+    },
+    {
+      "situation": "I need to check what the law requires in a given country, right now.",
+      "arm": "aipolicy Intelligence Hub",
+      "href": "/intelligence-hub/"
+    }
+  ]
+}

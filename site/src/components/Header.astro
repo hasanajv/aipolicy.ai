@@ -1,0 +1,168 @@
+---
+/**
+ * Global site header. One component for every public page.
+ * - Desktop: logo · nav (Services has a hover/focus dropdown; AI Policy News carries a live dot) · account icon.
+ * - ≤ 860px: nav, account and CTA collapse into a disclosure menu (replaces the reference's wrapping nav).
+ */
+import Logo from './Logo.astro';
+import nav from '../content/navigation.json';
+
+interface Props {
+  /** id of the active main-nav item (home | services | alignment | about | contact) */
+  active?: string;
+  /** Home uses a larger, borderless header */
+  variant?: 'default' | 'home';
+  /** Hide the "Report AI Bias" CTA (used on the report form itself) */
+  hideCta?: boolean;
+}
+const { active, variant = 'default', hideCta = false } = Astro.props;
+const isHome = variant === 'home';
+const linkBase = 'text-decoration:none; color:#161A22; font-size:15px;';
+const activeStyle = 'font-weight:600; border-bottom:2px solid #B23B2E; padding-bottom:2px;';
+const inactiveStyle = 'font-weight:500;';
+---
+<header class="site-header" data-variant={variant} style={`position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px);${isHome ? '' : ' border-bottom:1px solid #DCD6C8;'}`}>
+  <div class="site-header__bar" style={`max-width:1440px; margin:0 auto; padding:${isHome ? '22px 32px 16px' : '16px 32px'}; display:flex; align-items:center; justify-content:space-between; gap:24px;`}>
+    <div class="site-header__logo"><Logo size={isHome ? 52 : 40} /></div>
+
+    <nav class="site-nav" aria-label="Main" style={`display:flex; align-items:center; gap:18px; flex-wrap:nowrap;${isHome ? ' margin-left:auto;' : ''}`}>
+      {nav.main.map((item) =>
+        item.id === 'services' ? (
+          <div class="services-menu" style="position:relative;">
+            <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle} display:flex; align-items:center; gap:5px;`}>{item.label} <span aria-hidden="true" style="font-size:9px; color:#4A4F5C;">▾</span></a>
+            <div class="services-menu__panel" style="position:absolute; top:26px; left:0; background:#F6F3EC; border:1px solid #DCD6C8; box-shadow:0 12px 28px rgba(22,26,34,0.12); min-width:200px; z-index:60;">
+              {nav.servicesMenu.map((arm) => (
+                <a href={arm.href} style="display:block; text-decoration:none; color:#161A22; font-size:13.5px; padding:11px 16px; border-bottom:1px solid #DCD6C8;"><span style="color:#B23B2E;">ai</span>policy{arm.nameRest}</a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle}${item.dot ? ' display:flex; align-items:center; gap:7px;' : ''}`}>{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}</a>
+        )
+      )}
+    </nav>
+
+    <div class="site-header__actions" style="display:flex; align-items:center; gap:14px;">
+      <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="icon-btn" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+      </a>
+      {!hideCta && <a href={nav.cta.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.cta.label}</a>}
+    </div>
+
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+      <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <nav aria-label="Main">
+      <ul>
+        {nav.main.map((item) => (
+          <li>
+            <a href={item.href} aria-current={active === item.id ? 'page' : undefined} class="mobile-menu__link">{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}</a>
+            {item.id === 'services' && (
+              <ul class="mobile-menu__sub">
+                {nav.servicesMenu.map((arm) => (
+                  <li><a href={arm.href}><span style="color:#B23B2E;">ai</span>policy{arm.nameRest}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="mobile-menu__actions">
+        <a href={nav.account.href} class="mobile-menu__account">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+          {nav.account.label}
+        </a>
+        {!hideCta && <a href={nav.cta.href} class="mobile-menu__cta">{nav.cta.label}</a>}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { transition: box-shadow 0.25s ease, background-color 0.25s ease; }
+  .site-header[data-scrolled] { box-shadow: 0 1px 0 #DCD6C8, 0 8px 24px rgba(22,26,34,0.06); background: rgba(246,243,236,0.96) !important; }
+  .nav-link { position: relative; }
+  .nav-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#B23B2E; margin-right:8px; vertical-align:middle; box-shadow:0 0 0 0 rgba(178,59,46,.5); animation:navPulse 2.2s infinite; }
+  .site-nav .nav-dot { margin-right:0; }
+  @keyframes navPulse { 0% { box-shadow:0 0 0 0 rgba(178,59,46,.5); } 70% { box-shadow:0 0 0 7px rgba(178,59,46,0); } 100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } }
+  @media (prefers-reduced-motion: reduce) { .nav-dot { animation:none; } }
+  .nav-link:not([aria-current])::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #B23B2E; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
+  .nav-link:not([aria-current]):hover { color: #161A22 !important; }
+  .nav-link:not([aria-current]):hover::after, .services-menu:focus-within > .nav-link:not([aria-current])::after { transform: scaleX(1); }
+  .services-menu__panel a:hover { background: #EFEAE0; color: #161A22 !important; }
+  .services-menu__panel a:last-child { border-bottom: none !important; }
+  .services-menu__panel { display:none; }
+  .services-menu:hover .services-menu__panel,
+  .services-menu:focus-within .services-menu__panel { display:block; animation: menuIn 0.16s ease; }
+  .services-menu::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; } /* hover bridge to the panel */
+  @keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .icon-btn:hover { border-color:#B23B2E !important; color:#B23B2E !important; }
+  .btn-primary:hover { background:#8E2E24 !important; color:#F6F3EC !important; }
+
+  .menu-toggle { display:none; width:40px; height:40px; border-radius:50%; border:1px solid #DCD6C8; background:transparent; color:#161A22; cursor:pointer; align-items:center; justify-content:center; padding:0; flex-shrink:0; }
+  .menu-toggle:hover { border-color:#B23B2E; color:#B23B2E; }
+  .menu-toggle__bars { position:relative; width:16px; height:12px; display:block; }
+  .menu-toggle__bars span { position:absolute; left:0; width:16px; height:1.6px; background:currentColor; transition:transform 0.2s ease, opacity 0.2s ease; }
+  .menu-toggle__bars span:nth-child(1) { top:0; }
+  .menu-toggle__bars span:nth-child(2) { top:5.2px; }
+  .menu-toggle__bars span:nth-child(3) { top:10.4px; }
+  .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(1) { transform:translateY(5.2px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(2) { opacity:0; }
+  .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(3) { transform:translateY(-5.2px) rotate(-45deg); }
+
+  .mobile-menu { border-top:1px solid #DCD6C8; background:#F6F3EC; height:calc(100vh - 69px); height:calc(100dvh - 69px); overflow-y:auto; overscroll-behavior:contain; }
+  .mobile-menu ul { list-style:none; margin:0; padding:0; }
+  .mobile-menu > nav { padding:8px 20px 24px; }
+  .mobile-menu > nav > ul > li { border-bottom:1px solid #DCD6C8; }
+  .mobile-menu__link { display:block; padding:14px 0; font-size:17px; font-weight:600; color:#161A22; text-decoration:none; }
+  .mobile-menu__link[aria-current="page"] { color:#B23B2E; }
+  .mobile-menu__sub { padding:0 0 12px 14px !important; border-left:2px solid #DCD6C8; margin:0 0 4px 2px !important; }
+  .mobile-menu__sub a { display:block; padding:8px 0; font-size:14.5px; color:#3A3F4B; text-decoration:none; }
+  .mobile-menu__actions { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
+  .mobile-menu__account { display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; color:#161A22; text-decoration:none; padding:10px 0; }
+  .mobile-menu__cta { display:block; text-align:center; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-size:15px; font-weight:700; padding:14px 20px; border-radius:2px; }
+  .mobile-menu__cta:hover { background:#8E2E24; }
+
+  @media (max-width:860px) {
+    .site-nav, .site-header__actions { display:none !important; }
+    .menu-toggle { display:flex; }
+    .site-header__bar { padding:14px 20px !important; }
+  }
+  @media (min-width:861px) {
+    .mobile-menu { display:none !important; }
+  }
+</style>
+
+<script>
+  const siteHeader = document.querySelector<HTMLElement>('.site-header');
+  const onScroll = () => siteHeader?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    const header = toggle.closest('header')!;
+    const setOpen = (open: boolean, returnFocus = false) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      // Keep focus inside the header while the menu is open.
+      header.parentElement && Array.from(header.parentElement.children).forEach((el) => {
+        if (el !== header && el.tagName !== 'SCRIPT') (el as HTMLElement).inert = open;
+      });
+      if (open) menu.querySelector<HTMLElement>('a')?.focus();
+      else if (returnFocus) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+    });
+    menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+    // Close if the viewport grows past the breakpoint while open.
+    matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+</script>

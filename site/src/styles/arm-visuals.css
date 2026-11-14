@@ -1,0 +1,27 @@
+/* Animations used by the arm-page hero visuals (ArmPage) — shared by Registry, Research, Intelligence Hub, Advisory. */
+@keyframes rotateSlow { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@keyframes pulseNode { 0%,100% { opacity:0.35; } 50% { opacity:0.9; } }
+@keyframes barGrow { 0%,100% { transform:translate(0,0) scaleY(1); } 50% { transform:translate(0,0) scaleY(1.12); } }
+@keyframes dropIn { 0% { transform:translateY(0); opacity:0; } 15% { opacity:1; } 90% { transform:translateY(85px); opacity:1; } 100% { transform:translateY(90px); opacity:0; } }
+
+/* Arm-page hero "specimen plate": frames the arm illustration so the hero is balanced. */
+.arm-plate {
+  position: relative; width: 100%; max-width: 520px; aspect-ratio: 5 / 4; margin: 0 auto; box-sizing: border-box;
+  background-color: #EFEAE0;
+  background-image: radial-gradient(circle, rgba(22, 26, 34, 0.13) 1px, transparent 1.2px);
+  background-size: 18px 18px; background-position: 9px 9px;
+  border: 1px solid #DCD6C8; border-top: 3px solid var(--accent);
+  box-shadow: 0 24px 48px -28px rgba(22, 26, 34, 0.25);
+}
+.arm-plate > svg { position: absolute; inset: 10% 0 6%; margin: auto; width: 62%; height: 84%; }
+.arm-plate::before, .arm-plate::after {
+  content: ""; position: absolute; width: 14px; height: 14px; border: 0 solid #161A22; opacity: 0.55;
+}
+.arm-plate::before { left: 12px; bottom: 12px; border-left-width: 1.5px; border-bottom-width: 1.5px; }
+.arm-plate::after { right: 12px; bottom: 12px; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+@media (max-width: 640px) { .arm-plate { aspect-ratio: 16 / 9; } .arm-plate > svg { width: 50%; } }
+/* Stronger linework inside the plate, so the illustration reads against the tinted panel. */
+.arm-plate svg [stroke="#DCD6C8"] { stroke: #BDB4A2; }
+.arm-plate svg [stroke="#C4BCAA"] { stroke: #AFA592; }
+.arm-plate svg [fill="#EFEAE0"] { fill: #F6F3EC; }
+.arm-plate svg [fill="#DCD6C8"] { fill: #C9C0AE; }

@@ -1,0 +1,18 @@
+---
+// /get-app/ — target of the website's download button and QR code.
+// Phones are sent to their store as soon as the store links are filled in content/app-promo.json.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppPromo from '../components/AppPromo.astro';
+import promo from '../content/app-promo.json';
+---
+<BaseLayout title={`${promo.download} — aipolicy`} description={promo.body} noindex>
+  <div id="get-app" data-ios={promo.iosUrl} data-android={promo.androidUrl}></div>
+  <AppPromo level={1} />
+</BaseLayout>
+<script>
+  const el = document.getElementById('get-app');
+  const ua = navigator.userAgent;
+  const target = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document) ? el?.dataset.ios
+    : /Android/i.test(ua) ? el?.dataset.android : '';
+  if (target) location.replace(target);
+</script>

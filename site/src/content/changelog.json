@@ -1,0 +1,101 @@
+{
+  "entries": [
+    {
+      "version": "v1.5.0",
+      "date": "2026-11-14",
+      "tag": "site · claims · locations",
+      "title": "Single Swiss base; pre-launch wording tightened; AI Policy News and the aipolicy app added",
+      "desc": "A claims pass across the home page, footer and press kit, alongside the launch of the newsroom and the app.",
+      "bullets": [
+        "Locations: the institute is based in Bern, Switzerland only. References to a Vienna branch were removed from the footer, About, Contact, Imprint, Privacy and the press boilerplate.",
+        "Home: \"across the jurisdictions we track\" changed to \"across the jurisdictions in scope\" — 100+ describes scope, not coverage.",
+        "Footer, press boilerplate and home description: the global incident registry is now described as \"in development\" — it is not live.",
+        "New: AI Policy News, a newsroom of headlines collected from official sources and linked to the original publisher. Inclusion is not analysis or endorsement.",
+        "New: the aipolicy app for iPhone and Android, built from the same content as this site."
+      ]
+    },
+    {
+      "version": "v1.4.2",
+      "date": "2026-09-10",
+      "tag": "policy · methodology",
+      "title": "Case record corrected; \"peer-reviewed\" reframed as intent, not achievement",
+      "desc": "A source check of the case studies and a second claims pass across the site. The methodology page already stated that no output of ours is externally peer-reviewed; several pages described the research arm as though it were.",
+      "bullets": [
+        "Meta case study corrected against primary sources: plaintiffs are 26 current and former employees (not former only), docket added (Does 1–26 v. Meta Platforms, Inc., N.D. Cal., 13 July 2026), and an unsourced characterisation of Meta’s response replaced with a neutral note that the allegations are untested.",
+        "Added a standing note to the case studies: summarised from cited public sources, not our own investigations; pending allegations are unproven.",
+        "Research arm reframed from \"peer-reviewed research\" to \"built for peer review\" in page title, metadata, kicker, intro and protocol.",
+        "Home and Account capability bullets reconciled with the Intelligence Hub \"in build\" labels."
+      ]
+    },
+    {
+      "version": "v1.4.1",
+      "date": "2026-09-10",
+      "tag": "policy · methodology",
+      "title": "Coverage and capability claims narrowed to what is evidenced",
+      "desc": "An internal review found several claims stated as current fact that are properly programme scope. Corrected in place rather than quietly reworded, per the corrections policy.",
+      "bullets": [
+        "\"100+ countries tracked\" is now \"jurisdictions in scope\", with a note that the coverage list is published per entry as each is sourced and dated.",
+        "Monthly-report previews replaced with clearly marked specimen sections; the earlier previews named months and implied verified-report findings that do not exist yet.",
+        "Intelligence Hub real-time alerts and \"Ask aipolicy\" are now labelled \"in build\" rather than listed as live capabilities.",
+        "Removed \"active\" from the research-capability count."
+      ]
+    },
+    {
+      "version": "v1.4.0",
+      "date": "2026-09-10",
+      "tag": "methodology · taxonomy · programme",
+      "title": "Alignment programme published; candidate taxonomy additions opened for comment",
+      "desc": "Published the cross-arm alignment programme, which states how the registry, research, intelligence and advisory functions each bear on the question of whether a deployed system behaves as it was evaluated to. No new arm was created and no new capability is claimed. Three candidate harm_type additions are opened for public comment before any schema change.",
+      "bullets": [
+        "Published /alignment with a claims ledger stating, for each class of assurance claim, what third-party verification would require.",
+        "Candidate additions (not yet accepted): 'evaluation_deployment_divergence', 'specification_gaming', 'capability_drift'.",
+        "Comment period open until the scientific advisory board is seated; no taxonomy version will be cut before then.",
+        "Recorded that the alignment programme inherits the existing firewall: Advisory does not certify developers whose systems Research examines."
+      ]
+    },
+    {
+      "version": "v1.3.0",
+      "date": "2026-01-15",
+      "tag": "policy · platform",
+      "title": "Granular cookie consent and public data-request flow",
+      "desc": "Cookie banner now supports per-category consent (strictly necessary, analytics, marketing) with reject-all as a first-class option. A dedicated /data-request page documents GDPR / Swiss FADP rights and provides a pre-filled contact flow.",
+      "bullets": [
+        "Added analytics + marketing consent categories, both off by default.",
+        "Published /data-request with DSAR guidance and identity-verification notes.",
+        "Published this public methodology & taxonomy changelog."
+      ]
+    },
+    {
+      "version": "v1.2.0",
+      "date": "2025-11-20",
+      "tag": "taxonomy",
+      "title": "Sector enum expanded",
+      "desc": "Split the previous 'government' sector into 'government_benefits', 'immigration' and 'law_enforcement' following clustering analysis of Q3 submissions and alignment with the EU AI Act Annex III high-risk categories.",
+      "bullets": [
+        "Added: government_benefits, immigration, law_enforcement.",
+        "Deprecated (still accepted, mapped on read): government.",
+        "Historical entries backfilled where the original narrative unambiguously fit one of the new codes."
+      ]
+    },
+    {
+      "version": "v1.1.0",
+      "date": "2025-09-02",
+      "tag": "taxonomy · methodology",
+      "title": "Harm-type taxonomy alignment with NIST AI RMF",
+      "desc": "Reworked harm_type values to align with the NIST AI Risk Management Framework 1.0 harm taxonomy so submissions cross-reference cleanly with public research.",
+      "bullets": [
+        "Renamed: 'financial_loss' → 'economic_harm'.",
+        "Added: 'psychological_harm', 'loss_of_opportunity', 'representational_harm'.",
+        "Deprecated: 'other_harm' (replaced by structured combinations)."
+      ]
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2025-06-10",
+      "tag": "taxonomy · methodology · policy",
+      "title": "v1 of the aipolicy Bias Registry taxonomy",
+      "desc": "First public release of the registry with the initial taxonomy (sector, severity, harm_type, ai_involvement, bias_basis) and the intake methodology (anonymous submissions accepted, Cloudflare Turnstile for abuse control, salted IP hashing retained for 48h).",
+      "bullets": []
+    }
+  ]
+}

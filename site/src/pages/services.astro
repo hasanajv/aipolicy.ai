@@ -1,0 +1,140 @@
+---
+// Recreated from design reference pages/Services.dc.html
+import BaseLayout from '../layouts/BaseLayout.astro';
+import services from '../content/services.json';
+const v = {
+  arms: services.arms.map((a) => ({ ...a, accentTint: a.accent + '14', accentShadow: a.accent + '40', nameRest: a.name.replace(/^aipolicy/i, '') })),
+};
+---
+<BaseLayout title={"Services — aipolicy"} description={"Two arms we publish — the AI bias Registry and Research. Two we provide — the Intelligence Hub and Advisory. Separated by a published firewall."} active="services">
+<div>
+  
+
+  
+
+  <section style="max-width:900px; margin:0 auto; padding:88px 32px 56px; text-align:center; position:relative; overflow:hidden;">
+    <svg width="100%" height="100%" viewBox="0 0 900 340" style="position:absolute; inset:0; margin:auto; opacity:0.55; pointer-events:none;" preserveAspectRatio="xMidYMid slice">
+      <circle cx="50" cy="50" r="4" fill="#B23B2E" style="animation:driftA 9s ease-in-out infinite, pulseNode 4s ease-in-out infinite;"></circle>
+      <circle cx="120" cy="170" r="3" fill="#161A22" opacity="0.4" style="animation:driftB 12s ease-in-out infinite;"></circle>
+      <circle cx="30" cy="270" r="3" fill="#161A22" opacity="0.35" style="animation:driftC 8s ease-in-out infinite;"></circle>
+      <circle cx="850" cy="60" r="4" fill="#B23B2E" style="animation:driftB 9.5s ease-in-out infinite, pulseNode 4.6s ease-in-out infinite; animation-delay:0.6s;"></circle>
+      <circle cx="780" cy="180" r="3" fill="#161A22" opacity="0.4" style="animation:driftA 12.5s ease-in-out infinite;"></circle>
+      <circle cx="870" cy="280" r="3" fill="#161A22" opacity="0.35" style="animation:driftC 8.6s ease-in-out infinite;"></circle>
+    </svg>
+    <div style="position:relative;">
+      <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:22px;">Services</div>
+      <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.6vw,40px); line-height:1.08; margin:0;">Two things we publish.<br />Two things we provide.</h1>
+    </div>
+  </section>
+
+  <section style="max-width:1000px; margin:0 auto; padding:0 32px 44px;">
+    <div style="border-top:1px solid #DCD6C8; padding-top:32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:32px;">
+      <div style="border-left:3px solid #8E2E24; padding-left:18px;">
+        <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:8px;">WE PUBLISH — NO CLIENT, NO FEE</div>
+        <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">The <strong style="color:#161A22;">Registry</strong> records what happened to people. <strong style="color:#161A22;">Research</strong> argues what is true. Nobody pays for either, which is the only reason to believe them.</p>
+      </div>
+      <div style="border-left:3px solid #2F5D62; padding-left:18px;">
+        <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:8px;">WE PROVIDE — PAID ENGAGEMENTS</div>
+        <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">The <strong style="color:#161A22;">Intelligence Hub</strong> tracks what the law is. <strong style="color:#161A22;">Advisory</strong> judges a specific system at a specific date. These fund the institute.</p>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.6; color:#4A4F5C; margin:22px 0 0;">A firewall runs between the two halves: registry findings never reach advisory clients ahead of publication, and we decline engagements from organisations under open investigation. <a href="/methodology/">How that works →</a></p>
+  </section>
+
+  <section style="max-width:1440px; margin:0 auto; padding:0 32px 24px;">
+    <div class="arms-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+      {(v.arms ?? []).map((arm, $index) => (<Fragment>
+        <a href={arm?.href} data-tilt="1" style={`text-decoration:none; color:#161A22; display:flex; flex-direction:column; gap:12px; padding:20px; background:#EFEAE0; border:1px solid #DCD6C8; border-left:4px solid ${arm?.accent ?? ""}; transition:transform 0.15s ease-out, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease; position:relative; overflow:hidden; transform-style:preserve-3d; will-change:transform; min-width:0; --hv-servic-1-0:${arm?.accentShadow ?? ""}; --hv-servic-1-1:${arm?.accentTint ?? ""}; --hv-servic-1-2:${arm?.accent ?? ""};`} class="hv-servic-1">
+          <div style="position:relative; width:56px; height:56px; flex-shrink:0;">
+            <svg viewBox="0 0 88 88" width="56" height="56">
+              <circle cx="44" cy="44" r="40" fill="#F6F3EC" stroke="#DCD6C8" stroke-width="1"></circle>
+              {(arm?.isAdvisory) && (<Fragment>
+                <path d="M44 14 L68 24 L68 44 C68 62 56 74 44 78 C32 74 20 62 20 44 L20 24 Z" fill="none" stroke={arm?.accent} stroke-width="2"></path>
+                <path d="M33 44 L41 53 L57 35" fill="none" stroke={arm?.accent} stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </Fragment>)}
+              {(arm?.isResearch) && (<Fragment>
+                <line x1="18" y1="68" x2="70" y2="68" stroke="#DCD6C8" stroke-width="1.5"></line>
+                <rect x="26" y="44" width="10" height="24" fill="#DCD6C8"></rect>
+                <rect x="40" y="28" width="10" height="40" fill={arm?.accent}></rect>
+                <rect x="54" y="50" width="10" height="18" fill="#DCD6C8"></rect>
+                <circle cx="45" cy="20" r="3.5" fill={arm?.accent} style="animation:pulseNode 2.6s ease-in-out infinite;"></circle>
+              </Fragment>)}
+              {(arm?.isHub) && (<Fragment>
+                <circle cx="44" cy="44" r="26" fill="none" stroke="#DCD6C8" stroke-width="1.5"></circle>
+                <ellipse cx="44" cy="44" rx="26" ry="10" fill="none" stroke="#DCD6C8" stroke-width="1" style="animation:rotateSlow 14s linear infinite; transform-origin:44px 44px;"></ellipse>
+                <ellipse cx="44" cy="44" rx="26" ry="10" fill="none" stroke={arm?.accent} stroke-width="1" transform="rotate(65 44 44)" style="animation:rotateSlow 18s linear infinite reverse; transform-origin:44px 44px;"></ellipse>
+                <circle cx="30" cy="30" r="3" fill={arm?.accent} style="animation:pulseNode 3s ease-in-out infinite;"></circle>
+              </Fragment>)}
+              {(arm?.isRegistry) && (<Fragment>
+                <path d="M18 52 L44 68 L70 52 L70 26 L18 26 Z" fill="none" stroke="#DCD6C8" stroke-width="1.5"></path>
+                <path d="M18 52 L44 40 L70 52" fill="none" stroke="#DCD6C8" stroke-width="1.5"></path>
+                <circle cx="34" cy="12" r="3" fill={arm?.accent} style="animation:dropIn 2.6s ease-in infinite;"></circle>
+                <circle cx="52" cy="8" r="3" fill={arm?.accent} opacity="0.7" style="animation:dropIn 2.6s ease-in infinite; animation-delay:0.7s;"></circle>
+              </Fragment>)}
+            </svg>
+            <div style={`position:absolute; top:-6px; left:-6px; font-family:'Sora', sans-serif; font-weight:800; font-size:11px; color:${arm?.accent ?? ""}; background:#F6F3EC; border:1px solid #DCD6C8; border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center;`}>{arm?.num}</div>
+          </div>
+          <div>
+            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:7px;">{arm?.group}</div>
+            <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:17px; margin:0 0 4px;"><span style="color:#B23B2E;">ai</span>policy{arm?.nameRest}</h2>
+            <p style={`font-size:14.5px; font-weight:700; color:${arm?.accent ?? ""}; margin:0 0 8px;`}>{arm?.verb}</p>
+            <p style="font-size:14px; line-height:1.5; color:#4A4F5C; margin:0 0 12px;">{arm?.desc}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px;">
+              {(arm?.highlights ?? []).map((h, $index) => (<Fragment>
+                <span style="font-size:11px; font-weight:600; color:#3A3F4B; background:#F6F3EC; border:1px solid #DCD6C8; padding:3px 9px; border-radius:12px;">{h}</span>
+              </Fragment>))}
+            </div>
+            <span style={`font-size:12.5px; font-weight:700; color:${arm?.accent ?? ""};`}>{arm?.cta}</span>
+          </div>
+        </a>
+      </Fragment>))}
+    </div>
+  </section>
+
+  <section style="max-width:1440px; margin:0 auto; padding:0 32px 100px;">
+    <div style="background:#161A22; display:grid; grid-template-columns:6px 1fr auto; align-items:center; gap:0;" class="cta-band">
+      <div style="align-self:stretch; background:#B23B2E;"></div>
+      <div style="padding:32px 36px;">
+        <div style="font-size:11.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#E8785A; margin-bottom:10px;">Still unsure?</div>
+        <p style="font-size:16px; color:#F6F3EC; margin:0; max-width:520px; line-height:1.5;">Start with a short scoping call — pro-bono for civil society and individuals, capacity permitting.</p>
+      </div>
+      <a href="/contact/" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14.5px; font-weight:700; padding:18px 30px; white-space:nowrap; align-self:stretch; display:flex; align-items:center; transition:background 0.2s ease;" class="hv-servic-2">Start a conversation →</a>
+    </div>
+  </section>
+
+  
+</div>
+<script>
+  // Subtle 3D tilt on [data-tilt] cards (from the reference's setupTilt helper). Skipped under reduced motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(700px) rotateX(${(py * -6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-4px)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+  }
+</script>
+</BaseLayout>
+
+<style is:global>
+    @media (max-width:640px) {
+      .cta-band { grid-template-columns:6px 1fr !important; }
+      .cta-band > a { grid-column:1 / -1; white-space:normal !important; justify-content:center; text-align:center; }
+    }
+
+.arms-grid { grid-template-columns:repeat(4, 1fr) !important; }
+    @media (max-width:1100px) { .arms-grid { grid-template-columns:repeat(2, 1fr) !important; } }
+    @media (max-width:640px) { .arms-grid { grid-template-columns:1fr !important; } }
+    @keyframes driftA { 0%,100% { transform:translate(0,0); } 50% { transform:translate(18px,-14px); } }
+    @keyframes driftB { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-22px,16px); } }
+    @keyframes driftC { 0%,100% { transform:translate(0,0); } 50% { transform:translate(14px,20px); } }
+    @keyframes pulseNode { 0%,100% { opacity:0.35; } 50% { opacity:0.9; } }
+    @keyframes rotateSlow { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    @keyframes dropIn { 0% { transform:translateY(0); opacity:0; } 15% { opacity:1; } 90% { transform:translateY(60px); opacity:1; } 100% { transform:translateY(64px); opacity:0; } }
+</style>

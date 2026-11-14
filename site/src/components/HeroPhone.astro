@@ -1,0 +1,176 @@
+---
+/**
+ * Website hero, right column — product-shot composition:
+ * a calm panel, a realistic device (titanium rim, true proportions) running the real app scanner,
+ * two glass cards that update live from the scanner, and one download action underneath.
+ * Download → /get-app/ (sends each phone to its store).
+ */
+import promo from '../content/app-promo.json';
+import home from '../content/home.json';
+import ScanFeed from './ScanFeed.jsx';
+import Logo from './Logo.astro';
+const E = home.page.engine;
+---
+<div class="hp">
+  <div class="hp__stage">
+    <div class="hp__panel" aria-hidden="true"><span class="hp__arc hp__arc--1"></span><span class="hp__arc hp__arc--2"></span><span class="hp__arc hp__arc--3"></span></div>
+
+    <!-- live stats (top right) -->
+    <div class="hp__card hp__card--stats" aria-hidden="true">
+      <span class="hp__card-eyebrow"><i class="hp__live"></i><span data-mode>{E.biasScan}</span></span>
+      <span class="hp__stat"><b data-scanned>128,940</b> <span data-scanned-label>{E.scanned}</span></span>
+      <span class="hp__stat hp__stat--hit"><b data-hits>3</b> <span data-hits-label>{E.flagged}</span></span>
+    </div>
+
+    <!-- latest finding (bottom left) -->
+    <div class="hp__card hp__card--find" aria-hidden="true">
+      <span class="hp__find-icon" data-find-icon>!</span>
+      <span class="hp__find-text">
+        <small data-find-tag>FLAGGED</small>
+        <em data-find-label>{home.scanTicker[0].label}</em>
+      </span>
+    </div>
+
+    <div class="hp__device">
+      <span class="hp__key hp__key--a" aria-hidden="true"></span><span class="hp__key hp__key--b" aria-hidden="true"></span><span class="hp__key hp__key--c" aria-hidden="true"></span><span class="hp__key hp__key--p" aria-hidden="true"></span>
+      <div class="hp__bezel">
+        <div class="hp__screen">
+          <div class="hp__island" aria-hidden="true"></div>
+          <div class="hp__status" aria-hidden="true"><span>9:41</span><span class="hp__bars"><i></i><i></i><i></i><i></i></span></div>
+          <div class="hp__apphead" aria-hidden="true" inert>
+            <Logo size={22} />
+            <span class="hp__avatar"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg></span>
+          </div>
+          <div class="hp__body">
+            <ScanFeed client:visible cycle cycleEvery={5} broadcast />
+          </div>
+          <div class="hp__tabs" aria-hidden="true">
+            <span class="is-on"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 9.5 10 4l6.5 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-4V17H4.5a1 1 0 0 1-1-1z"/></svg></span>
+            <span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.8 16 5v4.6c0 3.7-2.5 6.4-6 7.6-3.5-1.2-6-3.9-6-7.6V5z"/></svg></span>
+            <span class="hp__mark"><b>a</b><i></i></span>
+            <span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c1.9 1.8 1.9 11.2 0 13M10 3.5c-1.9 1.8-1.9 11.2 0 13"/></svg></span>
+            <span><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="5" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/></svg></span>
+          </div>
+          <span class="hp__home" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hp__get">
+    <a class="hp__dl" href={promo.downloadPath}>
+      <span class="hp__dl-icon" aria-hidden="true"><b>a</b><i></i></span>
+      <span>{promo.download}</span>
+      <svg class="hp__dl-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+    </a>
+    <p class="hp__benefit">{promo.benefit}</p>
+  </div>
+  <p class="visually-hidden">{E.disclaimer}</p>
+</div>
+
+<style>
+  .hp { --w:288px; --h:600px; display:flex; flex-direction:column; align-items:center; gap:22px; animation:fadeUp .9s ease both .1s; }
+  .hp__stage { position:relative; width:100%; max-width:560px; height:calc(var(--h) + 24px); display:flex; align-items:center; justify-content:center; }
+
+  /* Panel: the "studio" the device stands in. Shorter than the device so the phone breaks out top and bottom. */
+  .hp__panel { position:absolute; left:0; right:0; top:64px; bottom:64px; border-radius:32px; overflow:hidden;
+    background:radial-gradient(70% 60% at 50% 45%, rgba(178,59,46,.10), rgba(178,59,46,0) 70%), linear-gradient(165deg, #EFEAE0 0%, #E6DFD1 100%);
+    border:1px solid #DCD6C8; box-shadow:inset 0 1px 0 rgba(255,255,255,.6); }
+  .hp__panel::before { content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(22,26,34,.10) 1px, transparent 1.2px); background-size:18px 18px;
+    mask-image:radial-gradient(75% 70% at 50% 50%, #000 20%, transparent 80%); -webkit-mask-image:radial-gradient(75% 70% at 50% 50%, #000 20%, transparent 80%); }
+  .hp__arc { position:absolute; left:50%; top:50%; border-radius:50%; border:1px solid rgba(178,59,46,.16); transform:translate(-50%,-50%); }
+  .hp__arc--1 { width:380px; height:380px; } .hp__arc--2 { width:520px; height:520px; border-color:rgba(178,59,46,.10); } .hp__arc--3 { width:660px; height:660px; border-color:rgba(178,59,46,.06); }
+
+  /* Device: titanium rim → black bezel → screen. True ~19.5:9 proportions. */
+  .hp__device { position:relative; z-index:2; width:var(--w); height:var(--h); padding:3px; box-sizing:border-box; border-radius:54px;
+    background:linear-gradient(140deg, #A9AEB6 0%, #5D626C 14%, #2A2D34 38%, #1D2026 60%, #4E535C 86%, #A2A7AF 100%);
+    box-shadow:0 1px 1px rgba(0,0,0,.12), 0 20px 40px -18px rgba(22,26,34,.45), 0 60px 90px -40px rgba(22,26,34,.45); }
+  .hp__bezel { height:100%; border-radius:51px; padding:9px; box-sizing:border-box; background:#08090B; box-shadow:inset 0 0 0 1px rgba(255,255,255,.04); }
+  .hp__key { position:absolute; width:3px; border-radius:2px 0 0 2px; background:linear-gradient(90deg, #4E535C, #A2A7AF); }
+  .hp__key--a { left:-2px; top:104px; height:22px; } .hp__key--b { left:-2px; top:146px; height:44px; } .hp__key--c { left:-2px; top:200px; height:44px; }
+  .hp__key--p { right:-2px; left:auto; top:170px; height:70px; border-radius:0 2px 2px 0; background:linear-gradient(90deg, #A2A7AF, #4E535C); }
+  .hp__screen { position:relative; height:100%; border-radius:42px; overflow:hidden; background:#F6F3EC; color:#161A22; display:flex; flex-direction:column; }
+  .hp__island { position:absolute; z-index:3; top:10px; left:50%; transform:translateX(-50%); width:86px; height:25px; border-radius:15px; background:#000; }
+  .hp__status { display:flex; justify-content:space-between; align-items:center; padding:13px 22px 0 26px; height:34px; box-sizing:border-box; font-size:12px; font-weight:700; letter-spacing:.01em; }
+  .hp__bars { display:flex; gap:2px; align-items:flex-end; } .hp__bars i { width:3px; background:#161A22; border-radius:1px; }
+  .hp__bars i:nth-child(1) { height:4px } .hp__bars i:nth-child(2) { height:6px } .hp__bars i:nth-child(3) { height:8px } .hp__bars i:nth-child(4) { height:10px }
+  .hp__apphead { display:flex; justify-content:space-between; align-items:center; padding:10px 15px 9px; }
+  .hp__avatar { width:26px; height:26px; border-radius:50%; border:1px solid #DCD6C8; background:#FFFFFF; display:flex; align-items:center; justify-content:center; }
+  .hp__body { flex:1; padding:0 8px; overflow:hidden; min-height:0; }
+  .hp__body :global(.sf) { padding:11px; border-radius:22px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; box-shadow:none; }
+  .hp__body :global(.sf__seg button) { font-size:9.5px; padding:7px 4px; }
+  .hp__body :global(.sf__title) { font-size:9px; letter-spacing:.1em; white-space:nowrap; }
+  .hp__body :global(.sf__count) { font-size:9px; }
+  .hp__body :global(.sf__rows) { min-height:0; }
+  .hp__body :global(.sf__rows li) { height:48px; font-size:11px; padding:0 10px; gap:8px; grid-template-columns:minmax(0,1fr) auto; }
+  .hp__body :global(.sf__time) { display:none; }
+  .hp__body :global(.sf__screen) { flex:1; }
+  .hp__body :global(.sf__foot) { flex-direction:column; align-items:flex-start; gap:3px; font-size:10.5px; }
+  .hp__body :global(.sf__note) { text-align:left; font-size:9.5px; }
+  .hp__tabs { display:grid; grid-template-columns:repeat(5,1fr); align-items:center; justify-items:center; padding:9px 6px 22px; color:#4A4F5C; }
+  .hp__tabs .is-on { color:#B23B2E; }
+  .hp__mark { position:relative; width:32px; height:32px; margin-top:-12px; border-radius:10px; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px #F6F3EC, 0 6px 14px -4px rgba(22,26,34,.5); }
+  .hp__mark b { font-size:17px; font-weight:800; line-height:1; margin-top:-2px; }
+  .hp__mark i { position:absolute; right:7px; top:6px; width:5px; height:5px; background:#B23B2E; transform:rotate(45deg); }
+  .hp__home { position:absolute; left:50%; bottom:7px; transform:translateX(-50%); width:104px; height:4px; border-radius:2px; background:#161A22; opacity:.85; }
+
+  /* Glass cards, updated live from the scanner */
+  .hp__card { position:absolute; z-index:3; border-radius:18px; background:rgba(255,255,255,.82); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
+    border:1px solid rgba(220,214,200,.9); box-shadow:0 1px 1px rgba(0,0,0,.04), 0 18px 36px -18px rgba(22,26,34,.4); }
+  .hp__card--stats { top:150px; left:calc(50% + var(--w) / 2 - 16px); display:flex; flex-direction:column; gap:6px; padding:14px 16px; min-width:168px; }
+  .hp__card-eyebrow { display:flex; align-items:center; gap:7px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#4A4F5C; }
+  .hp__live { width:7px; height:7px; border-radius:50%; background:#B23B2E; animation:hpLive 2s infinite; }
+  @keyframes hpLive { 0% { box-shadow:0 0 0 0 rgba(178,59,46,.5); } 70% { box-shadow:0 0 0 7px rgba(178,59,46,0); } 100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } }
+  .hp__stat { font-size:12px; color:#4A4F5C; }
+  .hp__stat b { font-family:var(--mono); font-size:20px; font-weight:700; color:#161A22; font-variant-numeric:tabular-nums; }
+  .hp__stat--hit b { color:#B23B2E; font-size:16px; }
+  .hp__card--find { bottom:150px; right:calc(50% + var(--w) / 2 - 16px); display:flex; align-items:center; gap:12px; padding:12px 16px 12px 12px; max-width:236px; }
+  .hp__find-icon { flex-shrink:0; width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; color:#FFFFFF; background:var(--c, #E8785A); transition:background-color .3s; }
+  .hp__find-text { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .hp__find-text small { font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.08em; color:color-mix(in srgb, var(--c, #E8785A) 55%, #161A22); }
+  .hp__find-text em { font-style:normal; font-size:12.5px; font-weight:700; color:#161A22; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:170px; }
+  .hp__card.is-update .hp__find-text, .hp__card.is-update .hp__find-icon { animation:hpSwap .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes hpSwap { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+  /* Download */
+  .hp__get { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .hp__dl { display:inline-flex; align-items:center; gap:12px; text-decoration:none; background:#161A22; color:#F6F3EC !important; font-size:15px; font-weight:700; letter-spacing:-.005em;
+    padding:8px 20px 8px 8px; border-radius:999px; box-shadow:0 14px 30px -14px rgba(22,26,34,.7); transition:transform .15s ease, box-shadow .15s ease, background-color .15s; }
+  .hp__dl:hover { background:#B23B2E; transform:translateY(-2px); box-shadow:0 18px 34px -14px rgba(178,59,46,.8); color:#F6F3EC !important; }
+  .hp__dl-icon { position:relative; width:34px; height:34px; border-radius:50%; background:#F6F3EC; color:#161A22; display:flex; align-items:center; justify-content:center; }
+  .hp__dl-icon b { font-size:17px; font-weight:800; line-height:1; margin-top:-2px; }
+  .hp__dl-icon i { position:absolute; right:8px; top:7px; width:5px; height:5px; background:#B23B2E; transform:rotate(45deg); }
+  .hp__dl-arrow { opacity:.85; }
+  .hp__dl:hover .hp__dl-arrow { animation:hpDrop .6s ease; }
+  @keyframes hpDrop { 40% { transform:translateY(3px); } }
+  .hp__benefit { margin:0; font-size:13px; color:#4A4F5C; }
+
+  @media (max-width:1180px) { .hp__card { display:none; } }
+  @media (max-width:640px) {
+    .hp { --w:270px; --h:562px; }
+    .hp__panel { top:48px; bottom:48px; border-radius:24px; }
+    .hp__card { display:none; }
+    .hp__get { width:100%; }
+    .hp__dl { width:100%; justify-content:center; box-sizing:border-box; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hp, .hp__live { animation:none !important; } }
+</style>
+
+<script>
+  // The two glass cards follow the phone's scanner: running totals, and the latest finding.
+  const $ = (s: string) => document.querySelector<HTMLElement>(s);
+  const stats = $('.hp__card--stats'), find = $('.hp__card--find');
+  window.addEventListener('aipolicy:scan-hit', (e) => {
+    const d = (e as CustomEvent).detail as { modeLabel: string; label: string; tag: string; color: string; scanned: number; hits: number; hitsLabel: string; scannedLabel: string };
+    if (!d || !stats || !find) return;
+    $('[data-mode]')!.textContent = d.modeLabel;
+    $('[data-scanned]')!.textContent = d.scanned.toLocaleString('en');
+    $('[data-hits]')!.textContent = String(d.hits);
+    $('[data-hits-label]')!.textContent = d.hitsLabel;
+    find.style.setProperty('--c', d.color || '#E8785A');
+    $('[data-find-tag]')!.textContent = d.tag;
+    $('[data-find-label]')!.textContent = d.label;
+    $('[data-find-icon]')!.textContent = /FLAG/i.test(d.tag) ? '!' : /CLEAR|FORCE/i.test(d.tag) ? '✓' : '•';
+    find.classList.remove('is-update'); void find.offsetWidth; find.classList.add('is-update');
+  });
+</script>

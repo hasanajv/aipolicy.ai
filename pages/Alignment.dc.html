@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; background:#F6F3EC; color:#161A22; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:#B23B2E; }
+    a:hover { color:#8E2E24; }
+    ::selection { background:#B23B2E; color:#F6F3EC; }
+    @media (max-width:640px) { header nav { flex-wrap:wrap !important; overflow-x:visible !important; row-gap:8px !important; } }
+    .skip-link { position:absolute; left:-9999px; top:0; z-index:1000; background:#161A22; color:#F6F3EC; font-family:'Sora',sans-serif; font-size:13px; font-weight:700; padding:12px 18px; text-decoration:none; }
+    .skip-link:focus { left:12px; top:12px; color:#F6F3EC; }
+    .footer-link:hover { color:#B23B2E !important; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+    @keyframes flagPulse { 0%,100% { opacity:0.3; } 50% { opacity:1; } }
+    @keyframes gapDrift { 0%,100% { transform:translateX(0); } 50% { transform:translateX(10px); } }
+    @keyframes scanLine { 0% { transform:translateY(0); opacity:0; } 8% { opacity:0.8; } 92% { opacity:0.8; } 100% { transform:translateY(150px); opacity:0; } }
+    a:hover .cta-arrow { transform:translateX(3px); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; } }
+  </style>
+</helmet>
+
+<div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header style="position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px); border-bottom:1px solid #DCD6C8;">
+    <div style="max-width:1440px; margin:0 auto; padding:16px 56px 16px 20px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <dc-import name="Logo" size="40" hint-size="190,40"></dc-import>
+      <nav style="display:flex; align-items:center; gap:18px; flex-wrap:nowrap; overflow-x:auto; max-width:100%;">
+        <a href="Home.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Home</a>
+        <a href="Services.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Services</a>
+        <a href="Alignment.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:600; border-bottom:2px solid #B23B2E; padding-bottom:2px;">Alignment</a>
+        <a href="About.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">About</a>
+        <a href="Contact.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Contact</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <a href="Auth.dc.html" aria-label="Login / Sign up" title="Login / Sign up" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;" style-hover="border-color:#B23B2E; color:#B23B2E;">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+        </a>
+        <a href="ReportBias.dc.html" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px;">Report AI Bias</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section style="background:#F6F3EC; padding:64px 0 56px; border-bottom:1px solid #DCD6C8;">
+      <div style="max-width:1440px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px; align-items:start;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>Cross-arm programme</div>
+          <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:clamp(30px,4.4vw,52px); line-height:1.06; margin:0 0 20px; text-wrap:pretty;">Alignment is not a future problem. It is already in the case files.</h1>
+          <p style="font-size:17px; line-height:1.6; color:#3A3F4B; margin:0 0 16px; max-width:620px; text-wrap:pretty;">The alignment debate asks whether a system does what was intended. Each incident a registry like ours collects is one answer to that question — recorded after deployment, in a real decision, about a real person.</p>
+          <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0 0 28px; max-width:620px; text-wrap:pretty;">We do not forecast superintelligence. Our remit is the gap between what a system was certified to do and what it then did — and this page states how each of the four arms is being built to work on it.</p>
+          <div style="border-left:2px solid #4A4F5C; padding:2px 0 2px 16px; margin:0 0 28px; max-width:620px;">
+            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; letter-spacing:0.12em; color:#4A4F5C; margin-bottom:7px;">STAGE OF WORK</div>
+            <p style="font-size:13.5px; line-height:1.6; color:#4A4F5C; margin:0;">This page sets out a programme, not a body of results. The registry is not yet live, the scientific advisory board is not yet seated, and nothing here has been externally peer-reviewed. Where a claim depends on data we do not hold yet, we say so. <a href="Methodology.dc.html" style="font-weight:700;">Our limits in full →</a></p>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <a href="#arms" style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 24px; border-radius:2px;">How the four arms carry it <span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>
+            <a href="#ledger" style="font-size:14.5px; font-weight:700; color:#B23B2E; text-decoration:none;">Read the claims ledger →</a>
+          </div>
+        </div>
+
+        <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:26px 24px; position:relative; overflow:hidden;">
+          <div style="position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg, transparent, #B23B2E, transparent); animation:scanLine 6s linear infinite;"></div>
+          <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; letter-spacing:0.12em; color:#4A4F5C; margin-bottom:18px;">THE GAP WE MEASURE</div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="border-left:2px solid #2F5D62; padding:2px 0 2px 14px;">
+              <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#2F5D62; margin-bottom:5px;">Stated at evaluation</div>
+              <div style="font-size:14.5px; line-height:1.5; color:#161A22;">Model card, safety framework, conformity assessment, red-team summary.</div>
+            </div>
+            <div aria-hidden="true" style="display:flex; align-items:center; gap:10px; padding-left:14px; color:#B23B2E; font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.1em;">
+              <span style="animation:gapDrift 4s ease-in-out infinite; display:inline-block;">→ → →</span>
+              <span>DIVERGENCE</span>
+            </div>
+            <div style="border-left:2px solid #B23B2E; padding:2px 0 2px 14px;">
+              <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:5px;">Observed in deployment</div>
+              <div style="font-size:14.5px; line-height:1.5; color:#161A22;">Refused loans, filtered CVs, missed diagnoses, flagged travellers — reported by the people it happened to.</div>
+            </div>
+          </div>
+          <p style="font-size:12.5px; line-height:1.5; color:#4A4F5C; margin:20px 0 0; border-top:1px solid #DCD6C8; padding-top:14px;">Models behaving differently in testing than in deployment is, by wide agreement in the safety literature, the hardest practical obstacle to any safety guarantee. It is also the one thing a registry of real outcomes can actually see.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="arms" style="background:#EFEAE0; padding:72px 0; border-bottom:1px solid #DCD6C8;">
+      <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+        <div style="max-width:760px; margin:0 0 44px;">
+          <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Four arms, one question</div>
+          <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(22px,2.9vw,32px); line-height:1.14; margin:0 0 14px; text-wrap:pretty;">Nothing new was built for this. Each arm already holds one piece of the alignment question.</h2>
+          <p style="font-size:15.5px; line-height:1.6; color:#4A4F5C; margin:0; text-wrap:pretty;">Registry supplies the ground truth. Research tests whether it generalises. The Intelligence Hub turns commitments into dated, citable instruments. Advisory puts the burden where the deployment happens. <a href="Methodology.dc.html" style="font-weight:700;">Firewall and method →</a></p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px;">
+          <sc-for list="{{ arms }}" as="arm" hint-placeholder-count="4">
+            <div style="background:#F6F3EC; border:1px solid #DCD6C8; border-top:2px solid {{ arm.color }}; padding:28px 26px 24px; display:flex; flex-direction:column;">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:16px;">
+                <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; letter-spacing:0.12em; color:#4A4F5C;">{{ arm.num }} — {{ arm.audience }}</span>
+                <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.08em; color:{{ arm.color }};">{{ arm.mode }}</span>
+              </div>
+              <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:20px; line-height:1.2; margin:0 0 4px;">{{ arm.name }}</h3>
+              <div style="font-size:13px; font-weight:600; color:{{ arm.color }}; margin-bottom:14px;">{{ arm.role }}</div>
+              <p style="font-size:14px; line-height:1.6; color:#3A3F4B; margin:0 0 18px; text-wrap:pretty;">{{ arm.body }}</p>
+              <div style="border-top:1px solid #DCD6C8; padding-top:14px; margin-bottom:18px;">
+                <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:10px;">WHAT IT CONTRIBUTES</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <sc-for list="{{ arm.points }}" as="pt" hint-placeholder-count="3">
+                    <div style="display:flex; gap:9px; align-items:flex-start;">
+                      <span aria-hidden="true" style="flex-shrink:0; width:5px; height:5px; border-radius:50%; background:{{ arm.color }}; margin-top:7px;"></span>
+                      <span style="font-size:13px; line-height:1.5; color:#3A3F4B;">{{ pt }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <a href="{{ arm.href }}" style="margin-top:auto; font-size:13.5px; font-weight:700; color:#B23B2E; text-decoration:none; display:inline-flex; align-items:center; gap:7px;">{{ arm.cta }} <span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#F6F3EC; padding:72px 0; border-bottom:1px solid #DCD6C8;">
+      <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:28px; flex-wrap:wrap; margin-bottom:32px;">
+          <div style="max-width:680px;">
+            <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Tracked threads</div>
+            <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(22px,2.9vw,32px); line-height:1.14; margin:0 0 12px; text-wrap:pretty;">What we are following, and why it matters to a regulator.</h2>
+            <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0; text-wrap:pretty;">Each thread is followed in the Intelligence Hub corpus alongside statutes and standards, with a stage, a date and a source. Summaries below are ours; the underlying sources are cited in the corpus entry.</p>
+          </div>
+          <div role="group" aria-label="Filter threads" style="display:flex; gap:0; border:1px solid #DCD6C8; background:#EFEAE0;">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+              <button type="button" onclick="{{ f.select }}" aria-pressed="{{ f.isActive }}" style="font-family:'Sora'; font-size:12.5px; font-weight:700; padding:11px 18px; border:none; cursor:pointer; background:{{ f.bg }}; color:{{ f.fg }}; transition:background 0.15s ease, color 0.15s ease;">{{ f.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:16px;">
+          <sc-for list="{{ visibleThreads }}" as="t" hint-placeholder-count="6">
+            <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:24px 22px; display:flex; flex-direction:column;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+                <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#4A4F5C;">{{ t.kindLabel }}</span>
+                <span style="font-size:10.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:{{ t.statusColor }}; border:1px solid {{ t.statusColor }}; padding:3px 8px;">{{ t.status }}</span>
+              </div>
+              <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:17px; line-height:1.25; margin:0 0 10px; text-wrap:pretty;">{{ t.title }}</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:#3A3F4B; margin:0 0 14px; text-wrap:pretty;">{{ t.body }}</p>
+              <div style="margin-top:auto; border-top:1px solid #DCD6C8; padding-top:12px; font-size:12px; line-height:1.5; color:#4A4F5C;"><strong style="color:#161A22; font-weight:700;">Consequence:</strong> {{ t.consequence }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section id="ledger" style="background:#161A22; color:#F6F3EC; padding:76px 0; position:relative; overflow:hidden;">
+      <div aria-hidden="true" style="position:absolute; inset:0; background:radial-gradient(circle at 82% 12%, rgba(178,59,46,0.18), transparent 58%); pointer-events:none;"></div>
+      <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(178,59,46,0.6), transparent);"></div>
+      <div style="max-width:1440px; margin:0 auto; padding:0 32px; position:relative; z-index:1;">
+        <div style="max-width:700px; margin:0 0 40px;">
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#E8785A; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>Claims ledger</div>
+          <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(22px,2.9vw,32px); line-height:1.14; margin:0 0 14px; text-wrap:pretty;">A safety claim is a claim until someone can check it.</h2>
+          <p style="font-size:15px; line-height:1.6; color:#C9CDD6; margin:0; text-wrap:pretty;">For each class of alignment assurance commonly offered by developers and deployers, we record what would have to be true — and whether anyone outside the developer can currently establish it. These are classes of claim, not findings against a named firm.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0; border-top:1px solid #2A2F3A;">
+          <sc-for list="{{ ledger }}" as="row" hint-placeholder-count="5">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px 28px; padding:22px 0; border-bottom:1px solid #2A2F3A; align-items:start;">
+              <div>
+                <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#8890A0; margin-bottom:8px;">CLAIM</div>
+                <div style="font-family:'Sora'; font-weight:700; font-size:15.5px; line-height:1.35; letter-spacing:-0.01em;">{{ row.claim }}</div>
+              </div>
+              <div>
+                <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#8890A0; margin-bottom:8px;">WHAT VERIFICATION WOULD REQUIRE</div>
+                <div style="font-size:13.5px; line-height:1.55; color:#C9CDD6;">{{ row.requires }}</div>
+              </div>
+              <div>
+                <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#8890A0; margin-bottom:8px;">STATUS</div>
+                <div style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:{{ row.verdictColor }}; border:1px solid {{ row.verdictColor }}; padding:4px 9px; margin-bottom:8px;">{{ row.verdict }}</div>
+                <div style="font-size:12.5px; line-height:1.5; color:#A8AEBA;">{{ row.note }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <p style="font-size:12.5px; line-height:1.55; color:#8890A0; margin:22px 0 0; max-width:760px;">The ledger states our assessment of verifiability, not an accusation of bad faith. Developers publishing more than the ledger requires are welcome to correct the record — <a href="Contact.dc.html" style="color:#E8785A; font-weight:700;">write to the institute</a>.</p>
+      </div>
+    </section>
+
+    <section style="background:#EFEAE0; padding:68px 0; border-bottom:1px solid #DCD6C8;">
+      <div style="max-width:1180px; margin:0 auto; padding:0 32px;">
+        <div style="max-width:680px; margin:0 0 36px;">
+          <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Where we stand</div>
+          <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(22px,2.9vw,32px); line-height:1.14; margin:0; text-wrap:pretty;">Four positions we are willing to be held to.</h2>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+          <sc-for list="{{ positions }}" as="p" hint-placeholder-count="4">
+            <div style="background:#F6F3EC; border:1px solid #DCD6C8; padding:24px 22px;">
+              <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; letter-spacing:0.12em; color:#B23B2E; margin-bottom:12px;">{{ p.num }}</div>
+              <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:16.5px; line-height:1.28; margin:0 0 10px; text-wrap:pretty;">{{ p.title }}</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:#3A3F4B; margin:0; text-wrap:pretty;">{{ p.body }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#F6F3EC; padding:68px 0;">
+      <div style="max-width:1180px; margin:0 auto; padding:0 32px;">
+        <div style="max-width:660px; margin:0 0 36px;">
+          <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Take part</div>
+          <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(22px,2.9vw,32px); line-height:1.14; margin:0 0 12px; text-wrap:pretty;">The programme is only as good as what gets reported to it.</h2>
+          <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0; text-wrap:pretty;">Three contributions we need, in order of how much they change the evidence base.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+          <a href="ReportBias.dc.html" style="text-decoration:none; color:#161A22; border:1px solid #DCD6C8; border-left:2px solid #B23B2E; background:#EFEAE0; padding:26px 24px; display:flex; flex-direction:column; transition:transform 0.2s ease, box-shadow 0.2s ease;" style-hover="transform:translateY(-3px); box-shadow:0 16px 32px rgba(22,26,34,0.1);">
+            <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#4A4F5C; margin-bottom:14px;">01 — ANYONE AFFECTED</span>
+            <span style="font-family:'Sora'; font-weight:700; font-size:18px; line-height:1.25; letter-spacing:-0.01em; margin-bottom:10px;">Report what a system actually did.</span>
+            <span style="font-size:13.5px; line-height:1.55; color:#4A4F5C; margin-bottom:18px;">Three minutes, anonymous by default. A single well-documented outcome tells us something no published benchmark can.</span>
+            <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#B23B2E;">Report AI bias →</span>
+          </a>
+          <a href="Research.dc.html" style="text-decoration:none; color:#161A22; border:1px solid #DCD6C8; border-left:2px solid #7A5C3E; background:#EFEAE0; padding:26px 24px; display:flex; flex-direction:column; transition:transform 0.2s ease, box-shadow 0.2s ease;" style-hover="transform:translateY(-3px); box-shadow:0 16px 32px rgba(22,26,34,0.1);">
+            <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#4A4F5C; margin-bottom:14px;">02 — RESEARCHERS</span>
+            <span style="font-family:'Sora'; font-weight:700; font-size:18px; line-height:1.25; letter-spacing:-0.01em; margin-bottom:10px;">Co-author on the deployment gap.</span>
+            <span style="font-size:13.5px; line-height:1.55; color:#4A4F5C; margin-bottom:18px;">The registry is being built to hold the kind of field evidence most alignment work cannot access. We are looking for partners now, while the study design is still open.</span>
+            <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#B23B2E;">Propose a collaboration →</span>
+          </a>
+          <a href="Advisory.dc.html" style="text-decoration:none; color:#161A22; border:1px solid #DCD6C8; border-left:2px solid #2F5D62; background:#EFEAE0; padding:26px 24px; display:flex; flex-direction:column; transition:transform 0.2s ease, box-shadow 0.2s ease;" style-hover="transform:translateY(-3px); box-shadow:0 16px 32px rgba(22,26,34,0.1);">
+            <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#4A4F5C; margin-bottom:14px;">03 — DEPLOYERS</span>
+            <span style="font-family:'Sora'; font-weight:700; font-size:18px; line-height:1.25; letter-spacing:-0.01em; margin-bottom:10px;">Assure the model you did not train.</span>
+            <span style="font-size:13.5px; line-height:1.55; color:#4A4F5C; margin-bottom:18px;">If you put a frontier model in front of customers, its misalignment is your liability. We test the deployed configuration, not the model card.</span>
+            <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#B23B2E;">Talk to Advisory →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="padding:36px 0 22px; background:#EDE8DB; border-top:1px solid #DCD6C8;">
+    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:24px; margin-bottom:22px; align-items:start;">
+        <div>
+          <dc-import name="Logo" size="24" hint-size="120,24"></dc-import>
+          <p style="font-size:12.5px; line-height:1.5; color:#4A4F5C; max-width:260px; margin:12px 0 8px;">Independent institute for AI accountability — audits, research, intelligence and a global incident registry.</p>
+          <p style="font-size:12px; color:#4A4F5C; margin:0;">Bern, Switzerland · Vienna, Austria · <a href="mailto:info@aipolicy.ai" style="font-size:12px;">info@aipolicy.ai</a></p>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;">Initiative</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a href="About.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">About</a>
+            <a href="Methodology.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Methodology &amp; independence</a>
+            <a href="Alignment.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Alignment programme</a>
+            <a href="Services.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Services</a>
+            <a href="Registry.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Registry</a>
+            <a href="Research.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Research</a>
+            <a href="IntelligenceHub.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Intelligence Hub</a>
+            <a href="Advisory.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Advisory</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;">Resources</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a href="ReportBias.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Report AI Bias</a>
+            <a href="News.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">In the news</a>
+            <a href="Press.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Press &amp; media kit</a>
+            <a href="Contact.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Contact</a>
+            <a href="Privacy.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Privacy</a>
+            <a href="Changelog.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Changelog</a>
+            <a href="Imprint.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Imprint</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;">Programme status</div>
+          <p style="font-size:12.5px; line-height:1.5; color:#4A4F5C; margin:0 0 10px;">{{ statusNote }}</p>
+          <a href="Changelog.dc.html" style="font-size:12.5px; font-weight:700;">Taxonomy changelog →</a>
+        </div>
+      </div>
+      <div style="border-top:1px solid #DCD6C8; padding-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:#4A4F5C;">
+        <span>© 2026 aipolicy. All rights reserved.</span>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="Privacy.dc.html" style="color:#4A4F5C; text-decoration:none;">Privacy</a>
+          <a href="DataRequest.dc.html" style="color:#4A4F5C; text-decoration:none;">Data request</a>
+          <a href="Changelog.dc.html" style="color:#4A4F5C; text-decoration:none;">Changelog</a>
+          <a href="Imprint.dc.html" style="color:#4A4F5C; text-decoration:none;">Imprint</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;statusNote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Programme framing published; first alignment section lands in the monthly report.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Programme&quot;}}">
+const ARMS = [
+  {
+    num: '01', audience: 'REGISTRY', mode: 'PUBLIC GOOD', color: '#B23B2E',
+    name: 'Bias Registry', role: 'Ground truth after deployment',
+    body: 'Alignment failures are only observable where a system meets a person. The registry is designed as that collection point: individual reports of AI decisions, structured against a published taxonomy so they can eventually be counted rather than anecdotally cited.',
+    points: [
+      'Three candidate taxonomy additions — evaluation/deployment divergence, specification gaming, capability drift — open for comment, not yet accepted',
+      'Intake designed to capture the deployed configuration: vendor, version, human-review step, not just the base model',
+      'Once volume allows, aggregate patterns become the field counterpart to a red-team report'
+    ],
+    href: 'Registry.dc.html', cta: 'Open the registry'
+  },
+  {
+    num: '02', audience: 'RESEARCH', mode: 'PUBLIC GOOD', color: '#7A5C3E',
+    name: 'aipolicy Research', role: 'Does the assurance generalise?',
+    body: 'A planned workstream on whether alignment techniques hold outside the distribution they were validated on — to be run with university and regulator partners, submitted to peer review, and published whatever the result.',
+    points: [
+      'An alignment section in the monthly State of AI Bias report once the first issue publishes',
+      'Engagement with the impossibility literature: what remains achievable if perfect alignment is not',
+      'Value pluralism as a measurement problem — whose fairness, in whose jurisdiction'
+    ],
+    href: 'Research.dc.html', cta: 'See the research programme'
+  },
+  {
+    num: '03', audience: 'INTELLIGENCE HUB', mode: 'SUBSCRIPTION', color: '#2F5D62',
+    name: 'Intelligence Hub', role: 'Commitments become instruments',
+    body: 'Developer safety frameworks, evaluation commitments and interpretability disclosures belong in the corpus the same way statutes do: dated, versioned, with stage history — so a commitment made in one release can be cited when the next one quietly drops it. This is the arm where the work has already started.',
+    points: [
+      'Frontier-model obligations mapped against the EU AI Act GPAI chapter and comparable national rules',
+      'Diffs when a published safety framework changes wording between versions',
+      'Cross-mapping alignment terminology to the harm categories regulators actually enforce'
+    ],
+    href: 'IntelligenceHub.dc.html', cta: 'Open the Intelligence Hub'
+  },
+  {
+    num: '04', audience: 'ADVISORY', mode: 'PAID ENGAGEMENT', color: '#4A4F5C',
+    name: 'Advisory', role: 'Liability lands on the deployer',
+    body: 'Most institutions will never train a frontier model, and will still answer for one. Advisory tests the deployed system as configured — prompts, retrieval, thresholds, human review — because that is where intent and behaviour come apart in practice.',
+    points: [
+      'Alignment assurance added to pre- and post-deployment audit scope, using established fairness-audit methods',
+      'Monitoring designed for evaluation, not fed back as a training signal',
+      'Findings that survive a court or a regulator, not a demo'
+    ],
+    href: 'Advisory.dc.html', cta: 'Talk to Advisory'
+  }
+];
+
+const THREADS = [
+  { kind: 'technical', kindLabel: 'TECHNICAL · EVALUATION', status: 'Active', statusColor: '#B23B2E',
+    title: 'The evaluation/deployment gap',
+    body: 'Systems behave differently under test than in the field. It is widely treated as the hardest obstacle to any safety guarantee — and it is the one failure mode a registry of real outcomes can measure directly.',
+    consequence: 'Certification evidence dated at approval says little about behaviour a year into deployment.' },
+  { kind: 'technical', kindLabel: 'TECHNICAL · INTERPRETABILITY', status: 'Contested', statusColor: '#7A5C3E',
+    title: 'Limits of interpretability',
+    body: 'Whether full interpretability of frontier models is achievable at all remains openly disputed within the field. Explanation duties in law were written assuming it is.',
+    consequence: 'A right to an explanation cannot rest on a research result that may not arrive.' },
+  { kind: 'technical', kindLabel: 'TECHNICAL · OVERSIGHT', status: 'Watching', statusColor: '#2F5D62',
+    title: 'Monitoring as evaluation, not training signal',
+    body: 'A growing position in alignment research keeps chain-of-thought and interpretability monitoring out of the training objective, to avoid optimising away the evidence. Scalable-oversight work on debate-style training sits alongside it.',
+    consequence: 'Audit design should mirror this: never train the system on the audit.' },
+  { kind: 'policy', kindLabel: 'POLICY · VALUES', status: 'Active', statusColor: '#B23B2E',
+    title: 'Whose values count as aligned',
+    body: 'Developers describe aligning to societal values, but fairness, safety and equity are distributed unevenly across societies and legal orders. Emerging benchmarks try to measure human–machine value convergence rather than assert it.',
+    consequence: 'A model aligned to one jurisdiction can be non-compliant in another.' },
+  { kind: 'theory', kindLabel: 'THEORY · LIMITS', status: 'Noted', statusColor: '#4A4F5C',
+    title: 'Impossibility results',
+    body: 'Work published in PNAS Nexus argues perfect alignment between AI systems and human interests is mathematically impossible, with the authors proposing diverse systems that challenge each other as partial mitigation.',
+    consequence: 'If perfection is unavailable, governance must be built on bounded, disclosed residual risk.' },
+  { kind: 'policy', kindLabel: 'POLICY · OBLIGATIONS', status: 'Tracked', statusColor: '#2F5D62',
+    title: 'Frontier-model duties in force',
+    body: 'General-purpose AI obligations, systemic-risk thresholds and voluntary lab frameworks are converging into something enforceable — with definitions borrowed from alignment research but drafted for courts.',
+    consequence: 'Terminology drift between a safety framework and a statute is now a compliance risk.' }
+];
+
+const LEDGER = [
+  { claim: 'The model was red-teamed before release.',
+    requires: 'Scope, team composition, refusal criteria and unresolved findings — plus whether the deployed configuration matches the tested one.',
+    verdict: 'Partially evidenced', verdictColor: '#E8785A',
+    note: 'Summaries are published; underlying findings rarely are.' },
+  { claim: 'The system is aligned with human values.',
+    requires: 'A named value set, its jurisdiction, and a measurement showing convergence with the affected population — not with the developer.',
+    verdict: 'Unverifiable as stated', verdictColor: '#B23B2E',
+    note: 'No agreed benchmark; value pluralism is unresolved.' },
+  { claim: 'Bias was tested and mitigated.',
+    requires: 'Protected-attribute coverage, the fairness metric chosen, the trade-off accepted, and post-deployment monitoring results.',
+    verdict: 'Auditable today', verdictColor: '#2F5D62',
+    note: 'The one class established audit methods can settle today.' },
+  { claim: 'We can explain any individual decision.',
+    requires: 'A faithful account of the causal path for a specific output, reproducible by a third party.',
+    verdict: 'Contested in the field', verdictColor: '#7A5C3E',
+    note: 'Interpretability limits are an open research dispute.' },
+  { claim: 'Behaviour in production matches evaluation.',
+    requires: 'Continuous monitoring against the original evaluation set, with drift disclosed to deployers and regulators.',
+    verdict: 'Rarely evidenced', verdictColor: '#B23B2E',
+    note: 'The gap most reported incidents fall into.' }
+];
+
+const POSITIONS = [
+  { num: '01', title: 'We do not trade the present for the future.',
+    body: 'Long-horizon risk work is legitimate. It is not a reason to leave a wrongly refused mortgage undocumented, and we will not use one to raise money for the other.' },
+  { num: '02', title: 'Bias is misalignment you can measure.',
+    body: 'Discriminatory outcomes are the observable, litigable surface of a system doing something other than what was intended. That makes them the most useful evidence in the debate, not the least ambitious.' },
+  { num: '03', title: 'Claims get checked, including ours.',
+    body: 'Every assurance we publish states what would falsify it. Our methodology, taxonomy versions and corrections are public in the changelog.' },
+  { num: '04', title: 'No alignment work for the firms we assess.',
+    body: 'The firewall between our public-good arms and paid engagements applies here without exception. Advisory serves deployers; it does not certify the developers Research examines.' }
+];
+
+const FILTERS = [
+  { id: 'all', label: 'All threads' },
+  { id: 'technical', label: 'Technical' },
+  { id: 'policy', label: 'Policy' },
+  { id: 'theory', label: 'Theory' }
+];
+
+class Component extends DCLogic {
+  state = { filter: 'all' };
+
+  renderVals() {
+    const active = this.state.filter;
+    const threads = active === 'all' ? THREADS : THREADS.filter(t => t.kind === active);
+    return {
+      arms: ARMS,
+      ledger: LEDGER,
+      positions: POSITIONS,
+      visibleThreads: threads,
+      statusNote: this.props.statusNote ?? 'Programme framing published; first alignment section lands in the monthly report.',
+      filters: FILTERS.map(f => ({
+        label: f.label,
+        isActive: f.id === active,
+        bg: f.id === active ? '#161A22' : 'transparent',
+        fg: f.id === active ? '#F6F3EC' : '#4A4F5C',
+        select: () => this.setState({ filter: f.id })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "main": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "href": "/services/"
+    },
+    {
+      "id": "alignment",
+      "label": "Alignment",
+      "href": "/alignment/"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "servicesMenu": [
+    {
+      "nameRest": " Registry",
+      "href": "/registry/"
+    },
+    {
+      "nameRest": " Research",
+      "href": "/research/"
+    },
+    {
+      "nameRest": " Intelligence Hub",
+      "href": "/intelligence-hub/"
+    },
+    {
+      "nameRest": " Advisory",
+      "href": "/advisory/"
+    }
+  ],
+  "account": {
+    "label": "Login / Sign up",
+    "href": "/auth/"
+  },
+  "cta": {
+    "label": "AI Policy News",
+    "href": "/newsroom/"
+  },
+  "footer": {
+    "blurb": "Independent institute for AI accountability — audits, research, intelligence and a global incident registry in development.",
+    "locations": "Bern, Switzerland · ",
+    "email": "info@aipolicy.ai",
+    "columns": [
+      {
+        "title": "Initiative",
+        "links": [
+          {
+            "label": "About",
+            "href": "/about/"
+          },
+          {
+            "label": "Methodology & independence",
+            "href": "/methodology/"
+          },
+          {
+            "label": "Alignment programme",
+            "href": "/alignment/"
+          },
+          {
+            "label": "Services",
+            "href": "/services/"
+          },
+          {
+            "label": "Registry",
+            "href": "/registry/"
+          },
+          {
+            "label": "Research",
+            "href": "/research/"
+          },
+          {
+            "label": "Intelligence Hub",
+            "href": "/intelligence-hub/"
+          },
+          {
+            "label": "Advisory",
+            "href": "/advisory/"
+          }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          {
+            "label": "Report AI Bias",
+            "href": "/report-bias/"
+          },
+          {
+            "label": "AI Policy News",
+            "href": "/newsroom/"
+          },
+          {
+            "label": "In the news",
+            "href": "/news/"
+          },
+          {
+            "label": "Press & media kit",
+            "href": "/press/"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact/"
+          },
+          {
+            "label": "Privacy",
+            "href": "/privacy/"
+          },
+          {
+            "label": "Data request (DSAR)",
+            "href": "/data-request/"
+          },
+          {
+            "label": "Changelog",
+            "href": "/changelog/"
+          },
+          {
+            "label": "Imprint",
+            "href": "/imprint/"
+          }
+        ]
+      }
+    ],
+    "newsletter": {
+      "title": "Newsletter",
+      "intro": "Monthly briefing on AI bias.",
+      "label": "Email address",
+      "placeholder": "Email",
+      "button": "Subscribe",
+      "thanks": "Thanks — check your inbox to confirm. We never share your address."
+    },
+    "copyright": "© 2026 aipolicy. All rights reserved.",
+    "legal": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Data request",
+        "href": "/data-request/"
+      },
+      {
+        "label": "Changelog",
+        "href": "/changelog/"
+      },
+      {
+        "label": "Imprint",
+        "href": "/imprint/"
+      }
+    ]
+  }
+}

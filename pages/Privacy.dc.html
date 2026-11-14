@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — aipolicy</title>
+<meta name="description" content="How aipolicy processes personal data under the EU GDPR and Swiss Federal Act on Data Protection.">
+<meta property="og:title" content="Privacy Policy — aipolicy">
+<meta property="og:description" content="How aipolicy processes personal data under the EU GDPR and Swiss Federal Act on Data Protection.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; background:#F6F3EC; color:#161A22; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:#B23B2E; }
+    a:hover { color:#8E2E24; }
+    @media (max-width:640px) { header nav { flex-wrap:wrap !important; overflow-x:visible !important; row-gap:8px !important; } }
+    .skip-link { position:absolute; left:-9999px; top:0; z-index:1000; background:#161A22; color:#F6F3EC; font-family:'Sora',sans-serif; font-size:13px; font-weight:700; padding:12px 18px; text-decoration:none; }
+    .skip-link:focus { left:12px; top:12px; color:#F6F3EC; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; } }
+    @media print {
+      header, footer, .aipolicy-cookie-banner, [data-no-print] { display:none !important; }
+      body { background:#fff !important; color:#000 !important; }
+      a { color:#000 !important; text-decoration:underline !important; }
+      section, main, div { background:transparent !important; box-shadow:none !important; }
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+  </style>
+  <script>
+    (function(){
+      function initCookieBanner(){
+        if (localStorage.getItem('aipolicy_cookie_consent')) return;
+        if (document.querySelector('.aipolicy-cookie-banner')) return;
+        var bar = document.createElement('div');
+        bar.className = 'aipolicy-cookie-banner';
+        bar.setAttribute('style', 'position:fixed;left:0;right:0;bottom:0;z-index:999;background:#161A22;color:#F6F3EC;padding:18px 24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-family:Sora,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,0.25);');
+        bar.innerHTML = '<div style="font-size:13.5px;line-height:1.5;max-width:640px;">We use only strictly necessary cookies to run this site. Optional analytics are off by default. <a href="Privacy.dc.html" style="color:#E8785A;">Learn more</a></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="aipolicy-cookie-reject" style="font-family:Sora,sans-serif;font-size:13px;font-weight:700;padding:10px 18px;background:transparent;border:1px solid #4A4F5C;color:#F6F3EC;cursor:pointer;">Reject optional</button><button type="button" class="aipolicy-cookie-accept" style="font-family:Sora,sans-serif;font-size:13px;font-weight:700;padding:10px 18px;background:#B23B2E;border:none;color:#F6F3EC;cursor:pointer;">Accept all</button></div>';
+        document.body.appendChild(bar);
+        function dismiss(value){
+          localStorage.setItem('aipolicy_cookie_consent', value);
+          document.querySelectorAll('.aipolicy-cookie-banner').forEach(function(el){ el.parentNode && el.parentNode.removeChild(el); });
+        }
+        bar.querySelector('.aipolicy-cookie-accept').addEventListener('click', function(){ dismiss('accepted'); });
+        bar.querySelector('.aipolicy-cookie-reject').addEventListener('click', function(){ dismiss('rejected'); });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initCookieBanner); } else { initCookieBanner(); }
+      setTimeout(initCookieBanner, 300);
+    })();
+  </script>
+  <script>
+    (function(){
+      function setupProgressBar(){
+        var bar = document.createElement('div');
+        bar.setAttribute('style', 'position:fixed; top:0; left:0; height:3px; width:0%; background:#B23B2E; z-index:998; transition:width 0.1s ease-out; pointer-events:none;');
+        document.body.appendChild(bar);
+        function update(){
+          var el1 = document.documentElement;
+          var prop1 = 'scroll' + 'Top';
+          var prop2 = 'scroll' + 'Height';
+          var n1 = el1[prop1] || document.body[prop1];
+          var n2 = (el1[prop2] || document.body[prop2]) - el1.clientHeight;
+          var n3 = n2 > 0 ? (n1 / n2) * 100 : 0;
+          bar.style.width = n3 + '%';
+        }
+        window.addEventListener('scroll', update, {passive:true});
+        update();
+      }
+      if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', setupProgressBar); } else { setupProgressBar(); }
+    })();
+  </script>
+</helmet>
+<div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header style="position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px); border-bottom:1px solid #DCD6C8;">
+    <div style="max-width:1440px; margin:0 auto; padding:16px 56px 16px 20px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <dc-import name="Logo" size="40" hint-size="190,40"></dc-import>
+      <nav style="display:flex; align-items:center; gap:18px; flex-wrap:nowrap; overflow-x:auto; max-width:100%;">
+        <a href="Home.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Home</a>
+        <a href="Services.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Services</a>
+        <a href="Alignment.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Alignment</a>
+        <a href="About.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">About</a>
+        <a href="Contact.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Contact</a>
+      </nav>
+      <a href="ReportBias.dc.html" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px;">Report AI Bias</a>
+    </div>
+  </header>
+
+  <section id="main" style="max-width:760px; margin:0 auto; padding:88px 32px 100px;">
+    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Legal</div>
+    <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(34px,5vw,52px); line-height:1.1; margin:0 0 12px;">Privacy Policy</h1>
+    <p style="font-size:14px; color:#4A4F5C; margin:0 0 40px;">Last updated: 2026-01-15</p>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">This Privacy Policy explains how aipolicy ("we", "us") processes personal data on aipolicy.ai. We comply with the EU General Data Protection Regulation (GDPR) and the Swiss Federal Act on Data Protection (FADP / nFADP).</p>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">1. Data controller</h2>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">aipolicy · info@aipolicy.ai · Headquartered in Bern, Switzerland with a branch in Vienna, Austria. Contact us at any time at <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">2. What we collect and why</h2>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <sc-for list="{{ collectItems }}" as="it" hint-placeholder-count="5">
+        <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">{{ it.label }}</strong> — {{ it.text }}</p>
+      </sc-for>
+    </div>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">3. Legal basis (GDPR Art. 6)</h2>
+    <ul style="font-size:16px; line-height:1.8; color:#3A3F4B; padding-left:20px; margin:0;">
+      <li>Consent — newsletter, optional registry fields.</li>
+      <li>Legitimate interest — public accountability research, abuse prevention, security.</li>
+      <li>Contract / pre-contract — responding to enquiries and engagements.</li>
+    </ul>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">4. Sharing and processors</h2>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">We do not sell personal data. Limited categories of sub-processors operate our infrastructure under data-processing agreements: Supabase (database and authentication), Cloudflare (network, bot mitigation) and our transactional email provider. Aggregated, anonymised registry statistics may be published.</p>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">5. International transfers</h2>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Data may be transferred outside Switzerland and the EEA under appropriate safeguards (Standard Contractual Clauses or equivalent).</p>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">6. Retention</h2>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Registry submissions are retained as long as needed for research and public-interest accountability. Excel exports generated for internal review are deleted automatically after 30 days. Email-send logs are purged after 90 days. Abuse signals are purged after 48 hours.</p>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">7. Your rights</h2>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">You may request access, rectification, deletion, restriction, objection, portability and to withdraw consent at any time. See the dedicated <a href="DataRequest.dc.html">data-request (DSAR) page</a> for the full process, response times and identity checks. For anonymous registry submissions, use your reference code at /registry/delete. You may also complain to a supervisory authority (e.g. the Swiss FDPIC).</p>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">8. Cookies and consent</h2>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">We use only strictly necessary cookies and local storage entries required to run the site (authentication session, cookie preference). Optional analytics and marketing categories are exposed in the cookie banner and are off by default. You can change your choice at any time from the "Cookie preferences" link in the footer. We do not use advertising or cross-site tracking cookies.</p>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">9. Security</h2>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Encryption in transit (HTTPS), row-level access policies, salted IP hashing, CAPTCHA verification, rate limiting and HIBP-leaked-password checks on sign-up.</p>
+
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">10. Changes</h2>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">We will post any updates to this page and update the "last updated" date above.</p>
+  </section>
+
+  <footer style="border-top:1px solid #DCD6C8; padding:48px 0;">
+    <div style="max-width:1440px; margin:0 auto; padding:0 32px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; font-size:13px; color:#4A4F5C;">
+      <span>© 2026 aipolicy. All rights reserved.</span>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="DataRequest.dc.html" style="color:#4A4F5C; text-decoration:none;">Data request</a>
+        <a href="Changelog.dc.html" style="color:#4A4F5C; text-decoration:none;">Changelog</a>
+        <a href="Imprint.dc.html" style="color:#4A4F5C; text-decoration:none;">Imprint</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ITEMS = [
+  { label: 'AI Bias Registry submissions', text: 'only what you choose to enter. You may submit anonymously. We do not require an email address. Submissions are stored to support research, regulatory intelligence and public accountability.' },
+  { label: 'Contact form', text: 'name, email, organisation and message you send us, used only to respond to your enquiry.' },
+  { label: 'Newsletter', text: 'your email address, used solely to send the aipolicy briefing. Unsubscribe at any time.' },
+  { label: 'Abuse-prevention signals', text: 'a salted hash of your IP address and a Cloudflare Turnstile result are stored for up to 48 hours to block automated abuse.' },
+  { label: 'Server logs', text: 'minimal request logs kept for security and operations.' },
+];
+class Component extends DCLogic {
+  renderVals() { return { collectItems: ITEMS }; }
+}
+
+</script>
+</body>
+</html>

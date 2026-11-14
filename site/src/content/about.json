@@ -1,0 +1,118 @@
+{
+  "angles": [
+    {
+      "num": "01",
+      "verb": "Listen",
+      "desc": "to the people harmed by an AI decision."
+    },
+    {
+      "num": "02",
+      "verb": "Audit",
+      "desc": "the systems and institutions responsible."
+    },
+    {
+      "num": "03",
+      "verb": "Map",
+      "desc": "the laws and rules that govern them."
+    },
+    {
+      "num": "04",
+      "verb": "Arm",
+      "desc": "decision-makers with the evidence to act."
+    }
+  ],
+  "arms": [
+    {
+      "num": "WE PUBLISH",
+      "name": "Registry",
+      "desc": "Records what happened — a verified place for people harmed by AI to be heard.",
+      "href": "/registry/"
+    },
+    {
+      "num": "WE PUBLISH",
+      "name": "Research",
+      "desc": "Argues what is true — the evidence regulators and courts can rely on.",
+      "href": "/research/"
+    },
+    {
+      "num": "WE PROVIDE",
+      "name": "Intelligence Hub",
+      "desc": "Tracks what the law is — every major AI rule, in one live reference.",
+      "href": "/intelligence-hub/"
+    },
+    {
+      "num": "WE PROVIDE",
+      "name": "Advisory",
+      "desc": "Judges one system, at one date — audits before deployment causes harm.",
+      "href": "/advisory/"
+    }
+  ],
+  "served": [
+    {
+      "kicker": "Individuals impacted",
+      "title": "People affected by AI bias",
+      "desc": "Free, confidential advice and a verified place to report unequal treatment from any AI system.",
+      "detail": "Anyone who believes an algorithm treated them unfairly — in hiring, credit, healthcare, housing, policing or elsewhere — can submit a report to the aipolicy Registry anonymously, with no account or email required. Reporters who opt in can also be confidentially connected to legal aid, advocacy groups or academic researchers relevant to their case, entirely free of charge."
+    },
+    {
+      "kicker": "Private sector",
+      "title": "Frontier AI labs & enterprise",
+      "desc": "Bias audits and regulatory readiness for companies building and deploying high-stakes models.",
+      "detail": "aipolicy Advisory runs independent bias and fairness audits, regulatory conformity assessments (EU AI Act, Swiss nDSG and beyond) and ongoing monitoring for companies deploying high-stakes AI systems — producing signed reports that hold up to regulators, courts and public scrutiny, without ever taking equity or ongoing commercial stakes in the vendors we assess."
+    },
+    {
+      "kicker": "Public sector",
+      "title": "Regulators, courts & institutions",
+      "desc": "Expert review and methodology for institutions overseeing algorithmic systems.",
+      "detail": "Regulators, courts and public agencies rely on aipolicy for independent technical expertise: expert-witness support, regulatory intelligence via the Intelligence Hub, and audit methodologies designed from the outset to be defensible in formal proceedings."
+    },
+    {
+      "kicker": "Academia",
+      "title": "European universities & academics",
+      "desc": "Joint research programmes and shared infrastructure with academic partners.",
+      "detail": "aipolicy Research is being built to partner with European universities on studies submitted for peer review, to share registry data (anonymised) for academic analysis, and to co-host workshops and roundtables — extending, rather than duplicating, the existing academic literature on algorithmic bias."
+    }
+  ],
+  "principles": [
+    {
+      "num": "01",
+      "title": "Independence",
+      "desc": "No equity from AI vendors. We decline engagements that compromise our ability to publish findings."
+    },
+    {
+      "num": "02",
+      "title": "Methodological rigour",
+      "desc": "Every audit follows a documented, reproducible methodology — defensible to regulators, courts and peer review."
+    },
+    {
+      "num": "03",
+      "title": "Anonymity by design",
+      "desc": "The registry never logs reporter metadata. Sources are protected even from us."
+    },
+    {
+      "num": "04",
+      "title": "Plain language",
+      "desc": "Findings are translated into the language of the people affected — not just engineers and lawyers."
+    },
+    {
+      "num": "05",
+      "title": "Public-interest first",
+      "desc": "People affected by algorithmic decisions come before the institutions deploying them."
+    },
+    {
+      "num": "06",
+      "title": "Open methodology",
+      "desc": "Audit protocols, taxonomies and tooling are published openly — scrutinised, replicated and improved."
+    }
+  ],
+  "photos": {
+    "hq": {
+      "src": null,
+      "alt": "Bern, Switzerland"
+    },
+    "founder": {
+      "src": null,
+      "alt": "Dr. Valon Hasanaj"
+    }
+  }
+}

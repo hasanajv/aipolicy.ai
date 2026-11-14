@@ -1,0 +1,131 @@
+{
+  "header": {
+    "num": "01",
+    "kicker": "Verified incident registry",
+    "armName": "aipolicy Registry",
+    "intro": "A confidential reporting platform for individuals who have experienced unequal treatment, discrimination or other harms from AI systems. Reporters may seek advice and support. The structured database enables pattern detection, trend analysis and risk forecasting for researchers, regulators and the public.",
+    "whoTagline": "Anonymous. Verified. With optional support for individuals.",
+    "ctaLabel": "Report AI bias — 3 minutes",
+    "ctaHref": "/report-bias/",
+    "accentColor": "#8E2E24",
+    "visual": "registry"
+  },
+  "capabilities": [
+    {
+      "n": "01",
+      "text": "Anonymous reporting — no account or email required by default",
+      "detail": "A report can be filed with nothing more than a browser tab open — no sign-up, no email, no persistent cookie tying a submission to an identity. Anyone who does want follow-up support can opt in explicitly, on a separate, clearly-labelled step."
+    },
+    {
+      "n": "02",
+      "text": "Optional confidential referral to legal and advocacy support",
+      "detail": "Reporters who ask for help are routed, confidentially, to vetted legal-aid organisations, advocacy groups or regulators relevant to their sector and jurisdiction — aipolicy never shares contact details without explicit, separately-recorded consent."
+    },
+    {
+      "n": "03",
+      "text": "Structured taxonomy for consistent, comparable analysis",
+      "detail": "Every report is coded against a fixed taxonomy of sector, harm type, bias basis and severity — the same categories used across our published methodology changelog — so that incidents from different reporters, countries and years can be meaningfully compared and aggregated."
+    },
+    {
+      "n": "04",
+      "text": "Expert triage and verification before public dataset entry",
+      "detail": "A trained reviewer checks each submission for internal consistency and plausibility before it enters the public, anonymised dataset — filtering noise without ever requiring identifying documentation from the reporter."
+    },
+    {
+      "n": "05",
+      "text": "Pattern detection surfacing emerging sector-wide risks",
+      "detail": "Once enough verified reports accumulate in a sector or region, statistical pattern-detection flags clusters that may indicate a systemic issue with a specific vendor, algorithm or policy — often before any regulator or journalist has noticed."
+    },
+    {
+      "n": "06",
+      "text": "Plain guidance on where whistleblower protection does and does not apply",
+      "detail": "Employees reporting bias in systems built by their own employer face distinct legal exposure. aipolicy is not a designated reporting channel under EU Directive 2019/1937, and filing here confers no protection under it — we say so at the point of submission, explain which channels do carry protection in the relevant jurisdiction, and can refer reporters to legal advice before they submit anything."
+    }
+  ],
+  "whoFor": [
+    "Individuals affected by AI decisions",
+    "Whistleblowers and employees",
+    "Lawyers, advocates and journalists",
+    "Researchers and regulators"
+  ],
+  "steps": [
+    {
+      "n": "01",
+      "title": "Report",
+      "desc": "Confidential intake, anonymous by default. Optional request for assistance.",
+      "detail": "A structured intake form walks reporters through sector, harm type and their own account of what happened, entirely anonymously by default — no account, email or identifying information is required to submit."
+    },
+    {
+      "n": "02",
+      "title": "Triage",
+      "desc": "Expert review, ordered by severity; clarifying questions handled through encrypted channels.",
+      "detail": "A trained reviewer assesses each submission for internal consistency and completeness within 48 hours; if clarification is needed and the reporter opted into contact, questions are handled through an encrypted, confidential channel."
+    },
+    {
+      "n": "03",
+      "title": "Verify",
+      "desc": "Independent verification before entry into the public, anonymised dataset.",
+      "detail": "Before any report enters the public dataset, it undergoes independent verification against our structured taxonomy — checking plausibility and internal consistency without ever requiring the reporter to submit identifying evidence."
+    },
+    {
+      "n": "04",
+      "title": "Support",
+      "desc": "Optional routing to legal aid, advocacy partners and academic researchers.",
+      "detail": "Reporters who explicitly opt in can be confidentially connected to legal-aid organisations, advocacy groups or academic researchers relevant to their case — a pathway that exists entirely separately from the anonymous public dataset."
+    }
+  ],
+  "workstreams": [
+    {
+      "title": "Verified incidents",
+      "tag": "In development",
+      "desc": "Anonymised, triaged incidents from the public registry — sortable by sector, region and harm type. Reporting is open now; the public browsable dataset is being assembled as verified reports accumulate.",
+      "detail": "Every incident here has passed independent verification for internal consistency before publication, and is stripped of any identifying detail — the dataset is built for pattern analysis, not individual case tracking."
+    },
+    {
+      "title": "Trend reports",
+      "tag": "In development",
+      "desc": "Quarterly pattern-detection reports highlighting emerging AI-bias risks across sectors.",
+      "detail": "Each quarter, our analysts review clusters of verified reports to flag emerging systemic risks — a spike in a specific sector or vendor — often before any regulator or journalist has noticed the pattern."
+    },
+    {
+      "title": "Support pathway",
+      "tag": "In development",
+      "desc": "Confidential routing to legal, advocacy and academic support partners for affected reporters.",
+      "detail": "Reporters who opt into follow-up are matched, confidentially, to legal-aid organisations, advocacy groups or academic researchers suited to their sector and jurisdiction — never without their explicit consent."
+    }
+  ],
+  "otherArms": [
+    {
+      "accent": "#7A5C3E",
+      "num": "02",
+      "name": "aipolicy Research",
+      "href": "/research/"
+    },
+    {
+      "accent": "#2F5D62",
+      "num": "03",
+      "name": "aipolicy Intelligence Hub",
+      "href": "/intelligence-hub/"
+    },
+    {
+      "accent": "#B23B2E",
+      "num": "04",
+      "name": "aipolicy Advisory",
+      "href": "/advisory/"
+    }
+  ],
+  "stats": [
+    {
+      "value": "2 min",
+      "label": "to file a confidential report"
+    },
+    {
+      "value": "4",
+      "label": "published verification levels"
+    },
+    {
+      "value": "0",
+      "label": "account or email required"
+    }
+  ]
+}

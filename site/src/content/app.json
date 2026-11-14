@@ -1,0 +1,108 @@
+{
+  "_status": "DRAFT — app-only wording awaiting owner approval. Labels marked verbatim reuse approved site copy.",
+  "tabs": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/",
+      "verbatim": true
+    },
+    {
+      "id": "bias",
+      "label": "AI Bias",
+      "href": "/app/ai-bias/"
+    },
+    {
+      "id": "news",
+      "label": "AI News",
+      "href": "/app/news/",
+      "center": true
+    },
+    {
+      "id": "hub",
+      "label": "AI Hub",
+      "href": "/intelligence-hub/"
+    },
+    {
+      "id": "more",
+      "label": "More",
+      "href": "/app/more/"
+    }
+  ],
+  "experiments": {
+    "title": "Experiments"
+  },
+  "more": {
+    "title": "More",
+    "account": "Login / Sign up",
+    "version": "App version",
+    "groups": [
+      {
+        "title": "The institute",
+        "links": [
+          [
+            "About",
+            "/about/"
+          ],
+          [
+            "Services",
+            "/services/"
+          ],
+          [
+            "Methodology & independence",
+            "/methodology/"
+          ],
+          [
+            "Alignment programme",
+            "/alignment/"
+          ]
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          [
+            "In the news",
+            "/news/"
+          ],
+          [
+            "Press & media kit",
+            "/press/"
+          ],
+          [
+            "Changelog",
+            "/changelog/"
+          ],
+          [
+            "Contact",
+            "/contact/"
+          ]
+        ]
+      },
+      {
+        "title": "Privacy & legal",
+        "links": [
+          [
+            "Privacy",
+            "/privacy/"
+          ],
+          [
+            "Data request (DSAR)",
+            "/data-request/"
+          ],
+          [
+            "Imprint",
+            "/imprint/"
+          ]
+        ]
+      }
+    ]
+  },
+  "offline": "You're offline. Pages you've opened are still available; reports can't be sent until you're back online.",
+  "aiBias": {
+    "title": "AI Bias"
+  },
+  "news": {
+    "title": "AI News"
+  }
+}

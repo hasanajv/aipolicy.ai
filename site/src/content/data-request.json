@@ -1,0 +1,24 @@
+{
+  "rights": [
+    {
+      "title": "Right of access",
+      "desc": "A copy of the personal data we hold about you and how we use it."
+    },
+    {
+      "title": "Rectification",
+      "desc": "Correction of inaccurate or incomplete data."
+    },
+    {
+      "title": "Erasure",
+      "desc": "Deletion of your personal data where there's no overriding lawful basis."
+    },
+    {
+      "title": "Portability",
+      "desc": "A machine-readable copy of data you provided to us."
+    },
+    {
+      "title": "Restriction / objection",
+      "desc": "Restrict or object to certain processing, including profiling."
+    }
+  ]
+}

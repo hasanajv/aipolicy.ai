@@ -1,0 +1,201 @@
+{
+  "arms": [
+    {
+      "num": "01",
+      "audience": "REGISTRY",
+      "mode": "PUBLIC GOOD",
+      "color": "#B23B2E",
+      "name": "Bias Registry",
+      "role": "Ground truth after deployment",
+      "body": "Alignment failures are only observable where a system meets a person. The registry is designed as that collection point: individual reports of AI decisions, structured against a published taxonomy so they can eventually be counted rather than anecdotally cited.",
+      "points": [
+        "Three candidate taxonomy additions — evaluation/deployment divergence, specification gaming, capability drift — open for comment, not yet accepted",
+        "Intake designed to capture the deployed configuration: vendor, version, human-review step, not just the base model",
+        "Once volume allows, aggregate patterns become the field counterpart to a red-team report"
+      ],
+      "href": "/registry/",
+      "cta": "Open the registry"
+    },
+    {
+      "num": "02",
+      "audience": "RESEARCH",
+      "mode": "PUBLIC GOOD",
+      "color": "#7A5C3E",
+      "name": "aipolicy Research",
+      "role": "Does the assurance generalise?",
+      "body": "A planned workstream on whether alignment techniques hold outside the distribution they were validated on — to be run with university and regulator partners, submitted to peer review, and published whatever the result.",
+      "points": [
+        "An alignment section in the monthly State of AI Bias report once the first issue publishes",
+        "Engagement with the impossibility literature: what remains achievable if perfect alignment is not",
+        "Value pluralism as a measurement problem — whose fairness, in whose jurisdiction"
+      ],
+      "href": "/research/",
+      "cta": "See the research programme"
+    },
+    {
+      "num": "03",
+      "audience": "INTELLIGENCE HUB",
+      "mode": "SUBSCRIPTION",
+      "color": "#2F5D62",
+      "name": "Intelligence Hub",
+      "role": "Commitments become instruments",
+      "body": "Developer safety frameworks, evaluation commitments and interpretability disclosures belong in the corpus the same way statutes do: dated, versioned, with stage history — so a commitment made in one release can be cited when the next one quietly drops it. This is the arm where the work has already started.",
+      "points": [
+        "Frontier-model obligations mapped against the EU AI Act GPAI chapter and comparable national rules",
+        "Diffs when a published safety framework changes wording between versions",
+        "Cross-mapping alignment terminology to the harm categories regulators actually enforce"
+      ],
+      "href": "/intelligence-hub/",
+      "cta": "Open the Intelligence Hub"
+    },
+    {
+      "num": "04",
+      "audience": "ADVISORY",
+      "mode": "PAID ENGAGEMENT",
+      "color": "#4A4F5C",
+      "name": "Advisory",
+      "role": "Liability lands on the deployer",
+      "body": "Most institutions will never train a frontier model, and will still answer for one. Advisory tests the deployed system as configured — prompts, retrieval, thresholds, human review — because that is where intent and behaviour come apart in practice.",
+      "points": [
+        "Alignment assurance added to pre- and post-deployment audit scope, using established fairness-audit methods",
+        "Monitoring designed for evaluation, not fed back as a training signal",
+        "Findings that survive a court or a regulator, not a demo"
+      ],
+      "href": "/advisory/",
+      "cta": "Talk to Advisory"
+    }
+  ],
+  "threads": [
+    {
+      "kind": "technical",
+      "kindLabel": "TECHNICAL · EVALUATION",
+      "status": "Active",
+      "statusColor": "#B23B2E",
+      "title": "The evaluation/deployment gap",
+      "body": "Systems behave differently under test than in the field. It is widely treated as the hardest obstacle to any safety guarantee — and it is the one failure mode a registry of real outcomes can measure directly.",
+      "consequence": "Certification evidence dated at approval says little about behaviour a year into deployment."
+    },
+    {
+      "kind": "technical",
+      "kindLabel": "TECHNICAL · INTERPRETABILITY",
+      "status": "Contested",
+      "statusColor": "#7A5C3E",
+      "title": "Limits of interpretability",
+      "body": "Whether full interpretability of frontier models is achievable at all remains openly disputed within the field. Explanation duties in law were written assuming it is.",
+      "consequence": "A right to an explanation cannot rest on a research result that may not arrive."
+    },
+    {
+      "kind": "technical",
+      "kindLabel": "TECHNICAL · OVERSIGHT",
+      "status": "Watching",
+      "statusColor": "#2F5D62",
+      "title": "Monitoring as evaluation, not training signal",
+      "body": "A growing position in alignment research keeps chain-of-thought and interpretability monitoring out of the training objective, to avoid optimising away the evidence. Scalable-oversight work on debate-style training sits alongside it.",
+      "consequence": "Audit design should mirror this: never train the system on the audit."
+    },
+    {
+      "kind": "policy",
+      "kindLabel": "POLICY · VALUES",
+      "status": "Active",
+      "statusColor": "#B23B2E",
+      "title": "Whose values count as aligned",
+      "body": "Developers describe aligning to societal values, but fairness, safety and equity are distributed unevenly across societies and legal orders. Emerging benchmarks try to measure human–machine value convergence rather than assert it.",
+      "consequence": "A model aligned to one jurisdiction can be non-compliant in another."
+    },
+    {
+      "kind": "theory",
+      "kindLabel": "THEORY · LIMITS",
+      "status": "Noted",
+      "statusColor": "#4A4F5C",
+      "title": "Impossibility results",
+      "body": "Work published in PNAS Nexus argues perfect alignment between AI systems and human interests is mathematically impossible, with the authors proposing diverse systems that challenge each other as partial mitigation.",
+      "consequence": "If perfection is unavailable, governance must be built on bounded, disclosed residual risk."
+    },
+    {
+      "kind": "policy",
+      "kindLabel": "POLICY · OBLIGATIONS",
+      "status": "Tracked",
+      "statusColor": "#2F5D62",
+      "title": "Frontier-model duties in force",
+      "body": "General-purpose AI obligations, systemic-risk thresholds and voluntary lab frameworks are converging into something enforceable — with definitions borrowed from alignment research but drafted for courts.",
+      "consequence": "Terminology drift between a safety framework and a statute is now a compliance risk."
+    }
+  ],
+  "ledger": [
+    {
+      "claim": "The model was red-teamed before release.",
+      "requires": "Scope, team composition, refusal criteria and unresolved findings — plus whether the deployed configuration matches the tested one.",
+      "verdict": "Partially evidenced",
+      "verdictColor": "#E8785A",
+      "note": "Summaries are published; underlying findings rarely are."
+    },
+    {
+      "claim": "The system is aligned with human values.",
+      "requires": "A named value set, its jurisdiction, and a measurement showing convergence with the affected population — not with the developer.",
+      "verdict": "Unverifiable as stated",
+      "verdictColor": "#B23B2E",
+      "note": "No agreed benchmark; value pluralism is unresolved."
+    },
+    {
+      "claim": "Bias was tested and mitigated.",
+      "requires": "Protected-attribute coverage, the fairness metric chosen, the trade-off accepted, and post-deployment monitoring results.",
+      "verdict": "Auditable today",
+      "verdictColor": "#2F5D62",
+      "note": "The one class established audit methods can settle today."
+    },
+    {
+      "claim": "We can explain any individual decision.",
+      "requires": "A faithful account of the causal path for a specific output, reproducible by a third party.",
+      "verdict": "Contested in the field",
+      "verdictColor": "#7A5C3E",
+      "note": "Interpretability limits are an open research dispute."
+    },
+    {
+      "claim": "Behaviour in production matches evaluation.",
+      "requires": "Continuous monitoring against the original evaluation set, with drift disclosed to deployers and regulators.",
+      "verdict": "Rarely evidenced",
+      "verdictColor": "#B23B2E",
+      "note": "The gap most reported incidents fall into."
+    }
+  ],
+  "positions": [
+    {
+      "num": "01",
+      "title": "We do not trade the present for the future.",
+      "body": "Long-horizon risk work is legitimate. It is not a reason to leave a wrongly refused mortgage undocumented, and we will not use one to raise money for the other."
+    },
+    {
+      "num": "02",
+      "title": "Bias is misalignment you can measure.",
+      "body": "Discriminatory outcomes are the observable, litigable surface of a system doing something other than what was intended. That makes them the most useful evidence in the debate, not the least ambitious."
+    },
+    {
+      "num": "03",
+      "title": "Claims get checked, including ours.",
+      "body": "Every assurance we publish states what would falsify it. Our methodology, taxonomy versions and corrections are public in the changelog."
+    },
+    {
+      "num": "04",
+      "title": "No alignment work for the firms we assess.",
+      "body": "The firewall between our public-good arms and paid engagements applies here without exception. Advisory serves deployers; it does not certify the developers Research examines."
+    }
+  ],
+  "filters": [
+    {
+      "id": "all",
+      "label": "All threads"
+    },
+    {
+      "id": "technical",
+      "label": "Technical"
+    },
+    {
+      "id": "policy",
+      "label": "Policy"
+    },
+    {
+      "id": "theory",
+      "label": "Theory"
+    }
+  ]
+}

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aipolicy — AI accountability & policy intelligence</title>
+<meta name="description" content="Independent audits, research built for peer review, regulatory intelligence and a global registry for AI bias. Report unfair AI treatment in about 3 minutes.">
+<meta property="og:title" content="aipolicy — AI accountability & policy intelligence">
+<meta property="og:description" content="Independent audits, research built for peer review, regulatory intelligence and a global registry for AI bias. Report unfair AI treatment in about 3 minutes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; background:#F6F3EC; color:#161A22; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:#B23B2E; }
+    a:hover { color:#8E2E24; }
+    @media (max-width:640px) { header nav { flex-wrap:wrap !important; overflow-x:visible !important; row-gap:8px !important; } }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+    .sector-row:hover .sector-name { color:#B23B2E !important; }
+    .footer-link:hover { color:#B23B2E !important; }
+    @keyframes caseFadeIn { from { opacity:0; transform:translate(-50%,-50%) translateY(6px); } to { opacity:1; transform:translate(-50%,-50%) translateY(0); } }
+    ::selection { background:#B23B2E; color:#F6F3EC; }
+    @media (max-width:640px) {
+      .hero-section { padding:104px 20px 48px !important; }
+      .hero-grid { gap:36px !important; }
+      .site-nav { gap:12px !important; }
+      .site-nav a { font-size:13.5px !important; }
+      .engine-split-row { flex-direction:column !important; }
+      .engine-split-row > div { width:100% !important; }
+      .engine-split-divider { display:none !important; }
+      .engine-stats-row { flex-direction:column !important; gap:6px !important; }
+      .engine-stats-row > div { border-right:none !important; padding:0 !important; }
+      .ticker-split-row { flex-direction:column !important; max-height:none !important; }
+      .ticker-split-row > div { overflow:visible !important; }
+      .ticker-split-divider { display:none !important; }
+      .ticker-col { animation:none !important; }
+      .ticker-col > div:nth-child(n+4) { display:none !important; }
+      .case-diagram { aspect-ratio:0.78 !important; padding:8px 4px !important; }
+      .case-node-circle { width:42px !important; height:42px !important; font-size:10px !important; }
+      .case-center-card { width:172px !important; padding:11px 13px 10px !important; }
+      .case-center-card h3 { font-size:12.5px !important; }
+      .case-center-card p { font-size:11px !important; }
+    }
+    .skip-link { position:absolute; left:-9999px; top:0; z-index:1000; background:#161A22; color:#F6F3EC; font-family:'Sora',sans-serif; font-size:13px; font-weight:700; padding:12px 18px; text-decoration:none; }
+    .skip-link:focus { left:12px; top:12px; color:#F6F3EC; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(14px);} to { opacity:1; transform:translateY(0);} }
+    @keyframes bounceDown { 0%,100% { transform:translateY(0); opacity:0.55; } 50% { transform:translateY(6px); opacity:1; } }
+    @keyframes driftA { 0%,100% { transform:translate(0,0); } 50% { transform:translate(18px,-14px); } }
+    @keyframes driftB { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-22px,16px); } }
+    @keyframes driftC { 0%,100% { transform:translate(0,0); } 50% { transform:translate(14px,20px); } }
+    @keyframes pulseNode { 0%,100% { opacity:0.35; } 50% { opacity:0.9; } }
+    @keyframes rotateSlow { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    @keyframes scanSweep { 0% { transform:translateY(-60px); opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { transform:translateY(320px); opacity:0; } }
+    @keyframes flagPulse { 0%,100% { opacity:0.3; r:3.2; } 50% { opacity:1; r:4.4; } }
+    @keyframes gridFade { 0%,100% { opacity:0.5; } 50% { opacity:1; } }
+    @keyframes tickerScroll { from { transform:translateY(0); } to { transform:translateY(-50%); } }
+    @keyframes radarSpin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    @keyframes pingRing { 0% { transform:scale(1); opacity:0.6; } 100% { transform:scale(1.7); opacity:0; } }
+    @keyframes nodeGlow { 0%,100% { opacity:0.55; } 50% { opacity:0.95; } }
+    @keyframes floatDot { 0%,100% { transform:translateY(0) translateX(0); } 50% { transform:translateY(-18px) translateX(8px); } }
+    @keyframes heroSweep { 0%,100% { transform:translateY(-6%); opacity:0.7; } 50% { transform:translateY(6%); opacity:1; } }
+    @keyframes travelDot { 0% { left:12.5%; opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { left:87.5%; opacity:0; } }
+    @keyframes travelDotA { 0% { left:12.5%; opacity:0; } 12% { opacity:1; } 88% { opacity:1; } 100% { left:37.5%; opacity:0; } }
+    @keyframes travelDotB { 0% { left:62.5%; opacity:0; } 12% { opacity:1; } 88% { opacity:1; } 100% { left:87.5%; opacity:0; } }
+    @keyframes circlePulse { 0%,100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } 50% { box-shadow:0 0 0 6px rgba(178,59,46,0.14); } }
+    @keyframes circScan { 0% { stroke-dashoffset:100; opacity:0; } 8% { opacity:0.75; } 92% { opacity:0.75; } 100% { stroke-dashoffset:0; opacity:0; } }
+    a:hover .cta-arrow { transform:translateX(3px); }
+    @keyframes wordSwap { 0% { opacity:0; transform:translateY(3px); filter:blur(2px); } 100% { opacity:1; transform:translateY(0); filter:blur(0); } }
+    @keyframes redactionWipe { 0%,38% { transform:translateX(0); } 100% { transform:translateX(101%); } }
+    @keyframes waveScroll { from { transform:translateX(0); } to { transform:translateX(-46px); } }
+    @keyframes logFade { from { opacity:0; transform:translateY(2px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "aipolicy",
+    "url": "https://aipolicy.ai/",
+    "description": "Independent institute for AI accountability — audits, research built for peer review, regulatory intelligence and a global AI bias incident registry.",
+    "email": "info@aipolicy.ai",
+    "address": [
+      { "@type": "PostalAddress", "addressLocality": "Bern", "addressCountry": "CH" },
+      { "@type": "PostalAddress", "addressLocality": "Vienna", "addressCountry": "AT" }
+    ]
+  }
+  </script>
+  <script>
+    (function(){
+      function setup(){
+        var els = document.querySelectorAll('[data-reveal]');
+        if(!('IntersectionObserver' in window)){ return; }
+        els.forEach(function(el){
+          el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(18px)';
+        });
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+              io.unobserve(entry.target);
+            }
+          });
+        }, {threshold:0.12});
+        els.forEach(function(el){ io.observe(el); });
+      }
+      if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', setup); } else { setup(); }
+    })();
+  </script>
+  <script>
+    (function(){
+      function setupCounters(){
+        var els = document.querySelectorAll('[data-count-to]');
+        if(!els.length || !('IntersectionObserver' in window)){ return; }
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              var el = entry.target;
+              var target = parseInt(el.getAttribute('data-count-to'), 10) || 0;
+              var suffix = el.getAttribute('data-count-suffix') || '';
+              var start = performance.now();
+              var duration = 1100;
+              function tick(now){
+                var p = Math.min(1, (now - start) / duration);
+                var eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(eased * target) + suffix;
+                if(p < 1){ requestAnimationFrame(tick); }
+              }
+              requestAnimationFrame(tick);
+              io.unobserve(el);
+            }
+          });
+        }, {threshold:0.4});
+        els.forEach(function(el){ io.observe(el); });
+      }
+      if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', setupCounters); } else { setupCounters(); }
+      window.__setupCounters = setupCounters;
+    })();
+  </script>
+  <script>
+    (function(){
+      function setupProgressBar(){
+        var bar = document.createElement('div');
+        bar.setAttribute('style', 'position:fixed; top:0; left:0; height:3px; width:0%; background:#B23B2E; z-index:998; transition:width 0.1s ease-out; pointer-events:none;');
+        document.body.appendChild(bar);
+        function update(){
+          var el1 = document.documentElement;
+          var prop1 = 'scroll' + 'Top';
+          var prop2 = 'scroll' + 'Height';
+          var n1 = el1[prop1] || document.body[prop1];
+          var n2 = (el1[prop2] || document.body[prop2]) - el1.clientHeight;
+          var n3 = n2 > 0 ? (n1 / n2) * 100 : 0;
+          bar.style.width = n3 + '%';
+        }
+        window.addEventListener('scroll', update, {passive:true});
+        update();
+      }
+      if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', setupProgressBar); } else { setupProgressBar(); }
+    })();
+  </script>
+  <script>
+    (function(){
+      function initCookieBanner(){
+        if (localStorage.getItem('aipolicy_cookie_consent')) return;
+        if (document.querySelector('.aipolicy-cookie-banner')) return;
+        var bar = document.createElement('div');
+        bar.className = 'aipolicy-cookie-banner';
+        bar.setAttribute('style', 'position:fixed;left:0;right:0;bottom:0;z-index:999;background:#161A22;color:#F6F3EC;padding:18px 24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-family:Sora,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,0.25);');
+        bar.innerHTML = '<div style="font-size:13.5px;line-height:1.5;max-width:640px;">We use only strictly necessary cookies to run this site. Optional analytics are off by default. <a href="Privacy.dc.html" style="color:#E8785A;">Learn more</a></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="aipolicy-cookie-reject" style="font-family:Sora,sans-serif;font-size:13px;font-weight:700;padding:10px 18px;background:transparent;border:1px solid #4A4F5C;color:#F6F3EC;cursor:pointer;">Reject optional</button><button type="button" class="aipolicy-cookie-accept" style="font-family:Sora,sans-serif;font-size:13px;font-weight:700;padding:10px 18px;background:#B23B2E;border:none;color:#F6F3EC;cursor:pointer;">Accept all</button></div>';
+        document.body.appendChild(bar);
+        function dismiss(value){
+          localStorage.setItem('aipolicy_cookie_consent', value);
+          document.querySelectorAll('.aipolicy-cookie-banner').forEach(function(el){ el.parentNode && el.parentNode.removeChild(el); });
+        }
+        bar.querySelector('.aipolicy-cookie-accept').addEventListener('click', function(){ dismiss('accepted'); });
+        bar.querySelector('.aipolicy-cookie-reject').addEventListener('click', function(){ dismiss('rejected'); });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initCookieBanner); } else { initCookieBanner(); }
+      setTimeout(initCookieBanner, 300);
+    })();
+  </script>
+</helmet>
+
+<div style="max-width:100%;">
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- NAV -->
+  <header style="position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px);">
+    <div style="max-width:1440px; margin:0 auto; padding:22px 32px 16px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <div>
+        <dc-import name="Logo" size="52" hint-size="230,52"></dc-import>
+      </div>
+      <nav class="site-nav" style="display:flex; align-items:center; gap:18px; flex-wrap:nowrap; margin-left:auto; overflow-x:auto; max-width:100%;">
+        <a href="Home.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:600; border-bottom:2px solid #B23B2E; padding-bottom:2px;">Home</a>
+        <div onmouseenter="{{ openServicesMenu }}" onmouseleave="{{ closeServicesMenu }}" style="position:relative;">
+          <a href="Services.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500; display:flex; align-items:center; gap:5px;">Services <span style="font-size:9px; color:#4A4F5C;">▾</span></a>
+          <sc-if value="{{ servicesMenuOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute; top:26px; left:0; background:#F6F3EC; border:1px solid #DCD6C8; box-shadow:0 12px 28px rgba(22,26,34,0.12); min-width:200px; z-index:60;">
+              <sc-for list="{{ arms }}" as="arm" hint-placeholder-count="4">
+                <a href="{{ arm.href }}" style="display:block; text-decoration:none; color:#161A22; font-size:13.5px; padding:11px 16px; border-bottom:1px solid #DCD6C8;">{{ arm.name }}</a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <a href="Alignment.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Alignment</a>
+        <a href="About.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">About</a>
+        <a href="Contact.dc.html" style="text-decoration:none; color:#161A22; font-size:15px; font-weight:500;">Contact</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <a href="Auth.dc.html" aria-label="Login / Sign up" title="Login / Sign up" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;" style-hover="border-color:#B23B2E; color:#B23B2E;">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+        </a>
+        <a href="ReportBias.dc.html" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px;">Report AI Bias</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="main" class="hero-section" style="position:relative; overflow:hidden; padding:140px 32px 40px;">
+    <svg width="420" height="420" viewBox="0 0 420 420" style="position:absolute; top:-160px; left:-160px; opacity:0.5; pointer-events:none;">
+      <circle cx="210" cy="210" r="180" fill="none" stroke="#DCD6C8" stroke-width="1"></circle>
+      <g style="animation:radarSpin 22s linear infinite; transform-origin:210px 210px;">
+        <circle cx="210" cy="30" r="4" fill="#B23B2E"></circle>
+      </g>
+    </svg>
+    <div style="position:absolute; top:18%; left:6%; width:5px; height:5px; border-radius:50%; background:#B23B2E; opacity:0.4; animation:floatDot 9s ease-in-out infinite;"></div>
+    <div style="position:absolute; top:65%; left:3%; width:4px; height:4px; border-radius:50%; background:#8890A0; opacity:0.35; animation:floatDot 11s ease-in-out infinite; animation-delay:2s;"></div>
+    <div style="position:absolute; top:38%; left:12%; width:3px; height:3px; border-radius:50%; background:#B23B2E; opacity:0.3; animation:floatDot 7.5s ease-in-out infinite; animation-delay:1s;"></div>
+    <div style="position:absolute; top:12%; right:4%; width:4px; height:4px; border-radius:50%; background:#8890A0; opacity:0.3; animation:floatDot 10s ease-in-out infinite; animation-delay:3s;"></div>
+    <div class="hero-grid" style="max-width:1440px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:56px; align-items:center; position:relative; z-index:1;">
+
+      <div style="animation:fadeUp 0.7s ease both; position:relative; padding-left:20px; border-left:2px solid #B23B2E;">
+        <div style="font-family:'Sora'; font-size:12px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px; position:relative; z-index:1;">AI Accountability &amp; Policy Intelligence</div>
+        <h1 style="font-family:'Sora', sans-serif; font-weight:800; letter-spacing:-0.025em; font-size:clamp(38px,4.9vw,62px); line-height:1.03; margin:0 0 22px; text-shadow:0 1px 0 rgba(255,255,255,0.4); position:relative; z-index:1; min-height:2.06em;"><span key="{{ kineticWord }}" style="color:#B23B2E; display:block; animation:wordSwap 3.2s cubic-bezier(0.22,1,0.36,1) both;">{{ kineticWord }}</span>AI, for all.</h1>
+        <p style="font-size:15.5px; line-height:1.62; color:#4A4F5C; max-width:510px; margin:0 0 34px; position:relative; z-index:1; text-wrap:pretty;">An independent Swiss institute investigating how automated systems treat people unfairly — and turning what we find into audits, evidence built for peer review and regulatory intelligence across the jurisdictions we track.</p>
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; position:relative; z-index:1;">
+          <a href="ReportBias.dc.html" style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(178,59,46,0.28); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" style-hover="background:#8E2E24; transform:translateY(-2px); box-shadow:0 14px 36px rgba(178,59,46,0.36);">Report AI Bias — 3 minutes <span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>
+          <a href="IntelligenceHub.dc.html" style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(22,26,34,0.22); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" style-hover="background:#000000; transform:translateY(-2px); box-shadow:0 14px 36px rgba(22,26,34,0.3);">Explore Intelligence Hub <span aria-hidden="true" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>
+        </div>
+
+        <div style="margin-top:56px; display:flex; align-items:center; gap:36px; flex-wrap:wrap; position:relative; z-index:1;">
+          <div>
+            <div data-count-to="100" data-count-suffix="+" style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">100+</div>
+            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">jurisdictions in scope</div>
+          </div>
+          <div>
+            <div data-count-to="4" style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">4</div>
+            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">arms, two purposes</div>
+          </div>
+          <div>
+            <div style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">CH</div>
+            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">neutral HQ, Bern</div>
+          </div>
+        </div>
+        <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; line-height:1.5; color:#4A4F5C; margin:14px 0 0; max-width:460px; position:relative; z-index:1;">Scope of the tracking programme, not a published coverage count. The jurisdiction list is published as each entry is sourced and dated — <a href="Methodology.dc.html">how we count</a>.</p>
+      </div>
+
+      <div style="position:relative; animation:fadeUp 0.9s ease both; animation-delay:0.1s;">
+        <div style="position:absolute; inset:-40px; background:radial-gradient(circle at 65% 35%, rgba(178,59,46,0.16), transparent 65%); filter:blur(20px); z-index:0; pointer-events:none;"></div>
+        <div style="position:absolute; top:-14px; right:18px; background:#B23B2E; color:#F6F3EC; font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.06em; padding:5px 12px; border-radius:2px; box-shadow:0 8px 20px rgba(178,59,46,0.35); z-index:2;">AIPOLICY ENGINE</div>
+        <div style="position:relative; background:linear-gradient(165deg, #1B2029 0%, #161A22 55%, #12151C 100%); border-radius:6px; padding:22px 22px 18px; box-shadow:0 30px 80px rgba(22,26,34,0.4), 0 10px 24px rgba(22,26,34,0.25), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(178,59,46,0.15), 0 0 60px -10px rgba(178,59,46,0.25); overflow:hidden; z-index:1;">
+          <div style="position:absolute; top:-1px; left:14px; right:14px; height:2px; background:linear-gradient(90deg, transparent, #B23B2E, transparent); opacity:0.6; z-index:3;"></div>
+          <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent); z-index:2;"></div>
+          <div style="position:absolute; top:12px; left:12px; width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, #E8785A, #B23B2E); box-shadow:0 0 6px rgba(178,59,46,0.7); z-index:3;"></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="width:7px; height:7px; border-radius:50%; background:#B23B2E; animation:flagPulse 3.5s ease-in-out infinite; display:inline-block;"></span>
+              <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:11px; letter-spacing:0.08em; color:#EFEAE0; text-transform:uppercase;">Bias scan · preview</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:11px; letter-spacing:0.08em; color:#EFEAE0; text-transform:uppercase;">Regulatory scan · preview</span>
+              <span style="width:7px; height:7px; border-radius:50%; background:#C98A2E; animation:flagPulse 3.5s ease-in-out infinite; display:inline-block;"></span>
+            </div>
+          </div>
+
+          <div class="engine-split-row" style="position:relative; border:1px solid #2A2F3A; border-radius:4px; overflow:hidden; background:#12151C; box-shadow:inset 0 0 40px rgba(178,59,46,0.06); display:flex;">
+            <div style="position:absolute; inset:0; z-index:5; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);"></div>
+            <span style="position:absolute; top:6px; left:6px; width:12px; height:12px; border-top:1.5px solid rgba(178,59,46,0.55); border-left:1.5px solid rgba(178,59,46,0.55); z-index:5; pointer-events:none;"></span>
+            <span style="position:absolute; top:6px; right:6px; width:12px; height:12px; border-top:1.5px solid rgba(178,59,46,0.55); border-right:1.5px solid rgba(178,59,46,0.55); z-index:5; pointer-events:none;"></span>
+            <span style="position:absolute; bottom:6px; left:6px; width:12px; height:12px; border-bottom:1.5px solid rgba(178,59,46,0.55); border-left:1.5px solid rgba(178,59,46,0.55); z-index:5; pointer-events:none;"></span>
+            <span style="position:absolute; bottom:6px; right:6px; width:12px; height:12px; border-bottom:1.5px solid rgba(178,59,46,0.55); border-right:1.5px solid rgba(178,59,46,0.55); z-index:5; pointer-events:none;"></span>
+            <span class="engine-split-divider" style="position:absolute; top:0; bottom:0; left:50%; width:1px; background:linear-gradient(180deg, transparent, #4A4F5C 12%, #4A4F5C 88%, transparent); box-shadow:0 0 8px rgba(178,59,46,0.25); transform:translateX(-50%); z-index:4; pointer-events:none;"></span>
+
+            <div style="flex:1; min-width:0; position:relative;">
+              
+              <svg width="100%" height="260" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" style="display:block;">
+                <defs>
+                  <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#B23B2E" stop-opacity="0.35"></stop>
+                    <stop offset="100%" stop-color="#B23B2E" stop-opacity="0"></stop>
+                  </radialGradient>
+                </defs>
+                <g fill="#232833" font-family="SF Mono, monospace" font-size="6" opacity="0.65" style="animation:gridFade 5s ease-in-out infinite;">
+                  <text x="6" y="232">0x4F1A grad_norm=1.2</text>
+                  <text x="6" y="244">0x9C11 label_skew=0.31</text>
+                </g>
+                <g fill="#232833" opacity="0.5">
+                  <circle cx="34" cy="46" r="1"></circle><circle cx="52" cy="28" r="0.8"></circle><circle cx="150" cy="38" r="1"></circle>
+                  <circle cx="168" cy="60" r="0.8"></circle><circle cx="24" cy="180" r="1"></circle><circle cx="44" cy="210" r="0.8"></circle>
+                  <circle cx="160" cy="200" r="1"></circle><circle cx="176" cy="176" r="0.8"></circle><circle cx="100" cy="20" r="0.8"></circle>
+                  <circle cx="100" cy="238" r="0.8"></circle><circle cx="18" cy="130" r="0.8"></circle><circle cx="182" cy="130" r="0.8"></circle>
+                </g>
+                <circle cx="100" cy="130" r="45" fill="url(#hubGlow)" style="animation:gridFade 4s ease-in-out infinite;"></circle>
+                <circle cx="100" cy="130" r="62" fill="none" stroke="#232833" stroke-width="1" stroke-dasharray="1 5"></circle>
+                <circle cx="100" cy="130" r="40" fill="none" stroke="#232833" stroke-width="1" stroke-dasharray="1 4" style="animation:radarSpin 40s linear infinite; transform-origin:100px 130px;"></circle>
+                <circle cx="100" cy="130" r="34" fill="none" stroke="#B23B2E" stroke-width="1.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" opacity="0.75" style="animation:circScan 2.6s linear infinite; transform:rotate(-90deg); transform-origin:100px 130px;"></circle>
+                <sc-for list="{{ scanFlags }}" as="f" hint-placeholder-count="7">
+                  <line x1="100" y1="130" x2="{{ f.x }}" y2="{{ f.y }}" stroke="{{ f.lineColor }}" stroke-width="0.8" stroke-opacity="0.5"></line>
+                </sc-for>
+                <sc-for list="{{ scanFlags }}" as="f" hint-placeholder-count="7">
+                  <circle cx="{{ f.x }}" cy="{{ f.y }}" r="3.6" fill="{{ f.color }}" style="animation:{{ f.pulseAnim }}; animation-delay:{{ f.delay }}s;"></circle>
+                </sc-for>
+                <sc-for list="{{ scanFlags }}" as="f" hint-placeholder-count="7">
+                  <text x="{{ f.labelX }}" y="{{ f.labelY }}" text-anchor="middle" fill="{{ f.labelColor }}" font-family="SF Mono, monospace" font-size="5.5" font-weight="700" letter-spacing="0.03em" opacity="0.85">{{ f.code }}</text>
+                </sc-for>
+                <circle cx="100" cy="130" r="16" fill="#161A22" stroke="#B23B2E" stroke-width="1.5"></circle>
+                <text x="100" y="126" text-anchor="middle" fill="#F6F3EC" font-family="Sora" font-size="7.5" font-weight="800">AI</text>
+                <text x="100" y="136" text-anchor="middle" fill="#4A4F5C" font-family="SF Mono, monospace" font-size="5">{{ hubStatusLabel }}</text>
+                <defs>
+                  <radialGradient id="wedgeGrad" cx="0%" cy="50%" r="100%">
+                    <stop offset="0%" stop-color="#B23B2E" stop-opacity="0.45"></stop>
+                    <stop offset="100%" stop-color="#B23B2E" stop-opacity="0"></stop>
+                  </radialGradient>
+                </defs>
+                <path d="M100,130 L161.1,107.8 A65,65 0 0,1 161.1,152.2 Z" fill="url(#wedgeGrad)" style="animation:radarSpin 11s linear infinite; transform-origin:100px 130px; mix-blend-mode:screen;"></path>
+                <sc-for list="{{ scanFlags }}" as="f" hint-placeholder-count="7">
+                  <sc-if value="{{ f.isFlagged }}" hint-placeholder-val="{{ false }}">
+                    <circle r="2.1" fill="#F6F3EC">
+                      <animateMotion dur="5.5s" repeatCount="indefinite" path="M100,130 L{{ f.x }},{{ f.y }}"></animateMotion>
+                    </circle>
+                  </sc-if>
+                </sc-for>
+              </svg>
+            </div>
+
+            <div style="flex:1; min-width:0; position:relative; padding:10px 14px 8px;">
+              
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <sc-for list="{{ regRows }}" as="r" hint-placeholder-count="15">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-family:'SF Mono',monospace; font-size:9px; font-weight:700; color:#C9CDD6; width:20px; flex-shrink:0;">{{ r.code }}</span>
+                    <div style="flex:1; position:relative; height:9px;">
+                      <div style="position:absolute; left:0; right:0; top:50%; height:1px; background:#232833; transform:translateY(-50%);"></div>
+                      <div style="position:absolute; left:0%; top:50%; width:5px; height:5px; border-radius:50%; background:#2A2F3A; transform:translate(-50%,-50%);"></div>
+                      <div style="position:absolute; left:50%; top:50%; width:5px; height:5px; border-radius:50%; background:#2A2F3A; transform:translate(-50%,-50%);"></div>
+                      <div style="position:absolute; left:100%; top:50%; width:5px; height:5px; border-radius:50%; background:#2A2F3A; transform:translate(-50%,-50%);"></div>
+                      <div style="position:absolute; left:{{ r.markerPos }}%; top:50%; width:8px; height:8px; border-radius:50%; background:{{ r.color }}; box-shadow:0 0 6px {{ r.color }}; transform:translate(-50%,-50%); transition:left 1.1s ease;"></div>
+                    </div>
+                    <span style="font-family:'SF Mono',monospace; font-size:7px; color:{{ r.color }}; width:50px; text-align:right; flex-shrink:0;">{{ r.status }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div class="engine-stats-row" style="display:flex; margin-top:10px; font-family:'SF Mono','Roboto Mono',monospace; font-size:9.5px; color:#9AA2B0;">
+            <div style="flex:1; display:flex; justify-content:space-between; padding-right:12px; border-right:1px solid #232833;">
+              <span><span style="color:#B23B2E; font-weight:700;">●</span> {{ scanFlaggedCount }} flagged</span>
+              <span style="color:#4A9E6E;">{{ scanCountLabel }} scanned</span>
+            </div>
+            <div style="flex:1; display:flex; justify-content:space-between; padding-left:12px;">
+              <span><span style="color:#B23B2E; font-weight:700;">●</span> {{ regNewRuleCount }} new rules</span>
+              <span style="color:#4A9E6E;">{{ regCountLabel }} scanned</span>
+            </div>
+          </div>
+          <div style="margin-top:6px; font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; color:#B6BCC8;">Illustrative preview — not live production data.</div>
+          <div key="{{ hubLogMessage }}" style="margin-top:6px; font-family:'SF Mono','Roboto Mono',monospace; font-size:9.5px; color:#9AA2B0; animation:logFade 0.4s ease both; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">&gt; {{ hubLogMessage }}</div>
+
+          <div class="ticker-split-row" style="margin-top:14px; display:flex; gap:0; max-height:88px; position:relative;">
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 60%, #161A22 100%); z-index:2; pointer-events:none;"></div>
+            <div class="ticker-split-divider" style="position:absolute; top:2px; bottom:2px; left:50%; width:1px; background:linear-gradient(180deg, transparent, #4A4F5C 20%, #4A4F5C 80%, transparent); transform:translateX(-50%); z-index:2; pointer-events:none;"></div>
+            <div style="flex:1; min-width:0; overflow:hidden; position:relative;">
+              <div class="ticker-col" style="animation:tickerScroll 14s linear infinite;">
+                <sc-for list="{{ scanTicker }}" as="t" hint-placeholder-count="6">
+                  <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 2px; border-bottom:1px solid #232833; gap:8px;">
+                    <span style="display:flex; align-items:center; gap:6px; overflow:hidden;">
+                      <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:9px; color:#9AA2B0; flex-shrink:0;">{{ t.time }}</span>
+                      <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:10px; color:#C9CDD6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ t.label }}</span>
+                    </span>
+                    <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:8.5px; color:{{ t.tagColor }}; font-weight:700; flex-shrink:0;">{{ t.tag }}</span>
+                  </div>
+                </sc-for>
+                <sc-for list="{{ scanTicker }}" as="t" hint-placeholder-count="6">
+                  <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 2px; border-bottom:1px solid #232833; gap:8px;">
+                    <span style="display:flex; align-items:center; gap:6px; overflow:hidden;">
+                      <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:9px; color:#9AA2B0; flex-shrink:0;">{{ t.time }}</span>
+                      <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:10px; color:#C9CDD6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ t.label }}</span>
+                    </span>
+                    <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:8.5px; color:{{ t.tagColor }}; font-weight:700; flex-shrink:0;">{{ t.tag }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="flex:1; min-width:0; overflow:hidden; position:relative;">
+              <div class="ticker-col" style="animation:tickerScroll 14s linear infinite;">
+                <sc-for list="{{ regTicker }}" as="t" hint-placeholder-count="6">
+                  <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 2px; border-bottom:1px solid #232833; gap:8px;">
+                    <span style="display:flex; align-items:center; gap:6px; overflow:hidden;">
+                      <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:9px; color:#9AA2B0; flex-shrink:0;">{{ t.time }}</span>
+                      <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:10px; color:#C9CDD6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ t.label }}</span>
+                    </span>
+                    <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:8.5px; color:{{ t.tagColor }}; font-weight:700; flex-shrink:0;">{{ t.tag }}</span>
+                  </div>
+                </sc-for>
+                <sc-for list="{{ regTicker }}" as="t" hint-placeholder-count="6">
+                  <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 2px; border-bottom:1px solid #232833; gap:8px;">
+                    <span style="display:flex; align-items:center; gap:6px; overflow:hidden;">
+                      <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:9px; color:#9AA2B0; flex-shrink:0;">{{ t.time }}</span>
+                      <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:10px; color:#C9CDD6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ t.label }}</span>
+                    </span>
+                    <span style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:8.5px; color:{{ t.tagColor }}; font-weight:700; flex-shrink:0;">{{ t.tag }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:26px; display:flex; justify-content:center; position:relative;">
+      <svg width="20" height="28" viewBox="0 0 20 28" style="animation:bounceDown 1.8s ease-in-out infinite;">
+        <rect x="1" y="1" width="18" height="26" rx="9" fill="none" stroke="#8890A0" stroke-width="1.4"></rect>
+        <circle cx="10" cy="9" r="2.2" fill="#B23B2E"></circle>
+      </svg>
+    </div>
+  </section>
+
+  <!-- HOW aipolicy WORKS -->
+  <section style="max-width:1440px; margin:0 auto; padding:52px 32px 72px;">
+    <div style="text-align:center; max-width:720px; margin:0 auto 52px;" data-reveal="">
+      <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>How aipolicy Works</div>
+      <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 16px;">Four arms, two purposes.</h2>
+      <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">Two arms put evidence into the world and earn nothing from it. Two are paid engagements that fund the institute. A firewall runs between them — which is the only reason the first two are worth reading. <a href="Methodology.dc.html" style="font-weight:700;">How that works →</a></p>
+      <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:14px 0 0;">All four also answer one shared question: does a deployed system do what it was certified to do? <a href="Alignment.dc.html" style="font-weight:700;">The alignment programme →</a></p>
+    </div>
+
+    <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:0; align-items:start;">
+      <div style="position:absolute; top:26px; left:12.5%; width:25%; height:2px; background:repeating-linear-gradient(90deg, #DCD6C8 0 8px, transparent 8px 14px); z-index:0;"></div>
+      <div style="position:absolute; top:26px; left:62.5%; width:25%; height:2px; background:repeating-linear-gradient(90deg, #DCD6C8 0 8px, transparent 8px 14px); z-index:0;"></div>
+      <div aria-hidden="true" style="position:absolute; top:8px; left:50%; transform:translateX(-50%); width:0; height:38px; border-left:1px dashed #B23B2E; opacity:0.55; z-index:0;"></div>
+      <div style="position:absolute; top:22px; left:0; width:9px; height:9px; border-radius:50%; background:#8E2E24; box-shadow:0 0 10px 2px rgba(142,46,36,0.5); z-index:0; animation:travelDotA 4.5s linear infinite; animation-fill-mode:backwards;"></div>
+      <div style="position:absolute; top:22px; left:0; width:9px; height:9px; border-radius:50%; background:#2F5D62; box-shadow:0 0 10px 2px rgba(47,93,98,0.5); z-index:0; animation:travelDotB 4.5s linear infinite; animation-delay:1.2s; animation-fill-mode:backwards;"></div>
+      <sc-for list="{{ workCycle }}" as="wc" hint-placeholder-count="4">
+        <a href="{{ wc.href }}" style="text-decoration:none; color:#161A22; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; position:relative; z-index:1; padding:0 12px;">
+          <div style="width:52px; height:52px; border-radius:50%; background:#EFEAE0; border:2px solid {{ wc.color }}; display:flex; align-items:center; justify-content:center; font-family:'Sora'; font-weight:800; font-size:18px; color:{{ wc.color }}; transition:all 0.2s ease; animation:circlePulse 4.5s ease-in-out infinite; animation-delay:{{ wc.pulseDelay }}s;" style-hover="transform:scale(1.08); background:#B23B2E; border-color:#B23B2E; color:#F6F3EC; box-shadow:0 8px 20px rgba(178,59,46,0.3);">{{ wc.num }}</div>
+          <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; color:#4A4F5C;">{{ wc.group }}</div>
+          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:16px; margin:0;">{{ wc.name }}</h3>
+          <p style="font-size:12.5px; line-height:1.45; color:#4A4F5C; margin:0; max-width:180px;">{{ wc.desc }}</p>
+        </a>
+      </sc-for>
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <a href="Services.dc.html" style="font-size:14px; font-weight:700; color:#B23B2E;">See the full service portfolio →</a>
+    </div>
+  </section>
+
+  <!-- PROBLEM / CASE STUDIES -->
+  <section style="background:#EFEAE0; padding:76px 0 16px; border-top:1px solid #DCD6C8;">
+    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+      <div style="text-align:center; max-width:820px; margin:0 auto 52px;" data-reveal="">
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>The Problem</div>
+        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 12px;">AI is making life-altering decisions — biased, unseen, unchallenged.</h2>
+        <p style="font-size:13.5px; color:#4A4F5C; margin:0 0 8px;">Prominent AI bias cases from around the world.</p>
+        <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; line-height:1.55; color:#4A4F5C; margin:0;">Summarised from the cited public sources, not from our own investigations. Where litigation is pending, allegations are unproven and the subject's position is noted. Corrections: <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
+      </div>
+
+      <div class="case-diagram" style="position:relative; width:100%; max-width:960px; aspect-ratio:1.6; margin:-20px auto -30px; padding:clamp(12px,3vw,24px) clamp(20px,9vw,90px); box-sizing:border-box; overflow:visible;">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0;">
+          <ellipse cx="50" cy="50" rx="38" ry="34" fill="none" stroke="#DCD6C8" stroke-width="0.25" stroke-dasharray="0.6 1.8" style="animation:radarSpin 60s linear infinite; transform-origin:50px 50px;"></ellipse>
+          <ellipse cx="50" cy="50" rx="26" ry="23" fill="none" stroke="#DCD6C8" stroke-width="0.22" stroke-dasharray="0.5 1.5" style="animation:radarSpin 44s linear infinite reverse; transform-origin:50px 50px;"></ellipse>
+          <sc-for list="{{ cases }}" as="c" hint-placeholder-count="11">
+            <line x1="{{ c.lnx }}" y1="{{ c.lny }}" x2="50" y2="50" stroke="{{ c.lineColor }}" stroke-width="0.35"></line>
+            <circle cx="{{ c.lnx }}" cy="{{ c.lny }}" r="0.55" fill="{{ c.lineColor }}"></circle>
+          </sc-for>
+        </svg>
+        <sc-for list="{{ cases }}" as="c" hint-placeholder-count="11">
+          <div style="position:absolute; left:{{ c.nx }}%; top:{{ c.ny }}%; width:0; height:0; z-index:1;">
+            <div onclick="{{ c.select }}" onmouseenter="{{ c.select }}" onKeyDown="{{ c.selectKey }}" role="button" tabindex="0" aria-label="{{ c.ariaLabel }}" aria-pressed="{{ c.isActive }}" class="case-node-circle" style="position:absolute; left:0; top:0; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:{{ c.cardBg }}; border:2px solid {{ c.cardBorder }}; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Sora'; font-size:10px; font-weight:800; line-height:1.15; color:{{ c.yearColor }}; cursor:pointer; transition:all 0.15s ease; box-shadow:{{ c.cardShadow }}; padding:2px; box-sizing:border-box; word-break:keep-all; position:relative;">{{ c.year }}<span style="position:absolute; inset:-2px; border-radius:50%; border:1px solid {{ c.lineColor }}; opacity:0.5; animation:{{ c.pingAnim }};"></span></div>
+          </div>
+        </sc-for>
+        <div key="{{ activeCase.year }}-{{ activeCase.title }}" class="case-center-card" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:210px; background:linear-gradient(165deg, #F6F3EC, #EFEAE0); border-radius:3px; padding:13px 16px 11px; text-align:left; z-index:1; box-shadow:0 20px 40px rgba(22,26,34,0.2), 0 4px 10px rgba(22,26,34,0.1); border-left:3px solid #B23B2E; animation:caseFadeIn 0.35s ease both;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E;">Case file</span>
+            <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; color:#4A4F5C;">{{ activeCase.year }}</span>
+          </div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#4A4F5C; margin-bottom:4px;">{{ activeCase.place }}</div>
+          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:12.5px; line-height:1.25; margin:0 0 5px;">{{ activeCase.title }}</h3>
+          <p style="font-size:11.5px; line-height:1.45; color:#3A3F4B; margin:0 0 6px;">{{ activeCase.teaser }}</p>
+          <p style="font-size:10.5px; color:#4A4F5C; margin:0; border-top:1px solid #DCD6C8; padding-top:6px;">Source: {{ activeCase.source }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS -->
+  <section style="background:#F6F3EC; padding:64px 0; border-top:1px solid #DCD6C8;">
+    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+      <div style="text-align:center; max-width:720px; margin:0 auto 48px;" data-reveal="">
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>Where bias hurts most</div>
+        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0;">Priority sectors. Billions of decisions.</h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; max-width:1180px; margin:0 auto;">
+        <sc-for list="{{ sectors }}" as="s" hint-placeholder-count="12">
+          <button type="button" onclick="{{ s.openDetail }}" class="sector-row" style="display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:10px 16px; border:1px solid #DCD6C8; background:#F6F3EC; text-align:left; cursor:pointer; width:100%; font-family:'Sora'; box-sizing:border-box; transition:border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;" style-hover="background:#EFEAE0; border-color:#B23B2E; transform:translateY(-3px); box-shadow:0 14px 28px rgba(22,26,34,0.1);">
+            <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+              <span class="sector-num" style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:#4A4F5C; transition:color 0.15s ease;">{{ s.numLabel }}</span>
+              <span class="sector-arrow" style="font-size:15px; color:#B23B2E; transition:color 0.15s ease;">→</span>
+            </div>
+            <span class="sector-icon" style="flex-shrink:0; width:32px; height:32px; border-radius:50%; background:{{ s.iconBg }}; box-shadow:{{ s.iconGlow }}; display:flex; align-items:center; justify-content:center; color:#F6F3EC; transition:color 0.15s ease;">
+              <sc-if value="{{ s.isHiring }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="14" height="9" rx="1"></rect><path d="M7 7V5.5C7 4.7 7.7 4 8.5 4h3C12.3 4 13 4.7 13 5.5V7"></path><line x1="3" y1="11" x2="17" y2="11"></line></svg></sc-if>
+              <sc-if value="{{ s.isCredit }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="7"></circle><path d="M7.5 12.5l5-5M8 8h.01M12 12h.01"></path></svg></sc-if>
+              <sc-if value="{{ s.isHealthcare }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 4v12M4 10h12"></path></svg></sc-if>
+              <sc-if value="{{ s.isJustice }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="10" y1="3" x2="10" y2="16"></line><line x1="4" y1="6" x2="16" y2="6"></line><path d="M4 6l-2.5 5a2.5 2.5 0 0 0 5 0L4 6zM16 6l-2.5 5a2.5 2.5 0 0 0 5 0L16 6z"></path><line x1="7" y1="17" x2="13" y2="17"></line></svg></sc-if>
+              <sc-if value="{{ s.isEducation }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 7l8-3.5L18 7l-8 3.5L2 7z"></path><path d="M5.5 8.7V13c0 1 2 2 4.5 2s4.5-1 4.5-2V8.7"></path></svg></sc-if>
+              <sc-if value="{{ s.isPublic }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 16V8l6-4 6 4v8"></path><line x1="2" y1="16" x2="18" y2="16"></line><line x1="8" y1="16" x2="8" y2="11"></line><line x1="12" y1="16" x2="12" y2="11"></line></svg></sc-if>
+              <sc-if value="{{ s.isHousing }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9.5L10 4l7 5.5"></path><path d="M5 8.5V16h10V8.5"></path></svg></sc-if>
+              <sc-if value="{{ s.isSurveillance }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"></path><circle cx="10" cy="10" r="2.3"></circle></svg></sc-if>
+              <sc-if value="{{ s.isGenerative }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 2v5M10 13v5M2 10h5M13 10h5M4.5 4.5l3.5 3.5M12 12l3.5 3.5M15.5 4.5L12 8M8 12l-3.5 3.5"></path></svg></sc-if>
+              <sc-if value="{{ s.isMobility }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12l1.5-5A2 2 0 0 1 6.4 5.5h7.2a2 2 0 0 1 1.9 1.5L17 12"></path><rect x="2.5" y="12" width="15" height="3.5" rx="1"></rect><circle cx="6" cy="15.5" r="1.3"></circle><circle cx="14" cy="15.5" r="1.3"></circle></svg></sc-if>
+              <sc-if value="{{ s.isEnergy }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 2L4 12h5l-1 6 7-10h-5l1-6z"></path></svg></sc-if>
+              <sc-if value="{{ s.isDefence }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 2l7 3v5c0 4.5-3 7-7 8-4-1-7-3.5-7-8V5l7-3z"></path></svg></sc-if>
+            </span>
+            <div>
+              <span class="sector-name" style="display:block; font-size:15.5px; font-weight:700; color:#161A22; transition:color 0.15s ease; margin-bottom:4px;">{{ s.name }}</span>
+              <span class="sector-desc" style="display:block; font-size:12px; line-height:1.4; color:#4A4F5C; transition:color 0.15s ease;">{{ s.desc }}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{ activeSector }}" hint-placeholder-val="{{ false }}">
+      <div onclick="{{ closeSectorDetail }}" style="position:fixed; inset:0; background:rgba(22,26,34,0.55); z-index:100; display:flex; align-items:center; justify-content:center; padding:24px;">
+        <div onclick="{{ stopPropagation }}" role="dialog" aria-modal="true" aria-label="Sector risk brief" style="background:linear-gradient(165deg, #F9F7F1, #F1ECE2); max-width:560px; width:100%; padding:36px; position:relative; border-radius:6px; box-shadow:0 40px 90px rgba(0,0,0,0.4), 0 10px 24px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6);">
+          <button type="button" onclick="{{ closeSectorDetail }}" aria-label="Close" style="position:absolute; top:16px; right:18px; background:none; border:none; font-size:18px; color:#4A4F5C; cursor:pointer;">✕</button>
+          <div style="font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Sector risk brief</div>
+          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:0 0 14px;">{{ activeSector.name }}</h3>
+          <p style="font-size:14.5px; line-height:1.62; color:#3A3F4B; margin:0 0 8px; text-wrap:pretty;">{{ activeSector.desc }}</p>
+          <p style="font-size:14.5px; line-height:1.62; color:#3A3F4B; margin:0 0 20px; text-wrap:pretty;">{{ activeSector.detail }}</p>
+          <a href="ReportBias.dc.html" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:13.5px; font-weight:700; padding:12px 20px; border-radius:2px; display:inline-block;">Report an incident in this sector →</a>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+  <!-- THREE WAYS IN -->
+  <section style="background:#161A22; color:#F6F3EC; padding:76px 0 80px; position:relative; overflow:hidden;">
+    <div style="position:absolute; inset:0; background:radial-gradient(circle at 78% 18%, rgba(178,59,46,0.18), transparent 58%); pointer-events:none;"></div>
+    <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(178,59,46,0.6), transparent);"></div>
+    <div style="max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:1;">
+      <div style="max-width:640px; margin:0 0 44px;" data-reveal="">
+        <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#E8785A; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>Start here</div>
+        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 12px;">Three ways in.</h2>
+        <p style="font-size:15px; line-height:1.6; color:#C9CDD6; margin:0; text-wrap:pretty;">The same evidence base serves people harmed by AI, the institutions deploying it, and those writing the rules.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px;">
+
+        <a href="ReportBias.dc.html" style="text-decoration:none; color:#F6F3EC; display:flex; flex-direction:column; background:linear-gradient(165deg, #1B2029, #12151C); border:1px solid #2A2F3A; border-top:2px solid #B23B2E; padding:26px 24px 24px; transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;" style-hover="transform:translateY(-4px); border-color:#B23B2E; box-shadow:0 22px 44px rgba(0,0,0,0.4);">
+          <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#8890A0; margin-bottom:16px;">01 — INDIVIDUALS</span>
+          <span style="font-family:'Sora'; font-weight:700; font-size:19px; letter-spacing:-0.01em; line-height:1.25; margin-bottom:10px;">An AI system treated me unfairly.</span>
+          <span style="font-size:13.5px; line-height:1.55; color:#C9CDD6; margin-bottom:20px;">File a report in about three minutes. Anonymous by default, no account required, with optional routing to legal and advocacy support.</span>
+          <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#E8785A; display:inline-flex; align-items:center; gap:7px;">Report AI bias <span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></span>
+        </a>
+
+        <a href="Advisory.dc.html" style="text-decoration:none; color:#F6F3EC; display:flex; flex-direction:column; background:linear-gradient(165deg, #1B2029, #12151C); border:1px solid #2A2F3A; border-top:2px solid #4A4F5C; padding:26px 24px 24px; transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;" style-hover="transform:translateY(-4px); border-color:#B23B2E; box-shadow:0 22px 44px rgba(0,0,0,0.4);">
+          <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#8890A0; margin-bottom:16px;">02 — INSTITUTIONS</span>
+          <span style="font-family:'Sora'; font-weight:700; font-size:19px; letter-spacing:-0.01em; line-height:1.25; margin-bottom:10px;">We deploy AI and need to prove it is fair.</span>
+          <span style="font-size:13.5px; line-height:1.55; color:#C9CDD6; margin-bottom:20px;">Independent pre- and post-deployment fairness audits, EU AI Act and ISO 42001 conformity work, and expert-witness reporting for courts and regulators.</span>
+          <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#E8785A; display:inline-flex; align-items:center; gap:7px;">Talk to Advisory <span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></span>
+        </a>
+
+        <a href="IntelligenceHub.dc.html" style="text-decoration:none; color:#F6F3EC; display:flex; flex-direction:column; background:linear-gradient(165deg, #1B2029, #12151C); border:1px solid #2A2F3A; border-top:2px solid #4A4F5C; padding:26px 24px 24px; transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;" style-hover="transform:translateY(-4px); border-color:#B23B2E; box-shadow:0 22px 44px rgba(0,0,0,0.4);">
+          <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#8890A0; margin-bottom:16px;">03 — POLICY, PRESS &amp; RESEARCH</span>
+          <span style="font-family:'Sora'; font-weight:700; font-size:19px; letter-spacing:-0.01em; line-height:1.25; margin-bottom:10px;">I need the law, the evidence or the data.</span>
+          <span style="font-size:13.5px; line-height:1.55; color:#C9CDD6; margin-bottom:20px;">Track AI law and enforcement across the jurisdictions in the corpus, map obligations between frameworks, and cite our research and monthly briefing as they publish.</span>
+          <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#E8785A; display:inline-flex; align-items:center; gap:7px;">Open the Intelligence Hub <span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></span>
+        </a>
+
+      </div>
+
+      <div style="margin-top:26px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; color:#A8AEBA;">
+        <span>Not sure which applies?</span>
+        <a href="Contact.dc.html" style="color:#E8785A; font-weight:700; text-decoration:none;">Contact the institute →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding:36px 0 22px; background:#EDE8DB; border-top:1px solid #DCD6C8;">
+    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:24px; margin-bottom:22px; align-items:start;">
+        <div>
+          <dc-import name="Logo" size="24" hint-size="120,24"></dc-import>
+          <p style="font-size:12.5px; line-height:1.5; color:#4A4F5C; max-width:260px; margin:12px 0 8px;">Independent institute for AI accountability — audits, research, intelligence and a global incident registry.</p>
+          <p style="font-size:12px; color:#4A4F5C; margin:0;">Bern, Switzerland · Vienna, Austria · <a href="mailto:info@aipolicy.ai" style="font-size:12px;">info@aipolicy.ai</a></p>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;">Initiative</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a href="About.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">About</a>
+            <a href="Methodology.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Methodology &amp; independence</a>
+            <a href="Alignment.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Alignment programme</a>
+            <a href="Services.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Services</a>
+            <a href="Registry.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Registry</a>
+            <a href="Research.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Research</a>
+            <a href="IntelligenceHub.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Intelligence Hub</a>
+            <a href="Advisory.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Advisory</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;">Resources</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a href="ReportBias.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Report AI Bias</a>
+            <a href="News.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">In the news</a>
+            <a href="Press.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Press &amp; media kit</a>
+            <a href="Contact.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Contact</a>
+            <a href="Privacy.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Privacy</a>
+            <a href="DataRequest.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Data request (DSAR)</a>
+            <a href="Changelog.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Changelog</a>
+            <a href="Imprint.dc.html" class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease;">Imprint</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;">Newsletter</div>
+          <p style="font-size:12.5px; color:#4A4F5C; margin:0 0 10px;">Monthly briefing on AI bias.</p>
+          <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:flex-start; gap:8px; border:1px solid #B23B2E; padding:10px 12px; background:#F6F3EC;">
+              <span aria-hidden="true" style="color:#B23B2E; font-size:13px; line-height:1.4;">✓</span>
+              <span style="font-size:12.5px; line-height:1.45; color:#4A4F5C;">Thanks — check your inbox to confirm. We never share your address.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+            <form style="display:flex; flex-direction:column; gap:8px;" onsubmit="{{ subscribeSubmit }}">
+              <label for="nl-email" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;">Email address</label>
+              <input id="nl-email" type="email" name="email" autocomplete="email" required="{{ true }}" aria-required="true" placeholder="Email" style="font-family:'Sora'; font-size:12.5px; padding:9px 11px; border:1px solid #DCD6C8; background:#F6F3EC; color:#161A22;"></input>
+              <button type="submit" style="font-family:'Sora'; font-size:12.5px; font-weight:700; padding:9px 11px; background:#161A22; color:#F6F3EC; border:none; cursor:pointer;">Subscribe</button>
+            </form>
+          </sc-if>
+        </div>
+      </div>
+      <div style="border-top:1px solid #DCD6C8; padding-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:#4A4F5C;">
+        <span>© 2026 aipolicy. All rights reserved.</span>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="Privacy.dc.html" style="color:#4A4F5C; text-decoration:none;">Privacy</a>
+          <a href="DataRequest.dc.html" style="color:#4A4F5C; text-decoration:none;">Data request</a>
+          <a href="Changelog.dc.html" style="color:#4A4F5C; text-decoration:none;">Changelog</a>
+          <a href="Imprint.dc.html" style="color:#4A4F5C; text-decoration:none;">Imprint</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CASES = [
+  { place: 'United States · 2026', year: '', title: 'Meta AI-assisted layoff selection lawsuit', teaser: 'Twenty-six current and former Meta employees allege the company used a "constellation" of internal AI systems that disproportionately selected workers with disabilities or on protected leave for its May 2026 layoffs.', detail: "Filed in federal court in Oakland, California, the complaint says the selection systems weighed productivity metrics, activity monitoring and AI token usage — scores that, by design, cannot be accumulated by an employee on protected medical or family leave or whose output is reduced by a disability. Plaintiffs allege violations of the ADA, FMLA and Pregnancy Discrimination Act, plus failure to bias-test the systems under recently adopted California and New York City rules. Reported as the first major challenge to AI-assisted reduction-in-force decisions. The allegations are untested: no court has ruled, and Meta disputes the claims.", source: 'Does 1–26 v. Meta Platforms, Inc., N.D. Cal., filed 13 July 2026; Reuters, CBS News, Courthouse News' },
+  { place: 'United States · 2025', year: '', title: 'Mobley v. Workday hiring-algorithm bias case', teaser: 'A federal court allowed a nationwide collective action to proceed against Workday, alleging its AI-powered applicant-screening tools disproportionately reject older job applicants.', detail: 'Plaintiff Derek Mobley claims Workday\u2019s algorithmic screening tools, used by thousands of employers, systematically filter out candidates over 40 — potentially affecting hundreds of millions of applications. In 2025 a federal judge conditionally certified a nationwide collective under the Age Discrimination in Employment Act, allowing similarly situated applicants to join the case.', source: 'N.D. Cal., Mobley v. Workday, Inc.; court order (2025)' },
+  { place: 'United States · 2025', year: '', title: 'UnitedHealth "nH Predict" AI care-denial lawsuit', teaser: 'Families of deceased Medicare Advantage patients allege UnitedHealth used an AI model with a reported 90% error rate to wrongfully cut off post-acute care.', detail: 'The suit alleges UnitedHealth and NaviHealth used the nH Predict algorithm to override physicians\u2019 recommendations and terminate rehabilitation and nursing-home coverage for elderly patients, knowing the tool\u2019s predictions were frequently overturned on appeal. Litigation and regulatory scrutiny continued through 2025 amid broader congressional inquiries into AI use in coverage denials.', source: 'Estate of Lokken v. UnitedHealth Group; STAT News investigation' },
+  { place: 'United Kingdom · 2024', year: '', title: 'UK DWP universal-credit fraud detection', teaser: 'An internal fairness analysis disclosed via FOI revealed the DWP\u2019s machine-learning system showed "statistically significant" disparities by age, disability, marital status and nationality.', detail: 'Critics labeled the approach "hurt first, fix later": claimants were investigated and benefits paused before bias was assessed. DWP\u2019s own internal documentation acknowledged statistically significant disparities, prompting renewed parliamentary scrutiny.', source: 'The Guardian; DWP internal fairness analysis (2024)' },
+  { place: 'United States · 2024', year: '', title: 'SafeRent tenant-screening settlement', teaser: 'A US tenant-screening AI agreed to pay over $2.2M after Black and Hispanic voucher holders were denied housing despite years of on-time rent payments.', detail: 'Lead plaintiff Mary Louis, a Black voucher holder with 16 years of on-time rent, was rejected by SafeRent\u2019s score. The algorithm overweighted credit scores and ignored the value of housing vouchers, disproportionately harming Black and Hispanic applicants. The settlement rolled back parts of the screening product.', source: 'Louis v. SafeRent settlement (Nov 2024)' },
+  { place: 'Denmark · 2024', year: '', title: 'Denmark\u2019s automated welfare system', teaser: 'Amnesty International found Denmark\u2019s welfare-fraud detection algorithms created systemic barriers for people with disabilities, low-income households, migrants and people in non-traditional family structures.', detail: 'Udbetaling Danmark and ATP run a sprawling network of fraud-prediction models that flag claimants for invasive investigations. Amnesty concluded the system amounts to mass surveillance and risks violating the rights to social security, privacy and non-discrimination under EU law.', source: 'Amnesty International, "Coded Injustice" (Nov 2024)' },
+  { place: 'United States · 2020', year: '', title: 'Robert Williams wrongful arrest (Detroit)', teaser: 'A Black man was wrongfully arrested in front of his family after Detroit police relied on a false facial-recognition match — one of the first publicly confirmed wrongful arrests caused by the technology.', detail: 'Williams was held nearly 30 hours despite an obvious alibi. The case became a landmark for civil-liberties groups: Detroit later settled, agreed to restrict its use of facial recognition as the sole basis for arrest, and required corroborating evidence before charges.', source: 'ACLU; New York Times (2020); Detroit settlement (2024)' },
+  { place: 'Netherlands · 2019–2021', year: '', title: 'Dutch childcare benefits scandal', teaser: 'A tax-authority risk-scoring system wrongly accused tens of thousands of families — disproportionately of dual nationality — of welfare fraud, ultimately bringing down the Rutte III government.', detail: 'Roughly 26,000 families were falsely flagged as fraudsters; many were forced to repay tens of thousands of euros and lost their homes, and parliamentary investigations found that hundreds of families were broken apart, with children placed in care as a consequence of wrongful fraud designations. The Dutch parliament concluded that the tax authority\u2019s algorithmic risk model used nationality and dual-citizenship as risk indicators, in violation of anti-discrimination law.', source: 'Dutch Parliamentary inquiry; Amnesty International (2021)' },
+  { place: 'Austria · 2019–2020', year: '', title: 'AMS Austria jobseeker algorithm', teaser: 'Austria\u2019s public employment service (AMS) scored jobseekers\u2019 labour-market prospects, systematically downgrading women, carers and migrants — halted by the Austrian data protection authority.', detail: 'The AMS Algorithm classified jobseekers into A/B/C groups that determined access to training budgets. Women, people with care responsibilities, migrants and people with disabilities received automatic deductions, channelling them into the lowest-support group. The Austrian DPA suspended the system in 2020.', source: 'Algorithm Watch; Austrian DPA decision (2020)' },
+  { place: 'United States · 2019', year: '', title: 'Optum / UnitedHealth risk-scoring', teaser: 'A Science study found a widely deployed healthcare risk-scoring tool systematically underscored equally sick Black patients, because it predicted future spending as a proxy for medical need.', detail: 'Researchers led by Ziad Obermeyer showed that at any given risk score, Black patients were significantly sicker than white patients. Remedying the bias would raise the share of Black patients flagged for extra care from 17.7% to 46.5%. Similar tools were estimated to affect roughly 200 million people per year.', source: 'Obermeyer et al., Science (2019)' },
+  { place: 'United States · 2016', year: '', title: 'COMPAS and criminal risk scoring', teaser: 'A ProPublica investigation found the COMPAS recidivism algorithm — used in US pre-trial and sentencing decisions — was nearly twice as likely to falsely flag Black defendants as high-risk.', detail: 'The findings sparked global debate over algorithmic fairness in criminal justice, influenced later research on disparate error rates, and became a reference case for regulators drafting rules on high-risk AI in public-sector decision-making.', source: 'ProPublica, "Machine Bias" (2016)' },
+];
+
+const ARMS = [
+  { num: '01', name: 'Registry', desc: 'Anonymous reporting of unequal treatment and AI bias — with optional confidential support.', href: 'Registry.dc.html', highlights: ['Anonymous by default, no account required', 'Independent expert verification before publication', 'Optional routing to legal & advocacy support'] },
+  { num: '02', name: 'Research', desc: 'Research built for peer review, commissioned studies, workshops and policy briefs.', href: 'Research.dc.html', highlights: ['Studies designed for FAccT / AIES submission', 'Mandated research for regulators & ministries', 'Monthly State of AI Bias briefing'] },
+  { num: '03', name: 'Intelligence Hub', desc: 'A searchable repository of AI law, enforcement and standards, built to cover 100+ jurisdictions.', href: 'IntelligenceHub.dc.html', highlights: ['Standards mapping — AI Act ↔ ISO 42001 ↔ NIST', 'Sourced and dated entry per jurisdiction', "Regulatory alerts and 'Ask aipolicy' — in build"] },
+  { num: '04', name: 'Advisory', desc: 'Independent AI bias audits and regulatory conformity for private and public institutions.', href: 'Advisory.dc.html', highlights: ['Pre- and post-deployment fairness audits', 'EU AI Act & global conformity assessments', 'Expert-witness reports for courts & regulators'] },
+];
+
+const SECTORS = [
+  { name: 'Hiring & HR', desc: 'CV screeners, video-interview scoring, internal promotion models.', detail: 'Automated screening tools routinely encode proxies for race, gender and age into keyword filters, resume-parsing logic and video-interview scoring — often trained on historical hiring data that reflects past discrimination. Because these systems operate before any human reviewer sees an application, biased rejections are frequently invisible to both the candidate and the employer.' },
+  { name: 'Credit & Insurance', desc: 'Risk scoring, loan denial, premium pricing, fraud triage.', detail: 'Credit and underwriting models can use geography, spending patterns or social network data as proxies for protected characteristics, producing disparate loan denial rates or premium pricing even when the input variables appear neutral on their face. Regulatory frameworks such as GDPR Article 22 and the US Equal Credit Opportunity Act specifically target this category of automated decision-making.' },
+  { name: 'Healthcare', desc: 'Triage models, diagnostic AI, organ allocation, mental-health chatbots.', detail: 'Clinical algorithms trained on historical cost or utilization data — rather than actual medical need — have been shown to systematically underestimate the severity of illness in underserved populations, delaying care where it is most needed. Diagnostic imaging models can also perform less accurately on skin tones or demographics underrepresented in training datasets.' },
+  { name: 'Justice & Policing', desc: 'Recidivism scores, predictive policing, asylum case routing.', detail: 'Risk-assessment tools used in bail, sentencing and parole decisions have been documented to produce higher false-positive rates for certain racial groups, influencing outcomes with direct consequences for liberty. Predictive policing systems trained on historical arrest data can also reinforce over-policing of the same neighbourhoods that generated that data.' },
+  { name: 'Education', desc: 'Admissions, proctoring, automated grading, EdTech personalisation.', detail: 'Automated proctoring software has flagged disabled students and students with darker skin tones as suspicious at disproportionate rates due to camera and lighting assumptions baked into the underlying computer-vision models. Algorithmic grading and admissions tools trained on historical outcomes can similarly compound pre-existing educational inequities.' },
+  { name: 'Public services', desc: 'Welfare eligibility, housing allocation, child-protection risk models.', detail: "Public-sector risk-scoring systems for welfare fraud detection or child-protection referrals have, in multiple documented cases, disproportionately flagged low-income households, single parents and ethnic-minority families for investigation — sometimes based on factors like nationality that courts have since ruled unlawful to include." },
+  { name: 'Housing & Migration', desc: 'Tenant screening, rent algorithms, asylum processing, border-control risk scoring.', detail: 'Tenant-screening algorithms that weight credit history heavily, without accounting for housing-voucher income, have been found to disproportionately reject Black and Hispanic applicants regardless of actual payment reliability. Border and asylum risk-scoring tools raise similar concerns when nationality or travel history function as bias proxies.' },
+  { name: 'Surveillance & Biometrics', desc: 'Facial recognition, gait analysis, emotion detection, workplace monitoring.', detail: 'Facial-recognition systems have consistently shown higher error rates for women and people with darker skin tones, a disparity linked directly to wrongful arrests when police rely on a match without independent corroborating evidence. Workplace monitoring and emotion-detection tools carry additional, less-studied risks around consent and interpretive validity.' },
+  { name: 'Generative AI & Media', desc: 'Content moderation, recommendation algorithms, synthetic media, ad targeting.', detail: 'Content-moderation classifiers have been shown to over-flag dialects and vernacular associated with specific ethnic or cultural groups as toxic, while recommendation and ad-targeting systems can silently exclude protected groups from housing, employment or credit advertising — a pattern that has drawn direct regulatory scrutiny in the US and EU.' },
+  { name: 'Mobility & Transport', desc: 'Autonomous driving, ride-hailing pricing, fare allocation, traffic risk scoring.', detail: 'Pedestrian-detection systems in autonomous vehicles have shown measurably higher miss-rates for pedestrians with darker skin tones in independent testing. Dynamic pricing and dispatch algorithms in ride-hailing can also produce systematically different wait times or fares correlated with neighbourhood demographics.' },
+  { name: 'Energy & Climate', desc: 'Smart-grid load shedding, climate-risk scoring, disaster-response triage.', detail: 'Automated load-shedding and disaster-response triage systems allocate scarce resources under pressure, and when their risk models are built on incomplete infrastructure or demographic data, the burden of outages or delayed response can fall disproportionately on lower-income or rural communities.' },
+  { name: 'Defence & Security', desc: 'Targeting systems, watchlist screening, border risk, cyber-threat triage.', detail: 'Watchlist-screening and risk-scoring tools used in security contexts operate with limited transparency and due-process protection, and documented cases show name-matching algorithms disproportionately flagging individuals from specific ethnic or religious backgrounds for additional scrutiny.' },
+];
+
+// Compute angles that space N points at equal arc-length around an ellipse (rx, ry),
+// so nodes look evenly spaced by distance rather than by angle.
+function equalArcAngles(n, rx, ry) {
+  const steps = 3600;
+  const cum = [0];
+  let prevX = rx, prevY = 0;
+  for (let s = 1; s <= steps; s++) {
+    const t = (s / steps) * 2 * Math.PI;
+    const x = rx * Math.cos(t), y = ry * Math.sin(t);
+    const dx = x - prevX, dy = y - prevY;
+    cum.push(cum[s - 1] + Math.sqrt(dx * dx + dy * dy));
+    prevX = x; prevY = y;
+  }
+  const total = cum[steps];
+  const angles = [];
+  for (let i = 0; i < n; i++) {
+    const target = (i / n) * total;
+    let lo = 0, hi = steps;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (cum[mid] < target) lo = mid + 1; else hi = mid;
+    }
+    angles.push((lo / steps) * 2 * Math.PI - Math.PI / 2);
+  }
+  return angles;
+}
+const CASE_ANGLES = equalArcAngles(11, 38, 34);
+
+const SCAN_NODE_ANGLES = [-100, -55, -18, 18, 55, 100, 145, 180, -145];
+const SCAN_NODE_CODES = ['HIRE', 'CREDIT', 'HEALTH', 'JUSTICE', 'EDU', 'PUBLIC', 'HOUSING', 'SURV', 'GENAI'];
+function flaggedIdxForCycle(cycle) {
+  return SCAN_NODE_ANGLES.map(function(_, i){ return (i + cycle) % SCAN_NODE_ANGLES.length; }).slice(0, 3);
+}
+function scanFlagsForCycle(cycle) {
+  var flaggedIdx = flaggedIdxForCycle(cycle);
+  return SCAN_NODE_ANGLES.map(function(deg, i){
+    var rad = deg * Math.PI / 180;
+    var isFlagged = flaggedIdx.indexOf(i) !== -1;
+    return {
+      x: (100 + 62 * Math.cos(rad)).toFixed(0),
+      y: (130 + 78 * Math.sin(rad)).toFixed(0),
+      labelX: (100 + 80 * Math.cos(rad)).toFixed(0),
+      labelY: (130 + 97 * Math.sin(rad)).toFixed(0),
+      code: SCAN_NODE_CODES[i],
+      delay: (i * 0.35).toFixed(2),
+      color: isFlagged ? '#B23B2E' : '#4A9E6E',
+      lineColor: isFlagged ? '#B23B2E' : '#2A2F3A',
+      labelColor: isFlagged ? '#B23B2E' : '#4A4F5C',
+      pulseAnim: isFlagged ? 'flagPulse 6s ease-in-out infinite' : 'nodeGlow 8.5s ease-in-out infinite',
+      isFlagged: isFlagged,
+    };
+  });
+}
+const KINETIC_WORDS = ['Fair', 'Accountable', 'Explainable'];
+const HUB_STATUSES = ['AUDIT', 'SCAN', 'ANALYZE', 'FLAG'];
+const REG_ROW_CODES = ['EU', 'US', 'UK', 'CH', 'CN', 'CA', 'SG', 'BR', 'IN', 'JP', 'AU', 'KR', 'MX', 'ZA', 'AE'];
+function regRowsForCycle(cycle) {
+  var statuses = ['NEW RULE', 'AMENDED', 'IN FORCE'];
+  return REG_ROW_CODES.map(function(code, i){
+    var status = statuses[(i + cycle) % 3];
+    var color = status === 'NEW RULE' ? '#B23B2E' : (status === 'AMENDED' ? '#C98A2E' : '#4A9E6E');
+    var width = 32 + ((i * 41 + cycle * 23) % 58);
+    var markerPos = status === 'NEW RULE' ? 4 : (status === 'AMENDED' ? 50 : 96);
+    return { code: code, status: status, color: color, width: width, markerPos: markerPos };
+  });
+}
+const REG_TICKER = [
+  { time: '14:22:11', label: 'EU AI Act \u2014 Art. 10 guidance', tag: 'AMENDED', tagColor: '#C98A2E' },
+  { time: '14:21:40', label: 'US NIST AI RMF \u2014 profile update', tag: 'NEW RULE', tagColor: '#E8785A' },
+  { time: '14:20:58', label: 'UK AI White Paper \u2014 position', tag: 'IN FORCE', tagColor: '#4A9E6E' },
+  { time: '14:20:12', label: 'Swiss nDSG \u2014 enforcement note', tag: 'IN FORCE', tagColor: '#4A9E6E' },
+  { time: '14:19:33', label: 'Canada AIDA \u2014 committee review', tag: 'AMENDED', tagColor: '#C98A2E' },
+  { time: '14:18:57', label: 'Singapore Model AI Governance', tag: 'NEW RULE', tagColor: '#E8785A' },
+];
+const REG_LOG_MESSAGES = [
+  'mapping obligation to AI Act Annex III\u2026',
+  'cross-referencing enforcement precedent\u2026',
+  'checking conformity deadline drift\u2026',
+  'syncing country taxonomy\u2026',
+];
+const HUB_LOG_MESSAGES = [
+  'cross-referencing prior disparity findings…',
+  'sampling model outputs across protected attributes…',
+  'computing subgroup error-rate deltas…',
+  'matching pattern against registry precedent…',
+];
+const COMBINED_LOG_MESSAGES = HUB_LOG_MESSAGES.concat(REG_LOG_MESSAGES);
+
+const SCAN_TICKER = [
+  { time: '14:22:03', label: 'Hiring model — resume screen', tag: 'FLAGGED', tagColor: '#E8785A' },
+  { time: '14:21:47', label: 'Credit scoring — loan approval', tag: 'UNDER REVIEW', tagColor: '#C98A2E' },
+  { time: '14:21:12', label: 'Facial recognition — policing', tag: 'FLAGGED', tagColor: '#E8785A' },
+  { time: '14:20:58', label: 'Healthcare triage algorithm', tag: 'CLEARED', tagColor: '#4A9E6E' },
+  { time: '14:20:31', label: 'Content moderation model', tag: 'FLAGGED', tagColor: '#E8785A' },
+  { time: '14:19:56', label: 'Benefits eligibility engine', tag: 'UNDER REVIEW', tagColor: '#C98A2E' },
+];
+const COMBINED_TICKER = [SCAN_TICKER[0], REG_TICKER[0], SCAN_TICKER[1], REG_TICKER[1], SCAN_TICKER[2], REG_TICKER[2], SCAN_TICKER[3], REG_TICKER[3], SCAN_TICKER[4], REG_TICKER[4], SCAN_TICKER[5], REG_TICKER[5]];
+
+// Documented-case counts per sector, hand-tallied from the CASES list above (index-aligned with SECTORS).
+const SECTOR_CASE_COUNTS = [2, 0, 2, 2, 0, 4, 1, 1, 0, 0, 0, 0];
+
+const WORK_CYCLE = [
+  { num: '1', group: 'WE PUBLISH', name: 'Registry', desc: 'Records what happened — first-person accounts, anonymous by default, verified before publication.', href: 'Registry.dc.html', color: '#8E2E24' },
+  { num: '2', group: 'WE PUBLISH', name: 'Research', desc: 'Argues what is true — turning that evidence base into studies with a stated method.', href: 'Research.dc.html', color: '#7A5C3E' },
+  { num: '3', group: 'WE PROVIDE', name: 'Intelligence Hub', desc: 'Tracks what the law is — a live reference for AI rules, enforcement and standards.', href: 'IntelligenceHub.dc.html', color: '#2F5D62' },
+  { num: '4', group: 'WE PROVIDE', name: 'Advisory', desc: 'Judges one system, at one date — independent audits and conformity assessment.', href: 'Advisory.dc.html', color: '#B23B2E' },
+];
+
+class Component extends DCLogic {
+  state = { activeCase: 0, servicesMenuOpen: false, activeSectorIdx: null, hoveredSectorIdx: null, scanCycle: 0, scanCount: 128940, regCount: 41230, hubStatus: 0, kineticIdx: 0, subscribed: false };
+
+  componentDidMount() {
+    this._onKeyDown = (e) => {
+      if (e.key === 'Escape') { this.setState({ activeSectorIdx: null, servicesMenuOpen: false }); }
+    };
+    document.addEventListener('keydown', this._onKeyDown);
+
+    var tries = 0;
+    var retry = function(){
+      tries++;
+      if (window.__setupCounters) { window.__setupCounters(); }
+      if (tries < 10) { requestAnimationFrame(retry); }
+    };
+    requestAnimationFrame(retry);
+
+    this._scanInterval = setInterval(() => {
+      this.setState(function(s){ return { scanCycle: s.scanCycle + 1, hubStatus: (s.hubStatus + 1) % 4 }; });
+    }, 2600);
+    this._startCaseInterval();
+    this._kineticInterval = setInterval(() => {
+      this.setState(function(s){ return { kineticIdx: (s.kineticIdx + 1) % KINETIC_WORDS.length }; });
+    }, 4200);
+  }
+
+  _startCaseInterval() {
+    if (this._caseInterval) clearInterval(this._caseInterval);
+    this._caseInterval = setInterval(() => {
+      this.setState(function(s){ var cur = s.activeCase === null ? 0 : s.activeCase; return { activeCase: (cur + 1) % CASES.length }; });
+    }, 4200);
+  }
+
+  componentWillUnmount() {
+    if (this._scanInterval) clearInterval(this._scanInterval);
+    if (this._caseInterval) clearInterval(this._caseInterval);
+    if (this._kineticInterval) clearInterval(this._kineticInterval);
+    if (this._onKeyDown) document.removeEventListener('keydown', this._onKeyDown);
+  }
+
+  renderVals() {
+    const activeIdx = this.state.activeCase === null ? 0 : this.state.activeCase;
+    const cases = CASES.map((c, i) => ({
+      ...c,
+      year: c.place.split('·')[1] ? c.place.split('·')[1].trim() : '',
+      shortTitle: c.title.length > 40 ? c.title.slice(0, 40) + '…' : c.title,
+      cardBg: i === activeIdx ? '#B23B2E' : '#F6F3EC',
+      cardBorder: i === activeIdx ? '#B23B2E' : '#DCD6C8',
+      yearColor: i === activeIdx ? '#F6F3EC' : '#161A22',
+      titleColor: i === activeIdx ? '#161A22' : '#4A4F5C',
+      lineColor: i === activeIdx ? '#B23B2E' : '#DCD6C8',
+      cardShadow: i === activeIdx ? '0 4px 12px rgba(178,59,46,0.35)' : 'none',
+      pingAnim: i === activeIdx ? 'pingRing 1.8s ease-out infinite' : 'none',
+      nx: (50 + 38 * Math.cos(CASE_ANGLES[i])).toFixed(1),
+      ny: (50 + 34 * Math.sin(CASE_ANGLES[i])).toFixed(1),
+      lny: (50 + 28 * Math.sin(CASE_ANGLES[i])).toFixed(1),
+      lnx: (50 + 31 * Math.cos(CASE_ANGLES[i])).toFixed(1),
+      labelDy: (Math.sin(CASE_ANGLES[i]) * 38).toFixed(0),
+      labelAlign: Math.cos(CASE_ANGLES[i]) > 0.25 ? 'left' : (Math.cos(CASE_ANGLES[i]) < -0.25 ? 'right' : 'center'),
+      labelTx: Math.cos(CASE_ANGLES[i]) > 0.25
+        ? `calc(${(Math.cos(CASE_ANGLES[i]) * 30).toFixed(0)}px)`
+        : (Math.cos(CASE_ANGLES[i]) < -0.25 ? `calc(-120px + ${(Math.cos(CASE_ANGLES[i]) * 30).toFixed(0)}px)` : `calc(-50% + ${(Math.cos(CASE_ANGLES[i]) * 30).toFixed(0)}px)`),
+      select: () => { this.setState({ activeCase: i }); this._startCaseInterval(); },
+      selectKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ activeCase: i }); this._startCaseInterval(); } },
+      ariaLabel: 'Case ' + (i + 1) + ' of ' + CASES.length + ': ' + c.title,
+      isActive: i === activeIdx,
+    }));
+    const activeCase = CASES[activeIdx];
+
+    const sectors = SECTORS.map((sec, i) => {
+      const caseCount = SECTOR_CASE_COUNTS[i] || 0;
+      return {
+        ...sec,
+        numLabel: String(i + 1).padStart(2, '0'),
+        openDetail: () => this.setState({ activeSectorIdx: i }),
+        isHiring: i === 0, isCredit: i === 1, isHealthcare: i === 2, isJustice: i === 3,
+        isEducation: i === 4, isPublic: i === 5, isHousing: i === 6, isSurveillance: i === 7,
+        isGenerative: i === 8, isMobility: i === 9, isEnergy: i === 10, isDefence: i === 11,
+        caseCount,
+        hasCase: caseCount > 0,
+        casePlural: caseCount === 1 ? '' : 's',
+        iconBg: caseCount > 0 ? '#B23B2E' : '#8E2E24',
+        iconGlow: caseCount > 0 ? `0 0 ${10 + caseCount * 4}px rgba(178,59,46,${(0.2 + caseCount * 0.08).toFixed(2)})` : 'none',
+      };
+    });
+    const activeSector = this.state.activeSectorIdx !== null ? SECTORS[this.state.activeSectorIdx] : null;
+
+    return {
+      cases,
+      activeCase,
+      arms: ARMS,
+      sectors,
+      activeSector,
+      closeSectorDetail: () => this.setState({ activeSectorIdx: null }),
+      stopPropagation: (e) => e.stopPropagation(),
+      workCycle: WORK_CYCLE.map(function(wc, i){ return Object.assign({}, wc, { pulseDelay: (i * 1.1).toFixed(1) }); }),
+      scanFlags: scanFlagsForCycle(this.state.scanCycle),
+      scanFlaggedCount: scanFlagsForCycle(this.state.scanCycle).filter(function(f){ return f.color === '#B23B2E'; }).length,
+      scanClearCount: scanFlagsForCycle(this.state.scanCycle).filter(function(f){ return f.color !== '#B23B2E'; }).length,
+      regRows: regRowsForCycle(this.state.scanCycle),
+      regNewRuleCount: regRowsForCycle(this.state.scanCycle).filter(function(r){ return r.status === 'NEW RULE'; }).length,
+      regInForceCount: regRowsForCycle(this.state.scanCycle).filter(function(r){ return r.status === 'IN FORCE'; }).length,
+      scanTicker: SCAN_TICKER,
+      regTicker: REG_TICKER,
+      hubStatusLabel: HUB_STATUSES[this.state.hubStatus],
+      hubLogMessage: COMBINED_LOG_MESSAGES[this.state.hubStatus % COMBINED_LOG_MESSAGES.length],
+      scanCountLabel: this.state.scanCount.toLocaleString(),
+      regCountLabel: this.state.regCount.toLocaleString(),
+      kineticWord: KINETIC_WORDS[this.state.kineticIdx],
+      servicesMenuOpen: this.state.servicesMenuOpen,
+      openServicesMenu: () => this.setState({ servicesMenuOpen: true }),
+      closeServicesMenu: () => this.setState({ servicesMenuOpen: false }),
+      subscribed: this.state.subscribed,
+      notSubscribed: !this.state.subscribed,
+      subscribeSubmit: (e) => { e.preventDefault(); this.setState({ subscribed: true }); },
+    };
+  }
+}
+
+</script>
+</body>
+</html>

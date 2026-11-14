@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "title": "Regulation & policy",
+      "items": [
+        "EU AI Act implementation & enforcement",
+        "Public-sector AI procurement rules",
+        "Cross-border AI accountability"
+      ]
+    },
+    {
+      "title": "Discrimination & fairness",
+      "items": [
+        "Hiring, credit, welfare, healthcare",
+        "Gender, race and disability bias",
+        "Facial recognition & policing"
+      ]
+    },
+    {
+      "title": "Audit & methodology",
+      "items": [
+        "Independent audits of high-risk AI",
+        "Bias measurement methodology",
+        "Model & dataset documentation"
+      ]
+    },
+    {
+      "title": "Incidents & accountability",
+      "items": [
+        "Incident reporting frameworks",
+        "Redress for affected individuals",
+        "Corporate transparency reports"
+      ]
+    }
+  ]
+}

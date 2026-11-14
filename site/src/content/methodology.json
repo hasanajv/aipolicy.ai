@@ -1,0 +1,78 @@
+{
+  "stages": [
+    {
+      "num": "01",
+      "title": "Received",
+      "desc": "The report is stored and the reporter is given a claim code. No account, no email required. The code is the only handle — for status, for follow-up questions, and for withdrawing the report entirely."
+    },
+    {
+      "num": "02",
+      "title": "Screened",
+      "desc": "Automated checks look for spam, near-duplicates and signs of coordinated submission. These checks flag and group; they never reject. Anything they raise goes to a person."
+    },
+    {
+      "num": "03",
+      "title": "Triaged",
+      "desc": "An analyst confirms the sector, assesses plausibility, and decides whether the report stands alone or belongs with others describing the same system or pattern."
+    },
+    {
+      "num": "04",
+      "title": "Verified",
+      "desc": "Evidence is examined, corroboration is sought from public records, filings and reporting, and a second reviewer must agree before anything is published. Who reviewed, when, and on what basis is recorded."
+    },
+    {
+      "num": "05",
+      "title": "Resolved",
+      "desc": "Published as an anonymised entry, merged into a pattern, held pending further evidence, or declined — with a reason the reporter can read using their claim code."
+    },
+    {
+      "num": "06",
+      "title": "Escalated",
+      "desc": "Where a pattern crosses a defined threshold of independent reports, it becomes a research question or an audit target. The threshold is set in advance, not decided case by case."
+    }
+  ],
+  "levels": [
+    {
+      "num": "1",
+      "name": "Self-reported",
+      "color": "#C98A2E",
+      "desc": "One first-person account, internally consistent, no external corroboration yet. Published only as testimony, never as a finding."
+    },
+    {
+      "num": "2",
+      "name": "Documented",
+      "color": "#B23B2E",
+      "desc": "Supported by primary documents the reporter holds — a decision letter, a screenshot, correspondence — reviewed by an analyst."
+    },
+    {
+      "num": "3",
+      "name": "Corroborated",
+      "color": "#7A5C3E",
+      "desc": "Multiple independent reports, or one report plus an external source such as a filing, a regulator action or published reporting."
+    },
+    {
+      "num": "4",
+      "name": "Independently confirmed",
+      "color": "#2F5D62",
+      "desc": "Verified against the system itself or its documentation — through testing, disclosure, regulatory record or the operator’s own admission."
+    }
+  ],
+  "limits": [
+    {
+      "title": "A registry is not a representative sample.",
+      "desc": "People who know they were harmed by an algorithm are a small and non-random subset of those who were. Our corpus shows where harm surfaces, not how often it occurs. We do not compute population rates from it, and any figure we publish states what it is a count of."
+    },
+    {
+      "title": "There is no single correct definition of fairness.",
+      "desc": "Equalised error rates, calibration and predictive parity cannot generally all be satisfied at once, and choosing between them is a normative decision rather than a technical one. We state which criterion an assessment uses and why, instead of reporting an unqualified verdict of \"fair\" or \"biased\"."
+    },
+    {
+      "title": "We do not certify systems.",
+      "desc": "Our audits are opinions on evidence available at a point in time, under a stated method. They are not certifications, not guarantees of legal compliance, and not transferable to a modified model. Where a formal certification is required, that is the role of an accredited body."
+    },
+    {
+      "title": "A single report is not proof of discrimination.",
+      "desc": "One account establishes that something happened to someone. Establishing that a system treats a protected group differently requires many observations, a defined comparison group, and a stated method. We separate testimony from finding in every publication."
+    }
+  ]
+}

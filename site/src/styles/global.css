@@ -1,0 +1,160 @@
+/* Global styles shared by every page (lifted from the common <helmet> block of the design references). */
+:root {
+  --paper: #F6F3EC;
+  --paper-2: #EFEAE0;
+  --paper-3: #EDE8DB;
+  --ink: #161A22;
+  --body: #3A3F4B;
+  --muted: #4A4F5C;
+  --rule: #DCD6C8;
+  --red: #B23B2E;
+  --red-hover: #8E2E24;
+  --red-on-dark: #E8785A;
+  --teal: #2F5D62;
+  --brown: #7A5C3E;
+  --mono: 'SF Mono', 'Roboto Mono', monospace;
+}
+
+body { margin:0; background:#F6F3EC; color:#161A22; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:#B23B2E; }
+a:hover { color:#8E2E24; }
+::selection { background:#B23B2E; color:#F6F3EC; }
+
+.skip-link { position:absolute; left:-9999px; top:0; z-index:1000; background:#161A22; color:#F6F3EC; font-family:'Sora',sans-serif; font-size:13px; font-weight:700; padding:12px 18px; text-decoration:none; }
+.skip-link:focus { left:12px; top:12px; color:#F6F3EC; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+
+.footer-link:hover { color:#B23B2E !important; }
+a:hover .cta-arrow { transform:translateX(3px); }
+
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+}
+
+@page { margin: 18mm 16mm; }
+@media print {
+  header, footer, .aipolicy-cookie-banner, .skip-link, .mobile-menu, [data-no-print] { display:none !important; }
+  html { font-size: 11pt; }
+  body { overflow: visible !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+  p, li, blockquote, img, svg { break-inside: avoid; page-break-inside: avoid; }
+  section { padding-top: 12pt !important; padding-bottom: 12pt !important; }
+  /* Printed pages are read offline: show where external links go. */
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
+  main a[href^="mailto:"]::after { content: ""; }
+  /* Dark sections use light text on screen; on paper everything is ink on white. */
+  [style*="background:#161A22"], [style*="background:#161A22"] * { color: #161A22 !important; border-color: #BBB !important; }
+  [style*="color:#C9CDD6"], [style*="color:#8890A0"], [style*="color:#A8AEBA"], [style*="color:#C7CBD6"] { color: #3A3F4B !important; }
+  body { background:#fff !important; color:#000 !important; }
+  a { color:#000 !important; text-decoration:underline !important; }
+  section, main, div { background:transparent !important; box-shadow:none !important; }
+}
+
+/* ------------------------------------------------------------------------------------------
+   Design polish layer (Nov 2026). Many components carry inline styles from the design files,
+   so a few rules below use !important deliberately to set interaction states on top of them.
+   ------------------------------------------------------------------------------------------ */
+
+/* Page frame */
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { overflow-x: clip; overflow-wrap: break-word; font-kerning: normal; text-rendering: optimizeLegibility; font-synthesis: none; }
+main:focus { outline: none; }
+
+/* Typography */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: color 0.15s ease, text-decoration-color 0.15s ease; }
+a:hover { text-decoration-thickness: 1.5px; }
+strong { font-weight: 700; }
+
+/* Form fields: one consistent, branded treatment (data-bare opts out: inputs inside a styled search pill) */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([data-bare]), select, textarea {
+  border-radius: 2px;
+  background-color: #FCFBF7 !important; /* fields read as fields on every card colour */
+  color: #161A22;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([data-bare]):hover, select:hover, textarea:hover { border-color: #B9B1A1 !important; }
+input:not([type="checkbox"]):not([type="radio"]):not([data-bare]):focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #161A22 !important;
+  box-shadow: 0 0 0 3px rgba(178, 59, 46, 0.18);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+input::placeholder, textarea::placeholder { color: #8A8F9A; opacity: 1; }
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23161A22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 12px 8px !important;
+  padding-right: 40px !important;
+  cursor: pointer;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: #B23B2E; width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+textarea { resize: vertical; min-height: 7em; }
+/* iOS zooms the page when a field under 16px gets focus */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+}
+
+/* Buttons and button-like links */
+button { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), a { transition-property: color, background-color, border-color, box-shadow, transform, opacity; transition-duration: 0.18s; transition-timing-function: ease; }
+button:not(:disabled):active, a[style*="padding:1"]:active { transform: translateY(1px); }
+button:disabled, button[aria-busy="true"] { cursor: not-allowed; }
+a[style*="background:#B23B2E"]:hover { background: #8E2E24 !important; color: #F6F3EC !important; }
+a[style*="background:#161A22"]:hover { background: #2A2F3A !important; color: #F6F3EC !important; }
+button[type="submit"][style*="background:#161A22"]:not(:disabled):hover,
+button[style*="background:#161A22"][style*="color:#F6F3EC"]:not(:disabled):hover { background: #2A2F3A !important; }
+button[style*="background:#B23B2E"]:not(:disabled):hover { background: #8E2E24 !important; }
+
+/* Tabular figures for statistics set in the mono face */
+[style*="Roboto Mono"] { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  button:not(:disabled):active, a:active { transform: none !important; }
+}
+
+/* ---------- App build (PUBLIC_APP=1): same design, native-style chrome ---------- */
+.is-app body { padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color:transparent; }
+.is-app .site-header { padding-top:env(safe-area-inset-top, 0px); }
+.is-app .site-nav, .is-app .menu-toggle, .is-app .mobile-menu, .is-app .site-header__actions .btn-primary { display:none !important; }
+html.is-app .site-header .site-header__actions { display:flex !important; }
+.is-app .site-header__actions .icon-btn { width:38px !important; height:38px !important; background:#FFFFFF; }
+.is-app .site-header__bar { padding:12px 20px !important; }
+.is-app .site-header__logo svg, .is-app .site-header__logo img { max-height:34px; width:auto; }
+
+/* App-only screens (My reports, More) */
+  .app-screen { max-width:640px; margin:0 auto; padding:4px 20px 40px; }
+  .app-h1 { font-family:'Sora',sans-serif; font-weight:800; letter-spacing:-.02em; font-size:34px; margin:12px 0 18px; }
+  .app-group { margin-bottom:22px; }
+  .app-group__title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:#4A4F5C; margin:0 0 8px; }
+  .app-list { list-style:none; margin:0; padding:0; border:1px solid #DCD6C8; background:#FFFFFF; border-radius:16px; overflow:hidden; }
+  .app-list li + li { border-top:1px solid #EDE8DB; }
+  .app-list a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 16px; min-height:48px; box-sizing:border-box; text-decoration:none; color:#161A22; font-size:15px; font-weight:500; }
+  .app-list a span { color:#4A4F5C; font-size:20px; line-height:1; }
+  .app-list a:active { background:#EFEAE0; }
+  .app-fine { font-size:12px; color:#4A4F5C; line-height:1.6; margin:8px 0 0; }
+
+/* App: native-feeling scroll — no visible scrollbars, no reading-progress bar, momentum scrolling,
+   and cross-page transitions instead of a white flash between screens. */
+.is-app, .is-app body { scrollbar-width:none; -ms-overflow-style:none; }
+.is-app::-webkit-scrollbar, .is-app body::-webkit-scrollbar, .is-app *::-webkit-scrollbar { display:none; width:0; height:0; }
+.is-app body { -webkit-overflow-scrolling:touch; overscroll-behavior-x:none; text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+.is-app .site-header { view-transition-name:app-header; }
+.is-app a, .is-app button { -webkit-touch-callout:none; touch-action:manipulation; }
+
+.app-account { display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; text-decoration:none; color:#F6F3EC !important; background:#161A22; border-radius:16px; padding:16px; margin:0 0 24px; }
+.app-account__icon { width:44px; height:44px; border-radius:50%; background:#B23B2E; display:flex; align-items:center; justify-content:center; }
+.app-account__label { font-size:16px; font-weight:700; }
+.app-account__go { font-size:24px; color:#8D93A3; }
+.app-fine a { color:#B23B2E; }

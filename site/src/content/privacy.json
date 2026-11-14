@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "label": "AI Bias Registry submissions",
+      "text": "only what you choose to enter. You may submit anonymously. We do not require an email address. Submissions are stored to support research, regulatory intelligence and public accountability."
+    },
+    {
+      "label": "Contact form",
+      "text": "name, email, organisation and message you send us, used only to respond to your enquiry."
+    },
+    {
+      "label": "Newsletter",
+      "text": "your email address, used solely to send the aipolicy briefing. Unsubscribe at any time."
+    },
+    {
+      "label": "Abuse-prevention signals",
+      "text": "a salted hash of your IP address and a Cloudflare Turnstile result are stored for up to 48 hours to block automated abuse."
+    },
+    {
+      "label": "Server logs",
+      "text": "minimal request logs kept for security and operations."
+    }
+  ]
+}

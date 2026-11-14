@@ -1,0 +1,71 @@
+---
+/** App-only bottom navigation. The centre tab is the aipolicy mark (the app icon) and opens Experiments. */
+import app from '../content/app.json';
+interface Props { active?: string }
+const { active } = Astro.props;
+const path = Astro.url.pathname;
+const current = (id: string, href: string) =>
+  id === 'home' ? path === '/' : id === 'bias' ? path === href || path.startsWith('/report-bias/')
+  : id === 'news' ? path === href || path === '/app/experiments/' : path === href;
+void active;
+const icons: Record<string, string> = {
+  home: '<path d="M3.5 9.5 10 4l6.5 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-4V17H4.5a1 1 0 0 1-1-1z"/>',
+  bias: '<path d="M10 2.8 16 5v4.6c0 3.7-2.5 6.4-6 7.6-3.5-1.2-6-3.9-6-7.6V5z"/><path d="M10 7v3.6"/><circle cx="10" cy="13.2" r=".6" fill="currentColor"/>',
+  hub: '<circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c1.9 1.8 1.9 11.2 0 13M10 3.5c-1.9 1.8-1.9 11.2 0 13"/>',
+  more: '<circle cx="5" cy="10" r="1.2"/><circle cx="10" cy="10" r="1.2"/><circle cx="15" cy="10" r="1.2"/>',
+};
+---
+<nav class="app-tabs" aria-label="App">
+  {app.tabs.map((t) => t.center ? (
+    <a href={t.href} class="app-tab app-tab--center" aria-current={current(t.id, t.href) ? 'page' : undefined}>
+      <span class="app-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="46" height="46">
+          <rect width="64" height="64" rx="16" fill="#161A22"></rect>
+          <text x="31" y="44" font-family="Sora, sans-serif" font-weight="800" font-size="32" fill="#F6F3EC" text-anchor="middle" letter-spacing="-1">a</text>
+          <rect x="38.5" y="15.5" width="8" height="8" fill="#B23B2E" transform="rotate(45 42.5 19.5)"></rect>
+        </svg>
+      </span>
+      <span class="app-tab__label">{t.label}</span>
+    </a>
+  ) : (
+    <a href={t.href} class="app-tab" aria-current={current(t.id, t.href) ? 'page' : undefined}>
+      <span class="app-tab__icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" set:html={icons[t.id]} />
+      </span>
+      <span class="app-tab__label">{t.label}</span>
+    </a>
+  ))}
+</nav>
+<div class="app-offline" role="status" hidden>{app.offline}</div>
+
+<style>
+  .app-tabs { position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(5,1fr); align-items:start;
+    background:rgba(246,243,236,0.94); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); border-top:1px solid #DCD6C8;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); view-transition-name:app-tabs; }
+  .app-tab { display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 1px; text-decoration:none; color:#4A4F5C; font-size:10px; font-weight:600; letter-spacing:0; text-align:center; line-height:1.15; -webkit-tap-highlight-color:transparent; min-height:44px; justify-content:flex-start; transition:color .15s; }
+  .app-tab__label { max-width:72px; }
+  .app-tab:active .app-tab__icon, .app-tab:active .app-mark { transform:scale(.9); }
+  .app-tab[aria-current="page"] { color:#161A22; }
+  .app-tab[aria-current="page"] .app-tab__icon { color:#B23B2E; }
+  .app-tab__icon { display:flex; height:24px; align-items:center; transition:transform .12s ease; }
+  /* Centre tab: the aipolicy mark, raised above the bar like a primary action. */
+  .app-tab--center { position:relative; }
+  .app-mark { display:block; margin-top:-24px; border-radius:16px; transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 0 0 4px #F6F3EC, 0 10px 22px -6px rgba(22,26,34,.45); }
+  .app-mark svg { display:block; }
+  .app-tab--center[aria-current="page"] .app-mark { box-shadow:0 0 0 4px #F6F3EC, 0 0 0 6px #B23B2E, 0 10px 22px -6px rgba(178,59,46,.5); }
+  .app-tab--center[aria-current="page"] { color:#B23B2E; }
+  .app-offline { position:fixed; left:12px; right:12px; bottom:calc(76px + env(safe-area-inset-bottom, 0px)); z-index:61; background:#161A22; color:#F6F3EC; font-size:13px; line-height:1.45; padding:12px 14px; border-radius:12px; }
+</style>
+
+<script>
+  import { isApp } from '../lib/app-mode.js';
+  const banner = document.querySelector<HTMLElement>('.app-offline');
+  const sync = () => { if (banner) banner.hidden = navigator.onLine; };
+  addEventListener('online', sync); addEventListener('offline', sync); sync();
+  // Offline support for the installable web app. Inside the native shell the files are already on the device.
+  const w = window as unknown as { Capacitor?: unknown };
+  if (isApp && 'serviceWorker' in navigator && !w.Capacitor && location.protocol === 'https:') {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+</script>

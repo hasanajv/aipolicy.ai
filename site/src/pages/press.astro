@@ -1,0 +1,52 @@
+---
+// Recreated from design reference pages/Press.dc.html
+import BaseLayout from '../layouts/BaseLayout.astro';
+import press from '../content/press.json';
+const v = { topics: press.topics };
+---
+<BaseLayout title={"Press & Media Kit — aipolicy"} description={"Press contact, boilerplate and brand assets for journalists covering AI bias and accountability."}>
+<div>
+  
+
+  
+
+  <section style="max-width:1000px; margin:0 auto; padding:88px 32px 64px;">
+    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Press</div>
+    <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(28px,3.8vw,42px); line-height:1.08; margin:0 0 24px;">Press &amp; Media Kit</h1>
+    <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0 0 56px; text-wrap:pretty;">For interviews, briefings or comment on AI bias incidents and regulation, contact <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:48px; margin-bottom:64px; border-top:1px solid #DCD6C8; padding-top:40px;">
+      <div>
+        <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:12px;">Organisation boilerplate</div>
+        <p style="font-size:15.5px; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;">aipolicy — the independent institute for AI accountability and policy intelligence — is an independent initiative for AI bias auditing, research built for peer review, regulatory intelligence and a global incident registry in development. Headquartered in Bern, Switzerland, aipolicy is designed to serve private companies, public institutions, European universities and individuals affected by algorithmic decisions.</p>
+      </div>
+      <div>
+        <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:12px;">Founder</div>
+        <p style="font-size:15.5px; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">Dr. Valon Hasanaj</strong> — Founder &amp; CEO. Research and advisory work on algorithmic fairness, EU AI Act compliance, and audit methodologies.</p>
+      </div>
+    </div>
+
+    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:24px;">Brand assets</div>
+    <div style="border:1px dashed #DCD6C8; padding:40px 32px; margin-bottom:64px; text-align:center;">
+      <p style="font-size:15px; color:#4A4F5C; margin:0;">Logo files and screenshots will be published here shortly. Email <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a> for brand assets in the meantime.</p>
+    </div>
+
+    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:24px;">Topics we comment on</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:1px; background:#DCD6C8; border:1px solid #DCD6C8;">
+      {(v.topics ?? []).map((t, $index) => (<Fragment>
+        <div style="background:#F6F3EC; padding:24px;">
+          <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:17px; margin:0 0 12px;">{t?.title}</h2>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            {(t?.items ?? []).map((i, $index) => (<Fragment>
+              <div style="font-size:14px; color:#4A4F5C;">— {i}</div>
+            </Fragment>))}
+          </div>
+        </div>
+      </Fragment>))}
+    </div>
+  </section>
+
+  
+</div>
+
+</BaseLayout>

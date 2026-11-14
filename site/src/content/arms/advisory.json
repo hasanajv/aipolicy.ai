@@ -1,0 +1,135 @@
+{
+  "header": {
+    "num": "04",
+    "kicker": "Independent bias audits",
+    "armName": "aipolicy Advisory",
+    "intro": "Independent, methodology-driven AI bias audits, risk assessments and remediation consulting for private companies, public institutions and multilateral organisations — spanning every major legal framework, not only the EU AI Act.",
+    "whoTagline": "Independent. Defensible to regulators, courts and peer review.",
+    "accentColor": "#B23B2E",
+    "visual": "advisory"
+  },
+  "capabilities": [
+    {
+      "n": "01",
+      "text": "Bias and fairness audits across hiring, credit, healthcare, justice and public services",
+      "detail": "Our auditors combine statistical disparate-impact testing with qualitative review of decision logic, sampling real cases across protected characteristics to establish whether outcomes differ in ways the underlying data cannot justify. Findings are delivered as a signed report suitable for internal governance, regulators or litigation."
+    },
+    {
+      "n": "02",
+      "text": "Regulatory conformity assessments — EU AI Act, Swiss nDSG, US and global frameworks",
+      "detail": "We map your system against the specific obligations of each applicable regime — risk classification and technical documentation under the EU AI Act, data-protection impact assessments under Swiss nDSG and GDPR, and sector rules in the US and beyond — and flag concrete gaps ahead of enforcement deadlines."
+    },
+    {
+      "n": "03",
+      "text": "Pre- and post-deployment monitoring for private and public institutions",
+      "detail": "Bias is rarely static: models drift as populations, inputs and business rules change. We establish a monitoring cadence with defined fairness thresholds and escalation triggers so that regressions are caught before they compound into large-scale harm."
+    },
+    {
+      "n": "04",
+      "text": "Counterfactual fairness testing and proxy-variable detection",
+      "detail": "We systematically vary protected attributes (directly or through matched counterfactual profiles) to see whether outcomes change, and trace correlated variables — postcode, name, browsing pattern — that can silently reintroduce bias a model was designed to exclude."
+    },
+    {
+      "n": "05",
+      "text": "Expert-witness reports and DPIA support for courts and regulators",
+      "detail": "When a case turns on whether an algorithm behaved unlawfully, our reports are built to withstand cross-examination: documented methodology, reproducible statistics and plain-language conclusions suitable for judges, regulators and non-technical juries."
+    },
+    {
+      "n": "06",
+      "text": "Board education and vendor due-diligence for third-party AI systems",
+      "detail": "Executive teams are increasingly liable for AI decisions they did not build. We run board-level briefings on algorithmic risk and conduct due-diligence reviews of vendor AI systems before procurement, so liability is identified before a contract is signed."
+    }
+  ],
+  "whoFor": [
+    "Frontier AI labs deploying high-stakes models",
+    "Banks, insurers and healthcare providers",
+    "Public institutions and regulators",
+    "HR, legal, compliance and DEI leaders"
+  ],
+  "steps": [
+    {
+      "n": "01",
+      "title": "Scope",
+      "desc": "Identify the model, decision boundary, protected attributes and legal regime.",
+      "detail": "We begin with a scoping workshop to pin down exactly which model or decision pipeline is in scope, which protected characteristics are relevant in the deployment country, and which legal regime — EU AI Act, US state law, or another — governs the engagement."
+    },
+    {
+      "n": "02",
+      "title": "Data audit",
+      "desc": "Trace lineage, sampling, labelling and proxy variables.",
+      "detail": "Auditors trace the full data lineage feeding the model: how training data was sampled, who labelled it and under what guidelines, and which input variables could act as statistical proxies for protected characteristics even if those characteristics are not explicitly used."
+    },
+    {
+      "n": "03",
+      "title": "Measure",
+      "desc": "Run statistical and counterfactual fairness tests across groups.",
+      "detail": "We run a battery of statistical fairness tests (disparate impact, equalised odds, calibration) alongside counterfactual testing — varying protected attributes in matched profiles — to quantify whether and how much outcomes differ across groups. Because these fairness criteria can mathematically conflict with one another, we select and weight metrics against the specific legal standard and context at hand, rather than optimising for a single definition of fairness in isolation."
+    },
+    {
+      "n": "04",
+      "title": "Remediate",
+      "desc": "Recommend technical, process and governance changes with a delivery roadmap.",
+      "detail": "Findings are translated into a prioritised remediation roadmap covering model retraining, threshold adjustments, human-review triggers and governance changes, sequenced by risk and implementation effort so your team can act immediately."
+    },
+    {
+      "n": "05",
+      "title": "Certify",
+      "desc": "Issue a signed report mapped to EU AI Act, ISO/IEC 42001 and NIST AI RMF.",
+      "detail": "The engagement concludes with a signed audit report explicitly mapped to the clauses of the EU AI Act, ISO/IEC 42001 and NIST AI RMF that it satisfies — a document designed to be presented directly to regulators, boards or courts."
+    }
+  ],
+  "workstreams": [
+    {
+      "title": "Audit engagements",
+      "tag": "In development",
+      "desc": "Public summaries of completed independent audits will be listed here as they are released.",
+      "detail": "Each summary will include the sector audited, the fairness metrics applied, and a high-level account of findings and remediation — enough for peers and regulators to gauge our methodology without exposing confidential client detail."
+    },
+    {
+      "title": "Certifications (in development)",
+      "tag": "In development",
+      "desc": "A practitioner certification programme is in development. Details and enrolment will be published here once it launches.",
+      "detail": "The programme will train internal auditors, compliance officers and consultants to run aipolicy-standard bias audits independently, with a credential recognised by the institutions we already work with."
+    },
+    {
+      "title": "Workshop programme",
+      "tag": "In development",
+      "desc": "Upcoming open-enrolment workshops, executive briefings and train-the-auditor bootcamps.",
+      "detail": "Sessions range from half-day executive briefings on algorithmic risk to multi-day, hands-on bootcamps for technical teams learning to run fairness tests on their own systems."
+    }
+  ],
+  "otherArms": [
+    {
+      "accent": "#8E2E24",
+      "num": "01",
+      "name": "aipolicy Registry",
+      "href": "/registry/"
+    },
+    {
+      "accent": "#7A5C3E",
+      "num": "02",
+      "name": "aipolicy Research",
+      "href": "/research/"
+    },
+    {
+      "accent": "#2F5D62",
+      "num": "03",
+      "name": "aipolicy Intelligence Hub",
+      "href": "/intelligence-hub/"
+    }
+  ],
+  "stats": [
+    {
+      "value": "6",
+      "label": "core audit capabilities"
+    },
+    {
+      "value": "5-step",
+      "label": "audit protocol"
+    },
+    {
+      "value": "7+",
+      "label": "frameworks mapped (AI Act, ISO 42001, NIST…)"
+    }
+  ]
+}

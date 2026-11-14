@@ -1,0 +1,19 @@
+# Local development: database + API. Usage: docker compose up
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: aipolicy
+      POSTGRES_PASSWORD: aipolicy
+      POSTGRES_DB: aipolicy
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://aipolicy:aipolicy@db:5432/aipolicy
+    ports: ["8787:8787"]
+    depends_on: [db]
+volumes:
+  pgdata:

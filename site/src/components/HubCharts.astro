@@ -1,0 +1,147 @@
+---
+/**
+ * Intelligence Hub — trend charts (website page and the app's AI Hub tab).
+ * Built from the corpus documents in content/arms/intelligence-hub.json. Today that is the sample set,
+ * so the section is labelled as sample shapes (content rule 5). When the corpus API is live, pass its
+ * documents in as `docs` and the charts follow.
+ * Form: one magnitude per category → single-hue bars (no legend; the title names the series).
+ */
+import hub from '../content/arms/intelligence-hub.json';
+import C from '../content/hub-charts.json';
+interface Doc { date: string; stage: string; type: string; country: string }
+interface Props { docs?: Doc[] }
+const docs: Doc[] = Astro.props.docs ?? hub.seedDocs;
+
+const count = (key: (d: Doc) => string) => {
+  const m = new Map<string, number>();
+  for (const d of docs) m.set(key(d), (m.get(key(d)) ?? 0) + 1);
+  return m;
+};
+const byYear = [...count((d) => d.date.slice(0, 4))].sort((a, b) => a[0].localeCompare(b[0]));
+const byStage = [...count((d) => d.stage)].sort((a, b) => b[1] - a[1]);
+const byType = [...count((d) => d.type)].sort((a, b) => b[1] - a[1]);
+const maxY = Math.max(...byYear.map(([, n]) => n));
+const maxS = Math.max(...byStage.map(([, n]) => n), ...byType.map(([, n]) => n));
+const ticks = Array.from({ length: maxY + 1 }, (_, i) => i).filter((i) => i % (maxY > 6 ? 2 : 1) === 0);
+const total = docs.length;
+---
+<section class="hc" aria-labelledby="hc-title">
+  <div class="hc__inner">
+    <div class="hc__head">
+      <p class="hc__eyebrow"><span aria-hidden="true"></span>{C.eyebrow}</p>
+      <h2 id="hc-title" class="hc__title">{C.title}</h2>
+      <p class="hc__note"><span class="hc__tag">{C.sampleTag}</span>{C.note}</p>
+    </div>
+
+    <div class="hc__grid">
+      <figure class="hc__card hc__card--wide">
+        <figcaption class="hc__cap">{C.byYear}<span>{total} {C.documents}</span></figcaption>
+        <div class="hc__cols" role="img" aria-label={`${C.byYear}: ${byYear.map(([y, n]) => `${y} ${n}`).join(', ')}`}>
+          <div class="hc__axis" aria-hidden="true">{ticks.slice().reverse().map((t) => <span style={`bottom:${(t / maxY) * 100}%`}>{t}</span>)}</div>
+          <div class="hc__plot">
+            {ticks.map((t) => <i class="hc__gridline" style={`bottom:${(t / maxY) * 100}%`} aria-hidden="true"></i>)}
+            {byYear.map(([y, n]) => (
+              <div class="hc__col" data-tip={`${y} · ${n} ${C.documents}`}>
+                <span class="hc__bar-v" style={`height:${(n / maxY) * 100}%`}></span>
+                <span class="hc__xl">{y}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </figure>
+
+      {[[C.byStage, byStage], [C.byType, byType]].map(([title, rows]) => (
+        <figure class="hc__card">
+          <figcaption class="hc__cap">{title as string}</figcaption>
+          <ul class="hc__rows">
+            {(rows as [string, number][]).map(([k, n]) => (
+              <li class="hc__row" data-tip={`${k} · ${n} ${C.documents}`}>
+                <span class="hc__rl">{k}<span class="visually-hidden">: {n} {C.documents}</span></span>
+                <span class="hc__track"><span class="hc__bar-h" style={`width:${(n / maxS) * 100}%`}></span></span>
+              </li>
+            ))}
+          </ul>
+        </figure>
+      ))}
+    </div>
+
+    <details class="hc__table">
+      <summary>{C.table}</summary>
+      <div class="hc__tables">
+        {[[C.byYear, byYear], [C.byStage, byStage], [C.byType, byType]].map(([title, rows]) => (
+          <table>
+            <caption>{title as string}</caption>
+            <thead><tr><th scope="col">{C.category}</th><th scope="col">{C.documents}</th></tr></thead>
+            <tbody>{(rows as [string, number][]).map(([k, n]) => <tr><th scope="row">{k}</th><td>{n}</td></tr>)}</tbody>
+          </table>
+        ))}
+      </div>
+    </details>
+  </div>
+  <div class="hc__tip" role="status" aria-live="polite" hidden></div>
+</section>
+
+<style>
+  .hc { --hue:#2F5D62; --hue-hover:#1F4347; background:#F6F3EC; padding:72px 0 56px; border-top:1px solid #DCD6C8; }
+  .hc__inner { max-width:1240px; margin:0 auto; padding:0 32px; }
+  .hc__head { max-width:720px; margin-bottom:28px; }
+  .hc__eyebrow { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#2F5D62; margin:0 0 12px; }
+  .hc__eyebrow span { width:7px; height:7px; border-radius:50%; background:#2F5D62; }
+  .hc__title { font-family:'Sora',sans-serif; font-size:clamp(24px,3vw,34px); font-weight:800; letter-spacing:-.02em; line-height:1.1; margin:0 0 12px; }
+  .hc__note { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:14px; line-height:1.5; color:#4A4F5C; margin:0; }
+  .hc__tag { font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B23B2E; border:1px solid currentColor; border-radius:4px; padding:2px 6px; }
+  .hc__grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+  .hc__card { margin:0; background:#FFFFFF; border:1px solid #DCD6C8; border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .hc__cap { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:14px; font-weight:700; color:#161A22; }
+  .hc__cap span { font-size:12px; font-weight:500; color:#4A4F5C; }
+  /* column chart */
+  .hc__cols { position:relative; display:grid; grid-template-columns:22px 1fr; height:190px; padding-bottom:22px; }
+  .hc__axis { position:relative; }
+  .hc__axis span { position:absolute; right:6px; transform:translateY(50%); font-family:var(--mono); font-size:10px; color:#6F7586; }
+  .hc__plot { position:relative; display:flex; align-items:flex-end; justify-content:space-around; gap:2px; border-bottom:1px solid #C9C2B2; }
+  .hc__gridline { position:absolute; left:0; right:0; height:0; border-top:1px dashed #EDE8DB; }
+  .hc__col { position:relative; z-index:1; flex:1; max-width:56px; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; outline:none; cursor:default; }
+  .hc__bar-v { width:100%; max-width:36px; border-radius:4px 4px 0 0; background:var(--hue); transition:background-color .15s; }
+  .hc__col:hover .hc__bar-v, .hc__col:focus-visible .hc__bar-v { background:var(--hue-hover); }
+  .hc__col:focus-visible { box-shadow:0 0 0 2px #B23B2E; border-radius:4px; }
+  .hc__xl { position:absolute; bottom:-20px; font-family:var(--mono); font-size:11px; color:#4A4F5C; }
+  /* bar lists */
+  .hc__rows { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .hc__row { display:grid; grid-template-columns:minmax(0,46%) 1fr; gap:10px; align-items:center; outline:none; border-radius:6px; }
+  .hc__row:focus-visible { box-shadow:0 0 0 2px #B23B2E; }
+  .hc__rl { font-size:12.5px; color:#3A3F4B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hc__track { height:14px; background:#F1EDE4; border-radius:0 4px 4px 0; }
+  .hc__bar-h { display:block; height:100%; border-radius:0 4px 4px 0; background:var(--hue); transition:background-color .15s; }
+  .hc__row:hover .hc__bar-h, .hc__row:focus-visible .hc__bar-h { background:var(--hue-hover); }
+  /* tooltip */
+  .hc__tip { position:fixed; z-index:90; pointer-events:none; background:#161A22; color:#F6F3EC; font-size:12px; font-weight:600; padding:7px 10px; border-radius:8px; transform:translate(-50%, calc(-100% - 10px)); white-space:nowrap; box-shadow:0 8px 20px -8px rgba(0,0,0,.5); }
+  /* table view */
+  .hc__table { margin-top:16px; }
+  .hc__table summary { cursor:pointer; font-size:13.5px; font-weight:700; color:#2F5D62; }
+  .hc__tables { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:12px; }
+  .hc__tables table { width:100%; border-collapse:collapse; font-size:13px; background:#FFFFFF; border:1px solid #DCD6C8; }
+  .hc__tables caption { text-align:left; font-weight:700; padding:0 0 6px; }
+  .hc__tables th, .hc__tables td { text-align:left; padding:7px 10px; border-top:1px solid #EDE8DB; font-weight:500; }
+  .hc__tables td { text-align:right; font-family:var(--mono); }
+  @media (max-width:900px) { .hc__grid, .hc__tables { grid-template-columns:1fr; } }
+  @media (max-width:640px) { .hc { padding:48px 0 40px; } .hc__inner { padding:0 20px; } }
+</style>
+
+<script>
+  // Hover / focus tooltip for every bar.
+  const tip = document.querySelector<HTMLElement>('.hc__tip');
+  const show = (el: HTMLElement) => {
+    if (!tip) return;
+    const r = el.querySelector<HTMLElement>('.hc__bar-v, .hc__bar-h')!.getBoundingClientRect();
+    tip.textContent = el.dataset.tip || '';
+    tip.style.left = `${r.left + r.width / 2}px`;
+    tip.style.top = `${r.top}px`;
+    tip.hidden = false;
+  };
+  document.querySelectorAll<HTMLElement>('.hc [data-tip]').forEach((el) => {
+    el.addEventListener('mouseenter', () => show(el));
+    el.addEventListener('mouseleave', () => { if (tip) tip.hidden = true; });
+    el.addEventListener('blur', () => { if (tip) tip.hidden = true; });
+  });
+  addEventListener('scroll', () => { if (tip) tip.hidden = true; }, { passive: true });
+</script>

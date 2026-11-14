@@ -1,0 +1,165 @@
+---
+/**
+ * Website home: "Get the app" band, directly under the hero.
+ * Concept: the app as a pocket radar. A live phone (real HTML, the same ScanFeed the app uses — it is
+ * always in sync and never needs re-screenshotting) sits inside a radar sweep that lights up the
+ * jurisdictions it passes. Download goes to /get-app/, which sends each phone to its store.
+ */
+import QRCode from 'qrcode';
+import promo from '../content/app-promo.json';
+import home from '../content/home.json';
+import ScanFeed from './ScanFeed.jsx';
+import Logo from './Logo.astro';
+
+interface Props { level?: 1 | 2 }
+const { level = 2 } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+const site = (Astro.site ?? new URL('https://aipolicy.ai')).origin;
+const qrSvg = await QRCode.toString(site + promo.downloadPath, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#161A22', light: '#0000' } });
+const P = home.page;
+// Jurisdiction blips on the radar: [code, ring 1–3, angle in degrees]. Decorative.
+const blips: [string, number, number][] = [['EU', 2, 20], ['US', 3, 65], ['UK', 1, 110], ['CH', 2, 150], ['SG', 3, 200], ['BR', 1, 240], ['IN', 3, 285], ['JP', 2, 325], ['CA', 3, 350], ['AU', 2, 255]];
+const SWEEP = 8; // seconds per revolution
+---
+<section class="ap" aria-labelledby="ap-title">
+  <div class="ap__inner">
+    <div class="ap__copy">
+      <p class="ap__eyebrow"><span class="ap__dot"></span>{promo.eyebrow}</p>
+      <Heading id="ap-title" class="ap__title">{promo.titleLead} <span>{promo.titleAccent}</span></Heading>
+      <p class="ap__body">{promo.body}</p>
+      <a class="ap__download" href={promo.downloadPath}>
+        <span class="ap__download-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+        </span>
+        <span>{promo.download}</span>
+      </a>
+      <p class="ap__benefit">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+        {promo.benefit}
+      </p>
+      <div class="ap__qr">
+        <span class="ap__qr-code" set:html={qrSvg} aria-hidden="true"></span>
+        <span class="ap__qr-label">{promo.qr}</span>
+      </div>
+    </div>
+
+    <div class="ap__stage" aria-hidden="true" inert>
+      <div class="ap__radar" style={`--sweep:${SWEEP}s`}>
+        <span class="ap__ring ap__ring--1"></span><span class="ap__ring ap__ring--2"></span><span class="ap__ring ap__ring--3"></span>
+        <span class="ap__cross"></span>
+        <span class="ap__beam"></span>
+        {blips.map(([code, ring, deg]) => (
+          <span class="ap__blip" style={`--dist:${[0, 132, 216, 286][ring]}px; --a:${deg}deg; --d:${((deg / 360) * SWEEP).toFixed(2)}s`}><i></i>{code}</span>
+        ))}
+      </div>
+
+      <div class="ap__phone">
+        <div class="ap__island"></div>
+        <div class="ap__screen">
+          <div class="ap__status"><span>9:41</span><span class="ap__bars"><i></i><i></i><i></i><i></i></span></div>
+          <div class="ap__apphead">
+            <Logo size={26} />
+            <span class="ap__avatar"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg></span>
+          </div>
+          <div class="ap__appbody">
+            <p class="ap__appeyebrow">{P.hero.eyebrow}</p>
+            <p class="ap__apptitle"><span>{home.kineticWords[0]}</span> {P.hero.titleRest}</p>
+            <ScanFeed client:visible compact />
+            <span class="ap__appbtn">{P.hero.primary.label}</span>
+          </div>
+          <div class="ap__tabs">
+            <span class="is-on"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 9.5 10 4l6.5 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-4V17H4.5a1 1 0 0 1-1-1z"/></svg></span>
+            <span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.8 16 5v4.6c0 3.7-2.5 6.4-6 7.6-3.5-1.2-6-3.9-6-7.6V5z"/></svg></span>
+            <span class="ap__tabmark"><b>a</b><i></i></span>
+            <span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c1.9 1.8 1.9 11.2 0 13M10 3.5c-1.9 1.8-1.9 11.2 0 13"/></svg></span>
+            <span><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><circle cx="5" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="visually-hidden">{promo.screenAlt}</p>
+</section>
+
+<style>
+  .ap { position:relative; overflow:hidden; isolation:isolate; color:#F6F3EC;
+    background:radial-gradient(1200px 600px at 78% 50%, #2A1A1C 0%, #161A22 55%), #161A22; }
+  .ap::before { content:""; position:absolute; inset:0; z-index:-1; background-image:radial-gradient(rgba(246,243,236,.07) 1px, transparent 1.2px); background-size:24px 24px;
+    mask-image:radial-gradient(70% 90% at 75% 50%, #000 30%, transparent 75%); -webkit-mask-image:radial-gradient(70% 90% at 75% 50%, #000 30%, transparent 75%); }
+  .ap::after { content:""; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(232,120,90,.6), transparent); }
+  .ap__inner { max-width:1240px; margin:0 auto; padding:96px 32px; display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr); gap:40px; align-items:center; }
+
+  .ap__eyebrow { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#E8785A; margin:0 0 18px; }
+  .ap__dot { width:8px; height:8px; border-radius:50%; background:#E8785A; animation:apPulse 2s infinite; }
+  @keyframes apPulse { 0% { box-shadow:0 0 0 0 rgba(232,120,90,.7); } 70% { box-shadow:0 0 0 10px rgba(232,120,90,0); } 100% { box-shadow:0 0 0 0 rgba(232,120,90,0); } }
+  .ap__title { font-family:'Sora', sans-serif; font-weight:800; font-size:clamp(40px, 5.4vw, 68px); line-height:.98; letter-spacing:-.035em; margin:0 0 22px; color:#F6F3EC; }
+  .ap__title span { display:block; background:linear-gradient(90deg, #E8785A, #F2A78C); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .ap__body { font-size:17px; line-height:1.6; color:#C9C4B8; max-width:480px; margin:0 0 32px; }
+
+  .ap__download { display:inline-flex; align-items:center; gap:14px; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-size:18px; font-weight:800; letter-spacing:-.01em;
+    padding:14px 26px 14px 14px; border-radius:16px; box-shadow:0 18px 40px -14px rgba(178,59,46,.85), inset 0 1px 0 rgba(255,255,255,.15); transition:transform .15s ease, box-shadow .15s ease, background-color .15s; }
+  .ap__download:hover { background:#C2442F; transform:translateY(-2px); box-shadow:0 24px 48px -14px rgba(178,59,46,.95), inset 0 1px 0 rgba(255,255,255,.15); color:#F6F3EC !important; }
+  .ap__download:active { transform:translateY(0) scale(.98); }
+  .ap__download-icon { width:44px; height:44px; border-radius:12px; background:rgba(246,243,236,.16); display:flex; align-items:center; justify-content:center; }
+  .ap__download:hover .ap__download-icon svg { animation:apDrop .6s ease; }
+  @keyframes apDrop { 40% { transform:translateY(3px); } }
+  .ap__benefit { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600; color:#E8E3D8; margin:18px 0 0; }
+  .ap__benefit svg { color:#7FC79A; flex-shrink:0; }
+  .ap__qr { display:inline-flex; align-items:center; gap:14px; margin-top:32px; padding:10px 16px 10px 10px; border-radius:14px; background:rgba(246,243,236,.06); border:1px solid rgba(246,243,236,.12); }
+  .ap__qr-code { width:76px; height:76px; padding:7px; border-radius:10px; background:#F6F3EC; display:block; box-sizing:border-box; }
+  .ap__qr-code :global(svg) { width:100%; height:100%; display:block; }
+  .ap__qr-label { font-size:13px; font-weight:700; color:#C9C4B8; max-width:110px; line-height:1.35; }
+
+  /* Radar */
+  .ap__stage { position:relative; height:640px; display:flex; align-items:center; justify-content:center; }
+  .ap__radar { position:absolute; width:600px; height:600px; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; }
+  .ap__ring { position:absolute; left:50%; top:50%; border-radius:50%; border:1px solid rgba(232,120,90,.22); transform:translate(-50%,-50%); }
+  .ap__ring--1 { width:44%; height:44%; } .ap__ring--2 { width:72%; height:72%; } .ap__ring--3 { width:100%; height:100%; border-color:rgba(232,120,90,.14); }
+  .ap__cross { position:absolute; inset:0; border-radius:50%;
+    background:linear-gradient(rgba(232,120,90,.10), rgba(232,120,90,.10)) center/1px 100% no-repeat, linear-gradient(rgba(232,120,90,.10), rgba(232,120,90,.10)) center/100% 1px no-repeat; }
+  .ap__beam { position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 0deg, rgba(232,120,90,0) 0deg, rgba(232,120,90,0) 300deg, rgba(232,120,90,.32) 358deg, rgba(232,120,90,.7) 360deg);
+    animation:apSweep var(--sweep) linear infinite; mask-image:radial-gradient(circle, #000 0 70%, transparent 71%); -webkit-mask-image:radial-gradient(circle, #000 0 70%, transparent 71%); }
+  @keyframes apSweep { to { transform:rotate(360deg); } }
+  .ap__blip { position:absolute; left:50%; top:50%; display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em; color:#E8785A;
+    transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--dist))) rotate(calc(-1 * var(--a))); opacity:.25; animation:apBlip var(--sweep) linear infinite; animation-delay:var(--d); }
+  .ap__blip i { width:7px; height:7px; border-radius:50%; background:#E8785A; box-shadow:0 0 12px #E8785A; }
+  @keyframes apBlip { 0% { opacity:1; } 25% { opacity:.6; } 60%, 100% { opacity:.2; } }
+
+  /* Live phone */
+  .ap__phone { position:relative; z-index:2; width:300px; height:590px; padding:11px; box-sizing:border-box; border-radius:50px;
+    background:linear-gradient(150deg, #3A404E, #0D1016 60%); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1), 0 50px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.7), 0 0 80px -10px rgba(178,59,46,.35);
+    animation:apFloat 7s ease-in-out infinite; }
+  @keyframes apFloat { 50% { transform:translateY(-10px); } }
+  .ap__island { position:absolute; z-index:3; top:20px; left:50%; transform:translateX(-50%); width:88px; height:26px; border-radius:16px; background:#0D1016; }
+  .ap__screen { position:relative; height:100%; border-radius:40px; overflow:hidden; background:#F6F3EC; color:#161A22; display:flex; flex-direction:column; }
+  .ap__status { display:flex; justify-content:space-between; align-items:center; padding:14px 26px 0; height:30px; box-sizing:border-box; font-size:12px; font-weight:700; }
+  .ap__bars { display:flex; gap:2px; align-items:flex-end; } .ap__bars i { width:3px; background:#161A22; border-radius:1px; }
+  .ap__bars i:nth-child(1) { height:4px } .ap__bars i:nth-child(2) { height:6px } .ap__bars i:nth-child(3) { height:8px } .ap__bars i:nth-child(4) { height:10px }
+  .ap__apphead { display:flex; justify-content:space-between; align-items:center; padding:12px 16px 8px; border-bottom:1px solid #EDE8DB; }
+  .ap__avatar { width:28px; height:28px; border-radius:50%; border:1px solid #DCD6C8; background:#FFFFFF; display:flex; align-items:center; justify-content:center; }
+  .ap__appbody { flex:1; padding:12px 14px 0; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+  .ap__appeyebrow { font-size:8px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B23B2E; margin:0; }
+  .ap__apptitle { font-family:'Sora'; font-weight:800; font-size:26px; line-height:1; letter-spacing:-.03em; margin:0; }
+  .ap__apptitle span { color:#B23B2E; }
+  .ap__appbtn { display:block; background:#B23B2E; color:#F6F3EC; font-size:12px; font-weight:700; padding:11px 12px; border-radius:11px; }
+  .ap__tabs { display:grid; grid-template-columns:repeat(5,1fr); align-items:center; justify-items:center; padding:8px 6px 18px; border-top:1px solid #DCD6C8; background:rgba(246,243,236,.96); color:#4A4F5C; }
+  .ap__tabs .is-on { color:#B23B2E; }
+  .ap__tabmark { position:relative; width:34px; height:34px; margin-top:-16px; border-radius:11px; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px #F6F3EC, 0 6px 14px -4px rgba(22,26,34,.5); }
+  .ap__tabmark b { font-size:18px; font-weight:800; line-height:1; margin-top:-2px; }
+  .ap__tabmark i { position:absolute; right:7px; top:6px; width:5px; height:5px; background:#B23B2E; transform:rotate(45deg); }
+
+  @media (max-width:960px) {
+    .ap__inner { grid-template-columns:1fr; padding:72px 20px 56px; gap:16px; }
+    .ap__stage { height:600px; }
+    .ap__radar { transform:translate(-50%,-50%) scale(.86); }
+  }
+  @media (max-width:520px) {
+    .ap__download { width:100%; box-sizing:border-box; }
+    .ap__qr { display:none; }
+    .ap__stage { height:560px; overflow:hidden; margin:0 -20px; }
+    .ap__radar { transform:translate(-50%,-50%) scale(.68); }
+    .ap__phone { transform:scale(.9); animation:none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ap__beam, .ap__blip, .ap__phone, .ap__dot { animation:none !important; } .ap__blip { opacity:.7; } }
+  @media print { .ap { display:none; } }
+</style>

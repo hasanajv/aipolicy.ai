@@ -1,0 +1,25 @@
+---
+// App-only screen (removed from the website build): every page not already reachable from a tab or the home screen.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import nav from '../../content/navigation.json';
+import app from '../../content/app.json';
+---
+<BaseLayout title={`${app.more.title} — aipolicy`} noindex>
+  <section class="app-screen">
+    <h1 class="app-h1">{app.more.title}</h1>
+    <a href={nav.account.href} class="app-account">
+      <span class="app-account__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg></span>
+      <span class="app-account__label">{app.more.account}</span>
+      <span aria-hidden="true" class="app-account__go">›</span>
+    </a>
+    {app.more.groups.map((g) => (
+      <div class="app-group">
+        <h2 class="app-group__title">{g.title}</h2>
+        <ul class="app-list">
+          {g.links.map(([label, href]) => <li><a href={href}>{label}<span aria-hidden="true">›</span></a></li>)}
+        </ul>
+      </div>
+    ))}
+    <p class="app-fine">{nav.footer.copyright}<br />{app.more.version} 0.2.0 · <a href={`mailto:${nav.footer.email}`}>{nav.footer.email}</a></p>
+  </section>
+</BaseLayout>

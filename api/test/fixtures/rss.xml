@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Example regulator</title><link>https://regulator.example/</link>
+<item><title>Regulator opens consultation on AI guidance for automated decision-making</title><link>https://regulator.example/news/ai-guidance?utm_source=rss</link><pubDate>Mon, 09 Nov 2026 10:00:00 GMT</pubDate><description>&lt;p&gt;The regulator published draft &lt;b&gt;guidance&lt;/b&gt; on the use of artificial intelligence in the EU.&lt;/p&gt;</description></item>
+<item><title>Annual report on parking permits</title><link>https://regulator.example/news/parking</link><pubDate>Tue, 10 Nov 2026 10:00:00 GMT</pubDate><description>Nothing about technology.</description></item>
+<item><title>Fine issued over biased algorithm in hiring</title><link>https://regulator.example/news/fine#top</link><pubDate>Wed, 11 Nov 2026 08:30:00 GMT</pubDate><description>An investigation found the algorithm discriminated against older applicants in the UK.</description></item>
+<item><title>No date item about AI</title><link>https://regulator.example/news/nodate</link></item>
+</channel></rss>

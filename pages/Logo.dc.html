@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</helmet>
+<a href="Home.dc.html" style="display:inline-flex; align-items:flex-end; text-decoration:none; color:{{ inkColor }}; line-height:1; letter-spacing:-0.015em;">
+  <span style="position:relative; display:inline-block;">
+    <span style="font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:{{ wordmarkSize }}px; letter-spacing:-0.02em; -webkit-text-stroke:1px {{ inkColor }};">a</span>
+    <span aria-hidden="true" style="position:absolute; left:50%; bottom:{{ aLineBottom }}px; transform:translateX(-50%); width:{{ aiLineW }}px; height:{{ aLineH }}px; background:{{ accentColor }};"></span>
+  </span>
+  <span style="position:relative; display:inline-flex; flex-direction:column; align-items:center; width:{{ iWidth }}px; margin:0 1px;">
+    <span aria-hidden="true" style="width:{{ dotSize }}px; height:{{ dotSize }}px; background:{{ accentColor }}; transform:rotate(45deg); margin-bottom:{{ dotGap }}px;"></span>
+    <span style="width:{{ iBarWidth }}px; height:{{ iBarHeight }}px; background:{{ inkColor }}; border-radius:1px;"></span>
+  </span>
+  <span style="font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:{{ wordmarkSize }}px; letter-spacing:-0.02em; -webkit-text-stroke:1px {{ inkColor }};">policy</span>
+</a>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 180, &quot;height&quot;: 48}, &quot;variant&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;dark&quot;, &quot;options&quot;: [&quot;dark&quot;, &quot;light&quot;], &quot;tsType&quot;: &quot;string&quot;}, &quot;size&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 40, &quot;min&quot;: 24, &quot;max&quot;: 80, &quot;tsType&quot;: &quot;number&quot;}, &quot;showWordmark&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const variant = this.props.variant || 'dark';
+    const size = this.props.size || 40;
+    const wordmarkSize = Math.round(size * 0.66);
+    return {
+      pxSize: size,
+      wordmarkSize,
+      dotSize: Math.max(6, Math.round(size * 0.135)),
+      dotGap: Math.max(3, Math.round(size * 0.085)),
+      iWidth: Math.max(8, Math.round(size * 0.185)),
+      iBarWidth: Math.max(3, Math.round(size * 0.065)),
+      iBarHeight: Math.round(wordmarkSize * 0.56),
+      aiLineW: Math.round(wordmarkSize * 0.62),
+      aLineH: Math.max(2, Math.round(size * 0.04)),
+      aLineBottom: -Math.max(2, Math.round(size * 0.06)),
+      inkColor: variant === 'light' ? '#F6F3EC' : '#161A22',
+      accentColor: variant === 'light' ? '#E8785A' : '#B23B2E',
+      showWordmark: this.props.showWordmark !== false,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
