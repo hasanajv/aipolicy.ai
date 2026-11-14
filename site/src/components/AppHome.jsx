@@ -62,7 +62,6 @@ export default class AppHome extends Component {
               <li>
                 <a class="ah-quad__tile" href={wc.href} style={`--c:${wc.color}`}>
                   <span class="ah-quad__num">{wc.num}</span>
-                  <span class="ah-quad__group">{wc.group}</span>
                   <span class="ah-quad__name">{wc.name}</span>
                   <span class="ah-quad__role">{wc.role}</span>
                 </a>

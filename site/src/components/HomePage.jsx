@@ -281,15 +281,12 @@ export default class HomePage extends Component {
     </div>{" "}
 
     <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap:0; align-items:start;">{" "}
-      <div style="position:absolute; top:26px; left:12.5%; width:25%; height:2px; background:repeating-linear-gradient(90deg, #DCD6C8 0 8px, transparent 8px 14px); z-index:0;"></div>{" "}
-      <div style="position:absolute; top:26px; left:62.5%; width:25%; height:2px; background:repeating-linear-gradient(90deg, #DCD6C8 0 8px, transparent 8px 14px); z-index:0;"></div>{" "}
-      <div aria-hidden="true" style="position:absolute; top:8px; left:50%; transform:translateX(-50%); width:0; height:38px; border-left:1px dashed #B23B2E; opacity:0.55; z-index:0;"></div>{" "}
-      <div style="position:absolute; top:22px; left:0; width:9px; height:9px; border-radius:50%; background:#8E2E24; box-shadow:0 0 10px 2px rgba(142,46,36,0.5); z-index:0; animation:travelDotA 4.5s linear infinite; animation-fill-mode:backwards;"></div>{" "}
-      <div style="position:absolute; top:22px; left:0; width:9px; height:9px; border-radius:50%; background:#2F5D62; box-shadow:0 0 10px 2px rgba(47,93,98,0.5); z-index:0; animation:travelDotB 4.5s linear infinite; animation-delay:1.2s; animation-fill-mode:backwards;"></div>{" "}
+      <div class="arms-line" aria-hidden="true" style="position:absolute; top:26px; left:12.5%; width:75%; height:2px; background:repeating-linear-gradient(90deg, #C9C2B2 0 8px, transparent 8px 14px); z-index:0;"></div>{" "}
+      <div class="arms-dot" aria-hidden="true" style="position:absolute; top:22px; left:0; width:9px; height:9px; border-radius:50%; background:#8E2E24; box-shadow:0 0 10px 2px rgba(142,46,36,0.5); z-index:0; animation:travelDotA 9s linear infinite; animation-fill-mode:backwards;"></div>{" "}
+      <div class="arms-dot" aria-hidden="true" style="position:absolute; top:22px; left:0; width:9px; height:9px; border-radius:50%; background:#2F5D62; box-shadow:0 0 10px 2px rgba(47,93,98,0.5); z-index:0; animation:travelDotB 9s linear infinite; animation-delay:4.5s; animation-fill-mode:backwards;"></div>{" "}
       {(v.workCycle ?? []).map((wc, $index) => (<Fragment key={$index}>{" "}
         <a href={wc?.href} style="text-decoration:none; color:#161A22; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; position:relative; z-index:1; padding:0 12px;">{" "}
           <div style={`width:52px; height:52px; border-radius:50%; background:#EFEAE0; border:2px solid ${wc?.color ?? ""}; display:flex; align-items:center; justify-content:center; font-family:'Sora'; font-weight:800; font-size:18px; color:${wc?.color ?? ""}; transition:all 0.2s ease; animation:circlePulse 4.5s ease-in-out infinite; animation-delay:${wc?.pulseDelay ?? ""}s;`} class="hv-home-3">{wc?.num}</div>{" "}
-          <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; color:#4A4F5C;">{wc?.group}</div>{" "}
           <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:16px; margin:0;">{wc?.name}</h3>{" "}
           <p style="font-size:13px; line-height:1.45; color:#4A4F5C; margin:0; max-width:180px;">{wc?.desc}</p>{" "}
         </a>{" "}
