@@ -11,7 +11,8 @@
         "About: the arm labels \"We publish / We provide\" are replaced by the arm numbers 01–04; the stat now reads \"arms, one purpose\" (also on the home page and in the app).",
         "Alignment: two tracked threads added — the incompatibility of fairness definitions (Kleinberg, Mullainathan & Raghavan 2016; Chouldechova 2017) and the delayed harmonised standards for the EU AI Act (CEN-CENELEC JTC 21).",
         "Intelligence Hub wording: \"tracked as they happen\" removed (it implied real-time alerts, which are in build). On Services, \"Regulatory alerts by country\" and \"'Ask aipolicy' assistant\" are now marked \"(in build)\", per content rule 4.",
-        "About: new opening — \"We follow AI bias from the first report to the final rule.\" The four lines now name the arms: Hear it (Registry), Test it (Research), Track it (Intelligence Hub), Prevent it (Advisory)."
+        "About: new opening — \"We follow AI bias from the first report to the final rule.\" The four lines now name the arms: Hear it (Registry), Test it (Research), Track it (Intelligence Hub), Prevent it (Advisory).",
+        "About: the row of four arm cards (now covered by the opening lines) and the \"Why this shape\" section were removed; the methodology and independence rules remain linked from the footer and the Methodology page."
       ]
     },
     {

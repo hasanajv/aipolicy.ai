@@ -5,7 +5,6 @@ import ImageSlot from '../components/ImageSlot.astro';
 import about from '../content/about.json';
 const v = {
   served: about.served.map((s, i) => ({ ...s, revealDelay: (i * 0.08).toFixed(2), isIndividuals: i === 0, isPrivate: i === 1, isPublic: i === 2, isAcademia: i === 3 })),
-  arms: about.arms.map((a, i) => ({ ...a, revealDelay: (i * 0.08).toFixed(2) })),
   angles: about.angles,
   principles: about.principles.map((p, i) => ({ ...p, revealDelay: (i * 0.07).toFixed(2) })),
 };
@@ -53,21 +52,6 @@ const v = {
     </div>
   </section>
 
-  <section style="max-width:1440px; margin:0 auto; padding:16px 32px 88px;">
-    <div class="quad-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0; margin-bottom:88px; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">
-      {(v.arms ?? []).map((a, $index) => (<Fragment>
-        <a href={a?.href} style="display:block; text-decoration:none; color:#161A22; padding:26px 28px; border-left:1px solid #DCD6C8; transition:background 0.2s ease;" class="hv-about-1">
-          <div style="display:flex; align-items:center; justify-content:space-between;">
-            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; color:#B23B2E;">{a?.num}</div>
-            <span class="arm-arrow" style="font-size:14px; color:#B23B2E; opacity:0; transition:opacity 0.2s ease;">→</span>
-          </div>
-          <div style="font-weight:700; font-size:16px; margin:10px 0 6px;">{a?.name}</div>
-          <div style="font-size:13.5px; color:#4A4F5C; line-height:1.5;">{a?.desc}</div>
-        </a>
-      </Fragment>))}
-    </div>
-  </section>
-
   <section style="background:#EFEAE0; padding:64px 32px 88px; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">
     <div style="max-width:1440px; margin:0 auto;">
     <div style="text-align:center; max-width:640px; margin:0 auto 40px;">
@@ -85,35 +69,6 @@ const v = {
         </div>
       </Fragment>))}
     </div>
-    </div>
-  </section>
-
-  <section style="background:#EFEAE0; padding:64px 32px 72px; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">
-    <div style="max-width:1440px; margin:0 auto;">
-      <div style="text-align:center; max-width:720px; margin:0 auto 44px;">
-        <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px;">Why this shape</div>
-        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0;">Three questions worth answering directly.</h2>
-      </div>
-      <div class="tri-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:1px; background:#DCD6C8; border:1px solid #DCD6C8; max-width:1180px; margin:0 auto;">
-        <div style="background:#F6F3EC; padding:32px 28px;">
-          <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:14px;">WHY AN INSTITUTE</div>
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; font-size:17.5px; letter-spacing:-0.01em; line-height:1.25; margin:0 0 12px;">Because a consultancy cannot be trusted with a registry, and an advocacy group cannot be trusted with an audit.</h3>
-          <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">Audits are worthless without independence. Registries are worthless without trust. A firm that sells implementation cannot credibly hold the first; an organisation that campaigns cannot credibly hold the second. An institute — with published methodology, a firewall between its arms and disclosed funding — is the only form that can hold both.</p>
-        </div>
-        <div style="background:#F6F3EC; padding:32px 28px;">
-          <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:14px;">WHY SWITZERLAND</div>
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; font-size:17.5px; letter-spacing:-0.01em; line-height:1.25; margin:0 0 12px;">Because AI accountability needs an address that is credible to both regulatory blocs and captured by neither.</h3>
-          <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">Switzerland sits outside the EU and outside the United States while being trusted by both — which is precisely why the world's neutral standards and humanitarian institutions are based here, from ISO and the IEC to the ITU and the Red Cross. It also has one of the strictest data-protection regimes in Europe, which matters when your archive is other people's evidence.</p>
-        </div>
-        <div style="background:#F6F3EC; padding:32px 28px;">
-          <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#4A4F5C; margin-bottom:14px;">WHY NOW</div>
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; font-size:17.5px; letter-spacing:-0.01em; line-height:1.25; margin:0 0 12px;">Because the obligations are landing on a published timetable, and the capacity to meet them does not yet exist.</h3>
-          <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">EU AI Act duties for high-risk systems are phasing in against fixed dates. ISO/IEC 42001 has created a management-standard market that barely existed two years ago. National regulators are beginning to act. The demand for credible third-party assessment is arriving now — and the supply of institutions able to give it independently is thin.</p>
-        </div>
-      </div>
-      <div style="text-align:center; margin-top:32px;">
-        <a href="/methodology/" style="font-size:14px; font-weight:700; color:#B23B2E;">Read our methodology and independence rules →</a>
-      </div>
     </div>
   </section>
 

@@ -38,32 +38,6 @@
       "color": "#B23B2E"
     }
   ],
-  "arms": [
-    {
-      "num": "01",
-      "name": "Registry",
-      "desc": "Records what happens to people — real-life reports of AI bias, verified and analysed.",
-      "href": "/registry/"
-    },
-    {
-      "num": "02",
-      "name": "Research",
-      "desc": "Tests why it happens — experiments with respondents and research built for peer review.",
-      "href": "/research/"
-    },
-    {
-      "num": "03",
-      "name": "Intelligence Hub",
-      "desc": "Tracks what the law requires — the latest AI rules and policy measures, and their trends.",
-      "href": "/intelligence-hub/"
-    },
-    {
-      "num": "04",
-      "name": "Advisory",
-      "desc": "Applies all three — independent audits and assessments before deployment causes harm.",
-      "href": "/advisory/"
-    }
-  ],
   "served": [
     {
       "kicker": "Individuals impacted",
