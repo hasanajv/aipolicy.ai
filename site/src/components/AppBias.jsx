@@ -1,4 +1,4 @@
-// App "AI Bias" tab: report action, the documented cases and the priority sectors.
+// App "AI Bias" tab: report action, the documented cases (swipeable case files) and the priority sectors.
 // Wording comes from content/home.json (shared with the website home). Each case shows its public
 // source and the standing note stays above the cases (content rule 6).
 import { Component } from 'preact';
@@ -7,16 +7,40 @@ import '../styles/app-home.css';
 
 const P = home.page;
 const yearOf = (c) => c.year || (c.place.split('·').pop() || '').trim();
+const pad = (n) => String(n).padStart(2, '0');
+// One line-icon per priority sector, in content/home.json order.
+const ICONS = [
+  'M4 8h16v11H4zM9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M4 13h16',
+  'M3 6.5h18v11H3zM3 10.5h18M7 14.5h4',
+  'M3 12h4l2-4.5 4 9 2-4.5h6',
+  'M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z',
+  'M2 9.5 12 5l10 4.5L12 14zM6.5 11.5V16c3 2 8 2 11 0v-4.5',
+  'M3 20h18M5 20v-9M9.5 20v-9M14.5 20v-9M19 20v-9M2.5 9.5 12 4l9.5 5.5z',
+  'M3.5 11 12 4.5l8.5 6.5M5.5 9.5V20h13V9.5M10 20v-5h4v5',
+  'M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z',
+  'M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+  'M3.5 16.5V13l2-5h13l2 5v3.5zM3.5 13h17M7.5 16.5v2M16.5 16.5v2',
+  'M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z',
+  'M12 3l7.5 3v5.5c0 4.6-3.2 7.9-7.5 9-4.3-1.1-7.5-4.4-7.5-9V6z',
+];
 const placeOf = (c) => c.place.split('·').slice(0, -1).join('·').trim() || c.place;
 
 export default class AppBias extends Component {
-  state = { sheet: null }; // { kind: 'case' | 'sector', i }
+  state = { sheet: null, at: 0 }; // sheet: { kind: 'case' | 'sector', i }; at: case card in view
 
   componentDidMount() {
     this.onKey = (e) => { if (e.key === 'Escape' && this.state.sheet) this.close(); };
     document.addEventListener('keydown', this.onKey);
   }
   componentWillUnmount() { document.removeEventListener('keydown', this.onKey); document.documentElement.style.overflow = ''; }
+
+  onTrack() {
+    const t = this.track;
+    if (!t || !t.firstElementChild) return;
+    const step = t.firstElementChild.getBoundingClientRect().width + 12;
+    const at = Math.min(home.cases.length - 1, Math.max(0, Math.round(t.scrollLeft / step)));
+    if (at !== this.state.at) this.setState({ at });
+  }
 
   open(kind, i, btn) { this.lastBtn = btn; this.setState({ sheet: { kind, i } }, () => this.closeBtn?.focus()); document.documentElement.style.overflow = 'hidden'; }
   close() { this.setState({ sheet: null }); document.documentElement.style.overflow = ''; this.lastBtn?.focus(); }
@@ -70,30 +94,42 @@ export default class AppBias extends Component {
           <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.problem.eyebrow}</p>
           <h2 class="ah-h2">{P.problem.intro}</h2>
           <p class="ah-note">{P.problem.note} <a href={`mailto:${P.problem.noteEmail}`}>{P.problem.noteEmail}</a>.</p>
-          <ul class="ah-cases">
+          <div class="ah-cf" ref={(el) => (this.track = el)} onScroll={() => this.onTrack()}>
             {home.cases.map((c, i) => (
-              <li>
-                <button type="button" class="ah-caserow" aria-haspopup="dialog" onClick={(e) => this.open('case', i, e.currentTarget)}>
-                  <span class="ah-caserow__year">{yearOf(c)}</span>
-                  <span class="ah-caserow__body">
-                    <span class="ah-caserow__title">{c.title}</span>
-                    <span class="ah-caserow__place">{placeOf(c)}</span>
-                  </span>
-                  <span class="ah-armrow__go" aria-hidden="true">›</span>
-                </button>
-              </li>
+              <button type="button" class="ah-cf__card" aria-haspopup="dialog" onClick={(e) => this.open('case', i, e.currentTarget)}>
+                <span class="ah-cf__wm" aria-hidden="true">{yearOf(c).slice(0, 4)}</span>
+                <span class="ah-cf__top">
+                  <span class="ah-cf__file">{P.problem.caseFile} {pad(i + 1)}</span>
+                  <span class="ah-cf__year">{yearOf(c)}</span>
+                </span>
+                <span class="ah-cf__place">{placeOf(c)}</span>
+                <span class="ah-cf__title">{c.title}</span>
+                <span class="ah-cf__teaser">{c.teaser}</span>
+                <span class="ah-cf__foot">
+                  <span class="ah-cf__src">{P.problem.source} {c.source}</span>
+                  <span class="ah-cf__go" aria-hidden="true">›</span>
+                </span>
+              </button>
             ))}
-          </ul>
+          </div>
+          <div class="ah-cf__pager" aria-hidden="true">
+            <span class="ah-cf__count">{pad(this.state.at + 1)} / {pad(home.cases.length)}</span>
+            <span class="ah-cf__bar"><span style={`width:${((this.state.at + 1) / home.cases.length) * 100}%`}></span></span>
+          </div>
         </section>
 
         <section class="ah-section">
           <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.sectors.eyebrow}</p>
           <h2 class="ah-h2">{P.sectors.title}</h2>
-          <div class="ah-grid">
+          <div class="ah-sx">
             {home.sectors.map((sec, i) => (
-              <button type="button" class="ah-tile" aria-haspopup="dialog" onClick={(e) => this.open('sector', i, e.currentTarget)}>
-                <span class="ah-tile__num">{String(i + 1).padStart(2, '0')}</span>
-                <span class="ah-tile__name">{sec.name}</span>
+              <button type="button" class="ah-sx__tile" aria-haspopup="dialog" onClick={(e) => this.open('sector', i, e.currentTarget)}>
+                <span class="ah-sx__head">
+                  <span class="ah-sx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[i % ICONS.length]} /></svg></span>
+                  <span class="ah-sx__num" aria-hidden="true">{pad(i + 1)}</span>
+                </span>
+                <span class="ah-sx__name">{sec.name}</span>
+                <span class="ah-sx__desc">{sec.desc}</span>
               </button>
             ))}
           </div>
