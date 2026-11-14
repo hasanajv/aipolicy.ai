@@ -10,7 +10,7 @@ const v = {
   principles: about.principles.map((p, i) => ({ ...p, revealDelay: (i * 0.07).toFixed(2) })),
 };
 ---
-<BaseLayout title={"About — aipolicy"} description={"aipolicy is an independent institution for AI bias accountability, headquartered in Bern, Switzerland."} active="about">
+<BaseLayout title={"About — aipolicy"} description={"aipolicy is an independent institute in Bern, Switzerland. We follow AI bias from the first report to the final rule — working for fair AI, for all."} active="about">
 <div>
   
 
@@ -19,9 +19,9 @@ const v = {
   <section style="max-width:1440px; margin:0 auto; padding:88px 32px 72px;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:64px; align-items:start;">
       <div style="border-left:2px solid #B23B2E; padding-left:24px; display:flex; flex-direction:column; height:100%;">
-        <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">Who we are</div>
-        <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:clamp(30px,4vw,46px); line-height:1.06; margin:0 0 22px;">An institution, not a vendor.</h1>
-        <p style="font-size:16px; line-height:1.6; color:#4A4F5C; margin:0 0 auto; max-width:420px;"><strong style="color:#161A22;">aipolicy — the independent institute for AI accountability and policy intelligence</strong> — built to work algorithmic bias from every angle, not just one.</p>
+        <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">{about.hero.eyebrow}</div>
+        <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:clamp(30px,4vw,46px); line-height:1.06; margin:0 0 22px; text-wrap:balance;">{about.hero.title}</h1>
+        <p style="font-size:17px; line-height:1.6; color:#4A4F5C; margin:0 0 auto; max-width:440px;">{about.hero.intro}</p>
         <div style="display:flex; gap:32px; flex-wrap:wrap; padding-top:24px; margin-top:36px; border-top:1px solid #DCD6C8;">
           <div>
             <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:20px; font-weight:700; color:#161A22;">4</div>
@@ -38,13 +38,15 @@ const v = {
         </div>
       </div>
       <div style="display:flex; flex-direction:column;">
-        {(v.angles ?? []).map((ang, $index) => (<Fragment>
-          <div style="display:flex; gap:20px; align-items:flex-start; padding:22px 0; border-top:1px solid #DCD6C8;">
-            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:13px; font-weight:700; color:#B23B2E; flex-shrink:0; width:26px; padding-top:2px;">{ang?.num}</div>
-            <div>
-              <div style="font-family:'Sora', sans-serif; font-weight:700; font-size:16.5px; margin-bottom:4px;">{ang?.verb} <span style="font-weight:400; color:#4A4F5C;">— {ang?.desc}</span></div>
-            </div>
-          </div>
+        {(v.angles ?? []).map((ang) => (<Fragment>
+          <a href={ang.href} class="ab-angle" style={`--c:${ang.color}`}>
+            <span class="ab-angle__num">{ang.num}</span>
+            <span class="ab-angle__body">
+              <span class="ab-angle__verb">{ang.verb}</span>
+              <span class="ab-angle__desc">{ang.desc}</span>
+            </span>
+            <span class="ab-angle__arm">{ang.arm}<span aria-hidden="true"> →</span></span>
+          </a>
         </Fragment>))}
         <div style="border-top:1px solid #DCD6C8;"></div>
       </div>
@@ -210,5 +212,16 @@ const v = {
     a[href]:hover .arm-arrow { opacity:1 !important; }
     .served-card:hover .served-kicker { color:#B23B2E !important; }
     @keyframes servedFade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    .ab-angle { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:18px; align-items:center; padding:22px 0; border-top:1px solid #DCD6C8; text-decoration:none; color:#161A22; transition:padding .2s ease; }
+    .ab-angle__num { font-family:'SF Mono','Roboto Mono',monospace; font-size:13px; font-weight:700; color:var(--c); width:44px; height:44px; border-radius:50%; border:1.5px solid var(--c); display:flex; align-items:center; justify-content:center; background:#FFFFFF; }
+    .ab-angle__body { display:flex; flex-direction:column; gap:3px; min-width:0; }
+    .ab-angle__verb { font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(22px,2.4vw,28px); letter-spacing:-0.02em; line-height:1.1; color:#161A22; }
+    .ab-angle__desc { font-size:15px; line-height:1.5; color:#4A4F5C; }
+    .ab-angle__arm { font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--c); white-space:nowrap; }
+    .ab-angle:hover { padding-left:8px; }
+    .ab-angle:hover .ab-angle__verb { color:var(--c); }
+    .ab-angle:focus-visible { outline:3px solid #B23B2E; outline-offset:4px; }
+    @media (max-width:560px) { .ab-angle { grid-template-columns:40px minmax(0,1fr); } .ab-angle__num { width:40px; height:40px; } .ab-angle__arm { grid-column:2; } }
+    @media (prefers-reduced-motion: reduce) { .ab-angle { transition:none; } }
     @keyframes revealUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
 </style>

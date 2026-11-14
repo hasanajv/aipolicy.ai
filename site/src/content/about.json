@@ -1,24 +1,41 @@
 {
+  "hero": {
+    "eyebrow": "Who we are",
+    "title": "We follow AI bias from the first report to the final rule.",
+    "intro": "aipolicy is an independent institute in Bern, Switzerland, working for one thing: fair AI, for all."
+  },
   "angles": [
     {
       "num": "01",
-      "verb": "Listen",
-      "desc": "to the people harmed by an AI decision."
+      "verb": "Hear it.",
+      "desc": "Real-life reports of AI bias, from the people who live it.",
+      "arm": "Registry",
+      "href": "/registry/",
+      "color": "#8E2E24"
     },
     {
       "num": "02",
-      "verb": "Audit",
-      "desc": "the systems and institutions responsible."
+      "verb": "Test it.",
+      "desc": "Experiments with respondents across the jurisdictions in scope.",
+      "arm": "Research",
+      "href": "/research/",
+      "color": "#7A5C3E"
     },
     {
       "num": "03",
-      "verb": "Map",
-      "desc": "the laws and rules that govern them."
+      "verb": "Track it.",
+      "desc": "The laws and policies meant to stop it, and where they are heading.",
+      "arm": "Intelligence Hub",
+      "href": "/intelligence-hub/",
+      "color": "#2F5D62"
     },
     {
       "num": "04",
-      "verb": "Arm",
-      "desc": "decision-makers with the evidence to act."
+      "verb": "Prevent it.",
+      "desc": "Advice built on all three, before deployment causes harm.",
+      "arm": "Advisory",
+      "href": "/advisory/",
+      "color": "#B23B2E"
     }
   ],
   "arms": [
