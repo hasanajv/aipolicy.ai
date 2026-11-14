@@ -1,12 +1,16 @@
 ---
-/** "Take part as a respondent" call-out — website newsroom. (The app's AI News tab renders the same wording in AppNews.jsx.) */
+/** "Take part as a respondent" call-out. Always on the Research arm (upcoming experiments); in the newsrooms only once experiment.launched is true. */
 import N from '../content/newsroom.json';
+import { isApp } from '../lib/app-mode.js';
+interface Props { upcoming?: boolean }
+const { upcoming = false } = Astro.props;
 const X = N.experiment;
+const href = isApp ? X.href : X.webHref;
 ---
-<a class="xc" href={X.webHref}>
+<a class="xc" href={href}>
   <span class="xc__orbs" aria-hidden="true"><i></i><i></i><i></i></span>
   <span class="xc__text">
-    <span class="xc__eyebrow">{X.eyebrow}</span>
+    <span class="xc__eyebrow">{upcoming ? X.upcomingEyebrow : X.eyebrow}</span>
     <span class="xc__title">{X.title}</span>
     <span class="xc__body">{X.body}</span>
   </span>

@@ -10,13 +10,13 @@ export default function AppNews({ title }) {
     <div class="ah">
       <section class="ah-hero">
         <h1 class="ah-title ah-title--page">{title}</h1>
-        <a class="ax-card" href={X.href}>
+        {X.launched && <a class="ax-card" href={X.href}>
           <span class="ax-card__orbs" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="ax-card__eyebrow">{X.eyebrow}</span>
           <span class="ax-card__title">{X.title}</span>
           <span class="ax-card__body">{X.body}</span>
           <span class="ax-card__cta">{X.cta}<span aria-hidden="true"> →</span></span>
-        </a>
+        </a>}
       </section>
       <section class="ah-section ah-section--tight">
         <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{N.eyebrow}</p>

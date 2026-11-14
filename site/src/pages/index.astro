@@ -12,6 +12,17 @@ import { isApp } from '../lib/app-mode.js';
 </BaseLayout>
 
 <style is:global>
+    /* Hero light & shade (minimal): paper that deepens toward the bottom, a soft ink shadow behind the device, a faint warm corner. */
+    .hero-section {
+      background:
+        radial-gradient(900px 640px at 76% 50%, rgba(22,26,34,.13), rgba(22,26,34,0) 64%),
+        radial-gradient(700px 480px at 4% 100%, rgba(178,59,46,.06), rgba(178,59,46,0) 65%),
+        linear-gradient(180deg, #F6F3EC 0%, #EFE9DE 55%, #E4DCCC 100%) !important;
+      border-bottom:1px solid #DCD6C8;
+    }
+    .hero-section::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background:linear-gradient(115deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 38%); }
+
     /* Hero proportions (desktop): one screen tall, one shared centre line for text and device. */
     @media (min-width:1025px) {
       .hero-section { padding:40px 48px 40px !important; min-height:calc(100svh - 84px); display:flex; flex-direction:column; justify-content:center; box-sizing:border-box; }

@@ -21,7 +21,7 @@
     {
       "id": "hub",
       "label": "AI Hub",
-      "href": "/intelligence-hub/"
+      "href": "/app/ai-hub/"
     },
     {
       "id": "more",
@@ -104,5 +104,9 @@
   },
   "news": {
     "title": "AI News"
+  },
+  "hub": {
+    "title": "AI Hub",
+    "latest": "Latest in the corpus"
   }
 }

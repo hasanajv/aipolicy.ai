@@ -51,10 +51,13 @@
     "body": "Short games and surveys on how people experience automated decisions. Your answers help research on fair AI.",
     "cta": "Participate",
     "href": "/app/experiments/",
-    "webHref": "/experiments/"
+    "webHref": "/experiments/",
+    "launched": false,
+    "upcomingEyebrow": "Upcoming experiments"
   },
   "heroLink": {
     "tag": "AI Policy News",
     "text": "The latest AI law, enforcement and guidance"
-  }
+  },
+  "_experimentNote": "Experiments are listed on the Research arm. Set experiment.launched to true when one goes live: it then also appears in AI Policy News (website) and AI News (app)."
 }

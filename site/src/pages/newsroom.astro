@@ -15,7 +15,7 @@ import { apiEnabled } from '../lib/api.js';
     </div>
   </section>
   <section class="nr-body">
-    <div class="nr-exp"><ExperimentCard /></div>
+    {N.experiment.launched && <div class="nr-exp"><ExperimentCard /></div>}
     <NewsFeed client:load />
   </section>
 </BaseLayout>

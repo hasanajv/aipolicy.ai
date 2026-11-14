@@ -1,0 +1,62 @@
+---
+// App-only "AI Hub" tab (removed from the website build): a summary of the Intelligence Hub —
+// trend charts and the latest documents — with the route to request access (arm 3, then sign-up).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubCharts from '../../components/HubCharts.astro';
+import app from '../../content/app.json';
+import hub from '../../content/arms/intelligence-hub.json';
+import C from '../../content/hub-charts.json';
+import nav from '../../content/navigation.json';
+import '../../styles/app-home.css';
+const STAGE: Record<string, string> = { 'Proposed': '#7A4F0E', 'Enacted': '#2A5357', 'In force': '#1F6640', 'Published': '#4A4F5C' };
+const latest = [...hub.seedDocs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+---
+<BaseLayout title={`${app.hub.title} — aipolicy`} noindex>
+  <div class="ah">
+    <section class="ah-hero" style="padding-top:28px;">
+      <p class="ah-eyebrow">{hub.header.kicker}</p>
+      <h1 class="ah-title ah-title--page">{app.hub.title}</h1>
+      <p class="hx-tag">{hub.header.whoTagline}</p>
+      <dl class="ah-strip">
+        {hub.stats.map((st) => <div><dt>{st.value}</dt><dd>{st.label}</dd></div>)}
+      </dl>
+    </section>
+
+    <div class="hx-charts"><HubCharts /></div>
+
+    <section class="ah-section">
+      <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{app.hub.latest}<span class="hx-sample">{C.sampleTag}</span></p>
+      <ul class="hx-list">
+        {latest.map((d) => (
+          <li class="hx-item">
+            <div class="hx-item__top"><span class="hx-stage" style={`--c:${STAGE[d.stage] ?? '#4A4F5C'}`}>{d.stage}</span><span class="hx-date">{d.date}</span></div>
+            <p class="hx-item__title">{d.title}</p>
+            <p class="hx-item__meta">{d.country} · {d.type}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ah-section hx-cta">
+      <a class="ah-btn ah-btn--red" href="/intelligence-hub/">{hub.header.ctaLabel}<span aria-hidden="true">→</span></a>
+      <a class="hx-login" href={nav.account.href}>{nav.account.label}</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hx-tag { margin:-6px 0 18px; font-size:15px; font-weight:600; color:#3A3F4B; }
+  .hx-charts :global(.hc) { background:transparent; border-top:0; padding:28px 0 0; }
+  .hx-charts :global(.hc__inner) { padding:0 20px; }
+  .hx-charts :global(.hc__title) { font-size:22px; }
+  .hx-sample { margin-left:8px; font-family:var(--mono); font-size:9px; letter-spacing:.1em; border:1px solid currentColor; border-radius:4px; padding:1px 5px; }
+  .hx-list { list-style:none; margin:0; padding:0; border-top:1px solid #DCD6C8; }
+  .hx-item { padding:14px 2px; border-bottom:1px solid #DCD6C8; display:flex; flex-direction:column; gap:5px; }
+  .hx-item__top { display:flex; justify-content:space-between; align-items:center; }
+  .hx-stage { font-size:10.5px; font-weight:700; color:var(--c); background:color-mix(in srgb, var(--c) 12%, transparent); padding:3px 9px; border-radius:999px; }
+  .hx-date { font-family:var(--mono); font-size:11px; color:#4A4F5C; }
+  .hx-item__title { margin:0; font-size:14.5px; font-weight:700; line-height:1.35; color:#161A22; }
+  .hx-item__meta { margin:0; font-size:12px; color:#4A4F5C; }
+  .hx-cta { display:flex; flex-direction:column; gap:14px; align-items:stretch; margin-bottom:12px; }
+  .hx-login { text-align:center; font-size:14px; font-weight:700; color:#161A22; }
+</style>
