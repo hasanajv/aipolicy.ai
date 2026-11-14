@@ -199,7 +199,7 @@ export default class ArmPage extends Component {
       <div style="position:relative; display:flex; flex-direction:column; gap:0;">{" "}
         <div style="position:absolute; left:13px; top:8px; bottom:8px; width:1px; background:#DCD6C8;"></div>{" "}
         {(v.steps ?? []).map((st, $index) => (<Fragment key={$index}>{" "}
-          <button type="button" onClick={st?.openDetail} style="display:flex; gap:16px; align-items:flex-start; padding:10px 0; position:relative; background:none; border:none; text-align:left; cursor:pointer; width:100%; font-family:'Sora';" class="hv-armpag-2">{" "}
+          <button type="button" onClick={st?.openDetail} style="display:flex; gap:16px; align-items:flex-start; padding:10px 0; position:relative; background:none; border:none; text-align:left; cursor:pointer; width:100%; font-family:'Sora'; color:#161A22;" class="hv-armpag-2">{" "}
             <div style="font-family:'Sora', sans-serif; font-weight:700; font-size:12px; color:#F6F3EC; background:#161A22; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative; z-index:1;">{st?.n}</div>{" "}
             <div style="flex:1;">{" "}
               <span style="font-family:'Sora', sans-serif; font-weight:700; font-size:15px;">{st?.title}</span>{" "}
