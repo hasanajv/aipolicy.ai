@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "version": "v1.5.1",
+      "date": "2026-11-14",
+      "tag": "site · arms",
+      "title": "The four arms described as one line of evidence",
+      "desc": "The home page, Services and the arm pages now describe how the four arms connect.",
+      "bullets": [
+        "Registry: collects and analyses real-life reports of AI bias (in development, not live).",
+        "Research: will run experiments — short games and surveys — with respondents across the jurisdictions in scope; nothing has been published yet.",
+        "Intelligence Hub: tracks the latest AI regulation and policy measures and the trends they form.",
+        "Advisory: applies what the other three arms publish. It has no privileged access to unpublished research, and the firewall between the arms is unchanged.",
+        "Services and About now use the same four one-liners: records what happens to people, tests why it happens, tracks what the law requires, applies all three. \"Every major AI rule, in one live reference\" and \"the evidence regulators and courts can rely on\" were removed as unproven."
+      ]
+    },
+    {
       "version": "v1.5.0",
       "date": "2026-11-14",
       "tag": "site · claims · locations",

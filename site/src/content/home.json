@@ -93,7 +93,7 @@
     {
       "num": "01",
       "name": "Registry",
-      "desc": "Anonymous reporting of unequal treatment and AI bias — with optional confidential support.",
+      "desc": "Anonymous reporting of AI bias from real life — collected, verified and analysed, with optional confidential support.",
       "href": "/registry/",
       "highlights": [
         "Anonymous by default, no account required",
@@ -104,7 +104,7 @@
     {
       "num": "02",
       "name": "Research",
-      "desc": "Research built for peer review, commissioned studies, workshops and policy briefs.",
+      "desc": "Experiments with respondents, research built for peer review, commissioned studies and policy briefs.",
       "href": "/research/",
       "highlights": [
         "Studies designed for FAccT / AIES submission",
@@ -126,7 +126,7 @@
     {
       "num": "04",
       "name": "Advisory",
-      "desc": "Independent AI bias audits and regulatory conformity for private and public institutions.",
+      "desc": "Independent AI bias audits, conformity assessment and mandated research, drawing on what the other three arms publish.",
       "href": "/advisory/",
       "highlights": [
         "Pre- and post-deployment fairness audits",
@@ -301,33 +301,37 @@
       "num": "1",
       "group": "WE PUBLISH",
       "name": "Registry",
-      "desc": "Records what happened — first-person accounts, anonymous by default, verified before publication.",
+      "desc": "Collects and analyses real-life reports of AI bias — anonymous by default, verified before publication.",
       "href": "/registry/",
-      "color": "#8E2E24"
+      "color": "#8E2E24",
+      "role": "Real-world cases"
     },
     {
       "num": "2",
       "group": "WE PUBLISH",
       "name": "Research",
-      "desc": "Argues what is true — turning that evidence base into studies with a stated method.",
+      "desc": "Runs experiments with respondents across the jurisdictions in scope, and turns the evidence into studies with a stated method.",
       "href": "/research/",
-      "color": "#7A5C3E"
+      "color": "#7A5C3E",
+      "role": "Experiments"
     },
     {
       "num": "3",
       "group": "WE PROVIDE",
       "name": "Intelligence Hub",
-      "desc": "Tracks what the law is — a live reference for AI rules, enforcement and standards.",
+      "desc": "Tracks the latest AI regulation and policy measures as they happen — and the trends they form.",
       "href": "/intelligence-hub/",
-      "color": "#2F5D62"
+      "color": "#2F5D62",
+      "role": "Law & policy"
     },
     {
       "num": "4",
       "group": "WE PROVIDE",
       "name": "Advisory",
-      "desc": "Judges one system, at one date — independent audits and conformity assessment.",
+      "desc": "Applies what the other three arms publish — audits, conformity assessment and mandated research.",
       "href": "/advisory/",
-      "color": "#B23B2E"
+      "color": "#B23B2E",
+      "role": "Applies all three"
     }
   ],
   "sectorCaseCounts": [
@@ -405,7 +409,8 @@
       "more": {
         "label": "See the full service portfolio →",
         "href": "/services/"
-      }
+      },
+      "flow": "One line of evidence runs through all four. The Registry records what happens to people; Research tests why, with experiments across the jurisdictions in scope; the Intelligence Hub tracks what the law requires; Advisory applies all three for clients."
     },
     "problem": {
       "eyebrow": "The Problem",

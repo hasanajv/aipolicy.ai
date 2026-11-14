@@ -275,6 +275,7 @@ export default class HomePage extends Component {
     <div style="text-align:center; max-width:720px; margin:0 auto 52px;" data-reveal="">{" "}
       <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>{P.arms.eyebrow}</div>{" "}
       <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 16px;">{P.arms.title}</h2>{" "}
+      <p style="font-size:17px; line-height:1.6; color:#161A22; font-weight:500; margin:0 0 14px;">{P.arms.flow}</p>{" "}
       <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">{P.arms.p1}{" "}<a href="/methodology/" style="font-weight:700;">{P.arms.p1Link.label}</a></p>{" "}
       <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:14px 0 0;">{P.arms.p2}{" "}<a href="/alignment/" style="font-weight:700;">{P.arms.p2Link.label}</a></p>{" "}
     </div>{" "}

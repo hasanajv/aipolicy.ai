@@ -25,25 +25,25 @@
     {
       "num": "WE PUBLISH",
       "name": "Registry",
-      "desc": "Records what happened — a verified place for people harmed by AI to be heard.",
+      "desc": "Records what happens to people — real-life reports of AI bias, verified and analysed.",
       "href": "/registry/"
     },
     {
       "num": "WE PUBLISH",
       "name": "Research",
-      "desc": "Argues what is true — the evidence regulators and courts can rely on.",
+      "desc": "Tests why it happens — experiments with respondents and research built for peer review.",
       "href": "/research/"
     },
     {
       "num": "WE PROVIDE",
       "name": "Intelligence Hub",
-      "desc": "Tracks what the law is — every major AI rule, in one live reference.",
+      "desc": "Tracks what the law requires — the latest AI rules and policy measures, and their trends.",
       "href": "/intelligence-hub/"
     },
     {
       "num": "WE PROVIDE",
       "name": "Advisory",
-      "desc": "Judges one system, at one date — audits before deployment causes harm.",
+      "desc": "Applies all three — independent audits and assessments before deployment causes harm.",
       "href": "/advisory/"
     }
   ],

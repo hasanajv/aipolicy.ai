@@ -153,6 +153,7 @@ export default class ArmPage extends Component {
     </Fragment>))}{" "}
   </div>
 </section>
+{this.props.children}
 
 <section id="capabilities" style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
   <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px;">Capabilities</div>{" "}

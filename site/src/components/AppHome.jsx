@@ -56,6 +56,7 @@ export default class AppHome extends Component {
         <section class="ah-section">
           <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.arms.eyebrow}</p>
           <h2 class="ah-h2">{P.arms.title}</h2>
+          <p class="ah-p ah-flow">{P.arms.flow}</p>
           <ul class="ah-quad">
             {home.workCycle.map((wc) => (
               <li>
@@ -63,6 +64,7 @@ export default class AppHome extends Component {
                   <span class="ah-quad__num">{wc.num}</span>
                   <span class="ah-quad__group">{wc.group}</span>
                   <span class="ah-quad__name">{wc.name}</span>
+                  <span class="ah-quad__role">{wc.role}</span>
                 </a>
               </li>
             ))}

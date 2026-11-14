@@ -13,14 +13,13 @@ const v = { monthlyReports: arm.monthlyReports };
 
   
 
-  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats} />
-
-  <!-- Upcoming experiments: respondents sign up here; a launched experiment also appears in AI Policy News -->
-  <section id="experiments" class="rx" style="background:#F6F3EC; padding:56px 0 8px;">
-    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
+    <!-- Upcoming experiments, directly under the arm's hero: respondents sign up here; a launched experiment also appears in AI Policy News -->
+    <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:40px 32px 8px;">
       <ExperimentCard upcoming />
-    </div>
-  </section>
+    </section>
+  </ArmPage>
+
   
 
   <section style="background:#F6F3EC; padding:64px 0 8px;">
@@ -61,4 +60,4 @@ const v = { monthlyReports: arm.monthlyReports };
 </div>
 
 </BaseLayout>
-<style>@media (max-width:640px){ .rx > div { padding:0 20px !important; } }</style>
+<style>@media (max-width:640px){ .rx { padding:28px 20px 0 !important; } }</style>

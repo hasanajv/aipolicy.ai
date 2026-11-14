@@ -3,10 +3,10 @@
     {
       "num": "01",
       "group": "WE PUBLISH",
-      "verb": "Records what happened.",
+      "verb": "Records what happens to people.",
       "cta": "Report AI bias →",
       "name": "aipolicy Registry",
-      "desc": "First-person accounts of unfair automated treatment, verified before anything is published.",
+      "desc": "Real-life reports of unfair automated treatment — collected, verified and analysed before anything is published.",
       "href": "/registry/",
       "highlights": [
         "Anonymous by default",
@@ -19,10 +19,10 @@
     {
       "num": "02",
       "group": "WE PUBLISH",
-      "verb": "Argues what is true.",
+      "verb": "Tests why it happens.",
       "cta": "Read the research →",
       "name": "aipolicy Research",
-      "desc": "Peer-reviewable studies, policy briefs and mandated research built on that evidence base.",
+      "desc": "Experiments with respondents across the jurisdictions in scope, and studies built for peer review on that evidence.",
       "href": "/research/",
       "highlights": [
         "Method stated up front",
@@ -35,10 +35,10 @@
     {
       "num": "03",
       "group": "WE PROVIDE",
-      "verb": "Tracks what the law is.",
+      "verb": "Tracks what the law requires.",
       "cta": "Search the database →",
       "name": "aipolicy Intelligence Hub",
-      "desc": "A living reference for AI law, enforcement and standards — current state, not commentary.",
+      "desc": "The latest AI regulation and policy measures, tracked as they happen — current state and trends, not commentary.",
       "href": "/intelligence-hub/",
       "highlights": [
         "Regulatory alerts by country",
@@ -51,10 +51,10 @@
     {
       "num": "04",
       "group": "WE PROVIDE",
-      "verb": "Judges one system, at one date.",
+      "verb": "Applies all three.",
       "cta": "Talk to Advisory →",
       "name": "aipolicy Advisory",
-      "desc": "Independent bias audits and conformity assessment for private and public institutions.",
+      "desc": "Audits, conformity assessment and mandated research that apply what the other three arms publish.",
       "href": "/advisory/",
       "highlights": [
         "Pre-deployment audits",

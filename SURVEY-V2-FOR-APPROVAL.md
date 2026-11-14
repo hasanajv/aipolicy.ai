@@ -146,3 +146,8 @@ Once approved, the new website wording gets a dated Changelog entry (rule 7).
 - **Claims fixes** (also in v1.5.0): home intro now says "across the jurisdictions in scope" (rule 2); footer, press boilerplate and home description call the incident registry "in development" (rule 1).
 - **Intelligence Hub charts** (website page and the app's AI Hub tab). New wording: “Trends”, “What the corpus shows”, “Sample”, “Sample shapes, not live data. The charts are drawn from the sample documents below and will follow the full corpus as it is published.”, “Documents by year”, “By stage”, “By document type”, “View the numbers as a table”. The charts are drawn from the sample documents and are labelled as sample shapes (rule 5).
 - **App**: AI Hub tab opens the Intelligence Hub. The app home is minimal (title, stats, live engine, "Three ways in", the four arms) and no longer has the Report AI Bias button; reporting stays one tap away on the AI Bias tab.
+
+
+# Business story (v1.5.1, on your instruction)
+
+The four arms are now described as one line of evidence, on the home page, Services, About, the arm pages and in the app: the Registry records what happens to people; Research tests why, with experiments across the jurisdictions in scope; the Intelligence Hub tracks what the law requires; Advisory applies all three for clients, drawing only on what the other arms publish (firewall, rule 8). All wording keeps the pre-launch tense (rule 1) and "jurisdictions in scope" (rule 2). Recorded in the Changelog.
