@@ -386,47 +386,6 @@ export default class HomePage extends Component {
   </section>{" "}
 
   {" "}
-  <section style="background:#161A22; color:#F6F3EC; padding:76px 0 80px; position:relative; overflow:hidden;">{" "}
-    <div style="position:absolute; inset:0; background:radial-gradient(circle at 78% 18%, rgba(178,59,46,0.18), transparent 58%); pointer-events:none;"></div>{" "}
-    <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(178,59,46,0.6), transparent);"></div>{" "}
-    <div style="max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:1;">{" "}
-      <div style="max-width:640px; margin:0 0 44px;" data-reveal="">{" "}
-        <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#E8785A; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>{P.start.eyebrow}</div>{" "}
-        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 12px;">{P.start.title}</h2>{" "}
-        <p style="font-size:15px; line-height:1.6; color:#C9CDD6; margin:0; text-wrap:pretty;">{P.start.intro}</p>{" "}
-      </div>{" "}
-
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:18px;">{" "}
-
-        <a href="/report-bias/" style="text-decoration:none; color:#F6F3EC; display:flex; flex-direction:column; background:linear-gradient(165deg, #1B2029, #12151C); border:1px solid #2A2F3A; border-top:2px solid #B23B2E; padding:26px 24px 24px; transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;" class="hv-home-5">{" "}
-          <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#8890A0; margin-bottom:16px;">{P.start.paths[0].tag}</span>{" "}
-          <span style="font-family:'Sora'; font-weight:700; font-size:19px; letter-spacing:-0.01em; line-height:1.25; margin-bottom:10px;">{P.start.paths[0].title}</span>{" "}
-          <span style="font-size:13.5px; line-height:1.55; color:#C9CDD6; margin-bottom:20px;">{P.start.paths[0].desc}</span>{" "}
-          <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#E8785A; display:inline-flex; align-items:center; gap:7px;">{P.start.paths[0].cta}{" "}<span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></span>{" "}
-        </a>{" "}
-
-        <a href="/advisory/" style="text-decoration:none; color:#F6F3EC; display:flex; flex-direction:column; background:linear-gradient(165deg, #1B2029, #12151C); border:1px solid #2A2F3A; border-top:2px solid #4A4F5C; padding:26px 24px 24px; transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;" class="hv-home-6">{" "}
-          <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#8890A0; margin-bottom:16px;">{P.start.paths[1].tag}</span>{" "}
-          <span style="font-family:'Sora'; font-weight:700; font-size:19px; letter-spacing:-0.01em; line-height:1.25; margin-bottom:10px;">{P.start.paths[1].title}</span>{" "}
-          <span style="font-size:13.5px; line-height:1.55; color:#C9CDD6; margin-bottom:20px;">{P.start.paths[1].desc}</span>{" "}
-          <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#E8785A; display:inline-flex; align-items:center; gap:7px;">{P.start.paths[1].cta}{" "}<span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></span>{" "}
-        </a>{" "}
-
-        <a href="/intelligence-hub/" style="text-decoration:none; color:#F6F3EC; display:flex; flex-direction:column; background:linear-gradient(165deg, #1B2029, #12151C); border:1px solid #2A2F3A; border-top:2px solid #4A4F5C; padding:26px 24px 24px; transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;" class="hv-home-7">{" "}
-          <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#8890A0; margin-bottom:16px;">{P.start.paths[2].tag}</span>{" "}
-          <span style="font-family:'Sora'; font-weight:700; font-size:19px; letter-spacing:-0.01em; line-height:1.25; margin-bottom:10px;">{P.start.paths[2].title}</span>{" "}
-          <span style="font-size:13.5px; line-height:1.55; color:#C9CDD6; margin-bottom:20px;">{P.start.paths[2].desc}</span>{" "}
-          <span style="margin-top:auto; font-size:13.5px; font-weight:700; color:#E8785A; display:inline-flex; align-items:center; gap:7px;">{P.start.paths[2].cta}{" "}<span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></span>{" "}
-        </a>{" "}
-
-      </div>{" "}
-
-      <div style="margin-top:26px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; color:#A8AEBA;">{" "}
-        <span>{P.start.notSure}</span>{" "}
-        <a href="/contact/" style="color:#E8785A; font-weight:700; text-decoration:none;">{P.start.contact.label}</a>{" "}
-      </div>{" "}
-    </div>{" "}
-  </section>{" "}
 
   {" "}
   

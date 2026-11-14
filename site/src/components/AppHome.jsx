@@ -1,4 +1,4 @@
-// App home — minimal: title, a stat strip, the live engine, the four arms and "Start here" (three ways in).
+// App home — minimal: title, a stat strip, the live engine and the four arms.
 // All wording comes from content/home.json, shared with the website home. Cases and sectors live on the
 // AI Bias tab; news on AI News; the Intelligence Hub on AI Hub.
 import { Component } from 'preact';
@@ -50,24 +50,6 @@ export default class AppHome extends Component {
             ))}
           </ul>
           <a class="ah-row" href={P.arms.more.href}>{P.arms.more.label.replace(/\s*→$/, '')}<span aria-hidden="true">›</span></a>
-        </section>
-        <section class="ah-section">
-          <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.start.eyebrow}</p>
-          <h2 class="ah-h2">{P.start.title}</h2>
-          <ul class="ah-ways">
-            {P.start.paths.map((pth, i) => (
-              <li>
-                <a class="ah-way" href={pth.href}>
-                  <span class="ah-way__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="ah-way__body">
-                    <span class="ah-way__tag">{pth.tag.replace(/^\d+\s*—\s*/, '')}</span>
-                    <span class="ah-way__title">{pth.title}</span>
-                  </span>
-                  <span class="ah-way__go" aria-hidden="true">›</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </section>
 
       </div>
