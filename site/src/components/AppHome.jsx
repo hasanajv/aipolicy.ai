@@ -1,4 +1,4 @@
-// App home — minimal: title, a stat strip, the live engine, "Start here" (three ways in) and the four arms.
+// App home — minimal: title, a stat strip, the live engine, the four arms and "Start here" (three ways in).
 // All wording comes from content/home.json, shared with the website home. Cases and sectors live on the
 // AI Bias tab; news on AI News; the Intelligence Hub on AI Hub.
 import { Component } from 'preact';
@@ -35,6 +35,23 @@ export default class AppHome extends Component {
         </section>
 
         <section class="ah-section">
+          <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.arms.eyebrow}</p>
+          <h2 class="ah-h2">{P.arms.title}</h2>
+          <p class="ah-p ah-flow">{P.arms.flow}</p>
+          <ul class="ah-quad">
+            {home.workCycle.map((wc) => (
+              <li>
+                <a class="ah-quad__tile" href={wc.href} style={`--c:${wc.color}`}>
+                  <span class="ah-quad__num">{wc.num}</span>
+                  <span class="ah-quad__name">{wc.name}</span>
+                  <span class="ah-quad__role">{wc.role}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="ah-row" href={P.arms.more.href}>{P.arms.more.label.replace(/\s*→$/, '')}<span aria-hidden="true">›</span></a>
+        </section>
+        <section class="ah-section">
           <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.start.eyebrow}</p>
           <h2 class="ah-h2">{P.start.title}</h2>
           <ul class="ah-ways">
@@ -53,23 +70,6 @@ export default class AppHome extends Component {
           </ul>
         </section>
 
-        <section class="ah-section">
-          <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.arms.eyebrow}</p>
-          <h2 class="ah-h2">{P.arms.title}</h2>
-          <p class="ah-p ah-flow">{P.arms.flow}</p>
-          <ul class="ah-quad">
-            {home.workCycle.map((wc) => (
-              <li>
-                <a class="ah-quad__tile" href={wc.href} style={`--c:${wc.color}`}>
-                  <span class="ah-quad__num">{wc.num}</span>
-                  <span class="ah-quad__name">{wc.name}</span>
-                  <span class="ah-quad__role">{wc.role}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a class="ah-row" href={P.arms.more.href}>{P.arms.more.label.replace(/\s*→$/, '')}<span aria-hidden="true">›</span></a>
-        </section>
       </div>
     );
   }
