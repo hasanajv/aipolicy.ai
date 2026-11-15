@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from './db.js';
+import { seedCountries } from './countries.js';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
 
@@ -15,6 +16,7 @@ export async function migrate(db: Db): Promise<string[]> {
     await db.query('INSERT INTO schema_migrations (version) VALUES ($1)', [file]);
     applied.push(file);
   }
+  await seedCountries(db); // reference data, idempotent
   return applied;
 }
 

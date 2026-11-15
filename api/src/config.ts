@@ -5,6 +5,7 @@ export interface Config {
   databaseUrl: string;
   siteOrigins: string[];          // CORS allow-list, e.g. https://aipolicy.ai
   publicSiteUrl: string;          // used to build confirmation links
+  publicApiUrl: string;           // this API's public address, for one-click unsubscribe headers
   reportKeys: Map<number, Buffer>; // AES-256-GCM keys by version; highest = current
   hashSecret: Buffer;             // HMAC key for e-mail hashes, rate-limit keys, tokens
   trustProxy: boolean;            // read client IP from X-Forwarded-For (only behind a trusted proxy)
@@ -13,6 +14,17 @@ export interface Config {
   consentVersion: string;         // version of the consent text shown on the report form
   reportRetentionMonths: number;
   researchExportToken?: string;   // enables GET /v1/research/export.csv (32+ chars); unset = disabled
+  adminUiDir?: string;            // folder with the built admin panel (admin/dist); served at /admin when set
+  ai: AiConfig;
+}
+
+/** AI providers. Keys come from the environment only and are never stored in the database or shown in the panel.
+ *  Order: the first configured provider is tried first; on any failure the next one runs. */
+export interface AiConfig {
+  enabled: boolean;
+  order: ('openai' | 'anthropic')[];
+  openai: { apiKey?: string; model?: string; baseUrl?: string; imageModel?: string };
+  anthropic: { apiKey?: string; model: string; baseUrl?: string };
 }
 
 function req(name: string, env: NodeJS.ProcessEnv): string {
@@ -50,6 +62,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     databaseUrl: req('DATABASE_URL', env),
     siteOrigins: (env.SITE_ORIGINS ?? 'http://localhost:4321').split(',').map((s) => s.trim()),
     publicSiteUrl: env.PUBLIC_SITE_URL ?? 'http://localhost:4321',
+    publicApiUrl: (env.PUBLIC_API_URL ?? 'http://localhost:8787').replace(/\/$/, ''),
     reportKeys: parseKeys(req('REPORT_ENCRYPTION_KEYS', env)),
     hashSecret,
     trustProxy: env.TRUST_PROXY === '1',
@@ -57,6 +70,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     mail: { smtpUrl: env.SMTP_URL, from: env.MAIL_FROM ?? 'aipolicy <no-reply@mail.aipolicy.ai>', contactInbox: env.CONTACT_INBOX ?? 'info@aipolicy.ai' },
     consentVersion: env.CONSENT_VERSION ?? 'draft-1',
     reportRetentionMonths: Number(env.REPORT_RETENTION_MONTHS ?? 24),
+    adminUiDir: env.ADMIN_UI_DIR || undefined,
+    ai: {
+      enabled: env.AI_ENABLED !== '0',
+      order: (env.AI_PROVIDER_ORDER ?? 'openai,anthropic').split(',').map((s) => s.trim()).filter((s): s is 'openai' | 'anthropic' => s === 'openai' || s === 'anthropic'),
+      openai: { apiKey: env.OPENAI_API_KEY || undefined, model: env.OPENAI_MODEL || undefined, baseUrl: env.OPENAI_BASE_URL || undefined, imageModel: env.OPENAI_IMAGE_MODEL || 'gpt-image-2' },
+      anthropic: { apiKey: env.ANTHROPIC_API_KEY || undefined, model: env.ANTHROPIC_MODEL || 'claude-opus-5-5', baseUrl: env.ANTHROPIC_BASE_URL || undefined },
+    },
     researchExportToken: env.RESEARCH_EXPORT_TOKEN && env.RESEARCH_EXPORT_TOKEN.length >= 32 ? env.RESEARCH_EXPORT_TOKEN : undefined,
   };
 }

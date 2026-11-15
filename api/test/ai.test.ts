@@ -1,0 +1,84 @@
+import { describe, it, expect } from 'vitest';
+import http from 'node:http';
+import { z } from 'zod';
+import { setup } from './helpers.js';
+import { createAi, providerSchema, loadPrompt } from '../src/ai/llm.js';
+import { quoteIn, unknownNumbers, numbersOf } from '../src/ai/grounding.js';
+import type { AiConfig } from '../src/config.js';
+
+/** A local stand-in for both providers' HTTP APIs, so the official SDKs run for real. */
+function mockProviders(opts: { openai: 'fail' | 'ok'; anthropic: 'ok' | 'refusal' }) {
+  const seen: { path: string; body: any }[] = [];
+  const server = http.createServer((req, res) => {
+    let raw = ''; req.on('data', (c) => (raw += c)); req.on('end', () => {
+      const body = raw ? JSON.parse(raw) : null; seen.push({ path: req.url!, body });
+      res.setHeader('content-type', 'application/json');
+      if (req.url!.startsWith('/oa/responses')) {
+        if (opts.openai === 'fail') { res.statusCode = 400; return res.end(JSON.stringify({ error: { message: 'bad model', type: 'invalid_request_error' } })); }
+        return res.end(JSON.stringify({ id: 'resp_1', object: 'response', model: body.model, status: 'completed', output: [{ type: 'message', id: 'm1', role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: '{"answer":"from openai"}', annotations: [] }] }], usage: { input_tokens: 10, output_tokens: 5, total_tokens: 15 } }));
+      }
+      if (req.url!.startsWith('/an/v1/messages')) {
+        const refusal = opts.anthropic === 'refusal';
+        return res.end(JSON.stringify({ id: 'msg_1', type: 'message', role: 'assistant', model: body.model, content: refusal ? [] : [{ type: 'text', text: '{"answer":"from claude"}' }], stop_reason: refusal ? 'refusal' : 'end_turn', stop_sequence: null, stop_details: refusal ? { type: 'refusal', category: null, explanation: null } : null, usage: { input_tokens: 20, output_tokens: 7 } }));
+      }
+      res.statusCode = 404; res.end('{}');
+    });
+  });
+  return new Promise<{ base: string; seen: typeof seen; close: () => void }>((resolve) => server.listen(0, () => {
+    const port = (server.address() as { port: number }).port;
+    resolve({ base: `http://127.0.0.1:${port}`, seen, close: () => server.close() });
+  }));
+}
+const cfgFor = (base: string): AiConfig => ({ enabled: true, order: ['openai', 'anthropic'],
+  openai: { apiKey: 'test', model: 'your-openai-model', baseUrl: `${base}/oa` }, anthropic: { apiKey: 'test', model: 'claude-opus-5-5', baseUrl: `${base}/an` } });
+const schema = z.object({ answer: z.string() });
+
+describe('AI layer', () => {
+  it('falls back from the primary provider to Claude and logs both attempts', async () => {
+    const { db } = await setup();
+    const m = await mockProviders({ openai: 'fail', anthropic: 'ok' });
+    try {
+      const ai = createAi(cfgFor(m.base), db);
+      const r = await ai.json({ task: 'test.answer', prompt: loadPrompt('news-editor'), input: { q: 'x' }, schema });
+      expect(r).toEqual(expect.objectContaining({ data: { answer: 'from claude' }, provider: 'anthropic', model: 'claude-opus-5-5' }));
+      const sent = m.seen.find((s) => s.path.startsWith('/an'))!.body;
+      expect(sent.output_config.format.type).toBe('json_schema');
+      expect(sent.fallbacks).toBe('default');
+      const oa = m.seen.find((s) => s.path.startsWith('/oa'))!.body;
+      expect(oa.text.format).toEqual(expect.objectContaining({ type: 'json_schema', strict: true }));
+      const runs = (await db.query<{ provider: string; ok: boolean }>('SELECT provider, ok FROM ai_runs ORDER BY id')).rows;
+      expect(runs).toEqual([{ provider: 'openai', ok: false }, { provider: 'anthropic', ok: true }]);
+    } finally { m.close(); }
+  });
+
+  it('uses the primary provider when it works, and treats a refusal as a failure', async () => {
+    const { db } = await setup();
+    const m = await mockProviders({ openai: 'ok', anthropic: 'refusal' });
+    try {
+      const ai = createAi(cfgFor(m.base), db);
+      expect((await ai.json({ task: 't', prompt: loadPrompt('news-editor'), input: {}, schema })).provider).toBe('openai');
+      const onlyClaude = createAi({ ...cfgFor(m.base), order: ['anthropic'] }, db);
+      await expect(onlyClaude.json({ task: 't', prompt: loadPrompt('news-editor'), input: {}, schema })).rejects.toThrow(/refused/);
+    } finally { m.close(); }
+  });
+
+  it('builds strict provider schemas', () => {
+    const s = providerSchema(z.object({ a: z.string().max(5), b: z.array(z.object({ c: z.number().min(1) })).max(3), d: z.string().nullable() }));
+    expect(JSON.stringify(s)).not.toMatch(/maxLength|minimum|maxItems|\$schema/);
+    expect(s).toEqual(expect.objectContaining({ additionalProperties: false, required: ['a', 'b', 'd'] }));
+  });
+});
+
+describe('grounding checks', () => {
+  const src = 'The Commission adopted the “Code of Practice” on 10 July 2025. Fines reach €35 million or 7% of turnover.';
+  it('accepts exact quotes regardless of typography and spacing', () => {
+    expect(quoteIn('adopted the "Code of Practice"  on 10 July 2025', src)).toBe(true);
+    expect(quoteIn('adopted the Code of Conduct on 10 July 2025', src)).toBe(false);
+    expect(quoteIn('short', src)).toBe(false);
+  });
+  it('flags numbers that are not in the sources', () => {
+    expect(numbersOf('in 2025, 7% and 35 million')).toEqual(['2025', '7%', '35']);
+    expect(unknownNumbers('Fines of €35 million or 7% from July 2025', [src])).toEqual([]);
+    expect(unknownNumbers('Fines of €40 million or 6% from 2026', [src])).toEqual(['40', '6%', '2026']);
+  });
+});

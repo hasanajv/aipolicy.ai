@@ -1,0 +1,412 @@
+{
+  "_about": "AI Policy News, edition of 15 November 2026. Gathered with a web search on 15 November 2026, because the crawler cannot reach outside websites from the build environment. Written to the news-editor rules (api/prompts/news-editor.md). Facts come from the linked reports and have not yet been checked against the full article text or primary documents: an editor must check each one before publishing. Nothing here has been published.",
+  "date": "2026-11-15",
+  "stories": [
+    {
+      "status": "proposed",
+      "kind": "government",
+      "jurisdictions": [
+        "AU"
+      ],
+      "topics": [
+        "safety",
+        "frontier_models"
+      ],
+      "significance": 4,
+      "headline": "Australia to create AI safety regulator with mandatory rules for frontier AI",
+      "dek": "Prime Minister Anthony Albanese said on 10 November that safety and security protections for frontier AI will be legislated through the AI Standards and enforced by a new regulator. Companies would have to publish safety frameworks, report security incidents and allow independent evaluation.",
+      "why_it_matters": "Frontier AI companies that want to operate in Australia would face binding duties. The government has not set a date for the legislation.",
+      "sources": [
+        [
+          "Australia to Create AI Safety Regulator, Mandatory Rules",
+          "Bloomberg",
+          2,
+          "media",
+          "https://www.bloomberg.com/news/articles/2026-11-10/australia-to-create-ai-safety-regulator-mandatory-safety-rules"
+        ],
+        [
+          "Australia rolls out new AI regulator, frontier model security obligations",
+          "IAPP",
+          2,
+          "specialist",
+          "https://iapp.org/news/a/australia-rolls-out-new-ai-regulators-security-obligations"
+        ],
+        [
+          "New AI regulator announced, as government considers criminal law change to keep erring frontier companies in line",
+          "The Conversation",
+          2,
+          "media",
+          "https://theconversation.com/new-ai-regulator-announced-as-government-considers-criminal-law-change-to-keep-erring-frontier-companies-in-line-296274"
+        ],
+        [
+          "Federal government announces new AI safety regulator, new requirements",
+          "Lawyers Weekly / The Lawyer Mag",
+          3,
+          "specialist",
+          "https://www.thelawyermag.com/au/news/general/federal-government-announces-new-ai-safety-regulator-new-requirements/596912"
+        ]
+      ],
+      "editor_note": "Reports link the announcement to a hacking incident involving an AI agent, but differ on the details. Left out until the Prime Minister's release is checked."
+    },
+    {
+      "status": "proposed",
+      "kind": "guidance",
+      "jurisdictions": [
+        "EU"
+      ],
+      "topics": [
+        "transparency",
+        "generative_ai"
+      ],
+      "significance": 3,
+      "headline": "Commission publishes guidelines on the AI Act's transparency duties",
+      "dek": "The Commission adopted its guidelines on Article 50 of the AI Act on 5 November, and they were published in the Official Journal on 12 November. Article 50 requires chatbots and other interactive AI systems to tell people they are dealing with AI.",
+      "why_it_matters": "Providers and deployers in the EU now have the Commission's reading of transparency duties that have applied since 2 August 2026.",
+      "sources": [
+        [
+          "EU AI Act: Commission guidance overview",
+          "Modulos (guidance tracker)",
+          3,
+          "specialist",
+          "https://docs.modulos.ai/frameworks/eu-ai-act/commission-guidance"
+        ],
+        [
+          "The enforcement framework of the AI Act",
+          "European Commission",
+          1,
+          "government",
+          "https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act"
+        ]
+      ],
+      "editor_note": "Dates and the document reference (C(2026) 7702; OJ C/2026/6005) come from a tracker. Check them in the Official Journal before publishing."
+    },
+    {
+      "status": "proposed",
+      "kind": "government",
+      "jurisdictions": [
+        "EU"
+      ],
+      "topics": [
+        "elections",
+        "transparency"
+      ],
+      "significance": 2,
+      "headline": "European Parliament adopts resolution on AI, elections and fundamental rights",
+      "dek": "MEPs adopted the non-binding own-initiative resolution by 405 votes to 133 on 12 November. It calls for scrutiny of the impact of AI on democracy.",
+      "why_it_matters": "The resolution states Parliament's position but creates no legal obligations.",
+      "sources": [
+        [
+          "EP resolution on AI, democracy and rights",
+          "CASRAI",
+          3,
+          "specialist",
+          "https://casrai.org/news/european-parliament-resolution-ai-democracy-fundamental-rights-2026"
+        ],
+        [
+          "MEPs call for scrutiny of AI impact on democracy",
+          "EUbusiness",
+          2,
+          "media",
+          "https://www.eubusiness.com/europarl-topics/meps-call-for-scrutiny-of-ai-impact-on-democracy/"
+        ]
+      ],
+      "editor_note": "Confirm the vote count in the Parliament's press room or minutes."
+    },
+    {
+      "status": "proposed",
+      "kind": "government",
+      "jurisdictions": [
+        "JP"
+      ],
+      "topics": [
+        "safety",
+        "frontier_models"
+      ],
+      "significance": 3,
+      "headline": "Japan weighs binding orders and penalties for developers of high-performance AI",
+      "dek": "A government working group is considering enforceable correction orders, with penalties if they are ignored, Kyodo reported on 11 November. An outline of possible amendments is expected by the end of the year.",
+      "why_it_matters": "Japan's 2025 AI Promotion Act has no penalties. The proposal would cover only high-performance AI with significant risks.",
+      "sources": [
+        [
+          "Japanese government considering new penalties for AI service developers (Kyodo)",
+          "Newsquawk, citing Kyodo News",
+          2,
+          "wire",
+          "https://www.newsquawk.com/headlines/the-japanese-government-is-considering-establishing-new-penalties-for-ai-service-developers-to-address-risks-posed-by-high-performance-ai-kyodo-reports"
+        ],
+        [
+          "Japan Pushes to Legally Mandate AI Safety Measures and Introduce Penalties for Violations",
+          "SBS News",
+          2,
+          "media",
+          "https://news.sbs.co.kr/english/article.do?news_id=N1008842624"
+        ],
+        [
+          "Japan Weighs Binding Orders for Advanced AI Firms",
+          "CASRAI",
+          3,
+          "specialist",
+          "https://casrai.org/news/japan-binding-orders-advanced-ai-developers-2026"
+        ]
+      ],
+      "editor_note": "Consideration stage only. Reports differ on which companies would be covered; not stated in the story."
+    },
+    {
+      "status": "proposed",
+      "kind": "multilateral",
+      "jurisdictions": [
+        "INT"
+      ],
+      "topics": [
+        "data_protection",
+        "competition"
+      ],
+      "significance": 3,
+      "headline": "ASEAN signs digital economy agreement that includes rules on AI",
+      "dek": "The Digital Economy Framework Agreement was signed on 14 November during the 49th ASEAN Summit in Manila. It sets common rules on digital trade, cross-border data flows, electronic payments, cybersecurity and AI.",
+      "why_it_matters": "Philippine officials described it as the region's first digital economy agreement to address AI. First projects are planned from early 2027.",
+      "sources": [
+        [
+          "ASEAN ministers sign historic digital economy framework deal",
+          "Manila Bulletin",
+          2,
+          "media",
+          "https://mb.com.ph/2026/11/15/asean-ministers-sign-historic-digital-economy-framework-deal"
+        ],
+        [
+          "ASEAN signs Digital Economy Framework Agreement",
+          "Vietnam News Agency (VietnamPlus)",
+          1,
+          "wire",
+          "https://en.vietnamplus.vn/asean-signs-digital-economy-framework-agreement-post355454.vnp"
+        ],
+        [
+          "Thailand plays key role in ASEAN DEFA signing to advance digital trade",
+          "The Nation Thailand",
+          2,
+          "media",
+          "https://www.nationthailand.com/business/economy/40073538"
+        ],
+        [
+          "ASEAN regional AI policy eyed amid digital economy pact signing",
+          "Philippine News Agency",
+          1,
+          "government",
+          "https://www.pna.gov.ph/articles/1284394"
+        ]
+      ],
+      "editor_note": "Sources differ on whether leaders or ministers signed; the story says neither. Check the ASEAN Secretariat statement."
+    },
+    {
+      "status": "proposed",
+      "kind": "court",
+      "jurisdictions": [
+        "KE"
+      ],
+      "topics": [
+        "public_sector"
+      ],
+      "significance": 3,
+      "headline": "Kenyan court gives government six months to complete AI policy and legal framework",
+      "dek": "The High Court gave the government six months to finish a national policy and legal framework on the use of AI, but declined to order Parliament to legislate within 90 days, the Nation reported.",
+      "why_it_matters": "The ruling sets a deadline for Kenya's rules on AI in public services. A draft national AI policy was published in July 2026.",
+      "sources": [
+        [
+          "Court puts State on notice over use of AI in public services",
+          "Nation (Kenya)",
+          2,
+          "media",
+          "https://nation.africa/kenya/news/court-puts-state-on-notice-over-use-of-ai-in-public-services--5671740"
+        ]
+      ],
+      "editor_note": "One source. Find the judgment or a second outlet before publishing."
+    },
+    {
+      "status": "proposed",
+      "kind": "government",
+      "jurisdictions": [
+        "US"
+      ],
+      "topics": [
+        "safety",
+        "liability"
+      ],
+      "significance": 2,
+      "headline": "White House officials urge easier liability rules so AI firms report incidents",
+      "dek": "Officials from the President's AI task force urged agencies on 13 November to ease cyber liability rules to encourage AI companies to report critical incidents, Bloomberg reported.",
+      "why_it_matters": "Incident reporting is a core duty in several AI rulebooks; the US approach would rely on incentives rather than obligations.",
+      "sources": [
+        [
+          "White House Urges Easing Liability to Encourage AI Disclosure",
+          "Bloomberg",
+          2,
+          "media",
+          "https://www.bloomberg.com/news/articles/2026-11-14/white-house-urges-easing-liability-to-encourage-ai-disclosure"
+        ]
+      ],
+      "editor_note": "One source, behind a paywall. The 'why it matters' line is our framing: shorten to the facts if a second source cannot be found."
+    },
+    {
+      "status": "proposed",
+      "kind": "government",
+      "jurisdictions": [
+        "GB",
+        "EU"
+      ],
+      "topics": [
+        "risk_management"
+      ],
+      "significance": 3,
+      "headline": "UK says it will not adopt EU AI rules as a condition of closer ties",
+      "dek": "The UK government said it will not accept EU rules on artificial intelligence as part of improved relations with the bloc, Bloomberg reported on 12 November.",
+      "why_it_matters": "UK and EU rules for AI providers stay separate, so companies operating in both must meet two regimes.",
+      "sources": [
+        [
+          "UK Rejects EU AI Rules, Complicating Path to Closer Post-Brexit Ties",
+          "Bloomberg",
+          2,
+          "media",
+          "https://www.bloomberg.com/news/articles/2026-11-12/britain-s-split-with-the-eu-on-ai-makes-it-even-harder-to-roll-back-brexit"
+        ],
+        [
+          "UK has no intention of adapting to EU AI rules",
+          "Mezha",
+          3,
+          "specialist",
+          "https://mezha.net/eng/news/mezha-9c56273da93e48650204b8aa"
+        ]
+      ],
+      "editor_note": "Sources name the Prime Minister differently from what we can verify; the story names no one. Look for the government statement on gov.uk."
+    },
+    {
+      "status": "proposed",
+      "kind": "government",
+      "jurisdictions": [
+        "KR"
+      ],
+      "topics": [
+        "risk_management"
+      ],
+      "significance": 2,
+      "headline": "South Korea tells ministries to amend existing laws before writing new AI statutes",
+      "dek": "The Presidential Council on National AI Strategy adopted a national AI legislative framework on 6 November. New laws are reserved for AI misuse that threatens life, safety or rights where current law cannot respond.",
+      "why_it_matters": "It sets how Korea will extend AI rules beyond the AI Basic Act.",
+      "sources": [
+        [
+          "#52 Asia AI Policy Monitor",
+          "Asia AI Policy Monitor",
+          3,
+          "specialist",
+          "https://asiaaipolicymonitor.substack.com/p/52-asia-ai-policy-monitor"
+        ],
+        [
+          "The APAC In-House Brief: Issue 26 (Week of 11 November 2026)",
+          "In-House Community",
+          3,
+          "specialist",
+          "https://www.inhouseapac.com/newsletter/the-apac-in-house-brief-issue-26-week-of-11-november-2026"
+        ]
+      ],
+      "editor_note": "Two specialist newsletters, no official source yet. Check the Ministry of Science and ICT site."
+    },
+    {
+      "status": "proposed",
+      "kind": "guidance",
+      "jurisdictions": [
+        "IN"
+      ],
+      "topics": [
+        "risk_management",
+        "critical_infrastructure"
+      ],
+      "significance": 2,
+      "headline": "India's telecom regulator consults on responsible AI rules for operators",
+      "dek": "TRAI's draft guidelines would have telecom providers classify their AI systems by risk and report serious incidents. Comments are due by 27 November 2026.",
+      "why_it_matters": "It would be one of India's first sector rules requiring AI risk classification and incident reporting.",
+      "sources": [
+        [
+          "#52 Asia AI Policy Monitor",
+          "Asia AI Policy Monitor",
+          3,
+          "specialist",
+          "https://asiaaipolicymonitor.substack.com/p/52-asia-ai-policy-monitor"
+        ]
+      ],
+      "editor_note": "One specialist source. Link the consultation paper on trai.gov.in before publishing."
+    },
+    {
+      "status": "rejected",
+      "reject_reason": "Not about AI: the inquiry did not examine AI training, according to the reports",
+      "headline": null,
+      "raw": "Italy fines Meta €805 million over Facebook Android photo access",
+      "sources": [
+        [
+          "Meta Faces $887 Million Italian Privacy Fine Over Access to Android Users' Photos",
+          "PYMNTS",
+          3,
+          "specialist",
+          "https://www.pymnts.com/cpi-posts/meta-faces-887-million-italian-privacy-fine-over-access-to-android-users-photos/"
+        ],
+        [
+          "Meta Faces EUR805 Million Fine from Italian Regulator",
+          "MarketScreener",
+          3,
+          "specialist",
+          "https://www.marketscreener.com/news/meta-faces-eur805-million-fine-from-italian-regulator-amid-privacy-code-violation-ce785ededc89fe23"
+        ]
+      ]
+    },
+    {
+      "status": "rejected",
+      "reject_reason": "Not enough sourcing: one low-tier source for the claim that voters approved 40 of 41 measures",
+      "headline": null,
+      "raw": "US voters slap limits on AI data centers",
+      "sources": [
+        [
+          "US Voters Slap Limits on AI Data Centers",
+          "Consortium News",
+          3,
+          "media",
+          "https://consortiumnews.com/2026/11/11/us-voters-slap-limits-on-ai-data-centers/"
+        ]
+      ]
+    },
+    {
+      "status": "rejected",
+      "reject_reason": "Sources contradict each other on South Africa's AI policy dates (January or March 2027)",
+      "headline": null,
+      "raw": "South Africa revised national AI policy timeline",
+      "sources": [
+        [
+          "South Africa Sets January 2027 Public Comment Date for Revised National AI Policy",
+          "iAfrica.com",
+          3,
+          "media",
+          "https://iafrica.com/south-africa-sets-january-2027-public-comment-date-for-revised-national-ai-policy/"
+        ],
+        [
+          "South Africa targets January 2027 for revised AI policy after earlier withdrawal",
+          "Polity",
+          2,
+          "media",
+          "https://www.polity.org.za/article/south-africa-targets-january-2027-for-revised-ai-policy-after-earlier-withdrawal-2026-05-26"
+        ]
+      ]
+    },
+    {
+      "status": "rejected",
+      "reject_reason": "Unverified: no official or major source confirms 'frontier model transparency rules' released on 11 November",
+      "headline": null,
+      "raw": "This Week's Top 5 AI Stories: November 2026 Roundup",
+      "sources": [
+        [
+          "This Week's Top 5 AI Stories: November 2026 Roundup",
+          "emergent.sh",
+          3,
+          "specialist",
+          "https://emergent.sh/news/week-s-top-5-ai-stories-november-2026-roundup"
+        ]
+      ]
+    }
+  ]
+}

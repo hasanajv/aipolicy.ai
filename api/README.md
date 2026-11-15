@@ -7,8 +7,9 @@ reports, the newsletter, and the contact form.
 npm install
 cp .env.example .env              # fill in HASH_SECRET and REPORT_ENCRYPTION_KEYS
 npm run dev                       # http://localhost:8787  (set DATABASE_URL=pglite://memory to skip Postgres)
-npm test                          # 15 tests against an in-memory Postgres (PGlite)
-docker compose up                 # Postgres 17 + API
+npm test                          # 41 tests against an in-memory Postgres (PGlite)
+docker compose up                 # Postgres 17 + API (+ admin panel at /admin)
+npm run admin:create -- you@example.org "Your Name"   # first admin account; prints a temporary password
 ```
 
 Connect the site by building it with `PUBLIC_API_BASE=https://api.example` (see `../site/README.md`).
@@ -28,6 +29,23 @@ Without that variable the site's forms stay front-end only.
 | `POST /v1/contact` | Contact enquiry: stored, then e-mailed to `CONTACT_INBOX` | captcha, 5/h |
 | `GET /v1/health` | Liveness | — |
 
+## Admin panel
+
+The staff panel is served at `/admin` (UI in `../admin`, API under `/admin/api`). See `../admin/README.md` for roles and the first sign-in.
+
+| Method & path | Purpose |
+| --- | --- |
+| `POST /admin/api/auth/login`, `/auth/login/code`, `/auth/logout` | Sign in with a password, then a 6-digit code if two-step sign-in is on |
+| `GET /admin/api/auth/me` · `POST /auth/password` · `POST /auth/two-step/{setup,enable,disable}` | Own account |
+| `GET /admin/api/dashboard` · `GET /meta` | Overview counts, status list, role map |
+| `GET /reports` · `GET /reports/:id` · `POST /reports/:id/{status,assign,note,messages}` · `GET /inbox` | Report workflow. Opening a report is logged |
+| `GET/POST /enquiries[/:id]` | Contact enquiries, open/done, note |
+| `GET /subscribers` · `GET /subscribers.csv` · `DELETE /subscribers/:id` | Newsletter list. Removal keeps a suppression hash |
+| `GET /news/items` · `POST /news/items/:id` · `GET/POST /news/sources[/:id]` · `POST /news/sources/:id/fetch` | Headlines and feed sources. Sources edited here are no longer overwritten by `news-sources.json` |
+| `GET /research/exports` · `POST /research/export` | De-identified CSV with k-anonymity. The person and the purpose are recorded |
+| `GET/POST /team[/:id]` · `POST /team/:id/{reset-password,reset-two-step}` | Admins only |
+| `GET /activity` | Admins only. Append-only activity log |
+
 ## Security and privacy model
 
 - **No IP addresses are stored.** Rate limiting keys are HMACs of client + day, deleted after 24 h. Request bodies are never logged.
@@ -39,7 +57,6 @@ Without that variable the site's forms stay front-end only.
 
 ## Not built yet (needs decisions or accounts first)
 
-- **Staff console** for triage, verification, outbound inbox messages and the `report_events` audit trail (needs staff accounts with MFA).
 - **Evidence uploads** (needs encrypted object storage in CH/EU and virus scanning).
 - **Newsletter sending.** The list and double opt-in exist; issues are sent from a separate list tool. `unsubscribeToken()` gives the one-click link per address.
 - **Accounts** for Hub and Advisory clients, Hub data (jurisdictions, instruments, crosswalks), DSAR intake.
@@ -51,7 +68,12 @@ Legal prerequisites (DPIA, records of processing, DPO, consent text) come before
 
 Headlines for the website newsroom (`/newsroom/`) and the app's AI News tab.
 
-- **Sources:** `news-sources.json`. Add each publisher's RSS/Atom feed URL and set `active: true`. Feeds are empty until an engineer verifies them.
+- **Sources:** seeded from `news-sources.json` and editable in the admin panel (*Policy monitor → Sources*). A source edited in the panel is no longer overwritten by the file. There are three kinds:
+  - `rss`: an official feed. Its items also go to the public newsroom.
+  - `gdelt`: a worldwide press search through the open GDELT index, in 65+ languages and with no key. Items go to the Hub review queue only.
+  - `federal_register`: a US Federal Register search for official rules and notices.
+
+  `gdelt-world` and `us-federal-register` work out of the box. The official feeds stay empty until someone adds their URL.
 - **Collector:** `npm run news:ingest`. Run it every 30–60 minutes (cron or a scheduled job).
   - Requests use the stored ETag / Last-Modified, a 15 s timeout, a 5 MB cap and an identifying User-Agent.
   - Only headline, link, date, publisher and a short excerpt are stored; full articles are never fetched.
@@ -62,3 +84,27 @@ Headlines for the website newsroom (`/newsroom/`) and the app's AI News tab.
 - **API:** `GET /v1/news?jurisdiction=EU&topic=enforcement&q=…&limit=20&before=<cursor>`. It is public and cached for 5 minutes.
 - **Takedown:** `UPDATE news_items SET hidden = true WHERE id = …` removes an item from the feed without losing the record.
 - **Next step:** if you want summaries written by a model, add them as a separate, clearly labelled field. Do not overwrite the publisher's own excerpt.
+
+## Automation: news, country database, Weekly Briefing
+
+See `../docs/ARCHITECTURE.md` for the full picture. In short:
+
+- `npm run worker` runs the schedule (docker compose starts it as the `worker` service).
+- `npm run job -- news` (or `policy`, `reverify`, `briefing`, `send`, `retention`) runs one job now.
+- Set `OPENAI_API_KEY` + `OPENAI_MODEL` (primary) and `ANTHROPIC_API_KEY` (fallback). Prompts are in `prompts/`.
+- Nothing is published or sent automatically: stories wait on the News desk, country-database changes on the Policy desk, and each Weekly Briefing needs an admin's approval.
+
+## Backups
+
+`docker compose up -d` also starts a `backup` service: every night at 01:30 UTC it writes a full database backup
+(`pg_dump` custom format) to the `backups` volume and keeps 30 days. Bias reports stay encrypted inside the
+backup; keep `REPORT_ENCRYPTION_KEYS` safe and separate, or the reports in a backup cannot be read.
+
+Copy backups off the server regularly (for example to object storage). To restore one:
+
+```
+docker compose cp backup:/backups/aipolicy-2026-11-16.dump ./restore.dump
+docker compose exec -T db pg_restore --clean --if-exists -U aipolicy -d aipolicy < ./restore.dump
+```
+
+For production set `POSTGRES_PASSWORD` in `.env`. The database port is bound to the server itself only.

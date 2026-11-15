@@ -41,3 +41,31 @@
 .nf-item--lead .nf-bar { background:linear-gradient(90deg, #232835 0%, #2E3442 50%, #232835 100%); background-size:200% 100%; }
 @keyframes nfShimmer { 0% { background-position:100% 0; } 100% { background-position:-100% 0; } }
 @media (prefers-reduced-motion: reduce) { .nf-bar { animation:none; } }
+.nf-why { margin:0; font-size:13.5px; line-height:1.55; color:var(--body); }
+.nf-item--lead .nf-why { color:#E8E3D8; }
+.nf-sources summary { cursor:pointer; font-size:12px; font-weight:700; color:var(--muted); min-height:24px; }
+.nf-item--lead .nf-sources summary { color:#C9C4B8; }
+.nf-sources ul { margin:6px 0 0; padding-left:18px; font-size:13px; }
+.nf-sources a { display:inline-block; min-height:24px; }
+.nf-item--lead .nf-sources a { color:#E8785A; }
+/* Pictures on cards, and the full story page */
+.nf-img { display:block; margin:-18px -18px 4px; border-radius:16px 16px 0 0; overflow:hidden; aspect-ratio:3 / 2; background:#EFEAE0; }
+.nf-item--lead .nf-img { margin:-24px -24px 6px; aspect-ratio:21 / 9; }
+.nf-img img { width:100%; height:100%; object-fit:cover; display:block; }
+.nf-read { font-size:13px; font-weight:700; color:var(--red); text-decoration:none; } .nf-item--lead .nf-read { color:#E8785A; }
+.nf-read:hover { text-decoration:underline; }
+.ns-state { text-align:center; color:var(--muted); padding:40px 0; }
+.ns-back { display:inline-block; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:18px; min-height:24px; }
+.ns-eyebrow { margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+.ns-title { margin:0 0 12px; font-size:clamp(28px, 4.4vw, 42px); line-height:1.1; letter-spacing:-.025em; font-weight:800; color:var(--ink); }
+.ns-dek { margin:0 0 12px; font-size:19px; line-height:1.5; color:var(--body); }
+.ns-meta { margin:0 0 22px; font-size:13px; font-weight:600; color:var(--muted); }
+.ns-fig { margin:0 0 24px; } .ns-fig img { width:100%; aspect-ratio:3 / 2; object-fit:cover; border-radius:18px; display:block; background:#EFEAE0; }
+.ns-fig figcaption { margin-top:8px; font-size:12px; color:var(--muted); }
+.ns-body p { font-family:Georgia, 'Times New Roman', serif; font-size:18px; line-height:1.72; color:var(--ink); margin:0 0 18px; }
+.ns-why { margin:8px 0 26px; padding:16px 20px; background:#FFFFFF; border-left:4px solid var(--red); border-radius:0 12px 12px 0; }
+.ns-why p { margin:6px 0 0; font-size:15px; line-height:1.6; color:var(--body); }
+.ns-h { font-size:16px; margin:0 0 10px; }
+.ns-src { margin:0 0 20px; padding-left:22px; font-size:15px; line-height:1.6; } .ns-src a { display:inline-block; min-height:24px; } .ns-src span { color:var(--muted); font-size:13px; }
+.ns-note { font-size:12.5px; line-height:1.55; color:var(--muted); border-top:1px solid var(--rule); padding-top:14px; margin:0; }
+.nf-title a.nf-internal::after { content:none; }

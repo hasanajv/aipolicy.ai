@@ -1,0 +1,13 @@
+---
+// One AI Policy News story in full. The story id is in the address (?id=…); the page loads it from the API.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsStory from '../../components/NewsStory.jsx';
+import N from '../../content/newsroom.json';
+import { isApp } from '../../lib/app-mode.js';
+---
+<BaseLayout title={`${N.title} — aipolicy`} description={N.lede} hideHeaderCta>
+  <section class="ns-wrap"><NewsStory client:load back={isApp ? '/app/news/' : '/newsroom/'} /></section>
+</BaseLayout>
+<style>
+  .ns-wrap { max-width:760px; margin:0 auto; padding:48px 24px 72px; }
+</style>

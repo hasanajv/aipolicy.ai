@@ -24,3 +24,7 @@
 .hv-home-5:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}
 .hv-home-6:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}
 .hv-home-7:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}
+
+/* Decorative watermark number on capability cards: drawn by CSS so it is not read as text */
+.hv-wm{position:absolute;top:-10px;right:6px;line-height:1;pointer-events:none}
+.hv-wm::after{content:attr(data-n);font-family:'Sora',sans-serif;font-weight:800;font-size:64px;color:#DCD6C8;opacity:.5}

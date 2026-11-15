@@ -1,0 +1,245 @@
+import { render, Component } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
+import '@fontsource/sora/400.css';
+import '@fontsource/sora/500.css';
+import '@fontsource/sora/600.css';
+import '@fontsource/sora/700.css';
+import '@fontsource/sora/800.css';
+import './styles.css';
+import { DEMO } from 'backend';
+import { api, setAuthHandlers, Icon, Toasts, Button, Field, ERRORS, errText, initials, ROLE } from './ui.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import Reports from './pages/Reports.jsx';
+import ReportDetail from './pages/ReportDetail.jsx';
+import Inbox from './pages/Inbox.jsx';
+import Enquiries from './pages/Enquiries.jsx';
+import Newsletter from './pages/Newsletter.jsx';
+import Experiments from './pages/Experiments.jsx';
+import ExperimentDetail from './pages/ExperimentDetail.jsx';
+import PolicyMonitor from './pages/PolicyMonitor.jsx';
+import HubLibrary, { HubDocument } from './pages/HubLibrary.jsx';
+import Engagements, { EngagementDetail } from './pages/Engagements.jsx';
+import Firewall from './pages/Firewall.jsx';
+import Research from './pages/Research.jsx';
+import Team from './pages/Team.jsx';
+import Activity from './pages/Activity.jsx';
+import Account from './pages/Account.jsx';
+import Newsroom from './pages/Newsroom.jsx';
+import PolicyDesk from './pages/PolicyDesk.jsx';
+import Countries, { Country } from './pages/Countries.jsx';
+import Briefings, { Briefing } from './pages/Briefings.jsx';
+import Automation from './pages/Automation.jsx';
+import HubOverview from './pages/HubOverview.jsx';
+import Audience from './pages/Audience.jsx';
+import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
+
+// Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
+function useRoute() {
+  const read = () => (location.hash.replace(/^#/, '') || '/').split('?')[0];
+  const [r, set] = useState(read());
+  useEffect(() => { const on = () => { set(read()); window.scrollTo(0, 0); }; addEventListener('hashchange', on); return () => removeEventListener('hashchange', on); }, []);
+  return r;
+}
+
+// The menu: one item per area of work (see sections.jsx). Each person sees the areas their role covers.
+const NAV = [
+  { group: null, items: ['home', 'audience'] },
+  { group: 'Publishing', items: ['news', 'newsletter'] },
+  { group: 'Evidence', items: ['reports', 'research', 'hub'] },
+  { group: 'Organisation', items: ['advisory', 'enquiries', 'settings'] },
+];
+const navItem = (key) => key === 'home' ? { key, href: '#/', icon: 'home', label: 'Home', areas: ['dashboard'] }
+  : { key, ...SECTIONS[key], areas: SECTIONS[key].tabs.length ? SECTIONS[key].tabs.map((t) => t.area) : [{ news: 'news', enquiries: 'enquiries', audience: 'audience' }[key]] };
+
+/** If one page fails, show a calm message for that page; the menu and the rest of the panel keep working. */
+class PageGuard extends Component {
+  state = { error: null };
+  static getDerivedStateFromError(error) { return { error }; }
+  componentDidUpdate(prev) { if (prev.route !== this.props.route && this.state.error) this.setState({ error: null }); }
+  componentDidCatch(error) { console.error('[admin] page error:', error); }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return <div class="card card__pad" role="alert"><h1 style="font-size:20px; margin-bottom:6px">This page could not be shown</h1>
+      <p class="muted" style="margin:0 0 14px">Something unexpected happened. Nothing was lost. Try again, or choose another page from the menu.</p>
+      <button type="button" class="btn btn--secondary" onClick={() => this.setState({ error: null })}>Try again</button></div>;
+  }
+}
+
+function Shell({ me, onSignOut, children, route }) {
+  const [open, setOpen] = useState(false);
+  const [counts, setCounts] = useState({});
+  useEffect(() => { setOpen(false); }, [route]);
+  useEffect(() => {
+    let alive = true;
+    const load = async () => {
+      const r = await api('GET', '/dashboard');
+      if (alive && r.ok) setCounts({ new: r.data.reports?.new, unread: r.data.unreadMessages, enquiries: r.data.openEnquiries,
+        toApprove: r.data.experiments?.to_approve, reports: (r.data.reports?.new ?? 0) + (r.data.unreadMessages ?? 0) || undefined, toReview: r.data.hub?.to_review, holds: r.data.advisory?.holds,
+        stories: r.data.queues?.stories, policy: r.data.queues?.policy, briefings: r.data.queues?.briefings, failingJobs: r.data.queues?.failing_jobs });
+    };
+    load();
+    const t = setInterval(load, 60_000);
+    return () => { alive = false; clearInterval(t); };
+  }, [route]);
+  const active = (href) => { const h = href.slice(1); return h === '/' ? route === '/' : route === h || route.startsWith(h + '/'); };
+  return (
+    <>
+      <header>
+        {DEMO && <div class="demo-bar"><strong>Demo</strong> — sample data only. Nothing you do here is saved or sent anywhere; reload to reset.</div>}
+        <div class="topbar">
+          <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Icon name="menu" size={22} /></button>
+          <strong>aipolicy admin</strong>
+        </div>
+      </header>
+      <div class="shell">
+        <aside class={`side${open ? ' is-open' : ''}`} aria-label="Main menu" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
+          <a class="brand" href="#/"><span class="brand__mark">a</span><span class="brand__name">aipolicy<small>Admin</small></span></a>
+          <nav class="nav">
+            {NAV.map((g) => {
+              const items = g.items.map(navItem).filter((i) => i.areas.some((a) => me.areas.includes(a)));
+              if (!items.length) return null;
+              return <>
+                {g.group && <div class="nav__group">{g.group}</div>}
+                {items.map((i) => <a href={i.key === 'home' ? '#/' : (SECTIONS[i.key].tabs.find((t) => me.areas.includes(t.area))?.href ?? i.href)} title={i.about}
+                  aria-current={(i.key === 'home' ? route === '/' : sectionOf(route.split('/')[1]) === i.key) ? 'page' : undefined}>
+                  <Icon name={i.icon} size={19} />{i.label}{i.count && counts[i.count] > 0 && <span class="count" aria-label={`${counts[i.count]} waiting`}>{counts[i.count]}</span>}</a>)}
+              </>;
+            })}
+          </nav>
+          <div class="side__foot">
+            <span class="avatar" aria-hidden="true">{initials(me.name)}</span>
+            <a class="side__who" href="#/account" style="padding:0; display:block; text-decoration:none"><strong>{me.name}</strong><span>{ROLE[me.role]?.label} · My account</span></a>
+            <button type="button" onClick={onSignOut} aria-label="Sign out" title="Sign out"><Icon name="out" size={19} /></button>
+          </div>
+        </aside>
+        <main class="main" id="main">{children}</main>
+      </div>
+    </>
+  );
+}
+
+function SignIn({ onDone }) {
+  const [step, setStep] = useState('password');
+  const [email, setEmail] = useState(DEMO ? 'director@aipolicy.ai' : '');
+  const [password, setPassword] = useState(DEMO ? 'demo password' : '');
+  const [code, setCode] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault(); setError(''); setBusy(true);
+    const r = step === 'password' ? await api('POST', '/auth/login', { email, password }) : await api('POST', '/auth/login/code', { code });
+    setBusy(false);
+    if (!r.ok) { setError(errText(r)); if (r.data?.error === 'signed_out') setStep('password'); return; }
+    if (r.data.next === 'code') { setStep('code'); setCode(DEMO ? '123456' : ''); return; }
+    onDone(r.data.me);
+  };
+  return (
+    <main class="auth">
+      <div class="card auth__card">
+        <div class="auth__brand"><span class="brand__mark">a</span><strong>aipolicy admin</strong></div>
+        {step === 'password' ? <>
+          <h1>Sign in</h1>
+          <p class="lead">For the aipolicy team only.</p>
+        </> : <>
+          <h1>Enter your code</h1>
+          <p class="lead">Open your authenticator app and type the 6-digit code for <strong>aipolicy admin</strong>.</p>
+        </>}
+        <form onSubmit={submit} noValidate>
+          {step === 'password' ? <>
+            <Field label="E-mail"><input class="input" type="email" autocomplete="username" required value={email} onInput={(e) => setEmail(e.currentTarget.value)} autoFocus /></Field>
+            <Field label="Password"><input class="input" type="password" autocomplete="current-password" required value={password} onInput={(e) => setPassword(e.currentTarget.value)} /></Field>
+          </> : (
+            <Field label="6-digit code"><input class="input code" inputMode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxLength={6} value={code} onInput={(e) => setCode(e.currentTarget.value.replace(/\D/g, ''))} autoFocus /></Field>
+          )}
+          {error && <div class="notice notice--red" role="alert"><Icon name="alert" size={18} />{error}</div>}
+          <Button variant="primary" type="submit" block loading={busy}>{step === 'password' ? 'Sign in' : 'Continue'}</Button>
+          {step === 'code' && <button type="button" class="linkbtn" onClick={() => { setStep('password'); setError(''); }}>Use a different account</button>}
+        </form>
+        <p class="auth__foot"><Icon name="lock" size={13} /> Sign-ins are recorded. Lost access? Ask an admin to reset it.</p>
+        {DEMO && <p class="auth__foot">Demo: the fields are filled in for you — press <strong>Sign in</strong>, then <strong>Continue</strong>.</p>}
+      </div>
+    </main>
+  );
+}
+
+function ChangePassword({ me, onDone }) {
+  const [cur, setCur] = useState(''), [next, setNext] = useState(''), [again, setAgain] = useState('');
+  const [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault(); setError('');
+    if (next.length < 12) return setError(ERRORS.weak_password);
+    if (next !== again) return setError('The two new passwords don’t match.');
+    setBusy(true);
+    const r = await api('POST', '/auth/password', { current: cur, next });
+    setBusy(false);
+    if (!r.ok) return setError(errText(r));
+    onDone();
+  };
+  return (
+    <main class="auth">
+      <div class="card auth__card">
+        <div class="auth__brand"><span class="brand__mark">a</span><strong>aipolicy admin</strong></div>
+        <h1>Choose your password</h1>
+        <p class="lead">Welcome, {me.name}. Replace the temporary password you were given with one only you know.</p>
+        <form onSubmit={submit}>
+          <Field label="Temporary password"><input class="input" type="password" autocomplete="current-password" value={cur} onInput={(e) => setCur(e.currentTarget.value)} autoFocus /></Field>
+          <Field label="New password" hint="At least 12 characters. A short sentence is easy to remember and hard to guess."><input class="input" type="password" autocomplete="new-password" value={next} onInput={(e) => setNext(e.currentTarget.value)} /></Field>
+          <Field label="New password again"><input class="input" type="password" autocomplete="new-password" value={again} onInput={(e) => setAgain(e.currentTarget.value)} /></Field>
+          {error && <div class="notice notice--red" role="alert"><Icon name="alert" size={18} />{error}</div>}
+          <Button variant="primary" type="submit" block loading={busy}>Save and continue</Button>
+        </form>
+      </div>
+    </main>
+  );
+}
+
+function NotAllowed() {
+  return <div class="card card__pad"><h1 style="font-size:20px; margin-bottom:6px">Not part of your role</h1><p class="muted" style="margin:0">Ask an admin if you need access to this area. <a href="#/">Back to Home</a></p></div>;
+}
+
+function App() {
+  const route = useRoute();
+  const [me, setMe] = useState(undefined); // undefined = checking, null = signed out
+  const [mustChange, setMustChange] = useState(false);
+
+  useEffect(() => {
+    setAuthHandlers(() => setMe(null), () => setMustChange(true));
+    api('GET', '/auth/me').then((r) => { setMe(r.ok ? r.data : null); if (r.ok && r.data.mustChangePassword) setMustChange(true); });
+  }, []);
+
+  if (me === undefined) return <main class="auth"><h1 class="sr">aipolicy admin</h1><div class="skeleton" style="width:200px" role="status" aria-label="Loading" /></main>;
+  if (!me) return <SignIn onDone={(m) => { setMe(m); setMustChange(!!m.mustChangePassword); }} />;
+  if (mustChange) return <ChangePassword me={me} onDone={() => { setMustChange(false); setMe({ ...me, mustChangePassword: false }); }} />;
+
+  const signOut = async () => { await api('POST', '/auth/logout'); setMe(null); location.hash = '#/'; };
+  const can = (a) => me.areas.includes(a);
+  const [, top, id] = route.split('/');
+  let page;
+  if (route === '/') page = <Dashboard me={me} />;
+  else if (top === 'reports') page = !can('reports') ? <NotAllowed /> : id ? <ReportDetail id={id} me={me} /> : <Reports />;
+  else if (top === 'inbox') page = can('reports') ? <Inbox /> : <NotAllowed />;
+  else if (top === 'enquiries') page = can('enquiries') ? <Enquiries me={me} /> : <NotAllowed />;
+  else if (top === 'newsletter') page = can('newsletter') ? <Newsletter /> : <NotAllowed />;
+  else if (top === 'monitor' || top === 'news') page = can('hub') ? <PolicyMonitor /> : <NotAllowed />;
+  else if (top === 'newsroom' || top === 'desk') page = can('news') ? <Newsroom /> : <NotAllowed />;
+  else if (top === 'policy') page = can('hub') ? <PolicyDesk /> : <NotAllowed />;
+  else if (top === 'countries') page = !can('hub') ? <NotAllowed /> : id ? <Country code={id} /> : <Countries />;
+  else if (top === 'briefings') page = !can('newsletter') ? <NotAllowed /> : id ? <Briefing id={id} me={me} /> : <Briefings me={me} />;
+  else if (top === 'audience') page = can('audience') ? <Audience /> : <NotAllowed />;
+  else if (top === 'hub-overview') page = can('hub') ? <HubOverview /> : <NotAllowed />;
+  else if (top === 'automation') page = can('automation') ? <Automation /> : <NotAllowed />;
+  else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : id ? <HubDocument id={id} /> : <HubLibrary />;
+  else if (top === 'experiments') page = !can('experiments') ? <NotAllowed /> : id ? <ExperimentDetail id={id} me={me} /> : <Experiments />;
+  else if (top === 'engagements') page = !can('advisory') ? <NotAllowed /> : id ? <EngagementDetail id={id} me={me} /> : <Engagements me={me} />;
+  else if (top === 'firewall') page = can('firewall') ? <Firewall /> : <NotAllowed />;
+  else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
+  else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
+  else if (top === 'activity') page = can('activity') ? <Activity /> : <NotAllowed />;
+  else if (top === 'account') page = <Account me={me} onChange={setMe} />;
+  else page = <div class="card card__pad"><h1 style="font-size:20px">Page not found</h1><p><a href="#/">Back to Home</a></p></div>;
+
+  const sec = sectionOf(top);
+  return <Shell me={me} onSignOut={signOut} route={route}>{sec && <SectionBar section={sec} route={route} me={me} />}<PageGuard route={route}>{page}</PageGuard></Shell>;
+}
+
+render(<><App /><Toasts /></>, document.getElementById('app'));

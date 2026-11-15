@@ -162,7 +162,7 @@ export default class ArmPage extends Component {
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap:16px;">{" "}
     {(v.capabilities ?? []).map((cap, $index) => (<Fragment key={$index}>{" "}
       <button type="button" onClick={cap?.openDetail} style={`display:block; text-align:left; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid ${v.accentColor ?? ""}; padding:26px 24px 22px; cursor:pointer; font-family:'Sora'; position:relative; overflow:hidden; transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;`} class="hv-armpag-1">{" "}
-        <span aria-hidden="true" style="position:absolute; top:-10px; right:6px; font-family:'Sora', sans-serif; font-weight:800; font-size:64px; color:#DCD6C8; opacity:0.5; line-height:1; pointer-events:none;">{cap?.n}</span>{" "}
+        <span aria-hidden="true" class="hv-wm" data-n={cap?.n}></span>{" "}
         <div style="position:relative;">{" "}
           <p style="font-size:15px; line-height:1.5; color:#3A3F4B; margin:0 0 16px; padding-right:20px;">{cap?.text}</p>{" "}
           <span style={`font-size:12px; font-weight:700; color:${v.accentColor ?? ""};`}>Details →</span>{" "}

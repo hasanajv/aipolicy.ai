@@ -105,6 +105,20 @@ export function buildDataset(rows: Row[], k: number) {
   return recs;
 }
 
+/** Builds the de-identified CSV and records the export (who, why, how many rows). Used by the token
+ *  endpoint below and by the admin panel. */
+export async function exportCsv(db: Deps['db'], scope: 'internal' | 'external', k: number, purpose: string, exportedBy: string) {
+  const { rows } = await db.query<Row>(
+    `SELECT r.*, r.submitted_on::text AS submitted_on, r.research_id::text AS research_id,
+       (SELECT count(*)::int FROM reports d WHERE d.story_fingerprint = r.story_fingerprint) AS dup
+     FROM reports r
+     WHERE r.consent_research AND r.status NOT IN ('rejected') ${scope === 'external' ? "AND r.consent_share AND r.status <> 'merged'" : ''}`);
+  const data = buildDataset(rows, k);
+  await db.query('INSERT INTO research_exports (scope, k, row_count, purpose, exported_by) VALUES ($1,$2,$3,$4,$5)', [scope, k, data.length, purpose, exportedBy]);
+  const cols = columns();
+  return [cols.join(','), ...data.map((r) => cols.map((col) => csvCell(r[col])).join(','))].join('\r\n') + '\r\n';
+}
+
 export function researchRoutes(deps: Deps) {
   const { db } = deps;
   const app = new Hono<Env>();
@@ -128,15 +142,7 @@ export function researchRoutes(deps: Deps) {
     const purpose = (c.req.query('purpose') ?? '').trim().slice(0, 300);
     if (!purpose) return c.json({ error: 'purpose_required' }, 400);
 
-    const { rows } = await db.query<Row>(
-      `SELECT r.*, r.submitted_on::text AS submitted_on, r.research_id::text AS research_id,
-         (SELECT count(*)::int FROM reports d WHERE d.story_fingerprint = r.story_fingerprint) AS dup
-       FROM reports r
-       WHERE r.consent_research AND r.status NOT IN ('rejected') ${scope === 'external' ? "AND r.consent_share AND r.status <> 'merged'" : ''}`);
-    const data = buildDataset(rows, k);
-    await db.query('INSERT INTO research_exports (scope, k, row_count, purpose) VALUES ($1,$2,$3,$4)', [scope, k, data.length, purpose]);
-    const cols = columns();
-    const csv = [cols.join(','), ...data.map((r) => cols.map((col) => csvCell(r[col])).join(','))].join('\r\n') + '\r\n';
+    const csv = await exportCsv(db, scope, k, purpose, 'token');
     return c.body(csv, 200, {
       'Content-Type': 'text/csv; charset=utf-8',
       'Content-Disposition': `attachment; filename="aipolicy-registry-${scope}-${new Date().toISOString().slice(0, 10)}.csv"`,

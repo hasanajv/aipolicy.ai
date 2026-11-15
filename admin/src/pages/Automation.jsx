@@ -1,0 +1,103 @@
+import { useState, useMemo } from 'preact/hooks';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Search, Icon, fmtDateTime, ago, toast, errText } from '../ui.jsx';
+
+// AI & automation (admins): which AI models are set up, what they are used for, the prompts they follow,
+// the schedule, and whether each source is being read.
+const HEALTH = { ok: ['ok', 'Working'], unverified: ['work', 'Not yet checked'], failing: ['off', 'Failing'], off: ['off', 'Switched off'] };
+const TASK = { 'news.draft': 'News desk drafts', 'policy.extract': 'Country database proposals', 'briefing.draft': 'Weekly Briefing drafts' };
+const n = (x) => (x ?? 0).toLocaleString('en-GB');
+const statsText = (s) => (!s ? '' : Object.entries(s).filter(([, v]) => typeof v !== 'object').slice(0, 5).map(([k, v]) => `${k.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').toLowerCase()}: ${v}`).join(' · '));
+
+function Jobs({ jobs, reload }) {
+  const [busy, setBusy] = useState('');
+  const pause = async (j) => { const r = await api('PUT', `/automation/jobs/${j.name}`, { paused: !j.paused }); if (!r.ok) return toast(errText(r), 'bad'); toast(j.paused ? 'Resumed' : 'Paused'); reload(); };
+  const run = async (j) => { setBusy(j.name); const r = await api('POST', `/automation/jobs/${j.name}/run`); setBusy(''); if (!r.ok) return toast(errText(r), 'bad'); toast('Started. Refresh in a minute to see the result.'); setTimeout(reload, 4000); };
+  return (
+    <div class="table-wrap" tabIndex={0} role="region" aria-label="Scheduled jobs">
+      <table class="t"><thead><tr><th>Job</th><th>Schedule</th><th>Last run</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody>{jobs.map((j) => <tr>
+          <td><strong>{j.label}</strong>{j.paused && <> <span class="pill pill--off">Paused</span></>}</td>
+          <td>{j.schedule}</td>
+          <td>{!j.last ? <span class="muted">Not run yet</span> : <>
+            <span class={`pill pill--${j.last.ok === false ? 'off' : j.last.ok ? 'ok' : 'work'}`}>{j.last.ok === false ? 'Failed' : j.last.ok ? 'Finished' : 'Running'}</span> {ago(j.last.started_at)}
+            <div class="muted" style="font-size:12.5px">{j.last.error || statsText(j.last.stats)}</div></>}</td>
+          <td><div class="row" style="gap:6px; flex-wrap:nowrap"><Button size="sm" loading={busy === j.name} onClick={() => run(j)}>Run now</Button><Button size="sm" variant="ghost" onClick={() => pause(j)}>{j.paused ? 'Resume' : 'Pause'}</Button></div></td>
+        </tr>)}</tbody></table>
+    </div>
+  );
+}
+
+function Sources({ sources, reload }) {
+  const [q, setQ] = useState('');
+  const [region, setRegion] = useState('');
+  const [health, setHealth] = useState('');
+  const rows = useMemo(() => sources.filter((s) => (!region || s.region === region) && (!health || s.health === health) && (!q || (s.name + ' ' + (s.country || '') + ' ' + (s.category || '')).toLowerCase().includes(q.toLowerCase()))), [sources, q, region, health]);
+  const toggle = async (s) => { const r = await api('PUT', `/automation/sources/${s.id}`, { active: !s.active }); if (!r.ok) return toast(errText(r), 'bad'); toast(s.active ? 'Switched off' : 'Switched on'); reload(); };
+  const regions = [...new Set(sources.map((s) => s.region).filter(Boolean))].sort();
+  return <>
+    <div class="toolbar">
+      <Search value={q} onInput={setQ} placeholder="Source, country or kind" />
+      <select class="select" style="width:auto" aria-label="Region" value={region} onChange={(e) => setRegion(e.currentTarget.value)}><option value="">All regions</option>{regions.map((r) => <option>{r}</option>)}</select>
+      <div class="chips" role="group" aria-label="Health">{[['', 'All'], ...Object.entries(HEALTH).map(([k, v]) => [k, v[1]])].map(([v, l]) => <button type="button" class="chip" aria-pressed={health === v} onClick={() => setHealth(v)}>{l} {v && `(${sources.filter((s) => s.health === v).length})`}</button>)}</div>
+    </div>
+    <div class="table-wrap" tabIndex={0} role="region" aria-label="Sources — scroll sideways for more">
+      <table class="t"><thead><tr><th>Source</th><th>Kind</th><th>Country</th><th>Tier</th><th>Health</th><th>Items (7 days)</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody>{rows.map((s) => <tr>
+          <td><a href={s.homepage} target="_blank" rel="noopener noreferrer"><strong>{s.name}</strong></a><div class="muted" style="font-size:12.5px">{s.purpose === 'both' ? 'News and policy' : s.purpose === 'policy' ? 'Policy database' : 'News'}{s.discover && !s.feed_url ? ' · finds its feed automatically' : ''}</div></td>
+          <td>{s.category}</td><td>{s.country || '—'}</td><td>{s.tier}</td>
+          <td><span class={`pill pill--${HEALTH[s.health][0]}`}>{HEALTH[s.health][1]}</span>{s.last_error && <div class="muted" style="font-size:12.5px">{s.last_error.slice(0, 80)}</div>}{s.last_fetched_at && <div class="muted" style="font-size:12.5px">{ago(s.last_fetched_at)}</div>}</td>
+          <td>{s.items_7d}</td>
+          <td><Button size="sm" variant="ghost" onClick={() => toggle(s)}>{s.active ? 'Switch off' : 'Switch on'}</Button></td>
+        </tr>)}</tbody></table>
+    </div>
+  </>;
+}
+
+export default function Automation() {
+  const { data, loading, reload } = useLoad('/automation');
+  const [tab, setTab] = useState('overview');
+  if (loading && !data) return <div class="card"><Loading /></div>;
+  if (!data) return <div class="card"><Empty title="Could not load" /></div>;
+  const configured = data.ai.providers.filter((p) => p.configured);
+  return <>
+    <PageHeader title="AI & automation" sub="The models that draft, the prompts they follow, the schedule, and every source. AI drafts; people decide what is published or sent." />
+    <div class="tabs" role="tablist">{[['overview', 'Overview'], ['sources', `Sources (${data.sources.length})`], ['prompts', 'Prompts']].map(([id, l]) => <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{l}</button>)}</div>
+    {tab === 'overview' && <div class="stack">
+      <div class="grid grid--4">
+        <a class="card card__pad stat" href="#/newsroom?tab=proposed"><span>Stories waiting</span><strong>{data.queues.stories_waiting}</strong></a>
+        <a class="card card__pad stat" href="#/policy"><span>Policy proposals waiting</span><strong>{data.queues.policy_waiting}</strong></a>
+        <a class="card card__pad stat" href="#/briefings"><span>Briefings waiting</span><strong>{data.queues.briefings_waiting}</strong></a>
+        <div class="card card__pad stat"><span>Not yet drafted</span><strong>{data.queues.stories_undrafted}</strong></div>
+      </div>
+      <div class="card">
+        <div class="card__head"><h2>AI models</h2></div>
+        <div class="card__pad stack">
+          {!configured.length && <div class="notice notice--warn"><Icon name="alert" size={18} /><span>No AI model is configured. Collection still runs; drafting waits. Set <code>OPENAI_API_KEY</code> and <code>OPENAI_MODEL</code>, and <code>ANTHROPIC_API_KEY</code> for the fallback, in the server’s environment.</span></div>}
+          <ol style="margin:0; padding-left:20px" class="stack">{data.ai.providers.map((p, i) => <li><strong>{p.name === 'openai' ? 'OpenAI' : p.name === 'anthropic' ? 'Anthropic Claude' : p.name}</strong> · {p.model || 'no model set'} · {p.configured ? <span class="pill pill--ok">Ready</span> : <span class="pill pill--off">Not configured</span>}<div class="muted" style="font-size:13px">{i === 0 ? 'Tried first.' : 'Used if the one above fails, times out or declines.'}</div></li>)}</ol>
+          <p class="muted" style="margin:0; font-size:13px">Every answer must match a fixed structure, and is then checked against the source text: quotes must appear word for word, numbers must appear in a source, citations must exist. What fails is removed or flagged for you.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__head"><h2>Schedule</h2></div>
+        <Jobs jobs={data.jobs} reload={reload} />
+      </div>
+      <div class="card">
+        <div class="card__head"><h2>Use in the last 30 days</h2></div>
+        {!data.usage.length ? <div class="card__pad muted">No AI calls yet.</div> :
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="AI usage">
+            <table class="t"><thead><tr><th>Task</th><th>Model</th><th>Calls</th><th>Failed</th><th>Tokens in</th><th>Tokens out</th><th>Average time</th></tr></thead>
+              <tbody>{data.usage.map((u) => <tr><td>{TASK[u.task] || u.task}</td><td>{u.provider} · {u.model || '—'}</td><td>{n(u.calls)}</td><td>{n(u.failed)}</td><td>{n(u.input_tokens)}</td><td>{n(u.output_tokens)}</td><td>{(u.avg_ms / 1000).toFixed(1)} s</td></tr>)}</tbody></table>
+          </div>}
+        {!!data.recentErrors.length && <div class="card__pad"><details><summary>Recent errors ({data.recentErrors.length})</summary><ul style="padding-left:18px">{data.recentErrors.map((e) => <li><strong>{TASK[e.task] || e.task}</strong> · {e.provider} · {fmtDateTime(e.at)}<div class="muted" style="font-size:13px">{e.error}</div></li>)}</ul></details></div>}
+      </div>
+    </div>}
+    {tab === 'sources' && <div class="card card__pad stack">
+      <p class="muted" style="margin:0">Curated official, press, company and research sources on every continent, plus a daily discovery search for each of {data.countrySearches?.n ?? 0} countries ({data.countrySearches?.ok ?? 0} answered on their last run). robots.txt is honoured; article text is kept 30 days for drafting, then deleted.</p>
+      <Sources sources={data.sources} reload={reload} />
+    </div>}
+    {tab === 'prompts' && <div class="stack">
+      <p class="muted" style="margin:0">The instructions each model follows. They live in the code (<code>api/prompts/</code>), so every change is reviewed and versioned. The version is recorded on every draft.</p>
+      {data.prompts.map((p) => <details class="card card__pad"><summary><strong>{p.name}</strong> <span class="muted">· version {p.version} · {n(p.words)} words</span></summary><pre style="white-space:pre-wrap; font-size:13px; margin:12px 0 0">{p.text}</pre></details>)}
+    </div>}
+  </>;
+}

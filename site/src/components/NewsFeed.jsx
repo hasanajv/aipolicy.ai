@@ -3,6 +3,8 @@
 // layout with placeholder bars only — never invented headlines.
 import { Component } from 'preact';
 import N from '../content/newsroom.json';
+import U from '../content/intel-ui.json';
+import { imageUrl } from './NewsStory.jsx';
 import { apiEnabled, API_BASE } from '../lib/api.js';
 import '../styles/news.css';
 
@@ -89,15 +91,20 @@ export default class NewsFeed extends Component {
             {!s.error && !s.loading && s.items.length === 0 && <p class="nf-state">{N.empty}</p>}
             {s.items.map((it, i) => (
               <article class={`nf-item${i === 0 && !compact ? ' nf-item--lead' : ''}`}>
+                {it.image && <a class="nf-img" href={it.hasArticle ? `/newsroom/story/?id=${it.id}` : it.url} tabIndex={-1} aria-hidden="true"><img src={imageUrl(it.image)} alt="" loading="lazy" referrerpolicy="no-referrer" /></a>}
                 <div class="nf-meta">
                   <span class="nf-source">{it.source}</span>
                   <time datetime={it.publishedAt}>{fmt(it.publishedAt)}</time>
                 </div>
-                <h3 class="nf-title"><a href={it.url} target="_blank" rel="noopener noreferrer">{it.title}<span class="visually-hidden"> ({N.readAt} {it.source})</span></a></h3>
+                <h3 class="nf-title">{it.hasArticle ? <a class="nf-internal" href={`/newsroom/story/?id=${it.id}`}>{it.title}</a> : <a href={it.url} target="_blank" rel="noopener noreferrer">{it.title}<span class="visually-hidden"> ({N.readAt} {it.source})</span></a>}</h3>
                 {it.summary && (!compact || i === 0) && <p class="nf-summary">{it.summary}</p>}
+                {it.why && (!compact || i === 0) && <p class="nf-why"><strong>{U.news.why}:</strong> {it.why}</p>}
+                {it.hasArticle && <a class="nf-read" href={`/newsroom/story/?id=${it.id}`}>{U.news.readArticle} →</a>}
+                {it.sources?.length > 1 && <details class="nf-sources"><summary>{it.sources.length} {U.news.sources}</summary>
+                  <ul>{it.sources.map((x) => <li><a href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a></li>)}</ul></details>}
                 <div class="nf-tags">
                   {it.jurisdictions.map((j) => <span class="nf-tag nf-tag--j">{N.jurisdictions[j] ?? j}</span>)}
-                  {it.topics.map((t) => <span class="nf-tag">{N.topics[t] ?? t}</span>)}
+                  {it.topics.map((t) => <span class="nf-tag">{N.topics[t] ?? t.replace(/_/g, ' ')}</span>)}
                 </div>
               </article>
             ))}

@@ -12,9 +12,16 @@ import { subscriptionRoutes } from './routes/subscriptions.js';
 import { contactRoutes } from './routes/contact.js';
 import { reportV2Routes } from './routes/reports-v2.js';
 import { researchRoutes } from './routes/research.js';
+import { collectRoutes } from './routes/collect.js';
 import { newsRoutes } from './routes/news.js';
+import { experimentRoutes } from './routes/experiments.js';
+import { hubRoutes } from './routes/hub.js';
+import { adminApi } from './admin/routes.js';
+import { adminUi } from './admin/static.js';
+import type { Fetcher } from './news/ingest.js';
+import type { Ai } from './ai/llm.js';
 
-export interface Deps { cfg: Config; db: Db; mail: Mailer; captcha: CaptchaVerifier }
+export interface Deps { cfg: Config; db: Db; mail: Mailer; captcha: CaptchaVerifier; newsFetcher?: Fetcher; ai?: Ai | null }
 export type Env = { Variables: { clientKey: string } };
 
 export function createApp(deps: Deps) {
@@ -40,6 +47,18 @@ export function createApp(deps: Deps) {
     });
   }
 
+  // Admin panel: same-origin only (no CORS), small bodies, the same hashed client key for rate limits.
+  app.use('/admin/*', async (c, next) => {
+    const fwd = deps.cfg.trustProxy ? c.req.header('x-forwarded-for')?.split(',')[0]?.trim() : undefined;
+    const incoming = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming;
+    c.set('clientKey', fwd || incoming?.socket?.remoteAddress || 'unknown');
+    c.header('X-Robots-Tag', 'noindex, nofollow');
+    await next();
+  });
+  app.use('/admin/api/*', bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) }));
+  app.route('/admin/api', adminApi(deps));
+  if (deps.cfg.adminUiDir) app.route('/admin', adminUi(deps.cfg.adminUiDir));
+
   app.get('/v1/health', (c) => c.json({ ok: true }));
   app.route('/v1/reports', reportRoutes(deps));
   app.route('/v1/subscriptions', subscriptionRoutes(deps));
@@ -47,6 +66,9 @@ export function createApp(deps: Deps) {
   app.route('/v2/reports', reportV2Routes(deps));
   app.route('/v1/research', researchRoutes(deps));
   app.route('/v1/news', newsRoutes(deps));
+  app.route('/v1/collect', collectRoutes(deps));
+  app.route('/v1/experiments', experimentRoutes(deps));
+  app.route('/v1/hub', hubRoutes(deps));
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {

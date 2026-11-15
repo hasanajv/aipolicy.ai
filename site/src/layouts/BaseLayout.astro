@@ -1,4 +1,5 @@
 ---
+import Beacon from '../components/Beacon.astro';
 // Fonts are self-hosted (no request to Google: visitors' IP addresses never leave our host).
 import '@fontsource/sora/400.css';
 import '@fontsource/sora/500.css';
@@ -109,5 +110,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
         bar.querySelector('.aipolicy-cookie-reject')!.addEventListener('click', () => dismiss('rejected'));
       }
     </script>
+    <Beacon />
   </body>
 </html>

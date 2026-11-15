@@ -1,19 +1,57 @@
-# Local development: database + API. Usage: docker compose up
+# Database + API (with the admin panel) + automation worker + nightly backups. Usage: docker compose up -d
+# Set POSTGRES_PASSWORD in .env (and the same password in DATABASE_URL); the default below is for local use only.
+x-db: &db-env
+  DATABASE_URL: postgres://aipolicy:${POSTGRES_PASSWORD:-aipolicy}@db:5432/aipolicy
 services:
   db:
     image: postgres:17
+    restart: unless-stopped
     environment:
       POSTGRES_USER: aipolicy
-      POSTGRES_PASSWORD: aipolicy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aipolicy}
       POSTGRES_DB: aipolicy
-    ports: ["5432:5432"]
+    ports: ["127.0.0.1:5432:5432"]   # reachable from this machine only, never from the internet
     volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aipolicy -d aipolicy"]
+      interval: 10s
+      retries: 10
   api:
-    build: .
+    build: { context: .., dockerfile: api/Dockerfile }   # project root, so the admin panel is built in
+    restart: unless-stopped
     env_file: .env
-    environment:
-      DATABASE_URL: postgres://aipolicy:aipolicy@db:5432/aipolicy
+    environment: *db-env
     ports: ["8787:8787"]
-    depends_on: [db]
+    depends_on: { db: { condition: service_healthy } }
+  worker:   # collection, AI drafting, country database, Weekly Newsletter schedule (nothing publishes without approval)
+    build: { context: .., dockerfile: api/Dockerfile }
+    restart: unless-stopped
+    command: ["node", "dist/worker.js"]
+    env_file: .env
+    environment: *db-env
+    depends_on: { db: { condition: service_healthy } }
+  backup:   # nightly database backup at 01:30 UTC, kept 30 days (restore: README, "Backups")
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: aipolicy
+      PGPASSWORD: ${POSTGRES_PASSWORD:-aipolicy}
+      PGDATABASE: aipolicy
+    volumes: [backups:/backups]
+    depends_on: { db: { condition: service_healthy } }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          if [ "$$(date -u +%H%M)" = "0130" ]; then
+            f=/backups/aipolicy-$$(date -u +%Y-%m-%d).dump
+            pg_dump -Fc -f "$$f.tmp" && mv "$$f.tmp" "$$f" && echo "backup written: $$f"
+            find /backups -maxdepth 1 -name 'aipolicy-*.dump' -mtime +30 -delete
+            sleep 60
+          fi
+          sleep 30
+        done
 volumes:
   pgdata:
+  backups:

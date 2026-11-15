@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArmPage from '../components/ArmPage.jsx';
 import HubSearch from '../components/HubSearch.jsx';
 import HubCharts from '../components/HubCharts.astro';
+import CountryExplorer from '../components/CountryExplorer.jsx';
 import arm from '../content/arms/intelligence-hub.json';
 import '../styles/arm-visuals.css';
 ---
@@ -11,6 +12,7 @@ import '../styles/arm-visuals.css';
 <div>
   <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats} />
   <HubCharts />
+  <CountryExplorer client:idle />
   <HubSearch client:idle />
 </div>
 

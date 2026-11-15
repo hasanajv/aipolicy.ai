@@ -23,5 +23,13 @@
     "working": "Confirming your subscription…",
     "done": "You're subscribed to the aipolicy monthly briefing. You can unsubscribe from any issue in one click.",
     "failed": "This confirmation link is invalid or has already been used."
+  },
+  "unsubscribePage": {
+    "_status": "DRAFT — new wording awaiting owner approval",
+    "eyebrow": "Newsletter",
+    "title": "Unsubscribe",
+    "working": "Removing your address…",
+    "done": "You are unsubscribed. You will not receive further e-mails from us.",
+    "failed": "This link did not work. Write to info@aipolicy.ai and we will remove your address."
   }
 }

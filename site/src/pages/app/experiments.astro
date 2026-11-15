@@ -1,10 +1,12 @@
 ---
-// App-only screen (removed from the website build). Intentionally empty for now — content to be defined by the owner.
+// App-only screen (removed from the website build). Shows live studies launched from the admin panel; empty otherwise.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import app from '../../content/app.json';
+import ExperimentRunner from '../../components/ExperimentRunner.jsx';
 ---
 <BaseLayout title={`${app.experiments.title} — aipolicy`} noindex>
   <section class="app-screen">
     <h1 class="app-h1">{app.experiments.title}</h1>
+    <ExperimentRunner client:load channel="app" />
   </section>
 </BaseLayout>

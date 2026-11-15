@@ -1,5 +1,5 @@
 {
-  "_status": "DRAFT — wording for the website's app band, awaiting owner approval. Store links: fill iosUrl and androidUrl when the app is published; /get-app/ then sends each phone to the right store.",
+  "_status": "DRAFT — wording for the website's app band, awaiting owner approval. Store links: fill iosUrl and androidUrl when the app is published; /get-app/ then sends each phone to the right store. newsletter: button label requested by the owner (home hero, beside the download button).",
   "eyebrow": "The aipolicy app",
   "titleLead": "Fair AI,",
   "titleAccent": "in your pocket.",
@@ -10,5 +10,7 @@
   "downloadPath": "/get-app/",
   "iosUrl": "",
   "androidUrl": "",
-  "screenAlt": "The aipolicy app, showing the live engine preview"
+  "screenAlt": "The aipolicy app, showing the live engine preview",
+  "newsletter": "Subscribe to the Weekly Newsletter",
+  "newsletterPath": "#newsletter"
 }

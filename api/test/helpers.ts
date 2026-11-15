@@ -3,7 +3,7 @@ import { PGlite } from '@electric-sql/pglite';
 import type { Db } from '../src/db.js';
 import { migrate } from '../src/migrate.js';
 import { loadConfig } from '../src/config.js';
-import { createApp } from '../src/app.js';
+import { createApp, type Deps } from '../src/app.js';
 import type { Mail } from '../src/mailer.js';
 
 function pgliteDb(pg: PGlite): Db {
@@ -16,7 +16,7 @@ function pgliteDb(pg: PGlite): Db {
   return db;
 }
 
-export async function setup(overrides: Record<string, string> = {}) {
+export async function setup(overrides: Record<string, string> = {}, extra: Partial<Deps> = {}) {
   const pg = new PGlite();
   const db = pgliteDb(pg);
   await migrate(db);
@@ -30,7 +30,7 @@ export async function setup(overrides: Record<string, string> = {}) {
     ...overrides,
   });
   const sent: Mail[] = [];
-  const app = createApp({ cfg, db, mail: async (m) => { sent.push(m); }, captcha: async () => true });
+  const app = createApp({ cfg, db, mail: async (m) => { sent.push(m); }, captcha: async () => true, ...extra });
   const call = (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) =>
     app.request(path, {
       method,

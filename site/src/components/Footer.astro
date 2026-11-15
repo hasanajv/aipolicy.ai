@@ -32,7 +32,7 @@ const hasStatus = Astro.slots.has('status');
         {hasStatus ? (
           <slot name="status" />
         ) : (
-          <div data-newsletter>
+          <div data-newsletter id="newsletter">
             <div style={colTitle}>{f.newsletter.title}</div>
             <p style="font-size:13px; color:#4A4F5C; margin:0 0 10px;">{f.newsletter.intro}</p>
             <div data-newsletter-thanks role="status" hidden style="align-items:flex-start; gap:8px; border:1px solid #B23B2E; padding:10px 12px; background:#F6F3EC;">

@@ -1,0 +1,18 @@
+{
+  "_note": "Interface labels for taking part in a live experiment (website /experiments/ and the app's Experiments screen). Each study's own title, description, consent text, questions and thank-you message are written in the admin panel.",
+  "liveEyebrow": "Open now",
+  "minutes": "About {n} min",
+  "takePart": "Take part",
+  "agree": "I agree — start",
+  "back": "Back",
+  "next": "Next",
+  "submit": "Submit my answers",
+  "required": "Please answer this question to continue.",
+  "optional": "optional",
+  "progress": "Question {i} of {n}",
+  "sending": "Sending…",
+  "thanks": "Thank you",
+  "again": "Back to experiments",
+  "error": "Your answers could not be sent. Please check your connection and try again.",
+  "closed": "This study has just closed. Thank you for your interest."
+}

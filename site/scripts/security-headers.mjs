@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
-const apiOrigin = process.env.PUBLIC_API_BASE ? new URL(process.env.PUBLIC_API_BASE).origin : '';
+const apiOrigin = process.env.PUBLIC_API_BASE && process.env.PUBLIC_API_BASE !== 'same-origin' ? new URL(process.env.PUBLIC_API_BASE).origin : '';
 const captchaOrigin = process.env.PUBLIC_TURNSTILE_SITE_KEY ? 'https://challenges.cloudflare.com' : '';
 
 const hashes = new Set();
@@ -27,7 +27,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' ${[...hashes].join(' ')} ${captchaOrigin}`.trim(),
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  "img-src 'self' data: https:",
   "font-src 'self'",
   `connect-src 'self' ${apiOrigin} ${captchaOrigin}`.trim(),
   `frame-src ${captchaOrigin || "'none'"}`,

@@ -3,6 +3,7 @@
 // trend charts and the latest documents — with the route to request access (arm 3, then sign-up).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HubCharts from '../../components/HubCharts.astro';
+import CountryExplorer from '../../components/CountryExplorer.jsx';
 import app from '../../content/app.json';
 import hub from '../../content/arms/intelligence-hub.json';
 import C from '../../content/hub-charts.json';
@@ -23,6 +24,8 @@ const latest = [...hub.seedDocs].sort((a, b) => b.date.localeCompare(a.date)).sl
     </section>
 
     <div class="hx-charts"><HubCharts /></div>
+
+    <CountryExplorer client:idle variant="app" />
 
     <section class="ah-section">
       <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{app.hub.latest}<span class="hx-sample">{C.sampleTag}</span></p>

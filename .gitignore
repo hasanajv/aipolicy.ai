@@ -23,3 +23,6 @@ app/android/app/build/
 !.env.example
 *.log
 .DS_Store
+
+# Admin panel demo build (sample data, for previews only)
+admin/demo-dist/

@@ -58,11 +58,18 @@ const E = home.page.engine;
   </div>
 
   <div class="hp__get">
+   <div class="hp__ctas">
+    <a class="hp__dl hp__dl--nl" href={promo.newsletterPath} data-newsletter-jump>
+      <span class="hp__dl-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+      <span>{promo.newsletter}</span>
+      <svg class="hp__dl-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
     <a class="hp__dl" href={promo.downloadPath}>
       <span class="hp__dl-icon" aria-hidden="true"><b>a</b><i></i></span>
       <span>{promo.download}</span>
       <svg class="hp__dl-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
     </a>
+   </div>
     <p class="hp__benefit">{promo.benefit}</p>
   </div>
   <p class="visually-hidden">{E.disclaimer}</p>
@@ -143,6 +150,18 @@ const E = home.page.engine;
   .hp__dl-arrow { opacity:.85; }
   .hp__dl:hover .hp__dl-arrow { animation:hpDrop .6s ease; }
   @keyframes hpDrop { 40% { transform:translateY(3px); } }
+  /* Two equal pills side by side; labels wrap to two lines so both fit under the phone. */
+  .hp__ctas { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; width:100%; max-width:540px; }
+  .hp__ctas .hp__dl { line-height:1.2; justify-content:flex-start; padding-right:16px; min-height:54px; box-sizing:border-box; }
+  .hp__ctas .hp__dl > span:not(.hp__dl-icon) { flex:1; min-width:0; }
+  .hp__ctas .hp__dl-icon, .hp__ctas .hp__dl-arrow { flex-shrink:0; }
+  .hp__get { width:100%; }
+  .hp__dl--nl { background:#FFFFFF; color:#161A22 !important; box-shadow:inset 0 0 0 1.5px #161A22, 0 14px 30px -16px rgba(22,26,34,.45); }
+  .hp__dl--nl .hp__dl-icon { background:#161A22; color:#F6F3EC; }
+  .hp__dl--nl:hover { background:#B23B2E; color:#F6F3EC !important; box-shadow:inset 0 0 0 1.5px #B23B2E, 0 18px 34px -14px rgba(178,59,46,.8); }
+  .hp__dl--nl:hover .hp__dl-icon { background:#F6F3EC; color:#B23B2E; }
+  .hp__dl--nl:hover .hp__dl-arrow { animation:hpNudge .6s ease; }
+  @keyframes hpNudge { 40% { transform:translateX(3px); } }
   .hp__benefit { margin:0; font-size:13px; color:#4A4F5C; }
 
   @media (max-width:1180px) { .hp__card { display:none; } }
@@ -151,12 +170,25 @@ const E = home.page.engine;
     .hp__panel { top:48px; bottom:48px; border-radius:24px; }
     .hp__card { display:none; }
     .hp__get { width:100%; }
+    .hp__ctas { grid-template-columns:1fr; }
+    .hp__ctas .hp__dl { justify-content:center; }
+    .hp__ctas .hp__dl > span:not(.hp__dl-icon) { flex:0 1 auto; }
     .hp__dl { width:100%; justify-content:center; box-sizing:border-box; }
   }
   @media (prefers-reduced-motion: reduce) { .hp, .hp__live { animation:none !important; } }
 </style>
 
 <script>
+  // "Subscribe to the Weekly Newsletter": go to the sign-up form in the footer and put the cursor in it.
+  document.querySelectorAll<HTMLAnchorElement>('[data-newsletter-jump]').forEach((a) => a.addEventListener('click', (e) => {
+    const input = document.getElementById('nl-email') as HTMLInputElement | null;
+    if (!input) return;
+    e.preventDefault();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    input.closest('[data-newsletter]')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => input.focus({ preventScroll: true }), reduce ? 0 : 450);
+  }));
+
   // The two glass cards follow the phone's scanner: running totals, and the latest finding.
   const $ = (s: string) => document.querySelector<HTMLElement>(s);
   const stats = $('.hp__card--stats'), find = $('.hp__card--find');

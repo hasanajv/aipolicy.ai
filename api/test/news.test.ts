@@ -37,50 +37,19 @@ describe('news parsing and tagging', () => {
   });
 });
 
-describe('ingest + GET /v1/news', () => {
-  it('stores only AI items, deduplicates across sources, and serves them newest first', async () => {
+describe('ingest', () => {
+  it('stores only AI items, deduplicates across sources, and sends conditional requests', async () => {
     const { db, call } = await setup();
     const calls: string[] = [];
     const res = await runIngest(db, sources, fakeFetch(calls));
     expect(res).toEqual({ reg: 2, std: 1 }); // parking dropped (not AI), duplicate fine dropped, unconfigured source skipped
     expect(calls.some((c) => c.includes('aipolicy-newsroom'))).toBe(true);
-
-    const body = await (await call('GET', '/v1/news')).json() as { items: { title: string; source: string; jurisdictions: string[]; topics: string[] }[]; next: string | null };
-    expect(body.items.map((i) => i.title)).toEqual([
-      'New AI management system standard published',
-      'Fine issued over biased algorithm in hiring',
-      'Regulator opens consultation on AI guidance for automated decision-making',
-    ]);
-    expect(body.items[1]!.source).toBe('Example regulator');
-    expect(body.next).toBeNull();
-
-    // second run sends the stored ETag (conditional request)
+    const titles = (await db.query<{ title: string }>('SELECT title FROM news_items ORDER BY published_at DESC')).rows.map((r) => r.title);
+    expect(titles).toEqual(['New AI management system standard published', 'Fine issued over biased algorithm in hiring', 'Regulator opens consultation on AI guidance for automated decision-making']);
+    // Collected items are not public: the newsroom serves only stories an editor accepted.
+    expect(((await (await call('GET', '/v1/news')).json()) as { items: unknown[] }).items).toHaveLength(0);
     const calls2: string[] = [];
     await runIngest(db, sources, fakeFetch(calls2));
     expect(calls2.find((c) => c.includes('/rss'))).toContain('If-None-Match');
-  });
-
-  it('filters by jurisdiction, topic and text, paginates with a cursor, and is cacheable', async () => {
-    const { db, call } = await setup();
-    await runIngest(db, sources, fakeFetch());
-    const get = async (q: string) => (await call('GET', '/v1/news' + q)).json() as Promise<{ items: { title: string }[]; next: string | null }>;
-    expect((await get('?jurisdiction=UK')).items.map((i) => i.title)).toEqual(['Fine issued over biased algorithm in hiring']);
-    expect((await get('?topic=standards')).items).toHaveLength(1);
-    expect((await get('?q=consultation')).items).toHaveLength(1);
-    const p1 = await get('?limit=2');
-    expect(p1.items).toHaveLength(2);
-    const p2 = await get('?limit=2&before=' + encodeURIComponent(p1.next!));
-    expect(p2.items.map((i) => i.title)).toEqual(['Regulator opens consultation on AI guidance for automated decision-making']);
-    const r = await call('GET', '/v1/news');
-    expect(r.headers.get('cache-control')).toContain('public');
-    expect((await call('GET', '/v1/news?jurisdiction=XX')).status).toBe(400);
-  });
-
-  it('hidden items are not served', async () => {
-    const { db, call } = await setup();
-    await runIngest(db, sources, fakeFetch());
-    await db.query(`UPDATE news_items SET hidden = true WHERE title LIKE 'Fine%'`);
-    const body = await (await call('GET', '/v1/news')).json() as { items: unknown[] };
-    expect(body.items).toHaveLength(2);
   });
 });
