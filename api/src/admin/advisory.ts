@@ -113,9 +113,12 @@ export function advisoryAdmin(deps: Deps) {
   eng.put('/:id', async (c) => {
     const e = await load(c.req.param('id'));
     if (!e) return c.json({ error: 'not_found' }, 404);
-    const body = engSchema.partial().safeParse(await readJson(c));
+    const raw = await readJson(c);
+    const body = engSchema.partial().safeParse(raw);
     if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')) }, 400);
-    const d = body.data as Record<string, unknown>;
+    // Only the fields the client sent: the schema's defaults ('') must not overwrite fields that were not edited.
+    const sent = new Set(Object.keys((raw ?? {}) as object));
+    const d = Object.fromEntries(Object.entries(body.data).filter(([k]) => sent.has(k))) as Record<string, unknown>;
     const cols = Object.keys(d).filter((k) => k !== 'enquiry_id');
     if (cols.length) await db.query(`UPDATE engagements SET ${cols.map((k, i) => `${k} = $${i + 2}`).join(', ')}, updated_at = now() WHERE id = $1`, [e.id, ...cols.map((k) => (d[k] === '' ? null : d[k]))]);
     if (d.client_org && d.client_org !== e.client_org) {

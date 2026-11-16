@@ -3,6 +3,7 @@
 // and falls back to the copy saved on this device when there is no connection.
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
+import { publicOrigin } from '../../lib/app-mode.js';
 import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, dateTime, longDate, countryName, isSaved, toggleSaved, savedArticle, share } from '../../lib/news.js';
 import { Picture, Cover, Card, Failed } from './parts.jsx';
 
@@ -48,7 +49,7 @@ export default function NewsArticle({ initial = null, app = false }) {
   if (state === 'failed') return <Failed onRetry={load} />;
   if (state === 'missing' || !a) return <div class="np-empty"><p class="np-empty__title">{U.notFound}</p><a class="np-btn" href={app ? '/app/news/' : '/news/'}>{U.backToNews}</a></div>;
 
-  const url = typeof location !== 'undefined' ? `${location.origin}${a.path}` : a.path;
+  const url = typeof location !== 'undefined' ? `${publicOrigin()}${a.path}` : a.path;
   const onShare = async () => { const r = await share(a.headline, url); setShared(r === 'copied' ? A.copied : ''); if (r === 'copied') setTimeout(() => setShared(''), 2500); };
   const onSave = () => setSaved(toggleSaved({ slug: a.slug, headline: a.headline, subtitle: a.subtitle, category: a.category, publishedAt: a.publishedAt }, a));
   const ri = a.relatedIntelligence ?? { countries: [], records: [], developments: [] };

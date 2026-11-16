@@ -1,7 +1,6 @@
 // Demo answers for the admin v3 screens: report overview and Excel, experiment response table and Excel,
 // Intelligence Hub overview, source headlines, and story pictures. Excel files are built in the browser.
 import CRAWL from '../../api/editions/2026-11-15-crawl.json';
-import PROMPT from '../../api/prompts/news-writer.md?raw';
 
 const count = (arr, f) => { const m = new Map(); for (const x of arr) for (const k of [].concat(f(x))) m.set(k, (m.get(k) ?? 0) + 1); return [...m.entries()].map(([k, n]) => ({ k: String(k), n })).sort((a, b) => b.n - a.n); };
 
@@ -43,7 +42,6 @@ export async function demoV3({ method, p, seg, q, body, ok, bad, log, reports, e
     return ok({ totals: { confirmed: 46, pending: 3, new7: 7, unsubscribed: 2, unsubscribed7: 0 }, weeks, sources: [{ k: '/', n: 21 }, { k: '/newsroom/', n: 14 }, { k: '/intelligence-hub/', n: 7 }, { k: 'app', n: 4 }],
       latest: b ? { id: b.id, title: b.title, status: b.status, week_start: b.week_start, week_end: b.week_end, send_after: b.send_after, sent_at: b.sent_at, recipients: b.recipients } : null });
   }
-  if (p === '/desk/prompt') return ok({ name: 'news-editor', version: 'demo', text: PROMPT, model: 'gpt-6-luna' });
 
   // ---------------------------------------------------------------- bias reports
   if (p === '/reports/stats') {
@@ -99,26 +97,6 @@ export async function demoV3({ method, p, seg, q, body, ok, bad, log, reports, e
     return { ok: true, status: 200, blob, name: `aipolicy-experiment-${e.slug}.xlsx` };
   }
   // ---------------------------------------------------------------- Intelligence Hub overview
-  if (p === '/policy/overview') {
-    if (!can('hub')) return bad(403, 'not_allowed');
-    const policy = SOURCES.filter((s) => s.purpose === 'policy' || s.purpose === 'both');
-    return ok({ coverage: { countries: 198, covered: 11, instruments: 14, in_force: 6, binding: 8, waiting: 3, waiting_official: 1, crawler_finds: 15 },
-      byRegion: [['Africa', 54, 1, 2], ['Americas', 35, 3, 3], ['Asia', 49, 5, 5], ['Europe', 45, 2, 3], ['Global', 1, 1, 1], ['Oceania', 14, 1, 1]].map(([region, countries, covered, instruments]) => ({ region, countries, covered, instruments })),
-      byStage: [{ k: 'In force', n: 6 }, { k: 'Published', n: 5 }, { k: 'Enacted', n: 1 }, { k: 'In negotiation', n: 1 }, { k: 'Proposed', n: 1 }],
-      recent: [{ at: new Date(Date.now() - 864e5).toISOString(), actor: 'Lea Rossi', action: 'stage', to_stage: 'Enacted', title: 'Sample: Framework Act on AI', country: 'KR', id: 'x' }],
-      sources: policy, searches: { n: 196, ok: 0, last: null }, lastRun: null });
-  }
   // ---------------------------------------------------------------- AI Policy News: source headlines and pictures
-  if (seg[0] === 'newsroom' && seg[1] === 'sources' && seg[3] === 'items') {
-    const items = (CRAWL.sourceItems?.[seg[2]] ?? []).map((i) => ({ ...i, story_status: null }));
-    return ok({ items });
-  }
-  if (seg[0] === 'desk' && seg[1] === 'stories' && (seg[3] === 'images' || seg[3] === 'image')) {
-    const s = stories.find((x) => x.id === seg[2]);
-    if (!s) return bad(404, 'not_found');
-    if (seg[3] === 'images') return ok({ current: s.image, candidates: [], canGenerate: false });
-    if (body?.kind === 'none') { s.image = null; return ok({ image: null }); }
-    return bad(503, 'ai_unavailable');
-  }
   return null;
 }

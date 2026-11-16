@@ -22,7 +22,7 @@
       "version": "shell-1",
       "resetWhenUpdate": true,
       "appReadyTimeout": 10000,
-      "autoDeleteFailed": true,
+      "autoDeleteFailed": false,
       "autoDeletePrevious": true,
       "updateUrl": "",
       "channelUrl": "",

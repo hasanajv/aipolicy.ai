@@ -61,7 +61,7 @@ export function checkArticle(a: Article, ev: Evidence[], opts: { minWords: numbe
   // Facts: every factual claim and official statement must quote its source word for word.
   const factual = a.claims.filter((c) => ['fact', 'official_statement'].includes(c.type));
   const unsupported = factual.filter((c) => c.source == null || !quoteIn(c.quote, texts[c.source] ?? ''));
-  add('claims_quoted', factual.length > 0 && unsupported.length === 0, unsupported.length > 1 || !factual.length ? 'block' : 'review', 'Every factual claim is quoted from its source',
+  add('claims_quoted', factual.length > 0 && unsupported.length === 0, 'block', 'Every factual claim is quoted from its source',
     !factual.length ? 'No factual claim is tied to a source' : `${unsupported.length} of ${factual.length} not found in the source: ${unsupported.slice(0, 3).map((c) => `"${c.text.slice(0, 80)}"`).join('; ')}`);
   const nums = unknownNumbers(all, texts);
   add('numbers', !nums.length, 'block', 'Every number appears in a source', `Not in any source: ${nums.join(', ')}`);

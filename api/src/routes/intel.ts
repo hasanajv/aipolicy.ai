@@ -166,7 +166,7 @@ export function intelRoutes(deps: Deps) {
       LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE r.id = $1 AND r.deleted_at IS NULL`, [id])).rows[0];
     if (!r || (r.state !== 'published' && !r.merged_into)) return c.json({ error: 'not_found' }, 404);
     if (r.merged_into) return c.json({ merged_into: r.merged_into }, 301);
-    delete r.search; delete r.created_by;
+    delete r.search; delete r.created_by; delete r.verified_by; // staff names stay internal
     const evidence = (await db.query<any>(`SELECT e.id, e.field, e.claim, e.quote, e.url, e.source_title, e.publisher, e.grade, e.published_on, e.retrieved_at, e.page, e.section, e.doc_hash, e.quote_found, e.human_verified, e.document_id
       FROM intel_evidence e WHERE e.record_id = $1 ORDER BY e.grade NULLS LAST, e.field, e.id`, [id])).rows.map((e) => ({ ...e, retrieved_at: iso(e.retrieved_at) }));
     const versions = (await db.query<any>(`SELECT version, changes, reason, actor, verification, at FROM intel_record_versions WHERE record_id = $1 ORDER BY version DESC`, [id])).rows.map((v) => ({ ...v, actor: /automatic|pipeline/.test(v.actor) ? v.actor : 'aipolicy editor', at: iso(v.at) }));
@@ -317,6 +317,9 @@ export function intelRoutes(deps: Deps) {
     const body = askSchema.safeParse(await c.req.json().catch(() => null));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
     if (!(await hit(db, deps.cfg.hashSecret, 'intel-ask', c.get('clientKey'), 20, 60))) return c.json({ error: 'rate_limited' }, 429);
+    // A ceiling for everyone together (the per-visitor limit alone can be spread over many addresses): AI calls cost money.
+    const today = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ai_runs WHERE task = 'intel.ask' AND at >= date_trunc('day', now())`)).rows[0]!.n;
+    if (today >= Number(process.env.INTEL_ASK_DAILY_MAX ?? 300)) return c.json({ error: 'rate_limited' }, 429);
     const f = body.data.filters ?? {};
     const r = await ask(db, deps.ai ?? null, body.data.question, { country: codes(f.country?.join(',')), kind: (f.kind ?? []).filter((k) => (KINDS as readonly string[]).includes(k)), sector: f.sector, since: isDate(f.since), until: isDate(f.until) }).catch((e) => ({ error: 'failed', message: (e as Error).message }));
     if ('error' in r) return c.json({ error: r.error }, r.error === 'unavailable' ? 503 : 502);

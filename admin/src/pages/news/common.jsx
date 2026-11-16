@@ -24,7 +24,7 @@ export const SENS = { legal: 'Legal', political: 'Political', allegation: 'Alleg
 export const REASON = {
   sensitive_legal: 'Legal subject', sensitive_political: 'Politically sensitive', sensitive_allegation: 'Allegations', sensitive_conflicting: 'Sources disagree', sensitive_health: 'Health', sensitive_security: 'Security',
   legal_development: 'Legal or regulatory development', conflicting_sources: 'Sources disagree', confidence_not_high: 'Confidence not high', quality_checks: 'A check needs a look',
-  single_unofficial_source: 'One unofficial source', allegations: 'Contains allegations', breaking: 'Breaking', held_by_writer: 'Writer asked for review', max_attempts: 'Writing attempts used up', unpublished: 'Taken off the site',
+  single_unofficial_source: 'One unofficial source', allegations: 'Contains allegations', breaking: 'Breaking', held_by_writer: 'Writer asked for review', max_attempts: 'Writing attempts used up', write_failed: 'Writing failed three times', unpublished: 'Taken off the site',
 };
 export const CLAIM = { fact: 'Fact', official_statement: 'Official statement', allegation: 'Allegation', expert_opinion: 'Expert opinion', prediction: 'Prediction', interpretation: 'Interpretation' };
 
@@ -106,6 +106,6 @@ export const Select = ({ label, value, onChange, options, all = 'All' }) => (
     <select class="select" style="width:auto" value={value} onChange={(e) => onChange(e.currentTarget.value)}>{all != null && <option value="">{all}</option>}{Object.entries(options).map(([k, v]) => <option value={k}>{Array.isArray(v) ? v[1] : v}</option>)}</select>
   </label>
 );
-export const hashQuery = () => new URLSearchParams(location.hash.split('?')[1] ?? '');
+export { hashQuery } from '../../ui.jsx';
 export const dur = (ms) => (ms == null ? '—' : ms < 1000 ? `${ms} ms` : ms < 120_000 ? `${Math.round(ms / 1000)} s` : `${Math.round(ms / 60_000)} min`);
 export const statLine = (s) => Object.entries(s || {}).filter(([, v]) => typeof v === 'number' && v > 0).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(' · ');

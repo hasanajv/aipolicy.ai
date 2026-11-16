@@ -46,7 +46,7 @@ export async function weeklyTick(db: Db, ai: Ai | null, mail: Mailer, cfg: Confi
     }
   }
   // 3. Sending: approved and due, and the approval still covers the content (otherwise it is held back, with a reason).
-  const due = (await db.query<{ id: string }>(`SELECT id FROM newsletter_editions WHERE (status = 'scheduled' AND scheduled_for <= now()) OR (status = 'sending' AND failures > 0)`)).rows;
+  const due = (await db.query<{ id: string }>(`SELECT id FROM newsletter_editions WHERE (status = 'scheduled' AND scheduled_for <= now()) OR status = 'sending'`)).rows;
   for (const d of due) {
     if (!(await approvalHolds(db, d.id))) {
       await db.query(`UPDATE newsletter_editions SET status = 'awaiting_approval', scheduled_for = NULL, last_error = 'Held back: the content changed after approval. Approve the current version to send it.' WHERE id = $1 AND status = 'scheduled'`, [d.id]);

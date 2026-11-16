@@ -43,7 +43,6 @@ export default function Newsletter({ me }) {
   const [page, setPage] = useState(1);
   const dq = useDebounced(q);
   const { data, loading, reload } = useLoad(`/subscribers?status=${status}&q=${encodeURIComponent(dq)}&page=${page}`);
-  const { data: stats } = useLoad('/dashboard');
   const [remove, setRemove] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -65,7 +64,6 @@ export default function Newsletter({ me }) {
     if (!r.ok) return toast(errText(r), 'bad');
     toast('Removed — this address won’t be added again'); setRemove(null); reload();
   };
-  const nl = stats?.newsletter;
 
   return (
     <div>

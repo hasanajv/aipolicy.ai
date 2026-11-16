@@ -10,6 +10,8 @@ export type JobType = 'crawl_source' | 'process_document' | 'discover' | 'discov
 const NEWS_TYPES = ['news_crawl', 'news_cycle', 'news_write', 'news_research', 'news_discover'];
 export interface Job { id: number; type: JobType; source_id: string | null; country: string | null; document_id: string | null; record_id: string | null; story_id?: string | null; mode: 'incremental' | 'full'; attempts: number; max_attempts: number; stats: Record<string, number>; requested_by: string }
 const LEASE_MIN = 20;
+// Imports and discovery can run for a long time (a 100 MB OECD file, hundreds of searches): a longer lease.
+const LONG_LEASE_MIN = 120;
 
 export async function enqueue(db: Db, j: { type: JobType; source_id?: string | null; country?: string | null; document_id?: string | null; record_id?: string | null; story_id?: string | null; mode?: 'incremental' | 'full'; priority?: number; requested_by?: string; run_after?: Date }) {
   // One open crawl per source and one open processing job per document (unique partial indexes): a duplicate request is a no-op.
@@ -39,9 +41,13 @@ export async function claim(db: Db, types?: JobType[]): Promise<Job | null> {
     if (!allowed.length) return null;
   }
   types = allowed as JobType[] | undefined;
-  // Expired leases: a worker died mid-job. Put the job back (it counts as an attempt).
-  await db.query(`UPDATE intel_jobs SET status = 'queued', locked_until = NULL WHERE status = 'running' AND locked_until < now()`);
-  const { rows } = await db.query<Job>(`UPDATE intel_jobs SET status = 'running', attempts = attempts + 1, started_at = now(), locked_until = now() + interval '${LEASE_MIN} minutes'
+  // Expired leases: a worker died mid-job. Put the job back (it counted as an attempt), unless it has used them all:
+  // a job that keeps killing the worker must not be retried forever.
+  await db.query(`UPDATE intel_jobs SET status = CASE WHEN attempts >= max_attempts THEN 'failed' ELSE 'queued' END,
+    error = CASE WHEN attempts >= max_attempts THEN 'stopped: the worker stopped during every attempt' ELSE error END,
+    finished_at = CASE WHEN attempts >= max_attempts THEN now() ELSE finished_at END, locked_until = NULL
+    WHERE status = 'running' AND locked_until < now()`);
+  const { rows } = await db.query<Job>(`UPDATE intel_jobs SET status = 'running', attempts = attempts + 1, started_at = now(), locked_until = now() + make_interval(mins => CASE WHEN type IN ('import_external','discover','discover_sources') THEN ${LONG_LEASE_MIN} ELSE ${LEASE_MIN} END)
     WHERE id = (SELECT id FROM intel_jobs WHERE status = 'queued' AND run_after <= now() ${types ? 'AND type = ANY($1::text[])' : ''}
       ORDER BY priority, run_after, id LIMIT 1 FOR UPDATE SKIP LOCKED)
     RETURNING id, type, source_id, country, document_id, record_id, story_id, mode, attempts, max_attempts, stats, requested_by`, types ? [types] : []);

@@ -72,7 +72,12 @@ export async function budgetGate(db: Db, s: NewsSettings, model: string | null) 
   if (b.maxCallsPerDay != null && sp.dayCalls >= b.maxCallsPerDay) throw new BudgetExceeded(`${sp.dayCalls} calls today (limit ${b.maxCallsPerDay})`);
   if (b.dailyUsd != null && sp.dayUsd >= b.dailyUsd) throw new BudgetExceeded(`$${sp.dayUsd.toFixed(2)} today (limit $${b.dailyUsd})`);
   if (b.monthlyUsd != null && sp.monthUsd >= b.monthlyUsd) throw new BudgetExceeded(`$${sp.monthUsd.toFixed(2)} this month (limit $${b.monthlyUsd})`);
-  if ((b.dailyUsd != null || b.monthlyUsd != null) && model && costOf(await aiPrices(db), model, 1, 1) == null)
-    throw new BudgetExceeded(`no price is set for ${model}, so its cost cannot be kept within the limit. Add its price under AI costs.`);
+  if (b.dailyUsd != null || b.monthlyUsd != null) {
+    // Every model that may be called needs a price, the backup provider's too when it is allowed.
+    const prices = await aiPrices(db);
+    const fallback = s.models.fallback ? (process.env.ANTHROPIC_MODEL || 'claude-opus-5-5') : null;
+    for (const m of [model, fallback]) if (m && costOf(prices, m, 1, 1) == null)
+      throw new BudgetExceeded(`no price is set for ${m}, so its cost cannot be kept within the limit. Add its price under AI costs.`);
+  }
   return sp;
 }

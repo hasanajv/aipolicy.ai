@@ -5,6 +5,7 @@ import { useEffect, useState } from 'preact/hooks';
 import W from '../../content/weekly/ui.json';
 import { getJson, apiEnabled } from '../../lib/news.js';
 import { apiPost } from '../../lib/api.js';
+import { publicOrigin } from '../../lib/app-mode.js';
 
 const day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
 const SAVED = 'aipolicy.weekly.saved';
@@ -64,7 +65,7 @@ export function WeeklyEdition() {
   const mark = (cites = []) => cites.filter((x) => e.sources[x]).map((x) => { if (!order.includes(x)) order.push(x); return order.indexOf(x) + 1; });
   const sup = (cites) => { const ns = mark(cites); return ns.length ? <sup class="wk-ref">{ns.map((k, i) => <>{i ? ',' : ''}<a href={`#ref-${k}`}>{k}</a></>)}</sup> : null; };
   const share = async () => {
-    const url = location.href;
+    const url = `${publicOrigin()}${location.pathname}${location.search}`;
     try { if (navigator.share) { await navigator.share({ title: c.headline, url }); return; } await navigator.clipboard.writeText(url); setNote(W.copied); } catch { /* cancelled */ }
   };
   const toggleSave = () => {

@@ -37,12 +37,15 @@ export function totpAt(secret: string, counter: number): string {
 }
 
 /** Accepts the current code and one step either side (clock drift). */
-export function verifyTotp(secret: string, code: string, now = Date.now()): boolean {
+/** The 30-second step a code belongs to (the previous, current or next one), or null when it matches none. */
+export function totpStep(secret: string, code: string, now = Date.now()): number | null {
   const c = code.replace(/\s/g, '');
-  if (!/^\d{6}$/.test(c)) return false;
+  if (!/^\d{6}$/.test(c)) return null;
   const step = Math.floor(now / 30_000);
-  return [-1, 0, 1].some((d) => crypto.timingSafeEqual(Buffer.from(totpAt(secret, step + d)), Buffer.from(c)));
+  for (const d of [-1, 0, 1]) if (crypto.timingSafeEqual(Buffer.from(totpAt(secret, step + d)), Buffer.from(c))) return step + d;
+  return null;
 }
+export const verifyTotp = (secret: string, code: string, now = Date.now()): boolean => totpStep(secret, code, now) !== null;
 
 export const otpauthUrl = (secret: string, account: string) =>
   `otpauth://totp/${encodeURIComponent('aipolicy admin')}:${encodeURIComponent(account)}?secret=${secret}&issuer=${encodeURIComponent('aipolicy admin')}&algorithm=SHA1&digits=6&period=30`;

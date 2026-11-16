@@ -7,7 +7,7 @@
 //     401/403/429 responses are recorded and the page is left alone.
 import crypto from 'node:crypto';
 import type { Fetcher } from '../news/ingest.js';
-import { publicHttpUrl, parseRobots, robotsAllows, articleText, pageTitle } from '../news/web.js';
+import { publicHttpUrl, safeFetch, parseRobots, robotsAllows, articleText, pageTitle } from '../news/web.js';
 
 export const HUB_UA = 'aipolicy-intelligence-hub/1.0 (+https://aipolicy.ai/intelligence-hub/methodology/)';
 const AGENT = 'aipolicy-intelligence-hub';
@@ -43,7 +43,7 @@ async function robotsFor(origin: string, fetcher: Fetcher) {
   if (e && Date.now() - e.at < 86_400_000) return e;
   try {
     await spacing(new URL(origin).host);
-    const res = await fetcher(`${origin}/robots.txt`, { headers: { 'User-Agent': HUB_UA, Accept: 'text/plain' }, redirect: 'follow', signal: AbortSignal.timeout(15_000) });
+    const res = await safeFetch(`${origin}/robots.txt`, fetcher, { headers: { 'User-Agent': HUB_UA, Accept: 'text/plain' }, signal: AbortSignal.timeout(15_000) });
     if (res.status === 401 || res.status === 403) e = { at: Date.now(), rules: [{ allow: false, path: '/' }], sitemaps: [], status: 'disallowed' };
     else if (res.ok) {
       const txt = (await res.text()).slice(0, 500_000);
@@ -84,7 +84,10 @@ export async function fetchDoc(url: string, fetcher: Fetcher, opts: { etag?: str
   const headers: Record<string, string> = { 'User-Agent': HUB_UA, Accept: opts.accept ?? 'text/html,application/xhtml+xml,application/pdf,application/xml;q=0.9,*/*;q=0.5' };
   if (opts.etag) headers['If-None-Match'] = opts.etag;
   if (opts.lastModified) headers['If-Modified-Since'] = opts.lastModified;
-  const res = await fetcher(u.toString(), { headers, redirect: 'follow', signal: AbortSignal.timeout(opts.timeoutMs ?? 20_000) });
+  let res: Response;
+  // Redirects are followed one step at a time and every step is checked (no request to a private address, ever).
+  try { res = await safeFetch(u.toString(), fetcher, { headers, signal: AbortSignal.timeout(opts.timeoutMs ?? 20_000) }); }
+  catch (e) { if (/^refused/.test((e as Error).message)) return { ...base, blocked: 'refused' }; throw e; }
   const out: Fetched = { ...base, finalUrl: res.url || url, status: res.status, mime: (res.headers.get('content-type') ?? '').split(';')[0]!.trim().toLowerCase(),
     etag: res.headers.get('etag'), lastModified: res.headers.get('last-modified') };
   if (res.status === 304) return { ...out, notModified: true };

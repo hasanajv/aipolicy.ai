@@ -43,6 +43,16 @@ export async function newsCrawl(db: Db, job: Job, fetcher: Fetcher) {
 export async function newsCycle(db: Db, ai: Ai | null, job: Job, fetcher: Fetcher = fetch) {
   const s = await newsSettings(db);
   const out: Record<string, unknown> = {};
+  // Stories chosen for writing whose job vanished (a research job held the slot, or the write job failed for good) are
+  // queued again; the writer's own attempt limit hands them to an editor after too many tries.
+  const stranded = (await db.query<{ id: string }>(`SELECT s.id FROM news_stories s WHERE s.status IN ('selected','awaiting_generation') AND s.updated_at < now() - interval '1 hour'
+    AND NOT EXISTS (SELECT 1 FROM intel_jobs j WHERE j.story_id = s.id AND j.status IN ('queued','running')) LIMIT 20`)).rows;
+  let requeued = 0;
+  // After three failed write jobs a story goes to an editor instead of being retried every hour.
+  await db.query(`UPDATE news_stories s SET status = 'awaiting_verification', review_reasons = array_append(review_reasons, 'write_failed'), updated_at = now()
+    WHERE s.id = ANY($1::uuid[]) AND (SELECT count(*) FROM intel_jobs j WHERE j.story_id = s.id AND j.type = 'news_write' AND j.status = 'failed') >= 3`, [stranded.map((r) => r.id)]);
+  for (const { id } of stranded) if ((await db.query(`SELECT 1 FROM news_stories WHERE id = $1 AND status IN ('selected','awaiting_generation')`, [id])).rows.length && await enqueue(db, { type: 'news_write' as any, story_id: id, priority: 3, requested_by: 'editorial engine' } as any)) requeued++;
+  if (requeued) out.requeued = requeued;
   out.dates = await dateUndated(db, fetcher);
   out.normalise = await normaliseItems(db, s.thresholds.maxAgeHours, ai);
   out.hub = await hubCandidates(db);

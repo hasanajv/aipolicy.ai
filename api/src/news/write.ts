@@ -135,7 +135,9 @@ export async function writeStory(db: Db, ai: Ai, storyId: string, fetcher: Fetch
   const usage = r.usage ?? { input: 0, output: 0, cached: 0, costUsd: null, ms: Date.now() - t0 };
   const gen = { model: r.model, provider: r.provider, input: usage.input, output: usage.output, cost: usage.costUsd, ms: usage.ms, attempts: story.gen_attempts + 1, prompt_version: r.promptVersion, escalated: !!(complex && s.models.escalate) };
   if (a.decision === 'hold') {
-    await db.query(`UPDATE news_stories SET status = 'awaiting_verification', review_reasons = $2, gen = $3::jsonb, gen_attempts = gen_attempts + 1, generated_at = now(), research_note = coalesce(research_note, $4), updated_at = now() WHERE id = $1`,
+    // Every write below applies only while the story is still being written: an editor may have rejected or archived
+    // it during the AI call, and that decision wins.
+    await db.query(`UPDATE news_stories SET status = 'awaiting_verification', review_reasons = $2, gen = $3::jsonb, gen_attempts = gen_attempts + 1, generated_at = now(), research_note = coalesce(research_note, $4), updated_at = now() WHERE id = $1 AND status IN ('selected','awaiting_generation','generated','awaiting_verification')`,
       [storyId, ['held_by_writer'], JSON.stringify(gen), a.hold_reason]);
     return { status: 'awaiting_verification', held: a.hold_reason };
   }
@@ -159,12 +161,13 @@ export async function writeStory(db: Db, ai: Ai, storyId: string, fetcher: Fetch
   const record_links = a.related_records.filter((x) => ids.has(x));
   const allCountries = [...new Set([...a.countries, ...countries])].slice(0, 8);
   const slug = story.slug ?? await slugFor(db, a.headline);
-  await db.query(`UPDATE news_stories SET status = 'generated', headline = $2, dek = $3, body = $4, category = $5, tags = $6, jurisdictions = $7, regions = $8, event_date = coalesce($9::date, event_date),
+  const saved = await db.query(`UPDATE news_stories SET status = 'generated', headline = $2, dek = $3, body = $4, category = $5, tags = $6, jurisdictions = $7, regions = $8, event_date = coalesce($9::date, event_date),
       claims = $10::jsonb, quality = $11::jsonb, words = $12, gen = $13::jsonb, gen_attempts = gen_attempts + 1, generated_at = now(), review_reasons = $14, slug = $15,
-      ai_provider = $16, ai_model = $17, prompt_version = $18, key_facts = $19::jsonb, why_it_matters = NULL, updated_at = now() WHERE id = $1`,
+      ai_provider = $16, ai_model = $17, prompt_version = $18, key_facts = $19::jsonb, why_it_matters = NULL, updated_at = now() WHERE id = $1 AND status IN ('selected','awaiting_generation','generated','awaiting_verification') RETURNING id`,
     [storyId, a.headline, a.subtitle, a.paragraphs.join('\n\n'), a.category, a.tags, allCountries, regionsOf(allCountries), a.event_date, JSON.stringify(a.claims.map((c) => ({ ...c, url: c.source != null ? ev[c.source]?.url : null, publisher: c.source != null ? ev[c.source]?.publisher : null }))),
       JSON.stringify({ ok: qa.ok, checks: qa.checks, sources_disagree: a.sources_disagree, attributions: a.attributions.map((i) => ev[i]?.url).filter(Boolean) }), qa.words, JSON.stringify(gen), reasons, slug, r.provider, r.model, r.promptVersion,
       JSON.stringify(a.claims.filter((c) => c.quote && c.source != null).map((c) => ({ text: c.text, quote: c.quote, url: ev[c.source!]?.url, publisher: ev[c.source!]?.publisher })))]);
+  if (!saved.rows.length) return { status: 'skipped', reason: 'changed by an editor while it was being written' };
   await saveVersion(db, storyId, 'ai', opts.by ?? null, opts.reason ? `Regenerated: ${opts.reason}` : 'Generated');
   // Links to what the Hub already holds (countries always; records the writer used; never new records).
   await db.query(`DELETE FROM news_story_links WHERE story_id = $1 AND added_by = 'auto'`, [storyId]);
@@ -176,7 +179,7 @@ export async function writeStory(db: Db, ai: Ai, storyId: string, fetcher: Fetch
   const auto = s.autopublish;
   const tiers = ev.length ? Math.max(...(await storyItems(db, storyId)).map((i) => i.tier)) : 9;
   const canAuto = auto.enabled && qa.ok && !reasons.length && story.confidence === 'high' && Number(story.editorial_score) >= auto.minScore && tiers <= auto.maxTier;
-  await db.query(`UPDATE news_stories SET status = $2, updated_at = now() WHERE id = $1`, [storyId, canAuto ? 'approved' : 'awaiting_verification']);
+  await db.query(`UPDATE news_stories SET status = $2, updated_at = now() WHERE id = $1 AND status = 'generated'`, [storyId, canAuto ? 'approved' : 'awaiting_verification']);
   if (canAuto) await db.query(`UPDATE news_stories SET approved_by = 'automatic publication', approved_at = now() WHERE id = $1`, [storyId]);
   return { status: canAuto ? 'approved' : 'awaiting_verification', checks: qa.checks.filter((c) => !c.ok).length, words: qa.words, reasons, cost: gen.cost };
 }

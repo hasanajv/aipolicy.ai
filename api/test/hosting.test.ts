@@ -38,3 +38,28 @@ describe('public API lock-down', () => {
     expect(await lockPublicApi(db)).toBe(0);
   });
 });
+
+describe('fetching from the web', () => {
+  it('follows redirects itself and refuses any step to a private address', async () => {
+    const { safeFetch } = await import('../src/news/web.js');
+    const hops: string[] = [];
+    const fetcher = (async (url: string) => {
+      hops.push(url);
+      if (url.startsWith('https://93.184.215.14/a')) return new Response('', { status: 302, headers: { location: '/b' } });
+      if (url.startsWith('https://93.184.215.14/b')) return new Response('', { status: 301, headers: { location: 'http://169.254.169.254/latest/meta-data/' } });
+      return new Response('ok');
+    }) as any;
+    await expect(safeFetch('https://93.184.215.14/a', fetcher)).rejects.toThrow(/refused/);
+    expect(hops).toEqual(['https://93.184.215.14/a', 'https://93.184.215.14/b']); // the private address was never requested
+    expect(await (await safeFetch('https://93.184.215.14/c', fetcher)).text()).toBe('ok');
+    await expect(safeFetch('http://10.0.0.5/', fetcher)).rejects.toThrow(/refused/);
+  });
+});
+
+describe('news photos in the phone app', () => {
+  it('may be embedded cross-site; everything else stays same-site', async () => {
+    const { app } = await setup();
+    expect((await app.request('/v1/news/images/1/missing.jpg')).headers.get('cross-origin-resource-policy')).toBe('cross-origin');
+    expect((await app.request('/v1/health')).headers.get('cross-origin-resource-policy')).toBe('same-site');
+  });
+});

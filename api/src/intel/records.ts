@@ -105,7 +105,11 @@ async function storeEvidence(db: Db, recordId: string | null, institutionId: str
 }
 
 /** Approve a proposal (optionally with the reviewer's edits). Returns the record or institution id. */
-export async function applyProposal(db: Db, proposalId: string, o: { actor: string; automatic?: boolean; publish?: boolean; edits?: Record<string, unknown>; note?: string }) {
+export async function applyProposal(outer: Db, proposalId: string, o: { actor: string; automatic?: boolean; publish?: boolean; edits?: Record<string, unknown>; note?: string }) {
+  // One transaction, with the proposal row locked first: two reviewers (or a reviewer and an automatic rule) approving at
+  // once cannot both create the record, and a failure halfway leaves nothing behind.
+  return outer.transaction(async (db) => {
+  await db.query(`SELECT 1 FROM intel_proposals WHERE id = $1 FOR UPDATE`, [proposalId]);
   const p = (await db.query<any>(`SELECT p.*, d.canonical_url AS doc_url, d.grade AS doc_grade FROM intel_proposals p LEFT JOIN intel_documents d ON d.id = p.document_id WHERE p.id = $1`, [proposalId])).rows[0];
   if (!p) throw Object.assign(new Error('not found'), { code: 'not_found' });
   if (p.status !== 'pending' && p.status !== 'needs_research') throw Object.assign(new Error('already decided'), { code: 'decided' });
@@ -161,6 +165,7 @@ export async function applyProposal(db: Db, proposalId: string, o: { actor: stri
   // A record verified from a page an external database (e.g. OECD STIP Compass) pointed to is linked back to that entry.
   if (p.document_id && p.target_type === 'record') await db.query(`UPDATE intel_external_refs SET record_id = coalesce(record_id, $2) WHERE id = (SELECT external_ref_id FROM intel_documents WHERE id = $1)`, [p.document_id, targetId]);
   return targetId;
+  });
 }
 
 export async function rejectProposal(db: Db, id: string, actor: string, note: string, status: 'rejected' | 'needs_research' = 'rejected') {

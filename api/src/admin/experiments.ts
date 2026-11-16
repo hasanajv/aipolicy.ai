@@ -125,7 +125,7 @@ export function experimentsAdmin(deps: Deps) {
   app.put('/:id', async (c) => {
     const e = await load(c.req.param('id'));
     if (!e) return c.json({ error: 'not_found' }, 404);
-    if (e.status !== 'draft') return c.json({ error: 'locked' }, 409);
+    if (e.status !== 'draft') return c.json({ error: 'draft_locked' }, 409);
     const body = editSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')), messages: body.error.issues.slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
     const d = { ...body.data } as Record<string, unknown>;
@@ -273,7 +273,7 @@ export function experimentsAdmin(deps: Deps) {
   app.delete('/:id', async (c) => {
     const e = await load(c.req.param('id'));
     if (!e) return c.json({ error: 'not_found' }, 404);
-    if (e.status !== 'draft') return c.json({ error: 'locked' }, 409);
+    if (e.status !== 'draft') return c.json({ error: 'draft_locked' }, 409);
     await db.query('DELETE FROM experiments WHERE id = $1', [e.id]);
     await audit(deps, c.get('staff'), 'deleted a draft experiment', e.title);
     return c.body(null, 204);

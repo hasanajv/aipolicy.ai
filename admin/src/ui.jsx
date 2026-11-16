@@ -52,7 +52,7 @@ export const ERRORS = {
   reason_required: 'Please write a short reason. It is kept in the report’s history.', exists: 'That already exists.', last_admin: 'The panel always needs at least one active admin.',
   not_on_yourself: 'You can’t remove your own admin access. Ask another admin.', invalid: 'Please check the highlighted fields.', not_allowed: 'Your role doesn’t include this area.',
   redacted: 'This report’s text has been deleted under the retention schedule, so messages can’t be sent.', no_feed: 'Add a feed address first.', invalid_assignee: 'That person can’t take reports.',
-  locked: 'This can only be changed while it is a draft.', incomplete: 'Some parts are still missing — see the list.',
+  draft_locked: 'This can only be changed while it is a draft.', incomplete: 'Some parts are still missing — see the list.',
   second_person_required: 'Someone other than the person who sent it for review has to approve it.', wrong_status: 'That step isn’t possible at this stage. Reload the page.',
   protocol_changed: 'The protocol no longer matches its approved fingerprint. Duplicate the study and approve it again.',
   summary_required: 'Write a plain-language summary before publishing.', unpublish_first: 'Unpublish it first.',
@@ -232,3 +232,6 @@ export function Icon({ name, size = 20 }) {
 export async function copy(text) {
   try { await navigator.clipboard.writeText(text); toast('Copied'); } catch { toast('Select the text and copy it manually', 'bad'); }
 }
+
+/** The query part of the address (#/page?key=value), for filters and tabs that links can open directly. */
+export const hashQuery = () => new URLSearchParams(location.hash.split('?')[1] ?? '');

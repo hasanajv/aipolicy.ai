@@ -31,6 +31,8 @@ export function poolOptions(connectionString: string, env: NodeJS.ProcessEnv = p
 
 export function pgDb(connectionString: string): Db {
   const pool = new pg.Pool(poolOptions(connectionString));
+  // A dropped idle connection (e.g. a hosted database's pooler restarting) must not crash the process.
+  pool.on('error', (e) => console.error('[db] idle connection error:', e.message));
   const wrap = (client: pg.PoolClient | pg.Pool): Db => ({
     query: async (sql, params) => ({ rows: (await client.query(sql, params as unknown[])).rows }),
     exec: async (sql) => { await client.query(sql); },
@@ -41,17 +43,20 @@ export function pgDb(connectionString: string): Db {
     ...wrap(pool),
     async transaction(fn) {
       const client = await pool.connect();
+      let r;
       try {
         await client.query('BEGIN');
-        const r = await fn(wrap(client));
+        r = await fn(wrap(client));
         await client.query('COMMIT');
-        return r;
       } catch (e) {
-        await client.query('ROLLBACK');
+        // If the rollback fails too, the connection is broken: discard it and report the original error.
+        let broken: Error | undefined;
+        try { await client.query('ROLLBACK'); } catch (x) { broken = x as Error; }
+        client.release(broken);
         throw e;
-      } finally {
-        client.release();
       }
+      client.release();
+      return r;
     },
     close: () => pool.end(),
   };

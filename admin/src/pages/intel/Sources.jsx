@@ -1,5 +1,5 @@
 // Intelligence Hub → Sources: the registry of monitored websites, its coverage by country, and automatic suggestions.
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pager, Field, Dialog, Tabs, Search, useDebounced, toast, errText, ago, fmtDateTime } from '../../ui.jsx';
 import { GRADE, Select, Ext, num, hashQuery } from './common.jsx';
 
@@ -9,11 +9,18 @@ const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean);
 
 export default function Sources() {
   const [tab, setTab] = useState(hashQuery().get('tab') ?? 'registry');
+  // Links within the page (a country tile → that country's sources) change only the query: follow them.
+  const [hash, setHash] = useState(location.hash);
+  useEffect(() => {
+    const on = () => { setHash(location.hash); const q = hashQuery(); setTab(q.get('tab') ?? 'registry'); };
+    addEventListener('hashchange', on);
+    return () => removeEventListener('hashchange', on);
+  }, []);
   return (
     <div class="stack">
       <PageHeader title="Sources" sub="The websites the crawler monitors: official sources first (grade A), then institutional, academic and press sources. Secondary sources can point to developments but never establish a legal status on their own." />
       <Tabs value={tab} onChange={setTab} tabs={[{ id: 'registry', label: 'Registry' }, { id: 'coverage', label: 'Coverage by country' }, { id: 'suggestions', label: 'Suggested sources' }]} />
-      {tab === 'registry' && <Registry />}
+      {tab === 'registry' && <Registry key={hash} />}
       {tab === 'coverage' && <Coverage />}
       {tab === 'suggestions' && <Suggestions />}
     </div>

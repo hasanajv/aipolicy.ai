@@ -74,7 +74,6 @@ void sampleStories;
 const stories = CRAWL.stories.map((st) => ({ ...st, first_seen_at: st.first_seen_at, drafted_at: st.drafted_at, published_at: null,
   items: st.items.map((i) => ({ ...i, published_at: i.published_at })) }));
 const CRAWL_SRC = new Map(CRAWL.sources.map((x) => [x.id, x]));
-const editionByRegion = () => ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania', 'Global'].map((region) => ({ region, n: SOURCES.filter((x) => (x.region || 'Global') === region).reduce((t, x) => t + (x.items_7d || 0), 0) }));
 
 // ---------------------------------------------------------------- Country database
 const DOCS = [
@@ -145,7 +144,6 @@ const JOBS = [
   ['pulse', 'Registry pulse: fortnightly figures', 'Every other Monday, 06:00 UTC', 300, { live: false, total: 0 }],
   ['retention', 'Retention schedule', 'Daily, 03:30 UTC', 8, { reportsRedacted: 0, articleTextsDeleted: 212 }],
 ].map(([name, label, schedule, h, stats]) => ({ name, label, schedule, paused: false, last: { started_at: hoursAgo(h), finished_at: hoursAgo(h - 0.01), ok: true, stats, error: null } }));
-const edition = { min: 10, max: 12 };
 const SOURCES = REGISTER.sources.map((s) => ({ newsroom_url: s.newsroom ?? null, items_today: 0, stories_30d: 0, language: s.language ?? 'en', id: s.id, name: s.name, homepage: s.homepage, kind: s.kind, category: s.category, region: s.region, country: s.country ?? null, tier: s.tier, purpose: s.purpose ?? 'news', active: s.active !== false, discover: !!s.discover, feed_url: s.feed ?? null, last_fetched_at: null, last_status: null, last_error: null, items_7d: 0, health: s.active === false ? 'off' : 'unverified' }));
 for (const x of SOURCES) { const c = CRAWL_SRC.get(x.id); if (!c || !x.active) continue;
   Object.assign(x, { last_fetched_at: c.last_fetched_at, last_status: c.last_status, last_error: c.last_error, feed_url: c.feed_url, kind: c.kind, items_today: c.items, items_7d: c.items, health: c.last_error ? 'failing' : c.last_fetched_at ? 'ok' : 'unverified' }); }
@@ -162,62 +160,6 @@ export function intelQueues(can) {
 
 export function intelDemo({ method, p, seg, q, body, me, can, ok, bad, log, subscribers }) {
   const now = () => new Date().toISOString();
-  if (seg[0] === 'desk') {
-    if (!can('news')) return bad(403, 'not_allowed');
-    if (p === '/desk/stories') {
-      const status = q.status || 'proposed';
-      const list = stories.filter((s) => s.status === status && (!q.q || (s.headline || s.items[0].title).toLowerCase().includes(q.q.toLowerCase())));
-      return ok({ items: list, total: list.length, page: 1, pageSize: 20, counts: Object.fromEntries(['proposed', 'published', 'rejected', 'candidate'].map((k) => [k, stories.filter((s) => s.status === k).length])), ai: { enabled: true, providers: [{ name: 'openai', model: 'sample-model', configured: true }, { name: 'anthropic', model: 'claude-opus-5-5', configured: true }] } });
-    }
-    if (p === '/desk/run') return ok({ clustered: 0, newStories: 0, drafted: 0, proposed: 0, rejected: 0 });
-    const s = stories.find((x) => x.id === seg[2]);
-    if (!s) return bad(404, 'not_found');
-    if (method === 'PUT') { Object.assign(s, body, { edited: true }); if (body.dek) s.grounding = { ok: true, issues: [] }; log('edited a news story', s.headline); return ok({ ok: true }); }
-    const a = seg[3];
-    if (a === 'accept') { Object.assign(s, { status: 'published', decided_by: me.name, published_at: now() }); log('published a news story', s.headline); return ok({ ok: true }); }
-    if (a === 'reject') { Object.assign(s, { status: 'rejected', reject_reason: body.reason, rejected_by_ai: false, decided_by: me.name }); log('rejected a news story', s.headline || s.items[0].title); return ok({ ok: true }); }
-    if (a === 'unpublish') { Object.assign(s, { status: 'proposed', published_at: null }); log('took a news story off the website', s.headline); return ok({ ok: true }); }
-    if (a === 'redraft') { if (!s.headline) Object.assign(s, { status: 'proposed', kind: 'standard', jurisdictions: ['INT'], topics: ['risk_management'], significance: 2, headline: 'Sample: Standards body opens comment period on AI management draft', dek: 'Sample text. The draft is open for comments until the date given on the standards body’s page.', why_it_matters: 'Sample text. Management-system standards are often used to show conformity with AI rules.', key_facts: [], grounding: { ok: true, issues: [] } }); return ok({ ok: true }); }
-  }
-  if (seg[0] === 'newsroom') {
-    if (!can('news')) return bad(403, 'not_allowed');
-    if (p === '/newsroom/today') {
-      const today = new Date().toISOString().slice(0, 10);
-      const pub = stories.filter((s) => s.status === 'published' && s.published_at.slice(0, 10) === today).sort((a, b) => b.published_at.localeCompare(a.published_at));
-      return ok({ date: today, target: edition, published: pub.map((s) => ({ id: s.id, headline: s.headline, kind: s.kind, jurisdictions: s.jurisdictions, significance: s.significance, published_at: s.published_at, decided_by: s.decided_by, sources: s.items.length })),
-        counts: { waiting: stories.filter((s) => s.status === 'proposed').length, candidates: 0, drafted: stories.length, rejected_by_ai: stories.filter((s) => s.status === 'rejected').length, collected: CRAWL.totals.items },
-        sources: { total: SOURCES.length, active: SOURCES.filter((s) => s.active).length, ok: SOURCES.filter((s) => s.health === 'ok').length, failing: SOURCES.filter((s) => s.health === 'failing').length, unverified: SOURCES.filter((s) => s.health === 'unverified').length },
-        byRegion: editionByRegion(),
-        lastRun: { started_at: CRAWL.crawledAt, finished_at: CRAWL.crawledAt, ok: true }, ai: { providers: [{ name: 'openai', configured: true }] } });
-    }
-    if (p === '/newsroom/target') { if (body.min > body.max) return bad(400, 'invalid'); Object.assign(edition, { min: body.min, max: body.max }); log('changed the daily news target', `${body.min}–${body.max} stories`); return ok({ ok: true }); }
-    if (p === '/newsroom/sources' && method === 'GET') return ok({ items: SOURCES.filter((s) => s.purpose !== 'policy') });
-    if (p === '/newsroom/sources') { const s2 = { id: body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: body.name, homepage: body.url, newsroom_url: body.url, kind: 'rss', discover: true, category: body.category, region: body.region, country: body.country, tier: body.tier, purpose: 'news', active: true, feed_url: null, last_fetched_at: null, last_error: null, items_today: 0, items_7d: 0, stories_30d: 0, health: 'unverified' }; SOURCES.unshift(s2); log('added a news source', body.name); return ok({ id: s2.id }, 201); }
-    const src = SOURCES.find((x) => x.id === seg[2]);
-    if (!src) return bad(404, 'not_found');
-    if (seg[3] === 'check') return ok({ added: 0, status: null, error: 'The demo cannot reach the internet' });
-    if (body.active != null) { src.active = body.active; src.health = src.active ? 'unverified' : 'off'; log(src.active ? 'switched a news source on' : 'switched a news source off', src.name); }
-    return ok({ ok: true });
-  }
-  if (seg[0] === 'briefings') {
-    if (!can('newsletter')) return bad(403, 'not_allowed');
-    const admin = me.role === 'admin';
-    const confirmed = subscribers.filter((s) => s.status === 'confirmed').length;
-    if (p === '/briefings' && method === 'GET') return ok({ items: briefings.map(({ content, data_pack, ...b }) => b), subscribers: confirmed });
-    if (p === '/briefings/generate') { const b = briefings.find((x) => x.status === 'draft'); return b ? ok({ id: b.id, grounding: b.grounding }, 201) : bad(503, 'ai_failed'); }
-    const b = briefings.find((x) => x.id === seg[1]);
-    if (!b) return bad(404, 'not_found');
-    if (method === 'GET') return ok(b);
-    if (method === 'PUT') { if (b.status !== 'draft') return bad(409, 'locked'); b.content = body.content; b.title = body.content.title; b.edited_by = me.name; const words = JSON.stringify(body.content).split(/\s+/).length; const unc = [...body.content.summary, ...body.content.sections.flatMap((s) => s.paragraphs)].filter((x) => !x.cites.length).length; b.grounding = { ok: !unc, issues: unc ? [`${unc} paragraph${unc === 1 ? '' : 's'} without a citation`] : [], words }; return ok({ ok: true, grounding: b.grounding }); }
-    if (!admin) return bad(403, 'not_allowed');
-    const a = seg[2];
-    const next = () => { const d = new Date(); d.setUTCHours(7, 0, 0, 0); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() !== 2); return d.toISOString(); };
-    if (a === 'approve') { if (b.status !== 'draft') return bad(409, 'wrong_status'); Object.assign(b, { status: 'approved', approved_by: me.name, approved_at: now(), send_after: body && 'send_after' in body ? body.send_after : next() }); log('approved a Weekly Briefing', b.title); return ok({ ok: true, send_after: b.send_after }); }
-    if (a === 'reopen') { Object.assign(b, { status: 'draft', approved_by: null, approved_at: null, send_after: null }); log('reopened a Weekly Briefing for editing', b.title); return ok({ ok: true }); }
-    if (a === 'cancel') { b.status = 'cancelled'; log('cancelled a Weekly Briefing', b.title); return ok({ ok: true }); }
-    if (a === 'test') { log('sent a test copy of a Weekly Briefing to themselves', b.title); return ok({ ok: true, to: me.email }); }
-    if (a === 'send') { if (!['approved', 'sending'].includes(b.status)) return bad(409, 'not_approved'); Object.assign(b, { status: 'sent', sent_at: now(), recipients: confirmed }); log('sent a Weekly Briefing to subscribers', b.title); return ok({ queued: confirmed }, 202); }
-  }
   if (seg[0] === 'automation') {
     if (!can('automation')) return bad(403, 'not_allowed');
     if (p === '/automation') return ok({

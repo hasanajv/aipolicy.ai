@@ -67,10 +67,12 @@ export function reportRoutes(deps: Deps) {
     if (blocked) return blocked;
 
     const idem = c.req.header('idempotency-key');
-    if (idem) {
-      const { rows } = await db.query('INSERT INTO idempotency_keys (key_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING key_hash', [hmac(cfg.hashSecret, `idem|${idem}`)]);
+    const idemHash = idem ? hmac(cfg.hashSecret, `idem|${idem}`) : null;
+    if (idemHash) {
+      const { rows } = await db.query('INSERT INTO idempotency_keys (key_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING key_hash', [idemHash]);
       if (!rows.length) return c.json({ error: 'duplicate_submission' }, 409);
     }
+    try {
 
     const r = parsed.data;
     for (let attempt = 0; attempt < 5; attempt++) {
@@ -99,6 +101,11 @@ export function reportRoutes(deps: Deps) {
       return c.json({ referenceId: claimCode, status: 'received' }, 201);
     }
     throw new Error('could not allocate a reference');
+    } catch (err) {
+      // Nothing was stored: free the key so the reporter's retry is accepted instead of answered "duplicate".
+      if (idemHash) await db.query('DELETE FROM idempotency_keys WHERE key_hash = $1', [idemHash]).catch(() => {});
+      throw err;
+    }
   });
 
   // POST /v1/reports/lookup — status and message thread for the holder of the claim code.

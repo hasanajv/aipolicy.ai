@@ -74,7 +74,7 @@ export function automationAdmin(deps: Deps) {
   app.put('/sources/:id', async (c) => {
     const body = z.object({ active: z.boolean() }).strict().safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
-    const { rows } = await db.query<{ name: string }>(`UPDATE news_sources SET active = $2 WHERE id = $1 RETURNING name`, [c.req.param('id'), body.data.active]);
+    const { rows } = await db.query<{ name: string }>(`UPDATE news_sources SET active = $2, managed_in_admin = true WHERE id = $1 RETURNING name`, [c.req.param('id'), body.data.active]);
     if (!rows[0]) return c.json({ error: 'not_found' }, 404);
     await audit(deps, c.get('staff'), body.data.active ? 'switched a source on' : 'switched a source off', rows[0].name);
     return c.json({ ok: true });

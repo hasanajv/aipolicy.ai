@@ -294,7 +294,10 @@ export function newsAdmin(deps: Deps) {
     if (!b.success) return c.json({ error: 'invalid' }, 400);
     const d = b.data, a = c.req.param('action');
     const label = (s.headline ?? s.assessment?.headline_en ?? s.id).slice(0, 120);
+    // Published, approved or scheduled articles change only through the article editor (with a public note when published).
+    const LIVE = ['published', 'approved', 'scheduled'];
     if (a === 'select') {
+      if (!['assessed', 'selected', 'awaiting_generation', 'discovered'].includes(s.status)) return c.json({ error: 'wrong_status' }, 409);
       await db.query(`UPDATE news_stories SET status = 'awaiting_generation', selected_at = now(), selected_by = $2, updated_at = now() WHERE id = $1`, [s.id, by(c)]);
       await enqueue(db, { type: 'news_write', story_id: s.id, priority: 2, requested_by: by(c) });
     } else if (a === 'generate') {
@@ -306,10 +309,12 @@ export function newsAdmin(deps: Deps) {
       if (!d.reason || d.reason.length < 2) return c.json({ error: 'reason_required' }, 400);
       await reject(db, s.id, by(c), d.reason);
     } else if (a === 'restore') {
+      if (!['rejected', 'duplicate'].includes(s.status)) return c.json({ error: 'wrong_status' }, 409);
       await db.query(`UPDATE news_stories SET status = CASE WHEN editorial_score IS NULL THEN 'discovered' ELSE 'assessed' END, reject_reason = NULL, duplicate_of = NULL, updated_at = now() WHERE id = $1`, [s.id]);
     } else if (a === 'merge') {
       const into = d.into && await load(d.into);
       if (!into || into.id === s.id) return c.json({ error: 'invalid' }, 400);
+      if (LIVE.includes(s.status)) return c.json({ error: 'wrong_status' }, 409);
       await db.query(`UPDATE news_items SET story_id = $2 WHERE story_id = $1`, [s.id, into.id]);
       await db.query(`UPDATE news_stories SET status = 'duplicate', duplicate_of = $2, updated_at = now() WHERE id = $1`, [s.id, into.id]);
       await db.query(`UPDATE news_stories SET assessed_items = 0 WHERE id = $1`, [into.id]);
@@ -387,6 +392,10 @@ export function newsAdmin(deps: Deps) {
     const b = editSchema.safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid', fields: b.error.issues.map((i) => i.path.join('.')) }, 400);
     const { note, ...patch } = b.data;
+    // Unchanged text is not an edit (and needs no public note).
+    if (patch.headline === s.headline) delete patch.headline;
+    if (patch.dek === s.dek) delete patch.dek;
+    if (patch.body === s.body) delete patch.body;
     if (patch.image_asset_id != null && !(await db.query(`SELECT 1 FROM news_image_assets WHERE id = $1 AND story_id = $2 AND status = 'approved'`, [patch.image_asset_id, s.id])).rows.length) return c.json({ error: 'image_not_approved' }, 400);
     if (s.status === 'published' && (patch.headline || patch.body || patch.dek) && !note) return c.json({ error: 'note_required', message: 'A published article changes only with a public correction or update note.' }, 400);
     const v = await editStory(db, s.id, patch as any, by(c), note ?? null);
@@ -407,7 +416,11 @@ export function newsAdmin(deps: Deps) {
     const s = await load(c.req.param('id'));
     const b = z.object({ check: z.string().max(40), reason: z.string().trim().min(5).max(300) }).safeParse(await readJson(c));
     if (!s || !b.success) return c.json({ error: s ? 'invalid' : 'not_found' }, s ? 400 : 404);
-    const checks = (s.quality?.checks ?? []).map((x: any) => (x.id === b.data.check && !x.ok && ['length', 'headline', 'category', 'tone', 'attribution', 'repetition', 'duplicate', 'long_quotes', 'subtitle', 'copying', 'ai_review'].includes(x.id) ? { ...x, overridden: { by: by(c), reason: b.data.reason } } : x));
+    // Only review-level checks can be accepted; a blocking check (copying, evidence, numbers, dates…) must be fixed in the text.
+    const target = (s.quality?.checks ?? []).find((x: any) => x.id === b.data.check && !x.ok);
+    if (!target) return c.json({ error: 'not_found' }, 404);
+    if (target.severity !== 'review') return c.json({ error: 'blocking_check', message: 'This check blocks publication: change the text so it passes.' }, 409);
+    const checks = (s.quality?.checks ?? []).map((x: any) => (x === target ? { ...x, overridden: { by: by(c), reason: b.data.reason } } : x));
     await db.query(`UPDATE news_stories SET quality = jsonb_set(quality, '{checks}', $2::jsonb) WHERE id = $1`, [s.id, JSON.stringify(checks)]);
     await audit(deps, c.get('staff'), 'accepted a failed check on a news article', `${b.data.check}: ${(s.headline ?? '').slice(0, 80)}`, { reason: b.data.reason });
     return c.json({ ok: true });

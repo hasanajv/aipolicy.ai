@@ -91,4 +91,4 @@ export const Select = ({ label, value, onChange, options, all = 'All' }) => (
 );
 
 /** Query parameters after the hash route, e.g. #/hub/sources?attention=1. */
-export const hashQuery = () => new URLSearchParams(location.hash.split('?')[1] ?? '');
+export { hashQuery } from '../../ui.jsx';

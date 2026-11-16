@@ -14,7 +14,7 @@ import { readJson } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { hmac, randomToken, hashSecret, verifySecret, dummyVerify, encrypt, decrypt } from '../crypto.js';
 import { toBuffer } from '../db.js';
-import { newTotpSecret, verifyTotp, otpauthUrl } from './totp.js';
+import { newTotpSecret, verifyTotp, totpStep, otpauthUrl } from './totp.js';
 
 export type Role = 'admin' | 'analyst' | 'editor' | 'advisor';
 export interface Staff { id: string; email: string; name: string; role: Role; totp_enabled: boolean; must_change_password: boolean }
@@ -82,7 +82,10 @@ export const csrfGuard: MiddlewareHandler = async (c, next) => {
   if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
     if (c.req.header('x-admin-request') !== '1') return c.json({ error: 'forbidden' }, 403);
     const origin = c.req.header('origin');
-    if (origin && origin !== new URL(c.req.url).origin) return c.json({ error: 'forbidden' }, 403);
+    // Compare hosts, not schemes: behind the HTTPS proxy the server itself is reached over plain HTTP.
+    let originHost = '';
+    try { originHost = origin ? new URL(origin).host : ''; } catch { return c.json({ error: 'forbidden' }, 403); }
+    if (origin && originHost !== (c.req.header('host') ?? new URL(c.req.url).host)) return c.json({ error: 'forbidden' }, 403);
   }
   await next();
 };
@@ -127,7 +130,12 @@ export function authRoutes(deps: Deps) {
     const { rows } = await db.query<Staff & { password_hash: string; active: boolean; locked_until: string | null }>(
       `SELECT ${STAFF_COLS}, u.password_hash, u.active, u.locked_until FROM staff_users u WHERE u.email = $1`, [body.data.email]);
     const u = rows[0];
-    if (!u || !u.active) { await dummyVerify(body.data.password); return c.json({ error: 'wrong_credentials' }, 401); }
+    if (!u || !u.active) {
+      await dummyVerify(body.data.password);
+      // Unknown addresses "lock" after the same 5 tries as real accounts, so the answer never reveals who has an account.
+      if (!(await hit(db, cfg.hashSecret, 'admin-login-unknown', body.data.email, 4, 15))) return c.json({ error: 'locked', minutes: 15 }, 423);
+      return c.json({ error: 'wrong_credentials' }, 401);
+    }
     if (lockedOut(u)) return c.json({ error: 'locked', minutes: 15 }, 423);
     if (!(await verifySecret(u.password_hash, body.data.password))) {
       const { rows: after } = await db.query<{ failed_logins: number }>(
@@ -154,9 +162,24 @@ export function authRoutes(deps: Deps) {
     if (!(await hit(db, cfg.hashSecret, 'admin-code', c.get('clientKey'), 20, 15))) return c.json({ error: 'rate_limited' }, 429);
     const s = await sessionFor(c, deps);
     if (!s || s.stage !== 'totp') return c.json({ error: 'signed_out' }, 401);
-    const { rows } = await db.query<{ totp_secret_enc: unknown }>('SELECT totp_secret_enc FROM staff_users WHERE id = $1', [s.id]);
-    const secret = decrypt(cfg.reportKeys, toBuffer(rows[0]!.totp_secret_enc)!, totpAad(s.id));
-    if (!verifyTotp(secret, body.data.code)) return c.json({ error: 'wrong_code' }, 401);
+    const { rows } = await db.query<{ totp_secret_enc: unknown; totp_last_step: string | null; locked_until: string | null }>(
+      'SELECT totp_secret_enc, totp_last_step, locked_until FROM staff_users WHERE id = $1', [s.id]);
+    const enc = toBuffer(rows[0]?.totp_secret_enc);
+    if (!enc) return c.json({ error: 'signed_out' }, 401); // two-step was reset meanwhile: sign in again
+    if (lockedOut(rows[0]!)) return c.json({ error: 'locked', minutes: 15 }, 423);
+    const step = totpStep(decrypt(cfg.reportKeys, enc, totpAad(s.id)), body.data.code);
+    // A wrong code, or one already used (seen over a shoulder), counts towards the same 5-try lock as passwords.
+    if (step === null || (rows[0]!.totp_last_step != null && step <= Number(rows[0]!.totp_last_step))) {
+      const { rows: after } = await db.query<{ failed_codes: number }>('UPDATE staff_users SET failed_codes = failed_codes + 1 WHERE id = $1 RETURNING failed_codes', [s.id]);
+      if (after[0]!.failed_codes >= 5) {
+        await db.query(`UPDATE staff_users SET failed_codes = 0, locked_until = now() + interval '15 minutes' WHERE id = $1`, [s.id]);
+        await db.query('DELETE FROM staff_sessions WHERE token_hash = $1', [s.token_hash]);
+        await audit(deps, s, 'account locked after 5 wrong codes', s.email);
+        return c.json({ error: 'locked', minutes: 15 }, 423);
+      }
+      return c.json({ error: 'wrong_code' }, 401);
+    }
+    await db.query('UPDATE staff_users SET failed_codes = 0, totp_last_step = $2 WHERE id = $1', [s.id, step]);
     await db.query('DELETE FROM staff_sessions WHERE token_hash = $1', [s.token_hash]);
     await db.query('UPDATE staff_users SET last_login_at = now() WHERE id = $1', [s.id]);
     await startSession(c, deps, s.id, 'full');
@@ -198,7 +221,7 @@ export function authRoutes(deps: Deps) {
     const s = c.get('staff');
     if (s.totp_enabled) return c.json({ error: 'already_on' }, 400);
     const secret = newTotpSecret();
-    await db.query('UPDATE staff_users SET totp_secret_enc = $2 WHERE id = $1', [s.id, encrypt(cfg.reportKeys, secret, totpAad(s.id))]);
+    await db.query('UPDATE staff_users SET totp_secret_enc = $2, totp_last_step = NULL WHERE id = $1', [s.id, encrypt(cfg.reportKeys, secret, totpAad(s.id))]);
     return c.json({ secret, url: otpauthUrl(secret, s.email) });
   });
 
@@ -221,7 +244,7 @@ export function authRoutes(deps: Deps) {
     const s = c.get('staff');
     const { rows } = await db.query<{ password_hash: string }>('SELECT password_hash FROM staff_users WHERE id = $1', [s.id]);
     if (!(await verifySecret(rows[0]!.password_hash, body.data.password))) return c.json({ error: 'wrong_password' }, 400);
-    await db.query('UPDATE staff_users SET totp_enabled = false, totp_secret_enc = NULL WHERE id = $1', [s.id]);
+    await db.query('UPDATE staff_users SET totp_enabled = false, totp_secret_enc = NULL, totp_last_step = NULL, failed_codes = 0 WHERE id = $1', [s.id]);
     await audit(deps, s, 'turned off two-step sign-in');
     return c.json({ ok: true });
   });

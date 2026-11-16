@@ -59,13 +59,7 @@ const icons: Record<string, string> = {
 </style>
 
 <script>
-  import { isApp } from '../lib/app-mode.js';
   const banner = document.querySelector<HTMLElement>('.app-offline');
   const sync = () => { if (banner) banner.hidden = navigator.onLine; };
   addEventListener('online', sync); addEventListener('offline', sync); sync();
-  // Offline support for the installable web app. Inside the native shell the files are already on the device.
-  const w = window as unknown as { Capacitor?: unknown };
-  if (isApp && 'serviceWorker' in navigator && !w.Capacitor && location.protocol === 'https:') {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  }
 </script>

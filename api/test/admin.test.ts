@@ -59,6 +59,43 @@ describe('admin: sign-in and security', () => {
     expect((await call('GET', '/dashboard')).status).toBe(200);
   });
 
+  it('sign-in works behind the HTTPS proxy (browser Origin https, server reached over http)', async () => {
+    const ctx = await setup();
+    await staff(ctx, 'a@x.org', 'admin');
+    const res = await ctx.app.request('http://api.example.org/admin/api/auth/login', { method: 'POST',
+      headers: { 'content-type': 'application/json', ...W, host: 'api.example.org', origin: 'https://api.example.org' }, body: JSON.stringify({ email: 'a@x.org', password: 'correct horse battery' }) });
+    expect(res.status).toBe(200);
+    const cross = await ctx.app.request('http://api.example.org/admin/api/auth/login', { method: 'POST',
+      headers: { 'content-type': 'application/json', ...W, host: 'api.example.org', origin: 'https://evil.example' }, body: JSON.stringify({ email: 'a@x.org', password: 'correct horse battery' }) });
+    expect(cross.status).toBe(403);
+  });
+
+  it('unknown addresses lock like real accounts (the answer never reveals who has an account)', async () => {
+    const ctx = await setup();
+    const login = () => ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email: 'ghost@x.org', password: 'wrong password!!' }) });
+    for (let i = 0; i < 4; i++) expect((await login()).status).toBe(401);
+    expect((await login()).status).toBe(423);
+  });
+
+  it('two-step codes: a used code cannot be used again, and 5 wrong codes lock the account', async () => {
+    const ctx = await setup();
+    await staff(ctx, 'a@x.org', 'admin');
+    const { call } = await signIn(ctx, 'a@x.org');
+    const { secret } = await (await call('POST', '/auth/two-step/setup')).json() as { secret: string };
+    const code = () => totpAt(secret, Math.floor(Date.now() / 30_000));
+    expect((await call('POST', '/auth/two-step/enable', { code: code() })).status).toBe(200);
+    await signIn(ctx, 'a@x.org', 'correct horse battery', code); // uses the current code
+    const step = async (c: string) => {
+      const r1 = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email: 'a@x.org', password: 'correct horse battery' }) });
+      const half = (r1.headers.get('set-cookie') ?? '').split(';')[0]!;
+      return ctx.app.request('/admin/api/auth/login/code', { method: 'POST', headers: { 'content-type': 'application/json', cookie: half, ...W }, body: JSON.stringify({ code: c }) });
+    };
+    expect((await step(code())).status).toBe(401); // replay of the same code
+    const wrong = code() === '000000' ? '111111' : '000000';
+    for (let i = 0; i < 3; i++) expect((await step(wrong)).status).toBe(401);
+    expect((await step(wrong)).status).toBe(423); // fifth wrong code (the replay counted too)
+  });
+
   it('two-step sign-in: setup, enable with a code, then every sign-in asks for one', async () => {
     const ctx = await setup();
     await staff(ctx, 'a@x.org', 'admin');

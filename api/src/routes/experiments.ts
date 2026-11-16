@@ -145,7 +145,8 @@ export function experimentRoutes(deps: Deps) {
     const e = await bySlug(c.req.param('slug'), ['live']);
     if (!e) return c.json({ error: 'closed' }, 410);
     const t = readToken(body.data.token, e);
-    if (!t) return c.json({ error: 'invalid_token' }, 400);
+    // A preview token (version chosen by hand, no assignment or quota) never counts as a real response.
+    if (!t || t.source === 'preview') return c.json({ error: 'invalid_token' }, 400);
     const checked = checkAnswers(e.design as Design, t.version, body.data.answers, t.seed);
     if (!checked.ok) return c.json({ error: 'invalid_answers', detail: checked.error }, 400);
     const used = await db.query('INSERT INTO idempotency_keys (key_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING key_hash', [hmac(cfg.hashSecret, `exp-token|${t.payload}`)]);

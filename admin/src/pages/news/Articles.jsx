@@ -52,12 +52,15 @@ export function ArticleEditor({ id }) {
   const set = (k, v) => setDraft({ ...f, [k]: v });
   const dirty = !!draft;
   const published = a.status === 'published';
+  // Only a change to the text readers see needs a public correction or update note.
+  const textChanged = dirty && (f.headline.trim() !== (a.headline ?? '') || f.dek.trim() !== (a.subtitle ?? '') || f.body.trim() !== (a.body ?? ''));
   const failed = (a.quality?.checks ?? []).filter((c) => !c.ok);
   const blocking = failed.filter((c) => c.severity === 'block' && !c.overridden);
   const save = async () => {
-    const body = { headline: f.headline.trim(), dek: f.dek.trim(), body: f.body.trim(), category: f.category, tags: f.tags, jurisdictions: f.jurisdictions.split(/[,\s]+/).map((x) => x.trim().toUpperCase()).filter(Boolean),
+    const body = { ...(f.headline.trim() !== (a.headline ?? '') ? { headline: f.headline.trim() } : {}), ...(f.dek.trim() !== (a.subtitle ?? '') ? { dek: f.dek.trim() } : {}),
+      ...(f.body.trim() !== (a.body ?? '') ? { body: f.body.trim() } : {}), category: f.category, tags: f.tags, jurisdictions: f.jurisdictions.split(/[,\s]+/).map((x) => x.trim().toUpperCase()).filter(Boolean),
       event_date: f.event_date || null, image_asset_id: f.image_asset_id, breaking: f.breaking };
-    if (published) { if (note.text.trim().length < 5) return toast('A published article changes only with a public correction or update note.', 'bad'); body.note = { kind: note.kind, text: note.text.trim() }; }
+    if (published && textChanged) { if (note.text.trim().length < 5) return toast('A published article changes only with a public correction or update note.', 'bad'); body.note = { kind: note.kind, text: note.text.trim() }; }
     setBusy('save');
     const r = await api('PUT', `/news/articles/${a.id}`, body);
     setBusy('');
@@ -92,7 +95,7 @@ export function ArticleEditor({ id }) {
           </div>
           <fieldset class="ih-box"><legend style="font-weight:700; font-size:13px">Tags</legend><div class="chips">{tax.tags.filter((t) => t.active !== false).map((t) => <button type="button" class="chip" aria-pressed={f.tags.includes(t.slug)} onClick={() => set('tags', f.tags.includes(t.slug) ? f.tags.filter((x) => x !== t.slug) : [...f.tags, t.slug].slice(0, 6))}>{t.name}</button>)}</div></fieldset>
           <label class="row" style="gap:8px; flex-wrap:nowrap; align-items:flex-start"><input type="checkbox" style="margin-top:4px" checked={f.breaking} onChange={(e) => set('breaking', e.currentTarget.checked)} />Breaking news (the site shows a breaking strip for 24 hours; use only for exceptional developments)</label>
-          {published && dirty && <div class="ih-box"><strong style="font-size:13px">Public note (required for a published article)</strong>
+          {published && textChanged && <div class="ih-box"><strong style="font-size:13px">Public note (required for a published article)</strong>
             <div class="row" style="margin:6px 0"><label class="row" style="gap:4px"><input type="radio" checked={note.kind === 'correction'} onChange={() => setNote({ ...note, kind: 'correction' })} />Correction</label><label class="row" style="gap:4px"><input type="radio" checked={note.kind === 'update'} onChange={() => setNote({ ...note, kind: 'update' })} />Update</label></div>
             <textarea class="textarea" style="min-height:60px" value={note.text} onInput={(e) => setNote({ ...note, text: e.currentTarget.value })} placeholder="What changed, in a sentence readers will see" maxLength={500} /></div>}
           <div class="row nw-actions">

@@ -2,6 +2,8 @@
 //   - robots.txt is honoured for every page we read (feeds, listing pages, articles); cached per host for a day.
 //   - one request per host at a time, at least HOST_GAP_MS apart; 15 s timeout; 5 MB cap; identifying User-Agent.
 //   - only http(s) to public hosts: localhost, private and link-local addresses are refused (no SSRF through sources).
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import type { Fetcher } from './ingest.js';
 
 export const UA = 'aipolicy-newsroom/1.0 (+https://aipolicy.ai/newsroom/)';
@@ -21,6 +23,38 @@ export function publicHttpUrl(raw: string): URL | null {
   } catch { return null; }
 }
 
+// An address that resolves to this machine or a private network must never be fetched (a feed or page could point
+// or redirect there to reach internal services). Checked for every redirect step, and for where the name resolves.
+const privateIp = (ip: string) => {
+  const v4 = ip.replace(/^::ffff:/i, '');
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(v4)) {
+    const [a, b] = v4.split('.').map(Number) as [number, number];
+    return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
+  }
+  const h = ip.toLowerCase();
+  return h === '::1' || h === '::' || /^f[cd]/.test(h) || /^fe[89ab]/.test(h);
+};
+async function resolvesPublic(host: string): Promise<boolean> {
+  const h = host.replace(/^\[|\]$/g, '');
+  if (isIP(h)) return !privateIp(h);
+  try { return (await lookup(h, { all: true })).every((a) => !privateIp(a.address)); }
+  catch { return true; } // unresolvable: the request itself will fail
+}
+
+/** fetch() that follows at most 5 redirects itself, checking every address on the way. */
+export async function safeFetch(url: string, fetcher: Fetcher, init: RequestInit = {}): Promise<Response> {
+  let current = url;
+  for (let hop = 0; hop <= 5; hop++) {
+    const u = publicHttpUrl(current);
+    if (!u || !(await resolvesPublic(u.hostname))) throw new Error('refused: not a public http(s) address');
+    const res = await fetcher(u.toString(), { ...init, redirect: 'manual' });
+    const next = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
+    if (!next) return res;
+    current = new URL(next, u).toString();
+  }
+  throw new Error('too many redirects');
+}
+
 /** GET with politeness. Returns the response and its body as text (capped), or throws. */
 export async function politeGet(url: string, fetcher: Fetcher, accept: string, extra: Record<string, string> = {}) {
   const u = publicHttpUrl(url);
@@ -30,7 +64,7 @@ export async function politeGet(url: string, fetcher: Fetcher, accept: string, e
   const wait = (lastHit.get(u.host) ?? 0) + gap - Date.now();
   if (wait > 0) await sleep(wait);
   lastHit.set(u.host, Date.now());
-  const res = await fetcher(u.toString(), { headers: { 'User-Agent': UA, Accept: accept, ...extra }, redirect: 'follow', signal: AbortSignal.timeout(15_000) });
+  const res = await safeFetch(u.toString(), fetcher, { headers: { 'User-Agent': UA, Accept: accept, ...extra }, signal: AbortSignal.timeout(15_000) });
   const len = Number(res.headers.get('content-length') ?? 0);
   if (len > MAX_BYTES) return { res, body: '', tooLarge: true };
   const body = res.status === 304 ? '' : await res.text();

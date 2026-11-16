@@ -7,6 +7,7 @@
 import { Component, Fragment } from 'preact';
 import T from '../content/experiment-runner.json';
 import { API_BASE, apiEnabled, apiPost } from '../lib/api.js';
+import { publicOrigin } from '../lib/app-mode.js';
 import '../styles/experiment-runner.css';
 
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
@@ -65,14 +66,20 @@ export default class ExperimentRunner extends Component {
   /** Screens in order: the version's introduction, then each question that its show-if allows. */
   pages() {
     const s = this.state.study, a = this.state.answers;
+    // In order, like the server: an answer to a question that is now hidden (the person went back and changed an
+    // earlier answer) no longer counts, so questions depending on it are hidden too.
+    const shown = new Set();
     const visible = (q) => {
       if (!q.showIf) return true;
+      if (!shown.has(q.showIf.question)) return false;
       const v = a[q.showIf.question];
       if (empty(v)) return false;
       if (q.showIf.codes) return [v].flat().some((x) => q.showIf.codes.includes(String(x)));
       return (q.showIf.min === undefined || v >= q.showIf.min) && (q.showIf.max === undefined || v <= q.showIf.max);
     };
-    return [...(s.intro ? [{ intro: true }] : []), ...s.questions.filter(visible)];
+    const out = [];
+    for (const q of s.questions) if (visible(q)) { shown.add(q.id); out.push(q); }
+    return [...(s.intro ? [{ intro: true }] : []), ...out];
   }
   set(id, v) { this.setState({ answers: { ...this.state.answers, [id]: v }, touched: { ...this.state.touched, [id]: true }, error: '' }); }
 
@@ -116,7 +123,7 @@ export default class ExperimentRunner extends Component {
   }
 
   async share() {
-    const url = `${location.origin}/experiments/?s=${this.state.study.slug}`;
+    const url = `${publicOrigin()}/experiments/?s=${this.state.study.slug}`;
     try { if (navigator.share) await navigator.share({ title: this.state.study.title, url }); else { await navigator.clipboard.writeText(url); this.setState({ copied: true }); } } catch { /* cancelled */ }
   }
 

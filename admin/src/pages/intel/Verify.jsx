@@ -82,8 +82,9 @@ export function ProposalDetail({ id }) {
   const dropped = p.checks?.dropped ?? [];
   const keys = Object.keys(fields).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   const changed = Object.fromEntries(Object.entries(edits).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(p.fields[k])));
-  const decide = async (action, body) => {
-    setBusy(action);
+  const decide = async (action, body, key = action) => {
+    if (busy) return false; // one decision at a time
+    setBusy(key);
     const r = await api('POST', `/intel/proposals/${id}/${action}`, body);
     setBusy('');
     if (!r.ok) { toast(r.data?.message || errText(r), 'bad'); return false; }
@@ -143,7 +144,7 @@ export function ProposalDetail({ id }) {
             </div></section>}
           {open && <section class="card card__pad ih-actions">
             <Button variant="primary" loading={busy === 'approve'} onClick={() => decide('approve', { edits: changed, publish: true })}><Icon name="check" size={16} />Approve and publish</Button>
-            <Button loading={busy === 'approve-v'} onClick={() => decide('approve', { edits: changed, publish: false })}>Approve, publish later</Button>
+            <Button loading={busy === 'approve-v'} onClick={() => decide('approve', { edits: changed, publish: false }, 'approve-v')}>Approve, publish later</Button>
             <Button onClick={() => setDlg('research')}>Needs more research</Button>
             <Button variant="ghost" onClick={() => setDlg('reject')}>Reject</Button>
             {Object.keys(changed).length > 0 && <span class="muted" style="font-size:12.5px">{Object.keys(changed).length} value(s) edited — they are saved with your approval.</span>}

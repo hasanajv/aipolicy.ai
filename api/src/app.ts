@@ -30,8 +30,17 @@ export type Env = { Variables: { clientKey: string } };
 export function createApp(deps: Deps) {
   const app = new Hono<Env>();
 
+  // News photos are also shown inside the phone app, whose pages come from another site (https://localhost or
+  // capacitor://localhost): allow them to be embedded cross-site. Registered first, so it runs after secureHeaders.
+  app.use('/v1/news/images/*', async (c, next) => { await next(); c.res.headers.set('Cross-Origin-Resource-Policy', 'cross-origin'); });
   app.use('*', secureHeaders({ crossOriginResourcePolicy: 'same-site' }));
   app.use('*', async (c, next) => { await next(); if (!c.res.headers.get('Cache-Control')) c.header('Cache-Control', 'no-store'); });
+  // Client key for rate limiting: the visitor's IP (from the proxy when TRUST_PROXY=1). Only ever used inside an HMAC.
+  const clientKey = (c: Context) => {
+    const fwd = deps.cfg.trustProxy ? c.req.header('x-forwarded-for')?.split(',')[0]?.trim() : undefined;
+    const incoming = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming;
+    return fwd || incoming?.socket?.remoteAddress || 'unknown';
+  };
   for (const prefix of ['/v1/*', '/v2/*']) {
     app.use(prefix, cors({
       origin: (origin) => (deps.cfg.siteOrigins.includes(origin) ? origin : null),
@@ -41,20 +50,12 @@ export function createApp(deps: Deps) {
     }));
     app.use(prefix, bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) }));
 
-    // Client key for rate limiting. Only ever used inside an HMAC; never stored or logged.
-    app.use(prefix, async (c, next) => {
-      const fwd = deps.cfg.trustProxy ? c.req.header('x-forwarded-for')?.split(',')[0]?.trim() : undefined;
-      const incoming = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming;
-      c.set('clientKey', fwd || incoming?.socket?.remoteAddress || 'unknown');
-      await next();
-    });
+    app.use(prefix, async (c, next) => { c.set('clientKey', clientKey(c)); await next(); });
   }
 
   // Admin panel: same-origin only (no CORS), small bodies, the same hashed client key for rate limits.
   app.use('/admin/*', async (c, next) => {
-    const fwd = deps.cfg.trustProxy ? c.req.header('x-forwarded-for')?.split(',')[0]?.trim() : undefined;
-    const incoming = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming;
-    c.set('clientKey', fwd || incoming?.socket?.remoteAddress || 'unknown');
+    c.set('clientKey', clientKey(c));
     c.header('X-Robots-Tag', 'noindex, nofollow');
     await next();
   });

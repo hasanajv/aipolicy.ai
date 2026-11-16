@@ -15,7 +15,8 @@ export function adminUi(dir: string) {
   const root = path.resolve(dir);
   const app = new Hono();
   app.get('*', (c) => {
-    const rel = decodeURIComponent(new URL(c.req.url).pathname.replace(/^\/admin\/?/, ''));
+    let rel: string;
+    try { rel = decodeURIComponent(new URL(c.req.url).pathname.replace(/^\/admin\/?/, '')); } catch { return c.notFound(); }
     let file = path.resolve(root, rel || 'index.html');
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, 'index.html');
     if (!fs.existsSync(file)) return c.text('Admin panel not built. Run: cd admin && npm run build', 503);

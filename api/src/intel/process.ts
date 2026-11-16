@@ -344,8 +344,10 @@ export async function processDocument(db: Db, ai: Ai | null, job: Job, fetcher: 
 
 async function insertProposal(db: Db, p: { target_type: string; action: string; target_id: string | null; country: string | null; kind: string; title: string; fields: any; previous: any; extras: any; evidence: any[]; checks: any; confidence: string; reasons: string[]; doc: any; res: { provider: string; model: string; promptVersion: string } }) {
   const impact = p.reasons.some((r) => /legal instrument|status|legal dates/i.test(r)) ? 'high' : 'normal';
-  // An older pending proposal for the same record is superseded by the new one (the newest evidence wins review).
-  if (p.target_id) await db.query(`UPDATE intel_proposals SET status = 'superseded', decided_at = now(), decision_note = 'A newer proposal for this record arrived' WHERE target_id = $1 AND status = 'pending' AND fields ?| $2::text[]`, [p.target_id, Object.keys(p.fields)]);
+  // An older pending proposal for the same record is superseded only when the new one covers every field it changes
+  // (the newest evidence wins review); otherwise both stay, so no proposed change disappears unseen.
+  if (p.target_id) await db.query(`UPDATE intel_proposals SET status = 'superseded', decided_at = now(), decision_note = 'A newer proposal for this record arrived'
+    WHERE target_id = $1 AND status = 'pending' AND NOT EXISTS (SELECT 1 FROM jsonb_object_keys(fields) k WHERE NOT (k = ANY($2::text[])))`, [p.target_id, Object.keys(p.fields)]);
   const { rows } = await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, target_id, country, kind, title, fields, previous, extras, evidence, checks, confidence, impact, review_reasons, document_id, ai_provider, ai_model, prompt_version)
     VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9::jsonb,$10::jsonb,$11::jsonb,$12,$13,$14,$15,$16,$17,$18) RETURNING id`,
     [p.target_type, p.action, p.target_id, p.country, p.kind, p.title.slice(0, 500), JSON.stringify(p.fields), p.previous ? JSON.stringify(p.previous) : null, JSON.stringify(p.extras), JSON.stringify(p.evidence), JSON.stringify(p.checks),

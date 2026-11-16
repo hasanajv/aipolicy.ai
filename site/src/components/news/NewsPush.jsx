@@ -8,7 +8,6 @@ import { isApp } from '../../lib/app-mode.js';
 
 const b64 = (s) => { const p = '='.repeat((4 - (s.length % 4)) % 4); const raw = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(raw, (c) => c.charCodeAt(0)); };
 async function registration() {
-  if (isApp) return navigator.serviceWorker.ready;                 // the app's service worker includes the push handler
   return navigator.serviceWorker.register('/news-push-sw.js', { scope: '/news/' });
 }
 
@@ -23,7 +22,7 @@ export default function NewsPush() {
       setCfg(r.ok ? r.data : { configured: false });
       if (!supported) return setState('unsupported');
       if (Notification.permission === 'denied') return setState('denied');
-      try { const reg = isApp ? await navigator.serviceWorker.getRegistration() : await navigator.serviceWorker.getRegistration('/news/'); if (await reg?.pushManager.getSubscription()) setState('on'); } catch {}
+      try { const reg = await navigator.serviceWorker.getRegistration('/news/'); if (await reg?.pushManager.getSubscription()) setState('on'); } catch {}
     })();
   }, []);
   if (!cfg) return null;
@@ -40,7 +39,7 @@ export default function NewsPush() {
   const off = async () => {
     setState('busy');
     try {
-      const reg = isApp ? await navigator.serviceWorker.getRegistration() : await navigator.serviceWorker.getRegistration('/news/');
+      const reg = await navigator.serviceWorker.getRegistration('/news/');
       const sub = await reg?.pushManager.getSubscription();
       if (sub) { await apiPost('/v1/news/push/unsubscribe', { endpoint: sub.endpoint }); await sub.unsubscribe(); }
       setState('idle');

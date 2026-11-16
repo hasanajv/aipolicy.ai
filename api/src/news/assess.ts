@@ -56,7 +56,7 @@ export async function assessStories(db: Db, ai: Ai, s: NewsSettings, opts: { ids
   const due = opts.ids?.length
     ? (await db.query<{ id: string }>(`SELECT id FROM news_stories WHERE id = ANY($1::uuid[])`, [opts.ids])).rows
     : (await db.query<{ id: string }>(`SELECT s.id FROM news_stories s WHERE s.status IN ('discovered','assessed') AND s.filter_reason IS NULL AND s.first_seen_at > now() - interval '4 days'
-        AND (s.assessed_at IS NULL OR (SELECT count(*) FROM news_items i WHERE i.story_id = s.id) > s.assessed_items * 1.5 + 1)
+        AND (s.assessed_at IS NULL OR (SELECT count(*) FROM news_items i WHERE i.story_id = s.id) > s.assessed_items * 1.5 + 1) AND s.assess_misses < 3
       ORDER BY s.score DESC, s.first_seen_at DESC LIMIT $1`, [t.assessPerCycle])).rows;
   if (!due.length) return { assessed: 0, calls: 0, notNews: 0 };
   const { categories, tags } = await activeTaxonomy(db);
@@ -79,6 +79,9 @@ export async function assessStories(db: Db, ai: Ai, s: NewsSettings, opts: { ids
       input: { today: new Date().toISOString().slice(0, 10), categories: categories.map((c) => ({ id: c.slug, name: c.name, covers: c.description })), tags: tags.map((x) => x.slug), candidates: packs.map((p) => p.candidate) },
     });
     calls++;
+    const answered = new Set(r.data.assessments.map((x) => x.id));
+    const missed = batch.map((b) => b.id).filter((id) => !answered.has(id));
+    if (missed.length) await db.query(`UPDATE news_stories SET assess_misses = assess_misses + 1 WHERE id = ANY($1::uuid[])`, [missed]);
     for (const raw of r.data.assessments) {
       const a = { ...raw, countries: cleanCountries(raw.countries), event_date: cleanDate(raw.event_date), headline_en: raw.headline_en.replace(/\s*\((duplicate|analysis|opinion|update)\)\s*$/i, '') };
       const p = packs.find((x) => x.id === a.id);

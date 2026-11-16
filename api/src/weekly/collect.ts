@@ -71,18 +71,21 @@ export async function gather(db: Db, start: string, end: string, site: string): 
 
 /** Store the candidates of an edition with their classification, scan result and eligibility. */
 export async function collectCandidates(db: Db, editionId: string, start: string, end: string, site: string) {
-  const prev = new Map((await db.query<{ ref: string; approved_by: string | null }>(`SELECT ref, approved_by FROM newsletter_candidates WHERE edition_id = $1`, [editionId])).rows.map((r) => [r.ref, r.approved_by]));
+  const before = (await db.query<{ ref: string; approved_by: string | null; cite: string }>(`SELECT ref, approved_by, cite FROM newsletter_candidates WHERE edition_id = $1`, [editionId])).rows;
+  const prev = new Map(before.map((r) => [r.ref, r.approved_by]));
+  // An item keeps its citation label (N3, H1…) when the candidates are collected again: text already written cites it.
+  const prevCite = new Map(before.map((r) => [r.ref, r.cite]));
   const cands = await gather(db, start, end, site);
   await db.query(`DELETE FROM newsletter_candidates WHERE edition_id = $1`, [editionId]);
   const prefix: Record<string, string> = { news: 'N', hub: 'H', research: 'R', registry: 'G' };
   const counters: Record<string, number> = {};
+  for (const r of before) { const m = /^([A-Z])(\d+)$/.exec(r.cite); if (m) { const mod = Object.keys(prefix).find((k) => prefix[k] === m[1]); if (mod) counters[mod] = Math.max(counters[mod] ?? 0, Number(m[2])); } }
   const stats = { total: 0, eligible: 0, excluded: 0, needsApproval: 0, blockedByScan: 0 };
   for (const c of cands) {
     const pii = scan([c.title, c.summary].filter(Boolean).join(' '));
     const approvedBy = prev.get(c.ref) ?? null;
     const e = eligibility(c.classification, approvedBy, pii);
-    counters[c.module] = (counters[c.module] ?? 0) + 1;
-    const cite = `${prefix[c.module]}${counters[c.module]}`;
+    const cite = prevCite.get(c.ref) ?? `${prefix[c.module]}${(counters[c.module] = (counters[c.module] ?? 0) + 1)}`;
     await db.query(`INSERT INTO newsletter_candidates (edition_id, ref, module, cite, title, summary, country, region, topic, dev_type, status_label, event_date, published_date, url, internal_url, classification, eligible, eligibility_reason, approved_by, verification, pii, cluster)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)`,
       [editionId, c.ref, c.module, cite, c.title.slice(0, 400), c.summary?.slice(0, 2000) ?? null, c.country, c.region, c.topic, c.dev_type, c.status_label, c.event_date, c.published_date, c.url, c.internal_url,

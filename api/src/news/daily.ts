@@ -7,6 +7,7 @@ import type { Ai } from '../ai/llm.js';
 import { getPrompt } from '../ai/prompts.js';
 import { unknownNumbers } from '../ai/grounding.js';
 import { budgetGate, newsSettings } from './config.js';
+import { notify } from './push.js';
 
 const schema = z.object({ headline: z.string().max(140), intro: z.string().max(500), items: z.array(z.object({ id: z.string(), text: z.string().max(400) })).max(10) });
 
@@ -17,7 +18,7 @@ export async function makeDailyBriefing(db: Db, ai: Ai, day = new Date().toISOSt
     ORDER BY editorial_score DESC NULLS LAST LIMIT 10`, [day])).rows;
   if (arts.length < 2) return { skipped: 'fewer than two articles published' };
   const s = await newsSettings(db);
-  await budgetGate(db, s, s.models.assess);
+  await budgetGate(db, s, s.models.write);
   const r = await ai.json({ task: 'news.daily', prompt: await getPrompt(db, 'news-daily'), schema, model: s.models.write ?? undefined, effort: 'low', maxTokens: 2500, ref: `daily:${day}`, providers: s.models.fallback ? undefined : ['openai'],
     input: { day, articles: arts.map((a) => ({ id: a.id, headline: a.headline, subtitle: a.dek, category: a.category, countries: a.jurisdictions, first_paragraph: (a.body ?? '').split('\n\n')[0] })) } });
   const ids = new Set(arts.map((a) => a.id));
@@ -30,5 +31,7 @@ export async function makeDailyBriefing(db: Db, ai: Ai, day = new Date().toISOSt
   const checks = { ok: !nums.length && items.length >= 2 && items.length === r.data.items.length, unknownNumbers: nums, droppedItems: r.data.items.length - items.length };
   await db.query(`INSERT INTO news_briefings (day, headline, intro, items, status, checks, model, published_at) VALUES ($1,$2,$3,$4::jsonb,$5,$6::jsonb,$7,$8)`,
     [day, r.data.headline, r.data.intro, JSON.stringify(items.map((i) => ({ story_id: i.id, text: i.text }))), checks.ok ? 'published' : 'draft', JSON.stringify(checks), r.model, checks.ok ? new Date() : null]);
+  // Readers who asked for it get a notification once the briefing is published (nothing is sent when push is not set up).
+  if (checks.ok) await notify(db, 'briefing', { title: r.data.headline, body: r.data.intro.slice(0, 160), url: '/news/briefing/' }, 'daily briefing').catch(() => null);
   return { status: checks.ok ? 'published' : 'draft', items: items.length };
 }

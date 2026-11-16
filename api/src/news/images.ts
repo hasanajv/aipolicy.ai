@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 import type { Db } from '../db.js';
 import type { Fetcher } from './ingest.js';
-import { publicHttpUrl, UA } from './web.js';
+import { publicHttpUrl, safeFetch, UA } from './web.js';
 
 const WIDTHS = [480, 960, 1600] as const;
 const MAX_BYTES = 15 * 1024 * 1024;
@@ -45,7 +45,7 @@ export async function gatherImages(db: Db, storyId: string, alt: string | null, 
 export async function storeImage(db: Db, url: string, fetcher: Fetcher = fetch) {
   const u = publicHttpUrl(url);
   if (!u) throw new Error('not a public http(s) address');
-  const res = await fetcher(u.toString(), { headers: { 'User-Agent': UA, Accept: 'image/avif,image/webp,image/jpeg,image/png,image/*' }, redirect: 'follow', signal: AbortSignal.timeout(30_000) });
+  const res = await safeFetch(u.toString(), fetcher, { headers: { 'User-Agent': UA, Accept: 'image/avif,image/webp,image/jpeg,image/png,image/*' }, signal: AbortSignal.timeout(30_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const type = res.headers.get('content-type') ?? '';
   if (!/^image\/(jpeg|png|webp|avif|gif)/.test(type)) throw new Error(`not an image (${type || 'no type'})`);

@@ -243,6 +243,9 @@ export function adminApi(deps: Deps) {
   });
   /** Never leave the panel without an active admin. */
   const otherActiveAdmins = async (id: string) => (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM staff_users WHERE role = 'admin' AND active AND id <> $1`, [id])).rows[0]!.n;
+  // Team member ids are UUIDs; anything else is simply not found (instead of a database error).
+  app.use('/team/:id/*', async (c, next) => (/^[0-9a-f-]{36}$/.test(c.req.param('id') ?? '') ? next() : c.json({ error: 'not_found' }, 404)));
+  app.use('/team/:id', async (c, next) => (/^[0-9a-f-]{36}$/.test(c.req.param('id') ?? '') ? next() : c.json({ error: 'not_found' }, 404)));
   app.post('/team/:id', async (c) => {
     const body = z.object({ role: roleEnum.optional(), active: z.boolean().optional(), name: z.string().trim().min(2).max(120).optional() }).strict().safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
@@ -267,7 +270,7 @@ export function adminApi(deps: Deps) {
     return c.json({ temporaryPassword: password });
   });
   app.post('/team/:id/reset-two-step', async (c) => {
-    const { rows } = await db.query<{ email: string }>('UPDATE staff_users SET totp_enabled = false, totp_secret_enc = NULL WHERE id = $1 RETURNING email', [c.req.param('id')]);
+    const { rows } = await db.query<{ email: string }>('UPDATE staff_users SET totp_enabled = false, totp_secret_enc = NULL, totp_last_step = NULL, failed_codes = 0 WHERE id = $1 RETURNING email', [c.req.param('id')]);
     if (!rows[0]) return c.json({ error: 'not_found' }, 404);
     await audit(deps, c.get('staff'), 'reset two-step sign-in', rows[0].email);
     return c.json({ ok: true });

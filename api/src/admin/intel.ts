@@ -205,10 +205,10 @@ export function intelAdmin(deps: Deps) {
   const saveSource = async (id: string, d: z.infer<typeof sourceSchema>, actor: string, isNew: boolean) => {
     const grade = d.grade ?? gradeOf(d.category);
     if (isNew) await db.query(`INSERT INTO news_sources (id, name, homepage, kind, active, purpose, hub, managed_in_admin, added_by, tier, to_newsroom) VALUES ($1,$2,$3,'rss',true,'hub',true,true,$4,1,false)`, [id, d.name, d.homepage, actor]);
-    await db.query(`UPDATE news_sources SET name = $2, homepage = $3, country = $4, jurisdiction = $4, institution = $5, category = $6, grade = $7, language = coalesce($8, language), languages = $9, crawl_method = $10,
-        feed_url = $11, start_urls = $12, include_patterns = $13, content_types = $14, frequency_hours = coalesce($15, frequency_hours), priority = coalesce($16, priority), active = coalesce($17, active),
+    await db.query(`UPDATE news_sources SET name = $2, homepage = $3, country = $4, jurisdiction = $4, institution = $5, category = $6, grade = $7, language = coalesce($8, language), languages = coalesce($9, languages), crawl_method = $10,
+        feed_url = $11, start_urls = $12, include_patterns = $13, content_types = coalesce($14, content_types), frequency_hours = coalesce($15, frequency_hours), priority = coalesce($16, priority), active = coalesce($17, active),
         ai_only = coalesce($18, ai_only), notes = $19, managed_in_admin = true, hub = true WHERE id = $1`,
-      [id, d.name, d.homepage, d.country ?? null, d.institution ?? null, d.category, grade, d.language ?? null, d.languages ?? [], d.crawl_method, d.feed_url ?? null, d.start_urls ?? [], d.include_patterns ?? [], d.content_types ?? [],
+      [id, d.name, d.homepage, d.country ?? null, d.institution ?? null, d.category, grade, d.language ?? null, d.languages ?? (isNew ? [] : null), d.crawl_method, d.feed_url ?? null, d.start_urls ?? [], d.include_patterns ?? [], d.content_types ?? (isNew ? [] : null),
         d.frequency_hours ?? null, d.priority ?? null, d.active ?? null, d.ai_only ?? null, d.notes ?? null]);
     const cs = [...new Set([...(d.countries ?? []), ...(d.country ? [d.country] : [])])];
     await db.query('DELETE FROM intel_source_countries WHERE source_id = $1', [id]);
@@ -543,7 +543,7 @@ export function intelAdmin(deps: Deps) {
     const w = ['i.deleted_at IS NULL'];
     if (q.country && /^([A-Z]{2}|EU|INT)$/.test(q.country)) { params.push(q.country); w.push(`i.country = $${params.length}`); }
     if (q.state) { params.push(q.state); w.push(`i.state = $${params.length}`); }
-    const rows = (await db.query<any>(`SELECT i.id, i.name, i.original_name, i.type, i.country, c.name AS country_name, i.state, i.website, i.supervisory_powers, i.enforcement_powers, i.last_verified_at FROM intel_institutions i LEFT JOIN countries c ON c.code = i.country WHERE ${w.join(' AND ')} ORDER BY c.name NULLS FIRST, i.name LIMIT 500`, params)).rows;
+    const rows = (await db.query<any>(`SELECT i.id, i.name, i.original_name, i.type, i.country, c.name AS country_name, i.state, i.website, i.supervisory_powers, i.enforcement_powers, i.mandate, i.legal_basis, i.established_on::text AS established_on, i.last_verified_at FROM intel_institutions i LEFT JOIN countries c ON c.code = i.country WHERE ${w.join(' AND ')} ORDER BY c.name NULLS FIRST, i.name LIMIT 500`, params)).rows;
     return c.json({ items: rows, types: INSTITUTION_TYPES });
   });
   const instSchema = z.object({ country: z.string().regex(/^([A-Z]{2}|EU|INT)$/).nullable(), name: z.string().min(2).max(200), original_name: z.string().max(200).nullable().optional(), type: z.enum(Object.keys(INSTITUTION_TYPES) as [string, ...string[]]),

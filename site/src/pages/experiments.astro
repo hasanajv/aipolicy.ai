@@ -3,12 +3,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import N from '../content/newsroom.json';
 import ExperimentRunner from '../components/ExperimentRunner.jsx';
+import { isApp } from '../lib/app-mode.js';
 ---
 <BaseLayout title={`${N.experiment.eyebrow} — aipolicy`} description={N.experiment.body} noindex>
   <section style="max-width:1240px; margin:0 auto; padding:72px 32px 120px;">
     <p style="font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#B23B2E; margin:0 0 14px;">{N.experiment.eyebrow}</p>
     <h1 style="font-family:'Sora',sans-serif; font-size:clamp(36px,5vw,60px); font-weight:800; line-height:1.02; letter-spacing:-.03em; margin:0 0 16px;">{N.experiment.title}</h1>
     <p style="font-size:17px; line-height:1.6; color:#3A3F4B; max-width:640px; margin:0;">{N.experiment.body}</p>
-    <ExperimentRunner client:load channel="web" />
+    <ExperimentRunner client:load channel={isApp ? 'app' : 'web'} />
   </section>
 </BaseLayout>

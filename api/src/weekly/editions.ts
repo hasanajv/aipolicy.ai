@@ -102,18 +102,27 @@ export async function schedule(db: Db, id: string, at: Date, segment: 'all' | 't
 const recipientsSql = (segment: string) => `SELECT s.id, s.email FROM subscriptions s WHERE s.status = 'confirmed' AND s.frequency = 'weekly'
   AND NOT EXISTS (SELECT 1 FROM suppressions x WHERE x.email_hash = s.email_hash)
   ${segment === 'test' ? `AND 'test' = ANY(s.segments)` : segment === 'topics' ? `AND (cardinality(s.topics) = 0 OR s.topics && (SELECT categories FROM newsletter_editions WHERE id = $1))` : ''}
-  AND NOT EXISTS (SELECT 1 FROM newsletter_deliveries d WHERE d.edition_id = $1 AND d.subscription_id = s.id AND d.kind = 'subscriber' AND d.status = 'sent') ORDER BY s.id`;
+  AND NOT EXISTS (SELECT 1 FROM newsletter_deliveries d WHERE d.edition_id = $1 AND d.subscription_id = s.id AND d.kind = 'subscriber' AND (d.status = 'sent' OR d.attempts >= 3)) ORDER BY s.id`;
 
 /** Send to subscribers. Refuses unless the approval still covers the current version. Resumable. */
 export async function sendEdition(db: Db, mail: Mailer, cfg: Config, id: string) {
-  if (!(await approvalHolds(db, id))) throw Object.assign(new Error('not approved, or changed after approval'), { code: 'not_approved' });
   const c = (await current(db, id))!;
+  if (!(await approvalHolds(db, id))) throw Object.assign(new Error('not approved, or changed after approval'), { code: 'not_approved' });
+  // One step: the approval must still cover exactly the version read above (c), and no other run may be sending it.
+  // What is sent below is c.content, so an edit saved meanwhile can never go out unapproved.
+  const lease = () => db.query(`UPDATE newsletter_editions SET status = 'sending', send_lease_until = now() + interval '10 minutes', updated_at = now()
+    WHERE id = $1 AND current_version = $2 AND approved_version = $2 AND approved_hash = $3 AND status IN ('approved','scheduled','sending')
+      AND (send_lease_until IS NULL OR send_lease_until < now()) RETURNING id`, [id, c.ed.current_version, c.v.content_hash]);
+  if (!(await lease()).rows.length) {
+    if (await approvalHolds(db, id)) return { sent: 0, failed: 0, total: 0, retrying: 0, busy: true };
+    throw Object.assign(new Error('not approved, or changed after approval'), { code: 'not_approved' });
+  }
   if (!c.ed.number) await db.query(`UPDATE newsletter_editions SET number = (SELECT coalesce(max(number), 0) + 1 FROM newsletter_editions) WHERE id = $1 AND number IS NULL`, [id]);
-  await db.query(`UPDATE newsletter_editions SET status = 'sending', updated_at = now() WHERE id = $1`, [id]);
   const site = cfg.publicSiteUrl.replace(/\/$/, '');
   const subs = (await db.query<{ id: number; email: string }>(recipientsSql(c.ed.segment), [id])).rows;
   let sent = 0, failed = 0;
-  for (const s of subs) {
+  for (const [i, s] of subs.entries()) {
+    if (i > 0 && i % 25 === 0) await db.query(`UPDATE newsletter_editions SET send_lease_until = now() + interval '10 minutes' WHERE id = $1`, [id]);
     const token = unsubscribeToken(cfg.hashSecret, s.email);
     const links = { unsubscribe: `${site}/newsletter/unsubscribe/?token=${encodeURIComponent(token)}`, preferences: `${site}/newsletter/preferences/?token=${encodeURIComponent(token)}` };
     const ctx = await renderContext(db, id, site, links, cfg.publicApiUrl);
@@ -131,7 +140,7 @@ export async function sendEdition(db: Db, mail: Mailer, cfg: Config, id: string)
     }
   }
   const t = (await db.query<{ ok: number; bad: number }>(`SELECT count(*) FILTER (WHERE status = 'sent')::int AS ok, count(*) FILTER (WHERE status = 'failed' AND attempts < 3)::int AS bad FROM newsletter_deliveries WHERE edition_id = $1 AND kind = 'subscriber'`, [id])).rows[0]!;
-  await db.query(`UPDATE newsletter_editions SET status = $2, distributed_at = CASE WHEN $2 = 'distributed' THEN now() ELSE distributed_at END, recipients = $3, failures = $4, updated_at = now() WHERE id = $1`, [id, t.bad ? 'sending' : 'distributed', t.ok, t.bad]);
+  await db.query(`UPDATE newsletter_editions SET status = $2, distributed_at = CASE WHEN $2 = 'distributed' THEN now() ELSE distributed_at END, recipients = $3, failures = $4, send_lease_until = NULL, updated_at = now() WHERE id = $1`, [id, t.bad ? 'sending' : 'distributed', t.ok, t.bad]);
   if (!t.bad) await renderPdfFor(db, id, cfg).catch(() => null);   // the archived PDF carries the edition number
   return { sent, failed, total: t.ok, retrying: t.bad };
 }

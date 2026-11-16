@@ -20,7 +20,7 @@ const walk = (d) => fs.readdirSync(d).forEach((n) => {
   if (fs.statSync(p).isDirectory()) return walk(p);
   if (!n.endsWith('.html')) return;
   const html = fs.readFileSync(p, 'utf8');
-  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
+  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g)) {
     if (!m[1].trim()) continue;
     hashes.add(`'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
   }

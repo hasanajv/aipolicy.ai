@@ -9,7 +9,10 @@ export type Mailer = (mail: Mail) => Promise<void>;
 export function createMailer(cfg: Config['mail'], env: Config['env']): Mailer {
   if (!cfg.smtpUrl) {
     return async (mail) => {
-      if (env !== 'test') console.log(`[mail:dev] to=${mail.to} subject="${mail.subject}"\n${mail.text}\n`);
+      // Development: print the mail to read it. Production without an e-mail service: say so, but never log the
+      // recipient, subject or text (contact messages, names, confirmation and unsubscribe links are personal).
+      if (env === 'development') console.log(`[mail:dev] to=${mail.to} subject="${mail.subject}"\n${mail.text}\n`);
+      else if (env === 'production') console.warn('[mail] not sent: no e-mail service configured (SMTP_URL)'); // subjects can hold names too
     };
   }
   const transport = nodemailer.createTransport(cfg.smtpUrl);

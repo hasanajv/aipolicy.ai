@@ -158,7 +158,10 @@ const appStoreId = isApp ? '' : iosAppId();
               if (!m?.version || !m.url || m.version === own.version) return;  // already up to date
               if (m.shell !== builtin.version) return;                          // needs a new app from the store first
               const { bundles } = await Up.list();
-              const b = bundles.find((x: { version: string; status: string }) => x.version === m.version && x.status !== 'error')
+              // A version that already failed to start (and was rolled back) is never installed again: the next website
+              // release brings a new version. Failed bundles are kept (autoDeleteFailed: false) so this can be seen.
+              if (bundles.some((x: { version: string; status: string }) => x.version === m.version && x.status === 'error')) return;
+              const b = bundles.find((x: { version: string; status: string }) => x.version === m.version && (x.status === 'success' || x.status === 'pending'))
                 ?? await Up.download({ url: m.url, version: m.version, checksum: m.checksum });
               await Up.setMultiDelay({ conditionMode: 'or', delayConditions: [{ kind: 'kill' }, { kind: 'background', value: '1800000' }] });
               await Up.next({ id: b.id });

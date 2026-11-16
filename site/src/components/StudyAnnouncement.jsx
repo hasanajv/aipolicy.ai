@@ -14,7 +14,7 @@ const remember = (...slugs) => { try { localStorage.setItem(KEY, JSON.stringify(
 export default class StudyAnnouncement extends Component {
   state = { s: null };
   async componentDidMount() {
-    if (!apiEnabled || /^\/(experiments|report-bias|registry\/delete|newsletter)\b/.test(location.pathname)) return;
+    if (!apiEnabled || /^\/(experiments|app\/experiments|report-bias|registry\/delete|newsletter)\b/.test(location.pathname)) return;
     try {
       const r = await fetch(`${API_BASE}/v1/experiments/announcements`, { credentials: 'omit', referrerPolicy: 'no-referrer' });
       const items = r.ok ? (await r.json()).items || [] : [];

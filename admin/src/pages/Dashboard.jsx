@@ -41,7 +41,7 @@ export default function Dashboard({ me }) {
     x && { n: x.to_approve, area: 'Research', label: 'Studies a colleague sent you to approve', href: '#/experiments' },
     a && a.holds != null && { n: a.holds, area: 'Advisory', label: 'Independence holds to decide', href: '#/engagements' },
     data.openEnquiries != null && { n: data.openEnquiries, area: 'Enquiries', label: 'Messages from the contact form', href: '#/enquiries' },
-    r && { n: r.mine, area: 'Bias Reports', label: 'Open reports assigned to you', href: '#/reports?assigned=me' },
+    r && { n: r.mine, area: 'Bias Reports', label: 'Open reports assigned to you', href: '#/reports?view=mine' },
     a && { n: a.due_soon, area: 'Advisory', label: 'Engagements due in the next 14 days', href: '#/engagements' },
     q.failing_jobs > 0 && { n: q.failing_jobs, area: 'Settings', label: 'Automatic jobs failing', href: '#/automation' },
   ].filter((t) => t && t.n > 0);
