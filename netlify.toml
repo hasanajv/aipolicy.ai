@@ -1,0 +1,9 @@
+# Netlify reads this automatically when the site is connected to the GitHub repository: nothing to type in Netlify.
+# The build makes the website and the app's live update together (see app/README.md, "Live updates").
+[build]
+  base = "site"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

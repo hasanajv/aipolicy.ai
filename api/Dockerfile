@@ -31,6 +31,7 @@ COPY --from=admin /admin/dist ./admin
 COPY api/migrations ./migrations
 COPY api/news-sources.json api/hub-sources.json ./
 COPY api/prompts ./prompts
+COPY api/certs ./certs
 COPY api/package.json ./
 USER node
 EXPOSE 8787

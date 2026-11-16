@@ -6,9 +6,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
-import { decrypt, encrypt, hashSecret } from '../crypto.js';
-import { toBuffer } from '../db.js';
-import { ingestSource } from '../news/ingest.js';
+import { hashSecret } from '../crypto.js';
 import { JURISDICTIONS, TOPICS } from '../news/classify.js';
 import { exportCsv } from '../routes/research.js';
 import { DOC_TYPES, STAGES } from '../routes/hub.js';
@@ -22,7 +20,6 @@ import { automationAdmin } from './automation.js';
 import { audienceAdmin } from './audience.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 export { STATUSES } from './registry.js';
-import { workbook, counts, XLSX } from './excel.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, type AdminEnv, type Role } from './auth.js';
 
 /** Moving a report to one of these needs a written reason (methodology: every dismissal is recorded with a reason). */
@@ -42,7 +39,7 @@ const tempPassword = () => {
 };
 
 export function adminApi(deps: Deps) {
-  const { db, cfg } = deps;
+  const { db } = deps;
   const app = new Hono<AdminEnv>();
 
   app.use('*', csrfGuard);

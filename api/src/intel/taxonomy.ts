@@ -69,7 +69,6 @@ export function statusesFor(kind: Kind): Record<string, string> {
 }
 export const ALL_STATUSES = [...new Set([...Object.keys(LEGAL_STATUSES), ...Object.keys(POLICY_STATUSES), ...Object.keys(CONSULTATION_STATUSES), ...Object.keys(CASE_STATUSES), ...Object.keys(AGREEMENT_STATUSES)])];
 
-export const PUBLICATION_STATES = ['discovered', 'retrieved', 'processing', 'classified', 'awaiting_verification', 'verified', 'published', 'rejected', 'archived'] as const;
 
 // ---------------------------------------------------------------- sectors and themes
 export const SECTORS: [string, string][] = [

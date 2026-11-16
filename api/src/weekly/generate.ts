@@ -112,7 +112,6 @@ export async function regenerateSection(db: Db, ai: Ai, editionId: string, secti
 
 const PRE_ADOPTION = /^(announced|under_consultation|drafted|introduced|under_review|in_preparation|negotiation)$/;
 export async function checkEdition(db: Db, editionId: string, c: Edition) {
-  const ed = (await db.query<any>(`SELECT target_pages FROM newsletter_editions WHERE id = $1`, [editionId])).rows[0] ?? { target_pages: 4 };
   const all = (await db.query<any>(`SELECT * FROM newsletter_candidates WHERE edition_id = $1`, [editionId])).rows;
   const byCite = new Map(all.map((x) => [x.cite, x]));
   const items: { id: string; ok: boolean; severity: 'block' | 'review' | 'info'; label: string; detail?: string; group: 'quality' | 'confidentiality' | 'design' }[] = [];

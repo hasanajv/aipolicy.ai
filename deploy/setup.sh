@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# aipolicy server setup for Hetzner + Supabase. Run once on a fresh Ubuntu server, from the project folder:
+#   bash deploy/setup.sh
+# It asks a few questions, generates every secret itself, writes deploy/.env, opens only the web ports,
+# starts the API, worker, HTTPS and backups, and creates your admin account. Safe to run again.
+set -euo pipefail
+cd "$(dirname "$0")"
+DEPLOY_DIR=$(pwd)
+ENV_FILE="$DEPLOY_DIR/.env"
+say()  { printf '\n\033[1m%s\033[0m\n' "$*"; }
+ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
+warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
+die()  { printf '\n\033[31m✗ %s\033[0m\n' "$*"; exit 1; }
+ask()  { local q="$1" def="${2:-}" a; if [ -n "$def" ]; then read -r -p "  $q [$def]: " a; echo "${a:-$def}"; else read -r -p "  $q: " a; echo "$a"; fi; }
+secret_b64() { openssl rand -base64 32 | tr -d '\n'; }
+
+[ "$(id -u)" = 0 ] || die "Please run as root (log in as root, or use: sudo bash deploy/setup.sh)."
+
+say "1/6  Docker"
+if ! command -v docker >/dev/null 2>&1; then
+  curl -fsSL https://get.docker.com | sh >/dev/null && ok "Docker installed"
+else ok "Docker already installed"; fi
+docker compose version >/dev/null 2>&1 || die "Docker Compose is missing. Run: apt-get install -y docker-compose-plugin"
+
+say "2/6  Settings"
+REUSE=n
+if [ -f "$ENV_FILE" ]; then
+  REUSE=$(ask "Settings already exist. Keep them? (y/n)" y)
+fi
+if [ "$REUSE" != "y" ]; then
+  SITE=$(ask "Website domain" "aipolicy.ai")
+  API=$(ask "Server (API) domain" "api.$SITE")
+  ADMIN_DOMAIN=$(ask "Extra admin address (optional, e.g. admin.$SITE; leave empty for none)" "")
+  echo
+  echo "  Supabase connection string: Supabase → your project → Connect → \"Session pooler\"."
+  echo "  It looks like postgresql://postgres.xxxx:PASSWORD@aws-0-eu-central-1.pooler.supabase.com:5432/postgres"
+  while :; do
+    DB=$(ask "Paste it here (with your database password filled in)")
+    case "$DB" in
+      postgres://*|postgresql://*) ;;
+      *) warn "That does not start with postgresql:// — please paste the full connection string."; continue ;;
+    esac
+    if printf '%s' "$DB" | grep -q '\[YOUR-PASSWORD\]'; then warn "Replace [YOUR-PASSWORD] with your Supabase database password."; continue; fi
+    if printf '%s' "$DB" | grep -q "'"; then warn "The connection string contains a ' character. Please change the database password in Supabase to one without it."; continue; fi
+    if printf '%s' "$DB" | grep -q ':6543/'; then warn "This is the transaction pooler (port 6543). Please use the Session pooler (port 5432)."; continue; fi
+    break
+  done
+  echo
+  read -r -s -p "  OpenAI API key (for news writing; input hidden; leave empty to add later): " OPENAI; echo
+  MAIL_FROM_DEFAULT="aipolicy <no-reply@mail.$SITE>"
+  umask 077
+  cat > "$ENV_FILE" <<EOF
+# Written by deploy/setup.sh on $(date -u +%Y-%m-%d). Keep this file private: it holds the server's secrets.
+NODE_ENV=production
+PORT=8787
+TRUST_PROXY=1
+DATABASE_URL='$DB'
+API_DOMAIN=$API
+ADMIN_DOMAIN=$ADMIN_DOMAIN
+PUBLIC_API_URL=https://$API
+PUBLIC_SITE_URL=https://$SITE
+SITE_ORIGINS=https://$SITE,https://www.$SITE,https://localhost,capacitor://localhost
+HASH_SECRET=$(secret_b64)
+REPORT_ENCRYPTION_KEYS=1:$(secret_b64)
+RESEARCH_EXPORT_TOKEN=$(openssl rand -hex 32)
+MAIL_WEBHOOK_SECRET=$(openssl rand -hex 32)
+CAPTCHA_PROVIDER=none
+SMTP_URL=
+MAIL_FROM='$MAIL_FROM_DEFAULT'
+CONTACT_INBOX=info@$SITE
+AI_ENABLED=1
+AI_PROVIDER_ORDER=openai,anthropic
+OPENAI_API_KEY='$OPENAI'
+ANTHROPIC_API_KEY=
+VAPID_SUBJECT=mailto:info@$SITE
+EOF
+  chmod 600 "$ENV_FILE"
+  ok "Settings written to deploy/.env (private, with freshly generated secrets)"
+else
+  ok "Keeping the existing settings"
+fi
+# Read settings as plain text (never executed: passwords may contain & $ < > and similar).
+val() { grep -m1 "^$1=" "$ENV_FILE" | cut -d= -f2- | sed -e "s/^'//" -e "s/'$//"; }
+API_DOMAIN=$(val API_DOMAIN); ADMIN_DOMAIN=$(val ADMIN_DOMAIN); SITE=$(val PUBLIC_SITE_URL); SITE=${SITE#https://}
+OPENAI_API_KEY=$(val OPENAI_API_KEY); SMTP_URL=$(val SMTP_URL)
+
+say "3/6  HTTPS and firewall"
+{
+  echo "# Written by deploy/setup.sh. Caddy fetches and renews the HTTPS certificates by itself."
+  echo "$API_DOMAIN {"
+  echo "  encode gzip"
+  echo "  reverse_proxy api:8787"
+  echo "}"
+  if [ -n "${ADMIN_DOMAIN:-}" ]; then
+    echo "$ADMIN_DOMAIN {"
+    echo "  redir / /admin/ 302"
+    echo "  reverse_proxy api:8787"
+    echo "}"
+  fi
+} > "$DEPLOY_DIR/Caddyfile"
+ok "HTTPS set up for $API_DOMAIN${ADMIN_DOMAIN:+ and $ADMIN_DOMAIN}"
+if command -v ufw >/dev/null 2>&1; then
+  ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; ufw allow 443/udp >/dev/null
+  ufw --force enable >/dev/null && ok "Firewall on: only SSH and the web ports (80, 443) are open"
+fi
+MYIP=$(hostname -I 2>/dev/null | awk '{print $1}' || true)
+for d in "$API_DOMAIN" ${ADMIN_DOMAIN:+"$ADMIN_DOMAIN"}; do
+  RESOLVED=$(getent ahostsv4 "$d" 2>/dev/null | awk 'NR==1{print $1}' || true)
+  if [ -z "$RESOLVED" ]; then warn "$d does not point anywhere yet. Add a DNS record: type A, name ${d%%.$SITE*}, value $MYIP"
+  elif ! (hostname -I 2>/dev/null || true) | tr " " "\n" | grep -qx "$RESOLVED"; then warn "$d points to $RESOLVED, not to this server ($MYIP). HTTPS starts working once the DNS record is corrected."
+  else ok "$d points to this server"; fi
+done
+
+say "4/6  Building and starting (the first time takes about 5 minutes)"
+docker compose -f "$DEPLOY_DIR/docker-compose.yml" up -d --build
+ok "Started: API and admin panel, worker, HTTPS, nightly backup"
+
+say "5/6  Connecting to the database"
+for i in $(seq 1 60); do
+  if docker compose -f "$DEPLOY_DIR/docker-compose.yml" exec -T api node -e "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null; then ok "Server running and database ready"; break; fi
+  [ "$i" = 60 ] && { docker compose -f "$DEPLOY_DIR/docker-compose.yml" logs --tail=30 api; die "The server did not start. The lines above show why (often: a wrong database password in the connection string)."; }
+  sleep 5
+done
+
+say "6/6  Your admin account"
+if [ "$REUSE" != "y" ] || [ "$(ask "Create (or reset) an admin account now? (y/n)" n)" = "y" ]; then
+  EMAIL=$(ask "Your e-mail address")
+  NAME=$(ask "Your name")
+  docker compose -f "$DEPLOY_DIR/docker-compose.yml" exec -T api node dist/admin/create-admin.js "$EMAIL" "$NAME"
+fi
+
+say "Done."
+echo "  Admin panel:  https://$API_DOMAIN/admin${ADMIN_DOMAIN:+   (or https://$ADMIN_DOMAIN)}"
+echo "  Health check: https://$API_DOMAIN/v1/health"
+echo "  Sign in with the temporary password above, choose your own, then turn on two-step login under My account."
+[ -z "${OPENAI_API_KEY:-}" ] && warn "No OpenAI key yet: news collection runs, writing waits. Add it to deploy/.env, then run: bash deploy/update.sh"
+[ -z "${SMTP_URL:-}" ] && warn "No e-mail service yet: e-mails are not sent. Add SMTP_URL to deploy/.env when you have one, then run: bash deploy/update.sh"
+exit 0

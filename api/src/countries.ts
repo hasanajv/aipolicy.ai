@@ -52,7 +52,6 @@ export const COUNTRIES: Country[] = [
   { code: 'EU', name: 'European Union', region: 'Europe', subregion: 'Supranational', kind: 'supranational' },
   { code: 'INT', name: 'International and multilateral', region: 'Global', subregion: 'International', kind: 'international' },
 ];
-export const COUNTRY_BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
 
 export async function seedCountries(db: Db) {
   for (const c of COUNTRIES) {

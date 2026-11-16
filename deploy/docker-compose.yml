@@ -1,0 +1,57 @@
+# aipolicy on a Hetzner server with the database on Supabase.
+#   API + admin panel, automation worker, HTTPS (Caddy, automatic certificates) and a nightly backup of the database.
+# Set up with: bash deploy/setup.sh     Update with: bash deploy/update.sh
+# Settings live in deploy/.env (written by setup.sh, never committed).
+name: aipolicy
+services:
+  api:
+    build: { context: .., dockerfile: api/Dockerfile }
+    restart: unless-stopped
+    env_file: .env
+    expose: ["8787"]                      # reachable only through Caddy, never directly from the internet
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  worker:   # news, Intelligence Hub crawler, AI drafting, Weekly Newsletter (nothing publishes without approval)
+    build: { context: .., dockerfile: api/Dockerfile }
+    restart: unless-stopped
+    command: ["node", "dist/worker.js"]
+    env_file: .env
+    depends_on: { api: { condition: service_healthy } }
+  caddy:    # HTTPS for the API domain (and the optional admin domain); certificates renew by themselves
+    image: caddy:2.8
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
+  backup:   # nightly copy of the aipolicy tables at 01:30 UTC into the backups volume, kept 30 days (Supabase keeps its own too)
+    image: postgres:17
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - backups:/backups
+      - ../api/certs:/certs:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat /certs/supabase-root-2021.crt /etc/ssl/certs/ca-certificates.crt > /tmp/ca.pem
+        export PGSSLROOTCERT=/tmp/ca.pem
+        while true; do
+          if [ "$$(date -u +%H%M)" = "0130" ]; then
+            f=/backups/aipolicy-$$(date -u +%Y-%m-%d).dump
+            if pg_dump --no-owner --no-privileges -n public -Fc -f "$$f.tmp" "$$DATABASE_URL"; then mv "$$f.tmp" "$$f" && echo "backup written: $$f"; else rm -f "$$f.tmp"; echo "backup FAILED"; fi
+            find /backups -maxdepth 1 -name 'aipolicy-*.dump' -mtime +30 -delete
+            sleep 60
+          fi
+          sleep 30
+        done
+volumes:
+  caddy_data:
+  caddy_config:
+  backups:

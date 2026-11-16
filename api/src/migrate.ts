@@ -7,19 +7,50 @@ import { seedIntel } from './intel/taxonomy.js';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
 
+// The API and the worker both migrate at start-up. One transaction holding a database-wide lock makes the second
+// wait until the first has finished (and then find nothing left to do); a failed migration leaves no half-applied state.
+const MIGRATION_LOCK = 774201;
 export async function migrate(db: Db): Promise<string[]> {
-  await db.exec('CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
-  const done = new Set((await db.query<{ version: string }>('SELECT version FROM schema_migrations')).rows.map((r) => r.version));
-  const applied: string[] = [];
-  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) {
-    if (done.has(file)) continue;
-    await db.exec(fs.readFileSync(path.join(dir, file), 'utf8'));
-    await db.query('INSERT INTO schema_migrations (version) VALUES ($1)', [file]);
-    applied.push(file);
-  }
-  await seedCountries(db); // reference data, idempotent
-  await seedIntel(db);
+  const applied = await db.transaction(async (tx) => {
+    await tx.query('SELECT pg_advisory_xact_lock($1)', [MIGRATION_LOCK]);
+    await tx.exec('CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
+    const done = new Set((await tx.query<{ version: string }>('SELECT version FROM schema_migrations')).rows.map((r) => r.version));
+    const files: string[] = [];
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) {
+      if (done.has(file)) continue;
+      await tx.exec(fs.readFileSync(path.join(dir, file), 'utf8'));
+      await tx.query('INSERT INTO schema_migrations (version) VALUES ($1)', [file]);
+      files.push(file);
+    }
+    await seedCountries(tx); // reference data, idempotent
+    await seedIntel(tx);
+    await lockPublicApi(tx);
+    return files;
+  });
   return applied;
+}
+
+/**
+ * Supabase (and similar hosts) publish every table in the public schema through an automatic web API for their
+ * built-in "anon" and "authenticated" roles. aipolicy never uses that API: all access goes through this server.
+ * So on such databases every table gets row-level security with no policies, and those roles lose all rights
+ * (now and for tables created later). The server's own database user owns the tables and is unaffected.
+ * Elsewhere (plain PostgreSQL, PGlite) the roles do not exist and nothing happens. Runs after every migration.
+ */
+export async function lockPublicApi(db: Db): Promise<number> {
+  const roles = (await db.query<{ rolname: string }>(`SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')`)).rows.map((r) => r.rolname);
+  if (!roles.length) return 0;
+  const who = roles.map((r) => `"${r}"`).join(', ');
+  const tables = (await db.query<{ t: string }>(`SELECT c.relname AS t FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p') AND NOT c.relrowsecurity AND pg_get_userbyid(c.relowner) = current_user`)).rows;
+  for (const { t } of tables) await db.exec(`ALTER TABLE public."${t.replace(/"/g, '""')}" ENABLE ROW LEVEL SECURITY`);
+  await db.exec(`REVOKE ALL ON ALL TABLES IN SCHEMA public FROM ${who};
+    REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM ${who};
+    REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM ${who};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM ${who};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM ${who};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM ${who};`);
+  return tables.length;
 }
 
 // CLI: npm run migrate

@@ -79,7 +79,6 @@ export const reportV2Schema = z.object({
     if (!it || order.length !== codes.size || !order.every((c) => codes.has(c))) ctx.addIssue({ code: 'custom', path: ['meta', 'presentationOrder', id], message: 'invalid order' });
   }
 });
-export type ReportV2 = z.infer<typeof reportV2Schema>;
 
 /** Normalised text fingerprint for duplicate detection (keyed, so it reveals nothing without the server secret). */
 export const normaliseStory = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
