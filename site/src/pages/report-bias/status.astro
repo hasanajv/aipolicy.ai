@@ -1,0 +1,8 @@
+---
+// Check your report: status, messages and deletion for the holder of a reference ID. Not indexed.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReportStatus from '../../components/ReportStatus.jsx';
+---
+<BaseLayout title={"Check your report — aipolicy Registry"} description={"Open a report you sent to the aipolicy Registry with your reference ID: see its progress, read and send messages, or delete it."} noindex>
+<ReportStatus client:load />
+</BaseLayout>

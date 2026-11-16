@@ -1,115 +1,125 @@
+// Bias reports: the case queue. Ordered by priority (computed from the coded answers when a report arrives),
+// with queue views for the daily routine, filters on every coded field, and Excel.
 import { useState, useEffect } from 'preact/hooks';
 import { api, saveBlob, toast, errText, Button, useLoad, PageHeader, Loading, Empty, Pager, Search, StatusPill, Severity, fmtDate, useDebounced, Icon } from '../ui.jsx';
 
-const VIEWS = [
-  { id: 'open', label: 'All open' }, { id: 'received', label: 'New' }, { id: 'screening', label: 'Screening' }, { id: 'triage', label: 'Triage' },
-  { id: 'in_review', label: 'In review' }, { id: 'verifying', label: 'Verifying' }, { id: 'held', label: 'On hold' },
-  { id: 'published', label: 'Published' }, { id: 'merged', label: 'Duplicates' }, { id: 'rejected', label: 'Declined' }, { id: 'all', label: 'Everything' },
+export const QUEUE_VIEWS = [
+  { id: 'triage', label: 'Needs a first look', help: 'New reports nobody has opened a step on yet.' },
+  { id: 'high', label: 'High priority', help: 'Open reports with priority 7 or more: serious, ongoing, safety or legal harm, evidence.' },
+  { id: 'waiting', label: 'Waiting for our reply', help: 'The reporter wrote to us and nobody has read it yet.' },
+  { id: 'unassigned', label: 'Unassigned', help: 'Open reports nobody is handling.' },
+  { id: 'mine', label: 'Mine', help: 'Open reports assigned to you.' },
+  { id: 'help', label: 'Asked for help', help: 'The reporter asked to be pointed to organisations that can help.' },
+  { id: 'open', label: 'All open', help: 'Everything not yet published, merged or declined.' },
+  { id: 'closed', label: 'Closed', help: 'Published, merged as duplicates, or declined.' },
+  { id: 'all', label: 'Everything', help: 'Every report, open or closed.' },
 ];
-
-const STATUS_LABEL = { received: 'New', screening: 'Screening', triage: 'Triage', in_review: 'In review', verifying: 'Verifying', published: 'Published', held: 'On hold', merged: 'Duplicates', rejected: 'Declined' };
-function Bars({ title, rows, label = (k) => k, href }) {
-  const max = Math.max(1, ...rows.map((r) => r.n));
-  return <div class="card card__pad"><h2 class="nr-h">{title}</h2>{!rows.length ? <p class="muted" style="margin:0">No reports yet.</p> :
-    <ul class="nr-bars rp-bars">{rows.map((r) => <li><span title={label(r.k)}>{href ? <a href={href(r.k)}>{label(r.k)}</a> : label(r.k)}</span><i style={`--w:${(r.n / max) * 100}%`} /><b>{r.n}</b></li>)}</ul>}</div>;
-}
-/** Where reports stand and what they are about. Each bar links to the filtered list. */
-function Overview() {
-  const { data } = useLoad('/reports/stats');
-  if (!data) return null;
-  const wk = data.weekly, wmax = Math.max(1, ...wk.map((w) => w.n));
-  return <div class="stack" style="margin-bottom:18px">
-    <div class="grid grid--4">
-      <div class="card card__pad stat"><span>All reports</span><strong>{data.total}</strong></div>
-      <div class="card card__pad stat"><span>Open (not yet decided)</span><strong>{data.byStatus.filter((s) => !['published', 'merged', 'rejected'].includes(s.k)).reduce((a, s) => a + s.n, 0)}</strong></div>
-      <div class="card card__pad stat"><span>Published</span><strong>{data.byStatus.find((s) => s.k === 'published')?.n ?? 0}</strong></div>
-      <div class="card card__pad stat"><span>Days to first action (average)</span><strong>{data.timing?.first_action_days ?? '—'}</strong></div>
-    </div>
-    <div class="rp-grid">
-      <Bars title="By status" rows={data.byStatus} label={(k) => STATUS_LABEL[k] ?? k} href={(k) => `#/reports?status=${k}`} />
-      <Bars title="By sector" rows={data.bySector} href={(k) => `#/reports?status=all&sector=${encodeURIComponent(k)}`} />
-      <Bars title="By country" rows={data.byCountry} href={(k) => `#/reports?status=all&country=${encodeURIComponent(k)}`} />
-      <div class="card card__pad"><h2 class="nr-h">Received per week (12 weeks)</h2>
-        <div class="rp-weeks" role="img" aria-label={wk.map((w) => `${w.k}: ${w.n}`).join(', ')}>{wk.map((w) => <i style={`--h:${(w.n / wmax) * 100}%`} title={`Week of ${w.k}: ${w.n}`} />)}</div>
-        <p class="muted" style="font-size:12px; margin:6px 0 0">Severity: {data.bySeverity.map((s) => `${s.k}★ ${s.n}`).join(' · ') || '—'}</p></div>
-    </div>
-  </div>;
-}
+export const VERIFICATION = {
+  unverified: { label: 'Not verified', tone: 'off' }, plausible: { label: 'Plausible', tone: 'work' }, corroborated: { label: 'Corroborated', tone: 'new' },
+  verified: { label: 'Verified', tone: 'ok' }, not_credible: { label: 'Not credible', tone: 'bad' },
+};
+export const Priority = ({ n }) => <span class={`prio prio--${n >= 7 ? 'high' : n >= 4 ? 'mid' : 'low'}`} title={`Priority ${n} of 10`} aria-label={`Priority ${n} of 10`}>{n}</span>;
+export const Verification = ({ v }) => <span class={`pill pill--${VERIFICATION[v]?.tone ?? 'off'}`}>{VERIFICATION[v]?.label ?? v}</span>;
 
 const readQuery = () => Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || ''));
+const FIELDS = ['view', 'sector', 'country', 'basis', 'flag', 'verification', 'severity', 'sort'];
 
 export default function Reports() {
   const init = readQuery();
-  const [f, setF] = useState({ status: init.status ?? 'open', sector: init.sector || '', country: init.country || '', severity: init.severity || '', assigned: init.assigned || '', help: init.help || '', page: Number(init.page) || 1 });
+  const [f, setF] = useState({ ...Object.fromEntries(FIELDS.map((k) => [k, init[k] || ''])), view: init.view || 'open', page: Number(init.page) || 1 });
   const [q, setQ] = useState(init.q || '');
   const dq = useDebounced(q);
   const set = (patch) => setF((x) => ({ ...x, page: 1, ...patch }));
-
   const qs = new URLSearchParams(Object.entries({ ...f, q: dq }).filter(([k, v]) => v !== '' && v != null && !(k === 'page' && v === 1))).toString();
-  // Keep the address bar in step so a filtered view can be bookmarked or shared with a colleague.
   useEffect(() => { history.replaceState(null, '', '#/reports' + (qs ? '?' + qs : '')); }, [qs]);
-  const { data, loading } = useLoad('/reports?' + qs.replace(/(^|&)status=all(&|$)/, '$1status=$2'));
+  // Follow links to another view or filter while the queue is already open (menu, overview, dashboard).
+  useEffect(() => {
+    const on = () => {
+      const n = readQuery();
+      setF({ ...Object.fromEntries(FIELDS.map((k) => [k, n[k] || ''])), view: n.view || 'open', page: Number(n.page) || 1 });
+      setQ(n.q || '');
+    };
+    addEventListener('hashchange', on);
+    return () => removeEventListener('hashchange', on);
+  }, []);
+  const { data, loading } = useLoad('/reports?' + qs);
+  const { data: counts } = useLoad('/reports/views?' + (data?.total ?? ''));
 
   const [xl, setXl] = useState(false);
   const excel = async () => {
     setXl(true);
-    const p = new URLSearchParams(Object.entries({ status: f.status === 'all' ? '' : f.status, sector: f.sector, country: f.country }).filter(([, v]) => v)).toString();
+    const p = new URLSearchParams(Object.entries({ ...f, q: dq, page: '' }).filter(([, v]) => v)).toString();
     const r = await api('GET', '/reports.xlsx' + (p ? '?' + p : ''), undefined, { file: true });
     setXl(false);
     if (!r.ok) return toast(errText(r), 'bad');
-    saveBlob(r); toast('Excel downloaded: reports, summary and change log (no narratives or contact details)');
+    saveBlob(r); toast('Excel downloaded: every coded answer, handling and history (no reporter’s words, names or links)');
   };
-  const filtersOn = f.sector || f.country || f.severity || f.assigned || f.help || dq;
+  const filtersOn = f.sector || f.country || f.basis || f.flag || f.verification || f.severity || dq;
+  const view = QUEUE_VIEWS.find((v) => v.id === f.view) ?? QUEUE_VIEWS[6];
   return (
     <div>
-      <PageHeader title="All reports" sub="Every report submitted through the website or the app. Open one to read it, message the reporter or move it to the next step; each report keeps its full history."
+      <PageHeader title="Case queue" sub="Every report sent through the website or the app, most urgent first. The priority comes from the reporter’s coded answers (severity, ongoing harm, safety or legal trouble, evidence); it orders the queue and never decides a case."
         actions={<Button variant="primary" loading={xl} onClick={excel}><Icon name="download" size={16} />Download Excel</Button>} />
-      <Overview />
 
-      <div class="chips" role="group" aria-label="Show reports" style="margin-bottom:14px">
-        {VIEWS.map((v) => <button type="button" class="chip" aria-pressed={f.status === v.id} onClick={() => set({ status: v.id })}>{v.label}</button>)}
+      <div class="qviews" role="group" aria-label="Queue">
+        {QUEUE_VIEWS.map((v) => (
+          <button type="button" class="qview" aria-pressed={f.view === v.id} title={v.help} onClick={() => set({ view: v.id })}>
+            <span>{v.label}</span><b>{counts?.[v.id] ?? '·'}</b>
+          </button>
+        ))}
       </div>
+      <p class="muted" style="font-size:13px; margin:0 0 12px">{view.help}</p>
 
       <div class="toolbar">
-        <Search value={q} onInput={(v) => { setQ(v); set({}); }} placeholder="Find by reference, e.g. AIP-7KQ2" />
+        <Search value={q} onInput={(v) => { setQ(v); set({}); }} placeholder="Reference, e.g. AIP-7KQ2" label="Find by reference" />
         <select class="select" aria-label="Sector" value={f.sector} onChange={(e) => set({ sector: e.currentTarget.value })}>
           <option value="">All sectors</option>{(data?.sectors ?? []).map((s) => <option value={s}>{s}</option>)}
+        </select>
+        <select class="select" aria-label="Grounds of bias" value={f.basis} onChange={(e) => set({ basis: e.currentTarget.value })}>
+          <option value="">All grounds</option>{(data?.bases ?? []).map((s) => <option value={s}>{s}</option>)}
         </select>
         <select class="select" aria-label="Country" value={f.country} onChange={(e) => set({ country: e.currentTarget.value })}>
           <option value="">All countries</option>{(data?.countries ?? []).map((s) => <option value={s}>{s}</option>)}
         </select>
+        <select class="select" aria-label="Flag" value={f.flag} onChange={(e) => set({ flag: e.currentTarget.value })}>
+          <option value="">Any flag</option>{Object.entries(data?.flags ?? {}).map(([k, l]) => <option value={k}>{l}</option>)}
+        </select>
+        <select class="select" aria-label="Verification" value={f.verification} onChange={(e) => set({ verification: e.currentTarget.value })}>
+          <option value="">Any verification</option>{Object.entries(VERIFICATION).map(([k, v]) => <option value={k}>{v.label}</option>)}
+        </select>
         <select class="select" aria-label="Severity" value={f.severity} onChange={(e) => set({ severity: e.currentTarget.value })}>
-          <option value="">Any severity</option><option value="4">Severity 4 or 5</option><option value="5">Severity 5 only</option><option value="3">Severity 3 or more</option>
+          <option value="">Any severity</option><option value="5">Severity 5</option><option value="4">Severity 4 or 5</option><option value="3">Severity 3 or more</option>
         </select>
-        <select class="select" aria-label="Assigned to" value={f.assigned} onChange={(e) => set({ assigned: e.currentTarget.value })}>
-          <option value="">Anyone</option><option value="me">Assigned to me</option><option value="none">Not assigned</option>
+        <select class="select" aria-label="Order" value={f.sort} onChange={(e) => set({ sort: e.currentTarget.value })}>
+          <option value="">Most urgent first</option><option value="oldest">Oldest first</option><option value="newest">Newest first</option>
         </select>
-        <label class="check" style="align-items:center"><input type="checkbox" checked={f.help === '1'} onChange={(e) => set({ help: e.currentTarget.checked ? '1' : '' })} />Asked for help</label>
-        {filtersOn && <button type="button" class="linkbtn" onClick={() => { setQ(''); set({ sector: '', country: '', severity: '', assigned: '', help: '' }); }}>Clear filters</button>}
+        {filtersOn && <button type="button" class="linkbtn" onClick={() => { setQ(''); set({ sector: '', country: '', basis: '', flag: '', verification: '', severity: '' }); }}>Clear filters</button>}
       </div>
 
       <div class="card">
         {loading && !data ? <Loading /> : !data?.items.length ? (
-          <Empty icon="flag" title={f.status === 'received' && !filtersOn ? 'No new reports' : 'No reports match'} text={filtersOn ? 'Try removing a filter.' : 'When someone submits a report, it appears here.'} />
+          <Empty icon="flag" title={filtersOn ? 'No reports match' : `Nothing in “${view.label}”`} text={filtersOn ? 'Try removing a filter.' : 'When someone sends a report, it appears here.'} />
         ) : (
           <>
-            <div class="table-wrap" tabIndex={0} role="region" aria-label="Table — scroll sideways for more">
-              <table class="t">
-                <thead><tr><th>Reference</th><th>Status</th><th>Sector</th><th>Country</th><th>Severity</th><th>Received</th><th>Handled by</th><th><span class="sr">Flags</span></th></tr></thead>
+            <div class="table-wrap" tabIndex={0} role="region" aria-label="Case queue — scroll sideways for more">
+              <table class="t t--queue">
+                <thead><tr><th><abbr title="Priority, 0–10">Prio.</abbr></th><th>Reference</th><th>What happened</th><th>Grounds</th><th>Severity</th><th>Status</th><th>Verification</th><th>Waiting</th><th>Handled by</th></tr></thead>
                 <tbody>
                   {data.items.map((r) => (
                     <tr class="click" onClick={() => { location.hash = `#/reports/${r.id}`; }}>
-                      <td><a class="ref" href={`#/reports/${r.id}`} onClick={(e) => e.stopPropagation()}>{r.ref}</a></td>
-                      <td><StatusPill s={r.status} /></td>
-                      <td>{r.sector}</td>
-                      <td>{r.country}</td>
-                      <td><Severity n={r.severity} /></td>
-                      <td class="muted">{fmtDate(r.submitted_on)}</td>
-                      <td class={r.assignee ? '' : 'muted'}>{r.assignee || 'Nobody yet'}</td>
-                      <td style="white-space:nowrap">
-                        {r.unread > 0 && <span class="unread-dot" title="Unread messages from the reporter" aria-label={`${r.unread} unread messages`}>{r.unread}</span>}{' '}
-                        {r.want_help && <span class="tag" title="The reporter asked to be referred to legal or advocacy support">Help</span>}
+                      <td><Priority n={r.priority} /></td>
+                      <td>
+                        <a class="ref" href={`#/reports/${r.id}`} onClick={(e) => e.stopPropagation()}>{r.ref}</a>
+                        {r.unread > 0 && <> <span class="unread-dot" title="Unread messages from the reporter" aria-label={`${r.unread} unread messages`}>{r.unread}</span></>}
                       </td>
+                      <td class="q-what"><strong>{r.sector}</strong><span>{r.decision_outcome} · {r.country}</span>
+                        {r.flags.length > 0 && <span class="q-flags">{r.flags.slice(0, 4).map((fl) => <span class={`flag flag--${fl}`}>{data.flags[fl] ?? fl}</span>)}{r.flags.length > 4 && <span class="flag">+{r.flags.length - 4}</span>}</span>}</td>
+                      <td class="q-basis">{r.bias_basis.join(', ')}</td>
+                      <td><Severity n={r.severity} /></td>
+                      <td><StatusPill s={r.status} /></td>
+                      <td><Verification v={r.verification} /></td>
+                      <td class={r.age_days > 7 && !['published', 'merged', 'rejected'].includes(r.status) ? 'q-late' : 'muted'} title={`Received ${fmtDate(r.submitted_on)}`}>{r.age_days === 0 ? 'today' : `${r.age_days} d`}</td>
+                      <td class={r.assignee ? '' : 'muted'}>{r.assignee || 'Nobody'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -119,7 +129,7 @@ export default function Reports() {
           </>
         )}
       </div>
-      <p class="muted" style="font-size:12.5px; margin-top:12px"><Icon name="shield" size={13} /> Lists show coded fields only. The reporter’s own words are shown when you open a report, and each opening is recorded in the activity log.</p>
+      <p class="muted" style="font-size:12.5px; margin-top:12px"><Icon name="shield" size={13} /> The queue shows coded answers only. The reporter’s own words, the organisation and any link are shown when you open a case, and each opening is recorded in the activity log.</p>
     </div>
   );
 }

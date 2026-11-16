@@ -1,0 +1,64 @@
+{
+  "_status": "Wording for the Registry pulse (report page and app AI Bias tab), 16 Nov 2026. The sample block is shown, labelled, until the live pulse exists (content rule 5).",
+  "eyebrow": "Registry pulse",
+  "updated": "Updated {date} · refreshed every two weeks",
+  "sampleNote": "Sample figures — not live data. The pulse goes live once enough people have reported, and is then refreshed every two weeks.",
+  "topSectors": "Most reported sectors",
+  "ofReports": "Share of all reports",
+  "topGround": "Most cited reason",
+  "topGroundText": "{label}, in {pct}% of reports",
+  "rising": "Rising this fortnight",
+  "risingText": "{label}, up {pct}%",
+  "newInPeriod": "{n} new in the last two weeks",
+  "total": "{n} so far",
+  "facts": {
+    "not_told": "were not told beforehand that a machine was involved",
+    "no_reasons": "got no real reasons for the decision",
+    "no_human": "had no human look at their case",
+    "no_route": "could not find any way to challenge it",
+    "ongoing": "say it is still affecting them"
+  },
+  "cta": "Has this happened to you? You are not alone.",
+  "more": "See the full statistics",
+  "method": "Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown.",
+  "sample": {
+    "total": 1240,
+    "newInPeriod": 86,
+    "topSectors": [
+      {
+        "label": "Hiring & HR / Recruitment",
+        "pct": 31
+      },
+      {
+        "label": "Credit & lending",
+        "pct": 22
+      },
+      {
+        "label": "Welfare / tax / public services",
+        "pct": 14
+      }
+    ],
+    "topGround": {
+      "label": "Age",
+      "pct": 27
+    },
+    "rising": {
+      "label": "Housing / rental / tenant screening",
+      "changePct": 40
+    },
+    "facts": [
+      {
+        "id": "not_told",
+        "pct": 64
+      },
+      {
+        "id": "no_reasons",
+        "pct": 71
+      },
+      {
+        "id": "no_route",
+        "pct": 38
+      }
+    ]
+  }
+}

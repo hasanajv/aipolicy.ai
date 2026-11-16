@@ -10,7 +10,7 @@ import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { instrument, coded, byId, type Item } from '../instrument.js';
 
-interface Row {
+export interface Row {
   research_id: string; instrument_version: string; submitted_on: string; status: string; severity: number;
   answers: Record<string, string | string[]> | null; meta: { channel?: string; durationBucketSec?: number; revisits?: number; presentationOrder?: Record<string, string[]> } | null;
   consent_publish: boolean; consent_share: boolean; consent_quote: boolean; redacted_at: string | null; dup: number;
@@ -27,7 +27,7 @@ const V1_COLUMNS: Record<string, keyof Row> = {
   human_review: 'human_review', bias_basis: 'bias_basis', evidence: 'evidence_types', desired_outcomes: 'desired_outcomes',
 };
 const codeFor = (it: Item, labelText: string) => it.options?.find((o) => o.label === labelText)?.code ?? 'unmapped';
-function answersOf(r: Row): Record<string, string | string[]> {
+export function answersOf(r: Row): Record<string, string | string[]> {
   if (r.answers) return r.answers;
   const a: Record<string, string | string[]> = { severity: String(r.severity) };
   for (const [id, col] of Object.entries(V1_COLUMNS)) {

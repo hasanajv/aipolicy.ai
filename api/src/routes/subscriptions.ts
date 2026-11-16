@@ -45,8 +45,8 @@ export function subscriptionRoutes(deps: Deps) {
       const base = cfg.publicSiteUrl.replace(/\/$/, '');
       await mail({
         to: email,
-        subject: 'Confirm your aipolicy briefing subscription',
-        text: `Please confirm your subscription to the aipolicy monthly briefing:\n${base}/newsletter/confirm/?token=${confirm}\n\nIf you did not ask for this, ignore this e-mail and nothing will happen.`,
+        subject: 'Confirm your aipolicy Weekly Newsletter subscription',
+        text: `Please confirm your subscription to the aipolicy Weekly Newsletter (every Monday):\n${base}/newsletter/confirm/?token=${confirm}\n\nIf you did not ask for this, ignore this e-mail and nothing will happen.`,
       });
     }
     return c.json({ status: 'pending_confirmation' }, 202);
@@ -70,6 +70,14 @@ export function subscriptionRoutes(deps: Deps) {
       'DELETE FROM subscriptions WHERE unsub_token_hash = $1 RETURNING email_hash', [tokenHash(token)]);
     if (rows[0]) await db.query('INSERT INTO suppressions (email_hash) VALUES ($1) ON CONFLICT DO NOTHING', [rows[0].email_hash]);
     return c.json({ status: 'unsubscribed' }); // same answer either way
+  });
+
+  // Keep the newsletter, stop invitations to take part in studies (link in every study invitation).
+  app.post('/study-invites', async (c) => {
+    const token = c.req.query('token') ?? (tokenSchema.safeParse(await readJson(c)).data?.token);
+    if (!token) return c.json({ error: 'invalid' }, 400);
+    await db.query('UPDATE subscriptions SET study_invites = false WHERE unsub_token_hash = $1', [tokenHash(token)]);
+    return c.json({ status: 'study_invites_off' }); // same answer either way
   });
 
   return app;

@@ -1,5 +1,5 @@
 import { render, Component } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import '@fontsource/sora/400.css';
 import '@fontsource/sora/500.css';
 import '@fontsource/sora/600.css';
@@ -11,26 +11,31 @@ import { api, setAuthHandlers, Icon, Toasts, Button, Field, ERRORS, errText, ini
 import Dashboard from './pages/Dashboard.jsx';
 import Reports from './pages/Reports.jsx';
 import ReportDetail from './pages/ReportDetail.jsx';
+import ReportsOverview from './pages/ReportsOverview.jsx';
+import RegistryPublic from './pages/RegistryPublic.jsx';
 import Inbox from './pages/Inbox.jsx';
 import Enquiries from './pages/Enquiries.jsx';
-import Newsletter from './pages/Newsletter.jsx';
+import WeeklyArea from './pages/weekly/index.jsx';
 import Experiments from './pages/Experiments.jsx';
 import ExperimentDetail from './pages/ExperimentDetail.jsx';
-import PolicyMonitor from './pages/PolicyMonitor.jsx';
-import HubLibrary, { HubDocument } from './pages/HubLibrary.jsx';
 import Engagements, { EngagementDetail } from './pages/Engagements.jsx';
 import Firewall from './pages/Firewall.jsx';
 import Research from './pages/Research.jsx';
 import Team from './pages/Team.jsx';
 import Activity from './pages/Activity.jsx';
 import Account from './pages/Account.jsx';
-import Newsroom from './pages/Newsroom.jsx';
-import PolicyDesk from './pages/PolicyDesk.jsx';
-import Countries, { Country } from './pages/Countries.jsx';
-import Briefings, { Briefing } from './pages/Briefings.jsx';
+import NewsArea from './pages/news/index.jsx';
 import Automation from './pages/Automation.jsx';
-import HubOverview from './pages/HubOverview.jsx';
 import Audience from './pages/Audience.jsx';
+import IntelOverview from './pages/intel/Overview.jsx';
+import Crawler, { JobDetail } from './pages/intel/Crawler.jsx';
+import Sources, { SourceDetail } from './pages/intel/Sources.jsx';
+import Documents, { DocumentDetail } from './pages/intel/Documents.jsx';
+import Verify, { ProposalDetail } from './pages/intel/Verify.jsx';
+import Records, { RecordDetail } from './pages/intel/Records.jsx';
+import IntelCountries, { Directory } from './pages/intel/Countries.jsx';
+import { AiConfig, Analytics, IntelBriefings, IntelBriefing, IntelAudit } from './pages/intel/Ops.jsx';
+import External from './pages/intel/External.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
 
 // Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
@@ -78,8 +83,21 @@ function Shell({ me, onSignOut, children, route }) {
         stories: r.data.queues?.stories, policy: r.data.queues?.policy, briefings: r.data.queues?.briefings, failingJobs: r.data.queues?.failing_jobs });
     };
     load();
-    const t = setInterval(load, 60_000);
+    const t = setInterval(() => { if (!document.hidden) load(); }, 60_000);
     return () => { alive = false; clearInterval(t); };
+  }, [route]);
+  // On every page change: name the browser tab after the page, and move keyboard and
+  // screen-reader focus to the new page (not on first load, so the sign-in focus is not stolen).
+  const first = useRef(true);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const h = document.querySelector('#main h1')?.textContent?.trim();
+      const sec = SECTIONS[sectionOf(route.split('/')[1])]?.label;
+      document.title = `${route === '/' ? 'Home' : h || sec || 'aipolicy'} · aipolicy admin`;
+      if (!first.current) document.getElementById('main')?.focus({ preventScroll: true });
+      first.current = false;
+    }, 350);
+    return () => clearTimeout(t);
   }, [route]);
   const active = (href) => { const h = href.slice(1); return h === '/' ? route === '/' : route === h || route.startsWith(h + '/'); };
   return (
@@ -112,7 +130,7 @@ function Shell({ me, onSignOut, children, route }) {
             <button type="button" onClick={onSignOut} aria-label="Sign out" title="Sign out"><Icon name="out" size={19} /></button>
           </div>
         </aside>
-        <main class="main" id="main">{children}</main>
+        <main class="main" id="main" tabindex="-1">{children}</main>
       </div>
     </>
   );
@@ -216,20 +234,19 @@ function App() {
   const [, top, id] = route.split('/');
   let page;
   if (route === '/') page = <Dashboard me={me} />;
-  else if (top === 'reports') page = !can('reports') ? <NotAllowed /> : id ? <ReportDetail id={id} me={me} /> : <Reports />;
+  else if (top === 'reports') page = !can('reports') ? <NotAllowed /> : id ? <ReportDetail key={id} id={id} me={me} /> : <Reports />;
   else if (top === 'inbox') page = can('reports') ? <Inbox /> : <NotAllowed />;
+  else if (top === 'reports-overview') page = can('reports') ? <ReportsOverview /> : <NotAllowed />;
+  else if (top === 'registry-public') page = can('reports') ? <RegistryPublic /> : <NotAllowed />;
   else if (top === 'enquiries') page = can('enquiries') ? <Enquiries me={me} /> : <NotAllowed />;
-  else if (top === 'newsletter') page = can('newsletter') ? <Newsletter /> : <NotAllowed />;
-  else if (top === 'monitor' || top === 'news') page = can('hub') ? <PolicyMonitor /> : <NotAllowed />;
-  else if (top === 'newsroom' || top === 'desk') page = can('news') ? <Newsroom /> : <NotAllowed />;
-  else if (top === 'policy') page = can('hub') ? <PolicyDesk /> : <NotAllowed />;
-  else if (top === 'countries') page = !can('hub') ? <NotAllowed /> : id ? <Country code={id} /> : <Countries />;
-  else if (top === 'briefings') page = !can('newsletter') ? <NotAllowed /> : id ? <Briefing id={id} me={me} /> : <Briefings me={me} />;
+  else if (top === 'newsletter') page = can('newsletter') ? <WeeklyArea sub={id} me={me} /> : <NotAllowed />;
+  else if (top === 'aipolicy-news') page = can('news') ? <NewsArea sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;
+  else if (top === 'newsroom' || top === 'desk') { location.replace('#/aipolicy-news'); page = null; }   // older links
+  else if (top === 'briefings') { location.replace(id ? `#/newsletter/${id}` : '#/newsletter'); page = null; }   // older links
   else if (top === 'audience') page = can('audience') ? <Audience /> : <NotAllowed />;
-  else if (top === 'hub-overview') page = can('hub') ? <HubOverview /> : <NotAllowed />;
   else if (top === 'automation') page = can('automation') ? <Automation /> : <NotAllowed />;
-  else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : id ? <HubDocument id={id} /> : <HubLibrary />;
-  else if (top === 'experiments') page = !can('experiments') ? <NotAllowed /> : id ? <ExperimentDetail id={id} me={me} /> : <Experiments />;
+  else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : <HubPage sub={id} item={route.split('/')[3]} me={me} />;
+  else if (top === 'experiments') page = !can('experiments') ? <NotAllowed /> : id ? <ExperimentDetail key={id} id={id} me={me} /> : <Experiments />;
   else if (top === 'engagements') page = !can('advisory') ? <NotAllowed /> : id ? <EngagementDetail id={id} me={me} /> : <Engagements me={me} />;
   else if (top === 'firewall') page = can('firewall') ? <Firewall /> : <NotAllowed />;
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
@@ -240,6 +257,27 @@ function App() {
 
   const sec = sectionOf(top);
   return <Shell me={me} onSignOut={signOut} route={route}>{sec && <SectionBar section={sec} route={route} me={me} />}<PageGuard route={route}>{page}</PageGuard></Shell>;
+}
+
+/** Intelligence Hub routes: #/hub/<part>[/<id>] */
+function HubPage({ sub, item, me }) {
+  const k = item ? decodeURIComponent(item) : null;
+  switch (sub) {
+    case 'verify': return k ? <ProposalDetail key={k} id={k} /> : <Verify />;
+    case 'records': return k ? <RecordDetail key={k} id={k} /> : <Records />;
+    case 'documents': return k ? <DocumentDetail key={k} id={k} /> : <Documents />;
+    case 'crawler': return <Crawler me={me} />;
+    case 'jobs': return k ? <JobDetail key={k} id={k} /> : <Crawler me={me} />;
+    case 'sources': return k ? <SourceDetail key={k} id={k} /> : <Sources />;
+    case 'countries': return <IntelCountries />;
+    case 'directory': return <Directory />;
+    case 'external': return <External />;
+    case 'briefings': return k ? <IntelBriefing key={k} id={k} /> : <IntelBriefings />;
+    case 'ai': return <AiConfig me={me} />;
+    case 'analytics': return <Analytics />;
+    case 'audit': return <IntelAudit />;
+    default: return <IntelOverview />;
+  }
 }
 
 render(<><App /><Toasts /></>, document.getElementById('app'));

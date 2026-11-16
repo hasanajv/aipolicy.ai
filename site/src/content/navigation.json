@@ -50,7 +50,7 @@
   },
   "cta": {
     "label": "AI Policy News",
-    "href": "/newsroom/"
+    "href": "/news/"
   },
   "footer": {
     "blurb": "Independent institute for AI accountability — audits, research, intelligence and a global incident registry in development.",
@@ -103,11 +103,11 @@
           },
           {
             "label": "AI Policy News",
-            "href": "/newsroom/"
+            "href": "/news/"
           },
           {
             "label": "In the news",
-            "href": "/news/"
+            "href": "/in-the-news/"
           },
           {
             "label": "Press & media kit",
@@ -138,7 +138,7 @@
     ],
     "newsletter": {
       "title": "Newsletter",
-      "intro": "Monthly briefing on AI bias.",
+      "intro": "Weekly briefing on AI policy and AI bias, every Monday.",
       "label": "Email address",
       "placeholder": "Email",
       "button": "Subscribe",

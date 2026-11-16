@@ -1,0 +1,8 @@
+---
+import HubShell from '../../components/hub/HubShell.astro';
+import Tools from '../../components/hub/Tools.jsx';
+import T from '../../content/hub/ui.json';
+---
+<HubShell title={T.methodology.title} lede={T.methodology.lede} section="methodology">
+  <Tools client:idle view="methodology" />
+</HubShell>

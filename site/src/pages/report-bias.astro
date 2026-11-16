@@ -1,9 +1,9 @@
 ---
-// Recreated from design reference pages/ReportBias.dc.html
+// Report AI bias: the Registry's report form (codebook v3, content/survey/report-instrument.json).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ReportBiasForm from '../components/ReportBiasForm.jsx';
+import ReportForm from '../components/ReportForm.jsx';
+const channel = import.meta.env.PUBLIC_APP ? 'app' : 'web';
 ---
 <BaseLayout title={"Report AI Bias — aipolicy Registry"} description={"File a confidential report about unfair treatment by an AI system in about three minutes. Anonymous by default."}>
-<ReportBiasForm client:load />
-
+<ReportForm client:load channel={channel} />
 </BaseLayout>

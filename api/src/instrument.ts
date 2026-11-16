@@ -1,4 +1,4 @@
-// The report survey codebook (synced from the site with `npm run sync-instrument`).
+// The Report AI bias codebook (synced from the site with `npm run sync-instrument`).
 // Validation, storage and the research export are all derived from it, so the form, the database
 // and the data dictionary can never drift apart.
 import fs from 'node:fs';
@@ -9,13 +9,13 @@ export interface Option { code: string; label: string; value?: number; region?: 
 export interface Item {
   id: string; step: number; type: 'single' | 'multi' | 'text' | 'longtext'; widget?: string; label: string;
   required?: boolean; optional?: boolean; options?: Option[]; exclusive?: string[]; maxLength?: number; minLength?: number;
-  sensitive?: boolean; specialCategory?: boolean; scale?: boolean; randomize?: boolean; default?: string; draft?: boolean;
+  sensitive?: boolean; specialCategory?: boolean; scale?: boolean; randomize?: boolean; default?: string; note?: string; prompts?: string[];
 }
-export interface Consent { id: string; label: string; requires?: string[]; minorBlocked?: boolean; needsContact?: boolean; draft?: boolean }
+export interface Consent { id: string; label: string; required?: boolean; requires?: string[]; minorBlocked?: boolean }
 export interface Instrument { instrument: string; version: string; steps: string[]; items: Item[]; consents: Consent[]; missingCodes: Record<string, string> }
 
 export const instrument: Instrument = JSON.parse(
-  fs.readFileSync(new URL('../instrument/report-instrument.v2.json', import.meta.url), 'utf8'));
+  fs.readFileSync(new URL('../instrument/report-instrument.json', import.meta.url), 'utf8'));
 
 export const items = instrument.items;
 export const byId = new Map(items.map((i) => [i.id, i]));
@@ -54,9 +54,7 @@ export const reportV2Schema = z.object({
   answers: z.object(answersShape).strict(),
   text: z.object(textShape).strict(),
   consents: z.object(consentShape).strict(),
-  anonymous: z.boolean(),
   wantHelp: z.boolean().default(false),
-  contactEmail: z.string().trim().toLowerCase().max(254).email().optional(),
   meta: z.object({
     channel: z.enum(['web', 'app']).default('web'),
     durationBucketSec: z.number().int().min(0).max(7200).optional(),
@@ -68,15 +66,13 @@ export const reportV2Schema = z.object({
 }).strict().superRefine((r, ctx) => {
   const minor = r.answers.age === 'u18';
   for (const c of instrument.consents) {
+    // Storing special-category data (the basis of the bias) needs explicit consent (GDPR Art. 9(2)(a)).
+    if (c.required && !r.consents[c.id]) ctx.addIssue({ code: 'custom', path: ['consents', c.id], message: 'required' });
     if (r.consents[c.id] && c.requires) for (const req of c.requires) {
       if (!r.consents[req]) ctx.addIssue({ code: 'custom', path: ['consents', c.id], message: `requires ${req}` });
     }
     if (minor && c.minorBlocked && r.consents[c.id]) ctx.addIssue({ code: 'custom', path: ['consents', c.id], message: 'not available to under-18s' });
   }
-  if (minor && (r.contactEmail || r.wantHelp || !r.anonymous)) ctx.addIssue({ code: 'custom', path: ['contactEmail'], message: 'no contact for under-18s' });
-  const needsContact = !r.anonymous || r.wantHelp || instrument.consents.some((c) => c.needsContact && r.consents[c.id]);
-  if (needsContact && !minor && !r.contactEmail) ctx.addIssue({ code: 'custom', path: ['contactEmail'], message: 'required' });
-  if (!needsContact && r.contactEmail) ctx.addIssue({ code: 'custom', path: ['contactEmail'], message: 'not requested' });
   if (r.meta.presentationOrder) for (const [id, order] of Object.entries(r.meta.presentationOrder)) {
     const it = byId.get(id);
     const codes = new Set((it?.options ?? []).map((o) => o.code));

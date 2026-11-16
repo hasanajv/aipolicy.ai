@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from './db.js';
 import { seedCountries } from './countries.js';
+import { seedIntel } from './intel/taxonomy.js';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
 
@@ -17,14 +18,15 @@ export async function migrate(db: Db): Promise<string[]> {
     applied.push(file);
   }
   await seedCountries(db); // reference data, idempotent
+  await seedIntel(db);
   return applied;
 }
 
 // CLI: npm run migrate
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const { loadConfig } = await import('./config.js');
-  const { pgDb } = await import('./db.js');
-  const db = pgDb(loadConfig().databaseUrl);
+  const { openDb } = await import('./open-db.js');
+  const db = await openDb(loadConfig().databaseUrl);
   const applied = await migrate(db);
   console.log(applied.length ? `Applied: ${applied.join(', ')}` : 'Database is up to date.');
   await db.close();

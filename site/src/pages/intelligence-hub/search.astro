@@ -1,0 +1,8 @@
+---
+import HubShell from '../../components/hub/HubShell.astro';
+import Directory from '../../components/hub/Directory.jsx';
+import T from '../../content/hub/ui.json';
+---
+<HubShell title={T.search.title} lede={undefined} section="" noindex>
+  <Directory client:idle view="search" />
+</HubShell>

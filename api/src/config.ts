@@ -13,6 +13,8 @@ export interface Config {
   mail: { smtpUrl?: string; from: string; contactInbox: string };
   consentVersion: string;         // version of the consent text shown on the report form
   reportRetentionMonths: number;
+  registryPublicMin: number;      // public Registry statistics appear only once this many reports may be published
+  registryCellMin: number;        // any public count below this is shown as "fewer than N"
   researchExportToken?: string;   // enables GET /v1/research/export.csv (32+ chars); unset = disabled
   adminUiDir?: string;            // folder with the built admin panel (admin/dist); served at /admin when set
   ai: AiConfig;
@@ -23,7 +25,7 @@ export interface Config {
 export interface AiConfig {
   enabled: boolean;
   order: ('openai' | 'anthropic')[];
-  openai: { apiKey?: string; model?: string; baseUrl?: string; imageModel?: string };
+  openai: { apiKey?: string; model?: string; baseUrl?: string; imageModel?: string; embedModel?: string };
   anthropic: { apiKey?: string; model: string; baseUrl?: string };
 }
 
@@ -70,11 +72,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     mail: { smtpUrl: env.SMTP_URL, from: env.MAIL_FROM ?? 'aipolicy <no-reply@mail.aipolicy.ai>', contactInbox: env.CONTACT_INBOX ?? 'info@aipolicy.ai' },
     consentVersion: env.CONSENT_VERSION ?? 'draft-1',
     reportRetentionMonths: Number(env.REPORT_RETENTION_MONTHS ?? 24),
+    registryPublicMin: Number(env.REGISTRY_PUBLIC_MIN ?? 50),
+    registryCellMin: Number(env.REGISTRY_CELL_MIN ?? 10),
     adminUiDir: env.ADMIN_UI_DIR || undefined,
     ai: {
       enabled: env.AI_ENABLED !== '0',
       order: (env.AI_PROVIDER_ORDER ?? 'openai,anthropic').split(',').map((s) => s.trim()).filter((s): s is 'openai' | 'anthropic' => s === 'openai' || s === 'anthropic'),
-      openai: { apiKey: env.OPENAI_API_KEY || undefined, model: env.OPENAI_MODEL || undefined, baseUrl: env.OPENAI_BASE_URL || undefined, imageModel: env.OPENAI_IMAGE_MODEL || 'gpt-image-2' },
+      openai: { apiKey: env.OPENAI_API_KEY || undefined, model: env.OPENAI_MODEL || undefined, baseUrl: env.OPENAI_BASE_URL || undefined, imageModel: env.OPENAI_IMAGE_MODEL || 'gpt-image-2', embedModel: env.OPENAI_EMBED_MODEL === 'off' ? undefined : env.OPENAI_EMBED_MODEL || 'text-embedding-3-small' },
       anthropic: { apiKey: env.ANTHROPIC_API_KEY || undefined, model: env.ANTHROPIC_MODEL || 'claude-opus-5-5', baseUrl: env.ANTHROPIC_BASE_URL || undefined },
     },
     researchExportToken: env.RESEARCH_EXPORT_TOKEN && env.RESEARCH_EXPORT_TOKEN.length >= 32 ? env.RESEARCH_EXPORT_TOKEN : undefined,

@@ -1,0 +1,10 @@
+---
+// Public pre-registration of a study (?s=<slug>).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExperimentProtocol from '../../components/ExperimentProtocol.jsx';
+---
+<BaseLayout title="Study pre-registration — aipolicy Research" description="The research question, hypotheses and analysis plan of an aipolicy study, fixed before fieldwork." noindex>
+  <section style="max-width:1240px; margin:0 auto; padding:56px 32px 120px;">
+    <ExperimentProtocol client:load />
+  </section>
+</BaseLayout>

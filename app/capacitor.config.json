@@ -3,10 +3,30 @@
   "appName": "aipolicy",
   "webDir": "../site/app-dist",
   "backgroundColor": "#F6F3EC",
-  "server": { "androidScheme": "https" },
-  "android": { "allowMixedContent": false },
-  "ios": { "contentInset": "never", "backgroundColor": "#F6F3EC" },
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F6F3EC"
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 0 }
+    "SplashScreen": {
+      "launchShowDuration": 0
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "version": "shell-1",
+      "resetWhenUpdate": true,
+      "appReadyTimeout": 10000,
+      "autoDeleteFailed": true,
+      "autoDeletePrevious": true,
+      "updateUrl": "",
+      "channelUrl": "",
+      "statsUrl": ""
+    }
   }
 }

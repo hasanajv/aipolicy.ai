@@ -46,6 +46,29 @@ PUBLIC_API_BASE=https://api.aipolicy.ai npm run sync
 
 `https://localhost` is the Android WebView origin and `capacitor://localhost` the iOS one.
 
+## Live updates (website changes reach installed apps)
+
+Admin-panel content (news, Hub, Registry, newsletter, research) is always live in the app, because it comes from the API. Live updates cover the rest: the website's design, fixed text and new pages.
+
+- **Publishing:** `npm run build` in `site/` builds the website and the app version together. It writes `dist/app-update/manifest.json` and `dist/app-update/<version>.zip`, so publishing the website also publishes the app update.
+- **On the phone:** a few seconds after start (and on return after 6 hours), the app reads the manifest. If the version differs, it downloads the zip in the background and checks its SHA-256.
+- **When it switches:** after the app is closed, or after it has been in the background for more than 30 minutes, so a survey in progress is never interrupted. Offline, the app keeps working with the version it has.
+- **Safety:** if a new version fails to start within 10 seconds, the app rolls back to the previous one. The plugin (`@capgo/capacitor-updater`, open source) runs in manual mode with every Capgo address set to empty: no update checks, statistics or channels go to Capgo; the app talks only to aipolicy.ai.
+- **Native changes:** when you add or change a native plugin, raise `plugins.CapacitorUpdater.version` in `capacitor.config.json` (`shell-1` → `shell-2`) and release the app in the stores. Apps still on the old shell stop taking live updates until people install the store version, so they never load code their app cannot run.
+- **Store rules:** both stores allow downloading web content (HTML, CSS, JavaScript) that keeps the app's purpose. Store builds still go through review as usual.
+
+## Website ↔ app links
+
+- **Download button:** on Android it opens the installed app, or the Play Store if it is not installed. On iPhone it opens the App Store page, which shows "Open" when the app is installed. On a computer it shows the QR code page.
+- **Safari banner:** on iPhone, Safari shows its own banner on every aipolicy.ai page, with "Open" (installed) or "Get" (not installed).
+- **Shared links:** aipolicy.ai links tapped in e-mail, chat or search open the same page in the app (`/news/<slug>/` opens as `/news/article/?slug=<slug>`).
+- **To turn it on:** fill four values in `site/src/content/app-promo.json`, then rebuild the website and run `npm run sync`.
+  - `iosUrl`: the App Store link.
+  - `androidUrl`: the Play Store link.
+  - `appleTeamId`: from developer.apple.com, under Membership.
+  - `androidCertSha256`: from Play Console, under Setup, then App signing.
+- **What the build does:** it writes `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`, which Apple and Google check. The app side is already set up (`App.entitlements`, the Android `intent-filter`, the `@capacitor/app` plugin).
+
 ## Store checklist (owner)
 
 - Apple Developer account (€99/yr) and Google Play Console account ($25 once), in the institute's legal name.

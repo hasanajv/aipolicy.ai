@@ -1,0 +1,14 @@
+---
+import NewsLayout from '../../layouts/NewsLayout.astro';
+import NewsList from '../../components/news/NewsList.jsx';
+import U from '../../content/news/ui.json';
+---
+<NewsLayout title={`${U.search.title} — ${U.name}`} description={U.search.intro} noindex compact>
+  <div class="np-wrap">
+    <header class="np-pagehead">
+      <h1 class="np-pagehead__title">{U.search.title}</h1>
+      <p class="np-pagehead__dek">{U.search.intro}</p>
+    </header>
+    <NewsList client:load search />
+  </div>
+</NewsLayout>

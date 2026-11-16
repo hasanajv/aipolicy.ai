@@ -1,0 +1,21 @@
+---
+// The public archive of AIPolicy Weekly: every edition sent to subscribers (GET /v1/newsletter/editions).
+// Wording: content/weekly/ui.json (DRAFT, listed in docs/NEWS-WORDING.md).
+import WeeklyLayout from '../../layouts/WeeklyLayout.astro';
+import { WeeklyArchive } from '../../components/weekly/Weekly.jsx';
+import NewsSignup from '../../components/news/NewsSignup.jsx';
+import W from '../../content/weekly/ui.json';
+---
+<WeeklyLayout title={`${W.archiveTitle} — aipolicy`} description={W.archiveIntro}>
+  <div class="wk-wrap">
+    <header class="wk-mast wk-mast--page">
+      <h1 class="wk-mast__name">{W.name}</h1>
+      <p class="wk-mast__tag">{W.tagline}</p>
+    </header>
+    <p class="wk-pageintro">{W.archiveIntro}</p>
+    <div class="wk-grid">
+      <WeeklyArchive client:load />
+      <aside><NewsSignup client:visible compact /></aside>
+    </div>
+  </div>
+</WeeklyLayout>

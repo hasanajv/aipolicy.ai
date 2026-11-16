@@ -14,7 +14,7 @@ const field = "width:100%; box-sizing:border-box; font-family:'Sora'; font-size:
     <form data-delete-form style="display:flex; flex-direction:column; gap:16px; border:1px solid #DCD6C8; padding:28px; background:#EFEAE0;">
       <div>
         <label for="ref-id" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">{m.label}</label>
-        <input id="ref-id" name="ref" required autocomplete="off" spellcheck="false" placeholder={m.placeholder} style={`${field} background:#F6F3EC; font-family:'SF Mono','Roboto Mono',monospace; letter-spacing:0.03em;`} />
+        <input type="text" id="ref-id" name="ref" required autocomplete="off" spellcheck="false" placeholder={m.placeholder} style={`${field} background:#F6F3EC; font-family:'SF Mono','Roboto Mono',monospace; letter-spacing:0.03em;`} />
       </div>
       <label style="display:flex; align-items:flex-start; gap:10px; font-size:14px; color:#3A3F4B;"><input type="checkbox" name="confirm" required style="margin-top:3px;" />{m.confirm}</label>
       <p data-error role="alert" hidden style="font-size:14.5px; color:#B23B2E; margin:0;"></p>

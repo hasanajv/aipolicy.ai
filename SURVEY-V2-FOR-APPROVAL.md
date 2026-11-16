@@ -1,5 +1,7 @@
 # Report AI Bias — survey v2: wording for your approval
 
+> **Superseded on 16 Nov 2026.** The final form (codebook 3.0.0) is live; its wording is listed in `REGISTRY-WORDING.md`. The survey section below is kept for the record.
+
 Preview: open the Report AI Bias page in the preview and use the dark button at the bottom right ("open draft survey v2"). Every new piece of wording is marked **NEW** on that page.
 
 Nothing below is on the live form yet. The live form keeps its current wording until you approve. If you approve, I will switch the page over and add a dated Changelog entry (rule 7).

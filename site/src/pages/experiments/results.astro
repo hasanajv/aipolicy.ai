@@ -1,0 +1,10 @@
+---
+// Published results of a closed study (?s=<slug>).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExperimentResults from '../../components/ExperimentResults.jsx';
+---
+<BaseLayout title="Study results — aipolicy Research" description="Results of an aipolicy study, with 95% confidence intervals." noindex>
+  <section style="max-width:1240px; margin:0 auto; padding:56px 32px 120px;">
+    <ExperimentResults client:load />
+  </section>
+</BaseLayout>

@@ -1,206 +1,50 @@
+// Research → one study in the Experiments Lab: overview and fieldwork, protocol (pre-registration), design,
+// preview & share, respondents, results (with statistics and publishing) and history.
 import { useState, useEffect } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Button, Dialog, Field, Tabs, Icon, ExpPill, EXP_STATUS, ago, fmtDate, toast, errText, saveBlob } from '../ui.jsx';
-import { Pager } from '../ui.jsx';
-
-const TYPES = {
-  single: { label: 'One choice', hint: 'Pick one option' },
-  multi: { label: 'Several choices', hint: 'Tick all that apply' },
-  scale: { label: 'Rating scale', hint: 'A number between two labelled ends' },
-  text: { label: 'Short answer', hint: 'A few words' },
-  longtext: { label: 'Long answer', hint: 'A paragraph' },
-};
-const slug = (s, fallback) => (s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || fallback;
-const unique = (base, taken) => { let x = base, i = 2; while (taken.has(x)) x = `${base.slice(0, 21)}_${i++}`; taken.add(x); return x; };
-
-/** Gives every question and option a stable, readable column name for the data file. Safe while in draft (no data yet). */
-function normalise(design) {
-  const qids = new Set();
-  return {
-    conditions: design.conditions.map((c, i) => ({ ...c, id: c.id || 'abcdef'[i] })),
-    questions: design.questions.map((q, i) => {
-      const id = unique(/^[a-z0-9][a-z0-9_-]*$/.test(q.id || '') ? q.id : slug(q.prompt.split(/\s+/).slice(0, 3).join(' '), `q${i + 1}`), qids);
-      const codes = new Set();
-      const out = { ...q, id, help: q.help || '', conditions: q.conditions || [] };
-      if (q.type === 'single' || q.type === 'multi') out.options = (q.options || []).filter((o) => o.label.trim()).map((o, j) => ({ code: unique(slug(o.label, `o${j + 1}`), codes), label: o.label.trim() }));
-      else delete out.options;
-      if (q.type === 'scale') out.scale = q.scale || { min: 1, max: 7, minLabel: '', maxLabel: '' }; else delete out.scale;
-      if (q.type !== 'single' && q.type !== 'multi') out.randomize = false;
-      return out;
-    }),
-  };
-}
-
-function QuestionCard({ q, i, total, versions, locked, onChange, onMove, onDelete }) {
-  const set = (patch) => onChange({ ...q, ...patch });
-  const opts = q.options || [];
-  return (
-    <div class="card card__pad stack" style="gap:12px">
-      <div class="row" style="justify-content:space-between">
-        <strong>Question {i + 1}</strong>
-        {!locked && <div class="row" style="gap:4px">
-          <button type="button" class="x" aria-label="Move up" disabled={i === 0} onClick={() => onMove(-1)}><Icon name="up" size={18} /></button>
-          <button type="button" class="x" aria-label="Move down" disabled={i === total - 1} onClick={() => onMove(1)}><Icon name="down" size={18} /></button>
-          <button type="button" class="x" aria-label="Delete question" onClick={onDelete}><Icon name="trash" size={18} /></button>
-        </div>}
-      </div>
-      <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:12px">
-        <Field label="Question"><textarea class="textarea" style="min-height:60px" disabled={locked} value={q.prompt} onInput={(e) => set({ prompt: e.currentTarget.value })} /></Field>
-        <Field label="Type"><select class="select" disabled={locked} value={q.type} onChange={(e) => {
-          const type = e.currentTarget.value;
-          set({ type, options: (type === 'single' || type === 'multi') ? (opts.length ? opts : [{ code: '', label: '' }, { code: '', label: '' }]) : undefined, scale: type === 'scale' ? (q.scale || { min: 1, max: 7, minLabel: '', maxLabel: '' }) : undefined });
-        }}>{Object.entries(TYPES).map(([k, t]) => <option value={k}>{t.label}</option>)}</select></Field>
-      </div>
-      <Field label="Help text (optional)"><input class="input" disabled={locked} value={q.help || ''} onInput={(e) => set({ help: e.currentTarget.value })} /></Field>
-      {(q.type === 'single' || q.type === 'multi') && (
-        <div class="stack" style="gap:8px">
-          <span style="font-size:13px; font-weight:600">Answer options</span>
-          {opts.map((o, j) => (
-            <div class="row" style="flex-wrap:nowrap">
-              <input class="input" aria-label={`Option ${j + 1}`} disabled={locked} value={o.label} onInput={(e) => set({ options: opts.map((x, k) => (k === j ? { ...x, label: e.currentTarget.value } : x)) })} />
-              {!locked && <button type="button" class="x" aria-label={`Remove option ${j + 1}`} disabled={opts.length <= 2} onClick={() => set({ options: opts.filter((_, k) => k !== j) })}><Icon name="x" size={16} /></button>}
-            </div>
-          ))}
-          {!locked && opts.length < 15 && <div><Button size="sm" variant="ghost" onClick={() => set({ options: [...opts, { code: '', label: '' }] })}><Icon name="plus" size={15} />Add option</Button></div>}
-          <label class="check"><input type="checkbox" disabled={locked} checked={!!q.randomize} onChange={(e) => set({ randomize: e.currentTarget.checked })} />Shuffle the order for each respondent (reduces order bias)</label>
-        </div>
-      )}
-      {q.type === 'scale' && (
-        <div class="grid grid--4" style="gap:10px">
-          <Field label="From"><select class="select" disabled={locked} value={q.scale.min} onChange={(e) => set({ scale: { ...q.scale, min: Number(e.currentTarget.value) } })}><option value="0">0</option><option value="1">1</option></select></Field>
-          <Field label="To"><select class="select" disabled={locked} value={q.scale.max} onChange={(e) => set({ scale: { ...q.scale, max: Number(e.currentTarget.value) } })}>{[3, 4, 5, 6, 7, 9, 10, 11].map((n) => <option value={n}>{n}</option>)}</select></Field>
-          <Field label="Label at the low end"><input class="input" disabled={locked} value={q.scale.minLabel} onInput={(e) => set({ scale: { ...q.scale, minLabel: e.currentTarget.value } })} placeholder="e.g. Very unfair" /></Field>
-          <Field label="Label at the high end"><input class="input" disabled={locked} value={q.scale.maxLabel} onInput={(e) => set({ scale: { ...q.scale, maxLabel: e.currentTarget.value } })} placeholder="e.g. Very fair" /></Field>
-        </div>
-      )}
-      {(q.type === 'text' || q.type === 'longtext') && <div class="notice notice--warn"><Icon name="alert" size={16} />Free text can contain personal details. Ask only what you need, and remind people not to name themselves or others.</div>}
-      <div class="row" style="gap:18px">
-        <label class="check"><input type="checkbox" disabled={locked} checked={q.required !== false} onChange={(e) => set({ required: e.currentTarget.checked })} />Answer required</label>
-        {versions.length > 1 && <div class="row" style="gap:10px"><span class="muted" style="font-size:13px">Shown in:</span>
-          {versions.map((v) => {
-            const all = !(q.conditions || []).length, on = all || q.conditions.includes(v.id);
-            return <label class="check" style="align-items:center"><input type="checkbox" disabled={locked} checked={on} onChange={(e) => {
-              let next = all ? versions.map((x) => x.id) : [...q.conditions];
-              next = e.currentTarget.checked ? [...new Set([...next, v.id])] : next.filter((x) => x !== v.id);
-              set({ conditions: next.length === versions.length ? [] : next });
-            }} />{v.name}</label>;
-          })}
-        </div>}
-      </div>
-    </div>
-  );
-}
-
-function Preview({ e, versionId }) {
-  const v = e.design.conditions.find((c) => c.id === versionId) || e.design.conditions[0];
-  const qs = e.design.questions.filter((q) => !(q.conditions || []).length || q.conditions.includes(v.id));
-  return (
-    <div class="card card__pad stack" style="max-width:680px; gap:18px">
-      <div><div class="muted" style="font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase">Experiment · about {e.minutes} min</div><h2 style="font-size:22px; margin-top:4px">{e.title}</h2><p class="muted" style="margin:6px 0 0">{e.summary || 'No description yet.'}</p></div>
-      <div class="notice notice--info" style="white-space:pre-wrap"><Icon name="shield" size={16} /><span>{e.consent_text || 'No consent text yet.'}</span></div>
-      {v.intro && <div class="story">{v.intro}</div>}
-      {qs.map((q, i) => (
-        <fieldset style="border:0; padding:0; margin:0" class="stack">
-          <legend style="font-weight:600; margin-bottom:6px">{i + 1}. {q.prompt}{q.required !== false ? '' : <span class="muted" style="font-weight:400"> (optional)</span>}</legend>
-          {q.help && <small class="muted">{q.help}</small>}
-          {(q.type === 'single' || q.type === 'multi') && (q.options || []).map((o) => <label class="check"><input type={q.type === 'single' ? 'radio' : 'checkbox'} name={`pv-${q.id}`} />{o.label}</label>)}
-          {q.type === 'scale' && <div class="row" style="gap:6px; flex-wrap:wrap; align-items:center"><span class="muted" style="font-size:12.5px">{q.scale.minLabel}</span>
-            {Array.from({ length: q.scale.max - q.scale.min + 1 }, (_, k) => <label class="chip" style="padding:6px 11px"><input type="radio" name={`pv-${q.id}`} class="sr" />{q.scale.min + k}</label>)}
-            <span class="muted" style="font-size:12.5px">{q.scale.maxLabel}</span></div>}
-          {q.type === 'text' && <input class="input" aria-label={q.prompt} />}
-          {q.type === 'longtext' && <textarea class="textarea" aria-label={q.prompt} />}
-        </fieldset>
-      ))}
-      <div><Button variant="primary" disabled>Submit (preview)</Button></div>
-    </div>
-  );
-}
-
-function ResponseTable({ e }) {
-  const [page, setPage] = useState(1);
-  const { data, loading } = useLoad(`/experiments/${e.id}/responses?page=${page}`);
-  if (loading && !data) return <div class="card"><Loading /></div>;
-  if (!data?.total) return null;
-  return (
-    <div class="card">
-      <div class="card__head"><h2>Responses ({data.total})</h2></div>
-      <div class="table-wrap" tabIndex={0} role="region" aria-label="Responses — scroll sideways for more">
-        <table class="t"><thead><tr><th>#</th><th>Version</th><th>Month</th>{data.questions.map((q) => <th title={q.prompt}>{q.id}</th>)}</tr></thead>
-          <tbody>{data.items.map((r) => <tr><td>{r.n}</td><td>{r.version}</td><td>{r.month}</td>{data.questions.map((q) => <td style="max-width:280px">{r.answers[q.id] ?? <span class="muted">—</span>}</td>)}</tr>)}</tbody></table>
-      </div>
-      <Pager page={page} total={data.total} pageSize={data.pageSize} onPage={setPage} />
-    </div>
-  );
-}
-
-function Results({ e }) {
-  const { data, loading } = useLoad(`/experiments/${e.id}/results`);
-  const [busy, setBusy] = useState(false);
-  if (loading && !data) return <div class="card"><Loading /></div>;
-  if (!data) return null;
-  const download = async (ext) => { setBusy(ext); const r = await api('GET', `/experiments/${e.id}/responses.${ext}`, undefined, { file: true }); setBusy(false); if (!r.ok) return toast(errText(r), 'bad'); saveBlob(r); };
-  const name = Object.fromEntries(data.versions.map((v) => [v.id, v.name]));
-  const pct = Math.min(100, Math.round((data.total / Math.max(1, data.target)) * 100));
-  return (
-    <div class="stack">
-      <div class="grid grid--4">
-        <div class="card card__pad stat"><strong>{data.total}</strong><span>responses ({pct}% of {data.target})</span></div>
-        {data.versions.map((v) => <div class="card card__pad stat"><strong>{v.n}</strong><span>{v.name}</span></div>)}
-      </div>
-      <div class="row"><Button variant="primary" loading={busy === 'xlsx'} disabled={!data.total} onClick={() => download('xlsx')}><Icon name="download" size={16} />Download Excel workbook</Button>
-        <Button loading={busy === 'csv'} disabled={!data.total} onClick={() => download('csv')}>CSV (codes only)</Button>
-        <span class="muted" style="font-size:12.5px">Excel: responses with answer labels, summary per question and version, codebook, daily counts and the change log. Rows are shuffled; dates by month only. Every download is recorded.</span></div>
-      {!data.total ? <div class="card card__pad muted">No responses yet. Results appear here as they arrive.</div> : data.questions.map((q, i) => (
-        <section class="card">
-          <div class="card__head"><h2 style="font-size:15px">{i + 1}. {q.prompt}</h2><span class="tag">{TYPES[q.type].label}</span></div>
-          <div class="card__pad stack">
-            {q.type === 'scale' && q.perVersion.filter((p) => p.mean != null).length >= 2 && (() => {
-              const [a, b] = q.perVersion.filter((p) => p.mean != null);
-              const diff = b.mean - a.mean;
-              return <div class="notice notice--info"><Icon name="chart" size={16} /><span><strong>{name[b.version]}</strong> averages <strong>{Math.abs(diff).toFixed(2)} {diff < 0 ? 'lower' : diff > 0 ? 'higher' : 'the same'}</strong> than {name[a.version]}. Descriptive only — run the pre-registered test on the downloaded data before drawing conclusions.</span></div>;
-            })()}
-            {q.perVersion.map((pv) => (
-              <div class="stack" style="gap:6px">
-                {data.versions.length > 1 && <strong style="font-size:13px">{name[pv.version]} <span class="muted" style="font-weight:400">· {pv.answered} answered</span></strong>}
-                {(q.type === 'single' || q.type === 'multi' || q.type === 'scale') && Object.entries(pv.counts).map(([code, n]) => {
-                  const label = q.type === 'scale' ? code : q.options.find((o) => o.code === code)?.label ?? code;
-                  const share = pv.answered ? Math.round((n / pv.answered) * 100) : 0;
-                  return <div class="row" style="flex-wrap:nowrap; gap:10px; font-size:13px"><span style="width:38%; min-width:90px">{label}</span><div style="flex:1; height:12px; background:var(--paper-2); border-radius:4px; overflow:hidden"><div style={`height:100%; width:${share}%; background:var(--red-dark)`} /></div><span class="muted" style="width:70px; text-align:right; font-variant-numeric:tabular-nums">{n} · {share}%</span></div>;
-                })}
-                {q.type === 'scale' && pv.mean != null && <div class="muted" style="font-size:13px">Average <strong style="color:var(--ink)">{pv.mean.toFixed(2)}</strong>{pv.sd != null ? ` (SD ${pv.sd.toFixed(2)})` : ''} on {q.scale.min}–{q.scale.max}</div>}
-                {(q.type === 'text' || q.type === 'longtext') && (pv.texts.length ? <ul style="margin:0; padding-left:18px">{pv.texts.slice(0, 20).map((t) => <li>{t}</li>)}</ul> : <span class="muted">No answers.</span>)}
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
-  );
-}
+import { api, useLoad, PageHeader, Loading, Button, Dialog, Field, Tabs, Icon, ExpPill, EXP_STATUS, ago, fmtDate, toast, errText } from '../ui.jsx';
+import { QuestionEditor, TYPES, newQuestion, normaliseDesign } from './lab/QuestionEditor.jsx';
+import { Fieldwork, Share, Respondents, Results, Settings } from './lab/LabPanels.jsx';
+import { FormatBadge } from './lab/common.jsx';
 
 export default function ExperimentDetail({ id, me }) {
   const { data: e, loading, reload } = useLoad(`/experiments/${id}`);
-  const [tab, setTab] = useState('protocol');
+  const [tab, setTab] = useState(null);
   const [draft, setDraft] = useState(null);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
   const [dialog, setDialog] = useState(null); // { action, title, text, needsNote }
   const [note, setNote] = useState('');
   const [missing, setMissing] = useState([]);
-  const [pv, setPv] = useState('');
+  const [amending, setAmending] = useState(false);
+  const [reason, setReason] = useState('');
+  const [launch, setLaunch] = useState({ mode: 'full', email: false, banner: true, news: true, pilot: 'keep' });
 
-  useEffect(() => { if (e) { setDraft({ title: e.title, summary: e.summary, question: e.question, hypotheses: e.hypotheses, analysis_plan: e.analysis_plan, target_n: e.target_n, minutes: e.minutes, jurisdictions: e.jurisdictions, consent_text: e.consent_text, thanks_text: e.thanks_text, design: e.design }); setDirty(false); } }, [e]);
+  useEffect(() => { if (e) { setAmending(false); setDraft({ title: e.title, summary: e.summary, question: e.question, hypotheses: e.hypotheses, analysis_plan: e.analysis_plan, target_n: e.target_n, minutes: e.minutes, jurisdictions: e.jurisdictions, consent_text: e.consent_text, thanks_text: e.thanks_text, design: e.design }); setDirty(false); } }, [e]);
   useEffect(() => { const warn = (x) => { if (dirty) { x.preventDefault(); x.returnValue = ''; } }; addEventListener('beforeunload', warn); return () => removeEventListener('beforeunload', warn); }, [dirty]);
 
   if (loading && !e) return <div class="card"><Loading rows={8} /></div>;
   if (!e || !draft) return <div class="card card__pad">Experiment not found. <a href="#/experiments">Back</a></div>;
-  const locked = e.status !== 'draft';
+  const canAmend = ['approved', 'live', 'paused'].includes(e.status);
+  const locked = e.status !== 'draft' && !amending;
+  const keepIds = amending && e.status !== 'approved' ? new Set(e.design.questions.map((q) => q.id)) : null;
+  const keepVersions = amending && e.status !== 'approved' ? new Set(e.design.conditions.map((v) => v.id)) : null;
+  const pilot = e.status === 'live' && e.phase === 'soft';
+  const fielded = ['live', 'paused', 'closed'].includes(e.status);
+  const current = tab ?? (fielded ? 'overview' : 'protocol');
   const set = (patch) => { setDraft({ ...draft, ...patch }); setDirty(true); };
   const setDesign = (patch) => set({ design: { ...draft.design, ...patch } });
 
+  const body = () => ({ ...draft, design: normaliseDesign({ format: 'survey', settings: { profile: false, showResults: true }, ...draft.design }), target_n: Number(draft.target_n), minutes: Number(draft.minutes) });
+  const amend = async () => {
+    setBusy('amend');
+    const r = await api('POST', `/experiments/${e.id}/amend`, { reason: reason.trim(), changes: body() });
+    setBusy('');
+    if (!r.ok) return toast(r.data?.error === 'no_changes' ? 'Nothing has changed.' : r.data?.error === 'incompatible_change' ? 'A live study must keep its versions and questions, so earlier answers stay comparable. Duplicate it for a bigger change.' : r.data?.error === 'invalid' && r.data.fields?.includes('reason') ? 'Give a reason of at least 10 characters.' : r.data?.messages?.[0] ? `Check: ${r.data.messages[0]}` : errText(r), 'bad');
+    toast(`Saved as protocol version ${r.data.version}`); setDialog(null); setReason(''); setDirty(false); setAmending(false); reload();
+  };
   const save = async () => {
     setBusy('save');
-    const body = { ...draft, design: normalise(draft.design), target_n: Number(draft.target_n), minutes: Number(draft.minutes) };
-    const r = await api('PUT', `/experiments/${e.id}`, body);
+    const r = await api('PUT', `/experiments/${e.id}`, body());
     setBusy('');
     if (!r.ok) return toast(r.data?.messages?.[0] ? `Check: ${r.data.messages[0]}` : errText(r), 'bad');
     toast('Saved'); setDirty(false); reload();
@@ -210,9 +54,9 @@ export default function ExperimentDetail({ id, me }) {
     setBusy(action);
     const r = await api('POST', `/experiments/${e.id}/${action}`, body);
     setBusy('');
-    if (!r.ok) { if (r.data?.missing) { setMissing(r.data.missing); setTab('protocol'); } toast(errText(r), 'bad'); return false; }
+    if (!r.ok) { if (r.data?.missing) { setMissing(r.data.missing); setTab('protocol'); } toast(r.data?.error === 'second_person_required' ? 'You changed the plan during the pilot, so someone else must start the full launch (four-eyes).' : errText(r), 'bad'); return false; }
     setMissing([]); setDialog(null); setNote('');
-    toast({ submit: 'Sent for review', approve: 'Approved — protocol locked', return: 'Returned to draft', launch: 'Live now', pause: 'Paused', close: 'Closed' }[action] || 'Done');
+    toast({ submit: 'Sent for review', approve: 'Approved — protocol locked', return: 'Returned to draft', launch: body?.mode === 'soft' ? 'Soft launch started — share the link with your pilot group' : e.status === 'paused' ? 'Live again' : 'Live now', 'go-full': 'Fully launched', pause: 'Paused', close: 'Closed' }[action] || 'Done');
     if (action === 'duplicate') { location.hash = `#/experiments/${r.data.id}`; return true; }
     reload(); return true;
   };
@@ -224,8 +68,8 @@ export default function ExperimentDetail({ id, me }) {
     review: own ? <span class="muted" style="font-size:13px">Waiting for someone else to review it.</span>
       : <><Button variant="primary" onClick={() => setDialog({ action: 'approve', title: 'Approve and lock the protocol?', text: 'You confirm you checked the research question, hypotheses, analysis plan, consent text and every question. After approval nothing in the protocol can be changed; a fingerprint of it is stored.' })}>Approve</Button>
         <Button onClick={() => setDialog({ action: 'return', title: 'Return with changes requested', text: 'Tell the author what to change. It goes back to draft.', needsNote: true })}>Request changes</Button></>,
-    approved: <Button variant="primary" onClick={() => setDialog({ action: 'launch', title: 'Launch now?', text: 'The study opens to respondents on the website and in the app straight away.' })}>Launch</Button>,
-    live: <><Button onClick={() => step('pause')}>Pause</Button><Button variant="danger" onClick={() => setDialog({ action: 'close', title: 'Close this study?', text: 'No new responses will be accepted. Results stay available. A closed study can’t be reopened — duplicate it for a new round.' })}>Close</Button></>,
+    approved: <Button variant="primary" onClick={() => setDialog({ action: 'launch', title: 'Launch the study', launch: true })}>Launch…</Button>,
+    live: <>{pilot && <Button variant="primary" onClick={() => setDialog({ action: 'go-full', title: 'From pilot to full launch', launch: true })}>Full launch…</Button>}<Button onClick={() => step('pause')}>Pause</Button><Button variant="danger" onClick={() => setDialog({ action: 'close', title: 'Close this study?', text: 'No new responses will be accepted. Results stay available. A closed study can’t be reopened — duplicate it for a new round.' })}>Close</Button></>,
     paused: <><Button variant="primary" onClick={() => step('launch')}>Resume</Button><Button variant="danger" onClick={() => setDialog({ action: 'close', title: 'Close this study?', text: 'No new responses will be accepted. Results stay available.' })}>Close</Button></>,
     closed: null,
   }[e.status];
@@ -233,17 +77,23 @@ export default function ExperimentDetail({ id, me }) {
 
   return (
     <div class="stack" style="gap:18px">
-      <PageHeader back={{ href: '#/experiments', label: 'All experiments' }} title={<span class="row" style="gap:12px">{e.title}<ExpPill s={e.status} /></span>}
-        sub={<>{EXP_STATUS[e.status].help} {e.approved_by && <>Approved by {e.approved_by} on {fmtDate(e.approved_at)}.</>} {['live', 'paused', 'closed'].includes(e.status) && <>{totalResponses} responses so far.</>}</>}
-        actions={<>{actions}<Button variant="ghost" loading={busy === 'duplicate'} onClick={() => step('duplicate')}>Duplicate</Button></>} />
+      <PageHeader back={{ href: '#/experiments', label: 'All experiments' }} title={<span class="row" style="gap:12px">{e.title}<ExpPill s={e.status} /><FormatBadge f={e.design.format} /></span>}
+        sub={<>{pilot ? 'Soft launch: open only to people with the link — not listed or announced yet.' : EXP_STATUS[e.status].help} {e.approved_by && <>Approved by {e.approved_by} on {fmtDate(e.approved_at)}.</>} {['live', 'paused', 'closed'].includes(e.status) && <>{totalResponses} responses so far.</>}</>}
+        actions={<>{actions}{canAmend && !amending && <Button variant="ghost" onClick={() => { setAmending(true); if (!['questions', 'protocol'].includes(current)) setTab('questions'); }}><Icon name="edit" size={15} />Edit</Button>}<Button variant="ghost" loading={busy === 'duplicate'} onClick={() => step('duplicate')}>Duplicate</Button></>} />
 
-      {locked && e.prereg_hash && <div class={`notice ${e.fingerprintOk ? 'notice--info' : 'notice--red'}`}><Icon name="lock" size={18} /><span>Pre-registered protocol, locked on {fmtDate(e.approved_at)}. Fingerprint <code class="kbd">{e.prereg_hash.slice(0, 16)}…</code>{e.fingerprintOk ? ' — matches.' : ' — does NOT match. Do not use these data; duplicate and re-approve.'} To change anything, duplicate the study.</span></div>}
+      {pilot && <div class="notice notice--warn"><Icon name="flask" size={18} /><span><strong>Soft launch (pilot).</strong> Only people with the link can take part; it is not listed on the website or in the app and nobody has been told. {e.pilotResponses} pilot {e.pilotResponses === 1 ? 'answer' : 'answers'} so far — kept apart from the main data. Check them on the Results tab (tick “Include pilot answers”), fix anything with Edit, then start the full launch.</span></div>}
+      {e.invitation && <div class="notice notice--info"><Icon name="mail" size={18} /><span>Study invitation e-mail: {({ queued: 'waiting to be sent', sending: 'being sent', sent: 'sent', failed: 'stopped (the study closed first)' })[e.invitation.status] ?? e.invitation.status} — {e.invitation.recipients} sent{e.invitation.failures ? `, ${e.invitation.failures} failed` : ''}{e.invitation.finished_at ? `, finished ${ago(e.invitation.finished_at)}` : ''}. Only subscribers who said yes to study invitations get it.</span></div>}
+      {amending && <div class="notice notice--warn"><Icon name="edit" size={18} /><span><strong>Editing after approval.</strong> Your changes become protocol version {e.protocol_version + 1}, with a reason that is shown on the public pre-registration.{e.status !== 'approved' && ' Because answers exist, versions and questions cannot be removed — you can reword, add questions and options, and change targets.'} Answers record which version they were given under.</span></div>}
+
+      {locked && e.prereg_hash && <div class={`notice ${e.fingerprintOk ? 'notice--info' : 'notice--red'}`}><Icon name="lock" size={18} /><span>Pre-registered protocol{e.protocol_version > 1 ? ` (version ${e.protocol_version})` : ''}, locked on {fmtDate(e.approved_at)}. Fingerprint <code class="kbd">{e.prereg_hash.slice(0, 16)}…</code>{e.fingerprintOk ? ' — matches.' : ' — does NOT match. Do not use these data; duplicate and re-approve.'} {canAmend ? 'To change it, use Edit: every change becomes a new, public version with a reason.' : 'To run it again, duplicate the study.'}</span></div>}
       {locked && !e.prereg_hash && <div class="notice notice--warn"><Icon name="lock" size={18} />Locked while it is reviewed. If changes are needed, the reviewer returns it to draft.</div>}
       {missing.length > 0 && <div class="notice notice--red" role="alert"><Icon name="alert" size={18} /><span>Before it can be reviewed, add: {missing.join(' · ')}.</span></div>}
 
-      <Tabs value={tab} onChange={setTab} tabs={[{ id: 'protocol', label: 'Protocol' }, { id: 'questions', label: 'Questions', count: draft.design.questions.length }, { id: 'preview', label: 'Preview' }, { id: 'results', label: 'Results', count: totalResponses || null }, { id: 'history', label: 'History' }]} />
+      <Tabs value={current} onChange={setTab} tabs={[...(fielded ? [{ id: 'overview', label: 'Fieldwork' }] : []), { id: 'protocol', label: 'Protocol' }, { id: 'questions', label: 'Design', count: draft.design.questions.length },
+        { id: 'share', label: 'Preview & share' }, ...(fielded ? [{ id: 'respondents', label: 'Respondents', count: totalResponses || null }, { id: 'results', label: 'Results' }] : []), { id: 'history', label: 'History' }]} />
 
-      {tab === 'protocol' && <div class="split">
+      {current === 'overview' && <Fieldwork e={e} />}
+      {current === 'protocol' && <div class="split">
         <section class="card"><div class="card__head"><h2>What respondents see</h2></div><div class="card__pad stack">
           <Field label="Title"><input class="input" disabled={locked} value={draft.title} onInput={(x) => set({ title: x.currentTarget.value })} /></Field>
           <Field label="Description" hint="One short paragraph: what it is about and how long it takes."><textarea class="textarea" disabled={locked} value={draft.summary} onInput={(x) => set({ summary: x.currentTarget.value })} /></Field>
@@ -262,45 +112,75 @@ export default function ExperimentDetail({ id, me }) {
           <Field label="Analysis plan" hint="Which comparison, which test, what counts as a result, how you handle exclusions."><textarea class="textarea" style="min-height:120px" disabled={locked} value={draft.analysis_plan} onInput={(x) => set({ analysis_plan: x.currentTarget.value })} /></Field>
         </div></section>
       </div>}
+      {current === 'protocol' && e.amendments?.length > 0 && <section class="card"><div class="card__head"><h2>Changes after approval</h2><span class="muted" style="font-size:12.5px">Public on the pre-registration page</span></div>
+        <ul class="activity">{e.amendments.map((a) => <li style="flex-direction:column; gap:2px"><span><strong>Version {a.version}</strong> · {a.amended_by} · changed {a.changed.join(', ').replace('design', 'questions')}</span><span class="muted">“{a.reason}”</span><time class="muted" style="margin:0; font-size:12px">{fmtDate(a.at)}</time></li>)}</ul></section>}
 
-      {tab === 'questions' && <div class="stack">
+      {current === 'questions' && <div class="stack">
+        <Settings design={draft.design} locked={locked} onChange={setDesign} />
         <section class="card"><div class="card__head"><h2>Versions</h2><span class="muted" style="font-size:12.5px">Each respondent is randomly given one — the numbers stay balanced</span></div><div class="card__pad stack">
           {draft.design.conditions.map((v, i) => (
             <div class="stack" style="gap:8px; padding-bottom:12px; border-bottom:1px solid var(--rule-2)">
               <div class="row" style="flex-wrap:nowrap"><Field label={`Version ${i + 1} name`}><input class="input" disabled={locked} value={v.name} onInput={(x) => setDesign({ conditions: draft.design.conditions.map((c, k) => (k === i ? { ...c, name: x.currentTarget.value } : c)) })} /></Field>
-                {!locked && draft.design.conditions.length > 1 && <button type="button" class="x" style="margin-top:22px" aria-label={`Remove version ${i + 1}`} onClick={() => setDesign({ conditions: draft.design.conditions.filter((_, k) => k !== i), questions: draft.design.questions.map((q) => ({ ...q, conditions: (q.conditions || []).filter((c) => c !== v.id) })) })}><Icon name="trash" size={18} /></button>}</div>
+                {!locked && draft.design.conditions.length > 1 && !keepVersions?.has(v.id) && <button type="button" class="x" style="margin-top:22px" aria-label={`Remove version ${i + 1}`} onClick={() => setDesign({ conditions: draft.design.conditions.filter((_, k) => k !== i), questions: draft.design.questions.map((q) => ({ ...q, conditions: (q.conditions || []).filter((c) => c !== v.id) })) })}><Icon name="trash" size={18} /></button>}</div>
               <Field label="What this version shows first (optional)" hint="For a scenario experiment: the scenario. Keep versions identical except for the detail you test."><textarea class="textarea" disabled={locked} value={v.intro} onInput={(x) => setDesign({ conditions: draft.design.conditions.map((c, k) => (k === i ? { ...c, intro: x.currentTarget.value } : c)) })} /></Field>
             </div>
           ))}
           {!locked && draft.design.conditions.length < 6 && <div><Button size="sm" onClick={() => { const ids = draft.design.conditions.map((c) => c.id); const id = 'abcdef'.split('').find((l) => !ids.includes(l)); setDesign({ conditions: [...draft.design.conditions, { id, name: `Version ${String.fromCharCode(64 + draft.design.conditions.length + 1)}`, intro: '' }] }); }}><Icon name="plus" size={15} />Add a version</Button></div>}
         </div></section>
-        {draft.design.questions.map((q, i) => <QuestionCard q={q} i={i} total={draft.design.questions.length} versions={draft.design.conditions} locked={locked}
+        {draft.design.questions.map((q, i) => <QuestionEditor q={q} i={i} total={draft.design.questions.length} versions={draft.design.conditions} earlier={draft.design.questions.slice(0, i)} locked={locked} keep={!!keepIds?.has(q.id)}
           onChange={(nq) => setDesign({ questions: draft.design.questions.map((x, k) => (k === i ? nq : x)) })}
           onMove={(d) => { const qs = draft.design.questions.slice(); [qs[i], qs[i + d]] = [qs[i + d], qs[i]]; setDesign({ questions: qs }); }}
           onDelete={() => setDesign({ questions: draft.design.questions.filter((_, k) => k !== i) })} />)}
-        {!locked && <div class="card card__pad row" style="gap:8px"><span class="muted" style="font-size:13px; margin-right:6px">Add a question:</span>
-          {Object.entries(TYPES).map(([k, t]) => <Button size="sm" title={t.hint} onClick={() => setDesign({ questions: [...draft.design.questions, { id: '', type: k, prompt: '', help: '', required: true, conditions: [], randomize: false, ...(k === 'single' || k === 'multi' ? { options: [{ code: '', label: '' }, { code: '', label: '' }] } : {}), ...(k === 'scale' ? { scale: { min: 1, max: 7, minLabel: '', maxLabel: '' } } : {}) }] })}><Icon name="plus" size={14} />{t.label}</Button>)}
-        </div>}
+        {!locked && <div class="card card__pad stack" style="gap:10px"><span class="muted" style="font-size:13px">Add a question or game:</span><div class="row" style="gap:8px">
+          {Object.entries(TYPES).map(([k, t]) => <Button size="sm" title={t.hint} onClick={() => setDesign({ questions: [...draft.design.questions, newQuestion(k)] })}><Icon name="plus" size={14} />{t.label}</Button>)}
+        </div></div>}
       </div>}
 
-      {tab === 'preview' && <div class="stack">
-        {draft.design.conditions.length > 1 && <div class="chips" role="group" aria-label="Preview version">{draft.design.conditions.map((v) => <button type="button" class="chip" aria-pressed={(pv || draft.design.conditions[0].id) === v.id} onClick={() => setPv(v.id)}>{v.name}</button>)}</div>}
-        <Preview e={{ ...e, ...draft }} versionId={pv || draft.design.conditions[0].id} />
-      </div>}
+      {current === 'share' && <Share e={e} />}
+      {current === 'respondents' && <Respondents e={e} />}
+      {current === 'results' && <Results e={e} />}
 
-      {tab === 'results' && <><Results e={e} /><div style="margin-top:16px"><ResponseTable e={e} /></div></>}
+      {current === 'history' && <section class="card"><ul class="activity">{e.events.map((x) => <li style="flex-direction:column; gap:2px"><span><strong>{x.actor}</strong> · {({ created: 'created it', submit: 'sent it for review', return: 'requested changes', approve: 'approved it (protocol locked)', launch: 'launched it', 'go-full': 'started the full launch', amend: 'changed the protocol', 'pilot-discarded': 'discarded the pilot answers', invite: 'sent study invitations', pause: 'paused it', close: 'closed it', 'preview-link': 'changed the preview link', 'publish-results': 'published the results', 'unpublish-results': 'took the results offline' })[x.action] || x.action}</span>{x.note && <span class="muted">“{x.note}”</span>}<time class="muted" style="margin:0; font-size:12px">{ago(x.at)}</time></li>)}</ul></section>}
 
-      {tab === 'history' && <section class="card"><ul class="activity">{e.events.map((x) => <li style="flex-direction:column; gap:2px"><span><strong>{x.actor}</strong> · {({ created: 'created it', submit: 'sent it for review', return: 'requested changes', approve: 'approved it (protocol locked)', launch: 'launched it', pause: 'paused it', close: 'closed it' })[x.action] || x.action}</span>{x.note && <span class="muted">“{x.note}”</span>}<time class="muted" style="margin:0; font-size:12px">{ago(x.at)}</time></li>)}</ul></section>}
+      {!amending && !locked && dirty && <div style="position:sticky; bottom:16px; z-index:20" class="card card__pad row"><Icon name="info" size={18} /><span>You have unsaved changes.</span><span class="spacer" /><Button variant="ghost" onClick={() => { setDirty(false); reload(); }}>Discard</Button><Button variant="primary" loading={busy === 'save'} onClick={save}>Save changes</Button></div>}
+      {amending && <div style="position:sticky; bottom:16px; z-index:20" class="card card__pad row"><Icon name="edit" size={18} /><span>{dirty ? 'Changes not saved yet.' : 'Editing — make your changes, then save them as a new version.'}</span><span class="spacer" /><Button variant="ghost" onClick={() => { setDirty(false); setAmending(false); reload(); }}>Cancel</Button><Button variant="primary" disabled={!dirty} onClick={() => setDialog({ action: 'amend', title: `Save as protocol version ${e.protocol_version + 1}` })}>Save as new version…</Button></div>}
 
-      {!locked && dirty && <div style="position:sticky; bottom:16px; z-index:20" class="card card__pad row"><Icon name="info" size={18} /><span>You have unsaved changes.</span><span class="spacer" /><Button variant="ghost" onClick={() => { setDirty(false); reload(); }}>Discard</Button><Button variant="primary" loading={busy === 'save'} onClick={save}>Save changes</Button></div>}
-
-      <Dialog open={!!dialog} onClose={() => { setDialog(null); setNote(''); }} title={dialog?.title}
+      <Dialog open={!!dialog} onClose={() => { setDialog(null); setNote(''); }} title={dialog?.title} wide={!!dialog?.launch}
         footer={dialog && <><Button variant="ghost" onClick={() => setDialog(null)}>Cancel</Button>
-          <Button variant={dialog.action === 'close' || dialog.action === 'delete' ? 'red' : 'primary'} loading={!!busy} onClick={() => (dialog.action === 'delete' ? remove() : step(dialog.action, dialog.needsNote || note ? { note } : undefined))}>
-            {{ approve: 'Approve and lock', return: 'Return to draft', launch: 'Launch', close: 'Close study', delete: 'Delete' }[dialog.action]}</Button></>}>
-        {dialog && <><p style="margin:0">{dialog.text}</p>
+          <Button variant={dialog.action === 'close' || dialog.action === 'delete' ? 'red' : 'primary'} loading={!!busy} disabled={dialog.action === 'amend' && reason.trim().length < 10} onClick={() => (dialog.action === 'delete' ? remove() : dialog.action === 'amend' ? amend()
+            : dialog.action === 'launch' ? step('launch', { mode: launch.mode, announce: launch.mode === 'soft' ? { email: false, banner: false, news: false } : { email: launch.email, banner: launch.banner, news: launch.news } })
+            : dialog.action === 'go-full' ? step('go-full', { announce: { email: launch.email, banner: launch.banner, news: launch.news }, pilot: launch.pilot })
+            : step(dialog.action, dialog.needsNote || note ? { note } : undefined))}>
+            {{ approve: 'Approve and lock', return: 'Return to draft', launch: launch.mode === 'soft' ? 'Start soft launch' : 'Launch now', 'go-full': 'Launch fully now', amend: 'Save new version', close: 'Close study', delete: 'Delete' }[dialog.action]}</Button></>}>
+        {dialog && <>{dialog.text && <p style="margin:0">{dialog.text}</p>}
+          {dialog.launch && <LaunchOptions value={launch} onChange={setLaunch} goFull={dialog.action === 'go-full'} audience={e.inviteAudience} pilotN={e.pilotResponses} alreadyInvited={!!e.invitation} />}
+          {dialog.action === 'amend' && <Field label="Reason for the change (public)" hint="Shown on the public pre-registration, e.g. “The pilot showed the instruction for question 3 was unclear; it was reworded.”"><textarea class="textarea" value={reason} maxLength={2000} onInput={(x) => setReason(x.currentTarget.value)} /></Field>}
           {(dialog.needsNote || dialog.action === 'approve') && <Field label={dialog.needsNote ? 'What should change?' : 'Comment (optional)'}><textarea class="textarea" value={note} onInput={(x) => setNote(x.currentTarget.value)} /></Field>}</>}
       </Dialog>
+    </div>
+  );
+}
+
+/** Launch choices: a soft launch (pilot) first, or a full launch with the announcements chosen here. */
+function LaunchOptions({ value: v, onChange, goFull, audience, pilotN, alreadyInvited }) {
+  const set = (p) => onChange({ ...v, ...p });
+  const full = goFull || v.mode === 'full';
+  return (
+    <div class="stack" style="gap:14px">
+      {!goFull && <fieldset class="launch-modes"><legend class="sr">How to launch</legend>
+        <label class={`launch-mode${v.mode === 'soft' ? ' is-on' : ''}`}><input type="radio" name="mode" checked={v.mode === 'soft'} onChange={() => set({ mode: 'soft' })} /><span><strong>Soft launch (pilot)</strong><small>Open only to people with the link — colleagues or a small test group. Not listed, nobody is told. Pilot answers are kept apart, so you can check the timing and the data, fix wording with Edit, and then launch fully.</small></span></label>
+        <label class={`launch-mode${v.mode === 'full' ? ' is-on' : ''}`}><input type="radio" name="mode" checked={v.mode === 'full'} onChange={() => set({ mode: 'full' })} /><span><strong>Full launch</strong><small>Listed on the Research page and in the app’s Experiments, with the announcements you choose below.</small></span></label>
+      </fieldset>}
+      {goFull && pilotN > 0 && <fieldset class="stack" style="gap:6px; border:0; padding:0; margin:0"><legend style="font-weight:700; font-size:13.5px; margin-bottom:4px">The {pilotN} pilot {pilotN === 1 ? 'answer' : 'answers'}</legend>
+        <label class="check"><input type="radio" name="pilot" checked={v.pilot === 'keep'} onChange={() => set({ pilot: 'keep' })} /><span><strong>Keep them, marked as pilot</strong> — left out of results unless you include them; still in the exports with a pilot column.</span></label>
+        <label class="check"><input type="radio" name="pilot" checked={v.pilot === 'discard'} onChange={() => set({ pilot: 'discard' })} /><span><strong>Delete them</strong> — for tests by the team. This can’t be undone.</span></label>
+      </fieldset>}
+      {full && <fieldset class="stack" style="gap:8px; border:0; padding:0; margin:0"><legend style="font-weight:700; font-size:13.5px; margin-bottom:4px">Tell people about it</legend>
+        <label class="check"><input type="checkbox" disabled={alreadyInvited} checked={v.email && !alreadyInvited} onChange={(x) => set({ email: x.currentTarget.checked })} /><span><strong>E-mail study invitation</strong> — {alreadyInvited ? 'already sent for this study.' : <>to the {audience.toLocaleString('en')} Weekly Newsletter {audience === 1 ? 'subscriber' : 'subscribers'} who accept study invitations. Sent once, in batches; every e-mail has a one-click “stop study invitations” link.</>}</span></label>
+        <label class="check"><input type="checkbox" checked={v.banner} onChange={(x) => set({ banner: x.currentTarget.checked })} /><span><strong>Pop-up on the website and in the app</strong> — a small notice for each visitor the first time they come back after the launch; once closed it doesn’t return. Shown for 30 days while the study is open.</span></label>
+        <label class="check"><input type="checkbox" checked={v.news} onChange={(x) => set({ news: x.currentTarget.checked })} /><span><strong>Item in AI Policy News</strong> — a short “New study” notice at the top of the news section on the website and in the app, for 30 days.</span></label>
+        <p class="muted" style="font-size:12.5px; margin:0">A full launch is always listed under Research → Experiments. Each channel gets its own link, so the Fieldwork tab shows which one brought respondents.</p>
+      </fieldset>}
     </div>
   );
 }

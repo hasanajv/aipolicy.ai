@@ -1,0 +1,21 @@
+---
+// AIPolicy News home. The front page is rendered at build from the API when it is reachable (readable without
+// JavaScript and by search engines), then refreshed in the browser.
+import NewsLayout from '../../layouts/NewsLayout.astro';
+import NewsHome from '../../components/news/NewsHome.jsx';
+import StudyNews from '../../components/StudyNews.jsx';
+import ExperimentCard from '../../components/ExperimentCard.astro';
+import U from '../../content/news/ui.json';
+import N from '../../content/newsroom.json';
+import { buildFetch } from '../../lib/news.js';
+const front = await buildFetch('/v1/news/front');
+---
+<NewsLayout title={`${U.name} — aipolicy`} description={U.description} active="home">
+  <link slot="head" rel="alternate" type="application/rss+xml" title={U.name} href={`${import.meta.env.PUBLIC_API_BASE && import.meta.env.PUBLIC_API_BASE !== 'same-origin' ? import.meta.env.PUBLIC_API_BASE.replace(/\/$/, '') : ''}/v1/news/feed.xml`} />
+  <div class="np-wrap">
+    <h1 class="visually-hidden">{U.name}</h1>
+    {N.experiment.launched && <div class="np-promo"><ExperimentCard /></div>}
+    <StudyNews client:idle />
+    <NewsHome client:load initial={front} />
+  </div>
+</NewsLayout>

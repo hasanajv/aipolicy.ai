@@ -1,0 +1,27 @@
+---
+// One AIPolicy News section. Sections come from the API's categories at build (editable in the admin panel);
+// the seven standard sections are always built.
+import NewsLayout from '../../../layouts/NewsLayout.astro';
+import NewsList from '../../../components/news/NewsList.jsx';
+import U from '../../../content/news/ui.json';
+import { buildFetch } from '../../../lib/news.js';
+
+export async function getStaticPaths() {
+  const meta = await buildFetch('/v1/news/meta');
+  const cats = new Map(U.categories.map((c) => [c.slug, c]));
+  for (const c of meta?.categories ?? []) if (/^[a-z0-9-]+$/.test(c.slug)) cats.set(c.slug, { slug: c.slug, name: c.name, description: c.description });
+  return [...cats.values()].map((c) => ({ params: { category: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const initial = await buildFetch(`/v1/news?category=${c.slug}&limit=20`);
+---
+<NewsLayout title={`${c.name} — ${U.name}`} description={c.description} active={c.slug} compact>
+  <div class="np-wrap">
+    <header class="np-pagehead">
+      <p class="np-kicker">{U.name}</p>
+      <h1 class="np-pagehead__title">{c.name}</h1>
+      {c.description && <p class="np-pagehead__dek">{c.description}</p>}
+    </header>
+    <NewsList client:load category={c.slug} initial={initial} emptyText={U.sectionEmpty} />
+  </div>
+</NewsLayout>

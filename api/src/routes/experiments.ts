@@ -1,52 +1,108 @@
 // Public experiment endpoints for the website and the app (respondents).
-//   GET  /v1/experiments                  live studies: slug, title, summary, minutes
-//   POST /v1/experiments/:slug/start      assigns a version and returns what to show, plus a signed token
-//   POST /v1/experiments/:slug/responses  the answers, with that token
+//   GET  /v1/experiments                         studies in full launch, and closed studies with published results
+//   GET  /v1/experiments/announcements           newly launched studies to announce (pop-up, news item)
+//   POST /v1/experiments/:slug/start             assigns a version (balanced, quota-aware); returns what to show + a signed token
+//   POST /v1/experiments/:slug/responses         the answers, with that token → stored with quality flags
+//   GET  /v1/experiments/:slug/protocol          the pre-registration (after approval): question, hypotheses, plan, fingerprint
+//   GET  /v1/experiments/:slug/results           published results (aggregates only; small groups hidden)
+//   POST /v1/experiments/preview/:key/start      private preview of any draft (nothing is stored)
+//   POST /v1/experiments/preview/:key/responses  checks the answers like a real submission, stores nothing
 //
-// Respondents are anonymous. No IP, no device data, no cookies. The token binds an answer set to the version the
-// server assigned (a respondent cannot pick a version) and can be used once. Submission time is stored to the day.
+// Respondents are anonymous: no IP, no device data, no cookies. The token binds an answer set to the version the
+// server assigned and to the random seed that drew the respondent's choice tasks or cards; it can be used once.
 import crypto from 'node:crypto';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { guard, readJson, type Deps, type Env } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { hmac } from '../crypto.js';
-import { checkAnswers, durationBucket, questionsFor, type Design } from '../experiments/design.js';
+import { checkAnswers, durationBucket, isSpeeder, normalise, present, questionsFor, type Design } from '../experiments/design.js';
+import { analyse, othersAnswered } from '../experiments/stats.js';
 
 const TOKEN_HOURS = 3;
+const OTHERS_MIN = 20;          // "how others answered" appears once this many have answered
 const shuffle = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; };
+const source = (s: unknown) => (typeof s === 'string' && /^[a-z0-9-]{1,24}$/.test(s) ? s : 'direct');
+const respondentCode = () => 'R-' + Array.from(crypto.randomBytes(6), (b) => '23456789ABCDEFGHJKMNPQRSTVWXYZ'[b % 30]).join('');
 
 export function experimentRoutes(deps: Deps) {
   const { db, cfg } = deps;
   const app = new Hono<Env>();
   const sign = (payload: string) => hmac(cfg.hashSecret, `experiment-token|${payload}`);
-  const live = async (slug: string) => (/^[a-z0-9-]{1,60}$/.test(slug)
-    ? (await db.query<any>(`SELECT * FROM experiments WHERE slug = $1 AND status = 'live'`, [slug])).rows[0] ?? null : null);
+  const bySlug = async (slug: string, statuses: string[]) => (/^[a-z0-9-]{1,60}$/.test(slug)
+    ? (await db.query<any>(`SELECT * FROM experiments WHERE slug = $1 AND status = ANY($2::text[])`, [slug, statuses])).rows[0] ?? null : null);
+  const byPreview = async (key: string) => (/^[A-Za-z0-9_-]{20,64}$/.test(key)
+    ? (await db.query<any>(`SELECT * FROM experiments WHERE preview_key = $1 AND status <> 'closed'`, [key])).rows[0] ?? null : null);
 
   app.get('/', async (c) => {
-    const { rows } = await db.query<any>(`SELECT slug, title, summary, minutes, jurisdictions FROM experiments WHERE status = 'live' ORDER BY launched_at DESC`);
+    const live = (await db.query<any>(`SELECT e.slug, e.title, e.summary, e.minutes, e.jurisdictions, e.design->>'format' AS format, e.target_n,
+        (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id) AS responses
+      FROM experiments e WHERE e.status = 'live' AND coalesce(e.phase, 'full') = 'full' ORDER BY coalesce(e.full_launched_at, e.launched_at) DESC`)).rows;
+    const results = (await db.query<any>(`SELECT slug, title, results_summary AS summary, design->>'format' AS format, results_published_at,
+        (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id) AS responses
+      FROM experiments e WHERE e.status = 'closed' AND e.results_public ORDER BY e.results_published_at DESC LIMIT 20`)).rows;
     c.header('Cache-Control', 'public, max-age=60');
-    return c.json({ items: rows });
+    return c.json({ items: live.map((e) => ({ ...e, format: e.format ?? 'survey' })), results: results.map((e) => ({ ...e, format: e.format ?? 'survey', results_published_at: e.results_published_at && new Date(e.results_published_at).toISOString() })) });
   });
+
+  /** Studies in full launch that chose to be announced (pop-up and/or news item), newest first, for 30 days. */
+  app.get('/announcements', async (c) => {
+    const rows = (await db.query<any>(`SELECT slug, title, summary, minutes, design->>'format' AS format, full_launched_at, announce
+      FROM experiments WHERE status = 'live' AND phase = 'full' AND full_launched_at > now() - interval '30 days'
+        AND (coalesce((announce->>'banner')::boolean, false) OR coalesce((announce->>'news')::boolean, false))
+      ORDER BY full_launched_at DESC LIMIT 5`)).rows;
+    c.header('Cache-Control', 'public, max-age=120');
+    return c.json({ items: rows.map((e) => ({ slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, format: e.format ?? 'survey',
+      launched_at: new Date(e.full_launched_at).toISOString(), banner: !!e.announce?.banner, news: !!e.announce?.news })) });
+  });
+
+  /** Picks the version with the fewest responses (ties at random), skipping versions whose quota is full. */
+  async function assign(e: any) {
+    const d = normalise(e.design);
+    const counts = new Map((await db.query<{ condition: string; n: number }>('SELECT condition, count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1 AND NOT pilot GROUP BY condition', [e.id])).rows.map((r) => [r.condition, r.n]));
+    const open = d.conditions.filter((v) => !d.settings.quotaPerVersion || (counts.get(v.id) ?? 0) < d.settings.quotaPerVersion);
+    if (!open.length) return null;
+    const min = Math.min(...open.map((v) => counts.get(v.id) ?? 0));
+    const pool = open.filter((v) => (counts.get(v.id) ?? 0) === min);
+    return pool[crypto.randomInt(pool.length)]!;
+  }
+
+  function screen(e: any, v: { id: string; intro: string }, seed: string) {
+    const d = normalise(e.design);
+    return {
+      slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, consent: e.consent_text, thanks: e.thanks_text,
+      format: d.format, intro: v.intro, preregistered: !!e.prereg_hash,
+      questions: questionsFor(d, v.id).map((q) => present(q, seed, shuffle)),
+    };
+  }
+
+  const startBody = z.object({ source: z.string().max(40).optional() }).strict().optional();
 
   app.post('/:slug/start', async (c) => {
     if (!(await hit(db, cfg.hashSecret, 'exp-start', c.get('clientKey'), 30, 60))) return c.json({ error: 'rate_limited' }, 429);
-    const e = await live(c.req.param('slug'));
+    const body = startBody.safeParse(await readJson(c));
+    const e = await bySlug(c.req.param('slug'), ['live']);
     if (!e) return c.json({ error: 'not_found' }, 404);
-    const d = e.design as Design;
-    // Balanced assignment: the version with the fewest responses so far; ties broken at random.
-    const counts = new Map((await db.query<{ condition: string; n: number }>('SELECT condition, count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1 GROUP BY condition', [e.id])).rows.map((r) => [r.condition, r.n]));
-    const min = Math.min(...d.conditions.map((v) => counts.get(v.id) ?? 0));
-    const pool = d.conditions.filter((v) => (counts.get(v.id) ?? 0) === min);
-    const v = pool[crypto.randomInt(pool.length)]!;
-    const payload = `${e.id}.${v.id}.${Date.now()}.${crypto.randomBytes(9).toString('base64url')}`;
-    return c.json({
-      slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, consent: e.consent_text, thanks: e.thanks_text,
-      intro: v.intro,
-      questions: questionsFor(d, v.id).map((q) => ({ id: q.id, type: q.type, prompt: q.prompt, help: q.help, required: q.required,
-        options: q.options ? (q.randomize ? shuffle(q.options) : q.options) : undefined, scale: q.scale })),
-      token: `${payload}.${sign(payload)}`,
-    });
+    const v = await assign(e);
+    if (!v) return c.json({ error: 'full' }, 410);
+    const src = source(body.success ? body.data?.source : undefined);
+    await db.query(`INSERT INTO experiment_starts (experiment_id, condition, source, n) VALUES ($1,$2,$3,1)
+      ON CONFLICT (experiment_id, condition, day, source) DO UPDATE SET n = experiment_starts.n + 1`, [e.id, v.id, src]);
+    const seed = crypto.randomBytes(9).toString('base64url');
+    const payload = `${e.id}.${v.id}.${Date.now()}.${seed}.${src}`;   // the recruitment link travels in the signed token
+    return c.json({ ...screen(e, v, seed), token: `${payload}.${sign(payload)}` });
+  });
+
+  app.post('/preview/:key/start', async (c) => {
+    if (!(await hit(db, cfg.hashSecret, 'exp-preview', c.get('clientKey'), 60, 60))) return c.json({ error: 'rate_limited' }, 429);
+    const e = await byPreview(c.req.param('key'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const d = normalise(e.design);
+    const wanted = new URL(c.req.url).searchParams.get('version');
+    const v = d.conditions.find((x) => x.id === wanted) ?? d.conditions[crypto.randomInt(d.conditions.length)]!;
+    const seed = crypto.randomBytes(9).toString('base64url');
+    const payload = `${e.id}.${v.id}.${Date.now()}.${seed}.preview`;
+    return c.json({ ...screen(e, v, seed), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: `${payload}.${sign(payload)}` });
   });
 
   const submitSchema = z.object({
@@ -56,28 +112,94 @@ export function experimentRoutes(deps: Deps) {
     captchaToken: z.string().max(4096).optional(),
   }).strict();
 
+  /** Verifies the token; returns [version, seed, payload] or null. */
+  function readToken(token: string, e: any) {
+    const parts = token.split('.');
+    if (parts.length !== 6) return null;
+    const payload = parts.slice(0, 5).join('.');
+    const [expId, version, issued, seed, src] = parts as [string, string, string, string, string];
+    const expected = Buffer.from(sign(payload)), given = Buffer.from(parts[5]!);
+    const good = given.length === expected.length && crypto.timingSafeEqual(given, expected);
+    if (!good || expId !== e.id || Date.now() - Number(issued) > TOKEN_HOURS * 3_600_000) return null;
+    return { version, seed, payload, source: src };
+  }
+
+  app.post('/preview/:key/responses', async (c) => {
+    const body = submitSchema.safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'invalid' }, 400);
+    const e = await byPreview(c.req.param('key'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const t = readToken(body.data.token, e);
+    if (!t) return c.json({ error: 'invalid_token' }, 400);
+    const checked = checkAnswers(e.design as Design, t.version, body.data.answers, t.seed);
+    if (!checked.ok) return c.json({ error: 'invalid_answers', detail: checked.error }, 400);
+    const flags = [...checked.flags, ...(isSpeeder(body.data.meta?.durationSec, e.minutes) ? ['speeder'] : [])];
+    return c.json({ ok: true, preview: true, thanks: e.thanks_text, flags, stored: checked.answers });
+  });
+
   app.post('/:slug/responses', async (c) => {
     const body = submitSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
     const blocked = await guard(c, deps, 'exp-submit', 10, 60, body.data.captchaToken);
     if (blocked) return blocked;
-    const e = await live(c.req.param('slug'));
+    const e = await bySlug(c.req.param('slug'), ['live']);
     if (!e) return c.json({ error: 'closed' }, 410);
-    const parts = body.data.token.split('.');
-    if (parts.length !== 5) return c.json({ error: 'invalid_token' }, 400);
-    const payload = parts.slice(0, 4).join('.');
-    const [expId, version, issued] = parts as [string, string, string];
-    const expected = Buffer.from(sign(payload)), given = Buffer.from(parts[4]!);
-    const good = given.length === expected.length && crypto.timingSafeEqual(given, expected);
-    if (!good || expId !== e.id || Date.now() - Number(issued) > TOKEN_HOURS * 3_600_000) return c.json({ error: 'invalid_token' }, 400);
-    const checked = checkAnswers(e.design as Design, version, body.data.answers);
+    const t = readToken(body.data.token, e);
+    if (!t) return c.json({ error: 'invalid_token' }, 400);
+    const checked = checkAnswers(e.design as Design, t.version, body.data.answers, t.seed);
     if (!checked.ok) return c.json({ error: 'invalid_answers', detail: checked.error }, 400);
-    // One submission per token.
-    const used = await db.query('INSERT INTO idempotency_keys (key_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING key_hash', [hmac(cfg.hashSecret, `exp-token|${payload}`)]);
+    const used = await db.query('INSERT INTO idempotency_keys (key_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING key_hash', [hmac(cfg.hashSecret, `exp-token|${t.payload}`)]);
     if (!used.rows.length) return c.json({ error: 'already_submitted' }, 409);
+    const quality = [...checked.flags, ...(isSpeeder(body.data.meta?.durationSec, e.minutes) ? ['speeder'] : [])];
     const meta = { channel: body.data.meta?.channel ?? 'web', durationBucketSec: durationBucket(body.data.meta?.durationSec) };
-    await db.query('INSERT INTO experiment_responses (experiment_id, condition, answers, meta) VALUES ($1,$2,$3::jsonb,$4::jsonb)', [e.id, version, JSON.stringify(checked.answers), JSON.stringify(meta)]);
-    return c.json({ ok: true, thanks: e.thanks_text }, 201);
+    const pilot = e.phase === 'soft';
+    await db.query(`INSERT INTO experiment_responses (experiment_id, condition, answers, meta, quality, source, code, pilot, protocol_version) VALUES ($1,$2,$3::jsonb,$4::jsonb,$5,$6,$7,$8,$9)`,
+      [e.id, t.version, JSON.stringify(checked.answers), JSON.stringify(meta), quality, source(t.source), respondentCode(), pilot, e.protocol_version]);
+
+    // Target reached: close the study automatically.
+    const total = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1 AND NOT pilot', [e.id])).rows[0]!.n;
+    if (!pilot && e.target_n && total >= e.target_n) {
+      const closed = await db.query(`UPDATE experiments SET status = 'closed', closed_at = now(), updated_at = now() WHERE id = $1 AND status = 'live' RETURNING id`, [e.id]);
+      if (closed.rows.length) await db.query(`INSERT INTO experiment_events (experiment_id, actor, action, note) VALUES ($1, 'system', 'close', $2)`, [e.id, `Target of ${e.target_n} responses reached`]);
+    }
+    const d = normalise(e.design);
+    let others = null;
+    if (d.settings.showResults) {
+      const rows = (await db.query<any>('SELECT condition, answers FROM experiment_responses WHERE experiment_id = $1 AND pilot = $2', [e.id, pilot])).rows;
+      others = othersAnswered(d, rows, OTHERS_MIN);
+    }
+    return c.json({ ok: true, thanks: e.thanks_text, others }, 201);
+  });
+
+  app.get('/:slug/protocol', async (c) => {
+    const e = await bySlug(c.req.param('slug'), ['live', 'paused', 'closed']);
+    if (!e || !e.prereg_hash) return c.json({ error: 'not_found' }, 404);
+    const d = normalise(e.design);
+    c.header('Cache-Control', 'public, max-age=300');
+    return c.json({
+      slug: e.slug, title: e.title, summary: e.summary, status: e.status, format: d.format,
+      question: e.question, hypotheses: e.hypotheses, analysis_plan: e.analysis_plan, target_n: e.target_n,
+      approved_at: e.approved_at && new Date(e.approved_at).toISOString(), launched_at: e.launched_at && new Date(e.launched_at).toISOString(),
+      closed_at: e.closed_at && new Date(e.closed_at).toISOString(), fingerprint: e.prereg_hash,
+      // What each version showed is revealed only after fieldwork, so it cannot influence respondents.
+      versions: e.status === 'closed' ? d.conditions.map((v) => ({ name: v.name, intro: v.intro })) : d.conditions.map((v) => ({ name: v.name })),
+      resultsPublished: e.status === 'closed' && e.results_public,
+      protocolVersion: e.protocol_version,
+      amendments: (await db.query<any>('SELECT version, reason, changed, at FROM experiment_amendments WHERE experiment_id = $1 ORDER BY version', [e.id])).rows.map((a) => ({ version: a.version, reason: a.reason, changed: a.changed, at: new Date(a.at).toISOString() })),
+    });
+  });
+
+  app.get('/:slug/results', async (c) => {
+    const e = await bySlug(c.req.param('slug'), ['closed']);
+    if (!e || !e.results_public) return c.json({ error: 'not_found' }, 404);
+    const rows = (await db.query<any>('SELECT condition, answers, quality FROM experiment_responses WHERE experiment_id = $1 AND NOT pilot', [e.id])).rows;
+    const a = analyse(e.design as Design, rows, { clean: true, k: cfg.registryCellMin, includeText: false });
+    c.header('Cache-Control', 'public, max-age=600');
+    return c.json({
+      slug: e.slug, title: e.title, summary: e.results_summary, format: normalise(e.design).format, fingerprint: e.prereg_hash,
+      published_at: e.results_published_at && new Date(e.results_published_at).toISOString(), cellMin: cfg.registryCellMin,
+      total: a.total, excluded: a.excluded, versions: a.versions, questions: a.questions.filter((q: any) => !['text', 'longtext'].includes(q.type) && !q.attentionCheck),
+    });
   });
 
   return app;

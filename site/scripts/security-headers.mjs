@@ -5,10 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { loadEnv } from 'vite';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
-const apiOrigin = process.env.PUBLIC_API_BASE && process.env.PUBLIC_API_BASE !== 'same-origin' ? new URL(process.env.PUBLIC_API_BASE).origin : '';
-const captchaOrigin = process.env.PUBLIC_TURNSTILE_SITE_KEY ? 'https://challenges.cloudflare.com' : '';
+// Same values Astro used for the build: the command line first, then .env.production.
+const fileEnv = loadEnv('production', path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'PUBLIC_');
+const apiBase = process.env.PUBLIC_API_BASE ?? fileEnv.PUBLIC_API_BASE;
+const apiOrigin = apiBase && apiBase !== 'same-origin' ? new URL(apiBase).origin : '';
+const captchaOrigin = (process.env.PUBLIC_TURNSTILE_SITE_KEY ?? fileEnv.PUBLIC_TURNSTILE_SITE_KEY) ? 'https://challenges.cloudflare.com' : '';
 
 const hashes = new Set();
 const walk = (d) => fs.readdirSync(d).forEach((n) => {
@@ -52,6 +56,13 @@ const headers = `/*
 
 /report-bias/*
   Cache-Control: no-store
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+
+/app-update/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
 `;
 fs.writeFileSync(path.join(dist, '_headers'), headers);
 console.log(`✓ _headers written (${hashes.size} inline script hashes)`);

@@ -1,0 +1,21 @@
+---
+// Layout for AIPolicy News pages: the site frame (header, footer, app tab bar) plus the publication's masthead,
+// its serif (Source Serif 4, self-hosted like Sora) and styles.
+import BaseLayout from './BaseLayout.astro';
+import Masthead from '../components/news/Masthead.astro';
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/source-serif-4/400-italic.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/700.css';
+import '../styles/news.css';
+import { isApp } from '../lib/app-mode.js';
+interface Props { title: string; description?: string; noindex?: boolean; active?: string; ogType?: string; image?: string; compact?: boolean }
+const { title, description, noindex = false, active, ogType, image, compact = false } = Astro.props;
+---
+<BaseLayout title={title} description={description} noindex={noindex} hideHeaderCta ogType={ogType} image={image}>
+  <slot name="head" slot="head" />
+  <div class:list={['np', { 'np--app': isApp }]}>
+    {!isApp && <Masthead active={active} compact={compact} />}
+    <slot />
+  </div>
+</BaseLayout>

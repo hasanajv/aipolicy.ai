@@ -21,6 +21,7 @@ app/android/app/build/
 .env
 .env.*
 !.env.example
+!site/.env.production
 *.log
 .DS_Store
 

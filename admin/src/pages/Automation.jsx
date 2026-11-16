@@ -4,7 +4,7 @@ import { api, useLoad, PageHeader, Loading, Empty, Button, Search, Icon, fmtDate
 // AI & automation (admins): which AI models are set up, what they are used for, the prompts they follow,
 // the schedule, and whether each source is being read.
 const HEALTH = { ok: ['ok', 'Working'], unverified: ['work', 'Not yet checked'], failing: ['off', 'Failing'], off: ['off', 'Switched off'] };
-const TASK = { 'news.draft': 'News desk drafts', 'policy.extract': 'Country database proposals', 'briefing.draft': 'Weekly Briefing drafts' };
+const TASK = { 'news.assess': 'News assessment', 'news.write': 'News articles', 'news.verify': 'News second review', 'news.daily': 'Daily Briefing', 'news.draft': 'News desk drafts (before v2)', 'policy.extract': 'Country database proposals', 'briefing.draft': 'Weekly Briefing drafts' };
 const n = (x) => (x ?? 0).toLocaleString('en-GB');
 const statsText = (s) => (!s ? '' : Object.entries(s).filter(([, v]) => typeof v !== 'object').slice(0, 5).map(([k, v]) => `${k.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').toLowerCase()}: ${v}`).join(' · '));
 
@@ -64,10 +64,10 @@ export default function Automation() {
     <div class="tabs" role="tablist">{[['overview', 'Overview'], ['sources', `Sources (${data.sources.length})`], ['prompts', 'Prompts']].map(([id, l]) => <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{l}</button>)}</div>
     {tab === 'overview' && <div class="stack">
       <div class="grid grid--4">
-        <a class="card card__pad stat" href="#/newsroom?tab=proposed"><span>Stories waiting</span><strong>{data.queues.stories_waiting}</strong></a>
-        <a class="card card__pad stat" href="#/policy"><span>Policy proposals waiting</span><strong>{data.queues.policy_waiting}</strong></a>
-        <a class="card card__pad stat" href="#/briefings"><span>Briefings waiting</span><strong>{data.queues.briefings_waiting}</strong></a>
-        <div class="card card__pad stat"><span>Not yet drafted</span><strong>{data.queues.stories_undrafted}</strong></div>
+        <a class="card card__pad stat" href="#/aipolicy-news/articles?status=awaiting_verification"><span>Articles awaiting review</span><strong>{data.queues.stories_waiting}</strong></a>
+        <a class="card card__pad stat" href="#/hub/verify"><span>Policy proposals waiting</span><strong>{data.queues.policy_waiting}</strong></a>
+        <a class="card card__pad stat" href="#/newsletter"><span>Editions waiting</span><strong>{data.queues.editions_waiting ?? data.queues.briefings_waiting}</strong></a>
+        <div class="card card__pad stat"><span>Selected, not yet written</span><strong>{data.queues.stories_undrafted}</strong></div>
       </div>
       <div class="card">
         <div class="card__head"><h2>AI models</h2></div>

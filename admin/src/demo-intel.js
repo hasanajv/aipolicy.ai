@@ -142,6 +142,7 @@ const JOBS = [
   ['reverify', 'Policy database: re-check official pages', 'Sundays, 04:15 UTC', 80, { checked: 14, unchanged: 13, changed: 1 }],
   ['briefing', 'Weekly Briefing: draft', 'Mondays, 05:45 UTC', 6, { grounding_ok: true, notified: 1 }],
   ['send', 'Weekly Briefing: send approved issues', 'Every minute (approved issues only)', 0.02, { sent: 0 }],
+  ['pulse', 'Registry pulse: fortnightly figures', 'Every other Monday, 06:00 UTC', 300, { live: false, total: 0 }],
   ['retention', 'Retention schedule', 'Daily, 03:30 UTC', 8, { reportsRedacted: 0, articleTextsDeleted: 212 }],
 ].map(([name, label, schedule, h, stats]) => ({ name, label, schedule, paused: false, last: { started_at: hoursAgo(h), finished_at: hoursAgo(h - 0.01), ok: true, stats, error: null } }));
 const edition = { min: 10, max: 12 };
@@ -198,28 +199,6 @@ export function intelDemo({ method, p, seg, q, body, me, can, ok, bad, log, subs
     if (body.active != null) { src.active = body.active; src.health = src.active ? 'unverified' : 'off'; log(src.active ? 'switched a news source on' : 'switched a news source off', src.name); }
     return ok({ ok: true });
   }
-  if (seg[0] === 'policy') {
-    if (!can('hub')) return bad(403, 'not_allowed');
-    if (p === '/policy/proposals') {
-      const st = q.status || 'pending';
-      return ok({ items: proposals.filter((x) => x.status === st && (q.official !== '1' || !x.needs_official_source)), counts: Object.fromEntries(['pending', 'approved', 'rejected'].map((k) => [k, proposals.filter((x) => x.status === k).length])) });
-    }
-    if (seg[1] === 'proposals') {
-      const pr = proposals.find((x) => x.id === seg[2]);
-      if (!pr || pr.status !== 'pending') return bad(404, 'not_found');
-      if (seg[3] === 'reject') { if (!body?.reason) return bad(400, 'reason_required'); Object.assign(pr, { status: 'rejected', reason: body.reason, reviewer: me.name, decided_at: now() }); log('rejected a policy proposal', pr.country); return ok({ ok: true }); }
-      if (pr.needs_official_source && !body.official_url) return bad(400, 'official_source_required');
-      const f = { ...pr.fields, ...(body.fields || {}) };
-      if (pr.action === 'new') { const d = { id: id(), country: pr.country, ...f, doc_date: f.adopted_on || f.introduced_on, published: body.publish !== false, source_url: body.official_url || pr.evidence[0].url, sources: [], confidence: pr.confidence, last_verified_at: now(), updated_at: now() }; DOCS.unshift(d); pr.document_id = d.id; }
-      else Object.assign(DOCS.find((d) => d.id === pr.document_id), f, { updated_at: now(), last_verified_at: now() });
-      Object.assign(pr, { status: 'approved', reviewer: me.name, decided_at: now() });
-      log(pr.action === 'new' ? 'added an instrument to the country database' : 'updated an instrument in the country database', `${pr.country} · ${f.title || pr.current_title}`);
-      return ok({ ok: true, documentId: pr.document_id });
-    }
-    if (p === '/policy/countries') return ok({ items: COUNTRIES.map((c) => { const d = DOCS.filter((x) => x.country === c.code); return { ...c, instruments: d.length, published: d.filter((x) => x.published).length, in_force: d.filter((x) => x.published && x.stage === 'In force').length, last_update: d[0]?.updated_at ?? null, pending: proposals.filter((x) => x.country === c.code && x.status === 'pending').length, sources: SOURCES.filter((s) => s.country === c.code && s.active).length }; }) });
-    if (seg[1] === 'countries') { const c = COUNTRIES.find((x) => x.code === seg[2]); if (!c) return bad(404, 'not_found'); return ok({ country: c, documents: DOCS.filter((d) => d.country === c.code), sources: SOURCES.filter((s) => s.country === c.code) }); }
-    if (p === '/policy/run') return ok({ countries: 0, proposals: 0, discarded: 0, failed: 0, waiting: 0 });
-  }
   if (seg[0] === 'briefings') {
     if (!can('newsletter')) return bad(403, 'not_allowed');
     const admin = me.role === 'admin';
@@ -255,4 +234,4 @@ export function intelDemo({ method, p, seg, q, body, me, can, ok, bad, log, subs
   return null;
 }
 
-export { stories as demoStories, SOURCES as demoSources, briefings as demoBriefings };
+export { stories as demoStories, SOURCES as demoSources, briefings as demoBriefings, COUNTRIES as demoCountries };

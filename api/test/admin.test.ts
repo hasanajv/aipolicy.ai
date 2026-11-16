@@ -188,15 +188,17 @@ describe('admin: team, newsletter, news', () => {
     expect((await ctx.db.query('SELECT count(*)::int AS n FROM suppressions')).rows[0]).toEqual({ n: 1 });
   });
 
-  it('adds a news source, fetches it now, hides a headline', async () => {
+  it('adds a news source, tests it without storing anything, hides a headline', async () => {
     const rss = `<?xml version="1.0"?><rss><channel><item><title>Regulator publishes AI guidance</title><link>https://reg.example/ai-guidance</link><pubDate>${new Date().toUTCString()}</pubDate><description>Artificial intelligence guidance.</description></item></channel></rss>`;
     const ctx = await setup({}, { newsFetcher: async () => new Response(rss, { status: 200, headers: { 'content-type': 'application/rss+xml' } }) });
     await staff(ctx, 'ed@x.org', 'editor');
     const { call } = await signIn(ctx, 'ed@x.org');
-    expect((await call('POST', '/news/sources', { name: 'Example Regulator', homepage: 'http://reg.example', feedUrl: '', jurisdiction: 'EU', aiOnly: false, active: true })).status).toBe(400);
-    const { id } = await (await call('POST', '/news/sources', { name: 'Example Regulator', homepage: 'https://reg.example', feedUrl: 'https://reg.example/feed.xml', jurisdiction: 'EU', aiOnly: false, active: true })).json() as { id: string };
-    const fetched = await (await call('POST', `/news/sources/${id}/fetch`)).json() as { added: number; status: string };
-    expect(fetched).toEqual(expect.objectContaining({ added: 1, status: 'ok' }));
+    expect((await call('POST', '/news/sources', { name: 'Example Regulator', homepage: 'not a url', kind: 'rss', category: 'regulator', tier: 1 })).status).toBe(400);
+    const { id } = await (await call('POST', '/news/sources', { name: 'Example Regulator', homepage: 'https://reg.example', kind: 'rss', feed_url: 'https://reg.example/feed.xml', country: 'EU', category: 'regulator', tier: 1 })).json() as { id: string };
+    const tested = await (await call('POST', `/news/sources/${id}/test`)).json() as { status: string; new: number };
+    expect(tested).toEqual(expect.objectContaining({ status: 'ok', new: 1 }));
+    expect((await ctx.db.query('SELECT count(*)::int AS n FROM news_items')).rows[0]).toEqual({ n: 0 });   // a test stores nothing
+    await ctx.db.query(`INSERT INTO news_items (id, source_id, title, url, published_at) VALUES ('0123456789abcdef0123456789abcdef', $1, 'Regulator publishes AI guidance', 'https://reg.example/ai-guidance', now())`, [id]);
     const items = await (await call('GET', '/news/items')).json() as { items: { id: string }[] };
     expect((await call('POST', `/news/items/${items.items[0]!.id}`, { hidden: true })).status).toBe(200);
     expect(((await (await ctx.call('GET', '/v1/news')).json()) as { items: unknown[] }).items).toHaveLength(0);

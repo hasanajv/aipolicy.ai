@@ -33,11 +33,11 @@ export default function Dashboard({ me }) {
   // Needs you now: only what is waiting, named exactly as in the menu (area · task), most urgent first.
   const q = data.queues ?? {};
   const tasks = [
-    r && { n: r.new, area: 'Bias Reports', label: 'New reports to read', href: '#/reports?status=received' },
+    r && { n: r.new, area: 'Bias Reports', label: 'New reports to read', href: '#/reports?view=triage' },
     r && { n: data.unreadMessages, area: 'Bias Reports', label: 'Reporters waiting for a reply', href: '#/inbox' },
-    q.briefings != null && { n: q.briefings, area: 'Weekly Newsletter', label: 'Issue to approve before it is sent', href: '#/briefings' },
-    q.stories != null && { n: q.stories, area: 'AI Policy News', label: 'Stories to publish or reject', href: '#/newsroom?tab=proposed' },
-    q.policy != null && { n: q.policy, area: 'Intelligence Hub', label: 'Proposals to review', href: '#/policy' },
+    q.briefings != null && { n: q.briefings, area: 'AIPolicy Weekly', label: 'Edition waiting for approval or blocked', href: '#/newsletter' },
+    q.stories != null && { n: q.stories, area: 'AIPolicy News', label: 'Articles awaiting review', href: '#/aipolicy-news/articles?status=awaiting_verification' },
+    q.policy != null && { n: q.policy, area: 'Intelligence Hub', label: 'Proposals to review', href: '#/hub/verify' },
     x && { n: x.to_approve, area: 'Research', label: 'Studies a colleague sent you to approve', href: '#/experiments' },
     a && a.holds != null && { n: a.holds, area: 'Advisory', label: 'Independence holds to decide', href: '#/engagements' },
     data.openEnquiries != null && { n: data.openEnquiries, area: 'Enquiries', label: 'Messages from the contact form', href: '#/enquiries' },
@@ -70,8 +70,8 @@ export default function Dashboard({ me }) {
         {x && <Arm n="" name="Research" href="#/experiments" link="Experiments">
           <Stats items={[[x.live, 'studies live'], [x.responses7, 'responses this week'], [x.review, 'in review'], [x.drafts, 'drafts'], ...(data.firewallOpen != null ? [[data.firewallOpen, 'on the independence register']] : [])]} />
         </Arm>}
-        {h && <Arm n="" name="Intelligence Hub" href="#/hub-overview" link="Overview">
-          <Stats items={[[h.published, 'entries published'], [q.policy ?? 0, 'proposals waiting'], [h.drafts, 'drafts'], [ago(h.last_crawl), 'last crawl']]} />
+        {h && <Arm n="" name="Intelligence Hub" href="#/hub/overview" link="Overview">
+          <Stats items={[[h.published, 'records published'], [q.policy ?? 0, 'proposals to verify'], [h.no_summary, 'documents being processed'], [h.last_crawl ? ago(h.last_crawl) : '—', 'last crawl']]} />
         </Arm>}
         {a && <Arm n="" name="Advisory" href="#/engagements" link="Engagements">
           <Stats items={[[a.pipeline, 'in the pipeline'], [a.active, 'in progress'], [a.due_soon, 'due in 14 days']]} />

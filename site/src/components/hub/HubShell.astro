@@ -1,0 +1,36 @@
+---
+// Page frame for every Intelligence Hub page: the hub header (eyebrow, title, lede), section navigation and the
+// search form (a plain GET form: works without JavaScript). The page body goes in the default slot.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/hub/ui.json';
+import '../../styles/hub.css';
+
+interface Props { title: string; lede?: string; section: string; pageTitle?: string; description?: string; noindex?: boolean; badge?: string }
+const { title, lede, section, pageTitle, description, noindex = false, badge } = Astro.props;
+const HUB = '/intelligence-hub';
+---
+<BaseLayout title={pageTitle ?? `${title} — aipolicy Intelligence Hub`} description={description ?? lede} active="services" noindex={noindex}>
+  <div class="hb">
+    <header class="hb-head">
+      <div class="hb-wrap">
+        <p class="hb-eyebrow"><a href={`${HUB}/overview/`}>{T.common.eyebrow}</a> <span class="hb-dev">{T.common.inDevelopment}</span></p>
+        <h1 class="hb-title">{title}{badge && <span class="hb-badge">{badge}</span>}</h1>
+        {lede && <p class="hb-lede">{lede}</p>}
+        <form class="hb-search" action={`${HUB}/search/`} method="get" role="search">
+          <label for="hb-q" class="visually-hidden">{T.search.label}</label>
+          <input id="hb-q" name="q" type="search" placeholder={T.search.placeholder} autocomplete="off" />
+          <button type="submit">{T.search.go}</button>
+        </form>
+      </div>
+      <nav class="hb-nav" aria-label={T.nav.label}>
+        <ul class="hb-wrap">
+          {T.nav.items.map(([id, label]) => <li><a href={`${HUB}/${id}/`} aria-current={id === section ? 'page' : undefined}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <div class="hb-wrap hb-body">
+      <slot />
+      <p class="hb-devnote" data-no-print>{T.common.devNote} <a href={`${HUB}/methodology/`}>{T.common.methodologyLink}</a></p>
+    </div>
+  </div>
+</BaseLayout>

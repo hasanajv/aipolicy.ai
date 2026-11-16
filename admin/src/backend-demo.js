@@ -3,7 +3,12 @@
 // reloading the page resets everything.
 export const DEMO = true;
 import { intelDemo, intelQueues, demoStories, demoSources, demoBriefings } from './demo-intel.js';
-import { demoV3 } from './demo-v3.js';
+import { hubDemo, hubDash, hubPending } from './demo-hub.js';
+import { newsDemo } from './demo-news.js';
+import { weeklyDemo } from './demo-weekly.js';
+import { demoV3, workbook } from './demo-v3.js';
+import { seedRegistry, demoRegistry } from './demo-registry.js';
+import { seedLab, demoLab, AUDIENCE as LAB_AUDIENCE } from './demo-lab.js';
 
 const AREAS = {
   dashboard: ['admin', 'analyst', 'editor', 'advisor'], audience: ['admin', 'editor'], reports: ['admin', 'analyst'], experiments: ['admin', 'analyst'], research: ['admin', 'analyst'], firewall: ['admin', 'analyst'],
@@ -82,6 +87,7 @@ msg(reports[5], 'reporter', 'It arrived on a Sunday evening, about two weeks ago
 msg(reports[7], 'reporter', 'Sample text. I found a second rejection with the same wording — should I send it?', 0, false);
 msg(reports[1], 'reporter', 'Sample text. Is there any update on my report?', 0, false);
 reports[6].events.push({ actor: 'Jonas Weber', action: 'note', rationale: 'Similar pattern to two other reports in this sector this month — worth grouping for the quarterly brief.', occurred_at: daysAgo(4).toISOString() });
+seedRegistry(reports, { team, uuid, refCode, day, daysAgo, rnd });
 
 // ---------------------------------------------------------------- enquiries, newsletter, news
 const enquiries = [
@@ -94,7 +100,7 @@ const FIRST = ['anna', 'ben', 'carla', 'david', 'elena', 'felix', 'greta', 'hugo
 const subscribers = Array.from({ length: 46 }, (_, i) => {
   const pending = i % 9 === 4;
   const d = Math.floor(rnd() * 120);
-  return { id: 100 + i, email: `${FIRST[i % FIRST.length]}.${['example.org', 'example.com', 'example.net'][i % 3].split('.')[0]}${i}@${['example.org', 'example.com', 'example.net'][i % 3]}`, status: pending ? 'pending' : 'confirmed', source: pick(['footer', 'newsroom', 'about', 'app']), created_at: daysAgo(d).toISOString(), confirmed_at: pending ? null : daysAgo(Math.max(0, d - 1)).toISOString() };
+  return { id: 100 + i, email: `${FIRST[i % FIRST.length]}.${['example.org', 'example.com', 'example.net'][i % 3].split('.')[0]}${i}@${['example.org', 'example.com', 'example.net'][i % 3]}`, status: pending ? 'pending' : 'confirmed', source: pick(['footer', 'newsroom', 'about', 'app']), created_at: daysAgo(d).toISOString(), confirmed_at: pending ? null : daysAgo(Math.max(0, d - 1)).toISOString(), segments: !pending && i % 11 === 0 ? ['test'] : [] };
 }).sort((a, b) => b.created_at.localeCompare(a.created_at));
 const sources = [
   ['eu-commission', 'European Commission', 'https://commission.europa.eu', 'EU'], ['eu-ai-office', 'EU AI Office', 'https://digital-strategy.ec.europa.eu', 'EU'],
@@ -126,21 +132,6 @@ const PRESS = [['Sample press: Lawmakers agree on rules for AI in hiring', 'DE',
   ['Sample press: Court rules on algorithmic welfare checks', 'NL', 'rights'], ['Sample press: Government publishes AI procurement guidance', 'UK', 'guidance'], ['Sample press: Province proposes AI transparency bill', 'CA', 'legislation']];
 PRESS.forEach(([t, j, topic], i) => { sources[0].items++; news.unshift({ id: (900 + i).toString(16).padStart(32, 'b'), title: t, url: 'https://press.example/' + i, published_at: daysAgo(i, 8).toISOString(), jurisdictions: [j], topics: [topic], hidden: false, source: 'World press (GDELT)', source_id: 'gdelt-world', kind: 'gdelt', review: 'new', hub_document_id: null, summary: 'press.example · ' + j }); });
 sources[1].items++; news.unshift({ id: 'c'.repeat(32), title: 'Sample: Notice on artificial intelligence use in federal benefits programs', url: 'https://www.federalregister.gov/d/sample', published_at: daysAgo(1, 12).toISOString(), jurisdictions: ['US'], topics: ['guidance'], hidden: false, source: 'US Federal Register', source_id: 'us-federal-register', kind: 'federal_register', review: 'new', hub_document_id: null, summary: 'Notice — Sample Agency' });
-let lastCrawl = daysAgo(0, 9).toISOString();
-const SEED_DOCS = [
-  ['EU AI Act — obligations for high-risk AI systems (sample)', 'EU', 'Cross-sector', 'Regulation', 'In force', '2024-08', ['EU AI Act']],
-  ['Illinois BIPA enforcement update (sample)', 'US-IL', 'Employment / Biometrics', 'Enforcement action', 'In force', '2025-03', []],
-  ['Colorado AI Act — high-risk system duties (sample)', 'US-CO', 'Cross-sector', 'Regulation', 'Enacted', '2026-02', ['NIST AI RMF']],
-  ['ISO/IEC 42001 — AI management systems (sample)', 'INT', 'Cross-sector', 'Standard', 'Published', '2023-12', ['ISO/IEC 42001']],
-  ['UK ICO guidance on AI and data protection (sample)', 'UK', 'Cross-sector', 'Regulatory guidance', 'Published', '2025-06', ['GDPR']],
-  ['Brazil PL 2338/2023 AI framework (sample)', 'BR', 'Cross-sector', 'Draft legislation', 'In negotiation', '2025-09', []],
-  ['Swiss approach to AI regulation (sample)', 'CH', 'Cross-sector', 'Policy statement', 'Published', '2025-02', ['Council of Europe AI Convention']],
-];
-const hubDocs = SEED_DOCS.map(([title, jurisdiction, sector, doc_type, stage, doc_date, frameworks], i) => ({ id: uuid(), title, jurisdiction, sector, doc_type, stage, doc_date, frameworks, tags: [],
-  summary: i === 5 ? '' : 'Sample summary. Replace with a plain-language summary of what the instrument requires, of whom and from when.', source_url: 'https://example.org/source-' + i,
-  published: i < 5, created_by: 'Lea Rossi', updated_by: 'Lea Rossi', created_at: daysAgo(60 - i * 5).toISOString(), updated_at: daysAgo(10 - i).toISOString(),
-  events: [{ actor: 'Lea Rossi', action: 'created', from_stage: null, to_stage: stage, note: null, at: daysAgo(60 - i * 5).toISOString() }, ...(i < 5 ? [{ actor: 'Lea Rossi', action: 'published', at: daysAgo(10 - i).toISOString() }] : [])] }));
-news.filter((n) => n.review === 'added').forEach((n, i) => { n.hub_document_id = hubDocs[i % hubDocs.length].id; });
 
 // ---------------------------------------------------------------- experiments (Research)
 const VIGNETTE = { conditions: [
@@ -172,6 +163,7 @@ const closed = mkExp({ slug: 'pilot-round', title: 'Pilot: fairness wording test
 for (let i = 0; i < 61; i++) closed.responses.push({ condition: i % 2 ? 'b' : 'a', day: day(70 + Math.floor(rnd() * 18)), answers: { fair: 2 + Math.floor(rnd() * 5), trust: 2 + Math.floor(rnd() * 5), appeal: pick(['yes', 'maybe', 'no']) } });
 const experiments = [live, review, draft, closed];
 experiments.forEach((e) => { e.events = [{ actor: e.created_by, action: 'created', note: null, at: e.created_at }, ...(e.submitted_by ? [{ actor: e.submitted_by, action: 'submit', note: null, at: daysAgo(25).toISOString() }] : []), ...(e.approved_by ? [{ actor: e.approved_by, action: 'approve', note: null, at: e.approved_at }] : []), ...(e.launched_at ? [{ actor: e.approved_by, action: 'launch', note: null, at: e.launched_at }] : []), ...(e.closed_at ? [{ actor: e.approved_by, action: 'close', note: null, at: e.closed_at }] : [])].reverse(); });
+seedLab(experiments, { uuid, day, daysAgo, rnd, pick });
 
 // ---------------------------------------------------------------- advisory and the firewall
 const firewall = [
@@ -210,7 +202,7 @@ const csv = (rows) => new Blob([rows.map((r) => r.join(',')).join('\r\n') + '\r\
 const wait = (ms = 140) => new Promise((r) => setTimeout(r, ms));
 let signedIn = false, pendingCode = false;
 
-export async function request(method, path, body, { file = false } = {}) {
+export async function request(method, path, body, { file = false, text = false } = {}) {
   await wait();
   const [p, qs] = path.split('?');
   const q = Object.fromEntries(new URLSearchParams(qs || ''));
@@ -229,6 +221,16 @@ export async function request(method, path, body, { file = false } = {}) {
   if (p === '/auth/logout') { signedIn = false; return ok({ ok: true }); }
   if (!signedIn) return bad(401, 'signed_out');
   if (p === '/auth/me') return ok(meOut());
+  const nw = newsDemo({ method, p, seg, q, body, me, can, ok, bad, log });
+  if (nw) return nw;
+  const wk = weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, subscribers });
+  if (wk) return wk;
+  const hub = hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged });
+  if (hub) return hub;
+  const lab = await demoLab({ method, p, seg, q, body, ok, bad, log, experiments, me, uuid, can, workbook, csv });
+  if (lab) return lab;
+  const reg = await demoRegistry({ method, p, seg, q, body, ok, bad, log, reports, team, me, nameOf, can, paged, workbook });
+  if (reg) return reg;
   const v3 = await demoV3({ method, p, seg, q, body, ok, bad, log, reports, experiments, team, SOURCES: demoSources, stories: demoStories, can, briefings: demoBriefings });
   if (v3) return v3;
   if (p === '/auth/password') { if ((body?.next || '').length < 12) return bad(400, 'weak_password', { min: 12 }); log('changed own password'); return ok({ ok: true }); }
@@ -257,9 +259,9 @@ export async function request(method, path, body, { file = false } = {}) {
       to_approve: experiments.filter((e) => e.status === 'review' && e.submitted_by !== me.name).length, drafts: experiments.filter((e) => e.status === 'draft').length,
       responses: experiments.filter((e) => e.status === 'live').reduce((a, e) => a + e.responses.length, 0), responses7: experiments.reduce((a, e) => a + e.responses.filter((r) => r.day > day(7)).length, 0) };
     if (can('firewall')) out.firewallOpen = firewall.filter((f) => !f.closed_at).length;
-    if (can('hub')) out.hub = { to_review: news.filter((n) => n.review === 'new').length, published: hubDocs.filter((d) => d.published).length, drafts: hubDocs.filter((d) => !d.published).length, no_summary: hubDocs.filter((d) => !d.summary).length, last_crawl: lastCrawl };
+    if (can('hub')) out.hub = hubDash();
     if (can('advisory')) { out.advisory = { pipeline: engagements.filter((e) => ['enquiry', 'scoping', 'proposal'].includes(e.stage)).length, active: engagements.filter((e) => e.stage === 'active').length, due_soon: engagements.filter((e) => e.stage === 'active' && e.due_on && e.due_on < day(-14)).length }; if (me.role === 'admin') out.advisory.holds = engagements.filter((e) => e.independence === 'held').length; }
-    out.queues = intelQueues(can);
+    out.queues = { ...intelQueues(can), policy: can('hub') ? hubPending() : null };
     if (can('activity')) out.activity = audit.slice(0, 8);
     return ok(out);
   }
@@ -326,33 +328,7 @@ export async function request(method, path, body, { file = false } = {}) {
     return ok(paged(list, q.page));
   }
 
-  // --- news
-  if (seg[0] === 'news') {
-    if (!can('news')) return bad(403, 'not_allowed');
-    if (p === '/news/items') {
-      let list = news.filter((n) => n.kind !== 'gdelt'); // press coverage never reaches the public newsroom
-      if (q.show === 'hidden') list = list.filter((n) => n.hidden); else if (q.show !== 'all') list = list.filter((n) => !n.hidden);
-      if (q.q) list = list.filter((n) => n.title.toLowerCase().includes(q.q.toLowerCase()));
-      if (q.source) list = list.filter((n) => n.source_id === q.source);
-      return ok(paged(list, q.page));
-    }
-    if (seg[1] === 'items') { const n = news.find((x) => x.id === seg[2]); n.hidden = body.hidden; log(body.hidden ? 'hid a headline' : 'restored a headline', n.title.slice(0, 80)); return ok({ ok: true }); }
-    if (p === '/news/sources' && method === 'GET') return ok({ items: sources.slice().sort((a, b) => a.name.localeCompare(b.name)) });
-    if (p === '/news/sources') {
-      if (!/^https:\/\//.test(body.homepage) || (body.feedUrl && !/^https:\/\//.test(body.feedUrl))) return bad(400, 'invalid', { fields: ['homepage'] });
-      const id = body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      if (sources.some((s) => s.id === id)) return bad(409, 'exists');
-      sources.push({ id, name: body.name, homepage: body.homepage, kind: body.kind || 'rss', query: body.query || null, to_newsroom: body.kind !== 'gdelt', feed_url: body.kind === 'rss' || !body.kind ? body.feedUrl || null : null, jurisdiction: body.jurisdiction, ai_only: body.aiOnly, active: body.active && !!body.feedUrl, last_fetched_at: null, last_status: null, last_error: null, items: 0 });
-      log('added a news source', body.name); return ok({ id }, 201);
-    }
-    const s = sources.find((x) => x.id === seg[2]);
-    if (!s) return bad(404, 'not_found');
-    if (seg[3] === 'fetch') { s.last_fetched_at = new Date().toISOString(); s.last_status = 'ok'; log('fetched a news source now', s.name); return ok({ added: 0, status: 'ok', error: null }); }
-    if (body.feedUrl && !/^https:\/\//.test(body.feedUrl)) return bad(400, 'invalid', { fields: ['feedUrl'] });
-    Object.assign(s, { kind: body.kind ?? s.kind, query: body.query !== undefined ? body.query || null : s.query, name: body.name ?? s.name, homepage: body.homepage ?? s.homepage, feed_url: body.feedUrl !== undefined ? body.feedUrl || null : s.feed_url, jurisdiction: body.jurisdiction !== undefined ? body.jurisdiction : s.jurisdiction, ai_only: body.aiOnly ?? s.ai_only });
-    s.active = (body.active ?? s.active) && !!(s.kind === 'rss' ? s.feed_url : s.query);
-    log('edited a news source', s.name); return ok({ ok: true });
-  }
+
 
   // --- research
   if (seg[0] === 'research') {
@@ -401,7 +377,7 @@ export async function request(method, path, body, { file = false } = {}) {
     if (!e) return bad(404, 'not_found');
     const missing = () => [!e.summary && 'A public description for respondents', !e.question && 'The research question', !e.hypotheses && 'Hypotheses', !e.analysis_plan && 'The analysis plan', !e.consent_text && 'Consent text', !e.design.questions.length && 'At least one question'].filter(Boolean);
     const step = (to, action) => { e.status = to; e.updated_at = new Date().toISOString(); e.events.unshift({ actor: me.name, action, note: body?.note || null, at: new Date().toISOString() }); log({ submit: 'sent an experiment for review', approve: 'approved an experiment (protocol locked)', launch: 'launched an experiment', pause: 'paused an experiment', close: 'closed an experiment', return: 'returned an experiment for changes' }[action], e.title); return ok({ ok: true }); };
-    if (method === 'GET' && !seg[2]) { const byV = {}; e.responses.forEach((r) => { byV[r.condition] = (byV[r.condition] || 0) + 1; }); return ok({ ...e, responses: undefined, missing: missing(), responsesByVersion: byV, fingerprintOk: e.prereg_hash ? true : null }); }
+    if (method === 'GET' && !seg[2]) { const byV = {}; e.responses.filter((r) => !r.pilot).forEach((r) => { byV[r.condition] = (byV[r.condition] || 0) + 1; }); return ok({ ...e, responses: undefined, missing: missing(), responsesByVersion: byV, fingerprintOk: e.prereg_hash ? true : null, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1, amendments: e.amendments ?? [], invitation: e.invitation ?? null, inviteAudience: LAB_AUDIENCE, pilotResponses: e.responses.filter((r) => r.pilot).length }); }
     if (method === 'PUT') { if (e.status !== 'draft') return bad(409, 'locked'); Object.assign(e, body, { updated_at: new Date().toISOString() }); return ok({ ok: true }); }
     if (method === 'DELETE') { if (e.status !== 'draft') return bad(409, 'locked'); experiments.splice(experiments.indexOf(e), 1); log('deleted a draft experiment', e.title); return { ok: true, status: 204, data: null }; }
     if (seg[2] === 'submit') { if (e.status !== 'draft') return bad(409, 'wrong_status'); const m = missing(); if (m.length) return bad(400, 'incomplete', { missing: m }); e.submitted_by = me.name; return step('review', 'submit'); }
@@ -423,40 +399,6 @@ export async function request(method, path, body, { file = false } = {}) {
       return ok({ total: rows.length, target: e.target_n, versions, questions, daily: [] });
     }
     if (seg[2] === 'responses.csv') { log('downloaded experiment responses', e.title); return { ok: true, status: 200, blob: csv([['version', 'submitted_month', ...e.design.questions.map((q) => q.id)], ...e.responses.map((r) => [r.condition, r.day.slice(0, 7), ...e.design.questions.map((q) => [].concat(r.answers[q.id] ?? '').join('|'))])]), name: `aipolicy-experiment-${e.slug}-demo.csv` }; }
-  }
-
-  // --- hub
-  if (seg[0] === 'hub') {
-    if (!can('hub')) return bad(403, 'not_allowed');
-    if (p === '/hub/crawl') { lastCrawl = new Date().toISOString(); sources.forEach((x) => { if (x.active) { x.last_fetched_at = lastCrawl; x.last_status = 'ok'; } }); log('ran the policy crawler now'); return ok({ sources: sources.filter((x) => x.active).length, added: 0, perSource: {} }); }
-    if (p === '/hub/found') {
-      let list = news.filter((n) => n.review === (q.review || 'new'));
-      if (q.kind) list = list.filter((n) => n.kind === q.kind);
-      if (q.q) list = list.filter((n) => n.title.toLowerCase().includes(q.q.toLowerCase()));
-      const counts = { new: 0, added: 0, dismissed: 0 }; news.forEach((n) => { counts[n.review]++; });
-      return ok({ ...paged(list, q.page), counts });
-    }
-    if (seg[1] === 'found') { const n = news.find((x) => x.id === seg[2]); n.review = seg[3] === 'dismiss' ? 'dismissed' : 'new'; return ok({ ok: true }); }
-    if (p === '/hub/documents' && method === 'GET') {
-      let list = hubDocs.slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-      if (q.q) list = list.filter((d) => (d.title + d.summary).toLowerCase().includes(q.q.toLowerCase()));
-      if (q.jurisdiction) list = list.filter((d) => d.jurisdiction.split('-')[0] === q.jurisdiction);
-      if (q.type) list = list.filter((d) => d.doc_type === q.type);
-      if (q.stage) list = list.filter((d) => d.stage === q.stage);
-      if (q.published === '1') list = list.filter((d) => d.published); if (q.published === '0') list = list.filter((d) => !d.published);
-      return ok({ ...paged(list.map((d) => ({ ...d, needs_summary: !d.summary })), q.page), stats: { total: hubDocs.length, published: hubDocs.filter((d) => d.published).length, drafts: hubDocs.filter((d) => !d.published).length, no_summary: hubDocs.filter((d) => !d.summary).length }, types: HUB_TYPES, stages: HUB_STAGES, frameworks: FRAMEWORKS });
-    }
-    if (p === '/hub/documents') {
-      if (!/^[A-Z]{2,3}(-[A-Z0-9]{1,4})?$/.test(body.jurisdiction || '') || !/^\d{4}-\d{2}(-\d{2})?$/.test(body.doc_date || '') || !/^https?:\/\/.+\..+/.test(body.source_url || '') || (body.title || '').trim().length < 3) return bad(400, 'invalid', { fields: [!/^https?:\/\/.+\..+/.test(body.source_url || '') && 'source_url', (body.title || '').trim().length < 3 && 'title'].filter(Boolean) });
-      const { fromItem, ...rest } = body; const d = { ...rest, id: uuid(), published: false, created_by: me.name, updated_by: me.name, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), events: [{ actor: me.name, action: 'created', to_stage: rest.stage, note: fromItem ? 'from the crawler queue' : null, at: new Date().toISOString() }] };
-      hubDocs.unshift(d); if (fromItem) { const n = news.find((x) => x.id === fromItem); if (n) { n.review = 'added'; n.hub_document_id = d.id; } } log('added a Hub document', d.title); return ok({ id: d.id }, 201);
-    }
-    const d = hubDocs.find((x) => x.id === seg[2]);
-    if (!d) return bad(404, 'not_found');
-    if (method === 'GET') return ok({ ...d, events: d.events.slice().reverse(), items: news.filter((n) => n.hub_document_id === d.id).map((n) => ({ id: n.id, title: n.title, url: n.url, published_at: n.published_at, source: n.source })) });
-    if (method === 'PUT') { const { note, ...rest } = body; if (rest.stage && rest.stage !== d.stage) d.events.push({ actor: me.name, action: 'stage', from_stage: d.stage, to_stage: rest.stage, note, at: new Date().toISOString() }); else d.events.push({ actor: me.name, action: 'edited', at: new Date().toISOString() }); Object.assign(d, rest, { updated_by: me.name, updated_at: new Date().toISOString() }); log('edited a Hub document', d.title); return ok({ ok: true }); }
-    if (seg[3] === 'publish') { if (body.published && !d.summary) return bad(400, 'summary_required'); d.published = body.published; d.events.push({ actor: me.name, action: body.published ? 'published' : 'unpublished', at: new Date().toISOString() }); log(body.published ? 'published a Hub document' : 'unpublished a Hub document', d.title); return ok({ ok: true }); }
-    if (method === 'DELETE') { if (d.published) return bad(409, 'unpublish_first'); hubDocs.splice(hubDocs.indexOf(d), 1); return { ok: true, status: 204, data: null }; }
   }
 
   // --- advisory

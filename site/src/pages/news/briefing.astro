@@ -1,0 +1,17 @@
+---
+import NewsLayout from '../../layouts/NewsLayout.astro';
+import NewsBriefing from '../../components/news/NewsBriefing.jsx';
+import NewsSignup from '../../components/news/NewsSignup.jsx';
+import U from '../../content/news/ui.json';
+---
+<NewsLayout title={`${U.briefing} — ${U.name}`} description={U.briefingIntro} active="briefing" compact>
+  <div class="np-wrap np-wrap--narrow">
+    <header class="np-pagehead">
+      <p class="np-kicker">{U.name}</p>
+      <h1 class="np-pagehead__title">{U.briefing}</h1>
+      <p class="np-pagehead__dek">{U.briefingIntro}</p>
+    </header>
+    <NewsBriefing client:load />
+    <div class="np-gap"><NewsSignup client:visible /></div>
+  </div>
+</NewsLayout>

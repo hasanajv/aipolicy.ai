@@ -39,7 +39,7 @@ describe('AI layer', () => {
     const m = await mockProviders({ openai: 'fail', anthropic: 'ok' });
     try {
       const ai = createAi(cfgFor(m.base), db);
-      const r = await ai.json({ task: 'test.answer', prompt: loadPrompt('news-editor'), input: { q: 'x' }, schema });
+      const r = await ai.json({ task: 'test.answer', prompt: loadPrompt('news-writer'), input: { q: 'x' }, schema });
       expect(r).toEqual(expect.objectContaining({ data: { answer: 'from claude' }, provider: 'anthropic', model: 'claude-opus-5-5' }));
       const sent = m.seen.find((s) => s.path.startsWith('/an'))!.body;
       expect(sent.output_config.format.type).toBe('json_schema');
@@ -56,9 +56,9 @@ describe('AI layer', () => {
     const m = await mockProviders({ openai: 'ok', anthropic: 'refusal' });
     try {
       const ai = createAi(cfgFor(m.base), db);
-      expect((await ai.json({ task: 't', prompt: loadPrompt('news-editor'), input: {}, schema })).provider).toBe('openai');
+      expect((await ai.json({ task: 't', prompt: loadPrompt('news-writer'), input: {}, schema })).provider).toBe('openai');
       const onlyClaude = createAi({ ...cfgFor(m.base), order: ['anthropic'] }, db);
-      await expect(onlyClaude.json({ task: 't', prompt: loadPrompt('news-editor'), input: {}, schema })).rejects.toThrow(/refused/);
+      await expect(onlyClaude.json({ task: 't', prompt: loadPrompt('news-writer'), input: {}, schema })).rejects.toThrow(/refused/);
     } finally { m.close(); }
   });
 

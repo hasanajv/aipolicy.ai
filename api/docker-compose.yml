@@ -4,7 +4,9 @@ x-db: &db-env
   DATABASE_URL: postgres://aipolicy:${POSTGRES_PASSWORD:-aipolicy}@db:5432/aipolicy
 services:
   db:
-    image: postgres:17
+    # PostgreSQL 17 with pgvector (semantic search in the Intelligence Hub). Plain postgres:17 also works: search then
+    # falls back to embeddings ranked in the application (fine up to tens of thousands of chunks).
+    image: pgvector/pgvector:pg17
     restart: unless-stopped
     environment:
       POSTGRES_USER: aipolicy
@@ -23,7 +25,7 @@ services:
     environment: *db-env
     ports: ["8787:8787"]
     depends_on: { db: { condition: service_healthy } }
-  worker:   # collection, AI drafting, country database, Weekly Newsletter schedule (nothing publishes without approval)
+  worker:   # collection, Intelligence Hub crawler and processing queue, AI drafting, Weekly Newsletter (nothing publishes without approval)
     build: { context: .., dockerfile: api/Dockerfile }
     restart: unless-stopped
     command: ["node", "dist/worker.js"]

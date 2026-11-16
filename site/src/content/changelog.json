@@ -1,6 +1,61 @@
 {
   "entries": [
     {
+      "version": "v1.8.0",
+      "date": "2026-11-16",
+      "tag": "research · experiments",
+      "title": "Experiments: pilots, public amendments and new ways to answer",
+      "desc": "The experiments pages were extended so studies can be tried with a small group first, changed openly, and answered in more visual ways. No study has been launched yet.",
+      "bullets": [
+        "A study can first open to a small pilot group by link only; pilot answers are kept apart from the main results.",
+        "If a study's plan is changed after it was fixed, the change, its date and the reason are listed on the study's public pre-registration page.",
+        "New ways to answer, which can be combined in one study: a short scenario told as a chat, rating with faces or stars, sharing 100 points between options, choosing the most and least important items in small sets, sorting items into piles, and a quick-reaction card game.",
+        "When a study opens, it can be announced by a one-time notice on the website and in the app, a short item in AI Policy News, and an invitation e-mail to newsletter subscribers, who can switch study invitations off in any e-mail without leaving the newsletter.",
+        "Taking part stays anonymous: no names, e-mail addresses, cookies or IP addresses are collected with answers. Whether a visitor has seen the notice is remembered only in their own browser."
+      ]
+    },
+    {
+      "version": "v1.7.0",
+      "date": "2026-11-16",
+      "tag": "research · experiments",
+      "title": "The Experiments Lab: new ways to take part in research",
+      "desc": "The Research arm's experiments pages were rebuilt so studies can take several formats and plans and results can be published openly. No study has been launched yet.",
+      "bullets": [
+        "Studies can now be a survey, an A/B experiment, a choice game (choose between two profiles), a “Fair or not?” card game or a quick poll, on the website and in the app.",
+        "Each study's plan — research question, hypotheses and analysis — is fixed and fingerprinted before the first answer, and can be read on a public pre-registration page. What each version showed is published only after fieldwork.",
+        "After taking part, people can see how others answered once at least 20 have, and share the study.",
+        "Results of closed studies can be published with 95% confidence intervals. Answers that fail quality checks, free-text answers and small groups are never shown, and results describe a self-selected sample.",
+        "Taking part stays anonymous: no names, e-mail addresses, cookies or IP addresses are collected."
+      ]
+    },
+    {
+      "version": "v1.6.0",
+      "date": "2026-11-16",
+      "tag": "registry · report form",
+      "title": "A standardised report form and a page to check your report",
+      "desc": "The Report AI bias form was rebuilt so that every report is recorded in the same structured way. The Registry remains in development.",
+      "bullets": [
+        "The form now has six short steps and a final check: what happened, the automated system, why it seems unfair, the impact, your own words, and about you and consent. Only six answers are required.",
+        "New questions: how you dealt with the organisation, whether you were told a system was used, whether you were given reasons, what the system did, whether you share the characteristic, the kind of harm, whether it is still affecting you, whether you challenged the decision, where else you reported it, and whether you know of someone treated differently.",
+        "No contact details are asked for. Replies reach you only through your report's private message box, opened with your reference ID on the new Check your report page, where you can also follow progress and delete the report.",
+        "Keeping a report now requires your consent to store it, because the grounds of unfair treatment are sensitive data. Publication in statistics, sharing coded answers with university researchers and quoting remain separate choices.",
+        "The Registry page will show totals and trends only once enough people have agreed to an anonymised summary. Small groups are never shown. Until then it keeps the labelled sample shapes.",
+        "The report page and the app's AI Bias tab gain a Registry pulse: a few headline figures (most reported sectors, the most cited reason, whether people were told, given reasons or able to challenge), refreshed every two weeks under the same privacy rules. Until enough reports are in, it shows clearly labelled sample figures."
+      ]
+    },
+    {
+      "version": "v1.5.3",
+      "date": "2026-11-16",
+      "tag": "site · newsletter",
+      "title": "The newsletter is weekly",
+      "desc": "The newsletter sign-up now matches what is sent: a weekly issue every Monday, not a monthly one.",
+      "bullets": [
+        "Footer: \"Monthly briefing on AI bias.\" now reads \"Weekly briefing on AI policy and AI bias, every Monday.\"",
+        "The sign-up confirmation message and the confirmation e-mail now name the aipolicy Weekly Newsletter.",
+        "The Research arm's monthly State of AI Bias briefing is a separate, planned publication and is unchanged."
+      ]
+    },
+    {
       "version": "v1.5.2",
       "date": "2026-11-14",
       "tag": "site · consistency",

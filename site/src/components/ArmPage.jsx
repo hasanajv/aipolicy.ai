@@ -163,10 +163,10 @@ export default class ArmPage extends Component {
     {(v.capabilities ?? []).map((cap, $index) => (<Fragment key={$index}>{" "}
       <button type="button" onClick={cap?.openDetail} style={`display:block; text-align:left; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid ${v.accentColor ?? ""}; padding:26px 24px 22px; cursor:pointer; font-family:'Sora'; position:relative; overflow:hidden; transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;`} class="hv-armpag-1">{" "}
         <span aria-hidden="true" class="hv-wm" data-n={cap?.n}></span>{" "}
-        <div style="position:relative;">{" "}
-          <p style="font-size:15px; line-height:1.5; color:#3A3F4B; margin:0 0 16px; padding-right:20px;">{cap?.text}</p>{" "}
+        <span style="display:block; position:relative;">{" "}
+          <span style="display:block; font-size:15px; line-height:1.5; color:#3A3F4B; margin:0 0 16px; padding-right:20px;">{cap?.text}</span>{" "}
           <span style={`font-size:12px; font-weight:700; color:${v.accentColor ?? ""};`}>Details →</span>{" "}
-        </div>{" "}
+        </span>{" "}
       </button>{" "}
     </Fragment>))}{" "}
   </div>
@@ -200,11 +200,11 @@ export default class ArmPage extends Component {
         <div style="position:absolute; left:13px; top:8px; bottom:8px; width:1px; background:#DCD6C8;"></div>{" "}
         {(v.steps ?? []).map((st, $index) => (<Fragment key={$index}>{" "}
           <button type="button" onClick={st?.openDetail} style="display:flex; gap:16px; align-items:flex-start; padding:10px 0; position:relative; background:none; border:none; text-align:left; cursor:pointer; width:100%; font-family:'Sora'; color:#161A22;" class="hv-armpag-2">{" "}
-            <div style="font-family:'Sora', sans-serif; font-weight:700; font-size:12px; color:#F6F3EC; background:#161A22; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative; z-index:1;">{st?.n}</div>{" "}
-            <div style="flex:1;">{" "}
+            <span style="font-family:'Sora', sans-serif; font-weight:700; font-size:12px; color:#F6F3EC; background:#161A22; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative; z-index:1;">{st?.n}</span>{" "}
+            <span style="display:block; flex:1;">{" "}
               <span style="font-family:'Sora', sans-serif; font-weight:700; font-size:15px;">{st?.title}</span>{" "}
               <span style="font-size:14px; color:#4A4F5C;">{" "}—{" "}{st?.desc}</span>{" "}
-            </div>{" "}
+            </span>{" "}
             <span style="font-size:11.5px; font-weight:700; color:#B23B2E; flex-shrink:0; white-space:nowrap; margin-top:2px;">Learn more →</span>{" "}
           </button>{" "}
         </Fragment>))}{" "}

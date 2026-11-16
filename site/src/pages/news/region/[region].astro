@@ -1,0 +1,25 @@
+---
+// AIPolicy News by region (Europe, North America, Latin America, Asia-Pacific, Middle East, Africa, Global).
+import NewsLayout from '../../../layouts/NewsLayout.astro';
+import NewsList from '../../../components/news/NewsList.jsx';
+import U from '../../../content/news/ui.json';
+import { buildFetch } from '../../../lib/news.js';
+
+export function getStaticPaths() {
+  return Object.entries(U.regions).map(([slug, name]) => ({ params: { region: slug }, props: { slug, name } }));
+}
+const { slug, name } = Astro.props;
+const initial = await buildFetch(`/v1/news?region=${slug}&limit=20`);
+---
+<NewsLayout title={`${name} — ${U.name}`} description={`${U.regionsIntro} ${name}.`} compact>
+  <div class="np-wrap">
+    <header class="np-pagehead">
+      <p class="np-kicker">{U.regionsTitle}</p>
+      <h1 class="np-pagehead__title">{name}</h1>
+      <nav class="np-regionnav" aria-label={U.regionsTitle}>
+        {Object.entries(U.regions).map(([k, v]) => <a href={`/news/region/${k}/`} aria-current={k === slug ? 'page' : undefined}>{v}</a>)}
+      </nav>
+    </header>
+    <NewsList client:load region={slug} initial={initial} emptyText={U.regionEmpty} />
+  </div>
+</NewsLayout>

@@ -1,6 +1,6 @@
 # aipolicy Registry — research data dictionary
 
-Instrument `aipolicy-registry-report`, version `2.0.0-draft`. Generated from the codebook; do not edit by hand.
+Instrument `aipolicy-registry-report`, version `3.0.0`. Generated from the codebook; do not edit by hand.
 
 ## How the data is collected
 
@@ -23,7 +23,7 @@ Multi-select items: `<item>_answered` = 0 means the respondent selected nothing;
 ## Export protections
 
 - One row per report; rows are shuffled. `research_id` is random and cannot be linked to a reporter's reference ID.
-- Submission date is reduced to the month. No free text (story, notes, organisation, system, link) and no contact details are ever exported.
+- Submission date is reduced to the month. No free text (story, notes, organisation, system, link) is ever exported; the form collects no contact details.
 - k-anonymity (default k = 5) on country × age × gender: small cells are generalised to region (`k_generalised` = 1), then age and gender are suppressed (2), then country is suppressed (3).
 - `scope=internal`: reports with research consent. `scope=external`: only reports whose author also consented to sharing with vetted researchers (`consent_share`). Every export is logged with its purpose.
 - `possible_duplicate` = 1 when another report has an identical normalised story (keyed fingerprint).
@@ -32,7 +32,7 @@ Multi-select items: `<item>_answered` = 0 means the respondent selected nothing;
 
 ### `sector` — Which sector did this happen in?
 
-Step 1 (The basics) · single · **required**
+Step 1 (What happened) · single · **required**
 
 | Code | Label | annexIII |
 |---|---|---|
@@ -54,7 +54,7 @@ Step 1 (The basics) · single · **required**
 
 ### `decision_outcome` — What happened as a result?
 
-Step 1 (The basics) · single · **required**
+Step 1 (What happened) · single · **required**
 
 | Code | Label |
 |---|---|
@@ -69,7 +69,7 @@ Step 1 (The basics) · single · **required**
 
 ### `country` — Country where it happened
 
-Step 1 (The basics) · single · **required**
+Step 1 (What happened) · single · **required**
 
 | Code | Label | region |
 |---|---|---|
@@ -132,7 +132,7 @@ Step 1 (The basics) · single · **required**
 
 ### `timing` — When did this happen?
 
-Step 1 (The basics) · single
+Step 1 (What happened) · single
 
 | Code | Label | value |
 |---|---|---|
@@ -145,7 +145,7 @@ Step 1 (The basics) · single
 
 ### `channel` — How did you deal with the organisation?
 
-Step 1 (The basics) · single · *new in v2*
+Step 1 (What happened) · single
 
 | Code | Label |
 |---|---|
@@ -158,7 +158,7 @@ Step 1 (The basics) · single · *new in v2*
 
 ### `ai_involvement` — How do you know AI or automation was involved?
 
-Step 2 (Was this AI?) · single · **required**
+Step 2 (The automated system) · single · **required**
 
 | Code | Label |
 |---|---|
@@ -169,7 +169,7 @@ Step 2 (Was this AI?) · single · **required**
 
 ### `confidence` — How confident are you that AI or automation was involved?
 
-Step 2 (Was this AI?) · single
+Step 2 (The automated system) · single
 
 | Code | Label | value |
 |---|---|---|
@@ -181,7 +181,7 @@ Step 2 (Was this AI?) · single
 
 ### `disclosure` — Were you told that an automated system was used?
 
-Step 2 (Was this AI?) · single · *new in v2*
+Step 2 (The automated system) · single
 
 | Code | Label |
 |---|---|
@@ -193,7 +193,7 @@ Step 2 (Was this AI?) · single · *new in v2*
 
 ### `explanation` — Were you given reasons for the decision?
 
-Step 2 (Was this AI?) · single · *new in v2*
+Step 2 (The automated system) · single
 
 | Code | Label |
 |---|---|
@@ -203,60 +203,20 @@ Step 2 (Was this AI?) · single · *new in v2*
 | `refused` | I asked, and was refused |
 | `not_asked` | I didn't ask |
 
-### `role` — Your role in this report
+### `human_review` — Was human review available?
 
-Step 3 (About you) · single
-
-| Code | Label |
-|---|---|
-| `pnts` | Prefer not to say |
-| `self` | I was personally affected |
-| `family` | A family member / someone I care for was affected |
-| `insider` | I'm an employee / whistleblower of the organisation |
-| `journalist_researcher` | I'm a journalist / researcher |
-| `representative` | I'm a lawyer / advocate representing someone |
-
-### `age` — Your age
-
-Step 3 (About you) · single
+Step 2 (The automated system) · single
 
 | Code | Label |
 |---|---|
-| `pnts` | Prefer not to say |
-| `u18` | Under 18 |
-| `18_24` | 18–24 |
-| `25_34` | 25–34 |
-| `35_44` | 35–44 |
-| `45_54` | 45–54 |
-| `55_64` | 55–64 |
-| `65_plus` | 65+ |
-
-### `gender` — Your gender
-
-Step 3 (About you) · single
-
-| Code | Label |
-|---|---|
-| `pnts` | Prefer not to say |
-| `female` | Female |
-| `male` | Male |
-| `nonbinary_other` | Non-binary / other |
-
-### `org` — Company or organisation
-
-Step 4 (The system) · text · free text, never exported
-
-### `system` — App or system name
-
-Step 4 (The system) · text · free text, never exported
-
-### `link` — Link to the platform, app or page
-
-Step 4 (The system) · text · free text, never exported
+| `dk` | Don't know |
+| `yes` | Yes — a human looked at it |
+| `offered_not_done` | Offered but never happened |
+| `no` | No — fully automated |
 
 ### `system_type` — What did the system do, as far as you can tell?
 
-Step 4 (The system) · multi · *new in v2*
+Step 2 (The automated system) · multi
 
 | Code | Label |
 |---|---|
@@ -267,9 +227,21 @@ Step 4 (The system) · multi · *new in v2*
 | `generative` | Generated text, images or answers |
 | `dk` | Don't know |
 
+### `org` — Company or organisation
+
+Step 2 (The automated system) · text · free text, never exported
+
+### `system` — App or system name
+
+Step 2 (The automated system) · text · free text, never exported
+
+### `link` — Link to the platform, app or page
+
+Step 2 (The automated system) · text · free text, never exported
+
 ### `bias_basis` — What do you think this was about?
 
-Step 5 (The bias & harm) · multi · **required** · randomised · GDPR Art. 9 special-category data
+Step 3 (Why it seems unfair) · multi · **required** · randomised · GDPR Art. 9 special-category data
 
 | Code | Label |
 |---|---|
@@ -288,7 +260,7 @@ Step 5 (The bias & harm) · multi · **required** · randomised · GDPR Art. 9 s
 
 ### `identifies` — Do you share the characteristic(s) you selected?
 
-Step 5 (The bias & harm) · single · GDPR Art. 9 special-category data · *new in v2*
+Step 3 (Why it seems unfair) · single · GDPR Art. 9 special-category data
 
 | Code | Label |
 |---|---|
@@ -297,9 +269,19 @@ Step 5 (The bias & harm) · single · GDPR Art. 9 special-category data · *new 
 | `na` | Not applicable — I'm reporting for someone else |
 | `pnts` | Prefer not to say |
 
+### `comparator` — Do you know of someone in a similar situation who got a different result?
+
+Step 3 (Why it seems unfair) · single
+
+| Code | Label |
+|---|---|
+| `yes` | Yes |
+| `no` | No |
+| `dk` | Don't know |
+
 ### `severity` — How severe was the impact on you?
 
-Step 5 (The bias & harm) · single · **required**
+Step 4 (The impact) · single · **required**
 
 | Code | Label | value |
 |---|---|---|
@@ -311,7 +293,7 @@ Step 5 (The bias & harm) · single · **required**
 
 ### `harm_types` — What kind of harm was it?
 
-Step 5 (The bias & harm) · multi · *new in v2*
+Step 4 (The impact) · multi
 
 | Code | Label |
 |---|---|
@@ -325,9 +307,19 @@ Step 5 (The bias & harm) · multi · *new in v2*
 | `privacy` | Privacy intrusion |
 | `none` | None of these |
 
+### `ongoing` — Is this still affecting you?
+
+Step 4 (The impact) · single
+
+| Code | Label |
+|---|---|
+| `yes` | Yes — it is still affecting me |
+| `no` | No — it is over |
+| `dk` | Don't know |
+
 ### `people_affected` — Roughly how many others do you think were affected?
 
-Step 5 (The bias & harm) · single
+Step 4 (The impact) · single
 
 | Code | Label | value |
 |---|---|---|
@@ -338,20 +330,9 @@ Step 5 (The bias & harm) · single
 | `thousands_plus` | Thousands or more | 5 |
 | `dk` | Don't know |  |
 
-### `human_review` — Was human review available?
-
-Step 6 (Evidence & recourse) · single
-
-| Code | Label |
-|---|---|
-| `dk` | Don't know |
-| `yes` | Yes — a human looked at it |
-| `offered_not_done` | Offered but never happened |
-| `no` | No — fully automated |
-
 ### `challenge` — Did you challenge or appeal the decision?
 
-Step 6 (Evidence & recourse) · single · *new in v2*
+Step 4 (The impact) · single
 
 | Code | Label |
 |---|---|
@@ -361,22 +342,23 @@ Step 6 (Evidence & recourse) · single · *new in v2*
 | `overturned` | Yes — the decision was changed |
 | `upheld` | Yes — the decision stood |
 
-### `evidence` — Evidence you have
+### `reported_elsewhere` — Have you reported this anywhere else?
 
-Step 6 (Evidence & recourse) · multi
+Step 4 (The impact) · multi
 
 | Code | Label |
 |---|---|
-| `screenshots` | Screenshots |
-| `correspondence` | Emails / letters |
-| `decision_document` | Official decision document |
-| `recording` | Recording (audio/video) |
-| `witness` | Witness account |
-| `none_yet` | None yet |
+| `organisation` | To the organisation itself |
+| `regulator` | A regulator, ombudsman or data protection authority |
+| `equality_body` | An equality or human rights body |
+| `court` | A court or tribunal |
+| `lawyer_ngo` | A lawyer, union or advocacy group |
+| `media` | The media or social media |
+| `none` | Not yet |
 
 ### `desired_outcomes` — What outcome would you want, if any?
 
-Step 6 (Evidence & recourse) · multi
+Step 4 (The impact) · multi
 
 | Code | Label |
 |---|---|
@@ -389,21 +371,63 @@ Step 6 (Evidence & recourse) · multi
 
 ### `story` — What happened?
 
-Step 7 (Your story) · longtext · **required** · free text, never exported
+Step 5 (In your own words) · longtext · **required** · free text, never exported
 
-### `comparator` — Do you know of someone in a similar situation who got a different result?
+### `evidence` — Evidence you have
 
-Step 7 (Your story) · single · *new in v2*
+Step 5 (In your own words) · multi
 
 | Code | Label |
 |---|---|
-| `yes` | Yes |
-| `no` | No |
-| `dk` | Don't know |
+| `screenshots` | Screenshots |
+| `correspondence` | Emails / letters |
+| `decision_document` | Official decision document |
+| `recording` | Recording (audio/video) |
+| `witness` | Witness account |
+| `none_yet` | None yet |
 
 ### `additional_notes` — Anything else we should know? (optional)
 
-Step 7 (Your story) · longtext · free text, never exported
+Step 5 (In your own words) · longtext · free text, never exported
+
+### `role` — Your role in this report
+
+Step 6 (About you and consent) · single
+
+| Code | Label |
+|---|---|
+| `pnts` | Prefer not to say |
+| `self` | I was personally affected |
+| `family` | A family member / someone I care for was affected |
+| `insider` | I'm an employee / whistleblower of the organisation |
+| `journalist_researcher` | I'm a journalist / researcher |
+| `representative` | I'm a lawyer / advocate representing someone |
+
+### `age` — Your age
+
+Step 6 (About you and consent) · single
+
+| Code | Label |
+|---|---|
+| `pnts` | Prefer not to say |
+| `u18` | Under 18 |
+| `18_24` | 18–24 |
+| `25_34` | 25–34 |
+| `35_44` | 35–44 |
+| `45_54` | 45–54 |
+| `55_64` | 55–64 |
+| `65_plus` | 65+ |
+
+### `gender` — Your gender
+
+Step 6 (About you and consent) · single
+
+| Code | Label |
+|---|---|
+| `pnts` | Prefer not to say |
+| `female` | Female |
+| `male` | Male |
+| `nonbinary_other` | Non-binary / other |
 
 ## Consents
 
@@ -411,9 +435,8 @@ Step 7 (Your story) · longtext · free text, never exported
 |---|---|
 | `consent_research` | aipolicy may store this report securely for research into AI bias and discrimination. |
 | `consent_publish` | aipolicy may publish an anonymised, aggregated summary in research, statistics or media. No identifying details, ever. |
-| `consent_share` | aipolicy may share a coded, de-identified version of my answers — never my story or contact details — with vetted university researchers under a data-use agreement. |
+| `consent_share` | aipolicy may share a coded, de-identified version of my answers — never my story — with vetted university researchers under a data-use agreement. |
 | `consent_quote` | aipolicy may quote short passages from my story, with anything identifying removed. |
-| `consent_contact` | aipolicy may contact me if a journalist, regulator or researcher is investigating a similar case (requires contact details). |
 
 The SHA-256 (first 16 hex) of the exact consent wording is stored with each report as `consent_text_hash`.
 
@@ -422,4 +445,4 @@ The SHA-256 (first 16 hex) of the exact consent wording is stored with each repo
 - `sector_annex_iii` is the EU AI Act Annex III point the sector most often falls under. It is an aid for grouping, not a legal classification of the system involved.
 - `severity` is an ordinal 1–5 self-rating; treat as ordinal, not interval.
 - `confidence_value`, `timing_value` and `people_affected_value` are ordinal; `dk` maps to empty.
-- v1 reports (`instrument_version` = 1) are mapped onto v2 codes; items introduced in v2 are empty for them.
+- v1 reports (`instrument_version` = 1) are mapped onto the current codes; items added later are empty for them. v2 was a draft that was never live; v3 (3.0.0) is the first version of the coded form in use.

@@ -1,13 +1,20 @@
 ---
-// One AI Policy News story in full. The story id is in the address (?id=…); the page loads it from the API.
+// Old story links (/newsroom/story/?id=…) resolve through the API to the article's new address.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import NewsStory from '../../components/NewsStory.jsx';
-import N from '../../content/newsroom.json';
-import { isApp } from '../../lib/app-mode.js';
+import U from '../../content/news/ui.json';
 ---
-<BaseLayout title={`${N.title} — aipolicy`} description={N.lede} hideHeaderCta>
-  <section class="ns-wrap"><NewsStory client:load back={isApp ? '/app/news/' : '/newsroom/'} /></section>
+<BaseLayout title={`${U.name} — aipolicy`} noindex>
+  <p style="max-width:720px; margin:80px auto; padding:0 24px;">{U.redirect} <a href="/news/" data-np-target>{U.redirectLink}</a>.</p>
 </BaseLayout>
-<style>
-  .ns-wrap { max-width:760px; margin:0 auto; padding:48px 24px 72px; }
-</style>
+<script>
+  import { getJson } from '../../lib/news.js';
+  import { isApp } from '../../lib/app-mode.js';
+  const id = new URLSearchParams(location.search).get('id');
+  (async () => {
+    if (id && /^[0-9a-f-]{36}$/i.test(id)) {
+      const r = await getJson(`/v1/news/${id}`);
+      if (r.ok && r.data?.slug) return location.replace(isApp ? `/news/article/?slug=${r.data.slug}` : `/news/${r.data.slug}/`);
+    }
+    location.replace('/news/');
+  })();
+</script>

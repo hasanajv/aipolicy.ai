@@ -1,0 +1,256 @@
+// Experiments Lab panels for one study: fieldwork, preview & share, respondents, results (with statistics),
+// publishing results, and study settings.
+import { useState } from 'preact/hooks';
+import qrcode from 'qrcode-generator';
+import { api, useLoad, Loading, Empty, Button, Dialog, Field, Icon, Pager, toast, errText, saveBlob, copy, fmtDate } from '../../ui.jsx';
+import { FLAGS, SOURCES, PROFILE_LABELS, FORMATS, pct } from './common.jsx';
+
+// ---------------------------------------------------------------- fieldwork
+export function Fieldwork({ e }) {
+  const { data: f } = useLoad(`/experiments/${e.id}/fieldwork`);
+  if (!f) return <div class="card"><Loading /></div>;
+  const max = Math.max(1, ...f.daily.map((d) => d.started));
+  return (
+    <div class="stack" style="gap:16px">
+      <div class="grid grid--4">
+        <div class="card card__pad stat"><span>Completed{f.phase === 'soft' ? ' (main study)' : ''}</span><strong>{f.completed} <small class="muted">/ {f.target}</small></strong><div class="meter"><i style={`width:${Math.min(100, pct(f.completed, f.target))}%`} /></div>{f.pilot > 0 && <small class="muted">+ {f.pilot} pilot {f.pilot === 1 ? 'answer' : 'answers'}, kept apart</small>}</div>
+        <div class="card card__pad stat"><span>Finish rate (completed ÷ started)</span><strong>{f.started ? `${pct(f.completed, f.started)}%` : '—'}</strong><small class="muted">{f.started} started</small></div>
+        <div class="card card__pad stat"><span>Pace (last 7 days)</span><strong>{f.pace.perDay}/day</strong><small class="muted">{f.pace.daysToTarget ? `≈ ${f.pace.daysToTarget} days to target` : f.completed >= f.target ? 'Target reached' : 'Not enough recent answers to estimate'}</small></div>
+        <div class="card card__pad stat"><span>Flagged for quality</span><strong class={pct(f.quality.flagged, f.completed) > 10 ? 'is-red' : ''}>{f.quality.flagged} <small class="muted">({pct(f.quality.flagged, f.completed)}%)</small></strong><small class="muted">{Object.entries(FLAGS).map(([k, l]) => `${l}: ${f.quality[k]}`).join(' · ')}</small></div>
+      </div>
+      <div class="rp-grid">
+        <div class="card card__pad"><h2 class="nr-h">Versions{f.quotaPerVersion ? ` (quota ${f.quotaPerVersion} each)` : ''}</h2>
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="Versions"><table class="t t--mini"><thead><tr><th>Version</th><th class="num">Started</th><th class="num">Completed</th><th class="num">Finish rate</th></tr></thead>
+            <tbody>{f.versions.map((v) => <tr><td>{v.name}</td><td class="num">{v.started}</td><td class="num">{v.completed}</td><td class="num">{v.started ? `${pct(v.completed, v.started)}%` : '—'}</td></tr>)}</tbody></table></div>
+          <p class="muted" style="font-size:12px; margin:8px 0 0">Respondents are assigned to the version with the fewest answers, so versions stay balanced.</p></div>
+        <div class="card card__pad"><h2 class="nr-h">Where respondents came from</h2>
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="Links"><table class="t t--mini"><thead><tr><th>Link</th><th class="num">Started</th><th class="num">Completed</th></tr></thead>
+            <tbody>{f.sources.map((s) => <tr><td>{SOURCES[s.source] ?? s.source}</td><td class="num">{s.started}</td><td class="num">{s.completed}</td></tr>)}</tbody></table></div>
+          <p class="muted" style="font-size:12px; margin:8px 0 0">Website {f.channels.web} · app {f.channels.app}. Make a link per channel on the Preview &amp; share tab.</p></div>
+        <div class="card card__pad"><h2 class="nr-h">Started and completed per day</h2>
+          {!f.daily.length ? <p class="muted" style="margin:0">No fieldwork yet.</p> : <div class="fw-days" role="img" aria-label={f.daily.map((d) => `${d.day}: ${d.started} started, ${d.completed} completed`).join('; ')}>
+            {f.daily.slice(-21).map((d) => <div title={`${d.day}: ${d.started} started, ${d.completed} completed`}><i style={`height:${(d.started / max) * 100}%`} /><b style={`height:${(d.completed / max) * 100}%`} /></div>)}
+          </div>}
+          <p class="muted" style="font-size:12px; margin:8px 0 0"><span class="sw sw--a" /> started <span class="sw sw--b" /> completed (last 21 days)</p></div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- preview & share
+function Qr({ url }) {
+  const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+  return <span class="qr" dangerouslySetInnerHTML={{ __html: qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) }} role="img" aria-label="QR code for the study link" />;
+}
+const LinkRow = ({ label, url, hint }) => (
+  <div class="share-row"><div><strong>{label}</strong>{hint && <small class="muted">{hint}</small>}<code>{url}</code></div><Button size="sm" onClick={() => copy(url)}><Icon name="copy" size={14} />Copy</Button></div>
+);
+
+export function Share({ e }) {
+  const { data: kit, reload } = useLoad(`/experiments/${e.id}/share`);
+  const [busy, setBusy] = useState(false);
+  const make = async () => { setBusy(true); const r = await api('POST', `/experiments/${e.id}/share/preview`); setBusy(false); if (!r.ok) return toast(errText(r), 'bad'); toast('Preview link ready'); reload(); };
+  const off = async () => { const r = await api('DELETE', `/experiments/${e.id}/share/preview`); if (!r.ok) return toast(errText(r), 'bad'); toast('Preview link switched off'); reload(); };
+  if (!kit) return <div class="card"><Loading /></div>;
+  const live = ['live', 'paused'].includes(e.status);
+  return (
+    <div class="stack" style="gap:16px">
+      <section class="card"><div class="card__head"><h2>Private preview link</h2>{kit.previewUrl ? <Button size="sm" variant="ghost" onClick={off}>Switch off</Button> : null}</div>
+        <div class="card__pad stack">
+          <p class="muted" style="margin:0">Send this to colleagues, reviewers or partners to try the study exactly as respondents will — before or during fieldwork. Answers are checked (including quality flags) but never saved. You can choose which version to see.</p>
+          {kit.previewUrl ? <LinkRow label="Preview" url={kit.previewUrl} hint="Anyone with this link can try the study. Switch it off when the review is done." />
+            : <div><Button variant="primary" loading={busy} onClick={make}><Icon name="eye" size={16} />Create a preview link</Button></div>}
+        </div>
+      </section>
+      <section class="card"><div class="card__head"><h2>Recruitment links</h2>{!live && <span class="muted" style="font-size:12.5px">Work once the study is live</span>}</div>
+        <div class="card__pad stack">
+          <div class="share-main"><div class="stack" style="gap:10px; flex:1">
+            <LinkRow label="Main link" url={kit.publicUrl} hint="Opens the study directly on the website." />
+            <p class="muted" style="margin:0; font-size:13px">Use a separate link for each channel: the Fieldwork tab then shows where respondents came from, and which channel brings people who actually finish.</p>
+          </div><Qr url={`${kit.publicUrl}&src=qr`} /></div>
+          {kit.links.map((l) => <LinkRow label={l.label} url={l.url} />)}
+        </div>
+      </section>
+      <section class="card"><div class="card__head"><h2>Open science</h2></div>
+        <div class="card__pad stack">
+          {kit.protocolUrl ? <LinkRow label="Public pre-registration" url={kit.protocolUrl} hint="Question, hypotheses, analysis plan and fingerprint — published from approval on." />
+            : <p class="muted" style="margin:0">The pre-registration page appears once the study is approved.</p>}
+          {kit.resultsUrl ? <LinkRow label="Published results" url={kit.resultsUrl} /> : <p class="muted" style="margin:0">Results can be published on the Results tab once the study is closed.</p>}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- respondents
+export function Respondents({ e }) {
+  const [f, setF] = useState({ flag: '', version: '', source: '', page: 1 });
+  const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v !== '' && v !== 1)).toString();
+  const { data, loading } = useLoad(`/experiments/${e.id}/respondents${qs ? `?${qs}` : ''}`);
+  const [open, setOpen] = useState(null);
+  const { data: one } = useLoad(open ? `/experiments/${e.id}/respondents/${open}` : null);
+  const set = (p) => setF({ ...f, page: 1, ...p });
+  return (
+    <div class="stack" style="gap:12px">
+      <div class="toolbar">
+        <select class="select" aria-label="Quality" value={f.flag} onChange={(x) => set({ flag: x.currentTarget.value })}><option value="">All respondents</option><option value="clean">No quality flags</option><option value="any">Any quality flag</option>{Object.entries(FLAGS).map(([k, l]) => <option value={k}>{l}</option>)}</select>
+        {e.design.conditions.length > 1 && <select class="select" aria-label="Version" value={f.version} onChange={(x) => set({ version: x.currentTarget.value })}><option value="">All versions</option>{e.design.conditions.map((v) => <option value={v.id}>{v.name}</option>)}</select>}
+        <select class="select" aria-label="Link" value={f.source} onChange={(x) => set({ source: x.currentTarget.value })}><option value="">All links</option>{Object.entries(SOURCES).filter(([k]) => k !== 'preview').map(([k, l]) => <option value={k}>{l}</option>)}</select>
+      </div>
+      <div class="card">
+        {loading && !data ? <Loading /> : !data?.items.length ? <Empty icon="users" title="No respondents" text="People who complete the study appear here, anonymously." /> : <>
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="Respondents">
+            <table class="t"><thead><tr><th>Respondent</th><th>Version</th><th>Link</th><th>Channel</th><th>Month</th><th class="num">Time</th><th>Quality</th>{data.profile && Object.values(PROFILE_LABELS).map((l) => <th>{l}</th>)}</tr></thead>
+              <tbody>{data.items.map((r) => (
+                <tr class="click" onClick={() => setOpen(r.code)}>
+                  <td><button type="button" class="linkbtn ref" onClick={(x) => { x.stopPropagation(); setOpen(r.code); }}>{r.code}</button></td><td>{r.version}</td><td>{SOURCES[r.source] ?? r.source}</td><td>{r.channel}</td><td class="muted">{r.month}</td>
+                  <td class="num muted">{r.seconds ? `≤ ${r.seconds >= 60 ? `${Math.round(r.seconds / 60)} min` : `${r.seconds} s`}` : '—'}</td>
+                  <td>{r.quality.length ? r.quality.map((q) => <span class="flag flag--identifiers_in_text">{FLAGS[q] ?? q}</span>) : <span class="muted">—</span>}</td>
+                  {data.profile && Object.keys(PROFILE_LABELS).map((k) => <td class="muted">{r.profile[k] ?? '—'}</td>)}
+                </tr>
+              ))}</tbody></table>
+          </div>
+          <Pager page={data.page} total={data.total} pageSize={data.pageSize} onPage={(p) => setF({ ...f, page: p })} />
+        </>}
+      </div>
+      <p class="muted" style="font-size:12.5px; margin:0"><Icon name="shield" size={13} /> Respondent codes are random; nothing links them to a person. Dates are shown by month and times in rough bands. Opening someone’s answers is recorded in the activity log.</p>
+      <Dialog open={!!open} onClose={() => setOpen(null)} title={`Respondent ${open ?? ''}`} wide>
+        {!one ? <Loading rows={4} /> : <div class="stack" style="gap:10px">
+          <p class="muted" style="margin:0">{one.version} · {SOURCES[one.source] ?? one.source} · {one.channel} · {one.month}{one.quality.length ? ` · flags: ${one.quality.map((q) => FLAGS[q] ?? q).join(', ')}` : ''}</p>
+          <dl class="answers">{one.answers.map((a) => (
+            <div><dt>{a.prompt}</dt><dd>{a.detail ? <ol class="ans-detail">{a.detail.map((d) => <li>{d.card ? <>{d.card.join(' · ')} → <strong>{d.answer}</strong></> : <>A: {d.a.join(' · ')}<br />B: {d.b.join(' · ')}<br />→ chose <strong>{d.choice.toUpperCase()}</strong></>}</li>)}</ol> : a.answer ?? '—'}</dd></div>
+          ))}</dl>
+        </div>}
+      </Dialog>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- results
+const Bar = ({ label, pct: p, lo, hi, value, mid }) => (
+  <li class="rbar"><span class="rbar__l" title={label}>{label}</span>
+    <span class="rbar__t" aria-hidden="true">{mid && <b />}<i style={`width:${p ?? 0}%`} />{lo != null && <em style={`left:${lo}%; width:${Math.max(0.5, hi - lo)}%`} />}</span>
+    <span class="rbar__n">{value ?? (p == null ? '—' : `${p}%`)}</span></li>
+);
+const sc = (v, s) => ((v - s.min) / (s.max - s.min)) * 100;
+
+function QuestionResult({ q, multi }) {
+  const head = (pv) => multi && <h3 class="rq-v">{pv.name} · {pv.answered} answered</h3>;
+  let body;
+  if (q.type === 'single' || q.type === 'multi') body = q.perVersion.map((pv) => <div>{head(pv)}<ul class="rbars">{pv.options.map((o) => <Bar label={o.label} pct={o.pct} lo={o.lo} hi={o.hi} value={`${o.pct ?? 0}% (${o.n})`} />)}</ul></div>);
+  else if (q.type === 'scale' || q.type === 'slider') body = <ul class="rbars">{q.perVersion.map((pv) => <Bar label={`${multi ? pv.name : 'Mean'} (n = ${pv.answered})`} pct={pv.mean == null ? 0 : sc(pv.mean, q.scale)} lo={pv.lo == null ? null : sc(pv.lo, q.scale)} hi={pv.hi == null ? null : sc(pv.hi, q.scale)} value={pv.mean == null ? '—' : `${pv.mean} ± ${Math.round((pv.hi - pv.mean) * 100) / 100}`} />)}</ul>;
+  else if (q.type === 'matrix') body = q.perVersion.map((pv) => <div>{head(pv)}<ul class="rbars">{pv.statements.map((s) => <Bar label={s.label} pct={s.mean == null ? 0 : sc(s.mean, q.scale)} lo={s.lo == null ? null : sc(s.lo, q.scale)} hi={s.hi == null ? null : sc(s.hi, q.scale)} value={s.mean ?? '—'} />)}</ul></div>);
+  else if (q.type === 'ranking') body = q.perVersion.map((pv) => <div>{head(pv)}<ol class="rq-rank">{pv.options.map((o) => <li><strong>{o.label}</strong> <span class="muted">mean rank {o.meanRank} · first for {o.first}%</span></li>)}</ol></div>);
+  else if (q.type === 'conjoint') body = q.perVersion.map((pv) => <div>{head(pv)}<p class="muted" style="font-size:12.5px; margin:0 0 6px">{pv.choices} choices. {q.note}</p>
+    <div class="rq-attrs">{pv.attributes.map((a) => <div><h3>{a.label}</h3><ul class="rbars">{a.levels.map((l) => <Bar label={l.label} pct={l.pct} lo={l.lo} hi={l.hi} mid value={l.pct == null ? '—' : `${l.pct}%`} />)}</ul></div>)}</div></div>);
+  else if (q.type === 'cards') body = q.perVersion.map((pv) => <div>{head(pv)}<p class="muted" style="font-size:12.5px; margin:0 0 6px">{pv.cards} cards judged.</p>
+    <ul class="rbars">{pv.overall.map((o) => <Bar label={`All cards: ${o.label}`} pct={o.pct} lo={o.lo} hi={o.hi} value={`${o.pct ?? 0}%${o.medianMs != null ? ` · ${(o.medianMs / 1000).toFixed(1)} s` : ''}`} />)}</ul>
+    {pv.overall.some((o) => o.medianMs != null) && <p class="muted" style="font-size:12.5px; margin:0 0 6px">Quick-reaction mode: the seconds are the median time people took before giving each answer. Slower answers suggest hesitation.</p>}
+    <div class="rq-attrs">{pv.attributes.map((a) => <div><h3>{a.label} — % “{q.options[0]?.label}”</h3><ul class="rbars">{a.levels.map((l) => <Bar label={`${l.label} (${l.cards})`} pct={l.options[0]?.pct} lo={l.options[0]?.lo} hi={l.options[0]?.hi} />)}</ul></div>)}</div></div>);
+  else if (q.type === 'allocation') body = q.perVersion.map((pv) => <div>{head(pv)}<p class="muted" style="font-size:12.5px; margin:0 0 6px">Average points out of {q.total}, with 95% confidence intervals.</p>
+    <ul class="rbars">{pv.options.map((o) => <Bar label={o.label} pct={o.mean == null ? 0 : (o.mean / q.total) * 100} lo={o.lo == null ? null : (o.lo / q.total) * 100} hi={o.hi == null ? null : (o.hi / q.total) * 100} value={o.mean == null ? '—' : `${o.mean} pts`} />)}</ul></div>);
+  else if (q.type === 'maxdiff') body = q.perVersion.map((pv) => <div>{head(pv)}<p class="muted" style="font-size:12.5px; margin:0 0 6px">Best–worst score from −100 (always least) to +100 (always most); the middle line is 0.</p>
+    <ul class="rbars">{pv.items.slice().sort((a, b) => (b.score ?? -999) - (a.score ?? -999)).map((o) => <Bar label={`${o.label} (shown ${o.shown})`} pct={o.score == null ? 50 : (o.score + 100) / 2} mid value={o.score == null ? '—' : `${o.score > 0 ? '+' : ''}${o.score}`} />)}</ul></div>);
+  else if (q.type === 'sort') body = q.perVersion.map((pv) => <div>{head(pv)}
+    <p class="muted" style="font-size:12.5px; margin:0 0 8px">{q.buckets.map((b, i) => <span style="margin-right:12px"><span class={`pile-sw pc${i % 6}`} />{b.label}</span>)}</p>
+    <div class="stack" style="gap:8px">{pv.items.slice().sort((a, b) => (b.piles[0]?.pct ?? 0) - (a.piles[0]?.pct ?? 0)).map((o) => (
+      <div class="sort-row"><span>{o.label}</span><span class="piles-bar" role="img" aria-label={`${o.label}: ${o.piles.map((x) => `${x.label} ${x.pct ?? 0}%`).join(', ')}`}>{o.piles.map((x, i) => <i class={`pc${i % 6}`} style={`width:${x.pct ?? 0}%`} />)}</span><span class="muted" style="font-size:12.5px">{o.piles.map((x) => `${x.pct ?? 0}%`).join(' · ')}</span></div>
+    ))}</div></div>);
+  else body = <><p class="muted" style="margin:0">{q.perVersion.reduce((a, pv) => a + pv.answered, 0)} answers.</p><ul class="rq-texts">{(q.texts || []).slice(0, 30).map((t) => <li>{multi && <span class="tag">{t.version}</span>} {t.text}</li>)}</ul></>;
+  return (
+    <section class="card card__pad stack" style="gap:10px">
+      <div class="row" style="justify-content:space-between; gap:10px"><h2 style="font-size:15px; margin:0">{q.prompt}</h2>{q.attentionCheck && <span class="tag">attention check</span>}</div>
+      {body}
+      {q.test && <p class={`rq-test${q.test.p < 0.05 ? ' is-sig' : ''}`}><strong>{q.testName}.</strong> {q.test.diff !== undefined ? (q.test.t == null ? <>Difference {q.test.diff}; every answer was the same within each version, </> : <>Difference {q.test.diff} (Cohen’s d = {q.test.d ?? '—'}), t = {q.test.t}, df = {q.test.df}, </>) : <>χ² = {q.test.x2}, df = {q.test.df}, </>}p {q.test.p < 0.001 ? '< 0.001' : `= ${q.test.p}`} — {q.test.p < 0.05 ? 'statistically significant at the 5% level.' : 'not statistically significant.'}</p>}
+    </section>
+  );
+}
+
+export function Results({ e }) {
+  const [clean, setClean] = useState(false);
+  const [by, setBy] = useState('');
+  const [withPilot, setWithPilot] = useState(false);
+  const [version, setVersion] = useState('');
+  const { data: r, loading } = useLoad(`/experiments/${e.id}/results?${new URLSearchParams({ ...(clean ? { clean: '1' } : {}), ...(by ? { by } : {}), ...(withPilot ? { pilot: '1' } : {}), ...(version ? { version } : {}) })}`);
+  const [xl, setXl] = useState('');
+  const dl = async (kind) => { setXl(kind); const res = await api('GET', `/experiments/${e.id}/responses.${kind}`, undefined, { file: true }); setXl(''); if (!res.ok) return toast(errText(res), 'bad'); saveBlob(res); };
+  if (loading && !r) return <div class="card"><Loading rows={6} /></div>;
+  if (!r) return null;
+  const multi = r.versions.length > 1;
+  return (
+    <div class="stack" style="gap:14px">
+      <div class="card card__pad row" style="gap:14px; justify-content:space-between">
+        <div class="row" style="gap:16px">
+          <span><strong>{r.total}</strong> responses{r.excluded ? ` (${r.excluded} flagged left out)` : ''}{multi && ` · ${r.versions.map((v) => `${v.name}: ${v.n}`).join(' · ')}`}</span>
+          <label class="check"><input type="checkbox" checked={clean} onChange={(x) => setClean(x.currentTarget.checked)} />Leave out flagged responses</label>
+          {(r.pilot?.count > 0 || withPilot) && <label class="check"><input type="checkbox" checked={withPilot} onChange={(x) => setWithPilot(x.currentTarget.checked)} />Include pilot answers ({r.pilot.count})</label>}
+          {(r.protocolVersions?.length > 1 || version) && <label class="row" style="gap:6px; font-size:13px">Protocol version <select class="select" style="width:auto" value={version} onChange={(x) => setVersion(x.currentTarget.value)}><option value="">All</option>{(r.protocolVersions || []).map((v) => <option value={v}>Version {v}</option>)}</select></label>}
+          {r.profile && <label class="row" style="gap:6px; font-size:13px">Break down by <select class="select" style="width:auto" value={by} onChange={(x) => setBy(x.currentTarget.value)}><option value="">—</option>{Object.entries(PROFILE_LABELS).map(([k, l]) => <option value={k}>{l}</option>)}</select></label>}
+        </div>
+        <div class="row" style="gap:8px"><Button loading={xl === 'xlsx'} onClick={() => dl('xlsx')}><Icon name="download" size={15} />Excel</Button><Button loading={xl === 'csv'} onClick={() => dl('csv')}><Icon name="download" size={15} />CSV (SPSS, R, Stata)</Button></div>
+      </div>
+      {!r.total ? <div class="card"><Empty icon="chart" title="No responses yet" text="Results appear here as soon as the first person completes the study." /></div> : <>
+        {r.findings?.length > 0 && <section class="card card__pad stack" style="gap:10px"><div class="row" style="justify-content:space-between"><h2 style="font-size:15px; margin:0">Key findings</h2><span class="muted" style="font-size:12.5px">Worked out automatically from the numbers below — check before quoting</span></div>
+          <ul class="findings">{r.findings.map((f) => <li class={f.strong ? 'is-strong' : ''}><span class="muted" style="font-size:12px; display:block">{f.question}</span>{f.text}</li>)}</ul></section>}
+        <p class="muted" style="font-size:12.5px; margin:0">Bars show shares or means; black lines are 95% confidence intervals. In choice games, 50% means a feature made no difference.</p>
+        {r.questions.filter((q) => !q.id.startsWith('p_') && q.perVersion).map((q) => <QuestionResult q={q} multi={multi} />)}
+        {r.breakdown && <section class="card card__pad stack"><h2 style="font-size:15px; margin:0">By {r.breakdown.prompt.toLowerCase()}</h2>
+          <div class="table-wrap"><table class="t t--mini"><thead><tr><th>Group</th><th class="num">n</th>{(r.breakdown.groups.find((g) => g.questions.length)?.questions ?? []).map((q) => <th>{q.prompt.slice(0, 40)}</th>)}</tr></thead>
+            <tbody>{r.breakdown.groups.map((g) => <tr><td>{g.label}</td><td class="num">{g.n}</td>{g.questions.map((q) => {
+              const pv = q.perVersion[0] || {};
+              const cell = pv.mean != null ? pv.mean : pv.options ? pv.options.slice().sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0))[0] : null;
+              return <td>{cell == null ? '—' : typeof cell === 'number' ? `mean ${cell}` : `${cell.label} ${cell.pct}%`}</td>;
+            })}</tr>)}</tbody></table></div>
+          <p class="muted" style="font-size:12px; margin:0">Most common answer (or mean) per group, all versions together.</p></section>}
+        {r.questions.filter((q) => q.id.startsWith('p_')).length > 0 && <details class="card card__pad"><summary style="font-weight:700; cursor:pointer">Who took part (core profile)</summary><div class="stack" style="margin-top:12px">{r.questions.filter((q) => q.id.startsWith('p_')).map((q) => <QuestionResult q={q} multi={false} />)}</div></details>}
+      </>}
+      <Publish e={e} />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- publishing
+function Publish({ e }) {
+  const [text, setText] = useState(e.results_summary || '');
+  const [busy, setBusy] = useState(false);
+  const [drafting, setDrafting] = useState(false);
+  const draft = async () => {
+    if (text.trim() && !confirm('Replace the summary you have written with a new draft?')) return;
+    setDrafting(true); const r = await api('POST', `/experiments/${e.id}/draft-summary`); setDrafting(false);
+    if (!r.ok) return toast(errText(r), 'bad');
+    if (!r.data.summary) return toast('Not enough answers yet for a summary (small groups stay hidden).', 'bad');
+    setText(r.data.summary); toast(r.data.source === 'ai' ? 'Draft written by AI from the key findings — check every number before publishing' : 'Draft assembled from the key findings (AI not available)');
+  };
+  if (e.status !== 'closed') return <div class="notice notice--info"><Icon name="info" size={16} />Results can be published on the website and in the app once the study is closed. Only aggregates are shown; groups smaller than the minimum size and all free-text answers stay private.</div>;
+  const go = async (path, body) => { setBusy(true); const r = await api('POST', `/experiments/${e.id}/${path}`, body); setBusy(false); if (!r.ok) return toast(r.data?.error === 'invalid' ? 'Write a summary of at least 20 characters.' : errText(r), 'bad'); toast(path === 'publish-results' ? 'Results published' : 'Results taken offline'); location.reload(); };
+  return (
+    <section class="card"><div class="card__head"><h2>Publish the results</h2>{e.results_public && <span class="tag">Published {fmtDate(e.results_published_at)}</span>}</div>
+      <div class="card__pad stack">
+        <p class="muted" style="margin:0">Publishes a results page on the website and in the app: your summary, every question’s shares or means with 95% confidence intervals, tests between versions, and a link to the pre-registration. Flagged responses are left out; groups below the minimum size, attention checks and free text are never shown.</p>
+        <Field label="Summary for the public" hint="Two or three sentences in plain language. Say it is a self-selected sample."><textarea class="textarea" value={text} onInput={(x) => setText(x.currentTarget.value)} maxLength={2000} /></Field>
+        <div><Button size="sm" loading={drafting} onClick={draft}><Icon name="note" size={14} />Draft from the findings</Button> <span class="muted" style="font-size:12.5px">Uses the AI writer on the key findings only (no individual answers); falls back to a plain draft. You edit and publish it.</span></div>
+        <div class="row" style="gap:8px">
+          <Button variant="primary" loading={busy} onClick={() => go('publish-results', { summary: text.trim() })}>{e.results_public ? 'Update the published results' : 'Publish results'}</Button>
+          {e.results_public && <Button variant="ghost" onClick={() => go('unpublish-results')}>Take offline</Button>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- study settings (part of the Design tab)
+export function Settings({ design, locked, onChange }) {
+  const s = design.settings || { profile: false, showResults: true };
+  const set = (patch) => onChange({ settings: { ...s, ...patch } });
+  return (
+    <section class="card"><div class="card__head"><h2>Format and settings</h2></div>
+      <div class="card__pad stack">
+        <Field label="Format" hint={FORMATS[design.format || 'survey']?.hint}><select class="select" disabled={locked} value={design.format || 'survey'} onChange={(x) => onChange({ format: x.currentTarget.value })}>{Object.entries(FORMATS).map(([k, f]) => <option value={k}>{f.label}</option>)}</select></Field>
+        <label class="check"><input type="checkbox" disabled={locked} checked={!!s.profile} onChange={(x) => set({ profile: x.currentTarget.checked })} /><span><strong>Add the core profile</strong> — four optional questions at the end (age band, gender, region, education) with the same codes in every study, so results can be broken down and compared across studies.</span></label>
+        <label class="check"><input type="checkbox" disabled={locked} checked={s.showResults !== false} onChange={(x) => set({ showResults: x.currentTarget.checked })} /><span><strong>Show “how others answered”</strong> after submitting (choice and rating questions, once at least 20 people have answered). Switch off for experiments where it could influence later respondents.</span></label>
+        <Field label="Quota per version (optional)" hint="Stop assigning a version once it has this many responses. Leave empty to use only the overall target."><input class="input" style="max-width:180px" type="number" min="10" disabled={locked} value={s.quotaPerVersion ?? ''} onInput={(x) => set({ quotaPerVersion: x.currentTarget.value ? Number(x.currentTarget.value) : undefined })} /></Field>
+        <p class="muted" style="font-size:12.5px; margin:0">The study closes automatically when the target number of responses is reached. Responses are flagged (never deleted) when they are too fast, give the same answer everywhere, or fail an attention check.</p>
+      </div>
+    </section>
+  );
+}

@@ -45,6 +45,7 @@ export function Toasts() {
 
 /** Plain-language messages for API error codes. */
 export const ERRORS = {
+  busy: 'The scheduled news run is working right now. Try again in a few minutes.',
   wrong_credentials: 'That e-mail and password do not match.', locked: 'Too many wrong attempts. The account is locked for 15 minutes.',
   rate_limited: 'Too many attempts from this connection. Wait a few minutes and try again.', wrong_code: 'That code is not right. Codes change every 30 seconds — try the current one.',
   weak_password: 'Choose a password of at least 12 characters.', wrong_password: 'Your current password is not right.', same_password: 'The new password must be different.',
@@ -222,6 +223,7 @@ const ICONS = {
   briefcase: 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18',
   wall: 'M3 5h18v14H3zM3 9.7h18M3 14.3h18M8 5v4.7M15 5v4.7M11.5 9.7v4.6M8 14.3V19M15 14.3V19',
   up: 'M18 15l-6-6-6 6', down: 'M6 9l6 6 6-6', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  edit: 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
 };
 export function Icon({ name, size = 20 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONS[name] || ICONS.info} /></svg>;

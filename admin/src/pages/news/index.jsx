@@ -1,0 +1,26 @@
+// AIPolicy News control centre: #/aipolicy-news/<part>[/<id>]
+import NewsDashboard from './Dashboard.jsx';
+import Control from './Control.jsx';
+import NewsSources from './Sources.jsx';
+import Candidates from './Candidates.jsx';
+import Articles, { ArticleEditor } from './Articles.jsx';
+import Prompts from './Prompts.jsx';
+import Images from './Images.jsx';
+import Calendar from './Calendar.jsx';
+import Costs from './Costs.jsx';
+import NewsSettings from './Settings.jsx';
+
+export default function NewsArea({ sub, item, me }) {
+  switch (sub) {
+    case 'control': return <Control />;
+    case 'sources': return <NewsSources />;
+    case 'candidates': return <Candidates />;
+    case 'articles': return item ? <ArticleEditor key={item} id={item} /> : <Articles />;
+    case 'prompts': return <Prompts />;
+    case 'images': return <Images />;
+    case 'calendar': return <Calendar />;
+    case 'costs': return <Costs me={me} />;
+    case 'settings': return <NewsSettings me={me} />;
+    default: return <NewsDashboard />;
+  }
+}

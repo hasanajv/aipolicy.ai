@@ -1,0 +1,14 @@
+---
+// E-mail preferences for AIPolicy Weekly, reached from the link in every edition (?token=).
+import WeeklyLayout from '../../layouts/WeeklyLayout.astro';
+import { WeeklyPreferences } from '../../components/weekly/Weekly.jsx';
+import W from '../../content/weekly/ui.json';
+---
+<WeeklyLayout title={`${W.prefsTitle} — aipolicy`} noindex>
+  <div class="wk-wrap wk-wrap--narrow">
+    <p class="wk-kicker">{W.archiveTitle}</p>
+    <h1 class="wk-h1">{W.prefsTitle}</h1>
+    <p class="wk-intro">{W.prefsIntro}</p>
+    <WeeklyPreferences client:load />
+  </div>
+</WeeklyLayout>

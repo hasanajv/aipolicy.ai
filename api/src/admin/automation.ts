@@ -42,10 +42,10 @@ export function automationAdmin(deps: Deps) {
         health: !s.active ? 'off' : !s.last_fetched_at ? 'unverified' : s.last_error ? 'failing' : 'ok' }));
     const searches = (await db.query<{ n: number; ok: number }>(`SELECT count(*)::int AS n, count(*) FILTER (WHERE last_error IS NULL AND last_fetched_at IS NOT NULL)::int AS ok FROM news_sources WHERE id LIKE 'policy-search-%'`)).rows[0];
     const queues = (await db.query<any>(`SELECT
-        (SELECT count(*)::int FROM news_stories WHERE status = 'proposed') AS stories_waiting,
-        (SELECT count(*)::int FROM news_stories WHERE status = 'candidate') AS stories_undrafted,
-        (SELECT count(*)::int FROM policy_proposals WHERE status = 'pending') AS policy_waiting,
-        (SELECT count(*)::int FROM briefings WHERE status = 'draft') AS briefings_waiting`)).rows[0];
+        (SELECT count(*)::int FROM news_stories WHERE status = 'awaiting_verification') AS stories_waiting,
+        (SELECT count(*)::int FROM news_stories WHERE status IN ('selected','awaiting_generation')) AS stories_undrafted,
+        (SELECT count(*)::int FROM intel_proposals WHERE status = 'pending') AS policy_waiting,
+        (SELECT count(*)::int FROM newsletter_editions WHERE status IN ('awaiting_approval','blocked')) AS editions_waiting`)).rows[0];
     return c.json({ ai: deps.ai?.status() ?? { enabled: false, providers: [] }, usage, recentErrors, jobs, prompts, sources, countrySearches: searches, queues });
   });
 

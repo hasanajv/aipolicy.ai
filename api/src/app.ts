@@ -12,10 +12,13 @@ import { subscriptionRoutes } from './routes/subscriptions.js';
 import { contactRoutes } from './routes/contact.js';
 import { reportV2Routes } from './routes/reports-v2.js';
 import { researchRoutes } from './routes/research.js';
+import { registryRoutes } from './routes/registry.js';
 import { collectRoutes } from './routes/collect.js';
 import { newsRoutes } from './routes/news.js';
+import { newsletterRoutes } from './routes/newsletter.js';
 import { experimentRoutes } from './routes/experiments.js';
 import { hubRoutes } from './routes/hub.js';
+import { intelRoutes } from './routes/intel.js';
 import { adminApi } from './admin/routes.js';
 import { adminUi } from './admin/static.js';
 import type { Fetcher } from './news/ingest.js';
@@ -65,10 +68,13 @@ export function createApp(deps: Deps) {
   app.route('/v1/contact', contactRoutes(deps));
   app.route('/v2/reports', reportV2Routes(deps));
   app.route('/v1/research', researchRoutes(deps));
+  app.route('/v1/registry', registryRoutes(deps));
   app.route('/v1/news', newsRoutes(deps));
+  app.route('/v1/newsletter', newsletterRoutes(deps));
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));
   app.route('/v1/hub', hubRoutes(deps));
+  app.route('/v1/intel', intelRoutes(deps));
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {

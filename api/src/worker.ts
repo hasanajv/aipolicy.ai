@@ -1,10 +1,18 @@
 // The automation worker. One process (docker service "worker"); runs alongside the API.
 //
-//   news       every 30 min   collect news sources → cluster → rank → AI draft → ground → News desk (editors decide)
-//   policy     daily 02:15    collect official + per-country discovery sources → extract → verify → Policy desk
-//   reverify   Sundays 04:15  re-read each published instrument's official page; changed text → update proposal
-//   briefing   Mondays 05:00  draft last week's Weekly Newsletter → admins e-mailed to approve; sent Monday 08:00 UTC once approved
-//   send       every minute   send briefings an admin has approved, once their send time arrives
+//   news       every 10 min   AIPolicy News: queue due source crawls and a cycle, then work the news queue (crawl →
+//                             normalise → dedupe → filter → assess → select → write → check → verification queue)
+//   news-publish  every minute   publish scheduled articles that are due
+//   news-daily    daily 19:40   the Daily Briefing from the day's published articles
+//   news-discover daily 04:20   suggest new sources from domains that keep reporting assessed stories
+//   hub           every 5 min    Intelligence Hub job queue: crawl sources, process documents (AI extraction → verification queue), embeddings
+//   hub-schedule  every 30 min   queue crawls for sources that are due (each at its own frequency) and bring in AI-policy news
+//   hub-recheck   Sundays 04:15  re-read the official page of every published record; changed text → new version → update proposal
+//   hub-coverage  daily 02:15    country coverage snapshot
+//   weekly     every minute   AIPolicy Weekly: the weekly preparation (configured day and time), requests from the admin
+//                             panel, and sending editions an admin approved once their time comes (never without approval)
+//   invite     every minute   e-mail invitations to newsletter subscribers for studies launched with that option
+//   pulse      every other Monday 06:00  Registry pulse: headline figures for the report page and the app (aggregates only)
 //   retention  daily 03:30    retention schedule (reports, tokens, cached article text, AI logs)
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
@@ -16,11 +24,19 @@ import type { Config } from './config.js';
 import type { Ai } from './ai/llm.js';
 import type { Mailer } from './mailer.js';
 import type { Fetcher } from './news/ingest.js';
-import { runIngest, loadSources } from './news/ingest.js';
-import { runNewsPipeline, draftsStillNeeded } from './news/pipeline.js';
-import { runPolicyPipeline, reverifyInstruments } from './policy/pipeline.js';
-import { generateBriefing, sendBriefing, lastWeek } from './briefing/briefing.js';
+import { loadSources, syncSources } from './news/ingest.js';
+import { scheduleNews, NEWS_JOBS } from './news/jobs.js';
+import { publishDue } from './news/publish.js';
+import { makeDailyBriefing } from './news/daily.js';
+import { withJobLock } from './job-lock.js';
+import { runQueue, scheduleTick } from './intel/runner.js';
+import { enqueue } from './intel/queue.js';
+import { snapshotCoverage } from './intel/stats.js';
+import { scheduleDiscovery } from './intel/discovery.js';
+import { weeklyTick } from './weekly/run.js';
 import { runRetention } from './jobs/retention.js';
+import { publishPulse } from './registry/pulse.js';
+import { sendInvitations } from './experiments/invitations.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher }
 type Due = (now: Date, last: Date | null) => boolean;
@@ -35,43 +51,62 @@ const dailyAt = (h: number, m: number, dow?: number): Due => (now, last) => {
 
 export const JOBS: Record<string, { label: string; schedule: string; due: Due; minutes: number; run: (d: WorkerDeps) => Promise<unknown> }> = {
   news: {
-    label: 'News: collect and draft', schedule: 'Every 30 minutes', due: every(30), minutes: 25,
+    label: 'AIPolicy News: crawl, assess, select and write', schedule: 'Every 10 minutes (each source at its own frequency; a cycle at most every 20 minutes)', due: every(10), minutes: 12,
     run: async ({ db, ai, fetcher }) => {
-      const collected = sum(await runIngest(db, loadSources(), fetcher, { purposes: ['news', 'both'] }));
-      // At most 5 stories a day: the strongest candidates first, repeats skipped, until today's 5 are drafted.
-      const need = await draftsStillNeeded(db);
-      return { collected, storiesStillNeeded: need, ...(await runNewsPipeline(db, ai, fetcher, { limit: need * 4, proposals: need })) };
+      await syncSources(db, loadSources());
+      const scheduled = await scheduleNews(db);
+      return { ...scheduled, ...(await runQueue(db, ai, fetcher, { minutes: 9, types: [...NEWS_JOBS] })) };
     },
   },
-  policy: {
-    label: 'Policy database: daily country pass', schedule: 'Daily, 02:15 UTC', due: dailyAt(2, 15), minutes: 180,
-    run: async ({ db, ai, fetcher }) => ({ collected: sum(await runIngest(db, loadSources(), fetcher, { purposes: ['policy', 'both'], countrySearches: true })), ...(await runPolicyPipeline(db, ai, fetcher)) }),
+  'news-publish': {
+    label: 'AIPolicy News: publish scheduled articles', schedule: 'Every minute', due: every(1), minutes: 2,
+    run: ({ db }) => publishDue(db),
   },
-  reverify: {
-    label: 'Policy database: re-check official pages', schedule: 'Sundays, 04:15 UTC', due: dailyAt(4, 15, 0), minutes: 120,
-    run: ({ db, ai, fetcher }) => reverifyInstruments(db, ai, fetcher, { limit: 500 }),
+  'news-daily': {
+    label: 'AIPolicy News: Daily Briefing', schedule: 'Daily, 19:40 UTC (from the day’s published articles)', due: dailyAt(19, 40), minutes: 5,
+    run: async ({ db, ai }) => (ai ? makeDailyBriefing(db, ai) : { skipped: 'no AI provider' }),
   },
-  briefing: {
-    label: 'Weekly Newsletter: draft', schedule: 'Mondays, 05:00 UTC', due: dailyAt(5, 0, 1), minutes: 20,
-    run: async ({ db, ai, mail, cfg }) => {
-      const week = lastWeek();
-      const exists = (await db.query(`SELECT 1 FROM briefings WHERE week_start = $1 AND status <> 'cancelled'`, [week.start])).rows.length;
-      if (exists) return { skipped: 'a briefing for this week already exists' };
-      if (!ai) return { skipped: 'no AI provider configured' };
-      const r = await generateBriefing(db, ai, 'Automation', week);
-      const admins = (await db.query<{ email: string }>(`SELECT email FROM staff_users WHERE role = 'admin' AND active`)).rows;
-      for (const a of admins) await mail({ to: a.email, subject: `Weekly Newsletter for ${week.start} to ${week.end}: please approve`,
-        text: `The draft Weekly Briefing for ${week.start} to ${week.end} is ready.\n\n${r.grounding.ok ? 'All automatic checks passed.' : `Automatic checks flagged:\n- ${r.grounding.issues.join('\n- ')}`}\n\nIt goes to subscribers at 08:00 UTC today once you approve it (or straight away if you approve later). Nothing is sent without your approval: ${cfg.publicApiUrl}/admin/#/briefings/${r.id}` });
-      return { id: r.id, grounding_ok: r.grounding.ok, notified: admins.length };
-    },
+  'news-discover': {
+    label: 'AIPolicy News: suggest new sources', schedule: 'Daily, 04:20 UTC', due: dailyAt(4, 20), minutes: 5,
+    run: async ({ db }) => ({ queued: !!(await enqueue(db, { type: 'news_discover', priority: 7 })) }),
   },
-  send: {
-    label: 'Weekly Newsletter: send approved issues', schedule: 'Every minute (approved issues only; after delivery failures an admin presses Resume)', due: every(1), minutes: 60,
-    run: async ({ db, mail, cfg }) => {
-      const due = (await db.query<{ id: string }>(`SELECT id FROM briefings WHERE send_after IS NOT NULL AND send_after <= now() AND (status = 'approved' OR (status = 'sending' AND failures = 0))`)).rows;
-      for (const b of due) await sendBriefing(db, mail, cfg, b.id);
-      return { sent: due.length };
-    },
+  hub: {
+    label: 'Intelligence Hub: crawl and process', schedule: 'Every 5 minutes (works the job queue for up to 4 minutes)', due: every(5), minutes: 6,
+    run: ({ db, ai, fetcher }) => runQueue(db, ai, fetcher, { minutes: 4, types: ['crawl_source', 'process_document', 'discover', 'discover_sources', 'import_external', 'recheck', 'embed', 'coverage', 'briefing'] }),
+  },
+  'hub-schedule': {
+    label: 'Intelligence Hub: schedule source crawls', schedule: 'Every 30 minutes (each source at its own frequency)', due: every(30), minutes: 5,
+    run: ({ db }) => scheduleTick(db),
+  },
+  'hub-recheck': {
+    label: 'Intelligence Hub: re-check official pages', schedule: 'Sundays, 04:15 UTC', due: dailyAt(4, 15, 0), minutes: 30,
+    run: async ({ db }) => ({ queued: await enqueue(db, { type: 'recheck', priority: 6 }) }),
+  },
+  'hub-oecd': {
+    label: 'Intelligence Hub: import OECD.AI and the EC-OECD STIP Compass AI policies', schedule: 'Monthly (first run after 04:45 UTC, 28 days apart)', minutes: 20,
+    due: (now, last) => now.getUTCHours() * 60 + now.getUTCMinutes() >= 285 && (!last || now.getTime() - last.getTime() >= 28 * 864e5),
+    run: async ({ db }) => ({ queued: await enqueue(db, { type: 'import_external', priority: 4 }) }),
+  },
+  'hub-discovery': {
+    label: 'Intelligence Hub: discover each country\'s sources', schedule: 'Daily, 03:05 UTC (each country once a month: parliament, government, ministries, regulators, press, AI organisations)', due: dailyAt(3, 5), minutes: 10,
+    run: async ({ db }) => ({ queued: await scheduleDiscovery(db, 'scheduler', 40) }),
+  },
+  'hub-coverage': {
+    label: 'Intelligence Hub: daily coverage snapshot', schedule: 'Daily, 02:15 UTC', due: dailyAt(2, 15), minutes: 15,
+    run: ({ db }) => snapshotCoverage(db),
+  },
+  weekly: {
+    label: 'AIPolicy Weekly: prepare, and send approved editions', schedule: 'Every minute (the preparation runs on the configured weekday and time)', due: every(1), minutes: 15,
+    run: ({ db, ai, mail, cfg }) => weeklyTick(db, ai, mail, cfg),
+  },
+  invite: {
+    label: 'Study invitations: send e-mails', schedule: 'Every minute (only when a study was launched with e-mail)', due: every(1), minutes: 10,
+    run: async ({ db, mail, cfg }) => sendInvitations(db, mail, cfg),
+  },
+  pulse: {
+    label: 'Registry pulse: fortnightly figures', schedule: 'Every other Monday, 06:00 UTC', minutes: 10,
+    due: (now, last) => dailyAt(6, 0, 1)(now, last) && (!last || now.getTime() - last.getTime() >= 13 * 864e5),
+    run: async ({ db, cfg }) => { const p = await publishPulse(db, cfg); return { live: p.live, total: 'total' in p ? p.total : 0 }; },
   },
   retention: {
     label: 'Retention schedule', schedule: 'Daily, 03:30 UTC', due: dailyAt(3, 30), minutes: 30,
@@ -88,7 +123,6 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     }),
   },
 };
-const sum = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
 
 export async function pausedJobs(db: Db): Promise<string[]> {
   return ((await db.query<{ value: string[] }>(`SELECT value FROM settings WHERE key = 'jobs.paused'`)).rows[0]?.value) ?? [];
@@ -98,23 +132,20 @@ export async function pausedJobs(db: Db): Promise<string[]> {
 export async function runJob(d: WorkerDeps, job: string) {
   const def = JOBS[job];
   if (!def) throw new Error('unknown_job');
-  const lock = await d.db.query(`INSERT INTO job_locks (job, locked_until) VALUES ($1, now() + make_interval(mins => $2))
-    ON CONFLICT (job) DO UPDATE SET locked_until = EXCLUDED.locked_until WHERE job_locks.locked_until < now() RETURNING job`, [job, def.minutes]);
-  if (!lock.rows.length) return null;
-  const { rows } = await d.db.query<{ id: number }>(`INSERT INTO job_runs (job) VALUES ($1) RETURNING id`, [job]);
-  try {
-    const stats = await def.run(d);
-    await d.db.query(`UPDATE job_runs SET finished_at = now(), ok = true, stats = $2::jsonb WHERE id = $1`, [rows[0]!.id, JSON.stringify(stats ?? {})]);
-    return { ok: true, stats };
-  } catch (e) {
-    await d.db.query(`UPDATE job_runs SET finished_at = now(), ok = false, error = $2 WHERE id = $1`, [rows[0]!.id, (e as Error).message.slice(0, 500)]);
-    return { ok: false, error: (e as Error).message };
-  } finally {
-    await d.db.query(`DELETE FROM job_locks WHERE job = $1`, [job]);
-  }
+  const held = await withJobLock(d.db, job, def.minutes, async () => {
+    const { rows } = await d.db.query<{ id: number }>(`INSERT INTO job_runs (job) VALUES ($1) RETURNING id`, [job]);
+    try {
+      const stats = await def.run(d);
+      await d.db.query(`UPDATE job_runs SET finished_at = now(), ok = true, stats = $2::jsonb WHERE id = $1`, [rows[0]!.id, JSON.stringify(stats ?? {})]);
+      return { ok: true, stats };
+    } catch (e) {
+      await d.db.query(`UPDATE job_runs SET finished_at = now(), ok = false, error = $2 WHERE id = $1`, [rows[0]!.id, (e as Error).message.slice(0, 500)]);
+      return { ok: false, error: (e as Error).message };
+    }
+  });
+  return held.busy ? null : held.value;
 }
 
-/** One scheduler tick: start every due, unpaused job. */
 export async function tick(d: WorkerDeps, now = new Date()) {
   const paused = new Set(await pausedJobs(d.db));
   const last = new Map((await d.db.query<{ job: string; at: string }>(`SELECT job, max(started_at) AS at FROM job_runs GROUP BY job`)).rows.map((r) => [r.job, new Date(r.at)]));
@@ -129,12 +160,12 @@ export async function tick(d: WorkerDeps, now = new Date()) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const { loadConfig } = await import('./config.js');
-  const { pgDb } = await import('./db.js');
+  const { openDb } = await import('./open-db.js');
   const { createMailer } = await import('./mailer.js');
   const { createAi } = await import('./ai/llm.js');
   const { migrate } = await import('./migrate.js');
   const cfg = loadConfig();
-  const db = pgDb(cfg.databaseUrl);
+  const db = await openDb(cfg.databaseUrl);
   await migrate(db);
   const deps: WorkerDeps = { db, cfg, ai: createAi(cfg.ai, db), mail: createMailer(cfg.mail, cfg.env) };
   if (process.argv[2]) { console.log(await runJob(deps, process.argv[2])); await db.close(); process.exit(0); }   // npm run job -- news

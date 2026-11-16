@@ -1,0 +1,10 @@
+---
+// Private preview of a study before launch (link created in the admin panel). Nothing answered here is stored.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExperimentRunner from '../../components/ExperimentRunner.jsx';
+---
+<BaseLayout title="Study preview — aipolicy" noindex>
+  <section style="max-width:1240px; margin:0 auto; padding:56px 32px 120px;">
+    <ExperimentRunner client:load channel="web" previewKey="" />
+  </section>
+</BaseLayout>

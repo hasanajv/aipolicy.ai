@@ -1,6 +1,7 @@
 ---
 // Recreated from design reference pages/Research.dc.html
 import BaseLayout from '../layouts/BaseLayout.astro';
+import OpenStudies from '../components/OpenStudies.jsx';
 import ArmPage from '../components/ArmPage.jsx';
 import arm from '../content/arms/research.json';
 import ExperimentCard from '../components/ExperimentCard.astro';
@@ -16,7 +17,8 @@ const v = { monthlyReports: arm.monthlyReports };
   <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
     <!-- Upcoming experiments, directly under the arm's hero: respondents sign up here; a launched experiment also appears in AI Policy News -->
     <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:40px 32px 8px;">
-      <ExperimentCard upcoming />
+      <OpenStudies client:idle replace="[data-upcoming-card]" />
+      <div data-upcoming-card><ExperimentCard upcoming /></div>
     </section>
   </ArmPage>
 

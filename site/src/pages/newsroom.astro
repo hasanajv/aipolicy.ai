@@ -1,38 +1,10 @@
 ---
-// AI Policy News — newsroom. Headlines come from the API's news collector (api/src/news).
+// The old newsroom address: AIPolicy News now lives at /news/.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import NewsFeed from '../components/NewsFeed.jsx';
-import ExperimentCard from '../components/ExperimentCard.astro';
-import N from '../content/newsroom.json';
-import { apiEnabled } from '../lib/api.js';
+import U from '../content/news/ui.json';
 ---
-<BaseLayout title={`${N.title} — aipolicy`} description={N.lede} hideHeaderCta>
-  <section class="nr-hero">
-    <div class="nr-hero__inner">
-      <p class="nr-eyebrow"><span class="nr-dot" aria-hidden="true"></span>{N.eyebrow}{apiEnabled && <span class="nr-live">{N.live}</span>}</p>
-      <h1 class="nr-title">{N.title}</h1>
-      <p class="nr-lede">{N.lede}</p>
-    </div>
-  </section>
-  <section class="nr-body">
-    {N.experiment.launched && <div class="nr-exp"><ExperimentCard /></div>}
-    <NewsFeed client:load />
-  </section>
+<BaseLayout title={`${U.name} — aipolicy`} noindex>
+  <meta slot="head" http-equiv="refresh" content="0; url=/news/" />
+  <link slot="head" rel="canonical" href="/news/" />
+  <p style="max-width:720px; margin:80px auto; padding:0 24px;">{U.redirect} <a href="/news/">{U.redirectLink}</a>.</p>
 </BaseLayout>
-
-<style>
-  .nr-hero { position:relative; overflow:hidden; border-bottom:1px solid #DCD6C8; background:radial-gradient(900px 400px at 85% 0%, rgba(178,59,46,.08), transparent 60%); }
-  .nr-hero::after { content:""; position:absolute; right:-120px; top:-160px; width:520px; height:520px; border-radius:50%; border:1px dashed rgba(178,59,46,.25);
-    box-shadow:0 0 0 70px rgba(178,59,46,.03), 0 0 0 140px rgba(178,59,46,.02); pointer-events:none; }
-  .nr-hero__inner { max-width:1240px; margin:0 auto; padding:72px 32px 48px; position:relative; z-index:1; }
-  .nr-eyebrow { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#B23B2E; margin:0 0 14px; }
-  .nr-dot { width:8px; height:8px; border-radius:50%; background:#B23B2E; animation:nrPulse 2s infinite; }
-  @keyframes nrPulse { 0% { box-shadow:0 0 0 0 rgba(178,59,46,.5); } 70% { box-shadow:0 0 0 9px rgba(178,59,46,0); } 100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } }
-  .nr-live { margin-left:6px; font-size:10.5px; letter-spacing:.08em; padding:3px 8px; border-radius:999px; background:#161A22; color:#F6F3EC; }
-  .nr-title { font-family:'Sora',sans-serif; font-size:clamp(40px, 6vw, 72px); font-weight:800; line-height:1; letter-spacing:-.035em; margin:0 0 18px; }
-  .nr-lede { font-size:17px; line-height:1.6; color:#3A3F4B; max-width:680px; margin:0; }
-  .nr-body { max-width:1240px; margin:0 auto; padding:36px 32px 96px; }
-  .nr-exp { margin-bottom:36px; }
-  @media (max-width:640px) { .nr-hero__inner { padding:48px 20px 32px; } .nr-body { padding:24px 20px 72px; } }
-  @media (prefers-reduced-motion: reduce) { .nr-dot { animation:none; } }
-</style>

@@ -1,6 +1,6 @@
 // Generated sources: one press-discovery search per country, so the Intelligence Hub hears about AI policy news from
 // every country, in any language GDELT covers. Discovery only — an item found here never enters the database without
-// an official source and a person's approval (see policy/pipeline.ts).
+// an official source and a person's approval (see intel/process.ts).
 import { COUNTRIES } from '../countries.js';
 import type { SourceConfig } from './ingest.js';
 

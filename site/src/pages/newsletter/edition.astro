@@ -1,0 +1,9 @@
+---
+// One AIPolicy Weekly edition, read online: /newsletter/edition/?n=<number> (GET /v1/newsletter/editions/:n).
+import WeeklyLayout from '../../layouts/WeeklyLayout.astro';
+import { WeeklyEdition } from '../../components/weekly/Weekly.jsx';
+import W from '../../content/weekly/ui.json';
+---
+<WeeklyLayout title={`${W.archiveTitle} — aipolicy`} description={W.archiveIntro}>
+  <div class="wk-wrap wk-wrap--read"><WeeklyEdition client:load /></div>
+</WeeklyLayout>

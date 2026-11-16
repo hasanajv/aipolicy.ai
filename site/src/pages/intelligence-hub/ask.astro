@@ -1,0 +1,8 @@
+---
+import HubShell from '../../components/hub/HubShell.astro';
+import Tools from '../../components/hub/Tools.jsx';
+import T from '../../content/hub/ui.json';
+---
+<HubShell title={T.ask.title} lede={T.ask.lede} section="ask" badge={T.ask.badge}>
+  <Tools client:idle view="ask" />
+</HubShell>

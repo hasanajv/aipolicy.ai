@@ -97,7 +97,7 @@ export async function syncSources(db: Db, sources: SourceConfig[]) {
 }
 
 export interface SourceRow { id: string; kind?: string; feed_url: string | null; query?: string | null; jurisdiction: string | null; ai_only: boolean; etag: string | null; last_modified: string | null;
-  homepage?: string; newsroom_url?: string | null; discover?: boolean }
+  homepage?: string; newsroom_url?: string | null; discover?: boolean; purpose?: string }
 
 /** Builds the request for one source. RSS uses conditional requests; the search APIs take the source's query. */
 export function requestFor(src: SourceRow): string | null {
@@ -131,6 +131,9 @@ async function discover(db: Db, src: SourceRow, fetcher: Fetcher): Promise<Sourc
     return { ...src, kind: 'page' };
   } catch { return src; }
 }
+
+const GDELT_LANG: Record<string, string> = { English: 'en', German: 'de', French: 'fr', Spanish: 'es', Italian: 'it', Portuguese: 'pt', Dutch: 'nl', Chinese: 'zh', Japanese: 'ja', Korean: 'ko', Arabic: 'ar', Russian: 'ru', Ukrainian: 'uk', Turkish: 'tr', Albanian: 'sq', Polish: 'pl', Swedish: 'sv', Greek: 'el', Hindi: 'hi', Indonesian: 'id', Vietnamese: 'vi', Romanian: 'ro', Czech: 'cs', Hungarian: 'hu', Hebrew: 'he', Persian: 'fa', Serbian: 'sr', Croatian: 'hr', Bulgarian: 'bg', Danish: 'da', Finnish: 'fi', Norwegian: 'no' };
+const gdeltLanguage = (summary: string) => { const l = summary.split(' · ')[2]; return l ? GDELT_LANG[l] ?? null : null; };
 
 /** Turns a search-API response into the same flat item list RSS produces. */
 export function parseApi(kind: string, body: string): FeedItem[] {
@@ -182,10 +185,13 @@ export async function ingestSource(db: Db, srcIn: SourceRow, fetcher: Fetcher = 
       const clean = canonicalUrl(it.url, url);
       if (!clean) continue;
       const { jurisdictions, topics } = classify(it.title + ' ' + it.summary, src.jurisdiction);
+      // A newsroom press search attributes each article to its real publisher (a register entry per domain).
+      const owner = kind === 'gdelt' && src.purpose === 'news' ? await (await import('./jobs.js')).domainSource(db, clean) : src.id;
+      const lang = kind === 'gdelt' ? gdeltLanguage(it.summary) : null;
       const r = await db.query(
-        `INSERT INTO news_items (id, source_id, title, url, summary, published_at, jurisdictions, topics)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (id) DO NOTHING RETURNING id`,
-        [itemId(clean), src.id, it.title.slice(0, 500), clean, it.summary || null, it.published.toISOString(), jurisdictions, topics]);
+        `INSERT INTO news_items (id, source_id, title, url, summary, published_at, jurisdictions, topics, language, dated)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING RETURNING id`,
+        [itemId(clean), owner, it.title.slice(0, 500), clean, kind === 'gdelt' && src.purpose === 'news' ? null : it.summary || null, it.published.toISOString(), jurisdictions, topics, lang, kind !== 'page']);
       added += r.rows.length;
     }
     await status('ok', null, res.headers.get('etag'), res.headers.get('last-modified'));
@@ -194,6 +200,32 @@ export async function ingestSource(db: Db, srcIn: SourceRow, fetcher: Fetcher = 
     await status('error', (e as Error).name + ': ' + (e as Error).message.slice(0, 200));
     return { added: 0 };
   }
+}
+
+/** Read a source once without storing anything (the admin's "test source"): status, method and what it would collect. */
+export async function previewSource(src: SourceRow, fetcher: Fetcher = fetch) {
+  const kind = src.kind ?? 'rss';
+  let page: string | null = null, feed = src.feed_url, method = kind;
+  if (kind === 'rss' && !feed && src.discover) {
+    page = src.newsroom_url || src.homepage || null;
+    if (page && (await robotsAllowed(page, fetcher))) {
+      const { res, body } = await politeGet(page, fetcher, 'text/html,application/xhtml+xml');
+      if (res.ok) { const f = findFeeds(body, page); if (f[0]) feed = f[0]; else method = 'page'; }
+    }
+  }
+  const url = method === 'page' ? page ?? src.newsroom_url ?? src.homepage ?? null : requestFor({ ...src, kind: method, feed_url: feed });
+  if (!url) return { status: 'error', error: 'No feed address or search terms', method, feed, items: [] as FeedItem[] };
+  if ((method === 'rss' || method === 'page') && !(await robotsAllowed(url, fetcher))) return { status: 'robots', error: 'robots.txt does not allow this address', method, feed, items: [] };
+  const accept = method === 'rss' ? 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8' : method === 'page' ? 'text/html,application/xhtml+xml' : 'application/json';
+  try {
+    const { res, body, tooLarge } = await politeGet(url, fetcher, accept);
+    if (!res.ok) return { status: `http_${res.status}`, error: null, method, feed, items: [] };
+    if (tooLarge) return { status: 'too_large', error: null, method, feed, items: [] };
+    const now = new Date();
+    const items = method === 'rss' ? parseFeed(body, url) : method === 'page' ? parseListing(body, url).map((l) => ({ title: l.title, url: l.url, summary: '', published: now })) : parseApi(method, body);
+    const relevant = items.filter((it) => src.ai_only || isAiRelated(it.title + ' ' + it.summary));
+    return { status: 'ok', error: null, method, feed, total: items.length, items: relevant };
+  } catch (e) { return { status: 'error', error: (e as Error).message.slice(0, 200), method, feed, items: [] }; }
 }
 
 /** opts.countrySearches adds the 196 per-country discovery searches (the daily policy job); off for the half-hourly news run. */
@@ -218,8 +250,8 @@ export function loadSources(file = new URL('../../news-sources.json', import.met
 // CLI: npm run news:ingest
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const { loadConfig } = await import('../config.js');
-  const { pgDb } = await import('../db.js');
-  const db = pgDb(loadConfig().databaseUrl);
+  const { openDb } = await import('../open-db.js');
+  const db = await openDb(loadConfig().databaseUrl);
   console.log(await runIngest(db, loadSources()));
   await db.close();
 }

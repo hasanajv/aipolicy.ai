@@ -1,52 +1,52 @@
-// Public Intelligence Hub endpoints: the documents an editor has published from the admin panel.
+// Compatibility endpoints for the first Intelligence Hub page (country explorer, search, charts). They now read the
+// Intelligence Hub v2 records (/v1/intel) and translate them into the earlier shapes, so that page keeps working.
 //   GET /v1/hub/documents?jurisdiction=EU&type=Regulation&stage=In%20force&q=…&page=1
-//   GET /v1/hub/stats      counts by year, stage, type and jurisdiction — the same shapes as the Hub charts
+//   GET /v1/hub/countries · /v1/hub/countries/:code · /v1/hub/stats
 import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 
 export const DOC_TYPES = ['Regulation', 'Bill', 'Draft legislation', 'Executive order', 'Strategy', 'Regulatory guidance', 'Code of practice', 'Standard', 'Consultation', 'Enforcement action', 'Court decision', 'Institution', 'Policy statement'] as const;
 export const STAGES = ['Proposed', 'In negotiation', 'Published', 'Enacted', 'In force', 'Amended', 'Repealed', 'Withdrawn'] as const;
 const PAGE = 20;
+const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
+const TYPE = `CASE WHEN r.kind = 'policy' AND r.subtype IN ('national_ai_strategy','action_plan','digital_strategy','public_sector_strategy','skills_strategy') THEN 'Strategy'
+  WHEN r.kind = 'policy' THEN 'Policy statement' WHEN r.kind = 'consultation' THEN 'Consultation' WHEN r.kind = 'enforcement' THEN 'Enforcement action' WHEN r.kind = 'court' THEN 'Court decision'
+  WHEN r.subtype IN ('law','regulation','provision','amendment','decree','ministerial_regulation','binding_decision') AND r.status IN ('adopted','published','in_force','partially_applicable','fully_applicable','amended') THEN 'Regulation'
+  WHEN r.subtype = 'bill' THEN 'Bill' WHEN r.subtype IN ('draft','government_proposal') OR r.status IN ('drafted','introduced','under_review','announced','under_consultation') THEN 'Draft legislation'
+  WHEN r.subtype = 'executive_order' THEN 'Executive order' WHEN r.subtype = 'guidance' THEN 'Regulatory guidance' WHEN r.subtype = 'code_of_practice' THEN 'Code of practice' WHEN r.subtype = 'standard' THEN 'Standard' ELSE 'Policy statement' END`;
+const STAGE = `CASE WHEN r.status IN ('announced','under_consultation','drafted','introduced','in_preparation','upcoming','open') THEN 'Proposed' WHEN r.status = 'under_review' THEN 'In negotiation'
+  WHEN r.status IN ('adopted') AND r.kind = 'legal' THEN 'Enacted' WHEN r.status IN ('in_force','partially_applicable','fully_applicable','being_implemented') THEN 'In force' WHEN r.status = 'amended' THEN 'Amended'
+  WHEN r.status = 'repealed' THEN 'Repealed' WHEN r.status IN ('withdrawn','superseded','expired') THEN 'Withdrawn' ELSE 'Published' END`;
+const DATE = `coalesce(r.adopted_on, r.published_on, r.introduced_on, r.announced_on, to_char(r.created_at, 'YYYY-MM-DD'))`;
 const escapeLike = (s: string) => s.replace(/[%_\\]/g, (m) => '\\' + m);
 
 export function hubRoutes(deps: Deps) {
   const { db } = deps;
   const app = new Hono<Env>();
+  const base = `SELECT r.id, r.title, coalesce(r.country, 'INT') AS jurisdiction, coalesce(r.sectors[1], 'Cross-sector') AS sector, ${TYPE} AS type, ${STAGE} AS stage, ${DATE} AS date, coalesce(r.summary, '') AS summary,
+    r.official_url AS "sourceUrl", '{}'::text[] AS frameworks, r.tags, r.updated_at AS "updatedAt" FROM intel_records r`;
 
   app.get('/documents', async (c) => {
     const q = c.req.query();
-    const where = ['published'], params: unknown[] = [];
-    if (q.jurisdiction && /^[A-Z]{2,3}(-[A-Z0-9]{1,4})?$/.test(q.jurisdiction)) {
-      params.push(q.jurisdiction);
-      where.push(`(jurisdiction = $${params.length} OR jurisdiction LIKE $${params.length} || '-%')`);
-    }
-    if (q.type && (DOC_TYPES as readonly string[]).includes(q.type)) { params.push(q.type); where.push(`doc_type = $${params.length}`); }
-    if (q.stage && (STAGES as readonly string[]).includes(q.stage)) { params.push(q.stage); where.push(`stage = $${params.length}`); }
-    if (q.q && q.q.trim().length >= 2) {
-      params.push(`%${escapeLike(q.q.trim().slice(0, 80))}%`);
-      where.push(`(title ILIKE $${params.length} OR summary ILIKE $${params.length})`);
-    }
+    const where = [PUB], params: unknown[] = [];
+    if (q.jurisdiction && /^[A-Z]{2,3}(-[A-Z0-9]{1,4})?$/.test(q.jurisdiction)) { params.push(q.jurisdiction.split('-')[0]); where.push(`coalesce(r.country,'INT') = $${params.length}`); }
+    if (q.type && (DOC_TYPES as readonly string[]).includes(q.type)) { params.push(q.type); where.push(`${TYPE} = $${params.length}`); }
+    if (q.stage && (STAGES as readonly string[]).includes(q.stage)) { params.push(q.stage); where.push(`${STAGE} = $${params.length}`); }
+    if (q.q && q.q.trim().length >= 2) { params.push(`%${escapeLike(q.q.trim().slice(0, 80))}%`); where.push(`(r.title ILIKE $${params.length} OR r.summary ILIKE $${params.length})`); }
     const w = 'WHERE ' + where.join(' AND ');
     const p = Math.max(1, Math.min(500, Number(q.page) || 1));
-    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM hub_documents ${w}`, params)).rows[0]!.n;
-    const { rows } = await db.query(`SELECT id, title, jurisdiction, sector, doc_type AS type, stage, doc_date AS date, summary,
-        source_url AS "sourceUrl", frameworks, tags, updated_at AS "updatedAt"
-      FROM hub_documents ${w} ORDER BY doc_date DESC, updated_at DESC LIMIT ${PAGE} OFFSET ${(p - 1) * PAGE}`, params);
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_records r ${w}`, params)).rows[0]!.n;
+    const { rows } = await db.query(`${base} ${w} ORDER BY ${DATE} DESC, r.updated_at DESC LIMIT ${PAGE} OFFSET ${(p - 1) * PAGE}`, params);
     c.header('Cache-Control', 'public, max-age=300');
     return c.json({ items: rows, total, page: p, pageSize: PAGE });
   });
 
-  // The living country database: every country, with what is published for it.
   app.get('/countries', async (c) => {
     const { rows } = await db.query<any>(`SELECT c.code, c.name, c.region, c.subregion, c.kind,
-        count(d.id)::int AS instruments,
-        count(d.id) FILTER (WHERE d.stage = 'In force')::int AS in_force,
-        count(d.id) FILTER (WHERE d.stage IN ('Proposed','In negotiation','Enacted'))::int AS in_progress,
-        count(d.id) FILTER (WHERE d.binding)::int AS binding,
-        max(d.updated_at) AS last_update,
-        coalesce((SELECT array_agg(DISTINCT t) FROM hub_documents d2, unnest(d2.topics) t WHERE d2.country = c.code AND d2.published), '{}') AS topics
-      FROM countries c LEFT JOIN hub_documents d ON d.country = c.code AND d.published
-      GROUP BY c.code ORDER BY c.region, c.name`);
+        count(r.id)::int AS instruments, count(r.id) FILTER (WHERE ${STAGE} = 'In force')::int AS in_force,
+        count(r.id) FILTER (WHERE ${STAGE} IN ('Proposed','In negotiation','Enacted'))::int AS in_progress, count(r.id) FILTER (WHERE r.binding)::int AS binding,
+        max(r.updated_at) AS last_update, coalesce((SELECT array_agg(DISTINCT t) FROM intel_records r2, unnest(r2.themes) t WHERE r2.country = c.code AND r2.state = 'published'), '{}') AS topics
+      FROM countries c LEFT JOIN intel_records r ON r.country = c.code AND ${PUB} GROUP BY c.code ORDER BY c.region, c.name`);
     c.header('Cache-Control', 'public, max-age=300');
     return c.json({ items: rows.map((r) => ({ ...r, last_update: r.last_update ? new Date(r.last_update).toISOString() : null })) });
   });
@@ -54,23 +54,28 @@ export function hubRoutes(deps: Deps) {
   app.get('/countries/:code', async (c) => {
     const code = c.req.param('code').toUpperCase();
     if (!/^([A-Z]{2}|EU|INT)$/.test(code)) return c.json({ error: 'invalid' }, 400);
-    const country = (await db.query<any>('SELECT code, name, region, subregion, kind FROM countries WHERE code = $1', [code])).rows[0];
+    const country = (await db.query<any>('SELECT code, name, region, subregion, kind, slug FROM countries WHERE code = $1', [code])).rows[0];
     if (!country) return c.json({ error: 'not_found' }, 404);
-    const docs = (await db.query<any>(`SELECT id, title, original_title, doc_type AS type, stage, binding, topics, authority, introduced_on, adopted_on, effective_on,
-        next_milestone, next_milestone_on, summary, source_url AS "sourceUrl", sources, frameworks, last_verified_at AS "lastVerifiedAt", updated_at AS "updatedAt"
-      FROM hub_documents WHERE country = $1 AND published ORDER BY coalesce(effective_on, adopted_on, introduced_on, doc_date) DESC`, [code])).rows;
-    const events = docs.length ? (await db.query<any>(`SELECT document_id, action, from_stage, to_stage, note, at FROM hub_document_events
-      WHERE document_id = ANY($1::uuid[]) AND action IN ('created','stage','published') ORDER BY at`, [docs.map((d) => d.id)])).rows : [];
+    const docs = (await db.query<any>(`SELECT r.id, r.title, r.original_title, ${TYPE} AS type, ${STAGE} AS stage, r.binding, r.themes AS topics, i.name AS authority, r.introduced_on, r.adopted_on, r.in_force_on AS effective_on,
+        coalesce(r.summary,'') AS summary, r.official_url AS "sourceUrl", r.last_verified_at AS "lastVerifiedAt", r.updated_at AS "updatedAt"
+      FROM intel_records r LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE r.country = $1 AND ${PUB} ORDER BY coalesce(r.in_force_on, r.adopted_on, r.introduced_on) DESC NULLS LAST`, [code])).rows;
+    const ids = docs.map((d) => d.id);
+    const ev = ids.length ? (await db.query<any>(`SELECT record_id, url, publisher, grade FROM intel_evidence WHERE record_id = ANY($1::uuid[])`, [ids])).rows : [];
+    const ms = ids.length ? (await db.query<any>(`SELECT record_id, title, due_on FROM intel_milestones WHERE record_id = ANY($1::uuid[]) AND state = 'published' AND status = 'scheduled' ORDER BY due_on`, [ids])).rows : [];
+    const vs = ids.length ? (await db.query<any>(`SELECT record_id, version, changes, at FROM intel_record_versions WHERE record_id = ANY($1::uuid[]) ORDER BY at`, [ids])).rows : [];
     c.header('Cache-Control', 'public, max-age=300');
-    return c.json({ country, instruments: docs.map((d) => ({ ...d, sources: (d.sources ?? []).map((s: any) => ({ url: s.url, publisher: s.publisher, official: !!s.official })),
-      timeline: events.filter((e) => e.document_id === d.id).map((e) => ({ action: e.action, from: e.from_stage, to: e.to_stage, note: e.action === 'stage' ? e.note : null, at: new Date(e.at).toISOString() })) })) });
+    return c.json({ country, instruments: docs.map((d) => {
+      const next = ms.find((m) => m.record_id === d.id);
+      return { ...d, frameworks: [], next_milestone: next?.title ?? null, next_milestone_on: next?.due_on ?? null,
+        sources: [...new Map(ev.filter((e) => e.record_id === d.id).map((e) => [e.url, { url: e.url, publisher: e.publisher, official: e.grade === 'A' || e.grade === 'B' }])).values()],
+        timeline: vs.filter((v) => v.record_id === d.id).map((v) => { const st = (v.changes ?? []).find((x: any) => x.field === 'status'); return { action: v.version === 1 ? 'created' : st ? 'stage' : 'edited', from: st?.from ?? null, to: st?.to ?? null, note: null, at: new Date(v.at).toISOString() }; }) };
+    }) });
   });
 
   app.get('/stats', async (c) => {
-    const by = async (expr: string) => (await db.query<{ k: string; n: number }>(
-      `SELECT ${expr} AS k, count(*)::int AS n FROM hub_documents WHERE published GROUP BY 1 ORDER BY 1`)).rows;
+    const by = async (expr: string) => (await db.query<{ k: string; n: number }>(`SELECT ${expr} AS k, count(*)::int AS n FROM intel_records r WHERE ${PUB} GROUP BY 1 ORDER BY 1`)).rows;
     c.header('Cache-Control', 'public, max-age=300');
-    return c.json({ byYear: await by('substr(doc_date, 1, 4)'), byStage: await by('stage'), byType: await by('doc_type'), byJurisdiction: await by("split_part(jurisdiction, '-', 1)") });
+    return c.json({ byYear: await by(`substr(${DATE}, 1, 4)`), byStage: await by(STAGE), byType: await by(TYPE), byJurisdiction: await by(`coalesce(r.country, 'INT')`) });
   });
 
   return app;

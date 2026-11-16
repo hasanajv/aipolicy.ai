@@ -316,7 +316,7 @@ export default class HomePage extends Component {
         </svg>{" "}
         {(v.cases ?? []).map((c, $index) => (<Fragment key={$index}>{" "}
           <div style={`position:absolute; left:${c?.nx ?? ""}%; top:${c?.ny ?? ""}%; width:0; height:0; z-index:1;`}>{" "}
-            <div onClick={c?.select} onMouseEnter={c?.select} onKeyDown={c?.selectKey} role="button" tabindex="0" aria-label={c?.ariaLabel} aria-pressed={c?.isActive} class="case-node-circle" style={`position:absolute; left:0; top:0; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:${c?.cardBg ?? ""}; border:2px solid ${c?.cardBorder ?? ""}; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Sora'; font-size:10px; font-weight:800; line-height:1.15; color:${c?.yearColor ?? ""}; cursor:pointer; transition:all 0.15s ease; box-shadow:${c?.cardShadow ?? ""}; padding:2px; box-sizing:border-box; word-break:keep-all; position:relative;`}>{c?.year}<span style={`position:absolute; inset:-2px; border-radius:50%; border:1px solid ${c?.lineColor ?? ""}; opacity:0.5; animation:${c?.pingAnim ?? ""};`}></span></div>{" "}
+            <button type="button" onClick={c?.select} onMouseEnter={c?.select} aria-label={c?.ariaLabel} aria-pressed={c?.isActive} class="case-node-circle" style={`position:absolute; left:0; top:0; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:${c?.cardBg ?? ""}; border:2px solid ${c?.cardBorder ?? ""}; display:flex; align-items:center; justify-content:center; text-align:center; appearance:none; margin:0; font-family:'Sora'; font-size:10px; font-weight:800; line-height:1.15; color:${c?.yearColor ?? ""}; cursor:pointer; transition:all 0.15s ease; box-shadow:${c?.cardShadow ?? ""}; padding:2px; box-sizing:border-box; word-break:keep-all; position:relative;`}>{c?.year}<span style={`position:absolute; inset:-2px; border-radius:50%; border:1px solid ${c?.lineColor ?? ""}; opacity:0.5; animation:${c?.pingAnim ?? ""};`}></span></button>{" "}
           </div>{" "}
         </Fragment>))}{" "}
         <div key={`${v.activeCase?.year ?? ""}-${v.activeCase?.title ?? ""}`} class="case-center-card" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:210px; background:linear-gradient(165deg, #F6F3EC, #EFEAE0); border-radius:3px; padding:13px 16px 11px; text-align:left; z-index:1; box-shadow:0 20px 40px rgba(22,26,34,0.2), 0 4px 10px rgba(22,26,34,0.1); border-left:3px solid #B23B2E; animation:caseFadeIn 0.35s ease both;">{" "}
@@ -344,10 +344,10 @@ export default class HomePage extends Component {
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:14px; max-width:1180px; margin:0 auto;">{" "}
         {(v.sectors ?? []).map((s, $index) => (<Fragment key={$index}>{" "}
           <button type="button" onClick={s?.openDetail} class="sector-row hv-home-4" style="display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:10px 16px; border:1px solid #DCD6C8; background:#F6F3EC; text-align:left; cursor:pointer; width:100%; font-family:'Sora'; box-sizing:border-box; transition:border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;">{" "}
-            <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">{" "}
+            <span style="display:flex; align-items:center; justify-content:space-between; width:100%;">{" "}
               <span class="sector-num" style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:#4A4F5C; transition:color 0.15s ease;">{s?.numLabel}</span>{" "}
               <span class="sector-arrow" style="font-size:15px; color:#B23B2E; transition:color 0.15s ease;">→</span>{" "}
-            </div>{" "}
+            </span>{" "}
             <span class="sector-icon" style={`flex-shrink:0; width:32px; height:32px; border-radius:50%; background:${s?.iconBg ?? ""}; box-shadow:${s?.iconGlow ?? ""}; display:flex; align-items:center; justify-content:center; color:#F6F3EC; transition:color 0.15s ease;`}>{" "}
               {(s?.isHiring) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="14" height="9" rx="1"></rect><path d="M7 7V5.5C7 4.7 7.7 4 8.5 4h3C12.3 4 13 4.7 13 5.5V7"></path><line x1="3" y1="11" x2="17" y2="11"></line></svg></Fragment>)}{" "}
               {(s?.isCredit) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="7"></circle><path d="M7.5 12.5l5-5M8 8h.01M12 12h.01"></path></svg></Fragment>)}{" "}
@@ -362,10 +362,10 @@ export default class HomePage extends Component {
               {(s?.isEnergy) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 2L4 12h5l-1 6 7-10h-5l1-6z"></path></svg></Fragment>)}{" "}
               {(s?.isDefence) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 2l7 3v5c0 4.5-3 7-7 8-4-1-7-3.5-7-8V5l7-3z"></path></svg></Fragment>)}{" "}
             </span>{" "}
-            <div>{" "}
+            <span style="display:block;">{" "}
               <span class="sector-name" style="display:block; font-size:15.5px; font-weight:700; color:#161A22; transition:color 0.15s ease; margin-bottom:4px;">{s?.name}</span>{" "}
               <span class="sector-desc" style="display:block; font-size:12px; line-height:1.4; color:#4A4F5C; transition:color 0.15s ease;">{s?.desc}</span>{" "}
-            </div>{" "}
+            </span>{" "}
           </button>{" "}
         </Fragment>))}{" "}
       </div>{" "}

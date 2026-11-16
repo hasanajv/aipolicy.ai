@@ -3,7 +3,7 @@
 // Prints a temporary password once. It must be changed at first sign-in.
 import crypto from 'node:crypto';
 import { loadConfig } from '../config.js';
-import { pgDb } from '../db.js';
+import { openDb } from '../open-db.js';
 import { migrate } from '../migrate.js';
 import { hashSecret } from '../crypto.js';
 
@@ -16,7 +16,7 @@ if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !name) {
 const a = 'abcdefghjkmnpqrstuvwxyz23456789';
 const password = Array.from({ length: 4 }, () => Array.from(crypto.randomBytes(4), (b) => a[b % a.length]).join('')).join('-');
 const cfg = loadConfig();
-const db = cfg.databaseUrl.startsWith('pglite') ? await (await import('../db-pglite.js')).pgliteDb(cfg.databaseUrl) : pgDb(cfg.databaseUrl);
+const db = await openDb(cfg.databaseUrl);
 await migrate(db);
 await db.query(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,'admin',$3,true)
   ON CONFLICT (email) DO UPDATE SET role = 'admin', active = true, password_hash = EXCLUDED.password_hash, must_change_password = true,

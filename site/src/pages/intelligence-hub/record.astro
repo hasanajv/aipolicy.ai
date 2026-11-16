@@ -1,0 +1,8 @@
+---
+import HubShell from '../../components/hub/HubShell.astro';
+import RecordPage from '../../components/hub/RecordPage.jsx';
+import T from '../../content/hub/ui.json';
+---
+<HubShell title={T.record.title2} lede={undefined} section="" noindex>
+  <RecordPage client:idle />
+</HubShell>

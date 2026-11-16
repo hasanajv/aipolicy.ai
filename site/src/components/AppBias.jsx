@@ -2,6 +2,9 @@
 // Wording comes from content/home.json (shared with the website home). Each case shows its public
 // source and the standing note stays above the cases (content rule 6).
 import { Component } from 'preact';
+import RegistryStats from './RegistryStats.jsx';
+import RegistryPulse from './RegistryPulse.jsx';
+import stats from '../content/registry-stats.json';
 import home from '../content/home.json';
 import '../styles/app-home.css';
 
@@ -88,7 +91,10 @@ export default class AppBias extends Component {
             <span class="ah-path__desc">{report.desc}</span>
             <span class="ah-path__cta">{report.cta}<span aria-hidden="true"> →</span></span>
           </a>
+          <a class="ah-row" href="/report-bias/status/">{stats.checkReport}<span aria-hidden="true">›</span></a>
         </section>
+        <section class="ah-section ah-section--tight"><RegistryPulse variant="app" /></section>
+        <RegistryStats variant="app" />
 
         <section class="ah-section">
           <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.problem.eyebrow}</p>

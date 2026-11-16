@@ -7,7 +7,7 @@ reports, the newsletter, and the contact form.
 npm install
 cp .env.example .env              # fill in HASH_SECRET and REPORT_ENCRYPTION_KEYS
 npm run dev                       # http://localhost:8787  (set DATABASE_URL=pglite://memory to skip Postgres)
-npm test                          # 41 tests against an in-memory Postgres (PGlite)
+npm test                          # 96 tests against an in-memory Postgres (PGlite)
 docker compose up                 # Postgres 17 + API (+ admin panel at /admin)
 npm run admin:create -- you@example.org "Your Name"   # first admin account; prints a temporary password
 ```
@@ -19,7 +19,10 @@ Without that variable the site's forms stay front-end only.
 
 | Method & path | Purpose | Protection |
 | --- | --- | --- |
-| `POST /v1/reports` | Anonymous report. Returns the reference ID (claim code) **once**. | captcha, 5/h per client, `Idempotency-Key` |
+| `POST /v2/reports` | The report form (codebook 3.0.0, coded answers). Returns the reference ID (claim code) **once**. Computes priority and flags. | captcha, 5/h per client, `Idempotency-Key` |
+| `POST /v1/reports` | Earlier form (labels instead of codes), kept for older app builds. | captcha, 5/h per client, `Idempotency-Key` |
+| `GET /v1/registry/pulse` | The fortnightly Registry pulse (headline figures for the report page and the app); `{ live: false }` until the threshold | cached 1 h |
+| `GET /v1/registry/stats` | Public Registry statistics: totals and trends only; small groups hidden; nothing until `REGISTRY_PUBLIC_MIN` reports qualify | cached 1 h |
 | `POST /v1/reports/lookup` | Status and message thread for the code holder | 10/h, constant-time miss |
 | `POST /v1/reports/messages` | Reporter writes to the analyst (anonymous inbox, no e-mail) | 10/h |
 | `DELETE /v1/reports` | Self-service erasure with the code (GDPR Art. 17) | 10/h |
@@ -38,7 +41,7 @@ The staff panel is served at `/admin` (UI in `../admin`, API under `/admin/api`)
 | `POST /admin/api/auth/login`, `/auth/login/code`, `/auth/logout` | Sign in with a password, then a 6-digit code if two-step sign-in is on |
 | `GET /admin/api/auth/me` · `POST /auth/password` · `POST /auth/two-step/{setup,enable,disable}` | Own account |
 | `GET /admin/api/dashboard` · `GET /meta` | Overview counts, status list, role map |
-| `GET /reports` · `GET /reports/:id` · `POST /reports/:id/{status,assign,note,messages}` · `GET /inbox` | Report workflow. Opening a report is logged |
+| `GET /reports` (views, filters, priority order) · `GET /reports/views` · `GET /reports/stats` · `GET /reports/public-preview` · `GET /reports.xlsx` · `GET /reports/:id` · `POST /reports/:id/{status,assign,note,messages,duplicate}` · `PUT /reports/:id/coding` · `GET /inbox` | Registry workflow (see `../docs/REGISTRY.md`). Opening a case file is logged |
 | `GET/POST /enquiries[/:id]` | Contact enquiries, open/done, note |
 | `GET /subscribers` · `GET /subscribers.csv` · `DELETE /subscribers/:id` | Newsletter list. Removal keeps a suppression hash |
 | `GET /news/items` · `POST /news/items/:id` · `GET/POST /news/sources[/:id]` · `POST /news/sources/:id/fetch` | Headlines and feed sources. Sources edited here are no longer overwritten by `news-sources.json` |
@@ -58,7 +61,6 @@ The staff panel is served at `/admin` (UI in `../admin`, API under `/admin/api`)
 ## Not built yet (needs decisions or accounts first)
 
 - **Evidence uploads** (needs encrypted object storage in CH/EU and virus scanning).
-- **Newsletter sending.** The list and double opt-in exist; issues are sent from a separate list tool. `unsubscribeToken()` gives the one-click link per address.
 - **Accounts** for Hub and Advisory clients, Hub data (jurisdictions, instruments, crosswalks), DSAR intake.
 - **Production choices:** EU/Swiss hosting, managed Postgres with backups, KMS for keys, an EU mail provider with SPF/DKIM/DMARC, and a captcha (Turnstile is wired in; a privacy-preserving alternative may suit better).
 
@@ -84,6 +86,14 @@ Headlines for the website newsroom (`/newsroom/`) and the app's AI News tab.
 - **API:** `GET /v1/news?jurisdiction=EU&topic=enforcement&q=…&limit=20&before=<cursor>`. It is public and cached for 5 minutes.
 - **Takedown:** `UPDATE news_items SET hidden = true WHERE id = …` removes an item from the feed without losing the record.
 - **Next step:** if you want summaries written by a model, add them as a separate, clearly labelled field. Do not overwrite the publisher's own excerpt.
+
+## Research: the Experiments Lab
+
+Surveys, A/B experiments, choice games, card games and quick polls: design, preview links, pre-registration with a second approver, fieldwork with recruitment links and quality flags, statistics, exports and published results. See `../docs/RESEARCH-LAB.md`.
+
+## Intelligence Hub
+
+Crawler, AI processing, verification, public API `/v1/intel`, admin API `/admin/api/intel`: see [../docs/INTELLIGENCE-HUB.md](../docs/INTELLIGENCE-HUB.md).
 
 ## Automation: news, country database, Weekly Briefing
 

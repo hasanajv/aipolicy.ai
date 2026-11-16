@@ -1,0 +1,52 @@
+{
+  "_status": "Wording for the live Registry statistics (shown only once enough reports may be published).",
+  "eyebrow": "Registry statistics",
+  "title": "The registry, in aggregate.",
+  "lede": "Totals and trends from reports whose authors agreed to an anonymised summary. Individual reports are never shown.",
+  "total": "reports in these statistics",
+  "asOf": "Updated",
+  "suppressed": "fewer than {k}",
+  "method": "Counts below {k} are not shown, so no small group can be singled out. Reports that were declined, combined as duplicates, or judged not credible are left out. Figures describe what people reported; they are not verified findings about any organisation.",
+  "charts": {
+    "monthly": "Reports by month",
+    "sector": "By sector",
+    "bias_basis": "What people think it was about",
+    "decision_outcome": "What happened to them",
+    "harm_types": "Kind of harm",
+    "regions": "By region",
+    "severity": "Severity (1 = minor, 5 = life-altering)"
+  },
+  "rightsTitle": "Did people get their rights?",
+  "rightsNote": "Share of people who answered each question (\"Don't know\" left out).",
+  "rights": {
+    "disclosure": {
+      "label": "Told that an automated system was used",
+      "codes": [
+        "before",
+        "after"
+      ]
+    },
+    "explanation": {
+      "label": "Given specific reasons about their case",
+      "codes": [
+        "specific"
+      ]
+    },
+    "human_review": {
+      "label": "Had a human look at their case",
+      "codes": [
+        "yes"
+      ]
+    },
+    "challenge": {
+      "label": "Challenged the decision and had it changed",
+      "codes": [
+        "overturned"
+      ]
+    }
+  },
+  "table": "View the numbers as a table",
+  "checkReport": "Check a report you sent",
+  "folded": "{n} other answers, each given by fewer than {k} people or by none.",
+  "tooFew": "too few to show (fewer than {k})"
+}

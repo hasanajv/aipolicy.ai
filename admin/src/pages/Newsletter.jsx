@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Pager, Search, Icon, useDebounced, fmtDate, fmtDateTime, toast, errText, saveBlob } from '../ui.jsx';
 
-const ISSUE = { draft: ['new', 'Waiting for your approval'], approved: ['info', 'Approved, will be sent'], sending: ['work', 'Sending now'], sent: ['ok', 'Sent'], cancelled: ['off', 'Cancelled'] };
+import { ED_STATUS as ISSUE } from './weekly/common.jsx';
 /** This week's issue, the totals and growth week by week. */
 function Overview() {
   const { data } = useLoad('/subscribers/overview');
@@ -10,13 +10,13 @@ function Overview() {
   const max = Math.max(1, ...data.weeks.map((w) => Math.max(w.joined, w.left)));
   return <div class="stack" style="margin-bottom:18px">
     <div class="card card__pad nl-next">
-      <div><p class="nr-kicker">This week’s newsletter</p>
-        {l ? <><p style="margin:2px 0 6px; font-size:18px; font-weight:700">{l.title}</p>
+      <div><p class="nr-kicker">Latest AIPolicy Weekly edition</p>
+        {l ? <><p style="margin:2px 0 6px; font-size:18px; font-weight:700">{l.title || 'Not written yet'}</p>
           <p style="margin:0" class="muted">Week of {fmtDate(l.week_start)} to {fmtDate(l.week_end)} · <span class={`pill pill--${ISSUE[l.status]?.[0]}`}>{ISSUE[l.status]?.[1]}</span>
-            {l.status === 'approved' && l.send_after ? ` · goes out ${fmtDateTime(l.send_after)}` : ''}{l.status === 'sent' ? ` · ${l.recipients} recipients, ${fmtDateTime(l.sent_at)}` : ''}</p></>
-          : <p class="muted" style="margin:4px 0 0">The first issue is drafted automatically next Monday at 05:00 UTC.</p>}
-        <p class="muted" style="margin:10px 0 0; font-size:13px">Every Monday: AI drafts the issue at 05:00 UTC from the past week on the platform → you get an e-mail → you read, edit and approve → it goes to every confirmed subscriber at 08:00 UTC (09:00 in Bern in winter), or straight away if you approve later. Nothing is sent without your approval.</p></div>
-      {l && <a class="btn btn--primary" href={`#/briefings/${l.id}`}>{l.status === 'draft' ? 'Read and approve' : 'Open the issue'}<Icon name="go" size={16} /></a>}
+            {l.status === 'scheduled' && l.send_after ? ` · goes out ${fmtDateTime(l.send_after)}` : ''}{l.status === 'distributed' ? ` · ${l.recipients} recipients, ${fmtDateTime(l.sent_at)}` : ''}</p></>
+          : <p class="muted" style="margin:4px 0 0">No edition yet. The first one is prepared automatically on the configured weekday.</p>}
+        <p class="muted" style="margin:10px 0 0; font-size:13px">Each week the draft is prepared automatically, admins are e-mailed, and it is sent only after an admin approves the exact version. Nothing is sent without that approval.</p></div>
+      {l && <a class="btn btn--primary" href={`#/newsletter/${l.id}`}>Open the edition<Icon name="go" size={16} /></a>}
     </div>
     <div class="grid grid--4">
       <div class="card card__pad stat"><span>Confirmed subscribers</span><strong>{t.confirmed}</strong><small class="muted">receive the newsletter</small></div>
@@ -36,7 +36,8 @@ function Overview() {
   </div>;
 }
 
-export default function Newsletter() {
+export default function Newsletter({ me }) {
+  const admin = me?.role === 'admin';
   const [status, setStatus] = useState('');
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
@@ -53,6 +54,12 @@ export default function Newsletter() {
     if (!r.ok) return toast(errText(r), 'bad');
     saveBlob(r); toast('Download started');
   };
+  const toggleTest = async (s) => {
+    const inGroup = (s.segments ?? []).includes('test');
+    const r = await api('PUT', `/newsletter/subscribers/${s.id}/segments`, { segments: inGroup ? [] : ['test'] });
+    if (!r.ok) return toast(errText(r), 'bad');
+    toast(inGroup ? 'Removed from the test group' : 'Added to the test group'); reload();
+  };
   const doRemove = async () => {
     const r = await api('DELETE', `/subscribers/${remove.id}`);
     if (!r.ok) return toast(errText(r), 'bad');
@@ -62,7 +69,7 @@ export default function Newsletter() {
 
   return (
     <div>
-      <PageHeader title="Subscribers" sub="Everyone who signed up for the weekly newsletter on the website or in the app. Only people who confirmed through the link we e-mailed them receive it."
+      <PageHeader back={{ href: '#/newsletter', label: 'Newsletter centre' }} title="Subscribers" sub="Everyone who signed up for AIPolicy Weekly on the website or in the app. Only people who confirmed through the link we e-mailed them receive it."
         actions={<Button variant="primary" loading={busy} onClick={download}><Icon name="download" size={16} />Download confirmed list</Button>} />
       <Overview />
       <div class="toolbar">
@@ -75,7 +82,7 @@ export default function Newsletter() {
         {loading && !data ? <Loading /> : !data?.items.length ? <Empty icon="inbox" title="No subscribers found" /> : <>
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Table — scroll sideways for more">
             <table class="t">
-              <thead><tr><th>E-mail</th><th>Status</th><th>Signed up on</th><th>Signed up</th><th><span class="sr">Actions</span></th></tr></thead>
+              <thead><tr><th>E-mail</th><th>Status</th><th>Signed up on</th><th>Signed up</th><th>Test group</th><th><span class="sr">Actions</span></th></tr></thead>
               <tbody>
                 {data.items.map((s) => (
                   <tr>
@@ -83,6 +90,8 @@ export default function Newsletter() {
                     <td>{s.status === 'confirmed' ? <span class="pill pill--ok">Confirmed</span> : <span class="pill pill--off">Not confirmed</span>}</td>
                     <td class="muted">{s.source || '—'}</td>
                     <td class="muted">{fmtDate(s.created_at)}</td>
+                    <td>{s.segments === undefined ? <span class="muted" title="The list does not report groups yet">—</span> : (s.segments ?? []).includes('test') ? <span class="pill pill--info">In test group</span> : <span class="muted">—</span>}
+                      {admin && s.status === 'confirmed' && <Button size="sm" variant="ghost" onClick={() => toggleTest(s)}>{(s.segments ?? []).includes('test') ? 'Remove' : 'Add'}</Button>}</td>
                     <td style="text-align:right"><Button size="sm" variant="ghost" onClick={() => setRemove(s)}>Remove</Button></td>
                   </tr>
                 ))}

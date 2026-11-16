@@ -1,0 +1,8 @@
+---
+import HubShell from '../../components/hub/HubShell.astro';
+import RecordList from '../../components/hub/RecordList.jsx';
+import T from '../../content/hub/ui.json';
+---
+<HubShell title={T.lists.policies.title} lede={T.lists.policies.lede} section="policies">
+  <RecordList client:idle kind="policy" secondary={{ kind: 'research', title: T.lists.policies.research }} />
+</HubShell>

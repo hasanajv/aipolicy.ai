@@ -94,6 +94,7 @@ export function reportRoutes(deps: Deps) {
       );
       const id = (inserted.rows[0] as { id?: string } | undefined)?.id;
       if (!id) continue; // reference collision: try again
+      await db.query('UPDATE reports SET priority = GREATEST(severity - 1, 0) WHERE id = $1', [id]);   // legacy form: severity only
       await db.query(`INSERT INTO report_events (report_id, actor, action, to_status) VALUES ($1, 'system', 'received', 'received')`, [id]);
       return c.json({ referenceId: claimCode, status: 'received' }, 201);
     }

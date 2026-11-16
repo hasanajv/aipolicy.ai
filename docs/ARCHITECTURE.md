@@ -55,7 +55,7 @@ flowchart LR
 flowchart TB
   R[Registry<br/>bias reports, inbox] --> REP[(reports)]
   RS[Research<br/>experiments, survey, data export] --> EXP[(experiments)]
-  IH[Intelligence Hub<br/>news, country database, briefing] --> HUB[(news_stories · hub_documents · briefings)]
+  IH[Intelligence Hub<br/>news, intelligence database, briefing] --> HUB[(news_stories · intel_records · briefings)]
   ADV[Advisory<br/>engagements] --> ENG[(engagements)]
   FW{{Firewall register}} -. blocks .-> ADV
   REP --> BR[Weekly Briefing data pack]
@@ -110,34 +110,13 @@ flowchart LR
 - **Articles and pictures.** Each story has a ~200-word body. Its picture is the photo the source published with the article (og:image, credited "Photo: publisher"); only when no source has one is an illustration generated (`gpt-image-2`, labelled "Illustration: AI-generated"). Editors can switch either way.
 - **Decision.** Editors see the draft, the checks, the quotes and every source on the News desk, and accept, edit, redraft or reject. Only accepted stories are served by `/v1/news` and `/v1/news/:id` (the full story page on the website and in the app).
 
-## 5. The country database
+## 5. The Intelligence Hub (country database)
 
-```mermaid
-flowchart LR
-  subgraph Daily 02:15 UTC
-    G1[Collect official + press + 196 country searches] --> G2[Group items by country]
-    G2 --> G3[Read text]
-    G3 --> G4[AI extraction<br/>policy-extractor prompt]
-    G4 --> V{Verify each field}
-    V -->|quote not found| F1[field removed]
-    V -->|date year not in quote| F2[field removed]
-    V -->|only non-official sources| F3[needs an official source]
-    V --> PD[Policy desk]
-  end
-  PD -->|approve, with official link if needed| DB[(hub_documents)]
-  DB --> PUBH[Intelligence Hub<br/>website and app]
-  subgraph Weekly, Sundays
-    RV[Re-read each official page] -->|text changed| G4
-    RV -->|unchanged| ST[stamp: source last checked]
-  end
-```
-
-- **Coverage.** All 193 UN member states, plus Taiwan, Palestine and the Holy See, the EU and an *International* entry for multilateral instruments: 198 in total. Names come from ISO 3166 data, not typed by hand.
-- **What an entry holds.** Title (English and original), type (regulation, bill, draft, executive order, strategy, guidance, code of practice, standard, consultation, enforcement action, court decision, institution, policy statement), stage (proposed, in negotiation, published, enacted, in force, amended, repealed, withdrawn), binding or not, authority, introduced/adopted/in-effect dates, next milestone, summary, topics, all sources (official ones marked), a history of stage changes, and when its official page was last checked.
-- **Field by field.** The model must give a verbatim quote for every field it fills. A field whose quote cannot be found is emptied before anyone sees it. A date survives only if its year is inside a verified quote.
-- **Official sources.** A proposal backed only by press coverage cannot be approved until the reviewer adds the official page.
-- **Honest gaps.** A country without entries is shown as *not yet covered*, never as having no AI rules.
-- **Public API.** `GET /v1/hub/countries` (every country with counts) and `GET /v1/hub/countries/:code` (entries, sources, history). The website and the app's AI Hub show them as an interactive map of tiles, coloured by number of entries, with search, region and status filters and a details panel.
+Replaced on 16 Nov 2026 by Intelligence Hub v2, documented in full in [INTELLIGENCE-HUB.md](INTELLIGENCE-HUB.md): a
+PostgreSQL job queue, a multi-method crawler with change detection, an evidence-checked AI extraction stage, a
+verification workspace, versioned records with restore and merge, and the public `/v1/intel` API behind the website's
+`/intelligence-hub/` pages. The earlier policy desk and document library were migrated into it (migration 017); the
+`/v1/hub/*` endpoints remain as compatibility shims over the new records.
 
 ## 6. The Weekly Briefing
 
@@ -180,8 +159,10 @@ sequenceDiagram
 | Job | When | What |
 |---|---|---|
 | `news` | every 30 min | collect news sources, group, rank, draft, check |
-| `policy` | daily 02:15 UTC | collect policy sources and country searches, extract, verify |
-| `reverify` | Sundays 04:15 UTC | re-read official pages of published entries |
+| `hub` | every 5 min | Intelligence Hub job queue: crawl, process, embed (see INTELLIGENCE-HUB.md) |
+| `hub-schedule` | every 30 min | queue due source crawls; bring in AI-policy news |
+| `hub-recheck` | Sundays 04:15 UTC | re-read official pages of published records |
+| `hub-coverage` | daily 02:15 UTC | country coverage snapshot |
 | `briefing` | Mondays 05:00 UTC | draft last week's newsletter, e-mail admins to approve |
 | `send` | every minute | send approved briefings whose time has come |
 | `retention` | daily 03:30 UTC | retention schedule; delete article text after 30 days, AI logs after 13 months |
@@ -196,7 +177,7 @@ Each job takes a lock in the database, so two workers never run the same job, an
 
 - Admin sign-in: Argon2id passwords, two-step codes (TOTP), session cookie (HttpOnly, SameSite=Strict, path `/admin`), lockout after five failures, a custom header on every write, and an audit log of every action.
 - Admin panel served with a strict Content-Security-Policy (no inline scripts or styles).
-- Bias reports are encrypted at rest; narratives are destroyed at the end of their retention period.
+- Bias reports are encrypted at rest; narratives are destroyed at the end of their retention period. The Registry (form, triage, case handling, public statistics) is described in `REGISTRY.md`; the Experiments Lab (Research) in `RESEARCH-LAB.md`.
 - The crawler stores article text for 30 days only, for drafting; headlines are kept 18 months.
 - `internal/` is never copied into the site build, and the build checks that it was not.
 

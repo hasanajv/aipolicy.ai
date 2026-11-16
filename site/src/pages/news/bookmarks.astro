@@ -1,0 +1,11 @@
+---
+import NewsLayout from '../../layouts/NewsLayout.astro';
+import NewsBookmarks from '../../components/news/NewsBookmarks.jsx';
+import U from '../../content/news/ui.json';
+---
+<NewsLayout title={`${U.bookmarks.title} — ${U.name}`} noindex compact>
+  <div class="np-wrap np-wrap--narrow">
+    <header class="np-pagehead"><h1 class="np-pagehead__title">{U.bookmarks.title}</h1></header>
+    <NewsBookmarks client:load />
+  </div>
+</NewsLayout>

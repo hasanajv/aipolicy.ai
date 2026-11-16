@@ -36,3 +36,8 @@ const v = {};
 <style is:global>
 @keyframes pulseNode { 0%,100% { opacity:0.35; } 50% { opacity:0.9; } }
 </style>
+<script>
+  // An AIPolicy News article published after the last site build: open it on the live article page.
+  const m = location.pathname.match(/^\/news\/([a-z0-9-]{1,120})\/?$/);
+  if (m) location.replace(`/news/article/?slug=${m[1]}`);
+</script>

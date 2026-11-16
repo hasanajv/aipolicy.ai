@@ -1,0 +1,8 @@
+---
+import HubShell from '../../components/hub/HubShell.astro';
+import HubOverview from '../../components/hub/HubOverview.jsx';
+import T from '../../content/hub/ui.json';
+---
+<HubShell title={T.overview.title} lede={T.overview.lede} section="overview">
+  <HubOverview client:idle />
+</HubShell>

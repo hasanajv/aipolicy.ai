@@ -20,13 +20,16 @@ RUN npm run build && npm prune --omit=dev
 
 FROM node:22-bookworm-slim
 ENV NODE_ENV=production
+# Chromium prints the AIPolicy Weekly PDF (weekly/render.ts); fonts for a readable fallback.
+RUN apt-get update && apt-get install -y --no-install-recommends chromium fonts-dejavu-core fonts-liberation && rm -rf /var/lib/apt/lists/*
+ENV PDF_CHROMIUM_PATH=/usr/bin/chromium
 ENV ADMIN_UI_DIR=/app/admin
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=admin /admin/dist ./admin
 COPY api/migrations ./migrations
-COPY api/news-sources.json ./
+COPY api/news-sources.json api/hub-sources.json ./
 COPY api/prompts ./prompts
 COPY api/package.json ./
 USER node

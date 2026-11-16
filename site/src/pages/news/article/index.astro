@@ -1,0 +1,13 @@
+---
+// Live article page (?slug=…): articles published after the last site build, and the app's article view
+// (which also reads articles saved on the device when offline). Not indexed: the built page is the canonical one.
+import NewsLayout from '../../../layouts/NewsLayout.astro';
+import NewsArticle from '../../../components/news/NewsArticle.jsx';
+import U from '../../../content/news/ui.json';
+import { isApp } from '../../../lib/app-mode.js';
+---
+<NewsLayout title={`${U.name} — aipolicy`} description={U.description} noindex>
+  <div class="np-wrap np-wrap--article">
+    <NewsArticle client:load app={isApp} />
+  </div>
+</NewsLayout>

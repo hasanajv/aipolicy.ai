@@ -87,8 +87,8 @@ describe('experiments', () => {
     const xr = await a('GET', `/experiments/${id}/responses.xlsx`);
     expect(xr.headers.get('content-type')).toContain('spreadsheetml');
     const wb = new ExcelJS.Workbook(); await wb.xlsx.load(Buffer.from(await xr.arrayBuffer()) as never);
-    expect(wb.worksheets.map((w) => w.name)).toEqual(['About', 'Responses', 'Summary', 'Codebook', 'Daily', 'Change log']);
-    const resp = wb.getWorksheet('Responses')!;
+    expect(wb.worksheets.map((w) => w.name)).toEqual(['About', 'Respondents', 'Summary', 'Codebook', 'Change log']);
+    const resp = wb.getWorksheet('Respondents')!;
     expect(resp.rowCount).toBe(3);
     expect(JSON.stringify(resp.getSheetValues())).toMatch(/No explanation; Possible bias/);
     expect(wb.getWorksheet('Change log')!.rowCount).toBeGreaterThan(3);
@@ -96,42 +96,6 @@ describe('experiments', () => {
     expect((await pub(ctx, 'POST', `/v1/experiments/${slug}/start`)).status).toBe(404);
     const copy = await (await a('POST', `/experiments/${id}/duplicate`)).json() as { id: string };
     expect(((await (await a('GET', `/experiments/${copy.id}`)).json()) as { status: string }).status).toBe('draft');
-  });
-});
-
-describe('intelligence hub', () => {
-  const gdelt = JSON.stringify({ articles: [{ url: 'https://press.example/ai-law?utm_source=x', title: 'Parliament passes AI law on automated hiring', seendate: new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'), domain: 'press.example', sourcecountry: 'Germany', language: 'German' }] });
-  const fr = JSON.stringify({ results: [{ title: 'Artificial Intelligence Risk Management in Federal Agencies', html_url: 'https://www.federalregister.gov/d/2026-0001', publication_date: new Date().toISOString().slice(0, 10), abstract: 'Guidance on AI risk.', type: 'Notice', agencies: [{ name: 'OMB' }] }] });
-
-  it('crawls the world, queues items for review, and publishes Hub documents', async () => {
-    const ctx = await setup({}, { newsFetcher: async (url: string) => new Response(url.includes('gdelt') ? gdelt : fr, { status: 200 }) });
-    const ed = await person(ctx, 'ed@x.org', 'editor');
-    const an = await person(ctx, 'an@x.org', 'analyst');
-    expect((await an('GET', '/hub/found')).status).toBe(403);
-
-    const crawl = await (await ed('POST', '/hub/crawl')).json() as { added: number };
-    expect(crawl.added).toBe(2);
-    const found = await (await ed('GET', '/hub/found')).json() as { items: { id: string; title: string; kind: string; url: string }[] };
-    expect(found.items).toHaveLength(2);
-    expect(found.items.find((i) => i.kind === 'gdelt')!.url).toBe('https://press.example/ai-law'); // tracking stripped
-    // Nothing collected is public until an editor accepts a story on the News desk.
-    expect(((await (await pub(ctx, 'GET', '/v1/news')).json()) as { items: unknown[] }).items).toHaveLength(0);
-
-    const item = found.items.find((i) => i.kind === 'federal_register')!;
-    const doc = { title: 'OMB guidance on AI risk management', jurisdiction: 'US', sector: 'Public sector', doc_type: 'Regulatory guidance', stage: 'Published', doc_date: '2026-11', summary: '', source_url: item.url, frameworks: ['NIST AI RMF'], tags: ['federal'] };
-    const { id } = await (await ed('POST', '/hub/documents', { ...doc, fromItem: item.id })).json() as { id: string };
-    expect(((await (await ed('GET', '/hub/found?review=added')).json()) as { items: unknown[] }).items).toHaveLength(1);
-    expect((await ed('POST', `/hub/documents/${id}/publish`, { published: true })).status).toBe(400); // needs a summary first
-    await ed('PUT', `/hub/documents/${id}`, { summary: 'US agencies must inventory and risk-assess AI uses.', stage: 'In force', note: 'Took effect' });
-    expect((await ed('POST', `/hub/documents/${id}/publish`, { published: true })).status).toBe(200);
-    const pubDocs = await (await pub(ctx, 'GET', '/v1/hub/documents?jurisdiction=US')).json() as { items: { stage: string }[]; total: number };
-    expect(pubDocs.total).toBe(1);
-    expect(pubDocs.items[0]!.stage).toBe('In force');
-    const stats = await (await pub(ctx, 'GET', '/v1/hub/stats')).json() as { byStage: { k: string; n: number }[] };
-    expect(stats.byStage).toEqual([{ k: 'In force', n: 1 }]);
-    const ev = await (await ed('GET', `/hub/documents/${id}`)).json() as { events: { action: string }[] };
-    expect(ev.events.map((e) => e.action)).toEqual(['published', 'stage', 'created']);
-    expect((await ed('POST', `/hub/found/${found.items.find((i) => i.kind === 'gdelt')!.id}/dismiss`)).status).toBe(200);
   });
 });
 

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
 
 type Src = [title: string, publisher: string, tier: number, category: string, url: string];
-interface Story { status: 'proposed' | 'rejected'; kind?: string; jurisdictions?: string[]; topics?: string[]; significance?: number; headline: string | null; dek?: string; why_it_matters?: string;
+interface Story { status: 'proposed' | 'awaiting_verification' | 'rejected'; kind?: string; jurisdictions?: string[]; topics?: string[]; significance?: number; headline: string | null; dek?: string; why_it_matters?: string;
   sources: Src[]; editor_note?: string; reject_reason?: string; raw?: string }
 
 export async function importEdition(db: Db, file: string) {
@@ -16,7 +16,7 @@ export async function importEdition(db: Db, file: string) {
   let n = 0;
   for (const s of ed.stories) {
     const sid = (await db.query<{ id: string }>(`INSERT INTO news_stories (status, headline, dek, why_it_matters, kind, jurisdictions, topics, significance, grounding, reject_reason, rejected_by_ai, drafted_at, first_seen_at)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,false,now(),now()) RETURNING id`,
+      VALUES (CASE WHEN $1 = 'proposed' THEN 'awaiting_verification' ELSE $1 END,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,false,now(),now()) RETURNING id`,
       [s.status, s.headline, s.dek ?? null, s.why_it_matters || null, s.kind ?? null, s.jurisdictions ?? [], s.topics ?? [], s.significance ?? null,
         JSON.stringify({ ok: false, issues: ['Gathered by web search: check against the full article before publishing', ...(s.editor_note ? [s.editor_note] : [])] }), s.reject_reason ?? null])).rows[0]!.id;
     let primary: string | null = null;
@@ -38,8 +38,8 @@ export async function importEdition(db: Db, file: string) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const { loadConfig } = await import('../config.js');
-  const { pgDb } = await import('../db.js');
-  const db = pgDb(loadConfig().databaseUrl);
+  const { openDb } = await import('../open-db.js');
+  const db = await openDb(loadConfig().databaseUrl);
   console.log(`Loaded ${await importEdition(db, path.resolve(process.argv[2] ?? 'editions/2026-11-15.json'))} stories onto the News desk.`);
   await db.close();
 }

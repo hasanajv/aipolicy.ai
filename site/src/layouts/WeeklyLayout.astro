@@ -1,0 +1,16 @@
+---
+// Layout for AIPolicy Weekly pages (archive, edition, preferences): the site frame with the publication's serif
+// (Source Serif 4, self-hosted, shared with AIPolicy News) and its styles. Navy masthead, white page, soft neutrals.
+import BaseLayout from './BaseLayout.astro';
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/source-serif-4/400-italic.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/700.css';
+import '../styles/news.css';
+import '../styles/weekly.css';
+interface Props { title: string; description?: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+---
+<BaseLayout title={title} description={description} noindex={noindex}>
+  <div class="np wk"><slot /></div>
+</BaseLayout>

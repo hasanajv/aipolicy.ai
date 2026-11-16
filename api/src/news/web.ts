@@ -143,6 +143,19 @@ export function ogImage(html: string, pageUrl: string): string | null {
   try { const u = new URL(c.replace(/&amp;/g, '&'), pageUrl); return u.protocol === 'https:' ? u.toString() : null; } catch { return null; }
 }
 
+/** The date a page gives for itself: article metadata, JSON-LD datePublished, or a <time datetime>. Null if none. */
+export function pageDate(html: string): Date | null {
+  const cands: string[] = [];
+  for (const re of [/<meta[^>]+(?:property|name|itemprop)=["'](?:article:published_time|og:published_time|datePublished|date|dc\.date|dcterms\.date|DC\.date\.issued|pubdate|publish-date|sailthru\.date)["'][^>]*>/gi]) {
+    for (const m of html.matchAll(re)) { const c = m[0].match(/content=["']([^"']+)["']/i)?.[1]; if (c) cands.push(c); }
+  }
+  for (const m of html.matchAll(/"datePublished"\s*:\s*"([^"]+)"/g)) cands.push(m[1]!);
+  const t = html.match(/<time[^>]+datetime=["']([^"']+)["']/i)?.[1];
+  if (t) cands.push(t);
+  for (const c of cands) { const d = new Date(c.trim()); if (!Number.isNaN(d.getTime()) && d.getFullYear() > 1995 && d.getTime() < Date.now() + 864e5) return d; }
+  return null;
+}
+
 export function articleText(html: string): string {
   for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {

@@ -1,0 +1,574 @@
+{
+ "about": "Official sources monitored by the Intelligence Hub crawler, in addition to the official sources of news-sources.json (which are monitored too). Each entry was checked to answer with HTTP 200 on 16 Nov 2026. Sources edited in the admin panel are not overwritten.",
+ "sources": [
+  {
+   "id": "uk-legislation-new",
+   "name": "legislation.gov.uk: new legislation",
+   "homepage": "https://www.legislation.gov.uk",
+   "crawlMethod": "feed",
+   "feed": "https://www.legislation.gov.uk/new/data.feed",
+   "startUrls": [],
+   "country": "GB",
+   "category": "gazette",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 24,
+   "priority": 2
+  },
+  {
+   "id": "uk-parliament-bills",
+   "name": "UK Parliament: all bills",
+   "homepage": "https://bills.parliament.uk",
+   "crawlMethod": "feed",
+   "feed": "https://bills.parliament.uk/rss/allbills.rss",
+   "startUrls": [],
+   "country": "GB",
+   "category": "parliament",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 24,
+   "priority": 2
+  },
+  {
+   "id": "eu-ai-office",
+   "name": "European Commission: AI Office",
+   "homepage": "https://digital-strategy.ec.europa.eu",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://digital-strategy.ec.europa.eu/en/policies/ai-office"
+   ],
+   "country": "EU",
+   "category": "government",
+   "language": "en",
+   "aiOnly": true,
+   "frequencyHours": 24,
+   "priority": 1
+  },
+  {
+   "id": "eu-ai-policy",
+   "name": "European Commission: AI policy pages",
+   "homepage": "https://digital-strategy.ec.europa.eu",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
+    "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+   ],
+   "country": "EU",
+   "category": "government",
+   "language": "en",
+   "aiOnly": true,
+   "frequencyHours": 24,
+   "priority": 1
+  },
+  {
+   "id": "eu-digital-library",
+   "name": "European Commission: digital strategy library",
+   "homepage": "https://digital-strategy.ec.europa.eu",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://digital-strategy.ec.europa.eu/en/library"
+   ],
+   "country": "EU",
+   "category": "government",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 24,
+   "priority": 2
+  },
+  {
+   "id": "us-presidential-actions",
+   "name": "The White House: presidential actions",
+   "homepage": "https://www.whitehouse.gov",
+   "crawlMethod": "feed",
+   "feed": "https://www.whitehouse.gov/presidential-actions/feed/",
+   "startUrls": [],
+   "country": "US",
+   "category": "government",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 12,
+   "priority": 2
+  },
+  {
+   "id": "es-aesia",
+   "name": "AESIA (Spanish AI Supervisory Agency)",
+   "homepage": "https://aesia.digital.gob.es",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://aesia.digital.gob.es/"
+   ],
+   "country": "ES",
+   "category": "regulator",
+   "language": "es",
+   "aiOnly": true,
+   "frequencyHours": 48,
+   "priority": 2
+  },
+  {
+   "id": "fr-cnil-ia",
+   "name": "CNIL: intelligence artificielle",
+   "homepage": "https://www.cnil.fr",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.cnil.fr/fr/intelligence-artificielle"
+   ],
+   "country": "FR",
+   "category": "regulator",
+   "language": "fr",
+   "aiOnly": true,
+   "frequencyHours": 48,
+   "priority": 2
+  },
+  {
+   "id": "ch-bakom-ai",
+   "name": "OFCOM Switzerland: artificial intelligence",
+   "homepage": "https://www.bakom.admin.ch",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.bakom.admin.ch/bakom/en/homepage/digital-switzerland-and-internet/strategie-digitale-schweiz/ai.html"
+   ],
+   "country": "CH",
+   "category": "government",
+   "language": "en",
+   "aiOnly": true,
+   "frequencyHours": 72,
+   "priority": 2
+  },
+  {
+   "id": "jp-cao-ai",
+   "name": "Cabinet Office of Japan: AI strategy",
+   "homepage": "https://www8.cao.go.jp",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www8.cao.go.jp/cstp/ai/index.html"
+   ],
+   "country": "JP",
+   "category": "government",
+   "language": "ja",
+   "aiOnly": true,
+   "frequencyHours": 72,
+   "priority": 2
+  },
+  {
+   "id": "jp-digital-agency",
+   "name": "Digital Agency of Japan: news",
+   "homepage": "https://www.digital.go.jp",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.digital.go.jp/en/news"
+   ],
+   "country": "JP",
+   "category": "government",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 48,
+   "priority": 3
+  },
+  {
+   "id": "kr-msit-press",
+   "name": "Ministry of Science and ICT (Korea): press releases",
+   "homepage": "https://www.msit.go.kr",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.msit.go.kr/eng/bbs/list.do?sCode=eng&mPid=2&mId=4"
+   ],
+   "country": "KR",
+   "category": "government",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 48,
+   "priority": 2
+  },
+  {
+   "id": "kr-pipc-notices",
+   "name": "PIPC Korea: notices",
+   "homepage": "https://www.pipc.go.kr",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.pipc.go.kr/eng/user/ltn/new/noticeList.do"
+   ],
+   "country": "KR",
+   "category": "regulator",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "ca-aida",
+   "name": "ISED Canada: Artificial Intelligence and Data Act",
+   "homepage": "https://ised-isde.canada.ca",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://ised-isde.canada.ca/site/innovation-better-canada/en/artificial-intelligence-and-data-act"
+   ],
+   "country": "CA",
+   "category": "government",
+   "language": "en",
+   "aiOnly": true,
+   "frequencyHours": 168,
+   "priority": 3
+  },
+  {
+   "id": "nz-mbie-ai",
+   "name": "MBIE New Zealand: artificial intelligence",
+   "homepage": "https://www.mbie.govt.nz",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.mbie.govt.nz/science-and-technology/science-and-innovation/artificial-intelligence"
+   ],
+   "country": "NZ",
+   "category": "government",
+   "language": "en",
+   "aiOnly": true,
+   "frequencyHours": 168,
+   "priority": 3
+  },
+  {
+   "id": "al-parliament",
+   "name": "Parliament of Albania",
+   "homepage": "https://www.parlament.al",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.parlament.al/"
+   ],
+   "country": "AL",
+   "category": "parliament",
+   "language": "sq",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 2
+  },
+  {
+   "id": "rs-government",
+   "name": "Government of Serbia",
+   "homepage": "https://www.srbija.gov.rs",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.srbija.gov.rs/"
+   ],
+   "country": "RS",
+   "category": "government",
+   "language": "sr",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 2
+  },
+  {
+   "id": "rs-parliament",
+   "name": "National Assembly of Serbia",
+   "homepage": "https://www.parlament.gov.rs",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.parlament.gov.rs/"
+   ],
+   "country": "RS",
+   "category": "parliament",
+   "language": "sr",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "ba-parliament",
+   "name": "Parliamentary Assembly of Bosnia and Herzegovina",
+   "homepage": "https://www.parlament.ba",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.parlament.ba/"
+   ],
+   "country": "BA",
+   "category": "parliament",
+   "language": "bs",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "mk-parliament",
+   "name": "Assembly of North Macedonia",
+   "homepage": "https://www.sobranie.mk",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.sobranie.mk/"
+   ],
+   "country": "MK",
+   "category": "parliament",
+   "language": "mk",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "br-camara-news",
+   "name": "Câmara dos Deputados (Brazil): latest news",
+   "homepage": "https://www.camara.leg.br",
+   "crawlMethod": "feed",
+   "feed": "https://www.camara.leg.br/noticias/rss/ultimas-noticias",
+   "startUrls": [],
+   "country": "BR",
+   "category": "parliament",
+   "language": "pt",
+   "aiOnly": false,
+   "frequencyHours": 24,
+   "priority": 2
+  },
+  {
+   "id": "ar-gob-news",
+   "name": "Government of Argentina: news",
+   "homepage": "https://www.argentina.gob.ar",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.argentina.gob.ar/noticias"
+   ],
+   "country": "AR",
+   "category": "government",
+   "language": "es",
+   "aiOnly": false,
+   "frequencyHours": 48,
+   "priority": 3
+  },
+  {
+   "id": "mx-gob",
+   "name": "Government of Mexico",
+   "homepage": "https://www.gob.mx",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.gob.mx/"
+   ],
+   "country": "MX",
+   "category": "government",
+   "language": "es",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "eg-ai-council",
+   "name": "Egypt National Council for AI",
+   "homepage": "https://ai.gov.eg",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://ai.gov.eg/"
+   ],
+   "country": "EG",
+   "category": "government",
+   "language": "en",
+   "aiOnly": true,
+   "frequencyHours": 168,
+   "priority": 3
+  },
+  {
+   "id": "no-datatilsynet",
+   "name": "Datatilsynet (Norway): news",
+   "homepage": "https://www.datatilsynet.no",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.datatilsynet.no/en/news/"
+   ],
+   "country": "NO",
+   "category": "regulator",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 48,
+   "priority": 3
+  },
+  {
+   "id": "se-imy",
+   "name": "IMY (Sweden): news",
+   "homepage": "https://www.imy.se",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.imy.se/en/news/"
+   ],
+   "country": "SE",
+   "category": "regulator",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 48,
+   "priority": 3
+  },
+  {
+   "id": "it-parliament",
+   "name": "Parlamento italiano",
+   "homepage": "https://www.parlamento.it",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.parlamento.it/"
+   ],
+   "country": "IT",
+   "category": "parliament",
+   "language": "it",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "de-bundestag",
+   "name": "Deutscher Bundestag",
+   "homepage": "https://www.bundestag.de",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.bundestag.de/"
+   ],
+   "country": "DE",
+   "category": "parliament",
+   "language": "de",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "fr-assemblee",
+   "name": "Assemblée nationale",
+   "homepage": "https://www.assemblee-nationale.fr",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.assemblee-nationale.fr/"
+   ],
+   "country": "FR",
+   "category": "parliament",
+   "language": "fr",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "es-congreso",
+   "name": "Congreso de los Diputados",
+   "homepage": "https://www.congreso.es",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.congreso.es/"
+   ],
+   "country": "ES",
+   "category": "parliament",
+   "language": "es",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "nl-tweedekamer",
+   "name": "Tweede Kamer",
+   "homepage": "https://www.tweedekamer.nl",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.tweedekamer.nl/"
+   ],
+   "country": "NL",
+   "category": "parliament",
+   "language": "nl",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "at-parlament",
+   "name": "Parlament Österreich",
+   "homepage": "https://www.parlament.gv.at",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.parlament.gv.at/"
+   ],
+   "country": "AT",
+   "category": "parliament",
+   "language": "de",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "ie-oireachtas",
+   "name": "Houses of the Oireachtas",
+   "homepage": "https://www.oireachtas.ie",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.oireachtas.ie/"
+   ],
+   "country": "IE",
+   "category": "parliament",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "ch-parlament",
+   "name": "Swiss Parliament",
+   "homepage": "https://www.parlament.ch",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.parlament.ch/en"
+   ],
+   "country": "CH",
+   "category": "parliament",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "ca-parliament",
+   "name": "Parliament of Canada",
+   "homepage": "https://www.parl.ca",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.parl.ca/"
+   ],
+   "country": "CA",
+   "category": "parliament",
+   "language": "en",
+   "aiOnly": false,
+   "frequencyHours": 72,
+   "priority": 3
+  },
+  {
+   "id": "un-ai-advisory",
+   "name": "United Nations: AI Advisory Body",
+   "homepage": "https://www.un.org",
+   "crawlMethod": "html_listing",
+   "feed": null,
+   "startUrls": [
+    "https://www.un.org/ai-advisory-body"
+   ],
+   "country": "INT",
+   "category": "multilateral",
+   "language": "en",
+   "aiOnly": true,
+   "frequencyHours": 168,
+   "priority": 3
+  }
+ ]
+}

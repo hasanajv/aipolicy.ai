@@ -1,0 +1,13 @@
+---
+// One static page per country (SEO and sharing); the profile data loads from /v1/intel/countries/:slug.
+import HubShell from '../../../components/hub/HubShell.astro';
+import CountryProfile from '../../../components/hub/CountryProfile.jsx';
+import T from '../../../content/hub/ui.json';
+import COUNTRIES from '../../../data/hub-countries.json';
+export function getStaticPaths() { return COUNTRIES.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+const desc = T.profile.descTemplate.replace('{name}', c.name);
+---
+<HubShell title={c.name} lede={`${T.profile.titleSuffix} · ${c.subregion === c.region ? c.region : `${c.subregion}, ${c.region}`}`} section="countries" pageTitle={`${c.name}: ${T.profile.titleSuffix} — aipolicy Intelligence Hub`} description={desc}>
+  <CountryProfile client:idle slug={c.slug} />
+</HubShell>

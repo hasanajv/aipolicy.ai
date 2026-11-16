@@ -8,8 +8,10 @@ export async function runRetention(db: Db) {
   return {
     // Reports past their retention date: keep the coded research fields, destroy narrative and free text.
     reportsRedacted: await q(`UPDATE reports SET story_enc = NULL, notes_enc = NULL, org_enc = NULL, system_enc = NULL,
-        link_enc = NULL, contact_enc = NULL, story_fingerprint = NULL, redacted_at = now() WHERE expires_on <= current_date AND redacted_at IS NULL RETURNING id`),
-    // The inbox goes with the narrative.
+        link_enc = NULL, contact_enc = NULL, story_fingerprint = NULL, org_key = NULL, redacted_at = now() WHERE expires_on <= current_date AND redacted_at IS NULL RETURNING id`),
+    // The analyst's summary and the inbox go with the narrative.
+    summariesDeleted: await q(`UPDATE report_coding c SET summary_enc = NULL FROM reports r WHERE c.report_id = r.id
+        AND r.redacted_at IS NOT NULL AND c.summary_enc IS NOT NULL RETURNING c.report_id`),
     messagesDeleted: await q(`DELETE FROM report_messages m USING reports r WHERE m.report_id = r.id
         AND r.redacted_at IS NOT NULL RETURNING m.id`),
     rateLimitRowsDeleted: await q(`DELETE FROM rate_limits WHERE window_start < now() - interval '24 hours' RETURNING bucket`),
@@ -22,8 +24,8 @@ export async function runRetention(db: Db) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const { loadConfig } = await import('../config.js');
-  const { pgDb } = await import('../db.js');
-  const db = pgDb(loadConfig().databaseUrl);
+  const { openDb } = await import('../open-db.js');
+  const db = await openDb(loadConfig().databaseUrl);
   console.log(await runRetention(db));
   await db.close();
 }

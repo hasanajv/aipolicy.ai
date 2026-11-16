@@ -1,0 +1,41 @@
+/* Live Registry statistics (RegistryStats.jsx). One hue for magnitude; labels and values in text colours. */
+.rgs { margin:0 0 56px; }
+.rgs--web { max-width:1440px; margin:0 auto; padding:56px 32px 0; box-sizing:border-box; }
+@media (max-width:640px) { .rgs--web { padding:40px 16px 0; } }
+.rgs-eyebrow { font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px; }
+.rgs-title { font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-.01em; font-size:clamp(22px,2.8vw,30px); line-height:1.15; margin:0 0 14px; }
+.rgs-lede { font-size:16px; color:#4A4F5C; margin:0 0 20px; max-width:680px; line-height:1.6; }
+.rgs-kpi { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 22px; }
+.rgs-kpi strong { font-family:'Sora',sans-serif; font-size:40px; letter-spacing:-.02em; color:#161A22; }
+.rgs-kpi span { font-size:14px; color:#4A4F5C; }
+.rgs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px,100%),1fr)); gap:16px; margin:16px 0 32px; }
+.rgs-card { border:1px solid #DCD6C8; background:#EFEAE0; padding:22px 22px 18px; margin:0; }
+.rgs-h { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#4A4F5C; margin-bottom:16px; }
+.rgs-bars { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.rgs-bars li { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto; align-items:center; gap:10px; font-size:13px; color:#161A22; }
+.rgs-bars__label { overflow-wrap:anywhere; line-height:1.3; }
+.rgs-bars__track { height:10px; background:#F6F3EC; }
+.rgs-bars__track span { display:block; height:100%; background:#8E2E24; border-radius:0 4px 4px 0; }
+.rgs-bars__n { font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
+.rgs-bars__n.is-muted { font-weight:400; color:#4A4F5C; font-size:12px; }
+.rgs-months { display:grid; grid-template-columns:repeat(12,1fr); gap:6px; height:140px; align-items:end; }
+.rgs-month { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:6px; }
+.rgs-month__bar { width:100%; max-width:28px; background:#8E2E24; border-radius:4px 4px 0 0; }
+.rgs-month__l { font-size:11px; color:#4A4F5C; }
+.rgs-sub { font-family:'Sora',sans-serif; font-size:20px; margin:0 0 6px; }
+.rgs-note { font-size:13.5px; color:#4A4F5C; margin:0 0 16px; }
+.rgs-rights { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px,100%),1fr)); gap:1px; background:#DCD6C8; border:1px solid #DCD6C8; margin-bottom:24px; }
+.rgs-right { background:#F6F3EC; padding:20px; display:flex; flex-direction:column; gap:6px; }
+.rgs-right strong { font-family:'Sora',sans-serif; font-size:30px; color:#161A22; }
+.rgs-right span { font-size:14px; line-height:1.45; color:#3A3F4B; }
+.rgs-right small { font-size:12px; color:#4A4F5C; }
+.rgs-table { margin:0 0 18px; font-size:14px; }
+.rgs-table summary { cursor:pointer; font-weight:700; color:#B23B2E; }
+.rgs-table table { border-collapse:collapse; width:100%; max-width:640px; margin:16px 0; font-size:13.5px; }
+.rgs-table caption { text-align:left; font-weight:700; padding:0 0 6px; }
+.rgs-table th, .rgs-table td { text-align:left; padding:6px 8px; border-bottom:1px solid #DCD6C8; font-weight:400; }
+.rgs-table td { text-align:right; font-variant-numeric:tabular-nums; }
+.rgs-method { font-family:'SF Mono','Roboto Mono',monospace; font-size:11.5px; line-height:1.6; color:#4A4F5C; max-width:760px; margin:0; }
+.rgs--app .rgs-card { border-radius:14px; }
+.rgs--app .rgs-rights { border-radius:14px; overflow:hidden; }
+.rgs-folded { font-size:12.5px; color:#4A4F5C; margin:12px 0 0; }

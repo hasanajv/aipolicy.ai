@@ -1,9 +1,9 @@
 ---
-// App-only "AI News" tab (removed from the website build).
-import BaseLayout from '../../layouts/BaseLayout.astro';
+// App-only "AI News" tab (removed from the website build): AIPolicy News for the phone.
+import NewsLayout from '../../layouts/NewsLayout.astro';
 import AppNews from '../../components/AppNews.jsx';
 import app from '../../content/app.json';
 ---
-<BaseLayout title={`${app.news.title} — aipolicy`} noindex>
+<NewsLayout title={`${app.news.title} — aipolicy`} noindex>
   <AppNews client:load title={app.news.title} />
-</BaseLayout>
+</NewsLayout>

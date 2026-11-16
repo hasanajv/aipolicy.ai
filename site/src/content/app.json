@@ -62,8 +62,12 @@
         "title": "Resources",
         "links": [
           [
+            "AIPolicy Weekly",
+            "/newsletter/"
+          ],
+          [
             "In the news",
-            "/news/"
+            "/in-the-news/"
           ],
           [
             "Press & media kit",
