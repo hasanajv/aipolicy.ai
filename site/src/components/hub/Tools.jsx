@@ -70,7 +70,7 @@ function Reports() {
             {r.summary && <p style="margin:6px 0 0;line-height:1.6">{r.summary} <span class="hb-label-ai">{r.summary_origin === 'editor' ? C.editorLabel.split(' — ')[0] : 'AI'}</span></p>}
             <p class="hb-small" style="margin:4px 0 0">{C.sources}: {r.refs.map((n) => <a href={`#ref-${n}`}>[{n}]</a>)}{r.verified ? ` · ${C.verified} ${fmtDate(r.verified)}` : ''}</p>
           </div>)}</section>)}
-        {rep.comparison?.countries?.length > 1 && <section><h2>{R.comparison}</h2><div class="hb-table-wrap"><table class="hb-table"><thead><tr><th scope="col">{T.compare.dimension}</th>{rep.comparison.countries.map((c) => <th scope="col">{c.name}</th>)}</tr></thead>
+        {rep.comparison?.countries?.length > 1 && <section><h2>{R.comparison}</h2><div class="hb-table-wrap" tabindex="0" role="region" aria-label={R.comparison}><table class="hb-table"><caption class="visually-hidden">{R.comparison}</caption><thead><tr><th scope="col">{T.compare.dimension}</th>{rep.comparison.countries.map((c) => <th scope="col">{c.name}</th>)}</tr></thead>
           <tbody>{['ai_law', 'model', 'strategy', 'stage', 'f_transparency', 'f_human_oversight', 'f_risk_based'].map((k) => <tr><th scope="row">{rep.comparison.dimensions[k]}</th>{rep.comparison.countries.map((c) => { const v = c.dims[k]?.value; return <td>{C.yesNo[v] ?? meta?.stages?.[v]?.label ?? String(v)}</td>; })}</tr>)}</tbody></table></div></section>}
         {!!rep.developments.length && <section><h2>{T.developments.title}</h2><ul>{rep.developments.map((d) => <li>{fmtDate(d.event_on)} {d.country ? `(${d.country}) ` : ''}{d.headline}</li>)}</ul></section>}
         <section><h2>{R.references}</h2><ol class="refs">{rep.references.map((r) => <li id={`ref-${r.n}`}>{[r.publisher, r.title].filter(Boolean).join(': ')} <Ext href={r.url}>{r.url}</Ext>{r.grade ? ` · grade ${r.grade}` : ''}{r.retrieved_at ? ` · retrieved ${fmtDate(r.retrieved_at)}` : ''}</li>)}</ol></section>
@@ -146,7 +146,7 @@ function Methodology() {
           <dl class="hb-kv">{M.confidences.map(([t, x]) => <><dt>{t}</dt><dd>{x}</dd></>)}</dl></section>
         <section class="hb-section" id="statuses"><h2 class="hb-h2">{M.statuses}</h2><Prose items={M.statusesText} />
           <p class="hb-note"><strong>{M.proposalRuleTitle}</strong> {M.proposalRule}</p>
-          <div class="hb-table-wrap"><table class="hb-table"><caption class="visually-hidden">{M.statuses}</caption>
+          <div class="hb-table-wrap" tabindex="0" role="region" aria-label={M.statuses}><table class="hb-table"><caption class="visually-hidden">{M.statuses}</caption>
             <thead><tr><th scope="col">{M.statusCols[0]}</th><th scope="col">{M.statusCols[1]}</th><th scope="col">{M.statusCols[2]}</th></tr></thead>
             <tbody>{Object.entries(d.legalStatuses).sort((a, b) => a[1].order - b[1].order).map(([k, v]) => <tr><th scope="row"><StatusBadge kind="legal" status={k} meta={{ statuses: { legal: { [k]: v.label } } }} /></th><td>{M.statusGroups[v.group]}</td><td>{v.definition}</td></tr>)}</tbody></table></div>
           <p class="hb-small hb-muted" style="margin:10px 0 0">{M.policyStatuses} {Object.values(d.policyStatuses).join(' · ')}.</p></section>

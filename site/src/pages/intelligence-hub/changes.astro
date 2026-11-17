@@ -1,0 +1,9 @@
+---
+// "What changed": the lists of the dashboard panel in full (up to ten records each), from /v1/intel/changes.
+import HubShell from '../../components/hub/HubShell.astro';
+import Changes from '../../components/hub/Changes.jsx';
+import T from '../../content/hub/ui.json';
+---
+<HubShell title={T.changes.pageTitle} lede={T.changes.lede} section="changes">
+  <Changes client:idle full />
+</HubShell>

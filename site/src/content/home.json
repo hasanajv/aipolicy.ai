@@ -115,7 +115,7 @@
     {
       "num": "03",
       "name": "Intelligence Hub",
-      "desc": "A searchable repository of AI law, enforcement and standards, built to cover 100+ jurisdictions.",
+      "desc": "A searchable repository of AI law, enforcement and standards, built to cover 110+ jurisdictions.",
       "href": "/intelligence-hub/",
       "highlights": [
         "Standards mapping — AI Act ↔ ISO 42001 ↔ NIST",
@@ -359,8 +359,8 @@
       },
       "stats": [
         {
-          "value": "100+",
-          "countTo": 100,
+          "value": "110+",
+          "countTo": 110,
           "suffix": "+",
           "label": "jurisdictions in scope"
         },

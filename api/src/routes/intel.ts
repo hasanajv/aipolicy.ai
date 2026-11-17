@@ -7,7 +7,7 @@ import type { Deps, Env } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { KINDS, SUBTYPES, LEGAL_STATUSES, POLICY_STATUSES, CONSULTATION_STATUSES, CASE_STATUSES, AGREEMENT_STATUSES, SECTORS, THEMES, GROUPS, COMPARE_REGIONS, DEVELOPMENT_CATEGORIES,
   INSTITUTION_TYPES, FINDINGS, DIMENSIONS, GRADES, LANGUAGES, flagOf, statusesFor, type Kind } from '../intel/taxonomy.js';
-import { overview, countryFeatures, coverage, compareCountries, compareRegions, convergence, trends, graph, calendar, implementationTracker, METHODOLOGY, STAGES } from '../intel/stats.js';
+import { overview, countryFeatures, coverage, compareCountries, compareRegions, compareProfiles, COMPARE_PROFILE_DEFINITIONS, convergence, trends, graph, calendar, implementationTracker, METHODOLOGY, STAGES } from '../intel/stats.js';
 import { searchAll, type Filters } from '../intel/search.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { ask, buildReport, reportDocx } from '../intel/assist.js';
@@ -115,6 +115,32 @@ export const COMPARE_DEFINITIONS: Record<string, string> = {
   verification: 'How many of the jurisdiction\'s published records are verified against a primary source, out of all its published records. This describes our verification work, not the jurisdiction.',
 };
 
+/** A recorded in-force date as a full day: "2026" → 2026-01-01, "2026-07" → 2026-07-01 (the first day of the period). */
+const IN_FORCE_DAY = `(CASE length(r.in_force_on) WHEN 4 THEN r.in_force_on || '-01-01' WHEN 7 THEN r.in_force_on || '-01' ELSE r.in_force_on END)`;
+/** A real calendar day (YYYY-MM-DD), or the first day of a YYYY / YYYY-MM period; anything else is ignored. */
+function dayOrPeriodStart(s?: string) {
+  if (!s || !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(s)) return undefined;
+  const day = s.length === 4 ? `${s}-01-01` : s.length === 7 ? `${s}-01` : s;
+  const t = new Date(`${day}T00:00:00Z`);
+  return Number.isNaN(t.getTime()) || t.toISOString().slice(0, 10) !== day ? undefined : day;
+}
+/** ORDER BY of the record explorer. Undated records always come last, whatever the direction. */
+function recordOrder(q: Record<string, string>, d: string) {
+  const dir = q.dir === 'asc' ? 'ASC' : q.dir === 'desc' ? 'DESC' : null;
+  const by = (expr: string, def: 'ASC' | 'DESC') => `${expr} ${dir ?? def} NULLS LAST`;
+  switch (q.sort) {
+    case 'updated': return `r.updated_at ${dir ?? 'DESC'}`;
+    case 'title': return `r.title ${dir ?? 'ASC'}`;
+    case 'country': return `${by('c.name', 'ASC')}, r.title`;
+    case 'verified': return `${by('r.verification_at', 'DESC')}, r.title`;
+    case 'in_force': return `${by(`nullif(r.in_force_on, '')`, 'DESC')}, r.title`;
+    case 'adopted': return `${by(`nullif(r.adopted_on, '')`, 'DESC')}, r.title`;
+    // Most recently in force or adopted first; then by any other recorded date; undated last.
+    case 'recent': return `${by(`coalesce(nullif(r.in_force_on, ''), nullif(r.adopted_on, ''))`, 'DESC')}, ${d} DESC NULLS LAST, r.title`;
+    default: return `${d} DESC NULLS LAST, r.updated_at DESC`;
+  }
+}
+
 /** WHERE clause for the record explorer and its CSV export: every filter is optional and they combine with AND. */
 function recordWhere(q: Record<string, string>) {
   const params: unknown[] = [];
@@ -147,6 +173,14 @@ function recordWhere(q: Record<string, string>) {
   for (const [param, col] of [['year_published', 'published_on'], ['year_adopted', 'adopted_on'], ['year_in_force', 'in_force_on']] as const) {
     if (q[param] && /^(19|20)\d{2}$/.test(q[param]!)) add((n) => `left(r.${col}, 4) = $${n}`, q[param]);
   }
+  // "In force on": the recorded in-force date is on or before the given day AND the recorded status is an in-force
+  // status. A partial recorded date (a year, or a year and a month) counts from the first day of that period. A record
+  // without an in-force date is never matched: the date is not guessed from the status.
+  const asOf = dayOrPeriodStart(q.in_force_on_or_before);
+  if (asOf) {
+    params.push(asOf);
+    w.push(`(r.in_force_on ~ '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$' AND r.status IN (${inList(APPLIES)}) AND ${IN_FORCE_DAY} <= $${params.length})`);
+  }
   const d = `coalesce(r.adopted_on, r.published_on, r.introduced_on, r.announced_on)`;
   if (isDate(q.since)) add((n) => `${d} >= $${n}`, q.since);
   if (isDate(q.until)) add((n) => `${d} <= $${n}`, q.until);
@@ -166,12 +200,12 @@ export function intelRoutes(deps: Deps) {
 
   /** A source check as readers may see it: where, what kind of source, when, how, the result and the quoted passages
    *  that were found in the retrieved text. Reviewer notes, storage paths, engine details and proposal links stay internal. */
-  const publicCheck = (k: any) => ({
+  const publicCheck = (k: any, maxQuotes = 6) => ({
     record_id: k.record_id ?? undefined, record_title: k.record_title ?? undefined, url: k.url, final_url: k.final_url && k.final_url !== k.url ? k.final_url : null,
     source_role: k.source_role, source_tier: k.source_tier ?? null, tier_label: k.source_tier ? SOURCE_TIERS[k.source_tier]?.label ?? null : null,
     checked_at: iso(k.checked_at), method: k.method, outcome: k.outcome, outcome_label: CHECK_OUTCOMES[k.outcome] ?? k.outcome,
     quotes: (Array.isArray(k.claims) ? k.claims : []).filter((x: any) => x && x.verdict === 'supported' && x.found !== false && typeof x.quote === 'string' && x.quote.trim())
-      .slice(0, 6).map((x: any) => ({ field: String(x.field ?? ''), quote: String(x.quote).slice(0, 600) })),
+      .slice(0, maxQuotes).map((x: any) => ({ field: String(x.field ?? ''), quote: String(x.quote).slice(0, 600) })),
   });
 
   app.get('/meta', async (c) => { cache(c, 3600); return c.json({
@@ -330,13 +364,52 @@ export function intelRoutes(deps: Deps) {
         verified: r.verified, monitoring: src.get(r.code) ?? 0 })) });
   });
 
-  app.get('/countries', async (c) => { cache(c); return c.json({ items: (await countryFeatures(db)).map((f) => ({ ...f, flag: flagOf(f.code) })) }); });
+  // ---- country index and profile: one classification of a jurisdiction's published records, used for both so that the
+  // counts in the index always equal the tables on the profile. A draft or bill is only ever in "pipeline".
+  const SOFT_LEGAL = ['draft', 'bill', 'government_proposal', 'guidance', 'code_of_practice', 'standard'];
+  const ENDED = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'ended').map(([k]) => k);
+  const profileGroup = (r: { kind: string; subtype: string | null; status: string | null; binding: boolean | null }): 'in_force' | 'adopted' | 'pipeline' | 'ended' | 'guidance' | 'other' => {
+    if (r.kind === 'policy' || r.kind === 'research') return 'guidance';
+    if (r.kind !== 'legal') return 'other';
+    if (PRE.includes(r.status ?? '')) return 'pipeline';
+    if (ENDED.includes(r.status ?? '')) return 'ended';
+    const hard = r.binding !== false && !SOFT_LEGAL.includes(r.subtype ?? '');
+    if (hard && APPLIES.includes(r.status ?? '')) return 'in_force';
+    if (hard && ADOPTED_ONLY.includes(r.status ?? '')) return 'adopted';
+    return 'guidance';   // non-binding instruments, standards, codes of practice, and anything without a recorded status
+  };
+  /** Active official sources (source grade A) in the Hub's source registry, per jurisdiction: what is monitored, not what exists. */
+  const officialSources = async () => new Map((await db.query<{ country: string; n: number }>(`SELECT x.country, count(DISTINCT x.id)::int AS n FROM (
+      SELECT s.id, s.country FROM news_sources s WHERE s.hub AND s.active AND s.deleted_at IS NULL AND s.country IS NOT NULL AND coalesce(s.grade, CASE WHEN s.category IN ('government','regulator','parliament','court','gazette') THEN 'A' END) = 'A'
+      UNION SELECT s.id, sc.country FROM news_sources s JOIN intel_source_countries sc ON sc.source_id = s.id WHERE s.hub AND s.active AND s.deleted_at IS NULL AND coalesce(s.grade, CASE WHEN s.category IN ('government','regulator','parliament','court','gazette') THEN 'A' END) = 'A') x GROUP BY x.country`)).rows.map((x) => [x.country, x.n]));
+
+  app.get('/countries', async (c) => {
+    const feats = await countryFeatures(db);
+    const groups = new Map<string, Record<string, number>>();
+    for (const r of (await db.query<any>(`SELECT r.country, r.kind, r.subtype, r.status, r.binding FROM intel_records r WHERE ${PUB} AND r.country IS NOT NULL`)).rows) {
+      const g = groups.get(r.country) ?? {}; const k = profileGroup(r); g[k] = (g[k] ?? 0) + 1; groups.set(r.country, g);
+    }
+    const src = await officialSources();
+    cache(c);
+    return c.json({
+      summary: { jurisdictions: feats.length, with_records: feats.filter((f) => f.records > 0).length },
+      definitions: {
+        laws_in_force: 'Published binding laws, regulations, decrees and orders whose recorded legal status is in force, partially applicable, fully applicable or amended.',
+        adopted_not_in_force: 'Published binding instruments recorded as adopted or published but not yet in force.',
+        drafts: 'Published records of drafts, bills and proposals that have not been adopted. A draft is not law.',
+        policies: 'Published strategies, action plans, policies, guidance, standards and other non-binding instruments.',
+        official_sources: 'Active official sources for the jurisdiction in the source registry. It describes our monitoring, not the jurisdiction.',
+      },
+      items: feats.map((f) => { const g = groups.get(f.code) ?? {}; return { ...f, flag: flagOf(f.code), laws_in_force: g.in_force ?? 0, adopted_not_in_force: g.adopted ?? 0, drafts: g.pipeline ?? 0, policies: g.guidance ?? 0, official_sources: src.get(f.code) ?? 0 }; }),
+    });
+  });
 
   app.get('/countries/:slug', async (c) => {
     const country = await countryBySlug(c.req.param('slug'));
     if (!country) return c.json({ error: 'not_found' }, 404);
     const code = country.code;
-    const feats = (await countryFeatures(db)).find((f) => f.code === code)!;
+    const allFeats = await countryFeatures(db);
+    const feats = allFeats.find((f) => f.code === code)!;
     const recs = (await db.query<any>(`SELECT ${LIST_COLS}, r.position_type, r.speaker, r.objectives, r.budget FROM intel_records r LEFT JOIN countries c ON c.code = r.country LEFT JOIN intel_institutions i ON i.id = r.institution_id
       WHERE ${PUB} AND r.country = $1 ORDER BY coalesce(r.in_force_on, r.adopted_on, r.published_on, r.introduced_on, r.announced_on) DESC NULLS LAST`, [code])).rows.map(shape);
     const euRecs = feats.groups.includes('eu') ? (await db.query<any>(`SELECT ${LIST_COLS} FROM intel_records r LEFT JOIN countries c ON c.code = r.country LEFT JOIN intel_institutions i ON i.id = r.institution_id
@@ -375,8 +448,38 @@ export function intelRoutes(deps: Deps) {
     const legal = by((r) => r.kind === 'legal'), policy = by((r) => r.kind === 'policy'), research = by((r) => r.kind === 'research'), discussion = by((r) => r.kind === 'discussion'),
       consultation = by((r) => r.kind === 'consultation'), enforcement = by((r) => r.kind === 'enforcement' || r.kind === 'court');
     const strategies = policy.filter((r) => ['national_ai_strategy', 'action_plan'].includes(r.subtype));
+    // The first screen of the profile: what applies today, what is pending, the strategy, the lead bodies. Every record
+    // of the jurisdiction is listed (no cap) in a lean shape; the page paginates. Same classification as /countries.
+    const today = new Date().toISOString().slice(0, 10);
+    const lean = (r: any) => ({ id: r.id, kind: r.kind, subtype: r.subtype, type_label: r.type_label, title: r.title, original_title: r.original_title, original_language: r.original_language, status: r.status, status_label: r.status_label, binding: r.binding,
+      announced_on: r.announced_on, introduced_on: r.introduced_on, adopted_on: r.adopted_on, published_on: r.published_on, in_force_on: r.in_force_on, applicable_on: r.applicable_on,
+      // the latest recorded step that has already happened (a planned future date is not a step taken)
+      last_date: [r.announced_on, r.introduced_on, r.adopted_on, r.published_on, r.in_force_on].filter((x) => x && String(x) <= today).sort().pop() ?? null,
+      verification_outcome: r.verification_outcome, verification_label: r.verification_label, verification_at: r.verification_at });
+    const desc = (k: (r: any) => string | null) => (a: any, b: any) => String(k(b) ?? '').localeCompare(String(k(a) ?? '')) || String(a.title).localeCompare(String(b.title));
+    const grouped = (g: string) => recs.filter((r) => profileGroup(r) === g).map(lean);
+    const pInForce = grouped('in_force').sort(desc((r) => r.in_force_on ?? r.adopted_on)), pAdopted = grouped('adopted').sort(desc((r) => r.adopted_on ?? r.published_on)),
+      pPipeline = grouped('pipeline').sort(desc((r) => r.last_date)), pGuidance = grouped('guidance').sort(desc((r) => r.last_date)), pEnded = grouped('ended').sort(desc((r) => r.last_date));
+    const euInForce = euRecs.filter((r) => profileGroup(r) === 'in_force').map(lean).sort(desc((r) => r.in_force_on ?? r.adopted_on));
+    const liveStrategy = (r: any) => !['expired', 'superseded', 'withdrawn'].includes(r.status);
+    const strategyPick = [...strategies].sort((a, b) => Number(liveStrategy(b)) - Number(liveStrategy(a)) || Number(b.subtype === 'national_ai_strategy') - Number(a.subtype === 'national_ai_strategy')
+      || String(b.adopted_on ?? b.published_on ?? b.announced_on ?? '').localeCompare(String(a.adopted_on ?? a.published_on ?? a.announced_on ?? '')))[0] ?? null;
+    const LEAD_TYPES = ['national_ai_office', 'ai_regulator'], LEAD_ROLES = ['responsible', 'supervisor', 'enforcer'];
+    const designated = institutions.filter((i) => LEAD_TYPES.includes(i.type) || i.roles.some((x: string) => LEAD_ROLES.includes(x)));
+    const leadItem = (i: any) => ({ id: i.id, name: i.name, type: i.type, type_label: INSTITUTION_TYPES[i.type] ?? i.type });
+    const srcCount = (await officialSources()).get(code) ?? 0;
+    const neighbours = recs.length ? [] : allFeats.filter((f) => f.code !== code && f.subregion === country.subregion && f.records > 0).map((f) => ({ code: f.code, name: f.name, slug: f.slug, flag: flagOf(f.code), records: f.records })).slice(0, 12);
     cache(c);
     return c.json({
+      profile: {
+        summary: { in_force: pInForce.length, adopted_not_in_force: pAdopted.length, pipeline: pPipeline.length, guidance: pGuidance.length, ended: pEnded.length, eu_in_force: euInForce.length,
+          strategies: strategies.length, strategy: strategyPick && { id: strategyPick.id, title: strategyPick.title, subtype: strategyPick.subtype, type_label: strategyPick.type_label, status: strategyPick.status, status_label: strategyPick.status_label },
+          // "designated": an AI office or regulator, or a body recorded as responsible for, supervising or enforcing an instrument. Otherwise the bodies on record, without calling them lead.
+          lead_institutions: { basis: designated.length ? 'designated' : 'recorded', total: (designated.length ? designated : institutions).length, items: (designated.length ? designated : institutions).slice(0, 3).map(leadItem) },
+          last_checked: recs.map((r) => r.verification_at ?? r.last_verified_at).filter(Boolean).sort().pop() ?? null },
+        in_force: pInForce, adopted: pAdopted, pipeline: pPipeline, guidance: pGuidance, ended: pEnded, eu_in_force: euInForce,
+        official_sources: srcCount, neighbours,
+      },
       country: { ...country, flag: flagOf(code), groups }, features: feats,
       counts: { legal: by((r) => r.kind === 'legal').length, policies: by((r) => r.kind === 'policy').length, proposals: by((r) => r.kind === 'legal' && LEGAL_STATUSES[r.status]?.group === 'pre').length,
         institutions: institutions.length, consultations: by((r) => r.kind === 'consultation' && ['open', 'upcoming'].includes(r.status)).length, discussions: by((r) => r.kind === 'discussion').length },
@@ -422,8 +525,8 @@ export function intelRoutes(deps: Deps) {
   app.get('/records', async (c) => {
     const q = c.req.query();
     const { where, params, dateExpr: d } = recordWhere(q);
-    const sort = q.sort === 'updated' ? 'r.updated_at DESC' : q.sort === 'title' ? 'r.title' : q.sort === 'country' ? 'c.name NULLS LAST, r.title'
-      : q.sort === 'verified' ? 'r.verification_at DESC NULLS LAST, r.title' : `${d} DESC NULLS LAST, r.updated_at DESC`;
+    const sort = recordOrder(q, d);
+    const PAGE = Math.max(1, Math.min(50, Math.floor(Number(q.pageSize)) || 25));   // 25 per page; the explorer may ask for up to 50
     const page = Math.max(1, Math.min(400, Number(q.page) || 1));
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_records r WHERE ${where}`, params)).rows[0]!.n;
     const rows = (await db.query<any>(`SELECT ${LIST_COLS} FROM intel_records r LEFT JOIN countries c ON c.code = r.country LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE ${where} ORDER BY ${sort} LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, params)).rows;
@@ -466,12 +569,18 @@ export function intelRoutes(deps: Deps) {
       confidence: latest ? { existence: latest.confidence_existence, status: latest.confidence_status, implementation: latest.confidence_implementation } : null,
       supported_fields: latest?.supported_fields ?? [], unresolved_fields: latest?.unresolved_fields ?? [],
       history: runs.map((v) => ({ outcome: v.outcome, label: outcomeLabel(v.outcome), at: iso(v.created_at), run_kind: v.run_kind, period: v.period ?? null, sources_checked: (v.check_ids ?? []).length })),
-      checks: checkRows.map((k) => ({ ...publicCheck(k), current: current.includes(Number(k.id)) })),
+      // The record page marks a date "confirmed in source" only where a quote covers it, so every supported quote is kept here.
+      checks: checkRows.map((k) => ({ ...publicCheck(k, 24), current: current.includes(Number(k.id)) })),
     };
     const impl = (await db.query<{ s: string }>(`SELECT ${IMPL} AS s FROM intel_records r WHERE r.id = $1`, [id])).rows[0]!.s;
     for (const k of ['verification_outcome', 'verification_at']) delete r[k];
+    // "What changed over time", compact: when, which fields, and the recorded reason. No values, no names.
+    const HIDE = new Set(['version', 'updated_at', 'state', 'last_verified_at', 'verified_by', 'published_at', 'created_at', 'id', 'created_by', 'verification', 'search', 'origin']);
+    const first = versions.length ? Math.min(...versions.map((v) => Number(v.version))) : null;
+    const history = versions.map((v) => ({ version: Number(v.version), at: v.at as string | null, created: Number(v.version) === first, reason: (v.reason as string | null) ?? null,
+      fields: Number(v.version) === first ? [] : (Array.isArray(v.changes) ? v.changes : []).map((x: any) => String(x?.field ?? '')).filter((f: string) => f && !HIDE.has(f)) }));
     cache(c, 120);
-    return c.json({ record: shape({ ...r, verification_outcome: verification.outcome, verification_at: verification.at, implementation_state: impl, published_at: iso(r.published_at), created_at: iso(r.created_at) }), verification, evidence, versions, relationships, provisions, targets, milestones, implementation, developments, documents, institutions });
+    return c.json({ record: shape({ ...r, verification_outcome: verification.outcome, verification_at: verification.at, implementation_state: impl, published_at: iso(r.published_at), created_at: iso(r.created_at) }), verification, evidence, versions, history, relationships, provisions, targets, milestones, implementation, developments, documents, institutions });
   });
 
   // Policy diff tool: compare two versions of a record (fields) or two retrieved versions of a source document (text).
@@ -510,8 +619,11 @@ export function intelRoutes(deps: Deps) {
     if (codes(q.country).length) { params.push(codes(q.country)); w.push(`i.country = ANY($${params.length}::text[])`); }
     if (q.type && q.type in INSTITUTION_TYPES) { params.push(q.type); w.push(`i.type = $${params.length}`); }
     if (q.q && q.q.trim().length >= 2) { params.push(`%${q.q.trim().slice(0, 80).replace(/[%_\\]/g, (m) => '\\' + m)}%`); w.push(`(i.name ILIKE $${params.length} OR i.original_name ILIKE $${params.length} OR i.mandate ILIKE $${params.length})`); }
-    const rows = (await db.query<any>(`SELECT i.id, i.name, i.original_name, i.type, i.country, c.name AS country_name, c.slug AS country_slug, i.mandate, i.supervisory_powers, i.enforcement_powers, i.website, i.established_on, i.status, i.last_verified_at,
-      (SELECT count(*)::int FROM intel_record_institutions x JOIN intel_records r ON r.id = x.record_id WHERE x.institution_id = i.id AND ${PUB}) AS records
+    if (q.region && /^[A-Za-z ]{2,40}$/.test(q.region)) { params.push(q.region); w.push(`c.region = $${params.length}`); }
+    // Linked instruments: published records that name the institution as their lead body or through a recorded role.
+    const rows = (await db.query<any>(`SELECT i.id, i.name, i.original_name, i.type, i.country, c.name AS country_name, c.slug AS country_slug, c.region, i.mandate, i.supervisory_powers, i.enforcement_powers, i.website, i.established_on, i.status, i.last_verified_at,
+      (SELECT count(*)::int FROM intel_records r WHERE ${PUB} AND (r.institution_id = i.id OR EXISTS (SELECT 1 FROM intel_record_institutions x WHERE x.record_id = r.id AND x.institution_id = i.id))) AS records,
+      (SELECT coalesce(array_agg(DISTINCT x.role ORDER BY x.role) FILTER (WHERE x.role IS NOT NULL), '{}') FROM intel_record_institutions x JOIN intel_records r ON r.id = x.record_id WHERE x.institution_id = i.id AND ${PUB}) AS roles
       FROM intel_institutions i LEFT JOIN countries c ON c.code = i.country WHERE ${w.join(' AND ')} ORDER BY c.name NULLS FIRST, i.name LIMIT 500`, params)).rows;
     cache(c);
     return c.json({ items: rows.map((r) => ({ ...r, last_verified_at: iso(r.last_verified_at), type_label: INSTITUTION_TYPES[r.type] ?? r.type })) });
@@ -588,7 +700,7 @@ export function intelRoutes(deps: Deps) {
 
   app.get('/compare', async (c) => {
     const cs = codes(c.req.query('countries')).slice(0, 12);
-    const gs = list(c.req.query('groups')).filter((g) => GROUPS.some((x) => x.code === g)).slice(0, 8);
+    const gs = list(c.req.query('groups'), /^[a-z0-9_]{2,40}$/).filter((g) => GROUPS.some((x) => x.code === g)).slice(0, 8);
     if (!cs.length && !gs.length) return c.json({ error: 'invalid', hint: 'countries=AL,RS or groups=western_balkans,eu' }, 400);
     const cmp: { countries: any[]; dimensions: Record<string, string> } = cs.length ? await compareCountries(db, cs) : { countries: [], dimensions: {} };
     if (cmp.countries.length) {
@@ -596,10 +708,70 @@ export function intelRoutes(deps: Deps) {
         count(*) FILTER (WHERE r.verification_outcome IN (${inList(UNRESOLVED)}))::int AS unresolved FROM intel_records r WHERE ${PUB} AND r.country = ANY($1::text[]) GROUP BY r.country`, [cmp.countries.map((x) => x.code)])).rows.map((x) => [x.country, x]));
       for (const x of cmp.countries) x.dims.verification = { value: v.get(x.code)?.verified ?? 0, of: v.get(x.code)?.total ?? 0, unresolved: v.get(x.code)?.unresolved ?? 0 };
       cmp.dimensions = { ...cmp.dimensions, verification: 'Verification coverage' };
+      // The comparison page's lead: counts and named instruments from each jurisdiction's own published records.
+      const prof = await compareProfiles(db, cmp.countries.map((x) => x.code));
+      for (const x of cmp.countries) {
+        const p = prof[x.code];
+        if (!p) continue;
+        x.flag = flagOf(x.code);
+        x.profile = { ...p,
+          ai_law: { ...p.ai_law, records: p.ai_law.records.map((r: any) => ({ ...r, status_label: r.status ? LEGAL_STATUSES[r.status]?.label ?? r.status : null })) },
+          strategy: { ...p.strategy, records: p.strategy.records.map((r: any) => ({ ...r, status_label: r.status ? POLICY_STATUSES[r.status] ?? r.status : null })) },
+          lead_institutions: { ...p.lead_institutions, items: p.lead_institutions.items.map((i: any) => ({ ...i, type_label: i.type && i.type !== 'other' ? INSTITUTION_TYPES[i.type] ?? i.type : null })) },
+          themes: p.themes.map((code: string) => ({ code, label: THEMES.find((t) => t[0] === code)?.[1] ?? code.replace(/_/g, ' ') })) };
+      }
     }
     cache(c);
-    return c.json({ ...cmp, definitions: COMPARE_DEFINITIONS, ...(gs.length ? await compareRegions(db, gs) : {}) });
+    return c.json({ ...cmp, definitions: COMPARE_DEFINITIONS, profile_definitions: COMPARE_PROFILE_DEFINITIONS, ...(gs.length ? await compareRegions(db, gs) : {}) });
   });
+  // What changed in the latest completed monthly monitoring run: four short lists of PUBLISHED records. The window is the
+  // run itself (started_at to finished_at). Before the first run there is nothing to report from a run, so the answer says
+  // so (`run: null`) and gives, separately, what the database knows on its own for the last 31 days.
+  app.get('/changes', async (c) => {
+    const CAP = 10;
+    const COLS = `r.id, r.title, r.country, c.name AS country_name, c.slug AS country_slug, r.kind, r.status`;
+    const FROM = `FROM intel_records r LEFT JOIN countries c ON c.code = r.country`;
+    const ENDED = ['repealed', 'withdrawn', 'superseded', 'expired'];
+    const item = (r: any) => ({ id: r.id, title: r.title, country: r.country, country_name: r.country_name ?? null, country_slug: r.country_slug ?? null, date: iso(r.date),
+      status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, ...(r.outcome ? { verification_outcome: r.outcome, verification_label: outcomeLabel(r.outcome) } : {}) });
+    const listOf = async (where: string, date: string, params: unknown[], extra = '') => ({
+      total: (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${FROM} WHERE ${where}`, params)).rows[0]!.n,
+      items: (await db.query<any>(`SELECT ${COLS}, ${date} AS date${extra} ${FROM} WHERE ${where} ORDER BY date DESC NULLS LAST, r.title LIMIT ${CAP}`, params)).rows.map(item) });
+    const settings = await monthlySettings(db);
+    const next = nextScheduled(new Date(), settings);
+    const schedule = { enabled: settings.enabled, next_run_at: next ? next.toISOString() : null };
+    const run = (await db.query<any>(`SELECT period, status, started_at, finished_at FROM intel_verification_runs WHERE kind = 'monthly' AND status IN ('completed','partial') AND started_at IS NOT NULL ORDER BY coalesce(finished_at, started_at) DESC NULLS LAST LIMIT 1`)).rows[0];
+    cache(c, 300);
+    if (!run) {
+      const DAYS = 31;
+      const since = new Date(Date.now() - DAYS * 864e5);
+      return c.json({ run: null, schedule, cap: CAP, since_publication: { days: DAYS, since: since.toISOString(),
+        note: 'No monthly monitoring run has completed yet. These lists are not the result of a run: they are the records first published, and the records whose latest verification decision is "verified against a primary source", in the last 31 days.',
+        published: await listOf(`${PUB} AND r.published_at >= $1`, 'r.published_at', [since]),
+        verified_primary: await listOf(`${PUB} AND r.verification_outcome = 'verified_primary' AND r.verification_at >= $1`, 'r.verification_at', [since], ', r.verification_outcome AS outcome') } });
+    }
+    const p = [run.started_at, run.finished_at ?? new Date()];
+    // A version written in the window, for a record that was already published before it (new records have their own list).
+    const V = `(SELECT max(v.at) FROM intel_record_versions v WHERE v.record_id = r.id AND v.at >= $1 AND v.at <= $2)`;
+    // A verified decision made in the window, where the decision before it (if any) was not a verified one.
+    const D = `(SELECT d.created_at FROM intel_record_verifications d WHERE d.record_id = r.id AND d.created_at >= $1 AND d.created_at <= $2 AND d.outcome IN (${inList(VERIFIED)})
+      AND coalesce((SELECT b.outcome FROM intel_record_verifications b WHERE b.record_id = r.id AND (b.created_at < d.created_at OR (b.created_at = d.created_at AND b.id < d.id)) ORDER BY b.created_at DESC, b.id DESC LIMIT 1), 'none') NOT IN (${inList(VERIFIED)})
+      ORDER BY d.created_at DESC LIMIT 1)`;
+    // The recorded status moved to an ended one in the window. The record itself is still published.
+    const E = `(SELECT max(v.at) FROM intel_record_versions v WHERE v.record_id = r.id AND v.at >= $1 AND v.at <= $2
+      AND EXISTS (SELECT 1 FROM jsonb_array_elements(v.changes) e WHERE e->>'field' = 'status' AND e->>'to' IN (${inList(ENDED)})))`;
+    // Records taken out of publication in the window are counted, never listed: an unpublished record is not shown anywhere.
+    const unpublished = (await db.query<{ n: number }>(`SELECT count(DISTINCT r.id)::int AS n FROM intel_records r JOIN intel_record_versions v ON v.record_id = r.id
+      WHERE v.at >= $1 AND v.at <= $2 AND NOT (${PUB}) AND EXISTS (SELECT 1 FROM jsonb_array_elements(v.changes) e WHERE e->>'field' = 'state' AND e->>'from' = 'published' AND e->>'to' <> 'published')`, p)).rows[0]!.n;
+    return c.json({
+      run: { period: run.period, status: run.status, started_at: iso(run.started_at), finished_at: iso(run.finished_at) }, schedule, cap: CAP,
+      new: await listOf(`${PUB} AND r.published_at >= $1 AND r.published_at <= $2`, 'r.published_at', p),
+      changed: await listOf(`${PUB} AND (r.published_at IS NULL OR r.published_at < $1) AND ${V} IS NOT NULL`, V, p),
+      newly_verified: await listOf(`${PUB} AND r.verification_outcome IN (${inList(VERIFIED)}) AND ${D} IS NOT NULL`, D, p, ', r.verification_outcome AS outcome'),
+      ended: { ...(await listOf(`${PUB} AND r.status IN (${inList(ENDED)}) AND ${E} IS NOT NULL`, E, p)), unpublished },
+    });
+  });
+
   app.get('/convergence', async (c) => { cache(c, 600); return c.json(await convergence(db)); });
   app.get('/trends', async (c) => { cache(c, 600); return c.json(await trends(db)); });
   app.get('/graph', async (c) => { cache(c, 300); return c.json(await graph(db, { country: codes(c.req.query('country'))[0] })); });

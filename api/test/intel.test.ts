@@ -542,3 +542,327 @@ describe('public hub: live statistics, verification, explorer filters and map me
     expect(last).toBe(429);
   });
 });
+
+// ---------------------------------------------------------------- country index and profile: "what applies here today"
+describe('country index and profile: in force, pipeline, guidance, monitoring and neighbours', () => {
+  const rec = async (ctx: Ctx, o: Record<string, unknown>) => {
+    const v = { kind: 'legal', subtype: 'law', ai_relation: 'ai_specific', state: 'published', ...o };
+    const keys = Object.keys(v);
+    return (await ctx.db.query<{ id: string }>(`INSERT INTO intel_records (${keys.join(',')}) VALUES (${keys.map((_, i) => `$${i + 1}`).join(',')}) RETURNING id`, Object.values(v))).rows[0]!.id;
+  };
+
+  it('classifies published records once for the index and the profile; a draft is never in force', async () => {
+    const ctx = await setup();
+    await hubSource(ctx);
+    const office = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_institutions (name, type, country, state) VALUES ('AI Office of Ruritania', 'national_ai_office', 'XK', 'published') RETURNING id`)).rows[0]!.id;
+    await ctx.db.query(`INSERT INTO intel_institutions (name, type, country, state) VALUES ('Ministry of Economy', 'ministry', 'XK', 'published'), ('Hidden body', 'ai_regulator', 'XK', 'draft'), ('Ministry of Innovation', 'ministry', 'AL', 'published')`);
+    const older = await rec(ctx, { country: 'XK', title: 'Data Act', status: 'in_force', binding: true, in_force_on: '2024-01-01', adopted_on: '2023-06-01' });
+    const newer = await rec(ctx, { country: 'XK', title: 'Artificial Intelligence Act', status: 'partially_applicable', binding: true, in_force_on: '2026-06-01', verification_outcome: 'verified_primary', verification_at: '2026-11-01T04:00:00Z' });
+    const adopted = await rec(ctx, { country: 'XK', title: 'Adopted AI Liability Law', status: 'adopted', adopted_on: '2026-09-01' });
+    const bill = await rec(ctx, { country: 'XK', subtype: 'bill', title: 'Draft Algorithmic Accountability Bill', status: 'introduced', introduced_on: '2026-05-01', in_force_on: '2027-01-01' });
+    const repealed = await rec(ctx, { country: 'XK', title: 'Old Automation Law', status: 'repealed' });
+    const standard = await rec(ctx, { country: 'XK', subtype: 'standard', title: 'AI Standard', status: 'in_force', binding: false });
+    const softLaw = await rec(ctx, { country: 'XK', title: 'Non-binding charter', status: 'in_force', binding: false });
+    const oldStrategy = await rec(ctx, { country: 'XK', kind: 'policy', subtype: 'national_ai_strategy', ai_relation: null, title: 'AI Strategy 2020', status: 'expired', adopted_on: '2020' });
+    const strategy = await rec(ctx, { country: 'XK', kind: 'policy', subtype: 'national_ai_strategy', ai_relation: null, title: 'AI Strategy 2030', status: 'being_implemented', adopted_on: '2025' });
+    await rec(ctx, { country: 'XK', title: 'Unpublished law', status: 'in_force', state: 'awaiting_verification' });   // never counted
+    await rec(ctx, { country: 'AL', kind: 'policy', subtype: 'guideline', ai_relation: null, title: 'Guideline', status: 'adopted' });
+
+    // --- index: counts by the same classification, a summary for the "with records" switch, the monitored sources
+    const idx = (await get(ctx, '/v1/intel/countries')).data;
+    expect(idx.summary.with_records).toBe(2);
+    expect(idx.summary.jurisdictions).toBe(idx.items.length);
+    expect(Object.keys(idx.definitions).sort()).toEqual(['adopted_not_in_force', 'drafts', 'laws_in_force', 'official_sources', 'policies']);
+    const by = Object.fromEntries(idx.items.map((x: any) => [x.code, x]));
+    expect(by.XK).toMatchObject({ records: 9, laws_in_force: 2, adopted_not_in_force: 1, drafts: 1, policies: 4, official_sources: 1 });
+    expect(by.AL).toMatchObject({ records: 1, laws_in_force: 0, drafts: 0, policies: 1, official_sources: 0 });
+    expect(by.RS).toMatchObject({ records: 0, laws_in_force: 0, adopted_not_in_force: 0, drafts: 0, policies: 0 });
+    expect(idx.items.every((x: any) => !('score' in x) && !('rank' in x))).toBe(true);
+
+    // --- profile: every record once, in exactly one table; counts equal the index
+    const p = (await get(ctx, '/v1/intel/countries/kosovo')).data.profile;
+    expect(p.summary).toMatchObject({ in_force: by.XK.laws_in_force, adopted_not_in_force: 1, pipeline: by.XK.drafts, guidance: by.XK.policies, ended: 1, strategies: 2, last_checked: '2026-11-01T04:00:00.000Z' });
+    expect(p.in_force.map((r: any) => r.id)).toEqual([newer, older]);   // newest in force first
+    expect(p.adopted.map((r: any) => r.id)).toEqual([adopted]);
+    expect(p.pipeline.map((r: any) => r.id)).toEqual([bill]);           // the bill has a planned in-force date and is still only a proposal
+    expect(p.pipeline[0]).toMatchObject({ status: 'introduced', status_label: 'Introduced in parliament', last_date: '2026-05-01' });
+    expect(p.ended.map((r: any) => r.id)).toEqual([repealed]);
+    expect(p.guidance.map((r: any) => r.id).sort()).toEqual([standard, softLaw, oldStrategy, strategy].sort());
+    const inForceIds = new Set(p.in_force.map((r: any) => r.id));
+    for (const id of [bill, adopted, repealed, standard, softLaw]) expect(inForceIds.has(id)).toBe(false);
+    expect(p.in_force.every((r: any) => ['in_force', 'partially_applicable', 'fully_applicable', 'amended'].includes(r.status) && r.binding !== false)).toBe(true);
+    expect(p.in_force[0]).toMatchObject({ verification_outcome: 'verified_primary', verification_label: 'Verified against a primary source' });
+    expect(p.in_force[1]).toMatchObject({ verification_outcome: null, verification_label: 'Not yet verified against the primary source' });   // never shown as verified without an outcome
+    expect(p.summary.strategy).toMatchObject({ id: strategy, title: 'AI Strategy 2030', status: 'being_implemented', status_label: 'Being implemented' });   // the current one, not the expired one
+    expect(p.summary.lead_institutions).toMatchObject({ basis: 'designated', total: 1 });
+    expect(p.summary.lead_institutions.items).toEqual([{ id: office, name: 'AI Office of Ruritania', type: 'national_ai_office', type_label: 'National AI office' }]);
+    expect(p.official_sources).toBe(1);
+    expect(p.neighbours).toEqual([]);   // only listed on a profile without records
+    expect(JSON.stringify(p)).not.toContain('Unpublished law');
+    expect(JSON.stringify(p)).not.toContain('Hidden body');
+
+    // --- without a designated AI body the recorded bodies are listed, not called "lead"
+    const al = (await get(ctx, '/v1/intel/countries/albania')).data.profile;
+    expect(al.summary).toMatchObject({ in_force: 0, pipeline: 0, guidance: 1, strategy: null, strategies: 0 });
+    expect(al.summary.lead_institutions).toMatchObject({ basis: 'recorded', total: 1 });
+    expect(al.summary.lead_institutions.items[0].name).toBe('Ministry of Innovation');
+
+    // --- a jurisdiction with no published record: zeros, no source monitored, neighbours of the same subregion that have records
+    const rs = (await get(ctx, '/v1/intel/countries/serbia')).data;
+    expect(rs.records).toBe(0);
+    expect(rs.profile.summary).toMatchObject({ in_force: 0, adopted_not_in_force: 0, pipeline: 0, guidance: 0, strategy: null, last_checked: null });
+    expect(rs.profile.summary.lead_institutions).toEqual({ basis: 'recorded', total: 0, items: [] });
+    expect(rs.profile.official_sources).toBe(0);
+    const sub = Object.fromEntries(idx.items.map((x: any) => [x.code, x.subregion]));
+    expect(rs.profile.neighbours.map((n: any) => n.code).sort()).toEqual(['AL', 'XK'].filter((c) => sub[c] === sub.RS).sort());
+    expect(rs.profile.neighbours.every((n: any) => n.records > 0 && n.slug)).toBe(true);
+
+    // --- the profile's CSV download is the existing export with the country filter
+    const csv = await (await ctx.call('GET', '/v1/intel/export.csv?country=XK')).text();
+    expect(csv).toContain('Artificial Intelligence Act');
+    expect(csv).not.toContain('Guideline');
+    expect(csv).not.toContain('Unpublished law');
+  });
+
+  it('lists EU regulations in force for a member state separately from its national law', async () => {
+    const ctx = await setup();
+    const euAct = await rec(ctx, { country: 'EU', subtype: 'regulation', title: 'EU AI Act', status: 'partially_applicable', binding: true, in_force_on: '2024-08-01' });
+    await rec(ctx, { country: 'EU', subtype: 'bill', title: 'EU AI Liability Directive proposal', status: 'withdrawn', binding: true });
+    await rec(ctx, { country: 'EU', subtype: 'regulation', title: 'EU draft regulation', status: 'drafted', binding: true });
+    const national = await rec(ctx, { country: 'DE', title: 'German AI implementation act', status: 'in_force', binding: true, in_force_on: '2026-01-01' });
+    const de = (await get(ctx, '/v1/intel/countries/germany')).data.profile;
+    expect(de.in_force.map((r: any) => r.id)).toEqual([national]);
+    expect(de.eu_in_force.map((r: any) => r.id)).toEqual([euAct]);   // neither the withdrawn proposal nor the draft
+    expect(de.summary).toMatchObject({ in_force: 1, eu_in_force: 1 });
+    const us = (await get(ctx, '/v1/intel/countries/united-states')).data.profile;
+    expect(us.eu_in_force).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------- record explorer: "in force on", sorting, page size; record history
+describe('public hub: in-force-on filter, explorer sorting and compact record history', () => {
+  const rec = async (ctx: Ctx, o: Record<string, unknown>) => {
+    const v = { kind: 'legal', subtype: 'law', ai_relation: 'ai_specific', state: 'published', country: 'XK', ...o };
+    const keys = Object.keys(v);
+    return (await ctx.db.query<{ id: string }>(`INSERT INTO intel_records (${keys.join(',')}) VALUES (${keys.map((_, i) => `$${i + 1}`).join(',')}) RETURNING id`, Object.values(v))).rows[0]!.id;
+  };
+  const titles = async (ctx: Ctx, query: string) => (await get(ctx, `/v1/intel/records?${query}`)).data.items.map((r: any) => r.title);
+
+  it('matches only in-force records whose recorded in-force date is on or before the day, in the list and in the CSV', async () => {
+    const ctx = await setup();
+    await rec(ctx, { title: 'A full date', status: 'in_force', in_force_on: '2026-06-15', adopted_on: '2026-01-10' });
+    await rec(ctx, { title: 'B month only', status: 'partially_applicable', in_force_on: '2026-07', adopted_on: '2025-12-01' });
+    await rec(ctx, { title: 'C year only', status: 'in_force', in_force_on: '2025' });
+    await rec(ctx, { title: 'D in force, no date', status: 'in_force', adopted_on: '2020-01-01' });           // never matched: the date is not guessed
+    await rec(ctx, { title: 'E adopted, future date', status: 'adopted', in_force_on: '2026-01-01' });        // dated, but the status is not an in-force status
+    await rec(ctx, { title: 'F repealed', status: 'repealed', in_force_on: '2019-01-01' });
+    await rec(ctx, { title: 'G draft', subtype: 'bill', status: 'drafted' });
+    await rec(ctx, { title: 'H hidden', status: 'in_force', in_force_on: '2020-01-01', state: 'awaiting_verification' });
+
+    const on = async (d: string) => (await titles(ctx, `in_force_on_or_before=${d}&sort=title`));
+    expect(await on('2026-06-14')).toEqual(['C year only']);
+    expect(await on('2026-06-15')).toEqual(['A full date', 'C year only']);
+    expect(await on('2026-06-30')).toEqual(['A full date', 'C year only']);          // "2026-07" starts on 1 July
+    expect(await on('2026-07-01')).toEqual(['A full date', 'B month only', 'C year only']);
+    expect(await on('2024-12-31')).toEqual([]);
+    expect(await on('2025-01-01')).toEqual(['C year only']);                         // "2025" starts on 1 January
+    expect(await on('2026-07')).toEqual(['A full date', 'B month only', 'C year only']);   // a partial parameter is read the same way
+    // Not a date: the filter is ignored rather than guessed.
+    expect((await get(ctx, '/v1/intel/records?in_force_on_or_before=2026-02-31')).data.total).toBe(7);
+    expect((await get(ctx, '/v1/intel/records?in_force_on_or_before=tomorrow')).data.total).toBe(7);
+    // Combines with the other filters.
+    expect(await titles(ctx, 'in_force_on_or_before=2026-12-31&status=partially_applicable')).toEqual(['B month only']);
+    expect((await get(ctx, '/v1/intel/records?in_force_on_or_before=2026-12-31&country=AL')).data.total).toBe(0);
+
+    // The CSV export is exactly the same list.
+    const csv = await (await ctx.call('GET', '/v1/intel/export.csv?in_force_on_or_before=2026-06-30')).text();
+    const rows = csv.split('\r\n').slice(1).filter((l) => /^[0-9a-f-]{36},/.test(l));
+    expect(rows).toHaveLength(2);
+    expect(csv).toContain('A full date');
+    expect(csv).toContain('C year only');
+    for (const t of ['B month only', 'D in force, no date', 'E adopted', 'F repealed', 'G draft', 'H hidden']) expect(csv).not.toContain(t);
+    const json = (await get(ctx, '/v1/intel/export.json?in_force_on_or_before=2026-06-30')).data;
+    expect(json.meta).toMatchObject({ count: 2, filters: { in_force_on_or_before: '2026-06-30' } });
+  });
+
+  it('sorts by column in either direction with undated records last, and honours pageSize up to 50', async () => {
+    const ctx = await setup();
+    await rec(ctx, { title: 'A', status: 'in_force', in_force_on: '2026-06-15', adopted_on: '2026-01-10' });
+    await rec(ctx, { title: 'B', status: 'partially_applicable', in_force_on: '2026-07', adopted_on: '2025-12-01' });
+    await rec(ctx, { title: 'C', status: 'adopted', adopted_on: '2026-09-01', country: 'AL' });
+    await rec(ctx, { title: 'D', subtype: 'bill', status: 'drafted', introduced_on: '2026-10-01' });
+    await rec(ctx, { title: 'E', status: 'in_force' });
+    expect(await titles(ctx, 'sort=recent')).toEqual(['C', 'B', 'A', 'D', 'E']);            // in force or adopted, newest first; then other dates; undated last
+    expect(await titles(ctx, 'sort=in_force')).toEqual(['B', 'A', 'C', 'D', 'E']);
+    expect(await titles(ctx, 'sort=in_force&dir=asc')).toEqual(['A', 'B', 'C', 'D', 'E']);   // undated stay last
+    expect(await titles(ctx, 'sort=adopted')).toEqual(['C', 'A', 'B', 'D', 'E']);
+    expect(await titles(ctx, 'sort=adopted&dir=asc')).toEqual(['B', 'A', 'C', 'D', 'E']);
+    expect(await titles(ctx, 'sort=title&dir=desc')).toEqual(['E', 'D', 'C', 'B', 'A']);
+    expect((await titles(ctx, 'sort=country'))[0]).toBe('C');                                // Albania before Kosovo
+    expect((await titles(ctx, 'sort=country&dir=desc')).slice(-1)).toEqual(['C']);
+    expect(await titles(ctx, 'sort=nonsense&dir=sideways')).toHaveLength(5);                 // unknown sort: the default order
+    const two = (await get(ctx, '/v1/intel/records?pageSize=2&page=2&sort=title')).data;
+    expect(two).toMatchObject({ total: 5, page: 2, pageSize: 2 });
+    expect(two.items.map((r: any) => r.title)).toEqual(['C', 'D']);
+    expect((await get(ctx, '/v1/intel/records?pageSize=500')).data.pageSize).toBe(50);
+    expect((await get(ctx, '/v1/intel/records')).data.pageSize).toBe(25);
+  });
+
+  it('adds a compact history to the record detail: dates, field names and reasons, never values or names', async () => {
+    const ctx = await setup();
+    const id = await rec(ctx, { title: 'Versioned Act', status: 'in_force', in_force_on: '2026-06-01' });
+    await ctx.db.query(`INSERT INTO intel_record_versions (record_id, version, snapshot, changes, reason, actor, verification, at) VALUES
+      ($1, 1, '{}'::jsonb, $2::jsonb, 'First published', 'Secret Reviewer', 'human', '2026-05-01T10:00:00Z'),
+      ($1, 2, '{}'::jsonb, $3::jsonb, 'Entry into force confirmed', 'Secret Reviewer', 'human', '2026-06-02T10:00:00Z')`,
+      [id, JSON.stringify([{ field: 'title', from: null, to: 'Versioned Act' }, { field: 'status', from: null, to: 'adopted' }]),
+        JSON.stringify([{ field: 'status', from: 'adopted', to: 'in_force' }, { field: 'in_force_on', from: null, to: '2026-06-01' }, { field: 'verified_by', from: null, to: 'Secret Reviewer' }])]);
+    const d = (await get(ctx, `/v1/intel/records/${id}`)).data;
+    expect(d.history).toEqual([
+      { version: 2, at: '2026-06-02T10:00:00.000Z', created: false, reason: 'Entry into force confirmed', fields: ['status', 'in_force_on'] },
+      { version: 1, at: '2026-05-01T10:00:00.000Z', created: true, reason: 'First published', fields: [] },
+    ]);
+    expect(JSON.stringify(d.history)).not.toContain('Secret Reviewer');
+    const plain = (await get(ctx, `/v1/intel/records/${await rec(ctx, { title: 'No versions yet', status: 'adopted' })}`)).data;
+    expect(plain.history).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------- "what changed in the last update" (/v1/intel/changes)
+describe('public hub: what changed in the last monthly update', () => {
+  const rec = async (ctx: Ctx, o: Record<string, unknown>) => {
+    const v = { kind: 'legal', subtype: 'law', ai_relation: 'ai_specific', state: 'published', country: 'XK', status: 'in_force', ...o };
+    const keys = Object.keys(v);
+    return (await ctx.db.query<{ id: string }>(`INSERT INTO intel_records (${keys.join(',')}) VALUES (${keys.map((_, i) => `$${i + 1}`).join(',')}) RETURNING id`, Object.values(v))).rows[0]!.id;
+  };
+  const version = (ctx: Ctx, id: string, at: string, changes: unknown[], n = 2) =>
+    ctx.db.query(`INSERT INTO intel_record_versions (record_id, version, snapshot, changes, reason, actor, at) VALUES ($1, $2, '{}'::jsonb, $3::jsonb, 'test', 'Secret Reviewer', $4)`, [id, n, JSON.stringify(changes), at]);
+  const titles = (l: { items: { title: string }[] }) => l.items.map((x) => x.title).sort();
+
+  it('says honestly that no run has completed and lists only what the database itself knows', async () => {
+    const ctx = await setup();
+    const fresh = await rec(ctx, { title: 'Freshly published act', published_at: new Date(Date.now() - 2 * 864e5) });
+    await rec(ctx, { title: 'Published long ago', published_at: '2020-01-01T00:00:00Z' });
+    await rec(ctx, { title: 'Hidden candidate', state: 'awaiting_verification', published_at: new Date() });
+    await ctx.db.query(`UPDATE intel_records SET verification_outcome = 'verified_primary', verification_at = now() - interval '1 day' WHERE id = $1`, [fresh]);
+    // A run that is still running is not "the last update".
+    await ctx.db.query(`INSERT INTO intel_verification_runs (kind, label, period, status, requested_by, started_at) VALUES ('monthly', 'October 2026', '2026-10', 'running', 'scheduler', now())`);
+    const res = await ctx.call('GET', '/v1/intel/changes');
+    const raw = await res.text(), d = JSON.parse(raw);
+    expect(res.status).toBe(200);
+    expect(d.run).toBeNull();
+    expect(d.new).toBeUndefined();
+    expect(d.since_publication.days).toBe(31);
+    expect(d.since_publication.published).toMatchObject({ total: 1 });
+    expect(titles(d.since_publication.published)).toEqual(['Freshly published act']);
+    expect(d.since_publication.verified_primary).toMatchObject({ total: 1 });
+    expect(d.since_publication.verified_primary.items[0]).toMatchObject({ id: fresh, country: 'XK', verification_outcome: 'verified_primary' });
+    expect(d.since_publication.note).toMatch(/No monthly monitoring run has completed/);
+    expect(d.schedule).toHaveProperty('next_run_at');
+    expect(raw).not.toContain('Hidden candidate');
+  });
+
+  it('lists new, changed, newly verified and ended published records of the latest completed run window', async () => {
+    const ctx = await setup();
+    const IN = '2026-11-01T03:00:00Z', BEFORE = '2026-10-10T00:00:00Z', AFTER = '2026-11-02T00:00:00Z';
+    const run = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_verification_runs (kind, label, period, status, requested_by, started_at, finished_at) VALUES ('monthly', 'November 2026', '2026-11', 'completed', 'Secret Reviewer', '2026-11-01T02:00:00Z', '2026-11-01T05:00:00Z') RETURNING id`)).rows[0]!.id;
+    const old = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_verification_runs (kind, label, period, status, requested_by, started_at, finished_at) VALUES ('monthly', 'October 2026', '2026-10', 'completed', 'scheduler', '2026-10-01T02:00:00Z', '2026-10-01T05:00:00Z') RETURNING id`)).rows[0]!.id;
+    const decide = (id: string, runId: string, outcome: string, at: string) => ctx.db.query(`INSERT INTO intel_record_verifications (run_id, record_id, outcome, decided_by, created_at, check_ids) VALUES ($1, $2, $3, 'verify-engine 1.0', $4, '{1}')`, [runId, id, outcome, at]);
+
+    const fresh = await rec(ctx, { title: 'New act published in the run', published_at: IN });
+    await version(ctx, fresh, IN, [{ field: 'title', from: null, to: 'New act published in the run' }], 1);
+    await rec(ctx, { title: 'Published after the run', published_at: AFTER });
+    const changed = await rec(ctx, { title: 'Act amended during the run', published_at: BEFORE });
+    await version(ctx, changed, IN, [{ field: 'summary', from: 'a', to: 'b' }]);
+    const stale = await rec(ctx, { title: 'Act changed before the run', published_at: BEFORE });
+    await version(ctx, stale, BEFORE, [{ field: 'summary', from: 'a', to: 'b' }]);
+    const verified = await rec(ctx, { title: 'Act newly verified', published_at: BEFORE, verification_outcome: 'verified_primary', verification_at: IN });
+    await decide(verified, old, 'partially_verified', '2026-10-01T03:00:00Z');
+    await decide(verified, run, 'verified_primary', IN);
+    const again = await rec(ctx, { title: 'Act verified again', published_at: BEFORE, verification_outcome: 'verified_primary', verification_at: IN });
+    await decide(again, old, 'verified_primary', '2026-10-01T03:00:00Z');
+    await decide(again, run, 'verified_primary', IN);
+    const blocked = await rec(ctx, { title: 'Act with a blocked source', published_at: BEFORE, verification_outcome: 'access_blocked', verification_at: IN });
+    await decide(blocked, run, 'access_blocked', IN);
+    const ended = await rec(ctx, { title: 'Act repealed during the run', published_at: BEFORE, status: 'repealed' });
+    await version(ctx, ended, IN, [{ field: 'status', from: 'in_force', to: 'repealed' }]);
+    // Never shown: a candidate touched in the window, and a record taken out of publication in the window (counted only).
+    const hidden = await rec(ctx, { title: 'Hidden candidate law', state: 'awaiting_verification', published_at: IN, verification_outcome: 'verified_primary' });
+    await version(ctx, hidden, IN, [{ field: 'status', from: 'in_force', to: 'repealed' }]);
+    await decide(hidden, run, 'verified_primary', IN);
+    const pulled = await rec(ctx, { title: 'Unpublished withdrawn record', state: 'archived', published_at: BEFORE });
+    await version(ctx, pulled, IN, [{ field: 'state', from: 'published', to: 'archived' }]);
+
+    const res = await ctx.call('GET', '/v1/intel/changes');
+    const raw = await res.text(), d = JSON.parse(raw);
+    expect(d.run).toEqual({ period: '2026-11', status: 'completed', started_at: '2026-11-01T02:00:00.000Z', finished_at: '2026-11-01T05:00:00.000Z' });
+    expect(d.since_publication).toBeUndefined();
+    expect(d.new).toMatchObject({ total: 1 });
+    expect(d.new.items[0]).toMatchObject({ id: fresh, title: 'New act published in the run', country: 'XK', country_slug: 'kosovo', date: '2026-11-01T03:00:00.000Z' });
+    expect(titles(d.changed)).toEqual(['Act amended during the run', 'Act repealed during the run']);   // a new record is not also "changed"
+    expect(d.changed.total).toBe(2);
+    expect(titles(d.newly_verified)).toEqual(['Act newly verified']);   // verified before → not "newly"; blocked → not verified
+    expect(d.newly_verified.items[0]).toMatchObject({ verification_outcome: 'verified_primary', verification_label: 'Verified against a primary source' });
+    expect(titles(d.ended)).toEqual(['Act repealed during the run']);
+    expect(d.ended).toMatchObject({ total: 1, unpublished: 1 });
+    for (const secret of ['Hidden candidate law', 'Unpublished withdrawn record', 'Secret Reviewer', 'verify-engine', pulled, hidden]) expect(raw).not.toContain(secret);
+
+    // Each list is capped at 10 and still reports its full count.
+    for (let i = 0; i < 12; i++) await rec(ctx, { title: `Bulk act ${String(i).padStart(2, '0')}`, published_at: IN });
+    const many = (await get(ctx, '/v1/intel/changes')).data;
+    expect(many.new.total).toBe(13);
+    expect(many.new.items).toHaveLength(10);
+  });
+});
+
+// ---------------------------------------------------------------- comparison page: counts and named instruments per jurisdiction
+describe('public hub: comparison profiles and the institutions directory', () => {
+  const rec = async (ctx: Ctx, o: Record<string, unknown>) => {
+    const v = { kind: 'legal', subtype: 'law', ai_relation: 'ai_specific', state: 'published', ...o };
+    const keys = Object.keys(v);
+    return (await ctx.db.query<{ id: string }>(`INSERT INTO intel_records (${keys.join(',')}) VALUES (${keys.map((_, i) => `$${i + 1}`).join(',')}) RETURNING id`, Object.values(v))).rows[0]!.id;
+  };
+
+  it('never calls a draft or a repealed instrument law in force, counts own published records only and links institutions', async () => {
+    const ctx = await setup();
+    const inst = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_institutions (name, type, country, state) VALUES ('AI Office of Ruritania', 'national_ai_office', 'XK', 'published'), ('Some other body', 'other', 'AL', 'published') RETURNING id`)).rows[0]!.id;
+    const act = await rec(ctx, { country: 'XK', title: 'Artificial Intelligence Act', status: 'in_force', adopted_on: '2025-03-03', in_force_on: '2026-06-01', themes: ['transparency', 'risk_based'], institution_id: inst, verification_outcome: 'verified_primary' });
+    await rec(ctx, { country: 'XK', subtype: 'bill', title: 'Draft Accountability Bill', status: 'introduced', themes: ['accountability'] });
+    await rec(ctx, { country: 'AL', title: 'Draft AI Law', status: 'drafted', themes: ['transparency'] });
+    await rec(ctx, { country: 'AL', kind: 'policy', subtype: 'national_ai_strategy', ai_relation: null, title: 'National AI Strategy 2030', status: 'adopted' });
+    await rec(ctx, { country: 'RS', title: 'Repealed AI Decree', subtype: 'decree', status: 'repealed', in_force_on: '2020-01-01' });
+    await rec(ctx, { country: 'RS', title: 'Hidden unpublished law', status: 'in_force', state: 'awaiting_verification' });
+    await ctx.db.query(`INSERT INTO intel_developments (headline, country, category, event_on, record_id, state) VALUES ('Act enters into force', 'XK', 'status_change', '2026-06-01', $1, 'published'), ('Unpublished note', 'XK', 'status_change', '2026-07-01', $1, 'awaiting_verification')`, [act]);
+
+    const res = await ctx.call('GET', '/v1/intel/compare?countries=XK,AL,RS');
+    const raw = await res.text(), cmp = JSON.parse(raw);
+    const [xk, al, rs] = cmp.countries.map((c: any) => c.profile);
+    expect(xk.counts).toEqual({ records: 2, laws_in_force: 1, drafts: 1, policies: 0, institutions: 1, verified: 1 });
+    expect(xk.ai_law).toMatchObject({ value: 'in_force', total: 1 });
+    expect(xk.ai_law.records[0]).toMatchObject({ id: act, status_label: 'In force', stage: 'applies', in_force_on: '2026-06-01' });
+    expect(xk.pipeline).toMatchObject({ pre: 1, applies: 1, adopted: 0, ended: 0, total: 2 });
+    expect(xk.themes.map((t: any) => t.code)).toEqual(['accountability', 'risk_based', 'transparency']);
+    expect(xk.lead_institutions.items[0]).toMatchObject({ name: 'AI Office of Ruritania', type_label: 'National AI office', records: 1 });
+    expect(xk.latest).toMatchObject({ headline: 'Act enters into force', date: '2026-06-01', date_is_event: true, record_id: act });
+    expect(al.ai_law.value).toBe('proposed');   // a draft is never shown as law
+    expect(al.counts).toMatchObject({ laws_in_force: 0, drafts: 1, policies: 1 });
+    expect(al.strategy).toMatchObject({ value: 'adopted', total: 1 });
+    expect(al.lead_institutions.items[0].type_label).toBeNull();   // "other" is not shown as a type
+    expect(rs.ai_law.value).toBe('ended');   // a repealed decree is not law in force
+    expect(rs.counts).toMatchObject({ records: 1, laws_in_force: 0 });
+    expect(raw).not.toContain('Hidden unpublished law');
+    expect(raw).not.toContain('Unpublished note');
+    expect(Object.keys(cmp.profile_definitions)).toEqual(expect.arrayContaining(['laws_in_force', 'drafts', 'policies', 'institutions', 'verified', 'ai_law', 'strategy', 'lead_institutions', 'pipeline', 'themes', 'latest']));
+    expect(JSON.stringify(cmp)).not.toMatch(/"(score|rank)"/);
+
+    // Country groups whose code has a digit (G7, G20) are accepted.
+    const g7 = await get(ctx, '/v1/intel/compare?groups=g7');
+    expect(g7.status).toBe(200);
+    expect(g7.data.regions[0]).toMatchObject({ code: 'g7' });
+
+    // Institutions: region filter, linked instruments through the lead-body link, no role invented.
+    const list = (await get(ctx, '/v1/intel/institutions?region=Europe')).data.items;
+    const office = list.find((i: any) => i.name === 'AI Office of Ruritania');
+    expect(office).toMatchObject({ records: 1, roles: [], region: 'Europe', country_slug: 'kosovo' });
+    expect((await get(ctx, '/v1/intel/institutions?region=Asia')).data.items).toEqual([]);
+  });
+});

@@ -10,7 +10,7 @@ import { Select } from './ui.jsx';
 
 const M = T.map;
 const RAMP = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
-const NONE = '#B9C0CB', EMPTY = 'var(--s0)';
+const NONE = '#B8B2A4', EMPTY = 'var(--s0)';
 const CLASS_FILL = { strategy: { adopted: 'var(--s3)', in_preparation: 'var(--s1)', none: NONE, no_records: EMPTY }, law: { in_force: 'var(--s4)', adopted: 'var(--s3)', proposed: 'var(--s1)', none: NONE, no_records: EMPTY } };
 const GROUPS = [['eu', 'European Union'], ['western_balkans', 'Western Balkans'], ['wider_europe', 'Wider Europe'], ['north_america', 'North America'], ['latin_america', 'Latin America and the Caribbean'], ['east_asia', 'East Asia'], ['south_asia', 'South Asia'], ['southeast_asia', 'Southeast Asia'], ['middle_east', 'Middle East'], ['sub_saharan_africa', 'Sub-Saharan Africa'], ['oceania', 'Oceania'], ['oecd', 'OECD'], ['coe', 'Council of Europe'], ['g7', 'G7'], ['g20', 'G20'], ['asean', 'ASEAN'], ['african_union', 'African Union']];
 let shapesPromise = null, metricsPromise = null, groupsPromise = null;
@@ -105,7 +105,7 @@ export default function WorldMap({ initialMetric = 'law', metricInUrl = false })
       {def && <p class="hb-map-def"><strong>{def.label}.</strong> {def.definition} {data?.note}</p>}
       {data && <details class="hb-legendbox" open={small}>
         <summary>{fill(M.listTitle, { n: withRecords.length })}</summary>
-        {withRecords.length ? <div class="hb-table-wrap" style="margin-top:10px;max-height:420px;overflow:auto"><table class="hb-table">
+        {withRecords.length ? <div class="hb-table-wrap" style="margin-top:10px;max-height:420px;overflow:auto" tabindex="0" role="region" aria-label={M.metrics[metric]}><table class="hb-table">
           <caption class="visually-hidden">{M.metrics[metric]}</caption>
           <thead><tr><th scope="col">{T.record.country}</th><th scope="col">{M.metrics[metric]}</th><th scope="col" class="hb-num">{T.countries.records}</th></tr></thead>
           <tbody>{withRecords.map((f) => <tr><th scope="row"><a href={countryHref(f.slug)}>{f.name}</a></th><td>{valueText(f)}</td><td class="hb-num">{num(f.records)}</td></tr>)}</tbody>

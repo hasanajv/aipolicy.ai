@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "version": "v1.9.0",
+      "date": "2026-11-17",
+      "tag": "intelligence hub · home",
+      "title": "Intelligence Hub opens as a database; scope figure updated",
+      "desc": "The Intelligence Hub page now shows the database itself, with every record labelled by how far it has been checked against its sources. The home page scope figure changed from 100+ to 110+ jurisdictions.",
+      "bullets": [
+        "Home: \"100+\" jurisdictions in scope is now \"110+\". It remains the scope of the tracking programme, not a count of verified coverage; the Hub shows the live number of jurisdictions with published records.",
+        "Intelligence Hub: the brochure page was replaced by the database dashboard. Figures are read live from the published records.",
+        "Each record carries a verification label; only records confirmed in an official primary source are called verified.",
+        "The weekly newsletter Subscribe button is now the brand red."
+      ]
+    },
+    {
       "version": "v1.8.0",
       "date": "2026-11-16",
       "tag": "research · experiments",

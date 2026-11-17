@@ -82,7 +82,10 @@
       "none_identified": "No regulation identified",
       "none_exists": "No regulation exists (official source)",
       "status_uncertain": "Exists, status uncertain"
-    }
+    },
+    "less": "Less",
+    "thinWhat": "What will appear here",
+    "thinWhy": "Why it is empty now"
   },
   "nav": {
     "label": "Intelligence Hub sections",
@@ -184,12 +187,8 @@
         "World map"
       ],
       [
-        "implementation",
-        "Implementation tracker"
-      ],
-      [
-        "calendar",
-        "Calendar of dates"
+        "changes",
+        "What changed"
       ],
       [
         "international",
@@ -210,11 +209,20 @@
       [
         "ask",
         "Ask (in build)"
+      ],
+      [
+        "implementation",
+        "Implementation tracker"
+      ],
+      [
+        "calendar",
+        "Calendar of dates"
       ]
     ],
     "moreLabel": "More",
     "methodology": "Methodology",
-    "browse": "Browse the Hub"
+    "browse": "Browse the Hub",
+    "moreCurrent": "contains the current page"
   },
   "search": {
     "label": "Search the Intelligence Hub",
@@ -226,7 +234,8 @@
     "developments": "Developments",
     "none": "No published records match this search yet.",
     "semantic": "Includes meaning-based matches across languages.",
-    "title": "Search results"
+    "title": "Search results",
+    "short": "Search the Hub"
   },
   "watch": {
     "title": "Your watchlist",
@@ -242,8 +251,8 @@
     "remove": "Remove"
   },
   "overview": {
-    "title": "Dashboard",
-    "lede": "Indicators, map, stages and upcoming milestones, computed from the published records. The Hub is in development; each record carries its own verification label.",
+    "title": "Statistics",
+    "lede": "Country-level indicators, the stage of AI-specific legislation and recent activity, computed from the published records. The Hub is in development.",
     "indicatorsTitle": "Indicators by country",
     "indicatorsNote": "Counts of countries with at least one published record that meets the definition, out of all countries in the database. A country without a record may still have an instrument that has not been recorded yet.",
     "developmentsTitle": "New developments",
@@ -265,7 +274,25 @@
     "totals": "{records} published records · {institutions} institutions · {sources} monitored sources",
     "lastCrawl": "Last source check",
     "lastVerified": "Last editorial approval",
-    "ofCountries": "of {n} countries"
+    "ofCountries": "of {n} countries",
+    "toDashboard": "Map and latest developments: Overview",
+    "table": "View as table",
+    "noneYet": "No published records yet.",
+    "indicatorsFinding": "{top} is the most common indicator: {n} of {total} countries ({pct}%). {info} countries have at least one published record.",
+    "legendCountries": "Countries with at least one published record meeting the definition",
+    "legendAll": "All {n} countries in the database",
+    "indicator": "Indicator",
+    "countriesCol": "Countries",
+    "shareCol": "Share of {n}",
+    "stagesFinding": "{applicable} of {total} countries have an AI-specific law in force or applicable and {prep} have one in preparation; for {none} nothing has been published yet.",
+    "stagesNote": "Each country is in exactly one stage, by its own AI-specific legislation. A stage is not a ranking and not a judgement of quality. EU regulations are recorded under the European Union.",
+    "stage": "Stage",
+    "developmentsFinding": "{d30} developments were recorded in the last 30 days, {d7} of them in the last 7; {d90} in the last 90.",
+    "developmentsNote": "Published developments by the date of the event, or the date they were recorded where the event date is not known. The three periods overlap.",
+    "legendDevelopments": "Published developments in the period",
+    "period": "Period",
+    "developmentsCol": "Developments",
+    "allCountries": "All countries"
   },
   "map": {
     "label": "World map of AI governance",
@@ -575,7 +602,7 @@
   },
   "institutions": {
     "title": "Institutions",
-    "lede": "Ministries, AI authorities, data protection authorities, AI offices, parliamentary committees and other bodies that govern AI.",
+    "lede": "Ministries, regulators, AI offices, committees and other bodies with a recorded role in AI governance, by country.",
     "type": "Type",
     "records": "Linked records",
     "notFound": "This institution is not available.",
@@ -584,7 +611,24 @@
     "registryAfter": ", which is in development.",
     "legalBasis": "Legal basis",
     "established": "Established",
-    "title2": "Institution"
+    "title2": "Institution",
+    "tableTitle": "Directory of institutions",
+    "caption": "Institutions with a recorded role in AI governance",
+    "summary": "{n} institutions in {c} jurisdictions. {linked} of them are named in a published instrument.",
+    "filters": "Filter the institutions",
+    "search": "Search by name or country",
+    "range": "showing {from}–{to}",
+    "cols": {
+      "name": "Institution",
+      "country": "Country",
+      "region": "Region",
+      "role": "Role recorded",
+      "records": "Linked instruments"
+    },
+    "noRole": "Not recorded",
+    "tableNote": "The type of a body is shown when one is recorded. “Role recorded” is the role a published instrument gives the body; “Linked instruments” counts the published records that name it. Select a column heading to sort.",
+    "summaryNoLinks": "{n} institutions in {c} jurisdictions. No published instrument is linked to an institution yet, so roles and linked instruments are not shown.",
+    "tableNoteNoLinks": "The type of a body is shown when one is recorded as something more specific than “other”. Select a column heading to sort."
   },
   "developments": {
     "title": "Global developments",
@@ -627,6 +671,15 @@
       "missed": "missed",
       "delayed": "delayed",
       "cancelled": "cancelled"
+    },
+    "thin": {
+      "title": "Implementation has not been assessed yet",
+      "facts": "{n} adopted AI laws are in the published records. None has a recorded milestone or implementation step, so every one of them would read “Not assessed”.",
+      "factsNone": "No adopted AI law is in the published records yet.",
+      "what": "For each adopted AI law: implementing acts, guidance, appointments of authorities, sandboxes, enforcement and court records, and the milestones that were met, are scheduled, were delayed or passed without confirmation.",
+      "why": "“Not assessed” means no milestone or implementation step has been recorded. It says nothing about whether a law is being implemented. Listing every law with that label would look like a finding, so the list appears here once the first implementation steps have been recorded and checked. The Hub is in development.",
+      "linkLaws": "The laws in force",
+      "linkMethod": "How implementation is recorded"
     }
   },
   "international": {
@@ -650,8 +703,8 @@
     "title2": "Sector"
   },
   "compare": {
-    "title": "Compare countries and regions",
-    "lede": "Side by side, dimension by dimension, from the published records. Verification coverage is shown first, so you can see how far each column has been checked. No ranking is calculated.",
+    "title": "Compare jurisdictions",
+    "lede": "Two to four jurisdictions side by side, from the published records: counts first, then dimension by dimension, with the differences marked. No score and no ranking is calculated.",
     "countries": "Countries",
     "regions": "Regions",
     "add": "Add",
@@ -677,10 +730,136 @@
     "year": "Year",
     "records": "Records",
     "pickHint": "Two or three countries read best, especially on a phone. Up to six can be compared.",
-    "noRanking": "The order of the columns is the order in which you added the countries. Nothing here is a score or a ranking.",
+    "noRanking": "The columns are in the order in which you added the jurisdictions. Nothing here is a score or a ranking.",
     "legend": "What each dimension means",
     "verifiedCell": "{x} of {y} records verified against a primary source",
-    "unresolvedCell": "{n} with an unresolved verification case"
+    "unresolvedCell": "{n} with an unresolved verification case",
+    "pickerTitle": "Jurisdictions to compare",
+    "selected": "Selected jurisdictions",
+    "pickerHint": "Choose two to four. Type a name and pick it from the list.",
+    "addLabel": "Add a jurisdiction",
+    "addPlaceholder": "Type a country name…",
+    "noMatch": "No jurisdiction with that name.",
+    "full": "Four jurisdictions are selected. Remove one to add another.",
+    "needTwo": "Choose at least two jurisdictions to compare, or start from a quick set.",
+    "needOneMore": "Add at least one more jurisdiction to compare.",
+    "presets": "Quick sets",
+    "presetList": [
+      [
+        "EU · US · UK · China",
+        [
+          "EU",
+          "US",
+          "GB",
+          "CN"
+        ]
+      ],
+      [
+        "EU · US",
+        [
+          "EU",
+          "US"
+        ]
+      ],
+      [
+        "US · China",
+        [
+          "US",
+          "CN"
+        ]
+      ],
+      [
+        "Japan · South Korea · Singapore",
+        [
+          "JP",
+          "KR",
+          "SG"
+        ]
+      ]
+    ],
+    "viewLabel": "Rows shown",
+    "viewDiff": "Differences",
+    "viewAll": "All dimensions",
+    "numbersTitle": "In numbers",
+    "count": "Count",
+    "numbersNote": "Counts of each jurisdiction's own published records. The bar shows the count against the largest in the same row. These are counts, not scores: a larger number means more has been recorded so far, not better or stricter governance.",
+    "metrics": {
+      "laws_in_force": "Laws in force",
+      "drafts": "Drafts pending",
+      "policies": "Strategies and policies",
+      "institutions": "Institutions",
+      "verified": "Records verified against a primary source"
+    },
+    "ofRecords": "of {n}",
+    "dimsTitle": "Dimension by dimension",
+    "summaryDiff": "{d} of {n} dimensions differ between the selected jurisdictions. The rest are folded below.",
+    "summaryAll": "All {n} dimensions. {d} differ between the selected jurisdictions.",
+    "rows": {
+      "ai_law": "AI-specific law",
+      "strategy": "National AI strategy",
+      "lead_institutions": "Lead institutions",
+      "pipeline": "Legal pipeline",
+      "themes": "Themes covered",
+      "latest": "Most recent development",
+      "model": "Regulatory model",
+      "commitments": "International commitments",
+      "sectors": "Policy areas named",
+      "implementation": "Implementation steps recorded"
+    },
+    "lawValue": {
+      "in_force": "In force",
+      "adopted": "Adopted, not yet in force",
+      "proposed": "Proposed only — not law",
+      "ended": "Ended (repealed, withdrawn or superseded)",
+      "none": "None in the published records",
+      "no_records": "No published records yet"
+    },
+    "strategyValue": {
+      "adopted": "Adopted",
+      "in_preparation": "Announced or in preparation",
+      "ended": "Expired, superseded or withdrawn",
+      "none": "None in the published records",
+      "no_records": "No published records yet"
+    },
+    "inForceOn": "in force {date}",
+    "adoptedOn": "adopted {date}",
+    "wasInForce": "was in force from {date}",
+    "pipeline": {
+      "applies": "in force",
+      "adopted": "adopted, not yet in force",
+      "pre": "proposed or in drafting — not law",
+      "ended": "ended",
+      "not_recorded": "status not recorded"
+    },
+    "pipelineNone": "No legal records published yet.",
+    "linked": "{n} linked instruments",
+    "linked1": "1 linked instrument",
+    "themesShared": "Covered by all selected",
+    "themesOnly": "Only here",
+    "themesSome": "Shared with some",
+    "themesSharedOnly": "Only the themes covered by all selected.",
+    "euNote": "EU law also applies; it is recorded under the European Union.",
+    "notRecorded": "Not recorded",
+    "noRecords": "No published records yet",
+    "notRecordedNote": "the published records do not say. It is not a finding that the answer is no.",
+    "diffKey": "A rule and heavier type mark a cell that differs from the others.",
+    "differs": "Differs",
+    "sameMark": "Same for all",
+    "same1": "1 dimension is the same for all selected:",
+    "sameN": "{n} dimensions are the same for all selected:",
+    "showSame": "Show them",
+    "hideSame": "Hide them",
+    "allSame": "Every dimension is the same for the selected jurisdictions. Choose “All dimensions” to see them.",
+    "implSteps": "{n} implementation steps",
+    "implMilestones": "{n} milestones",
+    "flagYes": "Yes, recorded",
+    "flagNo": "Recorded as no",
+    "moreInProfile": "{n} more in the profile",
+    "recordedOn": "recorded {date}",
+    "regionsTitle": "Regions and groups",
+    "regionsNote": "Shares of member countries, for regions and country groups. Add one or more to see them side by side.",
+    "shareUnit": "Each cell reads “countries meeting the definition of all member countries”.",
+    "regionDefs": "Which countries each group contains"
   },
   "calendar": {
     "title": "AI regulation calendar",
@@ -699,6 +878,15 @@
       "reporting": "Reporting",
       "event": "Event",
       "other": "Milestone"
+    },
+    "thin": {
+      "title": "No dates are recorded yet",
+      "facts": "None of the {n} published records has a dated milestone recorded yet, so there is no calendar to show.",
+      "factsPlain": "No dated milestone is recorded in the published records yet, so there is no calendar to show.",
+      "what": "Upcoming entry-into-force and application dates, compliance and implementation deadlines, consultation closing dates, votes and scheduled reviews, month by month, each linked to its record.",
+      "why": "A date is added only when a published record states it and it has been checked against the source. The records published so far were recorded with their status and their past dates (adoption, entry into force), which are shown on each record page; forward-looking milestones have not been recorded yet. This is a gap in the Hub, which is in development, not a finding that no deadlines exist.",
+      "linkLaws": "Laws in force, with their dates",
+      "linkDevelopments": "Latest developments"
     }
   },
   "atlas": {
@@ -1210,5 +1398,48 @@
     "methodology": "Read the methodology",
     "cite": "Suggested citation",
     "citation": "aipolicy Intelligence Hub, Global AI Law & Standards Database, data as of {date}. aipolicy.ai/intelligence-hub"
+  },
+  "changes": {
+    "title": "What changed in the last update",
+    "fullTitle": "What changed in the last update",
+    "pageTitle": "What changed",
+    "lede": "New, changed, newly verified and ended records from the latest monthly update of the Intelligence Hub. The Hub is in development.",
+    "noRun": "No monthly update has run yet. Until the first one ({date}), this shows what was published and verified in the last {days} days.",
+    "noRunNoDate": "No monthly update has run yet. Until the first one, this shows what was published and verified in the last {days} days.",
+    "runLine": "Monthly update for {period}, run from {from} to {to}. Published records only.",
+    "partial": "This run completed in part.",
+    "lists": {
+      "new": [
+        "New records",
+        "Published during the update."
+      ],
+      "changed": [
+        "Changed records",
+        "Already published; an edit was recorded during the update."
+      ],
+      "newly_verified": [
+        "Newly verified",
+        "A verified decision was recorded where the previous decision was not a verified one."
+      ],
+      "ended": [
+        "Withdrawn or ended",
+        "The recorded status changed to repealed, withdrawn, superseded or expired."
+      ],
+      "published": [
+        "Published in the last {days} days",
+        "Records first published in the Hub since {date}. Not the result of a monthly update."
+      ],
+      "verified_primary": [
+        "Verified against a primary source in the last {days} days",
+        "Records whose latest verification decision, made since {date}, is “verified against a primary source”."
+      ]
+    },
+    "none": "None.",
+    "showing": "The {shown} most recent of {total}.",
+    "browse": "Browse the records",
+    "all": "What changed, in full",
+    "unpublished": "Records taken out of publication during the update: {n}. They are no longer shown.",
+    "capNote": "Each list shows at most {n} records, the most recent first, with the full count above it.",
+    "how": "How the monthly update works"
   }
 }

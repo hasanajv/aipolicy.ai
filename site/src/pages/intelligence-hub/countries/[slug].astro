@@ -3,6 +3,7 @@
 import HubShell from '../../../components/hub/HubShell.astro';
 import CountryProfile from '../../../components/hub/CountryProfile.jsx';
 import T from '../../../content/hub/ui.json';
+import '../../../styles/hub-country.css';
 import COUNTRIES from '../../../data/hub-countries.json';
 export function getStaticPaths() { return COUNTRIES.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
 const { c } = Astro.props;

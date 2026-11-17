@@ -1,0 +1,154 @@
+{
+  "profile": {
+    "metaLabel": "About this profile",
+    "summaryLabel": "What is recorded for {name} today",
+    "band": {
+      "inForce": "Laws and regulations in force",
+      "inForceSub": "binding instruments, national",
+      "inForceEu": "plus {n} EU regulations that apply directly",
+      "inForceEu1": "plus 1 EU regulation that applies directly",
+      "adoptedSub": "{n} more adopted, not yet in force",
+      "pipeline": "Drafts and bills pending",
+      "pipelineSub": "proposals — not law",
+      "strategy": "National AI strategy",
+      "strategyMore": "{n} strategy documents recorded",
+      "lead": "Lead institution",
+      "leads": "Lead institutions",
+      "recordedBodies": "Institutions on record",
+      "leadMore": "and {n} more",
+      "lastChecked": "Last checked",
+      "lastCheckedSub": "latest verification among the records",
+      "lastCheckedNone": "No verification recorded yet",
+      "noneRecorded": "None recorded"
+    },
+    "inForce": {
+      "title": "In force today",
+      "note": "Binding laws, regulations, decrees and orders of {name} whose recorded legal status is in force or applicable. Newest first. Drafts and bills are listed separately below.",
+      "empty": "No binding instrument in force has been recorded for {name} yet. This is not a finding that there is none.",
+      "euTitle": "EU regulations apply directly in {name}",
+      "euText": "As an EU member state, {name} is bound directly by EU regulations. They are recorded once, under the European Union.",
+      "euCount": "{n} EU instruments in force are recorded.",
+      "euCount1": "1 EU instrument in force is recorded.",
+      "euLink": "Open the European Union profile",
+      "euShow": "List the EU instruments in force ({n})",
+      "euCaption": "EU instruments in force that apply in {name}",
+      "adoptedTitle": "Adopted, not yet in force",
+      "adoptedNote": "Finally adopted or published, but not recorded as in force. These do not apply yet.",
+      "endedTitle": "No longer in force or withdrawn ({n})"
+    },
+    "pipeline": {
+      "title": "In the pipeline",
+      "note": "Drafts, bills and proposals that have not been adopted. A proposal is not law and may change or lapse.",
+      "empty": "No draft or bill has been recorded for {name} yet."
+    },
+    "guidance": {
+      "title": "Strategies, policies and guidance",
+      "note": "Strategies, action plans, policies, guidelines, standards and other non-binding instruments.",
+      "empty": "No strategy, policy or guidance document has been recorded for {name} yet."
+    },
+    "cols": {
+      "instrument": "Instrument",
+      "type": "Type",
+      "inForceSince": "In force since",
+      "adopted": "Adopted",
+      "evidence": "Evidence",
+      "stage": "Stage",
+      "lastDate": "Last recorded date",
+      "status": "Status",
+      "date": "Date",
+      "institution": "Institution",
+      "role": "Type and recorded role"
+    },
+    "notRecorded": "not recorded",
+    "showAll": "Show all ({n})",
+    "showFewer": "Show the first {n}",
+    "showing": "Showing {n} of {m}",
+    "institutions": {
+      "title": "Institutions",
+      "empty": "No institution has been recorded for {name} yet.",
+      "all": "All institutions"
+    },
+    "developments": {
+      "title": "Latest developments",
+      "empty": "No development has been recorded for {name} yet.",
+      "recorded": "Recorded {date}"
+    },
+    "chronology": {
+      "title": "Chronology",
+      "note": "Only dates that are recorded on the instruments of this profile, newest first.",
+      "empty": "No dated step has been recorded yet.",
+      "atOpen": "Look up the state of regulation on a past date"
+    },
+    "more": {
+      "implementation": "Implementation and enforcement",
+      "international": "International commitments",
+      "discussion": "Consultations and debate",
+      "sectors": "Policy areas",
+      "findings": "Research findings",
+      "briefingOpen": "Read the briefing"
+    },
+    "evidence": {
+      "title": "How well this profile is evidenced",
+      "note": "This describes our verification work on the records above. It says nothing about the quality of regulation in {name}.",
+      "statement": "{x} of {y} records are verified against a primary source.",
+      "sourcesMonitored": "{n} official sources for {name} are in the source registry.",
+      "sourcesMonitored1": "1 official source for {name} is in the source registry.",
+      "sourcesNone": "No official source is monitored yet for {name}."
+    },
+    "sources": {
+      "title": "Sources and verification",
+      "summary": "{checks} source checks and {listed} listed sources — open to read them",
+      "primary": "Primary and official sources",
+      "secondary": "International and secondary sources"
+    },
+    "cite": {
+      "title": "Cite or download this profile",
+      "label": "Suggested citation",
+      "text": "aipolicy Intelligence Hub (in development), {name}: AI law and policy profile, data as of {date}. aipolicy.ai/intelligence-hub/countries/{slug}/",
+      "download": "Download this country's records (CSV)",
+      "downloadNote": "All published records for {name}, with their status, dates, sources and verification outcome.",
+      "methodology": "Methodology"
+    },
+    "empty": {
+      "title": "Nothing has been recorded for {name} yet.",
+      "notFinding": "This is not a finding that {name} does not regulate AI.",
+      "monitorTitle": "What is monitored",
+      "sources": "{n} official sources for {name} are in the source registry. Nothing found in them has passed verification and been published so far.",
+      "sources1": "1 official source for {name} is in the source registry. Nothing found in it has passed verification and been published so far.",
+      "sourcesNone": "No official source is monitored yet for {name}.",
+      "neighboursTitle": "Jurisdictions in {subregion} with records",
+      "neighboursNone": "No jurisdiction in {subregion} has a published record yet.",
+      "records": "{n} records",
+      "records1": "1 record",
+      "all": "All jurisdictions with records",
+      "methodology": "How records are added and verified",
+      "findingsTitle": "What researchers recorded"
+    },
+    "actionsLabel": "Follow or pin this profile"
+  },
+  "index": {
+    "mapTitle": "Map",
+    "mapNote": "Choose what the map shows. Categories and counts only.",
+    "search": "Find a jurisdiction",
+    "onlyWithRecords": "Only jurisdictions with records ({n})",
+    "sortBy": "Sort by",
+    "sortNote": "Click a column heading to sort the table. The order is your own sort of the table, not a ranking.",
+    "showing": "{n} jurisdictions shown, of {m} in the database",
+    "showing1": "1 jurisdiction shown, of {m} in the database",
+    "none": "No jurisdiction matches these filters.",
+    "noneHint": "Show jurisdictions without records too",
+    "euApplies": "EU regulations apply directly",
+    "noRecords": "nothing recorded yet",
+    "ascending": "ascending",
+    "descending": "descending",
+    "cols": {
+      "name": "Jurisdiction",
+      "region": "Region",
+      "laws": "Laws in force",
+      "drafts": "Drafts and bills",
+      "policies": "Strategies, policies, guidance",
+      "records": "Records",
+      "updated": "Last updated"
+    }
+  }
+}

@@ -1,43 +1,84 @@
 // Directory-style Intelligence Hub pages: countries index, institutions, implementation tracker, international,
 // sectors, calendar, search results and the watchlist. Each default-exported page picks its view by `view`.
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { T, HUB, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, fill, readQuery, qs, useWatch } from './lib.js';
-import { State, RecordRow, Select, Ext } from './ui.jsx';
+import { T, HUB, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, fill, readQuery, qs, useWatch, useSmall } from './lib.js';
+import { State, RecordRow, Select, Ext, Pager } from './ui.jsx';
 import { ImplementationRows } from './CountryProfile.jsx';
 import { Timeline } from './Developments.jsx';
 import WorldMap from './WorldMap.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
+import XC from '../../content/hub/ui-country.json';
 
 const C = T.common;
 const REGIONS = ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania'];
 
+// ---- countries index: search, region, "only with records" (on by default), a sortable table, 50 per page.
+// Sorting is the reader's own sort of the table; nothing here is a ranking. Counts come from /v1/intel/countries.
+const XI = XC.index;
+const CI_PAGE = 50;
+const CI_COLS = [['name', XI.cols.name, 'text'], ['region', XI.cols.region, 'text'], ['laws_in_force', XI.cols.laws, 'num'], ['drafts', XI.cols.drafts, 'num'], ['policies', XI.cols.policies, 'num'], ['records', XI.cols.records, 'num'], ['updated_at', XI.cols.updated, 'date']];
+const ciValue = (c, key) => (key === 'region' ? `${c.region} ${c.subregion}` : c[key]);
+function ciSort(rows, key, dir) {
+  const kind = CI_COLS.find((x) => x[0] === key)?.[2] ?? 'text', m = dir === 'asc' ? 1 : -1;
+  return [...rows].sort((a, b) => {
+    const x = ciValue(a, key), y = ciValue(b, key);
+    if (kind === 'date' && (!x || !y) && x !== y) return x ? -1 : 1;   // jurisdictions without a date always come last
+    const d = kind === 'num' ? (x ?? 0) - (y ?? 0) : String(x ?? '').localeCompare(String(y ?? ''));
+    return d * m || a.name.localeCompare(b.name);
+  });
+}
+
 function Countries() {
   const s = useApi('/countries');
-  const cov = useApi('/overview');
-  const meta = useMeta();
-  const [q, setQ] = useState(''), [region, setRegion] = useState(''), [stage, setStage] = useState('');
-  const rows = useMemo(() => (s.data?.items ?? []).filter((c) => (!q || c.name.toLowerCase().includes(q.toLowerCase())) && (!region || c.region === region) && (!stage || c.stage === stage)), [s.data, q, region, stage]);
-  const stages = meta ? Object.entries(meta.stages).map(([code, v]) => ({ code, label: v.label })) : cov.data?.stages;
+  const { w } = useWatch();
+  const small = useSmall();
+  const [q, setQ] = useState(''), [region, setRegion] = useState(''), [only, setOnly] = useState(true);
+  const [sort, setSort] = useState({ key: 'name', dir: 'asc' }), [page, setPage] = useState(1);
+  const all = s.data?.items ?? [];
+  const withRecords = s.data?.summary?.with_records ?? all.filter((c) => c.records > 0).length;
+  const rows = useMemo(() => ciSort(all.filter((c) => (!only || c.records > 0) && (!q || c.name.toLowerCase().includes(q.trim().toLowerCase())) && (!region || c.region === region)), sort.key, sort.dir), [s.data, q, region, only, sort]);
+  useEffect(() => setPage(1), [q, region, only, sort]);
+  const sortBy = (key) => setSort((x) => (x.key === key ? { key, dir: x.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: CI_COLS.find((c) => c[0] === key)[2] === 'text' ? 'asc' : 'desc' }));
+  const shown = rows.slice((page - 1) * CI_PAGE, page * CI_PAGE);
+  const watched = w.countries.length + w.records.length + w.searches.length;
+  const Num = ({ v, label }) => <td class={v ? 'n' : 'n z'} data-th={label}>{v}</td>;
   return (
-    <>
-      <section class="hb-section hb-card"><WorldMap /></section>
-      <Watchlist />
-      <div class="hb-filters" role="group" aria-label="Filters">
-        <label class="hb-field"><span>{T.countries.filter}</span><input type="search" value={q} onInput={(e) => setQ(e.currentTarget.value)} /></label>
-        <Select label={T.countries.region} value={region} onChange={setRegion} options={REGIONS.map((r) => [r, r])} any={T.countries.allRegions} />
-        <Select label={T.countries.stage} value={stage} onChange={setStage} options={(stages ?? []).map((x) => [x.code, x.label])} />
-      </div>
-      <State s={s}>
-        <p class="hb-count" role="status">{fill(C.results, { n: rows.length })}</p>
-        <div class="hb-table-wrap"><table class="hb-table">
-          <caption class="visually-hidden">{T.countries.title}</caption>
-          <thead><tr><th scope="col">{T.record.country}</th><th scope="col">{T.countries.region}</th><th scope="col">{T.countries.stage}</th><th scope="col" class="hb-num">{T.countries.records}</th><th scope="col">{T.countries.updated}</th></tr></thead>
-          <tbody>{rows.map((c) => <tr>
-            <th scope="row"><a href={countryHref(c.slug)}>{flagOf(c.code) && <span aria-hidden="true">{flagOf(c.code)} </span>}{c.name}</a></th>
-            <td>{c.subregion}</td><td>{stages?.find((x) => x.code === c.stage)?.label ?? c.stage}{c.eu_law ? ` · ${T.map.euApplies}` : ''}</td><td class="hb-num">{c.records}</td><td>{c.updated_at ? fmtDate(c.updated_at) : '—'}</td></tr>)}</tbody>
-        </table></div>
-      </State>
-    </>
+    <div class="ci">
+      <details class="hd-panel ci-mapfold" open={!small} data-ci-map>
+        <summary><h2 class="hd-h" id="ci-map-h">{XI.mapTitle}</h2></summary>
+        <p class="hd-note">{XI.mapNote}</p>
+        <div class="ci-map"><WorldMap /></div>
+      </details>
+      {watched > 0 && <div class="ci-watch"><Watchlist /></div>}
+      <section class="hd-panel" aria-labelledby="ci-list-h">
+        <h2 class="hd-h" id="ci-list-h">{T.countries.title}</h2>
+        <div class="ci-filters" role="group" aria-label="Filters" style="margin:10px 0 14px">
+          <label class="hb-field"><span>{XI.search}</span><input type="search" value={q} onInput={(e) => setQ(e.currentTarget.value)} data-ci-search /></label>
+          <Select label={T.countries.region} value={region} onChange={setRegion} options={REGIONS.map((r) => [r, r])} any={T.countries.allRegions} />
+          <label class="hb-field ci-sortsel"><span>{XI.sortBy}</span>
+            <select value={`${sort.key}:${sort.dir}`} onChange={(e) => { const [key, dir] = e.currentTarget.value.split(':'); setSort({ key, dir }); }}>
+              {CI_COLS.flatMap(([key, label, kind]) => (kind === 'text' ? ['asc', 'desc'] : ['desc', 'asc']).map((dir) => <option value={`${key}:${dir}`}>{label} — {dir === 'asc' ? XI.ascending : XI.descending}</option>))}
+            </select></label>
+          <label class="ci-toggle"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.currentTarget.checked)} data-ci-only /><span>{fill(XI.onlyWithRecords, { n: withRecords })}</span></label>
+        </div>
+        <State s={s}>
+          <p class="ci-status" role="status" data-ci-count={rows.length}>{fill(rows.length === 1 ? XI.showing1 : XI.showing, { n: rows.length, m: all.length })}</p>
+          <p class="ci-sortnote">{XI.sortNote}</p>
+          {rows.length ? <table class="cy-table ci-table" data-ci-table>
+            <caption class="visually-hidden">{T.countries.title}</caption>
+            <thead><tr>{CI_COLS.map(([key, label, kind]) => (
+              <th scope="col" class={kind === 'num' ? 'n' : undefined} aria-sort={sort.key === key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                <button type="button" class="ci-sort" data-sort={key} onClick={() => sortBy(key)}><span>{label}</span><i aria-hidden="true">{sort.key === key ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}</i></button></th>))}</tr></thead>
+            <tbody>{shown.map((c) => <tr key={c.code} data-code={c.code}>
+              <th scope="row"><a href={countryHref(c.slug)}>{flagOf(c.code) && <span aria-hidden="true">{flagOf(c.code)} </span>}{c.name}</a>{c.eu_law && <span class="ci-eu">{XI.euApplies}</span>}{!c.records && <span class="ci-eu">{XI.noRecords}</span>}</th>
+              <td class="t" data-th={XI.cols.region}>{c.subregion && c.subregion !== c.region ? `${c.subregion}, ${c.region}` : c.region}</td>
+              <Num v={c.laws_in_force} label={XI.cols.laws} /><Num v={c.drafts} label={XI.cols.drafts} /><Num v={c.policies} label={XI.cols.policies} /><Num v={c.records} label={XI.cols.records} />
+              <td class={c.updated_at ? 'd' : 'd z'} data-th={XI.cols.updated}>{c.updated_at ? <time datetime={c.updated_at}>{fmtDate(c.updated_at.slice(0, 10))}</time> : <span class="cy-none">—</span>}</td></tr>)}</tbody>
+          </table> : <p class="cy-line" data-ci-none>{XI.none} {only && <button type="button" class="cy-btn" style="margin-left:8px" onClick={() => setOnly(false)}>{XI.noneHint}</button>}</p>}
+          <Pager page={page} total={rows.length} pageSize={CI_PAGE} onPage={(n) => { setPage(n); document.getElementById('ci-list-h')?.scrollIntoView(); }} />
+        </State>
+      </section>
+    </div>
   );
 }
 
@@ -58,25 +99,8 @@ export function Watchlist() {
   );
 }
 
-function Institutions() {
-  const meta = useMeta();
-  const [f, setF] = useState({ country: '', type: '', q: '' });
-  const s = useApi(`/institutions${qs(f)}`);
-  return (
-    <>
-      <div class="hb-filters" role="group" aria-label="Filters">
-        <Select label={T.lists.filters.country} value={f.country} onChange={(v) => setF({ ...f, country: v })} options={COUNTRIES.map((c) => [c.code, c.name])} />
-        <Select label={T.institutions.type} value={f.type} onChange={(v) => setF({ ...f, type: v })} options={Object.entries(meta?.institutionTypes ?? {})} />
-        <label class="hb-field"><span>{T.lists.filters.q}</span><input type="search" value={f.q} onChange={(e) => setF({ ...f, q: e.currentTarget.value })} /></label>
-      </div>
-      <State s={s} empty={s.data && !s.data.items.length} emptyText={T.lists.empty}>
-        {s.data && <div class="hb-table-wrap"><table class="hb-table"><thead><tr><th scope="col">{T.record.institution}</th><th scope="col">{T.institutions.type}</th><th scope="col">{T.record.country}</th><th scope="col">{T.profile.powers}</th><th scope="col" class="hb-num">{T.institutions.records}</th></tr></thead>
-          <tbody>{s.data.items.map((i) => <tr><th scope="row"><a href={`${HUB}/institution/?id=${i.id}`}>{i.name}</a>{i.original_name && <div class="hb-small hb-muted">{i.original_name}</div>}</th><td>{i.type_label}</td>
-            <td>{i.country_slug ? <a href={countryHref(i.country_slug)}>{i.country_name}</a> : C.international}</td><td>{C.yesNo[i.supervisory_powers]}</td><td class="hb-num">{i.records}</td></tr>)}</tbody></table></div>}
-      </State>
-    </>
-  );
-}
+// The institutions directory (sortable table, region and country filters, 50 per page) lives in Institutions.jsx.
+import Institutions from './Institutions.jsx';
 
 function Institution() {
   const [id, setId] = useState(null);

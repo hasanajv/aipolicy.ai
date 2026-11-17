@@ -8,7 +8,7 @@ import WorldMap from './WorldMap.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 
 const A = T.atlas;
-const TYPES = { country: '#2a78d6', record: '#eb6834', agreement: '#1baf7a', institution: '#eda100', framework: '#6250d6' };
+const TYPES = { country: '#008C99', record: '#B23B2E', institution: '#B8801F', agreement: '#5A68B0', framework: '#161A22' };   // the Hub's validated categorical order; shape repeats the type
 const NAME = Object.fromEntries(COUNTRIES.map((c) => [c.code, c]));
 const W = 900, H = 560;
 
@@ -61,7 +61,7 @@ function Graph() {
               const fill = TYPES[n.type] ?? '#8A8F99', r = n.type === 'country' ? 9 : 7;
               const common = { fill, stroke: '#fff', 'stroke-width': 2, style: 'cursor:pointer', onPointerDown: (e) => { drag.current = i; e.currentTarget.setPointerCapture?.(e.pointerId); }, onPointerEnter: () => setHover(i), onPointerLeave: () => setHover(null), onDblClick: () => open(n) };
               return <g>
-                {n.type === 'country' ? <circle cx={n.x} cy={n.y} r={r} {...common} /> : n.type === 'institution' ? <rect x={n.x - r} y={n.y - r} width={r * 2} height={r * 2} rx="2" {...common} />
+                {n.type === 'country' ? <circle cx={n.x} cy={n.y} r={r} {...common} /> : n.type === 'institution' ? <rect x={n.x - r} y={n.y - r} width={r * 2} height={r * 2} {...common} />
                   : n.type === 'framework' || n.type === 'agreement' ? <polygon points={`${n.x},${n.y - r - 2} ${n.x + r + 2},${n.y} ${n.x},${n.y + r + 2} ${n.x - r - 2},${n.y}`} {...common} />
                   : <polygon points={`${n.x},${n.y - r - 1} ${n.x + r + 1},${n.y + r} ${n.x - r - 1},${n.y + r}`} {...common} />}
                 {(n.type === 'country' || hover === i) && <text x={n.x + r + 3} y={n.y + 3} style={hover === i ? 'font-weight:700;fill:#161A22' : ''}>{label(n).slice(0, hover === i ? 80 : 18)}</text>}
@@ -71,8 +71,8 @@ function Graph() {
           <ul class="hb-legend">{Object.entries(TYPES).map(([k, c]) => <li><i style={`background:${c}`} aria-hidden="true" />{A.legend[k]}</li>)}</ul>
           <p class="hb-small hb-muted" style="margin:6px 0 0">{A.lede}</p>
         </div>}
-        {s.data && <details class="hb-card" style="margin-top:16px" open={s.data.edges.length < 30}>
-          <summary class="hb-h3" style="cursor:pointer">{A.list}</summary>
+        {s.data && <details class="hb-legendbox" open={s.data.edges.length < 30}>
+          <summary>{A.list}</summary>
           <ul style="margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.7">{s.data.edges.map((e) => {
             const a = byId.get(e.from), b = byId.get(e.to);
             const link = (n) => (n.type === 'record' || n.type === 'agreement' ? <a href={recordHref(n.id.slice(2))}>{label(n)}</a> : n.type === 'country' && NAME[n.label] ? <a href={`/intelligence-hub/countries/${NAME[n.label].slug}/`}>{label(n)}</a> : label(n));
@@ -92,7 +92,7 @@ export default function Atlas() {
       <section class="hb-section" aria-labelledby="at-map">
         <h2 class="hb-h2" id="at-map">{A.mapTitle}</h2>
         <p class="hb-sub">{A.mapNote}</p>
-        <div class="hb-card"><WorldMap metricInUrl /></div>
+        <div class="hd-panel"><WorldMap metricInUrl /></div>
       </section>
       <section class="hb-section" aria-labelledby="at-graph">
         <h2 class="hb-h2" id="at-graph">{A.graphTitle}</h2>

@@ -2,6 +2,7 @@
 import HubShell from '../../../components/hub/HubShell.astro';
 import Directory from '../../../components/hub/Directory.jsx';
 import T from '../../../content/hub/ui.json';
+import '../../../styles/hub-country.css';
 ---
 <HubShell title={T.countries.title} lede={T.countries.lede} section="countries">
   <Directory client:idle view="countries" />

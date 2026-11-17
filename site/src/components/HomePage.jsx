@@ -243,7 +243,7 @@ export default class HomePage extends Component {
 
         <div style="margin-top:56px; display:flex; align-items:center; gap:36px; flex-wrap:wrap; position:relative; z-index:1;">{" "}
           <div>{" "}
-            <div data-count-to="100" data-count-suffix="+" style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">100+</div>{" "}
+            <div data-count-to="110" data-count-suffix="+" style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">110+</div>{" "}
             <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">{P.hero.stats[0].label}</div>{" "}
           </div>{" "}
           <div>{" "}

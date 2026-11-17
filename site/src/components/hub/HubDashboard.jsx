@@ -6,6 +6,7 @@ import { VerifyBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 import { State, VerifyBreakdown, VerifyLegend } from './ui.jsx';
 import WorldMap from './WorldMap.jsx';
+import Changes from './Changes.jsx';
 
 const D = T.dash, L = T.landing;
 const SERIES = [['law', '#008C99'], ['draft', '#B23B2E'], ['policy', '#B8801F'], ['other', '#5A68B0']];   // validated categorical order (dataviz validator)
@@ -114,9 +115,9 @@ function Schedule({ sch }) {
         <dl class="hd-sched">
           <div><dt>{D.nextRun}</dt><dd>{sch.enabled && sch.next_run_at ? `${day(sch.next_run_at)}, 00:00 UTC` : D.scheduleOff}</dd></div>
           <div><dt>{D.lastRun}</dt><dd>{sch.last_run?.finished_at ? day(sch.last_run.finished_at) : D.noRunYet}</dd></div>
-          {!sch.last_run && <p class="hb-small hb-muted">{D.scheduleNote}</p>}
         </dl>
       )}
+      {sch && !sch.last_run && <p class="hd-sched__note">{D.scheduleNote}</p>}
     </section>
   );
 }
@@ -258,6 +259,7 @@ export default function HubDashboard({ app = false }) {
         </section>
       </div>
 
+      <Changes />
       <Schedule sch={x?.schedule} />
 
       <section class="hd-panel" aria-labelledby="hd-use">

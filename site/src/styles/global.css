@@ -158,3 +158,8 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 .app-account__label { font-size:16px; font-weight:700; }
 .app-account__go { font-size:24px; color:#8D93A3; }
 .app-fine a { color:#B23B2E; }
+
+/* Weekly newsletter sign-up buttons: the brand red (footer on every page, and the news sign-up box). */
+.nl-subscribe:hover, .nl-subscribe:focus-visible { background:#8E2E24 !important; }
+.np-signup__form .np-btn--ink { background:#B23B2E; border-color:#B23B2E; color:#F6F3EC; }
+.np-signup__form .np-btn--ink:hover { background:#8E2E24; border-color:#8E2E24; }

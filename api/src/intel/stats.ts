@@ -180,6 +180,67 @@ export async function compareCountries(db: Db, codes: string[]) {
   return { dimensions: COMPARE_DIMENSIONS, countries: out };
 }
 
+/** What the comparison page leads with: counts and named instruments per jurisdiction, from its OWN published records
+ *  (EU regulations are recorded under the European Union; member states carry `eu_member`). Counts only: no score. */
+export const COMPARE_PROFILE_DEFINITIONS: Record<string, string> = {
+  laws_in_force: 'Published legal records of the jurisdiction (laws, regulations, decrees, orders, binding decisions) whose recorded status is in force, partially or fully applicable, or amended. Drafts, bills, guidance and standards are not counted.',
+  drafts: 'Published legal records whose recorded status is announced, under consultation, drafted, introduced or under legislative review. A draft is never counted or shown as law.',
+  policies: 'Published policy records: national AI strategies, action plans and other policy documents, at any recorded status.',
+  institutions: 'Published institution records for the jurisdiction.',
+  verified: 'Published records whose latest verification decision is "verified against a primary source", out of all published records of the jurisdiction. This describes our verification work, not the jurisdiction.',
+  ai_law: 'AI-specific laws, regulations, decrees and executive orders in the published records, each with its recorded status. The date shown is the recorded entry into force; where none is recorded, the adoption date is shown and labelled.',
+  strategy: 'National AI strategies and action plans in the published records, each with its recorded status.',
+  lead_institutions: 'Published institution records for the jurisdiction, those with the most linked instruments first. Type is shown when it is recorded as something other than "other".',
+  pipeline: 'All published legal records of the jurisdiction, counted by where they stand: proposed or in drafting, adopted but not yet in force, in force, ended. Counts, not a ranking.',
+  themes: 'Policy themes tagged on the published records of the jurisdiction. "Only here" marks a theme that no other selected jurisdiction covers in its published records.',
+  latest: 'The most recent published development recorded for the jurisdiction: the date of the event where it is recorded, otherwise the date it was recorded.',
+};
+export async function compareProfiles(db: Db, codes: string[]) {
+  const out: Record<string, any> = {};
+  if (!codes.length) return out;
+  const LAW = `r.kind = 'legal' AND r.subtype NOT IN ('draft','bill','government_proposal','guidance','code_of_practice','standard')`;
+  const counts = new Map((await db.query<any>(`SELECT r.country, count(*)::int AS records,
+      count(*) FILTER (WHERE ${LAW} AND r.status IN (${q(APPLIES)}))::int AS laws_in_force,
+      count(*) FILTER (WHERE r.kind = 'legal' AND r.status IN (${q(PRE)}))::int AS drafts,
+      count(*) FILTER (WHERE r.kind = 'policy')::int AS policies,
+      count(*) FILTER (WHERE r.verification_outcome = 'verified_primary')::int AS verified
+    FROM intel_records r WHERE ${PUB} AND r.country = ANY($1::text[]) GROUP BY 1`, [codes])).rows.map((r) => [r.country, r]));
+  const recs = (await db.query<any>(`SELECT r.id, r.country, r.kind, r.subtype, r.title, r.status, r.ai_relation, r.themes, r.adopted_on, r.in_force_on, r.verification_outcome
+    FROM intel_records r WHERE ${PUB} AND r.country = ANY($1::text[]) ORDER BY coalesce(r.in_force_on, r.adopted_on) DESC NULLS LAST, r.title`, [codes])).rows;
+  const insts = (await db.query<any>(`SELECT i.id, i.country, i.name, i.type,
+      (SELECT count(*)::int FROM intel_records r WHERE ${PUB} AND (r.institution_id = i.id OR EXISTS (SELECT 1 FROM intel_record_institutions x WHERE x.record_id = r.id AND x.institution_id = i.id))) AS records
+    FROM intel_institutions i WHERE i.country = ANY($1::text[]) AND i.state = 'published' AND i.deleted_at IS NULL ORDER BY records DESC, i.name`, [codes])).rows;
+  const devs = (await db.query<any>(`SELECT DISTINCT ON (d.country) d.country, d.headline, d.event_on, d.published_on, d.record_id, d.source_url
+    FROM intel_developments d WHERE d.state = 'published' AND d.country = ANY($1::text[]) ORDER BY d.country, coalesce(d.event_on, d.published_on) DESC NULLS LAST, d.created_at DESC`, [codes])).rows;
+  const eu = new Set((await db.query<{ country: string }>(`SELECT country FROM intel_group_members WHERE group_code = 'eu' AND country = ANY($1::text[])`, [codes])).rows.map((r) => r.country));
+  const groupOf = (s: string | null) => (s ? LEGAL_STATUSES[s]?.group ?? null : null);
+  for (const code of codes) {
+    const mine = recs.filter((r) => r.country === code), k = counts.get(code);
+    const legal = mine.filter((r) => r.kind === 'legal');
+    const pipeline = { pre: 0, adopted: 0, applies: 0, ended: 0, not_recorded: 0 } as Record<string, number>;
+    for (const r of legal) pipeline[groupOf(r.status) ?? 'not_recorded']! += 1;
+    const laws = mine.filter((r) => r.kind === 'legal' && r.ai_relation === 'ai_specific' && ['law', 'regulation', 'decree', 'executive_order'].includes(r.subtype));
+    const has = (g: string) => laws.some((r) => groupOf(r.status) === g);
+    const strategies = mine.filter((r) => r.kind === 'policy' && ['national_ai_strategy', 'action_plan'].includes(r.subtype));
+    const dev = devs.find((d) => d.country === code);
+    const myInst = insts.filter((i) => i.country === code);
+    out[code] = {
+      eu_member: eu.has(code),
+      counts: { records: k?.records ?? 0, laws_in_force: k?.laws_in_force ?? 0, drafts: k?.drafts ?? 0, policies: k?.policies ?? 0, institutions: myInst.length, verified: k?.verified ?? 0 },
+      // The furthest stage any AI-specific law of the jurisdiction has reached; an ended or proposed instrument is never called law in force.
+      ai_law: { value: has('applies') ? 'in_force' : has('adopted') ? 'adopted' : has('pre') ? 'proposed' : laws.length ? 'ended' : mine.length ? 'none' : 'no_records',
+        records: laws.slice(0, 5).map((r) => ({ id: r.id, title: r.title, status: r.status, stage: groupOf(r.status), in_force_on: r.in_force_on ?? null, adopted_on: r.adopted_on ?? null })), total: laws.length },
+      strategy: { value: strategies.some((r) => ['adopted', 'being_implemented', 'completed'].includes(r.status)) ? 'adopted' : strategies.some((r) => ['announced', 'in_preparation', 'under_consultation'].includes(r.status)) ? 'in_preparation' : strategies.length ? 'ended' : mine.length ? 'none' : 'no_records',
+        records: strategies.slice(0, 4).map((r) => ({ id: r.id, title: r.title, status: r.status })), total: strategies.length },
+      lead_institutions: { items: myInst.slice(0, 4).map((i) => ({ id: i.id, name: i.name, type: i.type, records: i.records })), total: myInst.length },
+      pipeline: { ...pipeline, total: legal.length },
+      themes: [...new Set(mine.flatMap((r) => r.themes ?? []))].sort(),
+      latest: dev ? { date: dev.event_on ?? dev.published_on ?? null, date_is_event: !!dev.event_on, headline: dev.headline, record_id: dev.record_id ?? null } : null,
+    };
+  }
+  return out;
+}
+
 export async function compareRegions(db: Db, groupCodes: string[]) {
   const feats = await countryFeatures(db);
   const out = [];
