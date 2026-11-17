@@ -1,5 +1,9 @@
 // Public experiment endpoints for the website and the app (respondents).
-//   GET  /v1/experiments                         studies in full launch, and closed studies with published results
+//   GET  /v1/experiments                         studies in full launch, paused studies, studies announced as upcoming
+//                                                (title, description, who can take part, duration, planned opening —
+//                                                never the questions), and closed studies with published results
+//   POST /v1/experiments/:slug/decline           "I do not agree" on the consent screen: a count only
+//   POST /v1/experiments/:slug/progress          an anonymous count of how many people reached a screen (drop-off)
 //   GET  /v1/experiments/announcements           newly launched studies to announce (pop-up, news item)
 //   POST /v1/experiments/:slug/start             assigns a version (balanced, quota-aware); returns what to show + a signed token
 //   POST /v1/experiments/:slug/responses         the answers, with that token → stored with quality flags
@@ -18,6 +22,7 @@ import { hit } from '../ratelimit.js';
 import { hmac } from '../crypto.js';
 import { checkAnswers, durationBucket, isSpeeder, normalise, present, questionsFor, type Design } from '../experiments/design.js';
 import { analyse, othersAnswered } from '../experiments/stats.js';
+import { isScreen } from '../experiments/funnel.js';
 
 const TOKEN_HOURS = 3;
 const OTHERS_MIN = 20;          // "how others answered" appears once this many have answered
@@ -35,14 +40,22 @@ export function experimentRoutes(deps: Deps) {
     ? (await db.query<any>(`SELECT * FROM experiments WHERE preview_key = $1 AND status <> 'closed'`, [key])).rows[0] ?? null : null);
 
   app.get('/', async (c) => {
-    const live = (await db.query<any>(`SELECT e.slug, e.title, e.summary, e.minutes, e.jurisdictions, e.design->>'format' AS format, e.target_n,
-        (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id) AS responses
+    const CARD = `e.slug, e.title, e.summary, e.minutes, e.duration_text, e.eligibility, e.jurisdictions, e.design->>'format' AS format, e.planned_close_on::text AS closes_on`;
+    const live = (await db.query<any>(`SELECT ${CARD}, e.target_n,
+        (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND NOT r.pilot) AS responses
       FROM experiments e WHERE e.status = 'live' AND coalesce(e.phase, 'full') = 'full' ORDER BY coalesce(e.full_launched_at, e.launched_at) DESC`)).rows;
+    // Paused after a full launch: still listed, but nobody can start.
+    const paused = (await db.query<any>(`SELECT ${CARD} FROM experiments e WHERE e.status = 'paused' AND coalesce(e.phase, 'full') = 'full' ORDER BY e.updated_at DESC`)).rows;
+    // Announced as upcoming by the owner, and not yet fully launched (a soft launch stays link-only). Only what a card needs.
+    const upcoming = (await db.query<any>(`SELECT ${CARD}, e.planned_full_on::text AS opens_on FROM experiments e
+      WHERE e.announce_upcoming AND (e.status IN ('draft', 'review', 'approved') OR (e.status IN ('live', 'paused') AND e.phase = 'soft'))
+      ORDER BY e.planned_full_on NULLS LAST, e.created_at`)).rows;
     const results = (await db.query<any>(`SELECT slug, title, results_summary AS summary, design->>'format' AS format, results_published_at,
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id) AS responses
       FROM experiments e WHERE e.status = 'closed' AND e.results_public ORDER BY e.results_published_at DESC LIMIT 20`)).rows;
     c.header('Cache-Control', 'public, max-age=60');
-    return c.json({ items: live.map((e) => ({ ...e, format: e.format ?? 'survey' })), results: results.map((e) => ({ ...e, format: e.format ?? 'survey', results_published_at: e.results_published_at && new Date(e.results_published_at).toISOString() })) });
+    return c.json({ items: live.map((e) => ({ ...e, format: e.format ?? 'survey' })), paused: paused.map((e) => ({ ...e, format: e.format ?? 'survey' })),
+      upcoming: upcoming.map((e) => ({ ...e, format: e.format ?? 'survey' })), results: results.map((e) => ({ ...e, format: e.format ?? 'survey', results_published_at: e.results_published_at && new Date(e.results_published_at).toISOString() })) });
   });
 
   /** Studies in full launch that chose to be announced (pop-up and/or news item), newest first, for 30 days. */
@@ -70,24 +83,35 @@ export function experimentRoutes(deps: Deps) {
   function screen(e: any, v: { id: string; intro: string }, seed: string) {
     const d = normalise(e.design);
     return {
-      slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, consent: e.consent_text, thanks: e.thanks_text,
+      slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, durationText: e.duration_text || null, eligibility: e.eligibility || null, consent: e.consent_text, thanks: e.thanks_text,
       format: d.format, intro: v.intro, preregistered: !!e.prereg_hash,
+      consentChoice: d.settings.consent ?? null, markOptional: d.settings.markOptional !== false, showResults: d.settings.showResults !== false,
       questions: questionsFor(d, v.id).map((q) => present(q, seed, shuffle)),
     };
   }
 
   const startBody = z.object({ source: z.string().max(40).optional() }).strict().optional();
+  const reach = (id: string, screenId: string, pilot: boolean) => db.query(`INSERT INTO experiment_screens (experiment_id, screen, pilot, n) VALUES ($1,$2,$3,1)
+    ON CONFLICT (experiment_id, screen, pilot) DO UPDATE SET n = experiment_screens.n + 1`, [id, screenId, pilot]);
 
   app.post('/:slug/start', async (c) => {
     if (!(await hit(db, cfg.hashSecret, 'exp-start', c.get('clientKey'), 30, 60))) return c.json({ error: 'rate_limited' }, 429);
     const body = startBody.safeParse(await readJson(c));
     const e = await bySlug(c.req.param('slug'), ['live']);
-    if (!e) return c.json({ error: 'not_found' }, 404);
+    if (!e) {
+      // Say why, where that is public anyway: paused after a full launch, or announced as upcoming.
+      const other = await bySlug(c.req.param('slug'), ['paused', 'draft', 'review', 'approved']);
+      if (other?.status === 'paused') return c.json({ error: 'paused', title: other.title }, 409);
+      if (other?.announce_upcoming) return c.json({ error: 'not_open_yet', title: other.title,
+        opens_on: (await db.query<{ d: string | null }>('SELECT planned_full_on::text AS d FROM experiments WHERE id = $1', [other.id])).rows[0]?.d ?? null }, 404);
+      return c.json({ error: 'not_found' }, 404);
+    }
     const v = await assign(e);
     if (!v) return c.json({ error: 'full' }, 410);
     const src = source(body.success ? body.data?.source : undefined);
     await db.query(`INSERT INTO experiment_starts (experiment_id, condition, source, n) VALUES ($1,$2,$3,1)
       ON CONFLICT (experiment_id, condition, day, source) DO UPDATE SET n = experiment_starts.n + 1`, [e.id, v.id, src]);
+    await reach(e.id, 'consent', e.phase === 'soft');
     const seed = crypto.randomBytes(9).toString('base64url');
     const payload = `${e.id}.${v.id}.${Date.now()}.${seed}.${src}`;   // the recruitment link travels in the signed token
     return c.json({ ...screen(e, v, seed), token: `${payload}.${sign(payload)}` });
@@ -124,6 +148,36 @@ export function experimentRoutes(deps: Deps) {
     return { version, seed, payload, source: src };
   }
 
+  /** "I do not agree": the study ends. Only a count is kept (per day and link) — no answers, nothing about the person. */
+  app.post('/:slug/decline', async (c) => {
+    const body = z.object({ token: z.string().max(300) }).strict().safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'invalid' }, 400);
+    if (!(await hit(db, cfg.hashSecret, 'exp-decline', c.get('clientKey'), 30, 60))) return c.json({ error: 'rate_limited' }, 429);
+    const e = await bySlug(c.req.param('slug'), ['live', 'paused']);
+    if (!e) return c.json({ ok: true });
+    const t = readToken(body.data.token, e);
+    if (!t || t.source === 'preview') return c.json({ ok: true });
+    // The token is used up: it can neither be counted twice nor be used to submit answers afterwards.
+    const used = await db.query('INSERT INTO idempotency_keys (key_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING key_hash', [hmac(cfg.hashSecret, `exp-token|${t.payload}`)]);
+    if (used.rows.length) await db.query(`INSERT INTO experiment_starts (experiment_id, condition, source, n, declined) VALUES ($1,$2,$3,0,1)
+      ON CONFLICT (experiment_id, condition, day, source) DO UPDATE SET declined = experiment_starts.declined + 1`, [e.id, t.version, source(t.source)]);
+    return c.json({ ok: true });
+  });
+
+  /** A respondent's screen reports the first time it shows a screen. Counted once per respondent and screen; only the total is kept. */
+  app.post('/:slug/progress', async (c) => {
+    const body = z.object({ token: z.string().max(300), screen: z.string().regex(/^[a-z0-9][a-z0-9_-]{0,23}(#\d{1,2})?$/) }).strict().safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'invalid' }, 400);
+    if (!(await hit(db, cfg.hashSecret, 'exp-progress', c.get('clientKey'), 240, 60))) return c.json({ error: 'rate_limited' }, 429);
+    const e = await bySlug(c.req.param('slug'), ['live']);
+    if (!e) return c.json({ ok: true });
+    const t = readToken(body.data.token, e);
+    if (!t || t.source === 'preview' || !isScreen(e.design as Design, body.data.screen)) return c.json({ ok: true });
+    const first = await db.query('INSERT INTO idempotency_keys (key_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING key_hash', [hmac(cfg.hashSecret, `exp-screen|${t.payload}|${body.data.screen}`)]);
+    if (first.rows.length) await reach(e.id, body.data.screen, e.phase === 'soft');
+    return c.json({ ok: true });
+  });
+
   app.post('/preview/:key/responses', async (c) => {
     const body = submitSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
@@ -143,7 +197,7 @@ export function experimentRoutes(deps: Deps) {
     const blocked = await guard(c, deps, 'exp-submit', 10, 60, body.data.captchaToken);
     if (blocked) return blocked;
     const e = await bySlug(c.req.param('slug'), ['live']);
-    if (!e) return c.json({ error: 'closed' }, 410);
+    if (!e) return c.json((await bySlug(c.req.param('slug'), ['paused'])) ? { error: 'paused' } : { error: 'closed' }, 410);
     const t = readToken(body.data.token, e);
     // A preview token (version chosen by hand, no assignment or quota) never counts as a real response.
     if (!t || t.source === 'preview') return c.json({ error: 'invalid_token' }, 400);
@@ -178,7 +232,7 @@ export function experimentRoutes(deps: Deps) {
     const d = normalise(e.design);
     c.header('Cache-Control', 'public, max-age=300');
     return c.json({
-      slug: e.slug, title: e.title, summary: e.summary, status: e.status, format: d.format,
+      slug: e.slug, title: e.title, scientific_title: e.scientific_title || null, summary: e.summary, status: e.status, format: d.format,
       question: e.question, hypotheses: e.hypotheses, analysis_plan: e.analysis_plan, target_n: e.target_n,
       approved_at: e.approved_at && new Date(e.approved_at).toISOString(), launched_at: e.launched_at && new Date(e.launched_at).toISOString(),
       closed_at: e.closed_at && new Date(e.closed_at).toISOString(), fingerprint: e.prereg_hash,

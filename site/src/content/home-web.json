@@ -2,7 +2,7 @@
   "_note": "Wording of the website home page (November 2026 redesign). The app home keeps its own wording in home.json (page.*). Case studies, their sources and the standing note stay in home.json (cases, page.problem) and are rendered unchanged. Content rules: ../../../CLAUDE.md.",
   "hero": {
     "title": "See how AI is governed — and how it treats people.",
-    "lede": "aipolicy is an independent institute in Bern building five connected public resources: research, a country-by-country policy monitor, a bias incident registry, a newsroom and a weekly briefing.",
+    "lede": "aipolicy is a Swiss-based research project in Bern building five connected public resources: research, a country-by-country policy monitor, a bias incident registry, a newsroom and a weekly briefing.",
     "primary": {
       "label": "Explore the Intelligence Hub",
       "href": "/intelligence-hub/"

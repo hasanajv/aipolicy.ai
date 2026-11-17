@@ -348,7 +348,7 @@
     "hero": {
       "eyebrow": "AI Accountability & Policy Intelligence",
       "titleRest": "AI, for all.",
-      "intro": "An independent Swiss institute investigating how automated systems treat people unfairly — and turning what we find into audits, evidence built for peer review and regulatory intelligence across the jurisdictions in scope.",
+      "intro": "A Swiss-based research project investigating how automated systems treat people unfairly — and turning what we find into audits, evidence built for peer review and regulatory intelligence across the jurisdictions in scope.",
       "primary": {
         "label": "Report AI Bias — 3 minutes",
         "href": "/report-bias/"
@@ -445,7 +445,7 @@
       ],
       "notSure": "Not sure which applies?",
       "contact": {
-        "label": "Contact the institute →",
+        "label": "Contact aipolicy →",
         "href": "/contact/"
       }
     }

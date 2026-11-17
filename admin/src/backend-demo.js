@@ -144,25 +144,11 @@ const VIGNETTE = { conditions: [
     { id: 'why', type: 'multi', prompt: 'What would you want to know?', help: 'Choose all that apply.', required: false, options: [{ code: 'reason', label: 'The reason' }, { code: 'data', label: 'What data was used' }, { code: 'human', label: 'Whether a person checked it' }, { code: 'appeal', label: 'How to appeal' }], conditions: [], randomize: true },
   ] };
 const mkExp = (o) => ({ id: uuid(), summary: 'Sample study. A short survey about how people judge automated decisions. About 4 minutes, anonymous.', question: '', hypotheses: '', analysis_plan: '',
-  target_n: 400, minutes: 4, jurisdictions: ['CH', 'DE', 'AT', 'FR'], consent_text: 'Sample consent text. This study is run by the aipolicy institute. Taking part is voluntary and anonymous. You can stop at any time. You must be 18 or older.',
+  target_n: 400, minutes: 4, jurisdictions: ['CH', 'DE', 'AT', 'FR'], consent_text: 'Sample consent text. This study is run by aipolicy. Taking part is voluntary and anonymous. You can stop at any time. You must be 18 or older.',
   thanks_text: 'Thank you. Your answers have been recorded.', design: VIGNETTE, created_by: 'Mara Keller', created_at: daysAgo(40).toISOString(), updated_at: daysAgo(3).toISOString(),
   submitted_by: null, approved_by: null, approved_at: null, prereg_hash: null, launched_at: null, closed_at: null, responses: [], events: [], ...o });
-const live = mkExp({ slug: 'who-decided', title: 'Who decided? Human vs automated loan decisions', status: 'live', question: 'Do people rate an identical loan refusal as less fair when an automated system made it?',
-  hypotheses: 'H1: the mean fairness rating is lower in version B (AI) than in version A (person).', analysis_plan: 'Welch two-sample t-test on the 1–7 fairness rating; two-sided; alpha 0.05. Secondary: trust rating, same test.',
-  submitted_by: 'Mara Keller', approved_by: 'Demo Director', approved_at: daysAgo(21).toISOString(), prereg_hash: 'a3f9c1e07b5d4e2f9a6c8b1d0e7f3a2c5b9d8e1f0a7c6b5d4e3f2a1b0c9d8e7f', launched_at: daysAgo(20).toISOString() });
-for (let i = 0; i < 186; i++) {
-  const v = i % 2 ? 'b' : 'a', base = v === 'a' ? 4.3 : 3.4;
-  const r = () => Math.max(1, Math.min(7, Math.round(base + (rnd() - 0.5) * 3.2)));
-  live.responses.push({ condition: v, day: day(Math.floor(rnd() * 20)), answers: { fair: r(), trust: Math.max(1, Math.min(7, r() - (rnd() > 0.6 ? 1 : 0))), appeal: rnd() < (v === 'b' ? 0.55 : 0.35) ? 'yes' : rnd() > 0.5 ? 'maybe' : 'no', why: ['reason', 'data', 'human', 'appeal'].filter(() => rnd() > 0.5) } });
-}
-const review = mkExp({ slug: 'explained-or-not', title: 'Does an explanation change how fair a rejection feels?', status: 'review', submitted_by: 'Mara Keller', question: 'Does adding a one-sentence explanation raise perceived fairness of an automated rejection?',
-  hypotheses: 'H1: fairness ratings are higher when an explanation is given.', analysis_plan: 'Welch t-test on the fairness rating; alpha 0.05.',
-  design: { conditions: [{ id: 'a', name: 'No explanation', intro: 'Sample scenario without an explanation.' }, { id: 'b', name: 'With explanation', intro: 'Sample scenario with a one-sentence explanation.' }], questions: VIGNETTE.questions.slice(0, 3) } });
-const draft = mkExp({ slug: 'experiences-survey', title: 'Your experiences with automated decisions', status: 'draft', created_by: 'Jonas Weber', design: { conditions: [{ id: 'a', name: 'Everyone', intro: '' }], questions: [VIGNETTE.questions[2]] } });
-const closed = mkExp({ slug: 'pilot-round', title: 'Pilot: fairness wording test', status: 'closed', submitted_by: 'Jonas Weber', approved_by: 'Mara Keller', approved_at: daysAgo(90).toISOString(), prereg_hash: 'f0e1d2c3b4a5968778695a4b3c2d1e0f1a2b3c4d5e6f708192a3b4c5d6e7f809', launched_at: daysAgo(88).toISOString(), closed_at: daysAgo(70).toISOString(), target_n: 60 });
-for (let i = 0; i < 61; i++) closed.responses.push({ condition: i % 2 ? 'b' : 'a', day: day(70 + Math.floor(rnd() * 18)), answers: { fair: 2 + Math.floor(rnd() * 5), trust: 2 + Math.floor(rnd() * 5), appeal: pick(['yes', 'maybe', 'no']) } });
-const experiments = [live, review, draft, closed];
-experiments.forEach((e) => { e.events = [{ actor: e.created_by, action: 'created', note: null, at: e.created_at }, ...(e.submitted_by ? [{ actor: e.submitted_by, action: 'submit', note: null, at: daysAgo(25).toISOString() }] : []), ...(e.approved_by ? [{ actor: e.approved_by, action: 'approve', note: null, at: e.approved_at }] : []), ...(e.launched_at ? [{ actor: e.approved_by, action: 'launch', note: null, at: e.launched_at }] : []), ...(e.closed_at ? [{ actor: e.approved_by, action: 'close', note: null, at: e.closed_at }] : [])].reverse(); });
+// No invented studies: the demo starts with the one prepared study that seedLab adds (approved, not launched, no responses).
+const experiments = [];
 seedLab(experiments, { uuid, day, daysAgo, rnd, pick });
 
 // ---------------------------------------------------------------- advisory and the firewall

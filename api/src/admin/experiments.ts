@@ -18,6 +18,8 @@ import { analyse, keyFindings } from '../experiments/stats.js';
 import { queueInvitation } from '../experiments/invitations.js';
 import { loadPrompt } from '../ai/llm.js';
 import { TEMPLATES } from '../experiments/templates.js';
+import { funnelScreens } from '../experiments/funnel.js';
+import { codebookRows } from '../experiments/codebook.js';
 
 /** Recruitment links: each gets its own code, so you can see which channel brought respondents. */
 const SOURCES: [string, string][] = [['newsletter', 'Weekly Newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']];
@@ -35,7 +37,7 @@ const editSchema = z.object({
   minutes: z.number().int().min(1).max(60),
   jurisdictions: z.array(z.string().trim().min(1).max(40)).max(40),
   consent_text: z.string().trim().max(4000),
-  thanks_text: z.string().trim().max(1500),
+  thanks_text: z.string().trim().max(4000),
   design: designSchema,
 }).partial().strict();
 
@@ -53,6 +55,19 @@ function missing(e: any): string[] {
   return out;
 }
 
+/** The plan around a study: not part of the pre-registered protocol, so it can be changed at any time (each change is logged). */
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((d) => !Number.isNaN(Date.parse(d)), 'not a date').nullable();
+const planSchema = z.object({
+  scientific_title: z.string().trim().max(300),
+  eligibility: z.string().trim().max(300),
+  duration_text: z.string().trim().max(60),
+  planned_soft_on: day, planned_full_on: day, planned_close_on: day,
+  announce_upcoming: z.boolean(),
+}).partial().strict();
+const PLAN_LABEL: Record<string, string> = { scientific_title: 'scientific title', eligibility: 'who can take part', duration_text: 'duration shown', planned_soft_on: 'planned soft launch', planned_full_on: 'planned full launch', planned_close_on: 'planned close', announce_upcoming: 'announce as upcoming' };
+type ChecklistItem = { id: string; text: string; done: boolean; by: string | null; at: string | null };
+const checklist = (e: any): ChecklistItem[] => (Array.isArray(e.launch_checklist) ? e.launch_checklist : []);
+
 const VERB: Record<string, string> = {
   submit: 'sent an experiment for review', return: 'returned an experiment for changes', approve: 'approved an experiment (protocol locked)',
   launch: 'launched an experiment', pause: 'paused an experiment', close: 'closed an experiment',
@@ -63,7 +78,7 @@ export function experimentsAdmin(deps: Deps) {
   const app = new Hono<AdminEnv>();
   const log = (id: string, actor: string, action: string, note?: string | null) =>
     db.query('INSERT INTO experiment_events (experiment_id, actor, action, note) VALUES ($1,$2,$3,$4)', [id, actor, action, note ?? null]);
-  const load = async (id: string) => (/^[0-9a-f-]{36}$/i.test(id) ? (await db.query<any>('SELECT * FROM experiments WHERE id = $1', [id])).rows[0] ?? null : null);
+  const load = async (id: string) => (/^[0-9a-f-]{36}$/i.test(id) ? (await db.query<any>(`SELECT *, planned_soft_on::text AS planned_soft_on, planned_full_on::text AS planned_full_on, planned_close_on::text AS planned_close_on FROM experiments WHERE id = $1`, [id])).rows[0] ?? null : null);
   const out = (e: any) => ({
     ...e, created_at: iso(e.created_at), updated_at: iso(e.updated_at), approved_at: iso(e.approved_at), launched_at: iso(e.launched_at), closed_at: iso(e.closed_at), soft_launched_at: iso(e.soft_launched_at), full_launched_at: iso(e.full_launched_at), results_published_at: iso(e.results_published_at),
   });
@@ -71,6 +86,7 @@ export function experimentsAdmin(deps: Deps) {
   app.get('/', async (c) => {
     const { rows } = await db.query<any>(`SELECT e.id, e.slug, e.title, e.status, e.target_n, e.minutes, e.created_by, e.updated_at, e.launched_at, e.closed_at,
         coalesce(e.design->>'format', 'survey') AS format, e.results_public, e.phase, e.protocol_version,
+        e.planned_soft_on::text AS planned_soft_on, e.planned_full_on::text AS planned_full_on, e.planned_close_on::text AS planned_close_on, e.announce_upcoming,
         jsonb_array_length(e.design->'questions') AS questions, jsonb_array_length(e.design->'conditions') AS versions,
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND NOT r.pilot) AS responses,
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND r.pilot) AS pilot,
@@ -92,9 +108,11 @@ export function experimentsAdmin(deps: Deps) {
     const design = f?.design ?? { format: body.data.format ?? 'survey', settings: { profile: false, showResults: true }, conditions: [{ id: 'a', name: 'Version A', intro: '' }], questions: [] };
     for (let i = 0; i < 50; i++) {
       const slug = i ? `${base}-${i + 1}` : base;
-      const { rows } = await db.query<{ id: string }>(`INSERT INTO experiments (slug, title, created_by, summary, question, hypotheses, analysis_plan, target_n, minutes, consent_text, thanks_text, design)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb) ON CONFLICT (slug) DO NOTHING RETURNING id`,
-        [slug, body.data.title, s.name, f?.summary ?? '', f?.question ?? '', f?.hypotheses ?? '', f?.analysis_plan ?? '', f?.target_n ?? 300, f?.minutes ?? 5, f?.consent_text ?? '', f?.thanks_text ?? '', JSON.stringify(design)]);
+      const { rows } = await db.query<{ id: string }>(`INSERT INTO experiments (slug, title, created_by, summary, question, hypotheses, analysis_plan, target_n, minutes, consent_text, thanks_text, design,
+          scientific_title, eligibility, duration_text, language, jurisdictions, launch_checklist)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18::jsonb) ON CONFLICT (slug) DO NOTHING RETURNING id`,
+        [slug, body.data.title, s.name, f?.summary ?? '', f?.question ?? '', f?.hypotheses ?? '', f?.analysis_plan ?? '', f?.target_n ?? 300, f?.minutes ?? 5, f?.consent_text ?? '', f?.thanks_text ?? '', JSON.stringify(design),
+          f?.scientific_title ?? '', f?.eligibility ?? '', f?.duration_text ?? '', f?.language ?? 'en', f?.jurisdictions ?? [], JSON.stringify((f?.launch_checklist ?? []).map((i) => ({ ...i, done: false, by: null, at: null })))]);
       if (rows[0]) {
         await log(rows[0].id, s.name, 'created');
         await audit(deps, s, 'created an experiment', body.data.title);
@@ -118,6 +136,7 @@ export function experimentsAdmin(deps: Deps) {
     const audience = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM subscriptions WHERE status = 'confirmed' AND study_invites`)).rows[0]!.n;
     const pilot = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1 AND pilot', [e.id])).rows[0]!.n;
     return c.json({ ...out(e), missing: missing(e), events: events.map((x) => ({ ...x, at: iso(x.at) })), responsesByVersion: Object.fromEntries(counts.map((r) => [r.condition, r.n])),
+      declined: (await db.query<{ n: number }>('SELECT coalesce(sum(declined), 0)::int AS n FROM experiment_starts WHERE experiment_id = $1', [e.id])).rows[0]!.n,
       amendments, invitation: invitation && { ...invitation, created_at: iso(invitation.created_at), finished_at: iso(invitation.finished_at) }, inviteAudience: audience, pilotResponses: pilot,
       fingerprintOk: e.prereg_hash ? e.prereg_hash === protocolHash(e) : null });
   });
@@ -134,6 +153,72 @@ export function experimentsAdmin(deps: Deps) {
     const sets = cols.map((k, i) => `${k} = $${i + 2}${k === 'design' ? '::jsonb' : ''}`);
     await db.query(`UPDATE experiments SET ${sets.join(', ')}, updated_at = now() WHERE id = $1`, [e.id, ...cols.map((k) => (k === 'design' ? JSON.stringify(d[k]) : d[k]))]);
     return c.json({ ok: true });
+  });
+
+  /** The plan: planned dates (plans only — nothing launches by itself), who can take part, and whether to announce it as upcoming. */
+  app.put('/:id/plan', async (c) => {
+    const e = await load(c.req.param('id'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    if (e.status === 'closed') return c.json({ error: 'wrong_status', status: e.status }, 409);
+    const body = planSchema.safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')) }, 400);
+    const d = body.data as Record<string, unknown>;
+    const next = { ...e, ...d };
+    const order = [next.planned_soft_on, next.planned_full_on, next.planned_close_on].filter(Boolean) as string[];
+    if (order.some((x, i) => i > 0 && x < order[i - 1]!)) return c.json({ error: 'invalid', fields: ['planned_dates'], message: 'The planned dates must be in order: soft launch, full launch, close.' }, 400);
+    const cols = Object.keys(d).filter((k) => (d[k] ?? null) !== (e[k] ?? null));
+    if (!cols.length) return c.json({ ok: true, changed: [] });
+    await db.query(`UPDATE experiments SET ${cols.map((k, i) => `${k} = $${i + 2}`).join(', ')}, updated_at = now() WHERE id = $1`, [e.id, ...cols.map((k) => d[k])]);
+    const s = c.get('staff');
+    await log(e.id, s.name, 'plan', `Changed: ${cols.map((k) => `${PLAN_LABEL[k]}${typeof d[k] === 'boolean' ? (d[k] ? ' (on)' : ' (off)') : k.startsWith('planned') ? ` → ${d[k] ?? 'not set'}` : ''}`).join('; ')}`);
+    await audit(deps, s, 'changed the plan of an experiment', e.title, { changed: cols });
+    return c.json({ ok: true, changed: cols });
+  });
+
+  /** Ticks (or unticks) one item of the owner's launch checklist. Who ticked it and when is recorded. */
+  app.post('/:id/checklist', async (c) => {
+    const e = await load(c.req.param('id'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const body = z.object({ id: z.string().max(30), done: z.boolean() }).strict().safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'invalid' }, 400);
+    const items = checklist(e), it = items.find((x) => x.id === body.data.id);
+    if (!it) return c.json({ error: 'not_found' }, 404);
+    const s = c.get('staff');
+    Object.assign(it, { done: body.data.done, by: body.data.done ? s.name : null, at: body.data.done ? new Date().toISOString() : null });
+    await db.query('UPDATE experiments SET launch_checklist = $2::jsonb, updated_at = now() WHERE id = $1', [e.id, JSON.stringify(items)]);
+    await log(e.id, s.name, 'checklist', `${body.data.done ? 'Confirmed' : 'Withdrew the confirmation'}: ${it.text.slice(0, 160)}`);
+    return c.json({ ok: true, items });
+  });
+
+  /** Pre-launch checks: what the platform can verify by itself, and what only the owner can confirm. */
+  app.get('/:id/checks', async (c) => {
+    const e = await load(c.req.param('id'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const items: { id: string; level: 'ok' | 'todo' | 'warn' | 'info'; text: string; hint?: string }[] = [];
+    const add = (id: string, okay: boolean, text: string, hint?: string, level: 'todo' | 'warn' = 'todo') => items.push({ id, level: okay ? 'ok' : level, text, ...(okay ? {} : { hint }) });
+    const parsed = designSchema.safeParse(e.design);
+    add('design', parsed.success, 'The study design is complete and consistent', parsed.success ? undefined : parsed.error.issues.slice(0, 3).map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
+    const d = normalise(e.design);
+    for (const m of missing(e)) add(`missing:${m}`, false, `Missing: ${m}`, 'Fill it in on the Protocol tab.');
+    if (!missing(e).length) add('complete', true, 'Description, consent text, research question, hypotheses and analysis plan are filled in');
+    add('consent', !!d.settings.consent, 'The consent screen offers an explicit choice (agree / do not agree)', 'Without it there is a single “I agree” button. Set the two labels on the Protocol tab.', 'warn');
+    const cj = d.questions.filter((q) => q.type === 'conjoint');
+    for (const q of cj) items.push({ id: `conjoint:${q.id}`, level: 'info', text: `Choice game “${q.id}”: ${q.attributes!.length} features (${q.attributes!.map((a) => a.levels.length).join(' × ')} levels), ${q.tasks} choices per person; levels drawn independently with equal probability; feature order ${q.randomizeAttributes ? 'drawn once per person and kept' : 'fixed'}; what was shown is stored with every choice` });
+    const cond = d.questions.filter((q) => q.showIf);
+    if (cond.length) items.push({ id: 'logic', level: 'info', text: `Conditional questions: ${cond.map((q) => `“${q.id}” only if “${q.showIf!.question}” is ${q.showIf!.codes?.join(' or ') ?? 'in range'}`).join('; ')}` });
+    items.push({ id: 'language', level: 'info', text: `Language: ${e.language === 'en' ? 'English' : e.language} only. The platform does not translate studies.` });
+    add('eligibility', !!e.eligibility, 'Who can take part is stated', 'Add it under Plan.', 'warn');
+    add('preview', !!e.preview_key, 'A preview link exists (so the study has been tried as a respondent sees it)', 'Create one on the Preview & share tab and go through the whole study on a computer and a phone.', 'warn');
+    add('dates', !!(e.planned_soft_on && e.planned_full_on), 'Planned soft-launch and full-launch dates are set', 'Set them under Plan. They are plans only: nothing launches by itself.', 'warn');
+    const list = checklist(e);
+    for (const it of list) items.push({ id: `owner:${it.id}`, level: it.done ? 'ok' : 'todo', text: it.text, ...(it.done ? { hint: `Confirmed by ${it.by} on ${String(it.at).slice(0, 10)}` } : { hint: 'Only you can confirm this. Tick it when it is true.' }) });
+    const approved = ['approved', 'live', 'paused', 'closed'].includes(e.status);
+    add('approval', approved, approved ? `Approved by ${e.approved_by} (a second person); the protocol is locked` : e.status === 'review' ? 'Waiting for a second person to approve it' : 'Not yet sent for review',
+      e.status === 'review' ? 'The person who sent it for review cannot approve it (four-eyes rule).' : 'Send it for review; a second person approves and the protocol is locked.');
+    if (e.prereg_hash) add('fingerprint', e.prereg_hash === protocolHash(e), 'The protocol matches its fingerprint', 'The protocol was changed outside the amendment process. Do not launch; duplicate and re-approve.');
+    const ownerOpen = list.filter((x) => !x.done).length;
+    return c.json({ items, checklist: list, ownerOpen, blocking: items.filter((i) => i.level === 'todo').length,
+      readyToLaunch: e.status === 'approved' && ownerOpen === 0 && e.prereg_hash === protocolHash(e) });
   });
 
   /** Status changes. Each checks where the study is now, who may do it, and logs the step. */
@@ -191,6 +276,9 @@ export function experimentsAdmin(deps: Deps) {
     }
     if (e.status !== 'approved') return c.json({ error: 'wrong_status', status: e.status }, 409);
     if (e.prereg_hash !== protocolHash(e)) return c.json({ error: 'protocol_changed' }, 409);
+    // The owner's checklist (ethics approval, data protection …) must be fully confirmed before any launch, pilot included.
+    const open = checklist(e).filter((x) => !x.done);
+    if (open.length) return c.json({ error: 'checklist_open', open: open.map((x) => x.text) }, 409);
     if (body.data.mode === 'soft') {
       await db.query(`UPDATE experiments SET status = 'live', phase = 'soft', launched_at = COALESCE(launched_at, now()), soft_launched_at = now(), updated_at = now() WHERE id = $1`, [e.id]);
       await log(e.id, s.name, 'launch', 'Soft launch (pilot): reachable only by its link; not listed or announced. Pilot answers are kept apart.');
@@ -209,6 +297,8 @@ export function experimentsAdmin(deps: Deps) {
     const s = c.get('staff');
     const last = (await db.query<{ amended_by: string }>('SELECT amended_by FROM experiment_amendments WHERE experiment_id = $1 ORDER BY version DESC LIMIT 1', [e.id])).rows[0];
     if (last && last.amended_by === s.name) return c.json({ error: 'second_person_required' }, 403);
+    const open = checklist(e).filter((x) => !x.done);
+    if (open.length) return c.json({ error: 'checklist_open', open: open.map((x) => x.text) }, 409);
     if (body.data.pilot === 'discard') {
       const n = (await db.query('DELETE FROM experiment_responses WHERE experiment_id = $1 AND pilot RETURNING id', [e.id])).rows.length;
       await log(e.id, s.name, 'pilot-discarded', `${n} pilot answers deleted before the full launch`);
@@ -258,9 +348,11 @@ export function experimentsAdmin(deps: Deps) {
     const s = c.get('staff');
     const title = `${e.title} (new version)`.slice(0, 140);
     for (let i = 2; i < 60; i++) {
-      const { rows } = await db.query<{ id: string }>(`INSERT INTO experiments (slug, title, summary, question, hypotheses, analysis_plan, target_n, minutes, jurisdictions, consent_text, thanks_text, design, created_by)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13) ON CONFLICT (slug) DO NOTHING RETURNING id`,
-        [`${e.slug.replace(/-v\d+$/, '')}-v${i}`, title, e.summary, e.question, e.hypotheses, e.analysis_plan, e.target_n, e.minutes, e.jurisdictions, e.consent_text, e.thanks_text, JSON.stringify(e.design), s.name]);
+      const { rows } = await db.query<{ id: string }>(`INSERT INTO experiments (slug, title, summary, question, hypotheses, analysis_plan, target_n, minutes, jurisdictions, consent_text, thanks_text, design, created_by,
+          scientific_title, eligibility, duration_text, language, launch_checklist)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18::jsonb) ON CONFLICT (slug) DO NOTHING RETURNING id`,
+        [`${e.slug.replace(/-v\d+$/, '')}-v${i}`, title, e.summary, e.question, e.hypotheses, e.analysis_plan, e.target_n, e.minutes, e.jurisdictions, e.consent_text, e.thanks_text, JSON.stringify(e.design), s.name,
+          e.scientific_title, e.eligibility, e.duration_text, e.language, JSON.stringify(checklist(e).map((x) => ({ id: x.id, text: x.text, done: false, by: null, at: null })))]);
       if (rows[0]) {
         await log(rows[0].id, s.name, 'created', `copied from ${e.slug}`);
         await audit(deps, s, 'duplicated an experiment', e.title);
@@ -294,11 +386,12 @@ export function experimentsAdmin(deps: Deps) {
     const v = Number(c.req.query('version')) || null;
     const rows = all.filter((r) => (pilotWanted ? true : !r.pilot) && (!v || r.protocol_version === v));
     const by = c.req.query('by');
-    const a = analyse(e.design as Design, rows, { clean: c.req.query('clean') === '1', by: by && /^p_[a-z]+$/.test(by) ? by : undefined });
+    // Choice-game effects (AMCE) are only estimated from the minimum number of respondents on — the same threshold as for any public figure.
+    const a = analyse(e.design as Design, rows, { clean: c.req.query('clean') === '1', by: by && /^p_[a-z]+$/.test(by) ? by : undefined, amceMin: cfg.registryCellMin });
     const versionsUsed = [...new Set(all.map((r) => r.protocol_version))].sort();
     const daily: Record<string, number> = {};
     for (const r of rows) daily[r.submitted_on] = (daily[r.submitted_on] ?? 0) + 1;
-    return c.json({ ...a, findings: keyFindings(a), target: e.target_n, format: normalise(e.design).format, profile: normalise(e.design).settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
+    return c.json({ ...a, minN: cfg.registryCellMin, findings: keyFindings(a), target: e.target_n, format: normalise(e.design).format, profile: normalise(e.design).settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
       pilot: { included: pilotWanted, count: all.filter((r) => r.pilot).length }, protocolVersions: versionsUsed, protocolVersion: v });
   });
 
@@ -311,7 +404,17 @@ export function experimentsAdmin(deps: Deps) {
     const rows = await respRows(e.id);
     const sum = (xs: { n: number }[]) => xs.reduce((a, x) => a + x.n, 0);
     const sources = [...new Set([...starts.map((s) => s.source), ...rows.map((r) => r.source ?? 'direct')])].sort();
-    const flags = ['speeder', 'straightline', 'failed_check'];
+    const flags = ['speeder', 'straightline', 'same_choice', 'failed_check'];
+    // The soft launch shows the pilot's numbers; afterwards the main study's.
+    const scopePilot = e.phase === 'soft';
+    const main = rows.filter((r) => !!r.pilot === scopePilot);
+    const reached = new Map((await db.query<{ screen: string; n: number }>('SELECT screen, n FROM experiment_screens WHERE experiment_id = $1 AND pilot = $2', [e.id, scopePilot])).rows.map((r) => [r.screen, r.n]));
+    const funnel = funnelScreens(d).map((x) => ({ ...x, reached: x.screen === 'completed' ? main.length : reached.get(x.screen) ?? 0 }));
+    const bands = main.map((r) => Number(r.meta?.durationBucketSec)).filter((x) => Number.isFinite(x) && x > 0).sort((x, y) => x - y);
+    const BANDS = [0, 30, 60, 120, 300, 600, 1200, 1800, 3600];
+    const medianUpTo = bands.length ? bands[Math.floor((bands.length - 1) / 2)]! : null;
+    const breakdowns = (d.settings.breakdowns ?? []).map((id) => d.questions.find((q) => q.id === id)).filter((q): q is NonNullable<typeof q> => !!q).map((q) => ({ id: q.id, label: q.label || q.prompt,
+      options: q.options!.map((o) => ({ code: o.code, label: o.label, n: main.filter((r) => r.answers?.[q.id] === o.code).length })) }));
     const days: Record<string, { started: number; completed: number }> = {};
     for (const s of starts) (days[s.day] ??= { started: 0, completed: 0 }).started += s.n;
     for (const r of rows) (days[r.submitted_on] ??= { started: 0, completed: 0 }).completed += 1;
@@ -325,6 +428,11 @@ export function experimentsAdmin(deps: Deps) {
       channels: { web: rows.filter((r) => r.meta?.channel !== 'app').length, app: rows.filter((r) => r.meta?.channel === 'app').length },
       daily: Object.entries(days).sort().map(([day, x]) => ({ day, ...x })),
       pace: { last7, perDay: Math.round((last7 / 7) * 10) / 10, daysToTarget: last7 && remaining ? Math.ceil(remaining / (last7 / 7)) : null },
+      scope: scopePilot ? 'pilot' : 'main', declined: (await db.query<{ n: number }>('SELECT coalesce(sum(declined), 0)::int AS n FROM experiment_starts WHERE experiment_id = $1', [e.id])).rows[0]!.n,
+      funnel, breakdowns,
+      // Time is stored in rough bands only, so the median is a band: "between X and Y".
+      duration: medianUpTo ? { n: bands.length, fromSec: BANDS[BANDS.indexOf(medianUpTo) - 1] ?? 0, toSec: medianUpTo, plannedMinutes: e.minutes } : null,
+      planned: { soft: e.planned_soft_on, full: e.planned_full_on, close: e.planned_close_on },
     });
   });
 
@@ -458,10 +566,10 @@ export function experimentsAdmin(deps: Deps) {
     const rows = (await respRows(e.id)).sort(() => Math.random() - 0.5);
     const vname = Object.fromEntries(d.conditions.map((v) => [v.id, v.name]));
     const respCols = [{ header: 'Respondent', key: 'code', width: 11 }, { header: 'Version', key: 'version', width: 22 }, { header: 'Month', key: 'month', width: 10 },
-      { header: 'Link', key: 'source', width: 12 }, { header: 'Channel', key: 'channel', width: 10 }, { header: 'Time taken (s, rounded)', key: 'dur', width: 12 }, { header: 'Quality flags', key: 'quality', width: 20 },
+      { header: 'Link', key: 'source', width: 12 }, { header: 'Channel', key: 'channel', width: 10 }, { header: 'Time taken (s, rounded)', key: 'dur', width: 12 }, { header: 'Quality flags', key: 'quality', width: 20 }, { header: 'Pilot (1/0)', key: 'pilot', width: 8 }, { header: 'Protocol version', key: 'pv', width: 8 },
       ...qs.map((q) => ({ header: `${q.id}: ${q.prompt}`.slice(0, 120), key: q.id, width: q.type === 'longtext' ? 60 : 30 }))];
     const responses = rows.map((r) => ({ code: r.code ?? '', version: vname[r.condition] ?? r.condition, month: r.submitted_on.slice(0, 7), source: r.source ?? 'direct', channel: r.meta?.channel ?? '',
-      dur: r.meta?.durationBucketSec ?? '', quality: (r.quality ?? []).join('; '), ...Object.fromEntries(qs.map((q) => [q.id, display(q, r.answers[q.id])])) }));
+      dur: r.meta?.durationBucketSec ?? '', quality: (r.quality ?? []).join('; '), pilot: r.pilot ? 1 : 0, pv: r.protocol_version, ...Object.fromEntries(qs.map((q) => [q.id, display(q, r.answers[q.id])])) }));
     const sheets: { name: string; rows: Record<string, unknown>[]; columns: { header: string; key: string; width?: number }[] }[] = [{ name: 'Respondents', rows: responses, columns: respCols }];
     for (const q of d.questions.filter((q) => q.type === 'maxdiff')) {
       sheets.push({ name: `Best-worst ${q.id}`.slice(0, 31), rows: rows.flatMap((r) => ((r.answers[q.id] ?? []) as any[]).map((t, i) => ({ code: r.code, version: vname[r.condition], set: i + 1, items: t.set.join(' '), best: t.best, worst: t.worst }))),
@@ -469,10 +577,10 @@ export function experimentsAdmin(deps: Deps) {
     }
     for (const q of d.questions.filter((q) => q.type === 'conjoint' || q.type === 'cards')) {
       const long = rows.flatMap((r) => ((r.answers[q.id] ?? []) as any[]).flatMap((t, i) => q.type === 'conjoint'
-        ? (['a', 'b'] as const).map((side) => ({ code: r.code, version: vname[r.condition], task: i + 1, profile: side.toUpperCase(), chosen: t.choice === side ? 1 : 0, ...t[side] }))
+        ? (['a', 'b'] as const).map((side) => ({ code: r.code, version: vname[r.condition], pilot: r.pilot ? 1 : 0, task: i + 1, profile: side.toUpperCase(), chosen: t.choice === side ? 1 : 0, order: (t.order ?? q.attributes!.map((a) => a.code)).join(' '), ms: t.ms ?? '', ...t[side] }))
         : [{ code: r.code, version: vname[r.condition], card: i + 1, answer: t.answer, ms: t.ms ?? '', ...t.levels }]));
       sheets.push({ name: `${q.type === 'conjoint' ? 'Choices' : 'Cards'} ${q.id}`.slice(0, 31), rows: long, columns: [{ header: 'Respondent', key: 'code', width: 11 }, { header: 'Version', key: 'version', width: 20 },
-        ...(q.type === 'conjoint' ? [{ header: 'Task', key: 'task' }, { header: 'Profile', key: 'profile' }, { header: 'Chosen (1/0)', key: 'chosen' }] : [{ header: 'Card', key: 'card' }, { header: 'Answer (code)', key: 'answer' }, { header: 'Time (ms)', key: 'ms' }]),
+        ...(q.type === 'conjoint' ? [{ header: 'Pilot (1/0)', key: 'pilot' }, { header: 'Task', key: 'task' }, { header: 'Profile', key: 'profile' }, { header: 'Chosen (1/0)', key: 'chosen' }, { header: 'Feature order shown (codes)', key: 'order', width: 44 }, { header: 'Time for the task (ms)', key: 'ms', width: 14 }] : [{ header: 'Card', key: 'card' }, { header: 'Answer (code)', key: 'answer' }, { header: 'Time (ms)', key: 'ms' }]),
         ...q.attributes!.map((a) => ({ header: `${a.label} (code)`, key: a.code, width: 18 }))] });
     }
     const a = analyse(d, rows);
@@ -485,21 +593,18 @@ export function experimentsAdmin(deps: Deps) {
       else if (pv.attributes) for (const at of pv.attributes) for (const l of at.levels) summary.push({ q: q.id, prompt: q.prompt, version: pv.name, answer: `${at.label}: ${l.label}`, n: q.type === 'conjoint' ? l.shown : l.cards, pct: q.type === 'conjoint' ? l.pct : l.options?.[0]?.pct, ci: q.type === 'conjoint' ? `${l.lo}–${l.hi} (% chosen)` : `% “${l.options?.[0]?.label}”`, answered: pv.answered });
       else summary.push({ q: q.id, prompt: q.prompt, version: pv.name, answer: 'free text: see Respondents', n: pv.answered, pct: '', ci: '', answered: pv.answered });
     }
-    const codebook = qs.flatMap((q) => (q.options?.length ? q.options.map((o) => ({ q: q.id, type: q.type, prompt: q.prompt, code: o.code, label: o.label }))
-      : q.attributes ? q.attributes.flatMap((at) => at.levels.map((l) => ({ q: q.id, type: q.type, prompt: `${q.prompt} · ${at.label}`, code: `${at.code}=${l.code}`, label: l.label })))
-      : q.statements ? q.statements.map((st) => ({ q: q.id, type: q.type, prompt: q.prompt, code: st.code, label: `${st.label} (${q.scale!.min}–${q.scale!.max})` }))
-      : [{ q: q.id, type: q.type, prompt: q.prompt, code: q.scale ? `${q.scale.min}–${q.scale.max}` : '', label: q.scale ? `${q.scale.minLabel ?? ''} … ${q.scale.maxLabel ?? ''}` : '' }]));
+    const codebook = codebookRows(d);
     const history = (await db.query<any>(`SELECT at::text AS at, actor, action, note FROM experiment_events WHERE experiment_id = $1 ORDER BY at, id`, [e.id])).rows;
     const col = (header: string, key: string, width?: number) => ({ header, key, width });
     sheets.push(
       { name: 'Summary', rows: summary, columns: [col('Question', 'q', 10), col('Question text', 'prompt', 50), col('Version', 'version', 20), col('Answer', 'answer', 34), col('Count / mean', 'n', 14), col('%', 'pct', 8), col('95% CI / note', 'ci', 18), col('Answered', 'answered', 10)] },
-      { name: 'Codebook', rows: codebook, columns: [col('Question', 'q', 10), col('Type', 'type', 10), col('Question text', 'prompt', 50), col('Code', 'code', 16), col('Label', 'label', 40)] },
+      { name: 'Codebook', rows: codebook, columns: [col('Variable', 'variable', 26), col('Question', 'q', 12), col('Name', 'name', 30), col('Type', 'type', 10), col('Question text', 'prompt', 50), col('Code', 'code', 16), col('Label', 'label', 40)] },
       { name: 'Change log', rows: history, columns: [col('When', 'at', 22), col('Who', 'actor', 18), col('What', 'action', 18), col('Note', 'note', 60)] },
     );
     const file = await workbook(`aipolicy Research: ${e.title}`, [
       `${rows.length} responses of a target of ${e.target_n}. Format: ${d.format}. Versions: ${d.conditions.map((v) => `${v.name} (${rows.filter((r) => r.condition === v.id).length})`).join(', ')}.`,
       'Rows are shuffled and dates are given by month only. Respondent codes are random and cannot be linked to a person.',
-      'Quality flags: speeder (under a third of the planned time), straightline (identical answers across a grid, deck or choice game), failed_check (attention check).',
+      'Quality flags: speeder (under a third of the planned time), straightline (identical answers across a grid, deck or choice game), same_choice (the same side chosen in every task of a choice game), failed_check (attention check).',
       e.prereg_hash ? `Pre-registered protocol fingerprint (SHA-256): ${e.prereg_hash}` : 'Protocol not yet locked by pre-registration.',
     ], sheets);
     await audit(deps, c.get('staff'), 'downloaded experiment responses (Excel)', e.title, { rows: rows.length });
@@ -513,7 +618,7 @@ export function experimentsAdmin(deps: Deps) {
     const d = normalise(e.design);
     const qs = allQuestions(d).filter((q) => !['info', 'story', 'conjoint', 'cards', 'maxdiff'].includes(q.type));
     const rows = (await respRows(e.id)).sort(() => Math.random() - 0.5);
-    const cols = ['respondent', 'version', 'submitted_month', 'source', 'channel', 'duration_bucket_sec', 'flag_speeder', 'flag_straightline', 'flag_failed_check'];
+    const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'submitted_month', 'source', 'channel', 'duration_bucket_sec', 'flag_speeder', 'flag_straightline', 'flag_same_choice', 'flag_failed_check'];
     for (const q of qs) {
       if (q.type === 'multi') for (const o of q.options ?? []) cols.push(`${q.id}__${o.code}`);
       else if (q.type === 'ranking') for (const o of q.options ?? []) cols.push(`${q.id}__rank_${o.code}`);
@@ -524,7 +629,7 @@ export function experimentsAdmin(deps: Deps) {
     const cell = (v: unknown) => { const s = v == null ? '' : String(v); return /[",\n\r]|^[=+\-@\t]/.test(s) ? `"${(/^[=+\-@\t]/.test(s) ? "'" : '') + s.replace(/"/g, '""')}"` : s; };
     const lines = rows.map((r) => {
       const fl = r.quality ?? [];
-      const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, submitted_month: r.submitted_on.slice(0, 7), source: r.source ?? 'direct', channel: r.meta?.channel ?? '', duration_bucket_sec: r.meta?.durationBucketSec ?? '',
+      const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, flag_same_choice: fl.includes('same_choice') ? 1 : 0, submitted_month: r.submitted_on.slice(0, 7), source: r.source ?? 'direct', channel: r.meta?.channel ?? '', duration_bucket_sec: r.meta?.durationBucketSec ?? '',
         flag_speeder: fl.includes('speeder') ? 1 : 0, flag_straightline: fl.includes('straightline') ? 1 : 0, flag_failed_check: fl.includes('failed_check') ? 1 : 0 };
       for (const q of qs) {
         const v = r.answers[q.id];
@@ -540,5 +645,41 @@ export function experimentsAdmin(deps: Deps) {
     return c.body([cols.join(','), ...lines].join('\r\n') + '\r\n', 200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-experiment-${e.slug}-${new Date().toISOString().slice(0, 10)}.csv"` });
   });
 
+  /** Task-level CSV for choice games: two rows per task (one per profile), with everything that was shown — the format AMCE software expects. */
+  app.get('/:id/tasks.csv', async (c) => {
+    const e = await load(c.req.param('id'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const d = normalise(e.design);
+    const games = d.questions.filter((q) => q.type === 'conjoint');
+    if (!games.length) return c.json({ error: 'no_choice_game' }, 404);
+    const rows = (await respRows(e.id)).sort(() => Math.random() - 0.5);
+    const attrs = [...new Set(games.flatMap((q) => q.attributes!.map((a) => a.code)))];
+    const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'question', 'task', 'profile', 'profile_label', 'chosen', 'task_ms', 'attribute_order', ...attrs, ...attrs.map((a) => `${a}__position`), 'flag_speeder', 'flag_same_choice'];
+    const lines: string[] = [];
+    for (const r of rows) for (const q of games) ((r.answers[q.id] ?? []) as any[]).forEach((t, i) => {
+      const order: string[] = t.order ?? q.attributes!.map((a) => a.code);
+      for (const side of ['a', 'b'] as const) {
+        const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, question: q.id, task: i + 1, profile: side.toUpperCase(),
+          profile_label: q.profileLabels?.[side] ?? `Profile ${side.toUpperCase()}`, chosen: t.choice === side ? 1 : 0, task_ms: t.ms ?? '', attribute_order: order.join(' '),
+          flag_speeder: (r.quality ?? []).includes('speeder') ? 1 : 0, flag_same_choice: (r.quality ?? []).includes('same_choice') ? 1 : 0 };
+        for (const a of attrs) { rec[a] = t[side][a] ?? ''; rec[`${a}__position`] = order.indexOf(a) >= 0 ? order.indexOf(a) + 1 : ''; }
+        lines.push(cols.map((k) => csvCell(rec[k])).join(','));
+      }
+    });
+    await audit(deps, c.get('staff'), 'downloaded experiment choice tasks', e.title, { rows: lines.length });
+    return c.body([cols.join(','), ...lines].join('\r\n') + '\r\n', 200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-experiment-${e.slug}-tasks-${new Date().toISOString().slice(0, 10)}.csv"` });
+  });
+
+  /** The codebook as CSV: every variable of the data files, its question text, codes and labels. */
+  app.get('/:id/codebook.csv', async (c) => {
+    const e = await load(c.req.param('id'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const cols = ['variable', 'q', 'name', 'type', 'prompt', 'code', 'label'];
+    const lines = codebookRows(normalise(e.design)).map((r) => cols.map((k) => csvCell((r as Record<string, unknown>)[k])).join(','));
+    return c.body([cols.join(','), ...lines].join('\r\n') + '\r\n', 200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-experiment-${e.slug}-codebook.csv"` });
+  });
+
   return app;
 }
+
+const csvCell = (v: unknown) => { const s = v == null ? '' : String(v); return /[",\n\r]|^[=+\-@\t]/.test(s) ? `"${(/^[=+\-@\t]/.test(s) ? "'" : '') + s.replace(/"/g, '""')}"` : s; };

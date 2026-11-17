@@ -8,14 +8,38 @@ import { Component, Fragment } from 'preact';
 import T from '../content/experiment-runner.json';
 import { API_BASE, apiEnabled, apiPost } from '../lib/api.js';
 import { publicOrigin } from '../lib/app-mode.js';
+import Pictogram from './ExperimentIcons.jsx';
 import '../styles/experiment-runner.css';
 
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 const query = () => (typeof location === 'undefined' ? new URLSearchParams() : new URLSearchParams(location.search));
+const fmtDay = (d) => { try { return new Date(`${d}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return d; } };
+const STORE = 'aipolicy_study_progress';       // this tab only (sessionStorage): lets someone reload without losing their place
+const RESUME_MS = 150 * 60_000;                // a little under the server's limit for one sitting
+
+/** Plain text as written, with light typography only: a short first line becomes the heading, short lines ending in
+ *  ":" or "?" become sub-headings. No word is added, removed or moved. */
+function Rich({ text, heading = true, class: cls }) {
+  const blocks = String(text || '').split(/\n{2,}/).map((b) => b.split('\n'));
+  return (
+    <div class={cls}>
+      {blocks.map((lines, bi) => (
+        <p>{lines.map((line, li) => {
+          const head = heading && bi === 0 && li === 0 && lines.length + blocks.length > 2 && line.length < 70 && !/[.:]$/.test(line);
+          const sub = !head && lines.length > 1 && li === 0 && line.length < 70 && /[:?]$/.test(line);
+          return <>{li > 0 && <br />}{head ? <strong class="xr-rich__h">{line}</strong> : sub ? <strong>{line}</strong> : line}</>;
+        })}</p>
+      ))}
+    </div>
+  );
+}
+/** "Scenario. Scenario. Question?" → the sentences before the final question, and the question. Same words, same order. */
+const splitCase = (prompt) => { const m = /^([\s\S]*[.!])\s+([^.!?]+\?)\s*$/.exec(prompt); return m ? { scenario: m[1], ask: m[2] } : null; };
+
 const empty = (v) => v === undefined || v === '' || v === null || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
 
 export default class ExperimentRunner extends Component {
-  state = { list: [], results: [], study: null, step: 'list', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, started: 0, copied: false, loading: true };
+  state = { list: [], results: [], upcoming: [], paused: [], resumed: false, study: null, step: 'list', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, started: 0, copied: false, loading: true };
 
   async componentDidMount() {
     document.addEventListener('keydown', this.onKey);
@@ -26,24 +50,83 @@ export default class ExperimentRunner extends Component {
     const slug = (q.get('s') || '').replace(/[^a-z0-9-]/g, '').slice(0, 120);
     try {
       const res = await fetch(`${API_BASE}/v1/experiments`, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-      if (res.ok) { const d = await res.json(); this.setState({ list: d.items || [], results: d.results || [] }); }
+      if (res.ok) { const d = await res.json(); this.setState({ list: d.items || [], results: d.results || [], upcoming: d.upcoming || [], paused: d.paused || [] }); }
     } catch { /* offline: show nothing */ }
     // A link to one study opens it straight away. Soft-launched (pilot) studies are not listed, so the link is tried even
     // when the study is not in the list; the server answers 404 for anything that is not open.
-    if (slug) return this.start(slug);
+    if (slug) return this.restore(slug) || this.start(slug);
     this.setState({ loading: false });
+  }
+
+  // ---------------------------------------------------------------- reload-safe progress (this tab only) and drop-off counts
+  /** After a reload: pick up where the person was, with the same start token, instead of starting a second time. */
+  restore(slug) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORE) || 'null');
+      if (!saved || saved.study?.slug !== slug || Date.now() - saved.started > RESUME_MS || !['consent', 'questions'].includes(saved.step)) return false;
+      this.times = saved.times; this.taskMs = saved.taskMs; this.reached = new Set(saved.reached || []);
+      this.setState({ loading: false, study: saved.study, step: saved.step, i: saved.i, sub: saved.sub, answers: saved.answers, touched: saved.touched, started: saved.started, error: '', done: null, resumed: saved.step === 'questions' });
+      return true;
+    } catch { return false; }
+  }
+  persist() {
+    if (this.previewKey !== undefined && this.previewKey !== null) return;
+    try {
+      const { study, step, i, sub, answers, touched, started } = this.state;
+      if (study && (step === 'consent' || step === 'questions' || step === 'sending')) sessionStorage.setItem(STORE, JSON.stringify({ study, step: step === 'sending' ? 'questions' : step, i, sub, answers, touched, started, times: this.times, taskMs: this.taskMs, reached: [...(this.reached || [])] }));
+      else if (step === 'done' || step === 'declined') sessionStorage.removeItem(STORE);
+    } catch { /* storage unavailable: the study still works, a reload starts again */ }
+  }
+  /** Tells the server, once, that this screen was reached: an anonymous count for the drop-off table. Never in a preview. */
+  reach(screen) {
+    const s = this.state.study;
+    if (!s || this.previewKey || !screen) return;
+    this.reached ??= new Set();
+    if (this.reached.has(screen)) return;
+    this.reached.add(screen);
+    apiPost(`/v1/experiments/${encodeURIComponent(s.slug)}/progress`, { token: s.token, screen });
+  }
+  componentDidUpdate() {
+    const { study, step, i, sub } = this.state;
+    if (study && step === 'questions') {
+      const p = this.pages()[i];
+      if (p && !p.intro) this.reach(p.type === 'conjoint' ? `${p.id}#${Math.min(sub, p.tasks.length - 1) + 1}` : p.id);
+    }
+    this.persist();
+  }
+  setSlug(slug) {
+    try { const u = new URL(location.href); if (slug) u.searchParams.set('s', slug); else u.searchParams.delete('s'); history.replaceState(null, '', u); } catch { /* not in a browser */ }
+  }
+  toList() { this.setSlug(null); try { sessionStorage.removeItem(STORE); } catch { /* nothing stored */ } this.setState({ step: 'list', study: null, error: '', done: null, resumed: false }); }
+  async decline() {
+    const s = this.state.study;
+    if (!this.previewKey) apiPost(`/v1/experiments/${encodeURIComponent(s.slug)}/decline`, { token: s.token });
+    this.setState({ step: 'declined', answers: {}, touched: {} });
+    this.focusTop();
   }
 
   async start(slug, previewKey, version) {
     const r = previewKey
       ? await apiPost(`/v1/experiments/preview/${encodeURIComponent(previewKey)}/start${version ? `?version=${encodeURIComponent(version)}` : ''}`, {})
       : await apiPost(`/v1/experiments/${encodeURIComponent(slug)}/start`, this.src ? { source: this.src } : {});
-    if (!r.ok) return this.setState({ loading: false, step: 'done', done: null, error: r.status === 410 ? T.full : r.status === 404 ? T.closed : T.error });
+    if (!r.ok) return this.setState({ loading: false, step: 'done', done: null, error: r.data?.error === 'paused' ? T.paused : r.data?.error === 'not_open_yet' ? (r.data.opens_on ? fill(T.notOpenYetDate, { date: fmtDay(r.data.opens_on) }) : T.notOpenYet) : r.status === 410 ? T.full : r.status === 404 ? T.closed : T.error });
     this.previewKey = previewKey;
-    this.setState({ loading: false, study: r.data, step: 'consent', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, started: Date.now() });
+    this.times = undefined; this.taskMs = undefined; this.reached = new Set();
+    if (!previewKey) this.setSlug(slug);
+    this.setState({ loading: false, study: r.data, step: 'consent', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, resumed: false, started: Date.now() });
     this.focusTop();
   }
-  focusTop() { requestAnimationFrame(() => setTimeout(() => document.querySelector('.xr [data-focus]')?.focus({ preventScroll: false }), 30)); }
+  /** Moves focus to the new screen's heading and brings the top of the study into view (a short screen after a long
+   *  one would otherwise leave the person looking at the page footer). */
+  focusTop() {
+    requestAnimationFrame(() => setTimeout(() => {
+      document.querySelector('.xr [data-focus]')?.focus({ preventScroll: true });
+      const box = document.querySelector('.xr');
+      if (!box) return;
+      const top = box.getBoundingClientRect().top;
+      if (top < 70 || top > window.innerHeight * 0.45) window.scrollTo({ top: Math.max(0, top + window.scrollY - 92), behavior: 'auto' });
+    }, 30));
+  }
 
   // Card game shortcuts: keys 1, 2, 3 … answer the current card wherever focus is (except in a text field).
   onKey = (e) => {
@@ -115,11 +198,12 @@ export default class ExperimentRunner extends Component {
       if (q.type === 'slider' && !this.state.touched[q.id]) continue;
       if (!empty(v)) answers[q.id] = v;
       if (q.type === 'cards' && q.timed && this.times?.[q.id]) answers[`${q.id}__ms`] = q.tasks.map((_, i) => Math.round(this.times[q.id][i] ?? 0));
+      if (q.type === 'conjoint' && this.taskMs?.[q.id]) answers[`${q.id}__ms`] = q.tasks.map((_, i) => Math.round(this.taskMs[q.id][i] ?? 0));
     }
     const url = this.previewKey ? `/v1/experiments/preview/${encodeURIComponent(this.previewKey)}/responses` : `/v1/experiments/${encodeURIComponent(s.slug)}/responses`;
     const r = await apiPost(url, { token: s.token, answers, meta: { channel: this.props.channel === 'app' ? 'app' : 'web', durationSec: Math.round((Date.now() - this.state.started) / 1000) } });
     if (r.ok) { this.setState({ step: 'done', done: r.data, error: '' }); this.focusTop(); return; }
-    this.setState({ step: 'questions', error: r.status === 410 ? T.closed : T.error });
+    this.setState({ step: 'questions', error: r.data?.error === 'paused' ? T.paused : r.status === 410 ? T.closed : T.error });
   }
 
   async share() {
@@ -133,8 +217,16 @@ export default class ExperimentRunner extends Component {
     const opt = (type, value, checked, onChange, label) => (
       <label class="xr-opt"><input type={type} name={q.id} value={value} checked={checked} onChange={onChange} /><span>{label}</span></label>
     );
-    const legend = <legend data-focus tabIndex={-1} class="xr-prompt">{q.prompt}{q.required === false && <span class="xr-muted"> ({T.optional})</span>}</legend>;
-    if (q.type === 'info') return <div class="xr-intro" data-focus tabIndex={-1}><strong class="xr-prompt" style="display:block">{q.prompt}</strong>{q.help && <p>{q.help}</p>}</div>;
+    const optional = q.required === false && this.state.study.markOptional !== false && <span class="xr-muted"> ({T.optional})</span>;
+    const cs = q.caseCard ? splitCase(q.prompt) : null;
+    // A "case card" shows the scenario sentences in a card and the final question below it — the same words in the same order.
+    const legend = cs
+      ? <legend data-focus tabIndex={-1} class="xr-prompt xr-prompt--case"><span class="xr-case">{q.icon && <Pictogram name={q.icon} size={52} />}<span>{cs.scenario}</span></span><span class="xr-ask">{cs.ask}{optional}</span></legend>
+      : <legend data-focus tabIndex={-1} class="xr-prompt">{q.icon && <span class="xr-prompt__pic"><Pictogram name={q.icon} /></span>}{q.prompt}{optional}</legend>;
+    const cards = q.display === 'cards', track = q.display === 'track' && q.type === 'single';
+    if (q.type === 'info') return q.help
+      ? <div class="xr-intro" data-focus tabIndex={-1}><strong class="xr-prompt" style="display:block">{q.prompt}</strong><p>{q.help}</p></div>
+      : <div class="xr-intro xr-intro--text" data-focus tabIndex={-1}>{q.prompt}</div>;
     if (q.type === 'conjoint') return this.renderConjoint(q);
     if (q.type === 'cards') return this.renderCards(q);
     if (q.type === 'story') return this.renderStory(q);
@@ -143,8 +235,10 @@ export default class ExperimentRunner extends Component {
       <fieldset class="xr-q">
         {legend}
         {q.help && <p class="xr-muted">{q.help}</p>}
-        {q.type === 'single' && q.options.map((o) => opt('radio', o.code, v === o.code, () => this.set(q.id, o.code), o.label))}
-        {q.type === 'multi' && q.options.map((o) => opt('checkbox', o.code, (v || []).includes(o.code), (e) => this.set(q.id, e.currentTarget.checked ? [...(v || []), o.code] : (v || []).filter((x) => x !== o.code)), o.label))}
+        {q.type === 'single' && track && this.renderTrack(q, v)}
+        {(q.type === 'single' || q.type === 'multi') && cards && this.renderOptionCards(q, v)}
+        {q.type === 'single' && !track && !cards && q.options.map((o) => opt('radio', o.code, v === o.code, () => this.set(q.id, o.code), o.label))}
+        {q.type === 'multi' && !cards && q.options.map((o) => opt('checkbox', o.code, (v || []).includes(o.code), (e) => this.set(q.id, e.currentTarget.checked ? [...(v || []), o.code] : (v || []).filter((x) => x !== o.code)), o.label))}
         {q.type === 'scale' && (q.style === 'faces' || q.style === 'stars' ? this.renderIcons(q, v) : this.renderScale(q, v, (n) => this.set(q.id, n), q.id))}
         {q.type === 'allocation' && this.renderAllocation(q, v || {})}
         {q.type === 'sort' && this.renderSort(q, v || {})}
@@ -160,10 +254,11 @@ export default class ExperimentRunner extends Component {
         {q.type === 'ranking' && this.renderRanking(q, v || q.options.map((o) => o.code))}
         {q.type === 'matrix' && (
           <div class="xr-matrix">
+            {(q.scale.minLabel || q.scale.maxLabel) && <p class="xr-legend" aria-hidden="true"><span><b>{q.scale.min}</b> {q.scale.minLabel}</span><span class="xr-legend__line" /><span>{q.scale.maxLabel} <b>{q.scale.max}</b></span></p>}
             {q.statements.map((st) => (
               <fieldset class="xr-matrix__row">
-                <legend class="xr-matrix__label">{st.label}</legend>
-                {this.renderScale(q, v?.[st.code], (n) => this.set(q.id, { ...(v || {}), [st.code]: n }), `${q.id}-${st.code}`)}
+                <legend class="visually-hidden">{st.label}</legend>
+                <div class="xr-matrix__grid"><span class="xr-matrix__label" aria-hidden="true">{st.label}</span>{this.renderScale(q, v?.[st.code], (n) => this.set(q.id, { ...(v || {}), [st.code]: n }), `${q.id}-${st.code}`, true)}</div>
               </fieldset>
             ))}
           </div>
@@ -171,6 +266,37 @@ export default class ExperimentRunner extends Component {
         {q.type === 'text' && <input class="xr-input" maxLength={300} value={v || ''} onInput={(e) => this.set(q.id, e.currentTarget.value)} aria-label={q.prompt} />}
         {q.type === 'longtext' && <textarea class="xr-input" rows={5} maxLength={3000} value={v || ''} onInput={(e) => this.set(q.id, e.currentTarget.value)} aria-label={q.prompt} />}
       </fieldset>
+    );
+  }
+
+  /** Ordered answers as positions on one track, every position labelled. Options marked "separate" (prefer not to answer) sit apart. */
+  renderTrack(q, v) {
+    const on = q.options.filter((o) => !o.separate), apart = q.options.filter((o) => o.separate);
+    return (
+      <>
+        <div class="xr-track" style={`--n:${on.length}`}>
+          {on.map((o) => <label class={`xr-track__pos${v === o.code ? ' is-on' : ''}`}><input type="radio" name={q.id} value={o.code} checked={v === o.code} onChange={() => this.set(q.id, o.code)} /><span class="xr-track__dot" aria-hidden="true" /><span class="xr-track__label">{o.label}</span></label>)}
+        </div>
+        {apart.map((o) => <label class="xr-opt xr-opt--apart"><input type="radio" name={q.id} value={o.code} checked={v === o.code} onChange={() => this.set(q.id, o.code)} /><span>{o.label}</span></label>)}
+      </>
+    );
+  }
+
+  /** Answer options as cards with a pictogram. One choice (radio) or several (checkbox): the mark in the corner shows which. */
+  renderOptionCards(q, v) {
+    const multi = q.type === 'multi', picked = (c) => (multi ? (v || []).includes(c) : v === c);
+    const toggle = (c, on) => this.set(q.id, multi ? (on ? [...(v || []), c] : (v || []).filter((x) => x !== c)) : c);
+    return (
+      <div class={`xr-ocards${multi ? ' xr-ocards--multi' : ''}`} style={`--n:${Math.min(q.options.length, 4)}`}>
+        {q.options.map((o) => (
+          <label class={`xr-ocard${picked(o.code) ? ' is-on' : ''}`}>
+            <input type={multi ? 'checkbox' : 'radio'} name={q.id} value={o.code} checked={picked(o.code)} onChange={(e) => toggle(o.code, e.currentTarget.checked)} />
+            <span class="xr-ocard__mark" aria-hidden="true" />
+            {o.icon && <Pictogram name={o.icon} />}
+            <span class="xr-ocard__label">{o.label}</span>
+          </label>
+        ))}
+      </div>
     );
   }
 
@@ -269,16 +395,16 @@ export default class ExperimentRunner extends Component {
     );
   }
 
-  renderScale(q, v, onPick, name) {
+  renderScale(q, v, onPick, name, noEnds) {
     const n = q.scale.max - q.scale.min + 1, short = n <= 7;
     return (
       <div class="xr-scale">
         <div class={`xr-scale__row${short ? ' is-one-line' : ''}`} style={short ? `grid-template-columns:repeat(${n}, 1fr)` : undefined}>
           {Array.from({ length: n }, (_, k) => q.scale.min + k).map((x) => (
-            <label class={`xr-num${v === x ? ' is-on' : ''}`}><input type="radio" name={name} value={x} checked={v === x} onChange={() => onPick(x)} /><span>{x}</span></label>
+            <label class={`xr-num${v === x ? ' is-on' : ''}`}><input type="radio" name={name} value={x} checked={v === x} onChange={() => onPick(x)} aria-label={x === q.scale.min && q.scale.minLabel ? `${x} — ${q.scale.minLabel}` : x === q.scale.max && q.scale.maxLabel ? `${x} — ${q.scale.maxLabel}` : String(x)} /><span>{x}</span></label>
           ))}
         </div>
-        <div class="xr-row xr-small"><span class="xr-muted">{q.scale.minLabel}</span><span class="xr-muted">{q.scale.maxLabel}</span></div>
+        {!noEnds && <div class="xr-row xr-small xr-ends"><span class="xr-muted">{q.scale.minLabel}</span><span class="xr-muted">{q.scale.maxLabel}</span></div>}
       </div>
     );
   }
@@ -303,24 +429,37 @@ export default class ExperimentRunner extends Component {
 
   renderConjoint(q) {
     const v = this.state.answers[q.id] || [], t = Math.min(this.state.sub, q.tasks.length - 1), task = q.tasks[t];
+    const name = { a: q.profileLabels?.a ?? T.profileA, b: q.profileLabels?.b ?? T.profileB };
+    // Time for each task: from the moment it is shown to the first choice (stored with the task; no time limit).
+    if (this.taskKey !== `${q.id}.${t}`) { this.taskKey = `${q.id}.${t}`; this.taskShown = performance.now(); }
     const pick = (side) => {
+      if (v[t] === undefined) { this.taskMs ??= {}; (this.taskMs[q.id] ??= [])[t] = performance.now() - (this.taskShown ?? performance.now()); }
       const next = v.slice(); next[t] = side;
       this.set(q.id, next);
-      if (t < q.tasks.length - 1) setTimeout(() => { this.setState({ sub: t + 1 }); this.focusTop(); }, 180);
+      if (t < q.tasks.length - 1) setTimeout(() => { this.setState({ sub: t + 1 }); this.focusTop(); }, 260);
     };
+    const choose = (side) => <button type="button" class={`xr-btn xr-choose${v[t] === side ? ' is-on' : ''}`} aria-pressed={v[t] === side} onClick={() => pick(side)}>{fill(T.choose, { x: name[side] })}</button>;
     const profile = (side) => (
-      <div class={`xr-profile${v[t] === side ? ' is-on' : ''}`}>
-        <div class="xr-profile__h">{side === 'a' ? T.profileA : T.profileB}</div>
+      <div class={`xr-profile${v[t] === side ? ' is-on' : ''}`} role="group" aria-label={name[side]}>
+        <div class="xr-profile__h">{name[side]}</div>
         <dl>{task[side].map((x) => <div><dt>{x.attribute}</dt><dd>{x.level}</dd></div>)}</dl>
-        <button type="button" class="xr-btn" aria-pressed={v[t] === side} onClick={() => pick(side)}>{fill(T.choose, { x: side === 'a' ? T.profileA : T.profileB })}</button>
+        {choose(side)}
       </div>
     );
     return (
-      <div class="xr-q">
+      <div class="xr-q xr-cj">
+        <div class="xr-dots" aria-hidden="true">{q.tasks.map((_, k) => <i class={v[k] ? 'is-done' : k === t ? 'is-now' : ''} />)}</div>
         <p class="xr-eyebrow" style="margin:0">{fill(T.choiceOf, { i: t + 1, n: q.tasks.length })}</p>
         <h2 class="xr-prompt" data-focus tabIndex={-1}>{q.prompt}</h2>
         {q.help && <p class="xr-muted">{q.help}</p>}
-        <div class="xr-pair">{profile('a')}{profile('b')}</div>
+        {/* Wide screens: one table, the two tools side by side, feature by feature. */}
+        <table class="xr-cjt" key={`t${t}`}>
+          <thead><tr><th scope="col"><span class="visually-hidden">{T.tools.feature}</span></th><th scope="col" class={v[t] === 'a' ? 'is-on' : ''}>{name.a}</th><th scope="col" class={v[t] === 'b' ? 'is-on' : ''}>{name.b}</th></tr></thead>
+          <tbody>{task.a.map((x, k) => <tr><th scope="row">{x.attribute}</th><td class={v[t] === 'a' ? 'is-on' : ''}>{x.level}</td><td class={v[t] === 'b' ? 'is-on' : ''}>{task.b[k].level}</td></tr>)}</tbody>
+          <tfoot><tr><td /><td class={v[t] === 'a' ? 'is-on' : ''}>{choose('a')}</td><td class={v[t] === 'b' ? 'is-on' : ''}>{choose('b')}</td></tr></tfoot>
+        </table>
+        {/* Phones: the two tools one above the other, each complete, each with its own button. */}
+        <div class="xr-pair" key={`p${t}`}>{profile('a')}{profile('b')}</div>
         {t > 0 && <button type="button" class="xr-link" onClick={() => this.setState({ sub: t - 1 })}>{T.previousChoice}</button>}
       </div>
     );
@@ -367,25 +506,49 @@ export default class ExperimentRunner extends Component {
   }
 
   render() {
-    const { list, results, study, step, i, error, loading } = this.state;
+    const { list, results, upcoming, paused, study, step, i, error, loading } = this.state;
+    const dur = (x) => x.duration_text || x.durationText || fill(T.minutes, { n: x.minutes });
     const preview = this.props.previewKey !== undefined;
     if (preview && !study && step !== 'done') return loading ? null : <section class="xr"><div class="xr-card"><p>{T.previewMissing}</p></div></section>;
-    if (!preview && (!apiEnabled || loading || (!list.length && !results.length && step === 'list'))) return null;
+    if (!preview && (!apiEnabled || loading)) return null;
+    if (!preview && step === 'list' && !list.length && !results.length && !upcoming.length && !paused.length) return <section class="xr"><p class="xr-none">{T.noneOpen}</p></section>;
     const banner = preview && <p class="xr-preview" role="note"><strong>{T.previewBanner}</strong>{study?.versions?.length > 1 && <> · {T.previewVersion} {study.versions.map((v) => <a href={`?k=${encodeURIComponent(query().get('k'))}&version=${v.id}`}>{v.name}</a>).reduce((a, b) => [a, ' · ', b])}</>}</p>;
 
     if (step === 'list') return (
       <div>
+        {!list.length && <section class="xr"><p class="xr-none">{T.noneOpen}</p></section>}
         {list.length > 0 && <section class="xr" aria-labelledby="xr-open">
           <p class="xr-eyebrow" id="xr-open">{T.liveEyebrow}</p>
           <div class="xr-list">{list.map((x) => (
             <article class="xr-card">
-              <div class="xr-row"><span class={`xr-format xr-format--${x.format}`}>{T.formats[x.format] ?? T.formats.survey}</span><span class="xr-muted xr-small">{fill(T.minutes, { n: x.minutes })}</span></div>
+              <div class="xr-row"><span class={`xr-format xr-format--${x.format}`}>{T.formats[x.format] ?? T.formats.survey}</span><span class="xr-muted xr-small">{dur(x)}</span></div>
               <h2 class="xr-title">{x.title}</h2>
               <p class="xr-muted">{x.summary}</p>
+              {x.eligibility && <p class="xr-elig">{x.eligibility}</p>}
               <div class="xr-row">
                 <span class="xr-muted xr-small">{x.responses >= 20 ? fill(T.taken, { n: x.responses.toLocaleString('en') }) : T.beFirst}</span>
                 <button type="button" class="xr-btn" onClick={() => this.start(x.slug)}>{T.takePart} →</button>
               </div>
+            </article>
+          ))}</div>
+        </section>}
+        {paused.length > 0 && <section class="xr" aria-label={T.pausedShort}>
+          <div class="xr-list">{paused.map((x) => (
+            <article class="xr-card xr-card--quiet">
+              <div class="xr-row"><span class="xr-format">{T.pausedShort}</span><span class="xr-muted xr-small">{dur(x)}</span></div>
+              <h2 class="xr-title">{x.title}</h2>
+              <p class="xr-muted">{T.promo.pausedNote}</p>
+            </article>
+          ))}</div>
+        </section>}
+        {upcoming.length > 0 && <section class="xr" aria-labelledby="xr-up">
+          <p class="xr-eyebrow" id="xr-up">{T.upcomingEyebrow}</p>
+          <div class="xr-list">{upcoming.map((x) => (
+            <article class="xr-card xr-card--quiet">
+              <div class="xr-row"><span class="xr-format">{x.opens_on ? fill(T.opens, { date: fmtDay(x.opens_on) }) : T.openingTba}</span><span class="xr-muted xr-small">{dur(x)}</span></div>
+              <h2 class="xr-title">{x.title}</h2>
+              <p class="xr-muted">{x.summary}</p>
+              {x.eligibility && <p class="xr-elig">{x.eligibility}</p>}
             </article>
           ))}</div>
         </section>}
@@ -408,45 +571,75 @@ export default class ExperimentRunner extends Component {
       return (
         <section class="xr" aria-live="polite"><div class="xr-card">
           {banner}
-          <h2 class="xr-title" data-focus tabIndex={-1}>{error ? T.sorry : T.thanks}</h2>
-          <p>{error || d?.thanks || study?.thanks}</p>
+          {error ? <><h2 class="xr-title" data-focus tabIndex={-1}>{T.sorry}</h2><p>{error}</p></>
+            : /\n/.test(d?.thanks || study?.thanks || '') ? <div data-focus tabIndex={-1} style="outline:none"><Rich class="xr-rich xr-rich--debrief" text={d?.thanks || study?.thanks} /></div>
+            : <><h2 class="xr-title" data-focus tabIndex={-1}>{T.thanks}</h2><p>{d?.thanks || study?.thanks}</p></>}
           {d?.preview && <p class="xr-muted xr-small">{T.previewDone}{d.flags?.length ? ` ${fill(T.previewFlags, { flags: d.flags.join(', ') })}` : ''}</p>}
           {this.renderOthers(d?.others)}
           {study && !preview && !error && <div class="xr-row">
             <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.share()}>{this.state.copied ? T.copied : T.share}</button>
             {study.preregistered && <a class="xr-link" href={`/experiments/protocol/?s=${study.slug}`}>{T.protocolLink}</a>}
           </div>}
-          {!preview && <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.setState({ step: 'list', study: null, error: '', done: null })}>{T.again}</button>}
+          {!preview && <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.toList()}>{T.again}</button>}
         </div></section>
       );
     }
-    if (step === 'consent') return (
-      <section class="xr"><div class="xr-card">
+    if (step === 'declined') return (
+      <section class="xr" aria-live="polite"><div class="xr-card">
         {banner}
-        <div class="xr-row"><span class={`xr-format xr-format--${study.format}`}>{T.formats[study.format] ?? T.formats.survey}</span><span class="xr-muted xr-small">{fill(T.minutes, { n: study.minutes })}</span></div>
-        <h2 class="xr-title" data-focus tabIndex={-1}>{study.title}</h2>
-        <p>{study.summary}</p>
-        {study.preregistered && <p class="xr-prereg">✓ {T.preregistered} <a href={`/experiments/protocol/?s=${study.slug}`}>{T.protocolShort}</a></p>}
-        <div class="xr-consent">{study.consent}</div>
-        <div class="xr-row">{!preview && <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.setState({ step: 'list', study: null })}>{T.back}</button>}
-          <button type="button" class="xr-btn" onClick={() => { this.setState({ step: 'questions', i: 0, sub: 0 }); this.focusTop(); }}>{T.agree}</button></div>
+        <h2 class="xr-title" data-focus tabIndex={-1}>{T.declinedTitle}</h2>
+        <p>{study.consentChoice?.declineMessage}</p>
+        {preview ? <p class="xr-muted xr-small">{T.previewDeclined}</p> : <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.toList()}>{T.leaveStudy}</button>}
       </div></section>
     );
+    if (step === 'consent') {
+      const cc = study.consentChoice;
+      const agree = () => { this.reach('agreed'); this.setState({ step: 'questions', i: 0, sub: 0 }); this.focusTop(); };
+      return (
+        <section class="xr"><div class="xr-card">
+          {banner}
+          <div class="xr-row"><span class={`xr-format xr-format--${study.format}`}>{T.formats[study.format] ?? T.formats.survey}</span></div>
+          <h2 class="xr-title" data-focus tabIndex={-1}>{study.title}</h2>
+          <p>{study.summary}</p>
+          <dl class="xr-facts">
+            {study.eligibility && <div><dt>{T.whoCanTakePart}</dt><dd>{study.eligibility}</dd></div>}
+            <div><dt>{T.duration}</dt><dd>{dur(study)}</dd></div>
+          </dl>
+          {study.preregistered && <p class="xr-prereg">✓ {T.preregistered} <a href={`/experiments/protocol/?s=${study.slug}`}>{T.protocolShort}</a></p>}
+          <Rich class="xr-consent xr-rich" text={study.consent} />
+          {cc
+            ? <div class="xr-choice" role="group" aria-label={study.title}>
+                <button type="button" class="xr-btn" onClick={agree}>{cc.agreeLabel}</button>
+                <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.decline()}>{cc.declineLabel}</button>
+              </div>
+            : <div class="xr-row">{!preview && <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.toList()}>{T.back}</button>}
+                <button type="button" class="xr-btn" onClick={agree}>{T.agree}</button></div>}
+        </div></section>
+      );
+    }
     const pages = this.pages(), p = pages[i];
     const qs = pages.filter((x) => !x.intro && x.type !== 'info' && x.type !== 'story'), qi = qs.indexOf(p) + 1;
     const game = p.type === 'conjoint' || p.type === 'cards' || p.type === 'maxdiff';
     const last = i === pages.length - 1;
+    // Progress by part of the study, when the study names its parts.
+    const parts = [...new Set(study.questions.map((q) => q.section).filter(Boolean))], part = parts.indexOf(p.section);
     return (
-      <section class="xr"><div class="xr-card">
+      <section class={`xr${game ? ' xr--wide' : ''}`}><div class="xr-card" data-screen={p.intro ? 'intro' : p.id}>
         {banner}
-        <div class="xr-bar" role="progressbar" aria-label={T.progressLabel} aria-valuemin={0} aria-valuemax={pages.length} aria-valuenow={i + 1}><span style={`width:${((i + 1) / pages.length) * 100}%`} /></div>
+        {this.state.resumed && <p class="xr-resumed" role="status">{T.resumed}</p>}
+        {parts.length > 1 && part >= 0
+          ? <div class="xr-parts" role="group" aria-label={T.progressLabel}>
+              <ol aria-hidden="true">{parts.map((_, k) => <li class={k < part ? 'is-done' : k === part ? 'is-now' : ''} />)}</ol>
+              <p><strong>{fill(T.partOf, { i: part + 1, n: parts.length })}</strong> · {p.section}</p>
+            </div>
+          : <div class="xr-bar" role="progressbar" aria-label={T.progressLabel} aria-valuemin={0} aria-valuemax={pages.length} aria-valuenow={i + 1}><span style={`width:${((i + 1) / pages.length) * 100}%`} /></div>}
         {p.intro ? <div class="xr-intro" data-focus tabIndex={-1}>{study.intro}</div> : <>
-          {qi > 0 && !game && <p class="xr-muted xr-small">{fill(T.progress, { i: qi, n: qs.length })}</p>}
+          {qi > 0 && !game && !(parts.length > 1) && <p class="xr-muted xr-small">{fill(T.progress, { i: qi, n: qs.length })}</p>}
           {this.renderQuestion(p)}
         </>}
         {error && <p class="xr-error" role="alert">{error}</p>}
         <div class="xr-row">
-          <button type="button" class="xr-btn xr-btn--ghost" onClick={() => (i ? this.setState({ i: i - 1, sub: 0, error: '' }) : this.setState({ step: 'consent' }))}>{T.back}</button>
+          <button type="button" class="xr-btn xr-btn--ghost" onClick={() => { if (i) { const prev = pages[i - 1]; this.setState({ i: i - 1, sub: prev?.type === 'conjoint' ? prev.tasks.length - 1 : 0, error: '', resumed: false }); } else this.setState({ step: 'consent' }); this.focusTop(); }}>{T.back}</button>
           {(!game || this.complete(p)) && <button type="button" class="xr-btn" disabled={step === 'sending'} onClick={() => this.next()}>{step === 'sending' ? T.sending : last ? T.submit : `${T.next} →`}</button>}
         </div>
       </div></section>

@@ -72,14 +72,17 @@ export default class ArmPage extends Component {
 
   render() {
     const v = this.renderVals();
+    // `compact` (opt-in, used by the Research arm): a shorter hero so the block that follows is on the first screen.
+    // Layout only — see .arm-c-* in styles/arm-visuals.css. Other arm pages do not pass it and are unchanged.
+    const p0 = this.props;
 
     return (
 <Fragment>
-<section style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
+<section class={p0.compact ? 'arm-c-back' : undefined} style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
   <a href="/services/" style="text-decoration:none; font-size:13.5px; font-weight:700; color:#B23B2E;">← All services</a>
 </section>
 
-<section style="max-width:1440px; margin:0 auto; padding:28px 32px 48px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:40px; align-items:center;">{" "}
+<section class={p0.compact ? 'arm-c-hero' : undefined} style="max-width:1440px; margin:0 auto; padding:28px 32px 48px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:40px; align-items:center;">{" "}
   <div>{" "}
     <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">{" "}
       <div style="width:56px; height:56px; border-radius:50%; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; font-family:'Sora', sans-serif; font-weight:800; font-size:19px; flex-shrink:0;">{v.num}</div>{" "}
@@ -143,7 +146,7 @@ export default class ArmPage extends Component {
   </div>
 </section>
 
-<section style="border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8; background:#EFEAE0;">{" "}
+<section class={p0.compact ? 'arm-c-stats' : undefined} style="border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8; background:#EFEAE0;">{" "}
   <div style="max-width:1440px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(140px, 100%), 1fr));">{" "}
     {(v.stats ?? []).map((st, $index) => (<Fragment key={$index}>{" "}
       <div style={`padding:26px 24px; border-right:${st?.borderRight ?? ""};`}>{" "}

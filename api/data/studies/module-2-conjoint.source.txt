@@ -1,0 +1,88 @@
+Module 2: Cross-Country Conjoint Survey Experiment Design
+Project: Artificial Intelligence and Bureaucrats: Examining Discrimination against Migrants in European Welfare Systems
+Project Leader: Prof. Dr. Anita Manatschal | University of Neuchâtel
+1. Informed Consent & Briefing Form (Start of Survey)
+Welcome and Informed Consent
+Project Title: Artificial Intelligence and Bureaucrats: Examining Discrimination against Migrants in European Welfare Systems
+Project Leader: Prof. Dr. Anita Manatschal, Swiss Forum for Migration and Population Studies (SFM), University of Neuchâtel
+
+What is this study about?
+We are conducting a scientific research study to understand how public administration professionals perceive, evaluate, and choose among different technological tools and artificial intelligence (AI) systems for welfare and employment services.
+
+What will you be asked to do?
+You will be presented with a short series of hypothetical choice scenarios comparing different AI integration proposals for a local social welfare office, followed by general questions about your professional experience. The entire survey takes approximately 8 to 10 minutes.
+
+Confidentiality and Data Protection:
+Your participation is completely voluntary. All responses will be completely anonymized in compliance with the General Data Protection Regulation (GDPR) and institutional data protection guidelines. Data will be used exclusively for aggregated scientific analysis and open-access research repositories. No individual responses can or will be traced back to you or your employing agency.
+
+By clicking 'I agree' below, you confirm that you are at least 18 years old, work in public administration or welfare services, and consent to participate in this study.
+[  ] I agree to participate (Proceed to Survey)
+[  ] I do not agree (Exit Survey)
+2. Screening & Demographic Questions
+To filter and weight your sample properly while keeping dropouts low, place these 6 core screening questions right after consent:
+1. Age: [Open numeric or dropdown category: 18–29, 30–39, 40–49, 50–59, 60+]
+2. Gender: [Female / Male / Non-binary / Prefer not to say]
+3. Country of Work / Residence: [Switzerland / Austria / Sweden / Estonia / Other]
+4. Primary Sector: [ ] Public Sector / Government Administration
+   [ ] Semi-public / Social Insurance Institution
+   [ ] Non-profit / NGO / Welfare Association
+   [ ] Private Sector / Other
+5. Welfare/Employment Office Affiliation (Conditional if Public/Semi-public): Do your day-to-day duties involve processing, deciding, or supervising social welfare applications, unemployment benefits, or migrant integration support?
+   [ ] Yes, directly / [ ] Partially or occasionally / [ ] No
+6. Professional Experience: How many years have you worked in public administration or social welfare services?
+   [ ] Less than 2 years / [ ] 2–5 years / [ ] 6–10 years / [ ] More than 10 years
+3. The Conjoint Experiment Section
+Contextual Introduction (Non-priming):
+"Please consider a scenario in which you work for a local social welfare office. Your agency is evaluating different proposals for integrating artificial intelligence to assist in processing social welfare applications and employment support. You will be shown 6 independent pairs of proposed AI tools (Tool A vs. Tool B). For each pair, please indicate which tool you would personally prefer your office adopt."
+Attribute Matrix & Randomization Rules:
+Attribute | Level 1 (Control / Standard) | Level 2 (Enhanced / Safeguarded)
+1. Transparency | Provides a simple score only (e.g., 'High risk / Low priority'). | Provides detailed explanations (e.g., 'Score based on employment history and language skills').
+2. Human Review | Optional review (AI decision stands unless manually flagged). | Mandatory human review required for all administrative cases.
+3. Efficiency Impact | Processes applications at standard speed. | Processes applications 20% faster.
+4. Fairness Safeguards | No specific safeguards against algorithmic bias. | Includes explicit safeguards for the equal treatment of migrant workers.
+5. Predictive Accuracy | Standard accuracy of AI support (approx. 85% correct). | High accuracy of AI support (approx. 95% correct).
+4. Advanced Post-Conjoint Diagnostic & Fairness Perception Block
+These post-conjoint items capture psychological, cognitive, and institutional mechanisms (automation bias, deservingness, and street-level coping) to drive top-tier publications.
+Block A: Automation Bias & Cognitive Adherence
+1. Algorithmic Disagreement Scenario: Imagine an AI tool recommends denying a social assistance application for a migrant applicant, but based on your professional experience and the case file, you believe the applicant qualifies. How likely would you be to follow the AI's recommendation anyway?
+   [ ] Always follow AI / [ ] Mostly follow AI / [ ] Balance both / [ ] Mostly override / [ ] Always override
+2. Attribution of Accountability: If a frontline bureaucrat overrides an AI recommendation and the decision later turns out to be incorrect (e.g., fraudulent disbursement or wrongful denial), who should bear primary institutional responsibility?
+   [ ] The individual bureaucrat who made the final sign-off
+   [ ] The IT department / agency management that procured the software
+   [ ] Shared responsibility between the bureaucrat and the system
+3. Black-Box Skepticism: To what extent do you agree with the following statement: 'Even when an AI tool provides no explanation for its score, its underlying data-driven pattern is usually more objective than human intuition.'
+   [Scale 1 (Strongly Disagree) to 7 (Strongly Agree)]
+Block B: Perceived Deservingness & Stereotyping
+1. Deservingness Criteria Ranking: When evaluating welfare or employment support applications under heavy caseload pressures, how much weight do you personally place on the following applicant characteristics? (Scale 1 = No importance, 5 = Critical importance)
+   • Language proficiency in the national language
+   • Previous contribution history to social insurance (tax/employment record)
+   • Legal status / duration of residency in the country
+   • Cultural integration efforts and social conduct
+2. Resource Scarcity Pressure: In your agency, how frequently does a shortage of time or budget force you to prioritize co-national citizens over migrant applicants when resources are tight?
+   [ ] Never / [ ] Rarely / [ ] Frequently / [ ] Very Frequently / [ ] Prefer not to answer
+Block C: Street-Level Coping & Institutional Culture
+1. Coping Strategies under Workload: When your caseload exceeds manageable levels, how do you typically adapt your decision-making process? (Select all that apply)
+   [ ] Rely more heavily on standardized rules or automated scores
+   [ ] Prioritize clients who appear 'most likely to succeed' (cream-skimming)
+   [ ] Spend less time verifying documentation details for complex cases
+   [ ] Request additional supervisor sign-off
+2. Institutional Resistance / Shadow Work: To what extent do you feel frontline workers in your office actively bypass, resist, or ignore official digital tools or guidelines that they feel conflict with fair treatment?
+   [Scale 1 (Never) to 7 (Always)]
+Block D: Digital Literacy & Algorithmic Literacy
+1. Self-Reported AI Competence: How comfortable do you feel interpreting technical outputs, probabilities, or risk scores generated by predictive algorithms?
+   [Scale 1 (Not comfortable at all) to 7 (Extremely comfortable)]
+2. Exposure to Algorithmic Harm: Have you personally witnessed or heard of instances in your professional network where an automated system generated a clearly biased or unfair outcome for a migrant or minority client?
+   [ ] Yes, multiple times / [ ] Yes, once or twice / [ ] No, never / [ ] Unsure
+5. Debriefing Form (End of Survey)
+Study Debriefing & Thank You
+Thank you for completing the survey!
+
+What is the broader purpose of this research?
+As artificial intelligence systems are increasingly deployed across European public administrations (including welfare and employment services in Switzerland, Austria, Sweden, and Estonia), understanding how frontline decision-makers weigh efficiency against fairness is vital. This project investigates whether algorithmic integration modifies patterns of social inequality—particularly regarding migrant workers—and explores how human oversight can effectively mitigate algorithmic bias.
+
+Data Security Reminder:
+Your individual responses are entirely confidential, stripped of all direct identifiers, and stored securely under the data governance rules of the University of Neuchâtel.
+
+If you have any questions regarding this study, data protection rights, or future findings, please feel free to contact the project lead, Prof. Dr. Anita Manatschal (University of Neuchâtel).
+
+You may now close this browser window. Your submission is recorded.

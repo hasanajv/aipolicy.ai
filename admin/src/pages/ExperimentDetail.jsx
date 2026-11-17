@@ -5,6 +5,7 @@ import { api, useLoad, PageHeader, Loading, Button, Dialog, Field, Tabs, Icon, E
 import { QuestionEditor, TYPES, newQuestion, normaliseDesign } from './lab/QuestionEditor.jsx';
 import { Fieldwork, Share, Respondents, Results, Settings } from './lab/LabPanels.jsx';
 import { FormatBadge } from './lab/common.jsx';
+import { LaunchPlan, openPreview } from './lab/LaunchPlan.jsx';
 
 export default function ExperimentDetail({ id, me }) {
   const { data: e, loading, reload } = useLoad(`/experiments/${id}`);
@@ -30,7 +31,7 @@ export default function ExperimentDetail({ id, me }) {
   const keepVersions = amending && e.status !== 'approved' ? new Set(e.design.conditions.map((v) => v.id)) : null;
   const pilot = e.status === 'live' && e.phase === 'soft';
   const fielded = ['live', 'paused', 'closed'].includes(e.status);
-  const current = tab ?? (fielded ? 'overview' : 'protocol');
+  const current = tab ?? (fielded ? 'overview' : 'plan');
   const set = (patch) => { setDraft({ ...draft, ...patch }); setDirty(true); };
   const setDesign = (patch) => set({ design: { ...draft.design, ...patch } });
 
@@ -54,7 +55,8 @@ export default function ExperimentDetail({ id, me }) {
     setBusy(action);
     const r = await api('POST', `/experiments/${e.id}/${action}`, body);
     setBusy('');
-    if (!r.ok) { if (r.data?.missing) { setMissing(r.data.missing); setTab('protocol'); } toast(r.data?.error === 'second_person_required' ? 'You changed the plan during the pilot, so someone else must start the full launch (four-eyes).' : errText(r), 'bad'); return false; }
+    if (!r.ok) { if (r.data?.missing) { setMissing(r.data.missing); setTab('protocol'); } if (r.data?.error === 'checklist_open') { setDialog(null); setTab('plan'); }
+      toast(r.data?.error === 'checklist_open' ? `Not launched. Confirm the ${r.data.open.length} open ${r.data.open.length === 1 ? 'item' : 'items'} under “Only you can confirm these” first.` : r.data?.error === 'second_person_required' ? (action === 'approve' ? 'You sent this study for review, so someone else must approve it (four-eyes).' : 'You changed the plan during the pilot, so someone else must start the full launch (four-eyes).') : errText(r), 'bad'); return false; }
     setMissing([]); setDialog(null); setNote('');
     toast({ submit: 'Sent for review', approve: 'Approved — protocol locked', return: 'Returned to draft', launch: body?.mode === 'soft' ? 'Soft launch started — share the link with your pilot group' : e.status === 'paused' ? 'Live again' : 'Live now', 'go-full': 'Fully launched', pause: 'Paused', close: 'Closed' }[action] || 'Done');
     if (action === 'duplicate') { location.hash = `#/experiments/${r.data.id}`; return true; }
@@ -68,9 +70,10 @@ export default function ExperimentDetail({ id, me }) {
     review: own ? <span class="muted" style="font-size:13px">Waiting for someone else to review it.</span>
       : <><Button variant="primary" onClick={() => setDialog({ action: 'approve', title: 'Approve and lock the protocol?', text: 'You confirm you checked the research question, hypotheses, analysis plan, consent text and every question. After approval nothing in the protocol can be changed; a fingerprint of it is stored.' })}>Approve</Button>
         <Button onClick={() => setDialog({ action: 'return', title: 'Return with changes requested', text: 'Tell the author what to change. It goes back to draft.', needsNote: true })}>Request changes</Button></>,
-    approved: <Button variant="primary" onClick={() => setDialog({ action: 'launch', title: 'Launch the study', launch: true })}>Launch…</Button>,
-    live: <>{pilot && <Button variant="primary" onClick={() => setDialog({ action: 'go-full', title: 'From pilot to full launch', launch: true })}>Full launch…</Button>}<Button onClick={() => step('pause')}>Pause</Button><Button variant="danger" onClick={() => setDialog({ action: 'close', title: 'Close this study?', text: 'No new responses will be accepted. Results stay available. A closed study can’t be reopened — duplicate it for a new round.' })}>Close</Button></>,
-    paused: <><Button variant="primary" onClick={() => step('launch')}>Resume</Button><Button variant="danger" onClick={() => setDialog({ action: 'close', title: 'Close this study?', text: 'No new responses will be accepted. Results stay available.' })}>Close</Button></>,
+    approved: <><Button variant="primary" onClick={() => { setLaunch({ ...launch, mode: 'soft' }); setDialog({ action: 'launch', title: 'Soft launch (pilot)', launch: true }); }}>Soft launch…</Button>
+      <Button onClick={() => { setLaunch({ ...launch, mode: 'full' }); setDialog({ action: 'launch', title: 'Full launch', launch: true }); }}>Full launch…</Button></>,
+    live: <>{pilot && <Button variant="primary" onClick={() => setDialog({ action: 'go-full', title: 'From pilot to full launch', launch: true })}>Go to full launch…</Button>}<Button loading={busy === 'pause'} onClick={() => step('pause')}>Pause</Button><Button variant="danger" onClick={() => setDialog({ action: 'close', title: 'Close this study?', text: 'No new responses will be accepted. Results stay available. A closed study can’t be reopened — duplicate it for a new round.' })}>Close</Button></>,
+    paused: <><Button variant="primary" loading={busy === 'launch'} onClick={() => step('launch')}>Resume</Button><Button variant="danger" onClick={() => setDialog({ action: 'close', title: 'Close this study?', text: 'No new responses will be accepted. Results stay available.' })}>Close</Button></>,
     closed: null,
   }[e.status];
   const totalResponses = Object.values(e.responsesByVersion || {}).reduce((a, b) => a + b, 0);
@@ -83,22 +86,26 @@ export default function ExperimentDetail({ id, me }) {
 
       {pilot && <div class="notice notice--warn"><Icon name="flask" size={18} /><span><strong>Soft launch (pilot).</strong> Only people with the link can take part; it is not listed on the website or in the app and nobody has been told. {e.pilotResponses} pilot {e.pilotResponses === 1 ? 'answer' : 'answers'} so far — kept apart from the main data. Check them on the Results tab (tick “Include pilot answers”), fix anything with Edit, then start the full launch.</span></div>}
       {e.invitation && <div class="notice notice--info"><Icon name="mail" size={18} /><span>Study invitation e-mail: {({ queued: 'waiting to be sent', sending: 'being sent', sent: 'sent', failed: 'stopped (the study closed first)' })[e.invitation.status] ?? e.invitation.status} — {e.invitation.recipients} sent{e.invitation.failures ? `, ${e.invitation.failures} failed` : ''}{e.invitation.finished_at ? `, finished ${ago(e.invitation.finished_at)}` : ''}. Only subscribers who said yes to study invitations get it.</span></div>}
+      {canAmend && !amending && ['protocol', 'questions'].includes(current) && <div class="notice notice--info"><Icon name="edit" size={18} /><span><strong>Changes after approval are amendments.</strong> Press Edit to change a text or an option: the change is saved as a new protocol version with a public reason, and every answer records the version it was given under.{e.status !== 'approved' && ' Once the study has answers, questions cannot be removed or change type.'}</span></div>}
+      {e.status === 'draft' && ['protocol', 'questions'].includes(current) && <div class="notice notice--info"><Icon name="info" size={18} /><span>Everything can be edited freely while the study is a draft. After approval the protocol is locked, and any later edit is an <strong>amendment</strong>: a new, public protocol version with a reason.</span></div>}
       {amending && <div class="notice notice--warn"><Icon name="edit" size={18} /><span><strong>Editing after approval.</strong> Your changes become protocol version {e.protocol_version + 1}, with a reason that is shown on the public pre-registration.{e.status !== 'approved' && ' Because answers exist, versions and questions cannot be removed — you can reword, add questions and options, and change targets.'} Answers record which version they were given under.</span></div>}
 
       {locked && e.prereg_hash && <div class={`notice ${e.fingerprintOk ? 'notice--info' : 'notice--red'}`}><Icon name="lock" size={18} /><span>Pre-registered protocol{e.protocol_version > 1 ? ` (version ${e.protocol_version})` : ''}, locked on {fmtDate(e.approved_at)}. Fingerprint <code class="kbd">{e.prereg_hash.slice(0, 16)}…</code>{e.fingerprintOk ? ' — matches.' : ' — does NOT match. Do not use these data; duplicate and re-approve.'} {canAmend ? 'To change it, use Edit: every change becomes a new, public version with a reason.' : 'To run it again, duplicate the study.'}</span></div>}
       {locked && !e.prereg_hash && <div class="notice notice--warn"><Icon name="lock" size={18} />Locked while it is reviewed. If changes are needed, the reviewer returns it to draft.</div>}
       {missing.length > 0 && <div class="notice notice--red" role="alert"><Icon name="alert" size={18} /><span>Before it can be reviewed, add: {missing.join(' · ')}.</span></div>}
 
-      <Tabs value={current} onChange={setTab} tabs={[...(fielded ? [{ id: 'overview', label: 'Fieldwork' }] : []), { id: 'protocol', label: 'Protocol' }, { id: 'questions', label: 'Design', count: draft.design.questions.length },
+      <Tabs value={current} onChange={setTab} tabs={[...(fielded ? [{ id: 'overview', label: 'Progress' }] : []), { id: 'plan', label: 'Launch plan' }, { id: 'protocol', label: 'Protocol' }, { id: 'questions', label: 'Design', count: draft.design.questions.length },
         { id: 'share', label: 'Preview & share' }, ...(fielded ? [{ id: 'respondents', label: 'Respondents', count: totalResponses || null }, { id: 'results', label: 'Results' }] : []), { id: 'history', label: 'History' }]} />
 
       {current === 'overview' && <Fieldwork e={e} />}
+      {current === 'plan' && <LaunchPlan e={e} reload={reload} />}
       {current === 'protocol' && <div class="split">
         <section class="card"><div class="card__head"><h2>What respondents see</h2></div><div class="card__pad stack">
-          <Field label="Title"><input class="input" disabled={locked} value={draft.title} onInput={(x) => set({ title: x.currentTarget.value })} /></Field>
+          <Field label="Title" hint={e.scientific_title ? `The short public title. Scientific title: ${e.scientific_title}` : undefined}><input class="input" disabled={locked} value={draft.title} onInput={(x) => set({ title: x.currentTarget.value })} /></Field>
           <Field label="Description" hint="One short paragraph: what it is about and how long it takes."><textarea class="textarea" disabled={locked} value={draft.summary} onInput={(x) => set({ summary: x.currentTarget.value })} /></Field>
-          <Field label="Consent text" hint="Who runs it, that it is voluntary and anonymous, how answers are used, the minimum age."><textarea class="textarea" style="min-height:130px" disabled={locked} value={draft.consent_text} onInput={(x) => set({ consent_text: x.currentTarget.value })} /></Field>
-          <Field label="Thank-you message"><input class="input" disabled={locked} value={draft.thanks_text} onInput={(x) => set({ thanks_text: x.currentTarget.value })} /></Field>
+          <Field label="Consent text" hint="Who runs it, that it is voluntary and anonymous, how answers are used, the minimum age."><textarea class="textarea" style="min-height:220px" disabled={locked} value={draft.consent_text} onInput={(x) => set({ consent_text: x.currentTarget.value })} /></Field>
+          {draft.design.settings?.consent && <p class="muted" style="font-size:12.5px; margin:-6px 0 0">Under the text respondents choose between “{draft.design.settings.consent.agreeLabel}” and “{draft.design.settings.consent.declineLabel}” (change the buttons on the Design tab, under Format and settings).</p>}
+          <Field label="Thank-you message / debriefing" hint="Shown after the answers are submitted. A first line on its own becomes the heading."><textarea class="textarea" style="min-height:160px" maxLength={4000} disabled={locked} value={draft.thanks_text} onInput={(x) => set({ thanks_text: x.currentTarget.value })} /></Field>
           <div class="grid grid--4" style="gap:12px">
             <Field label="Minutes to complete"><input class="input" type="number" min="1" max="60" disabled={locked} value={draft.minutes} onInput={(x) => set({ minutes: x.currentTarget.value })} /></Field>
             <Field label="Target responses"><input class="input" type="number" min="10" disabled={locked} value={draft.target_n} onInput={(x) => set({ target_n: x.currentTarget.value })} /></Field>
@@ -116,6 +123,7 @@ export default function ExperimentDetail({ id, me }) {
         <ul class="activity">{e.amendments.map((a) => <li style="flex-direction:column; gap:2px"><span><strong>Version {a.version}</strong> · {a.amended_by} · changed {a.changed.join(', ').replace('design', 'questions')}</span><span class="muted">“{a.reason}”</span><time class="muted" style="margin:0; font-size:12px">{fmtDate(a.at)}</time></li>)}</ul></section>}
 
       {current === 'questions' && <div class="stack">
+        <div class="row" style="gap:8px"><Button size="sm" onClick={() => openPreview(e, 'desktop')}><Icon name="eye" size={15} />Preview on a computer</Button><Button size="sm" onClick={() => openPreview(e, 'phone')}><Icon name="eye" size={15} />Preview on a phone</Button><span class="muted" style="font-size:12.5px">{dirty ? 'Save first: the preview shows the saved study.' : 'Shows the saved study exactly as respondents see it.'}</span></div>
         <Settings design={draft.design} locked={locked} onChange={setDesign} />
         <section class="card"><div class="card__head"><h2>Versions</h2><span class="muted" style="font-size:12.5px">Each respondent is randomly given one — the numbers stay balanced</span></div><div class="card__pad stack">
           {draft.design.conditions.map((v, i) => (
@@ -140,7 +148,7 @@ export default function ExperimentDetail({ id, me }) {
       {current === 'respondents' && <Respondents e={e} />}
       {current === 'results' && <Results e={e} />}
 
-      {current === 'history' && <section class="card"><ul class="activity">{e.events.map((x) => <li style="flex-direction:column; gap:2px"><span><strong>{x.actor}</strong> · {({ created: 'created it', submit: 'sent it for review', return: 'requested changes', approve: 'approved it (protocol locked)', launch: 'launched it', 'go-full': 'started the full launch', amend: 'changed the protocol', 'pilot-discarded': 'discarded the pilot answers', invite: 'sent study invitations', pause: 'paused it', close: 'closed it', 'preview-link': 'changed the preview link', 'publish-results': 'published the results', 'unpublish-results': 'took the results offline' })[x.action] || x.action}</span>{x.note && <span class="muted">“{x.note}”</span>}<time class="muted" style="margin:0; font-size:12px">{ago(x.at)}</time></li>)}</ul></section>}
+      {current === 'history' && <section class="card"><ul class="activity">{e.events.map((x) => <li style="flex-direction:column; gap:2px"><span><strong>{x.actor}</strong> · {({ created: 'created it', submit: 'sent it for review', return: 'requested changes', approve: 'approved it (protocol locked)', launch: 'launched it', 'go-full': 'started the full launch', amend: 'changed the protocol', plan: 'changed the plan', checklist: 'updated the launch checklist', 'pilot-discarded': 'discarded the pilot answers', invite: 'sent study invitations', pause: 'paused it', close: 'closed it', 'preview-link': 'changed the preview link', 'publish-results': 'published the results', 'unpublish-results': 'took the results offline' })[x.action] || x.action}</span>{x.note && <span class="muted">“{x.note}”</span>}<time class="muted" style="margin:0; font-size:12px">{ago(x.at)}</time></li>)}</ul></section>}
 
       {!amending && !locked && dirty && <div style="position:sticky; bottom:16px; z-index:20" class="card card__pad row"><Icon name="info" size={18} /><span>You have unsaved changes.</span><span class="spacer" /><Button variant="ghost" onClick={() => { setDirty(false); reload(); }}>Discard</Button><Button variant="primary" loading={busy === 'save'} onClick={save}>Save changes</Button></div>}
       {amending && <div style="position:sticky; bottom:16px; z-index:20" class="card card__pad row"><Icon name="edit" size={18} /><span>{dirty ? 'Changes not saved yet.' : 'Editing — make your changes, then save them as a new version.'}</span><span class="spacer" /><Button variant="ghost" onClick={() => { setDirty(false); setAmending(false); reload(); }}>Cancel</Button><Button variant="primary" disabled={!dirty} onClick={() => setDialog({ action: 'amend', title: `Save as protocol version ${e.protocol_version + 1}` })}>Save as new version…</Button></div>}
@@ -151,9 +159,9 @@ export default function ExperimentDetail({ id, me }) {
             : dialog.action === 'launch' ? step('launch', { mode: launch.mode, announce: launch.mode === 'soft' ? { email: false, banner: false, news: false } : { email: launch.email, banner: launch.banner, news: launch.news } })
             : dialog.action === 'go-full' ? step('go-full', { announce: { email: launch.email, banner: launch.banner, news: launch.news }, pilot: launch.pilot })
             : step(dialog.action, dialog.needsNote || note ? { note } : undefined))}>
-            {{ approve: 'Approve and lock', return: 'Return to draft', launch: launch.mode === 'soft' ? 'Start soft launch' : 'Launch now', 'go-full': 'Launch fully now', amend: 'Save new version', close: 'Close study', delete: 'Delete' }[dialog.action]}</Button></>}>
+            {{ approve: 'Approve and lock', return: 'Return to draft', launch: launch.mode === 'soft' ? 'Start the soft launch now' : 'Launch fully now', 'go-full': 'Launch fully now', amend: 'Save new version', close: 'Close study', delete: 'Delete' }[dialog.action]}</Button></>}>
         {dialog && <>{dialog.text && <p style="margin:0">{dialog.text}</p>}
-          {dialog.launch && <LaunchOptions value={launch} onChange={setLaunch} goFull={dialog.action === 'go-full'} audience={e.inviteAudience} pilotN={e.pilotResponses} alreadyInvited={!!e.invitation} />}
+          {dialog.launch && <LaunchOptions value={launch} onChange={setLaunch} goFull={dialog.action === 'go-full'} audience={e.inviteAudience} pilotN={e.pilotResponses} alreadyInvited={!!e.invitation} e={e} />}
           {dialog.action === 'amend' && <Field label="Reason for the change (public)" hint="Shown on the public pre-registration, e.g. “The pilot showed the instruction for question 3 was unclear; it was reworded.”"><textarea class="textarea" value={reason} maxLength={2000} onInput={(x) => setReason(x.currentTarget.value)} /></Field>}
           {(dialog.needsNote || dialog.action === 'approve') && <Field label={dialog.needsNote ? 'What should change?' : 'Comment (optional)'}><textarea class="textarea" value={note} onInput={(x) => setNote(x.currentTarget.value)} /></Field>}</>}
       </Dialog>
@@ -162,11 +170,13 @@ export default function ExperimentDetail({ id, me }) {
 }
 
 /** Launch choices: a soft launch (pilot) first, or a full launch with the announcements chosen here. */
-function LaunchOptions({ value: v, onChange, goFull, audience, pilotN, alreadyInvited }) {
+function LaunchOptions({ value: v, onChange, goFull, audience, pilotN, alreadyInvited, e }) {
   const set = (p) => onChange({ ...v, ...p });
   const full = goFull || v.mode === 'full';
+  const planned = full ? e.planned_full_on : e.planned_soft_on;
   return (
     <div class="stack" style="gap:14px">
+      <p style="margin:0">{full ? <><strong>This opens the study to everyone now.</strong> It is listed on the website’s Research and Experiments pages and in the app, and “Participate” leads to it.</> : <><strong>This starts the pilot now.</strong> Only people who have the study’s link can take part; it is not listed and nobody is told.</>} You can pause it at any time.{planned ? ` Planned date: ${fmtDate(planned)} — a plan only; the study starts when you press the button, today.` : ''}</p>
       {!goFull && <fieldset class="launch-modes"><legend class="sr">How to launch</legend>
         <label class={`launch-mode${v.mode === 'soft' ? ' is-on' : ''}`}><input type="radio" name="mode" checked={v.mode === 'soft'} onChange={() => set({ mode: 'soft' })} /><span><strong>Soft launch (pilot)</strong><small>Open only to people with the link — colleagues or a small test group. Not listed, nobody is told. Pilot answers are kept apart, so you can check the timing and the data, fix wording with Edit, and then launch fully.</small></span></label>
         <label class={`launch-mode${v.mode === 'full' ? ' is-on' : ''}`}><input type="radio" name="mode" checked={v.mode === 'full'} onChange={() => set({ mode: 'full' })} /><span><strong>Full launch</strong><small>Listed on the Research page and in the app’s Experiments, with the announcements you choose below.</small></span></label>

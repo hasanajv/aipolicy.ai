@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "version": "v1.10.0",
+      "date": "2026-11-17",
+      "tag": "site-wide · wording",
+      "title": "aipolicy is now described as a Swiss-based research project",
+      "desc": "Across the site, aipolicy is now described as \"a Swiss-based research project\". The earlier self-description was retired everywhere.",
+      "bullets": [
+        "Home, About, Press, Imprint, Methodology, Contact, the footer and the app menu: the self-description was changed to \"a Swiss-based research project\", or simply \"aipolicy\".",
+        "The safeguards described on the Methodology & independence page, including the firewall between Advisory and Research, are unchanged.",
+        "Earlier Changelog entries that used the old word were adjusted in wording only."
+      ]
+    },
+    {
       "version": "v1.9.0",
       "date": "2026-11-17",
       "tag": "intelligence hub · home",
@@ -106,7 +118,7 @@
       "title": "Single Swiss base; pre-launch wording tightened; AI Policy News and the aipolicy app added",
       "desc": "A claims pass across the home page, footer and press kit, alongside the launch of the newsroom and the app.",
       "bullets": [
-        "Locations: the institute is based in Bern, Switzerland only. References to a Vienna branch were removed from the footer, About, Contact, Imprint, Privacy and the press boilerplate.",
+        "Locations: aipolicy is based in Bern, Switzerland only. References to a Vienna branch were removed from the footer, About, Contact, Imprint, Privacy and the press boilerplate.",
         "Home: \"across the jurisdictions we track\" changed to \"across the jurisdictions in scope\" — 100+ describes scope, not coverage.",
         "Footer, press boilerplate and home description: the global incident registry is now described as \"in development\" — it is not live.",
         "New: AI Policy News, a newsroom of headlines collected from official sources and linked to the original publisher. Inclusion is not analysis or endorsement.",

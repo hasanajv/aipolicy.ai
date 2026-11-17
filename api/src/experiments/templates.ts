@@ -1,6 +1,7 @@
 // Ready-made studies to start from (Research → Experiments → New → template). Each is a complete draft:
 // public description, consent, pre-registration and design. Everything stays editable until approval.
 import type { Design } from './design.js';
+import { STUDY as MODULE_2 } from './studies/module-2-conjoint.js';
 
 const CONSENT = 'This study is run by aipolicy Research. Taking part is voluntary and anonymous: we do not ask for your name, e-mail or contact details, and we do not store your IP address. You can stop at any time; nothing is saved until you submit. Your answers are used for research into how people experience automated decisions and are published only as statistics. By continuing you agree to take part.';
 const THANKS = 'Thank you. Your answers help show how people really feel about automated decisions.';
@@ -9,7 +10,9 @@ const AGREE = { min: 1, max: 5, minLabel: 'Strongly disagree', maxLabel: 'Strong
 
 export interface Template {
   key: string; name: string; format: Design['format']; blurb: string;
-  fields: { summary: string; question: string; hypotheses: string; analysis_plan: string; target_n: number; minutes: number; consent_text: string; thanks_text: string; design: Design };
+  fields: { summary: string; question: string; hypotheses: string; analysis_plan: string; target_n: number; minutes: number; consent_text: string; thanks_text: string; design: Design;
+    // Optional extras of a fully prepared study (see data/studies/*.json)
+    scientific_title?: string; eligibility?: string; duration_text?: string; language?: string; jurisdictions?: string[]; launch_checklist?: { id: string; text: string }[] };
 }
 
 export const TEMPLATES: Template[] = [
@@ -166,5 +169,14 @@ export const TEMPLATES: Template[] = [
         ],
       },
     },
+  },
+  {
+    // A fully prepared academic study, kept as data in api/data/studies/module-2-conjoint.json (the wording is the
+    // source document's, word for word). Also importable from the command line: npm run lab:import-study.
+    key: 'module-2-conjoint', name: 'AI tools in welfare offices (Module 2 conjoint study)', format: 'mixed',
+    blurb: 'The prepared cross-country study: informed consent with an explicit choice, six screening questions, six Tool A vs. Tool B choices on five features, four short question blocks and a debriefing.',
+    fields: { summary: MODULE_2.summary, question: MODULE_2.question, hypotheses: MODULE_2.hypotheses, analysis_plan: MODULE_2.analysis_plan, target_n: MODULE_2.target_n, minutes: MODULE_2.minutes,
+      consent_text: MODULE_2.consent_text, thanks_text: MODULE_2.thanks_text, design: MODULE_2.design as unknown as Design,
+      scientific_title: MODULE_2.scientific_title, eligibility: MODULE_2.eligibility, duration_text: MODULE_2.duration_text, language: MODULE_2.language, jurisdictions: MODULE_2.jurisdictions, launch_checklist: MODULE_2.launch_checklist },
   },
 ];

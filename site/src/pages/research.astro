@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OpenStudies from '../components/OpenStudies.jsx';
 import ArmPage from '../components/ArmPage.jsx';
 import arm from '../content/arms/research.json';
-import ExperimentCard from '../components/ExperimentCard.astro';
 import '../styles/arm-visuals.css';
 const v = { monthlyReports: arm.monthlyReports };
 ---
@@ -14,11 +13,11 @@ const v = { monthlyReports: arm.monthlyReports };
 
   
 
-  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
-    <!-- Upcoming experiments, directly under the arm's hero: respondents sign up here; a launched experiment also appears in AI Policy News -->
-    <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:40px 32px 8px;">
-      <OpenStudies client:idle replace="[data-upcoming-card]" />
-      <div data-upcoming-card><ExperimentCard upcoming /></div>
+  <ArmPage client:load compact {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
+    <!-- Experiments, directly under the (compact) hero: studies open now, each with "Participate" to its own page, and
+         studies announced as upcoming. Filled from the admin panel through the API; one calm line when there are none. -->
+    <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:26px 32px 8px;">
+      <OpenStudies client:load />
     </section>
   </ArmPage>
 
@@ -62,4 +61,4 @@ const v = { monthlyReports: arm.monthlyReports };
 </div>
 
 </BaseLayout>
-<style>@media (max-width:640px){ .rx { padding:28px 20px 0 !important; } }</style>
+<style>@media (max-width:640px){ .rx { padding:20px 16px 0 !important; } }</style>

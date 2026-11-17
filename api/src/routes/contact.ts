@@ -16,7 +16,7 @@ export function contactRoutes(deps: Deps) {
   const { db, cfg, mail } = deps;
   const app = new Hono<Env>();
 
-  // POST /v1/contact — stored first, then forwarded to the institute's inbox. Retention: 36 months.
+  // POST /v1/contact — stored first, then forwarded to the aipolicy inbox. Retention: 36 months.
   app.post('/', async (c) => {
     const body = contactSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')) }, 400);

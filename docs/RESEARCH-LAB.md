@@ -1,6 +1,6 @@
 # Research (Arm 2): the Experiments Lab
 
-How studies are designed, approved, fielded, analysed and published. Last updated 16 Nov 2026 (Lab v2: soft/full launch, announcements, amendments, new formats).
+How studies are designed, approved, fielded, analysed and published. Last updated 17 Nov 2026 (Lab v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
 
 ## 1. Formats
 
@@ -22,6 +22,18 @@ each card took) · **share points** (divide e.g. 100 points between options) · 
 sets) · **sort into piles** · **chat story** (a scenario told as chat messages) · short answer · long answer · information screen. Every question can be limited to some versions,
 shown only if an earlier answer matches (*show only if*), and a one-choice question can be an **attention check**.
 
+**Looks** (presentation only, never the data): one-choice questions as a plain list, **positions on a labelled track**
+(an option can be set *apart*, e.g. "Prefer not to answer") or **cards with pictograms**; several-choices as cards; a
+**case card** (the sentences before the final question shown as a scenario); rating scales as a segmented track. Each
+question can carry an **internal name** (codebook only, never sent to respondents) and a **part** (progress indicator).
+
+**Choice game options:** names for the two profiles (e.g. Tool A / Tool B); **feature order drawn once per respondent**
+and kept in all their tasks. Levels are drawn independently and uniformly per profile; an identical pair is redrawn.
+Every task stores both profiles, the choice, the feature order and the time taken.
+
+**Explicit consent choice** (study setting): two buttons in the study's own words; "do not agree" ends the study and only
+a count is kept (`experiment_starts.declined`).
+
 **Core profile** (optional, end of the study): age band, gender, region, education — the same codes in every study
 (`p_age`, `p_gender`, `p_region`, `p_education`), so results can be broken down and compared across studies.
 
@@ -35,6 +47,18 @@ comes with consent text and a filled-in pre-registration.
 draft → **preview link** (try it; answers checked, never saved) → send for review → **a second person approves**
 (the protocol is fingerprinted with SHA-256 and locked) → launch (**soft** or **full**) → live ⇄ paused → closed (by hand
 or automatically at the target) → **publish results** (optional).
+
+### Study files, plan and launch checklist
+
+- **Study file:** `api/data/studies/*.json` holds a complete study. `npm run lab:import-study -- <file> [--by Name]` creates
+  it as a draft if its slug is new; otherwise it reports *already exists*. It never overwrites, launches or deletes.
+  `npm run lab:sync-study` regenerates the bundled template from the JSON.
+- **Plan** (`PUT /:id/plan`, any time before closing, logged): scientific title, who can take part, duration text, planned
+  soft-launch / full-launch / close dates, *announce as upcoming*. **Dates are plans: nothing is scheduled.**
+- **Launch checklist** (`launch_checklist`): items only the owner can confirm. A soft or full launch is refused
+  (`409 checklist_open`) until every item is ticked (`POST /:id/checklist`); ticks record who and when.
+- **Pre-launch checks** (`GET /:id/checks`): design validity, missing fields, consent choice, preview link, dates,
+  approval, fingerprint, the checklist.
 
 ### Soft launch (pilot) and full launch
 
@@ -78,8 +102,12 @@ the protocol version it was given under; Results can be filtered by version.
 - **Recruitment links** (`?src=newsletter`, `app`, `social`, `partner`, `press`, `qr`) travel inside the signed token, so the
   Fieldwork tab shows starts and completions per channel. QR code included.
 - **Completion:** anonymous counts of starts per day, version and link; finish rate = completed ÷ started.
+- **Drop-off by screen:** the respondent's browser reports each screen once (`POST /:slug/progress`); only totals are kept
+  (`experiment_screens`, pilot apart). Refusals of consent are counted. Responses can be counted by up to four one-choice
+  questions (`settings.breakdowns`, e.g. country and sector). Median time is given as a band (times are stored in bands).
+- **Pause:** `start` answers `409 paused`, a submit `410 paused`; public lists show the study under `paused`.
 - **Data quality flags** (responses are flagged, never deleted): *too fast* (under a third of the planned time),
-  *same answer everywhere* (grids, decks, choice games), *failed attention check*. Results can be shown with or without them.
+  *same answer everywhere* (grids, decks, choice games), *same side in every choice* (`same_choice`, choice games), *failed attention check*. Results can be shown with or without them.
 - **Auto-close** when the target number of responses is reached (pilot answers do not count).
 - **Anonymity:** no IP, no cookies, no device data; time in coarse bands; dates by month in exports; respondent codes
   (`R-XXXXXX`) are random. Opening one respondent's answers is logged.
@@ -92,7 +120,7 @@ the protocol version it was given under; Results can be filtered by version.
 | scale / slider | mean with 95% CI | Welch t-test and Cohen's d (two versions) |
 | statement grid | mean per statement | — |
 | ranking | mean rank, share ranked first | — |
-| choice game | marginal means: share of profiles with each feature that were chosen (50% = no effect), 95% CI | — |
+| choice game | marginal means: share of profiles with each feature that were chosen (50% = no effect), 95% CI; **AMCE** against each feature's first level (linear probability model, SEs clustered by respondent, t intervals), from `REGISTRY_CELL_MIN` respondents on | — |
 | card game | share of cards per answer, overall and by feature level; median seconds per answer in quick-reaction mode | — |
 | share points | mean points per option, 95% CI | — |
 | most / least | best–worst score (times most − times least) ÷ times shown, −100 to +100; items drawn so each is shown about equally often | — |
@@ -105,13 +133,14 @@ from the findings; it is always edited by a person before publishing.
 
 Break down by any core-profile question; *leave out flagged responses*, *include pilot answers* and *protocol version* filters. Exports: Excel (respondents with
 labels, long-format sheets for choice games and card decks, summary with CIs, codebook, change log) and CSV for SPSS / R /
-Stata (multi-choice as 0/1, rankings and grids as one column each, quality flags).
+Stata (multi-choice as 0/1, rankings and grids as one column each, quality flags, `pilot`, `protocol_version`), a task-level CSV for choice games (`tasks.csv`: one row per profile per task) and the codebook as CSV.
 
 ## 5. Public pages (website and app)
 
 | Page | Shows |
 | --- | --- |
-| `/experiments/` (app: Experiments) | Open studies (format, minutes, how many took part) and published results. Deep link `?s=<slug>` |
+| `/experiments/` (app: Experiments) | Open studies (who can take part, duration), paused and upcoming studies, published results; *No study is open at the moment.* when empty. Deep link `?s=<slug>`; a reload resumes in the same tab |
+| `/research/` | Compact hero, then **Experiments**: *Open now* (Participate → the study), *Upcoming* (planned opening date, no button) |
 | `/experiments/protocol/?s=` | The pre-registration from approval on: question, hypotheses, analysis plan, target, dates, fingerprint. What each version showed is revealed only after fieldwork |
 | `/experiments/results/?s=` | Published results: summary, shares/means with 95% CIs, tests in plain language; flagged responses, attention checks, free text and groups below `REGISTRY_CELL_MIN` never shown |
 | `/experiments/preview/?k=` | Private preview link (not indexed) |
@@ -121,12 +150,12 @@ can be switched off per study) and can share the study.
 
 ## 6. API
 
-Public: `GET /v1/experiments` · `GET /v1/experiments/announcements` · `POST /v1/experiments/:slug/start` · `POST /v1/experiments/:slug/responses` ·
+Public: `GET /v1/experiments` (`items`, `paused`, `upcoming`, `results`) · `POST /v1/experiments/:slug/decline` · `POST /v1/experiments/:slug/progress` · `GET /v1/experiments/announcements` · `POST /v1/experiments/:slug/start` · `POST /v1/experiments/:slug/responses` ·
 `GET /v1/experiments/:slug/protocol` · `GET /v1/experiments/:slug/results` · `POST /v1/experiments/preview/:key/{start,responses}`.
 
 Admin (`/admin/api/experiments`): list · `GET /templates` · create (from a template or a format) · get/put/delete ·
 submit/return/approve · `POST /:id/launch {mode: soft|full, announce: {email, banner, news}}` · `POST /:id/go-full {announce, pilot: keep|discard}` ·
-`POST /:id/amend {reason, changes}` · pause/close/duplicate · `POST /:id/draft-summary` · `GET /:id/fieldwork` · `GET /:id/results?clean=1&by=p_age&pilot=1&version=2` ·
+`PUT /:id/plan` · `POST /:id/checklist {id, done}` · `GET /:id/checks` · `GET /:id/tasks.csv` · `GET /:id/codebook.csv` · `POST /:id/amend {reason, changes}` · pause/close/duplicate · `POST /:id/draft-summary` · `GET /:id/fieldwork` · `GET /:id/results?clean=1&by=p_age&pilot=1&version=2` ·
 `GET /:id/respondents[/:code]` · `GET /:id/share` · `POST|DELETE /:id/share/preview` · `POST /:id/publish-results` ·
 `POST /:id/unpublish-results` · `GET /:id/responses.xlsx|csv`.
 
@@ -134,4 +163,4 @@ Subscribers: `POST /v1/subscriptions/study-invites {token}` switches off study i
 
 Tests: `api/test/lab.test.ts` (every format including the mixed study, quality flags, quotas, auto-close, preview, protocol,
 publishing, statistics, soft launch → amendment → full launch with four-eyes, pilot data, announcements, invitations)
-and `api/test/arms.test.ts` (lifecycle, four-eyes approval).
+`api/test/arms.test.ts` (lifecycle, four-eyes approval) and `api/test/study.test.ts` (the Module 2 study file, import, randomisation, logic, refusal, plan/upcoming, checklist, drop-off, exports, AMCE).

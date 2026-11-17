@@ -5,19 +5,58 @@ import qrcode from 'qrcode-generator';
 import { api, useLoad, Loading, Empty, Button, Dialog, Field, Icon, Pager, toast, errText, saveBlob, copy, fmtDate } from '../../ui.jsx';
 import { FLAGS, SOURCES, PROFILE_LABELS, FORMATS, pct } from './common.jsx';
 
+const fmtBand = (sec) => (sec < 60 ? (sec / 60).toFixed(1) : String(Math.round(sec / 60)));
+
+/** Choice-game effects: each level against the attribute's first level, in percentage points, with 95% intervals. */
+function AmceChart({ a, labels }) {
+  const all = a.attributes.flatMap((x) => x.levels.flatMap((l) => [Math.abs(l.lo), Math.abs(l.hi)]));
+  const max = Math.max(10, Math.ceil(Math.max(...all) / 10) * 10), pos = (v) => 50 + (v / max) * 50;
+  return (
+    <figure class="amce" aria-label="Average marginal component effects">
+      <figcaption>Effect of each feature on the chance that {labels ? `a ${labels.a.replace(/ A$/i, '').toLowerCase()}` : 'a profile'} is chosen, compared with the feature’s first level (percentage points; dots are estimates, lines are 95% confidence intervals; {a.respondents} respondents, {a.profiles} profiles shown; standard errors clustered by respondent).</figcaption>
+      <div class="amce__axis" aria-hidden="true"><span>−{max}</span><span>0</span><span>+{max}</span></div>
+      {a.attributes.map((x) => <div class="amce__attr"><h3>{x.label}</h3>
+        <div class="amce__row amce__row--base"><span class="amce__l">{x.baseline.label} <em>(baseline)</em></span><span class="amce__t" aria-hidden="true"><b /><i class="is-base" style="left:50%" /></span><span class="amce__n">0</span></div>
+        {x.levels.map((l) => <div class="amce__row"><span class="amce__l">{l.label}</span>
+          <span class="amce__t" role="img" aria-label={`${l.amce > 0 ? '+' : ''}${l.amce} percentage points, 95% interval ${l.lo} to ${l.hi}`}><b /><u style={`left:${pos(Math.max(-max, l.lo))}%; width:${pos(Math.min(max, l.hi)) - pos(Math.max(-max, l.lo))}%`} /><i style={`left:${pos(l.amce)}%`} /></span>
+          <span class="amce__n">{l.amce > 0 ? '+' : ''}{l.amce} <small>[{l.lo}, {l.hi}]{l.p != null ? ` · p ${l.p < 0.001 ? '< 0.001' : `= ${l.p}`}` : ''}</small></span></div>)}
+      </div>)}
+    </figure>
+  );
+}
+
 // ---------------------------------------------------------------- fieldwork
 export function Fieldwork({ e }) {
-  const { data: f } = useLoad(`/experiments/${e.id}/fieldwork`);
+  const { data: f } = useLoad(`/experiments/${e.id}/fieldwork?v=${e.status}-${e.phase}`);
   if (!f) return <div class="card"><Loading /></div>;
   const max = Math.max(1, ...f.daily.map((d) => d.started));
+  // During the soft launch the numbers are the pilot's; afterwards the main study's (the drop-off table counts them apart).
+  const scopeDone = f.scope === 'pilot' ? f.pilot : f.completed, scopeStarted = f.funnel?.[0]?.reached ?? f.started;
   return (
     <div class="stack" style="gap:16px">
+      {f.simulated && <div class="notice notice--warn" role="note"><Icon name="alert" size={18} /><span><strong>Simulated responses — demo only.</strong> These numbers were invented by the demo when you pressed launch, so you can see how the progress page fills. No real person answered.</span></div>}
       <div class="grid grid--4">
         <div class="card card__pad stat"><span>Completed{f.phase === 'soft' ? ' (main study)' : ''}</span><strong>{f.completed} <small class="muted">/ {f.target}</small></strong><div class="meter"><i style={`width:${Math.min(100, pct(f.completed, f.target))}%`} /></div>{f.pilot > 0 && <small class="muted">+ {f.pilot} pilot {f.pilot === 1 ? 'answer' : 'answers'}, kept apart</small>}</div>
-        <div class="card card__pad stat"><span>Finish rate (completed ÷ started)</span><strong>{f.started ? `${pct(f.completed, f.started)}%` : '—'}</strong><small class="muted">{f.started} started</small></div>
+        <div class="card card__pad stat"><span>Finish rate (completed ÷ started){f.scope === 'pilot' ? ', pilot' : ''}</span><strong>{scopeStarted ? `${pct(scopeDone, scopeStarted)}%` : '—'}</strong><small class="muted">{scopeDone} of {scopeStarted} who opened the study{f.scope === 'main' && f.pilot > 0 ? ' (pilot not counted)' : ''}</small></div>
         <div class="card card__pad stat"><span>Pace (last 7 days)</span><strong>{f.pace.perDay}/day</strong><small class="muted">{f.pace.daysToTarget ? `≈ ${f.pace.daysToTarget} days to target` : f.completed >= f.target ? 'Target reached' : 'Not enough recent answers to estimate'}</small></div>
-        <div class="card card__pad stat"><span>Flagged for quality</span><strong class={pct(f.quality.flagged, f.completed) > 10 ? 'is-red' : ''}>{f.quality.flagged} <small class="muted">({pct(f.quality.flagged, f.completed)}%)</small></strong><small class="muted">{Object.entries(FLAGS).map(([k, l]) => `${l}: ${f.quality[k]}`).join(' · ')}</small></div>
+        <div class="card card__pad stat"><span>Flagged for quality</span><strong class={pct(f.quality.flagged, f.completed + f.pilot) > 10 ? 'is-red' : ''}>{f.quality.flagged} <small class="muted">({pct(f.quality.flagged, f.completed + f.pilot)}% of all answers{f.pilot > 0 ? ', pilot included' : ''})</small></strong><small class="muted">{Object.entries(FLAGS).map(([k, l]) => `${l}: ${f.quality[k]}`).join(' · ')}</small></div>
       </div>
+      <div class="grid grid--4">
+        <div class="card card__pad stat"><span>Started</span><strong>{f.started}</strong><small class="muted">opened the consent screen{f.pilot > 0 && f.scope === 'main' ? ', pilot included' : ''}</small></div>
+        <div class="card card__pad stat"><span>Did not agree to take part</span><strong>{f.declined ?? 0}</strong><small class="muted">only this count is kept — no answers</small></div>
+        <div class="card card__pad stat"><span>Median time taken{f.scope === 'pilot' ? ' (pilot)' : ''}</span><strong>{f.duration ? `${fmtBand(f.duration.fromSec)}–${fmtBand(f.duration.toSec)} min` : '—'}</strong><small class="muted">{f.duration ? `planned: ${e.duration_text || `about ${f.duration.plannedMinutes} min`} · times are kept in rough bands` : 'no completed answers yet'}</small></div>
+        <div class="card card__pad stat"><span>Planned dates</span><strong style="font-size:15px; line-height:1.5">{f.planned?.full ? `Full launch ${fmtDate(f.planned.full)}` : 'Not set'}</strong><small class="muted">{[f.planned?.soft && `soft launch ${fmtDate(f.planned.soft)}`, f.planned?.close && `close ${fmtDate(f.planned.close)}`].filter(Boolean).join(' · ') || 'Set them on the Launch plan tab'} · plans only</small></div>
+      </div>
+      {f.funnel?.length > 0 && <div class="card card__pad"><h2 class="nr-h">Drop-off by screen{f.scope === 'pilot' ? ' (pilot)' : ''}</h2>
+        {!f.funnel[0].reached ? <p class="muted" style="margin:0">Nobody has opened the study yet.</p> : <div class="table-wrap" tabIndex={0} role="region" aria-label="Drop-off by screen"><table class="t t--mini fw-funnel"><thead><tr><th>Screen</th><th class="num">Reached</th><th style="width:34%"><span class="sr">Share of those who started</span></th><th class="num">Left here</th></tr></thead>
+          <tbody>{f.funnel.map((s, i) => {
+            const next = f.funnel.slice(i + 1).find((x) => !x.conditional), left = s.conditional || !next ? null : Math.max(0, s.reached - next.reached);
+            return <tr><td>{s.label}{s.conditional && <span class="muted"> · shown only to some</span>}</td><td class="num">{s.reached}</td><td><span class="fw-bar" role="img" aria-label={`${pct(s.reached, f.funnel[0].reached)}% of those who started`}><i style={`width:${pct(s.reached, f.funnel[0].reached)}%`} /></span></td><td class={`num${left ? ' is-warn' : ' muted'}`}>{left == null ? '' : left || '—'}</td></tr>;
+          })}</tbody></table></div>}
+        <p class="muted" style="font-size:12px; margin:8px 0 0">How many people reached each screen (anonymous counts). “Left here” = reached this screen but not the next one. {f.scope === 'pilot' ? 'During the soft launch these are the pilot’s numbers.' : 'Pilot answers are not included.'}</p></div>}
+      {f.breakdowns?.length > 0 && <div class="rp-grid">{f.breakdowns.map((b) => <div class="card card__pad"><h2 class="nr-h">Responses by {b.label.toLowerCase()}{f.scope === 'pilot' ? ' (pilot)' : ''}</h2>
+        <ul class="rbars">{b.options.map((o) => <li class="rbar"><span class="rbar__l">{o.label}</span><span class="rbar__t" aria-hidden="true"><i style={`width:${pct(o.n, Math.max(1, ...b.options.map((x) => x.n)))}%`} /></span><span class="rbar__n">{o.n}</span></li>)}</ul>
+        <p class="muted" style="font-size:12px; margin:8px 0 0">From the screening answers. Nobody is screened out; the analysis can filter.</p></div>)}</div>}
       <div class="rp-grid">
         <div class="card card__pad"><h2 class="nr-h">Versions{f.quotaPerVersion ? ` (quota ${f.quotaPerVersion} each)` : ''}</h2>
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Versions"><table class="t t--mini"><thead><tr><th>Version</th><th class="num">Started</th><th class="num">Completed</th><th class="num">Finish rate</th></tr></thead>
@@ -141,7 +180,10 @@ function QuestionResult({ q, multi }) {
   else if (q.type === 'scale' || q.type === 'slider') body = <ul class="rbars">{q.perVersion.map((pv) => <Bar label={`${multi ? pv.name : 'Mean'} (n = ${pv.answered})`} pct={pv.mean == null ? 0 : sc(pv.mean, q.scale)} lo={pv.lo == null ? null : sc(pv.lo, q.scale)} hi={pv.hi == null ? null : sc(pv.hi, q.scale)} value={pv.mean == null ? '—' : `${pv.mean} ± ${Math.round((pv.hi - pv.mean) * 100) / 100}`} />)}</ul>;
   else if (q.type === 'matrix') body = q.perVersion.map((pv) => <div>{head(pv)}<ul class="rbars">{pv.statements.map((s) => <Bar label={s.label} pct={s.mean == null ? 0 : sc(s.mean, q.scale)} lo={s.lo == null ? null : sc(s.lo, q.scale)} hi={s.hi == null ? null : sc(s.hi, q.scale)} value={s.mean ?? '—'} />)}</ul></div>);
   else if (q.type === 'ranking') body = q.perVersion.map((pv) => <div>{head(pv)}<ol class="rq-rank">{pv.options.map((o) => <li><strong>{o.label}</strong> <span class="muted">mean rank {o.meanRank} · first for {o.first}%</span></li>)}</ol></div>);
-  else if (q.type === 'conjoint') body = q.perVersion.map((pv) => <div>{head(pv)}<p class="muted" style="font-size:12.5px; margin:0 0 6px">{pv.choices} choices. {q.note}</p>
+  else if (q.type === 'conjoint') body = q.perVersion.map((pv) => pv.amceMin && pv.answered < pv.amceMin
+    ? <div>{head(pv)}<div class="notice notice--info"><Icon name="info" size={16} /><span><strong>Shown from {pv.amceMin} respondents on</strong> — now {pv.answered}. With fewer, the effects of the features would be noise and could mislead. The answers are stored and are in the exports.</span></div></div>
+    : <div>{head(pv)}{pv.amce && <AmceChart a={pv.amce} labels={q.profileLabels} />}
+    <h3 class="rq-v" style="margin-top:14px">Marginal means</h3><p class="muted" style="font-size:12.5px; margin:0 0 6px">{pv.answered} respondents, {pv.choices} choices. {q.note}</p>
     <div class="rq-attrs">{pv.attributes.map((a) => <div><h3>{a.label}</h3><ul class="rbars">{a.levels.map((l) => <Bar label={l.label} pct={l.pct} lo={l.lo} hi={l.hi} mid value={l.pct == null ? '—' : `${l.pct}%`} />)}</ul></div>)}</div></div>);
   else if (q.type === 'cards') body = q.perVersion.map((pv) => <div>{head(pv)}<p class="muted" style="font-size:12.5px; margin:0 0 6px">{pv.cards} cards judged.</p>
     <ul class="rbars">{pv.overall.map((o) => <Bar label={`All cards: ${o.label}`} pct={o.pct} lo={o.lo} hi={o.hi} value={`${o.pct ?? 0}%${o.medianMs != null ? ` · ${(o.medianMs / 1000).toFixed(1)} s` : ''}`} />)}</ul>
@@ -173,12 +215,13 @@ export function Results({ e }) {
   const [version, setVersion] = useState('');
   const { data: r, loading } = useLoad(`/experiments/${e.id}/results?${new URLSearchParams({ ...(clean ? { clean: '1' } : {}), ...(by ? { by } : {}), ...(withPilot ? { pilot: '1' } : {}), ...(version ? { version } : {}) })}`);
   const [xl, setXl] = useState('');
-  const dl = async (kind) => { setXl(kind); const res = await api('GET', `/experiments/${e.id}/responses.${kind}`, undefined, { file: true }); setXl(''); if (!res.ok) return toast(errText(res), 'bad'); saveBlob(res); };
+  const dl = async (kind) => { setXl(kind); const res = await api('GET', `/experiments/${e.id}/${{ tasks: 'tasks.csv', codebook: 'codebook.csv' }[kind] ?? `responses.${kind}`}`, undefined, { file: true }); setXl(''); if (!res.ok) return toast(errText(res), 'bad'); saveBlob(res); };
   if (loading && !r) return <div class="card"><Loading rows={6} /></div>;
   if (!r) return null;
   const multi = r.versions.length > 1;
   return (
     <div class="stack" style="gap:14px">
+      {r.simulated && <div class="notice notice--warn" role="note"><Icon name="alert" size={18} /><span><strong>Simulated responses — demo only.</strong> Invented by the demo when you pressed launch. No real person answered, and nothing here is a finding.</span></div>}
       <div class="card card__pad row" style="gap:14px; justify-content:space-between">
         <div class="row" style="gap:16px">
           <span><strong>{r.total}</strong> responses{r.excluded ? ` (${r.excluded} flagged left out)` : ''}{multi && ` · ${r.versions.map((v) => `${v.name}: ${v.n}`).join(' · ')}`}</span>
@@ -187,12 +230,14 @@ export function Results({ e }) {
           {(r.protocolVersions?.length > 1 || version) && <label class="row" style="gap:6px; font-size:13px">Protocol version <select class="select" style="width:auto" value={version} onChange={(x) => setVersion(x.currentTarget.value)}><option value="">All</option>{(r.protocolVersions || []).map((v) => <option value={v}>Version {v}</option>)}</select></label>}
           {r.profile && <label class="row" style="gap:6px; font-size:13px">Break down by <select class="select" style="width:auto" value={by} onChange={(x) => setBy(x.currentTarget.value)}><option value="">—</option>{Object.entries(PROFILE_LABELS).map(([k, l]) => <option value={k}>{l}</option>)}</select></label>}
         </div>
-        <div class="row" style="gap:8px"><Button loading={xl === 'xlsx'} onClick={() => dl('xlsx')}><Icon name="download" size={15} />Excel</Button><Button loading={xl === 'csv'} onClick={() => dl('csv')}><Icon name="download" size={15} />CSV (SPSS, R, Stata)</Button></div>
+        <div class="row" style="gap:8px"><Button loading={xl === 'xlsx'} onClick={() => dl('xlsx')}><Icon name="download" size={15} />Excel</Button><Button loading={xl === 'csv'} onClick={() => dl('csv')}><Icon name="download" size={15} />CSV: respondents</Button>
+          {e.design.questions.some((q) => q.type === 'conjoint') && <Button loading={xl === 'tasks'} onClick={() => dl('tasks')}><Icon name="download" size={15} />CSV: choice tasks</Button>}
+          <Button loading={xl === 'codebook'} onClick={() => dl('codebook')}><Icon name="download" size={15} />Codebook</Button></div>
       </div>
       {!r.total ? <div class="card"><Empty icon="chart" title="No responses yet" text="Results appear here as soon as the first person completes the study." /></div> : <>
         {r.findings?.length > 0 && <section class="card card__pad stack" style="gap:10px"><div class="row" style="justify-content:space-between"><h2 style="font-size:15px; margin:0">Key findings</h2><span class="muted" style="font-size:12.5px">Worked out automatically from the numbers below — check before quoting</span></div>
           <ul class="findings">{r.findings.map((f) => <li class={f.strong ? 'is-strong' : ''}><span class="muted" style="font-size:12px; display:block">{f.question}</span>{f.text}</li>)}</ul></section>}
-        <p class="muted" style="font-size:12.5px; margin:0">Bars show shares or means; black lines are 95% confidence intervals. In choice games, 50% means a feature made no difference.</p>
+        <p class="muted" style="font-size:12.5px; margin:0">Bars show shares or means; black lines are 95% confidence intervals. In choice games, 50% means a feature made no difference. Exports: Excel (everything, with a codebook sheet), one row per respondent (CSV), one row per tool shown in every choice task (CSV), and the codebook.</p>
         {r.questions.filter((q) => !q.id.startsWith('p_') && q.perVersion).map((q) => <QuestionResult q={q} multi={multi} />)}
         {r.breakdown && <section class="card card__pad stack"><h2 style="font-size:15px; margin:0">By {r.breakdown.prompt.toLowerCase()}</h2>
           <div class="table-wrap"><table class="t t--mini"><thead><tr><th>Group</th><th class="num">n</th>{(r.breakdown.groups.find((g) => g.questions.length)?.questions ?? []).map((q) => <th>{q.prompt.slice(0, 40)}</th>)}</tr></thead>
@@ -238,6 +283,21 @@ function Publish({ e }) {
   );
 }
 
+function ConsentChoice({ s, locked, set }) {
+  const c = s.consent;
+  const put = (p) => set({ consent: { agreeLabel: 'I agree to take part', declineLabel: 'I do not agree', declineMessage: 'You chose not to take part. Nothing has been recorded. Thank you for your time.', ...(c || {}), ...p } });
+  return (
+    <fieldset class="stack" style="gap:8px; border:0; padding:0; margin:0">
+      <label class="check"><input type="checkbox" disabled={locked} checked={!!c} onChange={(x) => (x.currentTarget.checked ? put({}) : set({ consent: undefined }))} /><span><strong>Explicit consent choice</strong> — two buttons under the consent text, in your own words. “Do not agree” ends the study politely; only the number of refusals is kept, nothing else.</span></label>
+      {c && <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px">
+        <Field label="Button: agree"><input class="input" maxLength={120} disabled={locked} value={c.agreeLabel} onInput={(x) => put({ agreeLabel: x.currentTarget.value })} /></Field>
+        <Field label="Button: do not agree"><input class="input" maxLength={120} disabled={locked} value={c.declineLabel} onInput={(x) => put({ declineLabel: x.currentTarget.value })} /></Field>
+        <div style="grid-column:1/-1"><Field label="Message after “do not agree”"><input class="input" maxLength={600} disabled={locked} value={c.declineMessage} onInput={(x) => put({ declineMessage: x.currentTarget.value })} /></Field></div>
+      </div>}
+    </fieldset>
+  );
+}
+
 // ---------------------------------------------------------------- study settings (part of the Design tab)
 export function Settings({ design, locked, onChange }) {
   const s = design.settings || { profile: false, showResults: true };
@@ -249,6 +309,11 @@ export function Settings({ design, locked, onChange }) {
         <label class="check"><input type="checkbox" disabled={locked} checked={!!s.profile} onChange={(x) => set({ profile: x.currentTarget.checked })} /><span><strong>Add the core profile</strong> — four optional questions at the end (age band, gender, region, education) with the same codes in every study, so results can be broken down and compared across studies.</span></label>
         <label class="check"><input type="checkbox" disabled={locked} checked={s.showResults !== false} onChange={(x) => set({ showResults: x.currentTarget.checked })} /><span><strong>Show “how others answered”</strong> after submitting (choice and rating questions, once at least 20 people have answered). Switch off for experiments where it could influence later respondents.</span></label>
         <Field label="Quota per version (optional)" hint="Stop assigning a version once it has this many responses. Leave empty to use only the overall target."><input class="input" style="max-width:180px" type="number" min="10" disabled={locked} value={s.quotaPerVersion ?? ''} onInput={(x) => set({ quotaPerVersion: x.currentTarget.value ? Number(x.currentTarget.value) : undefined })} /></Field>
+        <ConsentChoice s={s} locked={locked} set={set} />
+        <label class="check"><input type="checkbox" disabled={locked} checked={s.markOptional !== false} onChange={(x) => set({ markOptional: x.currentTarget.checked ? undefined : false })} /><span><strong>Mark questions that may be skipped with “(optional)”</strong>. Switch off when nothing may be added to the wording of a question.</span></label>
+        <fieldset class="stack" style="gap:6px; border:0; padding:0; margin:0"><legend style="font-weight:600; font-size:13px; margin-bottom:4px">Count on the progress page (one-choice questions, e.g. country and sector)</legend>
+          <div class="row" style="gap:14px">{design.questions.filter((q) => q.type === 'single' && q.id).map((q) => <label class="check"><input type="checkbox" disabled={locked || (!(s.breakdowns || []).includes(q.id) && (s.breakdowns || []).length >= 4)} checked={(s.breakdowns || []).includes(q.id)} onChange={(x) => { const next = x.currentTarget.checked ? [...(s.breakdowns || []), q.id] : (s.breakdowns || []).filter((b) => b !== q.id); set({ breakdowns: next.length ? next : undefined }); }} />{q.label || q.prompt.slice(0, 40)}</label>)}
+            {!design.questions.some((q) => q.type === 'single' && q.id) && <span class="muted" style="font-size:12.5px">Save a one-choice question first.</span>}</div></fieldset>
         <p class="muted" style="font-size:12.5px; margin:0">The study closes automatically when the target number of responses is reached. Responses are flagged (never deleted) when they are too fast, give the same answer everywhere, or fail an attention check.</p>
       </div>
     </section>

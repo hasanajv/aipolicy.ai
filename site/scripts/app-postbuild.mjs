@@ -32,7 +32,7 @@ fs.writeFileSync(path.join(out, 'icons/icon-1024.png'), icon(1024, 0));
 fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
   name: 'aipolicy', short_name: 'aipolicy', id: '/', start_url: '/', scope: '/', display: 'standalone',
   background_color: '#F6F3EC', theme_color: '#F6F3EC', lang: 'en',
-  description: 'Independent institute for AI accountability — audits, research, intelligence and a global incident registry.',
+  description: 'A Swiss-based research project on AI accountability — audits, research, intelligence and a global incident registry.',
   icons: [
     { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },

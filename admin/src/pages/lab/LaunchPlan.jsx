@@ -1,0 +1,89 @@
+// One study's road to launch: where it stands, the plan (planned dates, who can take part, "announce as upcoming"),
+// the pre-launch checks (what the platform verifies, and what only the owner can confirm), and previews.
+import { useState, useEffect } from 'preact/hooks';
+import { api, useLoad, Loading, Button, Field, Icon, toast, errText, fmtDate } from '../../ui.jsx';
+
+const STAGES = [['draft', 'Draft'], ['review', 'In review'], ['approved', 'Approved'], ['soft', 'Soft launch (pilot)'], ['full', 'Full launch'], ['closed', 'Closed']];
+const stageOf = (e) => (e.status === 'closed' ? 'closed' : ['live', 'paused'].includes(e.status) ? (e.phase === 'soft' ? 'soft' : 'full') : e.status);
+const NEXT = {
+  draft: 'Next: complete what is missing below, try the preview, then press “Send for review”.',
+  review: 'Next: a second person checks the study and approves it. The person who sent it for review cannot approve it.',
+  approved: 'Next: confirm the checklist below, then press “Soft launch” to pilot it by link — or “Full launch” to open it to everyone.',
+  soft: 'The pilot is running: only people with the link can take part. Check the pilot answers, then press “Go to full launch”.',
+  full: 'The study is open to everyone on the website and in the app. You can pause, resume or close it at any time.',
+  closed: 'The study is closed. Results and exports stay available.',
+};
+
+/** Opens the private preview as a respondent sees it — in a normal window, or in a phone-sized one. */
+export async function openPreview(e, size) {
+  let r = await api('GET', `/experiments/${e.id}/share`);
+  if (r.ok && !r.data.previewUrl) r = await api('POST', `/experiments/${e.id}/share/preview`);
+  if (!r.ok || !r.data.previewUrl) return toast(errText(r), 'bad');
+  const w = size === 'phone' ? window.open(r.data.previewUrl, 'aipolicy-preview-phone', 'popup=yes,width=390,height=844,scrollbars=yes') : window.open(r.data.previewUrl, '_blank', 'noopener');
+  if (!w && size === 'phone') toast('Your browser blocked the preview window — allow pop-ups for this page, or copy the link from “Preview & share”.', 'bad');
+}
+
+export function LaunchPlan({ e, reload, saved }) {
+  const { data: checks, reload: recheck } = useLoad(`/experiments/${e.id}/checks`);
+  const blank = { scientific_title: e.scientific_title ?? '', eligibility: e.eligibility ?? '', duration_text: e.duration_text ?? '', planned_soft_on: e.planned_soft_on ?? '', planned_full_on: e.planned_full_on ?? '', planned_close_on: e.planned_close_on ?? '', announce_upcoming: !!e.announce_upcoming };
+  const [plan, setPlan] = useState(blank);
+  const [busy, setBusy] = useState('');
+  useEffect(() => { setPlan(blank); recheck(); }, [e.updated_at, e.status, saved]);
+  const dirty = JSON.stringify(plan) !== JSON.stringify(blank);
+  const set = (p) => setPlan({ ...plan, ...p });
+  const closed = e.status === 'closed';
+  const save = async () => {
+    setBusy('plan');
+    const r = await api('PUT', `/experiments/${e.id}/plan`, { ...plan, planned_soft_on: plan.planned_soft_on || null, planned_full_on: plan.planned_full_on || null, planned_close_on: plan.planned_close_on || null });
+    setBusy('');
+    if (!r.ok) return toast(r.data?.message ?? (r.data?.fields?.includes('planned_dates') ? 'The planned dates must be in order: soft launch, full launch, close.' : errText(r)), 'bad');
+    toast('Plan saved'); reload();
+  };
+  const tick = async (id, done) => { setBusy(id); const r = await api('POST', `/experiments/${e.id}/checklist`, { id, done }); setBusy(''); if (!r.ok) return toast(errText(r), 'bad'); recheck(); reload(); };
+  const stage = stageOf(e), at = STAGES.findIndex(([k]) => k === stage);
+  const upcomingPublic = plan.announce_upcoming && stage !== 'full' && stage !== 'closed';
+
+  return (
+    <div class="stack" style="gap:16px">
+      <section class="card card__pad stack" style="gap:12px">
+        <ol class="lp-steps" aria-label="Where this study stands">{STAGES.map(([k, l], i) => <li class={i < at ? 'is-done' : i === at ? 'is-now' : ''} aria-current={i === at ? 'step' : undefined}><span>{i < at ? '✓' : i + 1}</span>{l}{i === at && e.status === 'paused' ? ' — paused' : ''}</li>)}</ol>
+        <p style="margin:0">{e.status === 'paused' ? 'The study is paused: nobody can start it. Press “Resume” to open it again.' : NEXT[stage]}</p>
+        <div class="row" style="gap:8px"><Button size="sm" onClick={() => openPreview(e, 'desktop')}><Icon name="eye" size={15} />Preview on a computer</Button><Button size="sm" onClick={() => openPreview(e, 'phone')}><Icon name="eye" size={15} />Preview on a phone</Button>
+          <span class="muted" style="font-size:12.5px">Exactly what respondents see. Answers in a preview are checked but never saved.</span></div>
+      </section>
+
+      <div class="split">
+        <section class="card"><div class="card__head"><h2>Plan</h2><span class="muted" style="font-size:12.5px">Can be changed at any time; every change is in the History</span></div>
+          <div class="card__pad stack">
+            <div class="notice notice--info" style="margin:0"><Icon name="info" size={16} /><span><strong>Dates are plans, not automation.</strong> Nothing launches, pauses or closes by itself on these dates — the study moves only when you press a button. (The one automatic step: it closes when the target number of responses is reached.)</span></div>
+            <div class="grid grid--4" style="gap:12px">
+              <Field label="Planned soft launch"><input class="input" type="date" disabled={closed} value={plan.planned_soft_on} onInput={(x) => set({ planned_soft_on: x.currentTarget.value })} /></Field>
+              <Field label="Planned full launch"><input class="input" type="date" disabled={closed} value={plan.planned_full_on} onInput={(x) => set({ planned_full_on: x.currentTarget.value })} /></Field>
+              <Field label="Planned close"><input class="input" type="date" disabled={closed} value={plan.planned_close_on} onInput={(x) => set({ planned_close_on: x.currentTarget.value })} /></Field>
+              <Field label="Target responses" hint={e.status === 'draft' ? 'Change it on the Protocol tab.' : 'Part of the protocol: change it with Edit.'}><input class="input" disabled value={e.target_n} /></Field>
+            </div>
+            <label class="check"><input type="checkbox" disabled={closed} checked={plan.announce_upcoming} onChange={(x) => set({ announce_upcoming: x.currentTarget.checked })} /><span><strong>Announce as upcoming</strong> — show the study on the website’s Research page and in the app as “Upcoming”, with its title, description, who can take part, the duration and the planned full-launch date. The questions are never shown, and nobody can take part until the full launch.</span></label>
+            {upcomingPublic && !plan.planned_full_on && <p class="muted" style="font-size:12.5px; margin:0">No planned full-launch date yet: the public card will say “Opening date to be announced”.</p>}
+            <Field label="Who can take part" hint="One sentence, shown on the study’s card and on its first screen."><input class="input" maxLength={300} disabled={closed} value={plan.eligibility} onInput={(x) => set({ eligibility: x.currentTarget.value })} /></Field>
+            <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:12px">
+              <Field label="Duration shown" hint={`Empty: “About ${e.minutes} min”.`}><input class="input" maxLength={60} disabled={closed} value={plan.duration_text} placeholder="e.g. 8 to 10 minutes" onInput={(x) => set({ duration_text: x.currentTarget.value })} /></Field>
+              <Field label="Scientific title" hint="The full academic title; the public title stays short. Shown here and on the pre-registration page."><input class="input" maxLength={300} disabled={closed} value={plan.scientific_title} onInput={(x) => set({ scientific_title: x.currentTarget.value })} /></Field>
+            </div>
+            <div class="row" style="gap:8px"><Button variant="primary" disabled={!dirty || closed} loading={busy === 'plan'} onClick={save}>Save plan</Button>{dirty && <Button variant="ghost" onClick={() => setPlan(blank)}>Discard</Button>}
+              {e.announce_upcoming && stage !== 'full' && stage !== 'closed' && <span class="tag">Announced as upcoming{e.planned_full_on ? ` · opens ${fmtDate(e.planned_full_on)}` : ''}</span>}</div>
+          </div>
+        </section>
+
+        <section class="card"><div class="card__head"><h2>Pre-launch checks</h2>{checks && <span class={`tag${checks.blocking ? '' : ' tag--ok'}`}>{checks.blocking ? `${checks.blocking} to do` : 'All done'}</span>}</div>
+          {!checks ? <Loading rows={6} /> : <div class="card__pad stack" style="gap:14px">
+            <ul class="lp-checks">{checks.items.filter((i) => !i.id.startsWith('owner:')).map((i) => <li class={`lp-check lp-check--${i.level}`}><span class="lp-check__i" aria-hidden="true">{{ ok: '✓', todo: '!', warn: '○', info: 'i' }[i.level]}</span><span><span class="sr">{{ ok: 'Done: ', todo: 'To do: ', warn: 'Recommended: ', info: 'Note: ' }[i.level]}</span>{i.text}{i.hint && <small>{i.hint}</small>}</span></li>)}</ul>
+            {checks.checklist.length > 0 && <fieldset class="lp-owner"><legend>Only you can confirm these — all must be ticked before any launch</legend>
+              {checks.checklist.map((it) => <label class={`check lp-owner__item${it.done ? ' is-done' : ''}`}><input type="checkbox" checked={it.done} disabled={busy === it.id || closed} onChange={(x) => tick(it.id, x.currentTarget.checked)} /><span>{it.text}{it.done && <small>Confirmed by {it.by} on {fmtDate(it.at)}</small>}</span></label>)}
+            </fieldset>}
+            <p class="muted" style="font-size:12.5px; margin:0">The platform checks the design and the process. Ethics approval, data protection and permissions are your responsibility; ticking a box records your name and the date in the study’s History.</p>
+          </div>}
+        </section>
+      </div>
+    </div>
+  );
+}

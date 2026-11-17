@@ -112,7 +112,10 @@
     "openTitle": "Take part in our research",
     "openLede": "Studies you can join today. Each one is anonymous and takes a few minutes; its plan was fixed before the first answer.",
     "resultsEyebrow": "Published results",
-    "seeAll": "All studies"
+    "seeAll": "All studies",
+    "blockTitle": "Experiments",
+    "blockEyebrow": "Take part",
+    "pausedNote": "Paused — no new answers are being collected at the moment."
   },
   "story": {
     "org": "Organisation",
@@ -143,5 +146,26 @@
     "Positive",
     "Very positive"
   ],
-  "timed": "Go with your first reaction."
+  "timed": "Go with your first reaction.",
+  "paused": "This study is paused at the moment. No new answers are being collected. Please come back later.",
+  "pausedShort": "Paused",
+  "notOpenYet": "This study is not open yet.",
+  "notOpenYetDate": "This study is not open yet. It is planned to open on {date}.",
+  "noneOpen": "No study is open at the moment.",
+  "upcomingEyebrow": "Upcoming",
+  "opens": "Opens {date}",
+  "openingTba": "Opening date to be announced",
+  "participate": "Participate",
+  "whoCanTakePart": "Who can take part",
+  "duration": "Time needed",
+  "partOf": "Part {i} of {n}",
+  "declinedTitle": "You have left the study",
+  "leaveStudy": "Back to all studies",
+  "resumed": "You are back where you left off. Your answers so far are still here, on this device only.",
+  "scaleLegend": "{min} = {minLabel} · {max} = {maxLabel}",
+  "selected": "Selected",
+  "previewDeclined": "Preview: in the real study only the number of refusals is counted.",
+  "tools": {
+    "feature": "Feature"
+  }
 }

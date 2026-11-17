@@ -4,7 +4,9 @@
 //   scale / slider   mean with 95% CI; two versions compared with Welch's t-test and Cohen's d
 //   matrix           mean per statement and version
 //   ranking          mean rank and share ranked first
-//   conjoint         marginal means: how often a profile with each attribute level was chosen (95% CI)
+//   conjoint         marginal means: how often a profile with each attribute level was chosen (95% CI), and
+//                    AMCEs: the change in the probability of being chosen against each attribute's first level,
+//                    by least squares with standard errors clustered by respondent
 //   cards            share of cards judged with each option, by attribute level
 //   allocation       average points per option (95% CI)
 //   maxdiff          best–worst score per item: (times best − times worst) ÷ times shown, from −100 to +100
@@ -95,10 +97,70 @@ export function chiSquare(table: number[][]) {
   return { x2: round(x2, 2), df, p: round(chiSquareP(x2, df), 4) };
 }
 
+// ---------------------------------------------------------------- choice games: AMCE
+/** Critical value of Student's t for a two-sided 95% interval. */
+export function tCrit(df: number) {
+  if (!(df > 0)) return NaN;
+  let lo = 1.5, hi = 100;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (tPValue(mid, df) > 0.05) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+function invert(m: number[][]): number[][] | null {
+  const n = m.length, a = m.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(a[r]![c]!) > Math.abs(a[p]![c]!)) p = r;
+    if (Math.abs(a[p]![c]!) < 1e-10) return null;
+    [a[c], a[p]] = [a[p]!, a[c]!];
+    const d = a[c]![c]!; for (let j = 0; j < 2 * n; j++) a[c]![j]! /= d;
+    for (let r = 0; r < n; r++) if (r !== c) { const f = a[r]![c]!; if (f) for (let j = 0; j < 2 * n; j++) a[r]![j]! -= f * a[c]![j]!; }
+  }
+  return a.map((r) => r.slice(n));
+}
+export interface ChoiceObs { respondent: number; chosen: boolean; profile: Record<string, string> }
+type Attr = { code: string; label: string; levels: { code: string; label: string }[] };
+
+/**
+ * Average marginal component effects for a choice game whose levels were drawn independently and uniformly.
+ * Linear probability model: chosen (0/1) on a dummy for every level except each attribute's first (the baseline).
+ * Standard errors are cluster-robust by respondent (CR1), intervals use Student's t with (respondents − 1) degrees of
+ * freedom. Effects are in percentage points. Returns null when the model cannot be estimated (too few respondents,
+ * or a level that was never shown).
+ */
+export function amce(attributes: Attr[], obs: ChoiceObs[]) {
+  const cols: { a: Attr; l: Attr['levels'][number] }[] = attributes.flatMap((a) => a.levels.slice(1).map((l) => ({ a, l })));
+  const K = cols.length + 1, N = obs.length, groups = new Map<number, number[]>();
+  obs.forEach((o, i) => { const g = groups.get(o.respondent); if (g) g.push(i); else groups.set(o.respondent, [i]); });
+  const G = groups.size;
+  if (G < 2 || N <= K) return null;
+  const X = obs.map((o) => [1, ...cols.map(({ a, l }) => (o.profile[a.code] === l.code ? 1 : 0))]);
+  const y = obs.map((o) => (o.chosen ? 1 : 0));
+  const xtx = Array.from({ length: K }, () => new Array<number>(K).fill(0)), xty = new Array<number>(K).fill(0);
+  X.forEach((x, i) => { for (let a = 0; a < K; a++) { if (!x[a]) continue; xty[a]! += y[i]!; for (let b = 0; b < K; b++) xtx[a]![b]! += x[b]!; } });
+  const inv = invert(xtx);
+  if (!inv) return null;
+  const beta = inv.map((r) => r.reduce((s, v, j) => s + v * xty[j]!, 0));
+  const u = X.map((x, i) => y[i]! - x.reduce((s, v, j) => s + v * beta[j]!, 0));
+  const meat = Array.from({ length: K }, () => new Array<number>(K).fill(0));
+  for (const idx of groups.values()) {
+    const sg = new Array<number>(K).fill(0);
+    for (const i of idx) for (let a = 0; a < K; a++) sg[a]! += X[i]![a]! * u[i]!;
+    for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) meat[a]![b]! += sg[a]! * sg[b]!;
+  }
+  const adj = (G / (G - 1)) * ((N - 1) / (N - K));
+  const half = inv.map((r) => meat[0]!.map((_, j) => r.reduce((s, v, k) => s + v * meat[k]![j]!, 0)));          // inv · meat
+  const se = (j: number) => Math.sqrt(Math.max(0, half[j]!.reduce((s, v, k) => s + v * inv[k]![j]!, 0) * adj));
+  const c = tCrit(G - 1);
+  return { respondents: G, profiles: N, attributes: attributes.map((a) => ({ code: a.code, label: a.label, baseline: { code: a.levels[0]!.code, label: a.levels[0]!.label },
+    levels: a.levels.slice(1).map((l) => {
+      const j = 1 + cols.findIndex((x) => x.a.code === a.code && x.l.code === l.code), b = beta[j]!, s = se(j);
+      return { code: l.code, label: l.label, amce: round(b * 100, 1), se: round(s * 100, 2), lo: round((b - c * s) * 100, 1), hi: round((b + c * s) * 100, 1), p: s > 0 ? round(tPValue(b / s, G - 1), 4) : null };
+    }) })) };
+}
+
 // ---------------------------------------------------------------- per question
 const hide = (n: number, k: number) => n < k;
 
-function analyseQuestion(q: Question, versions: { id: string; name: string }[], rows: ResponseRow[], k: number) {
+function analyseQuestion(q: Question, versions: { id: string; name: string }[], rows: ResponseRow[], k: number, amceMin = 2) {
   const shown = versions.filter((v) => !q.conditions?.length || q.conditions.includes(v.id) || q.id.startsWith('p_'));
   const per = shown.map((v) => ({ v, rs: rows.filter((r) => r.condition === v.id && r.answers[q.id] !== undefined) }));
   const base = { id: q.id, type: q.type, prompt: q.prompt, attentionCheck: !!q.check };
@@ -136,13 +198,17 @@ function analyseQuestion(q: Question, versions: { id: string; name: string }[], 
       const perVersion = per.map(({ v, rs }) => {
         const tasks = rs.flatMap((r) => r.answers[q.id] as { a: Record<string, string>; b: Record<string, string>; choice: string }[]);
         const profiles = tasks.flatMap((t) => [{ p: t.a, chosen: t.choice === 'a' }, { p: t.b, chosen: t.choice === 'b' }]);
+        const enough = rs.length >= Math.max(k, amceMin, 2);
+        const obs: ChoiceObs[] = enough ? rs.flatMap((r, g) => (r.answers[q.id] as { a: Record<string, string>; b: Record<string, string>; choice: string }[]).flatMap((t) => [{ respondent: g, chosen: t.choice === 'a', profile: t.a }, { respondent: g, chosen: t.choice === 'b', profile: t.b }])) : [];
         return { version: v.id, name: v.name, answered: rs.length, choices: tasks.length, suppressed: hide(rs.length, k),
+          // AMCEs need enough respondents to mean anything: none below the minimum (the same threshold as for public figures).
+          amceMin: Math.max(k, amceMin, 2), amce: enough ? amce(q.attributes!, obs) : null,
           attributes: hide(rs.length, k) ? [] : q.attributes!.map((a) => ({ code: a.code, label: a.label, levels: a.levels.map((l) => {
             const with_ = profiles.filter((x) => x.p[a.code] === l.code);
             return { code: l.code, label: l.label, shown: with_.length, ...wilson(with_.filter((x) => x.chosen).length, with_.length) };
           }) })) };
       });
-      return { ...base, perVersion, note: 'Share of profiles with each level that people chose. 50% means the level made no difference.' };
+      return { ...base, perVersion, profileLabels: q.profileLabels, note: 'Share of profiles with each level that people chose. 50% means the level made no difference.' };
     }
     case 'cards': {
       const opts = q.options ?? [];
@@ -192,12 +258,12 @@ function analyseQuestion(q: Question, versions: { id: string; name: string }[], 
 }
 
 /** Full analysis of a study. `by` = a core-profile question id; then single/scale/slider results are broken down by it. */
-export function analyse(raw: Design, rows0: ResponseRow[], { clean = false, k = 1, by, includeText = true }: { clean?: boolean; k?: number; by?: string; includeText?: boolean } = {}) {
+export function analyse(raw: Design, rows0: ResponseRow[], { clean = false, k = 1, by, includeText = true, amceMin = 2 }: { clean?: boolean; k?: number; by?: string; includeText?: boolean; amceMin?: number } = {}) {
   const d = normalise(raw);
   const rows = clean ? rows0.filter((r) => !(r.quality ?? []).length) : rows0;
   const versions = d.conditions.map((v) => ({ id: v.id, name: v.name, n: rows.filter((r) => r.condition === v.id).length }));
   const all = [...d.questions, ...(d.settings.profile ? PROFILE : [])];
-  const questions = all.map((q) => analyseQuestion(q, versions, rows, k)).filter(Boolean).map((r: any) => (includeText ? r : { ...r, texts: undefined }));
+  const questions = all.map((q) => analyseQuestion(q, versions, rows, k, amceMin)).filter(Boolean).map((r: any) => (includeText ? r : { ...r, texts: undefined }));
   let breakdown = null;
   const byQ = by ? PROFILE.find((p) => p.id === by) : null;
   if (byQ && d.settings.profile) {

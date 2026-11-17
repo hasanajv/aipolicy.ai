@@ -1,111 +1,61 @@
-// Demo backend for the Experiments Lab, in the browser: the five ready-made studies with simulated respondents,
-// analysed by the same statistics code as the real API (api/src/experiments/stats.ts). All data is invented.
+// Demo backend for the Experiments Lab, in the browser. It starts with one prepared, un-launched study and no
+// responses. Anything analysed uses the same statistics code as the real API (api/src/experiments/stats.ts).
 import { TEMPLATES } from '../../api/src/experiments/templates.ts';
 import { analyse, keyFindings } from '../../api/src/experiments/stats.ts';
 import { normalise, PROFILE } from '../../api/src/experiments/profile.ts';
+import { funnelScreens } from '../../api/src/experiments/funnel.ts';
+import { codebookRows } from '../../api/src/experiments/codebook.ts';
+import { STUDY } from '../../api/src/experiments/studies/module-2-conjoint.ts';
 
-const SRC = ['direct', 'newsletter', 'newsletter', 'app', 'app', 'social', 'partner', 'qr'];
-const PROFILE_CODES = Object.fromEntries(PROFILE.map((q) => [q.id, q.options.map((o) => o.code)]));
+// The demo holds exactly one study: the prepared Module 2 study, approved and NOT launched. No invented live studies.
+// Pressing the launch buttons works; the responses that then appear are generated here and are labelled as simulated.
+export function seedLab(experiments, { uuid, daysAgo }) {
+  const hex = () => Array.from({ length: 64 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
+  const e = { id: uuid(), slug: STUDY.slug, title: STUDY.title, scientific_title: STUDY.scientific_title, language: STUDY.language, status: 'approved', phase: null, summary: STUDY.summary, eligibility: STUDY.eligibility,
+    duration_text: STUDY.duration_text, question: STUDY.question, analysis_plan: STUDY.analysis_plan,
+    hypotheses: 'Example text for this demo only. The source document contains no hypotheses: in the real panel this field is empty and the project team writes it before the study is sent for review.',
+    target_n: STUDY.target_n, minutes: STUDY.minutes, jurisdictions: STUDY.jurisdictions, consent_text: STUDY.consent_text, thanks_text: STUDY.thanks_text, design: JSON.parse(JSON.stringify(STUDY.design)),
+    launch_checklist: STUDY.launch_checklist.map((i) => ({ ...i, done: false, by: null, at: null })),
+    planned_soft_on: null, planned_full_on: null, planned_close_on: null, announce_upcoming: false, protocol_version: 1,
+    created_by: 'Mara Keller', created_at: daysAgo(6).toISOString(), updated_at: daysAgo(1).toISOString(), submitted_by: 'Mara Keller', approved_by: 'Jonas Weber', approved_at: daysAgo(1).toISOString(), prereg_hash: hex(),
+    launched_at: null, closed_at: null, results_public: false, results_summary: '', results_published_at: null, preview_key: null, responses: [], starts: [], declined: 0, simulated: false, events: [] };
+  e.events = [
+    { actor: 'Jonas Weber', action: 'approve', note: null, at: e.approved_at },
+    { actor: 'Mara Keller', action: 'submit', note: null, at: daysAgo(2).toISOString() },
+    { actor: 'Mara Keller', action: 'created', note: 'Imported from a study file as a draft (protocol version 1). Not launched.', at: e.created_at },
+  ];
+  experiments.splice(0, experiments.length, e);
+}
 
-export function seedLab(experiments, { uuid, day, daysAgo, rnd, pick }) {
+/** Demo only: invented respondents after a demo launch. Every answer is a coin flip, so no "finding" can be read into them. */
+function simulate(e, n, pilot) {
+  const d = normalise(e.design), rnd = Math.random, pickOne = (xs) => xs[Math.floor(rnd() * xs.length)];
+  const today = new Date().toISOString().slice(0, 10);
   const code = () => 'R-' + Array.from({ length: 6 }, () => '23456789ABCDEFGHJKMNPQRSTVWXYZ'[Math.floor(rnd() * 30)]).join('');
-  const logit = (u) => 1 / (1 + Math.exp(-u));
-  const prof = () => Object.fromEntries(Object.entries(PROFILE_CODES).map(([k, c]) => [k, rnd() < 0.08 ? 'pnts' : c[Math.floor(rnd() * (c.length - 1))]]));
-  const draw = (q) => Object.fromEntries(q.attributes.map((a) => [a.code, a.levels[Math.floor(rnd() * a.levels.length)].code]));
-  const T = Object.fromEntries(TEMPLATES.map((t) => [t.key, t]));
-  const study = (key, o) => {
-    const t = T[key], f = t.fields;
-    return { id: uuid(), slug: key, title: t.name.replace(/ \(.*\)$/, ''), status: 'draft', summary: f.summary, question: f.question, hypotheses: f.hypotheses, analysis_plan: f.analysis_plan,
-      target_n: f.target_n, minutes: f.minutes, jurisdictions: [], consent_text: f.consent_text, thanks_text: f.thanks_text, design: JSON.parse(JSON.stringify(f.design)),
-      created_by: 'Mara Keller', created_at: daysAgo(45).toISOString(), updated_at: daysAgo(2).toISOString(), submitted_by: 'Mara Keller', approved_by: 'Demo Director', approved_at: daysAgo(30).toISOString(),
-      prereg_hash: Array.from({ length: 64 }, () => '0123456789abcdef'[Math.floor(rnd() * 16)]).join(''), launched_at: daysAgo(28).toISOString(), closed_at: null,
-      results_public: false, results_summary: '', results_published_at: null, preview_key: null, responses: [], starts: [], events: [], ...o };
-  };
-  const respond = (e, n, make, { days = 20, src = SRC, pilot = () => false, version = () => e.protocol_version ?? 1 } = {}) => {
-    const d = normalise(e.design);
-    for (let i = 0; i < n; i++) {
-      const v = d.conditions[i % d.conditions.length];
-      const source = pick(src), when = Math.floor(rnd() * days);
-      const quality = [];
-      const answers = make(v.id, i);
-      if (d.settings.profile) Object.assign(answers, prof());
-      if (rnd() < 0.05) quality.push('speeder');
-      if (answers.check && answers.check !== 'often') quality.push('failed_check');
-      e.responses.push({ condition: v.id, answers, quality, source, code: code(), pilot: pilot(i), protocol_version: version(i), meta: { channel: source === 'app' ? 'app' : 'web', durationBucketSec: quality.includes('speeder') ? 30 : pick([60, 120, 300]) }, day: day(when), submitted_on: day(when) });
+  for (let i = 0; i < n; i++) {
+    const answers = {}, quality = [];
+    for (const q of d.questions) {
+      if (q.showIf && ![answers[q.showIf.question]].flat().some((x) => q.showIf.codes?.includes(x))) continue;
+      if (q.type === 'single') answers[q.id] = pickOne(q.options).code;
+      else if (q.type === 'multi') answers[q.id] = q.options.filter(() => rnd() < 0.5).map((o) => o.code);
+      else if (q.type === 'scale' || q.type === 'slider') answers[q.id] = q.scale.min + Math.floor(rnd() * (q.scale.max - q.scale.min + 1));
+      else if (q.type === 'matrix') { answers[q.id] = Object.fromEntries(q.statements.map((st) => [st.code, q.scale.min + Math.floor(rnd() * (q.scale.max - q.scale.min + 1))])); if (new Set(Object.values(answers[q.id])).size === 1) quality.push('straightline'); }
+      else if (q.type === 'conjoint') {
+        const order = q.attributes.map((a) => a.code); if (q.randomizeAttributes) order.sort(() => rnd() - 0.5);
+        const draw = () => Object.fromEntries(q.attributes.map((a) => [a.code, pickOne(a.levels).code]));
+        answers[q.id] = Array.from({ length: q.tasks }, () => { const a = draw(); let b = draw(); while (JSON.stringify(a) === JSON.stringify(b)) b = draw(); return { a, b, choice: rnd() < 0.5 ? 'a' : 'b', order, ms: Math.round(4000 + rnd() * 14000) }; });
+        if (new Set(answers[q.id].map((t) => t.choice)).size === 1) quality.push('straightline', 'same_choice');
+      }
     }
-    // Roughly one in six who start do not finish.
-    for (const r of e.responses) e.starts.push({ condition: r.condition, source: r.source, day: r.day, n: 1 });
-    for (let i = 0; i < Math.round(n * 0.18); i++) e.starts.push({ condition: pick(d.conditions).id, source: pick(SRC), day: day(Math.floor(rnd() * days)), n: 1 });
-  };
-
-  const cards = study('fair-or-not', { title: 'Fair or not? Automated decisions', status: 'live' });
-  const deckQ = cards.design.questions[0];
-  respond(cards, 412, () => ({ deck: Array.from({ length: deckQ.tasks }, () => {
-    const levels = draw(deckQ);
-    const u = (levels.who === 'ai' ? 1.3 : levels.who === 'human_ai' ? 0.4 : 0) + (levels.reasons === 'no' ? 0.9 : 0) + (levels.appeal === 'none' ? 1.1 : 0) + (levels.area === 'triage' ? 0.4 : 0) - 1.4;
-    return { levels, answer: rnd() < 0.08 ? 'unsure' : rnd() < logit(u) ? 'unfair' : 'fair' };
-  }) }));
-
-  const choice = study('who-should-ai-approve', { title: 'Who should the AI approve?', status: 'live', launched_at: daysAgo(18).toISOString() });
-  const cq = choice.design.questions[0];
-  const util = (p) => (p.history === 'none' ? 1.2 : 0) + ({ low: 0, middle: 0.4, high: 0.7 })[p.income] + ({ permanent: 0.5, freelance: 0.2, seeking: 0 })[p.work] + (p.age === '63' ? -0.25 : 0) + (p.postcode === 'rural' ? -0.1 : 0);
-  respond(choice, 318, (_v, i) => ({ choice: Array.from({ length: cq.tasks }, () => { const a = draw(cq), b = draw(cq); return { a, b, choice: rnd() < logit(util(a) - util(b)) ? 'a' : 'b' }; }), comfort: 1 + Math.floor(rnd() * (i % 3 ? 4 : 7)) }), { days: 18 });
-
-  const ab = study('human-in-the-loop', { title: 'Does a human in the loop change trust?', status: 'closed', launched_at: daysAgo(40).toISOString(), closed_at: daysAgo(6).toISOString(),
-    results_public: true, results_summary: 'Sample results. People judged the same refusal fairer, and trusted the landlord more, when a person had reviewed the AI’s recommendation. Self-selected sample.', results_published_at: daysAgo(5).toISOString() });
-  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.round(x)));
-  const abMake = (v) => {
-    const ai = v === 'ai', fair = clamp((ai ? 3.1 : 4.4) + (rnd() - 0.5) * 3.4, 1, 7), appeal = rnd() < (ai ? 0.52 : 0.31) ? 'yes' : rnd() < 0.5 ? 'maybe' : 'no';
-    return { fair, trust: clamp((ai ? 38 : 57) + (rnd() - 0.5) * 50, 0, 100), check: rnd() < 0.04 ? 'never' : 'often', appeal, ...(appeal !== 'no' && rnd() < 0.4 ? { why: pick(['Sample text: nobody explained why.', 'Sample text: a machine cannot know my situation.', 'Sample text: I would want a person to look at it.']) } : {}) };
-  };
-  respond(ab, 400, abMake, { days: 34 });
-
-  // Lab v2: a mixed study (chat story, faces, points, most/least, piles, quick-reaction cards) that went from a soft launch
-  // to a full launch with all three announcements, and was amended once during the pilot.
-  const wm = study('what-matters', { title: 'What matters when AI decides about you?', status: 'live', phase: 'full', protocol_version: 2, launched_at: daysAgo(14).toISOString(),
-    soft_launched_at: daysAgo(14).toISOString(), full_launched_at: daysAgo(11).toISOString(), announce: { email: true, banner: true, news: true },
-    amendments: [{ version: 2, reason: 'The pilot showed the points question was unclear; its instruction was reworded.', changed: ['design'], amended_by: 'Mara Keller', at: daysAgo(12).toISOString() }],
-    invitation: { status: 'sent', recipients: 1912, failures: 3, created_by: 'Demo Director', created_at: daysAgo(11).toISOString(), finished_at: daysAgo(11).toISOString() } });
-  const W = { budget: { review: 31, reasons: 24, appeal: 21, tested: 16, told: 8 }, bw: { equal: 1.3, accuracy: 1.1, explain: 1, human: 0.8, privacy: 0.5, consistency: 0.2, speed: -0.7, cost: -1.1 },
-    piles: { shopping: [0.68, 0.24], travel: [0.52, 0.33], jobs: [0.18, 0.42], credit: [0.22, 0.45], welfare: [0.11, 0.33], policing: [0.08, 0.27], health: [0.27, 0.48] } };
-  const bwItems = Object.keys(W.bw), shown = Object.fromEntries(bwItems.map((k) => [k, 0]));
-  respond(wm, 286, () => {
-    const raw = Object.entries(W.budget).map(([k, w]) => [k, Math.max(0, w + (rnd() - 0.5) * 22)]), tot = raw.reduce((a, [, x]) => a + x, 0);
-    const budget = Object.fromEntries(raw.map(([k, x]) => [k, Math.round((x / tot) * 20) * 5])); const diff = 100 - Object.values(budget).reduce((a, b) => a + b, 0); budget.review += diff;
-    const bw = Array.from({ length: 5 }, () => {
-      const set = bwItems.slice().sort((a, b) => shown[a] - shown[b] || rnd() - 0.5).slice(0, 4); set.forEach((k) => shown[k]++);
-      const u = set.map((k) => [k, W.bw[k] + (rnd() - 0.5) * 2.2]).sort((a, b) => b[1] - a[1]); return { set, best: u[0][0], worst: u[u.length - 1][0] };
-    });
-    const piles = Object.fromEntries(Object.entries(W.piles).map(([k, [ok, dep]]) => { const x = rnd(); return [k, x < ok ? 'ok' : x < ok + dep ? 'depends' : 'not_ok']; }));
-    const snap = Array.from({ length: 8 }, () => { const levels = { who: pick(['ai', 'human_ai', 'human']), what: pick(['loan', 'job', 'benefit']) };
-      const u = (levels.who === 'ai' ? 1.4 : levels.who === 'human_ai' ? 0.3 : -0.4) + (levels.what === 'benefit' ? 0.4 : 0) - 0.3, answer = rnd() < logit(u) ? 'unfair' : 'fair';
-      return { levels, answer, ms: Math.round(650 + rnd() * 1500 + (answer === 'unfair' && levels.who === 'ai' ? -150 : levels.who === 'human_ai' ? 500 : 0)) }; });
-    return { feel: clamp(1.8 + rnd() * 2.6, 1, 5), budget, bw, piles, snap };
-  }, { days: 14, src: ['email', 'email', 'email', 'popup', 'popup', 'news', 'research', 'newsletter', 'app', 'social', 'direct'], pilot: (i) => i < 18, version: (i) => (i < 18 ? 1 : 2) });
-
-  // A study in soft launch: open only by its link, pilot answers kept apart.
-  const pilotStudy = study('human-in-the-loop', { title: 'Does an explanation change trust? (pilot round)', slug: 'explanation-pilot', status: 'live', phase: 'soft', created_by: 'Jonas Weber', submitted_by: 'Jonas Weber',
-    launched_at: daysAgo(2).toISOString(), soft_launched_at: daysAgo(2).toISOString(), protocol_version: 1 });
-  respond(pilotStudy, 12, abMake, { days: 2, src: ['direct'], pilot: () => true });
-
-  const poll = study('quick-poll', { title: 'Should AI screen job applications?', status: 'live', launched_at: daysAgo(9).toISOString() });
-  respond(poll, 641, () => ({ vote: rnd() < 0.18 ? 'yes' : rnd() < 0.55 ? 'only_review' : rnd() < 0.82 ? 'no' : 'unsure' }), { days: 9 });
-
-  const survey = study('attitudes-survey', { title: 'Attitudes to automated decisions 2026', status: 'review', approved_by: null, approved_at: null, prereg_hash: null, launched_at: null });
-  const draft = study('human-in-the-loop', { title: 'Explanation or not? (draft)', slug: 'explanation-or-not', status: 'draft', created_by: 'Jonas Weber', submitted_by: null, approved_by: null, approved_at: null, prereg_hash: null, launched_at: null });
-
-  const list = [wm, pilotStudy, cards, choice, poll, ab, survey, draft];
-  for (const e of list) e.events = [
-    { actor: e.created_by, action: 'created', note: null, at: e.created_at },
-    ...(e.submitted_by ? [{ actor: e.submitted_by, action: 'submit', note: null, at: daysAgo(32).toISOString() }] : []),
-    ...(e.approved_by ? [{ actor: e.approved_by, action: 'approve', note: null, at: e.approved_at }] : []),
-    ...(e.soft_launched_at ? [{ actor: e.approved_by, action: 'launch', note: 'Soft launch (pilot): reachable only by its link; not listed or announced. Pilot answers are kept apart.', at: e.soft_launched_at }] : e.launched_at ? [{ actor: e.approved_by, action: 'launch', note: null, at: e.launched_at }] : []),
-    ...(e.amendments || []).map((a) => ({ actor: a.amended_by, action: 'amend', note: `Version ${a.version}: ${a.reason}`, at: a.at })),
-    ...(e.full_launched_at ? [{ actor: 'Demo Director', action: 'launch', note: 'Full launch. Listed on the Research page; announced by e-mail invitation, pop-up on the website and in the app, item in AI Policy News.', at: e.full_launched_at }] : []),
-    ...(e.closed_at ? [{ actor: 'system', action: 'close', note: `Target of ${e.target_n} responses reached`, at: e.closed_at }] : []),
-    ...(e.results_public ? [{ actor: 'Mara Keller', action: 'publish-results', note: null, at: e.results_published_at }] : []),
-  ].reverse();
-  experiments.splice(0, experiments.length, ...list);
+    const speeder = rnd() < 0.04; if (speeder) quality.push('speeder');
+    const source = pilot ? 'direct' : pickOne(['research', 'research', 'direct', 'newsletter', 'app', 'partner']);
+    e.responses.push({ condition: d.conditions[0].id, answers, quality: [...new Set(quality)], source, code: code(), pilot, protocol_version: e.protocol_version ?? 1, meta: { channel: source === 'app' ? 'app' : 'web', durationBucketSec: speeder ? 120 : pickOne([300, 600, 600, 600, 1200]) }, day: today, submitted_on: today });
+    e.starts.push({ condition: d.conditions[0].id, source, day: today, n: 1 });
+  }
+  const dropouts = Math.round(n * 0.2), declined = Math.max(1, Math.round(n * 0.05));
+  for (let i = 0; i < dropouts + declined; i++) e.starts.push({ condition: d.conditions[0].id, source: 'direct', day: today, n: 1 });
+  e.declined = (e.declined ?? 0) + declined;
+  e.simulated = true;
 }
 
 export const AUDIENCE = 2318;
@@ -119,13 +69,15 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
   if (p === '/experiments' && method === 'GET') {
     const order = ['live', 'paused', 'review', 'approved', 'draft', 'closed'];
     return ok({ items: experiments.slice().sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)).map((e) => ({ id: e.id, slug: e.slug, title: e.title, status: e.status, target_n: e.target_n, minutes: e.minutes, created_by: e.created_by,
-      updated_at: e.updated_at, launched_at: e.launched_at, closed_at: e.closed_at, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1, format: normalise(e.design).format, results_public: e.results_public, questions: e.design.questions.length, versions: e.design.conditions.length,
+      updated_at: e.updated_at, launched_at: e.launched_at, closed_at: e.closed_at, planned_soft_on: e.planned_soft_on ?? null, planned_full_on: e.planned_full_on ?? null, planned_close_on: e.planned_close_on ?? null, announce_upcoming: !!e.announce_upcoming, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1, format: normalise(e.design).format, results_public: e.results_public, questions: e.design.questions.length, versions: e.design.conditions.length,
       responses: e.responses.filter((r) => !r.pilot).length, pilot: e.responses.filter((r) => r.pilot).length, flagged: e.responses.filter((r) => r.quality.length && !r.pilot).length, starts: starts(e), last7: week(e) })) });
   }
   if (p === '/experiments' && method === 'POST') {
     const t = TEMPLATES.find((x) => x.key === body.template), f = t?.fields;
     const e = { id: uuid(), slug: body.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: body.title, status: 'draft', summary: f?.summary ?? '', question: f?.question ?? '', hypotheses: f?.hypotheses ?? '', analysis_plan: f?.analysis_plan ?? '',
-      target_n: f?.target_n ?? 300, minutes: f?.minutes ?? 5, jurisdictions: [], consent_text: f?.consent_text ?? '', thanks_text: f?.thanks_text ?? '',
+      scientific_title: f?.scientific_title ?? '', eligibility: f?.eligibility ?? '', duration_text: f?.duration_text ?? '', language: f?.language ?? 'en', launch_checklist: (f?.launch_checklist ?? []).map((i) => ({ ...i, done: false, by: null, at: null })),
+      planned_soft_on: null, planned_full_on: null, planned_close_on: null, announce_upcoming: false, declined: 0,
+      target_n: f?.target_n ?? 300, minutes: f?.minutes ?? 5, jurisdictions: f?.jurisdictions ?? [], consent_text: f?.consent_text ?? '', thanks_text: f?.thanks_text ?? '',
       design: f ? JSON.parse(JSON.stringify(f.design)) : { format: body.format ?? 'survey', settings: { profile: false, showResults: true }, conditions: [{ id: 'a', name: 'Version A', intro: '' }], questions: [] },
       created_by: me.name, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), submitted_by: null, approved_by: null, approved_at: null, prereg_hash: null, launched_at: null, closed_at: null,
       results_public: false, results_summary: '', results_published_at: null, preview_key: null, responses: [], starts: [], events: [{ actor: me.name, action: 'created', note: null, at: new Date().toISOString() }] };
@@ -145,10 +97,61 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     event('launch', `Full launch. ${ANN(announce)}.`);
   };
   if (method === 'GET' && !seg[2]) return null; // handled by the generic demo (with the extras below added there)
+  const list = () => (e.launch_checklist ??= []);
+  const openItems = () => list().filter((x) => !x.done);
   switch (seg[2]) {
+    case 'plan': {
+      if (e.status === 'closed') return bad(409, 'wrong_status');
+      const next = { ...e, ...body }, order = [next.planned_soft_on, next.planned_full_on, next.planned_close_on].filter(Boolean);
+      if (order.some((x, i) => i > 0 && x < order[i - 1])) return bad(400, 'invalid', { fields: ['planned_dates'], message: 'The planned dates must be in order: soft launch, full launch, close.' });
+      const cols = Object.keys(body).filter((k) => (body[k] ?? null) !== (e[k] ?? null));
+      Object.assign(e, body, { updated_at: now() });
+      if (cols.length) { event('plan', `Changed: ${cols.join(', ').replace(/_/g, ' ')}`); log('changed the plan of an experiment', e.title); }
+      return ok({ ok: true, changed: cols });
+    }
+    case 'checklist': {
+      const it = list().find((x) => x.id === body?.id);
+      if (!it) return bad(404, 'not_found');
+      Object.assign(it, { done: !!body.done, by: body.done ? me.name : null, at: body.done ? now() : null });
+      e.updated_at = now(); event('checklist', `${body.done ? 'Confirmed' : 'Withdrew the confirmation'}: ${it.text.slice(0, 160)}`);
+      return ok({ ok: true, items: list() });
+    }
+    case 'checks': {
+      const items = [], add = (id, okay, text, hint, level = 'todo') => items.push({ id, level: okay ? 'ok' : level, text, ...(okay ? {} : { hint }) });
+      const miss = [!e.summary && 'A public description for respondents', !e.question && 'The research question', !e.hypotheses && 'Hypotheses', !e.analysis_plan && 'The analysis plan', !e.consent_text && 'Consent text', !d.questions.length && 'At least one question'].filter(Boolean);
+      add('design', true, 'The study design is complete and consistent');
+      for (const m of miss) add(`missing:${m}`, false, `Missing: ${m}`, 'Fill it in on the Protocol tab.');
+      if (!miss.length) add('complete', true, 'Description, consent text, research question, hypotheses and analysis plan are filled in');
+      add('consent', !!d.settings.consent, 'The consent screen offers an explicit choice (agree / do not agree)', 'Without it there is a single “I agree” button.', 'warn');
+      for (const q of d.questions.filter((x) => x.type === 'conjoint')) items.push({ id: `conjoint:${q.id}`, level: 'info', text: `Choice game “${q.id}”: ${q.attributes.length} features (${q.attributes.map((a) => a.levels.length).join(' × ')} levels), ${q.tasks} choices per person; levels drawn independently with equal probability; feature order ${q.randomizeAttributes ? 'drawn once per person and kept' : 'fixed'}; what was shown is stored with every choice` });
+      const cond = d.questions.filter((q) => q.showIf);
+      if (cond.length) items.push({ id: 'logic', level: 'info', text: `Conditional questions: ${cond.map((q) => `“${q.id}” only if “${q.showIf.question}” is ${q.showIf.codes?.join(' or ') ?? 'in range'}`).join('; ')}` });
+      items.push({ id: 'language', level: 'info', text: 'Language: English only. The platform does not translate studies.' });
+      add('eligibility', !!e.eligibility, 'Who can take part is stated', 'Add it under Plan.', 'warn');
+      add('preview', !!e.preview_key, 'A preview link exists (so the study has been tried as a respondent sees it)', 'Create one on the Preview & share tab and go through the whole study on a computer and a phone.', 'warn');
+      add('dates', !!(e.planned_soft_on && e.planned_full_on), 'Planned soft-launch and full-launch dates are set', 'Set them under Plan. They are plans only: nothing launches by itself.', 'warn');
+      for (const it of list()) items.push({ id: `owner:${it.id}`, level: it.done ? 'ok' : 'todo', text: it.text });
+      const approved = ['approved', 'live', 'paused', 'closed'].includes(e.status);
+      add('approval', approved, approved ? `Approved by ${e.approved_by} (a second person); the protocol is locked` : e.status === 'review' ? 'Waiting for a second person to approve it' : 'Not yet sent for review', 'Send it for review; a second person approves and the protocol is locked.');
+      if (e.prereg_hash) add('fingerprint', true, 'The protocol matches its fingerprint');
+      return ok({ items, checklist: list(), ownerOpen: openItems().length, blocking: items.filter((i) => i.level === 'todo').length, readyToLaunch: e.status === 'approved' && !openItems().length });
+    }
+    case 'tasks.csv': {
+      const games = d.questions.filter((x) => x.type === 'conjoint'), attrs = [...new Set(games.flatMap((x) => x.attributes.map((a) => a.code)))];
+      const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'question', 'task', 'profile', 'profile_label', 'chosen', 'task_ms', 'attribute_order', ...attrs, ...attrs.map((a) => `${a}__position`), 'simulated'];
+      const rows = e.responses.flatMap((r) => games.flatMap((g) => (r.answers[g.id] ?? []).flatMap((t, i) => ['a', 'b'].map((side) => [r.code, r.condition, r.pilot ? 1 : 0, r.protocol_version ?? 1, g.id, i + 1, side.toUpperCase(), g.profileLabels?.[side] ?? '', t.choice === side ? 1 : 0, t.ms ?? '', (t.order ?? []).join(' '), ...attrs.map((a) => t[side][a] ?? ''), ...attrs.map((a) => (t.order ?? []).indexOf(a) + 1), 1]))));
+      log('downloaded experiment choice tasks', e.title);
+      return { ok: true, status: 200, blob: csv([cols, ...rows]), name: `aipolicy-experiment-${e.slug}-tasks-demo.csv` };
+    }
+    case 'codebook.csv': {
+      const cols = ['variable', 'q', 'name', 'type', 'prompt', 'code', 'label'];
+      return { ok: true, status: 200, blob: csv([cols, ...codebookRows(d).map((r) => cols.map((k) => `"${String(r[k] ?? '').replace(/"/g, '""')}"`))]), name: `aipolicy-experiment-${e.slug}-codebook.csv` };
+    }
     case 'launch': {
       if (e.status === 'paused') { e.status = 'live'; event('launch', 'Resumed'); return ok({ ok: true }); }
       if (e.status !== 'approved') return bad(409, 'wrong_status');
+      if (openItems().length) return bad(409, 'checklist_open', { open: openItems().map((x) => x.text) });
+      simulate(e, body?.mode === 'soft' ? 6 : 48, body?.mode === 'soft');
       if (body?.mode === 'soft') { Object.assign(e, { status: 'live', phase: 'soft', launched_at: now(), soft_launched_at: now() }); event('launch', 'Soft launch (pilot): reachable only by its link; not listed or announced. Pilot answers are kept apart.'); log('soft-launched an experiment', e.title); }
       else { goFull(body?.announce ?? { email: false, banner: false, news: false }); log('launched an experiment', e.title); }
       return ok({ ok: true });
@@ -156,8 +159,10 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     case 'go-full': {
       if (e.status !== 'live' || e.phase !== 'soft') return bad(409, 'wrong_status');
       if (e.amendments?.at(-1)?.amended_by === me.name) return bad(403, 'second_person_required');
+      if (openItems().length) return bad(409, 'checklist_open', { open: openItems().map((x) => x.text) });
       if (body?.pilot === 'discard') { const n = e.responses.filter((r) => r.pilot).length; e.responses = e.responses.filter((r) => !r.pilot); event('pilot-discarded', `${n} pilot answers deleted before the full launch`); }
       goFull(body?.announce ?? { email: false, banner: false, news: false }); log('moved an experiment from soft to full launch', e.title);
+      simulate(e, 48, false);
       return ok({ ok: true });
     }
     case 'amend': {
@@ -181,19 +186,28 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
       const srcs = [...new Set([...e.starts.map((s) => s.source), ...e.responses.map((r) => r.source)])];
       const days = {}; for (const s of e.starts) (days[s.day] ??= { started: 0, completed: 0 }).started += s.n; for (const r of e.responses) (days[r.day] ??= { started: 0, completed: 0 }).completed += 1;
       const last7 = week(e), remaining = Math.max(0, e.target_n - e.responses.length);
+      const scopePilot = e.phase === 'soft', main = e.responses.filter((r) => !!r.pilot === scopePilot), declined = e.declined ?? 0, all = starts(e);
+      const share = main.length / Math.max(1, e.responses.length), opened = Math.round(all * share), agreed = Math.max(main.length, opened - Math.round(declined * share));
+      const funnel = funnelScreens(d).map((x, i, arr) => ({ ...x, reached: x.screen === 'consent' ? opened : x.screen === 'agreed' ? agreed : x.screen === 'completed' ? main.length
+        : x.conditional ? main.filter((r) => r.answers[x.screen] !== undefined).length : Math.round(agreed - ((agreed - main.length) * Math.max(0, i - 2)) / Math.max(1, arr.length - 3)) }));
+      const bands = main.map((r) => r.meta.durationBucketSec).filter(Boolean).sort((a, b) => a - b), BANDS = [0, 30, 60, 120, 300, 600, 1200, 1800, 3600], med = bands.length ? bands[Math.floor((bands.length - 1) / 2)] : null;
       return ok({ target: e.target_n, completed: e.responses.filter((r) => !r.pilot).length, pilot: e.responses.filter((r) => r.pilot).length, phase: e.phase ?? 'full', started: starts(e), quotaPerVersion: d.settings.quotaPerVersion ?? null,
         versions: d.conditions.map((v) => ({ id: v.id, name: v.name, started: sum(e.starts.filter((s) => s.condition === v.id)), completed: e.responses.filter((r) => r.condition === v.id).length })),
         sources: srcs.map((s) => ({ source: s, started: sum(e.starts.filter((x) => x.source === s)), completed: e.responses.filter((r) => r.source === s).length })),
         quality: { flagged: e.responses.filter((r) => r.quality.length).length, ...Object.fromEntries(['speeder', 'straightline', 'failed_check'].map((f) => [f, e.responses.filter((r) => r.quality.includes(f)).length])) },
         channels: { web: e.responses.filter((r) => r.meta.channel !== 'app').length, app: e.responses.filter((r) => r.meta.channel === 'app').length },
+        scope: scopePilot ? 'pilot' : 'main', declined, funnel, simulated: !!e.simulated && e.responses.length > 0,
+        breakdowns: (d.settings.breakdowns ?? []).map((id) => d.questions.find((x) => x.id === id)).filter(Boolean).map((x) => ({ id: x.id, label: x.label || x.prompt, options: x.options.map((o) => ({ code: o.code, label: o.label, n: main.filter((r) => r.answers[x.id] === o.code).length })) })),
+        duration: med ? { n: bands.length, fromSec: BANDS[BANDS.indexOf(med) - 1] ?? 0, toSec: med, plannedMinutes: e.minutes } : null,
+        planned: { soft: e.planned_soft_on ?? null, full: e.planned_full_on ?? null, close: e.planned_close_on ?? null },
         daily: Object.entries(days).sort().map(([day, x]) => ({ day, ...x })), pace: { last7, perDay: Math.round((last7 / 7) * 10) / 10, daysToTarget: last7 && remaining && e.status === 'live' ? Math.ceil(remaining / (last7 / 7)) : null } });
     }
     case 'results': {
-      const rows = e.responses.filter((r) => (q.pilot === '1' || !r.pilot) && (!q.version || String(r.protocol_version ?? 1) === q.version));
-      const a = analyse(d, rows, { clean: q.clean === '1', by: q.by || undefined });
+      const rows = e.responses.filter((r) => (q.pilot ? q.pilot === '1' : e.phase === 'soft' ? true : !r.pilot) && (!q.version || String(r.protocol_version ?? 1) === q.version));
+      const a = analyse(d, rows, { clean: q.clean === '1', by: q.by || undefined, amceMin: 10 });
       const daily = {}; for (const r of rows) daily[r.day] = (daily[r.day] ?? 0) + 1;
-      return ok({ ...a, findings: keyFindings(a), target: e.target_n, format: d.format, profile: d.settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
-        pilot: { included: q.pilot === '1', count: e.responses.filter((r) => r.pilot).length }, protocolVersions: [...new Set(e.responses.map((r) => r.protocol_version ?? 1))].sort(), protocolVersion: e.protocol_version ?? 1 });
+      return ok({ ...a, minN: 10, simulated: !!e.simulated && rows.length > 0, findings: e.simulated ? [] : keyFindings(a), target: e.target_n, format: d.format, profile: d.settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
+        pilot: { included: q.pilot ? q.pilot === '1' : e.phase === 'soft', count: e.responses.filter((r) => r.pilot).length }, protocolVersions: [...new Set(e.responses.map((r) => r.protocol_version ?? 1))].sort(), protocolVersion: e.protocol_version ?? 1 });
     }
     case 'respondents': {
       const label = (qq, c) => qq.options.find((o) => o.code === c)?.label ?? null;

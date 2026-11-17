@@ -184,3 +184,149 @@ a.xr-btn { display: inline-flex; align-items: center; text-decoration: none; lin
 .xr-pile--3.is-on, .xr-pile--4.is-on, .xr-pile--5.is-on { border-color: #161A22; background: #EFEAE0; }
 .xr-pile:has(input:focus-visible) { outline: 3px solid #B23B2E; outline-offset: 2px; }
 @media (max-width: 420px) { .xr-sort__item { padding: 10px; } .xr-sort__piles { gap: 5px; } .xr-pile { font-size: 12.5px; padding: 6px 3px; line-height: 1.2; } }
+
+/* ================= Study look: the site's paper, ink and red, square corners (Research Lab, Nov 2026) =================
+   Presentation only. Every answer control is neutral: the same ink for every option, nothing pre-selected,
+   no colour that could suggest a "right" answer. Touch targets are at least 48px; everything works by keyboard. */
+.xr-card, .xr-btn, .xr-opt, .xr-num span, .xr-input, .xr-consent, .xr-preview, .xr-profile, .xr-rank__item, .xr-format, .xr-bar, .xr-bar span { border-radius: 2px; }
+.xr-card { background: #FBFAF7; box-shadow: none; border-color: #DCD6C8; padding: 28px; gap: 18px; }
+.xr--wide { max-width: 920px; }
+.xr-opt { min-height: 50px; box-sizing: border-box; background: #FFF; }
+.xr-opt input:focus-visible { outline: 3px solid #B23B2E; outline-offset: 2px; }
+.xr-opt--apart { margin-top: 6px; border-style: dashed; }
+.xr-none { margin: 0; padding: 18px 0; border-top: 1px solid #DCD6C8; border-bottom: 1px solid #DCD6C8; font-size: 16px; color: #4A4F5C; }
+.xr-card--quiet { background: transparent; }
+.xr-elig { margin: 0; font-size: 14px; font-weight: 600; color: #161A22; padding-left: 12px; border-left: 3px solid #B23B2E; }
+.xr-resumed { margin: 0; padding: 10px 14px; background: #EFEAE0; font-size: 13.5px; color: #2A2F3A; }
+.xr-prompt { font-size: 20px; }
+.xr-prompt__pic { display: block; margin-bottom: 10px; color: #161A22; }
+.xr-pic { color: #161A22; flex: none; display: block; }
+.xr-intro--text { font-size: 18px; line-height: 1.65; padding: 22px 24px; background: #EFEAE0; border-left: 3px solid #161A22; white-space: pre-wrap; }
+
+/* consent and debriefing: the text as written, with light typography */
+.xr-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border: 1px solid #DCD6C8; background: #FFF; }
+.xr-facts div { padding: 12px 16px; border-right: 1px solid #EFEAE0; }
+.xr-facts div:last-child { border-right: 0; }
+.xr-facts dt { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #4A4F5C; margin-bottom: 3px; }
+.xr-facts dd { margin: 0; font-size: 15px; font-weight: 600; }
+.xr-rich { white-space: normal; }
+.xr-rich p { margin: 0 0 14px; overflow-wrap: anywhere; } .xr-rich p:last-child { margin-bottom: 0; }
+.xr-rich strong { font-family: 'Sora', sans-serif; }
+.xr-rich__h { display: block; font-size: 19px; line-height: 1.3; margin-bottom: 6px; }
+.xr-consent.xr-rich { background: #FFF; border: 1px solid #DCD6C8; padding: 20px 22px; font-size: 15px; line-height: 1.65; }
+.xr-rich--debrief { font-size: 16px; line-height: 1.65; } .xr-rich--debrief .xr-rich__h { font-size: 24px; letter-spacing: -.01em; margin-bottom: 10px; }
+.xr-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.xr-choice .xr-btn { min-height: 56px; font-size: 15.5px; line-height: 1.3; }
+.xr-choice .xr-btn--ghost { background: #FFF; border-color: #161A22; }
+
+/* progress by part of the study */
+.xr-parts { display: flex; flex-direction: column; gap: 8px; }
+.xr-parts ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.xr-parts li { flex: 1; height: 6px; background: #E4DED0; }
+.xr-parts li.is-done { background: #161A22; } .xr-parts li.is-now { background: #B23B2E; }
+.xr-parts p { margin: 0; font-size: 13px; color: #4A4F5C; } .xr-parts strong { color: #161A22; }
+
+/* rating scale as one segmented track, numerals visible, end labels exactly as written */
+.xr-scale__row.is-one-line { gap: 0; border: 1.5px solid #161A22; background: #FFF; }
+.xr-scale__row.is-one-line .xr-num span { height: 56px; border: 0; border-right: 1px solid #DCD6C8; border-radius: 0; font: 700 17px 'Sora', sans-serif; }
+.xr-scale__row.is-one-line .xr-num:last-child span { border-right: 0; }
+.xr-scale__row.is-one-line .xr-num.is-on span { background: #161A22; color: #F6F3EC; }
+.xr-scale__row.is-one-line .xr-num input:focus-visible + span { outline-offset: -4px; }
+.xr-ends { align-items: flex-start; flex-wrap: nowrap; font-size: 13.5px; font-weight: 600; }
+.xr-ends span { color: #161A22; max-width: 48%; } .xr-ends span:last-child { text-align: right; }
+.xr-ends span:first-child::before { content: '◂ '; color: #7A7F8C; } .xr-ends span:last-child::after { content: ' ▸'; color: #7A7F8C; }
+
+/* statement grid: one legend, then a segmented control per row */
+.xr-legend { margin: 0; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #EFEAE0; font-size: 13.5px; font-weight: 600; }
+.xr-legend b { display: inline-grid; place-items: center; width: 24px; height: 24px; background: #161A22; color: #F6F3EC; font: 700 13px 'Sora', sans-serif; }
+.xr-legend__line { flex: 1; height: 1px; background: #161A22; opacity: .4; min-width: 16px; }
+.xr-matrix { gap: 0; }
+.xr-matrix__row { padding: 16px 0; border: 0; border-top: 1px solid #DCD6C8; margin: 0; }
+.xr-matrix__row:first-of-type { border-top: 0; }
+.xr-matrix__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 300px); gap: 8px 20px; align-items: center; }
+.xr-matrix__label { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.xr-matrix__row .xr-scale__row.is-one-line .xr-num span { height: 50px; }
+
+/* ordered answers on a labelled track */
+.xr-track { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-top: 6px; }
+.xr-track::before { content: ''; position: absolute; top: 31px; left: calc(50% / var(--n)); right: calc(50% / var(--n)); height: 2px; background: #161A22; }
+.xr-track__pos { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 4px 10px; cursor: pointer; text-align: center; min-height: 48px; }
+.xr-track__pos input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.xr-track__dot { position: relative; z-index: 1; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid #161A22; background: #FBFAF7; transition: background .12s; }
+.xr-track__pos.is-on .xr-track__dot { background: #161A22; box-shadow: 0 0 0 4px #FBFAF7, 0 0 0 6px #161A22; }
+.xr-track__label { font-size: 14.5px; font-weight: 600; line-height: 1.3; border-bottom: 2px solid transparent; }
+.xr-track__pos.is-on .xr-track__label { border-bottom-color: #161A22; }
+.xr-track__pos input:focus-visible ~ .xr-track__dot { outline: 3px solid #B23B2E; outline-offset: 4px; }
+
+/* answer cards with pictograms (one choice: round mark · several: square mark) */
+.xr-ocards { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; }
+.xr-ocards--multi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.xr-ocard { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 18px 44px 18px 18px; border: 1.5px solid #DCD6C8; background: #FFF; cursor: pointer; min-height: 120px; box-sizing: border-box; }
+.xr-ocard input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.xr-ocard__mark { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #161A22; border-radius: 50%; background: #FFF; }
+.xr-ocards--multi .xr-ocard__mark { border-radius: 0; }
+.xr-ocard.is-on { border-color: #161A22; box-shadow: inset 0 0 0 1.5px #161A22; background: #F6F3EC; }
+.xr-ocard.is-on .xr-ocard__mark { background: #161A22; box-shadow: inset 0 0 0 3px #FFF; }
+.xr-ocards--multi .xr-ocard.is-on .xr-ocard__mark { box-shadow: none; background: #161A22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.8' fill='none' stroke='%23F6F3EC' stroke-width='2.2'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.xr-ocard__label { font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.xr-ocard:has(input:focus-visible) { outline: 3px solid #B23B2E; outline-offset: 2px; }
+
+/* case card: the scenario, then the question */
+.xr-prompt--case { display: block; width: 100%; font: inherit; margin-bottom: 4px; }
+.xr-case { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; padding: 20px 22px; background: #EFEAE0; border-left: 3px solid #161A22; font: 500 16.5px/1.6 inherit; color: #161A22; font-family: inherit; }
+.xr-case:not(:has(svg)) { grid-template-columns: 1fr; }
+.xr-ask { display: block; margin-top: 18px; font: 700 20px/1.35 'Sora', sans-serif; }
+
+/* choice game: side by side as one table on wide screens, stacked complete cards on phones */
+.xr-cjt { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.xr-cjt th, .xr-cjt td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid #DCD6C8; font-size: 15.5px; line-height: 1.45; }
+.xr-cjt thead th { font: 800 17px 'Sora', sans-serif; border-bottom: 2px solid #161A22; background: #FFF; }
+.xr-cjt thead th:first-child, .xr-cjt tfoot td:first-child { background: transparent; }
+.xr-cjt tbody th { width: 22%; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4A4F5C; padding-left: 0; }
+.xr-cjt td { background: #FFF; border-left: 1px solid #DCD6C8; }
+.xr-cjt td:last-child, .xr-cjt thead th:last-child { border-right: 1px solid #DCD6C8; }
+.xr-cjt thead th:not(:first-child) { border-left: 1px solid #DCD6C8; border-top: 1px solid #DCD6C8; }
+.xr-cjt .is-on { background: #F1ECE0; }
+.xr-cjt thead th.is-on { box-shadow: inset 0 4px 0 #161A22; }
+.xr-cjt tfoot td { border-bottom: 1px solid #DCD6C8; } .xr-cjt tfoot td:first-child { border: 0; }
+.xr-choose { width: 100%; min-height: 52px; }
+.xr-choose.is-on, .xr-profile.is-on .xr-btn { background: #161A22; box-shadow: inset 0 0 0 2px #161A22, inset 0 0 0 4px #F6F3EC; }
+.xr-cj .xr-pair { display: none; }
+.xr-profile { background: #FFF; border-width: 1.5px; padding: 0; gap: 0; }
+.xr-profile.is-on { border-color: #161A22; transform: none; background: #F1ECE0; }
+.xr-profile__h { padding: 12px 16px; border-bottom: 2px solid #161A22; font-size: 17px; }
+.xr-profile dl { gap: 0; }
+.xr-profile dl div { padding: 10px 16px; border-bottom: 1px solid #EFEAE0; gap: 2px; }
+.xr-profile dd { font-size: 15px; font-weight: 500; line-height: 1.45; }
+.xr-profile .xr-btn { margin: 14px 16px 16px; width: auto; }
+.xr-dots i { border-radius: 0; height: 6px; width: 22px; }
+
+@media (max-width: 720px) {
+  .xr-card { padding: 20px 16px; }
+  .xr-cjt { display: none; }
+  .xr-cj .xr-pair { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .xr-ocards, .xr-ocards--multi { grid-template-columns: 1fr; }
+  .xr-ocard { flex-direction: row; align-items: center; min-height: 76px; padding: 14px 46px 14px 14px; }
+  .xr-ocard__mark { top: 50%; margin-top: -11px; }
+  .xr-choice { grid-template-columns: 1fr; }
+  .xr-matrix__grid { grid-template-columns: 1fr; }
+  .xr-case { grid-template-columns: 1fr; padding: 16px; font-size: 16px; }
+  .xr-prompt, .xr-ask { font-size: 18.5px; }
+  .xr-intro--text { font-size: 16.5px; padding: 18px 16px; }
+  /* the track turns upright: a line down the left, every position a full-width row */
+  .xr-track { grid-template-columns: 1fr; padding: 0; }
+  .xr-track::before { top: 26px; bottom: 26px; left: 13px; right: auto; width: 2px; height: auto; }
+  .xr-track__pos { flex-direction: row; text-align: left; gap: 16px; padding: 12px 0; min-height: 52px; }
+  .xr-track__label { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .xr-track__dot { transition: none; } }
+
+/* headings receive focus when a screen changes (for screen readers); they are not controls, so no ring */
+.xr [data-focus]:focus, .xr [data-focus]:focus-visible { outline: none; }
+
+/* hover feedback only where there is a real pointer: on touch screens a "stuck" hover could look like a chosen answer */
+@media (hover: hover) and (pointer: fine) {
+  .xr-opt:hover, .xr-ocard:hover { border-color: #161A22; }
+  .xr-scale__row.is-one-line .xr-num:not(.is-on):hover span { background: #EFEAE0; }
+  .xr-track__pos:not(.is-on):hover .xr-track__dot { background: #DCD6C8; }
+}

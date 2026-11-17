@@ -28,7 +28,11 @@ import crypto from 'node:crypto';
 import { z } from 'zod';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,23}$/, 'lowercase letters, digits, - or _');
-const option = z.object({ code: id, label: z.string().trim().min(1).max(200) }).strict();
+/** Pictograms a question or an answer card can carry. Presentation only: simple line drawings, never part of the data. */
+export const ICONS = ['case', 'person', 'organisation', 'shared', 'rules', 'priority', 'time', 'signoff', 'document', 'scale', 'chart', 'people'] as const;
+const icon = z.enum(ICONS);
+// `icon` and `separate` change how an answer option looks (a pictogram; set apart from an ordered track, e.g. "Prefer not to answer"), not what is stored.
+const option = z.object({ code: id, label: z.string().trim().min(1).max(200), icon: icon.optional(), separate: z.boolean().optional() }).strict();
 const attribute = z.object({ code: id, label: z.string().trim().min(1).max(80), levels: z.array(option).min(2).max(8) }).strict();
 
 export const FORMATS = ['survey', 'experiment', 'conjoint', 'cards', 'poll', 'mixed'] as const;
@@ -55,6 +59,15 @@ export const questionSchema = z.object({
   showIf: z.object({ question: id, codes: z.array(id).max(15).optional(), min: z.number().optional(), max: z.number().optional() }).strict().optional(),
   check: z.object({ expect: id }).strict().optional(),       // attention check: the expected option code
   conditions: z.array(id).max(6).optional().default([]),     // empty = every version
+  // --- presentation and bookkeeping (none of these change what is asked or stored)
+  label: z.string().trim().max(80).optional(),               // internal name for the codebook; never shown to respondents
+  section: z.string().trim().max(40).optional(),             // part of the study this belongs to; drives the progress indicator
+  display: z.enum(['list', 'track', 'cards']).optional(),    // single / multi: plain list, positions on a labelled track, or cards
+  icon: icon.optional(),                                     // a pictogram beside the question
+  caseCard: z.boolean().optional(),                          // show the sentences before the final question as a "case" card
+  // --- choice game
+  profileLabels: z.object({ a: z.string().trim().min(1).max(30), b: z.string().trim().min(1).max(30) }).strict().optional(),   // e.g. Tool A / Tool B
+  randomizeAttributes: z.boolean().optional(),               // attribute order drawn once per respondent, the same in all their tasks
 }).strict().superRefine((q, ctx) => {
   const need = (cond: boolean, message: string, path: string) => { if (!cond) ctx.addIssue({ code: 'custom', message, path: [path] }); };
   if (q.id.startsWith('p_')) ctx.addIssue({ code: 'custom', message: 'ids starting with p_ are reserved for the core profile', path: ['id'] });
@@ -76,6 +89,9 @@ export const questionSchema = z.object({
     need(!!q.tasks, q.type === 'conjoint' ? 'needs a number of choices' : 'needs a number of cards', 'tasks');
     if (q.attributes) need(new Set(q.attributes.map((a) => a.code)).size === q.attributes.length, 'attribute codes must be unique', 'attributes');
   }
+  if (q.display) need(q.type === 'single' || q.type === 'multi', 'a look can only be chosen for one-choice and several-choices questions', 'display');
+  if (q.display === 'track') need(q.type === 'single', 'a track needs a one-choice question', 'display');
+  if (q.profileLabels || q.randomizeAttributes) need(q.type === 'conjoint', 'only for a choice game', q.profileLabels ? 'profileLabels' : 'randomizeAttributes');
   if (q.check) need(q.type === 'single' && !!q.options?.some((o) => o.code === q.check!.expect), 'an attention check needs a single-choice question and one of its codes', 'check');
 });
 
@@ -83,6 +99,10 @@ export const settingsSchema = z.object({
   profile: z.boolean().default(false),          // add the core profile questions at the end
   showResults: z.boolean().default(true),       // after answering, show how others answered (once enough have)
   quotaPerVersion: z.number().int().min(10).max(100_000).optional(),
+  // An explicit consent choice: two buttons with the study's own wording. Declining ends the study; only a count is kept.
+  consent: z.object({ agreeLabel: z.string().trim().min(1).max(120), declineLabel: z.string().trim().min(1).max(120), declineMessage: z.string().trim().min(1).max(600) }).strict().optional(),
+  markOptional: z.boolean().optional(),          // false: do not add "(optional)" after questions that may be skipped
+  breakdowns: z.array(id).max(4).optional(),     // one-choice questions whose answers the fieldwork page counts (e.g. country, sector)
 }).strict();
 
 export const designSchema = z.object({
@@ -101,6 +121,7 @@ export const designSchema = z.object({
       if (j < 0 || j >= i) ctx.addIssue({ code: 'custom', message: 'show-if must refer to an earlier question', path: ['questions', i, 'showIf'] });
     }
   });
+  for (const b of d.settings.breakdowns ?? []) if (!d.questions.some((q) => q.id === b && q.type === 'single')) ctx.addIssue({ code: 'custom', message: `fieldwork breakdown "${b}" must be a one-choice question`, path: ['settings', 'breakdowns'] });
 });
 export type Design = z.infer<typeof designSchema>;
 export type Question = Design['questions'][number];
@@ -122,7 +143,20 @@ function rng(seed: string) {
 type Profile = Record<string, string>;
 const draw = (q: Question, r: () => number): Profile => Object.fromEntries(q.attributes!.map((a) => [a.code, a.levels[Math.floor(r() * a.levels.length)]!.code]));
 
-/** The conjoint tasks or the card deck one respondent sees, rebuilt from their seed. */
+/** The order in which one respondent sees a choice game's attributes: drawn once from their seed and the same in
+ *  every task (so order effects average out across respondents without confusing anyone within the study). */
+export function attributeOrder(q: Question, seed: string): string[] {
+  const codes = q.attributes!.map((a) => a.code);
+  if (!q.randomizeAttributes) return codes;
+  const r = rng(`${seed}|${q.id}|attribute-order`);          // its own stream: the level draws are not affected
+  for (let i = codes.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [codes[i], codes[j]] = [codes[j]!, codes[i]!]; }
+  return codes;
+}
+
+/** The conjoint tasks or the card deck one respondent sees, rebuilt from their seed.
+ *  Choice game: every level of every attribute is drawn independently and with equal probability for each profile.
+ *  One documented rule: if the two profiles of a task come out identical in every attribute, profile B is drawn
+ *  again (an identical pair carries no information). Each level still appears with equal probability. */
 export function generate(q: Question, seed: string): { a: Profile; b: Profile }[] | Profile[] | string[][] {
   const r = rng(`${seed}|${q.id}`);
   if (q.type === 'maxdiff') {
@@ -146,7 +180,8 @@ export function generate(q: Question, seed: string): { a: Profile; b: Profile }[
 
 /** What the respondent's screen needs for one question (labels in place of codes for drawn profiles). */
 export function present(q: Question, seed: string, shuffle: <T>(a: T[]) => T[]) {
-  const base = { id: q.id, type: q.type, prompt: q.prompt, help: q.help, required: q.required, scale: q.scale, statements: q.statements, showIf: q.showIf };
+  const base = { id: q.id, type: q.type, prompt: q.prompt, help: q.help, required: q.required, scale: q.scale, statements: q.statements, showIf: q.showIf,
+    section: q.section, display: q.display, icon: q.icon, caseCard: q.caseCard };
   const options = q.options ? (q.randomize && q.type !== 'ranking' ? shuffle(q.options) : q.type === 'ranking' ? shuffle(q.options) : q.options) : undefined;
   if (q.type === 'maxdiff') {
     const lab = (c: string) => q.options!.find((o) => o.code === c)!;
@@ -157,13 +192,14 @@ export function present(q: Question, seed: string, shuffle: <T>(a: T[]) => T[]) 
   if (q.type === 'story') return { ...base, messages: q.messages };
   if (q.type === 'scale') return { ...base, options, style: q.style ?? 'numbers' };
   if (q.type !== 'conjoint' && q.type !== 'cards') return { ...base, options };
-  const lab = (p: Profile) => q.attributes!.map((a) => ({ attribute: a.label, level: a.levels.find((l) => l.code === p[a.code])!.label }));
+  const shown = q.type === 'conjoint' ? attributeOrder(q, seed).map((c) => q.attributes!.find((a) => a.code === c)!) : q.attributes!;
+  const lab = (p: Profile) => shown.map((a) => ({ attribute: a.label, level: a.levels.find((l) => l.code === p[a.code])!.label }));
   const g = generate(q, seed);
-  return { ...base, options: q.options, timed: !!q.timed, tasks: q.type === 'conjoint' ? (g as { a: Profile; b: Profile }[]).map((t) => ({ a: lab(t.a), b: lab(t.b) })) : (g as Profile[]).map(lab) };
+  return { ...base, options: q.options, timed: !!q.timed, profileLabels: q.profileLabels, tasks: q.type === 'conjoint' ? (g as { a: Profile; b: Profile }[]).map((t) => ({ a: lab(t.a), b: lab(t.b) })) : (g as Profile[]).map(lab) };
 }
 
 // ---------------------------------------------------------------- checking answers
-type Answer = string | string[] | number | Record<string, number> | Record<string, string> | { a: Profile; b: Profile; choice: string }[] | { levels: Profile; answer: string; ms?: number }[] | { set: string[]; best: string; worst: string }[];
+type Answer = string | string[] | number | Record<string, number> | Record<string, string> | { a: Profile; b: Profile; choice: string; order?: string[]; ms?: number }[] | { levels: Profile; answer: string; ms?: number }[] | { set: string[]; best: string; worst: string }[];
 
 const visible = (q: Question, out: Record<string, unknown>) => {
   if (!q.showIf) return true;
@@ -180,7 +216,7 @@ export function checkAnswers(raw: Design, condition: string, input0: unknown, se
   const input = input0 as Record<string, unknown>;
   const qs = questionsFor(raw, condition);
   const allowed = new Set(qs.map((q) => q.id));
-  for (const k of Object.keys(input)) if (!allowed.has(k) && !(k.endsWith('__ms') && qs.some((q) => q.timed && `${q.id}__ms` === k))) return { ok: false, error: `unknown:${k}` };
+  for (const k of Object.keys(input)) if (!allowed.has(k) && !(k.endsWith('__ms') && qs.some((q) => (q.timed || q.type === 'conjoint') && `${q.id}__ms` === k))) return { ok: false, error: `unknown:${k}` };
   const out: Record<string, Answer> = {};
   const flags = new Set<string>();
   for (const q of qs) {
@@ -214,8 +250,12 @@ export function checkAnswers(raw: Design, condition: string, input0: unknown, se
       case 'conjoint': {
         const tasks = generate(q, seed) as { a: Profile; b: Profile }[];
         if (!Array.isArray(v) || v.length !== tasks.length || v.some((x) => x !== 'a' && x !== 'b')) return bad();
-        out[q.id] = tasks.map((t, i) => ({ ...t, choice: v[i] as string }));
-        if (tasks.length >= 4 && new Set(v).size === 1) flags.add('straightline');
+        // Time per task is optional (sent by the respondent's screen); what was shown is always rebuilt here from the seed.
+        const ms = Array.isArray(input[`${q.id}__ms`]) ? (input[`${q.id}__ms`] as unknown[]) : null;
+        if (ms && (ms.length !== tasks.length || ms.some((t) => typeof t !== 'number' || !Number.isFinite(t) || t < 0))) return bad();
+        const order = attributeOrder(q, seed);
+        out[q.id] = tasks.map((t, i) => ({ ...t, choice: v[i] as string, order, ...(ms ? { ms: Math.min(600_000, Math.round(ms[i] as number)) } : {}) }));
+        if (tasks.length >= 4 && new Set(v).size === 1) { flags.add('straightline'); flags.add('same_choice'); }
         break;
       }
       case 'cards': {

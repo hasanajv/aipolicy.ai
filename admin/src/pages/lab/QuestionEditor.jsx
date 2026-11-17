@@ -39,7 +39,9 @@ export function newQuestion(type) {
 
 const slug = (s, fallback) => (s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || fallback;
 const unique = (base, taken) => { let x = base, i = 2; while (taken.has(x)) x = `${base.slice(0, 21)}_${i++}`; taken.add(x); return x; };
-const codes = (list, prefix) => { const taken = new Set(); return (list || []).filter((o) => o.label.trim()).map((o, j) => ({ code: unique(/^[a-z0-9][a-z0-9_-]*$/.test(o.code || '') && o.code ? o.code : slug(o.label, `${prefix}${j + 1}`), taken), label: o.label.trim() })); };
+// A pictogram and "set apart" are looks of an answer option; they are kept, never invented.
+const codes = (list, prefix) => { const taken = new Set(); return (list || []).filter((o) => o.label.trim()).map((o, j) => ({ code: unique(/^[a-z0-9][a-z0-9_-]*$/.test(o.code || '') && o.code ? o.code : slug(o.label, `${prefix}${j + 1}`), taken), label: o.label.trim(), ...(o.icon ? { icon: o.icon } : {}), ...(o.separate ? { separate: true } : {}) })); };
+export const ICONS = { case: 'Case file', person: 'One person', organisation: 'Organisation', shared: 'Person and system', rules: 'Rules / checklist', priority: 'Priority', time: 'Time', signoff: 'Sign-off', document: 'Document', scale: 'Balance', chart: 'Chart', people: 'People' };
 
 /** Gives every question, option, statement, attribute and level a stable, readable code for the data file. */
 export function normaliseDesign(design) {
@@ -47,7 +49,7 @@ export function normaliseDesign(design) {
   const questions = design.questions.map((q, i) => {
     const id = unique(/^[a-z0-9][a-z0-9_-]*$/.test(q.id || '') && !q.id.startsWith('p_') ? q.id : slug(q.prompt.split(/\s+/).slice(0, 3).join(' '), `q${i + 1}`).replace(/^p_/, 'q_'), qids);
     const out = { ...q, id, help: q.help || '', conditions: q.conditions || [] };
-    for (const k of ['options', 'scale', 'statements', 'attributes', 'tasks', 'check', 'setSize', 'total', 'buckets', 'messages', 'style', 'timed']) if (out[k] === undefined || out[k] === null) delete out[k];
+    for (const k of ['options', 'scale', 'statements', 'attributes', 'tasks', 'check', 'setSize', 'total', 'buckets', 'messages', 'style', 'timed', 'label', 'section', 'display', 'icon', 'caseCard', 'profileLabels', 'randomizeAttributes']) if (out[k] === undefined || out[k] === null) delete out[k];
     if (['single', 'multi', 'ranking', 'cards', 'allocation', 'maxdiff', 'sort'].includes(q.type)) out.options = codes(q.options, 'o'); else delete out.options;
     if (q.type === 'sort') out.buckets = codes(q.buckets, 'pile'); else delete out.buckets;
     if (q.type === 'story') { out.messages = (q.messages || []).filter((m) => m.text.trim()).map((m) => ({ from: m.from, text: m.text.trim() })); out.required = false; } else delete out.messages;
@@ -65,18 +67,26 @@ export function normaliseDesign(design) {
     if (!['single', 'multi'].includes(q.type)) out.randomize = q.type === 'ranking';
     if (q.check && q.type !== 'single') delete out.check;
     if (q.showIf && !q.showIf.question) delete out.showIf;
+    for (const k of ['label', 'section']) { if (typeof out[k] === 'string') out[k] = out[k].trim(); if (!out[k]) delete out[k]; }
+    if (!['single', 'multi'].includes(q.type) || !q.display || q.display === 'list' || (q.display === 'track' && q.type !== 'single')) delete out.display;
+    if (!q.icon) delete out.icon;
+    if (!q.caseCard) delete out.caseCard;
+    if (q.type !== 'conjoint' || !q.randomizeAttributes) delete out.randomizeAttributes;
+    if (q.type !== 'conjoint' || !q.profileLabels?.a?.trim() || !q.profileLabels?.b?.trim()) delete out.profileLabels; else out.profileLabels = { a: q.profileLabels.a.trim(), b: q.profileLabels.b.trim() };
     return out;
   });
   return { ...design, questions };
 }
 
-function ListEditor({ label, items, min = 2, max = 15, locked, onChange, placeholder }) {
+function ListEditor({ label, items, min = 2, max = 15, locked, onChange, placeholder, icons, separable }) {
   return (
     <div class="stack" style="gap:8px">
       <span style="font-size:13px; font-weight:600">{label}</span>
       {items.map((o, j) => (
         <div class="row" style="flex-wrap:nowrap">
           <input class="input" aria-label={`${label} ${j + 1}`} placeholder={placeholder} disabled={locked} value={o.label} onInput={(e) => onChange(items.map((x, k) => (k === j ? { ...x, label: e.currentTarget.value } : x)))} />
+          {icons && <select class="select" style="width:150px; flex:none" aria-label={`Pictogram for ${label.toLowerCase()} ${j + 1}`} disabled={locked} value={o.icon || ''} onChange={(e) => onChange(items.map((x, k) => (k === j ? { ...x, icon: e.currentTarget.value || undefined } : x)))}><option value="">No pictogram</option>{Object.entries(ICONS).map(([k, l]) => <option value={k}>{l}</option>)}</select>}
+          {separable && <label class="check" style="flex:none; font-size:12.5px" title="Shown below the track, apart from the ordered answers — for “Prefer not to answer”, “Don’t know”"><input type="checkbox" disabled={locked} checked={!!o.separate} onChange={(e) => onChange(items.map((x, k) => (k === j ? { ...x, separate: e.currentTarget.checked || undefined } : x)))} />apart</label>}
           {!locked && <button type="button" class="x" aria-label={`Remove ${label.toLowerCase()} ${j + 1}`} disabled={items.length <= min} onClick={() => onChange(items.filter((_, k) => k !== j))}><Icon name="x" size={16} /></button>}
         </div>
       ))}
@@ -106,6 +116,14 @@ function Attributes({ q, locked, set }) {
         <Field label={q.type === 'conjoint' ? 'Choices per person' : 'Cards per person'}><input class="input" type="number" min="1" max="20" disabled={locked} value={q.tasks} onInput={(e) => set({ tasks: Number(e.currentTarget.value) })} /></Field>
         <p class="muted" style="font-size:12.5px; margin:22px 0 0">Every {q.type === 'conjoint' ? 'profile' : 'card'} draws one level of each feature at random ({combos.toLocaleString('en')} combinations). Random draws separate the effect of each feature from the others.</p>
       </div>
+      {q.type === 'conjoint' && <>
+        <div class="grid grid--4" style="gap:10px">
+          <Field label="Name of the first profile" hint="e.g. Tool A. Empty: Person A"><input class="input" disabled={locked} value={q.profileLabels?.a || ''} onInput={(e) => set({ profileLabels: { a: e.currentTarget.value, b: q.profileLabels?.b || '' } })} /></Field>
+          <Field label="Name of the second profile"><input class="input" disabled={locked} value={q.profileLabels?.b || ''} onInput={(e) => set({ profileLabels: { a: q.profileLabels?.a || '', b: e.currentTarget.value } })} /></Field>
+        </div>
+        <label class="check"><input type="checkbox" disabled={locked} checked={!!q.randomizeAttributes} onChange={(e) => set({ randomizeAttributes: e.currentTarget.checked })} /><span><strong>Draw the order of the features once per person</strong> — each respondent sees the features in their own random order, the same in all their choices; the order is stored with every choice. Standard practice: it stops the first row from being favoured.</span></label>
+        <p class="muted" style="font-size:12.5px; margin:0">If both profiles of a choice come out identical in every feature, the second is drawn again. Both profiles, the choice, the feature order and the time taken are stored for every choice.</p>
+      </>}
       {attrs.map((a, i) => (
         <div class="attr-box">
           <div class="row" style="flex-wrap:nowrap"><Field label={`Feature ${i + 1}`}><input class="input" disabled={locked} value={a.label} placeholder="e.g. Who decided" onInput={(e) => setAttr(i, { label: e.currentTarget.value })} /></Field>
@@ -124,7 +142,7 @@ export function QuestionEditor({ q, i, total, versions, earlier, locked, keep, o
   return (
     <div class="card card__pad stack" style="gap:12px">
       <div class="row" style="justify-content:space-between">
-        <strong>{i + 1}. {TYPES[q.type]?.label}</strong>
+        <strong>{i + 1}. {TYPES[q.type]?.label}{q.label ? <span class="muted" style="font-weight:500"> · {q.label}</span> : null}</strong>
         {!locked && <div class="row" style="gap:4px">
           <button type="button" class="x" aria-label="Move up" disabled={i === 0} onClick={() => onMove(-1)}><Icon name="up" size={18} /></button>
           <button type="button" class="x" aria-label="Move down" disabled={i === total - 1} onClick={() => onMove(1)}><Icon name="down" size={18} /></button>
@@ -134,7 +152,12 @@ export function QuestionEditor({ q, i, total, versions, earlier, locked, keep, o
       <Field label={q.type === 'info' || q.type === 'story' ? 'Heading' : 'Question'}><textarea class="textarea" style="min-height:56px" disabled={locked} value={q.prompt} onInput={(e) => set({ prompt: e.currentTarget.value })} /></Field>
       <Field label={q.type === 'info' ? 'Text' : q.type === 'story' ? 'Line under the heading (optional)' : 'Help text (optional)'}><input class="input" disabled={locked} value={q.help || ''} onInput={(e) => set({ help: e.currentTarget.value })} /></Field>
 
-      {['single', 'multi', 'ranking'].includes(q.type) && <ListEditor label={q.type === 'ranking' ? 'Items to rank' : 'Answer options'} items={q.options || []} locked={locked} onChange={(options) => set({ options })} />}
+      {['single', 'multi', 'ranking'].includes(q.type) && <ListEditor label={q.type === 'ranking' ? 'Items to rank' : 'Answer options'} items={q.options || []} locked={locked} onChange={(options) => set({ options })} icons={q.display === 'cards'} separable={q.display === 'track'} />}
+      {['single', 'multi'].includes(q.type) && <div class="grid grid--4" style="gap:10px; align-items:end">
+        <Field label="Look" hint="Changes how the options look, never what is stored."><select class="select" disabled={locked} value={q.display || 'list'} onChange={(e) => set({ display: e.currentTarget.value })}><option value="list">Plain list</option>{q.type === 'single' && <option value="track">Positions on a track (ordered answers)</option>}<option value="cards">Cards with pictograms</option></select></Field>
+        <Field label="Pictogram beside the question"><select class="select" disabled={locked} value={q.icon || ''} onChange={(e) => set({ icon: e.currentTarget.value || undefined })}><option value="">None</option>{Object.entries(ICONS).map(([k, l]) => <option value={k}>{l}</option>)}</select></Field>
+        <label class="check" style="grid-column:span 2"><input type="checkbox" disabled={locked} checked={!!q.caseCard} onChange={(e) => set({ caseCard: e.currentTarget.checked })} /><span>Show the sentences before the final question as a <strong>case card</strong> (the wording stays exactly as written)</span></label>
+      </div>}
       {['single', 'multi'].includes(q.type) && <label class="check"><input type="checkbox" disabled={locked} checked={!!q.randomize} onChange={(e) => set({ randomize: e.currentTarget.checked })} />Shuffle the order for each respondent (reduces order bias)</label>}
       {q.type === 'ranking' && <p class="muted" style="font-size:12.5px; margin:0">Items start in a random order for each person, so the first position is not favoured.</p>}
       {q.type === 'scale' && <><ScaleFields q={q} locked={locked} set={set} />
@@ -164,6 +187,10 @@ export function QuestionEditor({ q, i, total, versions, earlier, locked, keep, o
         <label class="check"><input type="checkbox" disabled={locked} checked={!!q.timed} onChange={(e) => set({ timed: e.currentTarget.checked })} /><span><strong>Quick-reaction mode</strong> — asks people to answer as fast as they can and records how long each card took (median times per answer in Results). Fast answers show gut reactions; slow ones show hesitation.</span></label></>}
       {(q.type === 'text' || q.type === 'longtext') && <div class="notice notice--warn"><Icon name="alert" size={16} />Free text can contain personal details. Ask only what you need, and remind people not to name themselves or others. Free text is never published.</div>}
 
+      <div class="grid grid--4" style="gap:10px">
+        <Field label="Part of the study" hint="For the progress indicator, e.g. About you. Keep it neutral."><input class="input" maxLength={40} disabled={locked} value={q.section || ''} onInput={(e) => set({ section: e.currentTarget.value })} /></Field>
+        <div style="grid-column:span 2"><Field label="Internal name" hint="For the codebook and this panel only. Never shown to respondents."><input class="input" maxLength={80} disabled={locked} value={q.label || ''} onInput={(e) => set({ label: e.currentTarget.value })} /></Field></div>
+      </div>
       {q.type !== 'info' && q.type !== 'story' && <details class="q-more" open={!!(q.showIf || q.check)}>
         <summary>Logic and quality</summary>
         <div class="stack" style="gap:10px; margin-top:10px">

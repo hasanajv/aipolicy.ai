@@ -1,7 +1,7 @@
 // Research → Experiments Lab: every study at a glance (fieldwork progress, completion, data quality), and new
 // studies from ready-made templates or from scratch in any format.
 import { useState } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, ExpPill, ago, toast, errText } from '../ui.jsx';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, ExpPill, ago, fmtDate, toast, errText } from '../ui.jsx';
 import { FORMATS, FormatBadge, pct } from './lab/common.jsx';
 
 const GROUPS = [['live', 'Live now'], ['paused', 'Paused'], ['review', 'Waiting for review'], ['approved', 'Approved, not launched'], ['draft', 'Drafts'], ['closed', 'Closed']];
@@ -68,11 +68,11 @@ export default function Experiments() {
       <div class="grid grid--4" style="margin-bottom:18px">{kpi.map(([l, n]) => <div class="card card__pad stat"><span>{l}</span><strong>{n}</strong></div>)}</div>
 
       <ol class="card card__pad lab-steps" aria-label="How a study goes live">
-        {['Design it (or start from a template)', 'Try it with a private preview link', 'A second person approves — the plan is locked', 'Launch and share recruitment links', 'Watch fieldwork and data quality', 'Analyse, export, publish results'].map((t, i) => <li><span>{i + 1}</span>{t}</li>)}
+        {['Design it (or start from a template)', 'Try it with a private preview link', 'A second person approves — the plan is locked', 'Soft launch (pilot by link), then full launch', 'Watch progress and data quality', 'Analyse, export, publish results'].map((t, i) => <li><span>{i + 1}</span>{t}</li>)}
       </ol>
 
       {loading && !data ? <div class="card"><Loading /></div> : !items.length ? (
-        <div class="card"><Empty icon="flask" title="No studies yet" text="Start from one of five ready-made studies: they come with the questions, consent text and pre-registration filled in."><Button variant="primary" onClick={() => setCreating(true)}>New study</Button></Empty></div>
+        <div class="card"><Empty icon="flask" title="No studies yet" text="No study has been created yet. Start from a ready-made study: it comes with the questions and consent text filled in. Nothing is shown to the public until you launch it."><Button variant="primary" onClick={() => setCreating(true)}>New study</Button></Empty></div>
       ) : GROUPS.map(([st, label]) => {
         const group = items.filter((e) => e.status === st);
         if (!group.length) return null;
@@ -86,6 +86,11 @@ export default function Experiments() {
                   <a class="card card__pad stack lab-card" href={`#/experiments/${e.id}`}>
                     <div class="row" style="justify-content:space-between; flex-wrap:nowrap; align-items:flex-start; gap:10px"><strong style="font-size:16px">{e.title}</strong><span class="row" style="gap:6px; flex-wrap:nowrap">{e.status === 'live' && e.phase === 'soft' && <span class="tag">Pilot</span>}<ExpPill s={e.status} /></span></div>
                     <div class="row" style="gap:8px"><FormatBadge f={e.format} />{e.results_public && <span class="tag">Results published</span>}<span class="muted" style="font-size:12.5px">{e.versions > 1 ? `${e.versions} versions · ` : ''}{e.questions} question{e.questions === 1 ? '' : 's'} · ~{e.minutes} min · updated {ago(e.updated_at)}</span></div>
+                    {e.status !== 'closed' && (e.planned_soft_on || e.planned_full_on || e.announce_upcoming || ['approved'].includes(e.status)) && <div class="muted" style="font-size:12.5px">
+                      {e.status === 'approved' && <strong style="color:var(--ink)">Ready — not launched. </strong>}
+                      {[e.planned_soft_on && `soft launch planned ${fmtDate(e.planned_soft_on)}`, e.planned_full_on && `full launch planned ${fmtDate(e.planned_full_on)}`, e.planned_close_on && `close planned ${fmtDate(e.planned_close_on)}`].filter(Boolean).join(' · ') || 'No planned dates yet'}
+                      {e.announce_upcoming && !(e.status === 'live' && e.phase !== 'soft') && <> · <span class="tag">Announced as upcoming</span></>}
+                    </div>}
                     {['live', 'paused', 'closed'].includes(e.status) && <div class="stack" style="gap:6px">
                       <div class="row" style="justify-content:space-between; font-size:13px"><span><strong>{e.responses}</strong> of {e.target_n} responses{e.pilot > 0 && <span class="muted"> · {e.pilot} pilot</span>}</span><span class="muted">{done}%</span></div>
                       <div class="meter" role="img" aria-label={`${done}% of target`}><i style={`width:${Math.min(100, done)}%`} /></div>

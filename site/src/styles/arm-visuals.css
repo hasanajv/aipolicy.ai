@@ -25,3 +25,26 @@
 .arm-plate svg [stroke="#C4BCAA"] { stroke: #AFA592; }
 .arm-plate svg [fill="#EFEAE0"] { fill: #F6F3EC; }
 .arm-plate svg [fill="#DCD6C8"] { fill: #C9C0AE; }
+
+/* ---------- Compact hero (opt-in: <ArmPage compact>, used by the Research arm) ----------
+   Spacing and sizes only; no content changes. Makes room for the Experiments block on the first screen. */
+.arm-c-back { padding-top: 22px !important; }
+.arm-c-hero { padding: 12px 32px 20px !important; gap: 20px 48px !important; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) !important; }
+.arm-c-hero > div:first-child > div:first-child { margin-bottom: 12px !important; gap: 14px !important; }
+.arm-c-hero > div:first-child > div:first-child > div:first-child { width: 42px !important; height: 42px !important; font-size: 15px !important; }
+.arm-c-hero h1 { font-size: clamp(26px, 3vw, 36px) !important; margin-bottom: 12px !important; }
+.arm-c-hero p { font-size: 14.5px !important; line-height: 1.55 !important; margin-bottom: 18px !important; max-width: 760px !important; }
+.arm-c-hero a { padding: 12px 20px !important; font-size: 14px !important; }
+.arm-c-hero .arm-plate { max-width: 300px; aspect-ratio: 3 / 2; margin-right: 0; box-shadow: 0 16px 32px -24px rgba(22, 26, 34, 0.25); }
+.arm-c-stats > div > div { padding: 10px 24px !important; display: flex; align-items: baseline; gap: 10px; }
+.arm-c-stats > div > div > div:first-child { font-size: 17px !important; }
+.arm-c-stats > div > div > div:last-child { margin-top: 0 !important; }
+@media (max-width: 860px) {
+  .arm-c-hero { grid-template-columns: 1fr !important; padding: 10px 20px 18px !important; }
+  .arm-c-hero .arm-plate { display: none; }
+  .arm-c-back { padding: 16px 20px 0 !important; }
+  .arm-c-stats > div { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; padding: 0 8px !important; }
+  .arm-c-stats > div > div { padding: 8px 10px !important; flex-direction: column; gap: 0; }
+  .arm-c-stats > div > div > div:first-child { font-size: 15px !important; }
+  .arm-c-stats > div > div > div:last-child { font-size: 11px !important; line-height: 1.25; }
+}
