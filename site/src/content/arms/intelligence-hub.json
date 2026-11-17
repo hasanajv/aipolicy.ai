@@ -5,13 +5,10 @@
     "armName": "aipolicy Intelligence Hub",
     "intro": "A continuously updated knowledge base of AI regulations, court rulings, enforcement actions, ethics frameworks and standards — curated by regional legal and policy experts, with a scope target of 100+ jurisdictions, every entry sourced and dated, and the trends tracked as new measures arrive.",
     "whoTagline": "Always current. Side-by-side. Cited.",
-    "ctaLabel": "Open the Hub overview",
-    "ctaHref": "/intelligence-hub/overview/",
+    "ctaLabel": "Request Hub access",
+    "ctaHref": "/contact/",
     "accentColor": "#2F5D62",
-    "visual": "hub",
-    "lede": "AI laws, policies and institutions, country by country, with every record sourced and dated. In development, with 100+ jurisdictions in scope.",
-    "secondaryLabel": "Browse countries",
-    "secondaryHref": "/intelligence-hub/countries/"
+    "visual": "hub"
   },
   "capabilities": [
     {

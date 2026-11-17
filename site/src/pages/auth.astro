@@ -1,9 +1,9 @@
 ---
-// Sign in to a free reader account by e-mail link (no password). Wording: content/account/ui.json.
+// Recreated from design reference pages/Auth.dc.html
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AuthPage from '../components/AuthPage.jsx';
-import U from '../content/account/ui.json';
 ---
-<BaseLayout title={U.auth.pageTitle} description={U.auth.pageDescription} noindex>
+<BaseLayout title={"Login / Sign up — aipolicy"} description={"Access your aipolicy account for Advisory, Research and Intelligence Hub services."}>
 <AuthPage client:load />
+
 </BaseLayout>

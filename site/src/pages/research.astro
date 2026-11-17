@@ -6,7 +6,6 @@ import ArmPage from '../components/ArmPage.jsx';
 import arm from '../content/arms/research.json';
 import ExperimentCard from '../components/ExperimentCard.astro';
 import '../styles/arm-visuals.css';
-import libraryUi from '../content/research/library-ui.json';
 const v = { monthlyReports: arm.monthlyReports };
 ---
 <BaseLayout title={"aipolicy Research — Independent AI Bias Research Programme"} description={"An independent research programme on algorithmic bias — built for peer review and produced with universities and regulators. In development."} active="services">
@@ -55,7 +54,6 @@ const v = { monthlyReports: arm.monthlyReports };
       <div style="border:1px dashed #DCD6C8; padding:56px 32px; text-align:center; background:#F6F3EC;">
         <p style="font-family:'Sora', sans-serif; font-style:italic; font-size:18px; color:#4A4F5C; margin:0 0 12px;">The library is being assembled.</p>
         <p style="font-size:15.5px; color:#4A4F5C; margin:0;">Publications and datasets will appear here as they're released. To propose a collaboration or contribute a study, <a href="/contact/">get in touch</a>.</p>
-        <p style="font-size:15.5px; font-weight:700; margin:18px 0 0;"><a href="/research/library/">{libraryUi.researchPage.libraryLink} →</a></p>
       </div>
     </div>
   </section>

@@ -1,11 +1,39 @@
 ---
-// The Intelligence Hub's front page. Every figure on it is read from the public API when the page opens
-// (/v1/intel/stats); nothing is typed into this file or its strings.
-import HubShell from '../components/hub/HubShell.astro';
+// The Intelligence Hub arm page in the site's original design (hero, figures, capabilities), with the live database
+// placed inside it, right under the hero. Every database figure is read from the public API (/v1/intel/stats).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArmPage from '../components/ArmPage.jsx';
 import HubLanding from '../components/hub/HubLanding.jsx';
+import arm from '../content/arms/intelligence-hub.json';
 import T from '../content/hub/ui.json';
-const L = T.landing;
+import '../styles/arm-visuals.css';
+import '../styles/hub.css';
+const HUB = '/intelligence-hub';
 ---
-<HubShell landing title={L.title} lede={L.lede} section="" pageTitle={L.pageTitle} description={L.description} action={{ href: '/intelligence-hub/countries/', label: L.action }}>
-  <HubLanding client:load />
-</HubShell>
+<BaseLayout title={"aipolicy Intelligence Hub — Global AI Law & Standards Database"} description={"A searchable knowledge base of AI regulation, enforcement and standards, built to cover 100+ jurisdictions."} active="services">
+<div>
+  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
+    <div class="hb" id="database">
+      <header class="hb-head">
+        <div class="hb-wrap">
+          <h2 class="hb-title">{T.landing.databaseTitle}</h2>
+          <form class="hb-search" action={`${HUB}/search/`} method="get" role="search">
+            <label for="hb-q" class="visually-hidden">{T.search.label}</label>
+            <input id="hb-q" name="q" type="search" placeholder={T.search.placeholder} autocomplete="off" />
+            <button type="submit">{T.search.go}</button>
+          </form>
+        </div>
+        <nav class="hb-nav" aria-label={T.nav.label}>
+          <ul class="hb-wrap">
+            {T.nav.items.map(([id, label]) => <li><a href={`${HUB}/${id}/`}>{label}</a></li>)}
+          </ul>
+        </nav>
+      </header>
+      <div class="hb-wrap hb-body">
+        <HubLanding client:load />
+        <p class="hb-devnote" data-no-print>{T.common.devNote} <a href={`${HUB}/methodology/`}>{T.common.methodologyLink}</a></p>
+      </div>
+    </div>
+  </ArmPage>
+</div>
+</BaseLayout>

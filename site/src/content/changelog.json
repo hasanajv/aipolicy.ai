@@ -1,53 +1,6 @@
 {
   "entries": [
     {
-      "version": "v1.10.0",
-      "date": "2026-11-17",
-      "tag": "intelligence hub · wording · verification",
-      "title": "Intelligence Hub: verification status shown on every record; front page figures now live",
-      "desc": "The Intelligence Hub's public pages and the app's Hub tab now show the verification outcome and sources of every record, and take every figure from the database when the page opens. No claim was widened. Wording that could be read as saying all published records had been verified was narrowed, and figures that were typed into the page were removed.",
-      "bullets": [
-        "Front page: the headline is now \"Global AI Policy Intelligence\", with the line \"A source-based database of AI laws, strategies and institutions, in development and built to cover 100+ jurisdictions in scope. Every record shows its sources and its verification status.\" The earlier page, its fixed figures and its sample charts were removed from this page.",
-        "Front page and app: eight live figures (jurisdictions with published records, national AI strategies and action plans, laws and regulations in force, draft instruments, institutions, records updated this month, records verified against a primary source, jurisdictions with unresolved verification cases). Each is shown \"of N\" with its definition. With no published records they read zero and the page says \"No verified records yet\".",
-        "\"100+ jurisdictions in scope\" is stated as the scope of the programme, with the added sentence that it is not a count of what has been recorded.",
-        "\"Verified\" narrowed: \"Only records verified by our editors appear here\" was replaced by \"It shows published records only, each with its own verification label; records that have not been checked against the primary source say so.\" Counts labelled \"verified records\" now read \"published records\"; \"verified against a primary source\" is used only for records with that verification outcome.",
-        "Every record, list row, country profile and development now carries its verification outcome in words with the date of that decision (for example \"Verified against a primary source\", \"Verified by several independent sources\", \"Secondary sources only\", \"Source could not be accessed\", \"Not yet verified against the primary source\"), with a legend. \"Verified against a primary source\" is used only when an official primary source was retrieved and supports the record.",
-        "Developments: the main feed shows only developments whose record is verified (against a primary source, or by several independent sources, as labelled on each item); the others are reachable under \"All recorded\", each with its label. A development without a recorded event date now says so instead of showing only the date it was recorded.",
-        "Country profiles: the 0–100 \"coverage of our research\" score was removed. Profiles now state \"x of y records verified against a primary source\", list primary and secondary sources with the result and date of the latest check, and show implementation as planned, in progress, completed, delayed or \"Not assessed\"; no percentage is shown.",
-        "Summaries are labelled \"AI-assisted, reviewed by an editor\", \"AI-assisted, edited by an editor\", \"AI-assisted, not individually reviewed by an editor\" or \"Written by an editor\", according to what is recorded. The evidence note \"Every fact above is backed by at least one source\" was replaced by a description of what the evidence table contains.",
-        "Latest monitoring run: shown as its own date, separate from a record's \"last verified\" date, and as \"No monitoring run has been completed yet\" until one has. The methodology describes monthly monitoring as built to run on the first day of each month and states that the automatic schedule has not yet run on the live service.",
-        "Methodology page rewritten: source tiers 1–4, the verification outcomes and their meaning, three separate confidences (existence, legal status, implementation), the status vocabulary and the rule that a proposal is never shown as law, discovery versus verification, monthly monitoring as designed, and limitations. It states that the method has not been externally reviewed and is built for peer review.",
-        "Real-time alerts and \"Ask aipolicy\" remain marked \"in build\" and are described as not available as a service and not part of any subscription. The country \"Follow\" button uses the existing free reader account and its e-mail update.",
-        "Compare: the tables of \"most similar\" and \"most different\" country pairs were removed, because an ordered list of pairs reads as a ranking. Verification coverage was added as the first dimension, and every dimension has a written definition."
-      ]
-    },
-    {
-      "version": "v1.9.0",
-      "date": "2026-11-17",
-      "tag": "site · navigation · home",
-      "title": "New navigation and home page; page openings shortened",
-      "desc": "The website now names its five public pillars in the navigation and explains on the home page how they connect. Page openings were cut to a headline, one line and at most two actions. No claim was widened; the displaced wording was moved into the page body or removed as listed here.",
-      "bullets": [
-        "Navigation: \"Home · Services · Alignment · About · Contact\" and the \"AI Policy News\" button were replaced by Research · Intelligence Hub · Registry · News · Weekly, with About and Advisory beside them, a search entry, an account entry and a \"Report AI bias\" button. Services, Alignment, Methodology and Contact remain in the footer and the mobile menu.",
-        "Home: the headline \"Fair / Accountable / Explainable AI, for all.\" and its paragraph were replaced by \"See how AI is governed — and how it treats people.\" and one sentence describing the institute as building five connected public resources.",
-        "Home: the figures \"100+ jurisdictions in scope · 4 arms, one purpose · CH neutral HQ, Bern\" were removed from the opening. \"100+ jurisdictions in scope\" now appears once, on the Intelligence Hub step, with the note that it is the scope of the tracking programme and not a published coverage count.",
-        "Home: new section \"Five pillars, built as one chain\" describing the intended path of a development (Intelligence Hub → News → Weekly, informed by Research and the Registry). Research and the Registry are labelled \"In development\"; Research states that nothing has been published yet; News is described as AI-assisted, from attributed sources, checked before publication.",
-        "Home: the Advisory firewall is stated on the page: \"Advisory applies what the pillars publish. It does not certify developers whose systems Research examines.\"",
-        "Home: new blocks show the latest News articles, the latest verified Intelligence Hub developments and the newest AIPolicy Weekly edition. When there is nothing to show they say so in the sections' existing wording; no sample items are shown.",
-        "Home: the named case studies are no longer a rotating display. All eleven are listed with their sources under the unchanged standing note; four are open and seven are behind \"Show 7 more cases\". Each case can now be opened to its full summary, including the wording on untested allegations. No case text or source was changed.",
-        "Home: the sector grid (\"Priority sectors. Billions of decisions.\") and the phone preview in the opening were removed from the website home page. The app promotion remains further down the page.",
-        "Research, Intelligence Hub, Registry and Advisory pages: each opens with a new one-line description stating its status (Registry: \"in development\"; Research: \"in development and nothing has been published yet\"; Intelligence Hub: \"In development, with 100+ jurisdictions in scope\"; Advisory: the firewall sentence). The previous introductions are unchanged and now open the page body.",
-        "Intelligence Hub page: the button \"Request Hub access\" was replaced by \"Open the Hub overview\" and \"Browse countries\", which lead to the public Hub pages.",
-        "About: the figures moved from the opening into the body under \"Four arms, one purpose.\"; Alignment: the remit paragraph, the \"Stage of work\" note and the \"gap we measure\" panel moved directly below the opening, unchanged; Report AI bias, Contact, Changelog, Get the app and the not-found page lost their small labels above the headline.",
-        "Footer: links regrouped as Platform, Institute and Take part; the newsletter column is titled \"AIPolicy Weekly\" and links to past editions.",
-        "New: a search page (/search/) across published Hub records, institutions, countries, news, Weekly editions and research. Results say whether an item is an original record or an AI-assisted article.",
-        "New: a research library (/research/library/). It lists only outputs classified public and published by the institute; peer-review status is shown as recorded, and \"Peer-reviewed\" appears only where that is the recorded status. Nothing is listed yet.",
-        "New: free reader accounts (/auth/, /account/): sign-in by e-mail link, saved items, and e-mail updates for followed countries and topics. No paid plans. Hub real-time alerts remain in build.",
-        "Registry and Intelligence Hub now each carry one line explaining the difference: the Registry, in development, is built to record reported incidents of AI bias; the Hub's directory, also in development, lists institutions and policy instruments.",
-        "Hub country profiles gained a \"Latest news\" block with the note that news articles are journalism, not verified Hub records."
-      ]
-    },
-    {
       "version": "v1.8.0",
       "date": "2026-11-16",
       "tag": "research · experiments",

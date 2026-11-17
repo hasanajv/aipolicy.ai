@@ -21,11 +21,10 @@ const P = home.page;
 const blips: [string, number, number][] = [['EU', 2, 20], ['US', 3, 65], ['UK', 1, 110], ['CH', 2, 150], ['SG', 3, 200], ['BR', 1, 240], ['IN', 3, 285], ['JP', 2, 325], ['CA', 3, 350], ['AU', 2, 255]];
 const SWEEP = 8; // seconds per revolution
 ---
-<section class="ap" aria-labelledby="ap-title" data-hero={level === 1 ? '' : undefined}>
+<section class="ap" aria-labelledby="ap-title">
   <div class="ap__inner">
     <div class="ap__copy">
-      {/* As a page hero (/get-app/, level 1) the band keeps to headline, one line and the download action. */}
-      {level !== 1 && <p class="ap__eyebrow"><span class="ap__dot"></span>{promo.eyebrow}</p>}
+      <p class="ap__eyebrow"><span class="ap__dot"></span>{promo.eyebrow}</p>
       <Heading id="ap-title" class="ap__title">{promo.titleLead} <span>{promo.titleAccent}</span></Heading>
       <p class="ap__body">{promo.body}</p>
       <a class="ap__download" href={promo.downloadPath}>
@@ -34,10 +33,10 @@ const SWEEP = 8; // seconds per revolution
         </span>
         <span>{promo.download}</span>
       </a>
-{level !== 1 && <p class="ap__benefit">
+      <p class="ap__benefit">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
         {promo.benefit}
-      </p>}
+      </p>
       <div class="ap__qr">
         <span class="ap__qr-code" set:html={qrSvg} aria-hidden="true"></span>
         <span class="ap__qr-label">{promo.qr}</span>

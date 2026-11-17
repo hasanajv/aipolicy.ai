@@ -1,87 +1,73 @@
-// Sign in to a free reader account: one e-mail field, one button, then "check your inbox".
-// There are no passwords and no plans. The link in the e-mail opens /account/, which completes the sign-in.
-// Wording: content/account/ui.json.
-import { useEffect, useState } from 'preact/hooks';
+// Interactive island recreated from design reference pages/Auth.dc.html.
+// The class mirrors the reference's Component (state + renderVals); markup is unchanged.
+import { Component, Fragment } from 'preact';
 import Logo from './Logo.jsx';
-import U from '../content/account/ui.json';
-import msgs from '../content/system-messages.json';
-import { isApp } from '../lib/app-mode.js';
-import { apiEnabled, isSignedIn, requestLink } from '../lib/account.js';
-import '../styles/account.css';
+// TODO(backend): accounts are not built yet (Hub/Advisory client login) — see internal/Backend Readiness Spec.
 
-const T = U.auth;
+export default class AuthPage extends Component {
+  state = { isSignup: false };
 
-export default function AuthPage() {
-  const [state, setState] = useState('form');   // form | sending | sent
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState('');
-  const [signedIn, setSignedIn] = useState(false);
-  const [paste, setPaste] = useState('');
-  const [pasteError, setPasteError] = useState(false);
-  useEffect(() => { setSignedIn(isSignedIn()); }, []);
+  renderVals() {
+    const isSignup = this.state.isSignup;
+    return {
+      isSignup,
+      mode: isSignup
+        ? { title: 'Create your account', subtitle: 'For institutional clients of Advisory, Research and Intelligence Hub.', cta: 'Sign up' }
+        : { title: 'Welcome back', subtitle: 'Log in to your aipolicy account.', cta: 'Log in' },
+      loginBg: isSignup ? 'transparent' : '#161A22',
+      loginColor: isSignup ? '#161A22' : '#F6F3EC',
+      signupBg: isSignup ? '#161A22' : 'transparent',
+      signupColor: isSignup ? '#F6F3EC' : '#161A22',
+      setLogin: () => this.setState({ isSignup: false }),
+      setSignup: () => this.setState({ isSignup: true }),
+      // The reference navigated to Account.dc.html; signed-in pages are not built yet, so this is a no-op.
+      submitAuth: (e) => { e.preventDefault(); },
+    };
+  }
 
-  const submit = async (e) => {
-    e.preventDefault();
-    if (state === 'sending') return;
-    setState('sending'); setError('');
-    const r = await requestLink(email.trim());
-    if (r.ok) return setState('sent');
-    setState('form');
-    setError(r.status === 429 ? msgs.errors.rateLimited : r.status === 0 ? msgs.errors.offline : msgs.errors.generic);
-  };
-  // In the app: the e-mailed link may open in the browser instead; pasting it signs in on this phone.
-  const usePasted = (e) => {
-    e.preventDefault();
-    const m = /(?:token=)?([A-Za-z0-9_-]{40,200})\s*$/.exec(paste.trim());
-    if (!m) return setPasteError(true);
-    location.href = `/account/?token=${m[1]}`;
-  };
+  render() {
+    const v = this.renderVals();
 
-  return (
-    <section class="acct acct--narrow">
-      <Logo size={40} showWordmark={false} />
-      <h1 class="acct__title" style="margin-top:22px;">{state === 'sent' ? T.sentTitle : T.title}</h1>
+    return (
+<Fragment>
+<div>{" "}
+  
 
-      {signedIn ? (
-        <>
-          <p>{T.signedIn}</p>
-          <a class="acct__btn" href="/account/">{T.toAccount}</a>
-        </>
-      ) : !apiEnabled ? (
-        <p class="acct__note" role="status">{T.unavailable}</p>
-      ) : state === 'sent' ? (
-        <div role="status">
-          <p>{T.sentText.split('{email}')[0]}<strong class="acct__who">{email.trim()}</strong>{T.sentText.split('{email}')[1]}</p>
-          <p class="acct__muted">{T.sentHint}</p>
-          {isApp && (
-            <form class="acct__form acct__note" onSubmit={usePasted}>
-              <p class="acct__muted">{T.appNote}</p>
-              <div>
-                <label for="acct-paste">{T.pasteLabel}</label>
-                <input id="acct-paste" type="text" autocomplete="off" autocapitalize="off" spellcheck={false} value={paste} onInput={(e) => { setPaste(e.currentTarget.value); setPasteError(false); }} />
-              </div>
-              {pasteError && <p class="acct__error" role="alert">{T.pasteInvalid}</p>}
-              <button type="submit" class="acct__btn acct__btn--quiet">{T.pasteButton}</button>
-            </form>
-          )}
-          <button type="button" class="acct__link" onClick={() => { setState('form'); setEmail(''); }}>{T.again}</button>
-        </div>
-      ) : (
-        <>
-          <p>{T.intro}</p>
-          <p>{T.how}</p>
-          <form class="acct__form" onSubmit={submit}>
-            <div>
-              <label for="acct-email">{T.emailLabel}</label>
-              <input id="acct-email" name="email" type="email" required maxlength={254} autocomplete="email" inputmode="email" autocapitalize="off" value={email} onInput={(e) => setEmail(e.currentTarget.value)} />
-            </div>
-            <button type="submit" class="acct__btn" disabled={state === 'sending'}>{state === 'sending' ? T.sending : T.button}</button>
-            {error && <p class="acct__error" role="alert">{error}</p>}
-          </form>
-          <p class="acct__muted">{T.stored} <a href={U.privacyHref}>{U.privacyLink}</a></p>
-          <p class="acct__muted">{T.noAccountNeeded}</p>
-        </>
-      )}
-    </section>
-  );
+  
+
+  <section style="max-width:440px; margin:0 auto; padding:100px 32px 140px;">{" "}
+    <Logo size={40} showWordmark={false} />{" "}
+    <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:32px; margin:24px 0 8px;">{v.mode?.title}</h1>{" "}
+    <p style="font-size:15px; color:#4A4F5C; margin:0 0 32px;">{v.mode?.subtitle}</p>{" "}
+
+    <div style="display:flex; border:1px solid #DCD6C8; margin-bottom:28px;">{" "}
+      <button type="button" aria-pressed={!v.isSignup} onClick={v.setLogin} style={`flex:1; padding:12px; font-family:'Sora'; font-size:14px; font-weight:700; border:none; cursor:pointer; background:${v.loginBg ?? ""}; color:${v.loginColor ?? ""};`}>Log in</button>{" "}
+      <button type="button" aria-pressed={v.isSignup} onClick={v.setSignup} style={`flex:1; padding:12px; font-family:'Sora'; font-size:14px; font-weight:700; border:none; cursor:pointer; background:${v.signupBg ?? ""}; color:${v.signupColor ?? ""};`}>Sign up</button>{" "}
+    </div>{" "}
+
+    <form style="display:flex; flex-direction:column; gap:16px;" onSubmit={v.submitAuth}>{" "}
+      {(v.isSignup) && (<Fragment>{" "}
+        <div>{" "}
+          <label for="a-1" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Organisation</label>{" "}
+          <input id="a-1" type="text" style="width:100%; box-sizing:border-box; font-family:'Sora'; font-size:15px; padding:13px; border:1px solid #DCD6C8;" />{" "}
+        </div>{" "}
+      </Fragment>)}{" "}
+      <div>{" "}
+        <label for="a-2" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Email</label>{" "}
+        <input id="a-2" type="email" style="width:100%; box-sizing:border-box; font-family:'Sora'; font-size:15px; padding:13px; border:1px solid #DCD6C8;" />{" "}
+      </div>{" "}
+      <div>{" "}
+        <label for="a-3" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Password</label>{" "}
+        <input id="a-3" type="password" style="width:100%; box-sizing:border-box; font-family:'Sora'; font-size:15px; padding:13px; border:1px solid #DCD6C8;" />{" "}
+      </div>{" "}
+      <button type="submit" style="font-family:'Sora'; font-size:15px; font-weight:700; padding:15px; background:#161A22; color:#F6F3EC; border:none; cursor:pointer; margin-top:8px;">{v.mode?.cta}</button>{" "}
+    </form>{" "}
+    <p style="font-size:14px; color:#4A4F5C; margin-top:24px; text-align:center;">Institutional access for Advisory, Research and Intelligence Hub clients. Registry reporting never requires an account.</p>{" "}
+  </section>{" "}
+
+  
+</div>
+</Fragment>
+    );
+  }
 }

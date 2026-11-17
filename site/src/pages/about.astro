@@ -15,25 +15,26 @@ const v = {
 
   
 
-  <!-- Hero: headline, one supporting line, two actions (docs/DESIGN-SYSTEM.md). The figures and the four arms follow in the body. -->
-  <section class="ph" data-hero>
-    <h1 class="ph__title">{about.hero.title}</h1>
-    <p class="ph__lede">{about.hero.intro}</p>
-    <div class="ph__actions">
-      <a class="ph-btn ph-btn--ink" href="/methodology/">Methodology &amp; independence</a>
-      <a class="ph-btn ph-btn--ghost" href="/contact/">Contact</a>
-    </div>
-  </section>
-
-  <section style="max-width:1440px; margin:0 auto; padding:0 32px 72px;">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:40px 64px; align-items:start; border-top:1px solid #DCD6C8; padding-top:40px;">
-      <div>
-        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(22px,2.9vw,32px); line-height:1.14; margin:0 0 24px;">Four arms, one purpose.</h2>
-        <ul class="ph-facts">
-          <li><b>4</b><span>arms, one purpose</span></li>
-          <li><b>CH</b><span>neutral HQ, Bern</span></li>
-          <li><b>100+</b><span>jurisdictions in scope</span></li>
-        </ul>
+  <section style="max-width:1440px; margin:0 auto; padding:88px 32px 72px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:64px; align-items:start;">
+      <div style="border-left:2px solid #B23B2E; padding-left:24px; display:flex; flex-direction:column; height:100%;">
+        <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">{about.hero.eyebrow}</div>
+        <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:clamp(30px,4vw,46px); line-height:1.06; margin:0 0 22px; text-wrap:balance;">{about.hero.title}</h1>
+        <p style="font-size:17px; line-height:1.6; color:#4A4F5C; margin:0 0 auto; max-width:440px;">{about.hero.intro}</p>
+        <div style="display:flex; gap:32px; flex-wrap:wrap; padding-top:24px; margin-top:36px; border-top:1px solid #DCD6C8;">
+          <div>
+            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:20px; font-weight:700; color:#161A22;">4</div>
+            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px;">arms, one purpose</div>
+          </div>
+          <div>
+            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:20px; font-weight:700; color:#161A22;">CH</div>
+            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px;">neutral HQ, Bern</div>
+          </div>
+          <div>
+            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:20px; font-weight:700; color:#161A22;">100+</div>
+            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px;">jurisdictions in scope</div>
+          </div>
+        </div>
       </div>
       <div style="display:flex; flex-direction:column;">
         {(v.angles ?? []).map((ang) => (<Fragment>

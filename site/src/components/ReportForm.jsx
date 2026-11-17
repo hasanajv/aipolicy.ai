@@ -432,15 +432,15 @@ export default class ReportForm extends Component {
         <section class="rs-wrap">
           {!s.submitted && step === 1 && <RegistryPulse variant={this.props.channel === 'app' ? 'app' : undefined} />}
           <div class="rs-card">
-            {/* Hero: headline + one supporting line (docs/DESIGN-SYSTEM.md). The assurances follow as a plain line. */}
-            <div data-hero>
-            <h1 class="rs-h1">Report an AI bias or unfair treatment</h1>
-            <p class="rs-lede" style="margin-bottom:14px">Something automated decided about you, and it felt wrong? Tell us. You can stay completely anonymous. Most people finish in about 3 minutes — fields marked * are the only ones you must answer.</p>
-            </div>
-              <div class="rs-badges" style="margin-bottom:28px">
+            <div class="rs-top">
+              <div class="rs-eyebrow">aipolicy Registry</div>
+              <div class="rs-badges">
                 <span><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="9" width="12" height="8.5" rx="1"></rect><path d="M7 9V6.5a3 3 0 0 1 6 0V9"></path></svg>Anonymous by default</span>
                 <span><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M2.5 10h15M10 2.5c2 2.2 2 12.8 0 15M10 2.5c-2 2.2-2 12.8 0 15"></path></svg>EU-hosted · GDPR &amp; FADP</span>
               </div>
+            </div>
+            <h1 class="rs-h1">Report an AI bias or unfair treatment</h1>
+            <p class="rs-lede">Something automated decided about you, and it felt wrong? Tell us. You can stay completely anonymous. Most people finish in about 3 minutes — fields marked * are the only ones you must answer.</p>
 
             {!s.submitted && (
               <Fragment>

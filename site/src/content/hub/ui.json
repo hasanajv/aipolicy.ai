@@ -990,7 +990,8 @@
       "A record is published with the result of its latest check against its sources. Only a record confirmed in an official primary source is called \"verified against a primary source\"; every other record carries its own label, and a proposal is never presented as law."
     ],
     "inBuildTitle": "In build.",
-    "inBuild": "Real-time alerts and the \"Ask aipolicy\" research assistant are in build. They are not available as a service and are not part of any subscription."
+    "inBuild": "Real-time alerts and the \"Ask aipolicy\" research assistant are in build. They are not available as a service and are not part of any subscription.",
+    "databaseTitle": "Global AI Law & Standards Database"
   },
   "explorer": {
     "tabsLabel": "Record kinds",

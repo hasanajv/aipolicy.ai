@@ -33,7 +33,6 @@ export default class ArmPage extends Component {
     }));
     return {
       ctaHrefResolved, ctaLabelResolved,
-      lede: p.lede || p.intro, hasAbout: Boolean(p.lede && p.intro), secondaryLabel: p.secondaryLabel, secondaryHref: p.secondaryHref,
       num: p.num, kicker: p.kicker, armName: p.armName, armNameRest: (p.armName || '').replace(/^aipolicy/i, ''), intro: p.intro,
       capabilities, whoTagline: p.whoTagline, whoFor: p.whoFor || [],
       steps,
@@ -76,15 +75,20 @@ export default class ArmPage extends Component {
 
     return (
 <Fragment>
-{/* Hero: one headline, one supporting line, up to two actions (docs/DESIGN-SYSTEM.md, "The hero rule").
-    The arm number, kicker and full introduction now open the page body, below the figures. */}
-<section class="ph ph--split" data-hero>{" "}
+<section style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
+  <a href="/services/" style="text-decoration:none; font-size:13.5px; font-weight:700; color:#B23B2E;">← All services</a>
+</section>
+
+<section style="max-width:1440px; margin:0 auto; padding:28px 32px 48px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:40px; align-items:center;">{" "}
   <div>{" "}
-    <h1 class="ph__title ph__title--sm"><span class="ph__ai">ai</span>policy{v.armNameRest}</h1>{" "}
-    <p class="ph__lede">{v.lede}</p>{" "}
-    <div class="ph__actions">{" "}
-      <a href={v.ctaHrefResolved} class="ph-btn ph-btn--ink">{v.ctaLabelResolved}</a>{" "}
-      {v.secondaryHref && <a href={v.secondaryHref} class="ph-btn ph-btn--ghost">{v.secondaryLabel}</a>}{" "}
+    <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">{" "}
+      <div style="width:56px; height:56px; border-radius:50%; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; font-family:'Sora', sans-serif; font-weight:800; font-size:19px; flex-shrink:0;">{v.num}</div>{" "}
+      <div style="font-size:12.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">{v.kicker}</div>{" "}
+    </div>{" "}
+    <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.7vw,42px); line-height:1.05; margin:0 0 20px;"><span style="color:#B23B2E;">ai</span>policy{v.armNameRest}</h1>{" "}
+    <p style="font-size:15px; line-height:1.6; color:#4A4F5C; max-width:600px; margin:0 0 32px; text-wrap:pretty;">{v.intro}</p>{" "}
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">{" "}
+      <a href={v.ctaHrefResolved} style="text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:16px 26px; border-radius:2px; white-space:nowrap; display:inline-block;">{v.ctaLabelResolved}</a>{" "}
     </div>{" "}
   </div>{" "}
   <div class="arm-plate" aria-hidden="true" style={`--accent:${v.accentColor ?? "#B23B2E"};`}>{" "}
@@ -149,12 +153,6 @@ export default class ArmPage extends Component {
     </Fragment>))}{" "}
   </div>
 </section>
-{(v.hasAbout) && (
-<section id="about" style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
-  <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px;">{v.kicker}</div>{" "}
-  <p style="font-size:17px; line-height:1.65; color:#3A3F4B; max-width:760px; margin:0; text-wrap:pretty;">{v.intro}</p>{" "}
-</section>
-)}
 {this.props.children}
 
 <section id="capabilities" style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
