@@ -91,3 +91,18 @@ export function useWatch() {
   };
   return { w, toggle };
 }
+
+// ---------------------------------------------------------------- verification vocabulary (labels come from the API)
+export const OUTCOME_GROUP = { verified_primary: 'verified', verified_multiple: 'verified', partially_verified: 'partial', secondary_only: 'partial', access_blocked: 'unresolved', broken_link: 'unresolved', contradicted: 'unresolved', outdated: 'unresolved', unable_to_verify: 'unresolved', not_applicable: 'other' };
+export const outcomeGroup = (o) => (o ? OUTCOME_GROUP[o] ?? 'other' : 'none');
+export const outcomeLabel = (meta, o) => (o && o !== 'not_verified' ? meta?.verificationOutcomes?.[o]?.label ?? o.replace(/_/g, ' ') : meta?.notVerified?.label ?? T.verify.notVerified);
+export const implLabel = (meta, s) => meta?.implementationStates?.[s]?.label ?? T.verify.impl[s] ?? s;
+/** "2026-11" → "November 2026". */
+export const fmtPeriod = (p) => (/^\d{4}-\d{2}$/.test(p || '') ? new Date(Date.UTC(+p.slice(0, 4), +p.slice(5) - 1, 1)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
+export const num = (n) => Number(n ?? 0).toLocaleString('en');
+/** True on phones and in the app build: long pages start with their sections folded. */
+export function useSmall() {
+  const [small, set] = useState(false);
+  useEffect(() => { const m = matchMedia('(max-width: 640px)'); const up = () => set(m.matches); up(); m.addEventListener('change', up); return () => m.removeEventListener('change', up); }, []);
+  return small;
+}

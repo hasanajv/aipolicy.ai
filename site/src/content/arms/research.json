@@ -8,7 +8,10 @@
     "ctaLabel": "Propose a collaboration",
     "ctaHref": "/contact/",
     "accentColor": "#7A5C3E",
-    "visual": "research"
+    "visual": "research",
+    "lede": "An independent research programme on algorithmic bias, built for peer review. It is in development and nothing has been published yet.",
+    "secondaryLabel": "Take part as a respondent",
+    "secondaryHref": "/experiments/"
   },
   "capabilities": [
     {

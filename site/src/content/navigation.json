@@ -1,56 +1,117 @@
 {
-  "main": [
+  "_note": "primary = the five pillars (same order in the header, the mobile menu and the footer). secondary = About and Advisory. 'match' lists the URL prefixes that mark an item as current. The old 'main' and 'servicesMenu' lists were replaced in the November 2026 navigation redesign.",
+  "primary": [
     {
-      "id": "home",
-      "label": "Home",
-      "href": "/"
+      "id": "research",
+      "label": "Research",
+      "href": "/research/",
+      "desc": "Studies and experiments, built for peer review",
+      "match": [
+        "/research/",
+        "/experiments/"
+      ]
     },
     {
-      "id": "services",
+      "id": "hub",
+      "label": "Intelligence Hub",
+      "href": "/intelligence-hub/",
+      "desc": "AI policy and regulation, country by country",
+      "match": [
+        "/intelligence-hub/"
+      ]
+    },
+    {
+      "id": "registry",
+      "label": "Registry",
+      "href": "/registry/",
+      "desc": "Reports of AI bias from the people affected",
+      "match": [
+        "/registry/",
+        "/report-bias/"
+      ]
+    },
+    {
+      "id": "news",
+      "label": "News",
+      "href": "/news/",
+      "desc": "Sourced reporting on AI governance",
+      "match": [
+        "/news/",
+        "/newsroom/"
+      ]
+    },
+    {
+      "id": "weekly",
+      "label": "Weekly",
+      "href": "/newsletter/",
+      "desc": "The week in AI policy, every Monday",
+      "match": [
+        "/newsletter/"
+      ]
+    }
+  ],
+  "secondary": [
+    {
+      "id": "about",
+      "label": "About",
+      "href": "/about/",
+      "match": [
+        "/about/",
+        "/methodology/",
+        "/alignment/"
+      ]
+    },
+    {
+      "id": "advisory",
+      "label": "Advisory",
+      "href": "/advisory/",
+      "match": [
+        "/advisory/",
+        "/services/"
+      ]
+    }
+  ],
+  "more": [
+    {
       "label": "Services",
       "href": "/services/"
     },
     {
-      "id": "alignment",
-      "label": "Alignment",
+      "label": "Methodology",
+      "href": "/methodology/"
+    },
+    {
+      "label": "Alignment programme",
       "href": "/alignment/"
     },
     {
-      "id": "about",
-      "label": "About",
-      "href": "/about/"
-    },
-    {
-      "id": "contact",
       "label": "Contact",
       "href": "/contact/"
+    },
+    {
+      "label": "Get the app",
+      "href": "/get-app/"
     }
   ],
-  "servicesMenu": [
-    {
-      "nameRest": " Registry",
-      "href": "/registry/"
-    },
-    {
-      "nameRest": " Research",
-      "href": "/research/"
-    },
-    {
-      "nameRest": " Intelligence Hub",
-      "href": "/intelligence-hub/"
-    },
-    {
-      "nameRest": " Advisory",
-      "href": "/advisory/"
-    }
-  ],
+  "search": {
+    "label": "Search",
+    "href": "/search/"
+  },
   "account": {
-    "label": "Login / Sign up",
+    "label": "Sign in or create an account",
+    "short": "Account",
     "href": "/auth/"
   },
   "cta": {
-    "label": "AI Policy News",
-    "href": "/news/"
+    "label": "Report AI bias",
+    "href": "/report-bias/"
+  },
+  "menu": {
+    "open": "Menu",
+    "close": "Close menu",
+    "primaryLabel": "Main",
+    "secondaryLabel": "Institute",
+    "mobileLabel": "Menu"
   },
   "footer": {
     "blurb": "Independent institute for AI accountability — audits, research, intelligence and a global incident registry in development.",
@@ -58,7 +119,40 @@
     "email": "info@aipolicy.ai",
     "columns": [
       {
-        "title": "Initiative",
+        "title": "Platform",
+        "links": [
+          {
+            "label": "Research",
+            "href": "/research/"
+          },
+          {
+            "label": "Intelligence Hub",
+            "href": "/intelligence-hub/"
+          },
+          {
+            "label": "Registry",
+            "href": "/registry/"
+          },
+          {
+            "label": "News",
+            "href": "/news/"
+          },
+          {
+            "label": "Weekly",
+            "href": "/newsletter/"
+          },
+          {
+            "label": "Advisory",
+            "href": "/advisory/"
+          },
+          {
+            "label": "Search",
+            "href": "/search/"
+          }
+        ]
+      },
+      {
+        "title": "Institute",
         "links": [
           {
             "label": "About",
@@ -77,72 +171,49 @@
             "href": "/services/"
           },
           {
-            "label": "Registry",
-            "href": "/registry/"
-          },
-          {
-            "label": "Research",
-            "href": "/research/"
-          },
-          {
-            "label": "Intelligence Hub",
-            "href": "/intelligence-hub/"
-          },
-          {
-            "label": "Advisory",
-            "href": "/advisory/"
-          }
-        ]
-      },
-      {
-        "title": "Resources",
-        "links": [
-          {
-            "label": "Report AI Bias",
-            "href": "/report-bias/"
-          },
-          {
-            "label": "AI Policy News",
-            "href": "/news/"
+            "label": "Press & media kit",
+            "href": "/press/"
           },
           {
             "label": "In the news",
             "href": "/in-the-news/"
           },
           {
-            "label": "Press & media kit",
-            "href": "/press/"
-          },
-          {
             "label": "Contact",
             "href": "/contact/"
+          }
+        ]
+      },
+      {
+        "title": "Take part",
+        "links": [
+          {
+            "label": "Report AI bias",
+            "href": "/report-bias/"
           },
           {
-            "label": "Privacy",
-            "href": "/privacy/"
+            "label": "Experiments",
+            "href": "/experiments/"
           },
           {
-            "label": "Data request (DSAR)",
-            "href": "/data-request/"
+            "label": "Account",
+            "href": "/auth/"
           },
           {
-            "label": "Changelog",
-            "href": "/changelog/"
-          },
-          {
-            "label": "Imprint",
-            "href": "/imprint/"
+            "label": "Get the app",
+            "href": "/get-app/"
           }
         ]
       }
     ],
     "newsletter": {
-      "title": "Newsletter",
+      "title": "AIPolicy Weekly",
       "intro": "Weekly briefing on AI policy and AI bias, every Monday.",
       "label": "Email address",
       "placeholder": "Email",
       "button": "Subscribe",
-      "thanks": "Thanks — check your inbox to confirm. We never share your address."
+      "thanks": "Thanks — check your inbox to confirm. We never share your address.",
+      "archive": "Read past editions →"
     },
     "copyright": "© 2026 aipolicy. All rights reserved.",
     "legal": [

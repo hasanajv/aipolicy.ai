@@ -33,6 +33,12 @@ COPY api/news-sources.json api/hub-sources.json ./
 COPY api/prompts ./prompts
 COPY api/certs ./certs
 COPY api/package.json ./
+# The original research snapshot (dataset, protocol, codebook): registered in the Hub archive and read by the workbook export.
+COPY api/data/snapshot-2026-11/original ./data/snapshot-2026-11/original
+# Intelligence Hub storage (monthly archive, verification evidence). Mounted as a volume in docker-compose; owned by
+# the unprivileged user so a new volume is writable.
+RUN mkdir -p /app/storage && chown node:node /app/storage
+ENV HUB_STORAGE_DIR=/app/storage
 USER node
 EXPOSE 8787
 # The same image runs the worker: CMD ["node", "dist/worker.js"] (see docker-compose.yml)

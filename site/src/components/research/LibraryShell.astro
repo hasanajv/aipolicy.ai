@@ -1,0 +1,21 @@
+---
+// Page frame for the Research library pages: the site layout, a short breadcrumb back to aipolicy Research and,
+// on the listing, the title and lede. The page body goes in the default slot.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/research/library-ui.json';
+import '../../styles/research-library.css';
+
+interface Props { pageTitle: string; description?: string; title?: string; lede?: string; note?: string; noindex?: boolean }
+const { pageTitle, description, title, lede, note, noindex = false } = Astro.props;
+---
+<BaseLayout title={pageTitle} description={description} active="services" noindex={noindex}>
+  <div class="rl">
+    <div class="rl-wrap">
+      <p class="rl-eyebrow"><a href="/research/">{T.common.eyebrow}</a> <span class="rl-dev">{T.common.inDevelopment}</span></p>
+      {title && <h1 class="rl-title">{title}</h1>}
+      {lede && <p class="rl-lede">{lede}</p>}
+      {note && <p class="rl-statusnote">{note}</p>}
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

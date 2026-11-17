@@ -21,7 +21,13 @@
     "worker": "tsx src/worker.ts",
     "job": "tsx src/worker.ts",
     "news:import": "tsx src/news/import-edition.ts",
-    "preview": "tsx src/preview.ts"
+    "preview": "tsx src/preview.ts",
+    "hub:import-snapshot": "tsx src/intel/snapshot.ts",
+    "hub:publish-snapshot": "tsx src/intel/snapshot-publish.ts",
+    "hub:monthly": "tsx src/intel/monthly.ts",
+    "hub:verify": "tsx src/intel/verify.ts",
+    "hub:export-verification": "tsx src/intel/verify-export.ts export",
+    "hub:import-verification": "tsx src/intel/verify-export.ts import"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

@@ -9,33 +9,179 @@ import { KINDS, SUBTYPES, LEGAL_STATUSES, POLICY_STATUSES, CONSULTATION_STATUSES
   INSTITUTION_TYPES, FINDINGS, DIMENSIONS, GRADES, LANGUAGES, flagOf, statusesFor, type Kind } from '../intel/taxonomy.js';
 import { overview, countryFeatures, coverage, compareCountries, compareRegions, convergence, trends, graph, calendar, implementationTracker, METHODOLOGY, STAGES } from '../intel/stats.js';
 import { searchAll, type Filters } from '../intel/search.js';
-import { ask, buildReport, reportDocx, recordsCsv } from '../intel/assist.js';
+import { ask, buildReport, reportDocx } from '../intel/assist.js';
 
 const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
 const PAGE = 25;
+const SECTION_CAP = 12;   // records per section on a country profile; the explorer lists the rest, page by page
+const inList = (a: string[]) => a.map((x) => `'${x}'`).join(',');
+const APPLIES = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'applies').map(([k]) => k);
+const ADOPTED_ONLY = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'adopted').map(([k]) => k);
+const PRE = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'pre').map(([k]) => k);
+
+// ---------------------------------------------------------------- verification: the public vocabulary
+// The latest decision of the verification engine is stored on each record (migration 028). These are the labels and
+// definitions shown to readers. A record without a decision is "not yet verified against the primary source".
+export const VERIFICATION_OUTCOMES: Record<string, { label: string; definition: string; group: 'verified' | 'partial' | 'unresolved' | 'other' }> = {
+  verified_primary:   { group: 'verified',   label: 'Verified against a primary source', definition: 'An official primary source (the official text or the issuing body\'s own page) was retrieved and identified, and passages found in it support the recorded facts.' },
+  verified_multiple:  { group: 'verified',   label: 'Verified by several independent sources', definition: 'Two or more independent retrieved sources agree on the title and the legal status, but no official primary text has confirmed all of it.' },
+  partially_verified: { group: 'partial',    label: 'Partially verified', definition: 'Retrieved sources support that the instrument exists, but not everything recorded about it (typically its legal status) has been confirmed.' },
+  secondary_only:     { group: 'partial',    label: 'Secondary sources only', definition: 'Only secondary sources (an international organisation, research or media) support the record; no primary official source has been checked successfully.' },
+  access_blocked:     { group: 'unresolved', label: 'Source could not be accessed', definition: 'The source refused automated access or required a login. Nothing could be checked, so nothing is confirmed.' },
+  broken_link:        { group: 'unresolved', label: 'Source link broken', definition: 'The recorded source address no longer returns the document.' },
+  contradicted:       { group: 'unresolved', label: 'Contradicted by a source', definition: 'A retrieved source states something different from the record. The record is under review.' },
+  outdated:           { group: 'unresolved', label: 'Outdated', definition: 'A retrieved source shows the record no longer describes the current situation (for example a later amendment or repeal).' },
+  unable_to_verify:   { group: 'unresolved', label: 'Could not be verified', definition: 'Sources were retrieved, but none of them states the recorded facts.' },
+  not_applicable:     { group: 'other',      label: 'Verification not applicable', definition: 'The record is of a kind that has no primary text to check against.' },
+};
+export const NOT_VERIFIED = { code: 'not_verified', label: 'Not yet verified against the primary source', definition: 'No verification decision has been recorded for this record. It is shown as recorded from its listed sources and should be treated as under review.' };
+// "Verified against a primary source" means exactly that one outcome. VERIFIED also includes agreement of several
+// independent sources without a primary text; it is used for the developments feed and the "any verified outcome" filter.
+const PRIMARY = ['verified_primary'];
+const VERIFIED = Object.entries(VERIFICATION_OUTCOMES).filter(([, v]) => v.group === 'verified').map(([k]) => k);
+const UNRESOLVED = Object.entries(VERIFICATION_OUTCOMES).filter(([, v]) => v.group === 'unresolved').map(([k]) => k);
+const outcomeLabel = (o: string | null | undefined) => (o ? VERIFICATION_OUTCOMES[o]?.label ?? o.replace(/_/g, ' ') : NOT_VERIFIED.label);
+export const SOURCE_TIERS: Record<string, { label: string; definition: string }> = {
+  1: { label: 'Tier 1 — primary official source', definition: 'The body that made or holds the instrument: official gazette, parliament, government, regulator, court.' },
+  2: { label: 'Tier 2 — international organisation', definition: 'Intergovernmental organisations and their policy observatories (for example the OECD, UNESCO, the Council of Europe).' },
+  3: { label: 'Tier 3 — reputable secondary source', definition: 'Academic and research institutions, established legal publishers, major news organisations.' },
+  4: { label: 'Tier 4 — other source', definition: 'Any other source. Used to find developments, never to establish legal status.' },
+};
+export const CHECK_OUTCOMES: Record<string, string> = {
+  supports: 'Supports the record', partly_supports: 'Supports part of the record', does_not_support: 'Does not state the recorded facts', contradicts: 'Contradicts the record',
+  retrieved_not_assessed: 'Retrieved, not yet assessed', access_blocked: 'Access blocked', broken_link: 'Broken link', error: 'Could not be retrieved',
+};
+
+// ---------------------------------------------------------------- implementation state (evidence only, never a percentage)
+// Derived from published milestones and implementation updates of the record. Without either: "not assessed".
+const MS = (cond: string) => `EXISTS (SELECT 1 FROM intel_milestones m WHERE m.record_id = r.id AND m.state = 'published' AND ${cond})`;
+const UP = (cond: string) => `EXISTS (SELECT 1 FROM intel_implementation u WHERE u.record_id = r.id AND u.state = 'published' AND ${cond})`;
+const IMPL = `(CASE WHEN ${MS(`m.status IN ('delayed','missed')`)} OR ${UP(`u.kind = 'delay'`)} THEN 'delayed'
+  WHEN ${MS(`m.status = 'met'`)} AND NOT ${MS(`m.status = 'scheduled'`)} THEN 'completed'
+  WHEN ${MS(`m.status = 'met'`)} OR ${UP('true')} THEN 'in_progress'
+  WHEN ${MS(`m.status = 'scheduled'`)} THEN 'planned'
+  ELSE 'not_assessed' END)`;
+export const IMPLEMENTATION_STATES: Record<string, { label: string; definition: string }> = {
+  planned:      { label: 'Planned', definition: 'Milestones are scheduled; none has been confirmed as met and no implementation step is recorded.' },
+  in_progress:  { label: 'In progress', definition: 'At least one implementation step or met milestone is recorded, and further milestones are scheduled or open.' },
+  completed:    { label: 'Completed', definition: 'Every recorded milestone has been confirmed as met and none is still scheduled.' },
+  delayed:      { label: 'Delayed', definition: 'A milestone is recorded as delayed or missed, or a delay has been recorded as an implementation step.' },
+  not_assessed: { label: 'Not assessed', definition: 'No milestone or implementation step has been recorded. This says nothing about whether the instrument is being implemented.' },
+};
+const csvCell = (v: unknown) => { const x = v == null ? '' : Array.isArray(v) ? v.join('; ') : v instanceof Date ? v.toISOString() : String(v); return /[",\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : /^[=+\-@]/.test(x) ? `'${x}` : x; };
 const codes = (s?: string) => (s ? s.split(',').map((x) => x.trim().toUpperCase()).filter((x) => /^([A-Z]{2}|EU|INT)$/.test(x)).slice(0, 40) : []);
 const list = (s?: string, re = /^[a-z_]{2,40}$/) => (s ? s.split(',').map((x) => x.trim()).filter((x) => re.test(x)).slice(0, 20) : []);
 const isDate = (s?: string) => (s && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(s) ? s : undefined);
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
 const LIST_COLS = `r.id, r.kind, r.subtype, r.country, c.name AS country_name, c.slug AS country_slug, r.title, r.original_title, r.original_language, r.status, r.ai_relation, r.binding,
   r.announced_on, r.introduced_on, r.adopted_on, r.published_on, r.in_force_on, r.applicable_on, r.summary, r.sectors, r.themes, r.evidence_grade, r.confidence, r.verification, r.last_verified_at, r.updated_at,
-  i.name AS institution_name`;
+  r.verification_outcome, r.verification_at, ${IMPL} AS implementation_state, i.name AS institution_name`;
+
+/** The live statistics of the landing page: one definition per figure, shown to readers next to the number. */
+export const STAT_DEFS: Record<string, { label: string; definition: string; of: string }> = {
+  jurisdictions: { label: 'Jurisdictions with published records', of: 'jurisdictions in the database', definition: 'Jurisdictions (countries and the European Union) with at least one published record. A jurisdiction without a record may still have AI governance that has not been recorded yet.' },
+  strategies: { label: 'National AI strategies and action plans', of: 'published records', definition: 'Published policy records of type national AI strategy or national AI action plan, at any recorded status (in preparation, adopted, expired).' },
+  laws_in_force: { label: 'Laws and regulations in force', of: 'published legal records', definition: 'Published legal records (laws, regulations, decrees, orders, binding decisions, provisions in wider laws) whose recorded status is in force, partially applicable, fully applicable or amended. Drafts, bills, guidance and standards are not counted.' },
+  drafts: { label: 'Draft instruments', of: 'published legal records', definition: 'Published legal records whose recorded status is announced, under consultation, drafted, introduced or under legislative review. A draft is never counted or shown as law.' },
+  institutions: { label: 'Institutions', of: '', definition: 'Published institution records: ministries, regulators, AI offices, committees and other bodies with a recorded role in AI governance.' },
+  updated_this_month: { label: 'Records updated this month', of: 'published records', definition: 'Published records created or changed since the first day of the current calendar month (UTC).' },
+  verified: { label: 'Records verified against a primary source', of: 'published records', definition: 'Published records whose latest verification decision is "verified against a primary source": an official primary source was retrieved and supports the record. Records verified only by several independent sources are counted separately, under their own label.' },
+  unresolved_jurisdictions: { label: 'Jurisdictions with unresolved verification cases', of: 'jurisdictions with published records', definition: 'Jurisdictions with at least one published record whose latest verification decision is: contradicted, outdated, could not be verified, source could not be accessed, or source link broken.' },
+};
+const BINS: [number, number | null][] = [[1, 2], [3, 5], [6, 10], [11, null]];
+/** The map can be coloured by one of these at a time. Classes are categories, never a score or a ranking. */
+export const MAP_METRICS: Record<string, { label: string; definition: string; classes?: Record<string, string>; bins?: [number, number | null][]; zero?: string }> = {
+  strategy: { label: 'National AI strategy', definition: 'Whether a published policy record of type national AI strategy or national AI action plan exists, and whether its recorded status is adopted (adopted, being implemented, completed) or still in preparation.',
+    classes: { adopted: 'Adopted strategy or action plan', in_preparation: 'Strategy announced or in preparation', none: 'None in the published records', no_records: 'No published records yet' } },
+  law: { label: 'AI-specific law status', definition: 'The furthest stage reached by any published AI-specific law, regulation, decree or executive order of the jurisdiction itself. A proposal is never shown as adopted. EU regulations are recorded under the European Union, not under each member state.',
+    classes: { in_force: 'In force or applicable', adopted: 'Adopted, not yet in force', proposed: 'Proposed or drafted', none: 'None in the published records', no_records: 'No published records yet' } },
+  records: { label: 'Published records', definition: 'The number of published records for the jurisdiction. It measures how much has been recorded so far, not how much the jurisdiction regulates.', bins: BINS, zero: 'No published records yet' },
+  verified: { label: 'Primary-source verification', definition: 'The number of published records whose latest verification decision is "verified against a primary source".', bins: BINS, zero: 'No record verified against a primary source yet' },
+  monitoring: { label: 'Monitoring coverage', definition: 'The number of active official sources (government, parliament, regulator, court, official gazette) in the source registry for the jurisdiction. It measures our monitoring, not the jurisdiction.', bins: BINS, zero: 'No official source monitored yet' },
+};
+export const COMPARE_DEFINITIONS: Record<string, string> = {
+  ai_law: 'Yes when a published AI-specific law, regulation, decree or executive order is at least adopted. "EU law applies" marks member states bound by EU regulations recorded under the European Union.',
+  model: 'A plain description derived from the kinds of published records: a horizontal AI law, AI provisions in existing laws, guidance-led, or policy and strategy only.',
+  strategy: 'Yes when a published national AI strategy or action plan is adopted, being implemented or completed.',
+  institutions: 'Published institution records for the jurisdiction, with their type.',
+  stage: 'Where the jurisdiction\'s own AI-specific legislation stands. Not a ranking and not a judgement of quality.',
+  implementation: 'The number of recorded implementation steps and milestones. Where none is recorded the state is "not assessed".',
+  enforcement: 'The number of published records that show AI law in application: AI-specific law in force, enforcement actions and court decisions.',
+  f_rights: 'Whether a published binding instrument is recorded as containing fundamental-rights protections.', f_transparency: 'Whether a published binding instrument is recorded as containing transparency requirements.',
+  f_human_oversight: 'Whether a published binding instrument is recorded as requiring human oversight.', f_risk_based: 'Whether a published binding instrument is recorded as scaling obligations with risk.',
+  f_public_sector: 'Whether a published binding instrument is recorded as governing AI in the public sector.', f_sandbox: 'Whether a regulatory sandbox is recorded.', f_penalties: 'Whether a published binding instrument is recorded as providing penalties.',
+  commitments: 'Published participation in international AI agreements and frameworks, with the role.', sectors: 'Policy areas named in the published records.',
+  verification: 'How many of the jurisdiction\'s published records are verified against a primary source, out of all its published records. This describes our verification work, not the jurisdiction.',
+};
+
+/** WHERE clause for the record explorer and its CSV export: every filter is optional and they combine with AND. */
+function recordWhere(q: Record<string, string>) {
+  const params: unknown[] = [];
+  const w = [PUB];
+  const add = (sql: (n: number) => string, v: unknown) => { params.push(v); w.push(sql(params.length)); };
+  const cs = codes(q.country);
+  if (cs.length) add((n) => `r.country = ANY($${n}::text[])`, cs);
+  if (q.group && /^[a-z_]+$/.test(q.group)) add((n) => `r.country IN (SELECT country FROM intel_group_members WHERE group_code = $${n})`, q.group);
+  if (q.region && /^[A-Za-z ]{2,40}$/.test(q.region)) add((n) => `r.country IN (SELECT code FROM countries WHERE region = $${n})`, q.region);
+  const kinds = list(q.kind).filter((k) => (KINDS as readonly string[]).includes(k));
+  if (kinds.length) add((n) => `r.kind = ANY($${n}::text[])`, kinds);
+  if (list(q.subtype).length) add((n) => `r.subtype = ANY($${n}::text[])`, list(q.subtype));
+  if (list(q.status).length) add((n) => `r.status = ANY($${n}::text[])`, list(q.status));
+  if (q.sector && /^[a-z_]+$/.test(q.sector)) add((n) => `$${n} = ANY(r.sectors)`, q.sector);
+  if (q.theme && /^[a-z_]+$/.test(q.theme)) add((n) => `$${n} = ANY(r.themes)`, q.theme);
+  if (q.lang && /^[a-z]{2,3}$/.test(q.lang)) add((n) => `r.original_language = $${n}`, q.lang);
+  if (q.grade && /^[A-E]$/.test(q.grade)) add((n) => `r.evidence_grade <= $${n}`, q.grade);
+  if (q.ai && ['ai_specific', 'ai_provisions', 'indirect'].includes(q.ai)) add((n) => `r.ai_relation = $${n}`, q.ai);
+  if (q.verification && ['human', 'automatic'].includes(q.verification)) add((n) => `r.verification = $${n}`, q.verification);
+  // Verification outcome: any of the engine's outcomes, "not_verified" (no decision yet), or the groups "verified" / "unresolved".
+  const outs = [...new Set(list(q.outcome).flatMap((o) => (o === 'verified' ? VERIFIED : o === 'unresolved' ? UNRESOLVED : [o])))].filter((o) => o === 'not_verified' || o in VERIFICATION_OUTCOMES);
+  if (outs.length) {
+    const named = outs.filter((o) => o !== 'not_verified');
+    params.push(named);
+    w.push(`(r.verification_outcome = ANY($${params.length}::text[])${outs.includes('not_verified') ? ' OR r.verification_outcome IS NULL' : ''})`);
+  }
+  if (q.implementation && q.implementation in IMPLEMENTATION_STATES) add((n) => `${IMPL} = $${n}`, q.implementation);
+  if (q.institution && /^[0-9a-f-]{36}$/.test(q.institution)) add((n) => `(r.institution_id = $${n}::uuid OR EXISTS (SELECT 1 FROM intel_record_institutions x WHERE x.record_id = r.id AND x.institution_id = $${n}::uuid))`, q.institution);
+  // Year filters match the recorded date only; a record without that date is never matched by guesswork.
+  for (const [param, col] of [['year_published', 'published_on'], ['year_adopted', 'adopted_on'], ['year_in_force', 'in_force_on']] as const) {
+    if (q[param] && /^(19|20)\d{2}$/.test(q[param]!)) add((n) => `left(r.${col}, 4) = $${n}`, q[param]);
+  }
+  const d = `coalesce(r.adopted_on, r.published_on, r.introduced_on, r.announced_on)`;
+  if (isDate(q.since)) add((n) => `${d} >= $${n}`, q.since);
+  if (isDate(q.until)) add((n) => `${d} <= $${n}`, q.until);
+  if (q.q && q.q.trim().length >= 2) {
+    const ts = q.q.replace(/[^\p{L}\p{N}\s-]/gu, ' ').trim().split(/\s+/).filter((x) => x.length > 1).slice(0, 10).map((x) => `${x}:*`).join(' & ');
+    if (ts) add((n) => `r.search @@ to_tsquery('simple', $${n})`, ts);
+  }
+  return { where: w.join(' AND '), params, dateExpr: d };
+}
 
 export function intelRoutes(deps: Deps) {
   const { db } = deps;
   const app = new Hono<Env>();
   const cache = (c: any, s = 300) => c.header('Cache-Control', `public, max-age=${s}`);
   const countryBySlug = async (slug: string) => (await db.query<any>(`SELECT code, name, slug, region, subregion, kind, priority, research_note FROM countries WHERE slug = $1 OR code = upper($1)`, [slug])).rows[0];
-  const shape = (r: any) => ({ ...r, last_verified_at: iso(r.last_verified_at), updated_at: iso(r.updated_at), status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, type_label: (SUBTYPES as any)[r.kind]?.[r.subtype] ?? r.subtype });
+  const shape = (r: any) => ({ ...r, last_verified_at: iso(r.last_verified_at), updated_at: iso(r.updated_at), verification_outcome: r.verification_outcome ?? null, verification_at: iso(r.verification_at), verification_label: outcomeLabel(r.verification_outcome), status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, type_label: (SUBTYPES as any)[r.kind]?.[r.subtype] ?? r.subtype });
 
-  app.get('/meta', (c) => { cache(c, 3600); return c.json({
-    kinds: KINDS, subtypes: SUBTYPES, statuses: { legal: Object.fromEntries(Object.entries(LEGAL_STATUSES).map(([k, v]) => [k, v.label])), policy: POLICY_STATUSES, research: POLICY_STATUSES, consultation: CONSULTATION_STATUSES, enforcement: CASE_STATUSES, court: CASE_STATUSES, agreement: AGREEMENT_STATUSES, discussion: {} },
+  /** A source check as readers may see it: where, what kind of source, when, how, the result and the quoted passages
+   *  that were found in the retrieved text. Reviewer notes, storage paths, engine details and proposal links stay internal. */
+  const publicCheck = (k: any) => ({
+    record_id: k.record_id ?? undefined, record_title: k.record_title ?? undefined, url: k.url, final_url: k.final_url && k.final_url !== k.url ? k.final_url : null,
+    source_role: k.source_role, source_tier: k.source_tier ?? null, tier_label: k.source_tier ? SOURCE_TIERS[k.source_tier]?.label ?? null : null,
+    checked_at: iso(k.checked_at), method: k.method, outcome: k.outcome, outcome_label: CHECK_OUTCOMES[k.outcome] ?? k.outcome,
+    quotes: (Array.isArray(k.claims) ? k.claims : []).filter((x: any) => x && x.verdict === 'supported' && x.found !== false && typeof x.quote === 'string' && x.quote.trim())
+      .slice(0, 6).map((x: any) => ({ field: String(x.field ?? ''), quote: String(x.quote).slice(0, 600) })),
+  });
+
+  app.get('/meta', async (c) => { cache(c, 3600); return c.json({
+    kinds: KINDS, subtypes: SUBTYPES, statusDefinitions: Object.fromEntries(Object.entries(LEGAL_STATUSES).map(([k, v]) => [k, v.definition])), statuses: { legal: Object.fromEntries(Object.entries(LEGAL_STATUSES).map(([k, v]) => [k, v.label])), policy: POLICY_STATUSES, research: POLICY_STATUSES, consultation: CONSULTATION_STATUSES, enforcement: CASE_STATUSES, court: CASE_STATUSES, agreement: AGREEMENT_STATUSES, discussion: {} },
     sectors: SECTORS.map(([code, name]) => ({ code, name })), themes: THEMES.map(([code, name, description]) => ({ code, name, description })),
     groups: GROUPS.map((g) => ({ code: g.code, name: g.name, kind: g.kind })), compareRegions: COMPARE_REGIONS, developmentCategories: DEVELOPMENT_CATEGORIES, institutionTypes: INSTITUTION_TYPES,
-    findings: FINDINGS, dimensions: DIMENSIONS, grades: GRADES, stages: STAGES, languages: Object.fromEntries(Object.entries(LANGUAGES).map(([k, v]) => [k, v.name])),
+    findings: FINDINGS, dimensions: DIMENSIONS, grades: GRADES, stages: STAGES, verificationOutcomes: VERIFICATION_OUTCOMES, notVerified: NOT_VERIFIED, implementationStates: IMPLEMENTATION_STATES, sourceTiers: SOURCE_TIERS, checkOutcomes: CHECK_OUTCOMES,
+    regions: (await db.query<{ region: string }>(`SELECT DISTINCT region FROM countries WHERE region IS NOT NULL AND region <> '' ORDER BY region`)).rows.map((x) => x.region), languages: Object.fromEntries(Object.entries(LANGUAGES).map(([k, v]) => [k, v.name])),
   }); });
 
-  app.get('/methodology', (c) => { cache(c, 3600); return c.json({ ...METHODOLOGY, legalStatuses: LEGAL_STATUSES, grades: GRADES, findings: FINDINGS, groups: GROUPS.map((g) => ({ code: g.code, name: g.name, kind: g.kind, definition: g.definition, members: g.members.length, sourceUrl: g.sourceUrl ?? null })) }); });
+  app.get('/methodology', (c) => { cache(c, 3600); return c.json({ ...METHODOLOGY, legalStatuses: LEGAL_STATUSES, policyStatuses: POLICY_STATUSES, verificationOutcomes: VERIFICATION_OUTCOMES, notVerified: NOT_VERIFIED, implementationStates: IMPLEMENTATION_STATES, sourceTiers: SOURCE_TIERS, checkOutcomes: CHECK_OUTCOMES, statistics: STAT_DEFS, mapMetrics: MAP_METRICS, grades: GRADES, findings: FINDINGS, groups: GROUPS.map((g) => ({ code: g.code, name: g.name, kind: g.kind, definition: g.definition, members: g.members.length, sourceUrl: g.sourceUrl ?? null })) }); });
 
   app.get('/overview', async (c) => {
     const o = await overview(db);
@@ -64,6 +210,77 @@ export function intelRoutes(deps: Deps) {
     return c.json({ items: out, note: 'Generated automatically from published records by fixed rules; each links to the records behind it.' });
   });
 
+  // Live statistics for the landing page and the app: every figure is one SQL count over published records, with its
+  // denominator and its definition. Nothing is stored, estimated or rounded.
+  const latestRun = async () => {
+    const r = (await db.query<any>(`SELECT period, status, started_at, finished_at FROM intel_verification_runs WHERE kind = 'monthly' AND status IN ('completed','partial') ORDER BY coalesce(finished_at, started_at) DESC NULLS LAST LIMIT 1`)).rows[0];
+    return r ? { period: r.period, status: r.status, started_at: iso(r.started_at), finished_at: iso(r.finished_at) } : null;
+  };
+  // The latest public dataset workbook of a finished monthly run (the same row /v1/intel/dataset reports): its version
+  // label and month. Internal files are ignored.
+  const latestDataset = async () => {
+    const a = (await db.query<any>(`SELECT a.dataset_version, a.period, a.records, a.created_at FROM intel_archives a JOIN intel_verification_runs n ON n.id = a.run_id
+      WHERE a.kind = 'workbook' AND NOT a.internal AND a.dataset_version IS NOT NULL AND n.kind = 'monthly' AND n.status IN ('completed','partial') ORDER BY n.period DESC, a.created_at DESC LIMIT 1`)).rows[0];
+    return a ? { version: String(a.dataset_version), period: a.period ?? null, records: a.records ?? null, created_at: iso(a.created_at) } : null;
+  };
+  app.get('/stats', async (c) => {
+    const LAW = `r.kind = 'legal' AND r.subtype NOT IN ('draft','bill','government_proposal','guidance','code_of_practice','standard')`;
+    const t = (await db.query<any>(`SELECT
+        (SELECT count(*)::int FROM countries) AS jurisdictions_all,
+        count(DISTINCT r.country)::int AS jurisdictions,
+        count(*)::int AS records,
+        count(*) FILTER (WHERE r.kind = 'legal')::int AS legal,
+        count(*) FILTER (WHERE r.kind = 'policy' AND r.subtype IN ('national_ai_strategy','action_plan'))::int AS strategies,
+        count(*) FILTER (WHERE ${LAW} AND r.status IN (${inList(APPLIES)}))::int AS laws_in_force,
+        count(*) FILTER (WHERE r.kind = 'legal' AND r.status IN (${inList(PRE)}))::int AS drafts,
+        count(*) FILTER (WHERE r.updated_at >= date_trunc('month', now()))::int AS updated_this_month,
+        count(*) FILTER (WHERE r.verification_outcome IN (${inList(PRIMARY)}))::int AS verified,
+        count(DISTINCT r.country) FILTER (WHERE r.verification_outcome IN (${inList(UNRESOLVED)}))::int AS unresolved_jurisdictions,
+        max(r.verification_at) AS last_record_verification, max(r.updated_at) AS last_record_update,
+        (SELECT count(*)::int FROM intel_institutions WHERE state = 'published' AND deleted_at IS NULL) AS institutions
+      FROM intel_records r WHERE ${PUB}`)).rows[0];
+    const by = new Map((await db.query<{ o: string | null; n: number }>(`SELECT r.verification_outcome AS o, count(*)::int AS n FROM intel_records r WHERE ${PUB} GROUP BY 1`)).rows.map((x) => [x.o ?? 'not_verified', x.n]));
+    const ind = (k: string, value: number, of: number | null) => ({ value, of, label: STAT_DEFS[k]!.label, of_label: STAT_DEFS[k]!.of, definition: STAT_DEFS[k]!.definition });
+    cache(c, 120);
+    return c.json({
+      generated_at: new Date().toISOString(), empty: t.records === 0, records: t.records,
+      indicators: {
+        jurisdictions: ind('jurisdictions', t.jurisdictions, t.jurisdictions_all), strategies: ind('strategies', t.strategies, t.records), laws_in_force: ind('laws_in_force', t.laws_in_force, t.legal),
+        drafts: ind('drafts', t.drafts, t.legal), institutions: ind('institutions', t.institutions, null), updated_this_month: ind('updated_this_month', t.updated_this_month, t.records),
+        verified: ind('verified', t.verified, t.records), unresolved_jurisdictions: ind('unresolved_jurisdictions', t.unresolved_jurisdictions, t.jurisdictions),
+      },
+      verification: { total: t.records, verified: t.verified,
+        by_outcome: [...Object.entries(VERIFICATION_OUTCOMES).map(([code, v]) => ({ code, label: v.label, group: v.group, definition: v.definition, n: by.get(code) ?? 0 })),
+          { code: NOT_VERIFIED.code, label: NOT_VERIFIED.label, group: 'not_verified', definition: NOT_VERIFIED.definition, n: by.get('not_verified') ?? 0 }] },
+      // Two different dates: when the monitoring cycle last ran, and when a record was last individually verified.
+      monitoring: { last_run: await latestRun(), dataset: await latestDataset(), last_record_verification: iso(t.last_record_verification), last_record_update: iso(t.last_record_update) },
+    });
+  });
+
+  // Per-jurisdiction values for the selectable colouring of the world map. Categories and counts only: no composite score.
+  app.get('/map-metrics', async (c) => {
+    const LAWLIKE = `r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND r.subtype IN ('law','regulation','decree','executive_order')`;
+    const rows = (await db.query<any>(`SELECT c.code, c.name, c.slug, c.region, c.kind,
+        count(r.id)::int AS records,
+        count(r.id) FILTER (WHERE r.kind = 'policy' AND r.subtype IN ('national_ai_strategy','action_plan') AND r.status IN ('adopted','being_implemented','completed'))::int AS strategy_adopted,
+        count(r.id) FILTER (WHERE r.kind = 'policy' AND r.subtype IN ('national_ai_strategy','action_plan') AND r.status IN ('announced','in_preparation','under_consultation'))::int AS strategy_prep,
+        count(r.id) FILTER (WHERE ${LAWLIKE} AND r.status IN (${inList(APPLIES)}))::int AS law_in_force,
+        count(r.id) FILTER (WHERE ${LAWLIKE} AND r.status IN (${inList(ADOPTED_ONLY)}))::int AS law_adopted,
+        count(r.id) FILTER (WHERE r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND r.status IN (${inList(PRE)}))::int AS law_proposed,
+        count(r.id) FILTER (WHERE r.verification_outcome IN (${inList(PRIMARY)}))::int AS verified
+      FROM countries c LEFT JOIN intel_records r ON r.country = c.code AND ${PUB} GROUP BY c.code, c.name, c.slug, c.region, c.kind ORDER BY c.name`)).rows;
+    const src = new Map((await db.query<{ country: string; n: number }>(`SELECT x.country, count(DISTINCT x.id)::int AS n FROM (
+        SELECT s.id, s.country FROM news_sources s WHERE s.hub AND s.active AND s.deleted_at IS NULL AND s.country IS NOT NULL AND coalesce(s.grade, CASE WHEN s.category IN ('government','regulator','parliament','court','gazette') THEN 'A' END) = 'A'
+        UNION SELECT s.id, sc.country FROM news_sources s JOIN intel_source_countries sc ON sc.source_id = s.id WHERE s.hub AND s.active AND s.deleted_at IS NULL AND coalesce(s.grade, CASE WHEN s.category IN ('government','regulator','parliament','court','gazette') THEN 'A' END) = 'A') x GROUP BY x.country`)).rows.map((x) => [x.country, x.n]));
+    const eu = new Set((await db.query<{ country: string }>(`SELECT country FROM intel_group_members WHERE group_code = 'eu'`)).rows.map((x) => x.country));
+    cache(c);
+    return c.json({ metrics: MAP_METRICS, note: 'Each metric is a category or a count taken from published records. No composite score is calculated and jurisdictions are not ranked.',
+      items: rows.map((r) => ({ code: r.code, name: r.name, slug: r.slug, region: r.region, kind: r.kind, flag: flagOf(r.code), eu_member: eu.has(r.code), records: r.records,
+        strategy: !r.records ? 'no_records' : r.strategy_adopted ? 'adopted' : r.strategy_prep ? 'in_preparation' : 'none',
+        law: !r.records ? 'no_records' : r.law_in_force ? 'in_force' : r.law_adopted ? 'adopted' : r.law_proposed ? 'proposed' : 'none',
+        verified: r.verified, monitoring: src.get(r.code) ?? 0 })) });
+  });
+
   app.get('/countries', async (c) => { cache(c); return c.json({ items: (await countryFeatures(db)).map((f) => ({ ...f, flag: flagOf(f.code) })) }); });
 
   app.get('/countries/:slug', async (c) => {
@@ -81,28 +298,57 @@ export function intelRoutes(deps: Deps) {
       JOIN intel_relationships x ON x.from_id = r.id AND x.state = 'published' JOIN intel_records e ON e.id = x.to_id AND e.country = 'EU' AND e.state = 'published'
       LEFT JOIN countries c ON c.code = r.country LEFT JOIN intel_institutions i ON i.id = r.institution_id
       WHERE ${PUB} AND r.country = $1 ORDER BY r.title`, [code])).rows.map(shape) : [];
-    const institutions = (await db.query<any>(`SELECT id, name, original_name, type, mandate, supervisory_powers, enforcement_powers, website, established_on, status, last_verified_at FROM intel_institutions WHERE country = $1 AND state = 'published' AND deleted_at IS NULL ORDER BY name`, [code])).rows;
+    const institutions = (await db.query<any>(`SELECT i.id, i.name, i.original_name, i.type, i.mandate, i.supervisory_powers, i.enforcement_powers, i.website, i.established_on, i.status, i.last_verified_at, i.verification_outcome, i.verification_at,
+        (SELECT array_agg(DISTINCT x.role) FROM intel_record_institutions x JOIN intel_records r ON r.id = x.record_id WHERE x.institution_id = i.id AND ${PUB}) AS roles
+      FROM intel_institutions i WHERE i.country = $1 AND i.state = 'published' AND i.deleted_at IS NULL ORDER BY i.name`, [code])).rows
+      .map((i) => ({ ...i, roles: i.roles ?? [], last_verified_at: iso(i.last_verified_at), verification_at: iso(i.verification_at), verification_label: outcomeLabel(i.verification_outcome) }));
     const commitments = (await db.query<any>(`SELECT framework, role, signed_on, ratified_on, status, note, source_url, agreement_id FROM intel_commitments WHERE country = $1 AND state = 'published' ORDER BY framework`, [code])).rows;
-    const developments = (await db.query<any>(`SELECT id, headline, category, event_on, published_on, summary, significance, status_after, record_id, source_url, sectors FROM intel_developments WHERE country = $1 AND state = 'published' ORDER BY coalesce(event_on, published_on) DESC NULLS LAST LIMIT 200`, [code])).rows;
+    const developments = (await db.query<any>(`SELECT id, headline, category, event_on, published_on, summary, significance, status_after, record_id, source_url, sectors FROM intel_developments WHERE country = $1 AND state = 'published' ORDER BY coalesce(event_on, published_on) DESC NULLS LAST LIMIT ${PAGE}`, [code])).rows;
+    const developmentsTotal = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_developments WHERE country = $1 AND state = 'published'`, [code])).rows[0]!.n;
     const briefing = (await db.query<any>(`SELECT id, title, content, data_cutoff, published_at, ai_model FROM intel_briefings WHERE scope = 'country' AND country = $1 AND status = 'published' ORDER BY published_at DESC LIMIT 1`, [code])).rows[0] ?? null;
     const cov = (await coverage(db)).find((x) => x.code === code);
     const findings = (await db.query<any>(`SELECT dimension, finding, note, source_url, decided_at FROM intel_findings WHERE country = $1`, [code])).rows;
+    // Cross-link to the newsroom: the latest published AIPolicy News articles about this country (published only).
+    const news = (await db.query<any>(`SELECT slug, headline, category, published_at FROM news_stories WHERE status = 'published' AND slug IS NOT NULL AND jurisdictions @> ARRAY[$1]::text[] ORDER BY published_at DESC LIMIT 5`, [code])).rows;
     const groups = (await db.query<any>(`SELECT g.code, g.name, g.kind FROM intel_group_members m JOIN intel_groups g ON g.code = m.group_code WHERE m.country = $1 ORDER BY g.kind, g.name`, [code])).rows;
     const by = (fn: (r: any) => boolean) => recs.filter(fn);
+    // Verification coverage of this jurisdiction's published records, and the sources the checks rest on. Only checks
+    // attached to published records are read: nothing about proposals in the review queue is exposed.
+    const outcomes = new Map<string, number>();
+    for (const r of recs) outcomes.set(r.verification_outcome ?? 'not_verified', (outcomes.get(r.verification_outcome ?? 'not_verified') ?? 0) + 1);
+    const checks = (await db.query<any>(`SELECT DISTINCT ON (k.record_id, k.url) k.record_id, r.title AS record_title, k.url, k.final_url, k.source_role, k.source_tier, k.checked_at, k.method, k.outcome, k.claims
+      FROM intel_source_checks k JOIN intel_records r ON r.id = k.record_id WHERE ${PUB} AND r.country = $1 ORDER BY k.record_id, k.url, k.checked_at DESC`, [code])).rows
+      .sort((a, b) => (a.source_tier ?? 9) - (b.source_tier ?? 9) || String(b.checked_at).localeCompare(String(a.checked_at))).slice(0, 40).map(publicCheck);
+    const listed = (await db.query<any>(`SELECT e.url, max(e.publisher) AS publisher, min(e.grade) AS grade, max(e.retrieved_at) AS retrieved_at, count(DISTINCT e.record_id)::int AS records
+      FROM intel_evidence e JOIN intel_records r ON r.id = e.record_id WHERE ${PUB} AND r.country = $1 AND e.url IS NOT NULL GROUP BY e.url ORDER BY min(e.grade) NULLS LAST, count(DISTINCT e.record_id) DESC, e.url LIMIT 40`, [code])).rows.map((e) => ({ ...e, retrieved_at: iso(e.retrieved_at) }));
+    const listedTotal = (await db.query<{ n: number }>(`SELECT count(DISTINCT e.url)::int AS n FROM intel_evidence e JOIN intel_records r ON r.id = e.record_id WHERE ${PUB} AND r.country = $1`, [code])).rows[0]!.n;
+    const cap = (list: any[]) => list.slice(0, SECTION_CAP);
+    const legal = by((r) => r.kind === 'legal'), policy = by((r) => r.kind === 'policy'), research = by((r) => r.kind === 'research'), discussion = by((r) => r.kind === 'discussion'),
+      consultation = by((r) => r.kind === 'consultation'), enforcement = by((r) => r.kind === 'enforcement' || r.kind === 'court');
+    const strategies = policy.filter((r) => ['national_ai_strategy', 'action_plan'].includes(r.subtype));
     cache(c);
     return c.json({
       country: { ...country, flag: flagOf(code), groups }, features: feats,
       counts: { legal: by((r) => r.kind === 'legal').length, policies: by((r) => r.kind === 'policy').length, proposals: by((r) => r.kind === 'legal' && LEGAL_STATUSES[r.status]?.group === 'pre').length,
         institutions: institutions.length, consultations: by((r) => r.kind === 'consultation' && ['open', 'upcoming'].includes(r.status)).length, discussions: by((r) => r.kind === 'discussion').length },
       lastVerified: recs.map((r) => r.last_verified_at).filter(Boolean).sort().pop() ?? null,
+      records: recs.length, sectionCap: SECTION_CAP,
+      totals: { legal: legal.length, policy: policy.length, strategy: strategies.length, research: research.length, discussion: discussion.length, consultation: consultation.length, enforcement: enforcement.length, developments: developmentsTotal, sources: listedTotal },
+      verification: { total: recs.length, verified: recs.filter((r) => PRIMARY.includes(r.verification_outcome)).length, unresolved: recs.filter((r) => UNRESOLVED.includes(r.verification_outcome)).length,
+        last_at: recs.map((r) => r.verification_at).filter(Boolean).sort().pop() ?? null,
+        by_outcome: [...outcomes].map(([o, n]) => ({ code: o, label: outcomeLabel(o === 'not_verified' ? null : o), group: VERIFICATION_OUTCOMES[o]?.group ?? 'not_verified', n })).sort((a, b) => b.n - a.n) },
+      monitoring: { last_run: await latestRun(), dataset: await latestDataset() },
+      sectors: [...new Set(recs.flatMap((r) => r.sectors ?? []))],
+      tracker: [...legal, ...policy].filter((r) => r.kind === 'policy' || !PRE.includes(r.status)).slice(0, SECTION_CAP).map((r) => ({ id: r.id, title: r.title, kind: r.kind, type_label: r.type_label, status: r.status, status_label: r.status_label, implementation_state: r.implementation_state })),
+      sources: { checks, listed, listedTotal },
       briefing: briefing && { ...briefing, data_cutoff: iso(briefing.data_cutoff), published_at: iso(briefing.published_at) },
       sections: {
-        legal: by((r) => r.kind === 'legal'), policy: by((r) => r.kind === 'policy'), research: by((r) => r.kind === 'research'), discussion: by((r) => r.kind === 'discussion'),
-        consultation: by((r) => r.kind === 'consultation'), enforcement: by((r) => r.kind === 'enforcement' || r.kind === 'court'), eu: euRecs, euNational,
+        legal: cap(legal), strategy: cap(strategies), policy: cap(policy.filter((r) => !strategies.includes(r))), research: cap(research), discussion: cap(discussion),
+        consultation: cap(consultation), enforcement: cap(enforcement), eu: cap(euRecs), euNational: cap(euNational),
       },
-      institutions, commitments, developments, implementation: await implementationTracker(db, { country: code }),
+      institutions, commitments, developments: developments.map((d) => ({ ...d, record_verification_outcome: d.record_id ? recs.find((r) => r.id === d.record_id)?.verification_outcome ?? null : null })), implementation: await implementationTracker(db, { country: code }),
       coverage: cov ? { score: cov.score, parts: cov.parts, gaps: cov.gaps, sources: cov.sources, official: cov.official, last_document: cov.last_document } : null,
-      findings,
+      findings, news: news.map((n) => ({ ...n, published_at: iso(n.published_at) })),
     });
   });
 
@@ -126,33 +372,10 @@ export function intelRoutes(deps: Deps) {
 
   app.get('/records', async (c) => {
     const q = c.req.query();
-    const params: unknown[] = [];
-    const w = [PUB];
-    const add = (sql: (n: number) => string, v: unknown) => { params.push(v); w.push(sql(params.length)); };
-    const cs = codes(q.country);
-    if (cs.length) add((n) => `r.country = ANY($${n}::text[])`, cs);
-    if (q.group && /^[a-z_]+$/.test(q.group)) add((n) => `r.country IN (SELECT country FROM intel_group_members WHERE group_code = $${n})`, q.group);
-    const kinds = list(q.kind).filter((k) => (KINDS as readonly string[]).includes(k));
-    if (kinds.length) add((n) => `r.kind = ANY($${n}::text[])`, kinds);
-    if (list(q.subtype).length) add((n) => `r.subtype = ANY($${n}::text[])`, list(q.subtype));
-    if (list(q.status).length) add((n) => `r.status = ANY($${n}::text[])`, list(q.status));
-    if (q.sector && /^[a-z_]+$/.test(q.sector)) add((n) => `$${n} = ANY(r.sectors)`, q.sector);
-    if (q.theme && /^[a-z_]+$/.test(q.theme)) add((n) => `$${n} = ANY(r.themes)`, q.theme);
-    if (q.lang && /^[a-z]{2,3}$/.test(q.lang)) add((n) => `r.original_language = $${n}`, q.lang);
-    if (q.grade && /^[A-E]$/.test(q.grade)) add((n) => `r.evidence_grade <= $${n}`, q.grade);
-    if (q.ai && ['ai_specific', 'ai_provisions', 'indirect'].includes(q.ai)) add((n) => `r.ai_relation = $${n}`, q.ai);
-    if (q.verification && ['human', 'automatic'].includes(q.verification)) add((n) => `r.verification = $${n}`, q.verification);
-    if (q.institution && /^[0-9a-f-]{36}$/.test(q.institution)) add((n) => `r.institution_id = $${n}::uuid`, q.institution);
-    const d = `coalesce(r.adopted_on, r.published_on, r.introduced_on, r.announced_on)`;
-    if (isDate(q.since)) add((n) => `${d} >= $${n}`, q.since);
-    if (isDate(q.until)) add((n) => `${d} <= $${n}`, q.until);
-    if (q.q && q.q.trim().length >= 2) {
-      const ts = q.q.replace(/[^\p{L}\p{N}\s-]/gu, ' ').trim().split(/\s+/).filter((x) => x.length > 1).slice(0, 10).map((x) => `${x}:*`).join(' & ');
-      if (ts) add((n) => `r.search @@ to_tsquery('simple', $${n})`, ts);
-    }
-    const sort = q.sort === 'updated' ? 'r.updated_at DESC' : q.sort === 'title' ? 'r.title' : `${d} DESC NULLS LAST, r.updated_at DESC`;
+    const { where, params, dateExpr: d } = recordWhere(q);
+    const sort = q.sort === 'updated' ? 'r.updated_at DESC' : q.sort === 'title' ? 'r.title' : q.sort === 'country' ? 'c.name NULLS LAST, r.title'
+      : q.sort === 'verified' ? 'r.verification_at DESC NULLS LAST, r.title' : `${d} DESC NULLS LAST, r.updated_at DESC`;
     const page = Math.max(1, Math.min(400, Number(q.page) || 1));
-    const where = w.join(' AND ');
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_records r WHERE ${where}`, params)).rows[0]!.n;
     const rows = (await db.query<any>(`SELECT ${LIST_COLS} FROM intel_records r LEFT JOIN countries c ON c.code = r.country LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE ${where} ORDER BY ${sort} LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, params)).rows;
     cache(c, 120);
@@ -181,8 +404,25 @@ export function intelRoutes(deps: Deps) {
         (SELECT count(*)::int FROM intel_document_versions v WHERE v.document_id = d.id) AS versions FROM intel_documents d LEFT JOIN news_sources s ON s.id = d.source_id
       WHERE d.record_id = $1 OR d.id IN (SELECT document_id FROM intel_evidence WHERE record_id = $1)`, [id])).rows.map((d) => ({ ...d, fetched_at: iso(d.fetched_at) }));
     const institutions = (await db.query<any>(`SELECT i.id, i.name, i.type, x.role FROM intel_record_institutions x JOIN intel_institutions i ON i.id = x.institution_id WHERE x.record_id = $1 AND i.state = 'published'`, [id])).rows;
+    // Verification: the latest decision, every earlier run's outcome, and the source checks behind them.
+    const runs = (await db.query<any>(`SELECT v.id, v.outcome, v.confidence_existence, v.confidence_status, v.confidence_implementation, v.check_ids, v.supported_fields, v.unresolved_fields, v.created_at, n.kind AS run_kind, n.period
+      FROM intel_record_verifications v JOIN intel_verification_runs n ON n.id = v.run_id WHERE v.record_id = $1 ORDER BY v.created_at DESC, v.id DESC LIMIT 24`, [id])).rows;
+    const checkRows = (await db.query<any>(`SELECT k.id, k.url, k.final_url, k.source_role, k.source_tier, k.checked_at, k.method, k.outcome, k.claims FROM intel_source_checks k
+      WHERE k.record_id = $1 ORDER BY k.checked_at DESC, k.id DESC LIMIT 60`, [id])).rows;
+    const latest = runs[0];
+    const current = latest ? (latest.check_ids ?? []).map(Number) : [];
+    const verification = {
+      outcome: r.verification_outcome ?? null, label: outcomeLabel(r.verification_outcome), definition: (r.verification_outcome ? VERIFICATION_OUTCOMES[r.verification_outcome]?.definition : NOT_VERIFIED.definition) ?? null,
+      group: r.verification_outcome ? VERIFICATION_OUTCOMES[r.verification_outcome]?.group ?? 'other' : 'not_verified', at: iso(r.verification_at),
+      confidence: latest ? { existence: latest.confidence_existence, status: latest.confidence_status, implementation: latest.confidence_implementation } : null,
+      supported_fields: latest?.supported_fields ?? [], unresolved_fields: latest?.unresolved_fields ?? [],
+      history: runs.map((v) => ({ outcome: v.outcome, label: outcomeLabel(v.outcome), at: iso(v.created_at), run_kind: v.run_kind, period: v.period ?? null, sources_checked: (v.check_ids ?? []).length })),
+      checks: checkRows.map((k) => ({ ...publicCheck(k), current: current.includes(Number(k.id)) })),
+    };
+    const impl = (await db.query<{ s: string }>(`SELECT ${IMPL} AS s FROM intel_records r WHERE r.id = $1`, [id])).rows[0]!.s;
+    for (const k of ['verification_outcome', 'verification_at']) delete r[k];
     cache(c, 120);
-    return c.json({ record: shape({ ...r, published_at: iso(r.published_at), created_at: iso(r.created_at) }), evidence, versions, relationships, provisions, targets, milestones, implementation, developments, documents, institutions });
+    return c.json({ record: shape({ ...r, verification_outcome: verification.outcome, verification_at: verification.at, implementation_state: impl, published_at: iso(r.published_at), created_at: iso(r.created_at) }), verification, evidence, versions, relationships, provisions, targets, milestones, implementation, developments, documents, institutions });
   });
 
   // Policy diff tool: compare two versions of a record (fields) or two retrieved versions of a source document (text).
@@ -253,15 +493,20 @@ export function intelRoutes(deps: Deps) {
     if (isDate(q.since)) { params.push(q.since); w.push(`coalesce(d.event_on, d.published_on) >= $${params.length}`); }
     if (isDate(q.until)) { params.push(q.until); w.push(`coalesce(d.event_on, d.published_on) <= $${params.length}`); }
     if (q.q && q.q.trim().length >= 2) { params.push(`%${q.q.trim().slice(0, 80).replace(/[%_\\]/g, (m) => '\\' + m)}%`); w.push(`(d.headline ILIKE $${params.length} OR d.summary ILIKE $${params.length})`); }
+    // verified=1: only developments whose record has a verified outcome: against a primary source, or by several
+    // independent sources (the main public feed). Each item carries its record's exact outcome.
+    const all = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_developments d WHERE ${w.join(' AND ')}`, params)).rows[0]!.n;
+    if (q.verified === '1') w.push(`d.record_id IN (SELECT r.id FROM intel_records r WHERE ${PUB} AND r.verification_outcome IN (${inList(VERIFIED)}))`);
+    const size = Math.max(1, Math.min(PAGE, Number(q.limit) || PAGE));
     const page = Math.max(1, Math.min(400, Number(q.page) || 1));
     const where = w.join(' AND ');
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_developments d WHERE ${where}`, params)).rows[0]!.n;
     const rows = (await db.query<any>(`SELECT d.id, d.headline, d.country, c.name AS country_name, c.slug AS country_slug, c.region, d.category, d.institution_name, ii.name AS institution, d.event_on, d.published_on, d.summary,
-        d.significance, d.status_after, d.record_id, r.title AS record_title, d.source_url, d.source_title, d.grade, d.confidence, d.verified_by IS NOT NULL AS verified, d.last_checked_at, d.sectors
+        d.significance, d.status_after, d.record_id, r.title AS record_title, r.verification_outcome AS record_verification_outcome, r.verification_at AS record_verification_at, d.source_url, d.source_title, d.grade, d.confidence, d.verified_by IS NOT NULL AS verified, d.last_checked_at, d.sectors
       FROM intel_developments d LEFT JOIN countries c ON c.code = d.country LEFT JOIN intel_records r ON r.id = d.record_id LEFT JOIN intel_institutions ii ON ii.id = d.institution_id
-      WHERE ${where} ORDER BY coalesce(d.event_on, d.published_on) DESC NULLS LAST, d.created_at DESC LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, params)).rows;
+      WHERE ${where} ORDER BY coalesce(d.event_on, d.published_on) DESC NULLS LAST, d.created_at DESC LIMIT ${size} OFFSET ${(page - 1) * size}`, params)).rows;
     cache(c, 120);
-    return c.json({ items: rows.map((r) => ({ ...r, last_checked_at: iso(r.last_checked_at), category_label: DEVELOPMENT_CATEGORIES[r.category] ?? r.category })), total, page, pageSize: PAGE });
+    return c.json({ items: rows.map((r) => ({ ...r, last_checked_at: iso(r.last_checked_at), record_verification_at: iso(r.record_verification_at), record_verification_label: r.record_id ? outcomeLabel(r.record_verification_outcome) : null, category_label: DEVELOPMENT_CATEGORIES[r.category] ?? r.category })), total, totalUnfiltered: all, page, pageSize: size });
   });
 
   app.get('/calendar', async (c) => { cache(c); return c.json({ items: await calendar(db, { from: isDate(c.req.query('from')), to: isDate(c.req.query('to')), country: codes(c.req.query('country'))[0] }) }); });
@@ -296,8 +541,15 @@ export function intelRoutes(deps: Deps) {
     const cs = codes(c.req.query('countries')).slice(0, 12);
     const gs = list(c.req.query('groups')).filter((g) => GROUPS.some((x) => x.code === g)).slice(0, 8);
     if (!cs.length && !gs.length) return c.json({ error: 'invalid', hint: 'countries=AL,RS or groups=western_balkans,eu' }, 400);
+    const cmp: { countries: any[]; dimensions: Record<string, string> } = cs.length ? await compareCountries(db, cs) : { countries: [], dimensions: {} };
+    if (cmp.countries.length) {
+      const v = new Map((await db.query<{ country: string; total: number; verified: number; unresolved: number }>(`SELECT r.country, count(*)::int AS total, count(*) FILTER (WHERE r.verification_outcome IN (${inList(PRIMARY)}))::int AS verified,
+        count(*) FILTER (WHERE r.verification_outcome IN (${inList(UNRESOLVED)}))::int AS unresolved FROM intel_records r WHERE ${PUB} AND r.country = ANY($1::text[]) GROUP BY r.country`, [cmp.countries.map((x) => x.code)])).rows.map((x) => [x.country, x]));
+      for (const x of cmp.countries) x.dims.verification = { value: v.get(x.code)?.verified ?? 0, of: v.get(x.code)?.total ?? 0, unresolved: v.get(x.code)?.unresolved ?? 0 };
+      cmp.dimensions = { ...cmp.dimensions, verification: 'Verification coverage' };
+    }
     cache(c);
-    return c.json({ ...(cs.length ? await compareCountries(db, cs) : { countries: [], dimensions: {} }), ...(gs.length ? await compareRegions(db, gs) : {}) });
+    return c.json({ ...cmp, definitions: COMPARE_DEFINITIONS, ...(gs.length ? await compareRegions(db, gs) : {}) });
   });
   app.get('/convergence', async (c) => { cache(c, 600); return c.json(await convergence(db)); });
   app.get('/trends', async (c) => { cache(c, 600); return c.json(await trends(db)); });
@@ -343,22 +595,30 @@ export function intelRoutes(deps: Deps) {
     } catch (e) { return c.json({ error: (e as any).code ?? 'failed', message: (e as Error).message }, 400); }
   });
 
+  // Export of the record explorer's current filter (same parameters as /records). The CSV ends with a citation line and
+  // a methodology line, after a blank row, so the header stays in the first row for spreadsheet and statistics software.
   const exportRecords = (fmt: 'csv' | 'json') => async (c: any) => {
-    const cs = codes(c.req.query('country'));
-    const kinds = list(c.req.query('kind')).filter((k) => (KINDS as readonly string[]).includes(k));
-    const params: unknown[] = [];
-    const w = [PUB];
-    if (cs.length) { params.push(cs); w.push(`r.country = ANY($${params.length}::text[])`); }
-    if (kinds.length) { params.push(kinds); w.push(`r.kind = ANY($${params.length}::text[])`); }
-    const rows = (await db.query<any>(`SELECT r.id, r.country, r.kind, r.subtype, r.title, r.original_title, r.original_language, r.status, r.ai_relation, r.binding, r.announced_on, r.introduced_on, r.adopted_on, r.published_on, r.in_force_on, r.applicable_on,
-        r.official_url, r.sectors, r.themes, r.summary, r.analysis_origin, r.confidence, r.evidence_grade, r.verification, r.last_verified_at,
+    if (!(await hit(db, deps.cfg.hashSecret, 'intel-export', c.get('clientKey'), 30, 10))) return c.json({ error: 'rate_limited' }, 429);
+    const q = c.req.query() as Record<string, string>;
+    const { where, params } = recordWhere(q);
+    const rows = (await db.query<any>(`SELECT r.id, r.country, c.name AS country_name, r.kind, r.subtype, r.title, r.original_title, r.original_language, r.status, r.ai_relation, r.binding, r.announced_on, r.introduced_on, r.adopted_on, r.published_on, r.in_force_on, r.applicable_on,
+        r.official_url, r.sectors, r.themes, r.summary, r.analysis_origin, r.confidence, r.evidence_grade, r.verification, r.last_verified_at, r.verification_outcome, r.verification_at, ${IMPL} AS implementation_state,
         (SELECT array_agg(DISTINCT e.url) FROM intel_evidence e WHERE e.record_id = r.id) AS sources
-      FROM intel_records r WHERE ${w.join(' AND ')} ORDER BY r.country, r.kind, r.title LIMIT 20000`, params)).rows;
-    const meta = { source: 'aipolicy Intelligence Hub', extracted_at: new Date().toISOString(), licence_note: 'Records are verified facts with their sources; summaries marked analysis_origin = ai are machine-drafted and edited. Methodology: /intelligence-hub/methodology/', filters: { country: cs, kind: kinds }, count: rows.length };
-    c.header('Content-Disposition', `attachment; filename="aipolicy-intelligence-hub-${meta.extracted_at.slice(0, 10)}.${fmt}"`);
+      FROM intel_records r LEFT JOIN countries c ON c.code = r.country WHERE ${where} ORDER BY r.country, r.kind, r.title LIMIT 20000`, params)).rows
+      .map((r) => ({ ...r, last_verified_at: iso(r.last_verified_at), verification_at: iso(r.verification_at), verification_outcome: r.verification_outcome ?? 'not_verified', verification_label: outcomeLabel(r.verification_outcome) }));
+    const site = deps.cfg.publicSiteUrl.replace(/\/$/, '');
+    const at = new Date().toISOString();
+    const filters = Object.fromEntries(Object.entries(q).filter(([k, v]) => v && !['page', 'sort'].includes(k)).map(([k, v]) => [k, String(v).slice(0, 120)]));
+    const citation = `aipolicy Intelligence Hub (in development). Filtered export of ${rows.length} published record${rows.length === 1 ? '' : 's'}, extracted ${at.slice(0, 10)}. ${site}/intelligence-hub/`;
+    const methodology = `Each record carries its own verification outcome; "not_verified" means not yet verified against the primary source. Definitions and limits: ${site}/intelligence-hub/methodology/`;
+    const meta = { source: 'aipolicy Intelligence Hub', extracted_at: at, citation, methodology, licence_note: 'Records are facts with their sources; summaries marked analysis_origin = ai are machine-drafted. Methodology: /intelligence-hub/methodology/', filters, count: rows.length };
+    c.header('Content-Disposition', `attachment; filename="aipolicy-intelligence-hub-${at.slice(0, 10)}.${fmt}"`);
     cache(c, 300);
-    if (fmt === 'json') return c.json({ meta, records: rows.map((r) => ({ ...r, last_verified_at: iso(r.last_verified_at) })) });
-    return c.body(recordsCsv(rows), 200, { 'Content-Type': 'text/csv; charset=utf-8' });
+    if (fmt === 'json') return c.json({ meta, records: rows });
+    const cols = ['id', 'country', 'country_name', 'kind', 'subtype', 'title', 'original_title', 'status', 'ai_relation', 'binding', 'announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'official_url', 'sectors', 'themes',
+      'implementation_state', 'verification_outcome', 'verification_label', 'verification_at', 'confidence', 'last_verified_at', 'sources'];
+    const lines = [cols.join(','), ...rows.map((r) => cols.map((k) => csvCell(r[k])).join(',')), '', `${csvCell('Citation')},${csvCell(citation)}`, `${csvCell('Methodology')},${csvCell(methodology)}`];
+    return c.body('﻿' + lines.join('\r\n'), 200, { 'Content-Type': 'text/csv; charset=utf-8' });
   };
   app.get('/export.csv', exportRecords('csv'));
   app.get('/export.json', exportRecords('json'));

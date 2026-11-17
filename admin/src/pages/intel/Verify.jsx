@@ -4,9 +4,10 @@
 import { useState, useMemo } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pager, Field, toast, errText, ago, fmtDateTime } from '../../ui.jsx';
 import { Pill, PROPOSAL, KIND, CONF, GRADE, QuotedText, ReasonDialog, Ext, Select, fieldLabel, show, num, hashQuery } from './common.jsx';
+import { VerificationEvidence } from './Verification.jsx';
 
 export default function Verify() {
-  const [f, setF] = useState({ status: hashQuery().get('status') ?? 'pending', impact: '', kind: '', target: '', country: '', page: 1 });
+  const [f, setF] = useState({ status: hashQuery().get('status') ?? 'pending', impact: '', kind: '', target: '', country: '', origin: '', page: 1 });
   const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v !== '' && v !== 1)).toString();
   const { data, loading } = useLoad(`/intel/proposals?${qs}`);
   const counts = Object.fromEntries((data?.counts ?? []).map((c) => [c.status, c.n]));
@@ -17,6 +18,7 @@ export default function Verify() {
       <div class="chips" role="group" aria-label="Status">{Object.entries(PROPOSAL).map(([k, [, l]]) => <button type="button" class="chip" aria-pressed={f.status === k} onClick={() => set({ status: k })}>{l} {num(counts[k] ?? 0)}</button>)}</div>
       <div class="toolbar" style="margin:0">
         <label class="check"><input type="checkbox" checked={f.impact === 'high'} onChange={(e) => set({ impact: e.currentTarget.checked ? 'high' : '' })} />High impact only</label>
+        <label class="check"><input type="checkbox" checked={f.origin === 'snapshot'} onChange={(e) => set({ origin: e.currentTarget.checked ? 'snapshot' : '' })} />Research snapshot only</label>
         <Select label="Type" value={f.kind} onChange={(v) => set({ kind: v })} options={KIND} />
         <Select label="Proposes" value={f.target} onChange={(v) => set({ target: v })} options={{ record: 'Records', institution: 'Institutions' }} />
         <label class="row" style="gap:6px; font-size:13px">Country <input class="input" style="width:70px" maxLength={3} value={f.country} onInput={(e) => set({ country: e.currentTarget.value.toUpperCase() })} /></label>
@@ -27,10 +29,10 @@ export default function Verify() {
             <table class="t t--queue"><thead><tr><th>Proposal</th><th>Country</th><th>Why a person must look</th><th>Evidence</th><th>Waiting</th></tr></thead>
               <tbody>{data.items.map((p) => <tr class="click" onClick={() => { location.hash = `#/hub/verify/${p.id}`; }}>
                 <td style="max-width:380px"><a href={`#/hub/verify/${p.id}`} onClick={(e) => e.stopPropagation()}><strong>{p.title}</strong></a>
-                  <div class="muted" style="font-size:12px">{p.action === 'create' ? 'New' : 'Update to'} {(KIND[p.kind] ?? p.kind).toLowerCase()} · {p.fields} value{p.fields === 1 ? '' : 's'}{p.impact === 'high' && <> · <span class="pill pill--new">High impact</span></>}</div></td>
+                  <div class="muted" style="font-size:12px">{p.action === 'create' ? 'New' : 'Update to'} {(KIND[p.kind] ?? p.kind).toLowerCase()} · {p.fields} value{p.fields === 1 ? '' : 's'}{p.impact === 'high' && <> · <span class="pill pill--new">High impact</span></>}{p.snapshot && <> · <span class="pill">Research snapshot</span></>}</div></td>
                 <td>{p.country_name ?? p.country ?? 'International'}</td>
                 <td style="font-size:12.5px; max-width:300px">{p.review_reasons.join(' · ') || '—'}</td>
-                <td style="font-size:12.5px">{p.evidence} quote{p.evidence === 1 ? '' : 's'} · grade {p.grade ?? '?'}<div class="muted">{p.source ?? ''}</div><Pill map={CONF} v={p.confidence} /></td>
+                <td style="font-size:12.5px">{p.snapshot ? `${p.evidence} source link${p.evidence === 1 ? '' : 's'}, no quotes` : `${p.evidence} quote${p.evidence === 1 ? '' : 's'} · grade ${p.grade ?? '?'}`}<div class="muted">{p.source ?? ''}</div><Pill map={CONF} v={p.confidence} /></td>
                 <td class="muted">{ago(p.created_at)}{p.reviewer && <div style="font-size:12px">{p.reviewer}</div>}</td>
               </tr>)}</tbody></table>
           </div>
@@ -78,6 +80,7 @@ export function ProposalDetail({ id }) {
   const open = ['pending', 'needs_research'].includes(p.status);
   const kind = fields.kind ?? p.kind;
   const evidence = p.evidence ?? [];
+  const snap = p.extras?.snapshot;   // imported from a research snapshot: source links, no retrieved document
   const byField = (k) => evidence.filter((e) => e.field === k || (k.startsWith('f_') && (e.field === k.slice(2) || e.field === k)) || (/_on$/.test(k) && String(e.quote ?? '').includes(String(fields[k] ?? '').slice(0, 4)) && fields[k]));
   const dropped = p.checks?.dropped ?? [];
   const keys = Object.keys(fields).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
@@ -101,12 +104,19 @@ export function ProposalDetail({ id }) {
       {p.review_reasons.length > 0 && <div class={`notice ${p.impact === 'high' ? 'notice--red' : 'notice--warn'}`}><Icon name="alert" size={18} /><span><strong>{p.impact === 'high' ? 'High impact. ' : ''}Check carefully:</strong> {p.review_reasons.join(' · ')}</span></div>}
       {p.action === 'update' && p.target_id && <div class="notice notice--info"><Icon name="info" size={18} /><span>This changes the published record <a href={`#/hub/records/${p.target_id}`}>{data.current?.title ?? p.title}</a>. Only the values below change; approving writes a new version with these sources, and the previous values stay in its history.</span></div>}
       {!open && <div class="notice notice--info"><Icon name="info" size={18} /><span>Decided by {p.reviewer ?? 'automatic rule'} on {fmtDateTime(p.decided_at)}{p.decision_note ? `: “${p.decision_note}”` : ''}.</span></div>}
+      {/* What the cited sources actually say (Verification centre): the evidence an editor reads before approving. */}
+      <VerificationEvidence type="proposal" id={p.id} />
       <div class="ih-side">
         <section class="card"><div class="card__head"><h2>Source document</h2>{data.document && <span class="muted" style="font-size:12px">{GRADE[data.document.grade] ?? 'grade ?'}</span>}</div>
           {data.document ? <div class="card__pad stack" style="gap:10px">
             <p style="margin:0; font-size:13px"><strong>{data.document.title_en || data.document.title}</strong><br /><Ext href={data.document.url} /><br /><span class="muted">{data.document.source ?? ''} · retrieved {fmtDateTime(data.document.fetched_at)} · language {data.document.language ?? '?'}{data.document.published_on ? ` · published ${data.document.published_on}` : ''}</span></p>
             <QuotedText text={data.document.text} quotes={evidence.map((e) => e.quote).concat((p.extras?.milestones ?? []).map((m) => m.quote), (p.extras?.provisions ?? []).map((x) => x.quote))} />
             {data.otherDocuments?.length > 0 && <p style="margin:0; font-size:13px"><strong>The same proposal was also found in:</strong> {data.otherDocuments.map((o) => <><a href={`#/hub/documents/${o.id}`}>{o.title || o.url}</a> ({o.grade ?? '?'}) </>)}</p>}
+          </div> : snap ? <div class="card__pad stack" style="gap:10px; font-size:13px">
+            <p style="margin:0"><strong>Research snapshot {snap.id}.</strong> Sourced, but not checked against the primary text, and without quotations. Open each source and confirm every value before you approve.</p>
+            <ul style="margin:0; padding-left:18px">{evidence.map((e) => <li><Ext href={e.url} /><br /><span class="muted">{[e.source_title, e.publisher, e.grade && `grade ${e.grade}`].filter(Boolean).join(' · ')}</span></li>)}</ul>
+            {[['Coded in the snapshot as', [snap.instrument_type, snap.status, snap.scope, snap.level].filter(Boolean).join(' · ').replace(/_/g, ' ')], ['Subnational unit', snap.subnational_unit], ['Issuing body', snap.issuing_body], ['Named as', snap.role],
+              ['Snapshot text', snap.source_text], ['Application milestones', snap.application_milestones], ['Researcher’s notes', snap.notes]].filter(([, v]) => v).map(([l, v]) => <p style="margin:0"><strong>{l}:</strong> {v}</p>)}
           </div> : <p class="card__pad muted" style="margin:0">Entered by an editor; no retrieved document.</p>}</section>
         <div class="stack">
           <section class="card"><div class="card__head"><h2>{p.action === 'create' ? 'Proposed values' : 'Proposed changes'}</h2><span class="muted" style="font-size:12px">Edit before approving if needed</span></div>

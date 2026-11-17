@@ -1,0 +1,68 @@
+// Free reader accounts (api/src/routes/account.ts): sign-in by e-mail link, saved items, follows.
+// The session token lives in localStorage on this device and is sent as `Authorization: Bearer …`.
+// No cookies are used: the website, the API and the phone app are different origins.
+import { API_BASE, apiEnabled } from './api.js';
+
+export { apiEnabled };
+const KEY = 'aipolicy_reader_session';
+const EVENT = 'aipolicy-account';
+const announce = () => { try { window.dispatchEvent(new CustomEvent(EVENT)); } catch {} };
+
+export function getToken() { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } }
+function setToken(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch {} savedPromise = null; announce(); }
+export const isSignedIn = () => apiEnabled && Boolean(getToken());
+/** Calls f when this device signs in or out (also from another tab). Returns the function that stops listening. */
+export function onAccountChange(f) {
+  const g = (e) => { if (!e.key || e.key === KEY) f(); };
+  window.addEventListener(EVENT, f); window.addEventListener('storage', g);
+  return () => { window.removeEventListener(EVENT, f); window.removeEventListener('storage', g); };
+}
+
+/** Request to /v1/account{path}. Resolves to { ok, status, data }; never throws. A refused session signs this device out. */
+export async function accountFetch(path, { method = 'GET', body } = {}) {
+  if (!apiEnabled) return { ok: false, status: 0, data: null };
+  const token = getToken();
+  try {
+    const res = await fetch(`${API_BASE}/v1/account${path}`, {
+      method,
+      headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+    let data = null; try { data = await res.json(); } catch {}
+    if (res.status === 401 && token && token === getToken()) setToken('');
+    return { ok: res.ok, status: res.status, data };
+  } catch { return { ok: false, status: 0, data: null }; }
+}
+
+export const requestLink = (email) => accountFetch('/login', { method: 'POST', body: { email } });
+/** Exchanges the token from the e-mailed link for a session on this device. */
+export async function openLink(token) {
+  const r = await accountFetch('/session', { method: 'POST', body: { token } });
+  if (r.ok && r.data?.token) setToken(r.data.token);
+  return r.ok;
+}
+export async function signOut() { await accountFetch('/logout', { method: 'POST' }); setToken(''); }
+export async function deleteAccount() { const r = await accountFetch('/me', { method: 'DELETE' }); if (r.ok) setToken(''); return r.ok; }
+
+// ------------------------------------------------------------------ saved items
+let savedPromise = null;
+/** The reader's saved items (one request per page; refreshed after a change). [] when signed out. */
+export function savedItems(fresh = false) {
+  if (!isSignedIn()) return Promise.resolve([]);
+  if (fresh || !savedPromise) savedPromise = accountFetch('/saved').then((r) => (r.ok ? r.data.items : []));
+  return savedPromise;
+}
+export const isSavedToAccount = async (kind, ref) => (await savedItems()).some((x) => x.kind === kind && x.ref === String(ref));
+/** Saves or removes { kind, ref, title, path }. Resolves to true (now saved), false (now removed) or null (failed). */
+export async function toggleSaved(item) {
+  const was = await isSavedToAccount(item.kind, item.ref);
+  const r = was
+    ? await accountFetch(`/saved/${item.kind}/${encodeURIComponent(item.ref)}`, { method: 'DELETE' })
+    : await accountFetch('/saved', { method: 'POST', body: { kind: item.kind, ref: String(item.ref), title: String(item.title).slice(0, 300), path: item.path } });
+  if (!r.ok) return null;
+  await savedItems(true);
+  announce();
+  return !was;
+}

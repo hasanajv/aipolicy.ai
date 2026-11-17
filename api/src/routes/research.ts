@@ -1,13 +1,22 @@
 // Research data access.
 //   GET /v1/research/codebook           public — the instrument (questions, option codes, value labels)
 //   GET /v1/research/export.csv         token-protected — de-identified, coded dataset, one row per report
+//   GET /v1/research/outputs            public — the Research library: published outputs (q, kind, topic, country, year, institution, page)
+//   GET /v1/research/outputs/:slug      public — one output with related research and related Intelligence Hub records
+//   GET /v1/research/meta               public — kinds, topics, years, countries and institutions that have published outputs
+//
+// The library serves a research output only when an admin has published it AND it is classified Public AND its
+// status is published/completed (LIBRARY below). Staff names, the classification and anything internal never leave
+// the server; empty fields stay empty (nothing is filled in or guessed).
 //
 // What an export never contains: reference IDs or claim hashes, the story, notes, organisation, system,
 // link or contact details, exact dates (month only), or any small-cell combination of country × age × gender
 // (k-anonymity: rows in cells smaller than k are generalised to region, then demographics are suppressed).
 import crypto from 'node:crypto';
 import { Hono } from 'hono';
+import { z } from 'zod';
 import type { Deps, Env } from '../app.js';
+import { hit } from '../ratelimit.js';
 import { instrument, coded, byId, type Item } from '../instrument.js';
 
 export interface Row {
@@ -119,6 +128,33 @@ export async function exportCsv(db: Deps['db'], scope: 'internal' | 'external', 
   return [cols.join(','), ...data.map((r) => cols.map((col) => csvCell(r[col])).join(','))].join('\r\n') + '\r\n';
 }
 
+// ---------------------------------------------------------------- the public Research library
+/** The only rows the public API may return. Used by every library query, including the related-research lookup. */
+export const LIBRARY = `o.published_at IS NOT NULL AND o.slug IS NOT NULL AND o.status IN ('published','completed') AND o.classification = 'public'`;
+/** Topics of a row: the topics list plus the older single topic, lower-cased, without duplicates. */
+const TOPICS = `ARRAY(SELECT DISTINCT lower(t) FROM unnest(o.topics || ARRAY[o.topic]) t WHERE t IS NOT NULL AND t <> '' ORDER BY 1)`;
+const DATE = `coalesce(o.published_on, o.published_at::date)`;
+const CARD = `o.slug, o.kind, o.title, o.authors, o.institution, o.publisher, o.published_on, o.peer_review, o.abstract, o.summary, o.ai_summary, o.url, o.doi, o.countries, o.published_at,
+  ${TOPICS} AS all_topics, extract(year FROM ${DATE})::int AS year`;
+const PAGE = 20;
+const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
+const day = (d: unknown) => (d == null ? null : (d instanceof Date ? d.toISOString() : String(d)).slice(0, 10));
+const text = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+/** A short text for a card, cut at a word. */
+const excerpt = (s: string | null) => { if (!s || s.length <= 300) return s; const cut = s.slice(0, 300); return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:–-]+$/, '')}…`; };
+export const outputPath = (slug: string) => `/research/output/?slug=${encodeURIComponent(slug)}`;
+
+const listQuery = z.object({
+  q: z.string().trim().min(2).max(100).optional(),
+  kind: z.string().regex(/^[a-z_]{2,40}$/).optional(),
+  topic: z.string().trim().min(1).max(80).optional(),
+  country: z.string().regex(/^[A-Z]{2}$/).optional(),
+  year: z.coerce.number().int().min(1900).max(2200).optional(),
+  institution: z.string().trim().min(2).max(200).optional(),
+  page: z.coerce.number().int().min(1).max(500).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(PAGE),
+});
+
 export function researchRoutes(deps: Deps) {
   const { db } = deps;
   const app = new Hono<Env>();
@@ -146,6 +182,78 @@ export function researchRoutes(deps: Deps) {
     return c.body(csv, 200, {
       'Content-Type': 'text/csv; charset=utf-8',
       'Content-Disposition': `attachment; filename="aipolicy-registry-${scope}-${new Date().toISOString().slice(0, 10)}.csv"`,
+    });
+  });
+
+  // ---------------------------------------------------------------- the public Research library
+  const cache = (c: any, s = 300) => c.header('Cache-Control', `public, max-age=${s}, stale-while-revalidate=${s * 5}`);
+  const countryNames = async () => new Map((await db.query<{ code: string; name: string }>(`SELECT code, name FROM countries`)).rows.map((r) => [r.code, r.name]));
+  const card = (r: any, names: Map<string, string>) => {
+    const abstract = text(r.abstract), summary = text(r.summary);
+    return {
+      slug: r.slug, path: outputPath(r.slug), kind: r.kind, title: r.title, authors: text(r.authors), institution: text(r.institution), publisher: text(r.publisher),
+      publishedOn: day(r.published_on), year: r.year ?? null, peerReview: r.peer_review, topics: r.all_topics ?? [],
+      countries: (r.countries ?? []).map((code: string) => ({ code, name: names.get(code) ?? code })),
+      excerpt: excerpt(abstract ?? summary), excerptIsAiSummary: !abstract && !!summary && !!r.ai_summary, url: text(r.url), doi: text(r.doi),
+    };
+  };
+
+  app.get('/outputs', async (c) => {
+    if (!(await hit(db, deps.cfg.hashSecret, 'research-library', c.get('clientKey'), 240, 10))) return c.json({ error: 'rate_limited' }, 429);
+    const p = listQuery.safeParse(c.req.query());
+    if (!p.success) return c.json({ error: 'invalid' }, 400);
+    const q = p.data;
+    const where = [LIBRARY], params: unknown[] = [];
+    const add = (sql: string, v: unknown) => { params.push(v); where.push(sql.replaceAll('$$', `$${params.length}`)); };
+    if (q.kind) add(`o.kind = $$`, q.kind);
+    if (q.topic) add(`lower($$) = ANY(${TOPICS})`, q.topic);
+    if (q.country) add(`$$ = ANY(o.countries)`, q.country);
+    if (q.year) add(`extract(year FROM ${DATE}) = $$`, q.year);
+    if (q.institution) add(`lower(o.institution) = lower($$)`, q.institution);
+    if (q.q) add(`position(lower($$) IN lower(concat_ws(' ', o.title, o.authors, o.institution, o.publisher, o.abstract, o.summary, o.key_findings, array_to_string(o.topics, ' '), o.topic))) > 0`, q.q);
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM research_outputs o WHERE ${where.join(' AND ')}`, params)).rows[0]!.n;
+    const rows = (await db.query<any>(`SELECT ${CARD} FROM research_outputs o WHERE ${where.join(' AND ')} ORDER BY ${DATE} DESC, o.published_at DESC, o.id LIMIT ${q.limit} OFFSET ${(q.page - 1) * q.limit}`, params)).rows;
+    const names = await countryNames();
+    cache(c);
+    return c.json({ total, page: q.page, pageSize: q.limit, items: rows.map((r) => card(r, names)) });
+  });
+
+  app.get('/outputs/:slug', async (c) => {
+    if (!(await hit(db, deps.cfg.hashSecret, 'research-library', c.get('clientKey'), 240, 10))) return c.json({ error: 'rate_limited' }, 429);
+    const slug = c.req.param('slug');
+    if (!/^[a-z0-9-]{1,120}$/.test(slug)) return c.json({ error: 'not_found' }, 404);
+    const r = (await db.query<any>(`SELECT ${CARD}, o.id, o.key_findings, o.updated_note, o.reviewed_at, o.related_record_ids, o.updated_at FROM research_outputs o WHERE ${LIBRARY} AND o.slug = $1`, [slug])).rows[0];
+    if (!r) return c.json({ error: 'not_found' }, 404);
+    const names = await countryNames();
+    // Related research: other library entries that share a topic, newest first.
+    const related = r.all_topics.length ? (await db.query<any>(`SELECT ${CARD} FROM research_outputs o WHERE ${LIBRARY} AND o.id <> $1 AND ${TOPICS} && $2::text[] ORDER BY ${DATE} DESC, o.published_at DESC LIMIT 4`, [r.id, r.all_topics])).rows : [];
+    // Related Hub records: only the linked ones that are published in the Intelligence Hub.
+    const records = r.related_record_ids?.length ? (await db.query<any>(`SELECT x.id, x.kind, x.title, x.country, n.name AS country_name, i.id AS institution_id, i.name AS institution_name
+      FROM intel_records x LEFT JOIN countries n ON n.code = x.country LEFT JOIN intel_institutions i ON i.id = x.institution_id AND i.state = 'published' AND i.deleted_at IS NULL
+      WHERE x.id = ANY($1::uuid[]) AND x.state = 'published' AND x.deleted_at IS NULL AND x.merged_into IS NULL ORDER BY x.title`, [r.related_record_ids])).rows : [];
+    const { excerpt: _e, excerptIsAiSummary: _a, ...base } = card(r, names);
+    void _e; void _a;
+    cache(c);
+    return c.json({
+      output: { ...base, abstract: text(r.abstract), summary: text(r.summary), summaryIsAiAssisted: !!text(r.summary) && !!r.ai_summary, summaryReviewedAt: r.ai_summary ? iso(r.reviewed_at) : null,
+        keyFindings: text(r.key_findings), correctionNote: text(r.updated_note), publishedAt: iso(r.published_at), updatedAt: iso(r.updated_at) },
+      relatedResearch: related.map((x) => card(x, names)),
+      relatedRecords: records.map((x) => ({ id: x.id, kind: x.kind, title: x.title, country: x.country, countryName: x.country_name, path: `/intelligence-hub/record/?id=${x.id}`,
+        institution: x.institution_id ? { id: x.institution_id, name: x.institution_name, path: `/intelligence-hub/institution/?id=${x.institution_id}` } : null })),
+    });
+  });
+
+  app.get('/meta', async (c) => {
+    const count = async (expr: string, from = '') => (await db.query<{ k: string | number | null; n: number }>(`SELECT ${expr} AS k, count(*)::int AS n FROM research_outputs o${from} WHERE ${LIBRARY} GROUP BY 1 ORDER BY 1`)).rows.filter((r) => r.k != null && r.k !== '');
+    const names = await countryNames();
+    const kinds = await count('o.kind'), topics = await count('t', `, unnest(${TOPICS}) t`), years = await count(`extract(year FROM ${DATE})::int`);
+    const countries = await count('x', ', unnest(o.countries) x'), institutions = await count('o.institution');
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM research_outputs o WHERE ${LIBRARY}`)).rows[0]!.n;
+    cache(c);
+    return c.json({
+      total, kinds: kinds.map((r) => ({ kind: r.k, count: r.n })), topics: topics.map((r) => ({ topic: r.k, count: r.n })),
+      years: years.map((r) => ({ year: Number(r.k), count: r.n })).sort((a, b) => b.year - a.year),
+      countries: countries.map((r) => ({ code: r.k, name: names.get(String(r.k)) ?? r.k, count: r.n })), institutions: institutions.map((r) => ({ institution: r.k, count: r.n })),
     });
   });
 

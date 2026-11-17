@@ -37,8 +37,10 @@ export const SECTIONS = {
   hub: {
     label: 'Intelligence Hub', icon: 'globe', count: 'policy', href: '#/hub/overview',
     about: 'The global AI governance database. A crawler monitors official sources in every country (and the press for context); AI extracts structured records with a verbatim quote for every value; you verify them before they reach the website and the app. Every change is versioned and logged.',
-    tabs: [{ href: '#/hub/overview', label: 'Overview', area: 'hub' }, { href: '#/hub/verify', label: 'Verify', area: 'hub' }, { href: '#/hub/records', label: 'Records', area: 'hub' },
-      { href: '#/hub/documents', label: 'Documents', area: 'hub' }, { href: '#/hub/crawler', label: 'Crawler', area: 'hub' }, { href: '#/hub/sources', label: 'Sources', area: 'hub' },
+    tabs: [{ href: '#/hub/overview', label: 'Overview', area: 'hub' }, { href: '#/hub/verify', label: 'Verify', area: 'hub' }, { href: '#/hub/verification', label: 'Verification centre', area: 'hub' }, { href: '#/hub/records', label: 'Records', area: 'hub' },
+      { href: '#/hub/documents', label: 'Documents', area: 'hub' }, { href: '#/hub/crawler', label: 'Crawler', area: 'hub' },
+      { href: '#/hub/monthly', label: 'Monthly run', area: 'hub' },
+      { href: '#/hub/archive', label: 'Data & Verification Archive', area: 'hub' }, { href: '#/hub/sources', label: 'Sources', area: 'hub' },
       { href: '#/hub/countries', label: 'Countries', area: 'hub' }, { href: '#/hub/external', label: 'OECD index', area: 'hub' }, { href: '#/hub/directory', label: 'Institutions & more', area: 'hub' }, { href: '#/hub/briefings', label: 'AI briefings', area: 'hub' },
       { href: '#/hub/ai', label: 'AI & costs', area: 'hub' }, { href: '#/hub/analytics', label: 'Analytics', area: 'hub' }, { href: '#/hub/audit', label: 'Audit trail', area: 'hub' }],
     match: ['hub'],

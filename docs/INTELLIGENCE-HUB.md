@@ -246,3 +246,7 @@ runs). Public pages show the date of the last verification on every record and p
 | Scanned PDF | marked "needs OCR"; OCR is not configured — add the text version or the instrument manually with its source |
 | Duplicates | Verify → "Link to existing record", or Records → Merge |
 | Search ignores meaning | `OPENAI_EMBED_MODEL` set? embeddings are created by the `embed` jobs after processing |
+
+## Monthly run, archive and workbook
+
+The monthly monitoring cycle, the Data & Verification Archive and the workbook export are described in [HUB-MONTHLY.md](HUB-MONTHLY.md).

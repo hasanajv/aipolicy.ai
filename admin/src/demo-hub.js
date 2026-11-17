@@ -79,6 +79,8 @@ export function hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged 
     return { ...c, slug: c.code.toLowerCase(), priority: (i % 3) + 1, research_note: null, sources: official, official, docs90: 0, documents: 0, verified, legal: verified, policies: 0, institutions: institutions.filter((x) => x.country === c.code).length,
       pending: proposals.filter((x) => x.country === c.code && x.status === 'pending').length, last_document: null, last_verified: verified ? ago(48) : null, score: parts.sources + parts.verified + parts.recency, parts,
       gaps: [!official && 'No official source monitored', !verified && 'No verified record'].filter(Boolean), stage: verified ? 'ai_law_adopted' : 'no_verified_information', findings: findings[c.code] ?? {} }; });
+  if (s1 === 'monthly') return monthlyDemo({ method, seg, q, body, admin, ok, bad, log });
+  if (s1 === 'verification') return verificationDemo({ method, seg, q, body, me, ok, bad, log, proposals });
   if (s1 === 'meta') return ok({ kinds: KINDS, subtypes: SUBTYPES, statuses: STATUSES, institutionTypes: INST_TYPES, findings: FINDINGS, dimensions: DIMENSIONS, methods: METHODS, editable: EDITABLE });
   if (s1 === 'overview') {
     const c = cov();
@@ -121,9 +123,9 @@ export function hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged 
     return ok({ document: d, versions: [], proposals: proposals.filter((x) => x.document_id === d.id), jobs: [] });
   }
   if (s1 === 'proposals') {
-    if (!s2) { const st = q.status || 'pending'; const l = proposals.filter((x) => x.status === st && (q.impact !== 'high' || x.impact === 'high'));
+    if (!s2) { const st = q.status || 'pending'; const l = proposals.filter((x) => x.status === st && (q.impact !== 'high' || x.impact === 'high') && (q.origin !== 'snapshot' || x.extras?.snapshot));
       const counts = ['pending', 'approved', 'rejected', 'needs_research'].map((k) => ({ status: k, n: proposals.filter((x) => x.status === k).length }));
-      return ok({ ...paged(l.map((x) => ({ ...x, evidence: x.evidence.length, fields: Object.keys(x.fields).length, grade: 'A', source: documents[0].source })), q.page, 50), counts }); }
+      return ok({ ...paged(l.map((x) => ({ ...x, evidence: x.evidence.length, fields: Object.keys(x.fields).length, grade: 'A', source: documents[0].source, snapshot: x.extras?.snapshot?.id ?? null })), q.page, 50), counts }); }
     const x = proposals.find((y) => y.id === s2); if (!x) return bad(404, 'not_found');
     if (!s3) return ok({ proposal: x, document: documents[0], current: null, candidates: records.filter((r) => r.country === x.country && r.kind === x.kind), otherDocuments: [], options: { kinds: KINDS, subtypes: SUBTYPES, statuses: STATUSES, institutionTypes: INST_TYPES, editable: EDITABLE } });
     if (x.status !== 'pending') return bad(409, 'decided');
@@ -185,4 +187,133 @@ export function hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged 
   }
   if (s1 === 'audit') return ok({ items: [{ actor: 'Lea Rossi', action: 'verified and published an Intelligence Hub proposal', target: records[0].title, detail: { edited: ['summary'] }, at: ago(5) }] });
   return null;
+}
+
+// ---------------------------------------------------------------- monthly run and archive (sample runs and files; nothing is stored)
+const mTotals = (n) => ({ sources_checked: 40 * n, sources_failed: 3 * n, sources_inaccessible: n, documents_new: 22 * n, documents_changed: 4 * n, new_candidates: 5 * n, proposed_updates: n, published_by_automatic_rule: 0, record_changes: n, status_changes: n, verification_decisions: 12 * n, verified: 7 * n });
+const mCov = { denominator: 46, assessed: 30, verified: 18, verified_primary: 14, verified_multiple: 4, partially_verified: 6, not_yet_verified: 16 };
+const mCountry = (code, state, stage) => ({ code, state, stage, attempts: 1, started_at: ago(3), jobs: { discovery: 1, crawl: [1, 2, 3], recheck: [] }, verification: state === 'done' ? 'completed' : null, warnings: [],
+  counts: state === 'done' ? { sources_checked: 12, sources_failed: 1, new_candidates: 2, documents_changed: 1, status_changes: 0, verification_decisions: 4, verified: 3 } : {},
+  failed_sources: state === 'done' ? [{ id: 'sample', name: 'Sample: ministry newsroom', error: 'Sample: HTTP 503' }] : [], error: state === 'failed' ? 'Sample: none of the 4 source crawl(s) succeeded' : undefined });
+const mRun = (period, status, n) => ({ id: id(), label: `Monthly monitoring ${period}`, period, status, scope: { countries: 'all' }, error: status === 'partial' ? 'Sample: 1 of 196 jurisdiction(s) failed: TV' : null, requested_by: 'scheduler',
+  created_at: ago(24 * 30 * n + 20), started_at: ago(24 * 30 * n + 20), finished_at: ago(24 * 30 * n), stage: 'done', summary: { total: 196, queued: 0, running: 0, done: status === 'partial' ? 195 : 196, failed: status === 'partial' ? 1 : 0 }, has_snapshot: true,
+  stats: { totals: mTotals(20), coverage: { internal: mCov, public: { ...mCov, denominator: 8, verified: 6, not_yet_verified: 1, assessed: 7 } }, awaiting_review: 31, failed_jobs: 4, dataset_version: `${period}-r1`, ai: { calls: 412, cost_usd: 3.18, unpriced_calls: 0 } },
+  countries: status === 'partial' ? [mCountry('TV', 'failed')] : [], log: [{ at: ago(24 * 30 * n), level: 'info', message: 'Sample: archive written: 18 file(s)' }] });
+const mRuns = [mRun('2026-10', 'partial', 0.6), mRun('2026-09', 'completed', 1.6)];
+let mSettings = { enabled: true, day: 1, hour: 0, concurrency: 6, catchupDays: 3, countryTimeoutHours: 12 };
+const mFile = (period, kind, filename, internal, title, records = 46) => ({ id: id(), run_id: mRuns.find((r) => r.period === period)?.id ?? null, period, kind, title, filename, bytes: kind === 'workbook' ? 412000 : 38000, sha256: 'sample'.padEnd(64, '0'),
+  dataset_version: kind.startsWith('orig') || ['protocol', 'codebook'].includes(kind) ? '2026-11 v1.0.0' : `${period}-r1`, records: ['protocol', 'codebook', 'original_dataset'].includes(kind) ? null : internal ? records : 8,
+  coverage: ['workbook', 'csv'].includes(kind) ? (internal ? mCov : { ...mCov, denominator: 8, verified: 6, not_yet_verified: 1 }) : {}, internal, created_by: 'monthly ' + period, created_at: ago(24 * 18), status: 'ok',
+  run_status: mRuns.find((r) => r.period === period)?.status ?? null });
+const mFiles = [...['2026-10', '2026-09'].flatMap((p) => [mFile(p, 'workbook', `aipolicy-hub-${p}-internal.xlsx`, true, 'Sample: Hub workbook, internal'), mFile(p, 'workbook', `aipolicy-hub-${p}-public.xlsx`, false, 'Sample: Hub workbook, public'),
+  mFile(p, 'csv', `aipolicy-hub-${p}-public-records.csv`, false, 'Sample: records, public (CSV)'), mFile(p, 'monthly_report', `monthly-report-${p}.md`, true, 'Sample: monthly monitoring report'), mFile(p, 'run_log', `run-log-${p}.json`, true, 'Sample: run log')]),
+  mFile('2026-11', 'original_dataset', 'Global AI Policy Country Database 2026-11 v1.0.0.xlsx', true, 'Research snapshot 2026-11 (as delivered; not verified against primary texts)'),
+  mFile('2026-11', 'protocol', 'SPEC.md', true, 'Coding specification of the 2026-11 research snapshot (protocol)'), mFile('2026-11', 'codebook', 'codebook.json', true, 'Codebook of the 2026-11 research snapshot')];
+function monthlyDemo({ method, seg, q, body, admin, ok, bad, log }) {
+  const s2 = seg[2], s3 = seg[3], s4 = seg[4];
+  const current = mRuns.find((r) => ['running', 'paused'].includes(r.status)) ?? null;
+  if (!s2) { const next = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, mSettings.day, mSettings.hour));
+    return ok({ settings: mSettings, next_scheduled: mSettings.enabled ? next.toISOString() : null, next_period: new Date().toISOString().slice(0, 7), start_now_period: new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1, 1)).toISOString().slice(0, 7),
+      worker: { last_tick: ago(0.01), last_ok_tick: ago(0.01), hub_queue_last_ran: ago(0.05), job_paused: false }, current, last_successful: mRuns.find((r) => ['completed', 'partial'].includes(r.status)) ?? null, runs: mRuns, queue: [], awaiting_review: hubPending(), published_records: records.filter((r) => r.state === 'published').length }); }
+  if (s2 === 'settings') { if (!admin) return bad(403, 'not_allowed'); mSettings = { ...mSettings, ...body }; log('changed the Intelligence Hub monthly run schedule'); return ok({ ok: true, settings: mSettings }); }
+  if (s2 === 'start') { const period = body?.period ?? new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1, 1)).toISOString().slice(0, 7); const have = mRuns.find((r) => r.period === period); if (have) return ok({ created: false, run: have });
+    const r = { ...mRun(period, 'running', 0), finished_at: null, started_at: ago(0), stage: 'countries', error: null, summary: { total: 196, queued: 192, running: 3, done: 1, failed: 0 }, stats: {}, has_snapshot: false,
+      countries: [mCountry('AL', 'done'), mCountry('XK', 'running', 'crawl'), mCountry('RS', 'running', 'discovery'), mCountry('EE', 'running', 'verify')], log: [{ at: ago(0), level: 'info', message: `Sample: monthly run for ${period} started` }] };
+    mRuns.unshift(r); log('started an Intelligence Hub monthly run', period); return ok({ created: true, run: r }, 201); }
+  if (s2 === 'runs') { const r = mRuns.find((x) => x.id === s3); if (!r) return bad(404, 'not_found');
+    if (method === 'GET') return ok({ run: r, files: mFiles.filter((f) => f.run_id === r.id) });
+    if (s4 === 'pause') r.status = 'paused'; if (s4 === 'resume') r.status = 'running'; if (s4 === 'cancel') { r.status = 'cancelled'; r.finished_at = ago(0); }
+    if (s4 === 'retry-failed') { const c = r.countries.filter((x) => x.state === 'failed').map((x) => x.code); return ok({ ok: true, countries: c }); }
+    if (s4 === 'recheck') return ok({ ok: true, countries: body?.countries ?? [] });
+    if (s4 === 'generate') { log('generated archive files of an Intelligence Hub monthly run', r.period); return ok({ ok: true, dataset_version: `${r.period}-r2`, files: [] }); }
+    return ok({ ok: true }); }
+  if (s2 === 'archive') { if (!s3) return ok({ items: mFiles.filter((f) => (!q.kind || f.kind === q.kind) && (!q.period || f.period === q.period)), runs: mRuns.map((r) => ({ id: r.id, period: r.period, status: r.status, finished_at: r.finished_at, dataset_version: r.stats.dataset_version, has_snapshot: r.has_snapshot })),
+      restore_note: 'Restoring an earlier version of the whole database is done from database backups.' });
+    const f = mFiles.find((x) => x.id === s3); if (!f) return bad(404, 'not_found');
+    if (s4 === 'text') return ok({ id: f.id, title: f.title, filename: f.filename, kind: f.kind, truncated: false, text: 'Sample text. In the demo no file is stored; on the server this shows the protocol, the codebook, a monthly report or a run log.' });
+    return { ok: true, status: 200, blob: new Blob(['Sample file. The demo stores nothing.\n'], { type: 'text/plain' }), name: `sample-${f.filename}.txt` }; }
+  if (s2 === 'compare') { const a = mRuns.find((r) => r.id === q.a), b = mRuns.find((r) => r.id === q.b); if (!a || !b) return bad(404, 'not_found');
+    return ok({ a: { id: a.id, period: a.period, dataset_version: a.stats.dataset_version, total: 41 }, b: { id: b.id, period: b.period, dataset_version: b.stats.dataset_version, total: 46 }, counts: { added: 6, changed: 3, removed: 1, unchanged: 37 },
+      added: records.slice(0, 3).map((r) => ({ id: r.id, country: r.country, title: r.title, type: 'record' })), changed: records.slice(3, 5).map((r) => ({ id: r.id, country: r.country, title: r.title, type: 'record' })), removed: [{ id: id(), country: 'AL', title: 'Sample: candidate that was approved', type: 'proposal' }],
+      note: 'Sample figures.' }); }
+  return bad(404, 'not_found');
+}
+
+// ---------------------------------------------------------------- verification centre (sample checks; nothing is fetched in the demo)
+const vRun = { id: id(), kind: 'baseline', label: 'Sample: baseline verification', period: null, status: 'completed', scope: { all: true }, progress: {}, error: null, requested_by: 'demo', engine: 'verify-engine 1.0', created_at: ago(30), started_at: ago(30), finished_at: ago(28),
+  stats: { records: { assessed: 2, by_outcome: { verified_primary: 1, access_blocked: 1 } }, institutions: { assessed: 0, by_outcome: {} }, source_checks: { total: 2, distinct_urls: 2, content_retrieved: 1, by_method: { http: 2 } }, ai: { calls: 1, cost_usd: 0.004, cost_estimated: true } } };
+const vRuns = [vRun];
+const vChecks = new Map(), vHistory = new Map();
+let vCheckId = 1;
+const vCheck = (o) => ({ id: vCheckId++, run_label: vRun.label, run_kind: 'baseline', source_role: 'official', source_tier: 1, method: 'http', http_status: 200, access: 'ok', content_retrieved: true, text_chars: 5400, sha256: 'sample'.padEnd(64, '0'), page_title: 'Sample: official page',
+  document_identified: true, checked_at: ago(29), process: 'verify-engine 1.0', final_url: null, ...o });
+function vSeed(p, i) {
+  if (vHistory.has(p.id)) return;
+  const url = `https://example.org/sample-source-${i + 1}`;
+  const good = i % 2 === 0;
+  const k = good ? vCheck({ url, outcome: 'supports', outcome_reason: 'Sample: supported with quotes: title, status', claims: [{ field: 'title', claimed: p.title, verdict: 'supported', quote: 'Sample: the words of the source that name the instrument', found: null, text_match: true },
+    { field: 'status', claimed: 'Sample status', verdict: 'supported', quote: 'Sample: the words of the source that state its status', found: null }] })
+    : vCheck({ url, outcome: 'access_blocked', outcome_reason: 'Sample: HTTP 403 to a plain request', http_status: 403, access: 'blocked_access', content_retrieved: false, text_chars: null, sha256: null, document_identified: null, claims: [] });
+  vChecks.set(p.id, [k]);
+  vHistory.set(p.id, [{ id: vCheckId++, run_label: vRun.label, run_kind: 'baseline', outcome: good ? 'verified_primary' : 'access_blocked', confidence_existence: good ? 'high' : 'none', confidence_status: good ? 'high' : 'none', confidence_implementation: 'not_assessed', check_ids: [k.id],
+    supported_fields: good ? ['title', 'status'] : [], unresolved_fields: good ? [] : ['title', 'status'], contradictions: [], proposed_corrections: {}, needs_human_review: !good, decided_by: 'verify-engine 1.0', created_at: ago(29),
+    summary: good ? 'Sample: an official primary source was retrieved and identified; title and status are supported with quotes.' : 'Sample: the source could not be retrieved (access refused). Nothing was verified.' }]);
+}
+const V_FILTERS = { unverified: ['Unverified', () => false], needs_review: ['Needs human review', (v) => v.needs_human_review], contradicted: ['Contradicted', (v) => v.outcome === 'contradicted'], outdated: ['Outdated', (v) => v.outcome === 'outdated'],
+  partially_verified: ['Partially verified', (v) => v.outcome === 'partially_verified'], primary_missing: ['Primary source missing', (v) => !v.outcome.startsWith('verified')], secondary_only: ['Secondary source only', (v) => v.outcome === 'secondary_only'],
+  access_blocked: ['Access blocked', (v) => v.outcome === 'access_blocked'], broken_link: ['Broken link', (v) => v.outcome === 'broken_link'], unable_to_verify: ['Unable to verify', (v) => v.outcome === 'unable_to_verify'],
+  verified: ['Verified', (v) => v.outcome.startsWith('verified')], recent: ['Recently rechecked', () => true] };
+function verificationDemo({ method, seg, q, body, me, ok, bad, log, proposals }) {
+  const s2 = seg[2], s3 = seg[3], s4 = seg[4];
+  const list = (q?.type ?? 'proposal') === 'proposal' ? proposals.filter((p) => p.action === 'create') : [];
+  list.forEach(vSeed);
+  const last = (p) => vHistory.get(p.id)?.[0];
+  if (s2 === 'runs' && !s3) return ok({ engine: 'verify-engine 1.0', ai: { enabled: false, providers: [] }, items: vRuns.map((r) => ({ ...r, decisions: 2, checks: 2 })) });
+  if (s2 === 'runs') { const r = vRuns.find((x) => x.id === s3); return r ? ok({ run: r, stats: r.stats }) : bad(404, 'not_found'); }
+  if (s2 === 'summary') return ok({ type: q.type ?? 'proposal', total: list.length, filters: Object.entries(V_FILTERS).map(([key, [label, test]]) => ({ key, label, n: list.filter((p) => test(last(p))).length })) });
+  if (s2 === 'subjects' && !s3) {
+    const items = list.filter((p) => !q.filter || V_FILTERS[q.filter]?.[1](last(p))).filter((p) => (!q.country || (p.country ?? 'INT') === q.country) && (!q.target || p.target_type === q.target) && (!q.q || p.title.toLowerCase().includes(q.q.toLowerCase())))
+      .map((p) => { const v = last(p); return { id: p.id, title: p.title, country: p.country, country_name: p.country_name ?? p.country, target_type: p.target_type, kind: p.kind, proposal_status: p.status, outcome: v.outcome, confidence_existence: v.confidence_existence,
+        confidence_status: v.confidence_status, confidence_implementation: v.confidence_implementation, needs_human_review: v.needs_human_review, summary: v.summary, decided_by: v.decided_by, verified_at: v.created_at, checks: v.check_ids.length, contradictions: 0 }; });
+    return ok({ type: q.type ?? 'proposal', items, total: items.length, page: 1, pageSize: 50 });
+  }
+  if (s2 === 'subjects') {
+    const p = proposals.find((x) => x.id === s4);
+    if (!p) return bad(404, 'not_found');
+    vSeed(p, proposals.indexOf(p));
+    const checks = vChecks.get(p.id), history = vHistory.get(p.id);
+    return ok({ type: 'proposal', subject: { id: p.id, title: p.title, country: p.country, country_name: p.country_name ?? p.country, kind: p.kind, target_type: p.target_type, status: p.status, state: null, fields: p.fields, snapshot: null, review_reasons: p.review_reasons ?? [],
+      verification_outcome: history[0].outcome, verification_at: history[0].created_at }, claims: [{ field: 'title', claimed: p.title }, { field: 'status', claimed: 'Sample status' }],
+      sources: checks.filter((k, i, a) => a.findIndex((x) => x.url === k.url) === i).map((k) => ({ url: k.url, role: k.source_role, tier: k.source_tier })), latest: history[0], history, checks });
+  }
+  if (s2 === 'checks') return ok({ id: Number(s3), url: 'https://example.org/sample-source', final_url: null, sha256: null, available: false, text: null, quotes: [] });
+  if (method !== 'POST') return bad(404, 'not_found');
+  if (s2 === 'recheck') {
+    const n = (body?.proposal_ids ?? []).length || list.filter((p) => (body?.countries ?? []).includes(p.country ?? 'INT')).length;
+    if (!n) return bad(400, 'invalid');
+    vRuns.unshift({ ...vRun, id: id(), kind: 'recheck', label: body.label || 'Sample: recheck', status: 'queued', requested_by: me.name, created_at: ago(0), started_at: null, finished_at: null, stats: {} });
+    log('started a Hub verification recheck', `${n} subject(s)`);
+    return ok({ id: vRuns[0].id, subjects: n, started: false }, 202);
+  }
+  const p = proposals.find((x) => x.id === body?.subject?.id);
+  if (!p) return bad(404, 'not_found');
+  vSeed(p, proposals.indexOf(p));
+  const history = vHistory.get(p.id);
+  if (s2 === 'manual-check') {
+    if (!/^https?:\/\//.test(body.url ?? '') || (body.note ?? '').trim().length < 5) return bad(400, 'invalid');
+    // The demo fetches nothing, so a manual check here is recorded as not retrieved and supports nothing — as on the server when a page cannot be read.
+    const k = vCheck({ url: body.url, method: 'manual', process: me.name, run_label: 'Sample: manual checks', run_kind: 'manual', outcome: 'access_blocked', access: 'error', http_status: null, content_retrieved: false, text_chars: null, sha256: null, document_identified: null, claims: [], checked_at: ago(0),
+      outcome_reason: `Sample: the demo does not fetch pages, so this check supports nothing. Checked by ${me.name}. Note: ${body.note}` });
+    vChecks.get(p.id).unshift(k);
+    history.unshift({ ...history[0], id: vCheckId++, check_ids: [...history[0].check_ids, k.id], decided_by: me.name, created_at: ago(0), run_label: 'Sample: manual checks', run_kind: 'manual', needs_human_review: true });
+    log('recorded a manual source check (Hub verification)', p.title);
+    return ok({ check_id: k.id, run_id: vRun.id, outcome: 'access_blocked', access: 'error', content_retrieved: false, discarded: [], decision: history[0].outcome });
+  }
+  if (s2 === 'resolve') {
+    if ((body.note ?? '').trim().length < 5) return bad(400, 'invalid');
+    history.unshift({ ...history[0], id: vCheckId++, decided_by: me.name, created_at: ago(0), run_label: 'Sample: manual checks', run_kind: 'manual', needs_human_review: !body.resolved, summary: `${body.resolved ? 'Marked resolved' : 'Marked unresolved'} by ${me.name}: ${body.note}` });
+    log(body.resolved ? 'marked a Hub verification resolved' : 'marked a Hub verification unresolved', p.title);
+    return ok({ id: history[0].id, run_id: vRun.id, outcome: history[0].outcome, needs_human_review: !body.resolved });
+  }
+  return bad(404, 'not_found');
 }

@@ -2,12 +2,12 @@
   "common": {
     "eyebrow": "Intelligence Hub",
     "inDevelopment": "In development",
-    "devNote": "The Intelligence Hub is in development. Only records verified by our editors appear here, so coverage is still being built and is uneven between countries.",
+    "devNote": "The Intelligence Hub is in development. It shows published records only, each with its own verification label; records that have not been checked against the primary source say so. Coverage is still being built and is uneven between countries.",
     "loading": "Loading…",
     "error": "This could not be loaded. Please try again later.",
     "offline": "The Intelligence Hub database is not connected in this build.",
-    "noVerified": "No verified information yet",
-    "noVerifiedNote": "Nothing about this has been verified and published yet. This is not a finding that no regulation exists.",
+    "noVerified": "No verified records yet",
+    "noVerifiedNote": "Nothing about this has been checked and published yet. This is not a finding that no regulation exists.",
     "noneIdentified": "No regulation identified",
     "seeMethodology": "How this is defined",
     "methodologyLink": "Methodology",
@@ -40,7 +40,7 @@
     "copied": "Link copied",
     "download": "Download",
     "print": "Print or save as PDF",
-    "aiLabel": "Analysis — drafted by AI from the sources, checked by an editor",
+    "aiLabel": "AI-assisted analysis, drafted from the sources",
     "editorLabel": "Analysis — written by an editor",
     "mixedLabel": "Analysis — drafted by AI, edited by an editor",
     "officialBlock": "From the official sources",
@@ -78,7 +78,7 @@
       "unknown": "Not recorded",
       "eu": "EU law applies",
       "none_recorded": "None recorded",
-      "no_information": "No verified information yet",
+      "no_information": "No published records yet",
       "none_identified": "No regulation identified",
       "none_exists": "No regulation exists (official source)",
       "status_uncertain": "Exists, status uncertain"
@@ -89,19 +89,23 @@
     "items": [
       [
         "overview",
-        "Overview"
+        "Dashboard"
       ],
       [
         "countries",
         "Countries"
       ],
       [
+        "atlas",
+        "World map"
+      ],
+      [
         "regulations",
-        "Regulations"
+        "Laws & regulations"
       ],
       [
         "policies",
-        "Policies & Strategies"
+        "Policies & strategies"
       ],
       [
         "institutions",
@@ -112,8 +116,16 @@
         "Developments"
       ],
       [
+        "compare",
+        "Compare"
+      ],
+      [
         "implementation",
         "Implementation"
+      ],
+      [
+        "calendar",
+        "Calendar"
       ],
       [
         "international",
@@ -124,24 +136,12 @@
         "Sectors"
       ],
       [
-        "compare",
-        "Compare"
-      ],
-      [
-        "calendar",
-        "Calendar"
-      ],
-      [
-        "atlas",
-        "Atlas"
-      ],
-      [
         "reports",
         "Reports"
       ],
       [
         "ask",
-        "Ask"
+        "Ask (in build)"
       ],
       [
         "methodology",
@@ -157,13 +157,13 @@
     "records": "Records",
     "institutions": "Institutions",
     "developments": "Developments",
-    "none": "No verified results for this search yet.",
+    "none": "No published records match this search yet.",
     "semantic": "Includes meaning-based matches across languages.",
     "title": "Search results"
   },
   "watch": {
     "title": "Your watchlist",
-    "note": "Saved in this browser only. We do not keep accounts, so nothing is sent to us.",
+    "note": "Saved in this browser only; nothing is sent to us. To follow a country across devices, use the Follow button on its profile with a free reader account.",
     "follow": "Follow",
     "following": "Following",
     "empty": "Follow countries and save records to find them here.",
@@ -171,14 +171,14 @@
     "records": "Saved records",
     "searches": "Saved searches",
     "saveSearch": "Save this search",
-    "alerts": "E-mail alerts for followed countries — in build",
+    "alerts": "Real-time alerts are in build",
     "remove": "Remove"
   },
   "overview": {
-    "title": "Global AI governance at a glance",
-    "lede": "A research database of AI laws, strategies, institutions and their implementation, built for every country in the world. Every figure below is calculated from records our editors have verified against official sources.",
-    "indicatorsTitle": "Verified indicators",
-    "indicatorsNote": "Counts of countries with at least one verified, published record that meets the definition. A country without a record may still have one we have not verified yet.",
+    "title": "Dashboard",
+    "lede": "Indicators, map, stages and upcoming milestones, computed from the published records. The Hub is in development; each record carries its own verification label.",
+    "indicatorsTitle": "Indicators by country",
+    "indicatorsNote": "Counts of countries with at least one published record that meets the definition, out of all countries in the database. A country without a record may still have an instrument that has not been recorded yet.",
     "developmentsTitle": "New developments",
     "d7": "last 7 days",
     "d30": "last 30 days",
@@ -187,17 +187,18 @@
     "latestTitle": "Latest developments",
     "latestEmpty": "No verified developments yet.",
     "upcomingTitle": "Upcoming milestones",
-    "upcomingEmpty": "No verified upcoming milestones yet.",
+    "upcomingEmpty": "No upcoming milestones are recorded yet.",
     "recentTitle": "Recently updated profiles",
     "highlightsTitle": "Highlights",
-    "highlightsNote": "Observations generated automatically from verified records by fixed rules. Each one links to the records behind it.",
-    "highlightsEmpty": "No highlights yet: they appear as verified records accumulate.",
+    "highlightsNote": "Observations generated automatically from published records by fixed rules. Each one links to the records behind it.",
+    "highlightsEmpty": "No highlights yet: they appear as records accumulate.",
     "stagesTitle": "Development stage of AI-specific legislation",
     "allDevelopments": "All developments",
     "calendar": "Calendar",
-    "totals": "{records} verified records · {institutions} institutions · {sources} monitored sources",
+    "totals": "{records} published records · {institutions} institutions · {sources} monitored sources",
     "lastCrawl": "Last source check",
-    "lastVerified": "Last verification"
+    "lastVerified": "Last editorial approval",
+    "ofCountries": "of {n} countries"
   },
   "map": {
     "label": "World map of AI governance",
@@ -217,26 +218,38 @@
     "has": "Recorded",
     "hasNot": "Not recorded",
     "outside": "Outside the selected group",
-    "noData": "No verified information yet",
+    "noData": "No published records yet",
     "euApplies": "EU AI law applies directly",
-    "hint": "Select a country to open its profile. The full list of countries is below the map.",
+    "hint": "Select a country to see its value; select it again, or use the link, to open its profile.",
     "legend": "Legend",
-    "tooltipRecords": "{n} verified records"
+    "tooltipRecords": "{n} published records",
+    "metric": "Colour the map by",
+    "keys": "Use the arrow keys to move between jurisdictions and Enter to open a profile.",
+    "metrics": {
+      "law": "AI-specific law status",
+      "strategy": "National AI strategy",
+      "records": "Published records",
+      "verified": "Primary-source verification",
+      "monitoring": "Monitoring coverage"
+    },
+    "openProfile": "Open profile",
+    "listTitle": "Show as a list ({n} jurisdictions with published records)",
+    "listRest": "{n} jurisdictions have no published records yet and are not listed here."
   },
   "countries": {
     "title": "Countries",
-    "lede": "Every country has a profile, from the first day. How deeply we have researched it so far is shown by its coverage score — not how much it regulates.",
+    "lede": "Every jurisdiction in the database has a profile from the first day. A profile with few or no records means little has been recorded so far, not that the country regulates little.",
     "filter": "Find a country",
     "region": "Region",
     "stage": "Stage",
-    "records": "Verified records",
+    "records": "Published records",
     "coverage": "Coverage",
     "updated": "Updated",
     "allRegions": "All regions"
   },
   "profile": {
     "titleSuffix": "AI governance profile",
-    "descTemplate": "{name}: AI laws, strategies, institutions, implementation and international commitments, from verified official sources — aipolicy Intelligence Hub.",
+    "descTemplate": "{name}: AI strategy, legislation, institutions, implementation and sources, each record with its verification status — aipolicy Intelligence Hub (in development).",
     "region": "Region",
     "groups": "Member of",
     "stage": "Development stage of AI-specific legislation",
@@ -259,15 +272,15 @@
     "gaps": "Known gaps",
     "researchNote": "Research note",
     "briefing": "Intelligence briefing",
-    "briefingNote": "Drafted by AI from the verified records listed, checked and published by an editor. Data as of {date}.",
+    "briefingNote": "Drafted by AI from the published records listed and published by an editor. Data as of {date}.",
     "briefingRefs": "Records cited",
     "sections": {
       "legal": "Legislation and regulation",
       "eu": "EU law that applies directly",
-      "policy": "National AI strategies and policies",
+      "policy": "Other policies and frameworks",
       "research": "Research and innovation (not regulation)",
       "institutions": "Institutions and governance actors",
-      "implementation": "Implementation and enforcement",
+      "implementation": "Implementation tracker",
       "enforcement": "Enforcement actions and court decisions",
       "discussion": "Political and institutional discussion",
       "consultation": "Consultations",
@@ -275,7 +288,11 @@
       "sectors": "AI governance by sector",
       "chronology": "Chronology",
       "findings": "Research findings",
-      "euNational": "{name}: national measures under EU AI law"
+      "euNational": "{name}: national measures under EU AI law",
+      "strategy": "National AI strategy",
+      "sources": "Sources and verification",
+      "developments": "Latest developments",
+      "more": "International, debate and sectors"
     },
     "euNote": "As an EU member state, {name} is bound by EU regulations such as the AI Act directly. They are recorded once, under the European Union.",
     "discussionNote": "Each item is labelled by whose position it is. Official government positions are kept apart from political commentary, stakeholder opinion and media reporting.",
@@ -299,9 +316,64 @@
     "noTargets": "No measurable targets recorded.",
     "findingsNote": "When no record exists, researchers record what the search found. These findings are different and are never merged:",
     "sectorsEmpty": "No sector-specific records yet.",
+    "news": "Latest news",
+    "newsNote": "Recent AIPolicy News articles about {name}. News articles are journalism, not Hub records.",
     "notFound": "This country is not in the database.",
     "euNationalNote": "What {name} itself has done in relation to EU AI law: national implementing laws, the authorities it designated, national sandboxes, guidance and parliamentary debate. Recorded under {name}, separately from the EU regulation.",
-    "euNationalEmpty": "No national measure of {name} linked to EU AI law has been verified yet. This is not a finding that there is none."
+    "euNationalEmpty": "No national measure of {name} linked to EU AI law has been recorded yet. This is not a finding that there is none.",
+    "overviewTitle": "Overview",
+    "tocLabel": "Sections of this profile",
+    "strip": {
+      "legal": "Legal instruments",
+      "strategy": "National AI strategies",
+      "policy": "Other policies",
+      "institutions": "Institutions",
+      "verified": "Verification coverage",
+      "verifiedValue": "{x} of {y} records verified against a primary source"
+    },
+    "followAccount": "Follow {name}",
+    "followingAccount": "Following",
+    "followSignIn": "Sign in to follow {name}",
+    "followNote": "Following adds this country to the e-mail update of your free reader account. Real-time alerts are in build.",
+    "followLimit": "You have reached the limit of followed countries and topics.",
+    "followFailed": "This could not be saved. Please try again.",
+    "pin": "Pin on this device",
+    "pinned": "Pinned on this device",
+    "allInExplorer": "All {n} in the policy explorer",
+    "allDevelopments": "All {n} developments for this country",
+    "legalNote": "Each instrument shows its type, its precise legal status, the dates that are recorded and the result of its latest verification. A draft or bill is a proposal and is never shown as law.",
+    "rolesLabel": "Recorded roles",
+    "rolesNone": "no role linked to an instrument yet",
+    "roles": {
+      "responsible": "responsible body",
+      "issuer": "issuer",
+      "supervisor": "supervisor",
+      "enforcer": "enforcer",
+      "consulted": "consulted"
+    },
+    "implementationNote": "Adoption is not implementation. The state of each instrument is derived only from recorded milestones and implementation steps. Where nothing is recorded the state is \"Not assessed\"; no percentage is calculated.",
+    "tracker": {
+      "instrument": "Instrument",
+      "status": "Legal status",
+      "state": "Implementation",
+      "evidence": "Recorded evidence",
+      "none": "Nothing recorded",
+      "seeRecord": "See the record",
+      "empty": "No adopted instrument is recorded yet, so there is nothing to track."
+    },
+    "chronologyNote": "Built only from the dates recorded on the instruments above, oldest first. An instrument without a recorded date does not appear.",
+    "chronologyEmpty": "No dated instrument is recorded yet.",
+    "sourcesNote": "The sources behind this profile, with the result of the latest check of each and the passage that supports the record where one was found. Primary official sources are listed apart from secondary ones.",
+    "sources": {
+      "primary": "Primary official sources checked",
+      "secondary": "Secondary sources checked",
+      "nonePrimary": "No primary source has been checked for this country yet.",
+      "noneSecondary": "No secondary source has been checked for this country yet.",
+      "listed": "All sources cited by the records ({n})",
+      "listedNote": "Sources recorded as evidence for the records of this country. Being listed here does not mean a source has been re-checked: the checks are shown above.",
+      "noneListed": "No source is recorded yet.",
+      "listedMore": "Showing {n} of {m}; every record page lists its own sources."
+    }
   },
   "record": {
     "notFound": "This record is not available.",
@@ -366,7 +438,7 @@
       "related": "is related to"
     },
     "evidence": "Evidence",
-    "evidenceNote": "Every fact above is backed by at least one source. Quotes are verbatim; “found in text” means our system matched the quote word for word in the retrieved document.",
+    "evidenceNote": "Passages recorded as evidence for this record when it was entered. Quotes are verbatim; \"found in text\" means our system matched the quote word for word in the retrieved document. Whether the sources were re-checked is shown under Verification above.",
     "ev": {
       "field": "Supports",
       "source": "Source",
@@ -395,7 +467,7 @@
   },
   "lists": {
     "regulations": {
-      "title": "Global regulations",
+      "title": "Laws and regulations",
       "lede": "AI-specific laws and regulations, AI provisions in wider laws, bills, decrees, executive orders, guidance and binding decisions — with their exact legal status."
     },
     "policies": {
@@ -406,7 +478,7 @@
     "filters": {
       "country": "Country",
       "group": "Region or organisation",
-      "status": "Status",
+      "status": "Legal status",
       "type": "Type",
       "sector": "Sector",
       "theme": "Theme",
@@ -416,15 +488,23 @@
       "ai": "Relation to AI",
       "since": "From",
       "until": "To",
-      "q": "Keywords",
+      "q": "Search in titles and summaries",
       "sort": "Sort",
       "sortDate": "Latest first",
       "sortTitle": "Title",
       "sortUpdated": "Recently updated",
       "category": "Type of development",
-      "institution": "Institution"
+      "institution": "Institution",
+      "region": "Region",
+      "outcome": "Verification outcome",
+      "implementation": "Implementation state",
+      "yearAdopted": "Year adopted",
+      "yearPublished": "Year published",
+      "yearInForce": "Year in force",
+      "sortCountry": "Country",
+      "sortVerified": "Most recently verified"
     },
-    "empty": "No verified records match these filters yet."
+    "empty": "No published records match these filters yet."
   },
   "institutions": {
     "title": "Institutions",
@@ -432,13 +512,16 @@
     "type": "Type",
     "records": "Linked records",
     "notFound": "This institution is not available.",
+    "registryNote": "This directory lists institutions and the policy instruments linked to them. Reported incidents of AI bias are recorded separately, in the",
+    "registryLink": "aipolicy Registry",
+    "registryAfter": ", which is in development.",
     "legalBasis": "Legal basis",
     "established": "Established",
     "title2": "Institution"
   },
   "developments": {
     "title": "Global developments",
-    "lede": "A continuously updated feed of verified AI governance developments: new bills and laws, consultations, guidance, enforcement, court decisions, strategies, institutions and agreements.",
+    "lede": "A dated feed of AI governance developments: new bills and laws, consultations, guidance, enforcement, court decisions, strategies, institutions and agreements. The main feed shows only developments whose record is verified.",
     "event": "Event",
     "published": "Reported",
     "significance": [
@@ -449,7 +532,17 @@
     "status": "Status after",
     "confidence": "Confidence",
     "grade": "Source grade",
-    "record": "Record"
+    "record": "Record",
+    "modeLabel": "Which developments to show",
+    "modeVerified": "Verified only",
+    "modeAll": "All recorded",
+    "modeVerifiedNote": "Showing developments whose record is verified against a primary source or by several independent sources; each item says which.",
+    "modeAllNote": "Showing every recorded development. Each carries the verification label of its record; those not yet verified should be treated as under review.",
+    "emptyVerified": "No verified developments yet.",
+    "hidden": "{n} more developments are recorded but not yet verified; choose \"All recorded\" to see them with their labels.",
+    "noRecord": "No linked record: not yet verified against the primary source",
+    "recorded": "Recorded",
+    "eventUnknown": "event date not recorded"
   },
   "implementation": {
     "title": "Implementation tracker",
@@ -460,7 +553,14 @@
     "unconfirmed": "passed, not confirmed",
     "updates": "Implementation steps",
     "enforcement": "Enforcement or court records",
-    "empty": "No adopted AI laws with verified records yet."
+    "empty": "No adopted AI laws are recorded yet.",
+    "status": {
+      "scheduled": "scheduled",
+      "met": "met",
+      "missed": "missed",
+      "delayed": "delayed",
+      "cancelled": "cancelled"
+    }
   },
   "international": {
     "title": "International governance",
@@ -469,8 +569,8 @@
     "commitments": "Country commitments",
     "organisations": "Organisations and groupings",
     "members": "{n} members",
-    "emptyAgreements": "No verified agreements yet.",
-    "emptyCommitments": "No verified commitments yet."
+    "emptyAgreements": "No agreements are recorded yet.",
+    "emptyCommitments": "No commitments are recorded yet."
   },
   "sectors": {
     "title": "Sectoral intelligence",
@@ -484,7 +584,7 @@
   },
   "compare": {
     "title": "Compare countries and regions",
-    "lede": "Side by side, dimension by dimension, from verified records. Each value links to the records behind it. No ranking is calculated.",
+    "lede": "Side by side, dimension by dimension, from the published records. Verification coverage is shown first, so you can see how far each column has been checked. No ranking is calculated.",
     "countries": "Countries",
     "regions": "Regions",
     "add": "Add",
@@ -494,7 +594,7 @@
     "pick": "Choose at least one country or region.",
     "dimension": "Dimension",
     "share": "{n} of {of}",
-    "withInfo": "With verified information",
+    "withInfo": "With published records",
     "stageDist": "Stages",
     "convergence": "Convergence and divergence",
     "convergenceLabel": "Analysis — computed from recorded features, not a judgement",
@@ -503,19 +603,24 @@
     "different": "Most different pairs",
     "shared": "Shared features",
     "trends": "Trends over time",
-    "trendsNote": "Verified records per year by governance theme.",
+    "trendsNote": "Published records per year by governance theme.",
     "noTrends": "Not enough dated records yet to show trends.",
     "noClusters": "Not enough recorded features yet to compare approaches.",
     "table": "Show as a table",
     "year": "Year",
-    "records": "Records"
+    "records": "Records",
+    "pickHint": "Two or three countries read best, especially on a phone. Up to six can be compared.",
+    "noRanking": "The order of the columns is the order in which you added the countries. Nothing here is a score or a ranking.",
+    "legend": "What each dimension means",
+    "verifiedCell": "{x} of {y} records verified against a primary source",
+    "unresolvedCell": "{n} with an unresolved verification case"
   },
   "calendar": {
     "title": "AI regulation calendar",
-    "lede": "Upcoming compliance deadlines, entry-into-force and application dates, consultation deadlines, votes and reviews, from verified records.",
+    "lede": "Upcoming compliance deadlines, entry-into-force and application dates, consultation deadlines, votes and reviews, from the published records.",
     "from": "From",
     "to": "To",
-    "empty": "No verified milestones in this period.",
+    "empty": "No milestones are recorded in this period.",
     "kinds": {
       "entry_into_force": "Entry into force",
       "applicability": "Application date",
@@ -530,8 +635,8 @@
     }
   },
   "atlas": {
-    "title": "AI governance atlas",
-    "lede": "How countries, institutions, laws and international agreements connect. Drag to explore; the list below the graph shows the same connections.",
+    "title": "World map",
+    "lede": "One metric at a time, from the published records: national AI strategy, AI-specific law status, records, primary-source verification or monitoring coverage. No composite score, no ranking.",
     "filter": "Country",
     "allCountries": "All countries",
     "list": "Connections as a list",
@@ -542,11 +647,16 @@
       "institution": "Institution",
       "framework": "International framework"
     },
-    "empty": "No verified connections yet."
+    "empty": "No connections are recorded yet.",
+    "mapTitle": "Map",
+    "mapNote": "Choose what the colour shows. The legend and the definition under the map change with it; the same values are available as a list.",
+    "graphTitle": "Connections",
+    "graphNote": "How countries, institutions, instruments and international agreements are linked in the published records, as a graph with the same links as a list.",
+    "graphOpen": "Load the connections graph"
   },
   "reports": {
     "title": "Research reports",
-    "lede": "Build a structured report from verified records: choose countries, regions, sectors and a period. Every report states its method, coverage limits, references and the time the data was extracted.",
+    "lede": "Build a structured report from the published records: choose countries, regions, sectors and a period. Every report states its method, coverage limits, references and the time the data was extracted.",
     "countries": "Countries",
     "regions": "Regions",
     "sectors": "Sectors",
@@ -566,13 +676,13 @@
     "limits": "Coverage limitations",
     "references": "References",
     "comparison": "Comparison",
-    "noRecords": "No verified records yet (no information found — not a finding of no regulation).",
+    "noRecords": "No published records yet (no information found — not a finding of no regulation).",
     "pick": "Choose at least one country, region or sector."
   },
   "ask": {
     "title": "Ask Intelligence Hub",
     "badge": "In build",
-    "lede": "A research assistant that answers questions from our verified records and the official documents behind them, with a citation for every factual statement.",
+    "lede": "A research assistant, in build, designed to answer questions from the published records and the official documents behind them, with a citation for every factual statement.",
     "notice": "This assistant is in build. It is not part of any subscription. Check every answer against the sources it cites.",
     "label": "Your question",
     "placeholder": "For example: Which countries in the Western Balkans have a national AI strategy?",
@@ -595,35 +705,326 @@
   },
   "methodology": {
     "title": "Methodology",
-    "lede": "How the Intelligence Hub collects, verifies, classifies and counts. Every indicator on this site is computed from verified records by the rules on this page.",
+    "lede": "How the Intelligence Hub is designed to find, verify, classify and count. The Hub is in development: this page describes the method as built, and says where a part has not yet run.",
     "toc": "On this page",
-    "how": "How a record is made",
-    "howSteps": [
-      "Official sources are monitored automatically: government and regulator websites, parliaments, official gazettes, courts and international organisations. Robots.txt and site terms are respected; nothing behind a login or paywall is collected.",
-      "Each new or changed document is read by a language model that proposes structured facts. Every fact must come with a verbatim quote from the document; facts without a quote found word for word are removed automatically.",
-      "An editor compares the proposal side by side with the original document and approves, corrects or rejects it. New laws, changes of legal status and uncertain classifications always need a person.",
-      "Approved records keep every previous version, the reason for each change and the sources behind each field.",
-      "Official pages of published records are re-read regularly; a change produces a new proposal, never a silent overwrite."
-    ],
-    "aiTitle": "What is AI-generated",
-    "aiText": "Summaries, key provisions and implications are drafted by AI from the source documents and checked by an editor; they are labelled on every page and are not the legal text. Translations are machine translations unless stated otherwise; the original-language text is authoritative. Briefings and answers from the assistant are generated from verified records and cite them.",
+    "aiTitle": "What is AI-assisted",
     "indicators": "Indicators",
     "institutionRule": "Dedicated AI supervisory institution",
     "stages": "Development stages",
-    "statuses": "Legal status",
+    "statuses": "Status vocabulary",
     "statusesNote": "Adoption is not entry into force, and entry into force is not full applicability.",
     "grades": "Source grades",
     "gradesNote": "A grade describes the kind of source, not whether a fact is certain. Legal status is only ever established from official sources.",
     "findings": "When nothing is recorded",
-    "coverage": "Coverage score",
     "regions": "Regions and groupings",
     "members": "{n} members",
     "limits": "Limits",
     "limitsList": [
-      "Coverage is incomplete and uneven: we research priority countries first and more often.",
-      "A country with few records is not a country with little regulation.",
-      "Indicators count countries, not the strength or quality of their rules. They are not rankings.",
-      "Sources in some languages and scripts are harder to monitor automatically; such gaps are recorded per country."
-    ]
+      "Coverage is incomplete and uneven. A jurisdiction with few or no records has been recorded less, not regulated less.",
+      "\"No record\" is never a finding that no regulation exists. Such a finding is recorded separately, with its source, and only after a documented search.",
+      "Verification is only as good as access to the source. Sources that block automated access, sit behind logins or have moved produce the outcomes \"source could not be accessed\" or \"source link broken\", not a verified record.",
+      "Verification confirms that a source states the recorded fact on the day it was checked. Law changes; the date of each check is shown so that its age can be judged.",
+      "Texts in languages we read through machine translation carry a higher risk of error in classification and in the choice of the supporting passage.",
+      "Implementation is the least well evidenced area: most records are \"not assessed\".",
+      "Sub-national law (states, provinces, cities) is recorded only for some jurisdictions and is not comprehensive.",
+      "The method has not been externally reviewed. Corrections are welcome and substantive changes are listed in the public changelog."
+    ],
+    "statusTitle": "Status of the Hub",
+    "statusText": [
+      "The Intelligence Hub is in development. The pipeline, the verification engine and the public pages described here are built; the database is being filled and checked, and coverage is incomplete and uneven.",
+      "100+ jurisdictions are in scope. That is the scope of the programme. It is not a count of what has been recorded: the number of jurisdictions with published records, and the number of records verified against a primary source, are shown live on the Hub's front page with their denominators.",
+      "The method has not been externally reviewed. It is built for peer review, and this page is written so that a reader can check each rule against the data."
+    ],
+    "discoveryTitle": "Discovery is not verification",
+    "discoveryText": [
+      "The Hub keeps two activities strictly apart. Discovery finds that something may exist. Verification confirms, in a retrieved source, what it is and what its legal status is. Something that was only discovered is never shown as a verified fact."
+    ],
+    "discoveryCols": [
+      [
+        "Discovery",
+        [
+          "Monitoring of official websites, gazettes, parliaments and regulators.",
+          "Indexes kept by international organisations, used as pointers to the original documents.",
+          "Press and specialist publications, used to notice a development.",
+          "Result: a candidate record in an internal review queue. Nothing in the queue is public."
+        ]
+      ],
+      [
+        "Verification",
+        [
+          "The cited source is retrieved again; a source that cannot be retrieved confirms nothing.",
+          "Each recorded fact is compared with the retrieved text, and the supporting passage is quoted.",
+          "The outcome is one of the labels defined below, stored with its date and the sources it rests on.",
+          "Result: a published record that carries its outcome, or a record that stays in the queue."
+        ]
+      ]
+    ],
+    "tiersTitle": "Source hierarchy",
+    "tiersText": [
+      "Sources are ranked by their authority for the fact in question, and the tier is decided by where the document is actually published, not by how an index describes it. A record is \"verified against a primary source\" only when a tier 1 source was retrieved and supports it. Lower tiers can corroborate: when two or more independent sources agree but no primary text confirms everything, the record is labelled \"verified by several independent sources\", which is a different and weaker label."
+    ],
+    "checkTitle": "What a single source check can find",
+    "checkText": "Each check of one source in one run ends in exactly one of these results. A source that was blocked, broken or not retrieved can never count as support.",
+    "outcomesTitle": "Verification outcomes",
+    "outcomesText": [
+      "After the sources of a record have been checked, the record receives one outcome. The label is shown wherever the record appears, with the date of that decision; it is never reduced to a single tick.",
+      "A record with no decision yet is labelled \"Not yet verified against the primary source\". Outcomes are kept as a history: a later run adds a new decision and does not overwrite the earlier one."
+    ],
+    "confidenceTitle": "Three separate confidences",
+    "confidenceText": [
+      "One number cannot say how sure we are about an instrument, because three different questions are involved. Each is assessed separately and each can be high, medium, low or none."
+    ],
+    "confidences": [
+      [
+        "Existence",
+        "That the instrument exists and is the document it is recorded as. Usually the first thing a primary source settles."
+      ],
+      [
+        "Legal status",
+        "That its recorded status (for example drafted, adopted, in force) is its current status. A source can confirm that a law exists without confirming that it is in force."
+      ],
+      [
+        "Implementation",
+        "That what is recorded about its implementation is correct. \"Not assessed\" when no implementation evidence has been examined, which is the usual case for a new record."
+      ]
+    ],
+    "statusesText": [
+      "Adoption is not entry into force, and entry into force is not full applicability. Every legal instrument carries exactly one status from the ordered list below, and separate dates for each step that is recorded. A date that is not recorded is left blank; dates are never estimated."
+    ],
+    "proposalRuleTitle": "A proposal is never shown as law.",
+    "proposalRule": "An instrument whose status is announced, under consultation, drafted, introduced or under legislative review is a proposal. It is counted as a draft, shown with a proposal label, excluded from every count of laws in force, and cannot colour a country as having adopted AI legislation.",
+    "statusCols": [
+      "Status",
+      "Stage",
+      "Meaning"
+    ],
+    "statusGroups": {
+      "pre": "Proposal",
+      "adopted": "Adopted, not yet in force",
+      "applies": "In force",
+      "ended": "No longer in force or abandoned"
+    },
+    "policyStatuses": "Strategies and policies use a shorter list:",
+    "implTitle": "Implementation states",
+    "implText": [
+      "The implementation state of an instrument is derived only from published milestones and implementation steps recorded for it. No percentage, score or estimate of progress is calculated."
+    ],
+    "statsTitle": "The live statistics",
+    "statsText": [
+      "The figures on the Hub's front page and in the app are computed by the database from published records each time they are requested, and cached for a few minutes. None is typed in by hand. Each is shown with its denominator."
+    ],
+    "statOf": "out of {what}",
+    "mapTitle": "World map metrics",
+    "mapText": "The map shows one metric at a time. Each is a category or a count; no composite score is calculated and countries are not ranked.",
+    "monthlyTitle": "Monthly monitoring",
+    "monthlyText": [
+      "The Hub is built to run a monitoring cycle on the first day of each month, covering the month that has just ended. For every jurisdiction the cycle is designed to work in this order."
+    ],
+    "monthlySteps": [
+      "Discovery: look for official sources of the jurisdiction that are not yet monitored.",
+      "Crawl: read the monitored sources again. New or changed documents become candidates in the internal review queue.",
+      "Verification: re-check the sources of every published record, record one result per source, and give each record a new verification outcome next to its earlier ones.",
+      "Collect and archive: count what changed during the cycle and archive the dataset of that month with a version number, so that an earlier state can be cited and compared."
+    ],
+    "monthlyNote": "A monitoring cycle publishes nothing by itself: candidates stay in the review queue. The automatic schedule is built and tested but has not yet run on the live service; the front page shows the date of the latest completed monitoring run and says so when there is none. That date is different from the \"last verified\" date of a single record.",
+    "aiParas": [
+      "AI is used to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. Program code, not the model, then checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed.",
+      "Summaries are labelled as AI-assisted wherever they appear, with whether an editor reviewed them. A summary is not the legal text. English titles of foreign-language documents may be machine translations and are marked; the original-language text is authoritative.",
+      "\"Ask aipolicy\" and real-time alerts are in build and are not offered as a service."
+    ],
+    "indicatorsText": "The dashboard and the comparison pages use the country-level indicators and groupings below. They are folded here to keep the page readable.",
+    "indicatorsOpen": "Country-level indicators"
+  },
+  "verify": {
+    "notVerified": "Not yet verified against the primary source",
+    "legendTitle": "What the verification labels mean",
+    "legendMore": "How verification works",
+    "implLegend": "Implementation states",
+    "implPrefix": "Implementation",
+    "impl": {
+      "planned": "Planned",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "delayed": "Delayed",
+      "not_assessed": "Not assessed"
+    },
+    "of": "of {n}",
+    "ofLabel": "out of {n} {what}",
+    "definition": "Definition",
+    "monitorRun": "Latest monitoring run",
+    "monitorNone": "No monitoring run has been completed yet",
+    "monitorPeriod": "cycle for {period}",
+    "monitorPartial": "completed in part",
+    "recordVerified": "Most recent record verification",
+    "recordVerifiedNone": "No record has been verified yet",
+    "datasetVersion": "Dataset version",
+    "monitorNote": "The monitoring run is the date the whole database was last re-checked against its sources. \"Last verified\" on a record is the date that single record was last checked. The two are different dates.",
+    "noneYet": "No verified records yet. Verification coverage will appear here once records are published.",
+    "noRecordsYet": "No published records yet.",
+    "checked": "Checked",
+    "retrieved": "retrieved",
+    "quoteLabel": "Quoted from the source",
+    "aiAssisted": "AI-assisted",
+    "seeEvidence": "See the evidence and verification history",
+    "statusUnknown": "Status not recorded",
+    "datesTitle": "Dates",
+    "datesEvent": "Event",
+    "datesDate": "Date",
+    "datesSource": "Evidence",
+    "dateBlank": "Not recorded",
+    "datesNote": "A blank date means it is not recorded. Dates are never estimated; a year or a month alone is shown when that is all the source states.",
+    "changesTitle": "Amendments and replacements",
+    "changesNone": "No amendment, replacement or successor is recorded for this instrument.",
+    "thisRecord": "This instrument",
+    "thisRecordLower": "this instrument",
+    "summaryTitle": "Summary",
+    "summaryNote": "This summary is not the legal text. The facts and quotations above come from the sources and take precedence.",
+    "summaryAiReviewed": "AI-assisted, reviewed by an editor",
+    "summaryAiUnreviewed": "AI-assisted, not individually reviewed by an editor",
+    "summaryMixed": "AI-assisted, edited by an editor",
+    "summaryEditor": "Written by an editor",
+    "sectionTitle": "Verification",
+    "confExistence": "Confidence that the instrument exists",
+    "confStatus": "Confidence in its recorded legal status",
+    "confImplementation": "Confidence in its recorded implementation",
+    "confLevels": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "none": "None",
+      "not_assessed": "Not assessed"
+    },
+    "supported": "Supported by a retrieved source",
+    "unresolved": "Not yet confirmed",
+    "checksTitle": "Sources checked",
+    "checksNone": "No source has been checked for this record yet. It is not yet verified against the primary source.",
+    "methods": {
+      "http": "Retrieved automatically",
+      "browser": "Retrieved with a browser",
+      "api": "Retrieved through an official interface",
+      "manual": "Checked by a person"
+    },
+    "earlierRun": "earlier run",
+    "redirected": "(the address redirected here)",
+    "historyTitle": "Verification history",
+    "historyNone": "No verification run has assessed this record yet.",
+    "runKinds": {
+      "baseline": "Baseline verification",
+      "monthly": "Monthly monitoring",
+      "manual": "Manual check",
+      "recheck": "Re-check"
+    },
+    "sourcesChecked": "{n} sources checked",
+    "editorial": "Editorial approval",
+    "approvedBy": {
+      "human": "Published by an editor",
+      "automatic": "Published by an automatic rule"
+    },
+    "approvedUnknown": "Not recorded",
+    "evidenceNone": "No source passage is recorded for this record yet.",
+    "sourcesChecked1": "1 source checked"
+  },
+  "landing": {
+    "pageTitle": "Global AI Policy Intelligence — aipolicy Intelligence Hub",
+    "description": "A source-based database of AI laws, strategies and institutions, in development and built to cover 100+ jurisdictions in scope. Every record shows its sources and its verification status.",
+    "title": "Global AI Policy Intelligence",
+    "lede": "A source-based database of AI laws, strategies and institutions, in development and built to cover 100+ jurisdictions in scope. Every record shows its sources and its verification status.",
+    "action": "Browse countries",
+    "statsTitle": "The database today",
+    "statsNote": "Counted from the published records at the moment this page opened. Each figure shows what it is counted out of; select \"Definition\" to see exactly what is counted.",
+    "emptyTitle": "No verified records yet.",
+    "emptyText": "The database holds no published records at the moment: records are still being checked against their primary sources. The figures below are therefore zero, not estimates.",
+    "verifyTitle": "Verification status of the records",
+    "verifyNote": "Every published record carries the result of its latest check. This is the split across all published records.",
+    "latestTitle": "Latest verified developments",
+    "latestNote": "Only developments whose record is verified appear here: against a primary source, or by several independent sources. The label on each item says which.",
+    "latestEmpty": "No verified developments yet.",
+    "latestUnderReview": "{n} recorded developments are not yet verified; they are in the full feed, labelled as such.",
+    "allDevelopments": "All developments",
+    "entryTitle": "Explore",
+    "entries": [
+      [
+        "countries/",
+        "Countries",
+        "A profile for every jurisdiction in the database: strategy, legislation, institutions, implementation and sources."
+      ],
+      [
+        "atlas/",
+        "World map",
+        "Colour the map by strategy, AI-specific law status, records, verification or monitoring coverage."
+      ],
+      [
+        "regulations/",
+        "Policy explorer",
+        "Filter laws, regulations, strategies and policies by country, status, year, theme and verification outcome; export as CSV."
+      ],
+      [
+        "compare/",
+        "Compare",
+        "Place countries side by side, dimension by dimension. No ranking is calculated."
+      ],
+      [
+        "developments/",
+        "Timeline",
+        "A dated feed of developments, by country, type and policy area."
+      ],
+      [
+        "institutions/",
+        "Institutions",
+        "Ministries, regulators, AI offices and committees, with their recorded roles."
+      ],
+      [
+        "methodology/",
+        "Methodology",
+        "Source tiers, verification labels, status vocabulary, monitoring and limits."
+      ]
+    ],
+    "finderTitle": "Find a country",
+    "finderLabel": "Country or jurisdiction",
+    "finderPlaceholder": "Type a name, for example Brazil",
+    "finderNone": "No jurisdiction with that name is in the database.",
+    "scopeTitle": "What the Hub is, and is not yet",
+    "scope": [
+      "The Intelligence Hub is being built as public infrastructure for following how artificial intelligence is governed: which strategies, laws and regulations exist, what legal status each has, which institutions are responsible, and what has been done to implement them.",
+      "It is in development. 100+ jurisdictions are in scope; that is the scope of the programme, not a count of what has been recorded. What has actually been recorded and verified is shown in the live figures above and nowhere else.",
+      "A record is published with the result of its latest check against its sources. Only a record confirmed in an official primary source is called \"verified against a primary source\"; every other record carries its own label, and a proposal is never presented as law."
+    ],
+    "inBuildTitle": "In build.",
+    "inBuild": "Real-time alerts and the \"Ask aipolicy\" research assistant are in build. They are not available as a service and are not part of any subscription."
+  },
+  "explorer": {
+    "tabsLabel": "Record kinds",
+    "tabs": [
+      [
+        "regulations",
+        "Laws and regulations",
+        "legal"
+      ],
+      [
+        "policies",
+        "Policies and strategies",
+        "policy"
+      ]
+    ],
+    "filters": "Filters",
+    "show": "Show {n} results",
+    "perPage": "{n} per page",
+    "qPlaceholder": "For example: transparency, procurement",
+    "yearPlaceholder": "YYYY",
+    "institutionHint": "Choose a country first",
+    "outcomeVerified": "Verified (primary source or several independent sources)",
+    "outcomeUnresolved": "Unresolved (blocked, broken, contradicted, outdated, not verifiable)",
+    "activeLabel": "Active filters",
+    "removeFilter": "Remove filter: {name}",
+    "csv": "Download this list as CSV",
+    "csvNote": "The CSV contains exactly the filtered list, with each record's verification outcome, and ends with a citation line and a link to the methodology.",
+    "caption": "Records matching the filters",
+    "cols": {
+      "instrument": "Instrument",
+      "status": "Legal status",
+      "dates": "Dates",
+      "verification": "Verification",
+      "implementation": "Implementation"
+    }
   }
 }

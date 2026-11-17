@@ -1,0 +1,9 @@
+---
+// The public Research library: research outputs released for publication (GET /v1/research/outputs).
+import LibraryShell from '../../components/research/LibraryShell.astro';
+import LibraryList from '../../components/research/LibraryList.jsx';
+import T from '../../content/research/library-ui.json';
+---
+<LibraryShell pageTitle={T.library.pageTitle} description={T.library.description} title={T.library.title} lede={T.library.lede} note={T.library.statusNote}>
+  <LibraryList client:load />
+</LibraryShell>

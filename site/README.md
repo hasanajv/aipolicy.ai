@@ -15,8 +15,10 @@ npm run preview   # serve dist/
 | Path | What it is |
 | --- | --- |
 | `src/layouts/BaseLayout.astro` | `<head>`, skip link, header, `<main id="main">`, footer, reading-progress bar, cookie notice |
-| `src/components/Header.astro` | Global header. Services dropdown on desktop; disclosure menu ≤ 860px (focus moves in, Esc closes, page behind is `inert`) |
-| `src/components/Footer.astro` | Global footer. 4th column = newsletter, or a page's `footer-status` slot (Alignment) |
+| `src/components/Header.astro` | Global header: the five pillars, About and Advisory, search, account, "Report AI bias". Disclosure menu ≤ 1120px (focus moves in and stays in, Esc closes, page behind is `inert`). Items: `src/content/navigation.json` |
+| `src/components/Footer.astro` | Global footer. Last column = newsletter, or a page's `footer-status` slot (Alignment) |
+| `src/components/home/*`, `src/content/home-web.json`, `src/styles/home.css` | Website home: pillar sequence, live blocks, case studies |
+| `src/styles/page-hero.css` | Shared page hero and buttons (see `../docs/DESIGN-SYSTEM.md`) |
 | `src/components/ArmPage.jsx` | Shared arm-page template (Registry, Research, Intelligence Hub, Advisory) |
 | `src/components/Logo.astro` / `Logo.jsx` | Code-drawn wordmark (geometry in `src/lib/logo.js`) |
 | `src/components/*Page.jsx`, `ReportBiasForm.jsx`, `HubSearch.jsx` | Preact islands for the interactive pages |
@@ -37,7 +39,7 @@ PUBLIC_API_BASE=https://api.aipolicy.ai npm run build
 ```
 
 Without it, Report Bias, Contact and the newsletter stay front-end only, as in the design references.
-Login (Auth) is not connected yet. Two small pages exist for the backend: `/registry/delete/` (delete a
+Reader accounts are free and passwordless: `/auth/` sends a sign-in link by e-mail, `/account/` holds saved items, followed countries and topics, and e-mail updates (API: `/v1/account`). Two small pages exist for the backend: `/registry/delete/` (delete a
 report with its reference ID) and `/newsletter/confirm/` (double opt-in). Their wording, and all error
 messages, are in `src/content/system-messages.json` and are a **draft awaiting approval**.
 

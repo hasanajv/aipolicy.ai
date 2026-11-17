@@ -22,7 +22,8 @@ services:
     build: { context: .., dockerfile: api/Dockerfile }   # project root, so the admin panel is built in
     restart: unless-stopped
     env_file: .env
-    environment: *db-env
+    environment: { <<: *db-env, HUB_STORAGE_DIR: /app/storage }
+    volumes: [hub_storage:/app/storage]   # Intelligence Hub files (monthly archive, verification evidence); shared with the worker
     ports: ["8787:8787"]
     depends_on: { db: { condition: service_healthy } }
   worker:   # collection, Intelligence Hub crawler and processing queue, AI drafting, Weekly Newsletter (nothing publishes without approval)
@@ -30,7 +31,8 @@ services:
     restart: unless-stopped
     command: ["node", "dist/worker.js"]
     env_file: .env
-    environment: *db-env
+    environment: { <<: *db-env, HUB_STORAGE_DIR: /app/storage }
+    volumes: [hub_storage:/app/storage]
     depends_on: { db: { condition: service_healthy } }
   backup:   # nightly database backup at 01:30 UTC, kept 30 days (restore: README, "Backups")
     image: postgres:17
@@ -57,3 +59,4 @@ services:
 volumes:
   pgdata:
   backups:
+  hub_storage:

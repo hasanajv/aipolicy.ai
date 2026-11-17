@@ -5,7 +5,7 @@
 <script>
   import { API_BASE, apiEnabled } from '../lib/api.js';
   if (apiEnabled) {
-    const body = JSON.stringify({ path: location.pathname + location.search, ref: document.referrer || undefined, app: document.documentElement.classList.contains('is-app') });
+    const body = JSON.stringify({ path: location.pathname + (location.pathname.startsWith('/account') ? '' : location.search) /* never send a sign-in link's one-time token */, ref: document.referrer || undefined, app: document.documentElement.classList.contains('is-app') });
     const url = `${API_BASE}/v1/collect`;
     try {
       if (!navigator.sendBeacon || !navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) {

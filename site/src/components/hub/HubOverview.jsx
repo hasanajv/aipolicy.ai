@@ -21,7 +21,7 @@ export default function HubOverview() {
           <div class="hb-tiles">
             <a class="hb-tile" href={`${HUB}/countries/`}><strong>{o.indicators.countries.value}</strong><span>{o.indicators.countries.label}</span></a>
             {TILES.map((k) => o.indicators[k] && (
-              <a class="hb-tile" href={`${HUB}/methodology/#ind-${k}`}><strong>{o.indicators[k].value}</strong><span>{o.indicators[k].label}</span><small>{T.common.seeMethodology}</small></a>
+              <a class="hb-tile" href={`${HUB}/methodology/#ind-${k}`}><strong>{o.indicators[k].value} <em class="hb-tile__of">{fill(O.ofCountries, { n: o.indicators.countries.value })}</em></strong><span>{o.indicators[k].label}</span><small>{T.common.seeMethodology}</small></a>
             ))}
           </div>
           <p class="hb-small hb-muted" style="margin:12px 0 0">{fill(O.totals, { records: o.totals.records, institutions: o.totals.institutions, sources: o.totals.sources })}
@@ -37,7 +37,7 @@ export default function HubOverview() {
 
         <section class="hb-section" aria-labelledby="ov-map">
           <h2 class="hb-h2" id="ov-map">{O.mapTitle}</h2>
-          <div class="hb-card"><WorldMap features={o.map} stages={o.stages} /></div>
+          <div class="hb-card"><WorldMap /></div>
         </section>
 
         <div class="hb-grid hb-grid--2 hb-section">

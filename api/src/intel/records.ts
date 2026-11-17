@@ -160,6 +160,17 @@ export async function applyProposal(outer: Db, proposalId: string, o: { actor: s
     else if (p.action === 'create' && rec.state === 'published') await addDevelopment(db, rec, { category: rec.kind === 'legal' ? (LEGAL_STATUSES[rec.status]?.group === 'pre' ? 'legislative_proposal' : 'new_legislation') : rec.kind === 'policy' ? 'strategy' : rec.kind === 'consultation' ? 'consultation' : rec.kind === 'court' ? 'court_decision' : rec.kind === 'enforcement' ? 'enforcement' : rec.kind === 'agreement' ? 'international' : rec.kind === 'discussion' ? 'debate' : 'report',
       headline: rec.title, event_on: rec.adopted_on ?? rec.introduced_on ?? rec.published_on ?? rec.announced_on, actor: o.actor, source_url: p.doc_url, document_id: p.document_id, grade: p.doc_grade });
   }
+  // The source checks and verification decisions made on the proposal follow it onto the record or institution it
+  // became, so the public page shows the same evidence the reviewer saw. Rows are added, never rewritten.
+  if (p.verification_outcome) {
+    const col = p.target_type === 'institution' ? 'institution_id' : 'record_id';
+    const table = p.target_type === 'institution' ? 'intel_institutions' : 'intel_records';
+    await db.query(`UPDATE intel_source_checks SET ${col} = $2 WHERE proposal_id = $1 AND ${col} IS NULL`, [p.id, targetId]);
+    await db.query(`INSERT INTO intel_record_verifications (run_id, ${col}, outcome, confidence_existence, confidence_status, confidence_implementation, check_ids, supported_fields, unresolved_fields, contradictions, proposed_corrections, summary, needs_human_review, decided_by, created_at)
+      SELECT run_id, $2, outcome, confidence_existence, confidence_status, confidence_implementation, check_ids, supported_fields, unresolved_fields, contradictions, proposed_corrections, summary, needs_human_review, decided_by, created_at
+      FROM intel_record_verifications WHERE proposal_id = $1 ORDER BY id`, [p.id, targetId]);
+    await db.query(`UPDATE ${table} SET verification_outcome = $2, verification_at = $3 WHERE id = $1`, [targetId, p.verification_outcome, p.verification_at]);
+  }
   await db.query(`UPDATE intel_proposals SET status = 'approved', reviewer = $2, decision_note = $3, auto = $4, decided_at = now(), target_id = coalesce(target_id, $5) WHERE id = $1`, [p.id, o.actor, o.note ?? null, !!o.automatic, targetId]);
   if (p.document_id) await db.query(`UPDATE intel_documents SET state = $2, record_id = coalesce(record_id, $3) WHERE id = $1 AND NOT EXISTS (SELECT 1 FROM intel_proposals x WHERE x.document_id = $1 AND x.status = 'pending')`, [p.document_id, publish ? 'published' : 'verified', p.target_type === 'record' ? targetId : null]);
   // A record verified from a page an external database (e.g. OECD STIP Compass) pointed to is linked back to that entry.

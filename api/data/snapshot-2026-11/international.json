@@ -1,0 +1,5139 @@
+{
+ "instruments": [
+  {
+   "id": "coe_ai_convention",
+   "name": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS No. 225)",
+   "type": "treaty",
+   "body": "Council of Europe",
+   "date_adopted": "2024-05-17",
+   "date_in_force": "",
+   "binding": "binding",
+   "summary": "First legally binding international AI treaty. Parties must ensure AI lifecycle activities are consistent with human rights, democracy and the rule of law; opened for signature in Vilnius on 5 September 2024; open to non-European states.",
+   "url": "https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence",
+   "membership_source_url": "https://www.coe.int/en/web/conventions/full-list?module=signatures-by-treaty&treatynum=225",
+   "status_note": "Adopted by the Committee of Ministers 17 May 2024 (date from prior knowledge). 21 signatories (20 states + EU) per CoE news of 15 June 2026 and CAIDP list dated 2 September 2026. The CoE Treaty Office chart could NOT be opened in this session (blocked), so the list is from CAIDP (secondary). Only ratification confirmed: EU (15 May 2026). Other ratifications and entry into force NOT verified; needs 5 ratifications incl. 3 CoE member states. EU member states are not individual signatories."
+  },
+  {
+   "id": "oecd_ai_principles",
+   "name": "OECD Recommendation of the Council on Artificial Intelligence (OECD AI Principles, OECD/LEGAL/0449)",
+   "type": "recommendation_or_principles",
+   "body": "OECD",
+   "date_adopted": "2019-05-22",
+   "date_in_force": "2019-05-22",
+   "binding": "non_binding",
+   "summary": "First intergovernmental AI standard: five values-based principles for trustworthy AI and five policy recommendations. AI system definition revised 8 November 2023; Recommendation revised 3 May 2024 (generative AI, safety, information integrity, sustainability).",
+   "url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+   "membership_source_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+   "status_note": "51 adherents on 16 Nov 2026 per the OECD Legal Instruments database (38 members, 12 non-members, EU). OECD.AI page still says 47 (omits Uruguay, Saudi Arabia, Croatia, Cambodia). G20 AI Principles (2019) draw on it but are a separate commitment."
+  },
+  {
+   "id": "gpai",
+   "name": "Global Partnership on Artificial Intelligence (GPAI), integrated partnership with the OECD",
+   "type": "network_or_partnership",
+   "body": "OECD (GPAI secretariat)",
+   "date_adopted": "2020-06-15",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Multistakeholder partnership launched by 15 founding members in June 2020 to support responsible AI in line with the OECD AI Principles; hosted by the OECD and since 2024 run as an integrated partnership with OECD AI work.",
+   "url": "https://oecd.ai/en/",
+   "membership_source_url": "https://www.oecd.org/en/about/programmes/global-partnership-on-artificial-intelligence.html",
+   "status_note": "Official current member list could NOT be retrieved (oecd.org blocked; gpai.ai redirects to oecd.ai). No membership rows coded. Wikipedia's list is internally inconsistent and predates the OECD integration. Needs manual check."
+  },
+  {
+   "id": "unesco_ai_ethics_recommendation",
+   "name": "UNESCO Recommendation on the Ethics of Artificial Intelligence",
+   "type": "recommendation_or_principles",
+   "body": "UNESCO",
+   "date_adopted": "2021-11-23",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Global normative framework on AI ethics adopted by the UNESCO General Conference, with values, principles and policy action areas; implemented through the Readiness Assessment Methodology (RAM) and Ethical Impact Assessment.",
+   "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+   "membership_source_url": "https://www.unesco.org/ethics-ai/en/global-hub",
+   "status_note": "unesco.org rejected all requests in this session: adoption count (193 member states), current non-members and the RAM country list are NOT verified and no rows are coded. Needs manual check of the UNESCO Global AI Ethics and Governance Observatory."
+  },
+  {
+   "id": "g7_hiroshima_process",
+   "name": "G7 Hiroshima AI Process: International Guiding Principles and International Code of Conduct for Organizations Developing Advanced AI Systems",
+   "type": "recommendation_or_principles",
+   "body": "G7",
+   "date_adopted": "2023-10-30",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Process launched May 2023; G7 Digital and Tech Ministers agreed the Comprehensive Policy Framework (guiding principles and voluntary code of conduct for advanced AI developers) in December 2023, endorsed by G7 Leaders. Companies report through an OECD-hosted framework.",
+   "url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/index.html",
+   "membership_source_url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/index.html",
+   "status_note": "Rows = G7 members and EU. The 30 Oct 2023 date for the principles and code and the Feb 2025 launch of the OECD reporting framework (transparency.oecd.ai) are from prior knowledge, not re-verified in this session."
+  },
+  {
+   "id": "hiroshima_friends_group",
+   "name": "Hiroshima AI Process Friends Group",
+   "type": "network_or_partnership",
+   "body": "Government of Japan (MIC secretariat)",
+   "date_adopted": "2024-05-02",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Voluntary group of governments supporting the spirit of the Hiroshima AI Process, launched in May 2024 to promote safe, secure and trustworthy AI; meets online and in person; has a Partners Community of companies and organisations.",
+   "url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/supporters.html",
+   "membership_source_url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/supporters.html",
+   "status_note": "Official list 'as of August 2026': 69 countries plus EU. Moldova joined 18 Aug 2026. Third in-person meeting set for 17-18 Feb 2027, Tokyo. Launch day (2 May 2024) from prior knowledge; site says May 2024."
+  },
+  {
+   "id": "bletchley_declaration",
+   "name": "Bletchley Declaration by Countries Attending the AI Safety Summit",
+   "type": "declaration_or_statement",
+   "body": "AI Safety Summit (UK host)",
+   "date_adopted": "2023-11-01",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "First international statement on frontier AI risk: recognises potential for serious, even catastrophic, harm from the most capable models and commits to cooperation on identifying shared risks and risk-based policies.",
+   "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023",
+   "membership_source_url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023",
+   "status_note": "28 countries plus EU at adoption; New Zealand joined on 23 October 2024. Total 29 countries plus EU."
+  },
+  {
+   "id": "seoul_declaration",
+   "name": "Seoul Declaration for Safe, Innovative and Inclusive AI (with Seoul Statement of Intent toward International Cooperation on AI Safety Science)",
+   "type": "declaration_or_statement",
+   "body": "AI Seoul Summit (Republic of Korea and UK co-hosts)",
+   "date_adopted": "2024-05-21",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Leaders' declaration affirming safety, innovation and inclusivity as interrelated goals and supporting interoperable AI governance frameworks; its annexed statement of intent launched cooperation among AI safety institutes.",
+   "url": "https://www.gov.uk/government/publications/seoul-declaration-for-safe-innovative-and-inclusive-ai-ai-seoul-summit-2024/seoul-declaration-for-safe-innovative-and-inclusive-ai-by-participants-attending-the-leaders-session-ai-seoul-summit-21-may-2024",
+   "membership_source_url": "https://www.gov.uk/government/publications/seoul-declaration-for-safe-innovative-and-inclusive-ai-ai-seoul-summit-2024/seoul-declaration-for-safe-innovative-and-inclusive-ai-by-participants-attending-the-leaders-session-ai-seoul-summit-21-may-2024",
+   "status_note": "10 countries plus EU (leaders' session)."
+  },
+  {
+   "id": "seoul_ministerial_statement",
+   "name": "Seoul Ministerial Statement for Advancing AI Safety, Innovation and Inclusivity",
+   "type": "declaration_or_statement",
+   "body": "AI Seoul Summit (Republic of Korea and UK co-hosts)",
+   "date_adopted": "2024-05-22",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Ministers' statement committing to identify thresholds for severe frontier AI risks, support AI safety institutes, and promote innovation and inclusive access to AI.",
+   "url": "https://www.gov.uk/government/publications/seoul-ministerial-statement-for-advancing-ai-safety-innovation-and-inclusivity-ai-seoul-summit-2024/seoul-ministerial-statement-for-advancing-ai-safety-innovation-and-inclusivity-ai-seoul-summit-2024",
+   "membership_source_url": "https://www.gov.uk/government/publications/seoul-ministerial-statement-for-advancing-ai-safety-innovation-and-inclusivity-ai-seoul-summit-2024/seoul-ministerial-statement-for-advancing-ai-safety-innovation-and-inclusivity-ai-seoul-summit-2024",
+   "status_note": "27 countries plus EU. China, which signed Bletchley, is not among them."
+  },
+  {
+   "id": "paris_ai_action_statement",
+   "name": "Statement on Inclusive and Sustainable Artificial Intelligence for People and the Planet (Paris AI Action Summit)",
+   "type": "declaration_or_statement",
+   "body": "AI Action Summit (France and India co-chairs)",
+   "date_adopted": "2025-02-11",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Summit statement prioritising accessible, open, inclusive, transparent, ethical, safe and trustworthy AI, sustainability, labour-market outcomes, and international governance cooperation; applies to civil AI only.",
+   "url": "https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet",
+   "membership_source_url": "https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet",
+   "status_note": "Elysee page lists 63 countries plus EU and African Union Commission (list grew from about 58 on the day). United States and United Kingdom did not sign."
+  },
+  {
+   "id": "delhi_ai_impact_declaration",
+   "name": "AI Impact Summit Declaration, New Delhi",
+   "type": "declaration_or_statement",
+   "body": "India AI Impact Summit 2026 (India host)",
+   "date_adopted": "2026-02-19",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Outcome of the fourth global AI summit (New Delhi, 16-21 February 2026; leaders 18-19 February), organised around seven 'Chakras' including democratising AI resources, human capital, safe and trusted AI, science, and resilient, efficient AI; voluntary and non-binding.",
+   "url": "https://impact.indiaai.gov.in/outcome-resources",
+   "membership_source_url": "https://d19ob9sqegt2wc.cloudfront.net/stage/uploads/AI_Impact_Summit_Declaration_f208574dfc.pdf",
+   "status_note": "Official PDF lists 89 countries plus EU and IFAD as endorsers 'as on 23rd February 2026'. Unlike Paris, the United States, United Kingdom, China and Russia all endorsed. Next summits: Geneva (Switzerland) 2027; UAE 2028 (press reports via Wikipedia)."
+  },
+  {
+   "id": "intl_network_ai_measurement",
+   "name": "International Network for Advanced AI Measurement, Evaluation and Science (formerly International Network of AI Safety Institutes)",
+   "type": "network_or_partnership",
+   "body": "Member governments' AI safety/security institutes; UK AI Security Institute is Network Coordinator",
+   "date_adopted": "2024-11-20",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Network of government AI safety and security institutes, launched November 2024 in San Francisco, for shared science on measuring and evaluating advanced AI. Renamed in December 2025, with the UK as coordinator.",
+   "url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua",
+   "membership_source_url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua",
+   "status_note": "Ten members per UK government release of 9 Dec 2025. Institute names in row notes are from prior knowledge except UK and US. No later membership change found, but not exhaustively checked for 2026."
+  },
+  {
+   "id": "unga_res_78_265",
+   "name": "UNGA resolution 78/265: Seizing the opportunities of safe, secure and trustworthy AI systems for sustainable development",
+   "type": "declaration_or_statement",
+   "body": "UN General Assembly",
+   "date_adopted": "2024-03-21",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "First General Assembly resolution on AI, US-led, adopted without a vote; calls for safe, secure and trustworthy AI and respect for human rights across the AI lifecycle.",
+   "url": "https://undocs.org/A/RES/78/265",
+   "membership_source_url": "",
+   "status_note": "Adopted by consensus, so no country rows. Details from prior knowledge; not re-verified in this session."
+  },
+  {
+   "id": "unga_res_78_311",
+   "name": "UNGA resolution 78/311: Enhancing international cooperation on capacity-building of artificial intelligence",
+   "type": "declaration_or_statement",
+   "body": "UN General Assembly",
+   "date_adopted": "2024-07-01",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "China-led resolution adopted without a vote, urging international cooperation to help developing countries build AI capacity and close the AI divide.",
+   "url": "https://undocs.org/A/RES/78/311",
+   "membership_source_url": "",
+   "status_note": "Adopted by consensus, so no country rows. Details from prior knowledge; not re-verified in this session."
+  },
+  {
+   "id": "global_digital_compact",
+   "name": "Global Digital Compact (annex to the Pact for the Future, A/RES/79/1)",
+   "type": "declaration_or_statement",
+   "body": "UN General Assembly",
+   "date_adopted": "2024-09-22",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "UN framework for digital cooperation adopted at the Summit of the Future; its AI objective committed states to create an Independent International Scientific Panel on AI and a Global Dialogue on AI Governance.",
+   "url": "https://www.un.org/digital-emerging-technologies/",
+   "membership_source_url": "",
+   "status_note": "Adopted by the General Assembly as a whole; no country rows. UN Office for Digital and Emerging Technologies established 1 January 2025."
+  },
+  {
+   "id": "un_scientific_panel_ai",
+   "name": "Independent International Scientific Panel on AI",
+   "type": "process_or_forum",
+   "body": "United Nations (A/RES/79/325)",
+   "date_adopted": "2025-08-26",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Forty-member independent expert panel providing evidence-based assessments of AI opportunities, risks and impacts. Preliminary report launched 1 July 2026; thematic brief on AI agents and loss of control published 21 September 2026.",
+   "url": "https://www.un.org/independent-international-scientific-panel-ai/en",
+   "membership_source_url": "https://www.un.org/independent-international-scientific-panel-ai/en/panel-members",
+   "status_note": "Members serve in a personal capacity; no country rows. First plenary 3 March 2026; first in-person meeting Madrid 22-24 April 2026; second in Barbados 23-26 November 2026."
+  },
+  {
+   "id": "un_global_dialogue_ai_governance",
+   "name": "Global Dialogue on AI Governance",
+   "type": "process_or_forum",
+   "body": "United Nations (A/RES/79/325)",
+   "date_adopted": "2025-08-26",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Annual UN platform open to all member states and stakeholders on AI governance. Inaugural dialogue held in Geneva on 6-7 July 2026 with delegations from 163 countries; next in New York on 3-4 May 2027.",
+   "url": "https://www.un.org/global-dialogue-ai-governance/en",
+   "membership_source_url": "",
+   "status_note": "Open to all UN member states; no country rows. 2026 co-chairs El Salvador and Estonia; 2027 co-chairs Saint Kitts and Nevis and Republic of Korea (appointed 16 Oct 2026)."
+  },
+  {
+   "id": "political_declaration_military_ai",
+   "name": "Political Declaration on Responsible Military Use of Artificial Intelligence and Autonomy",
+   "type": "declaration_or_statement",
+   "body": "United States (Department of State)",
+   "date_adopted": "2023-02-16",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "US-initiated non-binding declaration of measures for responsible development, deployment and use of military AI and autonomy, announced at REAIM 2023 and opened for endorsement in November 2023.",
+   "url": "https://www.state.gov/bureau-of-arms-control-deterrence-and-stability/political-declaration-on-responsible-military-use-of-artificial-intelligence-and-autonomy",
+   "membership_source_url": "https://www.state.gov/bureau-of-arms-control-deterrence-and-stability/political-declaration-on-responsible-military-use-of-artificial-intelligence-and-autonomy",
+   "status_note": "state.gov blocked in this session: endorser list NOT retrieved, no rows coded. Wikipedia (citing the State Department page) gives 58 endorsing states as of 27 November 2024. Needs manual check."
+  },
+  {
+   "id": "reaim_call_to_action_2023",
+   "name": "REAIM 2023 Call to Action (The Hague)",
+   "type": "declaration_or_statement",
+   "body": "REAIM Summit (Netherlands and Republic of Korea co-hosts)",
+   "date_adopted": "2023-02-16",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Outcome of the first Summit on Responsible AI in the Military Domain, calling for responsible development and use of military AI in line with international law.",
+   "url": "https://www.government.nl/ministries/ministry-of-foreign-affairs/activities/reaim",
+   "membership_source_url": "",
+   "status_note": "Endorser list NOT retrieved; no rows. Wikipedia reports about 57-60 endorsing states including the United States and China."
+  },
+  {
+   "id": "reaim_blueprint_for_action_2024",
+   "name": "REAIM 2024 Blueprint for Action (Seoul)",
+   "type": "declaration_or_statement",
+   "body": "REAIM Summit (Republic of Korea host)",
+   "date_adopted": "2024-09-10",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Outcome of the second REAIM summit, setting out principles on military AI including human control and responsibility, and maintaining human involvement in nuclear weapons decisions.",
+   "url": "https://www.reaim2024.kr/",
+   "membership_source_url": "",
+   "status_note": "Official site unreachable; endorser list NOT retrieved; no rows."
+  },
+  {
+   "id": "reaim_2026_a_coruna",
+   "name": "REAIM 2026 summit outcome (A Coruna, Spain)",
+   "type": "declaration_or_statement",
+   "body": "REAIM Summit (Spain host)",
+   "date_adopted": "2026-02-05",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Third REAIM summit, held in A Coruna on 4-5 February 2026.",
+   "url": "https://en.wikipedia.org/wiki/Summit_on_Responsible_Artificial_Intelligence_in_the_Military_Domain",
+   "membership_source_url": "",
+   "status_note": "Only the summit dates and venue are verified (Wikipedia). Outcome document title and endorsers NOT retrieved; no rows. Kenya is reported to be preparing a later summit."
+  },
+  {
+   "id": "unga_laws_resolutions",
+   "name": "UNGA resolutions on lethal autonomous weapons systems (78/241 and successors)",
+   "type": "declaration_or_statement",
+   "body": "UN General Assembly",
+   "date_adopted": "2023-12-22",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Annual General Assembly resolutions on lethal autonomous weapons systems; the first, 78/241, was adopted on 22 December 2023 by 152 votes to 4 with 11 abstentions and requested a Secretary-General report.",
+   "url": "https://undocs.org/A/RES/78/241",
+   "membership_source_url": "",
+   "status_note": "Per-country votes not retrieved; no rows. Later resolutions (79/62 in 2024 and any 2025-2026 texts) not verified in this session."
+  },
+  {
+   "id": "eu_ai_act",
+   "name": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+   "type": "regional_framework",
+   "body": "European Union",
+   "date_adopted": "2024-06-13",
+   "date_in_force": "2024-08-01",
+   "binding": "binding",
+   "summary": "Horizontal risk-based AI regulation directly applicable in all EU member states: prohibited practices, high-risk system obligations, transparency duties and rules for general-purpose AI models, enforced by national authorities and the AI Office.",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "membership_source_url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+   "status_note": "Prohibitions from 2 Feb 2025; GPAI and governance rules from 2 Aug 2025; generally applicable 2 Aug 2026. AI Omnibus (in force 27 July 2026) deferred Annex III high-risk rules to 2 Dec 2027 and Annex I to 2 Aug 2028. EEA incorporation for Norway, Iceland, Liechtenstein NOT verified."
+  },
+  {
+   "id": "au_continental_ai_strategy",
+   "name": "African Union Continental Artificial Intelligence Strategy",
+   "type": "regional_framework",
+   "body": "African Union",
+   "date_adopted": "2024-07",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Africa-centric, development-focused AI strategy endorsed by the AU Executive Council in July 2024, covering governance, capacity, infrastructure, data and cooperation, with implementation phased from 2025.",
+   "url": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy",
+   "membership_source_url": "https://au.int/en/member_states/countryprofiles2",
+   "status_note": "No separate signatures: applies to all AU member states (see au_members). Endorsement session detail from prior knowledge; AU page confirms publication on 9 Aug 2024."
+  },
+  {
+   "id": "africa_declaration_ai_2025",
+   "name": "Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)",
+   "type": "declaration_or_statement",
+   "body": "Global AI Summit on Africa (Rwanda host)",
+   "date_adopted": "2025-04-04",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Declaration from the April 2025 Kigali summit setting shared African priorities on AI talent, data, compute, governance and investment, including a proposed Africa AI Fund.",
+   "url": "https://c4ir.rw/",
+   "membership_source_url": "",
+   "status_note": "NOT verified in this session: date, content and signatory list all from prior knowledge; no official list retrieved; no rows."
+  },
+  {
+   "id": "asean_ai_guide",
+   "name": "ASEAN Guide on AI Governance and Ethics (2024) and Expanded Guide on Generative AI (2025)",
+   "type": "regional_framework",
+   "body": "ASEAN",
+   "date_adopted": "2024-02",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Voluntary practical guide for organisations in ASEAN on designing, developing and deploying AI responsibly, with national and regional recommendations; expanded in 2025 to cover generative AI.",
+   "url": "https://asean.org/book/asean-guide-on-ai-governance-and-ethics/",
+   "membership_source_url": "https://asean.org/member-states/",
+   "status_note": "No signatures: applies across ASEAN (see asean_members). ASEAN page confirms the Guide; the 2025 generative AI expansion and ASEAN Responsible AI Roadmap were not re-verified in this session."
+  },
+  {
+   "id": "santiago_declaration_2023",
+   "name": "Santiago Declaration to Promote Ethical AI in Latin America and the Caribbean",
+   "type": "declaration_or_statement",
+   "body": "Ministerial and High-Level Summit on the Ethics of AI in Latin America and the Caribbean (Chile, UNESCO, CAF)",
+   "date_adopted": "2023-10",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Regional declaration from the October 2023 Santiago summit committing governments to ethical AI in line with the UNESCO Recommendation and creating a regional working group toward an intergovernmental AI council; followed by Montevideo (2024) and later meetings.",
+   "url": "https://minciencia.gob.cl/",
+   "membership_source_url": "",
+   "status_note": "NOT verified in this session; signatory list not retrieved; no rows. Follow-ups (Montevideo Declaration 2024, Cartagena) likewise unverified."
+  },
+  {
+   "id": "ibero_american_ai_charter",
+   "name": "Ibero-American Charter on Artificial Intelligence in Public Administration",
+   "type": "recommendation_or_principles",
+   "body": "CLAD (Latin American Centre for Development Administration)",
+   "date_adopted": "2023-11",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Non-binding charter adopted by CLAD member states' public administration ministers, setting principles for AI use in government.",
+   "url": "https://clad.org/",
+   "membership_source_url": "",
+   "status_note": "NOT verified in this session; no rows."
+  },
+  {
+   "id": "china_global_ai_governance_action_plan",
+   "name": "China's Global AI Governance Initiative (2023), Shanghai Declaration (2024) and Global AI Governance Action Plan (2025)",
+   "type": "declaration_or_statement",
+   "body": "People's Republic of China / World AI Conference",
+   "date_adopted": "2025-07-26",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Chinese-led statements on global AI governance issued at the World AI Conference in Shanghai, emphasising development, sovereignty, UN-centred governance, open-source cooperation and capacity building for the Global South.",
+   "url": "https://www.mfa.gov.cn/eng/",
+   "membership_source_url": "",
+   "status_note": "Unilateral Chinese documents without country signatories; no rows. Dates from prior knowledge; not re-verified in this session."
+  },
+  {
+   "id": "waico",
+   "name": "World Artificial Intelligence Cooperation Organization (WAICO)",
+   "type": "treaty",
+   "body": "WAICO (headquartered in Shanghai)",
+   "date_adopted": "2026-07-16",
+   "date_in_force": "",
+   "binding": "binding",
+   "summary": "China-initiated intergovernmental organisation for AI cooperation and governance, headquartered in Shanghai and oriented to the Global South. Founding agreement signed by 29 countries on 16 July 2026; governed by a council of member states and a secretariat.",
+   "url": "https://english.news.cn/20260716/b0449aa2133542868e310fdc45ef2969/c.html",
+   "membership_source_url": "https://en.wikipedia.org/wiki/World_Artificial_Intelligence_Cooperation_Organization",
+   "status_note": "Xinhua confirms 29 founding signatories but names only five. Full list of 29, eight later signatories (total 37) and Bangladesh's observer status are from Wikipedia (secondary); no official member list found. Entry-into-force and ratification status not verified; 'binding' reflects treaty form."
+  },
+  {
+   "id": "pax_silica",
+   "name": "Pax Silica Declaration",
+   "type": "declaration_or_statement",
+   "body": "United States (Department of State)",
+   "date_adopted": "2025-12-12",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "US-led economic-security initiative on AI and its supply chain (compute, semiconductors, critical minerals, energy, data infrastructure), launched with a non-binding declaration signed in Washington on 12 December 2025.",
+   "url": "https://en.wikipedia.org/wiki/Pax_Silica",
+   "membership_source_url": "https://en.wikipedia.org/wiki/Pax_Silica",
+   "status_note": "Not an AI governance instrument in the narrow sense; included as the US-led counterpart to WAICO. Signatory list from Wikipedia only (state.gov blocked); treat as secondary. Netherlands is described as a 'non-signing partner'."
+  },
+  {
+   "id": "brics_ai_governance_statement",
+   "name": "BRICS Leaders' Statement on the Global Governance of Artificial Intelligence",
+   "type": "declaration_or_statement",
+   "body": "BRICS",
+   "date_adopted": "2025-07-06",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Statement adopted at the Rio de Janeiro BRICS summit calling for UN-centred, inclusive AI governance, digital sovereignty, and fair access to AI for developing countries.",
+   "url": "https://brics.br/en",
+   "membership_source_url": "https://en.wikipedia.org/wiki/BRICS",
+   "status_note": "Issued by BRICS as a group (see brics_members); no separate rows. Date and content from prior knowledge; not re-verified in this session."
+  },
+  {
+   "id": "arab_gcc_commonwealth_oas_other",
+   "name": "Other regional texts not verified: Arab League AI ethics charter, GCC AI guiding principles, OAS, Commonwealth AI initiatives, DEPA-type AI clauses",
+   "type": "regional_framework",
+   "body": "Various",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Placeholder for regional AI texts named in the brief that could not be researched in this session.",
+   "url": "",
+   "membership_source_url": "",
+   "status_note": "No sources opened; nothing coded. Needs separate research."
+  },
+  {
+   "id": "iso_iec_42001",
+   "name": "ISO/IEC 42001:2023 Information technology - Artificial intelligence - Management system",
+   "type": "standard",
+   "body": "ISO/IEC JTC 1/SC 42",
+   "date_adopted": "2023-12",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Certifiable AI management system standard specifying requirements to establish, implement, maintain and improve an organisation's AI management system.",
+   "url": "https://www.iso.org/standard/42001",
+   "membership_source_url": "",
+   "status_note": "iso.org blocked in this session; details from prior knowledge."
+  },
+  {
+   "id": "iso_iec_22989",
+   "name": "ISO/IEC 22989:2022 Artificial intelligence concepts and terminology",
+   "type": "standard",
+   "body": "ISO/IEC JTC 1/SC 42",
+   "date_adopted": "2022-07",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Foundational vocabulary and concepts standard for AI.",
+   "url": "https://www.iso.org/standard/74296.html",
+   "membership_source_url": "",
+   "status_note": "iso.org blocked; details from prior knowledge."
+  },
+  {
+   "id": "iso_iec_23894",
+   "name": "ISO/IEC 23894:2023 Artificial intelligence - Guidance on risk management",
+   "type": "standard",
+   "body": "ISO/IEC JTC 1/SC 42",
+   "date_adopted": "2023-02",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Guidance on managing AI-specific risk, building on ISO 31000.",
+   "url": "https://www.iso.org/standard/77304.html",
+   "membership_source_url": "",
+   "status_note": "iso.org blocked; details from prior knowledge."
+  },
+  {
+   "id": "iso_iec_42005_42006",
+   "name": "ISO/IEC 42005:2025 (AI system impact assessment) and ISO/IEC 42006:2025 (requirements for bodies auditing and certifying AI management systems)",
+   "type": "standard",
+   "body": "ISO/IEC JTC 1/SC 42",
+   "date_adopted": "2025",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Companion standards to ISO/IEC 42001 covering impact assessment and certification-body requirements.",
+   "url": "https://www.iso.org/committee/6794475.html",
+   "membership_source_url": "",
+   "status_note": "iso.org blocked; publication years from prior knowledge."
+  },
+  {
+   "id": "cen_cenelec_jtc21",
+   "name": "CEN-CENELEC JTC 21 harmonised standards for the EU AI Act",
+   "type": "standard",
+   "body": "CEN-CENELEC",
+   "date_adopted": "2026-10",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "European standards giving presumption of conformity with the AI Act. First one, EN 18286 (quality management system), was cited in the Official Journal by Implementing Decision (EU) 2026/2274 (Commission news dated 19 October 2026); others remain in development.",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation",
+   "membership_source_url": "",
+   "status_note": "Standards were due in 2025 and ran late; the AI Omnibus deferral of high-risk rules reflects this. prEN 18286 entered public enquiry on 30 Oct 2025."
+  },
+  {
+   "id": "nist_ai_rmf",
+   "name": "NIST AI Risk Management Framework (AI RMF 1.0) and profiles",
+   "type": "standard",
+   "body": "NIST (United States)",
+   "date_adopted": "2023-01-26",
+   "date_in_force": "",
+   "binding": "non_binding",
+   "summary": "Voluntary US framework for managing AI risk (Govern, Map, Measure, Manage). Generative AI Profile (NIST AI 600-1) released 26 July 2024; concept note for a critical infrastructure profile released 7 April 2026.",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "membership_source_url": "",
+   "status_note": "AI RMF 1.0 release date from prior knowledge; 2024 and 2026 items confirmed on NIST page. No AI RMF 2.0 found."
+  },
+  {
+   "id": "eu_members",
+   "name": "European Union member states (EU-27)",
+   "type": "country_group",
+   "body": "European Union member states",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Membership list for coding.",
+   "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+   "membership_source_url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+   "status_note": "27 member states."
+  },
+  {
+   "id": "eea_efta_states",
+   "name": "EEA EFTA states",
+   "type": "country_group",
+   "body": "EEA EFTA states",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Membership list for coding.",
+   "url": "https://www.efta.int/eea",
+   "membership_source_url": "https://www.efta.int/eea",
+   "status_note": "Norway, Iceland, Liechtenstein. Incorporation of the EU AI Act into the EEA Agreement NOT verified (efta.int unreachable)."
+  },
+  {
+   "id": "oecd_members",
+   "name": "OECD member countries",
+   "type": "country_group",
+   "body": "OECD member countries",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Membership list for coding.",
+   "url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+   "membership_source_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+   "status_note": "38 members per OECD Legal Instruments database on 16 Nov 2026. Accession candidates (not verified in this session): Argentina, Brazil, Bulgaria, Croatia, Indonesia, Peru, Romania, Thailand."
+  },
+  {
+   "id": "g7_members",
+   "name": "G7",
+   "type": "country_group",
+   "body": "G7",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Membership list for coding.",
+   "url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/index.html",
+   "membership_source_url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/index.html",
+   "status_note": "Seven members; the EU participates as a non-enumerated member. Composition is common knowledge; no G7 page was opened."
+  },
+  {
+   "id": "g20_members",
+   "name": "G20",
+   "type": "country_group",
+   "body": "G20",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Membership list for coding.",
+   "url": "https://en.wikipedia.org/wiki/G20",
+   "membership_source_url": "https://en.wikipedia.org/wiki/G20",
+   "status_note": "19 countries plus the EU and the African Union (AU joined 2023; not codable as a country)."
+  },
+  {
+   "id": "brics_members",
+   "name": "BRICS (full members)",
+   "type": "country_group",
+   "body": "BRICS",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Membership list for coding.",
+   "url": "https://en.wikipedia.org/wiki/BRICS",
+   "membership_source_url": "https://en.wikipedia.org/wiki/BRICS",
+   "status_note": "Ten full members per Wikipedia (Indonesia joined 6 Jan 2025). Saudi Arabia was invited but has not confirmed membership. Partner countries are not included."
+  },
+  {
+   "id": "asean_members",
+   "name": "ASEAN member states",
+   "type": "country_group",
+   "body": "ASEAN member states",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Membership list for coding.",
+   "url": "https://asean.org/member-states/",
+   "membership_source_url": "https://asean.org/member-states/",
+   "status_note": "11 members on asean.org, including Timor-Leste."
+  },
+  {
+   "id": "au_members",
+   "name": "African Union member states",
+   "type": "country_group",
+   "body": "African Union member states",
+   "date_adopted": "",
+   "date_in_force": "",
+   "binding": "n/a",
+   "summary": "Membership list for coding.",
+   "url": "https://au.int/en/member_states/countryprofiles2",
+   "membership_source_url": "https://au.int/en/member_states/countryprofiles2",
+   "status_note": "AU has 55 member states; 54 coded here. The Sahrawi Arab Democratic Republic has no code in countries.json. Suspensions of individual states not checked."
+  }
+ ],
+ "memberships": [
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "AD",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "GE",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "IS",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "NO",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "MD",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "SM",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "GB",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "IL",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "US",
+   "status": "signed",
+   "date": "2024-09-05",
+   "note": "Signed on opening day in Vilnius (CoE press release of 5 Sept 2024, quoted by CAIDP)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "EU",
+   "status": "ratified",
+   "date": "2026-05-15",
+   "note": "Signed 2024-09-05. Ratification per CoE news item 'European Union ratifies the Council of Europe Framework Convention on Artificial Intelligence' (date from search summary; chart not opened)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "CA",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Government of Canada announcement."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "LI",
+   "status": "signed",
+   "date": "2025-02-27",
+   "note": "CoE news, via Wikipedia citation."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "UA",
+   "status": "signed",
+   "date": "2025-05-15",
+   "note": "Cabinet of Ministers of Ukraine, via Wikipedia citation."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "MK",
+   "status": "signed",
+   "date": "2026-05-08",
+   "note": "CAIDP news item dated 8 May 2026."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "AL",
+   "status": "signed",
+   "date": "2026-06-15",
+   "note": "CoE news: 21st signatory."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "JP",
+   "status": "signed",
+   "date": "2025",
+   "note": "In CAIDP and Wikipedia signatory lists; exact signature date not verified in this session (signed between Sept 2024 and Sept 2025)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "ME",
+   "status": "signed",
+   "date": "2025",
+   "note": "In CAIDP and Wikipedia signatory lists; exact signature date not verified in this session (signed between Sept 2024 and Sept 2025)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "CH",
+   "status": "signed",
+   "date": "2025",
+   "note": "In CAIDP and Wikipedia signatory lists; exact signature date not verified in this session (signed between Sept 2024 and Sept 2025)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "UY",
+   "status": "signed",
+   "date": "2025",
+   "note": "In CAIDP and Wikipedia signatory lists; exact signature date not verified in this session (signed between Sept 2024 and Sept 2025)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "AM",
+   "status": "signed",
+   "date": "",
+   "note": "In CAIDP list of 2 Sept 2026; signature date not verified (after Sept 2025, before June 2026)."
+  },
+  {
+   "instrument_id": "coe_ai_convention",
+   "code": "BA",
+   "status": "signed",
+   "date": "",
+   "note": "In CAIDP list of 2 Sept 2026; signature date not verified (after Sept 2025, before June 2026)."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "AU",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "AT",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "BE",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "CA",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "CL",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "CZ",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "DK",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "EE",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "FI",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "FR",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "DE",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "GR",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "HU",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "IS",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "IE",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "IL",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "IT",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "JP",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "KR",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "LV",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "LT",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "LU",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "MX",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "NL",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "NZ",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "NO",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "PL",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "PT",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "SK",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "SI",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "ES",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "SE",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "CH",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "TR",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "GB",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "US",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "OECD member; adhered on adoption."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "CO",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "Adhered as a non-member in 2019; now an OECD member."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "CR",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "Adhered as a non-member in 2019; now an OECD member."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "AR",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "BR",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "PE",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "RO",
+   "status": "adherent",
+   "date": "2019-05-22",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "UA",
+   "status": "adherent",
+   "date": "2019-10-30",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "MT",
+   "status": "adherent",
+   "date": "2019-12-20",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "EG",
+   "status": "adherent",
+   "date": "2021-03-31",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "SG",
+   "status": "adherent",
+   "date": "2021-03-31",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "EU",
+   "status": "adherent",
+   "date": "2024-05-03",
+   "note": "International organisation adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "UY",
+   "status": "adherent",
+   "date": "2024-10-01",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "SA",
+   "status": "adherent",
+   "date": "2025-06-05",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "HR",
+   "status": "adherent",
+   "date": "2026-05-15",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "oecd_ai_principles",
+   "code": "KH",
+   "status": "adherent",
+   "date": "2026-05-15",
+   "note": "Non-member adherent."
+  },
+  {
+   "instrument_id": "g7_hiroshima_process",
+   "code": "CA",
+   "status": "endorsed",
+   "date": "2023-12",
+   "note": "G7 member; Comprehensive Policy Framework endorsed by G7 Leaders, December 2023."
+  },
+  {
+   "instrument_id": "g7_hiroshima_process",
+   "code": "FR",
+   "status": "endorsed",
+   "date": "2023-12",
+   "note": "G7 member; Comprehensive Policy Framework endorsed by G7 Leaders, December 2023."
+  },
+  {
+   "instrument_id": "g7_hiroshima_process",
+   "code": "DE",
+   "status": "endorsed",
+   "date": "2023-12",
+   "note": "G7 member; Comprehensive Policy Framework endorsed by G7 Leaders, December 2023."
+  },
+  {
+   "instrument_id": "g7_hiroshima_process",
+   "code": "IT",
+   "status": "endorsed",
+   "date": "2023-12",
+   "note": "G7 member; Comprehensive Policy Framework endorsed by G7 Leaders, December 2023."
+  },
+  {
+   "instrument_id": "g7_hiroshima_process",
+   "code": "JP",
+   "status": "endorsed",
+   "date": "2023-12",
+   "note": "G7 member; Comprehensive Policy Framework endorsed by G7 Leaders, December 2023."
+  },
+  {
+   "instrument_id": "g7_hiroshima_process",
+   "code": "GB",
+   "status": "endorsed",
+   "date": "2023-12",
+   "note": "G7 member; Comprehensive Policy Framework endorsed by G7 Leaders, December 2023."
+  },
+  {
+   "instrument_id": "g7_hiroshima_process",
+   "code": "US",
+   "status": "endorsed",
+   "date": "2023-12",
+   "note": "G7 member; Comprehensive Policy Framework endorsed by G7 Leaders, December 2023."
+  },
+  {
+   "instrument_id": "g7_hiroshima_process",
+   "code": "EU",
+   "status": "endorsed",
+   "date": "2023-12",
+   "note": "G7 member; Comprehensive Policy Framework endorsed by G7 Leaders, December 2023."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "AR",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "AU",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "AT",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "BE",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "BN",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "BG",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "KH",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "CA",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "CL",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "CO",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "CR",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "HR",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "CY",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "CZ",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "DK",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "EG",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "EE",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "FI",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "FR",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "DE",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "GR",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "HU",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "IS",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "IN",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "ID",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "IE",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "IL",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "IT",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "JP",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "KZ",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "KE",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "KR",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "KG",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "LA",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "LV",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "LT",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "LU",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "MY",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "MT",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "MX",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "MA",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "NL",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "NZ",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "NG",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "NO",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "PG",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "PE",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "PH",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "PL",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "PT",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "RO",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "RW",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "SN",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "RS",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "SG",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "SK",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "SI",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "ES",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "SE",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "CH",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "TH",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "TR",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "AE",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "GB",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "US",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "UA",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "UZ",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "VN",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "EU",
+   "status": "member",
+   "date": "",
+   "note": "Listed on official membership page (as of August 2026); individual joining date not given."
+  },
+  {
+   "instrument_id": "hiroshima_friends_group",
+   "code": "MD",
+   "status": "member",
+   "date": "2026-08-18",
+   "note": "Joined per MIC news item of 18 Aug 2026."
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "AU",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "BR",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "CA",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "CL",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "CN",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "EU",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "FR",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "DE",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "IN",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "ID",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "IE",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "IL",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "IT",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "JP",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "KE",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "SA",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "NL",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "NG",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "PH",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "KR",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "RW",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "SG",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "ES",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "CH",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "TR",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "UA",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "AE",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "GB",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "US",
+   "status": "endorsed",
+   "date": "2023-11-01",
+   "note": ""
+  },
+  {
+   "instrument_id": "bletchley_declaration",
+   "code": "NZ",
+   "status": "endorsed",
+   "date": "2024-10-23",
+   "note": "Joined later, per GOV.UK page."
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "AU",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "CA",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "EU",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "FR",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "DE",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "IT",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "JP",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "KR",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "SG",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "GB",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_declaration",
+   "code": "US",
+   "status": "endorsed",
+   "date": "2024-05-21",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "AU",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "CA",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "CL",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "FR",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "DE",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "IN",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "ID",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "IL",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "IT",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "JP",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "KE",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "MX",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "NL",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "NG",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "NZ",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "PH",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "KR",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "RW",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "SA",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "SG",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "ES",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "CH",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "TR",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "UA",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "AE",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "GB",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "US",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "seoul_ministerial_statement",
+   "code": "EU",
+   "status": "endorsed",
+   "date": "2024-05-22",
+   "note": ""
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "AM",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "AU",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "AT",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "BE",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "BR",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "BG",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "KH",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "CA",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "CL",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "CN",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "CO",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "CI",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "HR",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "CY",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "CZ",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "DK",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "DJ",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "EG",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "EE",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "FI",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "FR",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "DE",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "GR",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "HU",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "IS",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "IN",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "ID",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "IE",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "IT",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "JP",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "KZ",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "KE",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "LV",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "LI",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "LT",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "LU",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "MT",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "MX",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "MD",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "MC",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "MA",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "NL",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "NZ",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "NG",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "NO",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "PE",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "PL",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "PT",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "KR",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "RO",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "RW",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "SN",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "RS",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "SG",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "SK",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "SI",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "ES",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "SE",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "CH",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "TH",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "UA",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "UY",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "ZW",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "paris_ai_action_statement",
+   "code": "EU",
+   "status": "signed",
+   "date": "2025-02-11",
+   "note": "Listed on Elysee signatory list; some names were added after 11 Feb 2025, individual dates not given."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "AL",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "AM",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "AU",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "AT",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "BD",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "BE",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "BT",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "BO",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "BW",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "BR",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "BG",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "KH",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "CA",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "CL",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "CN",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "HR",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "CR",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "CU",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "CY",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "CZ",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "DK",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "EG",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "EE",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "ET",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "FJ",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "FI",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "FR",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "GM",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "DE",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "GR",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "GT",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "GY",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "HU",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "IS",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "IN",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "ID",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "IR",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "IE",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "IL",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "IT",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "JP",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "KZ",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "KE",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "KG",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "LV",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "LI",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "LT",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "LU",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "MV",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "MT",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "MU",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "MX",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "MA",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "MZ",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "MM",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "NP",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "NL",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "NZ",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "NO",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "OM",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "PY",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "PE",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "PH",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "PL",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "PT",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "RO",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "RU",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "RW",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "SA",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "SN",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "RS",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "SC",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "SG",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "SK",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "SI",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "KR",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "ES",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "LK",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "SR",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "SE",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "CH",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "TJ",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "TZ",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "TT",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "AE",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "UA",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "GB",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "US",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "UZ",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "delhi_ai_impact_declaration",
+   "code": "EU",
+   "status": "endorsed",
+   "date": "2026-02-23",
+   "note": "Endorser list as on 23 Feb 2026."
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "AU",
+   "status": "member",
+   "date": "2024-11",
+   "note": "Australian AI Safety Institute"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "CA",
+   "status": "member",
+   "date": "2024-11",
+   "note": "Canadian AI Safety Institute (CAISI)"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "EU",
+   "status": "member",
+   "date": "2024-11",
+   "note": "European AI Office"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "FR",
+   "status": "member",
+   "date": "2024-11",
+   "note": "INESIA"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "JP",
+   "status": "member",
+   "date": "2024-11",
+   "note": "Japan AI Safety Institute"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "KE",
+   "status": "member",
+   "date": "2024-11",
+   "note": "Institute not yet announced (Wikipedia)"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "KR",
+   "status": "member",
+   "date": "2024-11",
+   "note": "Korea AI Safety Institute"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "SG",
+   "status": "member",
+   "date": "2024-11",
+   "note": "Singapore AI Safety Institute (Digital Trust Centre, NTU)"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "GB",
+   "status": "member",
+   "date": "2024-11",
+   "note": "UK AI Security Institute (renamed Feb 2025); Network Coordinator"
+  },
+  {
+   "instrument_id": "intl_network_ai_measurement",
+   "code": "US",
+   "status": "member",
+   "date": "2024-11",
+   "note": "Center for AI Standards and Innovation, NIST (renamed June 2025; Wikipedia reports a further renaming in Oct 2026)"
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "AT",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "BE",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "BG",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "HR",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "CY",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "CZ",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "DK",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "EE",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "FI",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "FR",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "DE",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "GR",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "HU",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "IE",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "IT",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "LV",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "LT",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "LU",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "MT",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "NL",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "PL",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "PT",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "RO",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "SK",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "SI",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "ES",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "SE",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "eu_ai_act",
+   "code": "EU",
+   "status": "member",
+   "date": "2024-08-01",
+   "note": "EU member state; regulation directly applicable."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "DZ",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "BY",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "BR",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "KH",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "CM",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "CN",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "CG",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "CU",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "ET",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "ID",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "KZ",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "KE",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "KG",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "LA",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "LS",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "MY",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "MZ",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "MM",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "NI",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "OM",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "PK",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "RU",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "SN",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "RS",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "ZA",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "TJ",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "UZ",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "VE",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "ZM",
+   "status": "signed",
+   "date": "2026-07-16",
+   "note": "Founding signatory (Wikipedia list; Xinhua confirms count of 29)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "DM",
+   "status": "signed",
+   "date": "2026-07-30",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "BN",
+   "status": "signed",
+   "date": "2026-07-31",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "GE",
+   "status": "signed",
+   "date": "2026-07-31",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "IR",
+   "status": "signed",
+   "date": "2026-07-31",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "SD",
+   "status": "signed",
+   "date": "2026-07-31",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "TZ",
+   "status": "signed",
+   "date": "2026-07-31",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "TG",
+   "status": "signed",
+   "date": "2026-07-31",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "VN",
+   "status": "signed",
+   "date": "2026-07-31",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "waico",
+   "code": "BD",
+   "status": "observer",
+   "date": "2026-08-01",
+   "note": "Observer state (Wikipedia citing The Daily Star)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "AU",
+   "status": "signed",
+   "date": "2025-12-12",
+   "note": "Initial signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "IL",
+   "status": "signed",
+   "date": "2025-12-12",
+   "note": "Initial signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "JP",
+   "status": "signed",
+   "date": "2025-12-12",
+   "note": "Initial signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "KR",
+   "status": "signed",
+   "date": "2025-12-12",
+   "note": "Initial signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "SG",
+   "status": "signed",
+   "date": "2025-12-12",
+   "note": "Initial signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "GB",
+   "status": "signed",
+   "date": "2025-12-12",
+   "note": "Initial signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "US",
+   "status": "signed",
+   "date": "2025-12-12",
+   "note": "Initial signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "NL",
+   "status": "observer",
+   "date": "2025-12-17",
+   "note": "Joined as 'non-signing partner' (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "QA",
+   "status": "signed",
+   "date": "2026-01-13",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "AE",
+   "status": "signed",
+   "date": "2026-01-14",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "IN",
+   "status": "signed",
+   "date": "2026-02-20",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "SE",
+   "status": "signed",
+   "date": "2026-03-17",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "FI",
+   "status": "signed",
+   "date": "2026-04-16",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "PH",
+   "status": "signed",
+   "date": "2026-04-17",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "NO",
+   "status": "signed",
+   "date": "2026-05-06",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "EU",
+   "status": "signed",
+   "date": "2026-06-23",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "DE",
+   "status": "signed",
+   "date": "2026-06-23",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "GR",
+   "status": "signed",
+   "date": "2026-06-23",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "AR",
+   "status": "signed",
+   "date": "2026-06-26",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "CL",
+   "status": "signed",
+   "date": "2026-06-26",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "CR",
+   "status": "signed",
+   "date": "2026-06-26",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "SV",
+   "status": "signed",
+   "date": "2026-06-26",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "KZ",
+   "status": "signed",
+   "date": "2026-06-26",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "PA",
+   "status": "signed",
+   "date": "2026-06-26",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "PY",
+   "status": "signed",
+   "date": "2026-06-26",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "PT",
+   "status": "signed",
+   "date": "2026-06-26",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "pax_silica",
+   "code": "IT",
+   "status": "signed",
+   "date": "2026-07-31",
+   "note": "Later signatory (Wikipedia)."
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "AT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "BE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "BG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "HR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "CY",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "CZ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "DK",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "EE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "FI",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "FR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "DE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "GR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "HU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "IE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "IT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "LV",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "LT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "LU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "MT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "NL",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "PL",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "PT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "RO",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "SK",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "SI",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "ES",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eu_members",
+   "code": "SE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eea_efta_states",
+   "code": "NO",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eea_efta_states",
+   "code": "IS",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "eea_efta_states",
+   "code": "LI",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "AU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "AT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "BE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "CA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "CL",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "CO",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "CR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "CZ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "DK",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "EE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "FI",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "FR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "DE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "GR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "HU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "IS",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "IE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "IL",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "IT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "JP",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "KR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "LV",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "LT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "LU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "MX",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "NL",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "NZ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "NO",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "PL",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "PT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "SK",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "SI",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "ES",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "SE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "CH",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "TR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "GB",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "oecd_members",
+   "code": "US",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g7_members",
+   "code": "CA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g7_members",
+   "code": "FR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g7_members",
+   "code": "DE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g7_members",
+   "code": "IT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g7_members",
+   "code": "JP",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g7_members",
+   "code": "GB",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g7_members",
+   "code": "US",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "AR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "AU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "BR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "CA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "CN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "FR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "DE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "IN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "ID",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "IT",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "JP",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "KR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "MX",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "RU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "SA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "ZA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "TR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "GB",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "US",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "g20_members",
+   "code": "EU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "BR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "RU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "IN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "CN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "ZA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "EG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "ET",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "IR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "AE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "brics_members",
+   "code": "ID",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "BN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "KH",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "ID",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "LA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "MY",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "MM",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "PH",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "SG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "TH",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "TL",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "asean_members",
+   "code": "VN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "DZ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "EG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "LY",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "MA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "SD",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "TN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "BI",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "KM",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "DJ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "ER",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "ET",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "KE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "MG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "MW",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "MU",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "MZ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "RW",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "SC",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "SO",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "SS",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "TZ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "UG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "ZM",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "ZW",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "AO",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "CM",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "CF",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "TD",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "CG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "CD",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "GQ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "GA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "ST",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "BW",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "SZ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "LS",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "NA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "ZA",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "BJ",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "BF",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "CV",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "CI",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "GM",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "GH",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "GN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "GW",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "LR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "ML",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "MR",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "NE",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "NG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "SN",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "SL",
+   "status": "member",
+   "date": "",
+   "note": ""
+  },
+  {
+   "instrument_id": "au_members",
+   "code": "TG",
+   "status": "member",
+   "date": "",
+   "note": ""
+  }
+ ]
+}

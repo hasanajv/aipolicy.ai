@@ -71,7 +71,8 @@ let settings = { weights: { global: 20, policy: 20, research: 15, society: 15, n
   models: { select: 'gpt-5-mini', write: 'gpt-5-mini', complex: null, maxCalls: 6, maxOutputTokens: 14000, fallback: false }, budget: { perEditionUsd: 2, monthlyUsd: 10 } };
 const prompts = { 'weekly-editor': { text: EDITOR, versions: [] }, 'weekly-selector': { text: SELECTOR, versions: [] } };
 const outputs = [
-  { id: uid(), kind: 'dataset', title: 'Sample: open dataset of AI incident reports', authors: 'Sample author', institution: 'Sample institute', published_on: day(2), topic: 'incidents', summary: 'Sample: a public dataset.', key_findings: null, url: 'https://example.org/sample-dataset', peer_review: 'not_applicable', status: 'published', classification: 'public', classified_by: 'Demo Director', classified_at: ago(30), created_by: 'Lea Rossi', created_at: ago(40), updated_at: ago(30), scan: [] },
+  { id: uid(), kind: 'dataset', title: 'Sample: open dataset of AI incident reports', authors: 'Sample author', institution: 'Sample institute', published_on: day(2), topic: 'incidents', summary: 'Sample: a public dataset.', key_findings: null, url: 'https://example.org/sample-dataset', peer_review: 'not_applicable', status: 'published', classification: 'public', classified_by: 'Demo Director', classified_at: ago(30), created_by: 'Lea Rossi', created_at: ago(40), updated_at: ago(30), scan: [],
+    slug: 'sample-open-dataset-of-ai-incident-reports', doi: null, publisher: 'Sample publisher', abstract: 'Sample: the abstract as the authors wrote it.', countries: ['DE', 'FR'], topics: ['incidents', 'datasets'], related_record_ids: [], ai_summary: true, reviewed_by: 'Demo Director', reviewed_at: ago(30), published_at: ago(30), updated_note: null, live: true },
   { id: uid(), kind: 'working_paper', title: 'Sample: draft on hiring audits', authors: null, institution: null, published_on: null, topic: 'employment', summary: 'Sample: draft findings, not for distribution.', key_findings: null, url: null, peer_review: 'working_paper', status: 'in_progress', classification: 'internal', classified_by: null, classified_at: null, created_by: 'Lea Rossi', created_at: ago(80), updated_at: ago(80), scan: ['confidentiality marker'] },
   { id: uid(), kind: 'report', title: 'Sample: partner briefing', authors: null, institution: 'Sample partner', published_on: day(4), topic: 'policy', summary: 'Sample: shared with a partner.', key_findings: null, url: null, peer_review: 'not_peer_reviewed', status: 'completed', classification: 'public_with_approval', classified_by: 'Demo Director', classified_at: ago(50), created_by: 'Demo Director', created_at: ago(60), updated_at: ago(50), scan: [] },
 ];
@@ -157,10 +158,22 @@ export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, sub
   }
   if (part === 'research-outputs') {
     if (method === 'GET') return ok({ items: outputs });
-    if (body.classification && ['public', 'public_with_approval'].includes(body.classification) && !admin) return bad(403, 'forbidden', { message: 'Only admins classify a record as public.' });
-    if (method === 'POST') { const r = { id: uid(), created_by: me.name, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), classification: 'internal', scan: /@|confidential|internal only/i.test(`${body.summary ?? ''} ${body.title}`) ? ['email address or marker'] : [], ...body }; outputs.unshift(r); return ok({ id: r.id }, 201); }
+    if (body?.classification && ['public', 'public_with_approval'].includes(body.classification) && !admin) return bad(403, 'forbidden', { message: 'Only admins classify a record as public.' });
+    const liveOf = (x) => !!x.published_at && x.classification === 'public' && ['published', 'completed'].includes(x.status);
+    if (seg[3] === 'publish' || seg[3] === 'unpublish') {
+      if (!admin) return bad(403, 'forbidden', { message: 'Only admins publish to the Research library.' });
+      const x = outputs.find((o) => o.id === seg[2]); if (!x) return bad(404, 'not_found');
+      if (seg[3] === 'unpublish') { x.published_at = null; x.live = false; log('removed a research output from the library (demo)'); return ok({ ok: true }); }
+      if (x.classification !== 'public') return bad(409, 'not_public', { message: 'Only an output classified Public can be shown on the website.' });
+      if (!['published', 'completed'].includes(x.status)) return bad(409, 'not_ready', { message: 'Set the status to Published or Completed first.' });
+      if (x.scan?.length) return bad(409, 'scan', { message: 'The text contains personal or internal details. Fix the text first.' });
+      x.slug ??= x.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+      x.published_at ??= new Date().toISOString(); x.reviewed_by = me.name; x.reviewed_at = new Date().toISOString(); x.live = true;
+      log('published a research output to the library (demo)'); return ok({ ok: true, slug: x.slug, path: `/research/output/?slug=${x.slug}` });
+    }
+    if (method === 'POST') { const r = { id: uid(), slug: null, published_at: null, live: false, created_by: me.name, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), classification: 'internal', scan: /@|confidential|internal only/i.test(`${body.summary ?? ''} ${body.title}`) ? ['email address or marker'] : [], ...body }; outputs.unshift(r); return ok({ id: r.id }, 201); }
     const r = outputs.find((x) => x.id === seg[2]); if (!r) return bad(404, 'not_found');
-    Object.assign(r, body, body.classification ? { classified_by: me.name, classified_at: new Date().toISOString() } : {}); return ok({ ok: true });
+    Object.assign(r, body, body.classification ? { classified_by: me.name, classified_at: new Date().toISOString() } : {}); r.live = liveOf(r); return ok({ ok: true });
   }
   if (part === 'subscribers' && seg[3] === 'segments') { if (!admin) return bad(403, 'forbidden'); const s = subscribers.find((x) => x.id === Number(seg[2])); if (!s) return bad(404, 'not_found'); s.segments = body.segments; return ok({ ok: true }); }
   if (part === 'deliverability') return ok({ domain: 'mail.aipolicy.ai (sample)', spf: 'v=spf1 include:sample.example ~all (sample)', dmarc: null, dkim: undefined, dkimSelector: null, smtp: false, checkedAt: new Date().toISOString(), note: 'Demo: no DNS was looked up. Set MAIL_DKIM_SELECTOR to check DKIM.' });

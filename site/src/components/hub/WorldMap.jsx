@@ -1,79 +1,117 @@
-// Interactive world map of verified AI governance features. Paths are precomputed (scripts/gen-hub-data.mts →
-// /intelligence-hub/map.json); data comes from /v1/intel/countries (or the overview's map array).
-// Colour: development stage on a single-hue ordinal ramp; yes/no layers in one hue against neutral. "No verified
-// information" is its own neutral, never "no regulation". Keyboard and screen-reader users get the country list on the page.
+// World map with one selectable metric at a time (/v1/intel/map-metrics): national AI strategy, AI-specific law status,
+// published records, primary-source verification, monitoring coverage. Categories and counts only: no composite score,
+// no ranking. Shapes are precomputed (scripts/gen-hub-data.mts → /intelligence-hub/map.json) from the world-atlas
+// package: Natural Earth 1:110m country boundaries, public domain.
+// Access: hover or focus shows the value; arrow keys move between jurisdictions and Enter opens the profile; on touch
+// screens the first tap selects and the panel under the map carries the link; the same values are listed as a table.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { T, get, countryHref, fill } from './lib.js';
+import { T, HUB, get, countryHref, fill, num, flagOf, useSmall } from './lib.js';
 import { Select } from './ui.jsx';
 
 const M = T.map;
-const STAGE_FILL = { no_verified_information: 'var(--s0)', strategy_or_guidance: 'var(--s1)', legislation_in_preparation: 'var(--s2)', ai_law_adopted: 'var(--s3)', ai_law_applicable: 'var(--s4)' };
+const RAMP = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
+const NONE = '#B9C0CB', EMPTY = 'var(--s0)';
+const CLASS_FILL = { strategy: { adopted: 'var(--s3)', in_preparation: 'var(--s1)', none: NONE, no_records: EMPTY }, law: { in_force: 'var(--s4)', adopted: 'var(--s3)', proposed: 'var(--s1)', none: NONE, no_records: EMPTY } };
 const GROUPS = [['eu', 'European Union'], ['western_balkans', 'Western Balkans'], ['wider_europe', 'Wider Europe'], ['north_america', 'North America'], ['latin_america', 'Latin America and the Caribbean'], ['east_asia', 'East Asia'], ['south_asia', 'South Asia'], ['southeast_asia', 'Southeast Asia'], ['middle_east', 'Middle East'], ['sub_saharan_africa', 'Sub-Saharan Africa'], ['oceania', 'Oceania'], ['oecd', 'OECD'], ['coe', 'Council of Europe'], ['g7', 'G7'], ['g20', 'G20'], ['asean', 'ASEAN'], ['african_union', 'African Union']];
-let shapesPromise = null;
+let shapesPromise = null, metricsPromise = null, groupsPromise = null;
+const binOf = (bins, v) => bins.findIndex(([a, b]) => v >= a && (b == null || v <= b));
+const binLabel = ([a, b]) => (b == null ? `${a}+` : a === b ? `${a}` : `${a}–${b}`);
 
-export default function WorldMap({ features: given, stages, initialLayer = 'stage' }) {
+export default function WorldMap({ initialMetric = 'law', metricInUrl = false }) {
   const [shapes, setShapes] = useState(null);
-  const [feats, setFeats] = useState(given ?? null);
-  const [layer, setLayer] = useState(initialLayer);
+  const [data, setData] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [members, setMembers] = useState(null);
+  const [metric, setMetricState] = useState(initialMetric);
   const [group, setGroup] = useState('');
   const [tip, setTip] = useState(null);
+  const [sel, setSel] = useState(null);
   const box = useRef(null);
+  const small = useSmall();
   useEffect(() => { shapesPromise ??= fetch('/intelligence-hub/map.json').then((r) => r.json()).catch(() => null); shapesPromise.then(setShapes); }, []);
-  useEffect(() => { if (!given) get('/countries').then((d) => setFeats(d.items)).catch(() => setFeats([])); else setFeats(given); }, [given]);
-  const by = useMemo(() => new Map((feats ?? []).map((f) => [f.code, f])), [feats]);
-  const stageLabel = (s) => stages?.find((x) => x.code === s)?.label ?? s;
+  useEffect(() => { metricsPromise ??= get('/map-metrics').catch(() => null); metricsPromise.then((d) => (d ? setData(d) : setFailed(true))); }, []);
+  useEffect(() => { if (!group || members) return; groupsPromise ??= get('/countries').then((d) => new Map(d.items.map((f) => [f.code, f.groups]))).catch(() => new Map()); groupsPromise.then(setMembers); }, [group]);
+  useEffect(() => { if (!metricInUrl) return; const m = new URLSearchParams(location.search).get('metric'); if (m && M.metrics[m]) setMetricState(m); }, []);
+  const setMetric = (m) => { setMetricState(m); if (metricInUrl) { const q = new URLSearchParams(location.search); q.set('metric', m); history.replaceState(null, '', `${location.pathname}?${q}`); } };
+
+  const defs = data?.metrics ?? {};
+  const def = defs[metric];
+  const by = useMemo(() => new Map((data?.items ?? []).map((f) => [f.code, f])), [data]);
+  const withRecords = useMemo(() => (data?.items ?? []).filter((f) => f.records > 0), [data]);
+  const order = useMemo(() => (data?.items ?? []).filter((f) => shapes?.shapes.some((s) => s.c === f.code)), [data, shapes]);
 
   const colour = (f) => {
     if (!f) return '#E9E6DF';
-    if (layer === 'stage') return STAGE_FILL[f.stage] ?? 'var(--s0)';
-    const v = f[layer] ?? 0;
-    if (v > 0) return 'var(--yes)';
-    return f.records > 0 || f.institution > 0 ? '#CDD5DF' : 'var(--s0)';
+    if (def?.classes) return CLASS_FILL[metric]?.[f[metric]] ?? EMPTY;
+    const i = binOf(def?.bins ?? [], f[metric] ?? 0);
+    return i < 0 ? EMPTY : RAMP[i];
   };
   const valueText = (f) => {
-    if (!f) return '';
-    if (layer === 'stage') return `${stageLabel(f.stage)}${f.eu_law ? ` · ${M.euApplies}` : ''}`;
-    if ((f[layer] ?? 0) > 0) return `${M.layers[layer]}: ${M.has}`;
-    return f.records > 0 || f.institution > 0 ? `${M.layers[layer]}: ${M.hasNot}` : M.noData;
+    if (!f || !def) return '';
+    if (def.classes) return def.classes[f[metric]] ?? '';
+    const v = f[metric] ?? 0;
+    return v > 0 ? `${def.label}: ${num(v)}` : def.zero;
   };
+  const legend = !def ? [] : def.classes ? Object.entries(def.classes).map(([k, l]) => [CLASS_FILL[metric]?.[k] ?? EMPTY, l]) : [...def.bins.map((b, i) => [RAMP[i], binLabel(b)]), [EMPTY, def.zero]];
   const show = (e, code) => {
     const f = by.get(code);
     if (!f || !box.current) return setTip(null);
     const r = box.current.getBoundingClientRect();
-    setTip({ x: Math.min(e.clientX - r.left + 12, r.width - 250), y: e.clientY - r.top + 12, name: f.name, text: valueText(f), records: f.records });
+    setTip({ x: Math.max(0, Math.min(e.clientX - r.left + 12, r.width - 250)), y: e.clientY - r.top + 12, name: f.name, text: valueText(f), records: f.records });
   };
-
-  const legend = layer === 'stage'
-    ? [...(stages ?? []).map((s) => [STAGE_FILL[s.code], s.label]), ['url(#hb-eu)', M.euApplies]]
-    : [['var(--yes)', M.has], ['#CDD5DF', M.hasNot], ['var(--s0)', M.noData]];
+  const open = (f) => { if (f?.slug) location.href = countryHref(f.slug); };
+  const click = (e, code) => {
+    const f = by.get(code);
+    if (!f) return;
+    // A mouse goes straight to the profile; a finger first selects, and the panel below offers the link.
+    if (e.pointerType === 'touch' || e.pointerType === 'pen' || (typeof matchMedia === 'function' && !matchMedia('(hover: hover)').matches)) { setSel(code); setTip(null); } else open(f);
+  };
+  const key = (e) => {
+    if (!order.length) return;
+    const i = order.findIndex((f) => f.code === sel);
+    if (['ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); setSel(order[(i + 1) % order.length].code); }
+    else if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); setSel(order[(i - 1 + order.length) % order.length].code); }
+    else if (e.key === 'Home') { e.preventDefault(); setSel(order[0].code); }
+    else if (e.key === 'End') { e.preventDefault(); setSel(order[order.length - 1].code); }
+    else if (e.key === 'Enter' && sel) open(by.get(sel));
+    else if (e.key === 'Escape') setSel(null);
+  };
+  const picked = sel ? by.get(sel) : null;
 
   return (
-    <div class="hb-mapblock">
+    <div class="hb-mapblock" data-metric={metric}>
       <div class="hb-map-controls" data-no-print>
-        <Select label={M.layer} value={layer} onChange={setLayer} options={Object.entries(M.layers)} any={null} />
+        <Select label={M.metric} value={metric} onChange={setMetric} options={Object.entries(M.metrics)} any={null} />
         <Select label={M.group} value={group} onChange={setGroup} options={GROUPS} any={M.noGroup} />
       </div>
+      {failed && <p class="hb-note" role="alert">{T.common.error}</p>}
       <div class="hb-map" ref={box} onMouseLeave={() => setTip(null)}>
         {shapes ? (
-          <svg viewBox={`0 0 ${shapes.w} ${shapes.h}`} role="img" aria-label={`${M.label}: ${M.layers[layer]}`}>
-            <defs>
-              <pattern id="hb-eu" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <rect width="6" height="6" fill="var(--s3)" /><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-width="2" />
-              </pattern>
-            </defs>
+          <svg viewBox={`0 0 ${shapes.w} ${shapes.h}`} role="group" tabindex="0" aria-label={`${M.label}: ${M.metrics[metric]}. ${M.keys}`} aria-describedby="hb-map-sel" onKeyDown={key}>
             {shapes.shapes.map((s) => {
               const f = by.get(s.c);
-              const out = group && !(f?.groups ?? []).includes(group);
-              const eu = layer === 'stage' && f?.eu_law && !['ai_law_adopted', 'ai_law_applicable'].includes(f.stage);
-              return <path d={s.d} fill={eu ? 'url(#hb-eu)' : colour(f)} class={`${f ? '' : 'is-none'} ${out ? 'is-out' : ''}`}
-                onMouseMove={(e) => show(e, s.c)} onClick={() => f?.slug && (location.href = countryHref(f.slug))} />;
+              const out = group && members && !(members.get(s.c) ?? []).includes(group);
+              return <path d={s.d} fill={colour(f)} class={`${f ? '' : 'is-none'} ${out ? 'is-out' : ''} ${sel === s.c ? 'is-sel' : ''}`} data-code={s.c}
+                onPointerMove={(e) => e.pointerType === "mouse" && show(e, s.c)} onClick={(e) => click(e, s.c)}><title>{f ? `${f.name}: ${valueText(f)}` : ''}</title></path>;
             })}
           </svg>
         ) : <div style="aspect-ratio:960/470;background:#EEF3F9;border-radius:12px" aria-hidden="true" />}
         {tip && <div class="hb-tip" style={`left:${tip.x}px;top:${tip.y}px`} aria-hidden="true"><strong>{tip.name}</strong>{tip.text}{tip.records ? <><br />{fill(M.tooltipRecords, { n: tip.records })}</> : null}</div>}
       </div>
-      <ul class="hb-legend" aria-label={M.legend}>{legend.map(([c, l]) => <li><i style={`background:${c.startsWith('url') ? 'repeating-linear-gradient(45deg,var(--s3) 0 3px,#fff 3px 5px)' : c}`} aria-hidden="true" />{l}</li>)}</ul>
-      <p class="hb-small hb-muted" style="margin:8px 0 0">{M.hint}</p>
+      <p class="hb-map-sel" id="hb-map-sel" role="status">
+        {picked ? <><strong>{flagOf(picked.code) && <span aria-hidden="true">{flagOf(picked.code)} </span>}{picked.name}</strong> — {valueText(picked)}{picked.records ? ` · ${fill(M.tooltipRecords, { n: picked.records })}` : ''}{picked.eu_member && metric === 'law' ? ` · ${M.euApplies}` : ''} <a class="hb-btn hb-btn--ghost" href={countryHref(picked.slug)}>{M.openProfile} →</a></> : <span class="hb-muted">{M.hint}</span>}
+      </p>
+      <ul class="hb-legend" aria-label={M.legend}>{legend.map(([c, l]) => <li><i style={`background:${c}`} aria-hidden="true" />{l}</li>)}</ul>
+      {def && <p class="hb-map-def"><strong>{def.label}.</strong> {def.definition} {data?.note}</p>}
+      {data && <details class="hb-legendbox" open={small}>
+        <summary>{fill(M.listTitle, { n: withRecords.length })}</summary>
+        {withRecords.length ? <div class="hb-table-wrap" style="margin-top:10px;max-height:420px;overflow:auto"><table class="hb-table">
+          <caption class="visually-hidden">{M.metrics[metric]}</caption>
+          <thead><tr><th scope="col">{T.record.country}</th><th scope="col">{M.metrics[metric]}</th><th scope="col" class="hb-num">{T.countries.records}</th></tr></thead>
+          <tbody>{withRecords.map((f) => <tr><th scope="row"><a href={countryHref(f.slug)}>{f.name}</a></th><td>{valueText(f)}</td><td class="hb-num">{num(f.records)}</td></tr>)}</tbody>
+        </table></div> : <p class="hb-empty" style="margin-top:10px">{T.verify.noRecordsYet}</p>}
+        <p class="hb-small hb-muted" style="margin:8px 0 0">{fill(M.listRest, { n: (data.items.length - withRecords.length) })} <a href={`${HUB}/countries/`}>{T.countries.title} →</a></p>
+      </details>}
     </div>
   );
 }

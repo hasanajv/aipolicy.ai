@@ -61,7 +61,7 @@ The staff panel is served at `/admin` (UI in `../admin`, API under `/admin/api`)
 ## Not built yet (needs decisions or accounts first)
 
 - **Evidence uploads** (needs encrypted object storage in CH/EU and virus scanning).
-- **Accounts** for Hub and Advisory clients, Hub data (jurisdictions, instruments, crosswalks), DSAR intake.
+- **Paid plans and client accounts** for Hub and Advisory (free reader accounts exist: `/v1/account`, see `src/routes/account.ts`), DSAR intake.
 - **Production choices:** EU/Swiss hosting, managed Postgres with backups, KMS for keys, an EU mail provider with SPF/DKIM/DMARC, and a captcha (Turnstile is wired in; a privacy-preserving alternative may suit better).
 
 Legal prerequisites (DPIA, records of processing, DPO, consent text) come before real reports are accepted.
@@ -102,6 +102,7 @@ See `../docs/ARCHITECTURE.md` for the full picture. In short:
 - `npm run worker` runs the schedule (docker compose starts it as the `worker` service).
 - `npm run job -- news` (or `policy`, `reverify`, `briefing`, `send`, `retention`) runs one job now.
 - Set `OPENAI_API_KEY` + `OPENAI_MODEL` (primary) and `ANTHROPIC_API_KEY` (fallback). Prompts are in `prompts/`.
+- `npm run job -- hub-monthly` starts the Intelligence Hub monthly run for the previous month (if it does not exist) and advances it one step; the worker normally does this itself on day 1 at 00:00 UTC (settings `intel.monthly`). It is a worker job, not a system cron, and has not been exercised in production: see `../docs/HUB-MONTHLY.md`. `npm run hub:monthly -- status` shows the schedule and the latest runs.
 - Nothing is published or sent automatically: stories wait on the News desk, country-database changes on the Policy desk, and each Weekly Briefing needs an admin's approval.
 
 ## Backups
@@ -116,5 +117,9 @@ Copy backups off the server regularly (for example to object storage). To restor
 docker compose cp backup:/backups/aipolicy-2026-11-16.dump ./restore.dump
 docker compose exec -T db pg_restore --clean --if-exists -U aipolicy -d aipolicy < ./restore.dump
 ```
+
+The database backup does not contain the Intelligence Hub files (monthly archive, retrieved source texts): they are in
+the `hub_storage` volume (`HUB_STORAGE_DIR`, `/app/storage` in the `api` and `worker` containers). Back that volume up
+as well; see `../docs/HUB-MONTHLY.md`, "Backups".
 
 For production set `POSTGRES_PASSWORD` in `.env`. The database port is bound to the server itself only.

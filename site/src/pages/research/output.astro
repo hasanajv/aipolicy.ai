@@ -1,0 +1,9 @@
+---
+// One research output, read from ?slug= and rendered in the browser (like intelligence-hub/record.astro).
+import LibraryShell from '../../components/research/LibraryShell.astro';
+import OutputPage from '../../components/research/OutputPage.jsx';
+import T from '../../content/research/library-ui.json';
+---
+<LibraryShell pageTitle={T.output.pageTitle} noindex>
+  <OutputPage client:load />
+</LibraryShell>

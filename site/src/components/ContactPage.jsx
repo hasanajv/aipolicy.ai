@@ -37,9 +37,10 @@ export default class ContactPage extends Component {
 
   <section style="max-width:1440px; margin:0 auto; padding:56px 32px 40px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:64px;">{" "}
     <div>{" "}
-      <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:22px;">Contact</div>{" "}
+      <div data-hero>{" "}
       <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(30px,4vw,42px); line-height:1.1; margin:0 0 24px;">Let's talk.</h1>{" "}
       <p style="font-size:15.5px; line-height:1.6; color:#4A4F5C; margin:0 0 40px; text-wrap:pretty;">Bias audits, research collaborations, regulatory intelligence, registry support — or guidance after an AI decision affected you. Confidential by default. We read every message and reply as soon as we can — reports of harm come first.</p>{" "}
+      </div>{" "}
 
       <div style="display:flex; flex-direction:column; gap:24px; margin-bottom:36px;">{" "}
         <div>{" "}

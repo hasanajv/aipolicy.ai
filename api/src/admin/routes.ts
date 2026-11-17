@@ -13,6 +13,8 @@ import { DOC_TYPES, STAGES } from '../routes/hub.js';
 import { SERVICES, STEPS } from './advisory.js';
 import { experimentsAdmin } from './experiments.js';
 import { intelAdmin } from './intel.js';
+import { intelVerifyAdmin } from './intel-verify.js';
+import { intelMonthlyAdmin } from './intel-monthly.js';
 import { advisoryAdmin } from './advisory.js';
 import { newsAdmin } from './news.js';
 import { weeklyAdmin } from './weekly.js';
@@ -115,6 +117,8 @@ export function adminApi(deps: Deps) {
   app.use('/experiments', requireArea('experiments'));
   app.route('/experiments', experimentsAdmin(deps));
   app.use('/intel/*', requireArea('hub'));
+  app.route('/intel/monthly', intelMonthlyAdmin(deps));   // monthly run and archive (same hub guard as above)
+  app.route('/intel/verification', intelVerifyAdmin(deps));   // the Verification centre (intel-verify.ts); same area as the rest of the Hub
   app.route('/intel', intelAdmin(deps));
   app.route('/', advisoryAdmin(deps));
   app.use('/automation/*', requireArea('automation'));

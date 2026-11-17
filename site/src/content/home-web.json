@@ -1,0 +1,117 @@
+{
+  "_note": "Wording of the website home page (November 2026 redesign). The app home keeps its own wording in home.json (page.*). Case studies, their sources and the standing note stay in home.json (cases, page.problem) and are rendered unchanged. Content rules: ../../../CLAUDE.md.",
+  "hero": {
+    "title": "See how AI is governed — and how it treats people.",
+    "lede": "aipolicy is an independent institute in Bern building five connected public resources: research, a country-by-country policy monitor, a bias incident registry, a newsroom and a weekly briefing.",
+    "primary": {
+      "label": "Explore the Intelligence Hub",
+      "href": "/intelligence-hub/"
+    },
+    "secondary": {
+      "label": "Report AI bias",
+      "href": "/report-bias/"
+    }
+  },
+  "pillars": {
+    "title": "Five pillars, built as one chain.",
+    "intro": "Each pillar is designed to feed the next. This is the path a single development is meant to take.",
+    "flowLabel": "From detection to briefing",
+    "evidenceLabel": "The evidence underneath",
+    "evidenceIntro": "Research and the Registry are built to supply what the monitoring alone cannot: tested findings and first-person accounts.",
+    "flow": [
+      {
+        "id": "hub",
+        "verb": "Detect",
+        "name": "Intelligence Hub",
+        "href": "/intelligence-hub/",
+        "desc": "Built to monitor official sources and record each new law, consultation or enforcement action with its source and date.",
+        "status": "In development · 100+ jurisdictions in scope",
+        "link": "linked to the institutions and records behind it"
+      },
+      {
+        "id": "news",
+        "verb": "Report",
+        "name": "News",
+        "href": "/news/",
+        "desc": "Built to write each development up for a general reader: AI-assisted, from attributed sources, checked before publication.",
+        "status": "AIPolicy News",
+        "link": "gathered with the rest of the week"
+      },
+      {
+        "id": "weekly",
+        "verb": "Synthesise",
+        "name": "Weekly",
+        "href": "/newsletter/",
+        "desc": "One briefing on the week in AI policy, sent every Monday and kept in a public archive.",
+        "status": "AIPolicy Weekly"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "research",
+        "verb": "Test",
+        "name": "Research",
+        "href": "/research/",
+        "desc": "Experiments and studies with a stated method, built for peer review. Nothing has been published yet.",
+        "status": "In development"
+      },
+      {
+        "id": "registry",
+        "verb": "Collect",
+        "name": "Registry",
+        "href": "/registry/",
+        "desc": "First-person reports of AI bias, anonymous by default and verified before publication.",
+        "status": "In development"
+      }
+    ],
+    "advisory": "Advisory applies what the pillars publish. It does not certify developers whose systems Research examines.",
+    "advisoryLink": {
+      "label": "Advisory and the firewall",
+      "href": "/advisory/"
+    },
+    "scopeNote": "100+ is the scope of the tracking programme, not a published coverage count.",
+    "scopeLink": {
+      "label": "How we count",
+      "href": "/methodology/"
+    }
+  },
+  "live": {
+    "title": "Latest from the platform",
+    "news": {
+      "title": "News",
+      "all": "All news",
+      "href": "/news/"
+    },
+    "hub": {
+      "title": "Intelligence Hub developments",
+      "all": "All developments",
+      "href": "/intelligence-hub/developments/",
+      "note": "Verified records only. Coverage is still being built and is uneven between countries."
+    },
+    "weekly": {
+      "title": "AIPolicy Weekly",
+      "newest": "Newest edition",
+      "all": "All editions",
+      "href": "/newsletter/",
+      "signupTitle": "Get the Weekly by e-mail",
+      "privacy": "Confirmed by e-mail before anything is sent. Unsubscribe in any issue."
+    }
+  },
+  "report": {
+    "title": "Has an automated system treated you unfairly?",
+    "lede": "Tell the Registry what happened. It takes about three minutes, is anonymous by default and needs no account.",
+    "primary": {
+      "label": "Report AI bias",
+      "href": "/report-bias/"
+    },
+    "secondary": {
+      "label": "About the Registry",
+      "href": "/registry/"
+    }
+  },
+  "cases": {
+    "title": "Why this matters: documented cases",
+    "more": "Show {n} more cases",
+    "detail": "Read the full summary"
+  }
+}

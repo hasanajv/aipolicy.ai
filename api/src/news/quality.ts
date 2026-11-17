@@ -33,7 +33,8 @@ function repeatedSentences(ps: string[]) {
 }
 const DATE = /\b(\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)( \d{4})?|(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(, \d{4})?)\b/g;
 const monthDay = (s: string) => { const m = s.match(/(\d{1,2}) ([A-Z][a-z]+)|([A-Z][a-z]+) (\d{1,2})/); return m ? `${(m[2] ?? m[3])!.toLowerCase()} ${Number(m[1] ?? m[4])}` : s.toLowerCase(); };
-function dateForms(text: string) {
+/** Day-and-month forms of every date in a text ("july 17"), whatever way it was written. Also used by intel/verify.ts. */
+export function dateForms(text: string) {
   const out = new Set<string>();
   for (const m of text.matchAll(DATE)) out.add(monthDay(m[0]));
   for (const m of text.matchAll(/\b(\d{4})-(\d{2})-(\d{2})\b/g)) out.add(`${['january','february','march','april','may','june','july','august','september','october','november','december'][Number(m[2]) - 1]} ${Number(m[3])}`);

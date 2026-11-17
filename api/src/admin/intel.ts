@@ -342,10 +342,11 @@ export function intelAdmin(deps: Deps) {
     if (q.country && /^([A-Z]{2}|EU|INT)$/.test(q.country)) { params.push(q.country); w.push(`p.country = $${params.length}`); }
     if (q.kind && /^[a-z_]+$/.test(q.kind)) { params.push(q.kind); w.push(`p.kind = $${params.length}`); }
     if (q.target && ['record', 'institution'].includes(q.target)) { params.push(q.target); w.push(`p.target_type = $${params.length}`); }
+    if (q.origin === 'snapshot') w.push(`p.extras->'snapshot' IS NOT NULL`);   // imported from a research snapshot (intel/snapshot.ts)
     const where = w.join(' AND ');
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_proposals p WHERE ${where}`, params)).rows[0]!.n;
     const rows = (await db.query<any>(`SELECT p.id, p.target_type, p.action, p.target_id, p.country, c.name AS country_name, p.kind, p.title, p.confidence, p.impact, p.review_reasons, p.status, p.created_at, p.decided_at, p.reviewer,
-        jsonb_array_length(p.evidence) AS evidence, d.grade, s.name AS source, (SELECT count(*) FROM jsonb_object_keys(p.fields))::int AS fields
+        jsonb_array_length(p.evidence) AS evidence, d.grade, p.extras->'snapshot'->>'id' AS snapshot, s.name AS source, (SELECT count(*) FROM jsonb_object_keys(p.fields))::int AS fields
       FROM intel_proposals p LEFT JOIN countries c ON c.code = p.country LEFT JOIN intel_documents d ON d.id = p.document_id LEFT JOIN news_sources s ON s.id = d.source_id
       WHERE ${where} ORDER BY CASE p.impact WHEN 'high' THEN 0 ELSE 1 END, p.created_at ${q.status && q.status !== 'pending' ? 'DESC' : 'ASC'} LIMIT ${PAGE} OFFSET ${(page(q.page) - 1) * PAGE}`, params)).rows;
     const counts = (await db.query<any>(`SELECT status, count(*)::int AS n FROM intel_proposals GROUP BY 1`)).rows;

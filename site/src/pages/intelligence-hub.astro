@@ -1,19 +1,11 @@
 ---
-// Recreated from design reference pages/IntelligenceHub.dc.html
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ArmPage from '../components/ArmPage.jsx';
-import HubSearch from '../components/HubSearch.jsx';
-import HubCharts from '../components/HubCharts.astro';
-import CountryExplorer from '../components/CountryExplorer.jsx';
-import arm from '../content/arms/intelligence-hub.json';
-import '../styles/arm-visuals.css';
+// The Intelligence Hub's front page. Every figure on it is read from the public API when the page opens
+// (/v1/intel/stats); nothing is typed into this file or its strings.
+import HubShell from '../components/hub/HubShell.astro';
+import HubLanding from '../components/hub/HubLanding.jsx';
+import T from '../content/hub/ui.json';
+const L = T.landing;
 ---
-<BaseLayout title={"aipolicy Intelligence Hub — Global AI Law & Standards Database"} description={"A searchable knowledge base of AI regulation, enforcement and standards, built to cover 100+ jurisdictions."} active="services">
-<div>
-  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats} />
-  <HubCharts />
-  <CountryExplorer client:idle />
-  <HubSearch client:idle />
-</div>
-
-</BaseLayout>
+<HubShell landing title={L.title} lede={L.lede} section="" pageTitle={L.pageTitle} description={L.description} action={{ href: '/intelligence-hub/countries/', label: L.action }}>
+  <HubLanding client:load />
+</HubShell>

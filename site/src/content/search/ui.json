@@ -1,0 +1,59 @@
+{
+  "pageTitle": "Search — aipolicy",
+  "description": "Search the published Intelligence Hub records, institutions and country profiles, AIPolicy News articles, AIPolicy Weekly editions and public research outputs.",
+  "kicker": "Search",
+  "title": "Search aipolicy",
+  "intro": "One search across what has been published so far: Intelligence Hub records, institutions and country profiles, AIPolicy News articles, AIPolicy Weekly editions and public research outputs. The platform is in build, so results cover only what is published today.",
+  "label": "Search terms",
+  "placeholder": "A country, a law, an institution or a topic",
+  "button": "Search",
+  "clear": "Clear search",
+  "suggestions": "Suggestions",
+  "filterLabel": "Show",
+  "all": "All",
+  "types": {
+    "record": { "name": "Hub records", "one": "Hub record" },
+    "institution": { "name": "Institutions", "one": "Institution" },
+    "country": { "name": "Countries", "one": "Country profile" },
+    "news": { "name": "News articles", "one": "News article" },
+    "newsletter": { "name": "Weekly editions", "one": "Weekly edition" },
+    "research": { "name": "Research", "one": "Research output" }
+  },
+  "sourceKinds": {
+    "original_record": "Original record",
+    "ai_assisted_article": "AI-assisted article",
+    "newsletter": "Newsletter edition",
+    "research": "Research output"
+  },
+  "sourceNotes": {
+    "record": "Records compiled from cited sources in the Intelligence Hub.",
+    "institution": "Institution entries in the Intelligence Hub.",
+    "country": "Country profiles in the Intelligence Hub.",
+    "news": "Articles drafted with AI assistance from attributed sources and approved by an editor before publication.",
+    "newsletter": "Editions of AIPolicy Weekly that have been sent to subscribers.",
+    "research": "Research outputs the institute has made public."
+  },
+  "legend": "“Original record” marks entries in the Intelligence Hub. “AI-assisted article” marks AIPolicy News articles, which are drafted with AI assistance and approved by an editor.",
+  "summaryOne": "1 result for “{q}”",
+  "summaryMany": "{n} results for “{q}”",
+  "showAll": "Show all {n}",
+  "showingFirst": "Showing the first {shown} of {n}. Add a word to narrow the search.",
+  "external": "opens the publisher's page",
+  "idle": "Enter at least two characters to search.",
+  "tooShort": "Enter at least two characters.",
+  "loading": "Searching…",
+  "empty": "Nothing published matches “{q}”.",
+  "emptyHint": "Try a country name, fewer words or a different spelling. Content is still being added, so some subjects have no published entries yet.",
+  "emptyType": "No results of this kind. Choose “All” to see the other results.",
+  "failed": "Search is not available at the moment. Please try again shortly.",
+  "retry": "Try again",
+  "rateLimited": "Too many searches in a short time. Please wait a few minutes and try again.",
+  "offline": "Search is not connected on this version of the site.",
+  "browseTitle": "Browse instead",
+  "browse": [
+    { "label": "Intelligence Hub", "href": "/intelligence-hub/" },
+    { "label": "AIPolicy News", "href": "/news/" },
+    { "label": "AIPolicy Weekly", "href": "/newsletter/" },
+    { "label": "Research", "href": "/research/" }
+  ]
+}

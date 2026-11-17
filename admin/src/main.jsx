@@ -32,10 +32,13 @@ import Crawler, { JobDetail } from './pages/intel/Crawler.jsx';
 import Sources, { SourceDetail } from './pages/intel/Sources.jsx';
 import Documents, { DocumentDetail } from './pages/intel/Documents.jsx';
 import Verify, { ProposalDetail } from './pages/intel/Verify.jsx';
+import Verification, { VerificationDetail } from './pages/intel/Verification.jsx';
 import Records, { RecordDetail } from './pages/intel/Records.jsx';
 import IntelCountries, { Directory } from './pages/intel/Countries.jsx';
 import { AiConfig, Analytics, IntelBriefings, IntelBriefing, IntelAudit } from './pages/intel/Ops.jsx';
 import External from './pages/intel/External.jsx';
+import Monthly from './pages/intel/Monthly.jsx';
+import Archive from './pages/intel/Archive.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
 
 // Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
@@ -264,6 +267,7 @@ function HubPage({ sub, item, me }) {
   const k = item ? decodeURIComponent(item) : null;
   switch (sub) {
     case 'verify': return k ? <ProposalDetail key={k} id={k} /> : <Verify />;
+    case 'verification': return k ? <VerificationDetail key={k} id={k} /> : <Verification />;
     case 'records': return k ? <RecordDetail key={k} id={k} /> : <Records />;
     case 'documents': return k ? <DocumentDetail key={k} id={k} /> : <Documents />;
     case 'crawler': return <Crawler me={me} />;
@@ -272,6 +276,8 @@ function HubPage({ sub, item, me }) {
     case 'countries': return <IntelCountries />;
     case 'directory': return <Directory />;
     case 'external': return <External />;
+    case 'monthly': return <Monthly me={me} />;
+    case 'archive': return <Archive />;
     case 'briefings': return k ? <IntelBriefing key={k} id={k} /> : <IntelBriefings />;
     case 'ai': return <AiConfig me={me} />;
     case 'analytics': return <Analytics />;

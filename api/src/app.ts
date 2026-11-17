@@ -19,6 +19,9 @@ import { newsletterRoutes } from './routes/newsletter.js';
 import { experimentRoutes } from './routes/experiments.js';
 import { hubRoutes } from './routes/hub.js';
 import { intelRoutes } from './routes/intel.js';
+import { hubDatasetRoutes } from './routes/hub-dataset.js';
+import { accountRoutes } from './routes/account.js';
+import { searchRoutes } from './routes/search.js';
 import { adminApi } from './admin/routes.js';
 import { adminUi } from './admin/static.js';
 import type { Fetcher } from './news/ingest.js';
@@ -45,7 +48,7 @@ export function createApp(deps: Deps) {
     app.use(prefix, cors({
       origin: (origin) => (deps.cfg.siteOrigins.includes(origin) ? origin : null),
       allowMethods: ['GET', 'POST', 'DELETE'],
-      allowHeaders: ['Content-Type', 'Idempotency-Key', 'X-Captcha-Token'],
+      allowHeaders: ['Content-Type', 'Idempotency-Key', 'X-Captcha-Token', 'Authorization'],
       maxAge: 600,
     }));
     app.use(prefix, bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) }));
@@ -75,7 +78,10 @@ export function createApp(deps: Deps) {
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));
   app.route('/v1/hub', hubRoutes(deps));
+  app.route('/v1/intel/dataset', hubDatasetRoutes(deps));
   app.route('/v1/intel', intelRoutes(deps));
+  app.route('/v1/account', accountRoutes(deps));
+  app.route('/v1/search', searchRoutes(deps));
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {

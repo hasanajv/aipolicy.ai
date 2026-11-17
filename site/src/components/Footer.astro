@@ -1,39 +1,38 @@
 ---
 /**
- * Global site footer: brand blurb + addresses · Initiative · Resources · 4th column, then the legal row.
- * The 4th column defaults to the newsletter sign-up; pages can replace it via the "status" slot
+ * Global site footer: brand blurb + address · Platform (the five pillars, Advisory, Search) · Institute · Take part ·
+ * last column, then the legal row. The last column defaults to the newsletter sign-up; pages can replace it via the "status" slot
  * (Alignment uses it for "Programme status").
  */
 import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
 const f = nav.footer;
-const colTitle = 'font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;';
 const hasStatus = Astro.slots.has('status');
 ---
-<footer style="padding:36px 0 22px; background:#EDE8DB; border-top:1px solid #DCD6C8;">
-  <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap:24px; margin-bottom:22px; align-items:start;">
-      <div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
         <Logo size={24} />
-        <p style="font-size:13px; line-height:1.5; color:#4A4F5C; max-width:260px; margin:12px 0 8px;">{f.blurb}</p>
-        <p style="font-size:12px; color:#4A4F5C; margin:0;">{f.locations}<a href={`mailto:${f.email}`} style="font-size:12px;">{f.email}</a></p>
+        <p class="site-footer__blurb">{f.blurb}</p>
+        <p class="site-footer__where">{f.locations}<a href={`mailto:${f.email}`}>{f.email}</a></p>
       </div>
-      {f.columns.map((col) => (
-        <div>
-          <div style={colTitle}>{col.title}</div>
-          <div style="display:flex; flex-direction:column; gap:0;">
+      {f.columns.map((col, i) => (
+        <nav aria-labelledby={`footer-col-${i}`}>
+          <h2 id={`footer-col-${i}`} class="site-footer__title">{col.title}</h2>
+          <ul>
             {col.links.map((l) => (
-              <a href={l.href} class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease; padding-block:3.5px; align-self:flex-start;">{l.label}</a>
+              <li><a href={l.href} class="footer-link">{l.label}</a></li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </nav>
       ))}
-      <div>
+      <div class="site-footer__last">
         {hasStatus ? (
           <slot name="status" />
         ) : (
           <div data-newsletter id="newsletter">
-            <div style={colTitle}>{f.newsletter.title}</div>
+            <h2 class="site-footer__title">{f.newsletter.title}</h2>
             <p style="font-size:13px; color:#4A4F5C; margin:0 0 10px;">{f.newsletter.intro}</p>
             <div data-newsletter-thanks role="status" hidden style="align-items:flex-start; gap:8px; border:1px solid #B23B2E; padding:10px 12px; background:#F6F3EC;">
               <span aria-hidden="true" style="color:#B23B2E; font-size:13px; line-height:1.4;">✓</span>
@@ -42,21 +41,50 @@ const hasStatus = Astro.slots.has('status');
             {/* Newsletter: front-end only unless PUBLIC_API_BASE is set (then double opt-in via the API). */}
             <form data-newsletter-form style="display:flex; flex-direction:column; gap:8px;">
               <label for="nl-email" class="visually-hidden">{f.newsletter.label}</label>
-              <input id="nl-email" type="email" name="email" autocomplete="email" required aria-required="true" placeholder={f.newsletter.placeholder} style="font-family:'Sora'; font-size:12.5px; padding:9px 11px; border:1px solid #DCD6C8; background:#F6F3EC; color:#161A22;" />
-              <button type="submit" style="font-family:'Sora'; font-size:12.5px; font-weight:700; padding:9px 11px; background:#161A22; color:#F6F3EC; border:none; cursor:pointer;">{f.newsletter.button}</button>
+              <input id="nl-email" type="email" name="email" autocomplete="email" required aria-required="true" placeholder={f.newsletter.placeholder} style="font-family:'Sora'; font-size:14px; min-height:44px; box-sizing:border-box; padding:9px 11px; border:1px solid #DCD6C8; background:#F6F3EC; color:#161A22;" />
+              <button type="submit" style="font-family:'Sora'; font-size:13.5px; font-weight:700; min-height:44px; padding:9px 11px; background:#161A22; color:#F6F3EC; border:none; cursor:pointer;">{f.newsletter.button}</button>
             </form>
+            <p class="site-footer__archive"><a href="/newsletter/" class="footer-link">{f.newsletter.archive}</a></p>
           </div>
         )}
       </div>
     </div>
-    <div style="border-top:1px solid #DCD6C8; padding-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:#4A4F5C;">
+    <div class="site-footer__legal">
       <span>{f.copyright}</span>
-      <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
-        {f.legal.map((l) => <a href={l.href} style="color:#4A4F5C; text-decoration:none; display:inline-block; padding-block:4px;">{l.label}</a>)}
-      </div>
+      <ul>
+        {f.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
     </div>
   </div>
 </footer>
+
+<style>
+  .site-footer { padding:44px 0 22px; background:#EDE8DB; border-top:1px solid #DCD6C8; }
+  .site-footer__inner { max-width:1440px; margin:0 auto; padding:0 32px; }
+  .site-footer__grid { display:grid; grid-template-columns:minmax(220px,1.4fr) repeat(3, minmax(140px,1fr)) minmax(220px,1.2fr); gap:32px; margin-bottom:28px; align-items:start; }
+  .site-footer__blurb { font-size:13px; line-height:1.5; color:#4A4F5C; max-width:280px; margin:12px 0 8px; }
+  .site-footer__where, .site-footer__where a { font-size:12px; color:#4A4F5C; margin:0; }
+  .site-footer__title { font-family:'Sora',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin:0 0 10px; }
+  .site-footer ul { list-style:none; margin:0; padding:0; }
+  .site-footer nav a { display:inline-block; font-size:13.5px; color:#3A3F4B; text-decoration:none; padding-block:5px; transition:color 0.15s ease; }
+  .site-footer nav a:hover, .site-footer__legal a:hover { color:#B23B2E; }
+  .site-footer__archive { margin:10px 0 0; font-size:13px; }
+  .site-footer__archive a { color:#3A3F4B; }
+  .site-footer__legal { border-top:1px solid #DCD6C8; padding-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:#4A4F5C; }
+  .site-footer__legal ul { display:flex; gap:4px 18px; flex-wrap:wrap; }
+  .site-footer__legal a { color:#4A4F5C; text-decoration:none; display:inline-block; padding-block:4px; }
+  @media (max-width:1080px) {
+    .site-footer__grid { grid-template-columns:repeat(3, minmax(0,1fr)); }
+    .site-footer__brand { grid-column:1 / -1; }
+    .site-footer__last { grid-column:1 / -1; max-width:420px; }
+  }
+  @media (max-width:640px) {
+    .site-footer__inner { padding:0 20px; }
+    .site-footer__grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:28px 20px; }
+    .site-footer nav a { padding-block:10px; font-size:14.5px; }
+    .site-footer__legal a { padding-block:10px; }
+  }
+</style>
 
 <script>
   import { apiEnabled, apiPost } from '../lib/api.js';

@@ -1,6 +1,6 @@
 // Small shared building blocks for the Intelligence Hub islands.
 import { useState } from 'preact/hooks';
-import { T, fmtDate, recordHref, countryHref, statusLabel, subtypeLabel, fill, flagOf } from './lib.js';
+import { T, HUB, fmtDate, fmtPeriod, recordHref, countryHref, statusLabel, subtypeLabel, fill, flagOf, outcomeGroup, outcomeLabel, implLabel, num } from './lib.js';
 
 const C = T.common;
 
@@ -32,8 +32,8 @@ export function RecordRow({ r, meta, showCountry = true }) {
       <p class="hb-rec__meta">
         {dates.map((k) => <span>{T.record.dates[k]} {fmtDate(r[k])}</span>)}
         {r.institution_name && <span>{r.institution_name}</span>}
-        {r.last_verified_at && <span>{C.lastVerified} {fmtDate(r.last_verified_at)}</span>}
       </p>
+      <p class="hb-rec__verify"><VerifyBadge meta={meta} outcome={r.verification_outcome} at={r.verification_at} />{r.implementation_state && r.implementation_state !== 'not_assessed' && <ImplBadge meta={meta} state={r.implementation_state} />}</p>
     </li>
   );
 }
@@ -69,3 +69,86 @@ export function ShareButton() {
 }
 
 export const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> (opens in a new tab)</span></a>;
+
+// ---------------------------------------------------------------- verification
+const V = T.verify;
+/** The actual verification outcome as words, with the date of that decision. Never a bare tick: the shape before the
+ *  label (filled, half, hollow, triangle) repeats what the colour says. */
+export function VerifyBadge({ meta, outcome, at, label }) {
+  const g = outcomeGroup(outcome);
+  return (
+    <span class={`hb-vf hb-vf--${g}`} data-outcome={outcome ?? 'not_verified'}>
+      <i aria-hidden="true" /><span>{label ?? outcomeLabel(meta, outcome)}</span>{at && <time datetime={at}>{fmtDate(at)}</time>}
+    </span>
+  );
+}
+export const ImplBadge = ({ meta, state }) => <span class={`hb-impl hb-impl--${state}`}>{V.implPrefix}: {implLabel(meta, state)}</span>;
+
+/** What every verification label means (definitions from the API, so the page and the methodology never differ). */
+export function VerifyLegend({ meta, open = false, impl = false }) {
+  const o = meta?.verificationOutcomes;
+  return (
+    <details class="hb-legendbox" open={open}>
+      <summary>{V.legendTitle}</summary>
+      {o ? <dl class="hb-vf-legend">
+        {Object.entries(o).map(([k, v]) => <div><dt><VerifyBadge meta={meta} outcome={k} /></dt><dd>{v.definition}</dd></div>)}
+        <div><dt><VerifyBadge meta={meta} outcome={null} /></dt><dd>{meta.notVerified?.definition}</dd></div>
+      </dl> : <p class="hb-small hb-muted">{C.loading}</p>}
+      {impl && meta?.implementationStates && <><p class="hb-small" style="margin:14px 0 6px;font-weight:700">{V.implLegend}</p><dl class="hb-vf-legend">{Object.entries(meta.implementationStates).map(([k, v]) => <div><dt><ImplBadge meta={meta} state={k} /></dt><dd>{v.definition}</dd></div>)}</dl></>}
+      <p class="hb-small" style="margin:12px 0 0"><a href={`${HUB}/methodology/#verification`}>{V.legendMore} →</a></p>
+    </details>
+  );
+}
+
+/** One live figure with its denominator and, on tap or click, its definition. */
+export function Indicator({ i, href }) {
+  if (!i) return null;
+  return (
+    <div class="hb-ind" data-stat>
+      <p class="hb-ind__value"><strong data-value={i.value}>{num(i.value)}</strong>{i.of != null && <span class="hb-ind__of" data-of={i.of}> {fill(V.of, { n: num(i.of) })}</span>}</p>
+      <p class="hb-ind__label">{href ? <a href={href}>{i.label}</a> : i.label}</p>
+      {i.of != null && i.of_label && <p class="hb-ind__den">{fill(V.ofLabel, { n: num(i.of), what: i.of_label })}</p>}
+      <details class="hb-def"><summary title={i.definition}>{V.definition}</summary><p>{i.definition}</p></details>
+    </div>
+  );
+}
+
+/** The date of the latest monitoring run, kept apart from "last verified", which belongs to a single record. */
+export function MonitoringLine({ monitoring, lastVerified }) {
+  const run = monitoring?.last_run, dataset = monitoring?.dataset;
+  return (
+    <div class="hb-monitor" data-monitoring>
+      <dl>
+        <div><dt>{V.monitorRun}</dt><dd>{run ? <><time datetime={run.finished_at ?? run.started_at}>{fmtDate(run.finished_at ?? run.started_at)}</time>{run.period ? ` · ${fill(V.monitorPeriod, { period: fmtPeriod(run.period) })}` : ''}{run.status === 'partial' ? ` · ${V.monitorPartial}` : ''}</> : V.monitorNone}</dd></div>
+        <div><dt>{V.recordVerified}</dt><dd>{lastVerified ?? monitoring?.last_record_verification ? <time datetime={lastVerified ?? monitoring.last_record_verification}>{fmtDate(lastVerified ?? monitoring.last_record_verification)}</time> : V.recordVerifiedNone}</dd></div>
+        {dataset?.version && <div data-dataset><dt>{V.datasetVersion}</dt><dd>{dataset.version}{dataset.period ? ` · ${fmtPeriod(dataset.period)}` : ''}</dd></div>}
+      </dl>
+      <p>{V.monitorNote}</p>
+    </div>
+  );
+}
+
+/** Verification coverage as words first, then one stacked bar with a text legend (every class is also listed as text). */
+export function VerifyBreakdown({ items, total }) {
+  if (!total) return <p class="hb-empty">{V.noneYet}</p>;
+  const shown = items.filter((x) => x.n > 0);
+  return (
+    <div class="hb-vbreak">
+      <div class="hb-vbar" role="img" aria-label={shown.map((x) => `${x.label}: ${x.n} ${fill(V.of, { n: total })}`).join('; ')}>
+        {shown.map((x) => <i class={`hb-vbar--${x.group === 'not_verified' ? 'none' : x.group}`} style={`flex:${x.n} 0 0`} />)}
+      </div>
+      <ul class="hb-vlist">{shown.map((x) => <li><VerifyBadge outcome={x.code === 'not_verified' ? null : x.code} label={x.label} /><b data-outcome-count={x.code}>{num(x.n)}</b> <span class="hb-muted">{fill(V.of, { n: num(total) })}</span></li>)}</ul>
+    </div>
+  );
+}
+
+/** Folding section: open on wide screens, folded on phones and in the app (except those marked `keep`). */
+export function Fold({ id, title, note, count, small, keep = false, children }) {
+  return (
+    <details class="hb-fold hb-section" id={id} open={!small || keep}>
+      <summary><h2 class="hb-h2" id={`${id}-h`}>{title}{count != null && <span class="hb-fold__n">{count}</span>}</h2></summary>
+      {note && <p class="hb-sub">{note}</p>}
+      {children}
+    </details>
+  );
+}

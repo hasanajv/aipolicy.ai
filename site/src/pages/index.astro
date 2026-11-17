@@ -1,78 +1,97 @@
 ---
-// Recreated from design reference pages/Home.dc.html
+// Website home (November 2026 redesign). Order: hero (one headline, one sentence, two actions) → how the five
+// pillars connect → live blocks (News, Intelligence Hub, Weekly + sign-up) → report AI bias → named case studies
+// → the app. The phone app keeps its own home (AppHome). Wording: content/home-web.json; cases: content/home.json.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HomePage from '../components/HomePage.jsx';
 import AppHome from '../components/AppHome.jsx';
-import HeroPhone from '../components/HeroPhone.astro';
+import AppPromo from '../components/AppPromo.astro';
+import PillarFlow from '../components/home/PillarFlow.astro';
+import CaseStudies from '../components/home/CaseStudies.astro';
+import { HomeNews, HomeHub, HomeWeekly } from '../components/home/HomeLive.jsx';
 import { isApp } from '../lib/app-mode.js';
+import { buildFetch } from '../lib/news.js';
+import H from '../content/home-web.json';
+import nav from '../content/navigation.json';
+import '../styles/home.css';
+const front = isApp ? null : await buildFetch('/v1/news/front');
+const N = nav.footer.newsletter;
+const L = H.live;
 ---
-<BaseLayout title={"aipolicy — AI accountability & policy intelligence"} description={"Independent audits, research built for peer review, regulatory intelligence and a global AI bias registry in development. Report unfair AI treatment in about 3 minutes."} active="home" headerVariant="home">
-{isApp ? <AppHome client:load /> : <HomePage client:idle><HeroPhone slot="engine" /></HomePage>}
+<BaseLayout title={"aipolicy — AI accountability & policy intelligence"} description={"An independent institute in Bern building five connected public resources on AI: research built for peer review, a country-by-country policy monitor, a bias incident registry in development, a newsroom and a weekly briefing."} active="home">
+{isApp ? <AppHome client:load /> : (
+  <div class="hm">
+    <section class="ph hm-hero" data-hero>
+      <h1 class="ph__title hm-hero__title">{H.hero.title}</h1>
+      <p class="ph__lede hm-hero__lede">{H.hero.lede}</p>
+      <div class="ph__actions">
+        <a class="ph-btn ph-btn--ink" href={H.hero.primary.href}>{H.hero.primary.label}<span aria-hidden="true">→</span></a>
+        <a class="ph-btn ph-btn--ghost" href={H.hero.secondary.href}>{H.hero.secondary.label}</a>
+      </div>
+    </section>
 
+    <PillarFlow />
+
+    <section class="hm-section hm-live" aria-labelledby="hm-live-h">
+      <div class="hm-wrap">
+        <header class="hm-head"><h2 id="hm-live-h" class="hm-h2">{L.title}</h2></header>
+        <div class="hm-live__grid">
+          <section class="hl" aria-labelledby="hl-news-h">
+            <header class="hl__head">
+              <h3 id="hl-news-h" class="hl__title">{L.news.title}</h3>
+              <a class="hl__all" href={L.news.href}>{L.news.all}<span aria-hidden="true"> →</span></a>
+            </header>
+            <HomeNews client:visible initial={front} />
+          </section>
+          <section class="hl hl--hub" aria-labelledby="hl-hub-h">
+            <header class="hl__head">
+              <h3 id="hl-hub-h" class="hl__title">{L.hub.title}</h3>
+              <a class="hl__all" href={L.hub.href}>{L.hub.all}<span aria-hidden="true"> →</span></a>
+            </header>
+            <HomeHub client:visible />
+            <p class="hl__note">{L.hub.note}</p>
+          </section>
+        </div>
+
+        <section class="hl hl--weekly" aria-labelledby="hl-weekly-h">
+          <header class="hl__head">
+            <h3 id="hl-weekly-h" class="hl__title">{L.weekly.title} <span class="hl__sub">{L.weekly.newest}</span></h3>
+            <a class="hl__all" href={L.weekly.href}>{L.weekly.all}<span aria-hidden="true"> →</span></a>
+          </header>
+          <div class="hl-weekly__grid">
+            <HomeWeekly client:visible />
+            {/* Same sign-up as the footer: the footer's script handles every [data-newsletter] box on the page. */}
+            <div class="hl-signup" data-newsletter>
+              <h4 class="hl-signup__title">{L.weekly.signupTitle}</h4>
+              <p class="hl-signup__intro">{N.intro}</p>
+              <div data-newsletter-thanks role="status" hidden class="hl-signup__thanks"><span aria-hidden="true">✓</span><span>{N.thanks}</span></div>
+              <form data-newsletter-form class="hl-signup__form">
+                <label for="nl-email-home" class="visually-hidden">{N.label}</label>
+                <input id="nl-email-home" type="email" name="email" autocomplete="email" required aria-required="true" placeholder={N.placeholder} />
+                <button type="submit">{N.button}</button>
+              </form>
+              <p class="hl-signup__fine">{L.weekly.privacy}</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="hm-report" aria-labelledby="hm-report-h">
+      <div class="hm-wrap hm-report__inner">
+        <div>
+          <h2 id="hm-report-h" class="hm-h2">{H.report.title}</h2>
+          <p class="hm-report__lede">{H.report.lede}</p>
+        </div>
+        <div class="hm-report__actions">
+          <a class="ph-btn ph-btn--primary" href={H.report.primary.href}>{H.report.primary.label}<span aria-hidden="true">→</span></a>
+          <a class="hm-report__link" href={H.report.secondary.href}>{H.report.secondary.label}<span aria-hidden="true"> →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <CaseStudies />
+
+    <AppPromo />
+  </div>
+)}
 </BaseLayout>
-
-<style is:global>
-    /* Hero light & shade (minimal): paper that deepens toward the bottom, a soft ink shadow behind the device, a faint warm corner. */
-    .hero-section {
-      background:
-        radial-gradient(900px 640px at 76% 50%, rgba(22,26,34,.13), rgba(22,26,34,0) 64%),
-        radial-gradient(700px 480px at 4% 100%, rgba(178,59,46,.06), rgba(178,59,46,0) 65%),
-        linear-gradient(180deg, #F6F3EC 0%, #EFE9DE 55%, #E4DCCC 100%) !important;
-      border-bottom:1px solid #DCD6C8;
-    }
-    .hero-section::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
-      background:linear-gradient(115deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 38%); }
-
-    /* Hero proportions (desktop): one screen tall, one shared centre line for text and device. */
-    @media (min-width:1025px) {
-      .hero-section { padding:40px 48px 40px !important; min-height:calc(100svh - 84px); display:flex; flex-direction:column; justify-content:center; box-sizing:border-box; }
-      .hero-grid { max-width:1240px !important; width:100%; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) !important; gap:72px !important; }
-      /* the download row under the device adds ~90px to the right column; balance it so text and device share a centre */
-      .hero-grid > div:first-child { margin-bottom:92px; }
-    }
-    @media (min-width:1025px) and (max-height:820px) { .hero-section { min-height:0; } }
-
-.sector-row:hover .sector-name { color:#B23B2E !important; }
-    @keyframes caseFadeIn { from { opacity:0; transform:translate(-50%,-50%) translateY(6px); } to { opacity:1; transform:translate(-50%,-50%) translateY(0); } }
-    @media (max-width:640px) {
-      .hero-section { padding:104px 20px 48px !important; }
-      .hero-grid { gap:36px !important; }
-      .case-diagram { aspect-ratio:0.78 !important; padding:8px 4px !important; }
-      .case-node-circle { width:42px !important; height:42px !important; font-size:10px !important; }
-      .case-center-card { width:172px !important; padding:11px 13px 10px !important; }
-      .case-center-card h3 { font-size:12.5px !important; }
-      .case-center-card p { font-size:11px !important; }
-    }
-    @keyframes fadeUp { from { opacity:0; transform:translateY(14px);} to { opacity:1; transform:translateY(0);} }
-    @keyframes bounceDown { 0%,100% { transform:translateY(0); opacity:0.55; } 50% { transform:translateY(6px); opacity:1; } }
-    @keyframes driftA { 0%,100% { transform:translate(0,0); } 50% { transform:translate(18px,-14px); } }
-    @keyframes driftB { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-22px,16px); } }
-    @keyframes driftC { 0%,100% { transform:translate(0,0); } 50% { transform:translate(14px,20px); } }
-    @keyframes pulseNode { 0%,100% { opacity:0.35; } 50% { opacity:0.9; } }
-    @keyframes rotateSlow { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
-    @keyframes scanSweep { 0% { transform:translateY(-60px); opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { transform:translateY(320px); opacity:0; } }
-    @keyframes flagPulse { 0%,100% { opacity:0.3; r:3.2; } 50% { opacity:1; r:4.4; } }
-    @keyframes gridFade { 0%,100% { opacity:0.5; } 50% { opacity:1; } }
-    @keyframes tickerScroll { from { transform:translateY(0); } to { transform:translateY(-50%); } }
-    @keyframes radarSpin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
-    @keyframes pingRing { 0% { transform:scale(1); opacity:0.6; } 100% { transform:scale(1.7); opacity:0; } }
-    @keyframes nodeGlow { 0%,100% { opacity:0.55; } 50% { opacity:0.95; } }
-    @keyframes floatDot { 0%,100% { transform:translateY(0) translateX(0); } 50% { transform:translateY(-18px) translateX(8px); } }
-    @keyframes heroSweep { 0%,100% { transform:translateY(-6%); opacity:0.7; } 50% { transform:translateY(6%); opacity:1; } }
-    @keyframes travelDot { 0% { left:12.5%; opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { left:87.5%; opacity:0; } }
-    @keyframes travelDotA { 0% { left:12.5%; opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { left:87.5%; opacity:0; } }
-    @keyframes travelDotB { 0% { left:12.5%; opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { left:87.5%; opacity:0; } }
-    /* one continuous line only makes sense when the four arms sit in one row */
-    @media (max-width:760px) { .arms-line, .arms-dot { display:none !important; } }
-    @media (prefers-reduced-motion: reduce) { .arms-dot { display:none !important; } }
-    @keyframes circlePulse { 0%,100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } 50% { box-shadow:0 0 0 6px rgba(178,59,46,0.14); } }
-    @keyframes circScan { 0% { stroke-dashoffset:100; opacity:0; } 8% { opacity:0.75; } 92% { opacity:0.75; } 100% { stroke-dashoffset:0; opacity:0; } }
-    @keyframes wordSwap { 0% { opacity:0; transform:translateY(3px); filter:blur(2px); } 100% { opacity:1; transform:translateY(0); filter:blur(0); } }
-    @keyframes redactionWipe { 0%,38% { transform:translateX(0); } 100% { transform:translateX(101%); } }
-    @keyframes waveScroll { from { transform:translateX(0); } to { transform:translateX(-46px); } }
-    @keyframes logFade { from { opacity:0; transform:translateY(2px); } to { opacity:1; transform:translateY(0); } }
-</style>
-
-<style is:global>
-  /* Engine panel at rest: freeze its looping CSS animations too (they resume on hover). */
-</style>

@@ -6,7 +6,7 @@ const { active } = Astro.props;
 const path = Astro.url.pathname;
 const current = (id: string, href: string) =>
   id === 'home' ? path === '/' : id === 'bias' ? path === href || path.startsWith('/report-bias/')
-  : id === 'news' ? path === href || path === '/app/experiments/' : id === 'hub' ? path === href || path === '/intelligence-hub/' : path === href;
+  : id === 'news' ? path === href || path === '/app/experiments/' : id === 'hub' ? path === href || path.startsWith('/intelligence-hub/') : path === href;
 void active;
 const icons: Record<string, string> = {
   home: '<path d="M3.5 9.5 10 4l6.5 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-4V17H4.5a1 1 0 0 1-1-1z"/>',

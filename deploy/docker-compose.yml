@@ -8,6 +8,8 @@ services:
     build: { context: .., dockerfile: api/Dockerfile }
     restart: unless-stopped
     env_file: .env
+    environment: { HUB_STORAGE_DIR: /app/storage }
+    volumes: [hub_storage:/app/storage]   # Intelligence Hub files: monthly archive, verification evidence (same volume as the worker)
     expose: ["8787"]                      # reachable only through Caddy, never directly from the internet
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
@@ -20,6 +22,8 @@ services:
     restart: unless-stopped
     command: ["node", "dist/worker.js"]
     env_file: .env
+    environment: { HUB_STORAGE_DIR: /app/storage }
+    volumes: [hub_storage:/app/storage]   # the worker writes the monthly archive here; the API reads it for downloads
     depends_on: { api: { condition: service_healthy } }
   caddy:    # HTTPS for the API domain (and the optional admin domain); certificates renew by themselves
     image: caddy:2.8
@@ -55,3 +59,4 @@ volumes:
   caddy_data:
   caddy_config:
   backups:
+  hub_storage:   # not covered by the database backup: copy it off the server too (deploy/README.md, Backups)

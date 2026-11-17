@@ -1,0 +1,2583 @@
+{
+ "snapshot": "2026-11",
+ "generated": "2026-11-17",
+ "method": "text search of notes / status_note for doubt markers (see docs/HUB-VERIFICATION-REPORT-2026-11.md)",
+ "rows": [
+  {
+   "file": "africa",
+   "jurisdiction": "ET",
+   "title": "African Union Convention on Cyber Security and Personal Data Protection (Malabo Convention)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "URL and dates from researcher background knowledge; list of parties not verified this session (15 ratifications triggered entry into force)."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "RW",
+   "title": "Africa Declaration on Artificial Intelligence",
+   "row": "instrument",
+   "marker": "reported c. 49 states) and status of the Africa AI Fund not",
+   "note": "Jurisdiction coded RW as host. Number of signatories (reported c. 49 states) and status of the Africa AI Fund not verified this session."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "NG",
+   "title": "Revised ECOWAS Supplementary Act on the Protection of Personal Data",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Single law-firm source; entry into force and any AI/automated-decision provisions not verified. Jurisdiction coded NG (ECOWAS Commission seat, Abuja)."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "DZ",
+   "title": "National Artificial Intelligence Strategy (2025-2030)",
+   "row": "instrument",
+   "marker": "disputed",
+   "note": "Adoption date disputed: adopted by AI Council Dec 2024 per one outlet; described as a draft reviewed by government on 25 May 2026 by Radio Algérie."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "EG",
+   "title": "National Generative AI Guidelines",
+   "row": "instrument",
+   "marker": "Exact date not",
+   "note": "Exact date not captured (2025-2026)."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "EG",
+   "title": "Cabinet decision expanding and renaming the National Council for Artificial Intelligence, Quantum Computing and Emerging Technologies",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Institutional decree; not substantive AI regulation. Date in force assumed from cabinet approval; not verified in the Official Gazette."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "EG",
+   "title": "Draft Artificial Intelligence Law",
+   "row": "instrument",
+   "marker": "unverified",
+   "note": "Not formally tabled as far as verified; content details unverified."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "LY",
+   "title": "National Artificial Intelligence Strategy of Libya 2025-2030",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Adoption status and date not verified beyond the OECD.AI listing."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "MA",
+   "title": "Digital X.0 framework law (announced)",
+   "row": "instrument",
+   "marker": "Not confirmed",
+   "note": "Not confirmed as tabled; see TelQuel 5 Nov 2026."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "TN",
+   "title": "National Artificial Intelligence Strategy 2026-2030 (draft)",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "Formal adoption not confirmed."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "ET",
+   "title": "Draft AI Governance Framework",
+   "row": "instrument",
+   "marker": "Aggregator",
+   "note": "Aggregator relaying Ethiopian Herald; bindingness of the eventual instrument unknown."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "KE",
+   "title": "Artificial Intelligence Bill, 2026 (Senate Bill No. 4 of 2026)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Plenary disposition not verified; may be effectively dead. See https://techweez.com/2026/10/16/senate-committee-rejects-ai-bill-sending-it-back-to-the-drawing-board/"
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "UG",
+   "title": "National AI and Emerging Technologies Strategy (draft)",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "Finalisation targeted June 2026; launch not confirmed."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "MW",
+   "title": "Draft AI bill on public-sector technology",
+   "row": "instrument",
+   "marker": "Not confirmed",
+   "note": "Not confirmed tabled in Parliament; text not seen."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "CM",
+   "title": "National Artificial Intelligence Strategy (SNIA)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Presented July 2025; formal adoption act not verified."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "LS",
+   "title": "Artificial Intelligence Policy and Implementation Plan",
+   "row": "instrument",
+   "marker": "reported 17 August 2026; adoption date un",
+   "note": "Publication reported 17 August 2026; adoption date uncertain."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "NA",
+   "title": "Namibia Artificial Intelligence Strategy Framework (in consultation)",
+   "row": "instrument",
+   "marker": "conflict",
+   "note": "Early-2025 reports of a 'launch' conflict with 2026 sources."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "CI",
+   "title": "National Strategy for Artificial Intelligence and Data Governance",
+   "row": "instrument",
+   "marker": "disputed",
+   "note": "Presented 13 March 2025; formal government adoption disputed in 2025 reporting."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "MR",
+   "title": "National Artificial Intelligence Strategy of Mauritania 2024-2029",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Official URL is the April 2024 draft; final adoption not verified (status could be 'proposed')."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "NG",
+   "title": "National Artificial Intelligence Strategy (NAIS)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Draft August 2024; published September 2025 per Digital Policy Alert; Federal Executive Council approval not verified."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "DZ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "conflict",
+   "note": "Sources conflict on whether the strategy was formally adopted in December 2024 or still a 'draft' reviewed by government in May 2026; coded yes because a government roadmap implementing it was adopted in August 2026. An earlier research-oriented AI strategy (c. 2021) is recalled but not verified. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "LY",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "exact adoption date not verified; one low-quality outlet dates a launch to April 2026. Paradigm Initiative lists Libya as lacking a data protection law. Search-result level evidence only: source pages could not",
+   "note": "Issuing authority (Tripoli-based government) and exact adoption date not verified; one low-quality outlet dates a launch to April 2026. Paradigm Initiative lists Libya as lacking a data protection law. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "MA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "aggregator",
+   "note": "One aggregator site claims a standalone Moroccan AI law took effect on 1 March 2026; the claim is internally inconsistent (confuses Morocco with other jurisdictions) and is NOT corroborated by TelQuel (Nov 2026) or Regulations.AI. Treated as false; check the Bulletin Officiel. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "SD",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "conflict",
+   "note": "Ongoing armed conflict. No general data protection law is believed to exist, but not verified. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "KM",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "No AI strategy, bill or guidance identified in the trackers consulted. Data protection law status not verified (believed none). Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "ER",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "No AI strategy, bill or guidance identified. Data protection law status not verified (believed none). Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "ET",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "National AI Policy approved by the Council of Ministers 27 June 2024. Whether the October 2026 'framework' is a bill or soft law is not verified. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "KE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "Only one",
+   "note": "Coded 'bill pending' because the bill is formally before the Senate; if the plenary adopted the committee's rejection the correct code would be strategy_only/soft_law_only. Only one outlet (Techweez) reports the rejection. Computer Misuse and Cybercrimes (Amendment) Act 2025 and the 2023 Kenya Robotics and AI Society Bill were not verified this session. Membership of the AISI network is from background knowledge. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "MG",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not",
+   "note": "No national AI strategy surfaced; an applied-AI institute project is reported. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "MW",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Text and stage of the draft AI bill not verified. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "RW",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "The policy provides for (non-binding) ethical AI guidelines and a Responsible AI Office; issuance not verified. Enabling law of the AI Agency not seen. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "UG",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Whether the June 2026 target was met is not verified. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "AO",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "Text of Law 6/26 not read: whether its deepfake provisions amount to AI-specific binding rules (labelling/penalties) is unverified, hence unknown flags. No national AI strategy verified. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "CM",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Formal adoption act (decree) of the SNIA not verified; some reports describe it as still being elaborated. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "CF",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "No AI strategy, bill or guidance identified. Data protection law status not verified (believed none). Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "CD",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not confirmed",
+   "note": "Council of Ministers adoption not confirmed. DRC has data protection provisions in its 2023 Digital Code rather than a standalone act (background knowledge). Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "BW",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "contradict",
+   "note": "One low-quality brief claims a 2023 strategy; contradicted by government statements. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "SZ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "Mixed evidence: a 2025 review lists Eswatini as early-stage without a roadmap, while a 2026 document collection includes an Eswatini AI policy framework document of unverified status. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "LS",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Year of formal approval of the policy not verified (draft circulated 2024-2025); LEX Africa advises treating it as an emerging, non-binding framework. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "NA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "contradict",
+   "note": "February 2025 press and a CIPIT blog describe a 'launched' AI strategy; later official-linked sources contradict this. No draft AI bill text found. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "CI",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "Conflict",
+   "note": "Conflict: a ministry official said in 2025 that the strategy was 'not yet officially adopted by the government'; a 2026 source lists Côte d'Ivoire as having adopted it. Formal adoption act not verified. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "GH",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported inconsistently (2023-2033 in the 2022 draft; 2025-2035 in some 2026 coverage). Search-result level evidence only: source pages could not",
+   "note": "Strategy period reported inconsistently (2023-2033 in the 2022 draft; 2025-2035 in some 2026 coverage). Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "GN",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Nature and issuing body of the common guidelines not verified; no national AI strategy identified. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "GW",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "No AI strategy, bill or guidance identified. Data protection law status not verified (believed none). Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "africa",
+   "jurisdiction": "MR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Only draft texts (April 2024; 'Draft 3' 2025-2029) were located; OECD.AI lists the strategy as an initiative but the formal adoption act was not verified. Data protection law name/year from researcher background knowledge plus tracker counts; not re-verified against the gazette this session. Search-result level evidence only: source pages could not be opened from this session (network allowlist) and the search budget ran out."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "Executive Order 14365: Ensuring a National Policy Framework for Artificial Intelligence",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "An executive order cannot itself preempt state law; state laws remain in force unless enjoined. EO number and URL from background knowledge. FCC/FTC/BEAD follow-up not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "Great American Artificial Intelligence Act of 2026 (House discussion draft)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Discussion draft, not formally introduced as of sources found; status after Sept 2026 not verified. Senator Blackburn's 'TRUMP AMERICA AI Act' discussion draft (18 March 2026) takes a narrower approach to preemption."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "GUARD Act (S. 3062), AI chatbots and minors",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Floor action after April 2026 not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "Generative AI Training Data Transparency Act (AB 2013)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "xAI has sued to block the law; outcome not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "California AI Transparency Act (SB 942, as amended by AB 853)",
+   "row": "instrument",
+   "marker": "conflict",
+   "note": "Sources conflict on whether the core duties applied from 1 Jan or 2 Aug 2026; the delay to 2 Aug 2026 is the better-supported reading."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "Companion chatbots law (SB 243)",
+   "row": "instrument",
+   "marker": "reportedly 11, including workplace AI protections and a chatbot risk-assessment law); individual bill numbers could not",
+   "note": "In the 2026 session the Governor signed further AI bills on 30 Sept 2026 (reportedly 11, including workplace AI protections and a chatbot risk-assessment law); individual bill numbers could not be verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "New York law on unsafe AI chatbot features for minors (2026)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Single secondary source of limited reliability; bill number, effective date and details not verified. Treat as provisional."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "Illinois Artificial Intelligence Safety Measures Act (SB 315)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Known from law-firm alerts (DWT, KPMG) surfaced by search; text and signing date not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "Washington HB 2225 (AI companion chatbots)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Effective date of HB 2225 not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "CA",
+   "title": "Protecting Privacy and Consumer Data Act (Bill C-36)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Stage after first reading not verified as of Nov 2026."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "PE",
+   "title": "Directive on the profile and responsibilities of the Artificial Intelligence Officer in public entities",
+   "row": "instrument",
+   "marker": "Exact date not",
+   "note": "Exact date not captured."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "CO",
+   "title": "Government AI bill (PL 043/2025 Senado - 324/2025 Camara)",
+   "row": "instrument",
+   "marker": "unclear",
+   "note": "A positive first-debate report was published, but no approval found; status after July 2026 unclear (may have been superseded by PL 025/2026 Camara)."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "AR",
+   "title": "AI bills before the Chamber of Deputies (several, 2024-2026)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Composite row: no single lead bill could be identified; individual file numbers not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "MX",
+   "title": "National Artificial Intelligence Plan (2026)",
+   "row": "instrument",
+   "marker": "exact date not",
+   "note": "Based on press snippets; official document and exact date not located."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "UY",
+   "title": "National Artificial Intelligence Strategy 2024-2030",
+   "row": "instrument",
+   "marker": "exact document URL not verified. Not",
+   "note": "Official URL is the AGESIC home page; exact document URL not verified. Not re-verified by live search in this session (search budget exhausted; most hosts unreachable for direct fetch); from researcher background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "CR",
+   "title": "Bill 23.771, Law on the regulation of artificial intelligence in Costa Rica",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Current stage not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "SV",
+   "title": "Law for the Promotion of Artificial Intelligence and Technologies (Legislative Decree 234)",
+   "row": "instrument",
+   "marker": "reported as 11 March 2025 (not confirmed in the Diario Oficial). Later amended to widen ANIA autonomy. Official gazette URL not",
+   "note": "Effective date reported as 11 March 2025 (not confirmed in the Diario Oficial). Later amended to widen ANIA autonomy. Official gazette URL not captured."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "EC",
+   "title": "Organic Law on the Regulation and Promotion of Artificial Intelligence (archived bill)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Year of filing not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "BO",
+   "title": "Bill 178/2024-2025 on the promotion, management and use of artificial intelligence",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "No 2026 update found; may have lapsed with the new legislature (not verified)."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "VE",
+   "title": "Code of Ethics for Artificial Intelligence of the Bolivarian Republic of Venezuela",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Bindingness not verified; coded non-binding."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "PA",
+   "title": "National Artificial Intelligence Strategy (in preparation)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Formal adoption not verified; a separate AI bill is reported under discussion in the National Assembly."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "US",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "Feature flags coded 'partial' where rules exist only at state level (Colorado, California, Texas, New York, Utah, Illinois) or only for federal agencies. Latest search results on federal preemption ran to Sept 2026; nothing found for Oct-Nov 2026, so any very recent congressional action (e.g. FY2027 NDAA) is unverified. Commerce list of 'onerous' state laws, BEAD conditions, FCC/FTC follow-up to the Dec 2025 EO: one source says the 11 Mar 2026 Commerce deadline passed without publication; otherwise not verified. EO numbers 14363/14365 and strategy_year_first (2016 National AI R&D Strategic Plan) from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "CA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not corroborated",
+   "note": "Binding AI-specific rules are limited to the public sector (federal Directive on Automated Decision-Making, with impact levels I-IV, hence f_risk_based_tiers 'partial') and provincial law (Quebec Law 25 automated-decision transparency; Ontario Bill 194). The Directive is a Treasury Board policy instrument, not statute, so ai_binding_law is 'no'. One blog mentioned a parallel 'Bill C-33 (AI and Data Act)'; not corroborated and treated as unverified. Parliamentary progress of C-36 after June 2026 not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "MX",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported by press but not examined. INAI was abolished in 2025 and data protection oversight moved to the executive (Not re-verified by live search in this session (search budget exhausted; most hosts un",
+   "note": "Details of the 2026 national AI plan rest on press snippets; official document not located. 2018 strategy (prior administration) from background knowledge. A state-level AI law in San Luis Potosi (June 2026) was reported by press but not examined. INAI was abolished in 2025 and data protection oversight moved to the executive (Not re-verified by live search in this session (search budget exhausted; most hosts unreachable for direct fetch); from researcher background knowledge.)."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "PE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Sources cite the directive as Directiva 002-2026-PCM/SGTD approved by Resolucion 004-2026-PCM/SGTD; ENIA 2026-2030 is referenced by it but the strategy document itself was not opened. Labelling flag 'partial' (transparency/labelling duties for certain systems) and absence of an AI-specific sanctions regime are from background reading of commentary, not re-verified. Sandbox provisions not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "AR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "Coded 'comprehensive_bill_pending' because horizontal AI bills are formally before Congress, but none has government backing and the executive opposes regulation. Soft law: Disposicion 2/2023 'Recomendaciones para una Inteligencia Artificial Fiable' (public sector). A 2019 national AI plan was drafted under a prior government; whether any strategy is currently operative is unverified, hence 'unknown'."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "CR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Current committee stage of bill 23.771 not verified; ENIA launch date (Oct 2024) from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "SV",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported as 11 March 2025 by one source, not confirmed in the official gazette. Feature flags could not be verified against the legal text and are 'un",
+   "note": "The law is a horizontal, promotion-oriented AI statute (registry, incentives, institutional set-up), not a risk-based regime; coded 'comprehensive_law_in_force' on that basis. Effective date reported as 11 March 2025 by one source, not confirmed in the official gazette. Feature flags could not be verified against the legal text and are 'unknown'. Data protection law (Nov 2024) from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "DO",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Bill status rests on press/opinion sources; whether it is a horizontal AI bill formally in committee was not verified, so approach is coded conservatively as 'strategy_only'."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "EC",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported in an El Comercio column) says Ecuador has no national AI strategy run by a national public body; not",
+   "note": "ILIA 2025 (as reported in an El Comercio column) says Ecuador has no national AI strategy run by a national public body; not checked against the ILIA country sheet directly."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "PY",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Existence of a 2025 personal data protection law is inferred from a July 2026 headline about regulating it plus background knowledge (Law 7593/2025); number and date not verified. Public-sector flag 'partial' refers only to the judiciary rules."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "BO",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "Status of the bill after the 2025 change of legislature and government is unverified; treat approach coding as low confidence."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "PA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "A document titled 'Estrategia Nacional de IA' dated August 2026 appears on the Panama Chamber of Commerce site but was not opened; whether the strategy was formally adopted is unverified. Bill details unverified; dedicated search could not be run."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "AG",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "BS",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "BB",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge. Search found no formal Barbados national AI strategy."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "DM",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge. Status of data protection legislation in Dominica not verified."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "GD",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "HT",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge. Haiti data protection status from background knowledge; not covered by ILIA."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "KN",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "LC",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "VC",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "BZ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "GY",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge. Search found nothing on a Guyana national AI strategy."
+  },
+  {
+   "file": "americas",
+   "jurisdiction": "SR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No national AI strategy, AI bill or AI-specific guidance was identified in the regional sources surfaced (CTU Caribbean AI Task Force report 2026; ICT Pulse June 2026; UNESCO Caribbean AI Policy Roadmap); these sources were surfaced by search but could not be opened (network restrictions), and a country-specific search could not be run (search budget exhausted). 'unknown' values mean not verified, not confirmed absent. Data protection entry from background knowledge."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Interim Measures for the Management of Generative Artificial Intelligence Services",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Provisions on the Administration of Deep Synthesis Internet Information Services",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Provisions on the Administration of Algorithmic Recommendation in Internet Information Services",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Measures for Labelling AI-Generated Synthetic Content",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Exact adoption day not verified; official URL from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "GB 45438-2025 Cybersecurity technology: Labelling method for content generated by artificial intelligence",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). No official standard-text URL verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Interim Measures for the Administration of Anthropomorphic AI Interaction Services",
+   "row": "instrument",
+   "marker": "One source",
+   "note": "[V:search] One source attributes the final rule to NDRC, MIIT, MPS and SAMR rather than CAC plus four; official text not opened. Chinese title from memory of the draft."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Measures for the Classification of Online Information that May Affect the Physical and Mental Health of Minors",
+   "row": "instrument",
+   "marker": "reported as 26 Dec 2025 by one secondary source; number of co-issuers differs between sources. Not",
+   "note": "[V:search] Issue date reported as 26 Dec 2025 by one secondary source; number of co-issuers differs between sources. Not AI-only; included for its AI duties."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Measures for the Security Management of Facial Recognition Technology Applications",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Official URL from memory; details not re-verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Measures for Science and Technology Ethics Review (Trial)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). A separate draft of AI-specific ethics management measures (MIIT and others, Aug 2025) was consulted on; whether it was finalised by Nov 2026 could not be verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Opinions on Deepening the Implementation of the 'AI Plus' Action",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] August 2025 release confirmed by secondary sources. Official URL from memory, not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "New Generation Artificial Intelligence Development Plan",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Outline of the 15th Five-Year Plan for National Economic and Social Development (2026-2030): AI provisions",
+   "row": "instrument",
+   "marker": "reported as 12 or 13 March 2026 by different secondary sources; official text not",
+   "note": "[V:search] Adoption reported as 12 or 13 March 2026 by different secondary sources; official text not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "AI Safety Governance Framework 2.0",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL is the issuing body's home page; document URL not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Global AI Governance Action Plan",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Official URL from memory; may need checking."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "Hong Kong Generative Artificial Intelligence Technical and Application Guideline",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] Hong Kong government reiterated in early 2026 that it will regulate AI mainly through existing regimes. Official URL from memory (DPO AI page)."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "JP",
+   "title": "Act on Promotion of Research and Development and Utilization of Artificial Intelligence-related Technologies (AI Promotion Act)",
+   "row": "instrument",
+   "marker": "exact dates from memory; e-Gov URL pattern not",
+   "note": "[V:search] for passage and character of the Act; exact dates from memory; e-Gov URL pattern not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "JP",
+   "title": "AI Guidelines for Business (Ver. 1.2)",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] v1.2 date; earlier version dates from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "JP",
+   "title": "Guideline for the Procurement and Utilization of Generative AI for the Evolution and Innovation of Public Administration",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Binding only within central government; title, date and URL from memory, not re-verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "JP",
+   "title": "General Understanding on AI and Copyright in Japan",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). No 2026 change to the copyright position was verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "KR",
+   "title": "Framework Act on the Development of Artificial Intelligence and Establishment of a Foundation for Trust (AI Basic Act)",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] in-force date, grace period and fine cap; passage and promulgation dates from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "KR",
+   "title": "Enforcement Decree of the AI Basic Act",
+   "row": "instrument",
+   "marker": "reported by a research blog and Korean press summaries; not",
+   "note": "[V:search] in-force date. July 2026 revision reported by a research blog and Korean press summaries; not confirmed against law.go.kr."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "KR",
+   "title": "Partial amendment to the AI Basic Act (2026)",
+   "row": "instrument",
+   "marker": "One source",
+   "note": "[V:search] Low confidence on content and adoption date; official text not opened. One source mentions National Assembly approval of revisions on 30 December (year unclear)."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "KR",
+   "title": "Public Official Election Act, Article 82-8 (ban on deepfake election campaigning)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "TW",
+   "title": "Taiwan AI Action Plan 2.0 (2023-2026)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL is the plan portal; not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "MN",
+   "title": "National Strategy for Artificial Intelligence and Big Data",
+   "row": "instrument",
+   "marker": "Exact adoption date and approving body not",
+   "note": "[V:search] Exact adoption date and approving body not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "Model Artificial Intelligence Governance Framework (Second Edition)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "Model AI Governance Framework for Generative AI",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "Model AI Governance Framework for Agentic AI",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] Launch date and content confirmed by law-firm sources; IMDA URL from memory, not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "National AI Strategy 2.0",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "Elections (Integrity of Online Advertising) (Amendment) Act 2024",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL is the Elections Department home page; statute URL not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "Online Safety (Relief and Accountability) Act 2025",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "[V:search] Express coverage of deepfakes was not confirmed in the search results."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "AI Verify testing framework and toolkit",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "Singapore Consensus on Global AI Safety Research Priorities",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "VN",
+   "title": "Law on Digital Technology Industry (No. 71/2025/QH15)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Relationship to the AI Law (repeal of the AI chapter) not re-verified; secondary URL is the general AI Law explainer."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "VN",
+   "title": "National Strategy on Research, Development and Application of Artificial Intelligence until 2030 (Decision 127/QD-TTg)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "ID",
+   "title": "National Strategy for Artificial Intelligence 2020-2045 (Stranas KA)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "ID",
+   "title": "Circular Letter No. 9 of 2023 on the Ethics of Artificial Intelligence",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Official URL from memory; not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "MY",
+   "title": "National Guidelines on AI Governance and Ethics (AIGE)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "MY",
+   "title": "Malaysia National Artificial Intelligence Roadmap 2021-2025",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Status after 2025 not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "TH",
+   "title": "Thailand National AI Strategy and Action Plan (2022-2027)",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] Official URL from memory, not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "TH",
+   "title": "ETDA AI governance guidelines (AI Governance Guidelines for Executives; Generative AI Governance Guideline for Organizations)",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Titles and years (2023, 2024) from memory; not re-verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "PH",
+   "title": "National AI Strategy Roadmap 2.0 (NAISR 2.0)",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] year; month from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "PH",
+   "title": "Artificial Intelligence Development and Regulation Act (House substitute bill)",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "[V:search] Working-group plan targeted House passage by July 2026 and enactment by January 2027; plenary approval not confirmed."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "PH",
+   "title": "COMELEC Resolution No. 11064: Guidelines on the use of social media, AI and internet technology for digital election campaigns",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Not re-verified; secondary URL is a general Philippines AI page from search results, not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "PH",
+   "title": "NPC Advisory No. 2024-04: Guidelines on the Application of the Data Privacy Act to Artificial Intelligence Systems Processing Personal Data",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL from memory; not opened."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "AU",
+   "title": "National AI Plan",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] Release in early December 2025 confirmed; exact day from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "AU",
+   "title": "Criminal Code Amendment (Deepfake Sexual Material) Act 2024",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Dates and URL from memory; not re-verified. Topic 'elections_deepfakes' used only as the nearest taxonomy term for deepfakes."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "AU",
+   "title": "Privacy and Other Legislation Amendment Act 2024: automated decision-making transparency (APP 1.7-1.9)",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] Not yet applicable at the 16 Nov 2026 snapshot. Assent date from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "AU",
+   "title": "Proposals paper: Mandatory guardrails for AI in high-risk settings",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] for the decision not to proceed; official URL from memory. 'lapsed' used for a shelved proposal."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "AU",
+   "title": "Australian AI Safety Institute",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] Announcement day from memory. Institutional entry rather than a legal instrument."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "AU",
+   "title": "Australia's AI Ethics Principles",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "NZ",
+   "title": "New Zealand's Strategy for Artificial Intelligence: Investing with Confidence",
+   "row": "instrument",
+   "marker": "from memory",
+   "note": "[V:search] July 2025 release; exact day and official URL from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "NZ",
+   "title": "Responsible AI Guidance for Businesses",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL is the strategy landing page."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "NZ",
+   "title": "Public Service AI Framework",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "NZ",
+   "title": "Algorithm Charter for Aotearoa New Zealand",
+   "row": "instrument",
+   "marker": "[V:memory]",
+   "note": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "CN",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported Oct 2025) and local sandboxes not verified, coded unknown. Sources differ on which bodies issued the anthropomorphic AI measures (CAC plus four, or NDRC/MIIT/MPS/SAMR). Hong Kong and Macao are not separate codes in countries.json; Hong Kong instruments are entered as subnational rows; not",
+   "note": "f_risk_based_tiers partial: rules call for classified and graded supervision but set no formal tiers. f_frontier_gpai_rules partial: filing and security assessment for public-facing generative AI and algorithms, no frontier-model regime. Public-sector guidance on government use of large models (reported Oct 2025) and local sandboxes not verified, coded unknown. Sources differ on which bodies issued the anthropomorphic AI measures (CAC plus four, or NDRC/MIIT/MPS/SAMR). Hong Kong and Macao are not separate codes in countries.json; Hong Kong instruments are entered as subnational rows; nothing AI-specific verified for Macao. Pre-2025 facts from researcher background knowledge."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "JP",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "from memory",
+   "note": "Coded comprehensive_law_in_force because a horizontal AI statute applies, but it is a promotion framework law: no risk tiers, prohibitions or monetary penalties; business duty is to cooperate. Secondary sources give 1 or 11 September 2025 for full entry into force. strategy_year_first refers to the 2017 AI Technology Strategy (memory). f_public_sector_ai_rules partial: Digital Agency guideline on government procurement and use of generative AI (2025), from memory, not re-verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "KR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unclear",
+   "note": "f_risk_based_tiers partial: one regulated category (high-impact AI) plus generative AI and high-compute systems, not full tiers. f_frontier_gpai_rules: safety duties for systems above a compute threshold set by decree (memory). Fines up to KRW 30 million apply only after a corrective order is ignored, and are deferred in the grace period. The July 2026 amendment's content is unclear: one source calls it promotion-focused, another says it and a revised decree spell out operator duties; official text not opened. Latest national strategy year left blank (not verified). ICT regulatory sandbox exists but AI-specific sandbox not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "TW",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "from memory",
+   "note": "Coded comprehensive_law_in_force: a horizontal basic act applies, but it is principle-based, has no penalty provisions and delegates risk rules to MODA and sector regulators. The MODA framework does not currently bind private actors. f_public_sector_ai_rules partial: Executive Yuan reference guidelines on government use of generative AI (2023), from memory. f_regulatory_sandbox partial: the Act provides for innovation experimentation environments (memory, not re-verified). Strategy facts from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "MN",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check via search summaries only. Whether the transparency-law amendments are in force was not verified (single source), so approach kept at strategy_only and ai_binding_law at no; f_public_sector_ai_rules coded partial on that basis. Data protection law from memory (in force May 2022)."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "KP",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "No live search could be run for this country (search budget exhausted). The cited article (from researcher memory, not opened) documents AI research activity, not policy instruments. State documents are not publicly accessible; all fields are unverified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SG",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not confirmed",
+   "note": "Approach is mainly voluntary frameworks; coded targeted_binding_rules because of the 2024 election-deepfake ban and the 2025 online-harms Act (first-phase harms include intimate image abuse; whether AI-generated images are expressly covered was not confirmed in search results). f_regulatory_sandbox partial: IMDA/AI Verify Foundation testing sandboxes are assurance pilots, not regulatory sandboxes (memory). A National AI Council chaired by the Prime Minister and S$1 billion research funding were reported by one secondary source (2026), not verified. Government internal AI rules not public."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "VN",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not confirmed",
+   "note": "Three risk tiers (high, medium, low); only systems on the Prime Minister's list face the strictest rules. Decree number appears as 142/2026/ND-CP in tracker slugs; not confirmed against the gazette. Transition periods for existing systems (12 months; 18 months for health, education, finance) are from memory, not re-verified. f_penalties partial: violations are sanctioned under general rules; an AI-specific sanctions decree was not verified. Whether a 2025-2026 update of the national AI strategy was issued was not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "PH",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "No AI statute enacted. The partial codings rest on COMELEC Resolution 11064 (disclosure of AI use in campaign material and a ban on deepfake disinformation for the 2025 elections), which comes from researcher memory and was not re-verified; treat as low confidence. Status of the House bill after August 2026 not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "KH",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "from memory",
+   "note": "Adoption after July 2026 could not be checked. Data protection coded draft: ISEAS says no PDP law implemented; existence of a draft is from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "LA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Adoption status not verified. Lead body and data protection law from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "BN",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "conflict",
+   "note": "Second edition date from a Hansard reply via search summary. Sources conflict on PDPO enactment date (January vs November 2025) and on data protection officer rules."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "TL",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "No dedicated search could be run (budget exhausted). The cited regional analysis says Timor-Leste has not implemented a personal data protection law. Strategy status, lead body and any drafts unverified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "NZ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "from memory",
+   "note": "No AI-specific law; coded soft_law_only. The Biometric Processing Privacy Code is binding and restricts some AI-enabled practices (for example biometric categorisation and emotion inference, per researcher memory), hence f_prohibited_practices partial, but it is a privacy code rather than an AI law. f_public_sector_ai_rules partial: Public Service AI Framework and Algorithm Charter are guidance or voluntary commitments. No 2026 update to public-service AI guidance was found. MBIE URL from memory."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "FJ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified. Researcher's unverified understanding is that Fiji has no comprehensive data protection statute."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "PG",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified. Date of the PNG announcement not shown in the source. Researcher's unverified understanding: a data governance and protection policy exists (2024) with legislation still in draft."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "SB",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "VU",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified. Researcher's unverified recollection is that Vanuatu legislated on data protection and privacy around 2024; left as unknown."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "KI",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "MH",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "FM",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "NR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "PW",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "WS",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "TO",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "east_asia_pacific",
+   "jurisdiction": "TV",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline only, from regional surveys via search summaries: a 2024 AI Asia Pacific Institute report found no active AI strategy in 16 Pacific Island countries, and mid-2025 commentary said none had published one. Pacific Islands Forum leaders endorsed a collective Pacific position/principles on AI (date not verified). No country-specific search could be run (budget exhausted). Data protection status not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "EU",
+   "title": "Harmonised standards for the AI Act (CEN-CENELEC JTC 21), incl. prEN 18286 quality management system",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Use of standards is voluntary. Status of the other standards not verified; delays in standards were a stated reason for the Digital Omnibus deferral."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "EU",
+   "title": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS No. 225)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Recorded under EU as a signatory; it is a Council of Europe instrument. Whether it has entered into force by Nov 2026 was not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "IT",
+   "title": "Italian Strategy for Artificial Intelligence 2024-2026",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "From background knowledge; official URL not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "ES",
+   "title": "Draft Organic Law for the good use and governance of artificial intelligence",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Date of first draft (11 March 2025) from background knowledge; status after Aug 2026 not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "FR",
+   "title": "National Strategy for Artificial Intelligence (SNIA)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "From background knowledge; official URL not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "PL",
+   "title": "Act on Artificial Intelligence Systems",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "In-force dates from secondary sources; Journal of Laws item number not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "PL",
+   "title": "Policy for the Development of Artificial Intelligence in Poland until 2030",
+   "row": "instrument",
+   "marker": "Exact adoption date of the update not",
+   "note": "Exact adoption date of the update not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "IE",
+   "title": "Regulation of Artificial Intelligence Bill 2026",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "General Scheme Feb 2026; Bill published mid-2026 (sources give 17 June or early Aug). Enactment not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "NL",
+   "title": "Draft AI Regulation Implementation Act",
+   "row": "instrument",
+   "marker": "Not confirmed",
+   "note": "Not confirmed as formally submitted to the House of Representatives."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "HU",
+   "title": "Act LXXV of 2025 on the implementation in Hungary of the EU AI Regulation, with Government Decree 344/2025 (X.31.)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Official gazette URL not verified. In Sept 2026 tasks were assigned to units of the Ministry of Science and Technology (MLex)."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "SI",
+   "title": "Act implementing the EU Regulation laying down harmonised rules on artificial intelligence",
+   "row": "instrument",
+   "marker": "Exact title and official gazette reference not",
+   "note": "Exact title and official gazette reference not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "LU",
+   "title": "Bill No. 8476 implementing the AI Act",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Pending as of June 2026; later vote not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "SE",
+   "title": "Inquiry report SOU 2025:101 on supplementary provisions to the AI Act",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "A government bill based on the inquiry was not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "CZ",
+   "title": "Draft Act on Artificial Intelligence",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Expected adoption in 2026 per CMS; final status not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "LT",
+   "title": "Designation of AI Act authorities (Communications Regulatory Authority; Innovation Agency)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Legal instrument title and date not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "PT",
+   "title": "Designation of ANACOM as AI Act market surveillance authority and single point of contact",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "FLI describes this as an announcement by the Secretary of State; legal instrument not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "GB",
+   "title": "Data (Use and Access) Act 2025",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Royal Assent date from background knowledge. Content of the statutory copyright-and-AI reports not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "GB",
+   "title": "Crime and Policing Act 2026 (AI provisions)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Royal Assent 29 April 2026 per secondary source; chapter number and commencement dates not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "GB",
+   "title": "Regulating for Growth Bill (regulatory sandbox powers)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Introduction and text of the bill not verified; one weak source claims wider AI provisions."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "GB",
+   "title": "Private member's bill to prohibit artificial superintelligence",
+   "row": "instrument",
+   "marker": "Exact short title not",
+   "note": "Exact short title not verified; unlikely to progress without government backing."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "GB",
+   "title": "Artificial Intelligence (Regulation) Bill [HL]",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "Coded lapsed because the 2024-26 session ended before May 2026; not confirmed on the Parliament site (403)."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "IS",
+   "title": "AI Action Plan 2025-2027",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Official URL not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "RU",
+   "title": "Federal Law No. 243-FZ on supporting the development of artificial intelligence technologies in the Russian Federation",
+   "row": "instrument",
+   "marker": "One source",
+   "note": "Official URL is the Duma bill page (not reachable from this session). One source gives 4 Aug 2026 as an entry-into-force date."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "RS",
+   "title": "Strategy for the Development of Artificial Intelligence in the Republic of Serbia 2025-2030",
+   "row": "instrument",
+   "marker": "exact adoption date were not",
+   "note": "Official URL is the government page for the 2020-2025 strategy; the 2025-2030 text URL and exact adoption date were not verified."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "VA",
+   "title": "Guidelines on Artificial Intelligence for Vatican City State",
+   "row": "instrument",
+   "marker": "Not verified",
+   "note": "Not verified with an opened source in this session (vaticanstate.va pages not found); details from the task brief and background knowledge."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "AL",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "could not be verif",
+   "note": "Whether Albania has adopted a dedicated national AI strategy could not be verified; coded 'unknown'. 'strategy_only' reflects the Digital Agenda and the Diella initiative rather than AI-specific rules."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "AT",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live. Strategy 'latest 2024' refers to an implementation-plan update and is unverified. Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live. Strategy 'latest 2024' refers to an implementation-plan update and is unverified. Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "BA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unconfirmed",
+   "note": "Baseline check via CMS (undated). CMS states BiH 'recently joined' the Council of Europe AI Convention, but BiH is not on the signatories list opened (Wikipedia), so this is unconfirmed. 2025 data protection law from background knowledge."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "BE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live. First strategy year 2019 = AI4Belgium coalition report (not a government strategy). Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live. First strategy year 2019 = AI4Belgium coalition report (not a government strategy). Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "BG",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "BY",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. No AI law, bill or national AI strategy could be verified in the sources reachable in this session (OECD.AI, IAPP tracker and CMS scanner have no usable Belarus entry). All AI fields should be read as 'not verified', not as confirmed absence. Data protection law from background knowledge."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "CH",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Public-sector 'partial': internal federal-administration AI strategy and guidelines are binding on federal units per regulations.ai (not verified in primary text). Sandbox 'partial': Canton of Zurich Innovation Sandbox for AI (subnational). FINMA Guidance 08/2024 is supervisory guidance."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "CZ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "DE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Sandbox coded 'yes' because the KI-MIG creates the legal basis; operational status not verified. Dates from search-result summaries of official and law-firm sources; BGBl. not opened directly.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "DK",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live. Sandbox: a regulatory sandbox for AI run by the Data Protection Agency and Agency for Digital Government is recalled from background knowledge but not verified; coded partial.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "EE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "ES",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported in the press: it classed failure to label AI-generated content as a serious infringement. First strategy 2020 = ENIA. Penalties 'partial' until the organic law is adopted.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "The March 2025 draft (anteproyecto) is the 'AI labelling bill' reported in the press: it classed failure to label AI-generated content as a serious infringement. First strategy 2020 = ENIA. Penalties 'partial' until the organic law is adopted.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "FI",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "FR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Sources differ on the lead role (DGCCRF coordinator vs. CNIL as main authority after a government amendment). INESIA and strategy details are background knowledge. CNIL has run AI-related sandboxes; national AI Act sandbox not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "GB",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Prohibited/penalties 'partial' = criminal offences for specific AI tools (CSAM and intimate-image generators), not a general prohibited-practices list. Public sector 'partial' = Algorithmic Transparency Recording Standard and AI Playbook (mandatory status for departments from background knowledge). Sandbox = MHRA AI Airlock, FCA sandboxes. AI Growth Zones and the statutory copyright-and-AI report under the 2025 Act were not verified with primary sources. First strategy 2021 = National AI Strategy."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "GR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Law 4961/2022 (algorithmic impact assessments and transparency duties for public bodies, registers, employer notice duties) and the 2024 Blueprint are background knowledge, not re-verified live; public-sector flag 'yes' rests on that law.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Law 4961/2022 (algorithmic impact assessments and transparency duties for public bodies, registers, employer notice duties) and the 2024 Blueprint are background knowledge, not re-verified live; public-sector flag 'yes' rests on that law.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "HR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy status (in development) and lead body are background knowledge, not verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy status (in development) and lead body are background knowledge, not verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "HU",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "First strategy 2020 (AI Strategy 2020-2030) is background knowledge.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "IE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "conflict",
+   "note": "Sources conflict on the Bill's publication date (17 June 2026 vs. early Aug 2026). Whether the AI Office was established by 1 Aug 2026 is unverified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "IT",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Sandbox coded 'yes' on the basis of Law 132/2025 (ACN/AgID to establish sandboxes); operational status not verified. Deepfake offence and sectoral content are background knowledge consistent with CMS.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "LT",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live. Name of the designating act not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "LU",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "LV",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live. The Artificial Intelligence Centre Law (Saeima, March 2025; national AI centre and sandbox basis) is recalled from background knowledge and not verified in this session.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live. The Artificial Intelligence Centre Law (Saeima, March 2025; national AI centre and sandbox basis) is recalled from background knowledge and not verified in this session.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "MD",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "could not be verif",
+   "note": "Baseline check only. A 2024 government 'White Book on AI and data governance' is recalled from background knowledge but could not be verified; no national AI strategy or bill verified. Data protection law details from background knowledge."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "MK",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported as being drafted in earlier years (background knowledge, un",
+   "note": "Baseline check via CMS AI Regulation Scanner (undated). A national AI strategy was reported as being drafted in earlier years (background knowledge, unverified)."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "MT",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "NL",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Public-sector: the national Algorithm Register and impact-assessment practices for government exist as policy (background knowledge), not coded as binding. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "PL",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Journal of Laws position number not verified (one source gives poz. 1003). In-force dates from secondary sources. Updated AI Policy year (2025) is approximate.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "PT",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "FLI describes the ANACOM designation as an announcement; CMS as a formal designation. Strategy title/years and data protection act are from the researcher's background knowledge (OECD.AI could not be opened in this session) and were not re-verified live.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "RO",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. CMS states market surveillance authorities were designated and notified; FLI (June 2026) treats this as a proposal.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. CMS states market surveillance authorities were designated and notified; FLI (June 2026) treats this as a proposal.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "SE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "SI",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "NpUI first year (2021) is background knowledge.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "SK",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy year not verified; lead body is background knowledge.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not",
+   "note": "National authority status taken from the FLI tracker dated 17 June 2026; MLex (8 Oct 2026) reported five unnamed member states still without a market surveillance authority, so later change is possible and was not verified. Strategy year not verified; lead body is background knowledge.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "UA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported by regulations.ai (not",
+   "note": "Sandbox 'partial': a Ministry of Digital Transformation sandbox/pilot programme is reported by regulations.ai (not verified in primary source). Order numbers from regulations.ai."
+  },
+  {
+   "file": "europe",
+   "jurisdiction": "VA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "unverified",
+   "note": "The Vatican City State AI guidelines/decree (binding on the Governorate's bodies, with prohibited uses) come from the task brief and background knowledge; vaticanstate.va pages could not be opened, so the binding-rule coding is low confidence. Antiqua et Nova is doctrinal, not regulatory. Data protection: a 2024 Vatican general data protection regulation is recalled but unverified."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS No. 225)",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Adopted by the Committee of Ministers 17 May 2024 (date from prior knowledge). 21 signatories (20 states + EU) per CoE news of 15 June 2026 and CAIDP list dated 2 September 2026. The CoE Treaty Office chart could NOT be opened in this session (blocked), so the list is from CAIDP (secondary). Only ratification confirmed: EU (15 May 2026). Other ratifications and entry into force NOT verified; needs 5 ratifications incl. 3 CoE member states. EU member states are not individual signatories."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "UNESCO Recommendation on the Ethics of Artificial Intelligence",
+   "row": "instrument",
+   "marker": "NOT verified",
+   "note": "unesco.org rejected all requests in this session: adoption count (193 member states), current non-members and the RAM country list are NOT verified and no rows are coded. Needs manual check of the UNESCO Global AI Ethics and Governance Observatory."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "G7 Hiroshima AI Process: International Guiding Principles and International Code of Conduct for Organizations Developing Advanced AI Systems",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Rows = G7 members and EU. The 30 Oct 2023 date for the principles and code and the Feb 2025 launch of the OECD reporting framework (transparency.oecd.ai) are from prior knowledge, not re-verified in this session."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "Hiroshima AI Process Friends Group",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Official list 'as of August 2026': 69 countries plus EU. Moldova joined 18 Aug 2026. Third in-person meeting set for 17-18 Feb 2027, Tokyo. Launch day (2 May 2024) from prior knowledge; site says May 2024."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "International Network for Advanced AI Measurement, Evaluation and Science (formerly International Network of AI Safety Institutes)",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Ten members per UK government release of 9 Dec 2025. Institute names in row notes are from prior knowledge except UK and US. No later membership change found, but not exhaustively checked for 2026."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "UNGA resolution 78/265: Seizing the opportunities of safe, secure and trustworthy AI systems for sustainable development",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Adopted by consensus, so no country rows. Details from prior knowledge; not re-verified in this session."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "UNGA resolution 78/311: Enhancing international cooperation on capacity-building of artificial intelligence",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Adopted by consensus, so no country rows. Details from prior knowledge; not re-verified in this session."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "UNGA resolutions on lethal autonomous weapons systems (78/241 and successors)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Per-country votes not retrieved; no rows. Later resolutions (79/62 in 2024 and any 2025-2026 texts) not verified in this session."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+   "row": "instrument",
+   "marker": "NOT verified",
+   "note": "Prohibitions from 2 Feb 2025; GPAI and governance rules from 2 Aug 2025; generally applicable 2 Aug 2026. AI Omnibus (in force 27 July 2026) deferred Annex III high-risk rules to 2 Dec 2027 and Annex I to 2 Aug 2028. EEA incorporation for Norway, Iceland, Liechtenstein NOT verified."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "African Union Continental Artificial Intelligence Strategy",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "No separate signatures: applies to all AU member states (see au_members). Endorsement session detail from prior knowledge; AU page confirms publication on 9 Aug 2024."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)",
+   "row": "instrument",
+   "marker": "NOT verified",
+   "note": "NOT verified in this session: date, content and signatory list all from prior knowledge; no official list retrieved; no rows."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "Santiago Declaration to Promote Ethical AI in Latin America and the Caribbean",
+   "row": "instrument",
+   "marker": "NOT verified",
+   "note": "NOT verified in this session; signatory list not retrieved; no rows. Follow-ups (Montevideo Declaration 2024, Cartagena) likewise unverified."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "Ibero-American Charter on Artificial Intelligence in Public Administration",
+   "row": "instrument",
+   "marker": "NOT verified",
+   "note": "NOT verified in this session; no rows."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "China's Global AI Governance Initiative (2023), Shanghai Declaration (2024) and Global AI Governance Action Plan (2025)",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Unilateral Chinese documents without country signatories; no rows. Dates from prior knowledge; not re-verified in this session."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "World Artificial Intelligence Cooperation Organization (WAICO)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Xinhua confirms 29 founding signatories but names only five. Full list of 29, eight later signatories (total 37) and Bangladesh's observer status are from Wikipedia (secondary); no official member list found. Entry-into-force and ratification status not verified; 'binding' reflects treaty form."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "BRICS Leaders' Statement on the Global Governance of Artificial Intelligence",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Issued by BRICS as a group (see brics_members); no separate rows. Date and content from prior knowledge; not re-verified in this session."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "ISO/IEC 42001:2023 Information technology - Artificial intelligence - Management system",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "iso.org blocked in this session; details from prior knowledge."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "ISO/IEC 22989:2022 Artificial intelligence concepts and terminology",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "iso.org blocked; details from prior knowledge."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "ISO/IEC 23894:2023 Artificial intelligence - Guidance on risk management",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "iso.org blocked; details from prior knowledge."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "ISO/IEC 42005:2025 (AI system impact assessment) and ISO/IEC 42006:2025 (requirements for bodies auditing and certifying AI management systems)",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "iso.org blocked; publication years from prior knowledge."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "NIST AI Risk Management Framework (AI RMF 1.0) and profiles",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "AI RMF 1.0 release date from prior knowledge; 2024 and 2026 items confirmed on NIST page. No AI RMF 2.0 found."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "EEA EFTA states",
+   "row": "instrument",
+   "marker": "NOT verified",
+   "note": "Norway, Iceland, Liechtenstein. Incorporation of the EU AI Act into the EEA Agreement NOT verified (efta.int unreachable)."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "OECD member countries",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "38 members per OECD Legal Instruments database on 16 Nov 2026. Accession candidates (not verified in this session): Argentina, Brazil, Bulgaria, Croatia, Indonesia, Peru, Romania, Thailand."
+  },
+  {
+   "file": "international",
+   "jurisdiction": "INT",
+   "title": "BRICS (full members)",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "Ten full members per Wikipedia (Indonesia joined 6 Jan 2025). Saudi Arabia was invited but has not confirmed membership. Partner countries are not included."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IN",
+   "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Draft was published for consultation in Oct 2025 (date from prior knowledge). Sources differ on whether provenance metadata is mandated. Gazette URL not captured."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IN",
+   "title": "IndiaAI Mission",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Approval date (March 2024) and budget (about Rs 10,372 crore) are from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IN",
+   "title": "Framework for Responsible and Ethical Enablement of AI (FREE-AI) Committee Report",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "'Seven principles and 26 recommendations' is from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "PK",
+   "title": "National Artificial Intelligence Policy 2025",
+   "row": "instrument",
+   "marker": "reported as not",
+   "note": "AI Council reported as not yet established in Feb 2026. 'Six pillars' from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "PK",
+   "title": "Regulation of Artificial Intelligence Act, 2024",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Current committee status not verified; may have lapsed."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "BD",
+   "title": "Personal Data Protection Ordinance, 2025",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Parliamentary ratification status not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "BT",
+   "title": "AI guidelines for civil servants",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Date, issuing agency and binding status not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IR",
+   "title": "National Artificial Intelligence Development Law",
+   "row": "instrument",
+   "marker": "Single source",
+   "note": "Single source; adoption year inferred from the Persian calendar date; entry into force not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "KZ",
+   "title": "Law of the Republic of Kazakhstan 'On Artificial Intelligence' (No. 230-VIII)",
+   "row": "instrument",
+   "marker": "exact URL not",
+   "note": "Official text is on adilet.zan.kz; exact URL not captured. One source reports 16 Jan 2026."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "KZ",
+   "title": "Law No. 231-VIII amending legislative acts on artificial intelligence and digitalisation",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Content and in-force date not verified in detail."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "UZ",
+   "title": "Law No. ZRU-1115 on amendments to certain legislative acts in connection with the regulation of artificial intelligence",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "Whether the labelling duty survived into the signed text is not confirmed; lex.uz URL not captured."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "UZ",
+   "title": "Rules of Ethics for the Development, Implementation and Use of AI-Based Solutions (Order No. 3787)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Described as mandatory by press; enforcement mechanism not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "UZ",
+   "title": "Strategy for the Development of Artificial Intelligence Technologies until 2030",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Adoption by presidential resolution in October 2024 is from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AE",
+   "title": "UAE National Strategy for Artificial Intelligence 2031",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "First UAE AI strategy announced October 2017; 2031 strategy adopted 2019 (prior knowledge). [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AE",
+   "title": "UAE Charter for the Development and Use of Artificial Intelligence",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Issued mid-2024; month not verified. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AE",
+   "title": "Regulatory Intelligence Office (AI-enabled legislative system)",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "April 2025 approval date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AE",
+   "title": "DIFC Data Protection Regulations: Regulation 10 on processing personal data through autonomous and semi-autonomous systems",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Details from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "SA",
+   "title": "AI Ethics Principles",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Version and date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "SA",
+   "title": "Generative AI Guidelines (for government and for the public)",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "SA",
+   "title": "Draft Responsible AI Policy",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "Binding only if issued as a binding policy; finalisation not confirmed."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "QA",
+   "title": "Qatar Central Bank Artificial Intelligence Guideline",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Provisions summarised from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "KW",
+   "title": "Kuwait National AI Strategy 2025–2028 (draft)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Adoption status not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "OM",
+   "title": "Public Policy for the Safe and Ethical Use of Artificial Intelligence Systems",
+   "row": "instrument",
+   "marker": "One source",
+   "note": "One source says it took effect April 2025."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "OM",
+   "title": "Royal Decree 50/2026 establishing a special zone for artificial intelligence in Muscat",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Decree date and incentives not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IL",
+   "title": "National AI Plan (five-year plan)",
+   "row": "instrument",
+   "marker": "conflict",
+   "note": "Release reported as 12 or 13 August 2026; budget figures conflict."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IL",
+   "title": "Guide for Responsible AI Use in the Public Sector",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Single tracker source; mandatory status not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IL",
+   "title": "Guidance on the Use of Privacy-Enhancing Technologies in AI Systems",
+   "row": "instrument",
+   "marker": "not confirmed",
+   "note": "Issuing body not confirmed; single tracker source."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "JO",
+   "title": "National Artificial Intelligence Code of Ethics",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Year from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "LB",
+   "title": "Draft law establishing a National Authority for Artificial Intelligence",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Status after June 2025 not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "TR",
+   "title": "National Artificial Intelligence Strategy 2021–2025",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Published by Presidential Circular 2021/18 (prior knowledge). [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "TR",
+   "title": "Regulation amending the Regulation on Commercial Advertising and Unfair Commercial Practices (AI-generated characters)",
+   "row": "instrument",
+   "marker": "not verified",
+   "note": "Official Gazette No. 33297 of 1 July 2026; effective date not verified, so status is coded 'adopted'."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "TR",
+   "title": "Artificial Intelligence Law Proposal (Esas No 2/2234)",
+   "row": "instrument",
+   "marker": "prior knowledge",
+   "note": "Content summarised from prior knowledge; committee status not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "CY",
+   "title": "Law 29(I)/2026 amending the Copyright and Related Rights Law (deepfakes)",
+   "row": "instrument",
+   "marker": "Exact in-force date not",
+   "note": "Exact in-force date not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AM",
+   "title": "Law on labelling of AI-generated content in broadcasting (amendments to audiovisual media legislation)",
+   "row": "instrument",
+   "marker": "Single source",
+   "note": "Single source; exact title, in-force date and penalties not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IN",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not confirmed",
+   "note": "Formal notification date of the AI Governance Group and operational status of AISI not confirmed (sources conflict on whether AISI exists or is proposed). Penalties coded partial: non-compliance with the IT Rules risks loss of safe harbour under the IT Act, not an AI-specific fine. State AI policies and AI Impact Summit outcome texts were not verified. RBI FREE-AI remains advisory."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "PK",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Coded strategy_only because the pending AI bill is a private member's bill without government backing. Whether the AI Council was notified after March 2026 is not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "BD",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "The 2020 strategy title/year is from prior knowledge. Whether the ordinances were ratified by the parliament elected in 2026, and the final status of the AI policy after the change of government, were not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "LK",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "Conflict",
+   "note": "Conflict: Cabinet approved implementing the strategy in August 2024, yet 2026 sources still call it a draft; coded in_development. PDPA commencement status (amended 2025) not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "NP",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported as 16 Aug 2025 by one secondary source (other reports say 11 Aug); coded as 2025-08. The Individual Privacy Act is a privacy statute rather than a full GDPR-style regime. [Not",
+   "note": "Approval day reported as 16 Aug 2025 by one secondary source (other reports say 11 Aug); coded as 2025-08. The Individual Privacy Act is a privacy statute rather than a full GDPR-style regime. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "BT",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. Strategy year, lead body (GovTech Agency) and the binding status of the civil-service AI guidelines were not verified. Data protection coded yes on the basis of the ICM Act 2018 (prior knowledge); Bhutan has no standalone data protection act. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "MV",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "could not be verif",
+   "note": "Baseline check only. No national AI strategy, AI bill or guidance identified. Status of a personal data protection law could not be verified, so coded unknown. Lead body is from prior knowledge and unverified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AF",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "Baseline check only; searches returned nothing on Afghan AI policy. Absence of a data protection law is from prior knowledge and trackers, not a primary source."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Final enactment rests on a single secondary source and the year (1405 = 2026) is inferred; a mid-2026 academic paper still described the bill as under deliberation. Entry into force not verified, so the law is coded 'adopted' and ai_binding_law 'unknown'; it may already be in force. The law appears developmental and institutional rather than risk-regulatory; feature flags unknown. Data protection status is from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "KZ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "Prohibited-practices flag (yes) and the 2024–2029 Concept are from prior knowledge of the law's text, not confirmed in this session. Penalties coded partial: companion law amends other acts but the fine schedule was not verified. Digital Code start date reported as 10, 11 or 12 July 2026. One source gives 16 Jan 2026 for the AI Law."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "UZ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "Labelling coded partial: the 2025 bill and Senate reports included mandatory labelling of AI-generated content, but the enacted text was not checked on lex.uz. Strategy title, 2021 first measures and 2024 adoption are from prior knowledge. Sandbox (special AI regime) not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "KG",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "Exact entry-into-force date not found. Existence of a national AI strategy, and whether the Code repealed the 2008 personal information law, were not verified. Content of the September 2026 ethics rules not",
+   "note": "Coded as a comprehensive law because the Code's AI chapter applies horizontally; it is lighter than an EU-style act and relies on self-regulation. Exact entry-into-force date not found. Existence of a national AI strategy, and whether the Code repealed the 2008 personal information law, were not verified. Content of the September 2026 ethics rules not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "TJ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "Lead body and data protection law are from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "TM",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "Baseline check only. Dates of the cited pages not captured. Data protection law is from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "could not be verif",
+   "note": "ai_binding_law coded partial only because of the DIFC rule (free-zone level); nothing AI-specific binds federally. Public-sector flag partial reflects the cabinet agentic-AI framework. Federal media/deepfake rules, the Child Digital Safety law and the election AI policy could not be verified in this session. Authority approval date reported as 12 or 14 June 2026. Strategy years from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "SA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "could not be confirm",
+   "note": "Coded soft_law_only as the current state; the draft Responsible AI Policy would move the Kingdom to binding, risk-tiered rules if issued as binding. Its final status as of 16 Nov 2026 could not be confirmed. PDPL details from prior knowledge. HUMAIN is a state-owned AI company, not a policy instrument."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "QA",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "The QCB guideline's binding character rests on secondary sources; its text was not seen. Risk-tier flag partial reflects QCB's risk-based requirements for high-risk AI in finance (prior knowledge). QFC-level AI rules were not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "BH",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Policy title wording not verified. The deepfake vote rests on one source. The AI bill has faced pushback in the lower house; its prospects are uncertain. PDPL from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "KW",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only; the dedicated Kuwait search could not be run (search budget exhausted). Whether the strategy was formally adopted in 2025–2026 is not verified. The data protection instrument is a regulator's regulation, not a statute, and is from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "OM",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Sources differ on the 2025 policy date (April or May 2025). The August 2026 policy's content and relation to the 2025 policy were not verified. AI provisions of Royal Decree 61/2026 (cybercrime) rest on a single unverified source; if confirmed, Oman could be recoded targeted_binding_rules. Programme title and 2024 start from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IL",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "One low-quality site claims an 'AI Basic Act' took effect 14 Jan 2026; all other sources say Israel has no AI statute, so the claim was disregarded. Year of the first national AI programme not verified (left blank). Public-sector flag partial reflects the May 2026 guide, whose mandatory status was not verified. Amendment 13 date from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "JO",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "The National AI Code of Ethics (2022) and PDPL details are from prior knowledge. A dedicated Jordan search for 2026 developments could not be run."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "LB",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported progress. Existence of a national AI strategy not",
+   "note": "Baseline check only; the dedicated Lebanon search could not be run. Not coded as bill-pending because the bill is a members' proposal with no reported progress. Existence of a national AI strategy not verified. Ministry and Law 81/2018 from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "IQ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "uncertain",
+   "note": "Baseline check only, from a single tracker of uncertain reliability. Lead body not verified. Data protection status from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "SY",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Baseline check only. The data protection law is cited from one undated secondary page; its application after the 2024 change of government was not verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "YE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "Baseline check only. Absence of a data protection law is from prior knowledge and trackers."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "PS",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "Baseline check only. Data protection status rests on low-authority secondary sources. Lead ministry name from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "TR",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "not verified",
+   "note": "Coded targeted_binding_rules on the strength of the advertising rule only; its effective date was not verified. Private members' bills are not counted as a pending comprehensive bill because none is government-backed or has advanced. Labelling and penalties coded partial (advertising only; consumer-law sanctions). KVKK guidance on generative AI (2025) could not be re-verified."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "CY",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "EU member state: approach coded from the EU regime. Feature flags follow the EU AI Act as applicable; labelling, sandbox and penalties coded partial because Article 50 timing depends on the 2026 Omnibus deal and national sanctions and sandbox rules are still in the draft law. Strategy approval known from a headline only. 2020 first strategy from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AM",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "single source",
+   "note": "The broadcast-labelling law rests on a single source whose article could not be opened; scope, in-force date and sanctions not verified. Armenia was reported to have joined the Council of Europe AI convention (date not verified). Data protection law from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "AZ",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "reported as No. 530) not",
+   "note": "Decree number (reported as No. 530) not verified against the official text. Data protection law and lead ministry from prior knowledge."
+  },
+  {
+   "file": "south_central_west_asia",
+   "jurisdiction": "GE",
+   "title": "(jurisdiction row)",
+   "row": "jurisdiction",
+   "marker": "prior knowledge",
+   "note": "Baseline check only. Georgia signed the Council of Europe Framework Convention on AI in 2024 (prior knowledge, not re-verified). Data protection law from prior knowledge. National Bank of Georgia model-risk rules not checked."
+  }
+ ]
+}

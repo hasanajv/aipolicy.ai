@@ -6,7 +6,10 @@
     "intro": "Independent, methodology-driven AI bias audits, risk assessments and remediation consulting for private companies, public institutions and multilateral organisations — spanning every major legal framework, not only the EU AI Act. Advisory draws only on what the Registry, Research and the Intelligence Hub publish.",
     "whoTagline": "Independent. Defensible to regulators, courts and peer review.",
     "accentColor": "#B23B2E",
-    "visual": "advisory"
+    "visual": "advisory",
+    "lede": "Independent AI bias audits, risk assessments and remediation advice. Advisory does not certify developers whose systems Research examines.",
+    "secondaryLabel": "Methodology & independence",
+    "secondaryHref": "/methodology/"
   },
   "capabilities": [
     {

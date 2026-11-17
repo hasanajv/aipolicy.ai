@@ -1,108 +1,122 @@
 ---
 /**
- * Global site header. One component for every public page.
- * - Desktop: logo · nav (Services has a hover/focus dropdown; AI Policy News carries a live dot) · account icon.
- * - ≤ 860px: nav, account and CTA collapse into a disclosure menu (replaces the reference's wrapping nav).
+ * Global site header. One component, one navigation, on every public page.
+ * - Desktop (> 1120px): logo · the five pillars (Research, Intelligence Hub, Registry, News, Weekly) ·
+ *   About and Advisory in a quieter secondary group · search · account · "Report AI bias".
+ * - ≤ 1120px: search stays in the bar; everything else moves into a full-height disclosure menu
+ *   (focus moves in and is kept inside, Escape closes and returns focus, the page behind is inert).
+ * The current item is worked out from the URL, so pages do not have to pass it.
+ * Class names used by the app styles in global.css (.site-nav, .site-header__actions, .icon-btn, .btn-primary,
+ * .menu-toggle, .mobile-menu, .site-header__bar, .site-header__logo) are kept.
  */
 import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
 
 interface Props {
-  /** id of the active main-nav item (home | services | alignment | about | contact) */
+  /** Kept for existing pages; the current item is derived from the URL. */
   active?: string;
-  /** Home uses a larger, borderless header */
+  /** Kept for existing pages; the header is the same on every page. */
   variant?: 'default' | 'home';
-  /** Hide the "Report AI Bias" CTA (used on the report form itself) */
+  /** Kept for existing pages; the "Report AI bias" button is only left out on the report form itself. */
   hideCta?: boolean;
 }
-const { active, variant = 'default', hideCta = false } = Astro.props;
-const isHome = variant === 'home';
-const linkBase = 'text-decoration:none; color:#161A22; font-size:15px;';
-const activeStyle = 'font-weight:600; border-bottom:2px solid #B23B2E; padding-bottom:2px;';
-const inactiveStyle = 'font-weight:500;';
+const path = Astro.url.pathname;
+const isCurrent = (item: { match?: string[]; href: string }) => (item.match ?? [item.href]).some((m) => path === m || path.startsWith(m));
+const current = (item: { match?: string[]; href: string }) => (isCurrent(item) ? 'page' : undefined);
+const showCta = !path.startsWith(nav.cta.href);
+const searchIcon = '<circle cx="8.6" cy="8.6" r="5.4"></circle><path d="M12.8 12.8 17 17"></path>';
+const accountIcon = '<circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path>';
 ---
-<header class="site-header" data-variant={variant} style={`position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px);${isHome ? '' : ' border-bottom:1px solid #DCD6C8;'}`}>
-  <div class="site-header__bar" style={`max-width:1440px; margin:0 auto; padding:${isHome ? '22px 32px 16px' : '16px 32px'}; display:flex; align-items:center; justify-content:space-between; gap:24px;`}>
-    <div class="site-header__logo"><Logo size={isHome ? 52 : 40} /></div>
+<header class="site-header">
+  <div class="site-header__bar">
+    <div class="site-header__logo"><Logo size={40} /></div>
 
-    <nav class="site-nav" aria-label="Main" style={`display:flex; align-items:center; gap:18px; flex-wrap:nowrap;${isHome ? ' margin-left:auto;' : ''}`}>
-      {nav.main.map((item) =>
-        item.id === 'services' ? (
-          <div class="services-menu" style="position:relative;">
-            <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle} display:flex; align-items:center; gap:5px;`}>{item.label} <span aria-hidden="true" style="font-size:9px; color:#4A4F5C;">▾</span></a>
-            <div class="services-menu__panel" style="position:absolute; top:26px; left:0; background:#F6F3EC; border:1px solid #DCD6C8; box-shadow:0 12px 28px rgba(22,26,34,0.12); min-width:200px; z-index:60;">
-              {nav.servicesMenu.map((arm) => (
-                <a href={arm.href} style="display:block; text-decoration:none; color:#161A22; font-size:13.5px; padding:11px 16px; border-bottom:1px solid #DCD6C8;"><span style="color:#B23B2E;">ai</span>policy{arm.nameRest}</a>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle}${item.dot ? ' display:flex; align-items:center; gap:7px;' : ''}`}>{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}</a>
-        )
-      )}
+    <nav class="site-nav" aria-label={nav.menu.primaryLabel}>
+      <ul class="site-nav__primary">
+        {nav.primary.map((item) => (
+          <li><a href={item.href} class="nav-link" aria-current={current(item)}>{item.label}</a></li>
+        ))}
+      </ul>
+      <ul class="site-nav__secondary">
+        {nav.secondary.map((item) => (
+          <li><a href={item.href} class="nav-link nav-link--quiet" aria-current={current(item)}>{item.label}</a></li>
+        ))}
+      </ul>
     </nav>
 
-    <div class="site-header__actions" style="display:flex; align-items:center; gap:14px;">
-      <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="icon-btn" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
-        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+    <div class="site-header__actions">
+      <a href={nav.search.href} aria-label={nav.search.label} title={nav.search.label} class="icon-btn site-header__search" aria-current={path.startsWith(nav.search.href) ? 'page' : undefined}>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" set:html={searchIcon} />
       </a>
-      {!hideCta && <a href={nav.cta.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.cta.label}</a>}
+      <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="icon-btn site-header__account">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" set:html={accountIcon} />
+      </a>
+      {showCta && <a href={nav.cta.href} class="btn-primary">{nav.cta.label}</a>}
     </div>
 
-    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label={nav.menu.open} data-open-label={nav.menu.open} data-close-label={nav.menu.close}>
       <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
 
   <div id="mobile-menu" class="mobile-menu" hidden>
-    <nav aria-label="Main menu (mobile)">
-      <ul>
-        {nav.main.map((item) => (
+    <nav aria-label={nav.menu.mobileLabel}>
+      <ul class="mobile-menu__primary">
+        {nav.primary.map((item) => (
           <li>
-            <a href={item.href} aria-current={active === item.id ? 'page' : undefined} class="mobile-menu__link">{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}</a>
-            {item.id === 'services' && (
-              <ul class="mobile-menu__sub">
-                {nav.servicesMenu.map((arm) => (
-                  <li><a href={arm.href}><span style="color:#B23B2E;">ai</span>policy{arm.nameRest}</a></li>
-                ))}
-              </ul>
-            )}
+            <a href={item.href} aria-current={current(item)} class="mobile-menu__link">
+              <span class="mobile-menu__name">{item.label}</span>
+              <span class="mobile-menu__desc">{item.desc}</span>
+            </a>
           </li>
         ))}
       </ul>
+      <ul class="mobile-menu__secondary">
+        {[...nav.secondary, ...nav.more].map((item) => (
+          <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
       <div class="mobile-menu__actions">
-        <a href={nav.account.href} class="mobile-menu__account">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+        <a href={nav.search.href} class="mobile-menu__action">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" set:html={searchIcon} />
+          {nav.search.label}
+        </a>
+        <a href={nav.account.href} class="mobile-menu__action">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" set:html={accountIcon} />
           {nav.account.label}
         </a>
-        {!hideCta && <a href={nav.cta.href} class="mobile-menu__cta">{nav.cta.label}</a>}
+        {showCta && <a href={nav.cta.href} class="mobile-menu__cta">{nav.cta.label}</a>}
       </div>
     </nav>
   </div>
 </header>
 
 <style>
-  .site-header { transition: box-shadow 0.25s ease, background-color 0.25s ease; }
-  .site-header[data-scrolled] { box-shadow: 0 1px 0 #DCD6C8, 0 8px 24px rgba(22,26,34,0.06); background: rgba(246,243,236,0.96) !important; }
-  .nav-link { position: relative; }
-  .nav-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#B23B2E; margin-right:8px; vertical-align:middle; box-shadow:0 0 0 0 rgba(178,59,46,.5); animation:navPulse 2.2s infinite; }
-  .site-nav .nav-dot { margin-right:0; }
-  @keyframes navPulse { 0% { box-shadow:0 0 0 0 rgba(178,59,46,.5); } 70% { box-shadow:0 0 0 7px rgba(178,59,46,0); } 100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } }
-  @media (prefers-reduced-motion: reduce) { .nav-dot { animation:none; } }
-  .nav-link:not([aria-current])::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #B23B2E; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
-  .nav-link:not([aria-current]):hover { color: #161A22 !important; }
-  .nav-link:not([aria-current]):hover::after, .services-menu:focus-within > .nav-link:not([aria-current])::after { transform: scaleX(1); }
-  .services-menu__panel a:hover { background: #EFEAE0; color: #161A22 !important; }
-  .services-menu__panel a:last-child { border-bottom: none !important; }
-  .services-menu__panel { display:none; }
-  .services-menu:hover .services-menu__panel,
-  .services-menu:focus-within .services-menu__panel { display:block; animation: menuIn 0.16s ease; }
-  .services-menu::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; } /* hover bridge to the panel */
-  @keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-  .icon-btn:hover { border-color:#B23B2E !important; color:#B23B2E !important; }
-  .btn-primary:hover { background:#8E2E24 !important; color:#F6F3EC !important; }
+  .site-header { position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.94); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid #DCD6C8; transition:box-shadow 0.25s ease; }
+  .site-header[data-scrolled] { box-shadow:0 8px 24px rgba(22,26,34,0.06); }
+  .site-header__bar { max-width:1440px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px; box-sizing:border-box; }
+  .site-header__logo { flex-shrink:0; display:flex; }
 
-  .menu-toggle { display:none; width:40px; height:40px; border-radius:50%; border:1px solid #DCD6C8; background:transparent; color:#161A22; cursor:pointer; align-items:center; justify-content:center; padding:0; flex-shrink:0; }
+  .site-nav { display:flex; align-items:center; justify-content:space-between; gap:24px; flex:1 1 auto; min-width:0; }
+  .site-nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; }
+  .site-nav__primary { gap:4px; }
+  .site-nav__secondary { gap:2px; padding-right:12px !important; border-right:1px solid #DCD6C8; }
+  .nav-link { position:relative; display:inline-flex; align-items:center; min-height:44px; padding:0 11px; font-size:15px; font-weight:600; color:#161A22; text-decoration:none; white-space:nowrap; }
+  .nav-link--quiet { font-size:14px; font-weight:500; color:#4A4F5C; }
+  .nav-link::after { content:""; position:absolute; left:11px; right:11px; bottom:8px; height:2px; background:#B23B2E; transform:scaleX(0); transform-origin:left; transition:transform 0.2s ease; }
+  .nav-link:hover { color:#161A22 !important; }
+  .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform:scaleX(1); }
+  .nav-link[aria-current="page"] { color:#161A22; font-weight:700; }
+
+  .site-header__actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .icon-btn { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid #DCD6C8; border-radius:50%; color:#161A22; text-decoration:none; transition:border-color 0.15s ease, color 0.15s ease; box-sizing:border-box; }
+  .icon-btn:hover, .icon-btn[aria-current="page"] { border-color:#B23B2E; color:#B23B2E !important; }
+  .btn-primary { display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box; margin-left:4px; padding:0 20px; background:#B23B2E; color:#F6F3EC !important; font-size:14px; font-weight:700; text-decoration:none; border-radius:2px; white-space:nowrap; transition:background 0.15s ease; }
+  .btn-primary:hover { background:#8E2E24; }
+  /* The app has its own tab bar and no site search page in its shell: keep its header as it was (logo + account). */
+  :global(.is-app) .site-header__search { display:none; }
+
+  .menu-toggle { display:none; width:44px; height:44px; border-radius:50%; border:1px solid #DCD6C8; background:transparent; color:#161A22; cursor:pointer; align-items:center; justify-content:center; padding:0; flex-shrink:0; }
   .menu-toggle:hover { border-color:#B23B2E; color:#B23B2E; }
   .menu-toggle__bars { position:relative; width:16px; height:12px; display:block; }
   .menu-toggle__bars span { position:absolute; left:0; width:16px; height:1.6px; background:currentColor; transition:transform 0.2s ease, opacity 0.2s ease; }
@@ -113,26 +127,40 @@ const inactiveStyle = 'font-weight:500;';
   .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(2) { opacity:0; }
   .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(3) { transform:translateY(-5.2px) rotate(-45deg); }
 
-  .mobile-menu { border-top:1px solid #DCD6C8; background:#F6F3EC; height:calc(100vh - 69px); height:calc(100dvh - 69px); overflow-y:auto; overscroll-behavior:contain; }
+  .mobile-menu { border-top:1px solid #DCD6C8; background:#F6F3EC; height:calc(100vh - var(--site-header-h, 73px)); height:calc(100dvh - var(--site-header-h, 73px)); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
   .mobile-menu ul { list-style:none; margin:0; padding:0; }
-  .mobile-menu > nav { padding:8px 20px 24px; }
-  .mobile-menu > nav > ul > li { border-bottom:1px solid #DCD6C8; }
-  .mobile-menu__link { display:block; padding:14px 0; font-size:17px; font-weight:600; color:#161A22; text-decoration:none; }
-  .mobile-menu__link[aria-current="page"] { color:#B23B2E; }
-  .mobile-menu__sub { padding:0 0 12px 14px !important; border-left:2px solid #DCD6C8; margin:0 0 4px 2px !important; }
-  .mobile-menu__sub a { display:block; padding:8px 0; font-size:14.5px; color:#3A3F4B; text-decoration:none; }
-  .mobile-menu__actions { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
-  .mobile-menu__account { display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; color:#161A22; text-decoration:none; padding:10px 0; }
-  .mobile-menu__cta { display:block; text-align:center; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-size:15px; font-weight:700; padding:14px 20px; border-radius:2px; }
+  .mobile-menu > nav { max-width:640px; margin:0 auto; padding:4px 20px 32px; }
+  .mobile-menu__primary > li { border-bottom:1px solid #DCD6C8; }
+  .mobile-menu__link { display:flex; flex-direction:column; justify-content:center; gap:3px; min-height:60px; padding:8px 28px 8px 0; color:#161A22; text-decoration:none; position:relative; }
+  .mobile-menu__link::after { content:"→"; position:absolute; right:2px; top:50%; transform:translateY(-50%); color:#B23B2E; font-size:16px; }
+  .mobile-menu__name { font-size:19px; font-weight:700; letter-spacing:-0.01em; line-height:1.2; }
+  .mobile-menu__desc { font-size:13.5px; line-height:1.35; color:#4A4F5C; }
+  .mobile-menu__link[aria-current="page"] .mobile-menu__name { color:#B23B2E; }
+  .mobile-menu__secondary { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 16px; padding:10px 0 6px !important; border-bottom:1px solid #DCD6C8; }
+  .mobile-menu__secondary a { display:flex; align-items:center; min-height:44px; font-size:15px; font-weight:600; color:#3A3F4B; text-decoration:none; }
+  .mobile-menu__secondary a[aria-current="page"] { color:#B23B2E; }
+  .mobile-menu__actions { display:flex; flex-direction:column; gap:4px; margin-top:12px; }
+  .mobile-menu__action { display:flex; align-items:center; gap:12px; min-height:48px; font-size:15px; font-weight:600; color:#161A22; text-decoration:none; }
+  .mobile-menu__cta { display:flex; align-items:center; justify-content:center; min-height:54px; margin-top:10px; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-size:16px; font-weight:700; border-radius:2px; }
   .mobile-menu__cta:hover { background:#8E2E24; }
 
-  @media (max-width:860px) {
-    .site-nav, .site-header__actions { display:none !important; }
-    .menu-toggle { display:flex; }
-    .site-header__bar { padding:14px 20px !important; }
+  @media (max-width:1280px) {
+    .site-header__bar { gap:16px; }
+    .nav-link { padding:0 8px; }
+    .nav-link::after { left:8px; right:8px; }
   }
-  @media (min-width:861px) {
+  @media (max-width:1120px) {
+    .site-nav, .site-header__actions .btn-primary { display:none !important; }
+    :global(html:not(.is-app)) .site-header__account { display:none; }
+    .site-header__actions { margin-left:auto; }
+    .menu-toggle { display:flex; }
+    .site-header__bar { padding:12px 20px; gap:10px; }
+  }
+  @media (min-width:1121px) {
     .mobile-menu { display:none !important; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .nav-link::after, .menu-toggle__bars span { transition:none; }
   }
 </style>
 
@@ -144,25 +172,36 @@ const inactiveStyle = 'font-weight:500;';
 
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const menu = document.getElementById('mobile-menu');
-  if (toggle && menu) {
-    const header = toggle.closest('header')!;
+  if (siteHeader && toggle && menu) {
+    const bar = siteHeader.querySelector<HTMLElement>('.site-header__bar');
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
     const setOpen = (open: boolean, returnFocus = false) => {
+      if (open && bar) siteHeader.style.setProperty('--site-header-h', `${Math.round(bar.getBoundingClientRect().height) + 1}px`);
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.closeLabel : toggle.dataset.openLabel) ?? 'Menu');
       menu.hidden = !open;
       document.documentElement.style.overflow = open ? 'hidden' : '';
-      // Keep focus inside the header while the menu is open.
-      header.parentElement && Array.from(header.parentElement.children).forEach((el) => {
-        if (el !== header && el.tagName !== 'SCRIPT') (el as HTMLElement).inert = open;
+      // The page behind the open menu cannot be reached by keyboard or screen reader.
+      siteHeader.parentElement && Array.from(siteHeader.parentElement.children).forEach((el) => {
+        if (el !== siteHeader && el.tagName !== 'SCRIPT') (el as HTMLElement).inert = open;
       });
-      if (open) menu.querySelector<HTMLElement>('a')?.focus();
+      if (open) { menu.scrollTop = 0; menu.querySelector<HTMLElement>('a')?.focus(); }
       else if (returnFocus) toggle.focus();
     };
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    toggle.addEventListener('click', () => setOpen(!isOpen(), isOpen()));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false, true); return; }
+      if (e.key !== 'Tab') return;
+      // Keep Tab inside the header while the menu is open (logo, search, close button, menu links).
+      const items = Array.from(siteHeader.querySelectorAll<HTMLElement>('a[href], button')).filter((el) => el.offsetParent !== null);
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
-    // Close if the viewport grows past the breakpoint while open.
-    matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    // Close if the viewport grows past the breakpoint while open, and when the page is restored from the back/forward cache.
+    matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    window.addEventListener('pageshow', (e) => { if (e.persisted && isOpen()) setOpen(false); });
   }
 </script>

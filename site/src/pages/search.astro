@@ -1,0 +1,19 @@
+---
+// One search across the platform's published content (GET /v1/search, api/src/routes/search.ts).
+// Deep-linkable: /search/?q=<terms>&type=<record|institution|country|news|newsletter|research>.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GlobalSearch from '../components/search/GlobalSearch.jsx';
+import U from '../content/search/ui.json';
+import '../styles/search.css';
+---
+<BaseLayout title={U.pageTitle} description={U.description} noindex>
+  <div class="gs">
+    <header class="gs-head">
+      <p class="gs-kicker">{U.kicker}</p>
+      <h1 class="gs-title">{U.title}</h1>
+      <p class="gs-intro">{U.intro}</p>
+    </header>
+    <GlobalSearch client:load />
+    <noscript><p class="gs-state">{U.offline}</p></noscript>
+  </div>
+</BaseLayout>

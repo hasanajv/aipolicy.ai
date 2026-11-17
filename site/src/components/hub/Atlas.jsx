@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { T, useApi, recordHref, qs } from './lib.js';
 import { State, Select } from './ui.jsx';
+import WorldMap from './WorldMap.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 
 const A = T.atlas;
@@ -36,7 +37,7 @@ function layout(nodes, edges) {
   return { P, E };
 }
 
-export default function Atlas() {
+function Graph() {
   const [country, setCountry] = useState('');
   const s = useApi(`/graph${qs({ country })}`);
   const [pos, setPos] = useState(null);
@@ -79,6 +80,25 @@ export default function Atlas() {
           })}</ul>
         </details>}
       </State>
+    </>
+  );
+}
+
+/** The atlas page: the world map with its metric selector first; the connections graph loads only when it is opened. */
+export default function Atlas() {
+  const [graph, setGraph] = useState(false);
+  return (
+    <>
+      <section class="hb-section" aria-labelledby="at-map">
+        <h2 class="hb-h2" id="at-map">{A.mapTitle}</h2>
+        <p class="hb-sub">{A.mapNote}</p>
+        <div class="hb-card"><WorldMap metricInUrl /></div>
+      </section>
+      <section class="hb-section" aria-labelledby="at-graph">
+        <h2 class="hb-h2" id="at-graph">{A.graphTitle}</h2>
+        <p class="hb-sub">{A.graphNote}</p>
+        {graph ? <Graph /> : <button type="button" class="hb-btn hb-btn--ghost" onClick={() => setGraph(true)}>{A.graphOpen}</button>}
+      </section>
     </>
   );
 }

@@ -36,7 +36,7 @@ describe('worker', () => {
     const view = await (await boss('GET', '/automation')).json() as any;
     expect(view.jobs.find((j: any) => j.name === 'news').paused).toBe(true);
     expect(view.jobs.find((j: any) => j.name === 'retention').last.ok).toBe(true);
-    expect(view.prompts.map((p: any) => p.name).sort()).toEqual(['intel-assistant', 'intel-briefing', 'intel-extractor', 'news-assessor', 'news-daily', 'news-verifier', 'news-writer', 'results-writer', 'weekly-editor', 'weekly-selector']);
+    expect(view.prompts.map((p: any) => p.name).sort()).toEqual(['intel-assistant', 'intel-briefing', 'intel-extractor', 'intel-verify', 'news-assessor', 'news-daily', 'news-verifier', 'news-writer', 'results-writer', 'weekly-editor', 'weekly-selector']);
     
   });
 });

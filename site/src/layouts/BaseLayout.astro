@@ -13,6 +13,7 @@ import '../styles/global.css';
 import sora400 from '@fontsource/sora/files/sora-latin-400-normal.woff2?url';
 import sora700 from '@fontsource/sora/files/sora-latin-700-normal.woff2?url';
 import '../styles/hover.css';
+import '../styles/page-hero.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AppTabBar from '../components/AppTabBar.astro';
@@ -72,6 +73,8 @@ const appStoreId = isApp ? '' : iosAppId();
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
+    {/* Demonstration builds only (PUBLIC_DEMO=1, with a database filled by api/scripts/seed-demo.mts): every page says so. */}
+    {import.meta.env.PUBLIC_DEMO === '1' && <div role="note" style="background:#B23B2E;color:#fff;font:600 13px/1.4 Sora,sans-serif;padding:8px 16px;text-align:center;">Demonstration data. Hub records come from an unverified research snapshot and are shown here for inspection only. Not public.</div>}
     <Header active={active} variant={headerVariant} hideCta={hideHeaderCta} />
     <main id="main" tabindex="-1" style="outline:none;">
       <slot />

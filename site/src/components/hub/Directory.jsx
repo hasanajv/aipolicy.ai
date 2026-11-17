@@ -20,7 +20,7 @@ function Countries() {
   const stages = meta ? Object.entries(meta.stages).map(([code, v]) => ({ code, label: v.label })) : cov.data?.stages;
   return (
     <>
-      <section class="hb-section hb-card"><WorldMap features={s.data?.items} stages={stages} /></section>
+      <section class="hb-section hb-card"><WorldMap /></section>
       <Watchlist />
       <div class="hb-filters" role="group" aria-label="Filters">
         <label class="hb-field"><span>{T.countries.filter}</span><input type="search" value={q} onInput={(e) => setQ(e.currentTarget.value)} /></label>

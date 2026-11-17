@@ -6,6 +6,7 @@ import U from '../../content/news/ui.json';
 import { publicOrigin } from '../../lib/app-mode.js';
 import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, dateTime, longDate, countryName, isSaved, toggleSaved, savedArticle, share } from '../../lib/news.js';
 import { Picture, Cover, Card, Failed } from './parts.jsx';
+import SaveButton from '../account/SaveButton.jsx';
 
 const A = U.article;
 const human = (s) => (s ? s.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) : '');
@@ -75,6 +76,8 @@ export default function NewsArticle({ initial = null, app = false }) {
           </p>
           <div class="np-tools">
             <button type="button" class="np-tool" aria-pressed={saved} onClick={onSave} title={A.saveNote}>{saved ? A.saved : A.save}</button>
+            {/* Signed-in readers can also keep the article in their account; signed out, only the on-device Save shows. */}
+            <SaveButton kind="news" ref_={a.slug} title={a.headline} path={`/news/${a.slug}/`} signedOut="hide" class="np-tool" />
             <button type="button" class="np-tool" onClick={onShare}>{A.share}</button>
             <span class="np-tool__msg" role="status">{shared}</span>
           </div>

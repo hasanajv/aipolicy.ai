@@ -9,9 +9,12 @@
 //   hub-schedule  every 30 min   queue crawls for sources that are due (each at its own frequency) and bring in AI-policy news
 //   hub-recheck   Sundays 04:15  re-read the official page of every published record; changed text → new version → update proposal
 //   hub-coverage  daily 02:15    country coverage snapshot
+//   hub-monthly   every minute   the monthly monitoring run: started once on the configured day and hour (settings "intel.monthly",
+//                                default day 1, 00:00 UTC, for the previous month), then advanced step by step (intel/monthly.ts)
 //   weekly     every minute   AIPolicy Weekly: the weekly preparation (configured day and time), requests from the admin
 //                             panel, and sending editions an admin approved once their time comes (never without approval)
 //   invite     every minute   e-mail invitations to newsletter subscribers for studies launched with that option
+//   reader-alerts every hour  reader accounts: the daily or weekly e-mail update for followed countries and topics (published items only)
 //   pulse      every other Monday 06:00  Registry pulse: headline figures for the report page and the app (aggregates only)
 //   retention  daily 03:30    retention schedule (reports, tokens, cached article text, AI logs)
 //
@@ -33,12 +36,18 @@ import { runQueue, scheduleTick } from './intel/runner.js';
 import { enqueue } from './intel/queue.js';
 import { snapshotCoverage } from './intel/stats.js';
 import { scheduleDiscovery } from './intel/discovery.js';
+import { monthlyJob } from './intel/monthly.js';
 import { weeklyTick } from './weekly/run.js';
 import { runRetention } from './jobs/retention.js';
 import { publishPulse } from './registry/pulse.js';
 import { sendInvitations } from './experiments/invitations.js';
+import { sendReaderAlerts } from './account/alerts.js';
 
-export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher }
+export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
+  /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
+  now?: () => Date;
+  /** Set when a job is started by hand from the command line (npm run job -- <name>). */
+  manual?: boolean }
 type Due = (now: Date, last: Date | null) => boolean;
 
 const sameDay = (a: Date, b: Date) => a.toISOString().slice(0, 10) === b.toISOString().slice(0, 10);
@@ -95,6 +104,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Intelligence Hub: daily coverage snapshot', schedule: 'Daily, 02:15 UTC', due: dailyAt(2, 15), minutes: 15,
     run: ({ db }) => snapshotCoverage(db),
   },
+  'hub-monthly': {
+    label: 'Intelligence Hub: monthly monitoring run', schedule: 'Every minute (starts the run for the previous month once, on the configured day and hour, default day 1 at 00:00 UTC; then advances it)', due: every(1), minutes: 15,
+    run: ({ db, ai, now, manual }) => monthlyJob(db, { ai, now }, { force: manual }),
+  },
   weekly: {
     label: 'AIPolicy Weekly: prepare, and send approved editions', schedule: 'Every minute (the preparation runs on the configured weekday and time)', due: every(1), minutes: 15,
     run: ({ db, ai, mail, cfg }) => weeklyTick(db, ai, mail, cfg),
@@ -102,6 +115,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
   invite: {
     label: 'Study invitations: send e-mails', schedule: 'Every minute (only when a study was launched with e-mail)', due: every(1), minutes: 10,
     run: async ({ db, mail, cfg }) => sendInvitations(db, mail, cfg),
+  },
+  'reader-alerts': {
+    label: 'Reader accounts: e-mail updates for followed countries and topics', schedule: 'Every hour (each reader daily or weekly, as they chose; published material only)', due: every(60), minutes: 20,
+    run: ({ db, mail, cfg }) => sendReaderAlerts(db, mail, cfg),
   },
   pulse: {
     label: 'Registry pulse: fortnightly figures', schedule: 'Every other Monday, 06:00 UTC', minutes: 10,
@@ -168,7 +185,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const db = await openDb(cfg.databaseUrl);
   await migrate(db);
   const deps: WorkerDeps = { db, cfg, ai: createAi(cfg.ai, db), mail: createMailer(cfg.mail, cfg.env) };
-  if (process.argv[2]) { console.log(await runJob(deps, process.argv[2])); await db.close(); process.exit(0); }   // npm run job -- news
+  if (process.argv[2]) { console.log(JSON.stringify(await runJob({ ...deps, manual: true }, process.argv[2]), null, 1)); await db.close(); process.exit(0); }   // npm run job -- news
   console.log(`aipolicy worker started; AI providers: ${deps.ai!.status().providers.filter((p) => p.configured).map((p) => p.name).join(', ') || 'none (drafting waits)'}`);
   const loop = async () => { try { await tick(deps); } catch (e) { console.error('[worker] tick:', (e as Error).message); } };
   await loop();

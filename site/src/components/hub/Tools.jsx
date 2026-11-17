@@ -1,7 +1,7 @@
 // Research tools: report builder (/reports, printable + Word), Ask Intelligence Hub (in build) and the methodology page.
 import { useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, post, apiUrl, fmtDate, recordHref, countryHref, fill, apiEnabled } from './lib.js';
-import { State, Ext } from './ui.jsx';
+import { State, Ext, VerifyBadge, ImplBadge, StatusBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 
 const C = T.common;
@@ -126,26 +126,50 @@ function Methodology() {
   const M = T.methodology;
   const s = useApi('/methodology');
   const d = s.data;
-  const toc = [['how', M.how], ['ai', M.aiTitle], ['indicators', M.indicators], ['stages', M.stages], ['statuses', M.statuses], ['grades', M.grades], ['findings', M.findings], ['coverage', M.coverage], ['regions', M.regions], ['limits', M.limits]];
+  const toc = [['status', M.statusTitle], ['discovery', M.discoveryTitle], ['sources', M.tiersTitle], ['verification', M.outcomesTitle], ['confidence', M.confidenceTitle], ['statuses', M.statuses], ['implementation', M.implTitle], ['statistics', M.statsTitle], ['monitoring', M.monthlyTitle], ['ai', M.aiTitle], ['indicators', M.indicators], ['limits', M.limits]];
+  const Prose = ({ items }) => <div class="hb-prose">{items.map((x) => <p>{x}</p>)}</div>;
   return (
     <>
       <nav aria-label={M.toc}><ul class="hb-toc">{toc.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ul></nav>
-      <section class="hb-section" id="how"><h2 class="hb-h2">{M.how}</h2><ol style="line-height:1.7;max-width:820px">{M.howSteps.map((x) => <li>{x}</li>)}</ol></section>
-      <section class="hb-section" id="ai"><h2 class="hb-h2">{M.aiTitle}</h2><p style="line-height:1.7;max-width:820px">{M.aiText}</p></section>
+      <section class="hb-section" id="status"><h2 class="hb-h2">{M.statusTitle}</h2><Prose items={M.statusText} /></section>
+      <section class="hb-section" id="discovery"><h2 class="hb-h2">{M.discoveryTitle}</h2><Prose items={M.discoveryText} />
+        <div class="hb-grid hb-grid--2" style="margin-top:14px">{M.discoveryCols.map(([h, items]) => <div class="hb-card"><h3 class="hb-h3">{h}</h3><ul class="hb-plain">{items.map((x) => <li>{x}</li>)}</ul></div>)}</div></section>
       <State s={s}>{d && <>
-        <section class="hb-section" id="indicators"><h2 class="hb-h2">{M.indicators}</h2>
-          <dl class="hb-kv">{Object.entries(d.indicators).map(([k, v]) => <><dt id={`ind-${k}`}>{v.label}</dt><dd>{v.rule}</dd></>)}
-            <dt id="ind-institution">{M.institutionRule}</dt><dd>{d.institutionRule}</dd>
-            <dt id="ind-with_information">{T.overview.indicatorsTitle}</dt><dd>{T.overview.indicatorsNote}</dd>
-            <dt id="ind-eu_law">{T.map.euApplies}</dt><dd>{d.groups.find((g) => g.code === 'eu')?.definition}</dd></dl></section>
-        <section class="hb-section" id="stages"><h2 class="hb-h2">{M.stages}</h2><p class="hb-note">{d.stageNote}</p><dl class="hb-kv">{Object.values(d.stages).sort((a, b) => a.order - b.order).map((v) => <><dt>{v.label}</dt><dd>{v.rule}</dd></>)}</dl></section>
-        <section class="hb-section" id="statuses"><h2 class="hb-h2">{M.statuses}</h2><p class="hb-sub">{M.statusesNote}</p><dl class="hb-kv">{Object.values(d.legalStatuses).sort((a, b) => a.order - b.order).map((v) => <><dt>{v.order}. {v.label}</dt><dd>{v.definition}</dd></>)}</dl></section>
-        <section class="hb-section" id="grades"><h2 class="hb-h2">{M.grades}</h2><p class="hb-sub">{M.gradesNote}</p><dl class="hb-kv">{Object.entries(d.grades).map(([k, v]) => <><dt>{k} — {v.label}</dt><dd>{v.definition}</dd></>)}</dl></section>
-        <section class="hb-section" id="findings"><h2 class="hb-h2">{M.findings}</h2><dl class="hb-kv">{Object.values(d.findings).map((v) => <><dt>{v.label}</dt><dd>{v.definition}</dd></>)}</dl></section>
-        <section class="hb-section" id="coverage"><h2 class="hb-h2">{M.coverage}</h2><p class="hb-note">{d.coverage.note}</p><dl class="hb-kv">{['sources', 'activity', 'verified', 'recency'].map((k) => <><dt>{T.profile.coverageParts[k]}</dt><dd>{d.coverage[k]}</dd></>)}</dl></section>
-        <section class="hb-section" id="regions"><h2 class="hb-h2">{M.regions}</h2><dl class="hb-kv">{d.groups.map((g) => <><dt>{g.name} <span class="hb-small hb-muted">({fill(M.members, { n: g.members })})</span></dt><dd>{g.definition}{g.sourceUrl && <> <Ext href={g.sourceUrl}>{C.source}</Ext></>}</dd></>)}</dl></section>
+        <section class="hb-section" id="sources"><h2 class="hb-h2">{M.tiersTitle}</h2><Prose items={M.tiersText} />
+          <dl class="hb-kv" data-tiers>{Object.values(d.sourceTiers).map((v) => <><dt>{v.label}</dt><dd>{v.definition}</dd></>)}</dl>
+          <h3 class="hb-h3" style="margin-top:18px">{M.checkTitle}</h3><p class="hb-sub">{M.checkText}</p>
+          <ul class="hb-plain">{Object.values(d.checkOutcomes).map((l) => <li>{l}</li>)}</ul></section>
+        <section class="hb-section" id="verification"><h2 class="hb-h2">{M.outcomesTitle}</h2><Prose items={M.outcomesText} />
+          <dl class="hb-vf-legend" data-outcomes>{Object.entries(d.verificationOutcomes).map(([k, v]) => <div><dt><VerifyBadge outcome={k} label={v.label} /></dt><dd>{v.definition}</dd></div>)}
+            <div><dt><VerifyBadge outcome={null} label={d.notVerified.label} /></dt><dd>{d.notVerified.definition}</dd></div></dl></section>
+        <section class="hb-section" id="confidence"><h2 class="hb-h2">{M.confidenceTitle}</h2><Prose items={M.confidenceText} />
+          <dl class="hb-kv">{M.confidences.map(([t, x]) => <><dt>{t}</dt><dd>{x}</dd></>)}</dl></section>
+        <section class="hb-section" id="statuses"><h2 class="hb-h2">{M.statuses}</h2><Prose items={M.statusesText} />
+          <p class="hb-note"><strong>{M.proposalRuleTitle}</strong> {M.proposalRule}</p>
+          <div class="hb-table-wrap"><table class="hb-table"><caption class="visually-hidden">{M.statuses}</caption>
+            <thead><tr><th scope="col">{M.statusCols[0]}</th><th scope="col">{M.statusCols[1]}</th><th scope="col">{M.statusCols[2]}</th></tr></thead>
+            <tbody>{Object.entries(d.legalStatuses).sort((a, b) => a[1].order - b[1].order).map(([k, v]) => <tr><th scope="row"><StatusBadge kind="legal" status={k} meta={{ statuses: { legal: { [k]: v.label } } }} /></th><td>{M.statusGroups[v.group]}</td><td>{v.definition}</td></tr>)}</tbody></table></div>
+          <p class="hb-small hb-muted" style="margin:10px 0 0">{M.policyStatuses} {Object.values(d.policyStatuses).join(' · ')}.</p></section>
+        <section class="hb-section" id="implementation"><h2 class="hb-h2">{M.implTitle}</h2><Prose items={M.implText} />
+          <dl class="hb-vf-legend">{Object.entries(d.implementationStates).map(([k, v]) => <div><dt><ImplBadge state={k} meta={{ implementationStates: d.implementationStates }} /></dt><dd>{v.definition}</dd></div>)}</dl></section>
+        <section class="hb-section" id="statistics"><h2 class="hb-h2">{M.statsTitle}</h2><Prose items={M.statsText} />
+          <dl class="hb-kv">{Object.entries(d.statistics).map(([k, v]) => <><dt id={`stat-${k}`}>{v.label}{v.of ? <span class="hb-small hb-muted"> ({fill(M.statOf, { what: v.of })})</span> : null}</dt><dd>{v.definition}</dd></>)}</dl>
+          <h3 class="hb-h3" style="margin-top:18px">{M.mapTitle}</h3><p class="hb-sub">{M.mapText}</p>
+          <dl class="hb-kv">{Object.values(d.mapMetrics).map((v) => <><dt>{v.label}</dt><dd>{v.definition}</dd></>)}</dl></section>
       </>}</State>
-      <section class="hb-section" id="limits"><h2 class="hb-h2">{M.limits}</h2><ul style="line-height:1.7;max-width:820px">{M.limitsList.map((x) => <li>{x}</li>)}</ul></section>
+      <section class="hb-section" id="monitoring"><h2 class="hb-h2">{M.monthlyTitle}</h2><Prose items={M.monthlyText} /><ol class="hb-plain">{M.monthlySteps.map((x) => <li>{x}</li>)}</ol><p class="hb-note" style="margin-top:14px">{M.monthlyNote}</p></section>
+      <section class="hb-section" id="ai"><h2 class="hb-h2">{M.aiTitle}</h2><Prose items={M.aiParas} /></section>
+      <State s={s}>{d && <section class="hb-section" id="indicators"><h2 class="hb-h2">{M.indicators}</h2><p class="hb-sub">{M.indicatorsText}</p>
+        <details class="hb-legendbox"><summary>{M.indicatorsOpen}</summary>
+          <dl class="hb-kv" style="margin-top:10px">{Object.entries(d.indicators).map(([k, v]) => <><dt id={`ind-${k}`}>{v.label}</dt><dd>{v.rule}</dd></>)}
+            <dt id="ind-institution">{M.institutionRule}</dt><dd>{d.institutionRule}</dd>
+            <dt id="ind-eu_law">{T.map.euApplies}</dt><dd>{d.groups.find((g) => g.code === 'eu')?.definition}</dd></dl></details>
+        <details class="hb-legendbox" id="stages"><summary>{M.stages}</summary><p class="hb-note" style="margin-top:10px">{d.stageNote}</p><dl class="hb-kv">{Object.values(d.stages).sort((a, b) => a.order - b.order).map((v) => <><dt>{v.label}</dt><dd>{v.rule}</dd></>)}</dl></details>
+        <details class="hb-legendbox" id="grades"><summary>{M.grades}</summary><p class="hb-sub" style="margin-top:10px">{M.gradesNote}</p><dl class="hb-kv">{Object.entries(d.grades).map(([k, v]) => <><dt>{k} — {v.label}</dt><dd>{v.definition}</dd></>)}</dl></details>
+        <details class="hb-legendbox" id="findings"><summary>{M.findings}</summary><dl class="hb-kv" style="margin-top:10px">{Object.values(d.findings).map((v) => <><dt>{v.label}</dt><dd>{v.definition}</dd></>)}</dl></details>
+        <details class="hb-legendbox" id="regions"><summary>{M.regions}</summary><dl class="hb-kv" style="margin-top:10px">{d.groups.map((g) => <><dt>{g.name} <span class="hb-small hb-muted">({fill(M.members, { n: g.members })})</span></dt><dd>{g.definition}{g.sourceUrl && <> <Ext href={g.sourceUrl}>{C.source}</Ext></>}</dd></>)}</dl></details>
+      </section>}</State>
+      <section class="hb-section" id="limits"><h2 class="hb-h2">{M.limits}</h2><ul class="hb-plain" style="max-width:820px">{M.limitsList.map((x) => <li>{x}</li>)}</ul></section>
     </>
   );
 }

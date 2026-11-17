@@ -373,3 +373,172 @@ describe('OECD.AI Policy Navigator import', () => {
     expect(again).toMatchObject({ newRefs: 0, updated: 2, documentsQueued: 0 });
   });
 });
+
+// ---------------------------------------------------------------- public Hub: statistics, verification, explorer, map
+describe('public hub: live statistics, verification, explorer filters and map metrics', () => {
+  const rec = async (ctx: Ctx, o: Record<string, unknown>) => {
+    const v = { kind: 'legal', subtype: 'law', ai_relation: 'ai_specific', state: 'published', ...o };
+    const keys = Object.keys(v);
+    return (await ctx.db.query<{ id: string }>(`INSERT INTO intel_records (${keys.join(',')}) VALUES (${keys.map((_, i) => `$${i + 1}`).join(',')}) RETURNING id`, Object.values(v))).rows[0]!.id;
+  };
+
+  it('answers with zeros and "not yet verified" on an empty database', async () => {
+    const ctx = await setup();
+    const s = (await get(ctx, '/v1/intel/stats')).data;
+    expect(s.empty).toBe(true);
+    expect(s.indicators.jurisdictions.value).toBe(0);
+    expect(s.indicators.jurisdictions.of).toBeGreaterThan(190);
+    expect(s.indicators.verified).toMatchObject({ value: 0, of: 0 });
+    expect(s.verification.by_outcome.every((x: any) => x.n === 0)).toBe(true);
+    expect(s.monitoring).toEqual({ last_run: null, dataset: null, last_record_verification: null, last_record_update: null });
+    const m = (await get(ctx, '/v1/intel/map-metrics')).data;
+    expect(m.items.every((x: any) => x.law === 'no_records' && x.strategy === 'no_records' && x.records === 0 && x.verified === 0)).toBe(true);
+    expect((await get(ctx, '/v1/intel/developments?verified=1')).data).toMatchObject({ total: 0, totalUnfiltered: 0 });
+  });
+
+  it('counts published records only, exposes verification safely and filters the explorer', async () => {
+    const ctx = await setup();
+    const inst = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_institutions (name, type, country, state) VALUES ('AI Office of Ruritania', 'national_ai_office', 'XK', 'published') RETURNING id`)).rows[0]!.id;
+    const act = await rec(ctx, { country: 'XK', title: 'Artificial Intelligence Act', status: 'in_force', adopted_on: '2025-03-03', in_force_on: '2026-06-01', themes: ['transparency'], sectors: ['healthcare'], summary: 'A summary.', institution_id: inst });
+    const bill = await rec(ctx, { country: 'XK', subtype: 'bill', title: 'Draft Algorithmic Accountability Bill', status: 'introduced' });
+    const strat = await rec(ctx, { country: 'AL', kind: 'policy', subtype: 'national_ai_strategy', ai_relation: null, title: 'National AI Strategy 2030', status: 'adopted', published_on: '2024' });
+    await rec(ctx, { country: 'RS', title: 'Hidden unpublished law', status: 'in_force', state: 'awaiting_verification' });   // never counted, never shown
+    await ctx.db.query(`INSERT INTO intel_record_institutions (record_id, institution_id, role) VALUES ($1, $2, 'supervisor')`, [act, inst]);
+    await ctx.db.query(`INSERT INTO intel_milestones (record_id, country, kind, title, due_on, status, state) VALUES ($1, 'XK', 'applicability', 'Obligations apply', '2027-01-01', 'scheduled', 'published'), ($2, 'AL', 'review', 'Mid-term review', '2025-01-01', 'delayed', 'published')`, [act, strat]);
+    await ctx.db.query(`INSERT INTO intel_developments (headline, country, category, event_on, record_id, state) VALUES ('Act enters into force', 'XK', 'status_change', '2026-06-01', $1, 'published'), ('Bill introduced', 'XK', 'legislative_proposal', '2026-05-01', $2, 'published')`, [act, bill]);
+
+    // A verification run: one supporting primary source for the act (with an internal reason and storage path), a blocked source for the strategy.
+    const run = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_verification_runs (kind, label, period, status, requested_by, started_at, finished_at) VALUES ('monthly', 'November 2026', '2026-11', 'completed', 'Secret Reviewer', '2026-11-01T02:00:00Z', '2026-11-01T05:00:00Z') RETURNING id`)).rows[0]!.id;
+    const claims = JSON.stringify([{ field: 'status', claimed: 'in_force', verdict: 'supported', quote: 'This Act enters into force on 1 June 2026.', found: true }, { field: 'adopted_on', claimed: '2025-03-03', verdict: 'not_stated', quote: null, found: false }]);
+    const chk = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_source_checks (run_id, url, final_url, source_role, source_tier, record_id, country, method, http_status, access, content_retrieved, sha256, evidence_path, claims, outcome, outcome_reason, process)
+      VALUES ($1, 'https://gazette.example/ai-act', 'https://gazette.example/en/ai-act', 'official', 1, $2, 'XK', 'http', 200, 'ok', true, 'abc123', 'evidence/secret/path.txt', $3::jsonb, 'supports', 'INTERNAL: reviewer should double check article 3', 'verify-engine 1.0') RETURNING id`, [run, act, claims])).rows[0]!.id;
+    const blocked = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_source_checks (run_id, url, source_role, source_tier, record_id, country, method, http_status, access, outcome, process) VALUES ($1, 'https://gov.example.al/strategy.pdf', 'official', 1, $2, 'AL', 'http', 403, 'blocked_access', 'access_blocked', 'verify-engine 1.0') RETURNING id`, [run, strat])).rows[0]!.id;
+    await ctx.db.query(`INSERT INTO intel_record_verifications (run_id, record_id, outcome, confidence_existence, confidence_status, check_ids, supported_fields, unresolved_fields, summary, decided_by)
+      VALUES ($1, $2, 'verified_primary', 'high', 'high', ARRAY[$3]::bigint[], '{status}', '{adopted_on}', 'INTERNAL summary for reviewers', 'Secret Reviewer'), ($1, $4, 'access_blocked', 'none', 'none', ARRAY[$5]::bigint[], '{}', '{status}', NULL, 'verify-engine 1.0')`, [run, act, chk, strat, blocked]);
+    await ctx.db.query(`UPDATE intel_records SET verification_outcome = 'verified_primary', verification_at = '2026-11-01T04:00:00Z' WHERE id = $1`, [act]);
+    await ctx.db.query(`UPDATE intel_records SET verification_outcome = 'access_blocked', verification_at = '2026-11-01T04:10:00Z' WHERE id = $1`, [strat]);
+
+    // --- statistics: SQL counts of published records with explicit denominators
+    const s = (await get(ctx, '/v1/intel/stats')).data;
+    expect(s.records).toBe(3);
+    expect(s.indicators.jurisdictions.value).toBe(2);
+    expect(s.indicators.strategies).toMatchObject({ value: 1, of: 3 });
+    expect(s.indicators.laws_in_force).toMatchObject({ value: 1, of: 2 });
+    expect(s.indicators.drafts).toMatchObject({ value: 1, of: 2 });
+    expect(s.indicators.institutions.value).toBe(1);
+    expect(s.indicators.updated_this_month).toMatchObject({ value: 3, of: 3 });
+    expect(s.indicators.verified).toMatchObject({ value: 1, of: 3 });
+    expect(s.indicators.unresolved_jurisdictions).toMatchObject({ value: 1, of: 2 });
+    expect(Object.values(s.indicators).every((i: any) => i.definition.length > 20)).toBe(true);
+    const byOutcome = Object.fromEntries(s.verification.by_outcome.map((x: any) => [x.code, x.n]));
+    expect(byOutcome).toMatchObject({ verified_primary: 1, access_blocked: 1, not_verified: 1, contradicted: 0 });
+    expect(s.verification.by_outcome.reduce((a: number, x: any) => a + x.n, 0)).toBe(s.verification.total);
+    expect(s.monitoring.last_run).toMatchObject({ period: '2026-11', status: 'completed' });
+    expect(s.monitoring.last_record_verification).toBe('2026-11-01T04:10:00.000Z');
+    expect(s.monitoring.dataset).toBeNull();
+    await ctx.db.query(`INSERT INTO intel_archives (run_id, period, kind, title, filename, storage_path, bytes, sha256, dataset_version, records, internal, created_by) VALUES
+      ($1, '2026-11', 'workbook', 'Public dataset', 'hub-2026-11-public.xlsx', 'archive/2026-11/public/hub.xlsx', 10, 'x', '2026.11', 3, false, 'Secret Reviewer'), ($1, '2026-11', 'run_log', 'Internal log', 'log.txt', 'archive/2026-11/log.txt', 10, 'y', '2026.11-internal', 3, true, 'Secret Reviewer')`, [run]);
+    const ds = await ctx.call('GET', '/v1/intel/stats');
+    const dsText = await ds.text();
+    expect(JSON.parse(dsText).monitoring.dataset).toMatchObject({ version: '2026.11', period: '2026-11', records: 3 });
+    expect(dsText).not.toMatch(/storage_path|archive\/2026|Secret Reviewer|internal/);
+
+    // --- record detail: outcome, history, safe source checks; nothing internal
+    const res = await ctx.call('GET', `/v1/intel/records/${act}`);
+    const raw = await res.text();
+    for (const secret of ['INTERNAL', 'evidence/secret', 'Secret Reviewer', 'verify-engine', 'evidence_path', 'outcome_reason', 'proposal_id', 'decided_by', 'sha256']) expect(raw).not.toContain(secret);
+    const d = JSON.parse(raw);
+    expect(d.verification).toMatchObject({ outcome: 'verified_primary', label: 'Verified against a primary source', group: 'verified', at: '2026-11-01T04:00:00.000Z', confidence: { existence: 'high', status: 'high', implementation: 'not_assessed' } });
+    expect(d.verification.history).toHaveLength(1);
+    expect(d.verification.history[0]).toMatchObject({ outcome: 'verified_primary', run_kind: 'monthly', period: '2026-11', sources_checked: 1 });
+    expect(d.verification.checks[0]).toMatchObject({ url: 'https://gazette.example/ai-act', final_url: 'https://gazette.example/en/ai-act', source_role: 'official', source_tier: 1, method: 'http', outcome: 'supports', current: true });
+    expect(d.verification.checks[0].quotes).toEqual([{ field: 'status', quote: 'This Act enters into force on 1 June 2026.' }]);   // only quotes found in the text
+    expect(d.record.implementation_state).toBe('planned');
+    const unverified = (await get(ctx, `/v1/intel/records/${bill}`)).data;
+    expect(unverified.verification).toMatchObject({ outcome: null, label: 'Not yet verified against the primary source', group: 'not_verified', history: [], checks: [] });
+
+    // --- country profile
+    const prof = (await get(ctx, '/v1/intel/countries/kosovo')).data;
+    expect(prof.verification).toMatchObject({ total: 2, verified: 1, unresolved: 0 });
+    expect(prof.sections.legal.map((r: any) => r.verification_label).sort()).toEqual(['Not yet verified against the primary source', 'Verified against a primary source']);
+    expect(prof.sources.checks).toHaveLength(1);
+    expect(prof.sources.checks[0]).toMatchObject({ record_title: 'Artificial Intelligence Act', outcome: 'supports', tier_label: 'Tier 1 — primary official source' });
+    expect(JSON.stringify(prof)).not.toContain('INTERNAL');
+    expect(prof.institutions[0].roles).toEqual(['supervisor']);
+    expect(prof.tracker.map((t: any) => t.implementation_state)).toEqual(['planned']);   // the bill is a proposal: not in the tracker
+    expect(prof.monitoring.last_run.period).toBe('2026-11');
+    expect((await get(ctx, '/v1/intel/countries/albania')).data.sections.strategy[0]).toMatchObject({ implementation_state: 'delayed', verification_outcome: 'access_blocked' });
+    expect((await get(ctx, '/v1/intel/countries/serbia')).data.verification).toMatchObject({ total: 0, verified: 0 });
+
+    // --- explorer filters, combined
+    const n = async (qs: string) => (await get(ctx, `/v1/intel/records?${qs}`)).data.total;
+    expect(await n('')).toBe(3);
+    expect(await n('outcome=verified_primary')).toBe(1);
+    expect(await n('outcome=verified')).toBe(1);
+    const multi = await rec(ctx, { country: 'XK', subtype: 'regulation', title: 'Regulation confirmed by two secondary sources', status: 'adopted' });
+    await ctx.db.query(`UPDATE intel_records SET verification_outcome = 'verified_multiple', verification_at = '2026-11-01T04:20:00Z' WHERE id = $1`, [multi]);
+    expect(await n('outcome=verified')).toBe(2);                                                       // the group: primary or several independent sources
+    expect((await get(ctx, '/v1/intel/stats')).data.indicators.verified).toMatchObject({ value: 1, of: 4 });   // "against a primary source" stays exact
+    expect((await get(ctx, '/v1/intel/countries/kosovo')).data.verification).toMatchObject({ total: 3, verified: 1 });
+    await ctx.db.query(`DELETE FROM intel_records WHERE id = $1`, [multi]);
+    expect(await n('outcome=not_verified')).toBe(1);
+    expect(await n('outcome=unresolved')).toBe(1);
+    expect(await n('outcome=not_verified,access_blocked')).toBe(2);
+    expect(await n('region=Europe')).toBe(3);
+    expect(await n('region=Asia')).toBe(0);
+    expect(await n('year_adopted=2025')).toBe(1);
+    expect(await n('year_in_force=2026&country=XK&kind=legal&status=in_force&theme=transparency&sector=healthcare&outcome=verified_primary&q=artificial')).toBe(1);
+    expect(await n('year_published=2024')).toBe(1);
+    expect(await n('year_published=2023')).toBe(0);
+    expect(await n('implementation=planned')).toBe(1);
+    expect(await n('implementation=delayed')).toBe(1);
+    expect(await n('implementation=not_assessed')).toBe(1);
+    expect(await n(`institution=${inst}`)).toBe(1);
+    const listed = (await get(ctx, '/v1/intel/records?sort=verified')).data;
+    expect(listed.items[0]).toMatchObject({ verification_outcome: 'access_blocked', verification_label: 'Source could not be accessed' });
+    expect(listed.pageSize).toBe(25);
+
+    // --- CSV export of the filtered list, with citation and methodology lines
+    const csv = await (await ctx.call('GET', '/v1/intel/export.csv?outcome=verified_primary')).text();
+    const lines = csv.replace(/^﻿/, '').split('\r\n');
+    expect(lines[0]).toContain('verification_outcome');
+    expect(lines).toHaveLength(5);   // header, one record, blank, citation, methodology
+    expect(lines[1]).toContain('Artificial Intelligence Act');
+    expect(lines[3]).toMatch(/^Citation,.*Filtered export of 1 published record,/);
+    expect(lines[4]).toMatch(/^Methodology,.*\/intelligence-hub\/methodology\//);
+    expect((await get(ctx, '/v1/intel/export.json?country=AL')).data.meta).toMatchObject({ count: 1, filters: { country: 'AL' } });
+
+    // --- map metrics: categories and counts, no score
+    const m = (await get(ctx, '/v1/intel/map-metrics')).data;
+    const by = Object.fromEntries(m.items.map((x: any) => [x.code, x]));
+    expect(by.XK).toMatchObject({ records: 2, law: 'in_force', strategy: 'none', verified: 1 });
+    expect(by.AL).toMatchObject({ records: 1, law: 'none', strategy: 'adopted', verified: 0 });
+    expect(by.RS).toMatchObject({ records: 0, law: 'no_records', strategy: 'no_records' });   // the unpublished law does not count
+    expect(Object.keys(m.metrics)).toEqual(['strategy', 'law', 'records', 'verified', 'monitoring']);
+    expect(Object.keys(by.XK).sort()).toEqual(['code', 'eu_member', 'flag', 'kind', 'law', 'monitoring', 'name', 'records', 'region', 'slug', 'strategy', 'verified']);   // no score, no rank
+
+    // --- developments: the main feed is verified-only; the rest is reachable but labelled
+    const feed = (await get(ctx, '/v1/intel/developments?verified=1')).data;
+    expect(feed).toMatchObject({ total: 1, totalUnfiltered: 2 });
+    expect(feed.items[0]).toMatchObject({ headline: 'Act enters into force', record_verification_outcome: 'verified_primary' });
+    expect((await get(ctx, '/v1/intel/developments?limit=1')).data.items).toHaveLength(1);
+
+    // --- compare includes verification coverage and definitions for every dimension
+    const cmp = (await get(ctx, '/v1/intel/compare?countries=XK,AL,RS')).data;
+    expect(cmp.countries.map((x: any) => x.dims.verification)).toEqual([{ value: 1, of: 2, unresolved: 0 }, { value: 0, of: 1, unresolved: 1 }, { value: 0, of: 0, unresolved: 0 }]);
+    expect(Object.keys(cmp.dimensions).every((k) => typeof cmp.definitions[k] === 'string')).toBe(true);
+
+    // --- vocabulary for the pages
+    const meta = (await get(ctx, '/v1/intel/meta')).data;
+    expect(Object.keys(meta.verificationOutcomes)).toHaveLength(10);
+    expect(Object.keys(meta.implementationStates)).toEqual(['planned', 'in_progress', 'completed', 'delayed', 'not_assessed']);
+    expect(meta.regions).toContain('Europe');
+  });
+
+  it('rate-limits exports', async () => {
+    const ctx = await setup();
+    let last = 200;
+    for (let i = 0; i < 32; i++) last = (await ctx.call('GET', '/v1/intel/export.csv')).status;
+    expect(last).toBe(429);
+  });
+});
