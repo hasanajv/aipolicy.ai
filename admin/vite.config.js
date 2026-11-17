@@ -9,7 +9,9 @@ const demo = process.env.VITE_DEMO === '1';
 export default defineConfig({
   base: './',
   plugins: [preact()],
-  resolve: { alias: { 'backend': fileURLToPath(new URL(demo ? './src/backend-demo.js' : './src/backend-http.js', import.meta.url)) } },
+  resolve: { alias: { 'backend': fileURLToPath(new URL(demo ? './src/backend-demo.js' : './src/backend-http.js', import.meta.url)),
+    // Demo only: the study engine's two crypto calls run in the browser, so the demo can show a real respondent preview.
+    ...(demo ? { 'node:crypto': fileURLToPath(new URL('./src/demo-crypto.js', import.meta.url)) } : {}) } },
   build: { outDir: demo ? 'demo-dist' : 'dist', assetsDir: 'assets', sourcemap: false },
   server: { port: 5180, proxy: { '/admin/api': 'http://localhost:8787' } },
 });

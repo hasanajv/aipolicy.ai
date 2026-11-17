@@ -19,8 +19,30 @@ export async function openPreview(e, size) {
   let r = await api('GET', `/experiments/${e.id}/share`);
   if (r.ok && !r.data.previewUrl) r = await api('POST', `/experiments/${e.id}/share/preview`);
   if (!r.ok || !r.data.previewUrl) return toast(errText(r), 'bad');
+  // Demo: the preview page is published beside the demo and runs inside it (no website server exists to open).
+  if (!/^https?:/.test(r.data.previewUrl)) return showPreviewFrame(r.data.previewUrl, size);
   const w = size === 'phone' ? window.open(r.data.previewUrl, 'aipolicy-preview-phone', 'popup=yes,width=390,height=844,scrollbars=yes') : window.open(r.data.previewUrl, '_blank', 'noopener');
   if (!w && size === 'phone') toast('Your browser blocked the preview window — allow pop-ups for this page, or copy the link from “Preview & share”.', 'bad');
+}
+
+function showPreviewFrame(url, size) {
+  const phone = size === 'phone';
+  const wrap = document.createElement('div');
+  wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Respondent preview');
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(22,26,34,.72);display:flex;flex-direction:column;align-items:center;padding:14px;box-sizing:border-box;gap:10px';
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;gap:12px;align-items:center;color:#F6F3EC;font:600 13.5px Sora,sans-serif;width:100%;max-width:' + (phone ? '390px' : '1180px') + ';justify-content:space-between';
+  bar.innerHTML = '<span>Preview as a respondent' + (phone ? ' (phone)' : ' (computer)') + '. Answers are checked but never saved.</span>';
+  const close = document.createElement('button');
+  close.type = 'button'; close.textContent = 'Close preview';
+  close.style.cssText = 'font:700 13px Sora,sans-serif;padding:9px 14px;background:#F6F3EC;color:#161A22;border:0;cursor:pointer';
+  const frame = document.createElement('iframe');
+  frame.src = url; frame.title = 'Respondent preview';
+  frame.style.cssText = 'flex:1;min-height:0;width:100%;max-width:' + (phone ? '390px' : '1180px') + ';border:0;background:#F6F3EC';
+  const done = () => { wrap.remove(); document.removeEventListener('keydown', esc); };
+  const esc = (ev) => { if (ev.key === 'Escape') done(); };
+  close.onclick = done; document.addEventListener('keydown', esc);
+  bar.appendChild(close); wrap.appendChild(bar); wrap.appendChild(frame); document.body.appendChild(wrap); close.focus();
 }
 
 export function LaunchPlan({ e, reload, saved }) {

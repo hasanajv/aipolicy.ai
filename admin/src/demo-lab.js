@@ -6,6 +6,7 @@ import { normalise, PROFILE } from '../../api/src/experiments/profile.ts';
 import { funnelScreens } from '../../api/src/experiments/funnel.ts';
 import { codebookRows } from '../../api/src/experiments/codebook.ts';
 import { STUDY } from '../../api/src/experiments/studies/module-2-conjoint.ts';
+import { questionsFor, present, checkAnswers, isSpeeder } from '../../api/src/experiments/design.ts';
 
 // The demo holds exactly one study: the prepared Module 2 study, approved and NOT launched. No invented live studies.
 // Pressing the launch buttons works; the responses that then appear are generated here and are labelled as simulated.
@@ -56,6 +57,34 @@ function simulate(e, n, pilot) {
   for (let i = 0; i < dropouts + declined; i++) e.starts.push({ condition: d.conditions[0].id, source: 'direct', day: today, n: 1 });
   e.declined = (e.declined ?? 0) + declined;
   e.simulated = true;
+}
+
+/**
+ * Demo only: the respondent preview runs inside this demo. The preview page (the website's own study runner, published
+ * beside the demo as preview.html) asks this window for the screens, which are drawn from the study as it stands in
+ * the demo right now — so an edit made in the builder shows in the next preview. Nothing is stored.
+ */
+export function installDemoPreview(experiments) {
+  if (typeof window === 'undefined') return;
+  const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const find = (key) => experiments.find((e) => e.preview_key && e.preview_key === key);
+  window.__aipolicyDemoPreview = {
+    start(key, version) {
+      const e = find(key); if (!e) return { status: 404, body: { error: 'not_found' } };
+      const d = normalise(e.design), v = d.conditions.find((x) => x.id === version) ?? d.conditions[Math.floor(Math.random() * d.conditions.length)];
+      const seed = Math.random().toString(36).slice(2, 14);
+      return { status: 200, body: { slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, durationText: e.duration_text || null, eligibility: e.eligibility || null, consent: e.consent_text, thanks: e.thanks_text,
+        format: d.format, intro: v.intro, preregistered: !!e.prereg_hash, consentChoice: d.settings.consent ?? null, markOptional: d.settings.markOptional !== false, showResults: d.settings.showResults !== false,
+        questions: questionsFor(d, v.id).map((q) => present(q, seed, shuffle)), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: `demo.${v.id}.${seed}` } };
+    },
+    responses(key, body) {
+      const e = find(key); if (!e) return { status: 404, body: { error: 'not_found' } };
+      const [, version, seed] = String(body?.token || '').split('.');
+      const checked = checkAnswers(e.design, version, body?.answers, seed);
+      if (!checked.ok) return { status: 400, body: { error: 'invalid_answers', detail: checked.error } };
+      return { status: 200, body: { ok: true, preview: true, thanks: e.thanks_text, flags: [...checked.flags, ...(isSpeeder(body?.meta?.durationSec, e.minutes) ? ['speeder'] : [])], stored: checked.answers } };
+    },
+  };
 }
 
 export const AUDIENCE = 2318;
@@ -237,7 +266,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     }
     case 'share': {
       if (seg[3] === 'preview') { e.preview_key = method === 'DELETE' ? null : Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 14); log(method === 'DELETE' ? 'switched off a preview link' : 'created a preview link for an experiment', e.title); }
-      return ok({ previewUrl: e.preview_key ? `${site}/experiments/preview/?k=${e.preview_key}` : null, publicUrl: `${site}/experiments/?s=${e.slug}`, protocolUrl: e.prereg_hash ? `${site}/experiments/protocol/?s=${e.slug}` : null,
+      return ok({ previewUrl: e.preview_key ? `preview.html?k=${e.preview_key}` : null, publicUrl: `${site}/experiments/?s=${e.slug}`, protocolUrl: e.prereg_hash ? `${site}/experiments/protocol/?s=${e.slug}` : null,
         resultsUrl: e.results_public ? `${site}/experiments/results/?s=${e.slug}` : null,
         links: [['email', 'Study invitation e-mail'], ['newsletter', 'Weekly Newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']].map(([s, l]) => ({ source: s, label: l, url: `${site}/experiments/?s=${e.slug}&src=${s}` })) });
     }

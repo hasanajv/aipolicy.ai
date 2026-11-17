@@ -8,7 +8,7 @@ import { newsDemo } from './demo-news.js';
 import { weeklyDemo } from './demo-weekly.js';
 import { demoV3, workbook } from './demo-v3.js';
 import { seedRegistry, demoRegistry } from './demo-registry.js';
-import { seedLab, demoLab, AUDIENCE as LAB_AUDIENCE } from './demo-lab.js';
+import { seedLab, demoLab, AUDIENCE as LAB_AUDIENCE, installDemoPreview } from './demo-lab.js';
 
 const AREAS = {
   dashboard: ['admin', 'analyst', 'editor', 'advisor'], audience: ['admin', 'editor'], reports: ['admin', 'analyst'], experiments: ['admin', 'analyst'], research: ['admin', 'analyst'], firewall: ['admin', 'analyst'],
@@ -150,6 +150,7 @@ const mkExp = (o) => ({ id: uuid(), summary: 'Sample study. A short survey about
 // No invented studies: the demo starts with the one prepared study that seedLab adds (approved, not launched, no responses).
 const experiments = [];
 seedLab(experiments, { uuid, day, daysAgo, rnd, pick });
+installDemoPreview(experiments);
 
 // ---------------------------------------------------------------- advisory and the firewall
 const firewall = [
