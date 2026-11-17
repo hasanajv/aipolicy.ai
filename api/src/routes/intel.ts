@@ -9,6 +9,7 @@ import { KINDS, SUBTYPES, LEGAL_STATUSES, POLICY_STATUSES, CONSULTATION_STATUSES
   INSTITUTION_TYPES, FINDINGS, DIMENSIONS, GRADES, LANGUAGES, flagOf, statusesFor, type Kind } from '../intel/taxonomy.js';
 import { overview, countryFeatures, coverage, compareCountries, compareRegions, convergence, trends, graph, calendar, implementationTracker, METHODOLOGY, STAGES } from '../intel/stats.js';
 import { searchAll, type Filters } from '../intel/search.js';
+import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { ask, buildReport, reportDocx } from '../intel/assist.js';
 
 const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
@@ -254,6 +255,54 @@ export function intelRoutes(deps: Deps) {
           { code: NOT_VERIFIED.code, label: NOT_VERIFIED.label, group: 'not_verified', definition: NOT_VERIFIED.definition, n: by.get('not_verified') ?? 0 }] },
       // Two different dates: when the monitoring cycle last ran, and when a record was last individually verified.
       monitoring: { last_run: await latestRun(), dataset: await latestDataset(), last_record_verification: iso(t.last_record_verification), last_record_update: iso(t.last_record_update) },
+    });
+  });
+
+  // The dashboard's trend figures: counts by year, legal stage, region, instrument type and policy theme, the most
+  // documented jurisdictions and the monthly update schedule. Published records only; counts, never scores.
+  app.get('/dashboard', async (c) => {
+    const LAW = `r.kind = 'legal' AND r.subtype NOT IN ('draft','bill','government_proposal','guidance','code_of_practice','standard')`;
+    const DATE = `coalesce(r.adopted_on, r.in_force_on, r.published_on, r.introduced_on, r.announced_on)`;
+    const GROUP = `CASE WHEN r.kind = 'legal' AND r.status IN (${inList(PRE)}) THEN 'draft' WHEN r.kind = 'legal' THEN 'law' WHEN r.kind = 'policy' THEN 'policy' ELSE 'other' END`;
+    const q = async <T,>(sql: string) => (await db.query<T>(sql)).rows;
+    const years = await q<{ y: string | null; g: string; n: number }>(`SELECT left(${DATE}, 4) AS y, ${GROUP} AS g, count(*)::int AS n FROM intel_records r WHERE ${PUB} GROUP BY 1, 2`);
+    const statuses = await q<{ status: string; n: number }>(`SELECT r.status, count(*)::int AS n FROM intel_records r WHERE ${PUB} AND r.kind = 'legal' GROUP BY 1`);
+    const regions = await q<any>(`SELECT c.region, count(DISTINCT c.code)::int AS jurisdictions, count(DISTINCT r.country)::int AS covered, count(r.id)::int AS records,
+        count(r.id) FILTER (WHERE ${LAW} AND r.status IN (${inList(APPLIES)}))::int AS laws_in_force, count(r.id) FILTER (WHERE r.kind = 'legal' AND r.status IN (${inList(PRE)}))::int AS drafts,
+        count(r.id) FILTER (WHERE r.kind = 'policy')::int AS policies
+      FROM countries c LEFT JOIN intel_records r ON r.country = c.code AND ${PUB} WHERE c.region IS NOT NULL GROUP BY 1 ORDER BY records DESC`);
+    const types = await q<{ kind: Kind; subtype: string; n: number }>(`SELECT r.kind, r.subtype, count(*)::int AS n FROM intel_records r WHERE ${PUB} GROUP BY 1, 2 ORDER BY n DESC LIMIT 8`);
+    const themes = await q<{ code: string; n: number; countries: number }>(`SELECT t AS code, count(*)::int AS n, count(DISTINCT r.country)::int AS countries FROM intel_records r, unnest(r.themes) t WHERE ${PUB} GROUP BY 1 ORDER BY n DESC LIMIT 10`);
+    const top = await q<any>(`SELECT r.country AS code, c.name, c.slug, c.region, count(*)::int AS records, count(*) FILTER (WHERE ${LAW} AND r.status IN (${inList(APPLIES)}))::int AS laws_in_force,
+        count(*) FILTER (WHERE r.kind = 'legal' AND r.status IN (${inList(PRE)}))::int AS drafts, count(*) FILTER (WHERE r.kind = 'policy')::int AS policies,
+        count(*) FILTER (WHERE r.verification_outcome IN (${inList(PRIMARY)}))::int AS verified
+      FROM intel_records r JOIN countries c ON c.code = r.country WHERE ${PUB} GROUP BY 1, 2, 3, 4 ORDER BY records DESC, c.name LIMIT 12`);
+    const binding = (await q<any>(`SELECT count(*) FILTER (WHERE r.binding IS TRUE)::int AS binding, count(*) FILTER (WHERE r.binding IS FALSE)::int AS non_binding, count(*) FILTER (WHERE r.binding IS NULL)::int AS not_recorded, count(*)::int AS total FROM intel_records r WHERE ${PUB}`))[0];
+    const yr = new Map<string, Record<string, number>>(); let undated = 0;
+    for (const r of years) { if (!r.y || !/^\d{4}$/.test(r.y)) { undated += r.n; continue; } const o = yr.get(r.y) ?? { law: 0, draft: 0, policy: 0, other: 0 }; o[r.g] = (o[r.g] ?? 0) + r.n; yr.set(r.y, o); }
+    const first = Math.max(2017, Math.min(...[...yr.keys()].map(Number), new Date().getUTCFullYear()));
+    const before = [...yr].filter(([y]) => Number(y) < first).reduce((n, [, o]) => n + o.law! + o.draft! + o.policy! + o.other!, 0);
+    const stage = { pre: 0, adopted: 0, applies: 0, ended: 0 } as Record<string, number>;
+    for (const s of statuses) stage[LEGAL_STATUSES[s.status]?.group ?? 'pre']! += s.n;
+    const settings = await monthlySettings(db);
+    const next = nextScheduled(new Date(), settings);
+    cache(c, 300);
+    return c.json({
+      generated_at: new Date().toISOString(),
+      by_year: { from: first, before, undated, items: Array.from({ length: new Date().getUTCFullYear() - first + 1 }, (_, i) => String(first + i)).map((y) => ({ year: y, ...(yr.get(y) ?? { law: 0, draft: 0, policy: 0, other: 0 }) })),
+        series: { law: 'Laws and regulations', draft: 'Drafts and bills', policy: 'Strategies and policies', other: 'Other instruments' },
+        definition: 'Each published record is counted once, in the year of its earliest recorded milestone date (adoption, entry into force, publication, introduction or announcement). Records without a recorded date are left out and counted separately.' },
+      legal_pipeline: { total: statuses.reduce((n, s) => n + s.n, 0), stages: [
+        { code: 'pre', label: 'Proposed or in drafting', n: stage.pre, definition: 'Announced, under consultation, drafted, introduced or under legislative review. Not law.' },
+        { code: 'adopted', label: 'Adopted, not yet in force', n: stage.adopted, definition: 'Finally approved or published, with entry into force still to come or not recorded.' },
+        { code: 'applies', label: 'In force', n: stage.applies, definition: 'In force, partially or fully applicable, or in force as amended.' },
+        { code: 'ended', label: 'Ended', n: stage.ended, definition: 'Repealed, withdrawn, superseded, rejected, lapsed or expired.' }] },
+      by_region: regions,
+      by_type: types.map((t) => ({ ...t, label: SUBTYPES[t.kind]?.[t.subtype] ?? t.subtype })),
+      by_theme: themes.map((t) => ({ ...t, label: THEMES.find((x) => x[0] === t.code)?.[1] ?? t.code })),
+      top_jurisdictions: top.map((t) => ({ ...t, flag: flagOf(t.code) })),
+      binding,
+      schedule: { enabled: settings.enabled, day: settings.day, hour: settings.hour, next_run_at: next ? next.toISOString() : null, last_run: await latestRun() },
     });
   });
 

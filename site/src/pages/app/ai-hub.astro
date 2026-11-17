@@ -3,10 +3,10 @@
 // the same component and the same API responses as /intelligence-hub/ on the website (live statistics, country
 // search, verification split, latest verified developments, ways into every section). No figure is stored in the app.
 import HubShell from '../../components/hub/HubShell.astro';
-import HubLanding from '../../components/hub/HubLanding.jsx';
+import HubDashboard from '../../components/hub/HubDashboard.jsx';
 import T from '../../content/hub/ui.json';
 const L = T.landing;
 ---
 <HubShell landing title={L.title} lede={L.lede} section="" pageTitle={L.pageTitle} noindex action={{ href: '/intelligence-hub/countries/', label: L.action }}>
-  <HubLanding client:load app />
+  <HubDashboard client:load app />
 </HubShell>

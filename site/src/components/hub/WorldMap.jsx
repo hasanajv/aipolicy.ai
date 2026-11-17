@@ -95,7 +95,7 @@ export default function WorldMap({ initialMetric = 'law', metricInUrl = false })
                 onPointerMove={(e) => e.pointerType === "mouse" && show(e, s.c)} onClick={(e) => click(e, s.c)}><title>{f ? `${f.name}: ${valueText(f)}` : ''}</title></path>;
             })}
           </svg>
-        ) : <div style="aspect-ratio:960/470;background:#EEF3F9;border-radius:12px" aria-hidden="true" />}
+        ) : <div style="aspect-ratio:960/470;background:#F1EEE6;border-radius:2px" aria-hidden="true" />}
         {tip && <div class="hb-tip" style={`left:${tip.x}px;top:${tip.y}px`} aria-hidden="true"><strong>{tip.name}</strong>{tip.text}{tip.records ? <><br />{fill(M.tooltipRecords, { n: tip.records })}</> : null}</div>}
       </div>
       <p class="hb-map-sel" id="hb-map-sel" role="status">

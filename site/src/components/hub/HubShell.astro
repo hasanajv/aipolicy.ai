@@ -16,14 +16,14 @@ const HUB = '/intelligence-hub';
     <header class:list={['hb-head', { 'hb-head--landing': landing }]} data-hero={landing ? '' : undefined}>
       <div class="hb-wrap">
         {!landing && <p class="hb-eyebrow"><a href={`${HUB}/`}>{T.common.eyebrow}</a> <span class="hb-dev">{T.common.inDevelopment}</span></p>}
-        <h1 class="hb-title">{title}{badge && <span class="hb-badge">{badge}</span>}</h1>
+        {landing && <p class="hb-eyebrow hb-eyebrow--arm"><span class="hb-disc" aria-hidden="true">03</span>{T.landing.eyebrow}<span class="hb-dev">{T.common.inDevelopment}</span></p>}
+        <h1 class="hb-title">{landing ? <Fragment><span><span class="hb-ai">ai</span>policy Intelligence Hub</span></Fragment> : title}{badge && <span class="hb-badge">{badge}</span>}</h1>
         {lede && <p class="hb-lede">{lede}</p>}
         <form class="hb-search" action={`${HUB}/search/`} method="get" role="search">
           <label for="hb-q" class="visually-hidden">{T.search.label}</label>
           <input id="hb-q" name="q" type="search" placeholder={T.search.placeholder} autocomplete="off" />
           <button type="submit">{T.search.go}</button>
         </form>
-        {action && <p class="hb-head__action"><a class="hb-btn hb-btn--onnavy" href={action.href}>{action.label}<span aria-hidden="true"> →</span></a></p>}
       </div>
       <nav class="hb-nav" aria-label={T.nav.label}>
         <ul class="hb-wrap">

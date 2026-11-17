@@ -928,7 +928,7 @@
     "pageTitle": "Global AI Policy Intelligence — aipolicy Intelligence Hub",
     "description": "A source-based database of AI laws, strategies and institutions, in development and built to cover 100+ jurisdictions in scope. Every record shows its sources and its verification status.",
     "title": "Global AI Policy Intelligence",
-    "lede": "A source-based database of AI laws, strategies and institutions, in development and built to cover 100+ jurisdictions in scope. Every record shows its sources and its verification status.",
+    "lede": "An open database of AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text. In development, built to cover 100+ jurisdictions in scope.",
     "action": "Browse countries",
     "statsTitle": "The database today",
     "statsNote": "Counted from the published records at the moment this page opened. Each figure shows what it is counted out of; select \"Definition\" to see exactly what is counted.",
@@ -991,7 +991,8 @@
     ],
     "inBuildTitle": "In build.",
     "inBuild": "Real-time alerts and the \"Ask aipolicy\" research assistant are in build. They are not available as a service and are not part of any subscription.",
-    "databaseTitle": "Global AI Law & Standards Database"
+    "databaseTitle": "Global AI Law & Standards Database",
+    "eyebrow": "Global AI law & standards database"
   },
   "explorer": {
     "tabsLabel": "Record kinds",
@@ -1027,5 +1028,104 @@
       "verification": "Verification",
       "implementation": "Implementation"
     }
+  },
+  "dash": {
+    "asOf": "Data as of {date}",
+    "cadence": "Updated on the first day of every month",
+    "next": "Next update: {date}",
+    "kpis": {
+      "jurisdictions": [
+        "Jurisdictions covered",
+        "of {n} in the database"
+      ],
+      "records": [
+        "Instruments recorded",
+        "laws, drafts, strategies, guidance"
+      ],
+      "laws": [
+        "Laws and regulations in force",
+        "of {n} legal instruments"
+      ],
+      "drafts": [
+        "Drafts and bills in the pipeline",
+        "of {n} legal instruments"
+      ],
+      "strategies": [
+        "National AI strategies and plans",
+        "of {n} instruments"
+      ],
+      "institutions": [
+        "Institutions",
+        "ministries, regulators, AI offices"
+      ]
+    },
+    "mapTitle": "Where AI is regulated",
+    "mapNote": "Choose what the map shows. Each class is defined in the legend; no score or ranking is calculated.",
+    "pipeTitle": "Legal instruments by stage",
+    "pipeNote": "Where the {n} recorded legal instruments stand. A draft is never counted as law.",
+    "bindTitle": "Binding and non-binding",
+    "bindNote": "Whether an instrument creates legal obligations.",
+    "binding": "Binding",
+    "nonBinding": "Non-binding",
+    "notRecorded": "Not recorded",
+    "yearTitle": "New instruments by year",
+    "yearNote": "Instruments by the year of their earliest recorded milestone.",
+    "yearToDate": "{year} to date",
+    "yearInsight": "{n} of the {total} dated instruments ({pct}%) date from {from} or later.",
+    "yearLeftOut": "{before} earlier than {from} and {undated} without a recorded date are not shown.",
+    "table": "View the figures as a table",
+    "year": "Year",
+    "total": "Total",
+    "regionTitle": "By region",
+    "regionNote": "Coverage is the number of jurisdictions with at least one published record, out of all jurisdictions in the region.",
+    "region": "Region",
+    "coverage": "Coverage",
+    "lawsInForce": "Laws in force",
+    "drafts": "Drafts",
+    "policies": "Strategies and policies",
+    "records": "Instruments",
+    "typeTitle": "Most common instrument types",
+    "themeTitle": "Policy themes addressed most often",
+    "themeUnit": "{n} instruments in {c} jurisdictions",
+    "topTitle": "Most documented jurisdictions",
+    "topNote": "Ordered by the number of published records. This reflects how much has been recorded, not how well a jurisdiction governs AI.",
+    "jurisdiction": "Jurisdiction",
+    "verified": "Verified in primary source",
+    "allCountries": "All jurisdictions",
+    "evidenceTitle": "How well the records are evidenced",
+    "evidenceNote": "Every record carries the result of its latest check against its sources.",
+    "latestTitle": "Latest verified developments",
+    "latestEmpty": "No verified developments yet.",
+    "allDevelopments": "All developments",
+    "updateTitle": "How the database stays current",
+    "updateLede": "The database is built to refresh itself on the first day of every month at 00:00 UTC. Nothing is published as verified unless the source text was actually retrieved and the supporting passage found in it.",
+    "steps": [
+      [
+        "1",
+        "Discover",
+        "Official gazettes, parliaments, regulators and international bodies are searched for new AI laws, drafts and strategies in every jurisdiction."
+      ],
+      [
+        "2",
+        "Re-check",
+        "Every existing record's sources are opened again to catch amendments, entry into force, withdrawals and broken links."
+      ],
+      [
+        "3",
+        "Verify",
+        "Each claim is compared with the retrieved text. A record is marked verified only when the passage is found in an official source."
+      ],
+      [
+        "4",
+        "Publish and archive",
+        "Changes go live with their labels, contradicted records are held for an editor, and a dated copy of the dataset is archived."
+      ]
+    ],
+    "nextRun": "Next scheduled update",
+    "lastRun": "Last completed update",
+    "noRunYet": "None yet: the first scheduled update is the one above",
+    "scheduleOff": "The monthly schedule is switched off",
+    "scheduleNote": "The schedule has been tested but has not yet run on the live service.",
+    "exploreTitle": "Explore the database"
   }
 }
