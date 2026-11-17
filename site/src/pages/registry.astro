@@ -3,18 +3,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArmPage from '../components/ArmPage.jsx';
 import RegistryStats from '../components/RegistryStats.jsx';
+import IncidentPanel from '../components/incident/IncidentPanel.jsx';
 import arm from '../content/arms/registry.json';
 import '../styles/arm-visuals.css';
 const heights = [38, 62, 45, 70, 30, 55, 20];
 const v = { sectorBars: heights.map((h, i) => ({ x: 4 + i * 30, y: 105 - h, h, opacity: (0.55 + (h / 70) * 0.45).toFixed(2) })) };
 ---
-<BaseLayout title={"aipolicy Registry — Report AI Bias Anonymously"} description={"A confidential registry for reporting unequal treatment or bias from AI systems, anonymous by default."} active="services">
+<BaseLayout title={"aipolicy Bias Registry — Report AI Bias Anonymously"} description={"A confidential registry for reporting unequal treatment or bias from AI systems, anonymous by default."} active="services">
 <div>
   
 
   
 
-  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats} />
+  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
+    <!-- The AI Incident Map (a database of this arm, docs/INCIDENT-MAP.md): one large panel, directly under the hero
+         and its figures. Its numbers are read live from /v1/incidents/dashboard. Nothing else on this page moved. -->
+    <section id="incident-map">
+      <IncidentPanel client:load />
+    </section>
+  </ArmPage>
   
 
   <section style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">
@@ -35,6 +42,7 @@ const v = { sectorBars: heights.map((h, i) => ({ x: 4 + i * 30, y: 105 - h, h, o
         <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">Media-indexed registries show what has been exposed. First-person reporting shows what is happening now, at the scale it is happening. The two are complementary, and we cite theirs where it is the better source.</p>
       </div>
     </div>
+    <p style="font-size:14.5px; line-height:1.6; color:#4A4F5C; margin:0 0 12px; max-width:720px;">The <a href="/registry/incident-map/">AI Incident Map</a>, in development within this arm, complements the reports: it records cases already documented by courts, regulators and the press, and is kept separate from the reports people file here.</p>
     <p style="font-size:14.5px; line-height:1.6; color:#4A4F5C; margin:0 0 8px; max-width:720px;">Collecting testimony directly is considerably harder than indexing coverage — it requires anonymity that holds, verification that is documented, and an intake process built for people describing something that harmed them. Our <a href="/methodology/">methodology page</a> sets out how we do it and what we will not claim from it.</p>
   </section>
 

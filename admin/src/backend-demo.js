@@ -3,7 +3,8 @@
 // reloading the page resets everything.
 export const DEMO = true;
 import { intelDemo, intelQueues, demoStories, demoSources, demoBriefings } from './demo-intel.js';
-import { hubDemo, hubDash, hubPending } from './demo-hub.js';
+import { hubDemo, hubDash, hubPending, demoDatabases } from './demo-hub.js';
+import { incidentsDemo, incidentsSummary } from './demo-incidents.js';
 import { newsDemo } from './demo-news.js';
 import { weeklyDemo } from './demo-weekly.js';
 import { demoV3, workbook } from './demo-v3.js';
@@ -208,6 +209,41 @@ export async function request(method, path, body, { file = false, text = false }
   if (p === '/auth/logout') { signedIn = false; return ok({ ok: true }); }
   if (!signedIn) return bad(401, 'signed_out');
   if (p === '/auth/me') return ok(meOut());
+  // --- Databases: updates (sample state of the three databases; "Run now" only queues a sample run)
+  if (seg[0] === 'automation' && seg[1] === 'databases') {
+    if (!can('automation')) return bad(403, 'not_allowed');
+    const view = () => {
+      const s = demoDatabases.schedule(), n = new Date();
+      const next = s.enabled ? new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + (n.getUTCDate() > s.day || (n.getUTCDate() === s.day && n.getUTCHours() >= s.hour) ? 1 : 0), s.day, s.hour)).toISOString() : null;
+      const hub = demoDatabases.hub(), reg = demoDatabases.register(), im = incidentsSummary();
+      const tick = new Date(Date.now() - 40_000).toISOString();
+      return { schedule: { enabled: s.enabled, day: s.day, hour_utc: s.hour, next_scheduled: next, note: 'One schedule for the three databases. It is carried out by the worker service; if the worker is not running, nothing starts.' },
+        databases: [
+          { key: 'hub', name: 'Global AI Law & Standards Database', arm: 'Intelligence Hub', href: '#/hub/monthly', what: 'Laws, regulations, strategies and institutions on AI, country by country.', mode: 'candidates', mode_label: 'Candidates for review',
+            mode_text: 'The monthly run re-checks the official sources of every jurisdiction and proposes changes. An editor verifies each one before it is public. It uses AI only when AI is switched on.',
+            data_as_of: hub.last?.finished_at ?? null, figures: [{ label: 'published records', n: hubDash().published ?? 0 }, { label: 'waiting for verification', n: hubPending() }],
+            last_run: hub.last ? { id: hub.last.id, period: hub.last.period, status: hub.last.status, requested_by: hub.last.requested_by, requested_at: hub.last.created_at, started_at: hub.last.started_at, finished_at: hub.last.finished_at, error: hub.last.error, stats: {} } : null,
+            running: hub.running, next_scheduled: next, worker_last_tick: tick, job_paused: false },
+          { key: 'register', name: 'Global Algorithm Register', arm: 'Intelligence Hub', href: '#/hub/register', what: 'Algorithmic and AI systems that public bodies have declared in official registers and inventories.', mode: 'automatic', mode_label: 'Automatic refresh',
+            mode_text: 'Official registers are downloaded again and compared. New, changed and withdrawn entries become public with the refresh; an entry can be hidden by hand. No AI.',
+            data_as_of: reg.last?.finished_at ?? null, figures: [{ label: 'systems', n: reg.systems }, { label: 'hidden by an admin', n: reg.hidden }], last_run: reg.last, running: reg.running, next_scheduled: next, worker_last_tick: tick, job_paused: false, imported: true },
+          { key: 'incidents', name: 'AI Incident Map', arm: 'Bias Registry', href: '#/incident-map', what: 'Documented cases in which an automated or AI system harmed people, from court rulings, regulator decisions, inquiries and press reports.', mode: 'candidates', mode_label: 'Candidates for review',
+            mode_text: 'The monthly check reads official feeds for candidate cases, tests source links and flags old statuses. It never publishes: a person reviews and publishes every case. No AI.',
+            data_as_of: im.last_run?.finished_at ?? null, figures: [{ label: 'published cases', n: im.published }, { label: 'in review', n: im.in_review }, { label: 'candidates waiting', n: im.candidates }],
+            last_run: im.last_run.status === 'queued' ? null : im.last_run, running: im.running, next_scheduled: next, worker_last_tick: tick, job_paused: false },
+        ] };
+    };
+    if (!seg[2]) return ok(view());
+    if (seg[2] === 'schedule' && method === 'PUT') { demoDatabases.setSchedule(body ?? {}); log('changed the monthly schedule of the three databases'); return ok({ ok: true, ...view() }); }
+    if (seg[3] === 'run' && method === 'POST') {
+      const created = seg[2] === 'incidents' ? incidentsSummary().queue(me.name) : seg[2] === 'register' ? demoDatabases.register().queue(me.name) : false;
+      if (created) log('started a database update by hand (Databases: updates)', seg[2]);
+      return ok({ created, message: seg[2] === 'hub' ? 'This month\'s run already exists. Open the Monthly run page to see or re-run it.' : created ? 'Queued. The worker starts it within a minute.' : 'A run is already waiting or running.', ...view() }, created ? 201 : 200);
+    }
+    return bad(404, 'not_found');
+  }
+  const im = incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log });
+  if (im) return im;
   const nw = newsDemo({ method, p, seg, q, body, me, can, ok, bad, log });
   if (nw) return nw;
   const wk = weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, subscribers });

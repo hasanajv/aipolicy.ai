@@ -122,6 +122,12 @@ export default class AppBias extends Component {
             <span class="ah-cf__count">{pad(this.state.at + 1)} / {pad(home.cases.length)}</span>
             <span class="ah-cf__bar"><span style={`width:${((this.state.at + 1) / home.cases.length) * 100}%`}></span></span>
           </div>
+          <a class="ah-imcard" href={P.problem.incidentMap.href} data-incident-map-card>
+            <span class="ah-imcard__marks" aria-hidden="true"><svg viewBox="0 0 54 16" width="54" height="16"><circle cx="8" cy="8" r="6" fill="#161A22" /><path d="M27 1.5 33.5 8 27 14.5 20.5 8Z" fill="#D9A441" stroke="#161A22" stroke-width="1.3" /><path d="M46 2.2 52.4 13.4H39.6Z" fill="#fff" stroke="#161A22" stroke-width="1.5" /></svg></span>
+            <span class="ah-imcard__title">{P.problem.incidentMap.appTitle}</span>
+            <span class="ah-imcard__desc">{P.problem.incidentMap.appDesc}</span>
+            <span class="ah-imcard__cta">{P.problem.incidentMap.appCta}<span aria-hidden="true"> →</span></span>
+          </a>
         </section>
 
         <section class="ah-section">

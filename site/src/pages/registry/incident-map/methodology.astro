@@ -1,0 +1,9 @@
+---
+// AI Incident Map — inclusion rules, evidence grades, legal statuses, review, corrections and right of reply.
+import IncidentShell from '../../../components/incident/IncidentShell.astro';
+import IncidentPages from '../../../components/incident/IncidentPages.jsx';
+import T from '../../../content/incident-map.json';
+---
+<IncidentShell title={T.methodology.title} lede={T.methodology.lede} section="methodology">
+  <IncidentPages client:load view="methodology" />
+</IncidentShell>

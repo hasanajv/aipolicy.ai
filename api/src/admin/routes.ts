@@ -15,6 +15,8 @@ import { experimentsAdmin } from './experiments.js';
 import { intelAdmin } from './intel.js';
 import { intelVerifyAdmin } from './intel-verify.js';
 import { intelMonthlyAdmin } from './intel-monthly.js';
+import { algorithmsAdmin } from './algorithms.js';
+import { incidentsAdmin } from './incidents.js';
 import { advisoryAdmin } from './advisory.js';
 import { newsAdmin } from './news.js';
 import { weeklyAdmin } from './weekly.js';
@@ -118,8 +120,12 @@ export function adminApi(deps: Deps) {
   app.route('/experiments', experimentsAdmin(deps));
   app.use('/intel/*', requireArea('hub'));
   app.route('/intel/monthly', intelMonthlyAdmin(deps));   // monthly run and archive (same hub guard as above)
+  app.route('/intel/register', algorithmsAdmin(deps));   // the Hub's second database, the Global Algorithm Register (same hub guard)
   app.route('/intel/verification', intelVerifyAdmin(deps));   // the Verification centre (intel-verify.ts); same area as the rest of the Hub
   app.route('/intel', intelAdmin(deps));
+  app.use('/incidents/*', requireArea('reports'));   // the AI Incident Map belongs to the Bias Registry: the same people as Bias Reports
+  app.use('/incidents', requireArea('reports'));
+  app.route('/incidents', incidentsAdmin(deps));
   app.route('/', advisoryAdmin(deps));
   app.use('/automation/*', requireArea('automation'));
   app.use('/automation', requireArea('automation'));

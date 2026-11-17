@@ -163,3 +163,12 @@
 .ah-sx__name { font-size:14px; font-weight:700; line-height:1.25; }
 .ah-sx__desc { font-size:11.5px; line-height:1.45; color:var(--muted); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 @media (prefers-reduced-motion: reduce) { .ah-cf__card, .ah-sx__tile, .ah-cf__bar span { transition:none; } }
+
+/* AI Bias — one card to the AI Incident Map (the three marks are the map's own status markers). */
+.ah-imcard { display:flex; flex-direction:column; gap:6px; margin-top:16px; padding:16px 16px 14px; text-decoration:none; color:var(--ink) !important; background:#FFFFFF; border:1px solid var(--rule); border-radius:16px; }
+.ah-imcard:active { border-color:var(--ink); }
+.ah-imcard:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.ah-imcard__marks { display:block; height:16px; margin-bottom:4px; }
+.ah-imcard__title { font-size:17px; font-weight:800; line-height:1.2; letter-spacing:-.01em; }
+.ah-imcard__desc { font-size:13px; line-height:1.5; color:var(--muted); }
+.ah-imcard__cta { margin-top:4px; font-size:14px; font-weight:800; color:var(--red); }

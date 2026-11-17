@@ -1,0 +1,841 @@
+{
+  "_note": "Every string of the AI Incident Map (Bias Registry arm): /registry/incident-map/ and its pages, the panel on /registry/, the link on the home page and the card in the app's AI Bias tab. Contract: docs/INCIDENT-MAP.md. Content rules: ../../../CLAUDE.md (pre-launch tense; a pending case or a settlement is an allegation, never a finding; no private individual is named). Labels and definitions of codes come from /v1/incidents/meta when the API gives them; the lists under `enums` are the fallback.",
+  "common": {
+    "name": "AI Incident Map",
+    "arm": "Bias Registry",
+    "inDevelopment": "In development",
+    "titleSuffix": "AI Incident Map — aipolicy Bias Registry",
+    "devNote": "The AI Incident Map is in development. It is a selection of documented cases, not a count of all harm caused by automated systems, and coverage is uneven between countries and languages. A pending case or a settlement is an allegation, not a finding.",
+    "methodologyLink": "Methodology",
+    "loading": "Loading…",
+    "error": "This could not be loaded. Please try again later.",
+    "offline": "The Incident Map database is not connected in this build.",
+    "notFound": "No published case with this identifier is in the Incident Map.",
+    "all": "All",
+    "notStated": "Not stated in the sources",
+    "opensNew": "(opens in a new tab)",
+    "table": "View the figures as a table",
+    "more": "More",
+    "less": "Less",
+    "cases": "{n} cases",
+    "case1": "1 case",
+    "openCase": "Open case",
+    "close": "Close",
+    "asStated": "as stated in the sources",
+    "eu": "European Union"
+  },
+  "nav": {
+    "label": "Incident Map sections",
+    "browse": "Browse the Incident Map",
+    "primary": [
+      [
+        "",
+        "Overview"
+      ],
+      [
+        "cases",
+        "Cases"
+      ],
+      [
+        "timeline",
+        "Timeline"
+      ],
+      [
+        "changes",
+        "Changes"
+      ]
+    ],
+    "methodology": "Methodology"
+  },
+  "search": {
+    "label": "Search the Incident Map",
+    "placeholder": "Search cases, organisations, systems…",
+    "short": "Search cases",
+    "go": "Search"
+  },
+  "groups": {
+    "established": {
+      "label": "Established",
+      "long": "Established by a court, regulator or inquiry",
+      "short": "Decided by a court or regulator, found by an official inquiry, or acknowledged by the organisation itself.",
+      "mark": "Filled circle"
+    },
+    "alleged_or_pending": {
+      "label": "Alleged or pending",
+      "long": "Alleged or pending",
+      "short": "A claim, an open investigation, a settlement without admission, or a decision under appeal. Not a final finding.",
+      "mark": "Diamond"
+    },
+    "reported": {
+      "label": "Reported",
+      "long": "Reported",
+      "short": "Reported by the press, civil society, a study or an audit. No court or regulator has ruled in the sources.",
+      "mark": "Hollow triangle"
+    }
+  },
+  "banner": {
+    "label": "Legal status",
+    "asOf": "Status as of {date}",
+    "definition": "What this status means",
+    "tones": {
+      "established": {
+        "kicker": "",
+        "note": ""
+      },
+      "appeal": {
+        "kicker": "Decided, not final",
+        "note": "A court or regulator has decided, and the decision is under appeal or can still be appealed according to the sources. It may be changed."
+      },
+      "alleged_or_pending": {
+        "kicker": "Allegation — not a finding",
+        "note": "No court or regulator has decided this matter in the sources consulted. What is described on this page is what the claim, the complaint or the authority's notice states. It has not been proven."
+      },
+      "reported": {
+        "kicker": "Reported — not examined by a court or regulator in the sources",
+        "note": "This case rests on press, NGO, study or audit reporting. In the sources consulted, no court or regulator has examined it."
+      }
+    },
+    "settlementNote": "The matter was settled. A settlement without admission is not a finding, and the organisation did not accept liability.",
+    "studyNote": "A study or an audit reported this. That is a research finding, not a ruling by a court or a regulator.",
+    "gradeLabel": "Evidence grade",
+    "gradeLink": "How cases are graded"
+  },
+  "dash": {
+    "title": "AI Incident Map",
+    "pageTitle": "AI Incident Map — aipolicy Bias Registry",
+    "description": "A sourced map and timeline, in development, of documented cases in which an automated system harmed people or is alleged in legal proceedings to have done so. Built from court rulings, regulator decisions, official inquiries and press reports. Each case shows how far the matter has got.",
+    "lede": "A sourced map and timeline of documented cases in which an automated system harmed people, or is alleged in legal proceedings to have done so. Built from court rulings, regulator decisions, official inquiries and press reports. In development.",
+    "asOf": "Data as of {date}",
+    "cadence": "Reviewed and updated monthly",
+    "next": "Next update: {date}",
+    "readTitle": "How to read this.",
+    "read": "Every case here is documented by a court, a regulator, an official inquiry or the press, and each one shows how far the matter has got. A pending case or a settlement is an allegation, not a finding. The map is a selection of documented cases, not a count of all harm.",
+    "readMore": "What each status means",
+    "kpis": {
+      "cases": [
+        "Cases",
+        "documented and published"
+      ],
+      "countries": [
+        "Countries",
+        "with at least one case"
+      ],
+      "established": [
+        "Established",
+        "by a court, regulator or inquiry"
+      ],
+      "alleged_or_pending": [
+        "Alleged or pending",
+        "allegations or decisions not yet final"
+      ],
+      "reported": [
+        "Reported",
+        "press, civil society, study or audit"
+      ],
+      "official": [
+        "With an official source",
+        "{pct}% of the cases"
+      ]
+    },
+    "filters": {
+      "label": "Filter the map and the charts",
+      "group": "Status",
+      "groupAll": "All cases",
+      "sector": "Sector",
+      "harm": "Type of harm",
+      "from": "From year",
+      "to": "To year",
+      "reset": "Clear filters",
+      "active": "Showing {n} of {total} cases",
+      "active1": "Showing 1 of {total} cases",
+      "none": "No case matches these filters.",
+      "inExplorer": "Open these cases in the explorer"
+    },
+    "map": {
+      "title": "Where the cases are",
+      "note": "Countries are shaded by the number of cases. A marker stands for one case with a specific place. A darker country has more documented cases here; that reflects what courts, regulators and the press have published, not how much harm occurred.",
+      "label": "World map of documented cases",
+      "keys": "Arrow keys move between markers, Enter opens the case card, Escape closes it.",
+      "legend": "Cases per country",
+      "none": "No case recorded",
+      "markers": "Markers",
+      "cluster": "Several cases at one place",
+      "clusterTip": "{n} cases here. Select to zoom in.",
+      "noPlace": "{n} of these cases have no specific place and are counted on their country only.",
+      "noPlace1": "1 of these cases has no specific place and is counted on its country only.",
+      "offMap": "Not drawn on this map:",
+      "views": "Map view",
+      "regions": {
+        "world": "World",
+        "europe": "Europe",
+        "north_america": "North America",
+        "latin_america": "Latin America",
+        "africa_me": "Africa & Middle East",
+        "asia_pacific": "Asia & Pacific"
+      },
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "asMap": "Show as a map",
+      "asList": "Show as a list",
+      "listTitle": "Cases by country",
+      "listCaption": "Cases shown on the map, by country",
+      "hintTitle": "Select a marker or a country",
+      "hint": "A marker opens one case. A country lists its cases. Use the filters above to narrow what is shown.",
+      "countryCases": "Cases recorded in this country",
+      "countryAll": "See all in the explorer",
+      "countryMore": "and {n} more",
+      "summaryLoading": "Loading the summary…",
+      "place": "Place",
+      "noPlaceTag": "No specific place"
+    },
+    "timeline": {
+      "title": "Cases over time",
+      "note": "Each column is one year, by the date of the key ruling, decision or report. Select a year to filter the page; select it again to clear.",
+      "label": "Cases per year by status",
+      "yearBtn": "{year}: {n} cases. Select to show only this year.",
+      "yearBtn1": "{year}: 1 case. Select to show only this year.",
+      "earlier": "Before {year}",
+      "insight": "{n} of the {total} cases shown have a key date in {from} or later.",
+      "year": "Year",
+      "total": "Total",
+      "toDate": "{year} is the current year and is not complete.",
+      "latestTitle": "Latest developments",
+      "latestNote": "The most recent dated steps in the cases shown.",
+      "latestEmpty": "No dated development is recorded for these cases.",
+      "full": "Open the full timeline"
+    },
+    "sector": {
+      "title": "By sector",
+      "note": "Where the system was used."
+    },
+    "system": {
+      "title": "By type of system",
+      "note": "What kind of system the sources describe."
+    },
+    "harm": {
+      "title": "By type of harm",
+      "note": "A case can involve more than one type of harm, so the bars add up to more than the number of cases."
+    },
+    "grounds": {
+      "title": "By protected ground",
+      "tag": "As stated in the sources",
+      "note": "The ground of discrimination a source names. We do not infer one. A case can name several.",
+      "none": "In {n} of {total} cases the sources name no protected ground."
+    },
+    "status": {
+      "title": "By legal status",
+      "note": "How far each matter has got, on the date its sources establish."
+    },
+    "deployer": {
+      "title": "By kind of deployer",
+      "note": "Who used the system."
+    },
+    "unfiltered": "All cases — this chart is not narrowed by the filters above.",
+    "sanctions": {
+      "title": "Largest sanctions and payments",
+      "note": "Only where a source states an amount. Amounts are in the currency of the source and are not converted, so the order is by the figure within each currency.",
+      "case": "Case",
+      "country": "Country",
+      "amount": "Amount as stated",
+      "status": "Legal status",
+      "outcome": "Outcome",
+      "count": "{n} of {total} cases have an amount stated in a source.",
+      "empty": "No case shown has an amount stated in a source."
+    },
+    "latest": {
+      "title": "Recently added or updated",
+      "note": "Cases published or changed in the most recent updates.",
+      "all": "All changes"
+    },
+    "use": {
+      "title": "Use the data",
+      "note": "The published cases can be downloaded with their sources, legal status and evidence grade. Please keep the legal status and its date with any case you reuse.",
+      "excel": "Download the cases (Excel)",
+      "csv": "Download as CSV",
+      "methodology": "Read the methodology",
+      "correction": "Request a correction",
+      "correctionNote": "If a case is wrong, out of date, or lacks your organisation's position, tell us. Corrections are recorded on the case page.",
+      "cite": "Suggested citation",
+      "citation": "aipolicy Bias Registry, AI Incident Map, data as of {date}. aipolicy.ai/registry/incident-map"
+    },
+    "grade": {
+      "title": "By evidence grade",
+      "note": "The kind of source each case rests on. It is not a judgment of how serious a case is.",
+      "link": "How cases are graded"
+    }
+  },
+  "explorer": {
+    "title": "Cases",
+    "lede": "Every published case of the Incident Map. Search and filter by country, sector, type of system, harm, legal status and evidence grade. Each case shows how far the matter has got.",
+    "search": "Search",
+    "searchPlaceholder": "Title, organisation, system, place…",
+    "filters": "Filters",
+    "filtersActive": "Filters ({n})",
+    "more": "More filters",
+    "moreActive": "More filters ({n})",
+    "reset": "Clear all",
+    "close": "Close",
+    "show": "Show {n} cases",
+    "activeLabel": "Active filters",
+    "removeFilter": "Remove filter: {name}",
+    "f": {
+      "country": "Country",
+      "status_group": "Status group",
+      "sector": "Sector",
+      "status": "Legal status",
+      "system_type": "Type of system",
+      "harm": "Type of harm",
+      "grounds": "Protected ground",
+      "grade": "Evidence grade",
+      "deployer_type": "Kind of deployer",
+      "ai": "AI or rule-based",
+      "year_from": "Key date from (year)",
+      "year_to": "Key date to (year)"
+    },
+    "yearPlaceholder": "e.g. 2021",
+    "yearChipFrom": "From {y}",
+    "yearChipTo": "To {y}",
+    "gradeChip": "Grade {v}",
+    "count": "{n} cases",
+    "count1": "1 case",
+    "range": "showing {from}–{to}",
+    "sortChip": "sorted by {name}",
+    "sort": "Sort",
+    "sortDefault": "Most recent key date first",
+    "sortBy": "Sort by {name}",
+    "sortOptions": {
+      "date:desc": "Key date, newest first",
+      "date:asc": "Key date, oldest first",
+      "title:asc": "Title A–Z",
+      "country:asc": "Country A–Z",
+      "sector:asc": "Sector A–Z",
+      "status:asc": "Legal status",
+      "grade:asc": "Evidence grade A–C"
+    },
+    "cols": {
+      "title": "Case",
+      "country": "Country",
+      "sector": "Sector",
+      "status": "Legal status",
+      "grade": "Grade",
+      "date": "Key date"
+    },
+    "view": "View",
+    "viewTable": "Table",
+    "viewCards": "Cards",
+    "csv": "Download these cases (CSV)",
+    "csvTitle": "The cases that match the current search and filters",
+    "copyLink": "Copy link to this view",
+    "copied": "Link copied",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {n} of {m}",
+    "perPage": "Cases per page",
+    "resultsHeading": "Results",
+    "caption": "Published cases matching the search and filters",
+    "empty": "No published case matches this search. Try fewer filters, or clear them all.",
+    "note": "A legal status in the group “Alleged or pending” is an allegation or a decision that is not final, not a finding. Open a case to read the organisation's position and the sources.",
+    "deployer": "Deployer",
+    "affected": "People affected (as stated)",
+    "keyDate": "Key date"
+  },
+  "case": {
+    "title": "Case",
+    "lede": "One documented case: what the sources establish, how far the matter has got, and the organisation's position.",
+    "articleLabel": "Case",
+    "missingId": "No case was selected.",
+    "toList": "All cases",
+    "caseName": "Formal name",
+    "factsTitle": "The facts, as sourced",
+    "factsNote": "Every row rests on the sources listed below. Numbers are given as the source states them.",
+    "facts": {
+      "where": "Where",
+      "when": "When",
+      "started": "began {date}",
+      "keyDate": "key date {date}",
+      "sector": "Sector",
+      "system": "System",
+      "systemType": "Type of system",
+      "what": "What the system did",
+      "ai": "AI or rule-based",
+      "deployer": "Used by",
+      "developer": "Developed by",
+      "affected": "Who was affected",
+      "harms": "Types of harm",
+      "grounds": "Protected grounds, as stated in the sources",
+      "people": "People affected, as the source states",
+      "outcome": "Outcome",
+      "sanction": "Sanction or payment"
+    },
+    "alsoIn": "also {list}",
+    "summaryTitle": "Summary",
+    "summaryNote": "Written by aipolicy from the sources below, in neutral wording.",
+    "summaryAlleged": "This summary describes allegations. They have not been decided by a court or regulator.",
+    "positionTitle": "The organisation's position",
+    "positionNote": "What {name} has said publicly about this matter, as found in the sources.",
+    "positionNoteAnon": "What the organisation has said publicly about this matter, as found in the sources.",
+    "positionNone": "No public statement found in the sources consulted.",
+    "positionEstablished": "This matter was decided or reported on by the body named above. A public statement by the organisation is shown where the sources carry one.",
+    "positionAdd": "Is this your organisation? Send us your position and we will add it.",
+    "positionSource": "Source of this statement",
+    "timelineTitle": "Timeline",
+    "timelineNote": "Key steps in date order. The number refers to the source that supports the step.",
+    "timelineEmpty": "No dated steps are recorded for this case.",
+    "sourceRef": "Source {n}",
+    "sourcesTitle": "Sources",
+    "sourcesNote": "The first source is the strongest. Each one says what it establishes for this case.",
+    "sourcesCount": "{n} sources",
+    "supports": "What it establishes",
+    "quote": "Quoted from the source",
+    "published": "Published {date}",
+    "retrieved": "Retrieved {date}",
+    "language": "Language: {lang}",
+    "open": "Open the main source",
+    "relatedTitle": "Related",
+    "relatedKinds": {
+      "law": "Law",
+      "register_entry": "Register entry",
+      "case": "Related case",
+      "other": "Related"
+    },
+    "correctionsTitle": "Corrections to this case",
+    "correctionsNone": "No correction has been made to this case.",
+    "requestTitle": "Request a correction or add a position",
+    "requestText": "If something on this page is wrong or out of date, or if you speak for an organisation named here and want its position shown, write to us. Please quote the case number. Corrections are dated and listed on this page.",
+    "requestBtn": "Contact us about this case",
+    "citeTitle": "Cite this case",
+    "citeText": "aipolicy Bias Registry, AI Incident Map, case {id}: “{title}”. Legal status: {status}, as of {statusDate}. Data as of {date}. {url}",
+    "citeNote": "Keep the legal status and its date with the citation: a status can change.",
+    "copy": "Copy citation",
+    "copied": "Copied",
+    "link": "Copy link",
+    "linkCopied": "Link copied",
+    "print": "Print",
+    "json": "Download (JSON)",
+    "recordTitle": "About this record",
+    "record": {
+      "id": "Case number",
+      "published": "Published",
+      "updated": "Last updated",
+      "statusAsOf": "Status as of",
+      "grade": "Evidence grade"
+    },
+    "historyTitle": "History of this record",
+    "moreCountry": "More cases in {name}",
+    "moreSector": "More cases in this sector",
+    "establishes": "Source for the legal status",
+    "linkDown": "This link did not answer when it was last checked."
+  },
+  "sourceTypes": {
+    "court_ruling": "Court ruling",
+    "regulator_decision": "Regulator decision",
+    "official_report": "Official report",
+    "legislative_record": "Legislative record",
+    "operator_statement": "Statement by the organisation",
+    "peer_reviewed_study": "Peer-reviewed study",
+    "press": "Press",
+    "ngo_report": "NGO report"
+  },
+  "officialSourceTypes": [
+    "court_ruling",
+    "regulator_decision",
+    "official_report",
+    "legislative_record"
+  ],
+  "timeline": {
+    "title": "Timeline",
+    "lede": "The cases of the Incident Map on a time axis, by the date of the key ruling, decision or report. Filter by status, sector or years.",
+    "note": "A case is placed at its key date: the ruling, decision, report or filing that its legal status rests on. Harm often began years earlier; the case page gives both dates.",
+    "empty": "No case falls in this range.",
+    "count": "{n} cases in {years} years",
+    "yearCount": "{n} cases",
+    "yearCount1": "1 case",
+    "jump": "Jump to year",
+    "undated": "Without a key date"
+  },
+  "changes": {
+    "title": "Changes",
+    "lede": "What was added, updated, corrected or withdrawn in the Incident Map, most recent first.",
+    "note": "The Incident Map is built to be reviewed and updated monthly. A case is published only after a person has reviewed it. A change of legal status, for example when a pending case is decided or a ruling is overturned, is recorded here and on the case page.",
+    "types": {
+      "added": "Added",
+      "updated": "Updated",
+      "status_changed": "Status changed",
+      "corrected": "Corrected",
+      "withdrawn": "Withdrawn"
+    },
+    "typeNotes": {
+      "added": "A case was published for the first time.",
+      "updated": "New information or a new source was added to a published case.",
+      "status_changed": "The legal status moved, for example from pending litigation to a court ruling.",
+      "corrected": "An error was corrected. The correction is described on the case page.",
+      "withdrawn": "The case was taken down, for example because a source no longer supports it."
+    },
+    "filter": "Kind of change",
+    "date": "Date",
+    "change": "Change",
+    "case": "Case",
+    "what": "What changed",
+    "count": "{n} changes",
+    "count1": "1 change",
+    "empty": "No change has been recorded yet. The first monthly update will appear here.",
+    "keyTitle": "Kinds of change"
+  },
+  "methodology": {
+    "title": "Methodology",
+    "lede": "What the Incident Map includes, how cases are graded and worded, what each legal status means, and how to ask for a correction.",
+    "toc": "On this page",
+    "apiTitle": "Rules in force for the current data",
+    "apiNote": "The text below is delivered with the data, so that the rules shown here are the rules the published cases were checked against.",
+    "sections": [
+      {
+        "id": "what",
+        "title": "What the Incident Map is",
+        "body": [
+          "The AI Incident Map is a sourced record of documented cases in which an automated or AI system harmed people, or is alleged in legal proceedings to have done so. It is built from court rulings, regulator decisions, official inquiries and press reports. One entry is one case: one system, one deployer, one course of events.",
+          "It is published by aipolicy, a Swiss-based research project, under the Bias Registry. It is in development: the set of cases is still being built, and it is reviewed and updated monthly.",
+          "It is a selection of documented cases, not a count of all harm. Most harm from automated decisions never reaches a court, a regulator or a newsroom, and is not here."
+        ]
+      },
+      {
+        "id": "included",
+        "title": "What is included",
+        "body": [
+          "A case is included when both of the following hold."
+        ],
+        "list": [
+          "The system is automated decision-making, algorithmic scoring or profiling, AI or machine learning, biometric recognition, or generative AI. Rule-based systems without AI are included when they made decisions about people at scale, for example automated debt recovery, and are marked as rule-based.",
+          "The harm concerns people: discrimination, wrongful denial of a benefit or service, wrongful arrest or detention, financial loss or wrongful debt, privacy or data-protection violations through automated processing or biometric surveillance, physical harm, loss of work or opportunity, or denial of due process.",
+          "At least one qualifying source could be opened and read: see the evidence grades below."
+        ]
+      },
+      {
+        "id": "excluded",
+        "title": "What is not included",
+        "list": [
+          "Pure data breaches and ordinary software outages.",
+          "Hypothetical risks, forecasts and warnings without a documented case.",
+          "Cases known only from memory, from a search-result snippet or from another incident database. Other databases are used as pointers to the underlying sources, never as sources.",
+          "Cases that cannot be sourced to grade C or better.",
+          "Reports that people file with the Bias Registry. Those are kept separately and are never shown on this map."
+        ]
+      },
+      {
+        "id": "grades",
+        "title": "Evidence grades",
+        "body": [
+          "Every case carries one grade. The grade describes the kind of source the case rests on. It is not a judgment of how serious the case is."
+        ],
+        "grades": true
+      },
+      {
+        "id": "status",
+        "title": "Legal status: how far the matter has got",
+        "body": [
+          "Every case shows a legal status and the date on which its sources establish that status. The status says exactly how far the matter has got, and no further. A status can change: a pending case may be decided, dismissed or settled, and a ruling may be overturned on appeal."
+        ],
+        "statuses": true
+      },
+      {
+        "id": "groups",
+        "title": "The three groups on the map",
+        "body": [
+          "For the map, the timeline and the headline figures, the legal statuses are gathered into three groups. Each has its own marker shape, so the groups can be told apart without relying on colour."
+        ],
+        "groups": true
+      },
+      {
+        "id": "wording",
+        "title": "How a case is written",
+        "list": [
+          "Summaries are written by aipolicy in its own words, in neutral language, from the sources listed on the case page. There are no adjectives of blame beyond what the deciding body found.",
+          "Pending and settled matters are written as allegations: “the complaint alleges”, “according to the claim”. A settlement without admission is never described as a finding.",
+          "Numbers, dates and amounts are given as the source states them, with the source's own qualifier, for example “about 26,000 families”.",
+          "Protected grounds are recorded only where a source names them. We do not infer a ground.",
+          "Private individuals are not named, even where the press names them. The formal name of published litigation may appear as the case name. Organisations, public bodies and public officials acting in their official role are named.",
+          "For every case that has not been decided by a court, a regulator or an official inquiry, the organisation's position is recorded with its source. Where none could be found, the page says so."
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Review before publication",
+        "body": [
+          "Nothing is published automatically. Cases are collected as candidates with their sources. A person then reviews each candidate against its first source: the title, the dates, the legal status and every number in the summary. Only after that review is a case published.",
+          "Every publication, edit and withdrawal is recorded with its date. A published case always shows its legal status, its evidence grade, its sources and, where the matter has not been decided, the organisation's position."
+        ]
+      },
+      {
+        "id": "updates",
+        "title": "Monthly update",
+        "body": [
+          "The Incident Map is built to be reviewed and updated monthly. The monthly run looks for new cases and for developments in published ones, and creates candidates and flags for a person to review. It does not publish anything itself.",
+          "The date of the data and the date of the next update are shown at the top of the overview. What changed in each update is listed on the Changes page."
+        ]
+      },
+      {
+        "id": "corrections",
+        "title": "Corrections and right of reply",
+        "body": [
+          "Anyone can ask for a correction. An organisation named in a case can send its position, and it will be added to the case page with its date. Requests go through the contact page; please quote the case number.",
+          "When a case is corrected, the correction is dated and described on the case page and listed under Changes. When a source no longer supports a case, the case is withdrawn and the withdrawal is recorded."
+        ],
+        "contact": true
+      },
+      {
+        "id": "differs",
+        "title": "How this differs from the Bias Registry's reports and from the Intelligence Hub",
+        "list": [
+          "The Bias Registry's reports come from the public: first-person accounts filed confidentially through the report form. They are anonymous by default and are built to be shown only in aggregate. They are never placed on this map.",
+          "The Incident Map records cases that are already public and documented by a court, a regulator, an official inquiry or the press. It names organisations because its sources do.",
+          "The Intelligence Hub holds two other databases: AI laws and standards, and the algorithms that public bodies have themselves declared. Neither records harm. A case here may link to a law or to a register entry there; the records are not mixed."
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Limits and known gaps",
+        "list": [
+          "The map shows what has been documented and what we could retrieve, not what has happened. Countries with active courts, regulators, freedom-of-information laws and an English-language press are over-represented.",
+          "A darker country or a taller column means more documented cases here. It does not mean more harm.",
+          "Legal status is correct on the date shown. Between monthly updates a matter may have moved on.",
+          "Sources in languages other than English were read in the original where possible. Where a case rests on our reading of a document in another language, it was flagged for the reviewer.",
+          "Figures for people affected and for sanctions are the sources' figures. They are not comparable between cases and are not added up.",
+          "The Incident Map is in development and has not been externally reviewed."
+        ]
+      }
+    ],
+    "gradeCols": [
+      "Grade",
+      "What the case rests on"
+    ],
+    "statusCols": [
+      "Legal status",
+      "What it means",
+      "What it does not mean",
+      "Group"
+    ],
+    "groupCols": [
+      "Marker",
+      "Group",
+      "What it covers"
+    ],
+    "contactBtn": "Go to the contact page"
+  },
+  "enums": {
+    "sector": {
+      "social_benefits": "Social benefits",
+      "employment": "Employment",
+      "tax_and_revenue": "Tax and revenue",
+      "policing_and_security": "Policing and security",
+      "justice_and_courts": "Justice and courts",
+      "migration_and_borders": "Migration and borders",
+      "health": "Health",
+      "education": "Education",
+      "transport_and_mobility": "Transport and mobility",
+      "housing_and_planning": "Housing and planning",
+      "finance_credit_insurance": "Finance, credit and insurance",
+      "consumer_and_platforms": "Consumer and platforms",
+      "media_and_information": "Media and information",
+      "public_services": "Public services",
+      "other": "Other"
+    },
+    "system_type": {
+      "risk_scoring_or_fraud_detection": "Risk scoring or fraud detection",
+      "eligibility_or_entitlement_decision": "Eligibility or entitlement decision",
+      "facial_or_biometric_recognition": "Facial or biometric recognition",
+      "hiring_or_worker_management": "Hiring or worker management",
+      "credit_or_insurance_scoring": "Credit or insurance scoring",
+      "predictive_policing_or_justice_risk": "Predictive policing or justice risk",
+      "content_recommendation_or_moderation": "Content recommendation or moderation",
+      "generative_ai": "Generative AI",
+      "autonomous_vehicle_or_robot": "Autonomous vehicle or robot",
+      "automated_debt_or_enforcement": "Automated debt or enforcement",
+      "medical_or_health_algorithm": "Medical or health algorithm",
+      "education_assessment_or_proctoring": "Education assessment or proctoring",
+      "other": "Other"
+    },
+    "ai_involved": {
+      "ai_or_machine_learning": "AI or machine learning",
+      "rule_based_automation": "Rule-based automation",
+      "unclear": "Unclear from the sources"
+    },
+    "deployer_type": {
+      "public_body": "Public body",
+      "company": "Company",
+      "police_or_justice": "Police or justice",
+      "other": "Other"
+    },
+    "harm_types": {
+      "discrimination": "Discrimination",
+      "wrongful_denial_of_benefit_or_service": "Wrongful denial of a benefit or service",
+      "financial_loss_or_wrongful_debt": "Financial loss or wrongful debt",
+      "wrongful_arrest_or_detention": "Wrongful arrest or detention",
+      "privacy_or_data_protection_violation": "Privacy or data-protection violation",
+      "loss_of_employment_or_opportunity": "Loss of employment or opportunity",
+      "physical_harm_or_death": "Physical harm or death",
+      "psychological_harm": "Psychological harm",
+      "reputational_harm": "Reputational harm",
+      "denial_of_due_process": "Denial of due process"
+    },
+    "protected_grounds": {
+      "race_or_ethnicity": "Race or ethnicity",
+      "nationality_or_migration_status": "Nationality or migration status",
+      "sex_or_gender": "Sex or gender",
+      "age": "Age",
+      "disability": "Disability",
+      "religion": "Religion",
+      "socioeconomic_status": "Socioeconomic status",
+      "sexual_orientation": "Sexual orientation",
+      "other": "Other",
+      "none_stated": "None stated"
+    },
+    "legal_status": {
+      "final_court_ruling": "Final court ruling",
+      "court_ruling_under_appeal": "Court ruling, under appeal",
+      "regulator_decision": "Regulator decision",
+      "regulator_decision_under_appeal": "Regulator decision, under appeal",
+      "official_inquiry_finding": "Finding of an official inquiry",
+      "acknowledged_by_operator": "Acknowledged by the organisation",
+      "settlement_no_admission": "Settled without admission",
+      "pending_litigation": "Pending litigation",
+      "regulator_investigation_open": "Regulator investigation open",
+      "study_or_audit_finding": "Finding of a study or audit",
+      "reported_only": "Reported only"
+    },
+    "evidence_grade": {
+      "A": "Grade A",
+      "B": "Grade B",
+      "C": "Grade C"
+    }
+  },
+  "definitions": {
+    "legal_status": {
+      "final_court_ruling": [
+        "A court has ruled and, as far as the sources show, the ruling is final.",
+        "It does not mean every related claim against the organisation was upheld; the case page says what the court found."
+      ],
+      "court_ruling_under_appeal": [
+        "A court has ruled, and an appeal is pending or still possible according to the sources.",
+        "It is not final. A higher court may change or set aside the ruling."
+      ],
+      "regulator_decision": [
+        "A regulator or supervisory authority has issued a decision, for example a fine or an order.",
+        "It is not a court judgment, and it covers only what the authority examined."
+      ],
+      "regulator_decision_under_appeal": [
+        "A regulator has issued a decision that the organisation is contesting.",
+        "It is not final. A court or tribunal may change or annul it."
+      ],
+      "official_inquiry_finding": [
+        "An official inquiry, audit office, ombudsman or parliamentary body has published findings.",
+        "It is not a court judgment and does not decide anyone's legal liability."
+      ],
+      "acknowledged_by_operator": [
+        "The organisation that used the system has publicly acknowledged the matter.",
+        "It is not a ruling, and an acknowledgement may cover only part of what was reported."
+      ],
+      "settlement_no_admission": [
+        "The parties settled. No court or regulator decided the claims.",
+        "It is not a finding. The organisation did not admit liability, and the claims remain allegations."
+      ],
+      "pending_litigation": [
+        "A claim has been filed and no court has decided it.",
+        "It is not a finding. The allegations are untested and the organisation may dispute them."
+      ],
+      "regulator_investigation_open": [
+        "A regulator has opened an investigation or proceedings and has not issued a final decision.",
+        "It is not a finding. An investigation may end without any action."
+      ],
+      "study_or_audit_finding": [
+        "A peer-reviewed study, an independent audit or the organisation's own disclosed analysis reported the finding.",
+        "It is not a ruling. No court or regulator has examined it in the sources."
+      ],
+      "reported_only": [
+        "The case is described in press or NGO reporting that meets the grade C standard.",
+        "It has not been examined by a court or regulator in the sources consulted."
+      ]
+    },
+    "evidence_grade": {
+      "A": "An official primary document was retrieved and read: a court judgment or order, a regulator's decision or press release, an official inquiry, audit, ombudsman or parliamentary report, or the organisation's own published admission.",
+      "B": "The official act is established through at least two independent, reputable secondary sources because the primary document could not be retrieved; or the case rests on a peer-reviewed study or on the organisation's own disclosed analysis.",
+      "C": "Press or NGO reporting only: at least two independent outlets, or one in-depth investigation with documents by a major outlet or NGO. Always labelled “reported”."
+    },
+    "gradeShort": {
+      "A": "Official primary document retrieved",
+      "B": "Official act confirmed by secondary sources, or a study",
+      "C": "Press or NGO reporting only"
+    }
+  },
+  "statusGroups": {
+    "established": [
+      "final_court_ruling",
+      "regulator_decision",
+      "official_inquiry_finding",
+      "acknowledged_by_operator"
+    ],
+    "alleged_or_pending": [
+      "court_ruling_under_appeal",
+      "regulator_decision_under_appeal",
+      "settlement_no_admission",
+      "pending_litigation",
+      "regulator_investigation_open"
+    ],
+    "reported": [
+      "study_or_audit_finding",
+      "reported_only"
+    ]
+  },
+  "languages": {
+    "en": "English",
+    "nl": "Dutch",
+    "de": "German",
+    "fr": "French",
+    "es": "Spanish",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "sv": "Swedish",
+    "da": "Danish",
+    "no": "Norwegian",
+    "nb": "Norwegian",
+    "fi": "Finnish",
+    "pl": "Polish",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "zh": "Chinese",
+    "hi": "Hindi",
+    "ar": "Arabic",
+    "tr": "Turkish",
+    "he": "Hebrew",
+    "el": "Greek",
+    "cs": "Czech",
+    "hu": "Hungarian",
+    "ro": "Romanian",
+    "sr": "Serbian",
+    "uk": "Ukrainian",
+    "ru": "Russian",
+    "id": "Indonesian",
+    "et": "Estonian",
+    "ca": "Catalan"
+  },
+  "outside": {
+    "_note": "The Incident Map strings shown on the arm page /registry/ (the panel). The link under the cases on the home page and the card in the app's AI Bias tab are in home.json (page.problem.incidentMap).",
+    "panel": {
+      "eyebrow": "Also in the Bias Registry",
+      "tag": "M",
+      "kicker": "Database · In development",
+      "name": "AI Incident Map",
+      "text": "A sourced map and timeline of documented cases in which an automated system harmed people, or is alleged in legal proceedings to have done so. Built from court rulings, regulator decisions, official inquiries and press reports.",
+      "foot": "A selection of documented cases, not a count of all harm. Kept separate from the reports people file here.",
+      "figuresLabel": "Figures read from the Incident Map just now",
+      "figures": {
+        "cases": "Cases documented",
+        "countries": "Countries",
+        "established": "Established by a court, regulator or inquiry",
+        "alleged_or_pending": "Alleged or pending"
+      },
+      "figuresLoading": "Reading the figures…",
+      "figuresOffline": "Live figures are not connected in this build.",
+      "figuresError": "The figures could not be read just now.",
+      "open": "Open the Incident Map"
+    }
+  }
+}

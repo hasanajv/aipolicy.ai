@@ -1,12 +1,12 @@
 ---
-// App-only "AI Hub" tab (removed from the website build). It is the Intelligence Hub's front page in a phone layout:
-// the same component and the same API responses as /intelligence-hub/ on the website (live statistics, country
-// search, verification split, latest verified developments, ways into every section). No figure is stored in the app.
+// App-only "AI Hub" tab (removed from the website build). It is the Intelligence Hub's entrance in a phone layout:
+// the same component and the same API responses as /intelligence-hub/ on the website (the two database panels with
+// their live figures and the living-database note). No figure is stored in the app.
 import HubShell from '../../components/hub/HubShell.astro';
-import HubDashboard from '../../components/hub/HubDashboard.jsx';
-import T from '../../content/hub/ui.json';
-const L = T.landing;
+import HubEntrance from '../../components/hub/HubEntrance.jsx';
+import U from '../../content/hub/ui-register.json';
+const E = U.entrance;
 ---
-<HubShell landing title={L.title} lede={L.lede} section="" pageTitle={L.pageTitle} noindex action={{ href: '/intelligence-hub/countries/', label: L.action }}>
-  <HubDashboard client:load app />
+<HubShell entrance title="aipolicy Intelligence Hub" lede={E.lede} section="" pageTitle={E.pageTitle} noindex>
+  <HubEntrance client:load app />
 </HubShell>

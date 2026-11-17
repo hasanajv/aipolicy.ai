@@ -1,0 +1,9 @@
+---
+// AI Incident Map — every published case on a time axis.
+import IncidentShell from '../../../components/incident/IncidentShell.astro';
+import IncidentPages from '../../../components/incident/IncidentPages.jsx';
+import T from '../../../content/incident-map.json';
+---
+<IncidentShell title={T.timeline.title} lede={T.timeline.lede} section="timeline">
+  <IncidentPages client:load view="timeline" />
+</IncidentShell>

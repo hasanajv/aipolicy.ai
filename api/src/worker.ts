@@ -12,6 +12,14 @@
 //   hub-coverage  daily 02:15    country coverage snapshot
 //   hub-monthly   every minute   the monthly monitoring run: started once on the configured day and hour (settings "intel.monthly",
 //                                default day 1, 00:00 UTC, for the previous month), then advanced step by step (intel/monthly.ts)
+//   register-monthly every minute  the Global Algorithm Register (the Hub's second database): on the Hub's monthly day and hour
+//                                (settings "intel.monthly") the official sources are downloaded again and compared; also carries out
+//                                a refresh asked for in the admin panel. No AI. Its own lock and run record: it cannot fail the
+//                                Hub's monthly run, and the Hub's run cannot fail it (algorithms/refresh.ts)
+//   incidents-monthly every minute  the AI Incident Map (a database of the Bias Registry): on the Hub's monthly day and hour (settings
+//                                "intel.monthly") it reads official feeds for candidate cases, re-checks the source links of published
+//                                cases, flags pending cases whose status is old and stores a snapshot. No AI. It never publishes
+//                                anything. Its own lock and run record: its failure touches no other job (incidents/monthly.ts)
 //   weekly     every minute   AIPolicy Weekly: the weekly preparation (configured day and time), requests from the admin
 //                             panel, and sending editions an admin approved once their time comes (never without approval)
 //   invite     every minute   e-mail invitations to newsletter subscribers for studies launched with that option
@@ -38,6 +46,8 @@ import { enqueue } from './intel/queue.js';
 import { snapshotCoverage } from './intel/stats.js';
 import { scheduleDiscovery } from './intel/discovery.js';
 import { monthlyJob } from './intel/monthly.js';
+import { registerJob, REGISTER_JOB } from './algorithms/refresh.js';
+import { incidentsJob, INCIDENTS_JOB } from './incidents/monthly.js';
 import { runWaitingVerification } from './intel/verify.js';
 import { openBrowser, verifierFetcher } from './intel/verify-fetch.js';
 import { weeklyTick } from './weekly/run.js';
@@ -119,6 +129,14 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
   'hub-monthly': {
     label: 'Intelligence Hub: monthly monitoring run', schedule: 'Every minute (starts the run for the previous month once, on the configured day and hour, default day 1 at 00:00 UTC; then advances it)', due: every(1), minutes: 15,
     run: ({ db, ai, now, manual }) => monthlyJob(db, { ai, now }, { force: manual }),
+  },
+  [REGISTER_JOB]: {
+    label: 'Intelligence Hub: Global Algorithm Register monthly refresh', schedule: 'Every minute (queues the refresh once on the Hub\'s monthly day and hour, default day 1 at 00:00 UTC, and carries out refreshes asked for in the admin panel; no AI)', due: every(1), minutes: 90,
+    run: ({ db, fetcher, now, manual }) => registerJob(db, { fetcher, now }, { force: manual }),
+  },
+  [INCIDENTS_JOB]: {
+    label: 'Bias Registry: AI Incident Map monthly check', schedule: 'Every minute (queues the check once on the Hub\'s monthly day and hour, default day 1 at 00:00 UTC, and carries out checks asked for in the admin panel; no AI; never publishes)', due: every(1), minutes: 90,
+    run: ({ db, cfg, fetcher, now, manual }) => incidentsJob(db, { fetcher, now, aiStartPaused: !!cfg.ai.startPaused }, { force: manual }),
   },
   weekly: {
     label: 'AIPolicy Weekly: prepare, and send approved editions', schedule: 'Every minute (the preparation runs on the configured weekday and time)', due: every(1), minutes: 15,

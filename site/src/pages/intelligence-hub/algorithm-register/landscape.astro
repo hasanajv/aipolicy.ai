@@ -1,0 +1,9 @@
+---
+// Global Algorithm Register — registers worldwide and coverage (/v1/algorithms/landscape and /coverage).
+import HubShell from '../../../components/hub/HubShell.astro';
+import RegisterPages from '../../../components/hub/register/RegisterPages.jsx';
+import U from '../../../content/hub/ui-register.json';
+---
+<HubShell database="register" title={U.landscape.title} lede={U.landscape.lede} section="landscape">
+  <RegisterPages client:load view="landscape" />
+</HubShell>

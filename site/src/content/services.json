@@ -4,7 +4,7 @@
       "num": "01",
       "verb": "Records what happens to people.",
       "cta": "Report AI bias →",
-      "name": "aipolicy Registry",
+      "name": "aipolicy Bias Registry",
       "desc": "Real-life reports of unfair automated treatment — collected, verified and analysed before anything is published.",
       "href": "/registry/",
       "highlights": [
@@ -35,7 +35,7 @@
       "verb": "Tracks what the law requires.",
       "cta": "Search the database →",
       "name": "aipolicy Intelligence Hub",
-      "desc": "The latest AI regulation and policy measures — current state and trends, not commentary.",
+      "desc": "The latest AI regulation and policy measures — current state and trends, not commentary. Also holds a register of algorithms declared by public bodies, in development.",
       "href": "/intelligence-hub/",
       "highlights": [
         "Regulatory alerts by country (in build)",

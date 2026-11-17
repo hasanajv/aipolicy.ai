@@ -1,0 +1,178 @@
+// Shared helpers for the AI Incident Map pages (public API: /v1/incidents, docs/INCIDENT-MAP.md).
+// The Incident Map belongs to the Bias Registry arm and is kept apart from the Registry's own reports and from the
+// two Intelligence Hub databases: its own API root, its own pages under /registry/incident-map/, its own strings
+// (content/incident-map.json). It only ever reads published cases.
+//
+// Fairness rules this file carries for every page:
+//   - a case is always shown with its status group, and the group is drawn as a shape as well as a colour
+//     (filled circle = established, diamond = pending or alleged, hollow triangle = reported);
+//   - labels and definitions of codes come from /meta when the API gives them, the strings file is the fallback.
+import { useEffect, useState } from 'preact/hooks';
+import { API_BASE, apiEnabled } from '../../lib/api.js';
+import T from '../../content/incident-map.json';
+import { fill, num, qs, readQuery, writeQuery, flagOf, useSmall, fmtDate } from '../hub/lib.js';
+
+export { T, apiEnabled, fill, num, qs, readQuery, writeQuery, useSmall, fmtDate };
+export const ARM = '/registry';
+export const IM = `${ARM}/incident-map`;
+export const imUrl = (path) => `${API_BASE}/v1/incidents${path}`;
+export const GROUPS = ['established', 'alleged_or_pending', 'reported'];
+export const INK = '#161A22', TEAL = '#008C99', OCHRE = '#B8801F';
+
+export async function imGet(path) {
+  const res = await fetch(imUrl(path), { credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (!res.ok) { try { await res.body?.cancel(); } catch { /* nothing to release */ } const e = new Error(String(res.status)); e.status = res.status; throw e; }
+  return res.json();
+}
+/** Load a path of /v1/incidents (null = skip). Returns { data, error, loading }. */
+export function useIm(path) {
+  const [s, set] = useState({ data: null, error: null, loading: !!path });
+  useEffect(() => {
+    if (!path || !apiEnabled) { set({ data: null, error: apiEnabled ? null : 'offline', loading: false }); return; }
+    let live = true;
+    set((x) => ({ ...x, loading: true, error: null }));
+    imGet(path).then((data) => live && set({ data, error: null, loading: false })).catch((e) => live && set({ data: null, error: e.status ?? 'error', loading: false }));
+    return () => { live = false; };
+  }, [path]);
+  return s;
+}
+let metaPromise = null;
+export function useImMeta() {
+  const [m, set] = useState(null);
+  useEffect(() => { if (!apiEnabled) return; metaPromise ??= imGet('/meta').catch(() => null); metaPromise.then(set); }, []);
+  return m;
+}
+let allPromise = null;
+/** Every published case as the list endpoint gives it (a few hundred rows at most), read once per page in steps of 100. */
+export function useAllCases() {
+  const [s, set] = useState({ data: null, error: null, loading: true });
+  useEffect(() => {
+    if (!apiEnabled) { set({ data: null, error: 'offline', loading: false }); return; }
+    allPromise ??= (async () => {
+      const out = []; let page = 1, total = Infinity;
+      while (out.length < total && page <= 30) {
+        const d = await imGet(`/cases?pageSize=100&facets=0&page=${page}`);
+        total = d.total ?? 0;
+        if (!d.items?.length) break;
+        out.push(...d.items); page += 1;
+      }
+      return out;
+    })();
+    let live = true;
+    allPromise.then((data) => live && set({ data, error: null, loading: false })).catch((e) => { allPromise = null; if (live) set({ data: null, error: e.status ?? 'error', loading: false }); });
+    return () => { live = false; };
+  }, []);
+  return s;
+}
+
+const C = T.common;
+const human = (c) => { const s = String(c ?? '').replace(/_/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+const ALIAS = { harm: 'harm_types', harms: 'harm_types', grounds: 'protected_grounds', status: 'legal_status', grade: 'evidence_grade', ai: 'ai_involved' };
+const listOf = (meta, field) => { const e = meta?.enums?.[ALIAS[field] ?? field] ?? meta?.enums?.[field]; return Array.isArray(e) ? e.map((x) => (typeof x === 'string' ? { code: x } : x)) : e ? Object.entries(e).map(([code, v]) => (typeof v === 'string' ? { code, label: v } : { code, ...v })) : []; };
+export function enumLabel(meta, field, code) {
+  if (code == null || code === '') return C.notStated;
+  const f = ALIAS[field] ?? field;
+  return listOf(meta, f).find((x) => x.code === code)?.label ?? T.enums[f]?.[code] ?? human(code);
+}
+export function enumOptions(meta, field) {
+  const f = ALIAS[field] ?? field, l = listOf(meta, f);
+  return (l.length ? l.map((x) => x.code) : Object.keys(T.enums[f] ?? {})).map((c) => [c, enumLabel(meta, f, c)]);
+}
+/** What a legal status means and what it does not mean: [means, doesNotMean]. The API's definition replaces the first. */
+export function statusDefinition(meta, code) {
+  const own = T.definitions.legal_status[code] ?? ['', ''];
+  const api = listOf(meta, 'legal_status').find((x) => x.code === code)?.definition;
+  return [api || own[0], own[1]];
+}
+export const gradeDefinition = (meta, g) => listOf(meta, 'evidence_grade').find((x) => x.code === g)?.definition ?? T.definitions.evidence_grade[g] ?? '';
+/** The status group of a legal status: the API's grouping first (meta.status_groups), the strings file as the fallback. */
+export function groupOf(meta, status, given) {
+  if (GROUPS.includes(given)) return given;
+  const g = (meta?.status_groups ?? []).find((x) => (x.statuses ?? []).includes(status))?.code;
+  return g ?? GROUPS.find((k) => T.statusGroups[k].includes(status)) ?? 'reported';
+}
+export const groupLabel = (meta, g, long = false) => (long ? T.groups[g]?.long : null) ?? meta?.status_groups?.find((x) => x.code === g)?.label ?? T.groups[g]?.label ?? human(g);
+/** The tone of the status banner on a case page. */
+export function bannerTone(meta, status, group) {
+  if (/_under_appeal$/.test(status ?? '')) return 'appeal';
+  return groupOf(meta, status, group);
+}
+
+export const caseHref = (id) => `${IM}/case/?id=${encodeURIComponent(id)}`;
+export const casesHref = (f = {}) => `${IM}/cases/${qs(f)}`;
+export const flag = (code) => flagOf(code);
+let regionNames = null;
+/** A country's English name: the API's when it gives one, the browser's list of region names otherwise. */
+export function countryName(code, name) {
+  if (name) return name;
+  if (!code) return '';
+  if (code === 'EU') return C.eu;
+  try { regionNames ??= new Intl.DisplayNames(['en'], { type: 'region' }); return regionNames.of(code) ?? code; } catch { return code; }
+}
+export const langName = (code) => T.languages[String(code ?? '').toLowerCase().slice(0, 2)] ?? String(code ?? '').toUpperCase();
+export const pct = (n, of) => (of ? Math.round((n / of) * 100) : 0);
+export const pctText = (n, of) => (n > 0 && pct(n, of) === 0 ? '<1' : pct(n, of));
+/** "2026-11-17T…" → "17 November 2026"; "2026-11" → "November 2026"; "2019" → "2019". */
+export function longDate(v) {
+  if (!v) return '';
+  const m = String(v).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+  if (!m) return String(v);
+  if (!m[2]) return m[1];
+  return new Date(Date.UTC(+m[1], +m[2] - 1, +(m[3] || 1))).toLocaleDateString('en-GB', { day: m[3] ? 'numeric' : undefined, month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+export const yearOf = (v) => { const m = String(v ?? '').match(/^(\d{4})/); return m ? Number(m[1]) : null; };
+export const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return String(url ?? ''); } };
+export const isUrl = (v) => /^https?:\/\//i.test(String(v ?? ''));
+export const plural = (n) => (n === 1 ? C.case1 : fill(C.cases, { n: num(n) }));
+/** An amount as the source states it: the figure with its currency code, never converted. */
+export function money(amount, currency) {
+  if (amount == null || amount === '') return '';
+  const n = Number(amount);
+  return `${currency ? `${currency} ` : ''}${Number.isFinite(n) ? n.toLocaleString('en') : amount}`;
+}
+
+/** The marker of a status group: the same three shapes on the map, in the legend, in badges and in the charts. */
+export function Mark({ g, size = 12, title }) {
+  const s = size, h = s / 2;
+  return (
+    <svg class={`im-mark im-mark--${g}`} viewBox={`0 0 ${s} ${s}`} width={s} height={s} aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined} aria-label={title} focusable="false">
+      {g === 'established' ? <circle cx={h} cy={h} r={h - 1.2} />
+        : g === 'alleged_or_pending' ? <path d={`M${h} 1.1L${s - 1.1} ${h}L${h} ${s - 1.1}L1.1 ${h}Z`} />
+          : <path d={`M${h} 1.6L${s - 1.2} ${s - 1.6}L1.2 ${s - 1.6}Z`} />}
+    </svg>
+  );
+}
+/** Legal status as a badge: the group's marker, then the status in words. Never a colour alone. */
+export function StatusBadge({ meta, status, group, short = false }) {
+  const g = groupOf(meta, status, group);
+  return <span class={`im-st im-st--${g}`} data-group={g} data-status={status} title={short ? enumLabel(meta, 'legal_status', status) : undefined}><Mark g={g} size={11} /><span>{short ? groupLabel(meta, g) : enumLabel(meta, 'legal_status', status)}</span></span>;
+}
+export const GradeBadge = ({ grade }) => (grade ? <span class={`im-grade im-grade--${grade}`} data-grade={grade} title={T.definitions.gradeShort[grade]}>{grade}</span> : null);
+
+/** Loading, offline, error and empty states, in the Incident Map's own words. */
+export function ImState({ s, children, empty, emptyText }) {
+  if (s.loading && !s.data) return <p class="hb-muted" role="status">{C.loading}</p>;
+  if (s.error === 'offline') return <p class="hb-note">{C.offline}</p>;
+  if (s.error) return <p class="hb-note" role="alert">{C.error}</p>;
+  if (empty) return <p class="hb-empty" data-empty>{emptyText}</p>;
+  return children;
+}
+export const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> {C.opensNew}</span></a>;
+
+// ---------------------------------------------------------------- map projection
+// The country shapes (/intelligence-hub/map.json, made by scripts/gen-hub-data.mts) are drawn in the Natural Earth 1
+// projection, fitted to 960×470. A case's place is put on the same drawing with the same formula and the same fit
+// (scale and translate below are the values d3-geo computes for that fit; checked against d3 for known cities).
+const SCALE = 176.1323809724316, TX = 480, TY = 270.7197145543765;
+export function project(lon, lat) {
+  const l = (lon * Math.PI) / 180, p = (lat * Math.PI) / 180, p2 = p * p, p4 = p2 * p2;
+  const x = l * (0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4)));
+  const y = p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4)));
+  return [TX + SCALE * x, TY - SCALE * y];
+}
+let shapesPromise = null;
+export function useShapes() {
+  const [shapes, set] = useState(null);
+  useEffect(() => { shapesPromise ??= fetch('/intelligence-hub/map.json').then((r) => r.json()).catch(() => null); shapesPromise.then(set); }, []);
+  return shapes;
+}

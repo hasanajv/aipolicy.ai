@@ -80,6 +80,7 @@ export function hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged 
       pending: proposals.filter((x) => x.country === c.code && x.status === 'pending').length, last_document: null, last_verified: verified ? ago(48) : null, score: parts.sources + parts.verified + parts.recency, parts,
       gaps: [!official && 'No official source monitored', !verified && 'No verified record'].filter(Boolean), stage: verified ? 'ai_law_adopted' : 'no_verified_information', findings: findings[c.code] ?? {} }; });
   if (s1 === 'monthly') return monthlyDemo({ method, seg, q, body, admin, ok, bad, log });
+  if (s1 === 'register') return registerDemo({ method, seg, q, body, me, ok, bad, log });
   if (s1 === 'verification') return verificationDemo({ method, seg, q, body, me, ok, bad, log, proposals });
   if (s1 === 'meta') return ok({ kinds: KINDS, subtypes: SUBTYPES, statuses: STATUSES, institutionTypes: INST_TYPES, findings: FINDINGS, dimensions: DIMENSIONS, methods: METHODS, editable: EDITABLE });
   if (s1 === 'overview') {
@@ -189,6 +190,68 @@ export function hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged 
   return null;
 }
 
+// ---------------------------------------------------------------- Algorithm Register (sample status; nothing is downloaded or stored)
+const arSrc = (sid, name, country, kind_label, mode, rows, status = 'ok', error = null) => ({ id: sid, name: `Sample: ${name}`, country, kind: 'official_register', kind_label, mode, automation_feasibility: mode === 'automatic' ? 'high' : 'low', rows,
+  entries_in_source: rows, refresh_enabled: true, last_refreshed: ago(mode === 'automatic' && status === 'ok' ? 24 * 16 : 24 * 47), status: mode === 'manual' ? 'carried_forward' : status, error, snapshot: '2026-11', last: {} });
+const arSources = [arSrc('sample-national-inventory', 'national AI use case inventory', 'US', 'Official register entry', 'automatic', 3609), arSrc('sample-national-register', 'national algorithm register', 'NL', 'Official register entry', 'automatic', 1662),
+  arSrc('sample-research-compilation', 'research compilation of public-sector cases', 'EU', 'Research compilation', 'automatic', 1447, 'failed', 'Sample: HTTP 503 from the source. Last month\'s rows are kept.'),
+  arSrc('sample-provincial-portrait', 'provincial portrait of AI uses', 'CA', 'Official register entry', 'automatic', 432), arSrc('sample-ombudsman-compendium', 'oversight-body compendium (PDF)', 'AU', 'Oversight-body compendium', 'manual', 275),
+  arSrc('sample-state-inventory', 'state inventory (web pages)', 'US', 'Official register entry', 'manual', 132)];
+const arRun = (n, trigger, by, status, stats, sources = []) => ({ id: n, period: '2026-11', trigger, status, only_sources: null, snapshot: status === 'queued' ? null : '2026-11', requested_by: by, requested_at: ago(24 * 16 + 0.2), started_at: status === 'queued' ? null : ago(24 * 16 + 0.1),
+  finished_at: status === 'queued' ? null : ago(24 * 16), stats, error: null, sources, log: status === 'queued' ? [] : [{ at: ago(24 * 16), level: 'info', message: 'Sample: sample-national-register: 1,662 rows retrieved; 9 new, 21 changed, 2 withdrawn' },
+    { at: ago(24 * 16), level: 'error', message: 'Sample: sample-research-compilation: HTTP 503 from the source. Last month\'s rows are kept.' }] });
+const arRuns = [arRun(1, 'scheduled', 'scheduler', 'partial', { sources: 4, ok: 3, failed: 1, rows: 5703, new: 14, changed: 37, withdrawn: 3, restored: 0, carried_forward: 2 },
+  arSources.filter((x) => x.mode === 'automatic').map((x, i) => ({ source_id: x.id, status: x.status, error: x.error ?? undefined, rows: x.status === 'ok' ? x.rows : 0, in_register: x.rows, unchanged: x.rows - 20, new: x.status === 'ok' ? [5, 9, 0, 0][i] : 0,
+    changed: x.status === 'ok' ? [16, 21, 0, 0][i] : 0, withdrawn: x.status === 'ok' ? [1, 2, 0, 0][i] : 0, restored: 0, changed_fields: x.status === 'ok' && i < 2 ? { status: 8, description_original: 11 } : {}, problems: 0 })))];
+const arSys = (n, name, body, country, src, o = {}) => ({ id: `AR-SAMPLE${String(n).padStart(4, '0')}`, name: `Sample: ${name}`, name_en: null, public_body: `Sample: ${body}`, country, source_id: src, source_name: arSources.find((x) => x.id === src)?.name ?? src, status: 'in_use',
+  withdrawn_at: null, hidden: false, hidden_at: null, hidden_by: null, hidden_reason: null, internal_note: null, entry_url: null, description: 'Sample text. In the real panel this is the description as published by the source.', first_seen: '2026-11', last_seen: '2026-11', log: [], ...o });
+const arSystems = [arSys(1, 'parking enforcement scan car', 'city administration', 'NL', 'sample-national-register'), arSys(2, 'benefit application triage', 'social insurance agency', 'NL', 'sample-national-register'),
+  arSys(3, 'chatbot for citizen questions', 'federal department', 'US', 'sample-national-inventory', { hidden: true, hidden_at: ago(24 * 3), hidden_by: 'Valon Hasanaj', hidden_reason: 'Sample: the public body says the entry describes a retired pilot; hidden while we check.',
+    log: [{ at: ago(24 * 3), actor: 'Valon Hasanaj', action: 'hidden', note: 'Sample: the public body says the entry describes a retired pilot; hidden while we check.' }] }),
+  arSys(4, 'document classification for permits', 'provincial ministry', 'CA', 'sample-provincial-portrait', { internal_note: 'Sample note: duplicate of another entry? Compare at the next refresh.' }),
+  arSys(5, 'fraud risk indicator for grants', 'national agency', 'NL', 'sample-national-register', { withdrawn_at: ago(24 * 16) }), arSys(6, 'translation of official letters', 'federal department', 'US', 'sample-national-inventory')];
+const arChanges = [{ id: arSystems[0].id, name: arSystems[0].name, public_body: arSystems[0].public_body, country: 'NL', source_id: 'sample-national-register', change: 'changed', hidden: false, fields: [{ field: 'status', from: 'pilot', to: 'in_use' }] },
+  { id: arSystems[1].id, name: arSystems[1].name, public_body: arSystems[1].public_body, country: 'NL', source_id: 'sample-national-register', change: 'new', hidden: false, fields: [] },
+  { id: arSystems[2].id, name: arSystems[2].name, public_body: arSystems[2].public_body, country: 'US', source_id: 'sample-national-inventory', change: 'changed', hidden: true, fields: [{ field: 'description_original', from: 'Sample text (before).', to: 'Sample text (after).' }] },
+  { id: arSystems[4].id, name: arSystems[4].name, public_body: arSystems[4].public_body, country: 'NL', source_id: 'sample-national-register', change: 'withdrawn', hidden: false, fields: [{ field: 'withdrawn_at', from: null, to: ago(24 * 16).slice(0, 10) }] }];
+function registerDemo({ method, seg, q = {}, body, me, ok, bad, log }) {
+  const s2 = seg[2], s3 = seg[3];
+  // ---- administration of entries (sample entries; nothing real is hidden)
+  if (s2 === 'systems' && !s3) {
+    const list = arSystems.filter((x) => (!q.hidden || x.hidden) && (!q.q || `${x.name} ${x.public_body} ${x.id}`.toLowerCase().includes(q.q.toLowerCase())));
+    return ok({ total: list.length, page: 1, pageSize: 25, hidden: arSystems.filter((x) => x.hidden).length, items: list });
+  }
+  if (s2 === 'systems' && s3) {
+    const x = arSystems.find((y) => y.id === s3);
+    if (!x) return bad(404, 'not_found');
+    const act = seg[4];
+    if (!act) return ok(x);
+    if (act === 'hide') { if (!(body?.reason?.trim().length >= 5)) return bad(400, 'reason_required', { message: 'Say why the entry is hidden (at least a few words).' });
+      Object.assign(x, { hidden: true, hidden_at: ago(0), hidden_by: me.name, hidden_reason: body.reason }); x.log.unshift({ at: ago(0), actor: me.name, action: 'hidden', note: body.reason }); log('hid an entry of the Global Algorithm Register from the public site', x.id); return ok({ ok: true, hidden: true }); }
+    if (act === 'unhide') { Object.assign(x, { hidden: false, hidden_at: null, hidden_by: null, hidden_reason: null }); x.log.unshift({ at: ago(0), actor: me.name, action: 'unhidden', note: body?.reason ?? null }); log('made a hidden entry of the Global Algorithm Register public again', x.id); return ok({ ok: true, hidden: false }); }
+    if (act === 'note') { x.internal_note = body?.note || null; x.log.unshift({ at: ago(0), actor: me.name, action: 'note', note: body?.note || '(note removed)' }); return ok({ ok: true }); }
+  }
+  if (s2 === 'sources' && s3 && method === 'PUT') { const x = arSources.find((y) => y.id === s3); if (!x || x.mode !== 'automatic') return bad(404, 'not_found'); x.refresh_enabled = !!body?.refresh_enabled; log(x.refresh_enabled ? 'switched on the automatic refresh of a register source' : 'switched off the automatic refresh of a register source', x.name); return ok({ ok: true }); }
+  if (s2 === 'runs' && seg[4] === 'changes') {
+    const r = arRuns.find((x) => String(x.id) === s3);
+    if (!r) return bad(404, 'not_found');
+    if (!r.snapshot) return ok({ snapshot: null, total: 0, page: 1, pageSize: 30, counts: {}, items: [] });
+    const items = arChanges.filter((x) => !q.type || x.change === q.type);
+    return ok({ snapshot: r.snapshot, total: items.length, page: 1, pageSize: 30, counts: { new: arChanges.filter((x) => x.change === 'new').length, changed: arChanges.filter((x) => x.change === 'changed').length, withdrawn: arChanges.filter((x) => x.change === 'withdrawn').length }, items });
+  }
+  const open = arRuns.find((r) => r.status === 'queued') ?? null;
+  if (!s2) { const next = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, mSettings.day, mSettings.hour));
+    const auto = arSources.filter((x) => x.mode === 'automatic'), manual = arSources.filter((x) => x.mode === 'manual'), sum = (xs) => xs.reduce((n, x) => n + x.rows, 0);
+    return ok({ imported: true, snapshot: { id: '2026-11', kind: 'refresh', data_as_of: ago(24 * 16), imported_at: ago(24 * 16), stats: {} },
+      counts: { systems: sum(arSources), withdrawn: 3, hidden: arSystems.filter((x) => x.hidden).length, countries: 5, official_entries: sum(arSources) - 1447 - 275, sources: arSources.length, automatic_sources: auto.length, automatic_rows: sum(auto), manual_sources: manual.length, manual_rows: sum(manual) },
+      schedule: { enabled: mSettings.enabled, day: mSettings.day, hour_utc: mSettings.hour, next_scheduled: mSettings.enabled ? next.toISOString() : null, note: 'Sample figures.' }, worker: { last_tick: ago(0.01), last_ok_tick: ago(0.01), job_paused: false },
+      current: open, last_run: arRuns.find((r) => r.status !== 'queued') ?? null, runs: arRuns.map(({ log: _l, sources: _s, ...r }) => r), snapshots: [{ id: '2026-11', kind: 'refresh', data_as_of: ago(24 * 16), imported_at: ago(24 * 16), stats: {} }], sources: arSources }); }
+  if (s2 === 'runs' && !seg[4]) { const r = arRuns.find((x) => String(x.id) === s3); return r ? ok(r) : bad(404, 'not_found'); }
+  if (s2 === 'refresh' && method === 'POST') { if (open) return ok({ created: false, run: open });
+    const r = arRun(arRuns.length + 1, 'manual', me.name, 'queued', {}); r.requested_at = ago(0); arRuns.unshift(r); log('queued a refresh of the Global Algorithm Register', String(r.id)); return ok({ created: true, run: r }, 201); }
+  return bad(404, 'not_found');
+}
+
 // ---------------------------------------------------------------- monthly run and archive (sample runs and files; nothing is stored)
 const mTotals = (n) => ({ sources_checked: 40 * n, sources_failed: 3 * n, sources_inaccessible: n, documents_new: 22 * n, documents_changed: 4 * n, new_candidates: 5 * n, proposed_updates: n, published_by_automatic_rule: 0, record_changes: n, status_changes: n, verification_decisions: 12 * n, verified: 7 * n });
 const mCov = { denominator: 46, assessed: 30, verified: 18, verified_primary: 14, verified_multiple: 4, partially_verified: 6, not_yet_verified: 16 };
@@ -201,6 +264,13 @@ const mRun = (period, status, n) => ({ id: id(), label: `Monthly monitoring ${pe
   countries: status === 'partial' ? [mCountry('TV', 'failed')] : [], log: [{ at: ago(24 * 30 * n), level: 'info', message: 'Sample: archive written: 18 file(s)' }] });
 const mRuns = [mRun('2026-10', 'partial', 0.6), mRun('2026-09', 'completed', 1.6)];
 let mSettings = { enabled: true, day: 1, hour: 0, concurrency: 6, catchupDays: 3, countryTimeoutHours: 12 };
+/** For the "Databases: updates" page of the demo: the shared schedule and the sample state of the Hub's two databases. */
+export const demoDatabases = {
+  schedule: () => mSettings, setSchedule: (p) => { mSettings = { ...mSettings, ...p }; },
+  hub: () => ({ last: mRuns[0], running: mRuns.some((r) => ['queued', 'running', 'paused'].includes(r.status)) }),
+  register: () => ({ systems: arSources.reduce((n, x) => n + x.rows, 0), hidden: arSystems.filter((x) => x.hidden).length, last: arRuns.find((r) => r.status !== 'queued') ?? null, running: arRuns.some((r) => r.status === 'queued'),
+    queue: (who) => { if (arRuns.some((r) => r.status === 'queued')) return false; const r = arRun(arRuns.length + 1, 'manual', who, 'queued', {}); r.requested_at = ago(0); arRuns.unshift(r); return true; } }),
+};
 const mFile = (period, kind, filename, internal, title, records = 46) => ({ id: id(), run_id: mRuns.find((r) => r.period === period)?.id ?? null, period, kind, title, filename, bytes: kind === 'workbook' ? 412000 : 38000, sha256: 'sample'.padEnd(64, '0'),
   dataset_version: kind.startsWith('orig') || ['protocol', 'codebook'].includes(kind) ? '2026-11 v1.0.0' : `${period}-r1`, records: ['protocol', 'codebook', 'original_dataset'].includes(kind) ? null : internal ? records : 8,
   coverage: ['workbook', 'csv'].includes(kind) ? (internal ? mCov : { ...mCov, denominator: 8, verified: 6, not_yet_verified: 1 }) : {}, internal, created_by: 'monthly ' + period, created_at: ago(24 * 18), status: 'ok',

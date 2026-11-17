@@ -92,7 +92,7 @@
   "arms": [
     {
       "num": "01",
-      "name": "Registry",
+      "name": "Bias Registry",
       "desc": "Anonymous reporting of AI bias from real life — collected, verified and analysed, with optional confidential support.",
       "href": "/registry/",
       "highlights": [
@@ -115,7 +115,7 @@
     {
       "num": "03",
       "name": "Intelligence Hub",
-      "desc": "A searchable repository of AI law, enforcement and standards, built to cover 110+ jurisdictions.",
+      "desc": "A searchable repository of AI law, enforcement and standards, built to cover 110+ jurisdictions, and a register of algorithms declared by public bodies, in development.",
       "href": "/intelligence-hub/",
       "highlights": [
         "Standards mapping — AI Act ↔ ISO 42001 ↔ NIST",
@@ -299,7 +299,7 @@
   "workCycle": [
     {
       "num": "1",
-      "name": "Registry",
+      "name": "Bias Registry",
       "desc": "Collects and analyses real-life reports of AI bias — anonymous by default, verified before publication.",
       "href": "/registry/",
       "color": "#8E2E24",
@@ -316,7 +316,7 @@
     {
       "num": "3",
       "name": "Intelligence Hub",
-      "desc": "Tracks the latest AI regulation and policy measures — and the trends they form.",
+      "desc": "Tracks the latest AI regulation and policy measures — and the trends they form. Also holds a register of algorithms declared by public bodies.",
       "href": "/intelligence-hub/",
       "color": "#2F5D62",
       "role": "Law & policy"
@@ -396,7 +396,7 @@
         "label": "See the full service portfolio →",
         "href": "/services/"
       },
-      "flow": "The Registry collects real-life reports of AI bias. Research runs experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form. Advisory draws on all three, which puts it in a unique position to advise."
+      "flow": "The Registry collects real-life reports of AI bias. Research runs experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form, and holds a register of algorithms declared by public bodies. Advisory draws on all three, which puts it in a unique position to advise."
     },
     "problem": {
       "eyebrow": "The Problem",
@@ -405,7 +405,14 @@
       "note": "Summarised from the cited public sources, not from our own investigations. Where litigation is pending, allegations are unproven and the subject's position is noted. Corrections:",
       "noteEmail": "info@aipolicy.ai",
       "caseFile": "Case file",
-      "source": "Source:"
+      "source": "Source:",
+      "incidentMap": {
+        "href": "/registry/incident-map/",
+        "link": "See all documented cases in the AI Incident Map",
+        "appTitle": "AI Incident Map",
+        "appDesc": "A sourced map and timeline of documented cases, each with its legal status and its sources. In development.",
+        "appCta": "Open the map"
+      }
     },
     "sectors": {
       "eyebrow": "Where bias hurts most",

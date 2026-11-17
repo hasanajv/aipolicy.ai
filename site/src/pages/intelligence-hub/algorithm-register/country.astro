@@ -1,0 +1,9 @@
+---
+// Global Algorithm Register — one country, read from ?code= (/v1/algorithms/countries/:code).
+import HubShell from '../../../components/hub/HubShell.astro';
+import RegisterPages from '../../../components/hub/register/RegisterPages.jsx';
+import U from '../../../content/hub/ui-register.json';
+---
+<HubShell database="register" title={U.country.title} lede={U.country.lede} section="countries" noindex>
+  <RegisterPages client:load view="country" />
+</HubShell>

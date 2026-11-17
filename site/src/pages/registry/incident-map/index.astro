@@ -1,0 +1,9 @@
+---
+// AI Incident Map — dashboard: the map, the timeline, key figures and breakdowns (live from /v1/incidents).
+import IncidentShell from '../../../components/incident/IncidentShell.astro';
+import IncidentDashboard from '../../../components/incident/IncidentDashboard.jsx';
+import T from '../../../content/incident-map.json';
+---
+<IncidentShell landing title={T.dash.title} lede={T.dash.lede} section="" pageTitle={T.dash.pageTitle} description={T.dash.description}>
+  <IncidentDashboard client:load />
+</IncidentShell>

@@ -6,7 +6,7 @@ import { SECTION, msg } from './common.jsx';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const cites = (v) => v.split(/[\s,]+/).map((x) => x.trim().toUpperCase()).filter(Boolean);
-const KIND = { regulatory: 'Regulatory development', country: 'Country intelligence', research: 'Research highlight', news: 'News feature', data: 'Data insight', registry: 'Registry', resource: 'Related resource' };
+const KIND = { regulatory: 'Regulatory development', country: 'Country intelligence', research: 'Research highlight', news: 'News feature', data: 'Data insight', registry: 'Bias Registry', resource: 'Related resource' };
 
 function T({ label, value, onInput, rows = 2, hint, locked }) {
   return <Field label={label} hint={hint}>{rows > 1 ? <textarea class="input" rows={rows} value={value ?? ''} disabled={locked} onInput={(e) => onInput(e.currentTarget.value)} /> : <input class="input" value={value ?? ''} disabled={locked} onInput={(e) => onInput(e.currentTarget.value)} />}</Field>;

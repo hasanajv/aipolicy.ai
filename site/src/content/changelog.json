@@ -1,6 +1,50 @@
 {
   "entries": [
     {
+      "version": "v1.12.0",
+      "date": "2026-11-17",
+      "tag": "bias registry",
+      "title": "AI Incident Map added under the Bias Registry",
+      "desc": "The Bias Registry now includes the AI Incident Map: a sourced map and timeline of documented cases in which an automated system harmed people, or is alleged in legal proceedings to have done so. It is built from court rulings, regulator decisions, official inquiries and press reports. It is in development.",
+      "bullets": [
+        "New: the AI Incident Map, at /registry/incident-map/, with an overview (map, timeline and figures), a searchable list of cases, a page per case, a timeline, a list of changes and a methodology page.",
+        "What it is: a selection of documented cases, each with its sources, an evidence grade and a legal status that says how far the matter has got, with the date of that status.",
+        "What it is not: it is not a count of all harm caused by automated systems, and it is not a finding of our own. A pending case, an open investigation or a settlement is shown as an allegation, not a finding, together with the organisation's position where the sources carry one. Private individuals are not named.",
+        "It is kept separate from the reports that people file with the Bias Registry, which are confidential and are not shown on the map, and from the two Intelligence Hub databases.",
+        "Every case is reviewed by a person before it is published. Nothing is published automatically.",
+        "The map is built to be reviewed and updated monthly. Each update lists what was added, updated, corrected or withdrawn. Organisations named in a case can request a correction or add their position through the contact page.",
+        "Bias Registry page: one panel that opens the Incident Map was added under the page's opening section, and one sentence was added to \"How this differs\" saying that the Incident Map records cases already documented by courts, regulators and the press, and is kept separate from the reports.",
+        "Home page and app: one link to the Incident Map was added after the documented cases. The cases themselves are unchanged."
+      ]
+    },
+    {
+      "version": "v1.11.1",
+      "date": "2026-11-17",
+      "tag": "naming",
+      "title": "Arm 1 is now called the Bias Registry",
+      "desc": "The first arm, until now named \"Registry\", is renamed \"Bias Registry\" so that its name says what it collects, and so that it is not confused with the Algorithm Register in the Intelligence Hub. Only the name changed; the arm and its status (in development) are the same.",
+      "bullets": [
+        "Menus, the home page, Services, About, the arm pages, the report pages and the app now name the arm \"Bias Registry\" or \"aipolicy Bias Registry\".",
+        "Sentences that refer to \"the Registry\" in running text are unchanged and mean the Bias Registry."
+      ]
+    },
+    {
+      "version": "v1.11.0",
+      "date": "2026-11-17",
+      "tag": "intelligence hub",
+      "title": "Intelligence Hub now holds two databases; Global Algorithm Register added",
+      "desc": "The Intelligence Hub now opens on an entrance with two separate databases: the Global AI Law & Standards Database and the new Global Algorithm Register. The two are kept apart and their records are never mixed. Both are in development.",
+      "bullets": [
+        "Intelligence Hub: the front page now shows two panels, one per database, each with figures read live from that database.",
+        "The dashboard of the Global AI Law & Standards Database moved from /intelligence-hub/ to /intelligence-hub/law-and-standards/. Its country, record and other pages keep their addresses.",
+        "New: the Global Algorithm Register, at /intelligence-hub/algorithm-register/. It brings together algorithmic and AI systems that public bodies have declared in official registers and inventories. Entries are shown as published, in the original language, with a link to the official source.",
+        "The register shows what public bodies declare, not everything they use. A country with many entries publishes more; it does not necessarily use more. This note stands on the register's dashboard and methodology page.",
+        "Policy area, function, technology and role in decisions are our own classifications, assigned by written rules and shown with their basis. They have not been checked row by row by a person.",
+        "A note on the Hub's front page states that the Hub is a living database, built to refresh on the first day of every month, and that records can change between updates.",
+        "Home and Services: the description of the Intelligence Hub now also mentions the register of algorithms declared by public bodies."
+      ]
+    },
+    {
       "version": "v1.10.0",
       "date": "2026-11-17",
       "tag": "site-wide · wording",

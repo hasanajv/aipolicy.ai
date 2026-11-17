@@ -1,0 +1,1286 @@
+[
+ {
+  "id": "IM-D348E5",
+  "key": "nl-childcare-benefits-toeslagenaffaire",
+  "collector": "core_and_genai",
+  "title": "Dutch childcare benefits scandal: risk selection and unlawful use of nationality data",
+  "case_name": "Parliamentary inquiry report 'Ongekend onrecht' (17 December 2020); AP fine decisions of 7 December 2021 and 12 April 2022",
+  "summary": "For years the Dutch Tax Administration's benefits division wrongly treated parents claiming childcare benefit as fraudsters and reclaimed large sums. A parliamentary inquiry concluded in December 2020 that fundamental principles of the rule of law had been violated, and the government resigned on 15 January 2021. The data protection authority (AP) found that applicants' nationality had been processed unlawfully and in a discriminatory way, including as an indicator in a system that automatically marked applications as high-risk, and fined the Tax Administration EUR 2.75 million; a further EUR 3.7 million fine concerned the FSV fraud blacklist. By September 2026 the government had recognised over 44,000 people as affected.",
+  "what_the_system_did": "A risk-classification model automatically selected childcare-benefit applications as high-risk for manual review; Dutch/non-Dutch nationality was one indicator. The parliamentary report describes the model as self-learning.",
+  "country": "NL",
+  "other_countries": [],
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "date_start": "2016-03",
+  "date_key": "2021-12-07",
+  "sector": "social_benefits",
+  "system_name": "Risk-classification model (risicoclassificatiemodel) of Belastingdienst/Toeslagen; Fraude Signalering Voorziening (FSV)",
+  "system_type": "risk_scoring_or_fraud_detection",
+  "ai_involved": "ai_or_machine_learning",
+  "deployer": "Belastingdienst/Toeslagen (Dutch Tax Administration, benefits division)",
+  "deployer_type": "public_body",
+  "developer": null,
+  "harm_types": [
+   "discrimination",
+   "financial_loss_or_wrongful_debt",
+   "privacy_or_data_protection_violation",
+   "denial_of_due_process",
+   "psychological_harm"
+  ],
+  "affected_groups": [
+   "parents claiming childcare benefit",
+   "applicants with non-Dutch or dual nationality"
+  ],
+  "protected_grounds": [
+   "nationality_or_migration_status",
+   "race_or_ethnicity"
+  ],
+  "people_affected": "Over 44,000 people recognised as affected out of about 70,000 who applied to the recovery operation (government figure, September 2026)",
+  "legal_status": "regulator_decision",
+  "status_as_of": "2026-09-18",
+  "outcome": "AP fines of EUR 2.75 million (2021, not contested) and EUR 3.7 million (2022, FSV); government resignation January 2021; state compensation scheme (at least EUR 30,000 per recognised parent; average EUR 41,000 reported September 2026); recovery operation continuing.",
+  "sanction_amount": 2750000,
+  "sanction_currency": "EUR",
+  "subject_position": null,
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2020-07-17",
+    "event": "AP publishes its investigation: processing of (dual) nationality by Toeslagen was unlawful and discriminatory.",
+    "source": 2
+   },
+   {
+    "date": "2020-12-17",
+    "event": "Parliamentary inquiry committee publishes 'Ongekend onrecht', finding fundamental rule-of-law principles violated.",
+    "source": 1
+   },
+   {
+    "date": "2021-01-15",
+    "event": "Prime Minister Rutte offers the resignation of the cabinet over the affair.",
+    "source": 3
+   },
+   {
+    "date": "2021-12-07",
+    "event": "AP fines the Tax Administration EUR 2.75 million; the Tax Administration says it will not object.",
+    "source": 0
+   },
+   {
+    "date": "2022-04-12",
+    "event": "AP fines the Tax Administration EUR 3.7 million over the FSV fraud blacklist, which listed about 270,000 people.",
+    "source": 4
+   },
+   {
+    "date": "2026-02-12",
+    "event": "Government reports all applicants have received their assessment; over 43,000 recognised as affected.",
+    "source": 6
+   },
+   {
+    "date": "2026-09-18",
+    "event": "Government reports over 44,000 recognised as affected out of 70,000 applicants.",
+    "source": 7
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze",
+    "title": "Boete Belastingdienst voor discriminerende en onrechtmatige werkwijze",
+    "publisher": "Autoriteit Persoonsgegevens",
+    "type": "regulator_decision",
+    "date": "2021-12-07",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:56:50.000Z",
+    "http_status": 200,
+    "supports": "EUR 2.75m fine; nationality used as indicator in a system automatically marking applications as high-risk; processing unlawful and discriminatory.",
+    "quote": null
+   },
+   {
+    "url": "https://www.tweedekamer.nl/sites/default/files/atoms/files/20201217_eindverslag_parlementaire_ondervragingscommissie_kinderopvangtoeslag.pdf",
+    "title": "Ongekend onrecht – Verslag Parlementaire ondervragingscommissie Kinderopvangtoeslag",
+    "publisher": "Tweede Kamer der Staten-Generaal",
+    "type": "official_report",
+    "date": "2020-12-17",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:56:53.000Z",
+    "http_status": 200,
+    "supports": "Inquiry conclusion that fundamental principles of the rule of law were violated; description of the self-learning risk-classification model.",
+    "quote": "Grondbeginselen van de rechtsstaat geschonden"
+   },
+   {
+    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/werkwijze-belastingdienst-in-strijd-met-de-wet-en-discriminerend",
+    "title": "Werkwijze Belastingdienst in strijd met de wet en discriminerend",
+    "publisher": "Autoriteit Persoonsgegevens",
+    "type": "regulator_decision",
+    "date": "2020-07-17",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:57:28.000Z",
+    "http_status": 200,
+    "supports": "AP investigation findings; AP could not see concrete consequences for individual applicants.",
+    "quote": null
+   },
+   {
+    "url": "https://www.rijksoverheid.nl/documenten/mediateksten/2021/01/15/verklaring-van-minister-president-mark-rutte-over-het-aftreden-van-het-kabinet",
+    "title": "Verklaring van minister-president Mark Rutte over het aftreden van het kabinet",
+    "publisher": "Rijksoverheid",
+    "type": "operator_statement",
+    "date": "2021-01-15",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:58:10.000Z",
+    "http_status": 200,
+    "supports": "Cabinet resignation and acceptance of political responsibility.",
+    "quote": null
+   },
+   {
+    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-zwarte-lijst-fsv",
+    "title": "Boete Belastingdienst voor zwarte lijst FSV",
+    "publisher": "Autoriteit Persoonsgegevens",
+    "type": "regulator_decision",
+    "date": "2022-04-12",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:56:52.000Z",
+    "http_status": 200,
+    "supports": "EUR 3.7m fine for the FSV blacklist; 270,000 people listed; nationality-based risk instructions.",
+    "quote": null
+   },
+   {
+    "url": "https://nos.nl/artikel/2408587-boete-voor-belastingdienst-van-2-7-miljoen-voor-discriminatie-toeslagenouders",
+    "title": "Boete voor Belastingdienst van 2,7 miljoen voor discriminatie toeslagenouders",
+    "publisher": "NOS",
+    "type": "press",
+    "date": "2021-12-07",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:56:52.000Z",
+    "http_status": 200,
+    "supports": "Tax Administration will not object to the fine.",
+    "quote": null
+   },
+   {
+    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/02/12/alle-gedupeerde-ouders-hebben-de-integrale-beoordeling-doorlopen",
+    "title": "Alle gedupeerde ouders hebben de integrale beoordeling doorlopen",
+    "publisher": "Rijksoverheid",
+    "type": "operator_statement",
+    "date": "2026-02-12",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:58:08.000Z",
+    "http_status": 200,
+    "supports": "About 69,000 applicants; over 43,000 recognised; minimum compensation EUR 30,000.",
+    "quote": null
+   },
+   {
+    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/09/18/steeds-meer-ouders-ronden-hun-aanvullende-schade-af",
+    "title": "Steeds meer ouders ronden hun aanvullende schade af",
+    "publisher": "Rijksoverheid",
+    "type": "operator_statement",
+    "date": "2026-09-18",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:58:09.000Z",
+    "http_status": 200,
+    "supports": "Over 44,000 recognised of 70,000 applicants; average compensation EUR 41,000.",
+    "quote": null
+   },
+   {
+    "url": "https://www.amnesty.org/en/latest/news/2021/10/xenophobic-machines-dutch-child-benefit-scandal/",
+    "title": "Dutch childcare benefit scandal an urgent wake-up call to ban racist algorithms",
+    "publisher": "Amnesty International",
+    "type": "ngo_report",
+    "date": "2021-10-25",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:57:28.000Z",
+    "http_status": 200,
+    "supports": "Amnesty's 'Xenophobic Machines' analysis of the risk model.",
+    "quote": null
+   }
+  ],
+  "related": [
+   {
+    "kind": "other",
+    "note": "Fine decisions were addressed to the Minister of Finance as controller.",
+    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze"
+   }
+  ],
+  "collector_confidence": "medium",
+  "review_note": "Dutch-language sources read by the collector. The parliamentary inquiry's own remit did not cover the nationality question (it refers to the AP); the discrimination finding is the AP's. The AP stated it could not see what concrete consequences the nationality processing had for individuals. date_start (March 2016) is the start of the period for which the AP found discriminatory processing in the risk-classification model (as cited in the parliamentary report); wrongful recoveries began earlier. Amnesty press-release date should be re-checked. Not all recognised parents were selected by the risk model: the affair also involved non-algorithmic 'all-or-nothing' recovery practice."
+ },
+ {
+  "id": "IM-84F9D6",
+  "key": "ar-buenos-aires-fugitive-facial-recognition-srfp",
+  "collector": "rest_of_world",
+  "title": "Buenos Aires fugitive facial recognition system suspended and held unconstitutional",
+  "case_name": "Observatorio de Derecho Informático Argentino (O.D.I.A.) y otros c/ GCBA s/ amparo",
+  "summary": "The City of Buenos Aires operated live facial recognition on public cameras from 2019 to find people on the national fugitives database. In April 2022 a city judge suspended the system as a precautionary measure, noting among other things that flaws could lead to people being mistaken for fugitives and detained, and that the City had made millions of queries to the national identity registry. A first-instance judgment later in 2022 declared the implementing resolution unconstitutional, and in April 2023 an appeals chamber confirmed this, making any restart conditional on oversight bodies and testing of the software. The City said the system only recognised people in the fugitives database.",
+  "what_the_system_did": "Software compared live video from street and transport cameras against photographs of persons wanted by the courts and alerted police to matches.",
+  "country": "AR",
+  "other_countries": [],
+  "place": "Buenos Aires",
+  "lat": -34.61,
+  "lon": -58.389,
+  "date_start": "2019",
+  "date_key": "2023-04-28",
+  "sector": "policing_and_security",
+  "system_name": "Sistema de Reconocimiento Facial de Prófugos (SRFP)",
+  "system_type": "facial_or_biometric_recognition",
+  "ai_involved": "ai_or_machine_learning",
+  "deployer": "Government of the Autonomous City of Buenos Aires (Ministry of Justice and Security)",
+  "deployer_type": "police_or_justice",
+  "developer": null,
+  "harm_types": [
+   "privacy_or_data_protection_violation",
+   "wrongful_arrest_or_detention",
+   "denial_of_due_process"
+  ],
+  "affected_groups": [
+   "people moving through public space in Buenos Aires",
+   "people wrongly matched to fugitive records"
+  ],
+  "protected_grounds": [
+   "none_stated"
+  ],
+  "people_affected": "More than 9 million queries to the national identity registry against 35,000-40,000 fugitive records (first-instance judge, as reported)",
+  "legal_status": "final_court_ruling",
+  "status_as_of": "2023-04-28",
+  "outcome": "System suspended since April 2022; Resolution 398/19 article 1 declared unconstitutional; reactivation conditional on functioning oversight bodies and software testing.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": "The City government said implementing the system was within its powers and that it could only recognise people in the fugitives database; its security minister said the registry queries were identity validations for other procedures.",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2019",
+    "event": "System put into operation under Resolution 398/19.",
+    "source": 2
+   },
+   {
+    "date": "2022-04",
+    "event": "First-instance judge granted a precautionary measure suspending the system.",
+    "source": 0
+   },
+   {
+    "date": "2022-10-26",
+    "event": "Law-firm note reported the first-instance judgment (Juzgado N.º 4) declaring the system's implementation unconstitutional.",
+    "source": 2
+   },
+   {
+    "date": "2023-04-28",
+    "event": "Appeals chamber (Sala I) confirmed the unconstitutionality ruling, as reported.",
+    "source": 1
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://capacitacion.justiciajujuy.gov.ar/wp-content/uploads/2022/11/SENTENCIA-PRIVACIDAD.pdf",
+    "title": "Sentencia: medida cautelar, Sistema de Reconocimiento Facial de Prófugos (O.D.I.A. c/ GCBA)",
+    "publisher": "Juzgado Contencioso Administrativo y Tributario de la Ciudad de Buenos Aires (copy hosted by Poder Judicial de Jujuy training site)",
+    "type": "court_ruling",
+    "date": "2022-04",
+    "language": "es",
+    "retrieved_at": "2026-11-17T22:02:26.000Z",
+    "http_status": 200,
+    "supports": "Text of the precautionary ruling suspending the system and its reasoning on missing oversight bodies and risk of mistaken detention.",
+    "quote": null
+   },
+   {
+    "url": "https://www.diariojudicial.com/nota/94902",
+    "title": "Contra-cara",
+    "publisher": "Diario Judicial",
+    "type": "press",
+    "date": "2023-04-28",
+    "language": "es",
+    "retrieved_at": "2026-11-17T22:02:25.000Z",
+    "http_status": 200,
+    "supports": "Sala I of the appeals chamber confirmed the unconstitutionality of article 1 of Resolution 398/19; conditions for restart.",
+    "quote": null
+   },
+   {
+    "url": "https://www.marval.com/publicacion/se-declara-inconstitucional-el-sistema-de-reconocimiento-facial-de-profugos-de-la-ciudad-de-buenos-aires-14337",
+    "title": "Se declara inconstitucional el Sistema de Reconocimiento Facial de Prófugos de la Ciudad de Buenos Aires",
+    "publisher": "Marval O'Farrell Mairal",
+    "type": "press",
+    "date": "2022-10-26",
+    "language": "es",
+    "retrieved_at": "2026-11-17T22:02:25.000Z",
+    "http_status": 200,
+    "supports": "First-instance merits judgment and its data-protection reasoning.",
+    "quote": null
+   },
+   {
+    "url": "https://chequeado.com/el-explicador/porque-se-suspendio-el-sistema-de-reconocimiento-facial-de-la-ciudad-de-buenos-aires/",
+    "title": "Por qué se suspendió el sistema de reconocimiento facial de la Ciudad de Buenos Aires",
+    "publisher": "Chequeado",
+    "type": "press",
+    "date": "2022-04-21",
+    "language": "es",
+    "retrieved_at": "2026-11-17T22:02:25.000Z",
+    "http_status": 200,
+    "supports": "Suspension, registry query figures cited by the judge, City minister's explanation.",
+    "quote": null
+   },
+   {
+    "url": "https://www.c5n.com/sociedad/la-justicia-ratifico-la-inconstitucionalidad-del-sistema-reconocimiento-facial-la-ciudad-n109125",
+    "title": "La Justicia ratificó la inconstitucionalidad del sistema de reconocimiento facial en la Ciudad",
+    "publisher": "C5N",
+    "type": "press",
+    "date": "2023-04-29",
+    "language": "es",
+    "retrieved_at": "2026-11-17T22:02:25.000Z",
+    "http_status": 200,
+    "supports": "Appeals chamber rejected the City's appeal; City government position.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "Spanish-language sources read by the collector. 'final_court_ruling' reflects the April 2023 appeals-chamber decision; whether the City sought further review before the Tribunal Superior de Justicia, and any later rulings on reactivation, were not checked. Exact date of the first-instance merits judgment was not established (the law-firm note is dated 26 October 2022; a search summary indicated September 2022). Individual wrongful-detention cases reported in the press were not separately sourced."
+ },
+ {
+  "id": "IM-AF7C41",
+  "key": "au-revenue-nsw-automated-garnishee-orders",
+  "collector": "rest_of_world",
+  "title": "Revenue NSW's automated garnishee orders on bank accounts for unpaid fines",
+  "case_name": "NSW Ombudsman, 'Revenue NSW – The lawfulness of its garnishee order process' (2024)",
+  "summary": "Revenue NSW used an automated system to issue garnishee orders directing banks to pay money from the accounts of people with unpaid fines. The NSW Ombudsman reported in November 2021, annexing counsel's advice, that the original fully automated process was unlawful, and in a special report tabled on 30 April 2024 found the agency's conduct was contrary to law until March 2019 and wrong until March 2022. The Ombudsman had been told of cases where vulnerable people's accounts were emptied. The Solicitor General advised that the version in place since May 2022 is lawful.",
+  "what_the_system_did": "An automated system selected fine debtors and issued garnishee orders to banks without an authorised officer personally deciding each order.",
+  "country": "AU",
+  "other_countries": [],
+  "place": "New South Wales",
+  "lat": -32.163,
+  "lon": 147.032,
+  "date_start": "2016-01",
+  "date_key": "2024-04-30",
+  "sector": "tax_and_revenue",
+  "system_name": "Garnishee order (GO) system",
+  "system_type": "automated_debt_or_enforcement",
+  "ai_involved": "rule_based_automation",
+  "deployer": "Revenue NSW",
+  "deployer_type": "public_body",
+  "developer": null,
+  "harm_types": [
+   "financial_loss_or_wrongful_debt",
+   "denial_of_due_process"
+  ],
+  "affected_groups": [
+   "people with unpaid fines",
+   "financially vulnerable fine debtors"
+  ],
+  "protected_grounds": [
+   "socioeconomic_status"
+  ],
+  "people_affected": "More than 1.6 million garnishee orders issued in 2018-19 (as reported); Revenue NSW said about 32,000 were successful, relating to 28,000 customers",
+  "legal_status": "official_inquiry_finding",
+  "status_as_of": "2024-04-30",
+  "outcome": "Process modified in 2019 and again by 2022; a machine-learning model to exclude vulnerable people was added in 2018; Ombudsman findings of conduct contrary to law tabled in Parliament.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": "Revenue NSW said in December 2021 that comparisons with 'robodebt' were wrong and that it refunds garnished funds where customers cannot pay for essentials.",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2016-01",
+    "event": "Start of the period in which the Ombudsman found the automated process contrary to law.",
+    "source": 0
+   },
+   {
+    "date": "2019-03",
+    "event": "Revenue NSW modified the process so that orders were no longer fully automated.",
+    "source": 1
+   },
+   {
+    "date": "2021-11-29",
+    "event": "Ombudsman tabled 'The new machinery of government' report with legal advice that the original process was unlawful.",
+    "source": 1
+   },
+   {
+    "date": "2024-04-30",
+    "event": "Ombudsman special report on the lawfulness of the garnishee order process tabled in Parliament.",
+    "source": 0
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.ombo.nsw.gov.au/about-us/news-events/media-releases/revenue-nsw-the-lawfulness-of-its-garnishee-order-process-report-tabled-in-parliament",
+    "title": "Revenue NSW – The lawfulness of its garnishee order process report tabled in Parliament",
+    "publisher": "NSW Ombudsman",
+    "type": "official_report",
+    "date": "2024-04-30",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:03:27.000Z",
+    "http_status": 200,
+    "supports": "Findings: conduct contrary to law until March 2019 and wrong until March 2022; Solicitor General advice on current system.",
+    "quote": "contrary to law until March 2019, and wrong until March 2022"
+   },
+   {
+    "url": "https://www.ombo.nsw.gov.au/about-us/news-events/news/greater-transparency-needed-for-nsw-governments-use-of-machine-technology-in-decision-making",
+    "title": "Greater transparency needed for NSW Government's use of machine technology in decision-making",
+    "publisher": "NSW Ombudsman",
+    "type": "official_report",
+    "date": "2021-11-29",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:03:27.000Z",
+    "http_status": 200,
+    "supports": "2021 report; legal advice that original automated process was unlawful; 2019 modification.",
+    "quote": null
+   },
+   {
+    "url": "https://www.itnews.com.au/news/revenue-nsw-unlawfully-collected-debts-using-automated-system-573340",
+    "title": "Revenue NSW unlawfully collected debts using automated system",
+    "publisher": "iTnews",
+    "type": "press",
+    "date": "2021-11-30",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:03:28.000Z",
+    "http_status": 200,
+    "supports": "Volume of orders, vulnerable people's accounts, machine-learning vulnerability model added in 2018.",
+    "quote": null
+   },
+   {
+    "url": "https://www.revenue.nsw.gov.au/news-media-releases/using-machine-technology",
+    "title": "Using machine technology",
+    "publisher": "Revenue NSW",
+    "type": "operator_statement",
+    "date": "2021-12-04",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:03:26.000Z",
+    "http_status": 200,
+    "supports": "Revenue NSW's response: figures on successful orders and refund practice.",
+    "quote": null
+   },
+   {
+    "url": "https://www.ombo.nsw.gov.au/__data/assets/pdf_file/0020/145163/Revenue-NSW-The-lawfulness-of-its-garnishee-order-process.pdf",
+    "title": "Revenue NSW – The lawfulness of its garnishee order process (special report)",
+    "publisher": "NSW Ombudsman",
+    "type": "official_report",
+    "date": "2024-04-30",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:03:29.000Z",
+    "http_status": 200,
+    "supports": "Full text of the 2024 special report.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "high",
+  "review_note": null
+ },
+ {
+  "id": "IM-F0487C",
+  "key": "it-foodinho-glovo-rider-algorithm",
+  "collector": "europe",
+  "title": "Foodinho (Glovo) fined twice by Italian authority over rider-management algorithms",
+  "case_name": "Garante, provv. n. 234 of 10 June 2021 (doc. web 9675440) and provv. of 13 November 2024 (doc. web 10074601)",
+  "summary": "The Italian data protection authority (Garante) fined Foodinho s.r.l., the Italian company of the Glovo group, 2.6 million euros in June 2021 over the algorithmic systems used to manage riders, including an \"excellence score\" that gave priority in booking work slots. A Milan court annulled that decision in 2022; the Court of Cassation set the judgment aside in 2023 and, according to the Garante, the decision then became unchallengeable. In November 2024 the Garante imposed a further fine of 5 million euros for unlawful processing of data of more than 35,000 riders, including automated account deactivations and geolocation outside working time.",
+  "what_the_system_did": "The platform scored riders (the \"excellence score\", partly based on customer and partner feedback), assigned orders and work slots, and deactivated or blocked accounts through automated processing.",
+  "country": "IT",
+  "other_countries": [],
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "date_start": "2019",
+  "date_key": "2024-11-13",
+  "sector": "employment",
+  "system_name": "Glovo rider platform (excellence score; order assignment)",
+  "system_type": "hiring_or_worker_management",
+  "ai_involved": "unclear",
+  "deployer": "Foodinho s.r.l. (Glovo group)",
+  "deployer_type": "company",
+  "developer": "GlovoApp23 (group platform)",
+  "harm_types": [
+   "privacy_or_data_protection_violation",
+   "loss_of_employment_or_opportunity",
+   "denial_of_due_process"
+  ],
+  "affected_groups": [
+   "food-delivery riders"
+  ],
+  "protected_grounds": [
+   "none_stated"
+  ],
+  "people_affected": "more than 35,000 riders (2024 decision)",
+  "legal_status": "regulator_decision",
+  "status_as_of": "2024-11-22",
+  "outcome": "Fines of 2.6 million euros (2021) and 5 million euros (2024); orders to ensure human review of algorithmic decisions and to reformulate deactivation messages.",
+  "sanction_amount": 5000000,
+  "sanction_currency": "EUR",
+  "subject_position": null,
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2021-06-10",
+    "event": "Garante fines Foodinho 2.6 million euros and orders changes to its algorithmic management systems.",
+    "source": 2
+   },
+   {
+    "date": "2022-04-12",
+    "event": "Milan court annuls the 2021 decision, as recorded in the Garante's 2024 decision.",
+    "source": 0
+   },
+   {
+    "date": "2023-09-22",
+    "event": "Court of Cassation sets aside the Milan judgment (order no. 27189), as recorded by the Garante.",
+    "source": 0
+   },
+   {
+    "date": "2024-11-13",
+    "event": "Garante adopts a second decision fining Foodinho 5 million euros.",
+    "source": 0
+   },
+   {
+    "date": "2024-11-22",
+    "event": "Garante publishes its press release on the second fine.",
+    "source": 1
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601",
+    "title": "Provvedimento del 13 novembre 2024 [10074601]",
+    "publisher": "Garante per la protezione dei dati personali",
+    "type": "regulator_decision",
+    "date": "2024-11-13",
+    "language": "it",
+    "retrieved_at": "2026-11-17T22:00:27.000Z",
+    "http_status": 200,
+    "supports": "Second fine of 5 million euros; history of the litigation over the 2021 decision.",
+    "quote": null
+   },
+   {
+    "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074840",
+    "title": "Rider, Garante privacy: no all'algoritmo incontestabile dai lavoratori",
+    "publisher": "Garante per la protezione dei dati personali",
+    "type": "regulator_decision",
+    "date": "2024-11-22",
+    "language": "it",
+    "retrieved_at": "2026-11-17T22:00:27.000Z",
+    "http_status": 200,
+    "supports": "Summary of the 2024 findings: over 35,000 riders, automated deactivations, geolocation, orders imposed.",
+    "quote": null
+   },
+   {
+    "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9675440",
+    "title": "Ordinanza ingiunzione nei confronti di Foodinho s.r.l. - 10 giugno 2021 [9675440]",
+    "publisher": "Garante per la protezione dei dati personali",
+    "type": "regulator_decision",
+    "date": "2021-06-10",
+    "language": "it",
+    "retrieved_at": "2026-11-17T21:56:20.000Z",
+    "http_status": 200,
+    "supports": "First decision: 2.6 million euro fine and findings on the scoring and assignment systems.",
+    "quote": null
+   },
+   {
+    "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677377",
+    "title": "Rider: Garante privacy, no a discriminazioni basate sugli algoritmi",
+    "publisher": "Garante per la protezione dei dati personali",
+    "type": "regulator_decision",
+    "date": "2021-07-05",
+    "language": "it",
+    "retrieved_at": "2026-11-17T22:12:46.000Z",
+    "http_status": 200,
+    "supports": "Press release on the 2021 decision.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "Italian-language decisions. sanction_amount records the 2024 fine only (total with 2021: 7.6 million). Whether the 2024 decision was challenged in court was not established - check. The press-release date (22 November 2024) comes from a secondary listing; confirm. date_start 2019 is approximate (legislation cited in the 2021 decision applies from November 2019) and should be confirmed."
+ },
+ {
+  "id": "IM-A8BB18",
+  "key": "nl-duo-student-grant-fraud-algorithm",
+  "collector": "europe",
+  "title": "DUO student-grant fraud checks: risk algorithm found discriminatory and unlawful",
+  "case_name": "AP investigation report \"Fraudeaanpak DUO\" (11 November 2024)",
+  "summary": "The Dutch student finance agency DUO used a risk profile to select students for checks, including home visits, on whether they rightly received the grant for students living away from home. The Dutch data protection authority (AP) concluded on 11 November 2024 that the method was discriminatory and therefore unlawful: the criteria (type of education, distance between addresses, age) lacked objective justification. The Minister of Education had earlier acknowledged, on the basis of commissioned research, that students with a migration background were indirectly discriminated against, and apologised. The government set aside 61 million euros to repay about ten thousand students and former students.",
+  "what_the_system_did": "Calculated a risk score from type of education, distance between the student's and parents' addresses, and age; higher scores led, after manual selection, to more checks and home visits.",
+  "country": "NL",
+  "other_countries": [],
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "date_start": "2012",
+  "date_key": "2024-11-11",
+  "sector": "education",
+  "system_name": "DUO risk profile for checks on the away-from-home grant (uitwonendenbeurs)",
+  "system_type": "risk_scoring_or_fraud_detection",
+  "ai_involved": "rule_based_automation",
+  "deployer": "Dienst Uitvoering Onderwijs (DUO), under the Ministry of Education, Culture and Science",
+  "deployer_type": "public_body",
+  "developer": null,
+  "harm_types": [
+   "discrimination",
+   "privacy_or_data_protection_violation",
+   "financial_loss_or_wrongful_debt"
+  ],
+  "affected_groups": [
+   "students receiving the away-from-home grant",
+   "students with a non-European migration background",
+   "vocational (mbo) students"
+  ],
+  "protected_grounds": [
+   "race_or_ethnicity",
+   "age",
+   "other"
+  ],
+  "people_affected": "an estimated 21,500 students selected and checked between 2013 and 2022 (AP estimate); about ten thousand to receive money back (NOS)",
+  "legal_status": "regulator_decision",
+  "status_as_of": "2024-11-11",
+  "outcome": "AP found the processing discriminatory and unlawful; the Minister apologised; 61 million euros set aside for repayment; DUO states that the risk profile was used until 2023.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": null,
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2012",
+    "event": "DUO control processes tightened; risk profile on age, education type and distance used from then until 2023, according to DUO.",
+    "source": 1
+   },
+   {
+    "date": "2024-03-01",
+    "event": "Minister informs parliament, on the basis of PwC research, that indirect discrimination occurred; cabinet and DUO apologise.",
+    "source": 1
+   },
+   {
+    "date": "2024-11-11",
+    "event": "AP publishes its conclusion that DUO's method was discriminatory and unlawful.",
+    "source": 0
+   },
+   {
+    "date": "2024-11-11",
+    "event": "Government announces 61 million euros to repay about ten thousand students and former students.",
+    "source": 2
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/fraudeaanpak-duo-discriminerend-en-illegaal",
+    "title": "Fraudeaanpak DUO discriminerend en illegaal",
+    "publisher": "Autoriteit Persoonsgegevens",
+    "type": "regulator_decision",
+    "date": "2024-11-11",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:57:53.000Z",
+    "http_status": 200,
+    "supports": "AP conclusion, the three criteria, the 21,500 estimate and the minister's acknowledgment of indirect discrimination.",
+    "quote": null
+   },
+   {
+    "url": "https://duo.nl/organisatie/pers/excuses-voor-indirecte-discriminatie-bij-controles-op-de-uitwonendenbeurs.jsp",
+    "title": "Excuses voor indirecte discriminatie bij controles op de uitwonendenbeurs",
+    "publisher": "DUO",
+    "type": "operator_statement",
+    "date": "2024-03-01",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:57:53.000Z",
+    "http_status": 200,
+    "supports": "Operator and minister acknowledge indirect discrimination and apologise; period and criteria of the risk profile.",
+    "quote": null
+   },
+   {
+    "url": "https://nos.nl/artikel/2544123-geld-terug-voor-studenten-na-discriminerende-fraudeopsporing",
+    "title": "Geld terug voor studenten na discriminerende fraudeopsporing",
+    "publisher": "NOS",
+    "type": "press",
+    "date": "2024-11-11",
+    "language": "nl",
+    "retrieved_at": "2026-11-17T22:05:14.000Z",
+    "http_status": 200,
+    "supports": "61 million euros set aside; about ten thousand students and former students to be repaid.",
+    "quote": null
+   },
+   {
+    "url": "https://duo.nl/particulier/home/actueel/vervolgonderzoek-bevestigt-indirecte-discriminatie-controles-uitwonendenbeurs.jsp",
+    "title": "Vervolgonderzoek bevestigt indirecte discriminatie controles uitwonendenbeurs",
+    "publisher": "DUO",
+    "type": "operator_statement",
+    "date": null,
+    "language": "nl",
+    "retrieved_at": "2026-11-17T21:57:53.000Z",
+    "http_status": 200,
+    "supports": "Follow-up research by Algorithm Audit confirmed indirect discrimination of students with a migration background.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "Dutch-language sources. The date of the DUO apology statement (1 March 2024) is taken from the DUO follow-up page, which refers to findings of 1 March 2024; confirm. The AP dates the selection 2013-2022, DUO says 2012-2023. Protected ground \"other\" = type of education and distance."
+ },
+ {
+  "id": "IM-C28765",
+  "key": "us-fcc-ai-voice-clone-robocall-new-hampshire",
+  "collector": "core_and_genai",
+  "title": "FCC USD 6 million fine over AI voice-clone robocalls before the New Hampshire primary",
+  "case_name": "In the Matter of Steve Kramer, Forfeiture Order, FCC 24-104 (File No. EB-TCD-24-00036094), adopted 26 September 2024",
+  "summary": "Two days before New Hampshire's January 2024 presidential primary, thousands of voters received robocalls using an AI-generated imitation of President Biden's voice telling them not to vote, with falsified caller ID. On 26 September 2024 the Federal Communications Commission imposed a USD 6 million forfeiture on the political consultant who commissioned the calls, for violating caller-ID spoofing rules. In August 2024 the carrier that transmitted the calls, Lingo Telecom, agreed to pay a USD 1 million civil penalty and adopt a compliance plan. In a separate state criminal trial, a New Hampshire jury acquitted the consultant of voter-suppression and candidate-impersonation charges in June 2025.",
+  "what_the_system_did": "Voice-cloning AI generated a fake recording of the US President's voice, delivered by spoofed robocalls to voters.",
+  "country": "US",
+  "other_countries": [],
+  "place": "New Hampshire",
+  "lat": null,
+  "lon": null,
+  "date_start": "2024-01-21",
+  "date_key": "2024-09-26",
+  "sector": "media_and_information",
+  "system_name": null,
+  "system_type": "generative_ai",
+  "ai_involved": "ai_or_machine_learning",
+  "deployer": "A political consultant (calls transmitted by Lingo Telecom)",
+  "deployer_type": "other",
+  "developer": null,
+  "harm_types": [
+   "denial_of_due_process"
+  ],
+  "affected_groups": [
+   "voters in New Hampshire who received the calls"
+  ],
+  "protected_grounds": [
+   "none_stated"
+  ],
+  "people_affected": "Thousands of voters, as reported",
+  "legal_status": "regulator_decision",
+  "status_as_of": "2025-06-13",
+  "outcome": "FCC forfeiture of USD 6 million (consultant); USD 1 million civil penalty and compliance plan (Lingo Telecom, by settlement); criminal acquittal in state court in June 2025.",
+  "sanction_amount": 6000000,
+  "sanction_currency": "USD",
+  "subject_position": null,
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2024-01-21",
+    "event": "AI-generated robocalls reach New Hampshire voters two days before the 23 January primary.",
+    "source": 3
+   },
+   {
+    "date": "2024-08-21",
+    "event": "FCC announces settlement with Lingo Telecom: USD 1 million civil penalty and compliance plan.",
+    "source": 2
+   },
+   {
+    "date": "2024-09-26",
+    "event": "FCC adopts a USD 6 million forfeiture order against the consultant.",
+    "source": 0
+   },
+   {
+    "date": "2025-06-13",
+    "event": "New Hampshire jury acquits the consultant on all state criminal charges.",
+    "source": 3
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf",
+    "title": "Forfeiture Order, In the Matter of Steve Kramer (FCC 24-104)",
+    "publisher": "Federal Communications Commission",
+    "type": "regulator_decision",
+    "date": "2024-09-26",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:04:48.000Z",
+    "http_status": 200,
+    "supports": "The forfeiture order and findings on spoofed caller ID.",
+    "quote": null
+   },
+   {
+    "url": "https://docs.fcc.gov/public/attachments/DOC-405811A1.pdf",
+    "title": "FCC Fines Man Behind Election Interference Scheme $6 Million for Sending Illegal Robocalls That Used Deepfake Generative AI Technology",
+    "publisher": "Federal Communications Commission",
+    "type": "regulator_decision",
+    "date": "2024-09-26",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:04:49.000Z",
+    "http_status": 200,
+    "supports": "Summary of the order; use of AI voice cloning; payment deadline and referral to DOJ if unpaid.",
+    "quote": null
+   },
+   {
+    "url": "https://docs.fcc.gov/public/attachments/DOC-404951A1.pdf",
+    "title": "FCC Settles Case Against Provider That Transmitted Spoofed AI-Generated Robocalls for Election Interference in New Hampshire",
+    "publisher": "Federal Communications Commission",
+    "type": "regulator_decision",
+    "date": "2024-08-21",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:09:50.000Z",
+    "http_status": 200,
+    "supports": "Lingo Telecom settlement: USD 1 million and compliance plan.",
+    "quote": null
+   },
+   {
+    "url": "https://www.wsls.com/news/politics/2025/06/13/new-hampshire-jury-acquits-consultant-behind-ai-robocalls-mimicking-biden-on-all-charges/",
+    "title": "New Hampshire jury acquits consultant behind AI robocalls mimicking Biden on all charges",
+    "publisher": "Associated Press (via WSLS)",
+    "type": "press",
+    "date": "2025-06-13",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:15:46.000Z",
+    "http_status": 200,
+    "supports": "Criminal acquittal; date and reach of the calls.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "high",
+  "review_note": "The FCC order stands as a regulator decision although a jury acquitted the same person of state criminal charges — both must be shown. Whether the forfeiture was paid or referred for collection was not verified. The individual is named in the official order's caption only. 'denial_of_due_process' is the nearest harm enum for interference with voting."
+ },
+ {
+  "id": "IM-49A0D8",
+  "key": "us-mi-midas-unemployment-fraud-auto-adjudication",
+  "collector": "north_america",
+  "title": "Michigan MiDAS system automatically accused unemployment claimants of fraud",
+  "case_name": "Bauserman v. Unemployment Insurance Agency (Mich. Ct. Claims); Cahoo v. SAS Institute Inc. (6th Cir.)",
+  "summary": "From October 2013 Michigan's Unemployment Insurance Agency used the MiDAS software to run fraud investigations automatically, without employee involvement. Claimants were found to have committed fraud and were assessed penalties; tax refunds and wages were seized. The agency switched off fraud auto-adjudication in August 2015. A class action alleging seizure of property without due process was settled by the State for $20 million in October 2022 and finally approved in January 2024 for about 3,200 class members; the Attorney General said the settlement compensated people 'falsely accused by their government'. A separate federal suit against officials and contractors was narrowed and the remaining supervisors won on appeal in 2023.",
+  "what_the_system_did": "MiDAS, the agency's benefits software, flagged discrepancies in claims, sent questionnaires, and auto-adjudicated fraud, automatically imposing repayment demands and penalties that were then collected through wage garnishment and tax-refund interception.",
+  "country": "US",
+  "other_countries": [],
+  "place": "Lansing, Michigan",
+  "lat": 42.7338,
+  "lon": -84.5546,
+  "date_start": "2013-10",
+  "date_key": "2024-01",
+  "sector": "social_benefits",
+  "system_name": "Michigan Integrated Data Automated System (MiDAS)",
+  "system_type": "risk_scoring_or_fraud_detection",
+  "ai_involved": "rule_based_automation",
+  "deployer": "Michigan Unemployment Insurance Agency",
+  "deployer_type": "public_body",
+  "developer": "FAST Enterprises LLC (with CSG Government Solutions and SAS, named as defendants in Cahoo)",
+  "harm_types": [
+   "financial_loss_or_wrongful_debt",
+   "denial_of_due_process",
+   "wrongful_denial_of_benefit_or_service"
+  ],
+  "affected_groups": [
+   "unemployment insurance claimants"
+  ],
+  "protected_grounds": [
+   "none_stated"
+  ],
+  "people_affected": "'tens of thousands' automatically accused 2013-2015 (press); approximately 3,200 people in the settlement class",
+  "legal_status": "acknowledged_by_operator",
+  "status_as_of": "2024-01-30",
+  "outcome": "USD 20 million class settlement with the State (announced 20 Oct 2022, final approval Jan 2024); fraud auto-adjudication deactivated Aug 2015; state law changed to bar fraud determinations based solely on computer-identified discrepancies; in the federal case the Sixth Circuit (15 Jun 2023) granted judgment to the remaining agency supervisors.",
+  "sanction_amount": 20000000,
+  "sanction_currency": "USD",
+  "subject_position": "The State settled the class action; its Attorney General described class members as 'falsely accused by their government' and the agency director said the settlement paralleled reform of the agency.",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2013-10",
+    "event": "MiDAS opens for claimants and runs the fraud-investigation process automatically.",
+    "source": 2
+   },
+   {
+    "date": "2015",
+    "event": "Class action filed against the Unemployment Insurance Agency in the Michigan Court of Claims.",
+    "source": 0
+   },
+   {
+    "date": "2015-08",
+    "event": "Agency deactivates MiDAS auto-adjudication of claimant fraud.",
+    "source": 3
+   },
+   {
+    "date": "2019-04",
+    "event": "Michigan Supreme Court holds the class action timely, limiting the class to those with money first collected on or after 9 March 2015.",
+    "source": 0
+   },
+   {
+    "date": "2022-07",
+    "event": "Michigan Supreme Court holds plaintiffs may seek money damages for the alleged state-constitutional violation.",
+    "source": 0
+   },
+   {
+    "date": "2022-10-20",
+    "event": "State and plaintiffs announce a USD 20 million settlement.",
+    "source": 0
+   },
+   {
+    "date": "2023-06-15",
+    "event": "Sixth Circuit rules for the remaining agency supervisors in the separate federal case and affirms denial of intervention.",
+    "source": 2
+   },
+   {
+    "date": "2024-01",
+    "event": "Court of Claims judge gives final approval to the settlement for about 3,200 class members.",
+    "source": 1
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.michigan.gov/ag/news/press-releases/2022/10/20/som-settlement-of-civil-rights-class-action-alleging-false-accusations-of-unemployment-fraud",
+    "title": "State of Michigan Announces Settlement of Civil Rights Class Action Alleging False Accusations of Unemployment Fraud",
+    "publisher": "Michigan Department of Attorney General",
+    "type": "operator_statement",
+    "date": "2022-10-20",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:54:55.000Z",
+    "http_status": 200,
+    "supports": "USD 20 million settlement, case history, the two Michigan Supreme Court decisions, Attorney General's statement.",
+    "quote": "This settlement honors my commitment to ensure those falsely accused by their government receive fair compensation"
+   },
+   {
+    "url": "https://www.bridgemi.com/michigan-government/michiganders-falsely-accused-jobless-fraud-share-20m-settlement",
+    "title": "Michiganders falsely accused of jobless fraud to share in $20M settlement",
+    "publisher": "Bridge Michigan",
+    "type": "press",
+    "date": "2024-01-30",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:54:44.000Z",
+    "http_status": 200,
+    "supports": "Final approval of settlement, about 3,200 class members, tens of thousands accused 2013-2015, system replacement.",
+    "quote": null
+   },
+   {
+    "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/23a0125p-06.pdf",
+    "title": "Cahoo v. SAS Institute Inc., Nos. 21-1407/2672",
+    "publisher": "US Court of Appeals for the Sixth Circuit",
+    "type": "court_ruling",
+    "date": "2023-06-15",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:00:10.000Z",
+    "http_status": 200,
+    "supports": "MiDAS launch in October 2013, automated fraud process, outcome of the federal case against supervisors.",
+    "quote": null
+   },
+   {
+    "url": "https://www.mied.uscourts.gov/PDFFIles/17-10657CahooOpnDenyMTD.pdf",
+    "title": "Cahoo v. SAS Analytics Inc., No. 17-10657, opinion denying motions to dismiss for want of jurisdiction",
+    "publisher": "US District Court, E.D. Michigan",
+    "type": "court_ruling",
+    "date": "2020-12-21",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:59:39.000Z",
+    "http_status": 200,
+    "supports": "August 2015 deactivation, Zynda settlement, later legislation, allegations against contractors.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "Status set to acknowledged_by_operator on the strength of the Attorney General's statement and Bridge's report that the State acknowledged the lack of human review; the settlement agreement itself (and whether it contains a no-admission clause) was not retrieved. The widely cited '93% error rate' / 40,000 figures were not verified from a retrieved primary source and are not used."
+ },
+ {
+  "id": "IM-567D74",
+  "key": "at-austrian-post-party-affinity-profiling",
+  "collector": "europe",
+  "title": "Austrian Post fined for calculating \"party affinities\" of 2.2 million people",
+  "case_name": "Verwaltungsgerichtshof, Ro 2025/04/0007, decision of 24 June 2026; DSB penal decision of 2019",
+  "summary": "Between May 2018 and February 2019 Österreichische Post calculated and stored statistical probability values indicating how interested a person might be in election advertising from particular parties, for about 2.2 million people, and sold some of them to third parties. The Austrian data protection authority fined the company 18 million euros in 2019. The Federal Administrative Court first set the penalty aside in 2020; after further rounds of litigation it confirmed the unlawful processing in substance and set the fine at 16 million euros. On 24 June 2026 the Supreme Administrative Court rejected the company's arguments on fault and reduced the fine to 13 million euros.",
+  "what_the_system_did": "Statistical models assigned each person in a marketing database a probability of affinity to political parties from other characteristics, and the values were offered to advertisers.",
+  "country": "AT",
+  "other_countries": [],
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "date_start": "2018-05",
+  "date_key": "2026-06-24",
+  "sector": "consumer_and_platforms",
+  "system_name": "\"Party affinity\" (Parteiaffinität) scores",
+  "system_type": "other",
+  "ai_involved": "rule_based_automation",
+  "deployer": "Österreichische Post AG",
+  "deployer_type": "company",
+  "developer": null,
+  "harm_types": [
+   "privacy_or_data_protection_violation"
+  ],
+  "affected_groups": [
+   "people listed in a marketing address database"
+  ],
+  "protected_grounds": [
+   "other"
+  ],
+  "people_affected": "around 2.2 million people",
+  "legal_status": "final_court_ruling",
+  "status_as_of": "2026-07-16",
+  "outcome": "Fine set at 13 million euros by the Supreme Administrative Court (from 18 million imposed in 2019 and 16 million set by the Federal Administrative Court); procedural costs set at 100,000 euros.",
+  "sanction_amount": 13000000,
+  "sanction_currency": "EUR",
+  "subject_position": "The company argued that it had not acted culpably because it had a comprehensive compliance system and had taken the view that statistically calculated probability values were not personal data (as recorded by the court).",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2019",
+    "event": "Data protection authority imposes a fine of 18 million euros plus costs.",
+    "source": 0
+   },
+   {
+    "date": "2020-11-26",
+    "event": "Federal Administrative Court sets aside the penal decision and ends the penal proceedings, while confirming in a separate ruling that processing \"party affinities\" was unlawful.",
+    "source": 1
+   },
+   {
+    "date": "2026-06-24",
+    "event": "Supreme Administrative Court reduces the fine to 13 million euros.",
+    "source": 0
+   },
+   {
+    "date": "2026-07-16",
+    "event": "Court publishes its notice on the decision.",
+    "source": 0
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.vwgh.gv.at/medien/mitteilungen/ro2025-04-0007.html",
+    "title": "DSGVO: Unrechtmäßige Verarbeitung von \"Partei-Affinitäten\" - VwGH setzt Geldbuße auf 13 Mio. Euro herab (Ro 2025/04/0007)",
+    "publisher": "Verwaltungsgerichtshof (Austria)",
+    "type": "court_ruling",
+    "date": "2026-07-16",
+    "language": "de",
+    "retrieved_at": "2026-11-17T22:02:01.000Z",
+    "http_status": 200,
+    "supports": "Facts (2.2 million people, period), procedural history, company's arguments and reduction of the fine to 13 million euros.",
+    "quote": null
+   },
+   {
+    "url": "https://www.bvwg.gv.at/Aktuelles/Publikationen-des-BVwG/Ausgew-hlte-Entscheidungen-des-Bundesverwaltungsgerichts/Datenschutzverfahren--sterreichische-Post.html",
+    "title": "Datenschutzverfahren Österreichische Post",
+    "publisher": "Bundesverwaltungsgericht (Austria)",
+    "type": "court_ruling",
+    "date": "2020",
+    "language": "de",
+    "retrieved_at": "2026-11-17T22:02:00.000Z",
+    "http_status": 200,
+    "supports": "Identity of the company; 2020 rulings confirming unlawfulness of processing \"party affinity\" and setting aside the 18 million euro penalty.",
+    "quote": null
+   },
+   {
+    "url": "https://gdprhub.eu/index.php?title=DSB_(Austria)_-_Austrian_Postal_Service",
+    "title": "DSB (Austria) - Austrian Postal Service",
+    "publisher": "GDPRhub (noyb)",
+    "type": "ngo_report",
+    "date": null,
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:02:01.000Z",
+    "http_status": 200,
+    "supports": "English summary of the original data protection authority decision.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "German-language court notices. The 2026 notice anonymises the company (\"Unternehmerin\"); the link to Österreichische Post is made through the 2020 BVwG notice and the matching facts - a reviewer should confirm identity. The intermediate procedural steps (2021 and 2024 Supreme Court rulings; date of the 16 million euro ruling) are summarised loosely. Scope: statistical profiling of individuals, not an automated decision. The fine also covered other breaches (parcel-frequency data, DPIA, records)."
+ },
+ {
+  "id": "IM-DD9A26",
+  "key": "au-robodebt-income-averaging-debt-recovery",
+  "collector": "rest_of_world",
+  "title": "Robodebt: automated income-averaging welfare debts raised by Australia's Centrelink",
+  "case_name": "Royal Commission into the Robodebt Scheme; Prygodicz v Commonwealth of Australia",
+  "summary": "From 2015 the Australian Government ran a scheme to recover alleged welfare overpayments going back to 2010-11 that relied heavily on 'income averaging' to assess income and entitlement. The Government says the scheme ended in 2020 after the Federal Court found it unlawful in late 2019. A Royal Commission reported on 7 July 2023 that the scheme produced inaccurate results, did not comply with the Social Security Act and was 'neither fair nor legal'. Debts were refunded or cancelled, a class action settled in 2021 for A$112 million, and a further A$548.5 million settlement received court approval in June 2026.",
+  "what_the_system_did": "A debt-recovery scheme that relied heavily on 'income averaging' of annual income to assess entitlement and raise debts against welfare recipients.",
+  "country": "AU",
+  "other_countries": [],
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "date_start": "2015",
+  "date_key": "2023-07-07",
+  "sector": "social_benefits",
+  "system_name": "Robodebt Scheme",
+  "system_type": "automated_debt_or_enforcement",
+  "ai_involved": "rule_based_automation",
+  "deployer": "Department of Human Services / Centrelink (now Services Australia), Commonwealth of Australia",
+  "deployer_type": "public_body",
+  "developer": null,
+  "harm_types": [
+   "financial_loss_or_wrongful_debt",
+   "psychological_harm",
+   "denial_of_due_process"
+  ],
+  "affected_groups": [
+   "current and former welfare recipients"
+  ],
+  "protected_grounds": [
+   "socioeconomic_status"
+  ],
+  "people_affected": "\"more than 500,000 victims\" (Australian Government statement, 7 July 2023)",
+  "legal_status": "official_inquiry_finding",
+  "status_as_of": "2026-06-23",
+  "outcome": "Scheme ended; about A$751 million refunded and about A$1.763 billion in debts cancelled (as stated by the class-action law firm); A$112 million class settlement approved 11 June 2021; further A$548.5 million settlement, scheme approved by the Federal Court 23 June 2026; Royal Commission made recommendations including more oversight of automated decision-making.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": "The Government that received the report described the scheme as unlawful; a former Prime Minister apologised for it in June 2020, according to the APRA overview of the report.",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2015",
+    "event": "Scheme implemented by the then Government.",
+    "source": 0
+   },
+   {
+    "date": "2019",
+    "event": "Class action commenced; Federal Court found the scheme unlawful in late 2019, per the Government statement.",
+    "source": 0
+   },
+   {
+    "date": "2020-05",
+    "event": "Commonwealth announced refunds of repaid debts, about A$751 million.",
+    "source": 2
+   },
+   {
+    "date": "2021-06-11",
+    "event": "Federal Court approved first class-action settlement providing A$112 million.",
+    "source": 2
+   },
+   {
+    "date": "2023-07-07",
+    "event": "Royal Commission final report delivered and published.",
+    "source": 0
+   },
+   {
+    "date": "2025-07",
+    "event": "Parties agreed a further settlement of A$548.5 million in the appeal.",
+    "source": 2
+   },
+   {
+    "date": "2026-06-23",
+    "event": "Federal Court approved the settlement distribution scheme.",
+    "source": 2
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://ministers.pmc.gov.au/gallagher/2023/final-report-royal-commission-robodebt-scheme",
+    "title": "Final report of the Royal Commission into the Robodebt Scheme",
+    "publisher": "Australian Government, Ministers' media centre (Prime Minister and Cabinet portfolio)",
+    "type": "official_report",
+    "date": "2023-07-07",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:55:39.000Z",
+    "http_status": 200,
+    "supports": "Report delivery date; quoted Royal Commission finding; start in 2015; end in 2020; more than 500,000 victims.",
+    "quote": "Robodebt was a crude and cruel mechanism, neither fair nor legal, and it made many people feel like criminals."
+   },
+   {
+    "url": "https://www.apra.gov.au/sites/default/files/2024-02/Robodebt%20Royal%20Commision%20-%20Overview%20of%20Final%20Report.pdf",
+    "title": "Robodebt Royal Commission – Overview of Final Report",
+    "publisher": "Australian Prudential Regulation Authority",
+    "type": "official_report",
+    "date": "2024-02",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:55:37.000Z",
+    "http_status": 200,
+    "supports": "Summary of Royal Commission findings: inaccurate results, non-compliance with Social Security Act; income averaging; 2020 apology.",
+    "quote": null
+   },
+   {
+    "url": "https://gordonlegal.com.au/robodebt-class-action/",
+    "title": "Robodebt Class Action Appeal Settlement",
+    "publisher": "Gordon Legal (applicants' solicitors)",
+    "type": "press",
+    "date": "2025-11-23",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:55:36.000Z",
+    "http_status": 200,
+    "supports": "Class action history, settlement amounts and approval dates, refund and cancellation figures.",
+    "quote": null
+   }
+  ],
+  "related": [
+   {
+    "kind": "other",
+    "note": "Royal Commission report (official site could not be retrieved in this session)",
+    "url": "https://robodebt.royalcommission.gov.au/publications/report"
+   }
+  ],
+  "collector_confidence": "medium",
+  "review_note": "The Royal Commission report itself and the Federal Court judgments (Amato 2019; Prygodicz [2021] FCA 634) could not be retrieved (official sites blocked automated access); the finding is quoted from the Government's own statement. Settlement and refund figures rest on the applicants' law firm page only; whether the settlements were made without admission of liability was not verified."
+ },
+ {
+  "id": "IM-FEEA0C",
+  "key": "es-bosco-electricity-social-bonus-software",
+  "collector": "europe",
+  "title": "Spanish Supreme Court orders disclosure of BOSCO social-bonus software source code",
+  "case_name": "Tribunal Supremo, Sala de lo Contencioso-Administrativo, sentencia of 11 September 2025, recurso de casación 7878/2024",
+  "summary": "BOSCO is an application developed by the Spanish Ministry for the Ecological Transition that electricity companies use to check whether applicants qualify for the \"bono social\", a discount on electricity bills for vulnerable consumers. The foundation Civio, which says errors in the software led to eligible people being refused the aid, sought access to its source code from 2018 and was refused by the administration and lower courts. On 11 September 2025 the Supreme Court upheld Civio's appeal and ordered the administration to give it access to the source code.",
+  "what_the_system_did": "The application automatically verified, from data held by public bodies, whether an applicant met the legal conditions for the electricity social bonus and returned the result to the electricity company.",
+  "country": "ES",
+  "other_countries": [],
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "date_start": "2018",
+  "date_key": "2025-09-11",
+  "sector": "social_benefits",
+  "system_name": "BOSCO",
+  "system_type": "eligibility_or_entitlement_decision",
+  "ai_involved": "rule_based_automation",
+  "deployer": "Ministry for the Ecological Transition (Spain)",
+  "deployer_type": "public_body",
+  "developer": "Ministry for the Ecological Transition (Spain)",
+  "harm_types": [
+   "wrongful_denial_of_benefit_or_service",
+   "denial_of_due_process"
+  ],
+  "affected_groups": [
+   "applicants for the electricity social bonus"
+  ],
+  "protected_grounds": [
+   "socioeconomic_status"
+  ],
+  "people_affected": null,
+  "legal_status": "final_court_ruling",
+  "status_as_of": "2025-09-17",
+  "outcome": "Administration ordered to give Civio access to the BOSCO source code.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": "The administration argued that disclosing the source code was improper for reasons including intellectual property, protection of personal data and public security (as recorded in the judgment).",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2018",
+    "event": "Civio begins requesting the source code, according to Civio.",
+    "source": 2
+   },
+   {
+    "date": "2025-09-11",
+    "event": "Supreme Court judgment upholding the appeal in cassation.",
+    "source": 0
+   },
+   {
+    "date": "2025-09-17",
+    "event": "Judicial press office announces the judgment.",
+    "source": 1
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://coiiclm.org/wp-content/uploads/2025/09/sentencia-codigo-fuente-aplicacion-BOSCO.pdf",
+    "title": "Tribunal Supremo, Sala de lo Contencioso-Administrativo, sentencia de 11/09/2025, R. Casación 7878/2024 (copy)",
+    "publisher": "Tribunal Supremo (copy hosted by coiiclm.org)",
+    "type": "court_ruling",
+    "date": "2025-09-11",
+    "language": "es",
+    "retrieved_at": "2026-11-17T22:00:28.000Z",
+    "http_status": 200,
+    "supports": "The judgment: upholding of the appeal and the administration's arguments.",
+    "quote": null
+   },
+   {
+    "url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico",
+    "title": "El Tribunal Supremo condena a la Administración a facilitar a una Fundación Ciudadana el código fuente de la aplicación informática que acredita a los beneficiarios del bono social eléctrico",
+    "publisher": "Consejo General del Poder Judicial",
+    "type": "court_ruling",
+    "date": "2025-09-17",
+    "language": "es",
+    "retrieved_at": "2026-11-17T22:00:28.000Z",
+    "http_status": 200,
+    "supports": "Official announcement of the ruling and description of BOSCO.",
+    "quote": null
+   },
+   {
+    "url": "https://civio.es/novedades/2025/09/17/civio-abre-camino-en-la-transparencia-algoritmica-el-supremo-condena-al-gobierno-a-entregar-el-codigo-fuente-de-bosco/",
+    "title": "Civio abre camino en la transparencia algorítmica: el Supremo condena al Gobierno a entregar el código fuente de BOSCO",
+    "publisher": "Civio",
+    "type": "ngo_report",
+    "date": "2025-09-17",
+    "language": "es",
+    "retrieved_at": "2026-11-17T22:00:28.000Z",
+    "http_status": 200,
+    "supports": "Claimant's account: requests since 2018, alleged errors denying aid to eligible people.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "The Supreme Court ruling is about access to source code; the claim that software errors wrongly denied the bonus is Civio's (worded as such). Spanish-language sources; judgment copy from a third-party site, date taken from its header. date_start refers to the start of Civio's requests."
+ }
+]

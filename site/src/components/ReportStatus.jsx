@@ -44,7 +44,7 @@ export default class ReportStatus extends Component {
     const stage = r ? (r.status === 'published' || r.status === 'merged' || r.status === 'declined' ? 4 : STAGE[r.status] ?? 2) : 0;
     return (
       <div class="rs">
-        <section class="rs-back"><a href="/registry/">← About the aipolicy Registry</a></section>
+        <section class="rs-back"><a href="/registry/">← About the aipolicy Bias Registry</a></section>
         <section class="rs-wrap">
           <div class="rs-card">
             <div class="rs-eyebrow" style="margin-bottom:8px">{t.eyebrow}</div>

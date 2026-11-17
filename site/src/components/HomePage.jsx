@@ -330,6 +330,7 @@ export default class HomePage extends Component {
           <p style="font-size:10.5px; color:#4A4F5C; margin:0; border-top:1px solid #DCD6C8; padding-top:6px;">Source:{" "}{v.activeCase?.source}</p>{" "}
         </div>{" "}
       </div>{" "}
+      <p data-incident-map-link style="position:relative; z-index:2; text-align:center; margin:8px 0 30px;"><a href={P.problem.incidentMap.href} class="hv-home-imlink" style="display:inline-block; padding:6px 0; font-size:14.5px; font-weight:700; color:#161A22; text-decoration:underline; text-decoration-color:#B23B2E; text-decoration-thickness:2px; text-underline-offset:5px;">{P.problem.incidentMap.link}{" "}<span aria-hidden="true">→</span></a></p>{" "}
     </div>{" "}
   </section>{" "}
 

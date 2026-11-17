@@ -68,8 +68,9 @@ It runs these commands inside the `api` container, in this order (you can also r
 | 1 | `node dist/intel/snapshot.js` | Imports the research snapshot `api/data/snapshot-2026-11` as proposals (538). Nothing is public yet. |
 | 2 | `node dist/intel/verify-export.js import` | Loads the stored source checks for that snapshot (3 runs, 1,033 source checks, 611 decisions) with their original dates. No web requests, no AI. |
 | 3 | `node dist/intel/snapshot-publish.js` | Publishes the entries whose source check passed. The rest (23 at the time of writing) stay in the admin panel for an editor. |
-| 4 | `node dist/experiments/import-study-cli.js data/studies/module-2-conjoint.json --by "Your Name"` | Creates the study "AI tools in welfare offices" as a **draft**. |
-| 5 | `node dist/experiments/import-study-cli.js data/studies/module-3-inbox.json --by "Your Name"` | Creates the study "Administrative decision-making in social assistance: an inbox task" as a **draft**. |
+| 4 | `node dist/algorithms/import.js` | Loads the Global Algorithm Register, the Hub's second database, from `api/data/algorithm-register/snapshot-2026-11` (9,821 systems, 77 sources of which 36 hold systems) and writes its Excel export to the storage volume. No web requests, no AI. |
+| 5 | `node dist/experiments/import-study-cli.js data/studies/module-2-conjoint.json --by "Your Name"` | Creates the study "AI tools in welfare offices" as a **draft**. |
+| 6 | `node dist/experiments/import-study-cli.js data/studies/module-3-inbox.json --by "Your Name"` | Creates the study "Administrative decision-making in social assistance: an inbox task" as a **draft**. |
 
 Every step can be repeated safely: what is already there is skipped. The studies are never launched from the command line. In the admin panel (Research → Experiments) each one needs its texts confirmed, a review by a second person and a launch. Module 2 has **no hypotheses** in its file: they must be written before it can be sent for review (`docs/STUDY-MODULE-2.md`).
 
@@ -98,6 +99,7 @@ Settings that `setup.sh` writes to `deploy/.env`: the database address, the doma
 | Intelligence Hub crawler and queue (`hub`, `hub-schedule`) | every 5 and 30 minutes | Admin → Intelligence Hub → Crawler |
 | Hub re-check of published records (`hub-recheck`) | Sundays 04:15 | Admin → Intelligence Hub |
 | **Hub monthly run** (`hub-monthly`) | day 1 of the month, 00:00 | Admin → Intelligence Hub → Monthly run |
+| **Algorithm Register refresh** (`register-monthly`) | day 1 of the month, 00:00 (the Hub monthly run's schedule) | Admin → Intelligence Hub → Algorithm Register |
 | AIPolicy Weekly (`weekly`) | prepared Mondays 05:00, sent 08:00 **only if an admin approved it** | Admin → AIPolicy Weekly |
 | Reader e-mail updates, study invitations | hourly / every minute | Admin → Audience |
 | Registry pulse | every other Monday 06:00 | Admin → Bias Reports |

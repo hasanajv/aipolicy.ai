@@ -1,11 +1,12 @@
 ---
-// The Intelligence Hub's front page: the database dashboard, in the site's paper-and-ink design.
-// Every figure is read from the public API when the page opens (/v1/intel/stats and /v1/intel/dashboard).
+// The Intelligence Hub's entrance: two large panels, one per database, and the living-database note. The two
+// databases are separate: the Global AI Law & Standards Database (/intelligence-hub/law-and-standards/, the dashboard
+// that used to be on this address) and the Global Algorithm Register (/intelligence-hub/algorithm-register/).
 import HubShell from '../components/hub/HubShell.astro';
-import HubDashboard from '../components/hub/HubDashboard.jsx';
-import T from '../content/hub/ui.json';
-const L = T.landing;
+import HubEntrance from '../components/hub/HubEntrance.jsx';
+import U from '../content/hub/ui-register.json';
+const E = U.entrance;
 ---
-<HubShell landing title="aipolicy Intelligence Hub" lede={L.lede} section="" pageTitle={"aipolicy Intelligence Hub — Global AI Law & Standards Database"} description={L.description}>
-  <HubDashboard client:load />
+<HubShell entrance title="aipolicy Intelligence Hub" lede={E.lede} section="" pageTitle={E.pageTitle} description={E.description}>
+  <HubEntrance client:load />
 </HubShell>

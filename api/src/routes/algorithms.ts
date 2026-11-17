@@ -1,0 +1,433 @@
+// Public API of the Global Algorithm Register (/v1/algorithms): the second database of the Intelligence Hub.
+// Read-only. Contract: docs/ALGORITHM-REGISTER.md. Every statement is parameterised; column names used for sorting and
+// grouping come from fixed lists in this file, never from the request.
+//
+// What is counted: a system that was withdrawn from its source is kept in the database and can be opened by its id,
+// but it is not part of the totals or of a list unless the request asks for it (withdrawn=include|only).
+// An entry an admin has HIDDEN (for example after a complaint) is left out of everything here: every statement reads
+// systems through VISIBLE (s.hidden_at IS NULL), and by its id it answers 404.
+import { Hono } from 'hono';
+import type { Deps, Env } from '../app.js';
+import type { Db } from '../db.js';
+import { hit } from '../ratelimit.js';
+import { fileResponse } from '../intel/archive.js';
+import { monthlySettings, nextScheduled } from '../intel/monthly.js';
+import { KINDS, ENUMS, LEVELS, STATUSES, POLICY_AREAS, FUNCTIONS, TECHNOLOGIES, AUTOMATION_LEVELS, YES_NO, BODY_TYPES, DEVELOPER_TYPES, BASES, CHANGE_TYPES, CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS,
+  SPEC_FIELDS, countryName, kindLabel, labelOf, languageName } from '../algorithms/constants.js';
+import { guardFormula } from '../algorithms/merge.js';
+import { currentSnapshot } from '../algorithms/store.js';
+import { ensureWorkbook, exportRow, workbookName } from '../algorithms/workbook.js';
+
+const PAGE = 25, PAGE_MAX = 100;
+const VISIBLE = 's.hidden_at IS NULL';
+const LIVE = `s.withdrawn_at IS NULL AND ${VISIBLE}`;
+const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
+const pct = (n: number, d: number) => (d ? Math.round((1000 * n) / d) / 10 : 0);
+const likeOf = (q: string) => `%${q.replace(/[%_\\]/g, (m) => '\\' + m)}%`;
+const tsQuery = (q: string) => q.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter((w) => w.length > 1).slice(0, 10).map((w) => `${w}:*`).join(' & ') || null;
+const csvCell = (v: unknown) => { const x = guardFormula(v == null ? '' : String(v)); return /[",\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
+const list = (s: string | undefined, re: RegExp, max = 30) => (s ? [...new Set(s.split(',').map((x) => x.trim()).filter((x) => re.test(x)))].slice(0, max) : []);
+const CODE = /^[a-z_]{2,40}$/;
+
+// ---------------------------------------------------------------- filters of /systems and /export.csv
+/** Request parameter → column. The enum filters take one code or several separated by commas. */
+const ENUM_FILTERS: Record<string, string> = { kind: 's.kind', level: 's.level', status: 's.status', policy_area: 's.policy_area', function: 's.function', technology: 's.technology', role: 's.automation_level',
+  personal_data: 's.personal_data', impact_assessment: 's.impact_assessment' };
+const FACETS: Record<string, { col: string; labels?: Record<string, string> }> = {
+  country: { col: 's.jurisdiction' }, kind: { col: 's.kind' }, level: { col: 's.level', labels: LEVELS }, status: { col: 's.status', labels: STATUSES }, policy_area: { col: 's.policy_area', labels: POLICY_AREAS },
+  function: { col: 's.function', labels: FUNCTIONS }, technology: { col: 's.technology', labels: TECHNOLOGIES }, role: { col: 's.automation_level', labels: AUTOMATION_LEVELS },
+  personal_data: { col: 's.personal_data', labels: YES_NO }, impact_assessment: { col: 's.impact_assessment', labels: YES_NO }, source: { col: 's.source_id' },
+};
+/** Sort key → ORDER BY expression (the direction is added from a fixed pair). */
+const SORTS: Record<string, string> = {
+  name: 'lower(s.name_original)', public_body: 'lower(s.public_body)', country: 's.jurisdiction', status: 's.status', start_date: 's.start_date', kind: 's.kind', source: 's.source_id', level: 's.level',
+  policy_area: 's.policy_area', function: 's.function', technology: 's.technology', updated: 's.source_updated', retrieved: 's.retrieved_at',
+};
+
+type Query = Record<string, string | undefined>;
+interface Built { where: string; params: unknown[]; ts: number | null }
+/** The WHERE clause for a set of request filters. `skip` leaves one filter out (a facet counts without its own filter). */
+function build(q: Query, skip?: string): Built {
+  const where: string[] = [VISIBLE], params: unknown[] = [];
+  const p = (v: unknown) => { params.push(v); return `$${params.length}`; };
+  const withdrawn = q.withdrawn === 'include' || q.withdrawn === 'only' ? q.withdrawn : 'exclude';
+  if (withdrawn === 'exclude') where.push('s.withdrawn_at IS NULL');
+  if (withdrawn === 'only') where.push('s.withdrawn_at IS NOT NULL');
+  let ts: number | null = null;
+  const text = q.q?.trim().slice(0, 120);
+  if (text && text.length >= 2) {
+    const like = p(likeOf(text));
+    const words = tsQuery(text);
+    const or = [`s.name_original ILIKE ${like}`, `s.name_en ILIKE ${like}`, `s.public_body ILIKE ${like}`, `s.id = upper(${p(text)})`];
+    if (words) { or.unshift(`s.search @@ to_tsquery('simple', ${p(words)})`); ts = params.length; }
+    where.push(`(${or.join(' OR ')})`);
+  }
+  const countries = list(q.country?.toUpperCase(), /^[A-Z]{2}$/);
+  if (countries.length && skip !== 'country') where.push(`s.jurisdiction = ANY(${p(countries)}::text[])`);
+  for (const [name, col] of Object.entries(ENUM_FILTERS)) {
+    const vals = list(q[name], CODE);
+    if (vals.length && skip !== name) where.push(`${col} = ANY(${p(vals)}::text[])`);
+  }
+  const sources = list(q.source, /^[a-z0-9-]{2,60}$/);
+  if (sources.length && skip !== 'source') where.push(`s.source_id = ANY(${p(sources)}::text[])`);
+  const body = q.body?.trim().slice(0, 900);
+  if (body) where.push(`lower(s.public_body) = lower(${p(body)})`);
+  const language = list(q.language?.toLowerCase(), /^[a-z]{2}$/);
+  if (language.length) where.push(`s.language = ANY(${p(language)}::text[])`);
+  const yf = Number(q.year_from), yt = Number(q.year_to);
+  if (q.year_from && Number.isInteger(yf)) where.push(`s.start_year >= ${p(yf)}`);
+  if (q.year_to && Number.isInteger(yt)) where.push(`s.start_year <= ${p(yt)}`);
+  return { where: where.length ? where.join(' AND ') : 'true', params, ts };
+}
+/** Unknown values in a request are an error, not silently ignored: a typo must not look like "no filter". */
+function invalid(q: Query): string | null {
+  const bad = (name: string, re: RegExp) => q[name] !== undefined && q[name] !== '' && q[name]!.split(',').some((x) => !re.test(x.trim()));
+  if (bad('country', /^[A-Za-z]{2}$/)) return 'country';
+  for (const name of Object.keys(ENUM_FILTERS)) if (bad(name, CODE)) return name;
+  if (bad('source', /^[a-z0-9-]{2,60}$/)) return 'source';
+  if (bad('language', /^[A-Za-z]{2}$/)) return 'language';
+  for (const y of ['year_from', 'year_to']) if (q[y] !== undefined && q[y] !== '' && !/^\d{4}$/.test(q[y]!)) return y;
+  if (q.sort !== undefined && q.sort !== '' && q.sort !== 'relevance' && !SORTS[q.sort]) return 'sort';
+  if (q.dir !== undefined && q.dir !== '' && !['asc', 'desc'].includes(q.dir)) return 'dir';
+  if (q.withdrawn !== undefined && q.withdrawn !== '' && !['exclude', 'include', 'only'].includes(q.withdrawn)) return 'withdrawn';
+  for (const n of ['page', 'pageSize']) if (q[n] !== undefined && q[n] !== '' && !/^\d{1,6}$/.test(q[n]!)) return n;
+  return null;
+}
+
+// ---------------------------------------------------------------- shapes
+const LIST_COLS = `s.id, s.kind, s.jurisdiction, s.level, s.subnational_unit, s.public_body, s.name_original, s.name_en, s.status, s.start_date, s.policy_area, s.function, s.technology, s.automation_level,
+  s.source_id, src.name AS source_name, s.language, s.withdrawn_at`;
+const listItem = (r: any) => ({
+  id: r.id, kind: r.kind, country: r.jurisdiction, country_name: countryName(r.jurisdiction), level: r.level, subnational_unit: r.subnational_unit, public_body: r.public_body, name: r.name_original, name_en: r.name_en,
+  status: r.status, start_date: r.start_date, policy_area: r.policy_area, function: r.function, technology: r.technology, role: r.automation_level, source_id: r.source_id, source_name: r.source_name, language: r.language,
+  withdrawn_at: iso(r.withdrawn_at),
+  labels: { kind: kindLabel(r.kind), level: labelOf(LEVELS, r.level), status: labelOf(STATUSES, r.status), policy_area: labelOf(POLICY_AREAS, r.policy_area), function: labelOf(FUNCTIONS, r.function),
+    technology: labelOf(TECHNOLOGIES, r.technology), role: labelOf(AUTOMATION_LEVELS, r.automation_level) },
+});
+const coded = (labels: Record<string, string>, rows: { code: string; n: number }[]) => rows.map((r) => ({ code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n }));
+const sourceItem = (s: any) => ({
+  id: s.id, name: s.name, owner: s.owner, country: s.jurisdiction, country_name: /^[A-Z]{2}$/.test(s.jurisdiction ?? '') ? countryName(s.jurisdiction) : s.jurisdiction, level: s.level, kind: s.kind, kind_label: kindLabel(s.kind),
+  ingested: s.ingested, not_ingested_reason: s.not_ingested_reason, licence: s.licence, mandate: s.mandate, url: s.url, data_url: s.data_url, format: s.format, first_published: s.first_published,
+  update_frequency_stated: s.update_frequency_stated, entries_in_source: s.entries_in_source, entries: s.n ?? 0, withdrawn: s.withdrawn ?? 0, machine_readable: s.machine_readable,
+  automation_feasibility: s.automation_feasibility, refresh_mode: s.refresh_mode, last_refreshed: iso(s.last_refreshed), last_refresh_status: s.last_refresh_status, last_refresh_error: s.last_refresh_error,
+  last_refresh_snapshot: s.last_refresh_snapshot, retrieved_at: iso(s.retrieved_at), fields_available: s.fields_available, notes: s.notes,
+});
+const SOURCES_SQL = `SELECT src.*, x.n, x.withdrawn FROM algo_sources src
+  LEFT JOIN (SELECT source_id, count(*) FILTER (WHERE withdrawn_at IS NULL)::int AS n, count(*) FILTER (WHERE withdrawn_at IS NOT NULL)::int AS withdrawn FROM algo_systems WHERE hidden_at IS NULL GROUP BY 1) x ON x.source_id = src.id`;
+const coverageItem = (r: any) => ({ country: /^[A-Z]{2}$/.test(r.country) ? countryName(r.country) : r.country, iso2: r.iso2, unit: r.unit, level: r.level, status: r.status, result: r.result, register_name: r.register_name, url: r.url,
+  legal_mandate: r.legal_mandate, entries: r.entries, notes: r.notes, ...(r.extra ?? {}) });
+const landscapeItem = (r: any) => ({ name: r.name, owner: r.owner, country: r.country, level: r.level, status: r.status, year_started: r.year_started, mandatory_or_voluntary: r.mandatory_or_voluntary,
+  legal_or_policy_mandate: r.legal_or_policy_mandate, approx_entries: r.approx_entries, machine_readable: r.machine_readable, licence: r.licence, url: r.url, evidence_url: r.evidence_url, notes: r.notes });
+const CHANGE_SQL = `SELECT ch.id AS change_id, ch.snapshot, ch.change, ch.fields, ch.created_at, s.id, s.name_original, s.public_body, s.jurisdiction, s.kind, s.source_id, src.name AS source_name
+  FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL JOIN algo_sources src ON src.id = s.source_id`;
+const changeItem = (r: any) => ({ id: r.id, name: r.name_original, public_body: r.public_body, country: r.jurisdiction, country_name: countryName(r.jurisdiction), kind: r.kind, change: r.change, snapshot: r.snapshot,
+  fields: (r.fields ?? []).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })), source_id: r.source_id, source_name: r.source_name, date: iso(r.created_at) });
+
+// ---------------------------------------------------------------- breakdowns shared by the dashboard, a country and a source
+/** `scope` is a WHERE fragment over alias s with its parameters. */
+async function breakdowns(db: Db, scope: string, params: unknown[]) {
+  const group = async (col: string) => (await db.query<{ code: string; n: number }>(`SELECT ${col} AS code, count(*)::int AS n FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows;
+  const derived = async (col: string, basis: string, labels: Record<string, string>) => (await db.query<any>(`SELECT ${col} AS code, count(*)::int AS n, count(*) FILTER (WHERE ${basis} = 'source_field')::int AS from_source,
+    count(*) FILTER (WHERE ${basis} = 'rule')::int AS by_rule FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows
+    .map((r) => ({ code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n, from_source: r.from_source, by_rule: r.by_rule }));
+  const years = (await db.query<{ year: number | null; n: number }>(`SELECT s.start_year AS year, count(*)::int AS n FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 1`, params)).rows;
+  return {
+    by_kind: (await group('s.kind')).map((r) => ({ code: r.code, label: kindLabel(r.code) ?? r.code, n: r.n })),
+    by_level: coded(LEVELS, await group('s.level')),
+    by_status: coded(STATUSES, await group('s.status')),
+    by_policy_area: await derived('s.policy_area', 's.policy_area_basis', POLICY_AREAS),
+    by_function: await derived('s.function', 's.function_basis', FUNCTIONS),
+    by_technology: await derived('s.technology', 's.technology_basis', TECHNOLOGIES),
+    by_role: await derived('s.automation_level', 's.automation_basis', AUTOMATION_LEVELS),
+    by_year: years.filter((y) => y.year != null).map((y) => ({ year: y.year!, n: y.n })),
+    undated: years.find((y) => y.year == null)?.n ?? 0,
+  };
+}
+async function transparency(db: Db, scope: string, params: unknown[]) {
+  const t = (await db.query<any>(`SELECT count(*)::int AS total,
+      count(*) FILTER (WHERE s.impact_assessment <> 'not_stated')::int AS impact_assessment_stated,
+      count(*) FILTER (WHERE s.personal_data <> 'not_stated')::int AS personal_data_stated,
+      count(*) FILTER (WHERE s.human_oversight_original IS NOT NULL)::int AS human_oversight_text,
+      count(*) FILTER (WHERE s.legal_basis_original IS NOT NULL)::int AS legal_basis_text,
+      count(*) FILTER (WHERE s.src_risk_label IS NOT NULL)::int AS risk_label,
+      count(*) FILTER (WHERE s.developer IS NOT NULL)::int AS developer_stated
+    FROM algo_systems s WHERE ${scope}`, params)).rows[0];
+  const { total, ...rest } = t;
+  return Object.fromEntries(Object.entries(rest).map(([k, n]) => [k, { n: n as number, pct: pct(n as number, total) }]));
+}
+const topBodies = async (db: Db, scope: string, params: unknown[], limit: number) => (await db.query<any>(`SELECT s.jurisdiction, min(s.public_body) AS name, count(*)::int AS n FROM algo_systems s WHERE ${scope}
+  GROUP BY s.jurisdiction, s.body_norm ORDER BY 3 DESC, 2 LIMIT ${limit}`, params)).rows.map((r) => ({ country: r.jurisdiction, country_name: countryName(r.jurisdiction), name: r.name, n: r.n }));
+
+// The texts of /methodology. They restate the register's own rules (data specification and codebook); the limits are
+// the wording of the Excel deliverable's "What it is not" section.
+const LIMITS = [
+  'It is not a list of all algorithms governments use. It contains only what public bodies have chosen, or been required, to declare. A country with many rows is a country that publishes more, not necessarily one that uses more. Bodies exempt from declaring (for example defence and intelligence) are absent.',
+  'Text in the "as published" fields is copied from the official source in its original language and has not been translated or edited. An empty field means the source does not state it; nothing was guessed.',
+  'Fields marked "derived" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a "basis": source_field (mapped from the source\'s own category), rule (keyword rule on the source text) or not_coded. They have not been checked row by row by a person.',
+  'The same system can appear twice when two sources list it (for example a city register and a national one). Such rows are flagged as possibly the same system, not removed.',
+  'Risk and impact labels are each source\'s own wording. Labels from different sources are not comparable.',
+  'Sources without an automatic monthly download are carried forward as they were last retrieved; each source shows its retrieval date.',
+];
+const DERIVED_RULES = [
+  { field: 'policy_area', rule: 'If the source\'s own category label maps to an area, the first such label is used (basis: source_field). Otherwise keyword rules on the source text: the area with the most distinct matching keywords wins; ties follow a fixed order. No keyword: not_coded.' },
+  { field: 'function', rule: 'Keyword rules on the source text, tried in a fixed order; the first rule with a matching keyword wins. Where a source has its own task label that maps, that label is used (basis: source_field). No keyword: not_coded.' },
+  { field: 'technology', rule: 'Every technology family with a matching keyword is collected, then a fixed precedence applies: generative AI, computer vision, natural language processing, robotic process automation, machine learning, statistical model, rule-based. Rule-based together with a learning family gives "mixed". A phrase that negates learning (for example "not self-learning") does not count as learning. No keyword: not_stated.' },
+  { field: 'automation_level', rule: 'Only from explicit statements in the source (a dedicated field, or wording such as "fully automated" or "a person decides"). Negated statements are checked first. No explicit statement: not_stated.' },
+  { field: 'status', rule: 'Mapped from the source\'s own status wording by a fixed table; the source wording is kept next to it. No mapping: not_stated.' },
+  { field: 'impact_assessment, personal_data', rule: 'yes or no only where the source has an explicit field; otherwise not_stated.' },
+];
+
+export function algorithmRoutes(deps: Deps) {
+  const { db } = deps;
+  const app = new Hono<Env>();
+  const cache = (c: any, s = 300) => c.header('Cache-Control', `public, max-age=${s}`);
+  const clock = async () => {
+    const snap = await currentSnapshot(db);
+    const settings = await monthlySettings(db);
+    return { snapshot: snap?.id ?? null, data_as_of: iso(snap?.data_as_of), next_update: iso(nextScheduled(new Date(), settings)), schedule: { day: settings.day, hour_utc: settings.hour, enabled: settings.enabled } };
+  };
+  const kindScope = (kind: string | undefined) => {
+    const kinds = list(kind, CODE);
+    return kinds.length ? { scope: `${LIVE} AND s.kind = ANY($1::text[])`, params: [kinds] as unknown[] } : { scope: LIVE, params: [] as unknown[] };
+  };
+  const countryRows = async (scope: string, params: unknown[]) => (await db.query<any>(`SELECT s.jurisdiction AS code, count(*)::int AS n, count(*) FILTER (WHERE s.kind = 'official_register')::int AS official,
+      count(*) FILTER (WHERE s.level = 'national')::int AS national, count(*) FILTER (WHERE s.level = 'regional')::int AS regional, count(*) FILTER (WHERE s.level = 'local')::int AS local,
+      count(*) FILTER (WHERE s.level NOT IN ('national','regional','local'))::int AS other, count(DISTINCT s.body_norm)::int AS bodies, count(DISTINCT s.source_id)::int AS sources
+    FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows.map((r) => ({ code: r.code, name: countryName(r.code), n: r.n, official: r.official, national: r.national, regional: r.regional,
+      local: r.local, other: r.other, bodies: r.bodies, sources: r.sources }));
+
+  // ---------------------------------------------------------------- meta
+  app.get('/meta', async (c) => {
+    const k = await clock();
+    cache(c);
+    return c.json({ ...k,
+      kinds: Object.entries(KINDS).map(([code, v]) => ({ code, label: v.label, definition: v.definition })),
+      enums: Object.fromEntries(Object.entries({ ...ENUMS, kind: Object.fromEntries(Object.entries(KINDS).map(([code, v]) => [code, v.label])) })
+        .map(([name, labels]) => [name, Object.entries(labels).map(([code, label]) => ({ code, label }))])),
+      fields: Object.fromEntries(SPEC_FIELDS.map((f) => [f, FIELD_LABELS[f] ?? f])),
+      sorts: ['relevance', ...Object.keys(SORTS)], page_size: { default: PAGE, max: PAGE_MAX },
+      downloads: { dataset: '/v1/algorithms/dataset', csv: '/v1/algorithms/export.csv' },
+      note: 'The register shows what public bodies declare, not everything they use. No AI is used to build or refresh it.' });
+  });
+
+  // ---------------------------------------------------------------- dashboard, map
+  app.get('/dashboard', async (c) => {
+    const kq = c.req.query('kind');
+    if (kq && kq.split(',').some((x) => !KINDS[x.trim()])) return c.json({ error: 'invalid', field: 'kind' }, 400);
+    const { scope, params } = kindScope(kq);
+    const k = await clock();
+    const totals = (await db.query<any>(`SELECT count(*)::int AS systems, count(*) FILTER (WHERE s.kind = 'official_register')::int AS official_entries, count(DISTINCT s.jurisdiction)::int AS countries,
+      count(DISTINCT s.source_id)::int AS sources, count(DISTINCT (s.jurisdiction, s.body_norm))::int AS public_bodies, count(*) FILTER (WHERE s.possible_duplicate_of IS NOT NULL)::int AS possible_duplicates
+      FROM algo_systems s WHERE ${scope}`, params)).rows[0];
+    const extra = (await db.query<any>(`SELECT (SELECT count(*)::int FROM algo_sources) AS sources_listed, (SELECT count(*)::int FROM algo_systems WHERE withdrawn_at IS NOT NULL AND hidden_at IS NULL) AS withdrawn`)).rows[0];
+    const topSources = (await db.query<any>(`SELECT src.id, src.name, src.kind, src.jurisdiction AS country, count(*)::int AS n FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${scope}
+      GROUP BY src.id, src.name, src.kind, src.jurisdiction ORDER BY 5 DESC, 1 LIMIT 12`, params)).rows.map((r) => ({ ...r, kind_label: kindLabel(r.kind) }));
+    const changes = (await db.query<any>(`${CHANGE_SQL} ORDER BY ch.id DESC LIMIT 10`)).rows.map(changeItem);
+    cache(c);
+    return c.json({ snapshot: k.snapshot, data_as_of: k.data_as_of, next_update: k.next_update, kind: list(kq, CODE),
+      totals: { ...totals, ...extra }, ...(await breakdowns(db, scope, params)),
+      by_country: (await countryRows(scope, params)).map(({ code, name, n, official }) => ({ code, name, n, official })),
+      top_sources: topSources, top_bodies: await topBodies(db, scope, params, 15), transparency: await transparency(db, scope, params), latest_changes: changes });
+  });
+
+  app.get('/map', async (c) => {
+    const kq = c.req.query('kind');
+    if (kq && kq.split(',').some((x) => !KINDS[x.trim()])) return c.json({ error: 'invalid', field: 'kind' }, 400);
+    const { scope, params } = kindScope(kq);
+    cache(c);
+    return c.json({ items: (await countryRows(scope, params)).map(({ code, name, n, official }) => ({ code, name, n, official })) });
+  });
+
+  // ---------------------------------------------------------------- systems
+  app.get('/systems', async (c) => {
+    const q = c.req.query() as Query;
+    const bad = invalid(q);
+    if (bad) return c.json({ error: 'invalid', field: bad }, 400);
+    if (!(await hit(db, deps.cfg.hashSecret, 'algo-systems', c.get('clientKey'), 240, 10))) return c.json({ error: 'rate_limited' }, 429);
+    const pageSize = Math.min(PAGE_MAX, Math.max(1, Number(q.pageSize) || PAGE));
+    const page = Math.max(1, Number(q.page) || 1);
+    const b = build(q);
+    const dir = q.dir === 'desc' ? 'DESC' : 'ASC';
+    const sort = q.sort && SORTS[q.sort] ? q.sort : null;
+    const order = sort ? `${SORTS[sort]} ${dir} NULLS LAST, lower(s.name_original), s.id`
+      : b.ts ? `ts_rank(s.search, to_tsquery('simple', $${b.ts})) DESC, lower(s.name_original), s.id` : `s.jurisdiction, lower(s.name_original), s.id`;
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems s WHERE ${b.where}`, b.params)).rows[0]!.n;
+    const items = (await db.query<any>(`SELECT ${LIST_COLS} FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, b.params)).rows;
+    const facets: Record<string, { code: string; label: string; n: number }[]> = {};
+    if (q.facets !== '0') {
+      const names = new Map((await db.query<{ id: string; name: string }>(`SELECT id, name FROM algo_sources WHERE ingested`)).rows.map((r) => [r.id, r.name]));
+      for (const [name, f] of Object.entries(FACETS)) {
+        const fb = build(q, name);
+        const rows = (await db.query<{ code: string; n: number }>(`SELECT ${f.col} AS code, count(*)::int AS n FROM algo_systems s WHERE ${fb.where} GROUP BY 1 ORDER BY 2 DESC, 1`, fb.params)).rows;
+        facets[name] = rows.map((r) => ({ code: r.code, n: r.n, label: name === 'country' ? countryName(r.code) : name === 'kind' ? kindLabel(r.code) ?? r.code : name === 'source' ? names.get(r.code) ?? r.code : labelOf(f.labels!, r.code) ?? r.code }));
+      }
+    }
+    cache(c);
+    return c.json({ total, page, pageSize, pages: Math.ceil(total / pageSize), sort: sort ?? (b.ts ? 'relevance' : 'country'), dir: dir.toLowerCase(), items: items.map(listItem), facets });
+  });
+
+  app.get('/systems/:id', async (c) => {
+    const id = c.req.param('id').toUpperCase();
+    if (!/^AR-[0-9A-F]{6,16}$/.test(id)) return c.json({ error: 'not_found' }, 404);
+    const r = (await db.query<any>(`SELECT s.*, src.name AS source_name, src.owner AS source_owner, src.licence AS source_licence, src.url AS source_url, src.refresh_mode, src.last_refreshed, src.last_refresh_status
+      FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE s.id = $1 AND ${VISIBLE}`, [id])).rows[0];
+    if (!r) return c.json({ error: 'not_found' }, 404);
+    const dups = (await db.query<any>(`SELECT s.id, s.name_original, s.public_body, s.kind, s.source_id, src.name AS source_name, s.withdrawn_at FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id
+      WHERE (s.id = $2 OR s.possible_duplicate_of = $1) AND ${VISIBLE} ORDER BY s.id`, [id, r.possible_duplicate_of])).rows;
+    const history = (await db.query<any>(`SELECT ch.snapshot, ch.change, ch.fields, ch.created_at FROM algo_changes ch WHERE ch.system_id = $1 ORDER BY ch.id DESC`, [id])).rows;
+    cache(c);
+    return c.json({
+      id: r.id, kind: r.kind, kind_label: kindLabel(r.kind), country: r.jurisdiction, country_name: countryName(r.jurisdiction), name: r.name_original, role: r.automation_level,
+      ...Object.fromEntries(SPEC_FIELDS.map((f) => [f, f === 'retrieved_at' ? iso(r[f]) : r[f] ?? null])),
+      language_name: languageName(r.language),
+      labels: { kind: kindLabel(r.kind), level: labelOf(LEVELS, r.level), public_body_type: labelOf(BODY_TYPES, r.public_body_type), status: labelOf(STATUSES, r.status), developer_type: labelOf(DEVELOPER_TYPES, r.developer_type),
+        impact_assessment: labelOf(YES_NO, r.impact_assessment), personal_data: labelOf(YES_NO, r.personal_data), policy_area: labelOf(POLICY_AREAS, r.policy_area), policy_area_basis: labelOf(BASES, r.policy_area_basis),
+        function: labelOf(FUNCTIONS, r.function), function_basis: labelOf(BASES, r.function_basis), technology: labelOf(TECHNOLOGIES, r.technology), technology_basis: labelOf(BASES, r.technology_basis),
+        automation_level: labelOf(AUTOMATION_LEVELS, r.automation_level), automation_basis: labelOf(BASES, r.automation_basis) },
+      source: { id: r.source_id, name: r.source_name, owner: r.source_owner, licence: r.source_licence, url: r.source_url, kind: r.kind, refresh_mode: r.refresh_mode, last_refreshed: iso(r.last_refreshed), last_refresh_status: r.last_refresh_status },
+      possible_duplicates: dups.map((d) => ({ id: d.id, name: d.name_original, public_body: d.public_body, kind: d.kind, kind_label: kindLabel(d.kind), source_id: d.source_id, source_name: d.source_name, withdrawn_at: iso(d.withdrawn_at) })),
+      first_seen: r.first_seen, last_seen: r.last_seen, withdrawn_at: iso(r.withdrawn_at),
+      history: history.map((h) => ({ snapshot: h.snapshot, change: h.change, date: iso(h.created_at), fields: (h.fields ?? []).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })) })),
+    });
+  });
+
+  // ---------------------------------------------------------------- countries
+  app.get('/countries', async (c) => { cache(c); return c.json(await countryRows(LIVE, [])); });
+
+  app.get('/countries/:code', async (c) => {
+    const code = c.req.param('code').toUpperCase();
+    if (!/^[A-Z]{2}$/.test(code)) return c.json({ error: 'not_found' }, 404);
+    const scope = `${LIVE} AND s.jurisdiction = $1`, params = [code];
+    const row = (await countryRows(scope, params))[0];
+    const coverage = (await db.query<any>(`SELECT * FROM algo_coverage WHERE iso2 = $1 ORDER BY position`, [code])).rows;
+    if (!row && !coverage.length) return c.json({ error: 'not_found' }, 404);
+    const sources = (await db.query<any>(`${SOURCES_SQL} WHERE src.id IN (SELECT DISTINCT source_id FROM algo_systems s WHERE s.jurisdiction = $1 AND ${VISIBLE}) OR src.jurisdiction = $1 ORDER BY x.n DESC NULLS LAST, src.name`, [code])).rows;
+    const landscape = (await db.query<any>(`SELECT * FROM algo_landscape WHERE country = $1 OR country = $2 ORDER BY position`, [code, countryName(code)])).rows;
+    const official = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems s WHERE ${scope} AND s.kind = 'official_register'`, params)).rows[0]!.n;
+    cache(c);
+    return c.json({ code, name: countryName(code),
+      totals: { systems: row?.n ?? 0, official_entries: official, public_bodies: row?.bodies ?? 0, sources: row?.sources ?? 0, national: row?.national ?? 0, regional: row?.regional ?? 0, local: row?.local ?? 0, other: row?.other ?? 0 },
+      ...(await breakdowns(db, scope, params)), transparency: await transparency(db, scope, params),
+      sources: sources.map(sourceItem), top_bodies: (await topBodies(db, scope, params, 20)).map(({ name, n }) => ({ name, n })),
+      coverage: coverage.map(coverageItem), landscape: landscape.map(landscapeItem) });
+  });
+
+  // ---------------------------------------------------------------- sources
+  app.get('/sources', async (c) => {
+    const rows = (await db.query<any>(`${SOURCES_SQL} ORDER BY src.ingested DESC, x.n DESC NULLS LAST, src.position`)).rows;
+    const n = (f: (s: any) => boolean) => rows.filter(f).length;
+    cache(c);
+    return c.json({ totals: { listed: rows.length, ingested: n((s) => s.ingested), not_ingested: n((s) => !s.ingested), automatic: n((s) => s.refresh_mode === 'automatic'), manual: n((s) => s.refresh_mode === 'manual') },
+      items: rows.map(sourceItem) });
+  });
+
+  app.get('/sources/:id', async (c) => {
+    const id = c.req.param('id');
+    if (!/^[a-z0-9-]{2,60}$/.test(id)) return c.json({ error: 'not_found' }, 404);
+    const s = (await db.query<any>(`${SOURCES_SQL} WHERE src.id = $1`, [id])).rows[0];
+    if (!s) return c.json({ error: 'not_found' }, 404);
+    const scope = `${LIVE} AND s.source_id = $1`, params = [id];
+    const total = s.n ?? 0;
+    const fill = total ? (await db.query<any>(`SELECT ${['description_original', 'start_date', 'developer', 'src_risk_label', 'human_oversight_original', 'legal_basis_original', 'src_category', 'name_en']
+      .map((f) => `count(*) FILTER (WHERE s.${f} IS NOT NULL)::int AS ${f}`).join(', ')},
+      ${['status', 'impact_assessment', 'personal_data', 'technology', 'automation_level'].map((f) => `count(*) FILTER (WHERE s.${f} <> 'not_stated')::int AS ${f}`).join(', ')},
+      ${['policy_area', 'function'].map((f) => `count(*) FILTER (WHERE s.${f} <> 'not_coded')::int AS ${f}`).join(', ')} FROM algo_systems s WHERE ${scope}`, params)).rows[0] : {};
+    const changes = (await db.query<any>(`${CHANGE_SQL} WHERE ch.source_id = $1 ORDER BY ch.id DESC LIMIT 20`, [id])).rows.map(changeItem);
+    cache(c);
+    return c.json({ ...sourceItem(s), extra: s.extra ?? {}, ...(total ? await breakdowns(db, scope, params) : {}),
+      countries: total ? (await countryRows(scope, params)).map(({ code, name, n }) => ({ code, name, n })) : [],
+      completeness: Object.entries(fill).map(([field, n]) => ({ field, label: FIELD_LABELS[field] ?? field, n: n as number, pct: pct(n as number, total) })), latest_changes: changes });
+  });
+
+  // ---------------------------------------------------------------- landscape, coverage
+  app.get('/landscape', async (c) => {
+    const rows = (await db.query<any>(`SELECT * FROM algo_landscape ORDER BY country, name`)).rows;
+    cache(c);
+    return c.json({ total: rows.length, items: rows.map(landscapeItem) });
+  });
+  app.get('/coverage', async (c) => {
+    const rows = (await db.query<any>(`SELECT * FROM algo_coverage ORDER BY position`)).rows;
+    const by: Record<string, number> = {};
+    for (const r of rows) by[r.result] = (by[r.result] ?? 0) + 1;
+    cache(c);
+    return c.json({ total: rows.length, by_result: by,
+      results: { ingested: 'Register found and taken in', found_not_ingested: 'Register or inventory found, not taken in', none_found: 'No register found', not_checked: 'Not checked individually' },
+      items: rows.map(coverageItem) });
+  });
+
+  // ---------------------------------------------------------------- changes
+  app.get('/changes', async (c) => {
+    const q = c.req.query() as Query;
+    if (q.type && !CHANGE_TYPES[q.type]) return c.json({ error: 'invalid', field: 'type' }, 400);
+    if (q.country && !/^[A-Za-z]{2}$/.test(q.country)) return c.json({ error: 'invalid', field: 'country' }, 400);
+    if (q.snapshot && !/^[0-9a-z-]{4,20}$/.test(q.snapshot)) return c.json({ error: 'invalid', field: 'snapshot' }, 400);
+    if (q.page && !/^\d{1,6}$/.test(q.page)) return c.json({ error: 'invalid', field: 'page' }, 400);
+    const page = Math.max(1, Number(q.page) || 1), pageSize = 50;
+    const where: string[] = ['true'], params: unknown[] = [];
+    if (q.snapshot) { params.push(q.snapshot); where.push(`ch.snapshot = $${params.length}`); }
+    if (q.type) { params.push(q.type); where.push(`ch.change = $${params.length}`); }
+    if (q.country) { params.push(q.country.toUpperCase()); where.push(`s.jurisdiction = $${params.length}`); }
+    const snapshots = (await db.query<any>(`SELECT sn.id, sn.kind, sn.data_as_of, sn.imported_at, count(ch.id) FILTER (WHERE ch.change = 'new')::int AS new, count(ch.id) FILTER (WHERE ch.change = 'changed')::int AS changed,
+      count(ch.id) FILTER (WHERE ch.change = 'withdrawn')::int AS withdrawn FROM algo_snapshots sn LEFT JOIN algo_changes ch ON ch.snapshot = sn.id AND NOT EXISTS (SELECT 1 FROM algo_systems h WHERE h.id = ch.system_id AND h.hidden_at IS NOT NULL) GROUP BY sn.id ORDER BY sn.imported_at DESC, sn.id DESC`)).rows;
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL WHERE ${where.join(' AND ')}`, params)).rows[0]!.n;
+    const items = (await db.query<any>(`${CHANGE_SQL} WHERE ${where.join(' AND ')} ORDER BY ch.id DESC LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, params)).rows;
+    cache(c);
+    return c.json({ snapshots: snapshots.map((s) => ({ id: s.id, kind: s.kind, baseline: s.kind === 'baseline', data_as_of: iso(s.data_as_of), date: iso(s.imported_at), new: s.new, changed: s.changed, withdrawn: s.withdrawn })),
+      total, page, pageSize, pages: Math.ceil(total / pageSize), items: items.map(changeItem),
+      note: 'The first snapshot is the baseline: its systems are the starting point and are not listed as new.' });
+  });
+
+  // ---------------------------------------------------------------- methodology
+  app.get('/methodology', async (c) => {
+    const k = await clock();
+    const s = (await db.query<any>(`SELECT count(*)::int AS listed, count(*) FILTER (WHERE ingested)::int AS ingested, count(*) FILTER (WHERE refresh_mode = 'automatic')::int AS automatic,
+      count(*) FILTER (WHERE refresh_mode = 'manual')::int AS manual FROM algo_sources`)).rows[0];
+    cache(c);
+    return c.json({ ...k,
+      what_it_is: 'A database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories. One row is one system as described in one source entry.',
+      caveat: 'The register shows what public bodies declare, not everything they use.',
+      limits: LIMITS,
+      kinds: Object.entries(KINDS).map(([code, v]) => ({ code, label: v.label, definition: v.definition })),
+      codebook: CODEBOOK.map(([column, meaning, kind]) => ({ column, meaning, kind })),
+      derived_rules: DERIVED_RULES,
+      enums: Object.fromEntries(Object.entries(ENUMS).map(([name, labels]) => [name, Object.entries(labels).map(([code, label]) => ({ code, label }))])),
+      update: { schedule: k.schedule, next_update: k.next_update, uses_ai: false, sources: s,
+        how: ['On the same day and hour as the Intelligence Hub\'s monthly run, each source that has an automatic download is retrieved again from its official address and compared with the register.',
+          'A system that was not in the source before is recorded as new. A system whose published fields changed is recorded as changed, with the old and the new value. A system that is no longer in its source is kept and marked withdrawn, with the date.',
+          'If a source cannot be retrieved or its format has changed, its rows stay as they were and the failure is recorded.',
+          'Sources without an automatic download are carried forward; each source shows when it was last retrieved.'] },
+      ids: 'A system\'s id is derived from its source and its id in that source. It does not change from one monthly snapshot to the next.' });
+  });
+
+  // ---------------------------------------------------------------- downloads
+  app.get('/export.csv', async (c) => {
+    const q = c.req.query() as Query;
+    const bad = invalid(q);
+    if (bad) return c.json({ error: 'invalid', field: bad }, 400);
+    if (!(await hit(db, deps.cfg.hashSecret, 'algo-export', c.get('clientKey'), 30, 10))) return c.json({ error: 'rate_limited' }, 429);
+    const b = build(q);
+    const rows = (await db.query<any>(`SELECT s.*, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY s.jurisdiction, s.source_id, s.body_norm, lower(s.name_original), s.id`, b.params)).rows;
+    const lines = [EXPORT_COLUMNS.map(([f]) => csvCell(FIELD_LABELS[f] ?? f)).join(',')];
+    for (const r of rows) { const x = exportRow(r); lines.push(EXPORT_COLUMNS.map(([f]) => csvCell(x[f])).join(',')); }
+    const snap = await currentSnapshot(db);
+    c.header('Content-Type', 'text/csv; charset=utf-8');
+    c.header('Content-Disposition', `attachment; filename="aipolicy-global-algorithm-register-${snap?.id ?? 'export'}.csv"`);
+    c.header('X-Content-Type-Options', 'nosniff');
+    c.header('X-Total-Count', String(rows.length));
+    cache(c);
+    return c.body('﻿' + lines.join('\r\n') + '\r\n');
+  });
+
+  app.get('/dataset', async (c) => {
+    if (!(await hit(db, deps.cfg.hashSecret, 'algo-dataset', c.get('clientKey'), 20, 60))) return c.json({ error: 'rate_limited' }, 429);
+    const snap = await currentSnapshot(db);
+    if (!snap) return c.json({ error: 'not_found' }, 404);
+    const f = await ensureWorkbook(db);
+    const res = fileResponse({ storage_path: f.storage_path, filename: workbookName(snap.id), sha256: f.sha256 });
+    if (!res) return c.json({ error: 'not_found' }, 404);
+    res.headers.set('Cache-Control', 'public, max-age=300');
+    return res;
+  });
+
+  return app;
+}

@@ -20,6 +20,8 @@ import { experimentRoutes } from './routes/experiments.js';
 import { hubRoutes } from './routes/hub.js';
 import { intelRoutes } from './routes/intel.js';
 import { hubDatasetRoutes } from './routes/hub-dataset.js';
+import { algorithmRoutes } from './routes/algorithms.js';
+import { incidentRoutes } from './routes/incidents.js';
 import { accountRoutes } from './routes/account.js';
 import { searchRoutes } from './routes/search.js';
 import { adminApi } from './admin/routes.js';
@@ -80,6 +82,8 @@ export function createApp(deps: Deps) {
   app.route('/v1/hub', hubRoutes(deps));
   app.route('/v1/intel/dataset', hubDatasetRoutes(deps));
   app.route('/v1/intel', intelRoutes(deps));
+  app.route('/v1/algorithms', algorithmRoutes(deps));   // the Hub's second database: the Global Algorithm Register
+  app.route('/v1/incidents', incidentRoutes(deps));     // the Bias Registry's database: the AI Incident Map (published cases only)
   app.route('/v1/account', accountRoutes(deps));
   app.route('/v1/search', searchRoutes(deps));
 

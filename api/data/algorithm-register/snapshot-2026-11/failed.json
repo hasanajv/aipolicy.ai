@@ -1,0 +1,506 @@
+[
+ {
+  "url": "https://www.gov.uk/api/search.json?filter_format=algorithmic_transparency_record",
+  "status": "ok",
+  "reason": "no failures: 155/155 records fetched",
+  "collector": "europe"
+ },
+ {
+  "url": "https://algoritmes.overheid.nl/api/downloads/NLD?filetype=json",
+  "status": "422",
+  "reason": "filetype json not offered by this endpoint (only excel/csv); JSON obtained from /api/downloads/site-data/json instead",
+  "collector": "europe"
+ },
+ {
+  "url": "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_algorithmes-nantes-metropole/exports/csv?use_labels=true",
+  "status": "000",
+  "reason": "connection reset by peer (twice); JSON export of the same dataset used",
+  "collector": "europe"
+ },
+ {
+  "url": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/inventaire-des-algorithmes-region-ile-de-france/exports/json",
+  "status": "000",
+  "reason": "connection reset; CSV export of the same dataset used",
+  "collector": "europe"
+ },
+ {
+  "url": "https://kimarktplatz.bund.de/",
+  "status": "400",
+  "reason": "cookie-check redirect without cookie jar; works with cookie jar (landing page only, no register data there)",
+  "collector": "europe"
+ },
+ {
+  "url": "https://cnai.swiss/wp-content/uploads/2025/12/CNAI_Projekte_D_13_0.csv",
+  "status": "200 (redirect to bk.admin.ch HTML)",
+  "reason": "cnai.swiss retired; list now at https://www.bk.admin.ch/de/projekte",
+  "collector": "europe"
+ },
+ {
+  "url": "https://ckan.opendata.swiss/api/3/action/package_show?id=cnai-projektdatenbank",
+  "status": "404",
+  "reason": "dataset record no longer on opendata.swiss → Swiss licence could not be verified",
+  "collector": "europe"
+ },
+ {
+  "url": "https://gvaoberta.gva.es/es/registro-algoritmos",
+  "status": "404/000",
+  "reason": "Valencian \"GVA ConfIA\" algorithm register reported by press (May 2025, 6 pilot algorithms) but its URL was not located; guessed URLs failed",
+  "collector": "europe"
+ },
+ {
+  "url": "https://www.kratid.ee/kasutuslood",
+  "status": "404",
+  "reason": "moved to /kasutuslood-kratid (retrieved and ingested in the second pass)",
+  "collector": "europe"
+ },
+ {
+  "url": "https://scottishairegister.com/robots.txt",
+  "status": "404",
+  "reason": "no robots.txt (site otherwise reachable; register ingested in the second pass)",
+  "collector": "europe"
+ },
+ {
+  "url": "https://www.admin.ch/gov/de/start/rechtliches.html",
+  "status": "403",
+  "reason": "Access denied (edge protection), again on retry 2026-11-17 → Swiss federal terms of use not read",
+  "collector": "europe"
+ },
+ {
+  "url": "https://maki.beki.bund.de/a/bmi-makimo-app?kiosk",
+  "status": "200 (curl, app shell) / 502 (browser)",
+  "reason": "retry 2026-11-17: Grafana app shell loads with curl; headless browser gets \"upstream request failed\"; no official export on kimarktplatz.bund.de or GovData; dashboard back-end not queried → MaKI not ingested",
+  "collector": "europe"
+ },
+ {
+  "url": "https://kimarktplatz.bund.de/SharedDocs/downloads/Webs/MaKI/DE/Nutzungshinweise.pdf",
+  "status": "200 (text/html)",
+  "reason": "returned an HTML page instead of the PDF → MaKI usage notes / licence not read",
+  "collector": "europe"
+ },
+ {
+  "url": "https://data.norge.no/kunstig-intelligens",
+  "status": "200 (app shell) → \"Side ikke funnet\"",
+  "reason": "Norwegian KI-oversikt no longer at this address (same on retry 2026-11-17)",
+  "collector": "europe"
+ },
+ {
+  "url": "https://www.digdir.no/kunstig-intelligens/oversikt-over-kunstig-intelligens-i-offentlig-sektor/4276",
+  "status": "403",
+  "reason": "error page \"denne siden finnes ikke lenger\" (page moved or deleted)",
+  "collector": "europe"
+ },
+ {
+  "url": "https://search.api.fellesdatakatalog.digdir.no/search/datasets (query \"kunstig intelligens\")",
+  "status": "200, 0 hits",
+  "reason": "no dataset \"Kunstig intelligens – oversikt over prosjekter i offentlig sektor\" in the data.norge.no catalogue",
+  "collector": "europe"
+ },
+ {
+  "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/digital-privacy/ai-reviews-algorithm-register",
+  "status": 403,
+  "reason": "Akamai \"Access Denied\" for curl (research UA) and for headless Chromium via Playwright; not circumvented.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory",
+  "status": 403,
+  "reason": "Same block (alternative path seen in search results).",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://www.sanjoseca.gov/robots.txt",
+  "status": 403,
+  "reason": "Same block; robots.txt could not be read.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://api.github.com/repos/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+  "status": 403,
+  "reason": "GitHub API not enabled for this session; worked around with an anonymous `git clone` of the public repository and a raw.githubusercontent.com download (hash identical).",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://github.com/madialder/2025-federal-AI-use-case-inventory-log",
+  "status": 403,
+  "reason": "Blocked by the session proxy; non-official source, licence not verified.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://epic.org/issues/ai/government-use-of-ai/",
+  "status": 403,
+  "reason": "Refused to the research client; non-official source, licence not verified.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://cdt.org/insights/best-practices-for-public-sector-ai-use-case-inventories/",
+  "status": 403,
+  "reason": "Refused to the research client; non-official source.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://codeforamerica.org/explore/government-ai-landscape-assessment/",
+  "status": 403,
+  "reason": "Refused to the research client; non-official source.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://tagcanada.shinyapps.io/dashboard/",
+  "status": 404,
+  "reason": "Guessed/remembered URL of the academic TAG register; not found.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://catalog.data.gov/api/3/action/package_show?id=san-francisco-ai-use-inventory-chapter-22j",
+  "status": 404,
+  "reason": "data.gov API id not found; dataset retrieved directly from data.sf.gov instead.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://ai.georgia.gov/guidance/guidance-use-ai-tools/ai-tool-directory",
+  "status": 200,
+  "reason": "Fetched, but the directory table is rendered client-side (0 table rows in the HTML); not ingested (tool directory, out of scope).",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/digital-privacy/ai-reviews-algorithm-register",
+  "status": 403,
+  "reason": "Retry 2026-11-17 20:46 UTC with the research User-Agent: Akamai \"Access Denied\" again (also for /robots.txt). Not circumvented; left not ingested.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://data.sanjoseca.gov/api/3/action/package_search?q=AI+inventory",
+  "status": 200,
+  "reason": "Open data portal checked on retry (queries: algorithm, AI, artificial intelligence, AI inventory, machine learning, privacy, digital privacy, vendor AI): no AI inventory / algorithm register dataset published there.",
+  "collector": "north_america"
+ },
+ {
+  "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/casos-uso",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.cnj.jus.br/transparencia-cnj/dados-abertos/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.cnj.jus.br/termos-de-uso",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.cnj.jus.br/termos-de-uso/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.cnj.jus.br/politica-de-privacidade/termos-de-uso/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.digital.gov.au/policy/ai/list-of-transparency-statements",
+  "status": "000",
+  "reason": "curl: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.ombo.nsw.gov.au/about-us/copyright-and-disclaimer",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://inteligenciaartificial.gov.co/dashboard-IA/",
+  "status": "000",
+  "reason": "curl: curl: (56) CONNECT tunnel failed, response 502 ; browser: HTTP None page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://inteligenciaartificial.gov.co/dashboard-IA/",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://inteligenciaartificial.gov.co/",
+  "status": "000",
+  "reason": "curl: curl: (56) CONNECT tunnel failed, response 502",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.dta.gov.au/articles/new-central-register-ai-transparency-statements-commonwealth-entities",
+  "status": "000",
+  "reason": "curl: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.justice.govt.nz/about/copyright/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://maki.beki.bund.de/",
+  "status": "000",
+  "reason": "curl: curl: (35) Recv failure: Connection reset by peer ; browser: HTTP 502 ",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://ec.europa.eu/ai-database",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://github.com/ombegov/2024-Federal-AI-Use-Case-Inventory",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/itd-generative-ai-guideline/algorithm-register",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://open.canada.ca/en/search/aia",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.aoc.cat/es/blog/2023/transparencia-algoritmica-sector-public/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.cio.gov/policies-and-priorities/Executive-Order-13960-AI-Use-Case-Inventories-Reference/",
+  "status": "000",
+  "reason": "curl: curl: (60) SSL: no alternative certificate subject name matches target host name 'www.cio.gov'\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/ai-reviews-algorithm-register",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client) ; browser: HTTP 403 ",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/algorithmic-impact-assessment.html",
+  "status": "000",
+  "reason": "curl: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.bk.admin.ch/de/ki-projekte",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.digdir.no/kunstig-intelligens/oversikt-over-ki-prosjekter-i-offentlig-sektor/4276",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://data.norge.no/nb/kunstig-intelligens",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.aoc.cat/transparencia-algoritmica/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://gvaoberta.gva.es/es/registre-algoritmes",
+  "status": "000",
+  "reason": "curl: curl: (35) Recv failure: Connection reset by peer",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.data.gouv.fr/fr/pages/thematiques/algorithmes-publics/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://guides.etalab.gouv.fr/algorithmes/inventaire/",
+  "status": "000",
+  "reason": "curl: curl: (56) CONNECT tunnel failed, response 502",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.kiberatung.de/maki",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.bva.bund.de/DE/Services/Behoerden/Beratung/Beratungszentrum/BeKI/MaKI/maki_node.html",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://portal.ct.gov/opm/fin-general/policies/ai-inventory",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.sf.gov/reports--may-2025--san-francisco-ai-inventory",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.seattle.gov/tech/data-privacy/privacy-programs/artificial-intelligence-program",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.consejotransparencia.cl/tag/transparencia-algoritmica/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://kimarktplatz.bund.de/",
+  "status": "000",
+  "reason": "curl: curl: (35) Recv failure: Connection reset by peer ; browser: HTTP None page.goto: Timeout 45000ms exceeded.",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.data.gouv.fr/pages/thematiques/algorithmes-publics",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.digdir.no/kunstig-intelligens/oversikt-over-kunstig-intelligens-i-offentlig-sektor/4276",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client) ; browser: HTTP 403 ",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.oecd.org/en/publications/governing-with-artificial-intelligence_795de142-en.html",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.industry.gov.au/publications/artificial-intelligence-transparency-statement",
+  "status": "000",
+  "reason": "curl: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2) ; browser: HTTP 502 ",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.naa.gov.au/about-us/who-we-are/accountability-and-reporting/artificial-intelligence-ai-transparency-statement",
+  "status": "000",
+  "reason": "curl: curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.malaymail.com/news/singapore/2026/06/02/singapore-rolls-out-ai-agent-registry-as-govt-expands-use-of-artificial-intelligence-in-public-service/222229",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://oecd-opsi.org/case-study-library/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://eticasfoundation.org/oasi/register/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://trackautomatedgovernment.org.uk/",
+  "status": "000",
+  "reason": "curl: curl: (56) CONNECT tunnel failed, response 502 ; browser: HTTP None page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://trackautomatedgovernment.org.uk/",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.algorithmtips.org/",
+  "status": "000",
+  "reason": "curl: curl: (35) OpenSSL/3.0.13: error:0A000438:SSL routines::tlsv1 alert internal error ; browser: HTTP 502 ",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://fairlac.iadb.org/observatorio",
+  "status": "503",
+  "reason": "HTTP 503 (plain HTTP client) ; browser: HTTP 503 ",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.eticasfoundation.org/oasi/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://eticasfoundation.org/oasi/",
+  "status": "404",
+  "reason": "HTTP 404 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.oecd.org/en/about/terms-conditions.html",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://interoperable-europe.ec.europa.eu/collection/public-sector-tech-watch/cases",
+  "status": "429",
+  "reason": "HTTP 429 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://apo.org.au/node/333419",
+  "status": "403",
+  "reason": "HTTP 403 (plain HTTP client)",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://paineisanalytics.cnj.jus.br/ (Qlik app 51977be5-96d0-4362-98ff-ed3eb3337781, table DADOS_PESQUISA_IA_2023)",
+  "status": "timeout / empty cube",
+  "reason": "Reading the 2023 survey wave (140 projects) through the panel engine failed twice: a 20-dimension cube returned size 0 and a 12-dimension cube did not return within about 12 minutes; process stopped. 2023 wave not ingested.",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://web.archive.org/web/20240605023647/https://algoritmospublicos.cl/repositorio",
+  "status": "000",
+  "reason": "Connection reset (wanted an archived copy to look for an earlier licence statement of the Chilean repository).",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.mbie.govt.nz/science-and-technology/science-and-innovation/research-and-data/algorithms-at-mbie",
+  "status": "403",
+  "reason": "HTTP 403 in a browser; curl returned an empty 200 body. Access control respected; MBIE algorithm list not retrieved.",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://www.digital.gov.au/policy/ai/list-of-transparency-statements",
+  "status": "502",
+  "reason": "browser: \"upstream request failed\" (502); curl: HTTP/2 stream error and empty reply with HTTP/1.1.",
+  "collector": "rest_of_world"
+ },
+ {
+  "url": "https://api.github.com/repos/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+  "status": "403",
+  "reason": "GitHub API access is not enabled for this session; repository page was opened in a browser instead.",
+  "collector": "rest_of_world"
+ }
+]

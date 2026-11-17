@@ -44,7 +44,7 @@ function Pulse() {
   if (!data) return null;
   return (
     <section class="card">
-      <div class="card__head"><h2>Registry pulse (report page and app)</h2><Button variant="primary" loading={busy} onClick={update}><Icon name="refresh" size={16} />Update now</Button></div>
+      <div class="card__head"><h2>Bias Registry pulse (report page and app)</h2><Button variant="primary" loading={busy} onClick={update}><Icon name="refresh" size={16} />Update now</Button></div>
       <div class="card__pad stack">
         <p class="muted" style="margin:0">A few headline figures above the report form and in the app’s AI Bias tab. Updated automatically every other Monday at 06:00 UTC, with the same rules as the statistics below. {data.published && <>Last update: {fmtDateTime(data.published.publishedAt)}.</>}</p>
         <div class="grid grid--2">

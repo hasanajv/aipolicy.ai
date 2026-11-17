@@ -1,6 +1,6 @@
 {
   "_status": "Wording for the Registry pulse (report page and app AI Bias tab), 16 Nov 2026. The sample block is shown, labelled, until the live pulse exists (content rule 5).",
-  "eyebrow": "Registry pulse",
+  "eyebrow": "Bias Registry pulse",
   "updated": "Updated {date} · refreshed every two weeks",
   "sampleNote": "Sample figures — not live data. The pulse goes live once enough people have reported, and is then refreshed every two weeks.",
   "topSectors": "Most reported sectors",

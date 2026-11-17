@@ -1,0 +1,1012 @@
+{
+  "entrance": {
+    "pageTitle": "aipolicy Intelligence Hub — two open databases on AI governance",
+    "description": "The aipolicy Intelligence Hub, in development, holds two separate open databases: the Global AI Law & Standards Database (laws, strategies, institutions; built to cover 100+ jurisdictions in scope) and the Global Algorithm Register (algorithmic and AI systems that public bodies have declared in official registers).",
+    "eyebrow": "Two open databases",
+    "lede": "Two open databases, kept apart and never mixed. One records how artificial intelligence is governed: laws, regulations, strategies and institutions. The other records the algorithmic and AI systems that public bodies have themselves declared. Both are in development.",
+    "panelsLabel": "The two databases of the Intelligence Hub",
+    "open": "Open the database",
+    "switchTo": "Other database:",
+    "figuresLabel": "Key figures, read from the database when this page opened",
+    "figuresLoading": "Reading the figures…",
+    "figuresOffline": "The figures are not available in this build.",
+    "figuresError": "The figures could not be loaded. The database itself can still be opened.",
+    "law": {
+      "tag": "A",
+      "kicker": "Database A",
+      "name": "Global AI Law & Standards Database",
+      "short": "AI Law & Standards",
+      "text": "AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text.",
+      "foot": "In development, built to cover 100+ jurisdictions in scope.",
+      "figures": {
+        "jurisdictions": "Jurisdictions covered",
+        "records": "Instruments recorded",
+        "laws": "Laws and regulations in force",
+        "institutions": "Institutions"
+      },
+      "visual": "Decorative world map",
+      "methodology": "Methodology of the AI Law & Standards Database"
+    },
+    "register": {
+      "tag": "B",
+      "kicker": "Database B",
+      "name": "Global Algorithm Register",
+      "short": "Algorithm Register",
+      "text": "Algorithmic and AI systems that public bodies have declared in official registers and inventories. Each entry is shown as published, in its original language, with a link to the official source.",
+      "foot": "It shows what public bodies declare, not everything they use.",
+      "figures": {
+        "systems": "Systems declared",
+        "countries": "Countries",
+        "official": "Official register entries",
+        "sources": "Sources"
+      },
+      "visual": "Decorative register grid",
+      "methodology": "Methodology of the Algorithm Register"
+    },
+    "living": {
+      "title": "A living database",
+      "text": "The Intelligence Hub is a living database. It is updated periodically: both databases are built to refresh on the first day of every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.",
+      "asOf": "Data as of",
+      "next": "Next update",
+      "cadenceLabel": "Update schedule",
+      "cadence": "First day of every month",
+      "notScheduled": "Not scheduled yet",
+      "unknown": "Not available",
+      "lawRow": "AI Law & Standards",
+      "registerRow": "Algorithm Register",
+      "tableCaption": "Date of the data and next update, per database",
+      "database": "Database"
+    },
+    "devNote": "The Intelligence Hub is in development. Coverage in both databases is still being built and is uneven between countries."
+  },
+  "lawDashboard": {
+    "title": "Global AI Law & Standards Database",
+    "pageTitle": "Global AI Law & Standards Database — aipolicy Intelligence Hub"
+  },
+  "common": {
+    "titleSuffix": "Global Algorithm Register — aipolicy Intelligence Hub",
+    "devNote": "The Global Algorithm Register is in development. It shows what public bodies have declared in the sources listed, as published; it is not a list of every algorithm governments use, and coverage is uneven between countries.",
+    "notStated": "Not stated by the source",
+    "notCoded": "Not coded",
+    "loading": "Loading…",
+    "error": "This could not be loaded. Please try again later.",
+    "offline": "The Algorithm Register database is not connected in this build.",
+    "notFound": "No entry with this identifier is in the register.",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "opensNew": "(opens in a new tab)",
+    "systems": "{n} systems",
+    "system1": "1 system",
+    "eu": "European Union (institutions)",
+    "withdrawn": "Withdrawn from its source",
+    "table": "View the figures as a table",
+    "share": "{pct}% of {n}",
+    "more": "More"
+  },
+  "nav": {
+    "label": "Algorithm Register sections",
+    "browse": "Browse the register",
+    "primary": [
+      [
+        "",
+        "Overview"
+      ],
+      [
+        "systems",
+        "Systems"
+      ],
+      [
+        "countries",
+        "Countries"
+      ],
+      [
+        "sources",
+        "Sources"
+      ],
+      [
+        "landscape",
+        "Registers worldwide"
+      ],
+      [
+        "changes",
+        "Changes"
+      ]
+    ],
+    "more": [],
+    "moreLabel": "More",
+    "moreCurrent": "contains the current page",
+    "methodology": "Methodology"
+  },
+  "search": {
+    "label": "Search the Algorithm Register",
+    "placeholder": "Search systems, public bodies, descriptions…",
+    "short": "Search systems",
+    "go": "Search"
+  },
+  "dash": {
+    "title": "Global Algorithm Register",
+    "pageTitle": "Global Algorithm Register — aipolicy Intelligence Hub",
+    "description": "A database, in development, of algorithmic and AI systems that public bodies have declared in official registers and inventories. Entries are shown as published, in the original language, each with a link to its official source. It shows what is declared, not everything that is used.",
+    "lede": "Algorithmic and AI systems that public bodies have declared in official registers and inventories, brought into one database. Entries are shown as published, in their original language, each with a link to the official source. In development.",
+    "asOf": "Data as of {date}",
+    "cadence": "Updated on the first day of every month",
+    "next": "Next update: {date}",
+    "caveatTitle": "Read this first.",
+    "caveat": "The register shows what public bodies declare, not everything they use. A country with many entries publishes more; it does not necessarily use more. Bodies that are exempt from declaring, for example in defence and intelligence, are absent.",
+    "caveatMore": "What the register is, and is not",
+    "kindLabel": "Kind of record",
+    "kindAll": "All records",
+    "kindOfficial": "Official register entries only",
+    "kindNote": "“All records” also includes research compilations, surveys and similar sources. They overlap with the official registers and are included for breadth, not for counting.",
+    "kindNoteOfficial": "Showing only entries in registers kept by the public body itself or by its government.",
+    "kpis": {
+      "systems": [
+        "Systems declared",
+        "one row per system per source"
+      ],
+      "countries": [
+        "Countries",
+        "with at least one system"
+      ],
+      "official": [
+        "Official register entries",
+        "{pct}% of all records"
+      ],
+      "bodies": [
+        "Public bodies",
+        "as named by the sources"
+      ],
+      "sources": [
+        "Sources",
+        "registers and inventories"
+      ],
+      "inUse": [
+        "In use",
+        "{pct}% of the systems shown"
+      ]
+    },
+    "mapTitle": "Where systems have been declared",
+    "mapNote": "Number of declared systems per country. A darker colour means more published entries, not more use of algorithms.",
+    "mapLabel": "World map: number of declared systems per country",
+    "mapKeys": "Use the arrow keys to move between countries and Enter to open the country page.",
+    "mapHint": "Select a country to see its figure.",
+    "mapLegend": "Declared systems",
+    "mapNone": "No declared system in the register",
+    "mapTip": "{n} declared systems",
+    "mapTip1": "1 declared system",
+    "mapOfficial": "{n} in official registers",
+    "mapOpen": "Open the country page",
+    "mapList": "Show as a list ({n} countries)",
+    "kindTitle": "Kind of record",
+    "kindBarNote": "Where each row comes from. Only the first kind is an entry in a register kept by the body or its government.",
+    "areaTitle": "Systems by policy area",
+    "areaNote": "Our classification, assigned by written rules. It has not been checked row by row.",
+    "functionTitle": "What the systems do",
+    "functionNote": "Function, by keyword rule on the source text.",
+    "techTitle": "Technology",
+    "techNote": "As far as the source text allows a rule to tell.",
+    "roleTitle": "Role in decisions",
+    "roleNote": "Coded only from explicit statements in the source.",
+    "levelTitle": "Level of government",
+    "statusTitle": "Status",
+    "statusNote": "Mapped from the wording of each source.",
+    "notCodedLine": "{n} of {total} ({pct}%) could not be coded and are not shown as a bar.",
+    "notStatedLine": "{n} of {total} ({pct}%) do not state this.",
+    "basisLine": "Of the coded systems, {source} come from the source's own category and {rule} from a keyword rule.",
+    "yearTitle": "In use since",
+    "yearNote": "Systems by the year the source gives for the start of use.",
+    "yearInsight": "{n} of the {total} systems with a stated start year ({pct}%) date from {from} or later.",
+    "yearUndated": "{n} systems state no start year and are not shown.",
+    "yearBefore": "before {from}",
+    "year": "Year",
+    "systemsCol": "Systems",
+    "countriesTitle": "Countries with the most declared systems",
+    "countriesNote": "Ordered by number of entries. This reflects how much is published, not how much is used.",
+    "country": "Country",
+    "official": "Official register entries",
+    "shareCol": "Share",
+    "allCountries": "All countries",
+    "sourcesTitle": "Largest sources",
+    "sourcesNote": "The registers and inventories that contribute the most rows.",
+    "source": "Source",
+    "kind": "Kind of record",
+    "allSources": "All sources",
+    "bodiesTitle": "Public bodies with the most entries",
+    "bodiesNote": "Names as written by the sources.",
+    "body": "Public body",
+    "transTitle": "How transparent are the entries?",
+    "transNote": "Share of the entries shown in which the source states each item. A low share is a statement about what is published, not about the systems.",
+    "trans": {
+      "impact_assessment_stated": "States whether an impact assessment exists",
+      "personal_data_stated": "States whether personal data is used",
+      "human_oversight_text": "Describes human oversight",
+      "legal_basis_text": "Gives a legal basis",
+      "risk_label": "Gives a risk or impact label",
+      "developer_stated": "Names a developer or supplier"
+    },
+    "transOf": "{n} of {total}",
+    "changesTitle": "Latest changes",
+    "changesNote": "New, changed and withdrawn entries from the most recent update.",
+    "changesEmpty": "No changes have been recorded yet. The first monthly comparison will appear here.",
+    "allChanges": "All changes",
+    "useTitle": "Use the data",
+    "useNote": "The whole register can be downloaded. Each row carries its source, the link to the official entry and the date it was retrieved. The licence of each source is listed on the Sources page and must be respected when the data is reused.",
+    "excel": "Download the register (Excel)",
+    "csv": "Download as CSV",
+    "methodology": "Read the methodology",
+    "cite": "Suggested citation",
+    "citation": "aipolicy Intelligence Hub, Global Algorithm Register, data as of {date}. aipolicy.ai/intelligence-hub/algorithm-register",
+    "explore": "Browse all systems",
+    "yearEarlierOut": "{n} systems with a start year before {from} are not shown.",
+    "keyOurs": "Teal bars: our classification, assigned by rule",
+    "keySource": "Dark bars: as stated or mapped from the source",
+    "mapOff": "Too small for this map, or not a country:",
+    "yearLaterOut": "{n} systems give a start year after {year} and are not shown.",
+    "yearToDate": "{year} to date."
+  },
+  "explorer": {
+    "title": "Systems",
+    "lede": "Every system in the register. Search and filter by country, kind of record, status, policy area and more; each row opens the full entry with its official source.",
+    "search": "Search",
+    "searchPlaceholder": "Name, public body or description",
+    "filters": "Filters",
+    "filtersActive": "Filters ({n})",
+    "more": "More filters",
+    "moreActive": "More filters ({n})",
+    "reset": "Reset",
+    "show": "Show {n} systems",
+    "f": {
+      "country": "Country",
+      "kind": "Kind of record",
+      "level": "Level of government",
+      "status": "Status",
+      "policy_area": "Policy area",
+      "function": "What it does",
+      "technology": "Technology",
+      "role": "Role in decisions",
+      "personal_data": "Personal data",
+      "impact_assessment": "Impact assessment",
+      "source": "Source",
+      "body": "Public body",
+      "year_from": "In use since: from",
+      "year_to": "In use since: to"
+    },
+    "yearPlaceholder": "e.g. 2021",
+    "yearChipFrom": "In use since {y} or later",
+    "yearChipTo": "In use since {y} or earlier",
+    "ynChip": {
+      "personal_data": "Personal data: {v}",
+      "impact_assessment": "Impact assessment: {v}"
+    },
+    "yn": {
+      "yes": "Yes",
+      "no": "No",
+      "not_stated": "Not stated"
+    },
+    "activeLabel": "Active filters",
+    "removeFilter": "Remove filter: {name}",
+    "count": "{n} systems",
+    "count1": "1 system",
+    "range": "showing {from}–{to}",
+    "sortChip": "sorted by {name}",
+    "sortBy": "Sort by {name}",
+    "sort": "Sort by",
+    "sortDefault": "Default order",
+    "sortOptions": {
+      "name:asc": "Name, A to Z",
+      "name:desc": "Name, Z to A",
+      "public_body:asc": "Public body, A to Z",
+      "country:asc": "Country, A to Z",
+      "status:asc": "Status",
+      "policy_area:asc": "Policy area",
+      "start_date:desc": "In use since, newest first",
+      "start_date:asc": "In use since, oldest first",
+      "source:asc": "Source, A to Z"
+    },
+    "cols": {
+      "name": "System",
+      "public_body": "Public body",
+      "country": "Country",
+      "status": "Status",
+      "policy_area": "Policy area",
+      "start_date": "Since",
+      "source": "Source"
+    },
+    "caption": "Systems in the Algorithm Register matching the filters",
+    "csv": "Download these results (CSV)",
+    "csvTitle": "The CSV holds the rows matching the filters above",
+    "copyLink": "Copy link to this view",
+    "copied": "Link copied",
+    "perPage": "Rows per page",
+    "empty": "No system in the register matches these filters. Remove a filter or change the search.",
+    "originalNote": "Names and descriptions are shown as published, in the original language. Policy area is our classification, assigned by rule.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {n} of {m}",
+    "close": "Close",
+    "resultsHeading": "Results"
+  },
+  "system": {
+    "title": "Register entry",
+    "articleLabel": "Register entry",
+    "missingId": "No entry was requested. Choose a system from the list.",
+    "toList": "All systems",
+    "nameEn": "English name given by the source",
+    "body": "Public body",
+    "kindLabel": "Kind of record",
+    "statusLabel": "Status",
+    "statusSource": "Source wording",
+    "statusNotStated": "Status not stated by the source",
+    "since": "in use since {date}",
+    "ended": "ended {date}",
+    "withdrawnHead": "Withdrawn from its source",
+    "withdrawnText": "This entry was no longer found in its source at the update of {date}. It is kept here, marked as withdrawn, and not deleted.",
+    "official": "Open the official entry",
+    "officialFile": "Open the official source file",
+    "noOfficial": "No link recorded",
+    "descTitle": "Description",
+    "descNote": "Shown as published by the source. It has not been translated, shortened or edited.",
+    "descNone": "The source gives no description.",
+    "language": "Language of the entry",
+    "factsTitle": "What the source states",
+    "factsNote": "Taken from the source entry. Where the source says nothing, the row says so; nothing is guessed.",
+    "facts": {
+      "status": "Status",
+      "start_date": "In use since",
+      "end_date": "Ended",
+      "developer": "Developer or supplier",
+      "developer_type": "Developed",
+      "src_category": "Category (source wording)",
+      "src_risk_label": "Risk or impact label (source wording)",
+      "impact_assessment": "Impact assessment",
+      "impact_assessment_detail": "Impact assessment: detail",
+      "personal_data": "Personal data",
+      "human_oversight_original": "Human oversight (as published)",
+      "legal_basis_original": "Legal basis (as published)",
+      "contact_original": "Contact (organisation)",
+      "public_body_type": "Type of body",
+      "level": "Level of government",
+      "subnational_unit": "State, region or city",
+      "notes": "Note"
+    },
+    "riskNote": "Labels from different sources are not comparable.",
+    "derivedTitle": "Our classification",
+    "derivedNote": "These four codes are not from the source. They were assigned by written rules, and each shows how. They have not been checked row by row by a person.",
+    "derived": {
+      "policy_area": "Policy area",
+      "function": "What it does",
+      "technology": "Technology",
+      "automation_level": "Role in decisions"
+    },
+    "basisCol": "How it was assigned",
+    "classCol": "Classification",
+    "codeCol": "Code",
+    "basis": {
+      "source_field": "From the source's own category",
+      "rule": "By keyword rule on the source text",
+      "not_coded": "Not coded: no rule applied"
+    },
+    "provTitle": "Provenance",
+    "prov": {
+      "source": "Source register",
+      "owner": "Published by",
+      "licence": "Licence or terms",
+      "mandate": "Legal or policy mandate",
+      "entry": "Official entry",
+      "sourceId": "Identifier in the source",
+      "retrieved": "Retrieved",
+      "sourceUpdated": "Source last updated",
+      "firstSeen": "First seen in the register",
+      "lastSeen": "Last seen in its source",
+      "registerId": "Register ID"
+    },
+    "sourcePage": "About this source",
+    "dupTitle": "Possibly the same system",
+    "dupNote": "Another entry with the same country, public body and name, from a different source. It is a flag for the reader; nothing was merged.",
+    "histTitle": "History",
+    "histNone": "No change has been recorded since this entry was first taken into the register.",
+    "histNoneDate": "No change has been recorded since this entry was first taken into the register with the update of {date}.",
+    "change": {
+      "new": "Entered the register",
+      "changed": "Changed",
+      "withdrawn": "Withdrawn from its source"
+    },
+    "changedFields": "Changed: {fields}",
+    "from": "Before",
+    "to": "After",
+    "field": "Field",
+    "citeTitle": "Cite this entry",
+    "citeText": "{name}, {body} ({country}). In: aipolicy Intelligence Hub, Global Algorithm Register, entry {id}, data as of {date}. Source: {source}. {url}",
+    "citeNote": "Cite the official source as well; its licence is shown under Provenance.",
+    "copy": "Copy citation",
+    "copied": "Copied",
+    "link": "Copy link",
+    "linkCopied": "Link copied",
+    "json": "Download as JSON",
+    "print": "Print or save as PDF",
+    "moreFromBody": "More entries from this public body",
+    "moreFromCountry": "All entries: {name}"
+  },
+  "countries": {
+    "title": "Countries",
+    "lede": "Countries with at least one declared system in the register. The count shows how much has been published and taken in, not how much is used.",
+    "caption": "Declared systems per country",
+    "cols": {
+      "country": "Country",
+      "n": "Systems",
+      "official": "Official register entries",
+      "national": "National",
+      "regional": "Regional",
+      "local": "Local",
+      "bodies": "Public bodies",
+      "sources": "Sources"
+    },
+    "note": "National includes supranational bodies. A country missing from this list has no entry in the register; that is not a finding that it uses no algorithms. See Registers worldwide for what was looked for.",
+    "barLabel": "Share of the largest country",
+    "heading": "{n} countries"
+  },
+  "country": {
+    "title": "Country",
+    "missing": "No country was requested. Choose one from the list.",
+    "none": "No system from this country is in the register.",
+    "toList": "All countries",
+    "lede": "Declared systems, sources and public bodies for this country.",
+    "kpis": {
+      "n": "Systems declared",
+      "official": "Official register entries",
+      "bodies": "Public bodies",
+      "sources": "Sources"
+    },
+    "levelTitle": "Level of government",
+    "statusTitle": "Status",
+    "areaTitle": "Policy area",
+    "functionTitle": "What the systems do",
+    "sourcesTitle": "Sources for this country",
+    "bodiesTitle": "Public bodies with the most entries",
+    "coverageTitle": "What was looked for",
+    "coverageNote": "The result of the search for registers in this country and, where recorded, its states, provinces or cities.",
+    "browse": "Browse these systems: {name}",
+    "caveat": "The figures count what was published in the sources listed below. They do not measure how many algorithms this country's public bodies use."
+  },
+  "sources": {
+    "title": "Sources",
+    "lede": "Every register, inventory and publication used for the Algorithm Register, and those that were found but not copied, with the reason.",
+    "inTitle": "Sources taken into the register",
+    "inNote": "Entries were taken only from sources whose licence or terms allow reuse. The licence wording is the source's own.",
+    "outTitle": "Found but not taken into the register",
+    "outNote": "These sources exist but their records were not copied, for the reason given: licence or terms, format, or access.",
+    "outNone": "None recorded.",
+    "caption": "Sources taken into the register",
+    "captionOut": "Sources found but not taken into the register",
+    "cols": {
+      "name": "Source",
+      "kind": "Kind of record",
+      "owner": "Published by",
+      "country": "Country",
+      "licence": "Licence or terms",
+      "mandate": "Legal or policy mandate",
+      "entries": "Entries",
+      "inSource": "In source",
+      "refresh": "Refresh",
+      "last": "Last refreshed",
+      "reason": "Why not taken"
+    },
+    "refresh": {
+      "automatic": "Automatic",
+      "manual": "Manual",
+      "none": "Not refreshed"
+    },
+    "refreshDef": "Automatic: the source is downloaded again from its official address at each monthly update. Manual: the entries are carried forward as last retrieved until a person updates them; the date shows when that was.",
+    "noMandate": "None stated",
+    "details": "Licence and mandate",
+    "open": "Open the source",
+    "browse": "Browse its entries",
+    "summary": "{n} sources taken in, {m} found but not taken in.",
+    "lastStatus": {
+      "failed": "Last refresh failed; earlier data kept",
+      "carried_forward": "Carried forward",
+      "baseline": "",
+      "ok": ""
+    }
+  },
+  "landscape": {
+    "title": "Registers worldwide",
+    "lede": "The public-sector algorithm registers that could be established worldwide, including those not taken into this database, and what the search found country by country.",
+    "regTitle": "Registers and inventories identified",
+    "regNote": "Each row is a register or inventory for which an official page or legal text was opened. The status is what that evidence shows.",
+    "caption": "Public-sector algorithm registers identified worldwide",
+    "cols": {
+      "name": "Register",
+      "owner": "Owner",
+      "country": "Country",
+      "level": "Level",
+      "status": "Status",
+      "started": "Started",
+      "mandatory": "Mandatory or voluntary",
+      "entries": "Entries shown",
+      "mandate": "Legal or policy mandate",
+      "notes": "Notes"
+    },
+    "covTitle": "Coverage: what was found, country by country",
+    "covNote": "The result of the search in each country and, in the United States and Canada, each state or province. “Not checked” means exactly that: nobody has looked yet. “None found” means a search was made and no register was found; it is not proof that none exists.",
+    "covCaption": "Coverage of the search for registers",
+    "covCols": {
+      "unit": "Country, state, province or city",
+      "level": "Level",
+      "result": "Result",
+      "register": "Register",
+      "entries": "Entries",
+      "notes": "Notes"
+    },
+    "filterResult": "Result",
+    "filterCountry": "Search a country or unit",
+    "status": {
+      "official_register_ingested": "Official register found and taken in",
+      "ingested": "Found and taken in",
+      "partially_ingested": "Found, taken in in part",
+      "found_not_ingested": "Found, not taken in",
+      "register_found_not_ingested": "Found, not taken in",
+      "none_found": "None found",
+      "no_register_found": "None found",
+      "not_checked": "Not checked",
+      "planned": "Planned",
+      "active": "Active",
+      "operational": "Active",
+      "pilot": "Pilot",
+      "discontinued": "Discontinued",
+      "announced": "Announced"
+    },
+    "open": "Open",
+    "evidence": "Evidence",
+    "summary": "{n} units checked or listed",
+    "empty": "Nothing matches this filter."
+  },
+  "changes": {
+    "title": "Changes",
+    "lede": "New, changed and withdrawn entries, update by update. An entry that disappears from its source is kept and marked as withdrawn, never silently deleted.",
+    "snapshot": "Update",
+    "type": "Type of change",
+    "country": "Country",
+    "types": {
+      "new": "New",
+      "changed": "Changed",
+      "withdrawn": "Withdrawn"
+    },
+    "typeNotes": {
+      "new": "Entries that were not in the source at the previous update.",
+      "changed": "Entries whose text, status or dates changed; the old and new values are kept.",
+      "withdrawn": "Entries no longer found in their source. They are kept and marked as withdrawn."
+    },
+    "caption": "Changes recorded in the Algorithm Register",
+    "cols": {
+      "system": "System",
+      "body": "Public body",
+      "country": "Country",
+      "change": "Change",
+      "snapshot": "Update",
+      "fields": "What changed"
+    },
+    "none": "No change is recorded for this selection.",
+    "first": "The register was first built with the update of {date}. That first state is the starting point: its entries are not listed as new. New, changed and withdrawn entries will be listed here from the next monthly update.",
+    "noneYet": "No update has been compared with an earlier one yet. Changes will be listed here after the next monthly update.",
+    "total": "{n} changes"
+  },
+  "methodology": {
+    "title": "Methodology",
+    "lede": "What the Global Algorithm Register is and is not, how entries are collected, what our own classifications mean, and where the limits are.",
+    "contents": "On this page",
+    "sections": [
+      {
+        "id": "what",
+        "title": "What the register is",
+        "body": [
+          "The Global Algorithm Register is a database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories. One row is one system as described in one source entry.",
+          "Every entry was taken from a source that was actually retrieved: a downloaded file, the answer of a public interface, or the entry's own web page. Nothing is written from memory or from a summary, and each row links back to the official entry or the file it came from.",
+          "The register is in development. It is built by aipolicy, a Swiss-based research project."
+        ]
+      },
+      {
+        "id": "not",
+        "title": "What it is not",
+        "body": [
+          "It is not a list of all algorithms that governments use. It contains only what public bodies have chosen, or been required, to declare.",
+          "A country with many rows is a country that publishes more, not necessarily one that uses more. Bodies that are exempt from declaring, for example in defence and intelligence, are absent.",
+          "It is not an assessment. The register does not rate, rank or score any system, public body or country, and an entry here says nothing about whether a system is lawful, fair or safe."
+        ]
+      },
+      {
+        "id": "kinds",
+        "title": "Kinds of record",
+        "body": [
+          "Every row carries a kind of record, which says where it comes from. Most rows are official register entries: entries in a register or inventory kept by the public body itself or by its government.",
+          "The other kinds are compilations, surveys and repositories made by someone else from public information. They overlap with the official registers and are included for breadth, not for counting. On the dashboard and in the list of systems you can keep to official register entries only."
+        ],
+        "kinds": true
+      },
+      {
+        "id": "original",
+        "title": "Original language, nothing translated",
+        "body": [
+          "Names and descriptions are copied from the source in their original language and are not translated, shortened or edited. An English name is shown only when the source itself gives one. Descriptions longer than about 4,000 characters are cut, and the cut is marked.",
+          "An empty field means the source does not state it. The page then reads “Not stated by the source”. Dates, suppliers, status, legal bases, risk levels and the use of personal data are never guessed."
+        ]
+      },
+      {
+        "id": "derived",
+        "title": "Our classifications and their limits",
+        "body": [
+          "Four fields are ours and not the source's: policy area, what the system does, technology, and role in decisions. They exist so that entries from different countries can be compared at all.",
+          "They are assigned only by written rules: a mapping from the source's own category where it has one, or a keyword rule on the source text, in the language of the entry. Each code shows its basis: from the source's own category, by keyword rule, or not coded. When no rule applies the field stays “not coded”; there is no default guess.",
+          "These codes have not been checked row by row by a person. A keyword rule can be wrong: it can miss a system described in unusual words, or assign an area because of a word used in passing. Treat the classifications as an aid for finding entries, not as findings about the systems.",
+          "Role in decisions is coded only from explicit statements in the source. Risk and impact labels are the source's own wording, and labels from different sources are not comparable."
+        ],
+        "codebook": true
+      },
+      {
+        "id": "status",
+        "title": "Status",
+        "body": [
+          "Status is one of: in use, in development, pilot, planned, decommissioned, or not stated. It is mapped by rule from the wording of the source, and the source wording is shown next to it on each entry."
+        ]
+      },
+      {
+        "id": "duplicates",
+        "title": "The same system in two sources",
+        "body": [
+          "The same system can appear twice when two sources list it, for example a city register and a national one, or an official register and a research compilation. Such rows are flagged as “possibly the same system” when the country, public body and name match. They are not merged and not removed, so totals across sources can count a system more than once."
+        ]
+      },
+      {
+        "id": "withdrawn",
+        "title": "Withdrawn entries",
+        "body": [
+          "When an entry disappears from its source, it is kept in the register and marked as withdrawn, with the date of the update at which it was no longer found. It is never silently deleted. The source does not usually say why an entry was removed, and the register does not guess."
+        ]
+      },
+      {
+        "id": "licences",
+        "title": "Licences and attribution",
+        "body": [
+          "Full records are taken only from sources whose licence or terms allow reuse, such as open government licences, Creative Commons licences or the public domain. The licence of each source is recorded in the source's own words on the Sources page and on every entry.",
+          "Sources with unclear or restrictive terms are listed, with the reason, but their records are not copied. No login, paywall or access control is bypassed.",
+          "If you reuse the data, the licence and attribution wording of each source applies to its rows."
+        ]
+      },
+      {
+        "id": "personal",
+        "title": "Personal data",
+        "body": [
+          "Only organisational contact details are kept. Personal names and personal e-mail addresses that appear in a source's contact field are removed."
+        ]
+      },
+      {
+        "id": "updates",
+        "title": "Update schedule",
+        "body": [
+          "The register is a living database. It is built to refresh on the first day of every month, together with the rest of the Intelligence Hub: each source is retrieved again and compared with the previous state, and new, changed and withdrawn entries are recorded on the Changes page.",
+          "Some sources can be refreshed automatically from a stable file or interface; others are web pages that need monitoring, or reports that a person must read each time. The Sources page says which is which, and when each source was last refreshed. When a source cannot be retrieved, the earlier data is kept and labelled with its date.",
+          "The monthly refresh uses no AI: it retrieves the official files and pages again and compares them with the previous state."
+        ]
+      },
+      {
+        "id": "gaps",
+        "title": "Known gaps",
+        "body": [
+          "Coverage is uneven. Most countries have no public register at all, and those that have one differ widely in what they require bodies to declare.",
+          "Some registers that exist could not be taken in because of their licence, their format or their access conditions; they are listed under Sources and Registers worldwide. Some countries have not been checked yet, and the coverage table says so.",
+          "Each entry has an identifier of this database (AR-…), built from its source and its identifier in that source, so that it stays the same from one monthly update to the next. When you cite an entry, give the date of the data and the official source as well."
+        ]
+      }
+    ],
+    "kindsCaption": "Kinds of record and their definitions",
+    "kindCol": "Kind of record",
+    "defCol": "Definition",
+    "countCol": "Rows",
+    "codebookTitle": "Codebook",
+    "codebookCaption": "Fields of an entry and where each comes from",
+    "codebookCols": [
+      "Field",
+      "Meaning",
+      "Origin"
+    ],
+    "origin": {
+      "source": "Source",
+      "mapped": "Mapped from the source wording",
+      "derived": "Our classification",
+      "provenance": "Provenance",
+      "ours": "Ours"
+    },
+    "codebook": [
+      [
+        "Register ID",
+        "Our identifier for the entry, built from the source and the entry's identifier in that source, so that it stays the same from one monthly update to the next.",
+        "ours"
+      ],
+      [
+        "Kind of record",
+        "Where the row comes from: an official register entry or one of the other kinds listed above.",
+        "ours"
+      ],
+      [
+        "Country",
+        "The country of the public body; “EU” for the institutions of the European Union.",
+        "source"
+      ],
+      [
+        "Level of government",
+        "National, regional, local, supranational or other public body.",
+        "source"
+      ],
+      [
+        "Public body",
+        "The body that uses or owns the system, as the source writes it.",
+        "source"
+      ],
+      [
+        "System name and description",
+        "Copied from the source, in the original language, not edited.",
+        "source"
+      ],
+      [
+        "English name",
+        "Only where the source itself provides one.",
+        "source"
+      ],
+      [
+        "Status",
+        "In use, in development, pilot, planned, decommissioned or not stated; the source wording is shown next to it.",
+        "mapped"
+      ],
+      [
+        "In use since, Ended",
+        "As stated by the source.",
+        "source"
+      ],
+      [
+        "Policy area",
+        "One of 19 areas, from the source's own category or by keyword rule.",
+        "derived"
+      ],
+      [
+        "What it does",
+        "Function of the system, by keyword rule on the source text.",
+        "derived"
+      ],
+      [
+        "Technology",
+        "Rule-based, machine learning, generative AI, computer vision, natural language processing, robotic process automation, statistical model, mixed or not stated.",
+        "derived"
+      ],
+      [
+        "Role in decisions",
+        "Fully automated decision, a person decides with support, or no decision about individuals; only from explicit source statements.",
+        "derived"
+      ],
+      [
+        "Risk or impact label",
+        "The source's own classification, verbatim. Not comparable between sources.",
+        "source"
+      ],
+      [
+        "Impact assessment, Personal data",
+        "Yes or no only where the source has an explicit field; otherwise not stated.",
+        "source"
+      ],
+      [
+        "Human oversight, Legal basis",
+        "The source's own text.",
+        "source"
+      ],
+      [
+        "Developer or supplier",
+        "As written by the source; in-house, external, mixed or not stated.",
+        "source"
+      ],
+      [
+        "Contact",
+        "Organisational contact only.",
+        "source"
+      ],
+      [
+        "Link to the entry",
+        "The entry's page in the official source, or the file it was taken from.",
+        "provenance"
+      ],
+      [
+        "Source last updated, Retrieved",
+        "The source's own date for the entry, and when it was retrieved (UTC).",
+        "provenance"
+      ],
+      [
+        "Possibly the same system as",
+        "Another row with the same country, body and name from a different source. A flag; nothing is merged.",
+        "ours"
+      ]
+    ],
+    "liveTitle": "The register today",
+    "liveNote": "Counted from the database when this page opened.",
+    "related": "Related pages",
+    "relatedLinks": [
+      [
+        "sources/",
+        "Sources"
+      ],
+      [
+        "landscape/",
+        "Registers worldwide"
+      ],
+      [
+        "changes/",
+        "Changes"
+      ],
+      [
+        "systems/",
+        "All systems"
+      ]
+    ]
+  },
+  "kinds": {
+    "official_register": [
+      "Official register entry",
+      "An entry in a register or inventory kept by the public body itself or by its government."
+    ],
+    "research_compilation": [
+      "Research compilation (European Commission JRC)",
+      "A case collected by the European Commission's Joint Research Centre from public information. It was not declared by the body in a register, and it can overlap with official register entries."
+    ],
+    "commercial_ai_category": [
+      "Category of commercial AI use (not one system)",
+      "A public body's confirmation that it uses a category of commercial, off-the-shelf AI. A row is a category of use by one body, not one system."
+    ],
+    "oversight_compendium": [
+      "Oversight-body compendium (official)",
+      "A system described in a compendium published by an official oversight body, not by the body that uses it."
+    ],
+    "academic_repository": [
+      "Academic open repository",
+      "An entry in an open repository kept by a university research group."
+    ],
+    "non_official_open_database": [
+      "Non-official open database",
+      "An entry in an open database kept by an organisation outside government."
+    ],
+    "official_survey": [
+      "Official survey of court AI projects",
+      "A project reported in an official survey of AI projects in the courts."
+    ]
+  },
+  "kindShort": {
+    "official_register": "Official register",
+    "research_compilation": "Research compilation",
+    "commercial_ai_category": "Commercial AI category",
+    "oversight_compendium": "Oversight compendium",
+    "academic_repository": "Academic repository",
+    "non_official_open_database": "Non-official database",
+    "official_survey": "Official survey"
+  },
+  "enums": {
+    "status": {
+      "in_use": "In use",
+      "in_development": "In development",
+      "pilot": "Pilot",
+      "planned": "Planned",
+      "decommissioned": "Decommissioned",
+      "not_stated": "Not stated"
+    },
+    "level": {
+      "national": "National",
+      "regional": "Regional",
+      "local": "Local",
+      "supranational": "Supranational",
+      "other_public": "Other public body"
+    },
+    "developer_type": {
+      "in_house": "In-house",
+      "external": "External supplier",
+      "mixed": "In-house and external",
+      "not_stated": "Not stated"
+    },
+    "impact_assessment": {
+      "yes": "Yes",
+      "no": "No",
+      "not_stated": "Not stated"
+    },
+    "personal_data": {
+      "yes": "Yes",
+      "no": "No",
+      "not_stated": "Not stated"
+    },
+    "public_body_type": {
+      "ministry_or_department": "Ministry or department",
+      "agency_or_regulator": "Agency or regulator",
+      "municipality": "Municipality",
+      "regional_government": "Regional government",
+      "police_or_justice": "Police or justice",
+      "health_body": "Health body",
+      "education_body": "Education body",
+      "social_security_body": "Social security body",
+      "tax_or_customs": "Tax or customs",
+      "other": "Other"
+    },
+    "policy_area": {
+      "social_benefits": "Social benefits",
+      "employment": "Employment",
+      "tax_and_revenue": "Tax and revenue",
+      "policing_and_security": "Policing and security",
+      "justice_and_courts": "Justice and courts",
+      "migration_and_borders": "Migration and borders",
+      "health": "Health",
+      "education": "Education",
+      "transport_and_mobility": "Transport and mobility",
+      "environment_and_energy": "Environment and energy",
+      "housing_and_planning": "Housing and planning",
+      "public_services_and_customer_contact": "Public services and customer contact",
+      "internal_administration": "Internal administration",
+      "defence": "Defence",
+      "agriculture_and_food": "Agriculture and food",
+      "economy_and_business": "Economy and business",
+      "culture_and_archives": "Culture and archives",
+      "statistics_and_research": "Statistics and research",
+      "other": "Other",
+      "not_coded": "Not coded"
+    },
+    "function": {
+      "eligibility_or_entitlement_decision": "Eligibility or entitlement decision",
+      "risk_scoring_or_fraud_detection": "Risk scoring or fraud detection",
+      "prioritisation_or_triage": "Prioritisation or triage",
+      "prediction_or_forecasting": "Prediction or forecasting",
+      "classification_or_detection": "Classification or detection",
+      "matching_or_allocation": "Matching or allocation",
+      "chatbot_or_virtual_assistant": "Chatbot or virtual assistant",
+      "text_generation_or_summarisation": "Text generation or summarisation",
+      "translation_or_transcription": "Translation or transcription",
+      "image_or_video_analysis": "Image or video analysis",
+      "search_or_information_retrieval": "Search or information retrieval",
+      "process_automation": "Process automation",
+      "other": "Other",
+      "not_coded": "Not coded"
+    },
+    "technology": {
+      "rule_based": "Rule-based",
+      "machine_learning": "Machine learning",
+      "generative_ai": "Generative AI",
+      "computer_vision": "Computer vision",
+      "natural_language_processing": "Natural language processing",
+      "robotic_process_automation": "Robotic process automation",
+      "statistical_model": "Statistical model",
+      "mixed": "Mixed",
+      "not_stated": "Not stated",
+      "not_coded": "Not coded"
+    },
+    "automation_level": {
+      "fully_automated_decision": "Fully automated decision",
+      "human_decides_with_support": "A person decides, with support",
+      "no_decision_about_individuals": "No decision about individuals",
+      "not_stated": "Not stated"
+    }
+  },
+  "languages": {
+    "en": "English",
+    "nl": "Dutch",
+    "fr": "French",
+    "de": "German",
+    "es": "Spanish",
+    "pt": "Portuguese",
+    "fi": "Finnish",
+    "sv": "Swedish",
+    "et": "Estonian",
+    "ca": "Catalan",
+    "eu": "Basque",
+    "it": "Italian",
+    "da": "Danish",
+    "no": "Norwegian",
+    "nb": "Norwegian",
+    "pl": "Polish",
+    "cs": "Czech",
+    "el": "Greek",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "zh": "Chinese"
+  }
+}

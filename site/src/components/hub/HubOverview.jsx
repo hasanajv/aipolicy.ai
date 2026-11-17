@@ -34,7 +34,7 @@ export default function HubOverview() {
       <State s={s}>
         {o && <>
           <p class="hd-status"><span class="hd-dot" aria-hidden="true" /><span>{fill(O.totals, { records: num(o.totals.records), institutions: num(o.totals.institutions), sources: num(o.totals.sources) })}</span>
-            {o.totals.last_verified && <span>{O.lastVerified} {fmtDate(o.totals.last_verified)}</span>}<a href={`${HUB}/`}>{O.toDashboard} →</a></p>
+            {o.totals.last_verified && <span>{O.lastVerified} {fmtDate(o.totals.last_verified)}</span>}<a href={`${HUB}/law-and-standards/`}>{O.toDashboard} →</a></p>
 
           <section class="hd-panel" aria-labelledby="ov-ind" data-chart="indicators">
             <h2 class="hd-h" id="ov-ind">{O.indicatorsTitle}</h2>

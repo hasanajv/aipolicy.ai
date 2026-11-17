@@ -1,0 +1,9 @@
+---
+// AI Incident Map — explorer: search, filters, sortable table or cards; the whole view is in the URL.
+import IncidentShell from '../../../components/incident/IncidentShell.astro';
+import CaseList from '../../../components/incident/CaseList.jsx';
+import T from '../../../content/incident-map.json';
+---
+<IncidentShell title={T.explorer.title} lede={T.explorer.lede} section="cases">
+  <CaseList client:load />
+</IncidentShell>

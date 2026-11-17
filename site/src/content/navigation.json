@@ -28,7 +28,7 @@
   ],
   "servicesMenu": [
     {
-      "nameRest": " Registry",
+      "nameRest": " Bias Registry",
       "href": "/registry/"
     },
     {
@@ -77,7 +77,7 @@
             "href": "/services/"
           },
           {
-            "label": "Registry",
+            "label": "Bias Registry",
             "href": "/registry/"
           },
           {

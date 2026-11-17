@@ -1,0 +1,202 @@
+{
+ "snapshot": "2026-11",
+ "built_at": "2026-11-17T22:52:53.493Z",
+ "collectors": {
+  "europe": {
+   "file": true,
+   "lines": 52,
+   "valid": 52,
+   "skipped": 0,
+   "duplicates": 0
+  },
+  "north_america": {
+   "file": true,
+   "lines": 46,
+   "valid": 46,
+   "skipped": 0,
+   "duplicates": 0
+  },
+  "rest_of_world": {
+   "file": true,
+   "lines": 43,
+   "valid": 43,
+   "skipped": 0,
+   "duplicates": 0
+  },
+  "core_and_genai": {
+   "file": true,
+   "lines": 44,
+   "valid": 44,
+   "skipped": 0,
+   "duplicates": 0
+  }
+ },
+ "skipped": [],
+ "warnings": [
+  {
+   "collector": "europe",
+   "line": 12,
+   "key": "fr-cnaf-benefit-risk-scoring-algorithm",
+   "warnings": [
+    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "europe",
+   "line": 20,
+   "key": "gb-home-office-visa-streaming-tool",
+   "warnings": [
+    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "europe",
+   "line": 25,
+   "key": "gb-uber-eats-facial-verification-settlement",
+   "warnings": [
+    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "europe",
+   "line": 46,
+   "key": "no-ib-2020-grade-awarding-model",
+   "warnings": [
+    "evidence grade C with legal status regulator_investigation_open: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "europe",
+   "line": 48,
+   "key": "rs-social-card-registry",
+   "warnings": [
+    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "north_america",
+   "line": 15,
+   "key": "us-clearview-ai-aclu-illinois-bipa-settlement",
+   "warnings": [
+    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "north_america",
+   "line": 35,
+   "key": "us-clearview-ai-bipa-mdl-class-settlement",
+   "warnings": [
+    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "north_america",
+   "line": 37,
+   "key": "us-jefferson-parish-facial-recognition-arrest-georgia",
+   "warnings": [
+    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "rest_of_world",
+   "line": 26,
+   "key": "ug-ndaga-muntu-national-id-exclusion",
+   "warnings": [
+    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "rest_of_world",
+   "line": 33,
+   "key": "in-hyderabad-police-facial-recognition-pil",
+   "warnings": [
+    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "rest_of_world",
+   "line": 34,
+   "key": "br-sergipe-facial-recognition-misidentifications",
+   "warnings": [
+    "evidence grade C with legal status acknowledged_by_operator: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "rest_of_world",
+   "line": 40,
+   "key": "jp-jr-east-facial-recognition-released-prisoners",
+   "warnings": [
+    "evidence grade C with legal status acknowledged_by_operator: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "rest_of_world",
+   "line": 41,
+   "key": "br-sao-paulo-smart-sampa-facial-recognition-detentions",
+   "warnings": [
+    "evidence grade C with legal status study_or_audit_finding: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "core_and_genai",
+   "line": 11,
+   "key": "us-compas-recidivism-risk-scores",
+   "warnings": [
+    "evidence grade C with legal status study_or_audit_finding: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "core_and_genai",
+   "line": 18,
+   "key": "us-wolf-river-electric-v-google-ai-overview",
+   "warnings": [
+    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "core_and_genai",
+   "line": 19,
+   "key": "no-noyb-complaint-chatgpt-false-murder-claim",
+   "warnings": [
+    "evidence grade C with legal status regulator_investigation_open: grade C cases are labelled \"reported\""
+   ]
+  },
+  {
+   "collector": "core_and_genai",
+   "line": 26,
+   "key": "us-neda-tessa-eating-disorder-chatbot",
+   "warnings": [
+    "evidence grade C with legal status acknowledged_by_operator: grade C cases are labelled \"reported\""
+   ]
+  }
+ ],
+ "duplicates": [],
+ "possible_duplicates": [
+  {
+   "a": "us-clearview-ai-aclu-illinois-bipa-settlement",
+   "b": "us-clearview-ai-bipa-mdl-class-settlement",
+   "why": "same country, organisation and type of system"
+  },
+  {
+   "a": "us-detroit-facial-recognition-arrest-2023-carjacking",
+   "b": "us-detroit-facial-recognition-wrongful-arrest-2020",
+   "why": "same country, organisation and type of system"
+  },
+  {
+   "a": "us-garcia-v-character-technologies",
+   "b": "us-kentucky-ag-v-character-technologies",
+   "why": "same country, organisation and type of system"
+  },
+  {
+   "a": "us-tesla-autopilot-autosteer-recall-23v838",
+   "b": "us-tesla-autopilot-fatal-crash-key-largo-benavides",
+   "why": "same country, organisation and type of system"
+  },
+  {
+   "a": "us-raine-v-openai-chatgpt-wrongful-death",
+   "b": "us-walters-v-openai-defamation",
+   "why": "same country, organisation and type of system"
+  }
+ ],
+ "hold_list_problems": []
+}

@@ -25,8 +25,9 @@ export const SECTIONS = {
   reports: {
     label: 'Bias Reports', icon: 'flag', count: 'reports', href: '#/reports',
     about: 'Reports of unfair treatment by AI that people send through the website or the app, anonymously. Every answer is coded, so reports can be counted and compared; the reporter’s own words stay encrypted and are shown only in the case file. Each case moves from received to published (or is held, combined or declined) with a full history, and reporters can write to you with their reference ID.',
-    tabs: [{ href: '#/reports', label: 'Case queue', area: 'reports' }, { href: '#/reports-overview', label: 'Overview', area: 'reports' }, { href: '#/inbox', label: 'Messages', area: 'reports' }, { href: '#/registry-public', label: 'Public summary', area: 'reports' }],
-    match: ['reports', 'inbox', 'reports-overview', 'registry-public'],
+    tabs: [{ href: '#/reports', label: 'Case queue', area: 'reports' }, { href: '#/reports-overview', label: 'Overview', area: 'reports' }, { href: '#/inbox', label: 'Messages', area: 'reports' }, { href: '#/registry-public', label: 'Public summary', area: 'reports' },
+      { href: '#/incident-map', label: 'Incident Map', area: 'reports' }],
+    match: ['reports', 'inbox', 'reports-overview', 'registry-public', 'incident-map'],
   },
   research: {
     label: 'Research', icon: 'flask', count: 'toApprove', href: '#/experiments',
@@ -39,7 +40,7 @@ export const SECTIONS = {
     about: 'The global AI governance database. A crawler monitors official sources in every country (and the press for context); AI extracts structured records with a verbatim quote for every value; you verify them before they reach the website and the app. Every change is versioned and logged.',
     tabs: [{ href: '#/hub/overview', label: 'Overview', area: 'hub' }, { href: '#/hub/verify', label: 'Verify', area: 'hub' }, { href: '#/hub/verification', label: 'Verification centre', area: 'hub' }, { href: '#/hub/records', label: 'Records', area: 'hub' },
       { href: '#/hub/documents', label: 'Documents', area: 'hub' }, { href: '#/hub/crawler', label: 'Crawler', area: 'hub' },
-      { href: '#/hub/monthly', label: 'Monthly run', area: 'hub' },
+      { href: '#/hub/monthly', label: 'Monthly run', area: 'hub' }, { href: '#/hub/register', label: 'Algorithm Register', area: 'hub' },
       { href: '#/hub/archive', label: 'Data & Verification Archive', area: 'hub' }, { href: '#/hub/sources', label: 'Sources', area: 'hub' },
       { href: '#/hub/countries', label: 'Countries', area: 'hub' }, { href: '#/hub/external', label: 'OECD index', area: 'hub' }, { href: '#/hub/directory', label: 'Institutions & more', area: 'hub' }, { href: '#/hub/briefings', label: 'AI briefings', area: 'hub' },
       { href: '#/hub/ai', label: 'AI & costs', area: 'hub' }, { href: '#/hub/analytics', label: 'Analytics', area: 'hub' }, { href: '#/hub/audit', label: 'Audit trail', area: 'hub' }],
@@ -58,8 +59,8 @@ export const SECTIONS = {
   settings: {
     label: 'Settings', icon: 'key', count: 'failingJobs', href: '#/automation',
     about: 'The AI models, the automatic schedule and the source lists; who has access; and a log of every action taken in this panel.',
-    tabs: [{ href: '#/automation', label: 'AI & automation', area: 'automation' }, { href: '#/team', label: 'Team & access', area: 'team' }, { href: '#/activity', label: 'Activity log', area: 'activity' }],
-    match: ['automation', 'team', 'activity'],
+    tabs: [{ href: '#/automation', label: 'AI & automation', area: 'automation' }, { href: '#/databases', label: 'Databases: updates', area: 'automation' }, { href: '#/team', label: 'Team & access', area: 'team' }, { href: '#/activity', label: 'Activity log', area: 'activity' }],
+    match: ['automation', 'databases', 'team', 'activity'],
   },
 };
 

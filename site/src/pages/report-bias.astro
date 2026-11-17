@@ -4,6 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ReportForm from '../components/ReportForm.jsx';
 const channel = import.meta.env.PUBLIC_APP ? 'app' : 'web';
 ---
-<BaseLayout title={"Report AI Bias — aipolicy Registry"} description={"File a confidential report about unfair treatment by an AI system in about three minutes. Anonymous by default."}>
+<BaseLayout title={"Report AI Bias — aipolicy Bias Registry"} description={"File a confidential report about unfair treatment by an AI system in about three minutes. Anonymous by default."}>
 <ReportForm client:load channel={channel} />
 </BaseLayout>

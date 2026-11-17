@@ -1,0 +1,26 @@
+import type { Entry } from '../merge.js';
+
+/** One downloaded file, kept exactly as retrieved (archived under the Hub storage volume). */
+export interface RawFile { name: string; url: string; data: Buffer; contentType?: string | null }
+export interface AdapterResult {
+  /** Rows per source id, mapped to the row schema. A source id missing from the map was not refreshed. */
+  rows: Record<string, Record<string, unknown>[]>;
+  raw: RawFile[];
+  /** The source's own count of entries, where it states one. */
+  entriesInSource?: Record<string, number>;
+  notes?: string[];
+}
+export interface AdapterContext {
+  /** Polite GET: identifying User-Agent, robots.txt honoured, a pause between requests to the same host. */
+  get(url: string, o?: { accept?: string; maxBytes?: number }): Promise<{ status: number; data: Buffer; contentType: string | null; url: string }>;
+  now: Date;
+  log(message: string): void;
+}
+export interface Adapter {
+  /** A short name for logs. */
+  name: string;
+  /** The source ids this adapter fills (one download can feed two sources). */
+  sources: string[];
+  run(ctx: AdapterContext): Promise<AdapterResult>;
+}
+export type { Entry };

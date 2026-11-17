@@ -2,7 +2,7 @@
   "header": {
     "num": "01",
     "kicker": "Verified incident registry",
-    "armName": "aipolicy Registry",
+    "armName": "aipolicy Bias Registry",
     "intro": "A confidential reporting platform for individuals who have experienced unequal treatment, discrimination or other harms from AI systems. Reporters may seek advice and support. The structured database enables pattern detection, trend analysis and risk forecasting for researchers, regulators and the public.",
     "whoTagline": "Anonymous. Verified. With optional support for individuals.",
     "ctaLabel": "Report AI bias — 3 minutes",

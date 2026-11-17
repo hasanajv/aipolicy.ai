@@ -1,0 +1,808 @@
+{
+ "enums": {
+  "sector": [
+   {
+    "code": "social_benefits",
+    "label": "Social benefits"
+   },
+   {
+    "code": "employment",
+    "label": "Employment"
+   },
+   {
+    "code": "tax_and_revenue",
+    "label": "Tax and revenue"
+   },
+   {
+    "code": "policing_and_security",
+    "label": "Policing and security"
+   },
+   {
+    "code": "justice_and_courts",
+    "label": "Justice and courts"
+   },
+   {
+    "code": "migration_and_borders",
+    "label": "Migration and borders"
+   },
+   {
+    "code": "health",
+    "label": "Health"
+   },
+   {
+    "code": "education",
+    "label": "Education"
+   },
+   {
+    "code": "transport_and_mobility",
+    "label": "Transport and mobility"
+   },
+   {
+    "code": "housing_and_planning",
+    "label": "Housing and planning"
+   },
+   {
+    "code": "finance_credit_insurance",
+    "label": "Finance, credit and insurance"
+   },
+   {
+    "code": "consumer_and_platforms",
+    "label": "Consumer services and platforms"
+   },
+   {
+    "code": "media_and_information",
+    "label": "Media and information"
+   },
+   {
+    "code": "public_services",
+    "label": "Public services"
+   },
+   {
+    "code": "other",
+    "label": "Other"
+   }
+  ],
+  "system_type": [
+   {
+    "code": "risk_scoring_or_fraud_detection",
+    "label": "Risk scoring or fraud detection",
+    "definition": "A system that scores people or cases for risk, or selects them for a fraud check."
+   },
+   {
+    "code": "eligibility_or_entitlement_decision",
+    "label": "Eligibility or entitlement decision",
+    "definition": "A system that decides, or prepares the decision, whether a person receives a benefit, a service or a status."
+   },
+   {
+    "code": "facial_or_biometric_recognition",
+    "label": "Facial or biometric recognition",
+    "definition": "A system that identifies or verifies people from their face, voice, fingerprints or other body features."
+   },
+   {
+    "code": "hiring_or_worker_management",
+    "label": "Hiring or worker management",
+    "definition": "A system used to screen job applicants, or to allocate, monitor, rate or dismiss workers."
+   },
+   {
+    "code": "credit_or_insurance_scoring",
+    "label": "Credit or insurance scoring",
+    "definition": "A system that scores people for credit, lending, insurance prices or similar financial decisions."
+   },
+   {
+    "code": "predictive_policing_or_justice_risk",
+    "label": "Predictive policing or justice risk assessment",
+    "definition": "A system that predicts where crime may happen or who may offend, or that rates a person's risk in criminal justice."
+   },
+   {
+    "code": "content_recommendation_or_moderation",
+    "label": "Content recommendation or moderation",
+    "definition": "A system that ranks, recommends, removes or restricts content or accounts."
+   },
+   {
+    "code": "generative_ai",
+    "label": "Generative AI",
+    "definition": "A system that produces text, images, audio or video, such as a chatbot or an image generator."
+   },
+   {
+    "code": "autonomous_vehicle_or_robot",
+    "label": "Autonomous vehicle or robot",
+    "definition": "A vehicle or machine that moves or acts without a person controlling each step."
+   },
+   {
+    "code": "automated_debt_or_enforcement",
+    "label": "Automated debt recovery or enforcement",
+    "definition": "A system that calculates debts, issues demands or fines, or starts enforcement automatically."
+   },
+   {
+    "code": "medical_or_health_algorithm",
+    "label": "Medical or health algorithm",
+    "definition": "A system used in diagnosis, triage, treatment or the allocation of care."
+   },
+   {
+    "code": "education_assessment_or_proctoring",
+    "label": "Education assessment or proctoring",
+    "definition": "A system that grades students, predicts results or monitors exams."
+   },
+   {
+    "code": "other",
+    "label": "Other"
+   }
+  ],
+  "ai_involved": [
+   {
+    "code": "ai_or_machine_learning",
+    "label": "AI or machine learning",
+    "definition": "The sources describe the system as artificial intelligence or as a model trained on data."
+   },
+   {
+    "code": "rule_based_automation",
+    "label": "Rule-based automation",
+    "definition": "The sources describe a system that applied fixed rules automatically, without a trained model. Included because it made decisions about people at scale."
+   },
+   {
+    "code": "unclear",
+    "label": "Not clear from the sources",
+    "definition": "The sources do not say how the system worked."
+   }
+  ],
+  "deployer_type": [
+   {
+    "code": "public_body",
+    "label": "Public body"
+   },
+   {
+    "code": "company",
+    "label": "Company"
+   },
+   {
+    "code": "police_or_justice",
+    "label": "Police or justice authority"
+   },
+   {
+    "code": "other",
+    "label": "Other"
+   }
+  ],
+  "harm_types": [
+   {
+    "code": "discrimination",
+    "label": "Discrimination"
+   },
+   {
+    "code": "wrongful_denial_of_benefit_or_service",
+    "label": "Wrongful denial of a benefit or service"
+   },
+   {
+    "code": "financial_loss_or_wrongful_debt",
+    "label": "Financial loss or wrongful debt"
+   },
+   {
+    "code": "wrongful_arrest_or_detention",
+    "label": "Wrongful arrest or detention"
+   },
+   {
+    "code": "privacy_or_data_protection_violation",
+    "label": "Privacy or data protection violation"
+   },
+   {
+    "code": "loss_of_employment_or_opportunity",
+    "label": "Loss of employment or opportunity"
+   },
+   {
+    "code": "physical_harm_or_death",
+    "label": "Physical harm or death"
+   },
+   {
+    "code": "psychological_harm",
+    "label": "Psychological harm"
+   },
+   {
+    "code": "reputational_harm",
+    "label": "Reputational harm"
+   },
+   {
+    "code": "denial_of_due_process",
+    "label": "Denial of due process"
+   }
+  ],
+  "protected_grounds": [
+   {
+    "code": "race_or_ethnicity",
+    "label": "Race or ethnicity"
+   },
+   {
+    "code": "nationality_or_migration_status",
+    "label": "Nationality or migration status"
+   },
+   {
+    "code": "sex_or_gender",
+    "label": "Sex or gender"
+   },
+   {
+    "code": "age",
+    "label": "Age"
+   },
+   {
+    "code": "disability",
+    "label": "Disability"
+   },
+   {
+    "code": "religion",
+    "label": "Religion"
+   },
+   {
+    "code": "socioeconomic_status",
+    "label": "Socioeconomic status"
+   },
+   {
+    "code": "sexual_orientation",
+    "label": "Sexual orientation"
+   },
+   {
+    "code": "other",
+    "label": "Other"
+   },
+   {
+    "code": "none_stated",
+    "label": "None stated in the sources"
+   }
+  ],
+  "legal_status": [
+   {
+    "code": "final_court_ruling",
+    "label": "Final court ruling",
+    "definition": "A court has ruled and, as far as the sources show, the ruling is final (no appeal is pending).",
+    "group": "established"
+   },
+   {
+    "code": "court_ruling_under_appeal",
+    "label": "Court ruling, under appeal",
+    "definition": "A court has ruled, but an appeal is pending or still possible. The ruling may be changed or set aside.",
+    "group": "alleged_or_pending"
+   },
+   {
+    "code": "regulator_decision",
+    "label": "Regulator decision",
+    "definition": "A regulator or supervisory authority has issued a decision (for example a fine or an order) and the sources show no pending appeal.",
+    "group": "established"
+   },
+   {
+    "code": "regulator_decision_under_appeal",
+    "label": "Regulator decision, under appeal",
+    "definition": "A regulator has issued a decision that the organisation is challenging. The decision may be changed or annulled.",
+    "group": "alleged_or_pending"
+   },
+   {
+    "code": "official_inquiry_finding",
+    "label": "Finding of an official inquiry",
+    "definition": "An official inquiry, audit office, ombudsman or parliamentary committee has published findings. These are official findings, not a court judgment.",
+    "group": "established"
+   },
+   {
+    "code": "acknowledged_by_operator",
+    "label": "Acknowledged by the operator",
+    "definition": "The organisation that used the system has itself publicly acknowledged the problem.",
+    "group": "established"
+   },
+   {
+    "code": "settlement_no_admission",
+    "label": "Settled without admission",
+    "definition": "The matter was settled. A settlement is not a finding of wrongdoing, and the organisation did not admit the claims.",
+    "group": "alleged_or_pending"
+   },
+   {
+    "code": "pending_litigation",
+    "label": "Pending litigation",
+    "definition": "A case has been filed and is not decided. The claims are allegations that have not been proven.",
+    "group": "alleged_or_pending"
+   },
+   {
+    "code": "regulator_investigation_open",
+    "label": "Regulator investigation open",
+    "definition": "A regulator has opened an investigation or announced charges. Nothing has been decided.",
+    "group": "alleged_or_pending"
+   },
+   {
+    "code": "study_or_audit_finding",
+    "label": "Study or audit finding",
+    "definition": "A peer-reviewed study, or an analysis the operator itself disclosed, reports the problem. No court or regulator has ruled on it.",
+    "group": "reported"
+   },
+   {
+    "code": "reported_only",
+    "label": "Reported only",
+    "definition": "The case rests on press or civil-society reporting. No court, regulator or official inquiry has made a finding.",
+    "group": "reported"
+   }
+  ],
+  "evidence_grade": [
+   {
+    "code": "A",
+    "label": "A: official document",
+    "definition": "An official primary document was retrieved: a court judgment or order, a regulator's decision or press release, the report of an official inquiry, audit office, ombudsman or parliament, or the operator's own published admission."
+   },
+   {
+    "code": "B",
+    "label": "B: official act through secondary sources, or a study",
+    "definition": "The official act is established through at least two independent reputable secondary sources (the primary document could not be retrieved), or the case rests on a peer-reviewed study or the operator's own disclosed analysis."
+   },
+   {
+    "code": "C",
+    "label": "C: press or civil-society reporting",
+    "definition": "Press or NGO reporting only: at least two independent outlets, or one in-depth investigation with documents. Always labelled \"reported\"."
+   }
+  ],
+  "source_type": [
+   {
+    "code": "court_ruling",
+    "label": "Court ruling"
+   },
+   {
+    "code": "regulator_decision",
+    "label": "Regulator decision"
+   },
+   {
+    "code": "official_report",
+    "label": "Official report"
+   },
+   {
+    "code": "legislative_record",
+    "label": "Legislative record"
+   },
+   {
+    "code": "operator_statement",
+    "label": "Statement by the operator"
+   },
+   {
+    "code": "peer_reviewed_study",
+    "label": "Peer-reviewed study"
+   },
+   {
+    "code": "press",
+    "label": "Press"
+   },
+   {
+    "code": "ngo_report",
+    "label": "NGO report"
+   }
+  ],
+  "related_kind": [
+   {
+    "code": "law",
+    "label": "Law"
+   },
+   {
+    "code": "register_entry",
+    "label": "Register entry"
+   },
+   {
+    "code": "other",
+    "label": "Other"
+   }
+  ],
+  "collector_confidence": [
+   {
+    "code": "high",
+    "label": "High"
+   },
+   {
+    "code": "medium",
+    "label": "Medium"
+   }
+  ],
+  "state": [
+   {
+    "code": "candidate",
+    "label": "Candidate",
+    "definition": "Started from the monthly intake or by hand; not yet ready for review."
+   },
+   {
+    "code": "in_review",
+    "label": "In review",
+    "definition": "Waiting for a person to check it against its sources. Not public."
+   },
+   {
+    "code": "published",
+    "label": "Published",
+    "definition": "Public on the website and in the app."
+   },
+   {
+    "code": "rejected",
+    "label": "Rejected",
+    "definition": "Checked and not accepted. Not public."
+   },
+   {
+    "code": "unpublished",
+    "label": "Unpublished",
+    "definition": "Was public and has been taken off. Not public."
+   }
+  ],
+  "change": [
+   {
+    "code": "added",
+    "label": "Added",
+    "definition": "The case was published on the map."
+   },
+   {
+    "code": "updated",
+    "label": "Updated",
+    "definition": "Facts, sources or the timeline of a published case were updated."
+   },
+   {
+    "code": "status_changed",
+    "label": "Legal status changed",
+    "definition": "The legal status changed, for example an appeal was decided."
+   },
+   {
+    "code": "corrected",
+    "label": "Corrected",
+    "definition": "An error was corrected. The correction note says what changed."
+   },
+   {
+    "code": "withdrawn",
+    "label": "Withdrawn",
+    "definition": "The case was taken off the map."
+   }
+  ]
+ },
+ "status_groups": [
+  {
+   "code": "established",
+   "label": "Established",
+   "definition": "Decided by a court or regulator, found by an official inquiry, or acknowledged by the organisation itself.",
+   "statuses": [
+    "final_court_ruling",
+    "regulator_decision",
+    "official_inquiry_finding",
+    "acknowledged_by_operator"
+   ]
+  },
+  {
+   "code": "alleged_or_pending",
+   "label": "Alleged or pending",
+   "definition": "Under appeal, settled without admission, or not yet decided. These are allegations, not findings.",
+   "statuses": [
+    "court_ruling_under_appeal",
+    "regulator_decision_under_appeal",
+    "settlement_no_admission",
+    "pending_litigation",
+    "regulator_investigation_open"
+   ]
+  },
+  {
+   "code": "reported",
+   "label": "Reported",
+   "definition": "Reported by a study, an audit, the press or civil society. No court or regulator has ruled.",
+   "statuses": [
+    "study_or_audit_finding",
+    "reported_only"
+   ]
+  }
+ ],
+ "fields": {
+  "id": "Case ID",
+  "key": "Key",
+  "title": "Title",
+  "case_name": "Formal case name",
+  "summary": "Summary",
+  "what_the_system_did": "What the system did",
+  "country": "Country code",
+  "country_name": "Country",
+  "other_countries": "Other countries",
+  "place": "Place",
+  "lat": "Latitude",
+  "lon": "Longitude",
+  "date_start": "Start (harm or deployment began)",
+  "date_key": "Date of the key ruling, decision or report",
+  "sector": "Sector",
+  "system_name": "System name",
+  "system_type": "Type of system",
+  "ai_involved": "AI involved",
+  "deployer": "Organisation that used the system",
+  "deployer_type": "Type of organisation",
+  "developer": "Developer or vendor",
+  "harm_types": "Types of harm",
+  "affected_groups": "Affected groups",
+  "protected_grounds": "Protected grounds",
+  "people_affected": "People affected (as the source states)",
+  "legal_status": "Legal status",
+  "status_group": "Status group",
+  "status_as_of": "Status as of",
+  "outcome": "Outcome",
+  "sanction_amount": "Sanction amount",
+  "sanction_currency": "Sanction currency",
+  "subject_position": "Position of the organisation",
+  "evidence_grade": "Evidence grade",
+  "related": "Related",
+  "sources": "Sources",
+  "timeline": "Timeline",
+  "collector_confidence": "Collector confidence",
+  "review_note": "Note for the reviewer",
+  "editor_notes": "Internal notes",
+  "hold_reason": "Held for editorial decision",
+  "status_source_url": "Source of the legal status",
+  "published_at": "Published",
+  "updated_at": "Last updated"
+ },
+ "required": [
+  "title",
+  "summary",
+  "what_the_system_did",
+  "country",
+  "date_start",
+  "date_key",
+  "sector",
+  "system_type",
+  "ai_involved",
+  "deployer",
+  "deployer_type",
+  "legal_status",
+  "status_as_of",
+  "evidence_grade",
+  "harm_types"
+ ],
+ "editable": [],
+ "feeds": [
+  {
+   "id": "us-cfpb-newsroom",
+   "name": "CFPB newsroom",
+   "publisher": "Consumer Financial Protection Bureau (United States)",
+   "url": "https://www.consumerfinance.gov/about-us/newsroom/feed/",
+   "kind": "rss",
+   "country": "US",
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "us-doj-press",
+   "name": "US Department of Justice press releases",
+   "publisher": "US Department of Justice",
+   "url": "https://www.justice.gov/news/rss?type=press_release",
+   "kind": "rss",
+   "country": "US",
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "us-eeoc-newsroom",
+   "name": "EEOC newsroom",
+   "publisher": "US Equal Employment Opportunity Commission",
+   "url": "https://www.eeoc.gov/rss/newsroom",
+   "kind": "rss",
+   "country": "US",
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "ca-opc-news",
+   "name": "OPC news and announcements",
+   "publisher": "Office of the Privacy Commissioner of Canada",
+   "url": "https://www.priv.gc.ca/en/rss/news/",
+   "kind": "rss",
+   "country": "CA",
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "eu-edpb-news",
+   "name": "EDPB news",
+   "publisher": "European Data Protection Board",
+   "url": "https://www.edpb.europa.eu/rss.xml",
+   "kind": "rss",
+   "country": null,
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "eu-cjeu-press",
+   "name": "Court of Justice of the EU: press releases",
+   "publisher": "Court of Justice of the European Union",
+   "url": "https://curia.europa.eu/site/rss.jsp?lang=en",
+   "kind": "rss",
+   "country": null,
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "fr-cnil",
+   "name": "CNIL actualités",
+   "publisher": "CNIL (France)",
+   "url": "https://www.cnil.fr/fr/rss.xml",
+   "kind": "rss",
+   "country": "FR",
+   "language": "fr",
+   "enabled": true
+  },
+  {
+   "id": "fr-cnil-en",
+   "name": "CNIL news (English)",
+   "publisher": "CNIL (France)",
+   "url": "https://www.cnil.fr/en/rss.xml",
+   "kind": "rss",
+   "country": "FR",
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "nl-ap",
+   "name": "Autoriteit Persoonsgegevens: actueel",
+   "publisher": "Autoriteit Persoonsgegevens (Netherlands)",
+   "url": "https://www.autoriteitpersoonsgegevens.nl/rss.xml",
+   "kind": "rss",
+   "country": "NL",
+   "language": "nl",
+   "enabled": true
+  },
+  {
+   "id": "se-imy",
+   "name": "IMY nyheter",
+   "publisher": "Integritetsskyddsmyndigheten (Sweden)",
+   "url": "https://www.imy.se/nyheter/rss/",
+   "kind": "rss",
+   "country": "SE",
+   "language": "sv",
+   "enabled": true
+  },
+  {
+   "id": "au-accc-media",
+   "name": "ACCC media releases",
+   "publisher": "Australian Competition and Consumer Commission",
+   "url": "https://www.accc.gov.au/rss/media_releases.xml",
+   "kind": "rss",
+   "country": "AU",
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "noyb",
+   "name": "noyb news",
+   "publisher": "noyb (European Center for Digital Rights)",
+   "url": "https://noyb.eu/en/rss",
+   "kind": "rss",
+   "country": null,
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "uk-ico-enforcement",
+   "name": "ICO enforcement action",
+   "publisher": "Information Commissioner's Office (United Kingdom)",
+   "url": "https://ico.org.uk/action-weve-taken/enforcement/",
+   "kind": "html",
+   "country": "GB",
+   "language": "en",
+   "enabled": false,
+   "disabled_reason": "The ICO's RSS addresses answered HTTP 404 on 17 November 2026, and its enforcement and news pages build their lists with scripts, so no items can be read from the page. Check by hand."
+  },
+  {
+   "id": "it-garante-stampa",
+   "name": "Garante privacy: stampa e comunicazione",
+   "publisher": "Garante per la protezione dei dati personali (Italy)",
+   "url": "https://www.garanteprivacy.it/home/stampa-comunicazione",
+   "kind": "html",
+   "country": "IT",
+   "language": "it",
+   "enabled": true
+  },
+  {
+   "id": "ie-dpc-news",
+   "name": "DPC latest news",
+   "publisher": "Data Protection Commission (Ireland)",
+   "url": "https://www.dataprotection.ie/en/news-media/latest-news",
+   "kind": "html",
+   "country": "IE",
+   "language": "en",
+   "enabled": true
+  },
+  {
+   "id": "ch-edoeb-medien",
+   "name": "EDÖB Medienmitteilungen",
+   "publisher": "Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter (Switzerland)",
+   "url": "https://www.edoeb.admin.ch/de/medienmitteilungen",
+   "kind": "html",
+   "country": "CH",
+   "language": "de",
+   "enabled": true
+  },
+  {
+   "id": "us-ftc-press",
+   "name": "FTC press releases",
+   "publisher": "US Federal Trade Commission",
+   "url": "https://www.ftc.gov/feeds/press-release.xml",
+   "kind": "rss",
+   "country": "US",
+   "language": "en",
+   "enabled": false,
+   "disabled_reason": "ftc.gov answered HTTP 404 to every address tried from the build environment on 17 November 2026 (the site appears to refuse automated readers). Try again from the server, or check by hand."
+  },
+  {
+   "id": "au-oaic-news",
+   "name": "OAIC news and media",
+   "publisher": "Office of the Australian Information Commissioner",
+   "url": "https://www.oaic.gov.au/news/media-centre",
+   "kind": "html",
+   "country": "AU",
+   "language": "en",
+   "enabled": false,
+   "disabled_reason": "oaic.gov.au answered HTTP 403 with a browser challenge on 17 November 2026. It cannot be read automatically; check by hand."
+  },
+  {
+   "id": "eu-edps-press",
+   "name": "EDPS press releases",
+   "publisher": "European Data Protection Supervisor",
+   "url": "https://www.edps.europa.eu/press-publications/press-news/press-releases_en",
+   "kind": "html",
+   "country": null,
+   "language": "en",
+   "enabled": false,
+   "disabled_reason": "edps.europa.eu answered HTTP 403 on 17 November 2026. It cannot be read automatically; check by hand."
+  }
+ ],
+ "keywords": [
+  "algorithm",
+  "algorithmic",
+  "automated decision",
+  "automated decision-making",
+  "automated processing",
+  "artificial intelligence",
+  "AI",
+  "machine learning",
+  "facial recognition",
+  "face recognition",
+  "biometric",
+  "profiling",
+  "chatbot",
+  "generative AI",
+  "deepfake",
+  "predictive policing",
+  "credit scoring",
+  "automated system",
+  "robodebt",
+  "scoring",
+  "algorithme",
+  "intelligence artificielle",
+  "reconnaissance faciale",
+  "biométrique",
+  "biométrie",
+  "profilage",
+  "décision automatisée",
+  "Algorithmus",
+  "künstliche Intelligenz",
+  "Gesichtserkennung",
+  "biometrisch",
+  "automatisierte Entscheidung",
+  "KI",
+  "algoritme",
+  "kunstmatige intelligentie",
+  "gezichtsherkenning",
+  "biometrische",
+  "geautomatiseerde besluitvorming",
+  "profilering",
+  "algoritmo",
+  "intelligenza artificiale",
+  "riconoscimento facciale",
+  "biometrico",
+  "biometrici",
+  "profilazione",
+  "decisione automatizzata",
+  "inteligencia artificial",
+  "reconocimiento facial",
+  "biométrico",
+  "decisión automatizada",
+  "elaboración de perfiles",
+  "algoritm",
+  "artificiell intelligens",
+  "ansiktsigenkänning",
+  "biometri",
+  "automatiserat beslut"
+ ],
+ "country_names": {
+  "NL": "Netherlands",
+  "AR": "Argentina",
+  "AU": "Australia",
+  "IT": "Italy",
+  "US": "United States",
+  "AT": "Austria",
+  "ES": "Spain"
+ }
+}

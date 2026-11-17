@@ -77,14 +77,27 @@ The tables are created by the server itself the first time it starts. There is n
 
 A new database is empty: no Intelligence Hub entries and no studies.
 
-- [ ] **4.1 Together:** on the server, run `bash deploy/first-data.sh`. It does four things, in this order:
+- [ ] **4.1 Together:** on the server, run `bash deploy/first-data.sh`. It does six things, in this order:
   1. loads the Intelligence Hub research snapshot of November 2026 (538 entries, as proposals);
   2. loads the source checks already done for those entries;
   3. publishes the entries whose check passed, and keeps the rest (23 today) for you to decide in the admin panel;
-  4. creates the two studies as **drafts**.
+  4. loads the Global Algorithm Register, the Hub's second database (9,821 systems from 36 official sources, as collected in November 2026);
+  5. loads the AI Incident Map of the Bias Registry (185 cases, as collected in November 2026). Every case arrives **in review**. None is public;
+  6. creates the two studies as **drafts**.
 
   It sends no e-mail, calls no AI and launches no study. It is safe to run twice.
 - [ ] **4.2 You:** Admin → **Intelligence Hub**: look at the overview and the **Verification centre** (the held entries).
+- [ ] **4.2a You:** Admin → **Intelligence Hub → Algorithm Register**: it shows 9,821 systems and snapshot 2026-11.
+  - 13 sources are marked **Automatic**: the worker downloads them again on the first day of each month, with the Hub's monthly run. The other 23 are **Manual**: they stay as collected until someone updates them by hand.
+  - The monthly download has not yet run on the live server. Its first run is the first real test. Do not press **Run refresh now** before the worker is running (step 3).
+- [ ] **4.2b You:** Admin → **Bias Reports → Incident Map**: it shows 185 cases in review and none published.
+  - The cases name real organisations, so **nothing shows on the website until a person approves it**. Open **Review queue and cases**, open a case, check it against its sources, then press **Publish**. You can also tick several cases and publish them together: the panel first lists exactly what will become public.
+  - Each case has a short checklist (a source that opens, a source for the legal status, the organisation's position where the matter is not decided, required fields, summary length). Open points are warnings. Only an admin can publish over them, and that is recorded.
+  - 30 cases are marked **Held for editorial decision**, each with its reason (for example: the organisation prevailed, a contested context, a sensitive subject). Decide these yourself: clear the hold to publish, or reject the case.
+  - The texts of the methodology page (what is included, evidence grades, legal statuses, corrections, right of reply) are drafts. Read and approve them before the first case is published.
+  - Once a month, with the other two databases, the worker looks for new decisions on official feeds (they arrive under **Candidates**), tests every source link of the published cases and flags pending cases whose status is old. It never publishes or changes a case. Do not press **Run monthly check now** before the worker is running (step 3).
+  - The day and hour of the monthly update of all three databases is in Admin → **Settings → Databases: updates**.
+  - If a public body complains about an entry of the Algorithm Register, hide it there (Intelligence Hub → Algorithm Register → Systems → **Hide**, with a reason). It leaves the website and the downloads at once and stays hidden through the monthly refresh until you unhide it.
 - [ ] **4.3 You:** Admin → **Research → Experiments**: both studies are there as drafts. They are not public. Before either can be launched:
   - "AI tools in welfare offices" needs its **hypotheses written** (the field is empty on purpose) and the draft texts confirmed;
   - each study needs a second person to approve it, so add a colleague first (step 6.4);

@@ -7,7 +7,7 @@ and Weekly, the Intelligence Hub, the Research Lab, reader accounts, search and 
 npm install
 cp .env.example .env              # fill in HASH_SECRET and REPORT_ENCRYPTION_KEYS
 npm run dev                       # http://localhost:8787  (set DATABASE_URL=pglite://memory to skip Postgres)
-npm test                          # 222 tests (17 November 2026) against an in-memory Postgres (PGlite)
+npm test                          # 270 tests (17 November 2026) against an in-memory Postgres (PGlite)
 docker compose up                 # Postgres 17 + API (+ admin panel at /admin)
 npm run admin:create -- you@example.org "Your Name"   # first admin account; prints a temporary password
 ```
@@ -96,14 +96,28 @@ Surveys, A/B experiments, choice games, card games and quick polls: design, prev
 
 Crawler, AI processing, verification, public API `/v1/intel`, admin API `/admin/api/intel`: see [../docs/INTELLIGENCE-HUB.md](../docs/INTELLIGENCE-HUB.md).
 
+## Global Algorithm Register
+
+The Hub's second database: algorithmic and AI systems that public bodies have declared in official registers. Snapshot in `data/algorithm-register/`, code in `src/algorithms/`, public API `/v1/algorithms`,
+admin API `/admin/api/intel/register`, monthly refresh without AI: see [../docs/ALGORITHM-REGISTER.md](../docs/ALGORITHM-REGISTER.md).
+
+```bash
+npm run register:build-snapshot -- "<research folder>"   # rebuild data/algorithm-register/snapshot-2026-11 from the collectors' output
+npm run register:import-snapshot                          # load the snapshot (first import = baseline; running it again adds nothing)
+npm run register:refresh -- --dry-run                     # download the automatic sources again and show what would change
+npm run register:refresh -- --source nl-algoritmeregister # refresh one source and record a new snapshot
+```
+
 ## Automation: news, country database, Weekly Briefing
 
 See `../docs/ARCHITECTURE.md` for the full picture. In short:
 
 - `npm run worker` runs the schedule (docker compose starts it as the `worker` service).
-- `npm run job -- news` runs one job now. Job names: `news`, `news-publish`, `news-daily`, `news-discover`, `hub`, `hub-schedule`, `hub-recheck`, `hub-verify`, `hub-oecd`, `hub-discovery`, `hub-coverage`, `hub-monthly`, `weekly`, `invite`, `reader-alerts`, `pulse`, `retention`. In Docker: `docker compose exec worker node dist/worker.js <job>`.
+- `npm run job -- news` runs one job now. Job names: `news`, `news-publish`, `news-daily`, `news-discover`, `hub`, `hub-schedule`, `hub-recheck`, `hub-verify`, `hub-oecd`, `hub-discovery`, `hub-coverage`, `hub-monthly`, `register-monthly`, `weekly`, `invite`, `reader-alerts`, `pulse`, `retention`. In Docker: `docker compose exec worker node dist/worker.js <job>`.
 - Set `OPENAI_API_KEY` + `OPENAI_MODEL` (primary) and `ANTHROPIC_API_KEY` (fallback). Prompts are in `prompts/`.
 - `npm run job -- hub-monthly` starts the Intelligence Hub monthly run for the previous month (if it does not exist) and advances it one step; the worker normally does this itself on day 1 at 00:00 UTC (settings `intel.monthly`). It is a worker job, not a system cron, and has not been exercised in production: see `../docs/HUB-MONTHLY.md`. `npm run hub:monthly -- status` shows the schedule and the latest runs.
+- `npm run job -- incidents-monthly` queues and carries out the monthly check of the AI Incident Map (Bias Registry) now: candidates from official feeds, link check of published cases, status review flags, snapshot. `npm run incidents:monthly -- --dry-run` reads and reports without writing. `npm run incidents:build-snapshot -- "<research folder>"` and `npm run incidents:import-snapshot` rebuild and load the cases (always in review). No AI; it never publishes. See `../docs/INCIDENT-MAP.md`.
+- `npm run job -- register-monthly` queues and carries out a refresh of the Global Algorithm Register now; the worker does this itself on the Hub's monthly day and hour. `npm run register:refresh -- --dry-run` downloads and compares without writing anything. No AI is used. See `../docs/ALGORITHM-REGISTER.md`.
 - Nothing is published or sent automatically: stories wait on the News desk, country-database changes on the Policy desk, and each Weekly Briefing needs an admin's approval.
 
 ## Backups

@@ -607,7 +607,7 @@
     "records": "Linked records",
     "notFound": "This institution is not available.",
     "registryNote": "This directory lists institutions and the policy instruments linked to them. Reported incidents of AI bias are recorded separately, in the",
-    "registryLink": "aipolicy Registry",
+    "registryLink": "aipolicy Bias Registry",
     "registryAfter": ", which is in development.",
     "legalBasis": "Legal basis",
     "established": "Established",
@@ -1397,7 +1397,7 @@
     "download": "Download all records (CSV)",
     "methodology": "Read the methodology",
     "cite": "Suggested citation",
-    "citation": "aipolicy Intelligence Hub, Global AI Law & Standards Database, data as of {date}. aipolicy.ai/intelligence-hub"
+    "citation": "aipolicy Intelligence Hub, Global AI Law & Standards Database, data as of {date}. aipolicy.ai/intelligence-hub/law-and-standards"
   },
   "changes": {
     "title": "What changed in the last update",

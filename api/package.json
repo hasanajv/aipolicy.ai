@@ -31,7 +31,13 @@
     "lab:import-study": "tsx src/experiments/import-study-cli.ts",
     "lab:sync-study": "node scripts/sync-study.mjs",
     "lab:translations-doc": "node scripts/study-translations-doc.mjs",
-    "lab:arm2": "tsx src/experiments/arm2-cli.ts"
+    "lab:arm2": "tsx src/experiments/arm2-cli.ts",
+    "register:build-snapshot": "tsx src/algorithms/build-snapshot.ts",
+    "register:import-snapshot": "tsx src/algorithms/import.ts",
+    "register:refresh": "tsx src/algorithms/refresh.ts",
+    "incidents:build-snapshot": "tsx src/incidents/build-snapshot.ts",
+    "incidents:import-snapshot": "tsx src/incidents/import.ts",
+    "incidents:monthly": "tsx src/incidents/monthly.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

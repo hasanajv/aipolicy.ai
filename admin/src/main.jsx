@@ -27,6 +27,8 @@ import Account from './pages/Account.jsx';
 import NewsArea from './pages/news/index.jsx';
 import Automation from './pages/Automation.jsx';
 import Audience from './pages/Audience.jsx';
+import Databases from './pages/Databases.jsx';
+import IncidentArea from './pages/incidents/index.jsx';
 import IntelOverview from './pages/intel/Overview.jsx';
 import Crawler, { JobDetail } from './pages/intel/Crawler.jsx';
 import Sources, { SourceDetail } from './pages/intel/Sources.jsx';
@@ -38,6 +40,7 @@ import IntelCountries, { Directory } from './pages/intel/Countries.jsx';
 import { AiConfig, Analytics, IntelBriefings, IntelBriefing, IntelAudit } from './pages/intel/Ops.jsx';
 import External from './pages/intel/External.jsx';
 import Monthly from './pages/intel/Monthly.jsx';
+import Register from './pages/intel/Register.jsx';
 import Archive from './pages/intel/Archive.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
 
@@ -248,6 +251,8 @@ function App() {
   else if (top === 'briefings') { location.replace(id ? `#/newsletter/${id}` : '#/newsletter'); page = null; }   // older links
   else if (top === 'audience') page = can('audience') ? <Audience /> : <NotAllowed />;
   else if (top === 'automation') page = can('automation') ? <Automation /> : <NotAllowed />;
+  else if (top === 'databases') page = can('automation') ? <Databases /> : <NotAllowed />;
+  else if (top === 'incident-map') page = can('reports') ? <IncidentArea sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;
   else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : <HubPage sub={id} item={route.split('/')[3]} me={me} />;
   else if (top === 'experiments') page = !can('experiments') ? <NotAllowed /> : id ? <ExperimentDetail key={id} id={id} me={me} /> : <Experiments />;
   else if (top === 'engagements') page = !can('advisory') ? <NotAllowed /> : id ? <EngagementDetail id={id} me={me} /> : <Engagements me={me} />;
@@ -277,6 +282,7 @@ function HubPage({ sub, item, me }) {
     case 'directory': return <Directory />;
     case 'external': return <External />;
     case 'monthly': return <Monthly me={me} />;
+    case 'register': return <Register />;
     case 'archive': return <Archive />;
     case 'briefings': return k ? <IntelBriefing key={k} id={k} /> : <IntelBriefings />;
     case 'ai': return <AiConfig me={me} />;

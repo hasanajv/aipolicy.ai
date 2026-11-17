@@ -11,6 +11,11 @@ import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
 import { JOBS, pausedJobs, runJob } from '../worker.js';
 import { loadPrompt } from '../ai/llm.js';
+import { MONTHLY_JOB, monthlySettings, setMonthlySettings, nextScheduled, startMonthlyRun } from '../intel/monthly.js';
+import { REGISTER_JOB, queueRefresh } from '../algorithms/refresh.js';
+import { currentSnapshot } from '../algorithms/store.js';
+import { INCIDENTS_JOB, queueRun as queueIncidents } from '../incidents/monthly.js';
+import { dataAsOf as incidentsAsOf } from '../incidents/store.js';
 
 const promptDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../prompts');
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
@@ -89,6 +94,67 @@ export function automationAdmin(deps: Deps) {
     if (!rows[0]) return c.json({ error: 'not_found' }, 404);
     await audit(deps, c.get('staff'), body.data.active ? 'switched a source on' : 'switched a source off', rows[0].name);
     return c.json({ ok: true });
+  });
+
+  // ---------------------------------------------------------------- Databases — updates
+  // The three public databases side by side: what each is, data as of, last run, next scheduled run, how it is updated,
+  // and "Run now" (always queued for the worker, never run in the web request). One shared schedule: settings "intel.monthly".
+  const dbView = async () => {
+    const settings = await monthlySettings(db);
+    const next = iso(nextScheduled(new Date(), settings));
+    const paused = new Set(await pausedJobs(db));
+    const tick = async (job: string) => iso((await db.query<any>(`SELECT max(started_at) AS at FROM job_runs WHERE job = $1`, [job])).rows[0]?.at);
+    const hubRun = (await db.query<any>(`SELECT id::text AS id, period, status, requested_by, created_at, started_at, finished_at, error FROM intel_verification_runs WHERE kind = 'monthly' ORDER BY created_at DESC LIMIT 1`)).rows[0];
+    const hubOpen = (await db.query<any>(`SELECT 1 FROM intel_verification_runs WHERE kind = 'monthly' AND status IN ('queued','running','paused') LIMIT 1`)).rows.length > 0;
+    const hub = (await db.query<any>(`SELECT (SELECT count(*)::int FROM intel_records WHERE state = 'published' AND deleted_at IS NULL) AS published, (SELECT count(*)::int FROM intel_proposals WHERE status = 'pending') AS waiting,
+      (SELECT max(updated_at) FROM intel_records WHERE state = 'published' AND deleted_at IS NULL) AS as_of`)).rows[0];
+    const arSnap = await currentSnapshot(db);
+    const arRun = (await db.query<any>(`SELECT id::int AS id, period, trigger, status, requested_by, requested_at, started_at, finished_at, stats, error FROM algo_runs ORDER BY id DESC LIMIT 1`)).rows[0];
+    const ar = (await db.query<any>(`SELECT count(*) FILTER (WHERE withdrawn_at IS NULL AND hidden_at IS NULL)::int AS systems, count(*) FILTER (WHERE hidden_at IS NOT NULL)::int AS hidden FROM algo_systems`)).rows[0];
+    const imRun = (await db.query<any>(`SELECT id::int AS id, period, trigger, status, requested_by, requested_at, started_at, finished_at, stats, error FROM im_runs ORDER BY id DESC LIMIT 1`)).rows[0];
+    const im = (await db.query<any>(`SELECT count(*) FILTER (WHERE state = 'published')::int AS published, count(*) FILTER (WHERE state = 'in_review')::int AS in_review, (SELECT count(*)::int FROM im_candidates WHERE state = 'new') AS candidates FROM im_cases`)).rows[0];
+    const run = (r: any, at = 'requested_at') => (r ? { id: r.id, period: r.period, status: r.status, trigger: r.trigger ?? null, requested_by: r.requested_by, requested_at: iso(r[at]), started_at: iso(r.started_at), finished_at: iso(r.finished_at),
+      error: r.error ?? null, stats: r.stats ?? {} } : null);
+    return { schedule: { enabled: settings.enabled, day: settings.day, hour_utc: settings.hour, next_scheduled: next, note: 'One schedule for the three databases. It is carried out by the worker service; if the worker is not running, nothing starts.' },
+      databases: [
+        { key: 'hub', name: 'Global AI Law & Standards Database', arm: 'Intelligence Hub', job: MONTHLY_JOB, href: '#/hub/monthly',
+          what: 'Laws, regulations, strategies and institutions on AI, country by country.', mode: 'candidates', mode_label: 'Candidates for review',
+          mode_text: 'The monthly run re-checks the official sources of every jurisdiction and proposes changes. An editor verifies each one before it is public. It uses AI only when AI is switched on.',
+          data_as_of: iso(hub.as_of), figures: [{ label: 'published records', n: hub.published }, { label: 'waiting for verification', n: hub.waiting }], last_run: run(hubRun, 'created_at'), running: hubOpen, next_scheduled: next,
+          worker_last_tick: await tick(MONTHLY_JOB), job_paused: paused.has(MONTHLY_JOB) },
+        { key: 'register', name: 'Global Algorithm Register', arm: 'Intelligence Hub', job: REGISTER_JOB, href: '#/hub/register',
+          what: 'Algorithmic and AI systems that public bodies have declared in official registers and inventories.', mode: 'automatic', mode_label: 'Automatic refresh',
+          mode_text: 'Official registers are downloaded again and compared. New, changed and withdrawn entries become public with the refresh; an entry can be hidden by hand. No AI.',
+          data_as_of: iso(arSnap?.data_as_of), figures: [{ label: 'systems', n: ar.systems }, { label: 'hidden by an admin', n: ar.hidden }], last_run: run(arRun), running: !!arRun && ['queued', 'running'].includes(arRun.status), next_scheduled: next,
+          worker_last_tick: await tick(REGISTER_JOB), job_paused: paused.has(REGISTER_JOB), imported: !!arSnap },
+        { key: 'incidents', name: 'AI Incident Map', arm: 'Bias Registry', job: INCIDENTS_JOB, href: '#/incident-map',
+          what: 'Documented cases in which an automated or AI system harmed people, from court rulings, regulator decisions, inquiries and press reports.', mode: 'candidates', mode_label: 'Candidates for review',
+          mode_text: 'The monthly check reads official feeds for candidate cases, tests source links and flags old statuses. It never publishes: a person reviews and publishes every case. No AI.',
+          data_as_of: await incidentsAsOf(db), figures: [{ label: 'published cases', n: im.published }, { label: 'in review', n: im.in_review }, { label: 'candidates waiting', n: im.candidates }], last_run: run(imRun),
+          running: !!imRun && ['queued', 'running'].includes(imRun.status), next_scheduled: next, worker_last_tick: await tick(INCIDENTS_JOB), job_paused: paused.has(INCIDENTS_JOB) },
+      ] };
+  };
+  app.get('/databases', async (c) => c.json(await dbView()));
+  app.put('/databases/schedule', async (c) => {
+    const b = z.object({ enabled: z.boolean().optional(), day: z.number().int().min(1).max(28).optional(), hour: z.number().int().min(0).max(23).optional() }).strict().safeParse(await readJson(c));
+    if (!b.success) return c.json({ error: 'invalid' }, 400);
+    const s = await setMonthlySettings(db, b.data, c.get('staff').name);
+    await audit(deps, c.get('staff'), 'changed the monthly schedule of the three databases', `day ${s.day}, ${String(s.hour).padStart(2, '0')}:00 UTC, ${s.enabled ? 'enabled' : 'disabled'}`);
+    return c.json({ ok: true, ...(await dbView()) });
+  });
+  app.post('/databases/:key/run', async (c) => {
+    const key = c.req.param('key'), s = c.get('staff');
+    let created = false, message = '';
+    if (key === 'incidents') { created = (await queueIncidents(db, { by: s.name, trigger: 'manual' })).created; message = created ? 'The monthly check is queued.' : 'A check is already waiting or running.'; }
+    else if (key === 'register') {
+      if (!(await currentSnapshot(db))) return c.json({ error: 'not_imported', message: 'The register has not been imported on this server yet.' }, 409);
+      created = (await queueRefresh(db, { by: s.name, trigger: 'manual' })).created; message = created ? 'The refresh is queued.' : 'A refresh is already waiting or running.';
+    } else if (key === 'hub') {
+      try { created = (await startMonthlyRun(db, { ai: deps.ai ?? null, fetcher: deps.newsFetcher }, { by: s.name })).created; message = created ? 'The monthly run is started; the worker advances it.' : 'This month\'s run already exists. Open the Monthly run page to see or re-run it.'; }
+      catch (e) { return c.json({ error: (e as any).code ?? 'failed', message: (e as Error).message }, 409); }
+    } else return c.json({ error: 'not_found' }, 404);
+    if (created) await audit(deps, s, 'started a database update by hand (Databases — updates)', key);
+    return c.json({ created, message, ...(await dbView()) }, created ? 201 : 200);
   });
 
   return app;

@@ -1,73 +1,97 @@
 ---
 // Page frame for every Intelligence Hub page: the hub header, section navigation and the search form (a plain GET form:
 // works without JavaScript). The page body goes in the default slot.
-//   - The landing keeps a hero: headline, one line, a large search field.
+//   - The entrance (/intelligence-hub/) has the hero with the arm number and no menu: it leads to the two databases.
+//   - A database's dashboard (`landing`) keeps a large header: headline, one line, a large search field.
 //   - Every other page has a compact header: a breadcrumb ("Intelligence Hub / Countries"), a small h1, the lede on one
 //     line (the whole text opens with "More") and a compact search field in the section-menu row.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import T from '../../content/hub/ui.json';
+import TL from '../../content/hub/ui.json';
+import TR from '../../content/hub/ui-register.json';
 import '../../styles/hub.css';
+import '../../styles/hub-register.css';
 
-interface Props { title: string; lede?: string; section: string; pageTitle?: string; description?: string; noindex?: boolean; badge?: string; landing?: boolean; action?: { href: string; label: string } }
-const { title, lede, section, pageTitle, description, noindex = false, badge, landing = false } = Astro.props;
-const HUB = '/intelligence-hub';
-// The menu item of this page: the landing is "Overview"; a page without a section of its own (search, a record) highlights nothing.
+// The Hub holds two separate databases. `database` picks the frame: 'law' (Global AI Law & Standards Database, the
+// default) or 'register' (Global Algorithm Register), each with its own section menu, breadcrumb and search.
+// `entrance` is the Hub's front door (/intelligence-hub/): the hero and the two panels, no section menu.
+interface Props { title: string; lede?: string; section: string; pageTitle?: string; description?: string; noindex?: boolean; badge?: string; landing?: boolean; entrance?: boolean; database?: 'law' | 'register'; action?: { href: string; label: string } }
+const { title, lede, section, pageTitle, description, noindex = false, badge, landing = false, entrance = false, database = 'law' } = Astro.props;
+const ROOT = '/intelligence-hub';
+const reg = database === 'register';
+const T = TL;
+const E = TR.entrance;
+// Where this database's pages live: the law database keeps its addresses directly under /intelligence-hub/, its
+// dashboard is at /law-and-standards/; the register has everything under /algorithm-register/.
+const HUB = reg ? `${ROOT}/algorithm-register` : ROOT;
+const HOME = reg ? `${HUB}/` : `${ROOT}/law-and-standards/`;
+const N = reg ? TR.nav : TL.nav;
+const S = reg ? TR.search : TL.search;
+const searchAction = reg ? `${HUB}/systems/` : `${ROOT}/search/`;
+const dbName = reg ? E.register.short : E.law.short;
+const other = reg ? { href: `${ROOT}/law-and-standards/`, label: E.law.short } : { href: `${ROOT}/algorithm-register/`, label: E.register.short };
+const devNote = entrance ? E.devNote : reg ? TR.common.devNote : T.common.devNote;
+// The menu item of this page: the dashboard is "Overview"; a page without a section of its own (search, a record) highlights nothing.
 const isCurrent = (id: string) => (id === '' ? landing : id === section);
-const inMore = T.nav.more.some(([id]) => isCurrent(id));
-const crumb = landing ? null : [...T.nav.primary, ...T.nav.more, ['methodology', T.nav.methodology]].find(([id]) => id !== '' && id === section);
+const inMore = N.more.some(([id]) => isCurrent(id));
+const crumb = landing ? null : [...N.primary, ...N.more, ['methodology', N.methodology]].find(([id]) => id !== '' && id === section);
+const big = landing || entrance;
 ---
-<BaseLayout title={pageTitle ?? `${title} — aipolicy Intelligence Hub`} description={description ?? lede} active="services" noindex={noindex}>
+<BaseLayout title={pageTitle ?? `${title} — ${reg ? TR.common.titleSuffix : 'aipolicy Intelligence Hub'}`} description={description ?? lede} active="services" noindex={noindex}>
   <div class="hb">
-    <header class:list={['hb-head', landing ? 'hb-head--landing' : 'hb-head--sub']} data-hero={landing ? '' : undefined}>
+    <header class:list={['hb-head', big ? 'hb-head--landing' : 'hb-head--sub', { 'hb-head--entrance': entrance }]} data-hero={big ? '' : undefined} data-database={entrance ? undefined : database}>
       <div class="hb-wrap hb-head__top">
-        {!landing && (
+        {entrance && <p class="hb-eyebrow hb-eyebrow--arm"><span class="hb-disc" aria-hidden="true">03</span>{E.eyebrow}<span class="hb-dev">{T.common.inDevelopment}</span></p>}
+        {!entrance && (
           <p class="hb-eyebrow hb-crumb">
-            <a href={`${HUB}/`}>{T.common.eyebrow}</a>
+            <a href={`${ROOT}/`}>{T.common.eyebrow}</a>
+            <span class="hb-crumb__sep" aria-hidden="true">/</span>{landing ? <span>{dbName}</span> : <a href={HOME}>{dbName}</a>}
             {crumb && <Fragment><span class="hb-crumb__sep" aria-hidden="true">/</span>{crumb[1] === title ? <span>{crumb[1]}</span> : <a href={`${HUB}/${crumb[0]}/`}>{crumb[1]}</a>}</Fragment>}
             <span class="hb-dev">{T.common.inDevelopment}</span>
+            <a class="hb-switch" href={other.href} data-switch><span>{E.switchTo}</span> {other.label} <span aria-hidden="true">→</span></a>
           </p>
         )}
-        {landing && <p class="hb-eyebrow hb-eyebrow--arm"><span class="hb-disc" aria-hidden="true">03</span>{T.landing.eyebrow}<span class="hb-dev">{T.common.inDevelopment}</span></p>}
-        <h1 class="hb-title">{landing ? <Fragment><span><span class="hb-ai">ai</span>policy Intelligence Hub</span></Fragment> : title}{badge && <span class="hb-badge">{badge}</span>}</h1>
-        {lede && (landing
+        <h1 class="hb-title">{entrance ? <Fragment><span><span class="hb-ai">ai</span>policy Intelligence Hub</span></Fragment> : title}{badge && <span class="hb-badge">{badge}</span>}</h1>
+        {lede && (big
           ? <p class="hb-lede">{lede}</p>
           : <div class="hb-ledebox"><p class="hb-lede" id="hb-lede">{lede}</p><button type="button" class="hb-lede__more" aria-expanded="false" aria-controls="hb-lede" hidden data-more={T.common.more} data-less={T.common.less}>{T.common.more}</button></div>)}
         {landing && (
-          <form class="hb-search" action={`${HUB}/search/`} method="get" role="search" aria-label={T.search.label}>
-            <label for="hb-q" class="visually-hidden">{T.search.label}</label>
-            <input id="hb-q" name="q" type="search" placeholder={T.search.placeholder} autocomplete="off" />
-            <button type="submit">{T.search.go}</button>
+          <form class="hb-search" action={searchAction} method="get" role="search" aria-label={S.label}>
+            <label for="hb-q" class="visually-hidden">{S.label}</label>
+            <input id="hb-q" name="q" type="search" placeholder={S.placeholder} autocomplete="off" />
+            <button type="submit">{S.go}</button>
           </form>
         )}
       </div>
-      <nav class="hb-nav" aria-label={T.nav.label}>
+      {!entrance && <nav class="hb-nav" aria-label={N.label}>
         <div class="hb-wrap hb-nav__row">
           <details class="hb-nav__menu">
-            <summary>{T.nav.browse}</summary>
+            <summary>{N.browse}</summary>
             <ul class="hb-nav__list">
-              {T.nav.primary.map(([id, label]) => <li><a href={id ? `${HUB}/${id}/` : `${HUB}/`} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}
-              <li class="hb-nav__more">
+              {N.primary.map(([id, label]) => <li><a href={id ? `${HUB}/${id}/` : HOME} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}
+              {N.more.length > 0 && <li class="hb-nav__more">
                 <details>
-                  <summary aria-expanded="false" class:list={[{ 'is-current': inMore }]}>{T.nav.moreLabel}{inMore && <span class="visually-hidden"> ({T.nav.moreCurrent})</span>}</summary>
-                  <ul>{T.nav.more.map(([id, label]) => <li><a href={`${HUB}/${id}/`} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}</ul>
+                  <summary aria-expanded="false" class:list={[{ 'is-current': inMore }]}>{N.moreLabel}{inMore && <span class="visually-hidden"> ({N.moreCurrent})</span>}</summary>
+                  <ul>{N.more.map(([id, label]) => <li><a href={`${HUB}/${id}/`} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}</ul>
                 </details>
-              </li>
-              <li class="hb-nav__end"><a href={`${HUB}/methodology/`} aria-current={section === 'methodology' ? 'page' : undefined}>{T.nav.methodology}</a></li>
+              </li>}
+              <li class="hb-nav__end"><a href={`${HUB}/methodology/`} aria-current={section === 'methodology' ? 'page' : undefined}>{N.methodology}</a></li>
             </ul>
           </details>
           {!landing && (
-            <form class="hb-search hb-search--compact" action={`${HUB}/search/`} method="get" role="search" aria-label={T.search.label}>
-              <label for="hb-q" class="visually-hidden">{T.search.label}</label>
-              <input id="hb-q" name="q" type="search" placeholder={T.search.short} autocomplete="off" />
-              <button type="submit" aria-label={T.search.go}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg></button>
+            <form class="hb-search hb-search--compact" action={searchAction} method="get" role="search" aria-label={S.label}>
+              <label for="hb-q" class="visually-hidden">{S.label}</label>
+              <input id="hb-q" name="q" type="search" placeholder={S.short} autocomplete="off" />
+              <button type="submit" aria-label={S.go}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg></button>
             </form>
           )}
         </div>
-      </nav>
+      </nav>}
     </header>
     <div class="hb-wrap hb-body">
       <slot />
-      <p class="hb-devnote" data-no-print>{T.common.devNote} <a href={`${HUB}/methodology/`}>{T.common.methodologyLink}</a></p>
+      <p class="hb-devnote" data-no-print>{devNote} {entrance
+        ? <Fragment><a href={`${ROOT}/methodology/`}>{E.law.methodology}</a> · <a href={`${ROOT}/algorithm-register/methodology/`}>{E.register.methodology}</a></Fragment>
+        : <a href={`${HUB}/methodology/`}>{T.common.methodologyLink}</a>}</p>
     </div>
   </div>
   <script is:inline>

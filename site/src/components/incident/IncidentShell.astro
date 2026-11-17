@@ -1,0 +1,89 @@
+---
+// Page frame for every AI Incident Map page (/registry/incident-map/…). A sibling of the Intelligence Hub's frame
+// (hub/HubShell.astro) and drawn with the same classes (hub.css, .hb-*), so the three databases read as one family:
+//   - the dashboard (`landing`) has the large header: breadcrumb, headline, one line, a large search field;
+//   - every other page has the compact header: breadcrumb "Bias Registry / AI Incident Map / <page>", a small h1,
+//     the lede on one line (the whole text opens with "More") and a compact search field in the menu row.
+// The search form is a plain GET form to the explorer: it works without JavaScript.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/incident-map.json';
+import '../../styles/hub.css';
+import '../../styles/hub-register.css';
+import '../../styles/incident-map.css';
+
+interface Props { title: string; lede?: string; section: string; pageTitle?: string; description?: string; noindex?: boolean; landing?: boolean }
+const { title, lede, section, pageTitle, description, noindex = false, landing = false } = Astro.props;
+const ARM = '/registry';
+const IM = `${ARM}/incident-map`;
+const N = T.nav, S = T.search, C = T.common;
+const isCurrent = (id: string) => (id === '' ? landing : id === section);
+const crumb = landing ? null : [...N.primary, ['methodology', N.methodology]].find(([id]) => id !== '' && id === section);
+---
+<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="services" noindex={noindex}>
+  <div class="hb im-shell">
+    <header class:list={['hb-head', landing ? 'hb-head--landing' : 'hb-head--sub']} data-hero={landing ? '' : undefined} data-database="incident-map">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb">
+          <a href={`${ARM}/`}>{C.arm}</a>
+          <span class="hb-crumb__sep" aria-hidden="true">/</span>{landing ? <span>{C.name}</span> : <a href={`${IM}/`}>{C.name}</a>}
+          {crumb && <Fragment><span class="hb-crumb__sep" aria-hidden="true">/</span>{crumb[1] === title ? <span>{crumb[1]}</span> : <a href={`${IM}/${crumb[0]}/`}>{crumb[1]}</a>}</Fragment>}
+          <span class="hb-dev">{C.inDevelopment}</span>
+        </p>
+        <h1 class="hb-title">{title}</h1>
+        {lede && (landing
+          ? <p class="hb-lede">{lede}</p>
+          : <div class="hb-ledebox"><p class="hb-lede" id="hb-lede">{lede}</p><button type="button" class="hb-lede__more" aria-expanded="false" aria-controls="hb-lede" hidden data-more={C.more} data-less={C.less}>{C.more}</button></div>)}
+        {landing && (
+          <form class="hb-search" action={`${IM}/cases/`} method="get" role="search" aria-label={S.label}>
+            <label for="hb-q" class="visually-hidden">{S.label}</label>
+            <input id="hb-q" name="q" type="search" placeholder={S.placeholder} autocomplete="off" />
+            <button type="submit">{S.go}</button>
+          </form>
+        )}
+      </div>
+      <nav class="hb-nav" aria-label={N.label}>
+        <div class="hb-wrap hb-nav__row">
+          <details class="hb-nav__menu">
+            <summary>{N.browse}</summary>
+            <ul class="hb-nav__list">
+              {N.primary.map(([id, label]) => <li><a href={id ? `${IM}/${id}/` : `${IM}/`} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}
+              <li class="hb-nav__end"><a href={`${IM}/methodology/`} aria-current={section === 'methodology' ? 'page' : undefined}>{N.methodology}</a></li>
+            </ul>
+          </details>
+          {!landing && (
+            <form class="hb-search hb-search--compact" action={`${IM}/cases/`} method="get" role="search" aria-label={S.label}>
+              <label for="hb-q" class="visually-hidden">{S.label}</label>
+              <input id="hb-q" name="q" type="search" placeholder={S.short} autocomplete="off" />
+              <button type="submit" aria-label={S.go}><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg></button>
+            </form>
+          )}
+        </div>
+      </nav>
+    </header>
+    <div class="hb-wrap hb-body">
+      <slot />
+      <p class="hb-devnote" data-no-print>{C.devNote} <a href={`${IM}/methodology/`}>{C.methodologyLink}</a></p>
+    </div>
+  </div>
+  <script is:inline>
+    // Same behaviour as the Hub's frame: the section list is always open on wide screens and a disclosure on phones;
+    // the one-line lede opens with "More"; folded sections are opened for printing.
+    (function () {
+      var menu = document.querySelector('.hb-nav__menu');
+      var wide = window.matchMedia('(min-width: 861px)');
+      var sync = function () { if (menu) menu.open = wide.matches; };
+      sync(); wide.addEventListener('change', sync);
+      if (menu) menu.querySelector('summary').addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); });
+      var lede = document.getElementById('hb-lede'), lm = document.querySelector('.hb-lede__more');
+      if (lede && lm) {
+        var fit = function () { if (lm.getAttribute('aria-expanded') === 'true') return; lm.hidden = !(lede.scrollWidth > lede.clientWidth + 1 || lede.scrollHeight > lede.clientHeight + 1); };
+        fit(); window.addEventListener('resize', fit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        lm.addEventListener('click', function () { var o = lm.getAttribute('aria-expanded') !== 'true'; lm.setAttribute('aria-expanded', o ? 'true' : 'false'); lede.classList.toggle('is-open', o); lm.textContent = o ? lm.dataset.less : lm.dataset.more; });
+      }
+      var opened = [];
+      window.addEventListener('beforeprint', function () { opened = Array.prototype.slice.call(document.querySelectorAll('.hb-body details:not([open])')); opened.forEach(function (d) { d.open = true; }); });
+      window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+    })();
+  </script>
+</BaseLayout>

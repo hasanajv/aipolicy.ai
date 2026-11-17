@@ -415,7 +415,7 @@ export default class ReportForm extends Component {
   }
 
   saveRefFile() {
-    const text = `aipolicy Registry — your report\n\nReference ID: ${this.state.refId}\n\nOpen your report, read messages from us or delete it at:\nhttps://aipolicy.ai/report-bias/status/\n\nKeep this file private: anyone with this ID can open your report.\n`;
+    const text = `aipolicy Bias Registry — your report\n\nReference ID: ${this.state.refId}\n\nOpen your report, read messages from us or delete it at:\nhttps://aipolicy.ai/report-bias/status/\n\nKeep this file private: anyone with this ID can open your report.\n`;
     const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
     const a = document.createElement('a'); a.href = url; a.download = 'aipolicy-report-reference.txt'; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -428,12 +428,12 @@ export default class ReportForm extends Component {
     const errorLabel = (k) => k.startsWith('consent-') ? 'Consent' : byId[k]?.label ?? k;
     return (
       <div class="rs">
-        <section class="rs-back"><a href="/registry/">← About the aipolicy Registry</a></section>
+        <section class="rs-back"><a href="/registry/">← About the aipolicy Bias Registry</a></section>
         <section class="rs-wrap">
           {!s.submitted && step === 1 && <RegistryPulse variant={this.props.channel === 'app' ? 'app' : undefined} />}
           <div class="rs-card">
             <div class="rs-top">
-              <div class="rs-eyebrow">aipolicy Registry</div>
+              <div class="rs-eyebrow">aipolicy Bias Registry</div>
               <div class="rs-badges">
                 <span><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="9" width="12" height="8.5" rx="1"></rect><path d="M7 9V6.5a3 3 0 0 1 6 0V9"></path></svg>Anonymous by default</span>
                 <span><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M2.5 10h15M10 2.5c2 2.2 2 12.8 0 15M10 2.5c-2 2.2-2 12.8 0 15"></path></svg>EU-hosted · GDPR &amp; FADP</span>

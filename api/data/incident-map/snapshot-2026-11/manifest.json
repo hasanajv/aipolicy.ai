@@ -1,0 +1,168 @@
+{
+ "snapshot": "2026-11",
+ "built_at": "2026-11-17T22:52:53.493Z",
+ "built_by": "npm run incidents:build-snapshot",
+ "data_as_of": "2026-11-17T22:26:13.000Z",
+ "cases_sha256_uncompressed": "033a3d3acf1274d885a75c82de40d386a6c113e8c29d03662dcd72205ebd70a5",
+ "counts": {
+  "lines_read": 185,
+  "cases": 185,
+  "skipped_invalid": 0,
+  "duplicates_by_key": 0,
+  "cases_with_warnings": 17,
+  "possible_duplicates": 5,
+  "countries": 35,
+  "sources": 458,
+  "with_point": 90,
+  "held_for_editorial_decision": 30,
+  "hold_list_problems": 0,
+  "would_publish_with_publish_established": 11,
+  "by_collector": {
+   "europe": 52,
+   "north_america": 46,
+   "rest_of_world": 43,
+   "core_and_genai": 44
+  },
+  "by_status_group": {
+   "established": 104,
+   "alleged_or_pending": 52,
+   "reported": 29
+  },
+  "by_legal_status": {
+   "final_court_ruling": 42,
+   "regulator_decision": 38,
+   "reported_only": 22,
+   "settlement_no_admission": 21,
+   "pending_litigation": 15,
+   "acknowledged_by_operator": 12,
+   "official_inquiry_finding": 12,
+   "study_or_audit_finding": 7,
+   "court_ruling_under_appeal": 6,
+   "regulator_decision_under_appeal": 6,
+   "regulator_investigation_open": 4
+  },
+  "by_evidence_grade": {
+   "A": 103,
+   "B": 43,
+   "C": 39
+  },
+  "by_confidence": {
+   "medium": 171,
+   "high": 14
+  },
+  "by_sector": {
+   "consumer_and_platforms": 39,
+   "policing_and_security": 31,
+   "social_benefits": 24,
+   "education": 16,
+   "employment": 15,
+   "finance_credit_insurance": 11,
+   "health": 10,
+   "transport_and_mobility": 10,
+   "justice_and_courts": 6,
+   "migration_and_borders": 6,
+   "public_services": 5,
+   "media_and_information": 4,
+   "housing_and_planning": 3,
+   "tax_and_revenue": 3,
+   "other": 2
+  },
+  "by_country": {
+   "US": 64,
+   "GB": 16,
+   "NL": 11,
+   "AU": 10,
+   "IT": 10,
+   "CA": 8,
+   "BR": 7,
+   "FR": 5,
+   "IN": 5,
+   "KR": 5,
+   "CN": 4,
+   "DE": 4,
+   "AT": 3,
+   "ES": 3,
+   "SE": 3,
+   "AR": 2,
+   "GR": 2,
+   "JP": 2,
+   "KE": 2,
+   "NO": 2,
+   "NZ": 2,
+   "PS": 2,
+   "CL": 1,
+   "DK": 1,
+   "FI": 1,
+   "HK": 1,
+   "HU": 1,
+   "IE": 1,
+   "IR": 1,
+   "JO": 1,
+   "PL": 1,
+   "RS": 1,
+   "RU": 1,
+   "UG": 1,
+   "ZA": 1
+  }
+ },
+ "collectors_without_file": [],
+ "country_names": {
+  "AR": "Argentina",
+  "AT": "Austria",
+  "AU": "Australia",
+  "BR": "Brazil",
+  "CA": "Canada",
+  "CL": "Chile",
+  "CN": "China",
+  "DE": "Germany",
+  "DK": "Denmark",
+  "ES": "Spain",
+  "FI": "Finland",
+  "FR": "France",
+  "GB": "United Kingdom",
+  "GR": "Greece",
+  "HK": "Hong Kong",
+  "HU": "Hungary",
+  "IE": "Ireland",
+  "IN": "India",
+  "IR": "Iran",
+  "IT": "Italy",
+  "JO": "Jordan",
+  "JP": "Japan",
+  "KE": "Kenya",
+  "KR": "South Korea",
+  "NL": "Netherlands",
+  "NO": "Norway",
+  "NZ": "New Zealand",
+  "PL": "Poland",
+  "PS": "Palestinian Territories",
+  "RS": "Serbia",
+  "RU": "Russia",
+  "SE": "Sweden",
+  "UG": "Uganda",
+  "US": "United States",
+  "ZA": "South Africa"
+ },
+ "files": {
+  "cases.json.gz": {
+   "bytes": 201859,
+   "sha256": "bcc5769a188ce3476809d8da746ea356a3da7b075cc22323d45e4fcb72ff1c8f"
+  },
+  "validation-report.json": {
+   "bytes": 5543,
+   "sha256": "4859975de1027b70c1754f865143bb6f02c0dff0e178dd8daee5cb0806efbfdb"
+  },
+  "hold.json": {
+   "bytes": 4814,
+   "sha256": "21713efa7c73b027680a24286f199d68f484af0b70dfdf5c23428c9d2df1c0d2"
+  },
+  "demo-cases.json": {
+   "bytes": 63532,
+   "sha256": "cab9f784e0248513f67b9d8acbf52ec75b0589deaca68d619a76479779e2b038"
+  },
+  "demo-meta.json": {
+   "bytes": 22418,
+   "sha256": "ced9e9bcd576dd1894a824a93ce9a8342f2e6951e27c7a80352b34e5f61306bb"
+  }
+ }
+}

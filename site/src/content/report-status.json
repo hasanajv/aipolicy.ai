@@ -1,6 +1,6 @@
 {
   "_status": "Wording for the Check your report page (Registry final version, 16 Nov 2026).",
-  "eyebrow": "aipolicy Registry",
+  "eyebrow": "aipolicy Bias Registry",
   "title": "Check your report",
   "intro": "Enter the reference ID you received when you sent your report. You will see where it stands and any message from us, and you can reply. We never ask for your name, e-mail or phone number.",
   "label": "Reference ID",

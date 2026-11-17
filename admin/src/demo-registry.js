@@ -185,7 +185,7 @@ export function demoRegistry({ method, p, seg, q, body, ok, bad, log, reports, t
     const cols = inst.items.filter((it) => it.type === 'single' || it.type === 'multi');
     const rows = list.map((r) => ({ ref: r.ref, status: r.status, priority: r.priority, flags: r.flags.map((f) => FLAGS[f]).join('; '), verification: verif(r), submitted_on: r.submitted_on, assignee: nameOf(r.assignee_id),
       ...Object.fromEntries(cols.map((it) => [it.id, [].concat(r.answers[it.id] ?? []).map((c) => labelOf(it.id, c)).join('; ')])) }));
-    return workbook('aipolicy Registry: bias reports (demo)', ['Sample data only.', 'Left out on purpose: the reporter’s own words, organisation and system names, links and messages.'],
+    return workbook('aipolicy Bias Registry: reports (demo)', ['Sample data only.', 'Left out on purpose: the reporter’s own words, organisation and system names, links and messages.'],
       [{ name: 'Reports', rows, columns: [['Reference', 'ref'], ['Status', 'status'], ['Priority (0–10)', 'priority'], ['Flags', 'flags'], ['Verification', 'verification'], ['Submitted', 'submitted_on'], ['Assigned to', 'assignee'],
         ...cols.map((it) => [it.label, it.id])].map(([h, k]) => [h, k, 22]) }]).then((blob) => { log('downloaded bias reports (Excel)'); return { ok: true, status: 200, blob, name: `aipolicy-bias-reports-${new Date().toISOString().slice(0, 10)}.xlsx` }; });
   }

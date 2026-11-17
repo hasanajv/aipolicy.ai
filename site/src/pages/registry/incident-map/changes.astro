@@ -1,0 +1,9 @@
+---
+// AI Incident Map — what was added, updated, corrected or withdrawn.
+import IncidentShell from '../../../components/incident/IncidentShell.astro';
+import IncidentPages from '../../../components/incident/IncidentPages.jsx';
+import T from '../../../content/incident-map.json';
+---
+<IncidentShell title={T.changes.title} lede={T.changes.lede} section="changes">
+  <IncidentPages client:load view="changes" />
+</IncidentShell>

@@ -58,7 +58,7 @@
       {
         "id": "registry",
         "verb": "Collect",
-        "name": "Registry",
+        "name": "Bias Registry",
         "href": "/registry/",
         "desc": "First-person reports of AI bias, anonymous by default and verified before publication.",
         "status": "In development"
@@ -105,7 +105,7 @@
       "href": "/report-bias/"
     },
     "secondary": {
-      "label": "About the Registry",
+      "label": "About the Bias Registry",
       "href": "/registry/"
     }
   },
