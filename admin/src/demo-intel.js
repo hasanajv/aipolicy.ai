@@ -153,6 +153,8 @@ const PROMPTS = [['news-editor', 'Sample preview: the real prompt is in api/prom
   .map(([name, text]) => ({ name, version: 'sample000000', words: text.split(/\s+/).length, text }));
 
 // ---------------------------------------------------------------- handler
+// Demo: AI starts paused, as a new server does. Nothing is spent in the demo either way.
+const AI_CONTROL = { paused: true, dailyUsd: 5, spentTodayUsd: 0 };
 export function intelQueues(can) {
   return { stories: can('news') ? stories.filter((s) => s.status === 'proposed').length : null, policy: can('hub') ? proposals.filter((p) => p.status === 'pending').length : null,
     briefings: can('newsletter') ? briefings.filter((b) => b.status === 'draft').length : null, failing_jobs: can('automation') ? 0 : null };
@@ -162,7 +164,9 @@ export function intelDemo({ method, p, seg, q, body, me, can, ok, bad, log, subs
   const now = () => new Date().toISOString();
   if (seg[0] === 'automation') {
     if (!can('automation')) return bad(403, 'not_allowed');
+    if (p === '/automation/ai-control' && method === 'PUT') { Object.assign(AI_CONTROL, { paused: !!body?.paused, dailyUsd: body?.dailyUsd ?? null }); log(AI_CONTROL.paused ? 'paused all AI (no AI spending)' : 'switched AI on'); return ok({ ...AI_CONTROL }); }
     if (p === '/automation') return ok({
+      control: { ...AI_CONTROL },
       ai: { enabled: true, providers: [{ name: 'openai', model: 'sample-model (set OPENAI_MODEL)', configured: true }, { name: 'anthropic', model: 'claude-opus-5-5', configured: true }] },
       usage: [{ task: 'news.draft', provider: 'openai', model: 'sample-model', calls: 412, failed: 3, input_tokens: 1_930_000, output_tokens: 214_000, avg_ms: 6200 }, { task: 'news.draft', provider: 'anthropic', model: 'claude-opus-5-5', calls: 3, failed: 0, input_tokens: 14_100, output_tokens: 1_600, avg_ms: 9100 },
         { task: 'policy.extract', provider: 'openai', model: 'sample-model', calls: 1_610, failed: 9, input_tokens: 21_400_000, output_tokens: 980_000, avg_ms: 11800 }, { task: 'briefing.draft', provider: 'openai', model: 'sample-model', calls: 4, failed: 0, input_tokens: 88_000, output_tokens: 13_000, avg_ms: 41000 }],

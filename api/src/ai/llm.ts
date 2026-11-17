@@ -11,6 +11,7 @@
 // The schema is enforced three times: by the provider (structured output), by zod on our side, and afterwards by
 // the grounding checks of each pipeline. Keys come from the environment only.
 import crypto from 'node:crypto';
+import { readAiControl, aiSpentToday } from './control.js';
 import fs from 'node:fs';
 import { z } from 'zod';
 import Anthropic from '@anthropic-ai/sdk';
@@ -159,10 +160,17 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
 
   const embedClient = cfg.openai.apiKey && cfg.openai.embedModel ? new OpenAI({ apiKey: cfg.openai.apiKey, baseURL: cfg.openai.baseUrl }) : null;
   const imageClient = cfg.openai.apiKey && cfg.openai.imageModel ? new OpenAI({ apiKey: cfg.openai.apiKey, baseURL: cfg.openai.baseUrl }) : null;
+  // Every AI call passes this gate first: the server switch, the owner's pause, and the owner's daily ceiling.
+  const gate = async () => {
+    if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
+    const control = await readAiControl(db, !!cfg.startPaused);
+    if (control.paused) throw new AiUnavailable('AI is paused in the admin panel (Settings, AI & automation); no AI call was made');
+    if (control.dailyUsd != null && (await aiSpentToday(db)) >= control.dailyUsd) throw new AiUnavailable(`The daily AI limit of $${control.dailyUsd} is reached; AI resumes tomorrow (UTC)`);
+  };
   return {
     status: () => ({ enabled: cfg.enabled, providers: providers.map(({ name, model, configured }) => ({ name, model, configured })) }),
     embed: embedClient ? async (req) => {
-      if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
+      await gate();
       const t0 = Date.now();
       try {
         const res = await embedClient.embeddings.create({ model: cfg.openai.embedModel!, input: req.texts, dimensions: 1536 });
@@ -174,7 +182,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       }
     } : undefined,
     image: imageClient ? async (req) => {
-      if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
+      await gate();
       const t0 = Date.now();
       try {
         const res = await imageClient.images.generate({ model: cfg.openai.imageModel!, prompt: req.prompt, size: '1536x1024', quality: 'medium', output_format: 'webp', output_compression: 80, n: 1 });
@@ -189,7 +197,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       }
     } : undefined,
     async raw(req: RawRequest): Promise<RawResult> {
-      if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
+      await gate();
       const t0 = Date.now(), version = 'raw';
       try {
         let out: { text: string; model: string; inTok: number; outTok: number; temperatureApplied: boolean };
@@ -217,7 +225,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       }
     },
     async json<T>(req: AiRequest<T>): Promise<AiResult<T>> {
-      if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
+      await gate();
       const ready = providers.filter((p) => p.configured && p.run && (!req.providers || req.providers.includes(p.name as 'openai' | 'anthropic')));
       if (!ready.length) throw new AiUnavailable();
       const schema = providerSchema(req.schema);

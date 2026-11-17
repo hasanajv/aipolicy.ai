@@ -24,6 +24,8 @@ export interface Config {
  *  Order: the first configured provider is tried first; on any failure the next one runs. */
 export interface AiConfig {
   enabled: boolean;
+  /** A server that has never had AI switched on in the admin panel starts with AI paused (no spending). */
+  startPaused?: boolean;
   order: ('openai' | 'anthropic')[];
   openai: { apiKey?: string; model?: string; baseUrl?: string; imageModel?: string; embedModel?: string };
   anthropic: { apiKey?: string; model: string; baseUrl?: string };
@@ -80,6 +82,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     adminUiDir: env.ADMIN_UI_DIR || undefined,
     ai: {
       enabled: env.AI_ENABLED !== '0',
+      startPaused: env.AI_START_PAUSED === '1',
       order: (env.AI_PROVIDER_ORDER ?? 'openai,anthropic').split(',').map((s) => s.trim()).filter((s): s is 'openai' | 'anthropic' => s === 'openai' || s === 'anthropic'),
       // A key without OPENAI_MODEL used to leave the provider "not configured", so nothing was ever drafted and the only
       // sign was a notice in the admin panel. With a key, the documented default model applies (see .env.example).

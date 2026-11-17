@@ -63,6 +63,7 @@ export default function Automation() {
     <PageHeader title="AI & automation" sub="The models that draft, the prompts they follow, the schedule, and every source. AI drafts; people decide what is published or sent." />
     <div class="tabs" role="tablist">{[['overview', 'Overview'], ['sources', `Sources (${data.sources.length})`], ['prompts', 'Prompts']].map(([id, l]) => <button type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{l}</button>)}</div>
     {tab === 'overview' && <div class="stack">
+      {data.control && <AiControl control={data.control} reload={reload} />}
       <div class="grid grid--4">
         <a class="card card__pad stat" href="#/aipolicy-news/articles?status=awaiting_verification"><span>Articles awaiting review</span><strong>{data.queues.stories_waiting}</strong></a>
         <a class="card card__pad stat" href="#/hub/verify"><span>Policy proposals waiting</span><strong>{data.queues.policy_waiting}</strong></a>
@@ -100,4 +101,36 @@ export default function Automation() {
       {data.prompts.map((p) => <details class="card card__pad"><summary><strong>{p.name}</strong> <span class="muted">· version {p.version} · {n(p.words)} words</span></summary><pre style="white-space:pre-wrap; font-size:13px; margin:12px 0 0">{p.text}</pre></details>)}
     </div>}
   </>;
+}
+
+/** The owner's master switch for AI spending: pause everything, or set one daily ceiling for all AI use. */
+function AiControl({ control, reload }) {
+  const [limit, setLimit] = useState(control.dailyUsd == null ? '' : String(control.dailyUsd));
+  const [busy, setBusy] = useState(false);
+  const save = async (next) => {
+    setBusy(true);
+    const r = await api('PUT', '/automation/ai-control', next);
+    setBusy(false);
+    if (!r.ok) return toast('Could not save', 'bad');
+    toast(next.paused ? 'AI is paused. Nothing will be spent.' : 'AI is on.');
+    reload();
+  };
+  const dailyUsd = limit.trim() === '' ? null : Math.max(0, Number(limit) || 0);
+  return (
+    <section class="card" style={`border-left:4px solid ${control.paused ? '#B23B2E' : '#2F5D62'}`}>
+      <div class="card__head"><h2>{control.paused ? 'AI is paused: nothing is being spent' : 'AI is on'}</h2>
+        <Button variant={control.paused ? 'primary' : 'ghost'} disabled={busy} onClick={() => save({ paused: !control.paused, dailyUsd })}>{control.paused ? 'Switch AI on' : 'Pause all AI'}</Button></div>
+      <div class="card__body stack">
+        <p class="muted" style="margin:0">{control.paused
+          ? 'While paused, no AI call is made anywhere, so there is no AI cost. The website, app, bias reports, experiments and the Intelligence Hub keep working, and sources are still read. What needs AI waits: news articles are not written, new Hub documents are not processed, and source checks use text matching only.'
+          : 'AI writes news drafts, reads new Hub documents and checks sources. People still decide what is published.'}</p>
+        <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap">
+          <label class="field" style="margin:0"><span>Daily limit for all AI, in US dollars</span>
+            <input type="number" min="0" max="1000" step="0.5" value={limit} onInput={(e) => setLimit(e.currentTarget.value)} placeholder="no limit" style="width:140px" /></label>
+          <Button variant="ghost" disabled={busy} onClick={() => save({ paused: control.paused, dailyUsd })}>Save limit</Button>
+          <span class="muted" style="font-size:13px">Spent today: ${Number(control.spentTodayUsd || 0).toFixed(2)}{control.dailyUsd != null ? ` of $${control.dailyUsd}` : ''}. When the limit is reached, AI stops until the next day (UTC).</span>
+        </div>
+      </div>
+    </section>
+  );
 }

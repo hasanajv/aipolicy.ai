@@ -1,6 +1,7 @@
 // AI & automation (admin only): which models are configured, what they cost in tokens, the prompts in use,
 // the scheduled jobs (last run, pause, run now) and the health of every source.
 import fs from 'node:fs';
+import { readAiControl, writeAiControl, aiSpentToday } from '../ai/control.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Hono } from 'hono';
@@ -46,7 +47,17 @@ export function automationAdmin(deps: Deps) {
         (SELECT count(*)::int FROM news_stories WHERE status IN ('selected','awaiting_generation')) AS stories_undrafted,
         (SELECT count(*)::int FROM intel_proposals WHERE status = 'pending') AS policy_waiting,
         (SELECT count(*)::int FROM newsletter_editions WHERE status IN ('awaiting_approval','blocked')) AS editions_waiting`)).rows[0];
-    return c.json({ ai: deps.ai?.status() ?? { enabled: false, providers: [] }, usage, recentErrors, jobs, prompts, sources, countrySearches: searches, queues });
+    const control = { ...(await readAiControl(db, !!deps.cfg.ai.startPaused, true)), spentTodayUsd: await aiSpentToday(db) };
+    return c.json({ ai: deps.ai?.status() ?? { enabled: false, providers: [] }, control, usage, recentErrors, jobs, prompts, sources, countrySearches: searches, queues });
+  });
+
+  // The owner's master switch and daily ceiling for all AI spending.
+  app.put('/ai-control', async (c) => {
+    const body = z.object({ paused: z.boolean(), dailyUsd: z.number().min(0).max(1000).nullable() }).strict().safeParse(await c.req.json().catch(() => null));
+    if (!body.success) return c.json({ error: 'invalid' }, 400);
+    const saved = await writeAiControl(db, body.data, c.get('staff').name);
+    await audit(deps, c.get('staff'), saved.paused ? 'paused all AI (no AI spending)' : 'switched AI on', `daily limit ${saved.dailyUsd == null ? 'none' : '$' + saved.dailyUsd}`);
+    return c.json({ ...saved, spentTodayUsd: await aiSpentToday(db) });
   });
 
   app.put('/jobs/:job', async (c) => {

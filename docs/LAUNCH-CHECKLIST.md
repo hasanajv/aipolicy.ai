@@ -224,3 +224,12 @@ What does **not** happen by itself:
 - **Push notifications in the app** are not built. They need new development (Firebase and Apple keys) and a new store version.
 - **Saved drafts on the phone** (a half-finished report) stay on that phone only and are not backed up.
 - **One server.** If it is down, the website still opens, but live data (news, Hub, forms, studies) is unavailable until it is back; pages then say that the data could not be loaded.
+
+## AI spending: paused until you switch it on
+
+A new server starts with **AI paused**. While paused, no AI call is made anywhere, so there is no AI cost.
+
+- **Keeps working:** the website, the app, bias reports, both experiments, the Intelligence Hub as published, the newsletter sign-up, and the reading of news and Hub sources.
+- **Waits:** news articles are not written, new Hub documents are not processed, and source checks use text matching only. Nothing is lost; the work is done when AI is switched on.
+- **To switch on:** Admin, Settings, AI & automation, "Switch AI on". Set the daily limit there too. It is one ceiling for all AI use per day (default 5 US dollars); when it is reached, AI stops until the next day.
+- **To stop spending again:** the same page, "Pause all AI".
