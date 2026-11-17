@@ -147,7 +147,74 @@
         "methodology",
         "Methodology"
       ]
-    ]
+    ],
+    "primary": [
+      [
+        "",
+        "Overview"
+      ],
+      [
+        "countries",
+        "Countries"
+      ],
+      [
+        "regulations",
+        "Laws & regulations"
+      ],
+      [
+        "policies",
+        "Strategies & policies"
+      ],
+      [
+        "institutions",
+        "Institutions"
+      ],
+      [
+        "developments",
+        "Developments"
+      ],
+      [
+        "compare",
+        "Compare"
+      ]
+    ],
+    "more": [
+      [
+        "atlas",
+        "World map"
+      ],
+      [
+        "implementation",
+        "Implementation tracker"
+      ],
+      [
+        "calendar",
+        "Calendar of dates"
+      ],
+      [
+        "international",
+        "International agreements"
+      ],
+      [
+        "sectors",
+        "Sectors"
+      ],
+      [
+        "overview",
+        "Statistics"
+      ],
+      [
+        "reports",
+        "Reports"
+      ],
+      [
+        "ask",
+        "Ask (in build)"
+      ]
+    ],
+    "moreLabel": "More",
+    "methodology": "Methodology",
+    "browse": "Browse the Hub"
   },
   "search": {
     "label": "Search the Intelligence Hub",
@@ -1126,6 +1193,22 @@
     "noRunYet": "None yet: the first scheduled update is the one above",
     "scheduleOff": "The monthly schedule is switched off",
     "scheduleNote": "The schedule has been tested but has not yet run on the live service.",
-    "exploreTitle": "Explore the database"
+    "exploreTitle": "Explore the database",
+    "jump": "Go to a jurisdiction",
+    "jumpPlaceholder": "Type a country, e.g. Brazil",
+    "recorded": "recorded {date}",
+    "lawsTitle": "Most recent binding AI laws in force",
+    "lawsNote": "AI-specific laws, regulations and decrees whose recorded status is in force, newest first. The evidence column shows how far each has been checked.",
+    "instrument": "Instrument",
+    "inForce": "In force",
+    "adopted": "Adopted",
+    "evidence": "Evidence",
+    "allLaws": "All laws and regulations",
+    "useTitle": "Use the data",
+    "useNote": "The published records can be downloaded and cited. Each row carries its sources and its verification label.",
+    "download": "Download all records (CSV)",
+    "methodology": "Read the methodology",
+    "cite": "Suggested citation",
+    "citation": "aipolicy Intelligence Hub, Global AI Law & Standards Database, data as of {date}. aipolicy.ai/intelligence-hub"
   }
 }

@@ -1,9 +1,10 @@
 // The Intelligence Hub's front page: a dashboard read live from the public API (/v1/intel/stats and /dashboard).
 // Headline figures, the world map, the legal pipeline, adoption by year, regions, instrument types, themes, the most
 // documented jurisdictions, evidence quality, latest developments and the monthly update cycle. Counts only: no scores.
-import { T, HUB, useApi, useMeta, fill, num, countryHref } from './lib.js';
+import { T, HUB, useApi, useMeta, fill, num, countryHref, recordHref, apiUrl, flagOf } from './lib.js';
+import { VerifyBadge } from './ui.jsx';
+import COUNTRIES from '../../data/hub-countries.json';
 import { State, VerifyBreakdown, VerifyLegend } from './ui.jsx';
-import { Timeline } from './Developments.jsx';
 import WorldMap from './WorldMap.jsx';
 
 const D = T.dash, L = T.landing;
@@ -75,6 +76,32 @@ function YearChart({ data }) {
   );
 }
 
+/** Type a jurisdiction's name and go straight to its profile (a plain list of names; no figures involved). */
+function Jump() {
+  const go = (e) => { const v = e.currentTarget.value.trim().toLowerCase(); const c = COUNTRIES.find((x) => x.name.toLowerCase() === v); if (c) location.href = countryHref(c.slug); };
+  return (
+    <label class="hd-jump"><span>{D.jump}</span>
+      <input type="search" list="hd-countries" placeholder={D.jumpPlaceholder} onInput={go} onChange={go} autocomplete="off" />
+      <datalist id="hd-countries">{COUNTRIES.map((c) => <option value={c.name} />)}</datalist>
+    </label>
+  );
+}
+
+const shortDay = (v) => { if (!v) return ''; const m = String(v).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/); if (!m) return v;
+  return m[3] ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : m[2] ? new Date(Date.UTC(+m[1], +m[2] - 1, 1)).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : m[1]; };
+
+function News({ items }) {
+  return (
+    <ul class="hd-news">{items.map((x) => (
+      <li>
+        <span class="hd-news__m"><span>{x.event_on ? shortDay(x.event_on) : fill(D.recorded, { date: shortDay(x.published_on) })}</span><span>{x.category_label}</span></span>
+        {x.record_id ? <a href={recordHref(x.record_id)}>{x.headline}</a> : <a href={x.source_url}>{x.headline}</a>}
+        <span class="hd-news__c">{flagOf(x.country) && <span aria-hidden="true">{flagOf(x.country)} </span>}{x.country_name ?? 'International'}{x.record_verification_label ? ` · ${x.record_verification_label}` : ''}</span>
+      </li>))}
+    </ul>
+  );
+}
+
 function Schedule({ sch }) {
   return (
     <section class="hd-update" aria-labelledby="hd-update">
@@ -95,16 +122,20 @@ function Schedule({ sch }) {
 }
 
 export default function HubDashboard({ app = false }) {
-  const s = useApi('/stats'), t = useApi('/dashboard'), feed = useApi('/developments?verified=1&limit=5'), meta = useMeta();
+  const s = useApi('/stats'), t = useApi('/dashboard'), feed = useApi('/developments?verified=1&limit=6'), meta = useMeta();
+  const laws = useApi('/records?kind=legal&status=in_force,partially_applicable,fully_applicable&ai=ai_specific');
   const d = s.data, x = t.data, I = d?.indicators;
   return (
     <div class={app ? 'hd hd--app' : 'hd'}>
-      <p class="hd-status" role="status">
-        <span class="hd-dot" aria-hidden="true" />
-        {d && <span>{fill(D.asOf, { date: day(d.generated_at) })}</span>}
-        <span>{D.cadence}</span>
-        {x?.schedule?.next_run_at && <span>{fill(D.next, { date: day(x.schedule.next_run_at) })}</span>}
-      </p>
+      <div class="hd-top">
+        <p class="hd-status" role="status">
+          <span class="hd-dot" aria-hidden="true" />
+          {d && <span>{fill(D.asOf, { date: day(d.generated_at) })}</span>}
+          <span>{D.cadence}</span>
+          {x?.schedule?.next_run_at && <span>{fill(D.next, { date: day(x.schedule.next_run_at) })}</span>}
+        </p>
+        <Jump />
+      </div>
 
       <State s={s}>
         {d && (
@@ -122,11 +153,24 @@ export default function HubDashboard({ app = false }) {
         )}
       </State>
 
-      <div class="hd-row hd-row--map">
+      <div class="hd-row hd-row--32">
         <section class="hd-panel" aria-labelledby="hd-map">
           <h2 class="hd-h" id="hd-map">{D.mapTitle}</h2>
           <p class="hd-note">{D.mapNote}</p>
           <WorldMap />
+        </section>
+        <section class="hd-panel" aria-labelledby="hd-dev">
+          <h2 class="hd-h" id="hd-dev">{D.latestTitle}</h2>
+          <State s={feed}>{feed.data && (feed.data.items.length ? <News items={feed.data.items} /> : <p class="hb-empty" data-empty>{D.latestEmpty}</p>)}</State>
+          <p class="hd-more"><a href={`${HUB}/developments/`}>{D.allDevelopments} →</a></p>
+        </section>
+      </div>
+
+      <div class="hd-row hd-row--32">
+        <section class="hd-panel" aria-labelledby="hd-year">
+          <h2 class="hd-h" id="hd-year">{D.yearTitle}</h2>
+          <p class="hd-note">{D.yearNote}</p>
+          <State s={t}>{x && <YearChart data={x.by_year} />}</State>
         </section>
         <div class="hd-col">
           <section class="hd-panel" aria-labelledby="hd-pipe">
@@ -149,10 +193,20 @@ export default function HubDashboard({ app = false }) {
         </div>
       </div>
 
-      <section class="hd-panel" aria-labelledby="hd-year">
-        <h2 class="hd-h" id="hd-year">{D.yearTitle}</h2>
-        <p class="hd-note">{D.yearNote}</p>
-        <State s={t}>{x && <YearChart data={x.by_year} />}</State>
+      <section class="hd-panel" aria-labelledby="hd-laws">
+        <h2 class="hd-h" id="hd-laws">{D.lawsTitle}</h2>
+        <p class="hd-note">{D.lawsNote}</p>
+        <State s={laws}>{laws.data && (
+          <div class="hd-scroll"><table class="hd-grid">
+            <thead><tr><th>{D.instrument}</th><th>{D.jurisdiction}</th><th>{D.inForce}</th><th>{D.adopted}</th><th>{D.evidence}</th></tr></thead>
+            <tbody>{laws.data.items.slice(0, 8).map((r) => (
+              <tr><th scope="row" class="w" style="white-space:normal"><a href={recordHref(r.id)}>{r.title}</a></th>
+                <td><a href={countryHref(r.country_slug)}>{flagOf(r.country) && <span aria-hidden="true">{flagOf(r.country)} </span>}{r.country_name}</a></td>
+                <td>{shortDay(r.in_force_on) || '—'}</td><td>{shortDay(r.adopted_on) || '—'}</td>
+                <td><VerifyBadge meta={meta} outcome={r.verification_outcome} label={r.verification_label} /></td></tr>))}</tbody>
+          </table></div>
+        )}</State>
+        <p class="hd-more"><a href={`${HUB}/regulations/`}>{D.allLaws} →</a></p>
       </section>
 
       <section class="hd-panel" aria-labelledby="hd-region">
@@ -182,40 +236,43 @@ export default function HubDashboard({ app = false }) {
         </section>
       </div>
 
-      <section class="hd-panel" aria-labelledby="hd-top">
-        <h2 class="hd-h" id="hd-top">{D.topTitle}</h2>
-        <p class="hd-note">{D.topNote}</p>
-        <State s={t}>{x && (
-          <div class="hd-scroll"><table class="hd-grid">
-            <thead><tr><th>{D.jurisdiction}</th><th>{D.region}</th><th class="n">{D.records}</th><th class="n">{D.lawsInForce}</th><th class="n">{D.drafts}</th><th class="n">{D.policies}</th><th class="n">{D.verified}</th></tr></thead>
-            <tbody>{x.top_jurisdictions.map((r) => (
-              <tr><th scope="row"><a href={countryHref(r.slug)}>{r.flag && <span aria-hidden="true">{r.flag} </span>}{r.name}</a></th><td>{r.region}</td>
-                <td class="n"><b>{num(r.records)}</b></td><td class="n">{num(r.laws_in_force)}</td><td class="n">{num(r.drafts)}</td><td class="n">{num(r.policies)}</td><td class="n">{r.verified} of {r.records}</td></tr>))}</tbody>
-          </table></div>
-        )}</State>
-        <p class="hd-more"><a href={`${HUB}/countries/`}>{D.allCountries} →</a></p>
-      </section>
-
-      <div class="hd-row hd-row--2">
+      <div class="hd-row hd-row--32">
+        <section class="hd-panel" aria-labelledby="hd-top">
+          <h2 class="hd-h" id="hd-top">{D.topTitle}</h2>
+          <p class="hd-note">{D.topNote}</p>
+          <State s={t}>{x && (
+            <div class="hd-scroll"><table class="hd-grid">
+              <thead><tr><th>{D.jurisdiction}</th><th class="n">{D.records}</th><th class="n">{D.lawsInForce}</th><th class="n">{D.drafts}</th><th class="n">{D.policies}</th><th class="n">{D.verified}</th></tr></thead>
+              <tbody>{x.top_jurisdictions.slice(0, 10).map((r) => (
+                <tr><th scope="row"><a href={countryHref(r.slug)}>{r.flag && <span aria-hidden="true">{r.flag} </span>}{r.name}</a></th>
+                  <td class="n"><b>{num(r.records)}</b></td><td class="n">{num(r.laws_in_force)}</td><td class="n">{num(r.drafts)}</td><td class="n">{num(r.policies)}</td><td class="n">{r.verified} of {r.records}</td></tr>))}</tbody>
+            </table></div>
+          )}</State>
+          <p class="hd-more"><a href={`${HUB}/countries/`}>{D.allCountries} →</a></p>
+        </section>
         <section class="hd-panel" aria-labelledby="hd-ev">
           <h2 class="hd-h" id="hd-ev">{D.evidenceTitle}</h2>
           <p class="hd-note">{D.evidenceNote}</p>
           <State s={s}>{d && <VerifyBreakdown items={d.verification.by_outcome} total={d.verification.total} />}</State>
           <VerifyLegend meta={meta} />
         </section>
-        <section class="hd-panel" aria-labelledby="hd-dev">
-          <h2 class="hd-h" id="hd-dev">{D.latestTitle}</h2>
-          <State s={feed}>{feed.data && (feed.data.items.length ? <Timeline items={feed.data.items} verify /> : <p class="hb-empty" data-empty>{D.latestEmpty}</p>)}</State>
-          <p class="hd-more"><a href={`${HUB}/developments/`}>{D.allDevelopments} →</a></p>
-        </section>
       </div>
 
       <Schedule sch={x?.schedule} />
 
-      <section class="hb-section" aria-labelledby="hd-explore">
-        <h2 class="hb-h2" id="hd-explore">{D.exploreTitle}</h2>
-        <ul class="hb-entries">{L.entries.map(([href, title, text]) => <li><a href={`${HUB}/${href}`}><strong>{title}</strong><span>{text}</span></a></li>)}</ul>
-        <p class="hb-note" style="margin-top:18px"><strong>{L.inBuildTitle}</strong> {L.inBuild}</p>
+      <section class="hd-panel" aria-labelledby="hd-use">
+        <div class="hd-use">
+          <div>
+            <h2 class="hd-h" id="hd-use">{D.useTitle}</h2>
+            <p class="hd-note">{D.useNote}</p>
+            <p class="hd-use__a"><a class="hd-btn" href={apiUrl('/export.csv')}>{D.download}</a><a class="hd-btn hd-btn--line" href={`${HUB}/methodology/`}>{D.methodology}</a></p>
+          </div>
+          <div>
+            <p class="hd-cite__l">{D.cite}</p>
+            <p class="hd-cite">{fill(D.citation, { date: d ? day(d.generated_at) : '' })}</p>
+            <p class="hb-small hb-muted" style="margin:12px 0 0"><strong>{L.inBuildTitle}</strong> {L.inBuild}</p>
+          </div>
+        </div>
       </section>
     </div>
   );

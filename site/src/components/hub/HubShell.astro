@@ -26,9 +26,21 @@ const HUB = '/intelligence-hub';
         </form>
       </div>
       <nav class="hb-nav" aria-label={T.nav.label}>
-        <ul class="hb-wrap">
-          {T.nav.items.map(([id, label]) => <li><a href={`${HUB}/${id}/`} aria-current={id === section ? 'page' : undefined}>{label}</a></li>)}
-        </ul>
+        <div class="hb-wrap hb-nav__row">
+          <details class="hb-nav__menu">
+            <summary>{T.nav.browse}</summary>
+            <ul class="hb-nav__list">
+              {T.nav.primary.map(([id, label]) => <li><a href={id ? `${HUB}/${id}/` : `${HUB}/`} aria-current={(id === section || (landing && id === '')) ? 'page' : undefined}>{label}</a></li>)}
+              <li class="hb-nav__more">
+                <details>
+                  <summary aria-current={T.nav.more.some(([id]) => id === section) ? 'page' : undefined}>{T.nav.moreLabel}</summary>
+                  <ul>{T.nav.more.map(([id, label]) => <li><a href={`${HUB}/${id}/`} aria-current={id === section ? 'page' : undefined}>{label}</a></li>)}</ul>
+                </details>
+              </li>
+              <li class="hb-nav__end"><a href={`${HUB}/methodology/`} aria-current={section === 'methodology' ? 'page' : undefined}>{T.nav.methodology}</a></li>
+            </ul>
+          </details>
+        </div>
       </nav>
     </header>
     <div class="hb-wrap hb-body">
@@ -36,4 +48,16 @@ const HUB = '/intelligence-hub';
       <p class="hb-devnote" data-no-print>{T.common.devNote} <a href={`${HUB}/methodology/`}>{T.common.methodologyLink}</a></p>
     </div>
   </div>
+  <script is:inline>
+    // Hub navigation: the section list is always open on wide screens; the "More" list closes on Escape or an outside click.
+    (function () {
+      var menu = document.querySelector('.hb-nav__menu'), more = document.querySelector('.hb-nav__more details');
+      var wide = window.matchMedia('(min-width: 861px)');
+      var sync = function () { if (menu) menu.open = wide.matches; };
+      sync(); wide.addEventListener('change', sync);
+      if (menu) menu.querySelector('summary').addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); });
+      document.addEventListener('click', function (e) { if (more && more.open && !more.contains(e.target)) more.open = false; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && more) more.open = false; });
+    })();
+  </script>
 </BaseLayout>
