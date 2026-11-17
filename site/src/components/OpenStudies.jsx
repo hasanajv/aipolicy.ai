@@ -27,7 +27,9 @@ export default class OpenStudies extends Component {
   render() {
     const { live, upcoming, paused, results, loaded } = this.state;
     const none = loaded && !live.length && !upcoming.length && !paused.length;
-    const facts = (x) => <span class="os-facts">{x.eligibility && <span>{x.eligibility}</span>}<span>{dur(x)}</span></span>;
+    const NAMES = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', sv: 'Svenska', et: 'Eesti' };
+    const facts = (x) => <><span class="os-facts">{x.eligibility && <span>{x.eligibility}</span>}<span>{dur(x)}</span></span>
+      {x.languages?.length > 1 && <span class="os-langs">{fill(T0.availableIn, { langs: x.languages.map((c) => NAMES[c] ?? c).join(', ') })}</span>}</>;
     return (
       <div class="os" aria-busy={!loaded}>
         <div class="os-head">

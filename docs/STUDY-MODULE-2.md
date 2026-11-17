@@ -1,7 +1,7 @@
 # The Module 2 study in the platform — owner's guide
 
 *"AI tools in welfare offices: which would you choose?"* — the paired conjoint survey experiment from the Word
-document *Module 2: Cross-Country Conjoint Survey Experiment Design*. Written 17 Nov 2026.
+document *Module 2: Cross-Country Conjoint Survey Experiment Design*. Written 17 Nov 2026; updated the same day for: six languages, a target of at least 1,500, “Publish”, and full freedom for admins.
 
 ## 1. What it is
 
@@ -20,7 +20,10 @@ word for word from the document:
   *Artificial Intelligence and Bureaucrats: Examining Discrimination against Migrants in European Welfare Systems*.
 - Who can take part: *For people aged 18 or over who work in public administration or welfare services.* Nobody is screened
   out: sector, duties and country are recorded and the analysis filters.
-- Duration shown: *8 to 10 minutes*. Language: English only.
+- Duration shown: *8 to 10 minutes*.
+- **One questionnaire in six languages**: English (source), German, French, Italian, Swedish, Estonian. One study, one link,
+  one set of question codes, one dataset — see section 9.
+- **Target: at least 1,500 respondents.** The study does *not* close by itself at that number (section 4).
 - The study as a file: `api/data/studies/module-2-conjoint.json` (a transcript of the Word document is next to it, and an
   automatic test checks every question, option, scale label and paragraph against that transcript).
 
@@ -47,8 +50,16 @@ Open the study. You land on **Launch plan**: where the study stands, the plan, a
 
 - **Edit texts:** *Protocol* tab (title, description, consent, debriefing, research question, hypotheses, analysis plan) and
   *Design* tab (every question, option, scale label, the features and levels; the consent buttons are under *Format and
-  settings*). Free while it is a draft. **After approval any edit is an amendment**: press *Edit*, give a reason, and it is
-  saved as a new protocol version that is public on the pre-registration page.
+  settings*). A row of language buttons above both tabs switches to any translation.
+- **As an admin you have full freedom at every stage** — draft, in review, approved, pilot, published, paused, closed.
+  Nothing is locked and there is one ordinary *Save*. What the platform does silently after approval: each save is recorded
+  as an **amendment** — the protocol version goes up, the fingerprint is recomputed (the old one is kept), and the History
+  shows who, when, which fields, and the wording before and after. Every answer keeps the version it was given under, and
+  Results can be filtered by version. If you change what respondents are asked after answers exist, the save bar says so
+  (*“This changes what respondents see…”*); Save stays available. One technical limit: a question that already has answers
+  cannot change its *type* (delete it and add a new one instead).
+- People with the **analyst** role keep the stricter rules: drafts only, *Edit* with a public reason after approval, no
+  self-approval, and the checklist must be ticked.
 - **Preview:** *Preview on a computer* / *Preview on a phone* (on the Launch plan and Design tabs) open the study exactly as
   respondents see it. Preview answers are checked but never saved.
 - **Before review you must write the hypotheses.** The document has none, so the field is empty and the panel will say
@@ -57,19 +68,24 @@ Open the study. You land on **Launch plan**: where the study stands, the plan, a
 
 ## 4. From draft to launch
 
-1. **Send for review.** A **second person** approves it (the person who sent it cannot). Approval locks and fingerprints
-   the protocol.
+1. **Send for review**, then **Approve**. As admin you may approve your own study; the panel then says *Recommended:
+   have a second person review before publishing* and notes it in the History. Approval fingerprints the protocol.
 2. **Plan** (Launch plan tab): planned soft-launch, full-launch and close dates; *Announce as upcoming*. **Dates are plans,
    not automation — nothing launches, pauses or closes by itself on a date.** The one automatic step: the study closes when
-   the target number of responses is reached (400 is a placeholder; change it before review).
-3. **Tick the five confirmations** under *Only you can confirm these* (section 8). Until all are ticked the platform
-   refuses any launch, pilot included. Each tick records your name and the date.
+   the target is reached — and that is **switched off for this study**: its target is *at least 1,500*
+   (*Close automatically when the target is reached* on the Launch plan; progress reads “x of at least 1,500”). You close it.
+3. **Go through the five confirmations** under *Only you can confirm these* (section 8). Each tick records your name and
+   the date. For an admin they advise and do not block: with boxes unticked the dialog warns and the button reads
+   *Publish anyway* (recorded in the History). For analysts they still block.
 4. **Soft launch…** → confirm. A pilot: only people who have the link (Preview & share → Main link) can take part; it is
    not listed anywhere. Pilot answers are marked and kept apart.
-5. **Go to full launch…** → confirm (choose whether to keep or delete the pilot answers, and any announcements). The
-   study is now listed on the website and in the app, and *Participate* leads to it.
+5. **Publish…** (from a pilot: **Publish to everyone…**) → confirm. “Publish” is the full launch. After publishing, the
+   study appears on the website’s Research page and in the app’s Experiments tab, and anyone eligible can take part. The
+   study page then shows *Published — visible on the website and in the app* with the public link. (In the demo panel a
+   note explains that the demo’s website copy does not change.)
 6. **Pause** (one click): the public pages say the study is paused and nobody can start; someone in the middle can finish
-   after **Resume**. **Close** ends it for good (results and exports stay).
+   after **Resume**. **Close** ends it (results and exports stay); an admin can **Reopen** a closed study — it comes
+   back paused.
 
 ## 5. Progress and results
 
@@ -90,7 +106,7 @@ Open the study. You land on **Launch plan**: where the study stands, the plan, a
 | Draft / approved, not announced | Nothing. The line *No study is open at the moment.* |
 | *Announce as upcoming* ticked | Listed under **Upcoming**: title, description, who can take part, duration, *Opens <planned full-launch date>*. No button. The questions are never sent to the browser. |
 | Soft launch | Still link-only (and still "Upcoming" if announced). |
-| Full launch | Under **Open now** with a **Participate** button that opens the study: consent first, debriefing last. |
+| Published (full launch) | Research page (`/research/`): under **Open now** with a **Participate** button. Experiments page (`/experiments/`) and the app’s **Experiments tab** (the centre tab): listed with *Take part*. The app’s own Research page shows the same block. It does **not** appear on the website or app home screens unless you tick the pop-up or the news item when publishing. The first screen is the language chooser, then consent; the debriefing comes last. |
 | Paused | Listed as paused, no button; the study's link says it is paused. |
 
 The top block of the Research page was made more compact (spacing and illustration size only; its text was not changed) so
@@ -120,11 +136,33 @@ that browser tab only, cleared on submit).
 2. **Ethics approval** (or a written statement that none is needed) for a study on this topic with public-sector staff.
 3. **Prof. Dr. Anita Manatschal's consent** to be named as project leader and contact. No contact address is given in the
    document; consider whether one is needed.
-4. **Hypotheses, analysis plan, target sample size** — confirmed by the project team; the first is empty, the other two are drafts/placeholders.
-5. **Translations do not exist.** The study targets Switzerland, Austria, Sweden and Estonia and is in English only.
-   Nothing was machine-translated. The platform currently has one language per study.
+4. **Hypotheses and analysis plan** — confirmed by the project team; the hypotheses are empty and the analysis plan is a draft. The target is at least 1,500 respondents.
+5. **The five translations are machine translations that no native-speaking researcher has reviewed.** They are all
+   switched on, as requested, and the pre-launch checks warn about each one. Forward–back translation or expert review is
+   standard before fielding in several countries; un-reviewed wording differences between languages can look like country
+   differences in the results. See section 9.
 6. **Pilot first** (soft launch) and read the pilot answers and timings before the full launch.
-7. A **second person** with an admin or analyst account is needed for approval.
+7. A second reviewer is no longer required for an admin, but it is still recommended for a study of this weight.
 8. The platform counts starts, refusals and screens reached anonymously and stores no IP address, but the consent says
    *completely anonymized*: check that the combination of country, sector, age band and experience in small offices is
    acceptable for publication in an open repository.
+
+## 9. Languages
+
+- **What respondents see.** The very first screen, before the consent text, is a language chooser: *English · Deutsch ·
+  Français · Italiano · Svenska · Eesti*. The browser's language is preselected only if the study is offered in it; a link
+  may carry `&lang=de` to preselect. The language can be changed on that screen and until the first answer is given — not
+  afterwards. The runner's own words (Next, Back, “Choice 3 of 6”, error and pause messages, the preview banner) are
+  translated too.
+- **What is stored.** The same codes in every language; each response also records its language. *Progress* shows responses
+  by language; *Results* can be filtered by language; the respondent file, the task file, the Excel export and the codebook
+  carry a `language` column.
+- **Languages panel** (Launch plan tab): per language — complete or how many texts are missing, the review status, *Offer
+  to respondents* (on/off), *Mark as reviewed by <your name>* (recorded in the History). A language with gaps is never
+  offered, whatever the switch says.
+- **Editing.** Protocol and Design tabs → language buttons → source text on the left, translation on the right. If you
+  change an English text, its translations are kept and marked *source changed — check translation*.
+- **For reviewers without the admin:** `docs/STUDY-MODULE-2-TRANSLATIONS.md` has every text side by side in all six
+  languages, the glossary and the list of terms to look at first. Regenerate it with `npm run lab:translations-doc` in `api/`.
+- Translation edits are logged in the History but are not protocol versions; if a translation is corrected during
+  fieldwork, note the date for the analysis.

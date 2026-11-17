@@ -36,7 +36,7 @@ export function Fieldwork({ e }) {
     <div class="stack" style="gap:16px">
       {f.simulated && <div class="notice notice--warn" role="note"><Icon name="alert" size={18} /><span><strong>Simulated responses — demo only.</strong> These numbers were invented by the demo when you pressed launch, so you can see how the progress page fills. No real person answered.</span></div>}
       <div class="grid grid--4">
-        <div class="card card__pad stat"><span>Completed{f.phase === 'soft' ? ' (main study)' : ''}</span><strong>{f.completed} <small class="muted">/ {f.target}</small></strong><div class="meter"><i style={`width:${Math.min(100, pct(f.completed, f.target))}%`} /></div>{f.pilot > 0 && <small class="muted">+ {f.pilot} pilot {f.pilot === 1 ? 'answer' : 'answers'}, kept apart</small>}</div>
+        <div class="card card__pad stat"><span>Completed{f.phase === 'soft' ? ' (main study)' : ''}</span><strong>{f.completed.toLocaleString('en')} <small class="muted">{f.atLeast ? `of at least ${f.target.toLocaleString('en')}` : `/ ${f.target.toLocaleString('en')}`}</small></strong><div class="meter"><i style={`width:${Math.min(100, pct(f.completed, f.target))}%`} /></div>{f.pilot > 0 && <small class="muted">+ {f.pilot} pilot {f.pilot === 1 ? 'answer' : 'answers'}, kept apart</small>}</div>
         <div class="card card__pad stat"><span>Finish rate (completed ÷ started){f.scope === 'pilot' ? ', pilot' : ''}</span><strong>{scopeStarted ? `${pct(scopeDone, scopeStarted)}%` : '—'}</strong><small class="muted">{scopeDone} of {scopeStarted} who opened the study{f.scope === 'main' && f.pilot > 0 ? ' (pilot not counted)' : ''}</small></div>
         <div class="card card__pad stat"><span>Pace (last 7 days)</span><strong>{f.pace.perDay}/day</strong><small class="muted">{f.pace.daysToTarget ? `≈ ${f.pace.daysToTarget} days to target` : f.completed >= f.target ? 'Target reached' : 'Not enough recent answers to estimate'}</small></div>
         <div class="card card__pad stat"><span>Flagged for quality</span><strong class={pct(f.quality.flagged, f.completed + f.pilot) > 10 ? 'is-red' : ''}>{f.quality.flagged} <small class="muted">({pct(f.quality.flagged, f.completed + f.pilot)}% of all answers{f.pilot > 0 ? ', pilot included' : ''})</small></strong><small class="muted">{Object.entries(FLAGS).map(([k, l]) => `${l}: ${f.quality[k]}`).join(' · ')}</small></div>
@@ -54,6 +54,9 @@ export function Fieldwork({ e }) {
             return <tr><td>{s.label}{s.conditional && <span class="muted"> · shown only to some</span>}</td><td class="num">{s.reached}</td><td><span class="fw-bar" role="img" aria-label={`${pct(s.reached, f.funnel[0].reached)}% of those who started`}><i style={`width:${pct(s.reached, f.funnel[0].reached)}%`} /></span></td><td class={`num${left ? ' is-warn' : ' muted'}`}>{left == null ? '' : left || '—'}</td></tr>;
           })}</tbody></table></div>}
         <p class="muted" style="font-size:12px; margin:8px 0 0">How many people reached each screen (anonymous counts). “Left here” = reached this screen but not the next one. {f.scope === 'pilot' ? 'During the soft launch these are the pilot’s numbers.' : 'Pilot answers are not included.'}</p></div>}
+      {f.byLanguage?.length > 1 && <div class="card card__pad"><h2 class="nr-h">Responses by language{f.scope === 'pilot' ? ' (pilot)' : ''}</h2>
+        <ul class="rbars">{f.byLanguage.map((o) => <li class="rbar"><span class="rbar__l">{o.name}{!o.reviewed && <span class="muted"> · translation not reviewed</span>}</span><span class="rbar__t" aria-hidden="true"><i style={`width:${pct(o.n, Math.max(1, ...f.byLanguage.map((x) => x.n)))}%`} /></span><span class="rbar__n">{o.n}</span></li>)}</ul>
+        <p class="muted" style="font-size:12px; margin:8px 0 0">One questionnaire: the language each respondent chose on the first screen. The answers are the same codes in every language.</p></div>}
       {f.breakdowns?.length > 0 && <div class="rp-grid">{f.breakdowns.map((b) => <div class="card card__pad"><h2 class="nr-h">Responses by {b.label.toLowerCase()}{f.scope === 'pilot' ? ' (pilot)' : ''}</h2>
         <ul class="rbars">{b.options.map((o) => <li class="rbar"><span class="rbar__l">{o.label}</span><span class="rbar__t" aria-hidden="true"><i style={`width:${pct(o.n, Math.max(1, ...b.options.map((x) => x.n)))}%`} /></span><span class="rbar__n">{o.n}</span></li>)}</ul>
         <p class="muted" style="font-size:12px; margin:8px 0 0">From the screening answers. Nobody is screened out; the analysis can filter.</p></div>)}</div>}
@@ -139,10 +142,10 @@ export function Respondents({ e }) {
       <div class="card">
         {loading && !data ? <Loading /> : !data?.items.length ? <Empty icon="users" title="No respondents" text="People who complete the study appear here, anonymously." /> : <>
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Respondents">
-            <table class="t"><thead><tr><th>Respondent</th><th>Version</th><th>Link</th><th>Channel</th><th>Month</th><th class="num">Time</th><th>Quality</th>{data.profile && Object.values(PROFILE_LABELS).map((l) => <th>{l}</th>)}</tr></thead>
+            <table class="t"><thead><tr><th>Respondent</th><th>Version</th><th>Language</th><th>Link</th><th>Channel</th><th>Month</th><th class="num">Time</th><th>Quality</th>{data.profile && Object.values(PROFILE_LABELS).map((l) => <th>{l}</th>)}</tr></thead>
               <tbody>{data.items.map((r) => (
                 <tr class="click" onClick={() => setOpen(r.code)}>
-                  <td><button type="button" class="linkbtn ref" onClick={(x) => { x.stopPropagation(); setOpen(r.code); }}>{r.code}</button></td><td>{r.version}</td><td>{SOURCES[r.source] ?? r.source}</td><td>{r.channel}</td><td class="muted">{r.month}</td>
+                  <td><button type="button" class="linkbtn ref" onClick={(x) => { x.stopPropagation(); setOpen(r.code); }}>{r.code}</button></td><td>{r.version}</td><td>{r.language ?? '—'}</td><td>{SOURCES[r.source] ?? r.source}</td><td>{r.channel}</td><td class="muted">{r.month}</td>
                   <td class="num muted">{r.seconds ? `≤ ${r.seconds >= 60 ? `${Math.round(r.seconds / 60)} min` : `${r.seconds} s`}` : '—'}</td>
                   <td>{r.quality.length ? r.quality.map((q) => <span class="flag flag--identifiers_in_text">{FLAGS[q] ?? q}</span>) : <span class="muted">—</span>}</td>
                   {data.profile && Object.keys(PROFILE_LABELS).map((k) => <td class="muted">{r.profile[k] ?? '—'}</td>)}
@@ -213,7 +216,8 @@ export function Results({ e }) {
   const [by, setBy] = useState('');
   const [withPilot, setWithPilot] = useState(false);
   const [version, setVersion] = useState('');
-  const { data: r, loading } = useLoad(`/experiments/${e.id}/results?${new URLSearchParams({ ...(clean ? { clean: '1' } : {}), ...(by ? { by } : {}), ...(withPilot ? { pilot: '1' } : {}), ...(version ? { version } : {}) })}`);
+  const [lang, setLang] = useState('');
+  const { data: r, loading } = useLoad(`/experiments/${e.id}/results?${new URLSearchParams({ ...(clean ? { clean: '1' } : {}), ...(by ? { by } : {}), ...(withPilot ? { pilot: '1' } : {}), ...(version ? { version } : {}), ...(lang ? { lang } : {}) })}`);
   const [xl, setXl] = useState('');
   const dl = async (kind) => { setXl(kind); const res = await api('GET', `/experiments/${e.id}/${{ tasks: 'tasks.csv', codebook: 'codebook.csv' }[kind] ?? `responses.${kind}`}`, undefined, { file: true }); setXl(''); if (!res.ok) return toast(errText(res), 'bad'); saveBlob(res); };
   if (loading && !r) return <div class="card"><Loading rows={6} /></div>;
@@ -228,6 +232,7 @@ export function Results({ e }) {
           <label class="check"><input type="checkbox" checked={clean} onChange={(x) => setClean(x.currentTarget.checked)} />Leave out flagged responses</label>
           {(r.pilot?.count > 0 || withPilot) && <label class="check"><input type="checkbox" checked={withPilot} onChange={(x) => setWithPilot(x.currentTarget.checked)} />Include pilot answers ({r.pilot.count})</label>}
           {(r.protocolVersions?.length > 1 || version) && <label class="row" style="gap:6px; font-size:13px">Protocol version <select class="select" style="width:auto" value={version} onChange={(x) => setVersion(x.currentTarget.value)}><option value="">All</option>{(r.protocolVersions || []).map((v) => <option value={v}>Version {v}</option>)}</select></label>}
+          {(r.languagesUsed?.length > 1 || lang) && <label class="row" style="gap:6px; font-size:13px">Language <select class="select" style="width:auto" value={lang} onChange={(x) => setLang(x.currentTarget.value)}><option value="">All</option>{(r.languagesUsed || []).map((l) => <option value={l.code}>{l.name}</option>)}</select></label>}
           {r.profile && <label class="row" style="gap:6px; font-size:13px">Break down by <select class="select" style="width:auto" value={by} onChange={(x) => setBy(x.currentTarget.value)}><option value="">—</option>{Object.entries(PROFILE_LABELS).map(([k, l]) => <option value={k}>{l}</option>)}</select></label>}
         </div>
         <div class="row" style="gap:8px"><Button loading={xl === 'xlsx'} onClick={() => dl('xlsx')}><Icon name="download" size={15} />Excel</Button><Button loading={xl === 'csv'} onClick={() => dl('csv')}><Icon name="download" size={15} />CSV: respondents</Button>

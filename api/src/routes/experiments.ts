@@ -23,10 +23,10 @@ import { hmac } from '../crypto.js';
 import { checkAnswers, durationBucket, isSpeeder, normalise, present, questionsFor, type Design } from '../experiments/design.js';
 import { analyse, othersAnswered } from '../experiments/stats.js';
 import { isScreen } from '../experiments/funnel.js';
+import { LANGS, isLang, languageStatus, localise, offeredLanguages, type Lang } from '../experiments/i18n.js';
 
 const TOKEN_HOURS = 3;
 const OTHERS_MIN = 20;          // "how others answered" appears once this many have answered
-const shuffle = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; };
 const source = (s: unknown) => (typeof s === 'string' && /^[a-z0-9-]{1,24}$/.test(s) ? s : 'direct');
 const respondentCode = () => 'R-' + Array.from(crypto.randomBytes(6), (b) => '23456789ABCDEFGHJKMNPQRSTVWXYZ'[b % 30]).join('');
 
@@ -40,7 +40,11 @@ export function experimentRoutes(deps: Deps) {
     ? (await db.query<any>(`SELECT * FROM experiments WHERE preview_key = $1 AND status <> 'closed'`, [key])).rows[0] ?? null : null);
 
   app.get('/', async (c) => {
-    const CARD = `e.slug, e.title, e.summary, e.minutes, e.duration_text, e.eligibility, e.jurisdictions, e.design->>'format' AS format, e.planned_close_on::text AS closes_on`;
+    const CARD = `e.slug, e.title, e.summary, e.minutes, e.duration_text, e.eligibility, e.jurisdictions, e.design->>'format' AS format, e.planned_close_on::text AS closes_on,
+      e.language, e.consent_text, e.thanks_text, e.design, e.translations`;
+    // Only what a card needs leaves the server: never the design, the consent text or the translations. `languages` lists what a respondent can choose.
+    const card = ({ design, translations, consent_text, thanks_text, language, ...x }: any) => ({ ...x, format: x.format ?? 'survey',
+      target_at_least: design?.settings?.autoClose === false, languages: offeredLanguages({ ...x, design, translations, consent_text, thanks_text, language }) });
     const live = (await db.query<any>(`SELECT ${CARD}, e.target_n,
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND NOT r.pilot) AS responses
       FROM experiments e WHERE e.status = 'live' AND coalesce(e.phase, 'full') = 'full' ORDER BY coalesce(e.full_launched_at, e.launched_at) DESC`)).rows;
@@ -54,8 +58,7 @@ export function experimentRoutes(deps: Deps) {
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id) AS responses
       FROM experiments e WHERE e.status = 'closed' AND e.results_public ORDER BY e.results_published_at DESC LIMIT 20`)).rows;
     c.header('Cache-Control', 'public, max-age=60');
-    return c.json({ items: live.map((e) => ({ ...e, format: e.format ?? 'survey' })), paused: paused.map((e) => ({ ...e, format: e.format ?? 'survey' })),
-      upcoming: upcoming.map((e) => ({ ...e, format: e.format ?? 'survey' })), results: results.map((e) => ({ ...e, format: e.format ?? 'survey', results_published_at: e.results_published_at && new Date(e.results_published_at).toISOString() })) });
+    return c.json({ items: live.map(card), paused: paused.map(card), upcoming: upcoming.map(card), results: results.map((e) => ({ ...e, format: e.format ?? 'survey', results_published_at: e.results_published_at && new Date(e.results_published_at).toISOString() })) });
   });
 
   /** Studies in full launch that chose to be announced (pop-up and/or news item), newest first, for 30 days. */
@@ -80,13 +83,24 @@ export function experimentRoutes(deps: Deps) {
     return pool[crypto.randomInt(pool.length)]!;
   }
 
-  function screen(e: any, v: { id: string; intro: string }, seed: string) {
-    const d = normalise(e.design);
+  /** The same "random" order of shuffled options in every language: drawn from the respondent's seed, not afresh. */
+  const seededShuffle = (seed: string) => { let n = 0; return <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = crypto.createHash('sha256').update(`${seed}|shuffle|${n++}`).digest().readUInt32LE(0) % (i + 1); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; }; };
+
+  /** What the respondent's screen needs: the study in its source language, plus the same screens in every other offered language. */
+  function screen(e: any, v: { id: string; intro: string }, seed: string, langs: Lang[] = offeredLanguages(e)) {
+    const src = (isLang(e.language) ? e.language : 'en') as Lang;
+    const one = (lang: Lang) => screen1(lang === src ? e : localise(e, lang), v.id, seed);
+    const others = langs.filter((l) => l !== src);
+    return { ...one(src), language: src, languages: [src, ...others].map((code) => ({ code, name: LANGS[code] })), ...(others.length ? { i18n: Object.fromEntries(others.map((l) => [l, one(l)])) } : {}) };
+  }
+  function screen1(e: any, vid: string, seed: string) {
+    const d = normalise(e.design), v = d.conditions.find((x) => x.id === vid)!;
+    const shuffle = seededShuffle(seed), prof = new Map<string, any>((e._profile ?? []).map((q: any) => [q.id, q]));
     return {
       slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, durationText: e.duration_text || null, eligibility: e.eligibility || null, consent: e.consent_text, thanks: e.thanks_text,
       format: d.format, intro: v.intro, preregistered: !!e.prereg_hash,
       consentChoice: d.settings.consent ?? null, markOptional: d.settings.markOptional !== false, showResults: d.settings.showResults !== false,
-      questions: questionsFor(d, v.id).map((q) => present(q, seed, shuffle)),
+      questions: questionsFor(d, v.id).map((q) => present(prof.get(q.id) ?? q, seed, shuffle)),
     };
   }
 
@@ -126,13 +140,16 @@ export function experimentRoutes(deps: Deps) {
     const v = d.conditions.find((x) => x.id === wanted) ?? d.conditions[crypto.randomInt(d.conditions.length)]!;
     const seed = crypto.randomBytes(9).toString('base64url');
     const payload = `${e.id}.${v.id}.${Date.now()}.${seed}.preview`;
-    return c.json({ ...screen(e, v, seed), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: `${payload}.${sign(payload)}` });
+    // A preview shows every language that has a translation, complete or not, so it can be checked before it is offered.
+    const all = languageStatus(e).map((l) => l.code);
+    return c.json({ ...screen(e, v, seed, all), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: `${payload}.${sign(payload)}` });
   });
 
   const submitSchema = z.object({
     token: z.string().max(300),
     answers: z.record(z.string(), z.unknown()),
-    meta: z.object({ channel: z.enum(['web', 'app']).optional(), durationSec: z.number().optional() }).strict().optional(),
+    meta: z.object({ channel: z.enum(['web', 'app']).optional(), durationSec: z.number().optional(), language: z.string().max(5).optional(),
+      languageSwitches: z.number().int().min(0).max(99).optional() }).strict().optional(),
     captchaToken: z.string().max(4096).optional(),
   }).strict();
 
@@ -188,7 +205,7 @@ export function experimentRoutes(deps: Deps) {
     const checked = checkAnswers(e.design as Design, t.version, body.data.answers, t.seed);
     if (!checked.ok) return c.json({ error: 'invalid_answers', detail: checked.error }, 400);
     const flags = [...checked.flags, ...(isSpeeder(body.data.meta?.durationSec, e.minutes) ? ['speeder'] : [])];
-    return c.json({ ok: true, preview: true, thanks: e.thanks_text, flags, stored: checked.answers });
+    return c.json({ ok: true, preview: true, thanks: localise(e, body.data.meta?.language ?? '').thanks_text, flags, stored: checked.answers, language: body.data.meta?.language ?? e.language });
   });
 
   app.post('/:slug/responses', async (c) => {
@@ -206,14 +223,18 @@ export function experimentRoutes(deps: Deps) {
     const used = await db.query('INSERT INTO idempotency_keys (key_hash) VALUES ($1) ON CONFLICT DO NOTHING RETURNING key_hash', [hmac(cfg.hashSecret, `exp-token|${t.payload}`)]);
     if (!used.rows.length) return c.json({ error: 'already_submitted' }, 409);
     const quality = [...checked.flags, ...(isSpeeder(body.data.meta?.durationSec, e.minutes) ? ['speeder'] : [])];
-    const meta = { channel: body.data.meta?.channel ?? 'web', durationBucketSec: durationBucket(body.data.meta?.durationSec) };
+    // languageSwitches: how often the respondent changed language after first confirming one (possible only before the first answer).
+    const meta = { channel: body.data.meta?.channel ?? 'web', durationBucketSec: durationBucket(body.data.meta?.durationSec), ...(body.data.meta?.languageSwitches ? { languageSwitches: body.data.meta.languageSwitches } : {}) };
     const pilot = e.phase === 'soft';
-    await db.query(`INSERT INTO experiment_responses (experiment_id, condition, answers, meta, quality, source, code, pilot, protocol_version) VALUES ($1,$2,$3::jsonb,$4::jsonb,$5,$6,$7,$8,$9)`,
-      [e.id, t.version, JSON.stringify(checked.answers), JSON.stringify(meta), quality, source(t.source), respondentCode(), pilot, e.protocol_version]);
+    // The language the respondent answered in: one of those offered, otherwise the study's own. The answers themselves are codes, the same in every language.
+    const wanted = body.data.meta?.language, language = isLang(wanted) && offeredLanguages(e).includes(wanted) ? wanted : (isLang(e.language) ? e.language : 'en');
+    await db.query(`INSERT INTO experiment_responses (experiment_id, condition, answers, meta, quality, source, code, pilot, protocol_version, language) VALUES ($1,$2,$3::jsonb,$4::jsonb,$5,$6,$7,$8,$9,$10)`,
+      [e.id, t.version, JSON.stringify(checked.answers), JSON.stringify(meta), quality, source(t.source), respondentCode(), pilot, e.protocol_version, language]);
 
     // Target reached: close the study automatically.
     const total = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1 AND NOT pilot', [e.id])).rows[0]!.n;
-    if (!pilot && e.target_n && total >= e.target_n) {
+    // …unless the study's target is "at least N" (settings.autoClose = false): then only a person closes it.
+    if (!pilot && normalise(e.design).settings.autoClose !== false && e.target_n && total >= e.target_n) {
       const closed = await db.query(`UPDATE experiments SET status = 'closed', closed_at = now(), updated_at = now() WHERE id = $1 AND status = 'live' RETURNING id`, [e.id]);
       if (closed.rows.length) await db.query(`INSERT INTO experiment_events (experiment_id, actor, action, note) VALUES ($1, 'system', 'close', $2)`, [e.id, `Target of ${e.target_n} responses reached`]);
     }
@@ -223,7 +244,7 @@ export function experimentRoutes(deps: Deps) {
       const rows = (await db.query<any>('SELECT condition, answers FROM experiment_responses WHERE experiment_id = $1 AND pilot = $2', [e.id, pilot])).rows;
       others = othersAnswered(d, rows, OTHERS_MIN);
     }
-    return c.json({ ok: true, thanks: e.thanks_text, others }, 201);
+    return c.json({ ok: true, thanks: localise(e, language).thanks_text, others }, 201);
   });
 
   app.get('/:slug/protocol', async (c) => {

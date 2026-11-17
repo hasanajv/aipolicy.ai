@@ -1,0 +1,360 @@
+{
+ "_note": "Glossary and translator's notes for the Module 2 study. Used to build docs/STUDY-MODULE-2-TRANSLATIONS.md (npm run lab:translations-doc). The translations themselves are in module-2-conjoint.json.",
+ "conventions": {
+  "de": "Formal address (Sie). Standard German with ß, usable in Switzerland and Austria (Swiss readers are used to ß; Austrian readers are not used to ss). Quotation marks „…“. Percent with a non-breaking space (20 %). Inclusive forms: paired forms (Migrantinnen und Migranten, Sachbearbeiterin oder Sachbearbeiter) and neutral participles (Mitarbeitende, antragstellende Person).",
+  "fr": "Formal address (vous). Quotation marks « … » and non-breaking spaces before ? : ; ! and inside « ». Percent with a non-breaking space (20 %). Inclusive forms: doublets (travailleuses et travailleurs, agente ou agent) and neutral nouns (personne, personnel); no median point in the questionnaire itself.",
+  "it": "Formal address (Lei, capitalised: Lei, Sua, Le). Quotation marks «…». Percent without a space (20%). Inclusive forms: paired forms (lavoratrici e lavoratori, funzionaria o funzionario) and neutral nouns (persona, personale).",
+  "sv": "Address with du (standard in Swedish surveys). Quotation marks ”…”. Percent with a non-breaking space (20 %). Swedish needs no gendered forms.",
+  "et": "Formal address (teie). Quotation marks „…“. Percent without a space (20%). Estonian has no grammatical gender."
+ },
+ "terms": [
+  [
+   "AI tool",
+   "KI-Tool",
+   "outil d’IA",
+   "strumento di IA",
+   "AI-verktyg",
+   "tehisintellekti tööriist"
+  ],
+  [
+   "artificial intelligence (AI)",
+   "künstliche Intelligenz (KI)",
+   "intelligence artificielle (IA)",
+   "intelligenza artificiale (IA)",
+   "artificiell intelligens (AI)",
+   "tehisintellekt (TI)"
+  ],
+  [
+   "Tool A / Tool B",
+   "Tool A / Tool B",
+   "Outil A / Outil B",
+   "Strumento A / Strumento B",
+   "Verktyg A / Verktyg B",
+   "Tööriist A / Tööriist B"
+  ],
+  [
+   "local social welfare office",
+   "lokales Sozialamt",
+   "service social local",
+   "ufficio locale dei servizi sociali",
+   "lokalt socialkontor",
+   "kohalik sotsiaalhoolekandeasutus"
+  ],
+  [
+   "agency (your agency)",
+   "Behörde",
+   "organisme",
+   "ente",
+   "myndighet",
+   "asutus"
+  ],
+  [
+   "office (your office)",
+   "Amt",
+   "service",
+   "ufficio",
+   "kontor",
+   "asutus"
+  ],
+  [
+   "public administration",
+   "öffentliche Verwaltung",
+   "administration publique",
+   "amministrazione pubblica",
+   "offentlig förvaltning",
+   "avalik haldus"
+  ],
+  [
+   "welfare / social welfare services",
+   "Sozialwesen",
+   "services sociaux",
+   "servizi sociali",
+   "socialtjänst",
+   "sotsiaalteenuste valdkond"
+  ],
+  [
+   "social welfare applications",
+   "Anträge auf Sozialleistungen",
+   "demandes de prestations sociales",
+   "domande di prestazioni sociali",
+   "ansökningar om sociala förmåner",
+   "sotsiaaltoetuste taotlused"
+  ],
+  [
+   "social assistance (application)",
+   "Sozialhilfe(antrag)",
+   "(demande d’)aide sociale",
+   "(domanda di) assistenza sociale",
+   "(ansökan om) ekonomiskt bistånd",
+   "sotsiaalabi (taotlus)"
+  ],
+  [
+   "unemployment benefits",
+   "Leistungen bei Arbeitslosigkeit",
+   "prestations de chômage",
+   "prestazioni di disoccupazione",
+   "arbetslöshetsersättning",
+   "töötushüvitised"
+  ],
+  [
+   "employment support",
+   "Unterstützung bei der Arbeitsmarktintegration",
+   "aide à l’emploi",
+   "sostegno all’occupazione",
+   "arbetsmarknadsstöd",
+   "tööhõive toetamine / tööhõivetoetus"
+  ],
+  [
+   "migrant integration support",
+   "Integrationsunterstützung für Migrantinnen und Migranten",
+   "soutien à l’intégration des personnes migrantes",
+   "sostegno all’integrazione delle persone migranti",
+   "integrationsstöd för migranter",
+   "sisserändajate lõimumistoetus"
+  ],
+  [
+   "migrant workers",
+   "Arbeitsmigrantinnen und Arbeitsmigranten",
+   "travailleuses et travailleurs migrants",
+   "lavoratrici e lavoratori migranti",
+   "migrantarbetare",
+   "võõrtöötajad"
+  ],
+  [
+   "migrant applicant",
+   "Migrantin oder Migrant (antragstellende Person)",
+   "personne migrante (qui fait une demande)",
+   "persona migrante (richiedente)",
+   "sökande som är migrant",
+   "sisserändajast taotleja"
+  ],
+  [
+   "co-national citizens",
+   "Staatsangehörige des eigenen Landes",
+   "ressortissantes et ressortissants du pays",
+   "cittadine e cittadini del Paese",
+   "landets egna medborgare",
+   "oma riigi kodanikud"
+  ],
+  [
+   "human review",
+   "menschliche Überprüfung",
+   "vérification humaine",
+   "revisione umana",
+   "mänsklig granskning",
+   "inimkontroll"
+  ],
+  [
+   "human oversight",
+   "menschliche Aufsicht",
+   "supervision humaine",
+   "supervisione umana",
+   "mänsklig tillsyn",
+   "inimjärelevalve"
+  ],
+  [
+   "fairness safeguards",
+   "Schutzvorkehrungen für Fairness",
+   "garanties d’équité",
+   "garanzie di equità",
+   "skyddsåtgärder för rättvisa",
+   "õigluse tagatised"
+  ],
+  [
+   "equal treatment",
+   "Gleichbehandlung",
+   "égalité de traitement",
+   "parità di trattamento",
+   "likabehandling",
+   "võrdne kohtlemine"
+  ],
+  [
+   "algorithmic bias",
+   "algorithmische Verzerrung(en)",
+   "biais algorithmique(s)",
+   "distorsioni algoritmiche",
+   "algoritmisk snedvridning",
+   "algoritmiline kallutatus"
+  ],
+  [
+   "score / risk score",
+   "Score / Risiko-Score",
+   "score / score de risque",
+   "punteggio / punteggio di rischio",
+   "poäng / riskpoäng",
+   "skoor / riskiskoor"
+  ],
+  [
+   "predictive accuracy",
+   "Vorhersagegenauigkeit",
+   "précision des prédictions",
+   "accuratezza predittiva",
+   "prediktiv träffsäkerhet",
+   "prognoosi täpsus"
+  ],
+  [
+   "approx. 85% correct",
+   "ca. 85 % richtig",
+   "env. 85 % de résultats corrects",
+   "circa l’85% di risultati corretti",
+   "ca 85 % rätt",
+   "ligikaudu 85% õigeid tulemusi"
+  ],
+  [
+   "caseload",
+   "Fallbelastung",
+   "charge de dossiers",
+   "carico di pratiche",
+   "ärendebelastning",
+   "töökoormus"
+  ],
+  [
+   "frontline bureaucrat",
+   "Sachbearbeiterin oder Sachbearbeiter mit direktem Klientenkontakt",
+   "agente ou agent de terrain",
+   "funzionaria o funzionario di prima linea",
+   "handläggare i direkt klientkontakt",
+   "eesliiniametnik"
+  ],
+  [
+   "frontline workers",
+   "Mitarbeitende mit direktem Klientenkontakt",
+   "personnel de terrain",
+   "personale di prima linea",
+   "personal i direkt klientkontakt",
+   "eesliinitöötajad"
+  ],
+  [
+   "to override (an AI recommendation)",
+   "überstimmen",
+   "passer outre",
+   "disattendere",
+   "frångå",
+   "kõrvale jätma"
+  ],
+  [
+   "to follow (the AI)",
+   "der KI folgen",
+   "suivre l’IA",
+   "seguire l’IA",
+   "följa AI:n",
+   "tehisintellekti järgima"
+  ],
+  [
+   "final sign-off / supervisor sign-off",
+   "abschließende Freigabe / Freigabe durch Vorgesetzte",
+   "validation finale / validation par la hiérarchie",
+   "approvazione finale / approvazione di una persona superiore",
+   "slutligt godkännande / godkännande från en chef",
+   "lõplik kinnitus / lisakinnitus juhilt"
+  ],
+  [
+   "cream-skimming",
+   "Cream-Skimming",
+   "écrémage",
+   "cream-skimming",
+   "cream-skimming",
+   "nn koorekoorimine"
+  ],
+  [
+   "clients",
+   "Klientinnen und Klienten",
+   "bénéficiaires",
+   "persone assistite",
+   "klienter",
+   "kliendid"
+  ],
+  [
+   "GDPR",
+   "Datenschutz-Grundverordnung (DSGVO)",
+   "Règlement général sur la protection des données (RGPD)",
+   "Regolamento generale sulla protezione dei dati (GDPR)",
+   "allmänna dataskyddsförordningen (GDPR)",
+   "isikuandmete kaitse üldmäärus (GDPR)"
+  ],
+  [
+   "Strongly Disagree … Strongly Agree",
+   "Stimme überhaupt nicht zu … Stimme voll und ganz zu",
+   "Pas du tout d’accord … Tout à fait d’accord",
+   "Per niente d’accordo … Completamente d’accordo",
+   "Instämmer inte alls … Instämmer helt",
+   "Ei nõustu üldse … Nõustun täielikult"
+  ],
+  [
+   "No importance … Critical importance",
+   "Keine Bedeutung … Entscheidende Bedeutung",
+   "Aucune importance … Importance décisive",
+   "Nessuna importanza … Importanza determinante",
+   "Ingen betydelse … Avgörande betydelse",
+   "Ei ole üldse oluline … Määrava tähtsusega"
+  ],
+  [
+   "Never / Rarely / Frequently / Very Frequently",
+   "Nie / Selten / Häufig / Sehr häufig",
+   "Jamais / Rarement / Fréquemment / Très fréquemment",
+   "Mai / Raramente / Frequentemente / Molto frequentemente",
+   "Aldrig / Sällan / Ofta / Mycket ofta",
+   "Mitte kunagi / Harva / Sageli / Väga sageli"
+  ],
+  [
+   "Prefer not to say / to answer",
+   "Keine Angabe / Keine Antwort",
+   "Je préfère ne pas répondre",
+   "Preferisco non rispondere",
+   "Vill inte uppge / Vill inte svara",
+   "Ei soovi öelda / Ei soovi vastata"
+  ]
+ ],
+ "unsure": {
+  "all": [
+   "Project title: translated in every language (the brief allows a translated title); the project team may prefer the original English title, or an official translated title if one exists.",
+   "“cream-skimming” is a technical term with no settled equivalent: kept in English in German, Italian and Swedish; French uses the established “écrémage”; Estonian uses “koorekoorimine” marked with “nn” (so-called).",
+   "“co-national citizens” is unusual in English too; rendered as “citizens of the (own) country” everywhere.",
+   "“Comfortable” in D1 (comfort interpreting outputs): German and Estonian use “sicher / kindlalt” (confident), which is the natural survey wording but slightly shifts from comfort to confidence; French, Italian and Swedish keep “à l’aise / a mio agio / bekväm”.",
+   "“Prefer not to say” (gender) and “Prefer not to answer” (B2) are two different source wordings; French and Italian use one phrase for both.",
+   "The words “Scale” inside the B1 help text and the colon after it follow each language’s punctuation; the English has no colon.",
+   "Names: “Prof. Dr.” and the person’s name are unchanged. The university and the forum are given in their official French and German names in those two languages (Université de Neuchâtel / Universität Neuenburg; Forum suisse pour l’étude des migrations et de la population / Schweizerisches Forum für Migrations- und Bevölkerungsstudien); in Italian, Swedish and Estonian the English forms are kept. Please confirm the German forms with the university."
+  ],
+  "de": [
+   "“Sozialamt” for “social welfare office”: understood in Switzerland, Austria and Germany, but Swiss cantons mostly say “Sozialdienst” and Austria also “Sozialzentrum / Bezirkshauptmannschaft”. No neutral term exists; “Sozialamt” is the most widely understood.",
+   "“Sozialhilfe” for “social assistance”: correct for Switzerland; Austria’s benefit is also called “Sozialhilfe” (formerly “Mindestsicherung”).",
+   "“Leistungen bei Arbeitslosigkeit” is a neutral paraphrase (Switzerland: Arbeitslosenentschädigung; Austria: Arbeitslosengeld).",
+   "“überstimmen” for “override” (Swiss usage would also allow “übersteuern”, which is unusual in Austria).",
+   "“frontline bureaucrat” has no German equivalent; paraphrased as “Sachbearbeiterin oder Sachbearbeiter mit direktem Klientenkontakt”, which is long.",
+   "“Klient/in mit Migrationsgeschichte” for “migrant … client” in D2 (elsewhere “Migrantin oder Migrant”): chosen to avoid a clumsy double pair form; a reviewer may prefer “Migrantin oder Migrant” for consistency.",
+   "“Tool” is kept as an English loanword (KI-Tool, Tool A/B); “Werkzeug” or “Instrument” would be the German alternatives.",
+   "Swiss readers will notice ß; Swiss style would use ss. A Swiss-only version could be added as a separate language variant, which the platform does not have yet."
+  ],
+  "fr": [
+   "“service social local” for “local social welfare office” (Swiss usage; France would say “centre communal d’action sociale”).",
+   "“organisme” for “agency” and “service” for “office”.",
+   "“agente ou agent de terrain” for “frontline bureaucrat”; “bénéficiaires” for “clients”.",
+   "“passer outre” for “override”.",
+   "“Prof. Dr.” is kept as written (French usage would be “Prof.” or “Pre”).",
+   "“Genre” for “Gender” (“Sexe” is the administrative alternative)."
+  ],
+  "it": [
+   "“ufficio locale dei servizi sociali” for “local social welfare office” (Ticino also says “ufficio del sostegno sociale”).",
+   "“disattendere” for “override” is formal administrative Italian; “non seguire” would be plainer but is not distinct enough from the “follow” options.",
+   "“funzionaria o funzionario di prima linea” for “frontline bureaucrat”; “persone assistite” for “clients” (alternatives: “utenti”).",
+   "The GDPR abbreviation is kept as GDPR (Italian texts also use RGPD).",
+   "The heading “Welcome and Informed Consent” is rendered “Le diamo il benvenuto – consenso informato” to avoid the gendered “Benvenuto/a”."
+  ],
+  "sv": [
+   "“ekonomiskt bistånd” for “social assistance” is the Swedish legal term (colloquially “försörjningsstöd / socialbidrag”).",
+   "“socialkontor” for “social welfare office” and “myndighet” for “agency”.",
+   "“handläggare” is the standard Swedish word for a street-level case officer; “i direkt klientkontakt” was added for “frontline”.",
+   "“frångå” for “override”; “träffsäkerhet” for “accuracy” (“noggrannhet” is the alternative).",
+   "“migrantarbetare” for “migrant workers” (alternative: “arbetskraftsinvandrare”)."
+  ],
+  "et": [
+   "“sotsiaalhoolekandeasutus” for “social welfare office” (municipal usage is often “sotsiaalosakond”).",
+   "“võõrtöötajad” for “migrant workers” (alternative: “rändtöötajad”); “sisserändaja” for “migrant”.",
+   "“kõrvale jätma” for “override” (alternatives: “eirama”, “tühistama”).",
+   "“töökoormus” for “caseload” (literally workload; “juhtumite arv” is closer but clumsy).",
+   "“inimkontroll” for “human review” and “inimjärelevalve” for “human oversight”.",
+   "TI is the Estonian abbreviation of tehisintellekt; the questions spell the word out.",
+   "“Prof. Dr.” kept as written; the nominative after “projektijuhiga” is kept so the name is not inflected."
+  ]
+ }
+}

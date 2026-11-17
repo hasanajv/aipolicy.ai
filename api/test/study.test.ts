@@ -11,6 +11,7 @@ import { STUDY } from '../src/experiments/studies/module-2-conjoint.js';
 import { TEMPLATES } from '../src/experiments/templates.js';
 import { amce, analyse, type ChoiceObs } from '../src/experiments/stats.js';
 import { funnelScreens } from '../src/experiments/funnel.js';
+import { LANGS, UNREVIEWED, languageStatus, localise, textItems } from '../src/experiments/i18n.js';
 
 const FILE = path.resolve(import.meta.dirname, '../data/studies/module-2-conjoint.json');
 const SOURCE = fs.readFileSync(path.resolve(import.meta.dirname, '../data/studies/module-2-conjoint.source.txt'), 'utf8');
@@ -215,7 +216,9 @@ describe('Module 2: from draft to fieldwork', () => {
     expect((await P.a('PUT', `/experiments/${P.id}/plan`, { announce_upcoming: true })).status).toBe(200);
     const up = (await pub()).upcoming;
     expect(up).toHaveLength(1);
-    expect(up[0]).toEqual({ slug: json.slug, title: json.title, summary: json.summary, minutes: 8, duration_text: '8 to 10 minutes', eligibility: json.eligibility, jurisdictions: ['CH', 'AT', 'SE', 'EE'], format: 'mixed', closes_on: '2027-03-31', opens_on: '2027-01-25' });
+    expect(up[0]).toEqual({ slug: json.slug, title: json.title, summary: json.summary, minutes: 8, duration_text: '8 to 10 minutes', eligibility: json.eligibility, jurisdictions: ['CH', 'AT', 'SE', 'EE'], format: 'mixed', closes_on: '2027-03-31', opens_on: '2027-01-25',
+      target_at_least: true, languages: ['en', 'de', 'fr', 'it', 'sv', 'et'] });
+    for (const t of Object.values(json.translations) as any[]) expect(JSON.stringify(await pub())).not.toContain(t.texts['q.a_follow.prompt']);
     const text = JSON.stringify(await pub());
     for (const q of design.questions) expect(text.includes(q.prompt)).toBe(false);
     expect(text).not.toContain('Tool A'); expect(text).not.toContain('planned_soft');
@@ -407,5 +410,256 @@ describe('AMCE estimation', () => {
     // With two levels the AMCE equals the difference of the marginal means up to the other attributes' small imbalance.
     expect(Math.abs(shown.amce.attributes.find((a: any) => a.code === 'review').levels[0].amce - (mm[1].pct - mm[0].pct))).toBeLessThan(4);
     expect(amce(attrs, [])).toBeNull();
+  });
+});
+
+describe('Module 2: one questionnaire in six languages', () => {
+  const langs = ['de', 'fr', 'it', 'sv', 'et'] as const;
+  const items = textItems(json);
+
+  it('has a complete translation for every text in German, French, Italian, Swedish and Estonian, marked as unreviewed machine translation', () => {
+    expect(Object.keys(json.translations).sort()).toEqual([...langs].sort());
+    const status = languageStatus(json);
+    expect(status.map((l) => l.code)).toEqual(['en', ...langs]);
+    for (const l of status) expect(l, l.code).toMatchObject({ complete: true, missing: [], total: items.length, offered: true });
+    for (const lang of langs) {
+      const t = json.translations[lang];
+      expect(t.review).toBe(UNREVIEWED);
+      expect(Object.keys(t.texts).sort()).toEqual(items.map((i) => i.key).sort());            // every ID, and nothing else
+      for (const i of items) {
+        const text: string = t.texts[i.key];
+        expect(text.trim().length, `${lang} ${i.key}`).toBeGreaterThan(0);
+        expect(text.split('\n').length, `${lang} ${i.key}: same paragraphs`).toBe(i.source.split('\n').length);
+        if (i.key.includes('.prompt') && i.source.trim().endsWith('?')) expect(text.trim().endsWith('?'), `${lang} ${i.key}: still a question`).toBe(true);
+        expect((text.match(/\d+/g) ?? []).join(','), `${lang} ${i.key}: same numbers`).toBe((i.source.match(/\d+/g) ?? []).join(','));
+      }
+      // Same structure in every language: the localised design has the same ids, option codes and scale points.
+      const d = designSchema.parse(localise(json, lang).design);
+      expect(d.questions.map((q) => [q.id, q.type, q.options?.map((o) => o.code), q.statements?.map((o) => o.code), q.scale && [q.scale.min, q.scale.max], q.attributes?.map((a) => [a.code, a.levels.map((x) => x.code)]), q.showIf]))
+        .toEqual(design.questions.map((q) => [q.id, q.type, q.options?.map((o) => o.code), q.statements?.map((o) => o.code), q.scale && [q.scale.min, q.scale.max], q.attributes?.map((a) => [a.code, a.levels.map((x) => x.code)]), q.showIf]));
+      // The scenario question must still split into "case" and "question" (the case card), and the named person stays as written.
+      expect(/^([\s\S]*[.!])\s+([^.!?]+\?)\s*$/.test(t.texts['q.a_follow.prompt']), `${lang}: case card`).toBe(true);
+      expect(t.texts.consent_text).toContain('Prof. Dr. Anita Manatschal'); expect(t.texts.thanks_text).toContain('Prof. Dr. Anita Manatschal');
+      expect(t.texts.consent_text).toContain({ de: '„Ich stimme zu“', fr: '«\u00a0J’accepte\u00a0»', it: '«Accetto»', sv: '”Jag samtycker”', et: '„Nõustun“' }[lang]);                 // the quotation marks of each language
+    }
+  });
+
+  it('leaves no English behind in the translations (heuristic; the exceptions are listed)', () => {
+    // Identical to the English source only where the word is the same in that language, a number, or a proper name.
+    const SAME: Record<string, string[]> = {
+      de: ['q.choice.profile.a', 'q.choice.profile.b', 'q.choice.attr.transparency'].filter((k) => k !== 'q.choice.attr.transparency'),
+      fr: ['section.Questions A', 'section.Questions B', 'section.Questions C', 'section.Questions D'],
+      it: ['q.country.opt.at', 'q.country.opt.ee', 'q.duties.opt.no'],
+      sv: [],
+      et: ['q.country.opt.at'],
+    };
+    const NAMES = ['Swiss Forum for Migration and Population Studies', 'University of Neuchâtel', 'Prof. Dr. Anita Manatschal', 'cream-skimming', 'Cream-Skimming', 'GDPR', 'Data-Governance', 'Score', 'Tool', 'IT', 'NGO', 'Non-Profit', 'Non profit'];
+    const english = /\b(the|and|you|your|with|that|this|which|are|of|for|will|not|have|from)\b/i;
+    for (const lang of langs) {
+      const t = json.translations[lang].texts as Record<string, string>;
+      const same = items.filter((i) => t[i.key] === i.source && !/^[\d–+\s]+$/.test(i.source)).map((i) => i.key);
+      expect(same.sort(), `${lang}: texts identical to English`).toEqual(SAME[lang]!.slice().sort());
+      for (const i of items) {
+        let text = t[i.key]!; for (const n of NAMES) text = text.split(n).join('');
+        expect(english.test(text), `${lang} ${i.key}: looks English → ${text.match(english)?.[0]}`).toBe(false);
+      }
+    }
+  });
+
+  it('offers the chooser only for complete, switched-on languages; stores and exports the language; answers are identical in every language', async () => {
+    const P = await prepared(); await P.tick();
+    const owner = await person(P.ctx, 'owner@x.org', 'admin');
+    await P.a('POST', `/experiments/${P.id}/launch`, { mode: 'full' });
+    const first = await P.start();
+    expect(first.s.language).toBe('en');
+    expect(first.s.languages).toEqual(Object.entries(LANGS).map(([code, name]) => ({ code, name })));
+    expect(Object.keys(first.s.i18n)).toEqual(['de', 'fr', 'it', 'sv', 'et']);
+    const ids = (qs: any[]) => qs.map((q) => [q.id, q.type, q.options?.map((o: any) => o.code), q.statements?.map((o: any) => o.code), q.tasks?.length]);
+    for (const l of langs) {
+      const tr = first.s.i18n[l];
+      expect(ids(tr.questions)).toEqual(ids(first.s.questions));                                   // one set of item IDs
+      expect(tr.consent).toBe(json.translations[l].texts.consent_text);
+      expect(tr.consentChoice.agreeLabel).toBe(json.translations[l].texts['consent.agreeLabel']);
+      const cq = tr.questions.find((q: any) => q.id === 'choice'), en = first.s.questions.find((q: any) => q.id === 'choice');
+      expect(cq.profileLabels.a).toBe(json.translations[l].texts['q.choice.profile.a']);
+      // The same tools, feature by feature, in the same order: every level shown in German is the translation of the level shown in English.
+      const back = new Map<string, string>(); for (const a of choiceQ.attributes!) for (const lv of a.levels) back.set(json.translations[l].texts[`q.choice.attr.${a.code}.${lv.code}`], lv.label);
+      expect(cq.tasks.map((t: any) => [t.a.map((x: any) => back.get(x.level)), t.b.map((x: any) => back.get(x.level))])).toEqual(en.tasks.map((t: any) => [t.a.map((x: any) => x.level), t.b.map((x: any) => x.level)]));
+    }
+    // Answer in German and in Estonian: the stored answers are codes, identical to what English would store.
+    const expectStored = (seed: string) => (checkAnswers(design, 'a', answers(), seed) as any).answers;
+    for (const [i, l] of ['de', 'et', undefined].entries()) {
+      const r = i === 0 ? first : await P.start();
+      expect((await P.submit(r.h, r.s.token, answers(), { durationSec: 520, ...(l ? { language: l } : {}) })).status).toBe(201);
+      const row = (await P.ctx.pg.query<any>('SELECT answers, language FROM experiment_responses ORDER BY id DESC LIMIT 1')).rows[0];
+      expect(row.language).toBe(l ?? 'en');
+      expect(row.answers).toEqual(expectStored(r.s.token.split('.')[3]));
+      expect(JSON.stringify(row.answers)).not.toMatch(/Tool|Werkzeug|tööriist/);
+    }
+    // Switch Swedish off, and make Italian incomplete: neither is offered any more, and neither can be recorded.
+    expect((await owner('POST', `/experiments/${P.id}/languages/sv`, { offer: false })).status).toBe(200);
+    expect((await owner('PUT', `/experiments/${P.id}/translations/it`, { texts: { 'q.age.prompt': '' } })).status).toBe(200);
+    const e = await j(owner('GET', `/experiments/${P.id}`));
+    expect(e.languages.find((l: any) => l.code === 'it')).toMatchObject({ complete: false, offered: false, missing: ['q.age.prompt'] });
+    expect(e.languages.find((l: any) => l.code === 'sv')).toMatchObject({ complete: true, offer: false, offered: false });
+    const later = await P.start();
+    expect(later.s.languages.map((l: any) => l.code)).toEqual(['en', 'de', 'fr', 'et']);
+    expect((await j(P.ctx.call('GET', '/v1/experiments'))).items[0].languages).toEqual(['en', 'de', 'fr', 'et']);
+    expect((await P.submit(later.h, later.s.token, answers(), { durationSec: 520, language: 'sv' })).status).toBe(201);
+    expect((await P.ctx.pg.query<any>('SELECT language FROM experiment_responses ORDER BY id DESC LIMIT 1')).rows[0].language).toBe('en');
+    // Review mark, recorded with the name; progress and results by language; exports carry the language.
+    expect((await owner('POST', `/experiments/${P.id}/languages/it`, { reviewed: true })).status).toBe(409);       // incomplete
+    expect((await owner('POST', `/experiments/${P.id}/languages/de`, { reviewed: true })).status).toBe(200);
+    const checks = await j(owner('GET', `/experiments/${P.id}/checks`));
+    expect(checks.items.find((i: any) => i.id === 'lang:de')).toMatchObject({ level: 'ok' });
+    expect(checks.items.find((i: any) => i.id === 'lang:fr')).toMatchObject({ level: 'warn' });                    // offered, not reviewed: a warning, not a block
+    expect(checks.items.find((i: any) => i.id === 'lang:it').text).toMatch(/NOT offered/);
+    const f = await j(owner('GET', `/experiments/${P.id}/fieldwork`));
+    expect(Object.fromEntries(f.byLanguage.map((l: any) => [l.code, l.n]))).toMatchObject({ en: 2, de: 1, et: 1, fr: 0 });
+    expect((await j(owner('GET', `/experiments/${P.id}/results?lang=de`))).total).toBe(1);
+    expect((await j(owner('GET', `/experiments/${P.id}/results`))).languagesUsed.map((l: any) => l.code)).toEqual(['de', 'en', 'et']);
+    const col = (text: string, name: string) => { const [h, ...r] = text.trim().split('\r\n'); const k = h!.split(',').indexOf(name); return r.map((l) => l.split(',')[k]); };
+    expect(col(await (await owner('GET', `/experiments/${P.id}/responses.csv`)).text(), 'language').sort()).toEqual(['de', 'en', 'en', 'et']);
+    expect(new Set(col(await (await owner('GET', `/experiments/${P.id}/tasks.csv`)).text(), 'language'))).toEqual(new Set(['de', 'en', 'et']));
+    const book = await (await owner('GET', `/experiments/${P.id}/codebook.csv`)).text();
+    expect(book).toContain('language,,Language the respondent answered in'); expect(book).toContain(',de,Deutsch'); expect(book).not.toContain(',sv,Svenska');
+    expect((await owner('GET', `/experiments/${P.id}/responses.xlsx`)).status).toBe(200);
+    expect((await j(owner('GET', `/experiments/${P.id}`))).events.filter((x: any) => x.action === 'language').map((x: any) => x.note)).toContain('Deutsch: marked as reviewed by owner');
+  });
+
+  it('flags the translations of an item when its source text changes, and clears the flag when the translation is saved', async () => {
+    const ctx = await setup();
+    const owner = await person(ctx, 'owner@x.org', 'admin');
+    const { id } = await importStudy(ctx.db, FILE, { by: 'owner' });
+    const d2 = JSON.parse(JSON.stringify(json.design));
+    d2.questions.find((q: any) => q.id === 'd_harm').options[3].label = 'Not sure';
+    const r = await j(owner('PUT', `/experiments/${id}`, { design: d2, summary: 'A new description.' }));
+    expect(r.translationsToCheck.sort()).toEqual(['q.d_harm.opt.unsure', 'summary']);
+    let e = await j(owner('GET', `/experiments/${id}`));
+    for (const l of e.languages.filter((x: any) => !x.source)) { expect(l).toMatchObject({ complete: true, offered: true }); expect(l.stale.sort()).toEqual(['q.d_harm.opt.unsure', 'summary']); }
+    const ed = await j(owner('GET', `/experiments/${id}/translations/de`));
+    expect(ed.items.find((i: any) => i.key === 'q.d_harm.opt.unsure')).toMatchObject({ source: 'Not sure', text: 'Unsicher', stale: true, group: 'q.d_harm' });
+    expect(ed.items.find((i: any) => i.key === 'title').stale).toBe(false);
+    expect((await owner('PUT', `/experiments/${id}/translations/de`, { texts: { 'q.d_harm.opt.unsure': 'Nicht sicher', 'no.such.key': 'x' } })).status).toBe(400);
+    expect((await owner('PUT', `/experiments/${id}/translations/de`, { texts: { 'q.d_harm.opt.unsure': 'Nicht sicher' } })).status).toBe(200);
+    e = await j(owner('GET', `/experiments/${id}`));
+    expect(e.languages.find((x: any) => x.code === 'de').stale).toEqual(['summary']);
+    expect(e.languages.find((x: any) => x.code === 'fr').stale).toHaveLength(2);
+    expect((await owner('GET', `/experiments/${id}/translations/en`)).status).toBe(404);                               // the source language is edited as the study itself
+    // A new question has no translation yet: every translated language becomes incomplete and is no longer offered.
+    d2.questions.push({ id: 'extra', type: 'single', prompt: 'One more?', help: '', required: false, randomize: false, conditions: [], options: [{ code: 'y', label: 'Yes' }, { code: 'n', label: 'No' }] });
+    await owner('PUT', `/experiments/${id}`, { design: d2 });
+    e = await j(owner('GET', `/experiments/${id}`));
+    expect(e.languages.filter((x: any) => x.offered).map((x: any) => x.code)).toEqual(['en']);
+    expect(e.languages.find((x: any) => x.code === 'et').missing).toEqual(['q.extra.prompt', 'q.extra.opt.y', 'q.extra.opt.n']);
+  });
+});
+
+describe('Module 2: target of at least 1,500, and an admin’s full freedom', () => {
+  it('does not close by itself at the target; other studies still do', async () => {
+    expect(json.target_n).toBe(1500); expect(json.design.settings.autoClose).toBe(false);
+    const P = await prepared(); await P.tick();
+    const owner = await person(P.ctx, 'owner@x.org', 'admin');
+    await P.ctx.db.query('UPDATE experiments SET target_n = 2 WHERE id = $1', [P.id]);
+    await P.ctx.db.query(`UPDATE experiments SET prereg_hash = NULL WHERE id = $1`, [P.id]);     // the target is part of the fingerprint; this test changes it behind the panel's back
+    await P.ctx.db.query(`UPDATE experiments SET status = 'live', phase = 'full' WHERE id = $1`, [P.id]);
+    for (let i = 0; i < 3; i++) { const r = await P.start(); expect((await P.submit(r.h, r.s.token, answers())).status).toBe(201); }
+    let e = await j(owner('GET', `/experiments/${P.id}`));
+    expect(e).toMatchObject({ status: 'live', atLeast: true });                                    // 3 of "at least 2": still open
+    expect(await j(owner('GET', `/experiments/${P.id}/fieldwork`))).toMatchObject({ completed: 3, target: 2, atLeast: true });
+    // Switch "close automatically when the target is reached" on: the next answer closes it.
+    const d2 = JSON.parse(JSON.stringify(e.design)); delete d2.settings.autoClose;
+    expect((await owner('PUT', `/experiments/${P.id}`, { design: d2 })).status).toBe(200);
+    const r = await P.start(); expect((await P.submit(r.h, r.s.token, answers())).status).toBe(201);
+    e = await j(owner('GET', `/experiments/${P.id}`));
+    expect(e).toMatchObject({ status: 'closed', atLeast: false });
+    // Admin only: reopen (it comes back paused), resume.
+    expect((await P.a('POST', `/experiments/${P.id}/reopen`)).status).toBe(403);
+    expect((await owner('POST', `/experiments/${P.id}/reopen`)).status).toBe(200);
+    expect((await j(owner('GET', `/experiments/${P.id}`))).status).toBe('paused');
+  });
+
+  it('lets an admin edit an approved and a published study with a normal save — recorded as amendments, versions kept on the answers', async () => {
+    const P = await prepared();
+    const owner = await person(P.ctx, 'owner@x.org', 'admin');
+    const before = await j(owner('GET', `/experiments/${P.id}`));
+    expect(before).toMatchObject({ status: 'approved', protocol_version: 1 });
+    // An analyst is still refused; an admin simply saves.
+    expect((await P.a('PUT', `/experiments/${P.id}`, { summary: 'Analyst edit' })).status).toBe(409);
+    let r = await j(owner('PUT', `/experiments/${P.id}`, { summary: 'Edited after approval.', target_n: 1600, hypotheses: 'H1 (revised).' }));
+    expect(r).toMatchObject({ ok: true, amended: true, version: 2, measuredChange: false });
+    expect(r.changed.sort()).toEqual(['hypotheses', 'summary', 'target_n']);
+    let e = await j(owner('GET', `/experiments/${P.id}`));
+    expect(e).toMatchObject({ status: 'approved', summary: 'Edited after approval.', target_n: 1600, protocol_version: 2, fingerprintOk: true });
+    expect(e.prereg_hash).not.toBe(before.prereg_hash);
+    expect(e.amendments).toHaveLength(1); expect(e.amendments[0]).toMatchObject({ version: 2, amended_by: 'owner' });
+    const note = e.events.find((x: any) => x.action === 'amend').note as string;
+    expect(note).toContain('target_n: “1500” → “1600”'); expect(note).toContain(`summary: “${json.summary.slice(0, 40)}`); expect(note).toContain('→ “Edited after approval.”');
+    expect(note).toContain(`Fingerprint ${before.prereg_hash.slice(0, 16)}… → ${e.prereg_hash.slice(0, 16)}…`);
+    const kept = (await P.ctx.pg.query<any>('SELECT previous FROM experiment_amendments WHERE experiment_id = $1', [P.id])).rows[0].previous;
+    expect(kept).toMatchObject({ summary: json.summary, target_n: 1500, prereg_hash: before.prereg_hash });            // the earlier wording and fingerprint are kept
+    expect((await owner('PUT', `/experiments/${P.id}`, { summary: 'Edited after approval.' })).status).toBe(200);     // nothing changed: no new version
+    expect((await j(owner('GET', `/experiments/${P.id}`))).protocol_version).toBe(2);
+
+    // Publish with the checklist unticked: refused without "anyway", allowed with it (admin only), and recorded.
+    const no = await owner('POST', `/experiments/${P.id}/launch`, { mode: 'full' });
+    expect(no.status).toBe(409); expect(await no.json()).toMatchObject({ error: 'checklist_open', canOverride: true });
+    const analyst = await P.a('POST', `/experiments/${P.id}/launch`, { mode: 'full', anyway: true });
+    expect(analyst.status).toBe(409); expect(await analyst.json()).toMatchObject({ canOverride: false });
+    expect((await owner('POST', `/experiments/${P.id}/launch`, { mode: 'full', anyway: true })).status).toBe(200);
+    e = await j(owner('GET', `/experiments/${P.id}`));
+    expect(e).toMatchObject({ status: 'live', phase: 'full' });
+    expect(e.events.some((x: any) => x.action === 'note' && /5 unconfirmed checklist items/.test(x.note))).toBe(true);
+    expect(e.publicUrl).toBe(`https://aipolicy.ai/experiments/?s=${P.slug}`);
+    expect((await j(P.ctx.call('GET', '/v1/experiments'))).items.map((x: any) => x.slug)).toEqual([P.slug]);
+
+    // An answer under version 2; then the admin rewords a question and an option of the published study.
+    const one = await P.start(); expect((await P.submit(one.h, one.s.token, answers())).status).toBe(201);
+    const d2 = JSON.parse(JSON.stringify(e.design));
+    d2.questions.find((q: any) => q.id === 'd_harm').options[3].label = 'Not sure';
+    d2.questions.find((q: any) => q.id === 'age').prompt = 'Your age';
+    r = await j(owner('PUT', `/experiments/${P.id}`, { design: d2, consent_text: `${e.consent_text}\nContact: study team.` }));
+    expect(r).toMatchObject({ amended: true, version: 3, measuredChange: true });                                      // "this changes what respondents see"
+    const two = await P.start();
+    expect(two.s.questions.find((q: any) => q.id === 'age').prompt).toBe('Your age');
+    expect((await P.submit(two.h, two.s.token, answers())).status).toBe(201);
+    expect((await P.ctx.pg.query<any>('SELECT protocol_version FROM experiment_responses ORDER BY id')).rows.map((x: any) => x.protocol_version)).toEqual([2, 3]);
+    e = await j(owner('GET', `/experiments/${P.id}`));
+    expect(e.amendments.map((a: any) => a.version)).toEqual([2, 3]);
+    const n3 = e.events.find((x: any) => x.action === 'amend').note as string;
+    expect(n3).toContain('q.age.prompt: “Age” → “Your age”'); expect(n3).toContain('q.d_harm.opt.unsure: “Unsure” → “Not sure”');
+    expect(e.languages.find((l: any) => l.code === 'de').stale.sort()).toEqual(['consent_text', 'q.age.prompt', 'q.d_harm.opt.unsure', 'summary']);
+    expect((await j(owner('GET', `/experiments/${P.id}/results?version=2`))).total).toBe(1);
+    expect((await j(P.ctx.call('GET', `/v1/experiments/${P.slug}/protocol`))).amendments.map((a: any) => a.version)).toEqual([2, 3]);
+    // A question that has answers cannot change its type (old answers would become unreadable); it can be removed.
+    const d3 = JSON.parse(JSON.stringify(d2)); d3.questions.find((q: any) => q.id === 'd_comfort').type = 'slider';
+    expect((await owner('PUT', `/experiments/${P.id}`, { design: d3 })).status).toBe(409);
+    const d4 = JSON.parse(JSON.stringify(d2)); d4.questions = d4.questions.filter((q: any) => q.id !== 'd_comfort');
+    expect((await owner('PUT', `/experiments/${P.id}`, { design: d4 })).status).toBe(200);
+    expect((await j(owner('GET', `/experiments/${P.id}/results`))).total).toBe(2);
+    // Plan, translations and the paused / closed states stay editable for the admin.
+    await owner('POST', `/experiments/${P.id}/close`);
+    expect((await owner('PUT', `/experiments/${P.id}/plan`, { eligibility: 'Edited after closing.' })).status).toBe(200);
+    expect((await owner('PUT', `/experiments/${P.id}`, { thanks_text: 'Edited after closing.' })).status).toBe(200);
+    expect((await owner('PUT', `/experiments/${P.id}/translations/de`, { texts: { title: 'Neuer Titel' } })).status).toBe(200);
+    expect((await P.a('PUT', `/experiments/${P.id}/plan`, { eligibility: 'Analyst' })).status).toBe(409);
+  });
+
+  it('lets an admin approve their own study (recommended otherwise), while an analyst still cannot', async () => {
+    const ctx = await setup();
+    const owner = await person(ctx, 'owner@x.org', 'admin'), ana = await person(ctx, 'ana@x.org');
+    const mk = async (who: typeof owner, slug: string) => { const { id } = await importStudy(ctx.db, { ...json, slug }, { by: 'x' }); await who('PUT', `/experiments/${id}`, { hypotheses: 'H.' }); expect((await who('POST', `/experiments/${id}/submit`)).status).toBe(200); return id; };
+    const a = await mk(ana, 'study-a');
+    expect((await ana('POST', `/experiments/${a}/approve`)).status).toBe(403);
+    const o = await mk(owner, 'study-o');
+    expect((await owner('PUT', `/experiments/${o}`, { summary: 'Edited while in review.' })).status).toBe(200);        // no lock in review either
+    expect((await owner('POST', `/experiments/${o}/approve`)).status).toBe(200);
+    const e = await j(owner('GET', `/experiments/${o}`));
+    expect(e).toMatchObject({ status: 'approved', approved_by: 'owner', submitted_by: 'owner', protocol_version: 1, fingerprintOk: true });
+    expect(e.events.some((x: any) => x.action === 'note' && /Recommended: have a second person review/.test(x.note))).toBe(true);
+    const checks = await j(owner('GET', `/experiments/${o}/checks`));
+    expect(checks).toMatchObject({ advisory: true, readyToLaunch: true, blocking: 0, ownerOpen: 5 });
+    expect(checks.items.find((i: any) => i.id === 'four_eyes').level).toBe('warn');
+    expect(checks.items.find((i: any) => i.id === 'owner:language').text).toBe('Each language offered to respondents has been reviewed by a native-speaking researcher, or I accept fielding it unreviewed.');
   });
 });

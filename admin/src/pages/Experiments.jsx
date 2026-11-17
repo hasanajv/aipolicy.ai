@@ -92,7 +92,7 @@ export default function Experiments() {
                       {e.announce_upcoming && !(e.status === 'live' && e.phase !== 'soft') && <> · <span class="tag">Announced as upcoming</span></>}
                     </div>}
                     {['live', 'paused', 'closed'].includes(e.status) && <div class="stack" style="gap:6px">
-                      <div class="row" style="justify-content:space-between; font-size:13px"><span><strong>{e.responses}</strong> of {e.target_n} responses{e.pilot > 0 && <span class="muted"> · {e.pilot} pilot</span>}</span><span class="muted">{done}%</span></div>
+                      <div class="row" style="justify-content:space-between; font-size:13px"><span><strong>{e.responses}</strong> of {e.at_least ? 'at least ' : ''}{e.target_n.toLocaleString('en')} responses{e.pilot > 0 && <span class="muted"> · {e.pilot} pilot</span>}</span><span class="muted">{done}%</span></div>
                       <div class="meter" role="img" aria-label={`${done}% of target`}><i style={`width:${Math.min(100, done)}%`} /></div>
                       <div class="row muted" style="gap:14px; font-size:12.5px">
                         {completion != null && <span>{completion}% of starters finish</span>}

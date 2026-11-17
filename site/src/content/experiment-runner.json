@@ -167,5 +167,10 @@
   "previewDeclined": "Preview: in the real study only the number of refusals is counted.",
   "tools": {
     "feature": "Feature"
-  }
+  },
+  "continue": "Continue",
+  "languageLabel": "Language",
+  "changeLanguage": "Change language",
+  "availableIn": "Available in: {langs}",
+  "languageHint": "You can answer in any of these languages. The questions are the same in each."
 }

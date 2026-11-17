@@ -17,7 +17,7 @@ await migrate(db);
 try {
   const r = await importStudy(db, path.resolve(file), { by });
   console.log(r.status === 'created'
-    ? `\nCreated as a DRAFT: “${r.title}” (${r.slug}). Not launched.\nOpen it in the admin panel: Research → Experiments.\n`
+    ? `\nCreated as a DRAFT: “${r.title}” (${r.slug}). Not launched.\nLanguages: ${r.languages.map((l) => `${l.code}${l.complete ? '' : ` (incomplete: ${l.missing} missing)`}`).join(', ')}\nOpen it in the admin panel: Research → Experiments.\n`
     : `\nAlready exists: “${r.title}” (${r.slug}), status ${r.studyStatus}. Nothing was changed.\n`);
 } catch (e) { console.error(String((e as Error).message)); process.exitCode = 1; }
 await db.close();

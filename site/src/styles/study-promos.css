@@ -48,3 +48,5 @@ body:has(.aipolicy-cookie-banner) .sa { bottom: 110px; }
 .os-results { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
 .os-results a { color: #161A22; font-weight: 600; }
 .os-all { font-weight: 700; font-size: 14px; color: #B23B2E; text-decoration: none; white-space: nowrap; }
+
+.os-langs { font-size: 13px; color: #4A4F5C; }

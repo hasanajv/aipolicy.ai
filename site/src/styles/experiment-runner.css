@@ -330,3 +330,22 @@ a.xr-btn { display: inline-flex; align-items: center; text-decoration: none; lin
   .xr-scale__row.is-one-line .xr-num:not(.is-on):hover span { background: #EFEAE0; }
   .xr-track__pos:not(.is-on):hover .xr-track__dot { background: #DCD6C8; }
 }
+
+/* ---------- languages: the chooser on the first screen, and room for long words (German, Estonian) ---------- */
+.xr-langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.xr-lang { position: relative; display: flex; align-items: center; justify-content: center; min-height: 60px; border: 1.5px solid #DCD6C8; background: #FFF; cursor: pointer; font: 700 17px 'Sora', sans-serif; text-align: center; padding: 8px 10px; }
+.xr-lang input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.xr-lang.is-on { border-color: #161A22; background: #161A22; color: #F6F3EC; }
+.xr-lang:has(input:focus-visible) { outline: 3px solid #B23B2E; outline-offset: 2px; }
+.xr-langs__h { font-size: 16px; font-weight: 600; color: #4A4F5C; letter-spacing: .01em; }
+.xr-row--end { justify-content: flex-end; }
+.xr-langline { margin: 0; font-size: 13.5px; } .xr-langline .xr-link { font-size: 13.5px; }
+@media (hover: hover) and (pointer: fine) { .xr-lang:not(.is-on):hover { border-color: #161A22; } }
+@media (max-width: 720px) { .xr-langs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* long compound words must wrap inside their box, never widen the page */
+.xr[lang] .xr-prompt, .xr[lang] .xr-ask, .xr[lang] .xr-case, .xr[lang] .xr-opt span, .xr[lang] .xr-ocard__label, .xr[lang] .xr-track__label, .xr[lang] .xr-matrix__label, .xr[lang] .xr-cjt th, .xr[lang] .xr-cjt td,
+.xr[lang] .xr-profile dd, .xr[lang] .xr-profile dt, .xr[lang] .xr-btn, .xr[lang] .xr-title, .xr[lang] .xr-facts dd, .xr[lang] .xr-ends span, .xr[lang] .xr-legend span, .xr[lang] .xr-intro--text, .xr[lang] .xr-elig { overflow-wrap: anywhere; hyphens: auto; }
+.xr-btn { max-width: 100%; white-space: normal; }
+.xr-track__label { max-width: 100%; }
+/* on wide screens ordinary sentences have room: hyphenate only where space is tight (table cells, tracks, buttons) */
+@media (min-width: 721px) { .xr[lang] .xr-prompt, .xr[lang] .xr-ask, .xr[lang] .xr-case, .xr[lang] .xr-intro--text, .xr[lang] .xr-title, .xr[lang] .xr-opt span { hyphens: manual; } }

@@ -1,6 +1,6 @@
 # Research (Arm 2): the Experiments Lab
 
-How studies are designed, approved, fielded, analysed and published. Last updated 17 Nov 2026 (Lab v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
+How studies are designed, approved, fielded, analysed and published. Last updated 17 Nov 2026 (Lab v2.2: languages, “at least” targets, Publish, admin freedom; v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
 
 ## 1. Formats
 
@@ -48,6 +48,41 @@ draft → **preview link** (try it; answers checked, never saved) → send for r
 (the protocol is fingerprinted with SHA-256 and locked) → launch (**soft** or **full**) → live ⇄ paused → closed (by hand
 or automatically at the target) → **publish results** (optional).
 
+### Languages (one questionnaire, several languages)
+
+A study has a source language (`experiments.language`) and optional translations (`experiments.translations`:
+`{ de: { review, reviewed_by, reviewed_at, offer, stale[], texts{key: text} } }`). Keys name every respondent-facing text
+(`title`, `consent_text`, `consent.agreeLabel`, `section.<name>`, `q.<id>.prompt`, `q.<id>.opt.<code>`,
+`q.<id>.stmt.<code>`, `q.<id>.scale.min|max`, `q.<id>.attr.<code>[.<level>]`, `q.<id>.profile.a|b` … —
+`api/src/experiments/i18n.ts`). Codes never change, so answers, exports and analysis are identical in every language.
+
+- A language is **offered** only when every text is translated *and* its *Offer to respondents* switch is on.
+- `POST /v1/experiments/:slug/start` returns the source screens plus `languages` and `i18n` (the same screens, same seed,
+  same shuffles, in each offered language). The runner shows a chooser first (preselect: `?lang=`, else the browser
+  language, only if offered), allows a change until the first answer, and submits `meta.language`; the response row stores
+  `language` (and `meta.languageSwitches` if the respondent changed after confirming).
+- Runner interface strings: `site/src/content/experiment-runner.json` (English) and `experiment-runner-i18n.json` (de, fr,
+  it, sv, et). Supported codes: en, de, fr, it, sv, et.
+- Admin: Languages panel (complete / review status / offer / mark as reviewed), a language switcher on the Protocol and
+  Design tabs, `GET|PUT /:id/translations/:lang`, `POST /:id/languages/:lang {offer, reviewed}`. Changing a source text
+  marks its translations *source changed*. Pre-launch checks warn (never block) for each offered, un-reviewed language.
+- Fieldwork `byLanguage`; `GET /:id/results?lang=de`; `language` column in every export and in the codebook.
+- Study files may carry `translations`; `npm run lab:translations-doc` writes the side-by-side review document.
+
+### Roles: admins have full freedom
+
+A user with the **admin** role can save any field of a study at any status with `PUT /:id` (no lock, no reason dialog),
+approve a study they submitted, launch or publish with checklist items unticked (`anyway: true`, recorded), skip the
+second-person rule for a full launch after a pilot amendment, edit the plan and translations of a closed study, and
+`POST /:id/reopen` (closed → paused). After approval every such save is stored as an amendment exactly like `/amend`:
+version + 1, fingerprint recomputed, the previous protocol and fingerprint kept in `experiment_amendments.previous`, a
+History entry with the wording before and after, translations flagged. The response says `measuredChange: true` when
+answers exist and questions changed. The only refusal: changing the *type* of a question that has answers. Analysts keep
+the rules described below.
+
+**Targets.** `settings.autoClose: false` makes the target “at least N”: the study never closes by itself.
+**Wording.** In the admin the full launch is called **Publish**.
+
 ### Study files, plan and launch checklist
 
 - **Study file:** `api/data/studies/*.json` holds a complete study. `npm run lab:import-study -- <file> [--by Name]` creates
@@ -55,8 +90,9 @@ or automatically at the target) → **publish results** (optional).
   `npm run lab:sync-study` regenerates the bundled template from the JSON.
 - **Plan** (`PUT /:id/plan`, any time before closing, logged): scientific title, who can take part, duration text, planned
   soft-launch / full-launch / close dates, *announce as upcoming*. **Dates are plans: nothing is scheduled.**
-- **Launch checklist** (`launch_checklist`): items only the owner can confirm. A soft or full launch is refused
-  (`409 checklist_open`) until every item is ticked (`POST /:id/checklist`); ticks record who and when.
+- **Launch checklist** (`launch_checklist`): items only the owner can confirm. For non-admins a soft or full launch is
+  refused (`409 checklist_open`) until every item is ticked (`POST /:id/checklist`); ticks record who and when. Admins
+  are warned and may go ahead.
 - **Pre-launch checks** (`GET /:id/checks`): design validity, missing fields, consent choice, preview link, dates,
   approval, fingerprint, the checklist.
 

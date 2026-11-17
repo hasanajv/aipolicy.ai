@@ -6,6 +6,8 @@ import { normalise, PROFILE } from '../../api/src/experiments/profile.ts';
 import { funnelScreens } from '../../api/src/experiments/funnel.ts';
 import { codebookRows } from '../../api/src/experiments/codebook.ts';
 import { STUDY } from '../../api/src/experiments/studies/module-2-conjoint.ts';
+import { LANGS, UNREVIEWED, flagStale, languageStatus, localise, offeredLanguages, textItems } from '../../api/src/experiments/i18n.ts';
+const trCopy = (t) => JSON.parse(JSON.stringify(t ?? {}));
 import { questionsFor, present, checkAnswers, isSpeeder } from '../../api/src/experiments/design.ts';
 
 // The demo holds exactly one study: the prepared Module 2 study, approved and NOT launched. No invented live studies.
@@ -16,14 +18,14 @@ export function seedLab(experiments, { uuid, daysAgo }) {
     duration_text: STUDY.duration_text, question: STUDY.question, analysis_plan: STUDY.analysis_plan,
     hypotheses: 'Example text for this demo only. The source document contains no hypotheses: in the real panel this field is empty and the project team writes it before the study is sent for review.',
     target_n: STUDY.target_n, minutes: STUDY.minutes, jurisdictions: STUDY.jurisdictions, consent_text: STUDY.consent_text, thanks_text: STUDY.thanks_text, design: JSON.parse(JSON.stringify(STUDY.design)),
-    launch_checklist: STUDY.launch_checklist.map((i) => ({ ...i, done: false, by: null, at: null })),
+    launch_checklist: STUDY.launch_checklist.map((i) => ({ ...i, done: false, by: null, at: null })), translations: trCopy(STUDY.translations),
     planned_soft_on: null, planned_full_on: null, planned_close_on: null, announce_upcoming: false, protocol_version: 1,
-    created_by: 'Mara Keller', created_at: daysAgo(6).toISOString(), updated_at: daysAgo(1).toISOString(), submitted_by: 'Mara Keller', approved_by: 'Jonas Weber', approved_at: daysAgo(1).toISOString(), prereg_hash: hex(),
+    created_by: 'Research team (demo)', created_at: daysAgo(6).toISOString(), updated_at: daysAgo(1).toISOString(), submitted_by: 'Research team (demo)', approved_by: 'Valon Hasanaj', approved_at: daysAgo(1).toISOString(), prereg_hash: hex(),
     launched_at: null, closed_at: null, results_public: false, results_summary: '', results_published_at: null, preview_key: null, responses: [], starts: [], declined: 0, simulated: false, events: [] };
   e.events = [
-    { actor: 'Jonas Weber', action: 'approve', note: null, at: e.approved_at },
-    { actor: 'Mara Keller', action: 'submit', note: null, at: daysAgo(2).toISOString() },
-    { actor: 'Mara Keller', action: 'created', note: 'Imported from a study file as a draft (protocol version 1). Not launched.', at: e.created_at },
+    { actor: 'Valon Hasanaj', action: 'approve', note: null, at: e.approved_at },
+    { actor: 'Research team (demo)', action: 'submit', note: null, at: daysAgo(2).toISOString() },
+    { actor: 'Research team (demo)', action: 'created', note: 'Imported from a study file as a draft (protocol version 1). Not launched.', at: e.created_at },
   ];
   experiments.splice(0, experiments.length, e);
 }
@@ -50,7 +52,7 @@ function simulate(e, n, pilot) {
     }
     const speeder = rnd() < 0.04; if (speeder) quality.push('speeder');
     const source = pilot ? 'direct' : pickOne(['research', 'research', 'direct', 'newsletter', 'app', 'partner']);
-    e.responses.push({ condition: d.conditions[0].id, answers, quality: [...new Set(quality)], source, code: code(), pilot, protocol_version: e.protocol_version ?? 1, meta: { channel: source === 'app' ? 'app' : 'web', durationBucketSec: speeder ? 120 : pickOne([300, 600, 600, 600, 1200]) }, day: today, submitted_on: today });
+    e.responses.push({ condition: d.conditions[0].id, answers, quality: [...new Set(quality)], source, code: code(), pilot, language: pickOne(offeredLanguages(e)), protocol_version: e.protocol_version ?? 1, meta: { channel: source === 'app' ? 'app' : 'web', durationBucketSec: speeder ? 120 : pickOne([300, 600, 600, 600, 1200]) }, day: today, submitted_on: today });
     e.starts.push({ condition: d.conditions[0].id, source, day: today, n: 1 });
   }
   const dropouts = Math.round(n * 0.2), declined = Math.max(1, Math.round(n * 0.05));
@@ -70,19 +72,24 @@ export function installDemoPreview(experiments) {
   const find = (key) => experiments.find((e) => e.preview_key && e.preview_key === key);
   window.__aipolicyDemoPreview = {
     start(key, version) {
-      const e = find(key); if (!e) return { status: 404, body: { error: 'not_found' } };
-      const d = normalise(e.design), v = d.conditions.find((x) => x.id === version) ?? d.conditions[Math.floor(Math.random() * d.conditions.length)];
+      const e0 = find(key); if (!e0) return { status: 404, body: { error: 'not_found' } };
+      const d0 = normalise(e0.design), v = d0.conditions.find((x) => x.id === version) ?? d0.conditions[Math.floor(Math.random() * d0.conditions.length)];
       const seed = Math.random().toString(36).slice(2, 14);
-      return { status: 200, body: { slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, durationText: e.duration_text || null, eligibility: e.eligibility || null, consent: e.consent_text, thanks: e.thanks_text,
-        format: d.format, intro: v.intro, preregistered: !!e.prereg_hash, consentChoice: d.settings.consent ?? null, markOptional: d.settings.markOptional !== false, showResults: d.settings.showResults !== false,
-        questions: questionsFor(d, v.id).map((q) => present(q, seed, shuffle)), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: `demo.${v.id}.${seed}` } };
+      // One questionnaire in several languages: the same screens, drawn from the same seed, in every language that has a translation.
+      const one = (e) => { const d = normalise(e.design), vv = d.conditions.find((x) => x.id === v.id);
+        return { slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, durationText: e.duration_text || null, eligibility: e.eligibility || null, consent: e.consent_text, thanks: e.thanks_text,
+          format: d.format, intro: vv.intro, preregistered: !!e.prereg_hash, consentChoice: d.settings.consent ?? null, markOptional: d.settings.markOptional !== false, showResults: d.settings.showResults !== false,
+          questions: questionsFor(d, v.id).map((q) => present(q, seed, (a) => a)) }; };
+      const src = e0.language || 'en', others = languageStatus(e0).map((l) => l.code).filter((c) => c !== src);
+      return { status: 200, body: { ...one(e0), language: src, languages: [src, ...others].map((code) => ({ code, name: LANGS[code] })), ...(others.length ? { i18n: Object.fromEntries(others.map((l) => [l, one(localise(e0, l))])) } : {}),
+        preview: true, status: e0.status, versions: d0.conditions.map((x) => ({ id: x.id, name: x.name })), token: `demo.${v.id}.${seed}` } };
     },
     responses(key, body) {
       const e = find(key); if (!e) return { status: 404, body: { error: 'not_found' } };
       const [, version, seed] = String(body?.token || '').split('.');
       const checked = checkAnswers(e.design, version, body?.answers, seed);
       if (!checked.ok) return { status: 400, body: { error: 'invalid_answers', detail: checked.error } };
-      return { status: 200, body: { ok: true, preview: true, thanks: e.thanks_text, flags: [...checked.flags, ...(isSpeeder(body?.meta?.durationSec, e.minutes) ? ['speeder'] : [])], stored: checked.answers } };
+      return { status: 200, body: { ok: true, preview: true, thanks: localise(e, body?.meta?.language ?? '').thanks_text, language: body?.meta?.language ?? e.language, flags: [...checked.flags, ...(isSpeeder(body?.meta?.durationSec, e.minutes) ? ['speeder'] : [])], stored: checked.answers } };
     },
   };
 }
@@ -98,12 +105,13 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
   if (p === '/experiments' && method === 'GET') {
     const order = ['live', 'paused', 'review', 'approved', 'draft', 'closed'];
     return ok({ items: experiments.slice().sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)).map((e) => ({ id: e.id, slug: e.slug, title: e.title, status: e.status, target_n: e.target_n, minutes: e.minutes, created_by: e.created_by,
-      updated_at: e.updated_at, launched_at: e.launched_at, closed_at: e.closed_at, planned_soft_on: e.planned_soft_on ?? null, planned_full_on: e.planned_full_on ?? null, planned_close_on: e.planned_close_on ?? null, announce_upcoming: !!e.announce_upcoming, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1, format: normalise(e.design).format, results_public: e.results_public, questions: e.design.questions.length, versions: e.design.conditions.length,
+      updated_at: e.updated_at, launched_at: e.launched_at, closed_at: e.closed_at, planned_soft_on: e.planned_soft_on ?? null, planned_full_on: e.planned_full_on ?? null, planned_close_on: e.planned_close_on ?? null, announce_upcoming: !!e.announce_upcoming, at_least: normalise(e.design).settings.autoClose === false, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1, format: normalise(e.design).format, results_public: e.results_public, questions: e.design.questions.length, versions: e.design.conditions.length,
       responses: e.responses.filter((r) => !r.pilot).length, pilot: e.responses.filter((r) => r.pilot).length, flagged: e.responses.filter((r) => r.quality.length && !r.pilot).length, starts: starts(e), last7: week(e) })) });
   }
   if (p === '/experiments' && method === 'POST') {
     const t = TEMPLATES.find((x) => x.key === body.template), f = t?.fields;
     const e = { id: uuid(), slug: body.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: body.title, status: 'draft', summary: f?.summary ?? '', question: f?.question ?? '', hypotheses: f?.hypotheses ?? '', analysis_plan: f?.analysis_plan ?? '',
+      translations: trCopy(f?.translations),
       scientific_title: f?.scientific_title ?? '', eligibility: f?.eligibility ?? '', duration_text: f?.duration_text ?? '', language: f?.language ?? 'en', launch_checklist: (f?.launch_checklist ?? []).map((i) => ({ ...i, done: false, by: null, at: null })),
       planned_soft_on: null, planned_full_on: null, planned_close_on: null, announce_upcoming: false, declined: 0,
       target_n: f?.target_n ?? 300, minutes: f?.minutes ?? 5, jurisdictions: f?.jurisdictions ?? [], consent_text: f?.consent_text ?? '', thanks_text: f?.thanks_text ?? '',
@@ -125,12 +133,43 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     if (announce.email && !e.invitation) e.invitation = { status: 'sent', recipients: AUDIENCE, failures: 0, created_by: me.name, created_at: now(), finished_at: now() };
     event('launch', `Full launch. ${ANN(announce)}.`);
   };
-  if (method === 'GET' && !seg[2]) return null; // handled by the generic demo (with the extras below added there)
+  const admin = me.role === 'admin';
+  const afterApproval = !['draft', 'review'].includes(e.status);
+  if (method === 'GET' && !seg[2]) {
+    const byV = {}; e.responses.filter((r) => !r.pilot).forEach((r) => { byV[r.condition] = (byV[r.condition] || 0) + 1; });
+    const miss = [!e.summary && 'A public description for respondents', !e.question && 'The research question', !e.hypotheses && 'Hypotheses', !e.analysis_plan && 'The analysis plan', !e.consent_text && 'Consent text', !d.questions.length && 'At least one question'].filter(Boolean);
+    return ok({ ...e, responses: undefined, starts: undefined, translations: undefined, missing: miss, responsesByVersion: byV, fingerprintOk: e.prereg_hash ? true : null, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1,
+      amendments: e.amendments ?? [], invitation: e.invitation ?? null, inviteAudience: AUDIENCE, pilotResponses: e.responses.filter((r) => r.pilot).length, languages: languageStatus(e), atLeast: d.settings.autoClose === false,
+      publicUrl: `${site}/experiments/?s=${e.slug}`, researchUrl: `${site}/research/#experiments`, launch_checklist: e.launch_checklist ?? [] });
+  }
+  // An admin has full freedom at every status: a normal Save. After approval it is recorded as an amendment (new protocol version).
+  if (method === 'PUT' && !seg[2]) {
+    if (e.status !== 'draft' && !admin) return bad(409, 'draft_locked');
+    const cols = Object.keys(body).filter((k) => JSON.stringify(body[k]) !== JSON.stringify(e[k]));
+    if (!cols.length) return ok({ ok: true, changed: [] });
+    const before = { ...e, design: JSON.parse(JSON.stringify(e.design)) }, after = { ...e, ...body };
+    const { translations, flagged } = flagStale(before, after);
+    const was = new Map(textItems(before).map((i) => [i.key, i.source])), cut = (x) => (String(x ?? '').length > 160 ? `${String(x).slice(0, 157)}…` : String(x ?? ''));
+    const lines = [...cols.filter((k) => !['design', 'title', 'summary', 'consent_text', 'thanks_text'].includes(k)).map((k) => `${k}: “${cut(e[k])}” → “${cut(body[k])}”`),
+      ...textItems(after).filter((i) => was.has(i.key) ? was.get(i.key) !== i.source : true).map((i) => (was.has(i.key) ? `${i.key}: “${cut(was.get(i.key))}” → “${cut(i.source)}”` : `added ${i.key}: “${cut(i.source)}”`))].slice(0, 40);
+    const measuredChange = e.responses.length > 0 && cols.includes('design') && JSON.stringify(normalise(before.design).questions) !== JSON.stringify(normalise(after.design).questions);
+    Object.assign(e, body, { translations, updated_at: new Date().toISOString() });
+    if (!afterApproval) return ok({ ok: true, translationsToCheck: flagged });
+    const version = (e.protocol_version ?? 1) + 1, old = e.prereg_hash;
+    e.protocol_version = version; if (old) e.prereg_hash = Array.from({ length: 64 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
+    (e.amendments ??= []).push({ version, reason: `Edited by ${me.name} (admin)`, changed: cols, amended_by: me.name, at: new Date().toISOString() });
+    e.events.unshift({ actor: me.name, action: 'amend', note: `Version ${version}: Edited by ${me.name} (admin)\n${lines.join('\n')}${old ? `\nFingerprint ${old.slice(0, 16)}… → ${e.prereg_hash.slice(0, 16)}…` : ''}`, at: new Date().toISOString() });
+    log('amended an experiment', e.title);
+    return ok({ ok: true, amended: true, version, changed: cols, measuredChange, translationsToCheck: flagged });
+  }
   const list = () => (e.launch_checklist ??= []);
   const openItems = () => list().filter((x) => !x.done);
+  // The checklist blocks a launch for everyone except an admin who confirms "anyway".
+  const gate = () => { if (!openItems().length) return null; if (!admin || !body?.anyway) return bad(409, 'checklist_open', { open: openItems().map((x) => x.text), canOverride: admin }); e.events.unshift({ actor: me.name, action: 'note', note: `Launched with ${openItems().length} unconfirmed checklist items`, at: new Date().toISOString() }); return null; };
+  const tr = () => (e.translations ??= {});
   switch (seg[2]) {
     case 'plan': {
-      if (e.status === 'closed') return bad(409, 'wrong_status');
+      if (e.status === 'closed' && !admin) return bad(409, 'wrong_status');
       const next = { ...e, ...body }, order = [next.planned_soft_on, next.planned_full_on, next.planned_close_on].filter(Boolean);
       if (order.some((x, i) => i > 0 && x < order[i - 1])) return bad(400, 'invalid', { fields: ['planned_dates'], message: 'The planned dates must be in order: soft launch, full launch, close.' });
       const cols = Object.keys(body).filter((k) => (body[k] ?? null) !== (e[k] ?? null));
@@ -155,31 +194,71 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
       for (const q of d.questions.filter((x) => x.type === 'conjoint')) items.push({ id: `conjoint:${q.id}`, level: 'info', text: `Choice game “${q.id}”: ${q.attributes.length} features (${q.attributes.map((a) => a.levels.length).join(' × ')} levels), ${q.tasks} choices per person; levels drawn independently with equal probability; feature order ${q.randomizeAttributes ? 'drawn once per person and kept' : 'fixed'}; what was shown is stored with every choice` });
       const cond = d.questions.filter((q) => q.showIf);
       if (cond.length) items.push({ id: 'logic', level: 'info', text: `Conditional questions: ${cond.map((q) => `“${q.id}” only if “${q.showIf.question}” is ${q.showIf.codes?.join(' or ') ?? 'in range'}`).join('; ')}` });
-      items.push({ id: 'language', level: 'info', text: 'Language: English only. The platform does not translate studies.' });
+      items.push({ id: 'language', level: 'info', text: `Source language: ${LANGS[e.language] ?? e.language}. Offered to respondents: ${languageStatus(e).filter((l) => l.offered).map((l) => l.name).join(', ')}. Answers are stored as the same codes in every language.` });
+      for (const l of languageStatus(e).filter((x) => !x.source)) {
+        if (l.offer && !l.complete) items.push({ id: `lang:${l.code}`, level: 'warn', text: `${l.name} is switched on but not complete (${l.missing.length} texts missing): it is NOT offered to respondents`, hint: 'Complete it with the language switcher on the Protocol and Design tabs.' });
+        else if (l.offered && !l.reviewed) items.push({ id: `lang:${l.code}`, level: 'warn', text: `${l.name} is offered to respondents but not reviewed (${l.review})`, hint: 'Forward–back translation or review by a native-speaking researcher is standard before cross-country fielding. Mark it as reviewed, or switch it off, below.' });
+        else if (l.offered) items.push({ id: `lang:${l.code}`, level: 'ok', text: `${l.name}: complete, reviewed by ${l.reviewed_by}` });
+        if (l.offered && l.stale.length) items.push({ id: `lang-stale:${l.code}`, level: 'warn', text: `${l.name}: the source text of ${l.stale.length} items changed after translation`, hint: 'Check those translations (they are marked in the editor).' });
+      }
+      if (d.settings.autoClose === false) items.push({ id: 'target', level: 'info', text: `Target: at least ${e.target_n.toLocaleString('en')} responses. The study does not close by itself when the target is reached — you close it.` });
       add('eligibility', !!e.eligibility, 'Who can take part is stated', 'Add it under Plan.', 'warn');
       add('preview', !!e.preview_key, 'A preview link exists (so the study has been tried as a respondent sees it)', 'Create one on the Preview & share tab and go through the whole study on a computer and a phone.', 'warn');
       add('dates', !!(e.planned_soft_on && e.planned_full_on), 'Planned soft-launch and full-launch dates are set', 'Set them under Plan. They are plans only: nothing launches by itself.', 'warn');
-      for (const it of list()) items.push({ id: `owner:${it.id}`, level: it.done ? 'ok' : 'todo', text: it.text });
+      for (const it of list()) items.push({ id: `owner:${it.id}`, level: it.done ? 'ok' : admin ? 'warn' : 'todo', text: it.text });
+      if (e.approved_by && e.approved_by === e.submitted_by) items.push({ id: 'four_eyes', level: 'warn', text: 'Approved by the same person who sent it for review', hint: 'Recommended: have a second person review before publishing.' });
       const approved = ['approved', 'live', 'paused', 'closed'].includes(e.status);
       add('approval', approved, approved ? `Approved by ${e.approved_by} (a second person); the protocol is locked` : e.status === 'review' ? 'Waiting for a second person to approve it' : 'Not yet sent for review', 'Send it for review; a second person approves and the protocol is locked.');
       if (e.prereg_hash) add('fingerprint', true, 'The protocol matches its fingerprint');
-      return ok({ items, checklist: list(), ownerOpen: openItems().length, blocking: items.filter((i) => i.level === 'todo').length, readyToLaunch: e.status === 'approved' && !openItems().length });
+      return ok({ items, checklist: list(), ownerOpen: openItems().length, advisory: admin, blocking: items.filter((i) => i.level === 'todo').length, readyToLaunch: e.status === 'approved' && (admin || !openItems().length) });
+    }
+    case 'translations': {
+      const lang = seg[3]; if (!LANGS[lang] || lang === e.language) return bad(404, 'not_found');
+      if (method === 'GET') { const t = tr()[lang], stale = new Set(t?.stale ?? []); return ok({ language: lang, name: LANGS[lang], status: languageStatus(e).find((l) => l.code === lang) ?? null, items: textItems(e).map((i) => ({ ...i, text: t?.texts?.[i.key] ?? '', stale: stale.has(i.key) })) }); }
+      const t = (tr()[lang] ??= { review: UNREVIEWED, offer: true, texts: {}, stale: [] });
+      const changed = Object.keys(body.texts).filter((k) => (t.texts[k] ?? '') !== body.texts[k].trim());
+      for (const k of Object.keys(body.texts)) { t.texts[k] = body.texts[k].trim(); if (!t.texts[k]) delete t.texts[k]; }
+      t.stale = (t.stale ?? []).filter((k) => !(k in body.texts));
+      if (changed.length && t.review === 'reviewed') Object.assign(t, { review: `edited after review by ${t.reviewed_by}; not re-reviewed`, reviewed_by: null, reviewed_at: null });
+      if (changed.length) event('translation', `${LANGS[lang]}: ${changed.length} texts changed (${changed.slice(0, 6).join(', ')})`);
+      return ok({ ok: true, changed, status: languageStatus(e).find((l) => l.code === lang) });
+    }
+    case 'languages': {
+      const lang = seg[3], t = tr()[lang]; if (!t) return bad(404, 'not_found');
+      if (body.offer !== undefined && body.offer !== (t.offer !== false)) { t.offer = body.offer; event('language', `${LANGS[lang]}: ${t.offer ? 'offered to respondents' : 'no longer offered to respondents'}`); }
+      if (body.reviewed !== undefined) { if (body.reviewed && !languageStatus(e).find((l) => l.code === lang)?.complete) return bad(409, 'incomplete');
+        Object.assign(t, body.reviewed ? { review: 'reviewed', reviewed_by: me.name, reviewed_at: now() } : { review: UNREVIEWED, reviewed_by: null, reviewed_at: null }); event('language', `${LANGS[lang]}: ${body.reviewed ? `marked as reviewed by ${me.name}` : 'review mark withdrawn'}`); }
+      return ok({ ok: true, languages: languageStatus(e) });
+    }
+    case 'approve': {
+      if (e.status !== 'review') return bad(409, 'wrong_status');
+      const own = e.submitted_by === me.name;
+      if (own && !admin) return bad(403, 'second_person_required');
+      Object.assign(e, { status: 'approved', approved_by: me.name, approved_at: now(), prereg_hash: Array.from({ length: 64 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join(''), updated_at: now() });
+      if (own) event('note', 'Approved by the same person who sent it for review (admin). Recommended: have a second person review before publishing.');
+      event('approve', body?.note || null); log('approved an experiment (protocol locked)', e.title);
+      return ok({ ok: true });
+    }
+    case 'reopen': {
+      if (e.status !== 'closed') return bad(409, 'wrong_status'); if (!admin) return bad(403, 'not_allowed');
+      Object.assign(e, { status: 'paused', closed_at: null, phase: e.phase ?? 'full', updated_at: now() }); event('reopen', null); log('reopened an experiment', e.title);
+      return ok({ ok: true });
     }
     case 'tasks.csv': {
       const games = d.questions.filter((x) => x.type === 'conjoint'), attrs = [...new Set(games.flatMap((x) => x.attributes.map((a) => a.code)))];
-      const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'question', 'task', 'profile', 'profile_label', 'chosen', 'task_ms', 'attribute_order', ...attrs, ...attrs.map((a) => `${a}__position`), 'simulated'];
-      const rows = e.responses.flatMap((r) => games.flatMap((g) => (r.answers[g.id] ?? []).flatMap((t, i) => ['a', 'b'].map((side) => [r.code, r.condition, r.pilot ? 1 : 0, r.protocol_version ?? 1, g.id, i + 1, side.toUpperCase(), g.profileLabels?.[side] ?? '', t.choice === side ? 1 : 0, t.ms ?? '', (t.order ?? []).join(' '), ...attrs.map((a) => t[side][a] ?? ''), ...attrs.map((a) => (t.order ?? []).indexOf(a) + 1), 1]))));
+      const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'language', 'question', 'task', 'profile', 'profile_label', 'chosen', 'task_ms', 'attribute_order', ...attrs, ...attrs.map((a) => `${a}__position`), 'simulated'];
+      const rows = e.responses.flatMap((r) => games.flatMap((g) => (r.answers[g.id] ?? []).flatMap((t, i) => ['a', 'b'].map((side) => [r.code, r.condition, r.pilot ? 1 : 0, r.protocol_version ?? 1, r.language ?? 'en', g.id, i + 1, side.toUpperCase(), g.profileLabels?.[side] ?? '', t.choice === side ? 1 : 0, t.ms ?? '', (t.order ?? []).join(' '), ...attrs.map((a) => t[side][a] ?? ''), ...attrs.map((a) => (t.order ?? []).indexOf(a) + 1), 1]))));
       log('downloaded experiment choice tasks', e.title);
       return { ok: true, status: 200, blob: csv([cols, ...rows]), name: `aipolicy-experiment-${e.slug}-tasks-demo.csv` };
     }
     case 'codebook.csv': {
       const cols = ['variable', 'q', 'name', 'type', 'prompt', 'code', 'label'];
-      return { ok: true, status: 200, blob: csv([cols, ...codebookRows(d).map((r) => cols.map((k) => `"${String(r[k] ?? '').replace(/"/g, '""')}"`))]), name: `aipolicy-experiment-${e.slug}-codebook.csv` };
+      return { ok: true, status: 200, blob: csv([cols, ...codebookRows(d, offeredLanguages(e)).map((r) => cols.map((k) => `"${String(r[k] ?? '').replace(/"/g, '""')}"`))]), name: `aipolicy-experiment-${e.slug}-codebook.csv` };
     }
     case 'launch': {
       if (e.status === 'paused') { e.status = 'live'; event('launch', 'Resumed'); return ok({ ok: true }); }
       if (e.status !== 'approved') return bad(409, 'wrong_status');
-      if (openItems().length) return bad(409, 'checklist_open', { open: openItems().map((x) => x.text) });
+      { const g = gate(); if (g) return g; }
       simulate(e, body?.mode === 'soft' ? 6 : 48, body?.mode === 'soft');
       if (body?.mode === 'soft') { Object.assign(e, { status: 'live', phase: 'soft', launched_at: now(), soft_launched_at: now() }); event('launch', 'Soft launch (pilot): reachable only by its link; not listed or announced. Pilot answers are kept apart.'); log('soft-launched an experiment', e.title); }
       else { goFull(body?.announce ?? { email: false, banner: false, news: false }); log('launched an experiment', e.title); }
@@ -187,8 +266,8 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     }
     case 'go-full': {
       if (e.status !== 'live' || e.phase !== 'soft') return bad(409, 'wrong_status');
-      if (e.amendments?.at(-1)?.amended_by === me.name) return bad(403, 'second_person_required');
-      if (openItems().length) return bad(409, 'checklist_open', { open: openItems().map((x) => x.text) });
+      if (e.amendments?.at(-1)?.amended_by === me.name && !admin) return bad(403, 'second_person_required');
+      { const g = gate(); if (g) return g; }
       if (body?.pilot === 'discard') { const n = e.responses.filter((r) => r.pilot).length; e.responses = e.responses.filter((r) => !r.pilot); event('pilot-discarded', `${n} pilot answers deleted before the full launch`); }
       goFull(body?.announce ?? { email: false, banner: false, news: false }); log('moved an experiment from soft to full launch', e.title);
       simulate(e, 48, false);
@@ -225,6 +304,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
         sources: srcs.map((s) => ({ source: s, started: sum(e.starts.filter((x) => x.source === s)), completed: e.responses.filter((r) => r.source === s).length })),
         quality: { flagged: e.responses.filter((r) => r.quality.length).length, ...Object.fromEntries(['speeder', 'straightline', 'failed_check'].map((f) => [f, e.responses.filter((r) => r.quality.includes(f)).length])) },
         channels: { web: e.responses.filter((r) => r.meta.channel !== 'app').length, app: e.responses.filter((r) => r.meta.channel === 'app').length },
+        atLeast: d.settings.autoClose === false, byLanguage: languageStatus(e).filter((l) => l.offered || main.some((r) => r.language === l.code)).map((l) => ({ code: l.code, name: l.name, n: main.filter((r) => (r.language ?? 'en') === l.code).length, reviewed: l.reviewed })),
         scope: scopePilot ? 'pilot' : 'main', declined, funnel, simulated: !!e.simulated && e.responses.length > 0,
         breakdowns: (d.settings.breakdowns ?? []).map((id) => d.questions.find((x) => x.id === id)).filter(Boolean).map((x) => ({ id: x.id, label: x.label || x.prompt, options: x.options.map((o) => ({ code: o.code, label: o.label, n: main.filter((r) => r.answers[x.id] === o.code).length })) })),
         duration: med ? { n: bands.length, fromSec: BANDS[BANDS.indexOf(med) - 1] ?? 0, toSec: med, plannedMinutes: e.minutes } : null,
@@ -232,10 +312,10 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
         daily: Object.entries(days).sort().map(([day, x]) => ({ day, ...x })), pace: { last7, perDay: Math.round((last7 / 7) * 10) / 10, daysToTarget: last7 && remaining && e.status === 'live' ? Math.ceil(remaining / (last7 / 7)) : null } });
     }
     case 'results': {
-      const rows = e.responses.filter((r) => (q.pilot ? q.pilot === '1' : e.phase === 'soft' ? true : !r.pilot) && (!q.version || String(r.protocol_version ?? 1) === q.version));
+      const rows = e.responses.filter((r) => (q.pilot ? q.pilot === '1' : e.phase === 'soft' ? true : !r.pilot) && (!q.version || String(r.protocol_version ?? 1) === q.version) && (!q.lang || (r.language ?? 'en') === q.lang));
       const a = analyse(d, rows, { clean: q.clean === '1', by: q.by || undefined, amceMin: 10 });
       const daily = {}; for (const r of rows) daily[r.day] = (daily[r.day] ?? 0) + 1;
-      return ok({ ...a, minN: 10, simulated: !!e.simulated && rows.length > 0, findings: e.simulated ? [] : keyFindings(a), target: e.target_n, format: d.format, profile: d.settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
+      return ok({ ...a, languagesUsed: [...new Set(e.responses.map((r) => r.language ?? 'en'))].sort().map((code) => ({ code, name: LANGS[code] ?? code })), language: q.lang ?? null, atLeast: d.settings.autoClose === false, minN: 10, simulated: !!e.simulated && rows.length > 0, findings: e.simulated ? [] : keyFindings(a), target: e.target_n, format: d.format, profile: d.settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
         pilot: { included: q.pilot ? q.pilot === '1' : e.phase === 'soft', count: e.responses.filter((r) => r.pilot).length }, protocolVersions: [...new Set(e.responses.map((r) => r.protocol_version ?? 1))].sort(), protocolVersion: e.protocol_version ?? 1 });
     }
     case 'respondents': {
@@ -262,7 +342,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
       if (q.source) rows = rows.filter((r) => r.source === q.source);
       const pg = Math.max(1, Number(q.page) || 1);
       return ok({ total: rows.length, page: pg, pageSize: 50, profile: d.settings.profile, items: rows.slice((pg - 1) * 50, pg * 50).map((r) => ({ code: r.code, version: vname[r.condition], source: r.source, channel: r.meta.channel, month: r.day.slice(0, 7),
-        seconds: r.meta.durationBucketSec, quality: r.quality, profile: Object.fromEntries(PROFILE.map((pq) => [pq.id, r.answers[pq.id] ? label(pq, r.answers[pq.id]) : null])) })) });
+        seconds: r.meta.durationBucketSec, quality: r.quality, language: r.language ?? 'en', profile: Object.fromEntries(PROFILE.map((pq) => [pq.id, r.answers[pq.id] ? label(pq, r.answers[pq.id]) : null])) })) });
     }
     case 'share': {
       if (seg[3] === 'preview') { e.preview_key = method === 'DELETE' ? null : Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 14); log(method === 'DELETE' ? 'switched off a preview link' : 'created a preview link for an experiment', e.title); }

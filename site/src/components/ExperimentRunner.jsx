@@ -5,15 +5,24 @@
 // Anonymous: no cookies, no identifiers. The API assigns the version and draws the choice tasks and cards; a
 // recruitment link (?src=newsletter) travels inside the signed start token. Deep link: /experiments/?s=<slug>.
 import { Component, Fragment } from 'preact';
-import T from '../content/experiment-runner.json';
+import EN from '../content/experiment-runner.json';
+import I18N from '../content/experiment-runner-i18n.json';
 import { API_BASE, apiEnabled, apiPost } from '../lib/api.js';
 import { publicOrigin } from '../lib/app-mode.js';
 import Pictogram from './ExperimentIcons.jsx';
 import '../styles/experiment-runner.css';
 
+// The runner's own words (Next, Back, "Choice 3 of 6" …) in the language the respondent chose; English where a string is missing.
+// One runner per page, so the current set is module state, switched by useLanguage().
+let T = EN, LOCALE = 'en-GB';
+const LOCALES = { en: 'en-GB', de: 'de-CH', fr: 'fr-CH', it: 'it-CH', sv: 'sv-SE', et: 'et-EE' };
+const merge = (a, b) => (b && typeof b === 'object' && !Array.isArray(b) ? Object.fromEntries(Object.keys(a).map((k) => [k, k in b ? merge(a[k], b[k]) : a[k]])) : b ?? a);
+const useLanguage = (lang) => { T = I18N[lang] ? merge(EN, I18N[lang]) : EN; LOCALE = LOCALES[lang] ?? 'en-GB'; };
+/** The study as shown in one language: the same screens, codes and token; only the words differ. */
+const inLanguage = (base, lang) => (base && lang && lang !== base.language && base.i18n?.[lang] ? { ...base, ...base.i18n[lang] } : base);
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 const query = () => (typeof location === 'undefined' ? new URLSearchParams() : new URLSearchParams(location.search));
-const fmtDay = (d) => { try { return new Date(`${d}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return d; } };
+const fmtDay = (d) => { try { return new Date(`${d}T12:00:00`).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return d; } };
 const STORE = 'aipolicy_study_progress';       // this tab only (sessionStorage): lets someone reload without losing their place
 const RESUME_MS = 150 * 60_000;                // a little under the server's limit for one sitting
 
@@ -36,15 +45,19 @@ function Rich({ text, heading = true, class: cls }) {
 /** "Scenario. Scenario. Question?" → the sentences before the final question, and the question. Same words, same order. */
 const splitCase = (prompt) => { const m = /^([\s\S]*[.!])\s+([^.!?]+\?)\s*$/.exec(prompt); return m ? { scenario: m[1], ask: m[2] } : null; };
 
+const LANG_NAMES = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', sv: 'Svenska', et: 'Eesti' };
 const empty = (v) => v === undefined || v === '' || v === null || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
 
 export default class ExperimentRunner extends Component {
-  state = { list: [], results: [], upcoming: [], paused: [], resumed: false, study: null, step: 'list', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, started: 0, copied: false, loading: true };
+  state = { list: [], results: [], upcoming: [], paused: [], resumed: false, base: null, lang: null, langSwitches: 0, study: null, step: 'list', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, started: 0, copied: false, loading: true };
 
   async componentDidMount() {
     document.addEventListener('keydown', this.onKey);
     const q = query();
     this.src = (q.get('src') || '').replace(/[^a-z0-9-]/g, '').slice(0, 24) || (this.props.channel === 'app' ? 'app' : undefined);
+    // A link may carry ?lang=de: it preselects that language on the first screen (still changeable there) and is used for messages shown before the study loads.
+    this.wantLang = (q.get('lang') || '').replace(/[^a-z]/g, '').slice(0, 2);
+    if (I18N[this.wantLang]) { useLanguage(this.wantLang); this.forceUpdate(); }
     if (this.props.previewKey !== undefined) { const key = q.get('k') || ''; if (key) this.start(null, key, q.get('version')); else this.setState({ loading: false }); return; }
     if (!apiEnabled) return this.setState({ loading: false });
     const slug = (q.get('s') || '').replace(/[^a-z0-9-]/g, '').slice(0, 120);
@@ -63,17 +76,20 @@ export default class ExperimentRunner extends Component {
   restore(slug) {
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORE) || 'null');
-      if (!saved || saved.study?.slug !== slug || Date.now() - saved.started > RESUME_MS || !['consent', 'questions'].includes(saved.step)) return false;
+      if (!saved || saved.base?.slug !== slug || Date.now() - saved.started > RESUME_MS || !['language', 'consent', 'questions'].includes(saved.step)) return false;
       this.times = saved.times; this.taskMs = saved.taskMs; this.reached = new Set(saved.reached || []);
-      this.setState({ loading: false, study: saved.study, step: saved.step, i: saved.i, sub: saved.sub, answers: saved.answers, touched: saved.touched, started: saved.started, error: '', done: null, resumed: saved.step === 'questions' });
+      // Still on the first screen: a ?lang= in the link preselects again (it is changeable there anyway).
+      const lang = saved.step === 'language' && (saved.base.languages || []).some((l) => l.code === this.wantLang) ? this.wantLang : saved.lang;
+      useLanguage(lang);
+      this.setState({ loading: false, base: saved.base, lang, langSwitches: saved.langSwitches || 0, study: inLanguage(saved.base, lang), step: saved.step, i: saved.i, sub: saved.sub, answers: saved.answers, touched: saved.touched, started: saved.started, error: '', done: null, resumed: saved.step === 'questions' });
       return true;
     } catch { return false; }
   }
   persist() {
     if (this.previewKey !== undefined && this.previewKey !== null) return;
     try {
-      const { study, step, i, sub, answers, touched, started } = this.state;
-      if (study && (step === 'consent' || step === 'questions' || step === 'sending')) sessionStorage.setItem(STORE, JSON.stringify({ study, step: step === 'sending' ? 'questions' : step, i, sub, answers, touched, started, times: this.times, taskMs: this.taskMs, reached: [...(this.reached || [])] }));
+      const { study, base, lang, langSwitches, step, i, sub, answers, touched, started } = this.state;
+      if (study && (step === 'language' || step === 'consent' || step === 'questions' || step === 'sending')) sessionStorage.setItem(STORE, JSON.stringify({ base, lang, langSwitches, step: step === 'sending' ? 'questions' : step, i, sub, answers, touched, started, times: this.times, taskMs: this.taskMs, reached: [...(this.reached || [])] }));
       else if (step === 'done' || step === 'declined') sessionStorage.removeItem(STORE);
     } catch { /* storage unavailable: the study still works, a reload starts again */ }
   }
@@ -97,7 +113,18 @@ export default class ExperimentRunner extends Component {
   setSlug(slug) {
     try { const u = new URL(location.href); if (slug) u.searchParams.set('s', slug); else u.searchParams.delete('s'); history.replaceState(null, '', u); } catch { /* not in a browser */ }
   }
-  toList() { this.setSlug(null); try { sessionStorage.removeItem(STORE); } catch { /* nothing stored */ } this.setState({ step: 'list', study: null, error: '', done: null, resumed: false }); }
+  /** Shows the same study in another language. Possible on the first screen and until the first answer is given; every change after the first confirmation is counted. */
+  pickLanguage(lang) {
+    useLanguage(lang);
+    this.setState({ lang, study: inLanguage(this.state.base, lang), langSwitches: this.state.langSwitches + (this.langConfirmed && lang !== this.state.lang ? 1 : 0) });
+  }
+  /** Which language to preselect on the first screen: ?lang=, else the browser's language — only if the study is offered in it. */
+  preselect(base) {
+    const offered = (base.languages || []).map((l) => l.code);
+    const wanted = [this.wantLang, ...((typeof navigator !== 'undefined' && navigator.languages) || []).map((l) => String(l).slice(0, 2).toLowerCase())];
+    return wanted.find((l) => offered.includes(l)) ?? null;
+  }
+  toList() { useLanguage(I18N[this.wantLang] ? this.wantLang : null); this.setSlug(null); try { sessionStorage.removeItem(STORE); } catch { /* nothing stored */ } this.setState({ step: 'list', study: null, error: '', done: null, resumed: false }); }
   async decline() {
     const s = this.state.study;
     if (!this.previewKey) apiPost(`/v1/experiments/${encodeURIComponent(s.slug)}/decline`, { token: s.token });
@@ -111,9 +138,11 @@ export default class ExperimentRunner extends Component {
       : await apiPost(`/v1/experiments/${encodeURIComponent(slug)}/start`, this.src ? { source: this.src } : {});
     if (!r.ok) return this.setState({ loading: false, step: 'done', done: null, error: r.data?.error === 'paused' ? T.paused : r.data?.error === 'not_open_yet' ? (r.data.opens_on ? fill(T.notOpenYetDate, { date: fmtDay(r.data.opens_on) }) : T.notOpenYet) : r.status === 410 ? T.full : r.status === 404 ? T.closed : T.error });
     this.previewKey = previewKey;
-    this.times = undefined; this.taskMs = undefined; this.reached = new Set();
+    this.times = undefined; this.taskMs = undefined; this.reached = new Set(); this.langConfirmed = false;
     if (!previewKey) this.setSlug(slug);
-    this.setState({ loading: false, study: r.data, step: 'consent', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, resumed: false, started: Date.now() });
+    const many = (r.data.languages || []).length > 1, pre = many ? this.preselect(r.data) : r.data.language;
+    useLanguage(pre);
+    this.setState({ loading: false, base: r.data, lang: pre, langSwitches: 0, study: inLanguage(r.data, pre), step: many ? 'language' : 'consent', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, resumed: false, started: Date.now() });
     this.focusTop();
   }
   /** Moves focus to the new screen's heading and brings the top of the study into view (a short screen after a long
@@ -201,7 +230,7 @@ export default class ExperimentRunner extends Component {
       if (q.type === 'conjoint' && this.taskMs?.[q.id]) answers[`${q.id}__ms`] = q.tasks.map((_, i) => Math.round(this.taskMs[q.id][i] ?? 0));
     }
     const url = this.previewKey ? `/v1/experiments/preview/${encodeURIComponent(this.previewKey)}/responses` : `/v1/experiments/${encodeURIComponent(s.slug)}/responses`;
-    const r = await apiPost(url, { token: s.token, answers, meta: { channel: this.props.channel === 'app' ? 'app' : 'web', durationSec: Math.round((Date.now() - this.state.started) / 1000) } });
+    const r = await apiPost(url, { token: s.token, answers, meta: { channel: this.props.channel === 'app' ? 'app' : 'web', durationSec: Math.round((Date.now() - this.state.started) / 1000), language: this.state.lang || s.language, ...(this.state.langSwitches ? { languageSwitches: this.state.langSwitches } : {}) } });
     if (r.ok) { this.setState({ step: 'done', done: r.data, error: '' }); this.focusTop(); return; }
     this.setState({ step: 'questions', error: r.data?.error === 'paused' ? T.paused : r.status === 410 ? T.closed : T.error });
   }
@@ -525,6 +554,7 @@ export default class ExperimentRunner extends Component {
               <h2 class="xr-title">{x.title}</h2>
               <p class="xr-muted">{x.summary}</p>
               {x.eligibility && <p class="xr-elig">{x.eligibility}</p>}
+              {x.languages?.length > 1 && <p class="xr-muted xr-small">{fill(T.availableIn, { langs: x.languages.map((c) => LANG_NAMES[c] ?? c).join(', ') })}</p>}
               <div class="xr-row">
                 <span class="xr-muted xr-small">{x.responses >= 20 ? fill(T.taken, { n: x.responses.toLocaleString('en') }) : T.beFirst}</span>
                 <button type="button" class="xr-btn" onClick={() => this.start(x.slug)}>{T.takePart} →</button>
@@ -569,7 +599,7 @@ export default class ExperimentRunner extends Component {
     if (step === 'done') {
       const d = this.state.done;
       return (
-        <section class="xr" aria-live="polite"><div class="xr-card">
+        <section class="xr" aria-live="polite" lang={this.state.lang || undefined}><div class="xr-card">
           {banner}
           {error ? <><h2 class="xr-title" data-focus tabIndex={-1}>{T.sorry}</h2><p>{error}</p></>
             : /\n/.test(d?.thanks || study?.thanks || '') ? <div data-focus tabIndex={-1} style="outline:none"><Rich class="xr-rich xr-rich--debrief" text={d?.thanks || study?.thanks} /></div>
@@ -584,8 +614,22 @@ export default class ExperimentRunner extends Component {
         </div></section>
       );
     }
+    const langs = this.state.base?.languages || [], lang = this.state.lang;
+    // The very first screen, before the consent text: the language of the questionnaire. One study, one link — only the words change.
+    if (step === 'language') return (
+      <section class="xr" lang={lang || undefined}><div class="xr-card">
+        {banner}
+        <h2 class="xr-title xr-langs__h" data-focus tabIndex={-1} lang="mul">{langs.map((l) => (I18N[l.code]?.languageLabel ?? EN.languageLabel)).filter((x, k, a) => a.indexOf(x) === k).join(' · ')}</h2>
+        <div class="xr-langs" role="radiogroup" aria-label={langs.map((l) => l.name).join(', ')}>
+          {langs.map((l) => <label class={`xr-lang${lang === l.code ? ' is-on' : ''}`}><input type="radio" name="xr-language" value={l.code} checked={lang === l.code} onChange={() => this.pickLanguage(l.code)} /><span lang={l.code}>{l.name}</span></label>)}
+        </div>
+        {lang && <p class="xr-muted xr-small">{T.languageHint}</p>}
+        <div class="xr-row xr-row--end"><button type="button" class="xr-btn" disabled={!lang} onClick={() => { this.langConfirmed = true; this.setState({ step: 'consent' }); this.focusTop(); }}>{lang ? `${T.continue} →` : '→'}</button></div>
+      </div></section>
+    );
+    const changeLang = langs.length > 1 && <p class="xr-langline"><span class="xr-muted">{T.languageLabel}: </span><strong lang={lang}>{langs.find((l) => l.code === lang)?.name}</strong> · <button type="button" class="xr-link" onClick={() => { this.setState({ step: 'language', resumed: false }); this.focusTop(); }}>{T.changeLanguage}</button></p>;
     if (step === 'declined') return (
-      <section class="xr" aria-live="polite"><div class="xr-card">
+      <section class="xr" aria-live="polite" lang={lang || undefined}><div class="xr-card">
         {banner}
         <h2 class="xr-title" data-focus tabIndex={-1}>{T.declinedTitle}</h2>
         <p>{study.consentChoice?.declineMessage}</p>
@@ -596,9 +640,9 @@ export default class ExperimentRunner extends Component {
       const cc = study.consentChoice;
       const agree = () => { this.reach('agreed'); this.setState({ step: 'questions', i: 0, sub: 0 }); this.focusTop(); };
       return (
-        <section class="xr"><div class="xr-card">
+        <section class="xr" lang={lang || undefined}><div class="xr-card">
           {banner}
-          <div class="xr-row"><span class={`xr-format xr-format--${study.format}`}>{T.formats[study.format] ?? T.formats.survey}</span></div>
+          <div class="xr-row"><span class={`xr-format xr-format--${study.format}`}>{T.formats[study.format] ?? T.formats.survey}</span>{changeLang}</div>
           <h2 class="xr-title" data-focus tabIndex={-1}>{study.title}</h2>
           <p>{study.summary}</p>
           <dl class="xr-facts">
@@ -624,8 +668,10 @@ export default class ExperimentRunner extends Component {
     // Progress by part of the study, when the study names its parts.
     const parts = [...new Set(study.questions.map((q) => q.section).filter(Boolean))], part = parts.indexOf(p.section);
     return (
-      <section class={`xr${game ? ' xr--wide' : ''}`}><div class="xr-card" data-screen={p.intro ? 'intro' : p.id}>
+      <section class={`xr${game ? ' xr--wide' : ''}`} lang={lang || undefined}><div class="xr-card" data-screen={p.intro ? 'intro' : p.id}>
         {banner}
+        {/* The language can still be changed until the first answer is given — not after (answers in one language only). */}
+        {Object.keys(this.state.answers).length === 0 && changeLang}
         {this.state.resumed && <p class="xr-resumed" role="status">{T.resumed}</p>}
         {parts.length > 1 && part >= 0
           ? <div class="xr-parts" role="group" aria-label={T.progressLabel}>

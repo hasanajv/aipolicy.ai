@@ -1,13 +1,16 @@
 // The codebook of a study's data files. Kept free of server-only imports so the admin demo can use it too.
 import { normalise, PROFILE } from './profile.js';
 import type { Design } from './design.js';
+import { LANGS } from './i18n.js';
 
 /** One row per code of every variable in the data files (respondent-level CSV and task-level CSV). */
-export function codebookRows(raw: Design) {
+export function codebookRows(raw: Design, languages: string[] = []) {
   const d = normalise(raw);
   const qs = (d.settings.profile ? [...d.questions, ...PROFILE] : d.questions).filter((q) => q.type !== 'info' && q.type !== 'story');
   const row = (q: (typeof qs)[number], variable: string, code: string | number, label: string, prompt = q.prompt) => ({ variable, q: q.id, name: q.label ?? '', type: q.type, prompt, code, label });
   const out: ReturnType<typeof row>[] = [];
+  // The language a respondent answered in. Codes and labels below are the source language's; they mean the same in every language.
+  for (const l of languages) out.push({ variable: 'language', q: '', name: 'Language the respondent answered in', type: 'meta' as never, prompt: 'Chosen by the respondent on the first screen, before consent', code: l, label: LANGS[l as keyof typeof LANGS] ?? l });
   for (const q of qs) {
     const sc = q.scale ? `${q.scale.min} = ${q.scale.minLabel || 'lowest'} … ${q.scale.max} = ${q.scale.maxLabel || 'highest'}` : '';
     if (q.type === 'single') for (const o of q.options ?? []) out.push(row(q, q.id, o.code, o.label));

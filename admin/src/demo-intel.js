@@ -128,8 +128,8 @@ const CONTENT = {
 };
 const briefings = [
   { ...weekOf(1), status: 'draft', created_by: 'Automation', created_at: hoursAgo(6), grounding: { ok: true, issues: [], words: 1412 } },
-  { ...weekOf(2), status: 'sent', created_by: 'Automation', created_at: hoursAgo(24 * 7 + 6), approved_by: 'Demo Director', approved_at: hoursAgo(24 * 7 + 3), send_after: hoursAgo(24 * 6 + 14), sent_at: hoursAgo(24 * 6 + 14), recipients: 31, grounding: { ok: true, issues: [], words: 1530 } },
-  { ...weekOf(3), status: 'sent', created_by: 'Automation', created_at: hoursAgo(24 * 14 + 6), approved_by: 'Demo Director', approved_at: hoursAgo(24 * 14 + 2), send_after: hoursAgo(24 * 13 + 14), sent_at: hoursAgo(24 * 13 + 14), recipients: 29, grounding: { ok: true, issues: [], words: 1388 } },
+  { ...weekOf(2), status: 'sent', created_by: 'Automation', created_at: hoursAgo(24 * 7 + 6), approved_by: 'Valon Hasanaj', approved_at: hoursAgo(24 * 7 + 3), send_after: hoursAgo(24 * 6 + 14), sent_at: hoursAgo(24 * 6 + 14), recipients: 31, grounding: { ok: true, issues: [], words: 1530 } },
+  { ...weekOf(3), status: 'sent', created_by: 'Automation', created_at: hoursAgo(24 * 14 + 6), approved_by: 'Valon Hasanaj', approved_at: hoursAgo(24 * 14 + 2), send_after: hoursAgo(24 * 13 + 14), sent_at: hoursAgo(24 * 13 + 14), recipients: 29, grounding: { ok: true, issues: [], words: 1388 } },
 ].map((b, i) => ({ id: id(), week_start: b.start, week_end: b.end, title: i ? `Sample: Weekly Briefing, week of ${b.start}` : CONTENT.title, content: structuredClone(CONTENT), data_pack: { week: { start: b.start, end: b.end }, ...PACK },
   ai_provider: 'openai', ai_model: 'sample-model', prompt_version: 'sample000000', recipients: 0, failures: 0, approved_by: null, approved_at: null, send_after: null, sent_at: null, edited_by: null, ...b }));
 for (const b of briefings.slice(1)) b.content.title = b.title;

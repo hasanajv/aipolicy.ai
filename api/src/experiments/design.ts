@@ -101,6 +101,7 @@ export const settingsSchema = z.object({
   quotaPerVersion: z.number().int().min(10).max(100_000).optional(),
   // An explicit consent choice: two buttons with the study's own wording. Declining ends the study; only a count is kept.
   consent: z.object({ agreeLabel: z.string().trim().min(1).max(120), declineLabel: z.string().trim().min(1).max(120), declineMessage: z.string().trim().min(1).max(600) }).strict().optional(),
+  autoClose: z.boolean().optional(),             // false: do NOT close when the target is reached (a target of "at least N")
   markOptional: z.boolean().optional(),          // false: do not add "(optional)" after questions that may be skipped
   breakdowns: z.array(id).max(4).optional(),     // one-choice questions whose answers the fieldwork page counts (e.g. country, sector)
 }).strict();

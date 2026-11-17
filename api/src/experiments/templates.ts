@@ -12,7 +12,8 @@ export interface Template {
   key: string; name: string; format: Design['format']; blurb: string;
   fields: { summary: string; question: string; hypotheses: string; analysis_plan: string; target_n: number; minutes: number; consent_text: string; thanks_text: string; design: Design;
     // Optional extras of a fully prepared study (see data/studies/*.json)
-    scientific_title?: string; eligibility?: string; duration_text?: string; language?: string; jurisdictions?: string[]; launch_checklist?: { id: string; text: string }[] };
+    scientific_title?: string; eligibility?: string; duration_text?: string; language?: string; jurisdictions?: string[]; launch_checklist?: { id: string; text: string }[];
+    title?: string; translations?: Record<string, { review?: string; offer?: boolean; texts: Record<string, string> }> };
 }
 
 export const TEMPLATES: Template[] = [
@@ -177,6 +178,7 @@ export const TEMPLATES: Template[] = [
     blurb: 'The prepared cross-country study: informed consent with an explicit choice, six screening questions, six Tool A vs. Tool B choices on five features, four short question blocks and a debriefing.',
     fields: { summary: MODULE_2.summary, question: MODULE_2.question, hypotheses: MODULE_2.hypotheses, analysis_plan: MODULE_2.analysis_plan, target_n: MODULE_2.target_n, minutes: MODULE_2.minutes,
       consent_text: MODULE_2.consent_text, thanks_text: MODULE_2.thanks_text, design: MODULE_2.design as unknown as Design,
-      scientific_title: MODULE_2.scientific_title, eligibility: MODULE_2.eligibility, duration_text: MODULE_2.duration_text, language: MODULE_2.language, jurisdictions: MODULE_2.jurisdictions, launch_checklist: MODULE_2.launch_checklist },
+      scientific_title: MODULE_2.scientific_title, eligibility: MODULE_2.eligibility, duration_text: MODULE_2.duration_text, language: MODULE_2.language, jurisdictions: MODULE_2.jurisdictions, launch_checklist: MODULE_2.launch_checklist,
+      title: MODULE_2.title, translations: (MODULE_2 as { translations?: Record<string, { review?: string; offer?: boolean; texts: Record<string, string> }> }).translations },
   },
 ];

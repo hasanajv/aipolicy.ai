@@ -92,7 +92,7 @@ const articles = [
   A('awaiting_verification', 'Regulator finds errors in automated benefit decisions', 'society', ['AU'], 'number'),
   A('awaiting_verification', 'Two governments agree joint testing of advanced AI models', 'politics', ['JP', 'KR'], 'quote'),
   A('scheduled', 'Study measures bias in automated hiring across five countries', 'research', ['INT'], null, { scheduled_for: ahead(4), approved_by: 'Lea Rossi', approved_at: ago(1) }),
-  A('published', 'Court limits police use of facial recognition', 'safety', ['NL'], null, { published_at: ago(5), approved_by: 'Demo Director', approved_at: ago(5) }),
+  A('published', 'Court limits police use of facial recognition', 'safety', ['NL'], null, { published_at: ago(5), approved_by: 'Valon Hasanaj', approved_at: ago(5) }),
   A('published', 'Regulator publishes first guidance under national AI law', 'policy', ['KR'], null, { published_at: ago(28), approved_by: 'Lea Rossi', approved_at: ago(28), corrections: [{ at: ago(20), kind: 'correction', text: 'Sample: an earlier version gave the wrong name of the regulator.' }], public_updated_at: ago(20) }),
 ];
 const PIC = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#2F5D62"/><text x="320" y="190" font-family="sans-serif" font-size="28" fill="#F6F3EC" text-anchor="middle">Sample image</text></svg>')}`;

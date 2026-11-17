@@ -34,9 +34,9 @@ const refCode = () => 'AIP-' + Array.from({ length: 6 }, () => '0123456789ABCDEF
 
 // ---------------------------------------------------------------- people
 const team = [
-  { id: uuid(), email: 'director@aipolicy.ai', name: 'Demo Director', role: 'admin', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(120).toISOString(), last_login_at: daysAgo(0, 8).toISOString(), locked: false },
-  { id: uuid(), email: 'analyst.one@aipolicy.ai', name: 'Mara Keller', role: 'analyst', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(90).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
-  { id: uuid(), email: 'analyst.two@aipolicy.ai', name: 'Jonas Weber', role: 'analyst', active: true, totp_enabled: false, must_change_password: false, created_at: daysAgo(40).toISOString(), last_login_at: daysAgo(3).toISOString(), locked: false },
+  { id: uuid(), email: 'director@aipolicy.ai', name: 'Valon Hasanaj', role: 'admin', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(120).toISOString(), last_login_at: daysAgo(0, 8).toISOString(), locked: false },
+  { id: uuid(), email: 'analyst.one@aipolicy.ai', name: 'Demo analyst A', role: 'analyst', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(90).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
+  { id: uuid(), email: 'analyst.two@aipolicy.ai', name: 'Demo analyst B', role: 'analyst', active: true, totp_enabled: false, must_change_password: false, created_at: daysAgo(40).toISOString(), last_login_at: daysAgo(3).toISOString(), locked: false },
   { id: uuid(), email: 'editor@aipolicy.ai', name: 'Lea Rossi', role: 'editor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(60).toISOString(), last_login_at: daysAgo(2).toISOString(), locked: false },
   { id: uuid(), email: 'advisory@aipolicy.ai', name: 'Noah Meier', role: 'advisor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(30).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
   { id: uuid(), email: 'former@aipolicy.ai', name: 'Former Volunteer', role: 'editor', active: false, totp_enabled: false, must_change_password: false, created_at: daysAgo(200).toISOString(), last_login_at: daysAgo(95).toISOString(), locked: false },
@@ -77,8 +77,8 @@ const reports = SAMPLE_STATUS.map((status, i) => {
   };
   r.events.push({ actor: 'system', action: 'received', from_status: null, to_status: 'received', rationale: null, occurred_at: daysAgo(ago, 9).toISOString() });
   const path = STATUSES.slice(1, Math.max(1, STATUSES.indexOf(status) + 1));
-  if (STATUSES.indexOf(status) <= 5) path.forEach((s, k) => r.events.push({ actor: 'Mara Keller', action: 'status', from_status: k ? path[k - 1] : 'received', to_status: s, rationale: null, occurred_at: daysAgo(Math.max(0, ago - k - 1), 11).toISOString() }));
-  else r.events.push({ actor: 'Mara Keller', action: 'status', from_status: 'triage', to_status: status, rationale: status === 'held' ? 'Waiting for the reporter to share the decision letter.' : status === 'merged' ? 'Same incident as an earlier report from the same employer.' : 'Outside scope: no automated system involved according to the documents provided.', occurred_at: daysAgo(Math.max(0, ago - 2)).toISOString() });
+  if (STATUSES.indexOf(status) <= 5) path.forEach((s, k) => r.events.push({ actor: 'Demo analyst A', action: 'status', from_status: k ? path[k - 1] : 'received', to_status: s, rationale: null, occurred_at: daysAgo(Math.max(0, ago - k - 1), 11).toISOString() }));
+  else r.events.push({ actor: 'Demo analyst A', action: 'status', from_status: 'triage', to_status: status, rationale: status === 'held' ? 'Waiting for the reporter to share the decision letter.' : status === 'merged' ? 'Same incident as an earlier report from the same employer.' : 'Outside scope: no automated system involved according to the documents provided.', occurred_at: daysAgo(Math.max(0, ago - 2)).toISOString() });
   return r;
 });
 const msg = (r, from, body, d, read = true) => r.messages.push({ id: r.messages.length + 1, from, body, sentAt: daysAgo(d, 14).toISOString(), readAt: read ? daysAgo(d, 15).toISOString() : null });
@@ -86,7 +86,7 @@ msg(reports[5], 'aipolicy', 'Thank you for your report. Could you tell us roughl
 msg(reports[5], 'reporter', 'It arrived on a Sunday evening, about two weeks ago. I still have the e-mail.', 1, false);
 msg(reports[7], 'reporter', 'Sample text. I found a second rejection with the same wording — should I send it?', 0, false);
 msg(reports[1], 'reporter', 'Sample text. Is there any update on my report?', 0, false);
-reports[6].events.push({ actor: 'Jonas Weber', action: 'note', rationale: 'Similar pattern to two other reports in this sector this month — worth grouping for the quarterly brief.', occurred_at: daysAgo(4).toISOString() });
+reports[6].events.push({ actor: 'Demo analyst B', action: 'note', rationale: 'Similar pattern to two other reports in this sector this month — worth grouping for the quarterly brief.', occurred_at: daysAgo(4).toISOString() });
 seedRegistry(reports, { team, uuid, refCode, day, daysAgo, rnd });
 
 // ---------------------------------------------------------------- enquiries, newsletter, news
@@ -145,7 +145,7 @@ const VIGNETTE = { conditions: [
   ] };
 const mkExp = (o) => ({ id: uuid(), summary: 'Sample study. A short survey about how people judge automated decisions. About 4 minutes, anonymous.', question: '', hypotheses: '', analysis_plan: '',
   target_n: 400, minutes: 4, jurisdictions: ['CH', 'DE', 'AT', 'FR'], consent_text: 'Sample consent text. This study is run by aipolicy. Taking part is voluntary and anonymous. You can stop at any time. You must be 18 or older.',
-  thanks_text: 'Thank you. Your answers have been recorded.', design: VIGNETTE, created_by: 'Mara Keller', created_at: daysAgo(40).toISOString(), updated_at: daysAgo(3).toISOString(),
+  thanks_text: 'Thank you. Your answers have been recorded.', design: VIGNETTE, created_by: 'Demo analyst A', created_at: daysAgo(40).toISOString(), updated_at: daysAgo(3).toISOString(),
   submitted_by: null, approved_by: null, approved_at: null, prereg_hash: null, launched_at: null, closed_at: null, responses: [], events: [], ...o });
 // No invented studies: the demo starts with the one prepared study that seedLab adds (approved, not launched, no responses).
 const experiments = [];
@@ -154,8 +154,8 @@ installDemoPreview(experiments);
 
 // ---------------------------------------------------------------- advisory and the firewall
 const firewall = [
-  { id: 1, organisation: 'Sample Insurer AG', aliases: ['SampleIns'], reason: 'registry_investigation', note: 'Pricing model reports (sample)', report_ref: null, opened_by: 'Mara Keller', opened_at: daysAgo(14).toISOString(), closed_at: null, closed_by: null },
-  { id: 2, organisation: 'Sample Hiring Platform GmbH', aliases: [], reason: 'research_study', note: 'CV screening study (sample)', report_ref: null, opened_by: 'Jonas Weber', opened_at: daysAgo(40).toISOString(), closed_at: null, closed_by: null },
+  { id: 1, organisation: 'Sample Insurer AG', aliases: ['SampleIns'], reason: 'registry_investigation', note: 'Pricing model reports (sample)', report_ref: null, opened_by: 'Demo analyst A', opened_at: daysAgo(14).toISOString(), closed_at: null, closed_by: null },
+  { id: 2, organisation: 'Sample Hiring Platform GmbH', aliases: [], reason: 'research_study', note: 'CV screening study (sample)', report_ref: null, opened_by: 'Demo analyst B', opened_at: daysAgo(40).toISOString(), closed_at: null, closed_by: null },
 ];
 const ENG = [['Sample Bank SA', 'Bias audit', 'active', 'Measure', 'clear', true, 48000, -10], ['Sample Retailer AG', 'EU AI Act conformity assessment', 'proposal', null, 'clear', false, 36000, -40],
   ['Sample Insurer', 'Bias audit', 'enquiry', null, 'held', false, null, null], ['Sample Health Group', 'ISO/IEC 42001 readiness', 'scoping', null, 'clear', false, 22000, -60],
@@ -168,13 +168,13 @@ const sameOrg = (a, b) => { const n = (s) => s.toLowerCase().normalize('NFKD').r
   const x = n(a), y = n(b); if (!x || !y) return false; if (x === y) return true; const [sh, lo] = x.length <= y.length ? [x, y] : [y, x]; return sh.replace(/ /g, '').length >= 4 && ` ${lo} `.includes(` ${sh} `); };
 
 const exportsLog = [
-  { id: 2, scope: 'internal', k: 5, row_count: 11, purpose: 'Monthly descriptive statistics for the board pack', exported_by: 'Mara Keller', exported_at: daysAgo(12).toISOString() },
-  { id: 1, scope: 'external', k: 10, row_count: 6, purpose: 'Sample: data-sharing pilot with a university partner under agreement', exported_by: 'Demo Director', exported_at: daysAgo(40).toISOString() },
+  { id: 2, scope: 'internal', k: 5, row_count: 11, purpose: 'Monthly descriptive statistics for the board pack', exported_by: 'Demo analyst A', exported_at: daysAgo(12).toISOString() },
+  { id: 1, scope: 'external', k: 10, row_count: 6, purpose: 'Sample: data-sharing pilot with a university partner under agreement', exported_by: 'Valon Hasanaj', exported_at: daysAgo(40).toISOString() },
 ];
 const audit = [];
 const log = (action, target = null, who = me.name, at = new Date()) => audit.unshift({ id: audit.length + 1, actor_name: who, action, target, at: at.toISOString() });
-[['signed in', null, 'Mara Keller', 1], ['opened report', reports[5].ref, 'Mara Keller', 1], ['moved report to triage', reports[5].ref, 'Mara Keller', 1], ['hid a headline', HEADLINES[5].slice(0, 60), 'Lea Rossi', 2],
-  ['marked enquiry done', 'enquiry #9', 'Lea Rossi', 5], ['exported research data (internal, k=5)', null, 'Mara Keller', 12], ['added team member (analyst)', 'analyst.two@aipolicy.ai', 'Demo Director', 40]]
+[['signed in', null, 'Demo analyst A', 1], ['opened report', reports[5].ref, 'Demo analyst A', 1], ['moved report to triage', reports[5].ref, 'Demo analyst A', 1], ['hid a headline', HEADLINES[5].slice(0, 60), 'Lea Rossi', 2],
+  ['marked enquiry done', 'enquiry #9', 'Lea Rossi', 5], ['exported research data (internal, k=5)', null, 'Demo analyst A', 12], ['added team member (analyst)', 'analyst.two@aipolicy.ai', 'Valon Hasanaj', 40]]
   .reverse().forEach(([a, t, w, d]) => log(a, t, w, daysAgo(d)));
 
 // ---------------------------------------------------------------- helpers

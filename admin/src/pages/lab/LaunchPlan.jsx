@@ -2,15 +2,16 @@
 // the pre-launch checks (what the platform verifies, and what only the owner can confirm), and previews.
 import { useState, useEffect } from 'preact/hooks';
 import { api, useLoad, Loading, Button, Field, Icon, toast, errText, fmtDate } from '../../ui.jsx';
+import { LanguagesPanel } from './Languages.jsx';
 
-const STAGES = [['draft', 'Draft'], ['review', 'In review'], ['approved', 'Approved'], ['soft', 'Soft launch (pilot)'], ['full', 'Full launch'], ['closed', 'Closed']];
+const STAGES = [['draft', 'Draft'], ['review', 'In review'], ['approved', 'Approved'], ['soft', 'Soft launch (pilot)'], ['full', 'Published (full launch)'], ['closed', 'Closed']];
 const stageOf = (e) => (e.status === 'closed' ? 'closed' : ['live', 'paused'].includes(e.status) ? (e.phase === 'soft' ? 'soft' : 'full') : e.status);
 const NEXT = {
   draft: 'Next: complete what is missing below, try the preview, then press “Send for review”.',
   review: 'Next: a second person checks the study and approves it. The person who sent it for review cannot approve it.',
-  approved: 'Next: confirm the checklist below, then press “Soft launch” to pilot it by link — or “Full launch” to open it to everyone.',
-  soft: 'The pilot is running: only people with the link can take part. Check the pilot answers, then press “Go to full launch”.',
-  full: 'The study is open to everyone on the website and in the app. You can pause, resume or close it at any time.',
+  approved: 'Next: go through the checklist below, then press “Soft launch” to pilot it by link — or “Publish” to open it to everyone.',
+  soft: 'The pilot is running: only people with the link can take part. Check the pilot answers, then press “Publish to everyone”.',
+  full: 'Published — visible on the website and in the app, open to everyone eligible. You can pause, resume or close it at any time.',
   closed: 'The study is closed. Results and exports stay available.',
 };
 
@@ -45,18 +46,28 @@ function showPreviewFrame(url, size) {
   bar.appendChild(close); wrap.appendChild(bar); wrap.appendChild(frame); document.body.appendChild(wrap); close.focus();
 }
 
-export function LaunchPlan({ e, reload, saved }) {
+export function LaunchPlan({ e, me, reload, saved, onEditLanguage }) {
+  const admin = me?.role === 'admin';
+  // The target and "close at the target" belong to the protocol: an admin (or anyone, in a draft) changes them here with a normal save.
+  const canProtocol = admin || e.status === 'draft';
+  const autoClose = e.design?.settings?.autoClose !== false;
   const { data: checks, reload: recheck } = useLoad(`/experiments/${e.id}/checks`);
-  const blank = { scientific_title: e.scientific_title ?? '', eligibility: e.eligibility ?? '', duration_text: e.duration_text ?? '', planned_soft_on: e.planned_soft_on ?? '', planned_full_on: e.planned_full_on ?? '', planned_close_on: e.planned_close_on ?? '', announce_upcoming: !!e.announce_upcoming };
+  const blank = { scientific_title: e.scientific_title ?? '', eligibility: e.eligibility ?? '', duration_text: e.duration_text ?? '', planned_soft_on: e.planned_soft_on ?? '', planned_full_on: e.planned_full_on ?? '', planned_close_on: e.planned_close_on ?? '', announce_upcoming: !!e.announce_upcoming, target_n: String(e.target_n), autoClose };
   const [plan, setPlan] = useState(blank);
   const [busy, setBusy] = useState('');
   useEffect(() => { setPlan(blank); recheck(); }, [e.updated_at, e.status, saved]);
   const dirty = JSON.stringify(plan) !== JSON.stringify(blank);
   const set = (p) => setPlan({ ...plan, ...p });
-  const closed = e.status === 'closed';
+  const closed = e.status === 'closed' && !admin;
   const save = async () => {
     setBusy('plan');
-    const r = await api('PUT', `/experiments/${e.id}/plan`, { ...plan, planned_soft_on: plan.planned_soft_on || null, planned_full_on: plan.planned_full_on || null, planned_close_on: plan.planned_close_on || null });
+    const { target_n, autoClose: ac, ...rest } = plan;
+    if (canProtocol && (Number(target_n) !== e.target_n || ac !== autoClose)) {
+      const settings = { ...(e.design.settings || {}) }; if (ac) delete settings.autoClose; else settings.autoClose = false;
+      const p = await api('PUT', `/experiments/${e.id}`, { ...(Number(target_n) !== e.target_n ? { target_n: Number(target_n) } : {}), ...(ac !== autoClose ? { design: { ...e.design, settings } } : {}) });
+      if (!p.ok) { setBusy(''); return toast(p.data?.fields?.includes('target_n') ? 'The target must be a whole number of at least 10.' : errText(p), 'bad'); }
+    }
+    const r = await api('PUT', `/experiments/${e.id}/plan`, { ...rest, planned_soft_on: plan.planned_soft_on || null, planned_full_on: plan.planned_full_on || null, planned_close_on: plan.planned_close_on || null });
     setBusy('');
     if (!r.ok) return toast(r.data?.message ?? (r.data?.fields?.includes('planned_dates') ? 'The planned dates must be in order: soft launch, full launch, close.' : errText(r)), 'bad');
     toast('Plan saved'); reload();
@@ -77,13 +88,14 @@ export function LaunchPlan({ e, reload, saved }) {
       <div class="split">
         <section class="card"><div class="card__head"><h2>Plan</h2><span class="muted" style="font-size:12.5px">Can be changed at any time; every change is in the History</span></div>
           <div class="card__pad stack">
-            <div class="notice notice--info" style="margin:0"><Icon name="info" size={16} /><span><strong>Dates are plans, not automation.</strong> Nothing launches, pauses or closes by itself on these dates — the study moves only when you press a button. (The one automatic step: it closes when the target number of responses is reached.)</span></div>
+            <div class="notice notice--info" style="margin:0"><Icon name="info" size={16} /><span><strong>Dates are plans, not automation.</strong> Nothing launches, pauses or closes by itself on these dates — the study moves only when you press a button.{plan.autoClose ? ' (The one automatic step: it closes when the target number of responses is reached — switch that off below for a target of “at least”.)' : ' This study does not close by itself at the target either.'}</span></div>
             <div class="grid grid--4" style="gap:12px">
               <Field label="Planned soft launch"><input class="input" type="date" disabled={closed} value={plan.planned_soft_on} onInput={(x) => set({ planned_soft_on: x.currentTarget.value })} /></Field>
               <Field label="Planned full launch"><input class="input" type="date" disabled={closed} value={plan.planned_full_on} onInput={(x) => set({ planned_full_on: x.currentTarget.value })} /></Field>
               <Field label="Planned close"><input class="input" type="date" disabled={closed} value={plan.planned_close_on} onInput={(x) => set({ planned_close_on: x.currentTarget.value })} /></Field>
-              <Field label="Target responses" hint={e.status === 'draft' ? 'Change it on the Protocol tab.' : 'Part of the protocol: change it with Edit.'}><input class="input" disabled value={e.target_n} /></Field>
+              <Field label={plan.autoClose ? 'Target responses' : 'Target: at least'} hint={canProtocol ? undefined : 'Part of the protocol: change it with Edit.'}><input class="input" type="number" min="10" disabled={!canProtocol} value={plan.target_n} onInput={(x) => set({ target_n: x.currentTarget.value })} /></Field>
             </div>
+            <label class="check"><input type="checkbox" disabled={!canProtocol} checked={plan.autoClose} onChange={(x) => set({ autoClose: x.currentTarget.checked })} /><span><strong>Close automatically when the target is reached</strong> — {plan.autoClose ? `the study closes by itself at ${Number(plan.target_n).toLocaleString('en')} responses.` : `off: the target means “at least ${Number(plan.target_n).toLocaleString('en')}”. The study keeps collecting answers until you close it.`}</span></label>
             <label class="check"><input type="checkbox" disabled={closed} checked={plan.announce_upcoming} onChange={(x) => set({ announce_upcoming: x.currentTarget.checked })} /><span><strong>Announce as upcoming</strong> — show the study on the website’s Research page and in the app as “Upcoming”, with its title, description, who can take part, the duration and the planned full-launch date. The questions are never shown, and nobody can take part until the full launch.</span></label>
             {upcomingPublic && !plan.planned_full_on && <p class="muted" style="font-size:12.5px; margin:0">No planned full-launch date yet: the public card will say “Opening date to be announced”.</p>}
             <Field label="Who can take part" hint="One sentence, shown on the study’s card and on its first screen."><input class="input" maxLength={300} disabled={closed} value={plan.eligibility} onInput={(x) => set({ eligibility: x.currentTarget.value })} /></Field>
@@ -96,16 +108,17 @@ export function LaunchPlan({ e, reload, saved }) {
           </div>
         </section>
 
-        <section class="card"><div class="card__head"><h2>Pre-launch checks</h2>{checks && <span class={`tag${checks.blocking ? '' : ' tag--ok'}`}>{checks.blocking ? `${checks.blocking} to do` : 'All done'}</span>}</div>
+        <section class="card"><div class="card__head"><h2>Pre-launch checks</h2>{checks && <span class={`tag${checks.blocking ? '' : checks.ownerOpen ? ' tag--warn' : ' tag--ok'}`}>{checks.blocking ? `${checks.blocking} to do` : checks.ownerOpen ? `${checks.ownerOpen} not confirmed` : 'All done'}</span>}</div>
           {!checks ? <Loading rows={6} /> : <div class="card__pad stack" style="gap:14px">
             <ul class="lp-checks">{checks.items.filter((i) => !i.id.startsWith('owner:')).map((i) => <li class={`lp-check lp-check--${i.level}`}><span class="lp-check__i" aria-hidden="true">{{ ok: '✓', todo: '!', warn: '○', info: 'i' }[i.level]}</span><span><span class="sr">{{ ok: 'Done: ', todo: 'To do: ', warn: 'Recommended: ', info: 'Note: ' }[i.level]}</span>{i.text}{i.hint && <small>{i.hint}</small>}</span></li>)}</ul>
-            {checks.checklist.length > 0 && <fieldset class="lp-owner"><legend>Only you can confirm these — all must be ticked before any launch</legend>
+            {checks.checklist.length > 0 && <fieldset class="lp-owner"><legend>{checks.advisory ? 'Only you can confirm these — recommended before any launch (as admin you can publish anyway)' : 'Only you can confirm these — all must be ticked before any launch'}</legend>
               {checks.checklist.map((it) => <label class={`check lp-owner__item${it.done ? ' is-done' : ''}`}><input type="checkbox" checked={it.done} disabled={busy === it.id || closed} onChange={(x) => tick(it.id, x.currentTarget.checked)} /><span>{it.text}{it.done && <small>Confirmed by {it.by} on {fmtDate(it.at)}</small>}</span></label>)}
             </fieldset>}
             <p class="muted" style="font-size:12.5px; margin:0">The platform checks the design and the process. Ethics approval, data protection and permissions are your responsibility; ticking a box records your name and the date in the study’s History.</p>
           </div>}
         </section>
       </div>
+      <LanguagesPanel e={e} me={me} reload={() => { recheck(); reload(); }} onEdit={onEditLanguage} />
     </div>
   );
 }

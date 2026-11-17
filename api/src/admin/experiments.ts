@@ -20,6 +20,7 @@ import { loadPrompt } from '../ai/llm.js';
 import { TEMPLATES } from '../experiments/templates.js';
 import { funnelScreens } from '../experiments/funnel.js';
 import { codebookRows } from '../experiments/codebook.js';
+import { LANGS, UNREVIEWED, isLang, flagStale, languageStatus, textItems, type Lang, type Translations } from '../experiments/i18n.js';
 
 /** Recruitment links: each gets its own code, so you can see which channel brought respondents. */
 const SOURCES: [string, string][] = [['newsletter', 'Weekly Newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']];
@@ -69,6 +70,7 @@ type ChecklistItem = { id: string; text: string; done: boolean; by: string | nul
 const checklist = (e: any): ChecklistItem[] => (Array.isArray(e.launch_checklist) ? e.launch_checklist : []);
 
 const VERB: Record<string, string> = {
+  reopen: 'reopened an experiment',
   submit: 'sent an experiment for review', return: 'returned an experiment for changes', approve: 'approved an experiment (protocol locked)',
   launch: 'launched an experiment', pause: 'paused an experiment', close: 'closed an experiment',
 };
@@ -86,7 +88,7 @@ export function experimentsAdmin(deps: Deps) {
   app.get('/', async (c) => {
     const { rows } = await db.query<any>(`SELECT e.id, e.slug, e.title, e.status, e.target_n, e.minutes, e.created_by, e.updated_at, e.launched_at, e.closed_at,
         coalesce(e.design->>'format', 'survey') AS format, e.results_public, e.phase, e.protocol_version,
-        e.planned_soft_on::text AS planned_soft_on, e.planned_full_on::text AS planned_full_on, e.planned_close_on::text AS planned_close_on, e.announce_upcoming,
+        e.planned_soft_on::text AS planned_soft_on, e.planned_full_on::text AS planned_full_on, e.planned_close_on::text AS planned_close_on, e.announce_upcoming, (e.design->'settings'->>'autoClose' = 'false') AS at_least,
         jsonb_array_length(e.design->'questions') AS questions, jsonb_array_length(e.design->'conditions') AS versions,
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND NOT r.pilot) AS responses,
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND r.pilot) AS pilot,
@@ -104,15 +106,17 @@ export function experimentsAdmin(deps: Deps) {
     if (body.data.template && !t) return c.json({ error: 'invalid', fields: ['template'] }, 400);
     const s = c.get('staff');
     const base = slugify(body.data.title);
-    const f = t?.fields;
+    const f = t?.fields, t0Title = t?.fields.title;
     const design = f?.design ?? { format: body.data.format ?? 'survey', settings: { profile: false, showResults: true }, conditions: [{ id: 'a', name: 'Version A', intro: '' }], questions: [] };
     for (let i = 0; i < 50; i++) {
       const slug = i ? `${base}-${i + 1}` : base;
       const { rows } = await db.query<{ id: string }>(`INSERT INTO experiments (slug, title, created_by, summary, question, hypotheses, analysis_plan, target_n, minutes, consent_text, thanks_text, design,
-          scientific_title, eligibility, duration_text, language, jurisdictions, launch_checklist)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18::jsonb) ON CONFLICT (slug) DO NOTHING RETURNING id`,
+          scientific_title, eligibility, duration_text, language, jurisdictions, launch_checklist, translations)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18::jsonb,$19::jsonb) ON CONFLICT (slug) DO NOTHING RETURNING id`,
         [slug, body.data.title, s.name, f?.summary ?? '', f?.question ?? '', f?.hypotheses ?? '', f?.analysis_plan ?? '', f?.target_n ?? 300, f?.minutes ?? 5, f?.consent_text ?? '', f?.thanks_text ?? '', JSON.stringify(design),
-          f?.scientific_title ?? '', f?.eligibility ?? '', f?.duration_text ?? '', f?.language ?? 'en', f?.jurisdictions ?? [], JSON.stringify((f?.launch_checklist ?? []).map((i) => ({ ...i, done: false, by: null, at: null })))]);
+          f?.scientific_title ?? '', f?.eligibility ?? '', f?.duration_text ?? '', f?.language ?? 'en', f?.jurisdictions ?? [], JSON.stringify((f?.launch_checklist ?? []).map((i) => ({ ...i, done: false, by: null, at: null }))),
+          // A template's translations belong to its own title; a study created under another title starts with that title untranslated.
+          JSON.stringify(Object.fromEntries(Object.entries(f?.translations ?? {}).map(([l, t]) => [l, { review: t.review || UNREVIEWED, offer: t.offer !== false, texts: Object.fromEntries(Object.entries(t.texts).filter(([k]) => k !== 'title' || body.data.title === t0Title)) }])))]);
       if (rows[0]) {
         await log(rows[0].id, s.name, 'created');
         await audit(deps, s, 'created an experiment', body.data.title);
@@ -137,6 +141,8 @@ export function experimentsAdmin(deps: Deps) {
     const pilot = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1 AND pilot', [e.id])).rows[0]!.n;
     return c.json({ ...out(e), missing: missing(e), events: events.map((x) => ({ ...x, at: iso(x.at) })), responsesByVersion: Object.fromEntries(counts.map((r) => [r.condition, r.n])),
       declined: (await db.query<{ n: number }>('SELECT coalesce(sum(declined), 0)::int AS n FROM experiment_starts WHERE experiment_id = $1', [e.id])).rows[0]!.n,
+      languages: languageStatus(e), translations: undefined, atLeast: normalise(e.design).settings.autoClose === false,
+      publicUrl: `${cfg.publicSiteUrl.replace(/\/$/, '')}/experiments/?s=${e.slug}`, researchUrl: `${cfg.publicSiteUrl.replace(/\/$/, '')}/research/#experiments`,
       amendments, invitation: invitation && { ...invitation, created_at: iso(invitation.created_at), finished_at: iso(invitation.finished_at) }, inviteAudience: audience, pilotResponses: pilot,
       fingerprintOk: e.prereg_hash ? e.prereg_hash === protocolHash(e) : null });
   });
@@ -144,22 +150,132 @@ export function experimentsAdmin(deps: Deps) {
   app.put('/:id', async (c) => {
     const e = await load(c.req.param('id'));
     if (!e) return c.json({ error: 'not_found' }, 404);
-    if (e.status !== 'draft') return c.json({ error: 'draft_locked' }, 409);
+    // An admin has full freedom at every status. Others may only edit drafts (and amend, with a reason, after approval).
+    const st = c.get('staff'), admin = st.role === 'admin';
+    if (e.status !== 'draft' && !admin) return c.json({ error: 'draft_locked' }, 409);
     const body = editSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')), messages: body.error.issues.slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
     const d = { ...body.data } as Record<string, unknown>;
+    if (!['draft', 'review'].includes(e.status)) {
+      // After approval nothing is blocked, and nothing is lost: the save is recorded as an amendment (new protocol version).
+      const changed = Object.keys(d).filter((k) => JSON.stringify(d[k]) !== JSON.stringify(e[k]));
+      if (!changed.length) return c.json({ ok: true, changed: [] });
+      if (d.design) { const clash = await typeClash(e, d.design); if (clash.length) return c.json({ error: 'type_changed', questions: clash, message: `These questions already have answers and cannot change type (delete them and add new ones instead): ${clash.join(', ')}` }, 409); }
+      const responses = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1', [e.id])).rows[0]!.n;
+      const a = await saveAmendment(e, d, changed, `Edited by ${st.name} (admin)`, st);
+      return c.json({ ok: true, amended: true, version: a.version, changed, measuredChange: responses > 0 && changed.includes('design') && measured(e, a.next) });
+    }
     const cols = Object.keys(d);
     if (!cols.length) return c.json({ ok: true });
     const sets = cols.map((k, i) => `${k} = $${i + 2}${k === 'design' ? '::jsonb' : ''}`);
     await db.query(`UPDATE experiments SET ${sets.join(', ')}, updated_at = now() WHERE id = $1`, [e.id, ...cols.map((k) => (k === 'design' ? JSON.stringify(d[k]) : d[k]))]);
-    return c.json({ ok: true });
+    const stale = await markStale(e, { ...e, ...d });
+    return c.json({ ok: true, translationsToCheck: stale });
+  });
+
+  const PROTOCOL = ['title', 'summary', 'question', 'hypotheses', 'analysis_plan', 'target_n', 'minutes', 'jurisdictions', 'consent_text', 'thanks_text', 'design'] as const;
+  /** What changed, in words: every changed text with its wording before and after (for the History). */
+  function describeChanges(before: any, after: any, cols: string[]): string {
+    const cut = (x: unknown) => { const t = String(x ?? ''); return t.length > 160 ? `${t.slice(0, 157)}…` : t; };
+    const lines: string[] = [];
+    for (const k of cols.filter((c) => !['design', 'title', 'summary', 'consent_text', 'thanks_text'].includes(c))) lines.push(`${k}: “${cut(Array.isArray(before[k]) ? before[k].join(', ') : before[k])}” → “${cut(Array.isArray(after[k]) ? after[k].join(', ') : after[k])}”`);
+    const was = new Map(textItems(before).map((i) => [i.key, i.source])), now = new Map(textItems(after).map((i) => [i.key, i.source]));
+    for (const [k, v] of now) if (!was.has(k)) lines.push(`added ${k}: “${cut(v)}”`); else if (was.get(k) !== v) lines.push(`${k}: “${cut(was.get(k))}” → “${cut(v)}”`);
+    for (const [k, v] of was) if (!now.has(k)) lines.push(`removed ${k}: “${cut(v)}”`);
+    if (cols.includes('design') && !lines.some((l) => l.includes('q.') || l.includes('section.') || l.includes('consent.'))) lines.push('design: settings, logic or structure changed (no wording)');
+    return lines.slice(0, 40).join('\n').slice(0, 6000);
+  }
+  /** Does the change touch what respondents are asked (wording, options, scale points, features and levels)? */
+  const measured = (before: any, after: any) => JSON.stringify(normalise(before.design).questions) !== JSON.stringify(normalise(after.design).questions) || JSON.stringify(normalise(before.design).conditions) !== JSON.stringify(normalise(after.design).conditions);
+
+  /** Saves a change to an approved (or fielded) study as a new protocol version: fingerprint recomputed, the previous protocol and fingerprint kept. */
+  async function saveAmendment(e: any, ch: Record<string, unknown>, cols: string[], reason: string, s: { id: string; name: string }) {
+    const previous = { ...Object.fromEntries(PROTOCOL.map((k) => [k, e[k]])), prereg_hash: e.prereg_hash ?? null };
+    const next = { ...e, ...ch };
+    const hash = protocolHash(next);
+    const version = e.protocol_version + 1;
+    const sets = cols.map((k, i) => `${k} = $${i + 2}${k === 'design' ? '::jsonb' : ''}`);
+    await db.query(`UPDATE experiments SET ${sets.join(', ')}, protocol_version = ${version}, prereg_hash = CASE WHEN prereg_hash IS NULL THEN NULL ELSE '${hash}' END, updated_at = now() WHERE id = $1`,
+      [e.id, ...cols.map((k) => (k === 'design' ? JSON.stringify(ch[k]) : ch[k]))]);
+    await db.query(`INSERT INTO experiment_amendments (experiment_id, version, reason, fingerprint, previous, changed, amended_by) VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7)`,
+      [e.id, version, reason, hash, JSON.stringify(previous), cols, s.name]);
+    await markStale(e, next);
+    await log(e.id, s.name, 'amend', `Version ${version}: ${reason}\n${describeChanges(e, next, cols)}${e.prereg_hash ? `\nFingerprint ${String(e.prereg_hash).slice(0, 16)}… → ${hash.slice(0, 16)}…` : ''}`);
+    await audit(deps, s, 'amended an experiment', e.title, { version, changed: cols });
+    return { version, hash, next };
+  }
+  /** Question ids that already have answers must keep their type, or old answers could no longer be read. Everything else may change. */
+  async function typeClash(e: any, design: unknown): Promise<string[]> {
+    const has = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1', [e.id])).rows[0]!.n;
+    if (!has) return [];
+    const after = normalise(design);
+    return normalise(e.design).questions.filter((q) => after.questions.some((x) => x.id === q.id && x.type !== q.type)).map((q) => q.id);
+  }
+
+  /** When a source text changes, its translations are flagged "source changed — check translation" (they are kept, not removed). */
+  async function markStale(before: any, after: any): Promise<string[]> {
+    const { translations, flagged } = flagStale(before, { ...after, translations: before.translations });
+    if (flagged.length && Object.keys(translations).length) await db.query('UPDATE experiments SET translations = $2::jsonb WHERE id = $1', [before.id, JSON.stringify(translations)]);
+    return flagged;
+  }
+
+  // ------------------------------------------------------------ languages
+  /** One language for the editor: every respondent-facing text with its source, its translation and whether the source changed since. */
+  app.get('/:id/translations/:lang', async (c) => {
+    const e = await load(c.req.param('id')); const lang = c.req.param('lang');
+    if (!e || !isLang(lang) || lang === e.language) return c.json({ error: 'not_found' }, 404);
+    const t = (e.translations as Translations)[lang];
+    const stale = new Set(t?.stale ?? []);
+    return c.json({ language: lang, name: LANGS[lang], status: languageStatus(e).find((l) => l.code === lang) ?? null,
+      items: textItems(e).map((i) => ({ ...i, text: t?.texts?.[i.key] ?? '', stale: stale.has(i.key) })) });
+  });
+  /** Saves translated texts (only the keys sent). Saving a text clears its "source changed" flag. Allowed until the study is closed; logged. */
+  app.put('/:id/translations/:lang', async (c) => {
+    const e = await load(c.req.param('id')); const lang = c.req.param('lang');
+    if (!e || !isLang(lang) || lang === e.language) return c.json({ error: 'not_found' }, 404);
+    if (e.status === 'closed' && c.get('staff').role !== 'admin') return c.json({ error: 'wrong_status', status: e.status }, 409);
+    const body = z.object({ texts: z.record(z.string().max(80), z.string().max(4000)) }).strict().safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'invalid' }, 400);
+    const keys = new Set(textItems(e).map((i) => i.key)), unknown = Object.keys(body.data.texts).filter((k) => !keys.has(k));
+    if (unknown.length) return c.json({ error: 'invalid', fields: unknown.slice(0, 10), message: 'Unknown text keys' }, 400);
+    const all = (e.translations ?? {}) as Translations;
+    const t = all[lang] ?? { review: UNREVIEWED, offer: true, texts: {}, stale: [] };
+    const changed = Object.keys(body.data.texts).filter((k) => (t.texts[k] ?? '') !== body.data.texts[k]!.trim());
+    for (const k of Object.keys(body.data.texts)) { t.texts[k] = body.data.texts[k]!.trim(); if (!t.texts[k]) delete t.texts[k]; }
+    t.stale = (t.stale ?? []).filter((k) => !(k in body.data.texts));
+    const s = c.get('staff');
+    // A reviewed language that is edited by hand stays reviewed only if the reviewer says so again.
+    if (changed.length && t.review === 'reviewed') Object.assign(t, { review: `edited after review by ${t.reviewed_by ?? 'a reviewer'}; not re-reviewed`, reviewed_by: null, reviewed_at: null });
+    all[lang] = t;
+    await db.query('UPDATE experiments SET translations = $2::jsonb, updated_at = now() WHERE id = $1', [e.id, JSON.stringify(all)]);
+    if (changed.length) { await log(e.id, s.name, 'translation', `${LANGS[lang]}: ${changed.length} ${changed.length === 1 ? 'text' : 'texts'} changed (${changed.slice(0, 6).join(', ')}${changed.length > 6 ? ', …' : ''})`); await audit(deps, s, 'edited a study translation', `${e.title} · ${LANGS[lang]}`, { changed: changed.length }); }
+    return c.json({ ok: true, changed, status: languageStatus({ ...e, translations: all }).find((l) => l.code === lang) });
+  });
+  /** The owner's switches per language: offer it to respondents; mark it as reviewed (recorded with name and date). */
+  app.post('/:id/languages/:lang', async (c) => {
+    const e = await load(c.req.param('id')); const lang = c.req.param('lang');
+    if (!e || !isLang(lang) || lang === e.language) return c.json({ error: 'not_found' }, 404);
+    const body = z.object({ offer: z.boolean().optional(), reviewed: z.boolean().optional() }).strict().safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'invalid' }, 400);
+    const all = (e.translations ?? {}) as Translations, t = all[lang];
+    if (!t) return c.json({ error: 'not_found' }, 404);
+    const s = c.get('staff');
+    if (body.data.offer !== undefined && body.data.offer !== (t.offer !== false)) { t.offer = body.data.offer; await log(e.id, s.name, 'language', `${LANGS[lang]}: ${t.offer ? 'offered to respondents' : 'no longer offered to respondents'}`); }
+    if (body.data.reviewed !== undefined) {
+      if (body.data.reviewed && !languageStatus(e).find((l) => l.code === lang)?.complete) return c.json({ error: 'incomplete' }, 409);
+      Object.assign(t, body.data.reviewed ? { review: 'reviewed', reviewed_by: s.name, reviewed_at: new Date().toISOString() } : { review: UNREVIEWED, reviewed_by: null, reviewed_at: null });
+      await log(e.id, s.name, 'language', `${LANGS[lang]}: ${body.data.reviewed ? `marked as reviewed by ${s.name}` : 'review mark withdrawn'}`);
+    }
+    await db.query('UPDATE experiments SET translations = $2::jsonb, updated_at = now() WHERE id = $1', [e.id, JSON.stringify(all)]);
+    await audit(deps, s, 'changed a study language', `${e.title} · ${LANGS[lang]}`);
+    return c.json({ ok: true, languages: languageStatus({ ...e, translations: all }) });
   });
 
   /** The plan: planned dates (plans only — nothing launches by itself), who can take part, and whether to announce it as upcoming. */
   app.put('/:id/plan', async (c) => {
     const e = await load(c.req.param('id'));
     if (!e) return c.json({ error: 'not_found' }, 404);
-    if (e.status === 'closed') return c.json({ error: 'wrong_status', status: e.status }, 409);
+    if (e.status === 'closed' && c.get('staff').role !== 'admin') return c.json({ error: 'wrong_status', status: e.status }, 409);
     const body = planSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')) }, 400);
     const d = body.data as Record<string, unknown>;
@@ -206,7 +322,14 @@ export function experimentsAdmin(deps: Deps) {
     for (const q of cj) items.push({ id: `conjoint:${q.id}`, level: 'info', text: `Choice game “${q.id}”: ${q.attributes!.length} features (${q.attributes!.map((a) => a.levels.length).join(' × ')} levels), ${q.tasks} choices per person; levels drawn independently with equal probability; feature order ${q.randomizeAttributes ? 'drawn once per person and kept' : 'fixed'}; what was shown is stored with every choice` });
     const cond = d.questions.filter((q) => q.showIf);
     if (cond.length) items.push({ id: 'logic', level: 'info', text: `Conditional questions: ${cond.map((q) => `“${q.id}” only if “${q.showIf!.question}” is ${q.showIf!.codes?.join(' or ') ?? 'in range'}`).join('; ')}` });
-    items.push({ id: 'language', level: 'info', text: `Language: ${e.language === 'en' ? 'English' : e.language} only. The platform does not translate studies.` });
+    items.push({ id: 'language', level: 'info', text: `Source language: ${LANGS[e.language as Lang] ?? e.language}. Offered to respondents: ${languageStatus(e).filter((l) => l.offered).map((l) => l.name).join(', ')}. Answers are stored as the same codes in every language.` });
+    for (const l of languageStatus(e).filter((x) => !x.source)) {
+      if (l.offer && !l.complete) items.push({ id: `lang:${l.code}`, level: 'warn', text: `${l.name} is switched on but not complete (${l.missing.length} ${l.missing.length === 1 ? 'text' : 'texts'} missing): it is NOT offered to respondents`, hint: 'Complete it with the language switcher on the Protocol and Design tabs.' });
+      else if (l.offered && !l.reviewed) items.push({ id: `lang:${l.code}`, level: 'warn', text: `${l.name} is offered to respondents but not reviewed (${l.review})`, hint: 'Forward–back translation or review by a native-speaking researcher is standard before cross-country fielding. Mark it as reviewed, or switch it off, on the Launch plan tab.' });
+      else if (l.offered) items.push({ id: `lang:${l.code}`, level: 'ok', text: `${l.name}: complete, reviewed by ${l.reviewed_by}` });
+      if (l.offered && l.stale.length) items.push({ id: `lang-stale:${l.code}`, level: 'warn', text: `${l.name}: the source text of ${l.stale.length} ${l.stale.length === 1 ? 'item' : 'items'} changed after translation`, hint: 'Check those translations (they are marked in the editor).' });
+    }
+    if (d.settings.autoClose === false) items.push({ id: 'target', level: 'info', text: `Target: at least ${e.target_n.toLocaleString('en')} responses. The study does not close by itself when the target is reached — you close it.` });
     add('eligibility', !!e.eligibility, 'Who can take part is stated', 'Add it under Plan.', 'warn');
     add('preview', !!e.preview_key, 'A preview link exists (so the study has been tried as a respondent sees it)', 'Create one on the Preview & share tab and go through the whole study on a computer and a phone.', 'warn');
     add('dates', !!(e.planned_soft_on && e.planned_full_on), 'Planned soft-launch and full-launch dates are set', 'Set them under Plan. They are plans only: nothing launches by itself.', 'warn');
@@ -216,9 +339,12 @@ export function experimentsAdmin(deps: Deps) {
     add('approval', approved, approved ? `Approved by ${e.approved_by} (a second person); the protocol is locked` : e.status === 'review' ? 'Waiting for a second person to approve it' : 'Not yet sent for review',
       e.status === 'review' ? 'The person who sent it for review cannot approve it (four-eyes rule).' : 'Send it for review; a second person approves and the protocol is locked.');
     if (e.prereg_hash) add('fingerprint', e.prereg_hash === protocolHash(e), 'The protocol matches its fingerprint', 'The protocol was changed outside the amendment process. Do not launch; duplicate and re-approve.');
-    const ownerOpen = list.filter((x) => !x.done).length;
-    return c.json({ items, checklist: list, ownerOpen, blocking: items.filter((i) => i.level === 'todo').length,
-      readyToLaunch: e.status === 'approved' && ownerOpen === 0 && e.prereg_hash === protocolHash(e) });
+    const ownerOpen = list.filter((x) => !x.done).length, admin = c.get('staff').role === 'admin';
+    if (e.approved_by && e.approved_by === e.submitted_by) items.push({ id: 'four_eyes', level: 'warn', text: 'Approved by the same person who sent it for review', hint: 'Recommended: have a second person review before publishing.' });
+    // For an admin the owner's confirmations advise but do not block ("Publish anyway").
+    if (admin) for (const i of items) if (i.id.startsWith('owner:') && i.level === 'todo') i.level = 'warn';
+    return c.json({ items, checklist: list, ownerOpen, advisory: admin, blocking: items.filter((i) => i.level === 'todo').length,
+      readyToLaunch: e.status === 'approved' && (ownerOpen === 0 || admin) && e.prereg_hash === protocolHash(e) });
   });
 
   /** Status changes. Each checks where the study is now, who may do it, and logs the step. */
@@ -246,13 +372,24 @@ export function experimentsAdmin(deps: Deps) {
   transition('return', ['review'], 'draft', (_e, _s, note) => (note ? null : Response.json({ error: 'reason_required' }, { status: 400 })));
   transition('approve', ['review'], 'approved', async (e, s) => {
     // Four-eyes rule: the person who submitted a study cannot approve it.
-    if (e.submitted_by === s.name) return Response.json({ error: 'second_person_required' }, { status: 403 });
+    // …except an admin, for whom a second reviewer is a recommendation (the History says when they approved their own study).
+    const own = e.submitted_by === s.name;
+    if (own && (s as { role?: string }).role !== 'admin') return Response.json({ error: 'second_person_required' }, { status: 403 });
     await db.query('UPDATE experiments SET approved_by = $2, approved_at = now(), prereg_hash = $3 WHERE id = $1', [e.id, s.name, protocolHash(e)]);
+    if (own) await log(e.id, s.name, 'note', 'Approved by the same person who sent it for review (admin). Recommended: have a second person review before publishing.');
     return null;
   });
   // ------------------------------------------------------------ launching
   const announceSchema = z.object({ email: z.boolean().default(false), banner: z.boolean().default(false), news: z.boolean().default(false) }).strict();
-  const launchSchema = z.object({ mode: z.enum(['soft', 'full']).default('full'), announce: announceSchema.default({ email: false, banner: false, news: false }), note: z.string().trim().max(2000).optional() }).strict();
+  const launchSchema = z.object({ mode: z.enum(['soft', 'full']).default('full'), announce: announceSchema.default({ email: false, banner: false, news: false }), note: z.string().trim().max(2000).optional(), anyway: z.boolean().optional() }).strict();
+  /** The owner's checklist: blocks a launch for everyone except an admin who confirms "anyway" (recorded in the History). */
+  async function checklistGate(e: any, s: { name: string; role?: string }, anyway: boolean | undefined): Promise<Response | null> {
+    const open = checklist(e).filter((x) => !x.done);
+    if (!open.length) return null;
+    if (s.role !== 'admin' || !anyway) return Response.json({ error: 'checklist_open', open: open.map((x) => x.text), canOverride: s.role === 'admin' }, { status: 409 });
+    await log(e.id, s.name, 'note', `Launched with ${open.length} unconfirmed checklist ${open.length === 1 ? 'item' : 'items'}: ${open.map((x) => x.id).join(', ')}`);
+    return null;
+  }
 
   /** Full launch: listed on the Research page, plus the announcements chosen (e-mail to subscribers, pop-up, news item). */
   async function goFull(e: any, staff: { name: string }, announce: z.infer<typeof announceSchema>) {
@@ -276,9 +413,9 @@ export function experimentsAdmin(deps: Deps) {
     }
     if (e.status !== 'approved') return c.json({ error: 'wrong_status', status: e.status }, 409);
     if (e.prereg_hash !== protocolHash(e)) return c.json({ error: 'protocol_changed' }, 409);
-    // The owner's checklist (ethics approval, data protection …) must be fully confirmed before any launch, pilot included.
-    const open = checklist(e).filter((x) => !x.done);
-    if (open.length) return c.json({ error: 'checklist_open', open: open.map((x) => x.text) }, 409);
+    // The owner's checklist (ethics approval, data protection …): confirmed before any launch, pilot included — advisory for an admin.
+    const gate = await checklistGate(e, s, body.data.anyway);
+    if (gate) return gate;
     if (body.data.mode === 'soft') {
       await db.query(`UPDATE experiments SET status = 'live', phase = 'soft', launched_at = COALESCE(launched_at, now()), soft_launched_at = now(), updated_at = now() WHERE id = $1`, [e.id]);
       await log(e.id, s.name, 'launch', 'Soft launch (pilot): reachable only by its link; not listed or announced. Pilot answers are kept apart.');
@@ -292,13 +429,13 @@ export function experimentsAdmin(deps: Deps) {
     const e = await load(c.req.param('id'));
     if (!e) return c.json({ error: 'not_found' }, 404);
     if (e.status !== 'live' || e.phase !== 'soft') return c.json({ error: 'wrong_status', status: e.status }, 409);
-    const body = z.object({ announce: announceSchema.default({ email: false, banner: false, news: false }), pilot: z.enum(['keep', 'discard']).default('keep') }).strict().safeParse((await readJson(c)) ?? {});
+    const body = z.object({ announce: announceSchema.default({ email: false, banner: false, news: false }), pilot: z.enum(['keep', 'discard']).default('keep'), anyway: z.boolean().optional() }).strict().safeParse((await readJson(c)) ?? {});
     if (!body.success) return c.json({ error: 'invalid' }, 400);
     const s = c.get('staff');
     const last = (await db.query<{ amended_by: string }>('SELECT amended_by FROM experiment_amendments WHERE experiment_id = $1 ORDER BY version DESC LIMIT 1', [e.id])).rows[0];
-    if (last && last.amended_by === s.name) return c.json({ error: 'second_person_required' }, 403);
-    const open = checklist(e).filter((x) => !x.done);
-    if (open.length) return c.json({ error: 'checklist_open', open: open.map((x) => x.text) }, 409);
+    if (last && last.amended_by === s.name && s.role !== 'admin') return c.json({ error: 'second_person_required' }, 403);
+    const gate = await checklistGate(e, s, body.data.anyway);
+    if (gate) return gate;
     if (body.data.pilot === 'discard') {
       const n = (await db.query('DELETE FROM experiment_responses WHERE experiment_id = $1 AND pilot RETURNING id', [e.id])).rows.length;
       await log(e.id, s.name, 'pilot-discarded', `${n} pilot answers deleted before the full launch`);
@@ -312,35 +449,31 @@ export function experimentsAdmin(deps: Deps) {
   app.post('/:id/amend', async (c) => {
     const e = await load(c.req.param('id'));
     if (!e) return c.json({ error: 'not_found' }, 404);
-    if (!['approved', 'live', 'paused'].includes(e.status)) return c.json({ error: 'wrong_status', status: e.status }, 409);
+    if (!['approved', 'live', 'paused'].includes(e.status) && !(e.status === 'closed' && c.get('staff').role === 'admin')) return c.json({ error: 'wrong_status', status: e.status }, 409);
     const body = z.object({ reason: z.string().trim().min(10).max(2000), changes: editSchema }).strict().safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')), messages: body.error.issues.slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
     const ch = body.data.changes as Record<string, unknown>;
     const cols = Object.keys(ch).filter((k) => JSON.stringify(ch[k]) !== JSON.stringify(e[k]));
     if (!cols.length) return c.json({ error: 'no_changes' }, 400);
     // A live study keeps its versions and question ids, so answers before and after the change stay comparable.
-    if (ch.design && e.status !== 'approved') {
+    if (ch.design && e.status !== 'approved' && c.get('staff').role !== 'admin') {
       const before = normalise(e.design), after = normalise(ch.design);
       const gone = before.conditions.filter((v) => !after.conditions.some((x) => x.id === v.id)).map((v) => v.name);
       const lost = before.questions.filter((q) => !after.questions.some((x) => x.id === q.id && x.type === q.type)).map((q) => q.id);
       if (gone.length || lost.length) return c.json({ error: 'incompatible_change', detail: { versions: gone, questions: lost } }, 409);
     }
     const s = c.get('staff');
-    const previous = Object.fromEntries(['title', 'summary', 'question', 'hypotheses', 'analysis_plan', 'target_n', 'minutes', 'consent_text', 'thanks_text', 'design'].map((k) => [k, e[k]]));
-    const next = { ...e, ...ch };
-    const hash = protocolHash(next);
-    const version = e.protocol_version + 1;
-    const sets = cols.map((k, i) => `${k} = $${i + 2}${k === 'design' ? '::jsonb' : ''}`);
-    await db.query(`UPDATE experiments SET ${sets.join(', ')}, protocol_version = ${version}, prereg_hash = CASE WHEN prereg_hash IS NULL THEN NULL ELSE '${hash}' END, updated_at = now() WHERE id = $1`,
-      [e.id, ...cols.map((k) => (k === 'design' ? JSON.stringify(ch[k]) : ch[k]))]);
-    await db.query(`INSERT INTO experiment_amendments (experiment_id, version, reason, fingerprint, previous, changed, amended_by) VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7)`,
-      [e.id, version, body.data.reason, hash, JSON.stringify(previous), cols, s.name]);
-    await log(e.id, s.name, 'amend', `Version ${version}: ${body.data.reason}`);
-    await audit(deps, s, 'amended an experiment', e.title, { version, changed: cols });
+    const { version } = await saveAmendment(e, ch, cols, body.data.reason, s);
     return c.json({ ok: true, version, changed: cols });
   });
   transition('pause', ['live'], 'paused');
   transition('close', ['live', 'paused', 'approved'], 'closed', async (e) => { await db.query('UPDATE experiments SET closed_at = now() WHERE id = $1', [e.id]); return null; });
+  /** Admin only: reopen a closed study. It comes back paused (nobody can start yet); "Resume" opens it. */
+  transition('reopen', ['closed'], 'paused', async (e, s) => {
+    if ((s as { role?: string }).role !== 'admin') return Response.json({ error: 'not_allowed' }, { status: 403 });
+    await db.query(`UPDATE experiments SET closed_at = NULL, phase = COALESCE(phase, 'full') WHERE id = $1`, [e.id]);
+    return null;
+  });
 
   app.post('/:id/duplicate', async (c) => {
     const e = await load(c.req.param('id'));
@@ -349,10 +482,11 @@ export function experimentsAdmin(deps: Deps) {
     const title = `${e.title} (new version)`.slice(0, 140);
     for (let i = 2; i < 60; i++) {
       const { rows } = await db.query<{ id: string }>(`INSERT INTO experiments (slug, title, summary, question, hypotheses, analysis_plan, target_n, minutes, jurisdictions, consent_text, thanks_text, design, created_by,
-          scientific_title, eligibility, duration_text, language, launch_checklist)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18::jsonb) ON CONFLICT (slug) DO NOTHING RETURNING id`,
+          scientific_title, eligibility, duration_text, language, launch_checklist, translations)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,$16,$17,$18::jsonb,$19::jsonb) ON CONFLICT (slug) DO NOTHING RETURNING id`,
         [`${e.slug.replace(/-v\d+$/, '')}-v${i}`, title, e.summary, e.question, e.hypotheses, e.analysis_plan, e.target_n, e.minutes, e.jurisdictions, e.consent_text, e.thanks_text, JSON.stringify(e.design), s.name,
-          e.scientific_title, e.eligibility, e.duration_text, e.language, JSON.stringify(checklist(e).map((x) => ({ id: x.id, text: x.text, done: false, by: null, at: null })))]);
+          e.scientific_title, e.eligibility, e.duration_text, e.language, JSON.stringify(checklist(e).map((x) => ({ id: x.id, text: x.text, done: false, by: null, at: null }))),
+          JSON.stringify(Object.fromEntries(Object.entries((e.translations ?? {}) as Translations).map(([l, t]) => [l, { ...t, texts: Object.fromEntries(Object.entries(t!.texts).filter(([k]) => k !== 'title')) }])))]);
       if (rows[0]) {
         await log(rows[0].id, s.name, 'created', `copied from ${e.slug}`);
         await audit(deps, s, 'duplicated an experiment', e.title);
@@ -373,7 +507,7 @@ export function experimentsAdmin(deps: Deps) {
 
   // Results: distributions per question and version. Free-text answers are listed (newest first).
   // ------------------------------------------------------------ analysis and fieldwork
-  const respRows = async (id: string) => (await db.query<any>(`SELECT condition, answers, meta, quality, source, code, pilot, protocol_version, submitted_on::text AS submitted_on
+  const respRows = async (id: string) => (await db.query<any>(`SELECT condition, answers, meta, quality, source, code, pilot, protocol_version, language, submitted_on::text AS submitted_on
     FROM experiment_responses WHERE experiment_id = $1 ORDER BY id DESC`, [id])).rows;
 
   /** Results with statistics. ?clean=1 leaves out flagged responses; ?by=p_age (etc.) breaks results down by a profile question. */
@@ -384,7 +518,8 @@ export function experimentsAdmin(deps: Deps) {
     // Pilot answers are kept apart: shown during the soft launch, left out afterwards unless asked for.
     const pilotWanted = c.req.query('pilot') ? c.req.query('pilot') === '1' : e.phase === 'soft';
     const v = Number(c.req.query('version')) || null;
-    const rows = all.filter((r) => (pilotWanted ? true : !r.pilot) && (!v || r.protocol_version === v));
+    const lang = c.req.query('lang');
+    const rows = all.filter((r) => (pilotWanted ? true : !r.pilot) && (!v || r.protocol_version === v) && (!lang || r.language === lang));
     const by = c.req.query('by');
     // Choice-game effects (AMCE) are only estimated from the minimum number of respondents on — the same threshold as for any public figure.
     const a = analyse(e.design as Design, rows, { clean: c.req.query('clean') === '1', by: by && /^p_[a-z]+$/.test(by) ? by : undefined, amceMin: cfg.registryCellMin });
@@ -392,7 +527,8 @@ export function experimentsAdmin(deps: Deps) {
     const daily: Record<string, number> = {};
     for (const r of rows) daily[r.submitted_on] = (daily[r.submitted_on] ?? 0) + 1;
     return c.json({ ...a, minN: cfg.registryCellMin, findings: keyFindings(a), target: e.target_n, format: normalise(e.design).format, profile: normalise(e.design).settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
-      pilot: { included: pilotWanted, count: all.filter((r) => r.pilot).length }, protocolVersions: versionsUsed, protocolVersion: v });
+      pilot: { included: pilotWanted, count: all.filter((r) => r.pilot).length }, protocolVersions: versionsUsed, protocolVersion: v,
+      languagesUsed: [...new Set(all.map((r) => r.language))].sort().map((code) => ({ code, name: LANGS[code as Lang] ?? code })), language: lang ?? null, atLeast: normalise(e.design).settings.autoClose === false });
   });
 
   /** Fieldwork: starts and completions by version and link, quality flags, pace and quotas. */
@@ -429,7 +565,8 @@ export function experimentsAdmin(deps: Deps) {
       daily: Object.entries(days).sort().map(([day, x]) => ({ day, ...x })),
       pace: { last7, perDay: Math.round((last7 / 7) * 10) / 10, daysToTarget: last7 && remaining ? Math.ceil(remaining / (last7 / 7)) : null },
       scope: scopePilot ? 'pilot' : 'main', declined: (await db.query<{ n: number }>('SELECT coalesce(sum(declined), 0)::int AS n FROM experiment_starts WHERE experiment_id = $1', [e.id])).rows[0]!.n,
-      funnel, breakdowns,
+      funnel, breakdowns, atLeast: d.settings.autoClose === false,
+      byLanguage: languageStatus(e).filter((l) => l.offered || main.some((r) => r.language === l.code)).map((l) => ({ code: l.code, name: l.name, n: main.filter((r) => r.language === l.code).length, reviewed: l.reviewed })),
       // Time is stored in rough bands only, so the median is a band: "between X and Y".
       duration: medianUpTo ? { n: bands.length, fromSec: BANDS[BANDS.indexOf(medianUpTo) - 1] ?? 0, toSec: medianUpTo, plannedMinutes: e.minutes } : null,
       planned: { soft: e.planned_soft_on, full: e.planned_full_on, close: e.planned_close_on },
@@ -469,7 +606,7 @@ export function experimentsAdmin(deps: Deps) {
     const prof = (r: any) => Object.fromEntries(PROFILE.map((q) => [q.id, r.answers[q.id] ? display(q, r.answers[q.id]) : null]));
     return c.json({ total: rows.length, page: p, pageSize: 50, profile: d.settings.profile,
       items: rows.slice((p - 1) * 50, p * 50).map((r) => ({ code: r.code ?? '—', version: vname[r.condition] ?? r.condition, source: r.source ?? 'direct', channel: r.meta?.channel ?? 'web',
-        month: r.submitted_on.slice(0, 7), seconds: r.meta?.durationBucketSec ?? null, quality: r.quality ?? [], profile: prof(r) })) });
+        month: r.submitted_on.slice(0, 7), seconds: r.meta?.durationBucketSec ?? null, quality: r.quality ?? [], language: r.language, profile: prof(r) })) });
   });
 
   app.get('/:id/respondents/:code', async (c) => {
@@ -566,10 +703,10 @@ export function experimentsAdmin(deps: Deps) {
     const rows = (await respRows(e.id)).sort(() => Math.random() - 0.5);
     const vname = Object.fromEntries(d.conditions.map((v) => [v.id, v.name]));
     const respCols = [{ header: 'Respondent', key: 'code', width: 11 }, { header: 'Version', key: 'version', width: 22 }, { header: 'Month', key: 'month', width: 10 },
-      { header: 'Link', key: 'source', width: 12 }, { header: 'Channel', key: 'channel', width: 10 }, { header: 'Time taken (s, rounded)', key: 'dur', width: 12 }, { header: 'Quality flags', key: 'quality', width: 20 }, { header: 'Pilot (1/0)', key: 'pilot', width: 8 }, { header: 'Protocol version', key: 'pv', width: 8 },
+      { header: 'Link', key: 'source', width: 12 }, { header: 'Channel', key: 'channel', width: 10 }, { header: 'Time taken (s, rounded)', key: 'dur', width: 12 }, { header: 'Quality flags', key: 'quality', width: 20 }, { header: 'Pilot (1/0)', key: 'pilot', width: 8 }, { header: 'Protocol version', key: 'pv', width: 8 }, { header: 'Language', key: 'language', width: 9 },
       ...qs.map((q) => ({ header: `${q.id}: ${q.prompt}`.slice(0, 120), key: q.id, width: q.type === 'longtext' ? 60 : 30 }))];
     const responses = rows.map((r) => ({ code: r.code ?? '', version: vname[r.condition] ?? r.condition, month: r.submitted_on.slice(0, 7), source: r.source ?? 'direct', channel: r.meta?.channel ?? '',
-      dur: r.meta?.durationBucketSec ?? '', quality: (r.quality ?? []).join('; '), pilot: r.pilot ? 1 : 0, pv: r.protocol_version, ...Object.fromEntries(qs.map((q) => [q.id, display(q, r.answers[q.id])])) }));
+      dur: r.meta?.durationBucketSec ?? '', quality: (r.quality ?? []).join('; '), pilot: r.pilot ? 1 : 0, pv: r.protocol_version, language: r.language, ...Object.fromEntries(qs.map((q) => [q.id, display(q, r.answers[q.id])])) }));
     const sheets: { name: string; rows: Record<string, unknown>[]; columns: { header: string; key: string; width?: number }[] }[] = [{ name: 'Respondents', rows: responses, columns: respCols }];
     for (const q of d.questions.filter((q) => q.type === 'maxdiff')) {
       sheets.push({ name: `Best-worst ${q.id}`.slice(0, 31), rows: rows.flatMap((r) => ((r.answers[q.id] ?? []) as any[]).map((t, i) => ({ code: r.code, version: vname[r.condition], set: i + 1, items: t.set.join(' '), best: t.best, worst: t.worst }))),
@@ -577,10 +714,10 @@ export function experimentsAdmin(deps: Deps) {
     }
     for (const q of d.questions.filter((q) => q.type === 'conjoint' || q.type === 'cards')) {
       const long = rows.flatMap((r) => ((r.answers[q.id] ?? []) as any[]).flatMap((t, i) => q.type === 'conjoint'
-        ? (['a', 'b'] as const).map((side) => ({ code: r.code, version: vname[r.condition], pilot: r.pilot ? 1 : 0, task: i + 1, profile: side.toUpperCase(), chosen: t.choice === side ? 1 : 0, order: (t.order ?? q.attributes!.map((a) => a.code)).join(' '), ms: t.ms ?? '', ...t[side] }))
+        ? (['a', 'b'] as const).map((side) => ({ code: r.code, version: vname[r.condition], pilot: r.pilot ? 1 : 0, language: r.language, task: i + 1, profile: side.toUpperCase(), chosen: t.choice === side ? 1 : 0, order: (t.order ?? q.attributes!.map((a) => a.code)).join(' '), ms: t.ms ?? '', ...t[side] }))
         : [{ code: r.code, version: vname[r.condition], card: i + 1, answer: t.answer, ms: t.ms ?? '', ...t.levels }]));
       sheets.push({ name: `${q.type === 'conjoint' ? 'Choices' : 'Cards'} ${q.id}`.slice(0, 31), rows: long, columns: [{ header: 'Respondent', key: 'code', width: 11 }, { header: 'Version', key: 'version', width: 20 },
-        ...(q.type === 'conjoint' ? [{ header: 'Pilot (1/0)', key: 'pilot' }, { header: 'Task', key: 'task' }, { header: 'Profile', key: 'profile' }, { header: 'Chosen (1/0)', key: 'chosen' }, { header: 'Feature order shown (codes)', key: 'order', width: 44 }, { header: 'Time for the task (ms)', key: 'ms', width: 14 }] : [{ header: 'Card', key: 'card' }, { header: 'Answer (code)', key: 'answer' }, { header: 'Time (ms)', key: 'ms' }]),
+        ...(q.type === 'conjoint' ? [{ header: 'Pilot (1/0)', key: 'pilot' }, { header: 'Language', key: 'language' }, { header: 'Task', key: 'task' }, { header: 'Profile', key: 'profile' }, { header: 'Chosen (1/0)', key: 'chosen' }, { header: 'Feature order shown (codes)', key: 'order', width: 44 }, { header: 'Time for the task (ms)', key: 'ms', width: 14 }] : [{ header: 'Card', key: 'card' }, { header: 'Answer (code)', key: 'answer' }, { header: 'Time (ms)', key: 'ms' }]),
         ...q.attributes!.map((a) => ({ header: `${a.label} (code)`, key: a.code, width: 18 }))] });
     }
     const a = analyse(d, rows);
@@ -593,7 +730,7 @@ export function experimentsAdmin(deps: Deps) {
       else if (pv.attributes) for (const at of pv.attributes) for (const l of at.levels) summary.push({ q: q.id, prompt: q.prompt, version: pv.name, answer: `${at.label}: ${l.label}`, n: q.type === 'conjoint' ? l.shown : l.cards, pct: q.type === 'conjoint' ? l.pct : l.options?.[0]?.pct, ci: q.type === 'conjoint' ? `${l.lo}–${l.hi} (% chosen)` : `% “${l.options?.[0]?.label}”`, answered: pv.answered });
       else summary.push({ q: q.id, prompt: q.prompt, version: pv.name, answer: 'free text: see Respondents', n: pv.answered, pct: '', ci: '', answered: pv.answered });
     }
-    const codebook = codebookRows(d);
+    const codebook = codebookRows(d, languageStatus(e).filter((l) => l.offered).map((l) => l.code));
     const history = (await db.query<any>(`SELECT at::text AS at, actor, action, note FROM experiment_events WHERE experiment_id = $1 ORDER BY at, id`, [e.id])).rows;
     const col = (header: string, key: string, width?: number) => ({ header, key, width });
     sheets.push(
@@ -618,7 +755,7 @@ export function experimentsAdmin(deps: Deps) {
     const d = normalise(e.design);
     const qs = allQuestions(d).filter((q) => !['info', 'story', 'conjoint', 'cards', 'maxdiff'].includes(q.type));
     const rows = (await respRows(e.id)).sort(() => Math.random() - 0.5);
-    const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'submitted_month', 'source', 'channel', 'duration_bucket_sec', 'flag_speeder', 'flag_straightline', 'flag_same_choice', 'flag_failed_check'];
+    const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'language', 'submitted_month', 'source', 'channel', 'duration_bucket_sec', 'flag_speeder', 'flag_straightline', 'flag_same_choice', 'flag_failed_check'];
     for (const q of qs) {
       if (q.type === 'multi') for (const o of q.options ?? []) cols.push(`${q.id}__${o.code}`);
       else if (q.type === 'ranking') for (const o of q.options ?? []) cols.push(`${q.id}__rank_${o.code}`);
@@ -629,7 +766,7 @@ export function experimentsAdmin(deps: Deps) {
     const cell = (v: unknown) => { const s = v == null ? '' : String(v); return /[",\n\r]|^[=+\-@\t]/.test(s) ? `"${(/^[=+\-@\t]/.test(s) ? "'" : '') + s.replace(/"/g, '""')}"` : s; };
     const lines = rows.map((r) => {
       const fl = r.quality ?? [];
-      const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, flag_same_choice: fl.includes('same_choice') ? 1 : 0, submitted_month: r.submitted_on.slice(0, 7), source: r.source ?? 'direct', channel: r.meta?.channel ?? '', duration_bucket_sec: r.meta?.durationBucketSec ?? '',
+      const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, language: r.language, flag_same_choice: fl.includes('same_choice') ? 1 : 0, submitted_month: r.submitted_on.slice(0, 7), source: r.source ?? 'direct', channel: r.meta?.channel ?? '', duration_bucket_sec: r.meta?.durationBucketSec ?? '',
         flag_speeder: fl.includes('speeder') ? 1 : 0, flag_straightline: fl.includes('straightline') ? 1 : 0, flag_failed_check: fl.includes('failed_check') ? 1 : 0 };
       for (const q of qs) {
         const v = r.answers[q.id];
@@ -654,12 +791,12 @@ export function experimentsAdmin(deps: Deps) {
     if (!games.length) return c.json({ error: 'no_choice_game' }, 404);
     const rows = (await respRows(e.id)).sort(() => Math.random() - 0.5);
     const attrs = [...new Set(games.flatMap((q) => q.attributes!.map((a) => a.code)))];
-    const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'question', 'task', 'profile', 'profile_label', 'chosen', 'task_ms', 'attribute_order', ...attrs, ...attrs.map((a) => `${a}__position`), 'flag_speeder', 'flag_same_choice'];
+    const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'language', 'question', 'task', 'profile', 'profile_label', 'chosen', 'task_ms', 'attribute_order', ...attrs, ...attrs.map((a) => `${a}__position`), 'flag_speeder', 'flag_same_choice'];
     const lines: string[] = [];
     for (const r of rows) for (const q of games) ((r.answers[q.id] ?? []) as any[]).forEach((t, i) => {
       const order: string[] = t.order ?? q.attributes!.map((a) => a.code);
       for (const side of ['a', 'b'] as const) {
-        const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, question: q.id, task: i + 1, profile: side.toUpperCase(),
+        const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, language: r.language, question: q.id, task: i + 1, profile: side.toUpperCase(),
           profile_label: q.profileLabels?.[side] ?? `Profile ${side.toUpperCase()}`, chosen: t.choice === side ? 1 : 0, task_ms: t.ms ?? '', attribute_order: order.join(' '),
           flag_speeder: (r.quality ?? []).includes('speeder') ? 1 : 0, flag_same_choice: (r.quality ?? []).includes('same_choice') ? 1 : 0 };
         for (const a of attrs) { rec[a] = t[side][a] ?? ''; rec[`${a}__position`] = order.indexOf(a) >= 0 ? order.indexOf(a) + 1 : ''; }
@@ -675,7 +812,7 @@ export function experimentsAdmin(deps: Deps) {
     const e = await load(c.req.param('id'));
     if (!e) return c.json({ error: 'not_found' }, 404);
     const cols = ['variable', 'q', 'name', 'type', 'prompt', 'code', 'label'];
-    const lines = codebookRows(normalise(e.design)).map((r) => cols.map((k) => csvCell((r as Record<string, unknown>)[k])).join(','));
+    const lines = codebookRows(normalise(e.design), languageStatus(e).filter((l) => l.offered).map((l) => l.code)).map((r) => cols.map((k) => csvCell((r as Record<string, unknown>)[k])).join(','));
     return c.body([cols.join(','), ...lines].join('\r\n') + '\r\n', 200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-experiment-${e.slug}-codebook.csv"` });
   });
 

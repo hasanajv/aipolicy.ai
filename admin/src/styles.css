@@ -774,3 +774,16 @@ kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--rule)
 .amce__t i.is-base { background: #fff; border-color: var(--muted); }
 .amce__n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .amce__n small { font-weight: 500; color: var(--muted); font-size: 11.5px; }
 @media (max-width: 760px) { .amce__row { grid-template-columns: 1fr; gap: 2px; } .amce__n { text-align: left; } .amce__axis { margin: 0; } }
+
+/* ---------- Experiments Lab: languages ---------- */
+.tag--warn { background: var(--warn-tint); color: #5A3B00; }
+.lang-switch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tr-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; padding: 10px 0; border-top: 1px solid var(--rule-2, var(--rule)); align-items: start; }
+.tr-row:first-of-type { border-top: 0; }
+.tr-src { display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; }
+.tr-dst { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; } .tr-dst .input, .tr-dst .textarea { width: 100%; }
+.tr-row.is-stale .tr-dst .input, .tr-row.is-stale .tr-dst .textarea, .tr-row.is-missing .tr-dst .input, .tr-row.is-missing .tr-dst .textarea { border-color: #B7791F; }
+@media (max-width: 760px) { .tr-row { grid-template-columns: 1fr; } }
+
+.notice--ok { background: #E3EFE6; color: #1F5132; }
+.notice a { color: inherit; font-weight: 700; overflow-wrap: anywhere; }
