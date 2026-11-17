@@ -4,7 +4,7 @@ The staff panel for aipolicy.ai. It is served by the API at **`/admin`**, for ex
 
 ## Areas and roles
 
-The menu follows the institute's four arms. Each person only sees their own part of the work.
+The menu follows aipolicy's four arms. Each person only sees their own part of the work.
 
 | Arm | Area | What you do there | Admin | Analyst | Editor | Advisor |
 | --- | --- | --- | :-: | :-: | :-: | :-: |
@@ -38,7 +38,8 @@ The menu follows the institute's four arms. Each person only sees their own part
    ```bash
    cd api && npm run admin:create -- you@example.org "Your Name"
    ```
-   This prints a temporary password once.
+   This prints a temporary password once. On the production server (Docker) `deploy/setup.sh` does this for you; to
+   repeat it there: `docker compose -f deploy/docker-compose.yml exec api node dist/admin/create-admin.js you@example.org "Your Name"`.
 2. Open `/admin`, sign in, and choose your own password.
 3. Go to **My account** and turn on **two-step sign-in**. Scan the QR code with an authenticator app such as Google Authenticator, Microsoft Authenticator, 1Password or Authy.
 4. Add the rest of the team under **Team**. Each person gets a one-time password; give it to them in person or by phone.

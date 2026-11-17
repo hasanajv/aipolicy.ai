@@ -10,7 +10,8 @@ services:
     env_file: .env
     environment: { HUB_STORAGE_DIR: /app/storage }
     volumes: [hub_storage:/app/storage]   # Intelligence Hub files: monthly archive, verification evidence (same volume as the worker)
-    expose: ["8787"]                      # reachable only through Caddy, never directly from the internet
+    shm_size: 256mb
+    expose: ["8787"]                     # reachable only through Caddy, never directly from the internet
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
@@ -24,6 +25,7 @@ services:
     env_file: .env
     environment: { HUB_STORAGE_DIR: /app/storage }
     volumes: [hub_storage:/app/storage]   # the worker writes the monthly archive here; the API reads it for downloads
+    shm_size: 256mb                       # room for Chromium (Weekly PDF, the Hub verifier's browser); Docker's default 64 MB is tight
     depends_on: { api: { condition: service_healthy } }
   caddy:    # HTTPS for the API domain (and the optional admin domain); certificates renew by themselves
     image: caddy:2.8
@@ -34,12 +36,14 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     depends_on: [api]
-  backup:   # nightly copy of the aipolicy tables at 01:30 UTC into the backups volume, kept 30 days (Supabase keeps its own too)
+  backup:   # nightly at 01:30 UTC into the backups volume: the aipolicy tables (kept 30 days; Supabase keeps its own too)
+            # and the Intelligence Hub files (kept 7 days). Copy both off the server as well: deploy/README.md, Backups.
     image: postgres:17
     restart: unless-stopped
     env_file: .env
     volumes:
       - backups:/backups
+      - hub_storage:/hub:ro
       - ../api/certs:/certs:ro
     entrypoint: ["/bin/sh", "-c"]
     command:
@@ -51,6 +55,9 @@ services:
             f=/backups/aipolicy-$$(date -u +%Y-%m-%d).dump
             if pg_dump --no-owner --no-privileges -n public -Fc -f "$$f.tmp" "$$DATABASE_URL"; then mv "$$f.tmp" "$$f" && echo "backup written: $$f"; else rm -f "$$f.tmp"; echo "backup FAILED"; fi
             find /backups -maxdepth 1 -name 'aipolicy-*.dump' -mtime +30 -delete
+            h=/backups/hub-storage-$$(date -u +%Y-%m-%d).tar.gz
+            if tar czf "$$h.tmp" -C /hub .; then mv "$$h.tmp" "$$h" && echo "hub files copied: $$h"; else echo "hub files copy FAILED"; fi
+            find /backups -maxdepth 1 -name 'hub-storage-*.tar.gz' -mtime +7 -delete
             sleep 60
           fi
           sleep 30
@@ -59,4 +66,4 @@ volumes:
   caddy_data:
   caddy_config:
   backups:
-  hub_storage:   # not covered by the database backup: copy it off the server too (deploy/README.md, Backups)
+  hub_storage:   # Intelligence Hub files; the backup service copies them nightly next to the database dumps

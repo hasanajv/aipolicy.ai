@@ -6,7 +6,8 @@ Read `../CLAUDE.md` (content rules) before changing any copy.
 ```bash
 npm install
 npm run dev       # http://localhost:4321
-npm run build     # static build to dist/, then checks that nothing from ../internal leaked in
+npm run build     # the production chain Netlify runs: website → dist/, sharing images, security headers, internal-leak check,
+                  # then the app variant → app-dist/ and the app's live update → dist/app-update/
 npm run preview   # serve dist/
 ```
 
@@ -15,10 +16,9 @@ npm run preview   # serve dist/
 | Path | What it is |
 | --- | --- |
 | `src/layouts/BaseLayout.astro` | `<head>`, skip link, header, `<main id="main">`, footer, reading-progress bar, cookie notice |
-| `src/components/Header.astro` | Global header: the five pillars, About and Advisory, search, account, "Report AI bias". Disclosure menu ≤ 1120px (focus moves in and stays in, Esc closes, page behind is `inert`). Items: `src/content/navigation.json` |
+| `src/components/Header.astro` | Global header: Home, Services (menu: Registry, Research, Intelligence Hub, Advisory), Alignment, About, Contact, account, "AI Policy News". Disclosure menu ≤ 860px. Items: `src/content/navigation.json` |
 | `src/components/Footer.astro` | Global footer. Last column = newsletter, or a page's `footer-status` slot (Alignment) |
-| `src/components/home/*`, `src/content/home-web.json`, `src/styles/home.css` | Website home: pillar sequence, live blocks, case studies |
-| `src/styles/page-hero.css` | Shared page hero and buttons (see `../docs/DESIGN-SYSTEM.md`) |
+| `src/components/HomePage.jsx`, `src/content/home.json` | Website home (the app's home is `AppHome.jsx`, same wording file) |
 | `src/components/ArmPage.jsx` | Shared arm-page template (Registry, Research, Intelligence Hub, Advisory) |
 | `src/components/Logo.astro` / `Logo.jsx` | Code-drawn wordmark (geometry in `src/lib/logo.js`) |
 | `src/components/*Page.jsx`, `ReportBiasForm.jsx`, `HubSearch.jsx` | Preact islands for the interactive pages |
@@ -32,13 +32,14 @@ reference's `Component` (same state and `renderVals`), so behaviour matches the 
 
 ## Forms and the backend
 
-The forms talk to the API in `../api` **only when the site is built with `PUBLIC_API_BASE`**:
+The site talks to the API named in `PUBLIC_API_BASE`. Production builds read it from `.env.production`
+(`https://api.aipolicy.ai`); a value on the command line overrides the file:
 
 ```bash
-PUBLIC_API_BASE=https://api.aipolicy.ai npm run build
+PUBLIC_API_BASE=http://localhost:8787 npm run build
 ```
 
-Without it, Report Bias, Contact and the newsletter stay front-end only, as in the design references.
+`npm run dev` has no API unless you set the variable; the forms then stay front-end only.
 Reader accounts are free and passwordless: `/auth/` sends a sign-in link by e-mail, `/account/` holds saved items, followed countries and topics, and e-mail updates (API: `/v1/account`). Two small pages exist for the backend: `/registry/delete/` (delete a
 report with its reference ID) and `/newsletter/confirm/` (double opt-in). Their wording, and all error
 messages, are in `src/content/system-messages.json` and are a **draft awaiting approval**.
@@ -47,8 +48,9 @@ messages, are in `src/content/system-messages.json` and are a **draft awaiting a
 
 - Fonts are self-hosted (`@fontsource`); no request goes to Google.
 - `npm run build` writes `dist/_headers` (Netlify / Cloudflare Pages): a strict Content-Security-Policy with
-  hashes for Astro's inline scripts, HSTS, frame and permission restrictions. Set `PUBLIC_API_BASE` at build
-  time so the API origin is allowed.
+  hashes for every inline script, HSTS, frame and permission restrictions. The API origin from `PUBLIC_API_BASE`
+  is allowed automatically. An inline script added to a page needs no manual step: the hashes are recomputed on
+  every build. Scripts injected at run time (not in the built HTML) would be blocked.
 - `sitemap-index.xml`, `robots.txt`, canonical URLs and `/.well-known/security.txt` are generated.
 
 ## internal/

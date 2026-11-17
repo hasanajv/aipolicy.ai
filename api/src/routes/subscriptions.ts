@@ -43,11 +43,17 @@ export function subscriptionRoutes(deps: Deps) {
            unsub_token_hash = EXCLUDED.unsub_token_hash, created_at = now()`,
         [email, h, tokenHash(confirm), tokenHash(unsub), body.data.source ?? null]);
       const base = cfg.publicSiteUrl.replace(/\/$/, '');
-      await mail({
-        to: email,
-        subject: 'Confirm your aipolicy Weekly Newsletter subscription',
-        text: `Please confirm your subscription to the aipolicy Weekly Newsletter (every Monday):\n${base}/newsletter/confirm/?token=${confirm}\n\nIf you did not ask for this, ignore this e-mail and nothing will happen.`,
-      });
+      try {
+        await mail({
+          to: email,
+          subject: 'Confirm your aipolicy Weekly Newsletter subscription',
+          text: `Please confirm your subscription to the aipolicy Weekly Newsletter (every Monday):\n${base}/newsletter/confirm/?token=${confirm}\n\nIf you did not ask for this, ignore this e-mail and nothing will happen.`,
+        });
+      } catch (e) {
+        // A mail outage must not turn into a different answer for this address (or a 500), and the provider's error
+        // text can contain the address: log the kind of error only. The person can sign up again; it sends a new link.
+        console.error(`[subscriptions] confirmation mail failed: ${(e as Error).name}`);
+      }
     }
     return c.json({ status: 'pending_confirmation' }, 202);
   });

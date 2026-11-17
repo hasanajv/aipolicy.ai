@@ -93,6 +93,8 @@ export function costOf(prices: Prices, model: string | null | undefined, inTok: 
   return (fresh * p.input + cached * (p.cached ?? p.input) + outTok * p.output) / 1e6;
 }
 const REASONING = /^(gpt-5|gpt-6|o\d)/;
+/** Extra output tokens a reasoning model may use for thinking in a raw call (on top of the caller's limit for the answer). */
+export const RAW_REASONING_HEADROOM = 4000;
 function trimAt(obj: any, path: (string | number)[], max: number) {
   if (!path.length || !Number.isFinite(max)) return;
   const parent = path.slice(0, -1).reduce((o, k) => (o == null ? o : o[k]), obj);
@@ -194,7 +196,11 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
         if (req.provider === 'openai') {
           if (!cfg.openai.apiKey) throw new AiUnavailable('OpenAI is not configured (OPENAI_API_KEY)');
           const client = new OpenAI({ apiKey: cfg.openai.apiKey, baseURL: cfg.openai.baseUrl }), fixed = REASONING.test(req.model);
-          const res = await client.responses.create({ model: req.model, instructions: req.system, input: req.user, max_output_tokens: req.maxTokens ?? 1000, ...(fixed ? {} : { temperature: req.temperature }) }, { timeout: 120_000, maxRetries: 2 });
+          // Reasoning models spend output tokens on thinking before they write: with the caller's tight limit about a
+          // quarter of the answers came back empty (and were paid for). They get headroom for the thinking; what is asked
+          // and what is recorded stay exactly the same. An answer cut off by the limit is an error, not an empty answer.
+          const res = await client.responses.create({ model: req.model, instructions: req.system, input: req.user, max_output_tokens: (req.maxTokens ?? 1000) + (fixed ? RAW_REASONING_HEADROOM : 0), ...(fixed ? {} : { temperature: req.temperature }) }, { timeout: 120_000, maxRetries: 2 });
+          if (res.status === 'incomplete') throw new Error(`incomplete: ${res.incomplete_details?.reason ?? 'unknown'}`);
           out = { text: res.output_text, model: res.model, inTok: res.usage?.input_tokens ?? 0, outTok: res.usage?.output_tokens ?? 0, temperatureApplied: !fixed };
         } else if (req.provider === 'anthropic') {
           if (!cfg.anthropic.apiKey) throw new AiUnavailable('Anthropic is not configured (ANTHROPIC_API_KEY)');

@@ -12,6 +12,8 @@ export async function runRetention(db: Db) {
     // The analyst's summary and the inbox go with the narrative.
     summariesDeleted: await q(`UPDATE report_coding c SET summary_enc = NULL FROM reports r WHERE c.report_id = r.id
         AND r.redacted_at IS NOT NULL AND c.summary_enc IS NOT NULL RETURNING c.report_id`),
+    // Internal notes can describe the person; they go with the narrative (status changes and their reasons stay as the record of handling).
+    notesDeleted: await q(`DELETE FROM report_events e USING reports r WHERE e.report_id = r.id AND r.redacted_at IS NOT NULL AND e.action = 'note' RETURNING e.id`),
     messagesDeleted: await q(`DELETE FROM report_messages m USING reports r WHERE m.report_id = r.id
         AND r.redacted_at IS NOT NULL RETURNING m.id`),
     rateLimitRowsDeleted: await q(`DELETE FROM rate_limits WHERE window_start < now() - interval '24 hours' RETURNING bucket`),

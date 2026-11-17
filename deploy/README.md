@@ -1,11 +1,15 @@
 # Going live: Hetzner server + Supabase database
 
-The server (API, admin panel, news engine, HTTPS) runs on a Hetzner server. The database runs on Supabase. The website runs on Netlify and calls `https://api.aipolicy.ai`.
+The server (API, admin panel, automation worker, HTTPS, nightly backup) runs on a Hetzner server. The database runs on Supabase. The website runs on Netlify and calls `https://api.aipolicy.ai`.
 
 ```
 aipolicy.ai (Netlify) ──► api.aipolicy.ai (Hetzner: API + admin + worker + HTTPS) ──► Supabase (database)
 the app ─────────────────┘
 ```
+
+The owner's step-by-step list is [`docs/LAUNCH-CHECKLIST.md`](../docs/LAUNCH-CHECKLIST.md). This page is the engineer's reference.
+
+**Honest status (17 November 2026):** nothing here has run on a real server yet. `setup.sh`, `update.sh` and `first-data.sh` were checked with `bash -n` and shellcheck and run end to end against stand-in `docker`, `ufw` and `git` commands; the server image was not built (no Docker where this was prepared), but its file layout was reproduced by hand and the server, the worker and every command on this page were run from it. The first real `docker build` is therefore the first real test: see "First-day checks" below.
 
 ## 1. Supabase (about 10 minutes)
 
@@ -24,7 +28,7 @@ the app ─────────────────┘
 ## 2. Hetzner (about 15 minutes)
 
 1. At hetzner.com/cloud, create a server:
-   - Image **Ubuntu 24.04**, type **CX22**.
+   - Image **Ubuntu 24.04**, the small shared type with **2 vCPU and 4 GB memory** (called CX22 or CX23, depending on the year).
    - Location **Falkenstein** or **Nuremberg** (Germany).
    - Set a root password.
 2. At your domain registrar, add a DNS record: type **A**, name **api**, value = the server's IP address.
@@ -37,7 +41,7 @@ the app ─────────────────┘
    ```bash
    cd aipolicy.ai && bash deploy/setup.sh
    ```
-   If GitHub asks for a password, use a personal access token (GitHub → Settings → Developer settings → Personal access tokens), not your account password.
+   GitHub asks for a user name and a password: the password is a personal access token (GitHub → Settings → Developer settings → Fine-grained tokens, read-only access to this repository), not your account password. `update.sh` asks for it again each time.
 
 The setup asks for:
 - the website domain;
@@ -45,7 +49,31 @@ The setup asks for:
 - the OpenAI key (optional at this point);
 - your e-mail address and name, for the admin account.
 
-It generates every other secret itself, opens only the web ports, starts everything and prints a temporary admin password. Open `https://api.aipolicy.ai/admin`, sign in, choose your own password, and turn on two-step login under **My account**.
+It generates every other secret itself, writes `deploy/.env` and `deploy/Caddyfile`, opens only the web ports, builds and starts everything, waits until the server answers, and prints a temporary admin password. Open `https://api.aipolicy.ai/admin`, sign in, choose your own password, and turn on two-step login under **My account**.
+
+Both the API and the worker bring the database up to date when they start (the migrations in `api/migrations`, applied once each, under a database lock so the two never run them at the same time). There is no separate "migrate" step.
+
+## 3. First data load (once)
+
+A new database has the country list and the settings, but no Intelligence Hub entries and no studies. Load them once, after the setup:
+
+```bash
+bash deploy/first-data.sh
+```
+
+It runs these commands inside the `api` container, in this order (you can also run them one by one):
+
+| Step | Command (prefix each with `docker compose -f deploy/docker-compose.yml exec api`) | What it does |
+|---|---|---|
+| 1 | `node dist/intel/snapshot.js` | Imports the research snapshot `api/data/snapshot-2026-11` as proposals (538). Nothing is public yet. |
+| 2 | `node dist/intel/verify-export.js import` | Loads the stored source checks for that snapshot (3 runs, 1,033 source checks, 611 decisions) with their original dates. No web requests, no AI. |
+| 3 | `node dist/intel/snapshot-publish.js` | Publishes the entries whose source check passed. The rest (23 at the time of writing) stay in the admin panel for an editor. |
+| 4 | `node dist/experiments/import-study-cli.js data/studies/module-2-conjoint.json --by "Your Name"` | Creates the study "AI tools in welfare offices" as a **draft**. |
+| 5 | `node dist/experiments/import-study-cli.js data/studies/module-3-inbox.json --by "Your Name"` | Creates the study "Administrative decision-making in social assistance: an inbox task" as a **draft**. |
+
+Every step can be repeated safely: what is already there is skipped. The studies are never launched from the command line. In the admin panel (Research → Experiments) each one needs its texts confirmed, a review by a second person and a launch. Module 2 has **no hypotheses** in its file: they must be written before it can be sent for review (`docs/STUDY-MODULE-2.md`).
+
+The AI-only benchmark of the inbox study costs AI money and is started deliberately, never by the setup: `docker compose -f deploy/docker-compose.yml exec api node dist/experiments/arm2-cli.js inbox-task-social-assistance --dry-run` shows what would be sent (see `docs/STUDY-MODULE-3.md`).
 
 ## Later
 
@@ -54,9 +82,30 @@ It generates every other secret itself, opens only the web ports, starts everyth
 | Install the latest code from GitHub | `bash deploy/update.sh` |
 | Change a setting (OpenAI key, e-mail service…) | `nano deploy/.env`, then `bash deploy/update.sh` |
 | See what the server is doing | `docker compose -f deploy/docker-compose.yml logs -f --tail=50` |
+| See whether all four parts run | `docker compose -f deploy/docker-compose.yml ps` (api, worker, caddy, backup) |
 | Reset an admin password | `docker compose -f deploy/docker-compose.yml exec api node dist/admin/create-admin.js you@example.org "Your Name"` |
+| Run one automation job now | `docker compose -f deploy/docker-compose.yml exec worker node dist/worker.js <job>` (names: `api/README.md`) |
 
-## The monthly Intelligence Hub run
+Settings that `setup.sh` writes to `deploy/.env`: the database address, the domains, the allowed website and app origins, four generated secrets, `CAPTCHA_PROVIDER=none`, the e-mail sender, the AI keys and `OPENAI_MODEL`. Everything else has a default in the code; `api/.env.example` lists every setting with an explanation. Add a line to `deploy/.env` to change one.
+
+## What runs by itself (the `worker` container)
+
+| Job | When (UTC) | Where to see it |
+|---|---|---|
+| News collection and drafting (`news`) | every 10 minutes | Admin → AIPolicy News |
+| Publishing scheduled articles (`news-publish`) | every minute | Admin → AIPolicy News |
+| Daily Briefing (`news-daily`) | daily 19:40 | Admin → AIPolicy News |
+| Intelligence Hub crawler and queue (`hub`, `hub-schedule`) | every 5 and 30 minutes | Admin → Intelligence Hub → Crawler |
+| Hub re-check of published records (`hub-recheck`) | Sundays 04:15 | Admin → Intelligence Hub |
+| **Hub monthly run** (`hub-monthly`) | day 1 of the month, 00:00 | Admin → Intelligence Hub → Monthly run |
+| AIPolicy Weekly (`weekly`) | prepared Mondays 05:00, sent 08:00 **only if an admin approved it** | Admin → AIPolicy Weekly |
+| Reader e-mail updates, study invitations | hourly / every minute | Admin → Audience |
+| Registry pulse | every other Monday 06:00 | Admin → Bias Reports |
+| Retention (deleting what must not be kept) | daily 03:30 | Admin → Settings → AI & automation |
+
+Admin → Settings → **AI & automation** lists every job with its last run and lets an admin pause one. Nothing is published or e-mailed without a person's approval unless automatic publishing is switched on in the news settings (off by default).
+
+### The monthly Intelligence Hub run
 
 Once a month the Hub goes through every jurisdiction (sources, records, verification) and writes an archive. Full description: [`docs/HUB-MONTHLY.md`](../docs/HUB-MONTHLY.md). What matters on the server:
 
@@ -72,12 +121,42 @@ Once a month the Hub goes through every jurisdiction (sources, records, verifica
 - **Database connection:** always encrypted. The server checks Supabase's certificate (bundled in `api/certs/`, valid until 2031), so it cannot be tricked into talking to a fake database.
 - **Supabase's public "Data API":** on every start the server switches on row-level security for every table and removes all rights from Supabase's `anon` and `authenticated` roles. Nobody can read or change aipolicy data through Supabase's web API, even with Supabase's public key.
 - **Server firewall:** only SSH and HTTPS are open. The API is reachable only through HTTPS (Caddy, with automatic certificates).
-- **Secrets:** all live in `deploy/.env`, readable only by root and never committed to GitHub.
-- **Backups:**
-  - Supabase's own daily backups (Pro plan).
-  - A nightly copy at 01:30 UTC on the server, kept 30 days in the `backups` volume.
-  - The Intelligence Hub files in the `hub_storage` volume are **not** in the database backup. Copy that volume too, for example: `docker run --rm -v aipolicy_hub_storage:/data:ro -v /root/hub-storage-backups:/out alpine tar czf /out/hub-storage-$(date -u +%F).tar.gz -C /data .` and move the result off the server with the database dumps.
-  - To restore that copy: `docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_restore --no-owner -d "$DATABASE_URL" /backups/aipolicy-YYYY-MM-DD.dump'`.
+- **Secrets:** all live in `deploy/.env`, readable only by root and never committed to GitHub. **Copy that file to a password manager once**: without `REPORT_ENCRYPTION_KEYS` the bias reports in any backup cannot be read, by anyone.
+
+## Backups and restoring
+
+What is saved, every night at 01:30 UTC, by the `backup` container into the `backups` volume on the server:
+
+- `aipolicy-YYYY-MM-DD.dump`: the whole aipolicy database (kept 30 days);
+- `hub-storage-YYYY-MM-DD.tar.gz`: the Intelligence Hub files (kept 7 days).
+
+In addition Supabase keeps its own daily backups on the Pro plan.
+
+- **See that it ran:** `docker compose -f deploy/docker-compose.yml logs backup --tail=5` shows "backup written" and "hub files copied"; `docker compose -f deploy/docker-compose.yml exec backup ls -lh /backups` lists the files.
+- **Run one now** (do this on the first day):
+  `docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_dump --no-owner --no-privileges -n public -Fc -f /backups/aipolicy-manual.dump "$DATABASE_URL" && ls -lh /backups'`
+  If it stops with "server version mismatch", Supabase runs a newer PostgreSQL than the backup container: change `image: postgres:17` in `deploy/docker-compose.yml` to that version and run `bash deploy/update.sh`.
+- **Copy them off the server.** A backup on the same server does not survive losing the server:
+  `docker cp aipolicy-backup-1:/backups ./aipolicy-backups` puts them in a folder you can download with `scp`, or sync to object storage.
+- **Restore the database** (stop the server first, so nothing writes during the restore):
+  ```bash
+  docker compose -f deploy/docker-compose.yml stop api worker
+  docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_restore --clean --if-exists --no-owner --no-privileges -d "$DATABASE_URL" /backups/aipolicy-YYYY-MM-DD.dump'
+  docker compose -f deploy/docker-compose.yml start api worker
+  ```
+- **Restore the Hub files:**
+  `docker run --rm -v aipolicy_hub_storage:/data -v aipolicy_backups:/backups:ro alpine sh -c 'tar xzf /backups/hub-storage-YYYY-MM-DD.tar.gz -C /data'`
+- **Never tested on a real server:** neither the nightly backup nor a restore has run against Supabase yet. Run a backup by hand on day one, and rehearse a restore into a second (free) Supabase project before relying on it.
+
+## First-day checks (things that could not be tested before a real server existed)
+
+1. `bash deploy/setup.sh` finishes with "Server running and database ready". If the build fails, the lines above the error name the step.
+2. `https://api.aipolicy.ai/v1/health` shows `{"ok":true}`; `https://api.aipolicy.ai/admin` shows the sign-in page.
+3. `docker compose -f deploy/docker-compose.yml ps` shows api, worker, caddy and backup as running.
+4. Admin → Settings → AI & automation shows OpenAI as configured. If it says the model is not available on your account, change `OPENAI_MODEL` in `deploy/.env` and run `bash deploy/update.sh`.
+5. `bash deploy/first-data.sh`, then open the website's Intelligence Hub: countries show entries.
+6. The Weekly PDF: Admin → AIPolicy Weekly → open any edition's PDF. It needs the Chromium that the server image installs; if the panel says "No browser is available", tell the engineer (the edition itself still works without the PDF).
+7. A manual backup (above).
 
 ## Without Supabase
 

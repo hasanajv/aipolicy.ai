@@ -52,6 +52,10 @@ export function registryAdmin(deps: Deps) {
   const { db, cfg } = deps;
   const app = new Hono<AdminEnv>();
   for (const p of ['/reports', '/reports/*', '/reports.xlsx', '/inbox']) app.use(p, requireArea('reports'));
+  // Text typed by staff on a case (internal notes, reasons for a hold or a dismissal) is stored encrypted, like the
+  // report's own text. Rows written before migration 033, and system-written lines, are in the plain column.
+  const sealEventText = (ref: string, text: string | null | undefined) => (text ? encrypt(cfg.reportKeys, text, `${ref}|event`) : null);
+  const openEventText = (ref: string, e: { rationale: string | null; rationale_enc?: unknown }) => { const b = toBuffer(e.rationale_enc); return b ? decrypt(cfg.reportKeys, b, `${ref}|event`) : e.rationale; };
 
   // ------------------------------------------------------------ queue
   const VIEWS: Record<string, string> = {
@@ -187,8 +191,9 @@ export function registryAdmin(deps: Deps) {
       return out;
     });
     const refs = raw.map((r) => r.ref);
-    const history = refs.length ? (await db.query<any>(`SELECT r.ref, e.occurred_at::text AS at, e.actor, e.action, e.from_status, e.to_status, e.rationale
-      FROM report_events e JOIN reports r ON r.id = e.report_id WHERE r.ref = ANY($1::text[]) ORDER BY r.ref, e.occurred_at, e.id`, [refs])).rows : [];
+    const history = refs.length ? (await db.query<any>(`SELECT r.ref, e.occurred_at::text AS at, e.actor, e.action, e.from_status, e.to_status, e.rationale, e.rationale_enc
+      FROM report_events e JOIN reports r ON r.id = e.report_id WHERE r.ref = ANY($1::text[]) ORDER BY r.ref, e.occurred_at, e.id`, [refs])).rows
+      .map(({ rationale_enc, ...e }: any) => ({ ...e, rationale: openEventText(e.ref, { rationale: e.rationale, rationale_enc }) })) : [];
     const col = (header: string, key: string, width?: number) => ({ header, key, width });
     const file = await workbook('aipolicy Registry: bias reports', [
       'One row per report: handling (status, priority, flags, verification) and every coded answer from the form. Filters applied: ' + (Object.entries(q).filter(([, v]) => v).map(([k, v]) => `${k}=${v}`).join(', ') || 'none') + '.',
@@ -229,7 +234,8 @@ export function registryAdmin(deps: Deps) {
     const r = await loadReport(c.req.param('id'));
     if (!r) return c.json({ error: 'not_found' }, 404);
     const dec = (col: string, field: string) => { const b = toBuffer(r[col]); return b ? decrypt(cfg.reportKeys, b, `${r.ref}|${field}`) : null; };
-    const events = (await db.query<any>('SELECT actor, action, from_status, to_status, rationale, occurred_at FROM report_events WHERE report_id = $1 ORDER BY occurred_at, id', [r.id])).rows;
+    const events = (await db.query<any>('SELECT actor, action, from_status, to_status, rationale, rationale_enc, occurred_at FROM report_events WHERE report_id = $1 ORDER BY occurred_at, id', [r.id])).rows
+      .map(({ rationale_enc, ...e }: any) => ({ ...e, rationale: openEventText(r.ref, { rationale: e.rationale, rationale_enc }) }));
     const messages = (await db.query<any>('SELECT id, direction, body_enc, sent_at, read_at FROM report_messages WHERE report_id = $1 ORDER BY sent_at, id', [r.id])).rows;
     await db.query(`UPDATE report_messages SET read_at = now() WHERE report_id = $1 AND direction = 'inbound' AND read_at IS NULL`, [r.id]);
     await audit(deps, c.get('staff'), 'opened report', r.ref);
@@ -266,8 +272,8 @@ export function registryAdmin(deps: Deps) {
     if (NEEDS_REASON.has(body.data.to) && !body.data.reason) return c.json({ error: 'reason_required' }, 400);
     const s = c.get('staff');
     await db.query('UPDATE reports SET status = $2 WHERE id = $1', [r.id, body.data.to]);
-    await db.query('INSERT INTO report_events (report_id, actor, action, from_status, to_status, rationale) VALUES ($1,$2,$3,$4,$5,$6)',
-      [r.id, s.name, 'status', r.status, body.data.to, body.data.reason || null]);
+    await db.query('INSERT INTO report_events (report_id, actor, action, from_status, to_status, rationale_enc) VALUES ($1,$2,$3,$4,$5,$6)',
+      [r.id, s.name, 'status', r.status, body.data.to, sealEventText(r.ref, body.data.reason)]);
     await audit(deps, s, `moved report to ${body.data.to}`, r.ref, { from: r.status });
     return c.json({ ok: true });
   });
@@ -294,7 +300,7 @@ export function registryAdmin(deps: Deps) {
     if (!body.success) return c.json({ error: 'invalid' }, 400);
     const r = await loadReport(c.req.param('id'));
     if (!r) return c.json({ error: 'not_found' }, 404);
-    await db.query('INSERT INTO report_events (report_id, actor, action, rationale) VALUES ($1,$2,$3,$4)', [r.id, c.get('staff').name, 'note', body.data.text]);
+    await db.query('INSERT INTO report_events (report_id, actor, action, rationale_enc) VALUES ($1,$2,$3,$4)', [r.id, c.get('staff').name, 'note', sealEventText(r.ref, body.data.text)]);
     await audit(deps, c.get('staff'), 'added an internal note', r.ref);
     return c.json({ ok: true });
   });

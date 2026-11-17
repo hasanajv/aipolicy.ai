@@ -33,8 +33,12 @@ COPY api/news-sources.json api/hub-sources.json ./
 COPY api/prompts ./prompts
 COPY api/certs ./certs
 COPY api/package.json ./
-# The original research snapshot (dataset, protocol, codebook): registered in the Hub archive and read by the workbook export.
-COPY api/data/snapshot-2026-11/original ./data/snapshot-2026-11/original
+# The report form's question list (src/instrument.ts reads it when the server starts: without it nothing runs).
+COPY api/instrument ./instrument
+# Data loaded once on a new server (deploy/README.md, "First data load"): the Intelligence Hub research snapshot with its
+# stored verification results and the original dataset (also registered in the Hub archive and read by the workbook
+# export), and the Research Lab study files.
+COPY api/data ./data
 # Intelligence Hub storage (monthly archive, verification evidence). Mounted as a volume in docker-compose; owned by
 # the unprivileged user so a new volume is writable.
 RUN mkdir -p /app/storage && chown node:node /app/storage

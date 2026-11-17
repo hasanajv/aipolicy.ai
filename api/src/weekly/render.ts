@@ -152,12 +152,22 @@ export async function renderPdf(html: string): Promise<{ pdf: Buffer; pages: num
   const req = createRequire(import.meta.url);
   for (const m of ['playwright', 'playwright-core']) { try { ({ chromium } = req(m)); break; } catch { /* next */ } }
   if (!chromium) return null;
-  const browser = await chromium.launch(process.env.PDF_CHROMIUM_PATH ? { executablePath: process.env.PDF_CHROMIUM_PATH } : {});
+  return printWith(chromium, html);
+}
+
+/** The printing itself. A browser that is installed but cannot start or print (missing system libraries in the container,
+ *  no sandbox, out of memory) means "no PDF", never a failed edition: the text is written and can be approved and sent. */
+export async function printWith(chromium: { launch: (o: Record<string, unknown>) => Promise<any> }, html: string): Promise<{ pdf: Buffer; pages: number } | null> {
+  let browser: any;
   try {
+    browser = await chromium.launch(process.env.PDF_CHROMIUM_PATH ? { executablePath: process.env.PDF_CHROMIUM_PATH } : {});
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: 'load' });
     const pdf = Buffer.from(await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true }));
     const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
     return { pdf, pages };
-  } finally { await browser.close(); }
+  } catch (e) {
+    console.warn(`[weekly] PDF not rendered: ${(e as Error).message.split('\n')[0]!.slice(0, 200)}`);
+    return null;
+  } finally { await browser?.close().catch(() => {}); }
 }

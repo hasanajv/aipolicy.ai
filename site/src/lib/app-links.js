@@ -20,6 +20,8 @@ export function appPathFor(href) {
   const m = /^\/news\/([a-z0-9-]{1,120})\/?$/.exec(u.pathname);
   if (m && !NEWS_FIXED.has(m[1])) return `/news/article/?slug=${m[1]}`;
   if (u.pathname.startsWith('/admin')) return null;                              // the admin panel is not in the app
+  // Files the website serves but the app has no screen for (app updates, sharing images, sitemap, robots.txt …).
+  if (/^\/(app-update|og|\.well-known)\//.test(u.pathname) || /\.[a-z0-9]{2,5}$/i.test(u.pathname)) return null;
   if (u.pathname === '/get-app/' || u.pathname === '/get-app') return '/';       // already in the app
   return `${u.pathname}${u.search}${u.hash}` || '/';
 }
@@ -41,7 +43,7 @@ export function downloadTarget(ua, touchMac = false, path = '/') {
 /** apple-app-site-association: every aipolicy.ai page opens in the app (null until the Team ID is set). */
 export function appleAssociation(teamId = promo.appleTeamId) {
   if (!/^[A-Z0-9]{10}$/.test(teamId ?? '')) return null;
-  return { applinks: { details: [{ appIDs: [`${teamId}.${APP_ID}`], components: [{ '/': '/admin/*', exclude: true }, { '/': '/*' }] }] } };
+  return { applinks: { details: [{ appIDs: [`${teamId}.${APP_ID}`], components: [{ '/': '/admin/*', exclude: true }, { '/': '/app-update/*', exclude: true }, { '/': '/og/*', exclude: true }, { '/': '/.well-known/*', exclude: true }, { '/': '/*' }] }] } };
 }
 
 /** Android Digital Asset Links (null until the signing certificate fingerprint is set). */

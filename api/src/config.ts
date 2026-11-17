@@ -29,6 +29,9 @@ export interface AiConfig {
   anthropic: { apiKey?: string; model: string; baseUrl?: string };
 }
 
+/** The OpenAI model used when a key is set but OPENAI_MODEL is not (the same default the documentation names). */
+export const DEFAULT_OPENAI_MODEL = 'gpt-6-luna';
+
 function req(name: string, env: NodeJS.ProcessEnv): string {
   const v = env[name];
   if (!v) throw new Error(`Missing required environment variable ${name}`);
@@ -78,7 +81,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     ai: {
       enabled: env.AI_ENABLED !== '0',
       order: (env.AI_PROVIDER_ORDER ?? 'openai,anthropic').split(',').map((s) => s.trim()).filter((s): s is 'openai' | 'anthropic' => s === 'openai' || s === 'anthropic'),
-      openai: { apiKey: env.OPENAI_API_KEY || undefined, model: env.OPENAI_MODEL || undefined, baseUrl: env.OPENAI_BASE_URL || undefined, imageModel: env.OPENAI_IMAGE_MODEL || 'gpt-image-2', embedModel: env.OPENAI_EMBED_MODEL === 'off' ? undefined : env.OPENAI_EMBED_MODEL || 'text-embedding-3-small' },
+      // A key without OPENAI_MODEL used to leave the provider "not configured", so nothing was ever drafted and the only
+      // sign was a notice in the admin panel. With a key, the documented default model applies (see .env.example).
+      openai: { apiKey: env.OPENAI_API_KEY || undefined, model: env.OPENAI_MODEL || (env.OPENAI_API_KEY ? DEFAULT_OPENAI_MODEL : undefined), baseUrl: env.OPENAI_BASE_URL || undefined, imageModel: env.OPENAI_IMAGE_MODEL || 'gpt-image-2', embedModel: env.OPENAI_EMBED_MODEL === 'off' ? undefined : env.OPENAI_EMBED_MODEL || 'text-embedding-3-small' },
       anthropic: { apiKey: env.ANTHROPIC_API_KEY || undefined, model: env.ANTHROPIC_MODEL || 'claude-opus-5-5', baseUrl: env.ANTHROPIC_BASE_URL || undefined },
     },
     researchExportToken: env.RESEARCH_EXPORT_TOKEN && env.RESEARCH_EXPORT_TOKEN.length >= 32 ? env.RESEARCH_EXPORT_TOKEN : undefined,

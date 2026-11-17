@@ -683,6 +683,26 @@ export async function resolveSubject(db: Db, i: { subject: { type: 'proposal' | 
   return { id, run_id: runId, outcome: last.outcome as RecordOutcome, needs_human_review: !i.resolved };
 }
 
+// ------------------------------------------------------------------ rechecks waiting for the worker
+/**
+ * The worker's part (job "hub-verify"): rechecks started in the admin panel that are too large to run inside the web
+ * request are left "queued"; this works the oldest one for a few minutes and leaves it "paused" (resumable) when the
+ * time is up, so the next tick continues it. A run that was "running" when its process stopped (no progress for 30
+ * minutes) is picked up again as well. Runs that belong to the monthly run are advanced by the monthly job, never here.
+ */
+export async function runWaitingVerification(db: Db, ai: Ai | null, opts: VerifyOpts & { minutes?: number } = {}) {
+  const run = (await db.query<{ id: string; label: string }>(`SELECT id, label FROM intel_verification_runs
+    WHERE kind IN ('recheck','baseline') AND requested_by NOT LIKE 'monthly %'
+      AND ((status = 'queued' AND created_at < now() - interval '1 minute') OR status = 'paused'
+        OR (status = 'running' AND coalesce((progress->>'updated_at')::timestamptz, started_at, created_at) < now() - interval '30 minutes'))
+    ORDER BY created_at LIMIT 1`)).rows[0];
+  if (!run) return { waiting: 0 };
+  const until = Date.now() + (opts.minutes ?? 4) * 60_000;
+  const { minutes: _m, ...rest } = opts;
+  const r = await runVerification(db, ai, run.id, { ...rest, shouldStop: () => Date.now() > until });
+  return { run: run.id, label: run.label, status: r.status };
+}
+
 // ------------------------------------------------------------------ command line
 // npm run hub:verify -- [--country XX[,YY]] [--limit N] [--target record|institution] [--resume <run id>] [--queued] [--label "…"] [--kind baseline|recheck|monthly] [--no-browser] [--concurrency N]
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

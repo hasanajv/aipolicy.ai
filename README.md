@@ -1,7 +1,13 @@
 # Handoff: aipolicy.ai public website
 
+> **Status, November 2026.** This file is the original design handoff and is kept for the design rules below. The
+> platform has since been built: `site/` (website and app screens, Astro), `api/` (server), `admin/` (staff panel),
+> `app/` (iOS/Android shell), `deploy/` (server setup). To put it online follow [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md);
+> for how the parts fit together read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Sentences below such as "No framework
+> exists yet" or "forms — currently front-end only" describe the handoff moment, not today.
+
 ## Overview
-Public website for aipolicy — an independent, pre-launch institute for AI accountability (Bern / Vienna). Four arms: **Bias Registry** (public incident reporting), **Research**, **Intelligence Hub** (subscription regulatory database), **Advisory** (paid audits). A cross-arm **Alignment programme** page ties them together. Methodology, Changelog, Privacy, Data Request and Imprint carry the institute's trust and legal commitments.
+Public website for aipolicy — a Swiss-based research project on AI accountability, pre-launch (Bern, Switzerland). Four arms: **Bias Registry** (public incident reporting), **Research**, **Intelligence Hub** (subscription regulatory database), **Advisory** (paid audits). A cross-arm **Alignment programme** page ties them together. Methodology, Changelog, Privacy, Data Request and Imprint carry the project's trust and legal commitments.
 
 ## About the design files
 Files in `pages/` are **design references built in HTML** — they show the intended look, copy and behaviour. They are not production code. Recreate them in a real framework.
@@ -16,7 +22,7 @@ Files in `pages/` are **design references built in HTML** — they show the inte
 **High-fidelity.** Final colours, type, spacing, copy and interactions. Recreate pixel-faithfully. **Copy is final and legally reviewed in spirit — do not rewrite it** (see Content rules).
 
 ## ⚠ Content rules (non-negotiable)
-The site has been through a credibility pass. Every claim must stay inside what the institute can prove today. Keep these rules in the new codebase's `CLAUDE.md`:
+The site has been through a credibility pass. Every claim must stay inside what aipolicy can prove today. Keep these rules in the new codebase's `CLAUDE.md`:
 
 1. **Pre-launch tense.** The registry is not live, the advisory board is not seated, nothing is externally peer-reviewed. Use "built for", "in development", "in build", "planned". Never describe these as operating.
 2. **"100+" = scope, not coverage.** Always "jurisdictions in scope", never "countries tracked".

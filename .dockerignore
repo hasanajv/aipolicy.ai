@@ -1,0 +1,19 @@
+# Keeps the server image build small and keeps secrets and local files out of it (build context = project root).
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.github
+internal
+pages
+assets
+docs
+site
+app
+admin/demo-dist
+api/storage
+api/test
+deploy/.env
+deploy/Caddyfile

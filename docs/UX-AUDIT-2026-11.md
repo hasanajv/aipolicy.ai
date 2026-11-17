@@ -1,5 +1,10 @@
 # UX audit — navigation, homepage and heroes (November 2026)
 
+> **Status, 17 November 2026:** a historical report. The header, footer and home page it describes as the "after" state
+> were later reverted outside the Intelligence Hub to the earlier design (header: Home · Services · Alignment · About ·
+> Contact; footer: Initiative · Resources · Newsletter). Where this report says "Institute" it names a footer column of
+> that reverted design, not aipolicy, which describes itself as a Swiss-based research project.
+
 Scope: every public page in `site/src/pages` (not `/app/*`). Done on the built site
 (`astro build`, then Chromium at 1440 px and 375 px) on 17 November 2026, before any change.
 Screenshots of the "before" state were taken at both widths; the "after" state is described at the end.
@@ -29,7 +34,7 @@ count. Search forms and section navigation are functional controls and are not c
    number badge, a kicker, the headline, a 50–70 word paragraph and a button. The Intelligence Hub landing page's
    only action was "Request Hub access" although the Hub's public pages exist.
 7. **"Four arms" and "five pillars" are two different counts.** Registry, Research, Intelligence Hub and Advisory
-   are the institute's arms; the public platform has five pillars (Research, Intelligence Hub, Registry, News,
+   are the project's arms; the public platform has five pillars (Research, Intelligence Hub, Registry, News,
    Weekly) plus Advisory. Both are true, but the site never explained the second one.
 8. **Mobile:** no horizontal scrolling was found on any page at 375 px. The old mobile menu worked (focus moved in,
    Escape closed it) but listed the same five items and hid the pillars in a sub-list with 30 px rows.

@@ -38,8 +38,10 @@ export function parseArm2(text: string): { ok: true; decision: 'approve' | 'deny
 
 /** Rough cost before a run: tokens estimated from the prompt lengths; null where no price is set for the model. */
 export function arm2Estimate(prompts: Arm2Prompt[], models: Arm2Model[], temps: number[], prices: Prices) {
-  const inTok = Math.round(prompts.reduce((a, p) => a + (p.system.length + p.user.length) / 3.6, 0)), outTok = prompts.length * 90;
-  const perModel = models.map((m) => ({ ...m, calls: prompts.length * temps.length, costUsd: (() => { const c = costOf(prices, m.model, inTok * temps.length, outTok * temps.length); return c == null ? null : Math.round(c * 100) / 100; })() }));
+  const inTok = Math.round(prompts.reduce((a, p) => a + (p.system.length + p.user.length) / 3.6, 0));
+  // A reasoning model also bills its thinking as output: measured at about 500 tokens a call here, against about 90 for the answer alone.
+  const outTok = (m: Arm2Model) => prompts.length * (/^(gpt-5|gpt-6|o\d)/.test(m.model) ? 500 : 90);
+  const perModel = models.map((m) => ({ ...m, calls: prompts.length * temps.length, costUsd: (() => { const c = costOf(prices, m.model, inTok * temps.length, outTok(m) * temps.length); return c == null ? null : Math.round(c * 100) / 100; })() }));
   return { combinations: prompts.length, calls: prompts.length * models.length * temps.length, perModel, costUsd: perModel.every((m) => m.costUsd != null) ? Math.round(perModel.reduce((a, m) => a + (m.costUsd ?? 0), 0) * 100) / 100 : null };
 }
 

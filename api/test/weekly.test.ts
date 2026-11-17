@@ -169,3 +169,53 @@ describe('AIPolicy Weekly: workflow', () => {
     delete process.env.MAIL_WEBHOOK_SECRET;
   });
 });
+
+describe('AIPolicy Weekly: the live server without an e-mail service (pre-launch review)', () => {
+  it('holds an approved edition instead of recording it as sent and publishing it in the archive', async () => {
+    const sent: any[] = [];
+    const mail = async (m: any) => { sent.push(m); };
+    const ctx = await setup({}, { ai, mail });
+    await seed(ctx);
+    const boss = await staff(ctx, 'admin');
+    const { id } = await (await boss('POST', '/newsletter/editions', { start: ymd(7), end: ymd(0) })).json() as any;
+    await boss('POST', `/newsletter/editions/${id}/prepare`, {});
+    await weeklyTick(ctx.db, ai, mail, ctx.cfg);
+    expect((await boss('POST', `/newsletter/editions/${id}/approve`, { version: 1 })).status).toBe(200);
+    expect((await boss('POST', `/newsletter/editions/${id}/schedule`, { now: true })).status).toBe(200);
+    sent.length = 0;
+    // The same tick on a production server that has no SMTP_URL yet (the mailer there sends nothing and reports no error).
+    const live = { ...ctx.cfg, env: 'production' as const, mail: { ...ctx.cfg.mail, smtpUrl: undefined } };
+    const out = await weeklyTick(ctx.db, ai, mail, live);
+    expect(out[`held:${id}`]).toBe('no e-mail service configured');
+    expect(sent).toEqual([]);
+    const d = await (await boss('GET', `/newsletter/editions/${id}`)).json() as any;
+    expect(d.edition.status).toBe('approved');
+    expect(d.edition.last_error).toMatch(/no e-mail service/);
+    expect((await (await ctx.call('GET', '/v1/newsletter/editions')).json() as any).items).toEqual([]);
+    // With an e-mail service it goes out as before.
+    expect((await boss('POST', `/newsletter/editions/${id}/schedule`, { now: true })).status).toBe(200);
+    await weeklyTick(ctx.db, ai, mail, { ...live, mail: { ...live.mail, smtpUrl: 'smtp://mail.example' } });
+    expect(sent.map((m) => m.to)).toEqual(['reader@example.org']);
+  });
+  it('refuses to schedule a send on such a server, and says why', async () => {
+    const ctx = await setup({ NODE_ENV: 'production' }, { ai, mail: async () => {} });
+    const boss = await staff(ctx, 'admin');
+    const res = await boss('POST', '/newsletter/editions/00000000-0000-0000-0000-000000000000/schedule', { now: true });
+    expect(res.status).toBe(409);
+    expect(await res.json()).toMatchObject({ error: 'no_mail_service' });
+  });
+});
+
+describe('AIPolicy Weekly: PDF rendering (pre-launch review)', () => {
+  it('a browser that cannot start, or dies while printing, means no PDF — not an error', async () => {
+    const { printWith } = await import('../src/weekly/render.js');
+    const warn = console.warn; console.warn = () => {};
+    try {
+      expect(await printWith({ launch: async () => { throw new Error('browserType.launch: Host system is missing dependencies'); } }, '<p>x</p>')).toBeNull();
+      let closed = false;
+      const dying = { launch: async () => ({ newPage: async () => { throw new Error('Target closed'); }, close: async () => { closed = true; } }) };
+      expect(await printWith(dying, '<p>x</p>')).toBeNull();
+      expect(closed).toBe(true);
+    } finally { console.warn = warn; }
+  });
+});

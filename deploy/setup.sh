@@ -3,6 +3,7 @@
 #   bash deploy/setup.sh
 # It asks a few questions, generates every secret itself, writes deploy/.env, opens only the web ports,
 # starts the API, worker, HTTPS and backups, and creates your admin account. Safe to run again.
+# Afterwards, once: bash deploy/first-data.sh (Intelligence Hub data and the two studies).
 set -euo pipefail
 cd "$(dirname "$0")"
 DEPLOY_DIR=$(pwd)
@@ -71,6 +72,7 @@ CONTACT_INBOX=info@$SITE
 AI_ENABLED=1
 AI_PROVIDER_ORDER=openai,anthropic
 OPENAI_API_KEY='$OPENAI'
+OPENAI_MODEL=gpt-6-luna
 ANTHROPIC_API_KEY=
 VAPID_SUBJECT=mailto:info@$SITE
 EOF
@@ -106,13 +108,17 @@ fi
 MYIP=$(hostname -I 2>/dev/null | awk '{print $1}' || true)
 for d in "$API_DOMAIN" ${ADMIN_DOMAIN:+"$ADMIN_DOMAIN"}; do
   RESOLVED=$(getent ahostsv4 "$d" 2>/dev/null | awk 'NR==1{print $1}' || true)
-  if [ -z "$RESOLVED" ]; then warn "$d does not point anywhere yet. Add a DNS record: type A, name ${d%%.$SITE*}, value $MYIP"
+  if [ -z "$RESOLVED" ]; then warn "$d does not point anywhere yet. Add a DNS record: type A, name ${d%%."$SITE"*}, value $MYIP"
   elif ! (hostname -I 2>/dev/null || true) | tr " " "\n" | grep -qx "$RESOLVED"; then warn "$d points to $RESOLVED, not to this server ($MYIP). HTTPS starts working once the DNS record is corrected."
   else ok "$d points to this server"; fi
 done
 
 say "4/6  Building and starting (the first time takes about 5 minutes)"
-docker compose -f "$DEPLOY_DIR/docker-compose.yml" up -d --build
+# "up" itself fails when the API never becomes healthy (the worker waits for it): show the API's own lines, not Docker's.
+if ! docker compose -f "$DEPLOY_DIR/docker-compose.yml" up -d --build; then
+  docker compose -f "$DEPLOY_DIR/docker-compose.yml" logs --tail=30 api || true
+  die "The server did not start. The lines above show why (often: a wrong database password in the connection string). Correct deploy/.env (or run this setup again and answer n to 'Keep them?'), then run: bash deploy/setup.sh"
+fi
 ok "Started: API and admin panel, worker, HTTPS, nightly backup"
 
 say "5/6  Connecting to the database"
@@ -133,6 +139,8 @@ say "Done."
 echo "  Admin panel:  https://$API_DOMAIN/admin${ADMIN_DOMAIN:+   (or https://$ADMIN_DOMAIN)}"
 echo "  Health check: https://$API_DOMAIN/v1/health"
 echo "  Sign in with the temporary password above, choose your own, then turn on two-step login under My account."
+echo "  Next, once: load the Intelligence Hub data and the two studies with: bash deploy/first-data.sh"
 [ -z "${OPENAI_API_KEY:-}" ] && warn "No OpenAI key yet: news collection runs, writing waits. Add it to deploy/.env, then run: bash deploy/update.sh"
+[ -n "${OPENAI_API_KEY:-}" ] && [ -z "$(val OPENAI_MODEL)" ] && warn "OPENAI_MODEL is not set in deploy/.env: the AI stays off until it is (for example OPENAI_MODEL=gpt-6-luna), then run: bash deploy/update.sh"
 [ -z "${SMTP_URL:-}" ] && warn "No e-mail service yet: e-mails are not sent. Add SMTP_URL to deploy/.env when you have one, then run: bash deploy/update.sh"
 exit 0

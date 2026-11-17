@@ -132,7 +132,7 @@ No headlines are invented. Until the news collector is connected, the newsroom s
 - Tabs: Home · AI Bias · AI News · AI Hub · More (centre button = aipolicy mark → AI News)
 - Screen titles: “AI Bias”, “AI News”, “AI Hub”, “Experiments”, “More”
 - AI News, experiment card: “Experiments” / “Take part as a respondent” / “Short games and surveys on how people experience automated decisions. Your answers help research on fair AI.” / “Participate” (opens the Experiments screen, which is empty until the experiments are designed)
-- More screen group titles: “The institute” · “Resources” · “Privacy & legal”
+- More screen group titles: “The project” · “Resources” · “Privacy & legal”
 - Offline notice: “You're offline. Pages you've opened are still available; reports can't be sent until you're back online.”
 
 **Accounts:** the app shows a sign-in icon and Login / Sign up. Reporting AI bias stays possible without an account, as the form promises. Tell me which features should require an account.

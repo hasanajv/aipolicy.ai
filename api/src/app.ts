@@ -85,6 +85,11 @@ export function createApp(deps: Deps) {
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {
+    // A malformed identifier in an address (letters where a number or a UUID belongs) is the caller's mistake, not a
+    // server fault: PostgreSQL reports it as 22P02. A reference to something that does not exist is 23503.
+    const pgCode = (err as { code?: unknown }).code;
+    if (pgCode === '22P02') return c.json({ error: 'invalid' }, 400);
+    if (pgCode === '23503') return c.json({ error: 'not_found' }, 404);
     // Log the error class only — never request bodies, which may contain testimony.
     console.error(`[api] ${c.req.method} ${new URL(c.req.url).pathname}: ${err.name}: ${err.message}`);
     return c.json({ error: 'server_error' }, 500);

@@ -27,10 +27,10 @@ const walk = (dir) => {
     }
   }
 };
-if (!fs.existsSync(dist)) { console.error('dist/ not found — run astro build first'); process.exit(1); }
+if (!fs.existsSync(dist)) { console.error(`${path.basename(dist)}/ not found — run astro build first`); process.exit(1); }
 walk(dist);
 if (problems.length) {
   console.error('✗ internal/ material found in build output:\n  ' + problems.join('\n  '));
   process.exit(1);
 }
-console.log('✓ No internal/ material in dist/');
+console.log(`✓ No internal/ material in ${path.basename(dist)}/`);

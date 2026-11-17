@@ -82,11 +82,11 @@ Buttons: `ph-btn--primary` (accent; at most one per view, and the header already
 
 ## Navigation
 
-- Header (`Header.astro`, data in `content/navigation.json`): the five pillars in a fixed order — Research,
-  Intelligence Hub, Registry, News, Weekly — then About and Advisory in a quieter group, search, account,
-  "Report AI bias". Do not add a sixth primary item; new destinations go in the footer or inside a pillar.
-- ≤ 1,120 px: search stays in the bar, everything else is in the menu (60 px rows, one-line description per pillar).
-- Footer: Platform · Institute · Take part · AIPolicy Weekly sign-up · legal row.
+- Header (`Header.astro`, data in `content/navigation.json`), as built today: Home · Services (with a menu for
+  Registry, Research, Intelligence Hub, Advisory) · Alignment · About · Contact, the account entry and the
+  "AI Policy News" button. The five-pillar header tried in November 2026 was reverted outside the Intelligence Hub.
+- ≤ 860 px: the items move into a disclosure menu.
+- Footer: brand blurb · Initiative · Resources · Newsletter sign-up · legal row.
 - The current page is marked with `aria-current="page"` and a 2 px accent underline.
 
 ## Patterns

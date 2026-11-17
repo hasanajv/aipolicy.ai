@@ -82,7 +82,7 @@ const Contradictions = ({ rows }) => (
 function Runs() {
   const { data, loading } = useLoad('/intel/verification/runs');
   if (loading && !data) return <Loading />;
-  if (!data?.items.length) return <Empty icon="check" title="No verification run yet" text="Start one from the command line (npm run hub:verify) or recheck selected records below." />;
+  if (!data?.items.length) return <Empty icon="check" title="No verification run yet" text="Recheck selected records, or a whole country, from the list below." />;
   return (
     <div class="table-wrap" tabIndex={0} role="region" aria-label="Verification runs"><table class="t"><thead><tr><th>Run</th><th>Status</th><th>Records</th><th>Institutions</th><th>Sources</th><th>AI</th><th>When</th></tr></thead>
       <tbody>{data.items.map((r) => { const s = r.stats ?? {}; const ok = (p) => (p?.by_outcome?.verified_primary ?? 0) + (p?.by_outcome?.verified_multiple ?? 0);
@@ -111,7 +111,7 @@ export default function Verification() {
     const r = await api('POST', '/intel/verification/recheck', scope);
     setBusy(false);
     if (!r.ok) return toast(r.data?.message ?? errText(r), 'bad');
-    toast(r.data.started ? `Recheck of ${r.data.subjects} started. Results appear here as each one finishes.` : `Recheck of ${r.data.subjects} queued for the next verification run.`);
+    toast(r.data.started ? `Recheck of ${r.data.subjects} started. Results appear here as each one finishes.` : `Recheck of ${r.data.subjects} queued. The worker starts it within a few minutes and works through it in the background; follow it under Runs.`);
     setPicked([]); setTimeout(() => { reload?.(); reloadSum?.(); }, 4000);
   };
   const key = { proposal: 'proposal_ids', record: 'record_ids', institution: 'institution_ids' }[f.type];
@@ -128,7 +128,7 @@ export default function Verification() {
         <label class="row" style="gap:6px; font-size:13px">Country <input class="input" style="width:70px" maxLength={3} value={f.country} onInput={(e) => set({ country: e.currentTarget.value.toUpperCase() })} /></label>
         <label class="row" style="gap:6px; font-size:13px">Title <input class="input" style="width:200px" value={f.q} onInput={(e) => set({ q: e.currentTarget.value })} /></label>
         <span style="flex:1" />
-        {/^([A-Z]{2}|EU|INT)$/.test(f.country) && f.type === 'proposal' && <Button loading={busy} onClick={() => recheck({ countries: [f.country] })}>Recheck all of {f.country}</Button>}
+        {/^([A-Z]{2}|EU|INT)$/.test(f.country) && <Button loading={busy} title="Published records and institutions of this country, and its proposals awaiting approval" onClick={() => recheck({ countries: [f.country] })}>Recheck all of {f.country}</Button>}
         <Button variant="primary" loading={busy} disabled={!picked.length} onClick={() => recheck({ [key]: picked })}><Icon name="refresh" size={16} />Recheck selected ({picked.length})</Button>
       </div>
       <div class="card">

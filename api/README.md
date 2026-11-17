@@ -1,19 +1,20 @@
 # aipolicy API
 
-One TypeScript service (Hono on Node 22) with PostgreSQL. It backs the site's forms: anonymous registry
-reports, the newsletter, and the contact form.
+One TypeScript service (Hono on Node 22) with PostgreSQL. It backs the website, the app and the admin panel: registry reports, AIPolicy News
+and Weekly, the Intelligence Hub, the Research Lab, reader accounts, search and the contact form.
 
 ```bash
 npm install
 cp .env.example .env              # fill in HASH_SECRET and REPORT_ENCRYPTION_KEYS
 npm run dev                       # http://localhost:8787  (set DATABASE_URL=pglite://memory to skip Postgres)
-npm test                          # 96 tests against an in-memory Postgres (PGlite)
+npm test                          # 222 tests (17 November 2026) against an in-memory Postgres (PGlite)
 docker compose up                 # Postgres 17 + API (+ admin panel at /admin)
 npm run admin:create -- you@example.org "Your Name"   # first admin account; prints a temporary password
 ```
 
-Connect the site by building it with `PUBLIC_API_BASE=https://api.example` (see `../site/README.md`).
-Without that variable the site's forms stay front-end only.
+Production builds of the site call `https://api.aipolicy.ai` (`../site/.env.production`); set `PUBLIC_API_BASE` to point a
+build at another address (see `../site/README.md`). Production runs on Docker: see `../deploy/README.md`, including the
+one-time data load (Intelligence Hub snapshot, the two studies).
 
 ## Endpoints
 
@@ -76,7 +77,7 @@ Headlines for the website newsroom (`/newsroom/`) and the app's AI News tab.
   - `federal_register`: a US Federal Register search for official rules and notices.
 
   `gdelt-world` and `us-federal-register` work out of the box. The official feeds stay empty until someone adds their URL.
-- **Collector:** `npm run news:ingest`. Run it every 30–60 minutes (cron or a scheduled job).
+- **Collector:** the worker runs it by itself (job `news`, every 10 minutes). `npm run news:ingest` runs it once by hand.
   - Requests use the stored ETag / Last-Modified, a 15 s timeout, a 5 MB cap and an identifying User-Agent.
   - Only headline, link, date, publisher and a short excerpt are stored; full articles are never fetched.
   - Items from general sources are kept only when they mention AI.
@@ -100,14 +101,14 @@ Crawler, AI processing, verification, public API `/v1/intel`, admin API `/admin/
 See `../docs/ARCHITECTURE.md` for the full picture. In short:
 
 - `npm run worker` runs the schedule (docker compose starts it as the `worker` service).
-- `npm run job -- news` (or `policy`, `reverify`, `briefing`, `send`, `retention`) runs one job now.
+- `npm run job -- news` runs one job now. Job names: `news`, `news-publish`, `news-daily`, `news-discover`, `hub`, `hub-schedule`, `hub-recheck`, `hub-verify`, `hub-oecd`, `hub-discovery`, `hub-coverage`, `hub-monthly`, `weekly`, `invite`, `reader-alerts`, `pulse`, `retention`. In Docker: `docker compose exec worker node dist/worker.js <job>`.
 - Set `OPENAI_API_KEY` + `OPENAI_MODEL` (primary) and `ANTHROPIC_API_KEY` (fallback). Prompts are in `prompts/`.
 - `npm run job -- hub-monthly` starts the Intelligence Hub monthly run for the previous month (if it does not exist) and advances it one step; the worker normally does this itself on day 1 at 00:00 UTC (settings `intel.monthly`). It is a worker job, not a system cron, and has not been exercised in production: see `../docs/HUB-MONTHLY.md`. `npm run hub:monthly -- status` shows the schedule and the latest runs.
 - Nothing is published or sent automatically: stories wait on the News desk, country-database changes on the Policy desk, and each Weekly Briefing needs an admin's approval.
 
 ## Backups
 
-`docker compose up -d` also starts a `backup` service: every night at 01:30 UTC it writes a full database backup
+`docker compose up -d` (this folder's all-in-one setup; the production setup in `../deploy/` has its own backup service, see `../deploy/README.md`) also starts a `backup` service: every night at 01:30 UTC it writes a full database backup
 (`pg_dump` custom format) to the `backups` volume and keeps 30 days. Bias reports stay encrypted inside the
 backup; keep `REPORT_ENCRYPTION_KEYS` safe and separate, or the reports in a backup cannot be read.
 

@@ -137,7 +137,7 @@ sequenceDiagram
   W->>S: sends, one at a time, with one-click unsubscribe (RFC 8058)
 ```
 
-- **Data pack.** Only what the institute already published that week: accepted news stories (N), approved country-database changes and milestones due in the next 30 days (P), studies open to the public with response counts (R), published Registry statistics by sector (G), week-on-week trends in what we published and collected (T), and Intelligence Hub coverage (H). Nothing else.
+- **Data pack.** Only what aipolicy already published that week: accepted news stories (N), approved country-database changes and milestones due in the next 30 days (P), studies open to the public with response counts (R), published Registry statistics by sector (G), week-on-week trends in what we published and collected (T), and Intelligence Hub coverage (H). Nothing else.
 - **Length.** Two to three pages: 900 to 1,500 words. The checks flag anything under 800 or over 1,700 words.
 - **Approval.** Only an admin can approve, send a test to themselves, send, reopen or cancel. Approved issues are locked against edits.
 - **Sending.** Confirmed subscribers only. Every copy carries a `List-Unsubscribe` header and a link to `/newsletter/unsubscribe/`. Sending is resumable: if it stops, pressing *Resume* sends only to those who have not received it.

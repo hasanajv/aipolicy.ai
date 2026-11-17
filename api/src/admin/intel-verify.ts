@@ -36,7 +36,9 @@ export const FILTERS: Record<string, { label: string; where: string }> = {
   recent: { label: 'Recently rechecked', where: `v.created_at > now() - interval '7 days'` },
 };
 const latest = (col: string) => `LEFT JOIN LATERAL (SELECT * FROM intel_record_verifications x WHERE x.${col} = s.id ORDER BY x.created_at DESC, x.id DESC LIMIT 1) v ON true`;
-const scopeOf = (type: SubjectType) => (type === 'proposal' ? `s.action = 'create'` : `s.deleted_at IS NULL`);
+// "Proposals awaiting approval" means exactly that: a proposal that was approved (it is a record or an institution now,
+// listed under those tabs with the same verification history) or rejected is no longer shown here.
+const scopeOf = (type: SubjectType) => (type === 'proposal' ? `s.action = 'create' AND s.status IN ('pending','needs_research')` : `s.deleted_at IS NULL`);
 
 export function intelVerifyAdmin(deps: Deps) {
   const { db } = deps;
@@ -129,12 +131,19 @@ export function intelVerifyAdmin(deps: Deps) {
     if (!b.success) return c.json({ error: 'invalid' }, 400);
     const { label, ...scope } = b.data;
     if (!Object.values(scope).some((v) => v?.length)) return c.json({ error: 'invalid', message: 'Choose records or countries to recheck.' }, 400);
+    // "Recheck all of a country" covers what the country has: its published records and institutions as well as the
+    // proposals still waiting (the engine's country scope alone only reads waiting proposals).
+    if (scope.countries?.length) {
+      const idsOf = async (table: string) => (await db.query<{ id: string }>(`SELECT id FROM ${table} WHERE coalesce(country, 'INT') = ANY($1::text[]) AND state = 'published' AND deleted_at IS NULL ORDER BY id LIMIT 500`, [scope.countries])).rows.map((r) => r.id);
+      scope.record_ids = [...new Set([...(scope.record_ids ?? []), ...(await idsOf('intel_records'))])].slice(0, 500);
+      scope.institution_ids = [...new Set([...(scope.institution_ids ?? []), ...(await idsOf('intel_institutions'))])].slice(0, 500);
+    }
     const subjects = (await loadSubjects(db, scope)).length;
     if (!subjects) return c.json({ error: 'invalid', message: 'Nothing to recheck in that selection.' }, 400);
     const s = c.get('staff');
     const id = await createRun(db, { kind: 'recheck', label: label || `Recheck ${new Date().toISOString().slice(0, 10)}`, scope, by: s.name });
     await audit(deps, s, 'started a Hub verification recheck', `run ${id}`, { subjects, scope });
-    // Small rechecks run in this process, after the response. Larger ones stay queued for `npm run hub:verify -- --queued`.
+    // Small rechecks run in this process, after the response. Larger ones stay queued for the worker (job "hub-verify").
     const inline = subjects <= Number(process.env.HUB_VERIFY_INLINE_MAX ?? 25);
     if (inline) void withBrowser((browser) => runVerification(db, deps.ai ?? null, id, { fetcher: fetcher(), browser: browser?.fetch ?? null }))
       .catch(async (e) => { await db.query(`UPDATE intel_verification_runs SET status = 'failed', error = $2, finished_at = now() WHERE id = $1`, [id, String((e as Error).message).slice(0, 500)]).catch(() => {}); });

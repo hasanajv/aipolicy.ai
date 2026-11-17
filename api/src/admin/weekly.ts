@@ -11,6 +11,7 @@ import { createEdition, current, approve, schedule, testSend, deliverability, re
 import { editionSchema, saveVersion, textOf, SECTION_IDS } from '../weekly/generate.js';
 import { renderContext, renderEmail, renderWeb, renderText } from '../weekly/render.js';
 import { weeklySettings, setWeeklySetting, WEEKLY_DEFAULTS, type WeeklySettings } from '../weekly/settings.js';
+import { noMailService, NO_MAIL_MESSAGE } from '../weekly/run.js';
 import { CLASSES, scan } from '../weekly/confidential.js';
 import { getPrompt, promptHistory, savePrompt, activatePrompt } from '../ai/prompts.js';
 
@@ -188,6 +189,8 @@ export function weeklyAdmin(deps: Deps) {
     if (!b.success) return c.json({ error: 'invalid' }, 400);
     const at = b.data.now ? new Date() : b.data.at ? new Date(b.data.at) : null;
     if (!at) return c.json({ error: 'time_required' }, 400);
+    // Without an e-mail service nothing would leave the server, yet the edition would be recorded as sent and appear in the public archive.
+    if (noMailService(cfg)) return c.json({ error: 'no_mail_service', message: NO_MAIL_MESSAGE }, 409);
     try { await schedule(db, c.req.param('id'), at, b.data.segment); } catch (e: any) { return c.json({ error: e.code ?? 'failed', message: e.message }, 409); }
     await audit(deps, c.get('staff'), b.data.now ? 'started sending a newsletter edition' : 'scheduled a newsletter edition', c.req.param('id'), { at: at.toISOString(), segment: b.data.segment });
     return c.json({ status: 'scheduled', at: at.toISOString(), segment: b.data.segment, message: b.data.now ? 'Sending starts within a minute.' : null });

@@ -14,7 +14,7 @@ import { readJson } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { hmac, randomToken, hashSecret, verifySecret, dummyVerify, encrypt, decrypt } from '../crypto.js';
 import { toBuffer } from '../db.js';
-import { newTotpSecret, verifyTotp, totpStep, otpauthUrl } from './totp.js';
+import { newTotpSecret, totpStep, otpauthUrl } from './totp.js';
 
 export type Role = 'admin' | 'analyst' | 'editor' | 'advisor';
 export interface Staff { id: string; email: string; name: string; role: Role; totp_enabled: boolean; must_change_password: boolean }
@@ -232,8 +232,10 @@ export function authRoutes(deps: Deps) {
     const { rows } = await db.query<{ totp_secret_enc: unknown }>('SELECT totp_secret_enc FROM staff_users WHERE id = $1', [s.id]);
     const blob = toBuffer(rows[0]?.totp_secret_enc);
     if (!blob) return c.json({ error: 'setup_first' }, 400);
-    if (!verifyTotp(decrypt(cfg.reportKeys, blob, totpAad(s.id)), body.data.code)) return c.json({ error: 'wrong_code' }, 400);
-    await db.query('UPDATE staff_users SET totp_enabled = true WHERE id = $1', [s.id]);
+    const step = totpStep(decrypt(cfg.reportKeys, blob, totpAad(s.id)), body.data.code);
+    if (step === null) return c.json({ error: 'wrong_code' }, 400);
+    // The code that switches two-step sign-in on is used up like any other: it cannot be replayed at the next sign-in.
+    await db.query('UPDATE staff_users SET totp_enabled = true, totp_last_step = $2 WHERE id = $1', [s.id, step]);
     await audit(deps, s, 'turned on two-step sign-in');
     return c.json({ ok: true });
   });

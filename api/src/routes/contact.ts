@@ -36,7 +36,7 @@ export function contactRoutes(deps: Deps) {
       });
     } catch (e) {
       // The enquiry is already stored, so a mail outage does not lose it.
-      console.error('[contact] notification failed:', (e as Error).message);
+      console.error(`[contact] notification failed: ${(e as Error).name}`);   // the provider's error text can quote addresses
     }
     return c.json({ status: 'received' }, 201);
   });

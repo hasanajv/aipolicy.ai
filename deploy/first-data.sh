@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# First data load on a new server. Run once, after deploy/setup.sh has finished:
+#   bash deploy/first-data.sh
+# It loads the Intelligence Hub research snapshot (2026-11) with its stored source checks, publishes the entries whose
+# check passed, and creates the two Research Lab studies as DRAFTS. Nothing is e-mailed, no AI is called, and no study
+# is launched. Safe to run again: everything that is already there is skipped.
+set -euo pipefail
+cd "$(dirname "$0")"
+say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+die() { printf '\n\033[31m✗ %s\033[0m\n' "$*"; exit 1; }
+in_api() { docker compose -f docker-compose.yml exec -T api "$@"; }
+
+in_api node -e "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null \
+  || die "The server is not running. Run bash deploy/setup.sh first (or bash deploy/update.sh)."
+BY="${1:-}"
+if [ -z "$BY" ]; then read -r -p "  Your name (recorded as the person who created the study drafts): " BY; fi
+[ -n "$BY" ] || BY="first data load"
+
+say "1/4  Intelligence Hub: research snapshot 2026-11 (entries arrive as proposals; nothing is public yet)"
+in_api node dist/intel/snapshot.js | grep -v '^    ' || die "The snapshot could not be imported."
+say "2/4  Intelligence Hub: the stored source checks for that snapshot"
+in_api node dist/intel/verify-export.js import || die "The source checks could not be imported."
+say "3/4  Intelligence Hub: publish what passed its check (the rest waits for an editor in the admin panel)"
+in_api node dist/intel/snapshot-publish.js || die "Publishing stopped."
+say "4/4  Research Lab: the two studies, as drafts"
+in_api node dist/experiments/import-study-cli.js data/studies/module-2-conjoint.json --by "$BY"
+in_api node dist/experiments/import-study-cli.js data/studies/module-3-inbox.json --by "$BY"
+
+say "Done."
+echo "  Intelligence Hub: open the website's Intelligence Hub, and the admin panel → Intelligence Hub → Verification for the held entries."
+echo "  Studies: admin panel → Research → Experiments. Both are drafts: they need your texts confirmed, a review and a launch."

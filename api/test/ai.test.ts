@@ -82,3 +82,23 @@ describe('grounding checks', () => {
     expect(unknownNumbers('Fines of €40 million or 6% from 2026', [src])).toEqual(['40', '6%', '2026']);
   });
 });
+
+describe('raw calls for research benchmarks (pre-launch review)', () => {
+  it('gives a reasoning model room to think on top of the limit for its answer, and leaves other models exactly as asked', async () => {
+    const { RAW_REASONING_HEADROOM } = await import('../src/ai/llm.js');
+    const { db } = await setup();
+    const m = await mockProviders({ openai: 'ok', anthropic: 'ok' });
+    try {
+      const ai = createAi(cfgFor(m.base), db);
+      const thinking = await ai.raw!({ task: 'experiments.arm2', provider: 'openai', model: 'gpt-5-mini', system: 's', user: 'u', temperature: 0.7, maxTokens: 600 });
+      const plain = await ai.raw!({ task: 'experiments.arm2', provider: 'openai', model: 'gpt-4o', system: 's', user: 'u', temperature: 0.7, maxTokens: 600 });
+      const [a, b] = m.seen.filter((s) => s.path.startsWith('/oa')).map((s) => s.body);
+      expect(a.max_output_tokens).toBe(600 + RAW_REASONING_HEADROOM);
+      expect(a).not.toHaveProperty('temperature');
+      expect(thinking.temperatureApplied).toBe(false);
+      expect(b.max_output_tokens).toBe(600);
+      expect(b.temperature).toBe(0.7);
+      expect(plain.temperatureApplied).toBe(true);
+    } finally { m.close(); }
+  });
+});

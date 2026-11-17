@@ -1,4 +1,4 @@
-// After `PUBLIC_APP=1 astro build --outDir app-dist`: icons, web app manifest, offline service worker.
+// After `PUBLIC_APP=1 astro build --outDir app-dist`: icons, web app manifest, and bundle.json (the app's version).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

@@ -547,3 +547,53 @@ describe('the Verification centre API', () => {
     delete process.env.HUB_STORAGE_DIR;
   });
 });
+
+describe('rechecks after publication (pre-launch review)', () => {
+  const W = { 'x-admin-request': '1' };
+  it('lists only waiting proposals, rechecks a whole country including its published records, and lets the worker run queued rechecks', async () => {
+    const { applyProposal } = await import('../src/intel/records.js');
+    const { runWaitingVerification } = await import('../src/intel/verify.js');
+    const { runJob, JOBS } = await import('../src/worker.js');
+    const dir = store();
+    process.env.HUB_STORAGE_DIR = dir;
+    const w = web({ [OFFICIAL]: ACT }), { ai } = honest();
+    const ctx = await setup({}, { ai, newsFetcher: w.fetcher });
+    const published = await proposal(ctx), waiting = await proposal(ctx, { fields: { title: 'Second Act (Law No. 13/2026)' } });
+    const recordId = await applyProposal(ctx.db, published, { actor: 'test', publish: true, note: 'published for the test' });
+    await ctx.db.query('INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,$3,$4,false)', ['ed@aipolicy.ai', 'ed', 'editor', await hashSecret('correct horse battery')]);
+    const login = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email: 'ed@aipolicy.ai', password: 'correct horse battery' }) });
+    const cookie = (login.headers.get('set-cookie') ?? '').split(';')[0]!;
+    const admin = async (method: string, p: string, body?: unknown) => {
+      const r = await ctx.app.request('/admin/api/intel/verification' + p, { method, headers: { 'content-type': 'application/json', cookie, ...W }, body: body === undefined ? undefined : JSON.stringify(body) });
+      return { status: r.status, data: await r.json().catch(() => null) as any };
+    };
+    // "Proposals awaiting approval" no longer counts the one that became a record.
+    expect((await admin('GET', '/summary')).data.total).toBe(1);
+    expect((await admin('GET', '/subjects')).data.items.map((x: any) => x.id)).toEqual([waiting]);
+    expect((await admin('GET', '/summary?type=record')).data.total).toBe(1);
+    // A whole-country recheck covers the published record and the waiting proposal. Forced into the queue here.
+    process.env.HUB_VERIFY_INLINE_MAX = '0';
+    const started = await admin('POST', '/recheck', { countries: ['XK'] });
+    delete process.env.HUB_VERIFY_INLINE_MAX;
+    expect(started.status).toBe(202);
+    expect(started.data).toMatchObject({ subjects: 2, started: false });
+    const scope = (await row(ctx, `SELECT scope, status FROM intel_verification_runs WHERE id = $1`, [started.data.id]))[0];
+    expect(scope.status).toBe('queued');
+    expect(scope.scope.record_ids).toEqual([recordId]);
+    // The worker leaves a run alone in its first minute (the web request may still be starting it) …
+    expect(await runWaitingVerification(ctx.db, ai, { fetcher: w.fetcher, storageDir: dir, browser: null })).toEqual({ waiting: 0 });
+    await ctx.db.query(`UPDATE intel_verification_runs SET created_at = now() - interval '5 minutes' WHERE id = $1`, [started.data.id]);
+    // … never touches the monthly run's own verification runs …
+    const monthly = await createRun(ctx.db, { kind: 'recheck', label: 'Monthly 2026-10: recheck XK', scope: { countries: ['XK'] }, by: 'monthly 2026-10' });
+    await ctx.db.query(`UPDATE intel_verification_runs SET created_at = now() - interval '9 minutes' WHERE id = $1`, [monthly]);
+    // … and then finishes the queued one as the scheduled job "hub-verify".
+    expect(JOBS['hub-verify']).toBeTruthy();
+    const job = await runJob({ db: ctx.db, cfg: ctx.cfg, ai, mail: async () => {}, fetcher: w.fetcher }, 'hub-verify');
+    expect(job).toMatchObject({ ok: true, stats: { run: started.data.id, status: 'completed' } });
+    expect((await row(ctx, `SELECT status FROM intel_verification_runs WHERE id = $1`, [monthly]))[0].status).toBe('queued');
+    expect((await row(ctx, `SELECT count(*)::int AS n FROM intel_record_verifications WHERE run_id = $1`, [started.data.id]))[0].n).toBe(2);
+    expect((await row(ctx, `SELECT outcome FROM intel_record_verifications WHERE run_id = $1 AND record_id = $2`, [started.data.id, recordId]))[0].outcome).toBe('verified_primary');
+    expect((await runJob({ db: ctx.db, cfg: ctx.cfg, ai, mail: async () => {}, fetcher: w.fetcher }, 'hub-verify'))!.stats).toEqual({ waiting: 0 });
+    delete process.env.HUB_STORAGE_DIR;
+  });
+});

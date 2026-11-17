@@ -8,6 +8,7 @@
 //   hub           every 5 min    Intelligence Hub job queue: crawl sources, process documents (AI extraction → verification queue), embeddings
 //   hub-schedule  every 30 min   queue crawls for sources that are due (each at its own frequency) and bring in AI-policy news
 //   hub-recheck   Sundays 04:15  re-read the official page of every published record; changed text → new version → update proposal
+//   hub-verify    every 5 min    verification rechecks started in the admin panel that are too large for the web request
 //   hub-coverage  daily 02:15    country coverage snapshot
 //   hub-monthly   every minute   the monthly monitoring run: started once on the configured day and hour (settings "intel.monthly",
 //                                default day 1, 00:00 UTC, for the previous month), then advanced step by step (intel/monthly.ts)
@@ -37,6 +38,8 @@ import { enqueue } from './intel/queue.js';
 import { snapshotCoverage } from './intel/stats.js';
 import { scheduleDiscovery } from './intel/discovery.js';
 import { monthlyJob } from './intel/monthly.js';
+import { runWaitingVerification } from './intel/verify.js';
+import { openBrowser, verifierFetcher } from './intel/verify-fetch.js';
 import { weeklyTick } from './weekly/run.js';
 import { runRetention } from './jobs/retention.js';
 import { publishPulse } from './registry/pulse.js';
@@ -90,6 +93,15 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
   'hub-recheck': {
     label: 'Intelligence Hub: re-check official pages', schedule: 'Sundays, 04:15 UTC', due: dailyAt(4, 15, 0), minutes: 30,
     run: async ({ db }) => ({ queued: await enqueue(db, { type: 'recheck', priority: 6 }) }),
+  },
+  'hub-verify': {
+    label: 'Intelligence Hub: verification rechecks started in the admin panel', schedule: 'Every 5 minutes (works the oldest waiting recheck for up to 4 minutes; nothing to do most of the time)', due: every(5), minutes: 6,
+    run: async ({ db, ai, cfg, fetcher }) => {
+      // The browser is only for pages that need one, and never in tests.
+      const browser = cfg.env === 'test' || process.env.HUB_VERIFY_BROWSER === '0' ? null : await openBrowser().catch(() => null);
+      try { return await runWaitingVerification(db, ai, { minutes: 4, fetcher: verifierFetcher(fetcher ?? fetch), browser: browser?.fetch ?? null }); }
+      finally { await browser?.close(); }
+    },
   },
   'hub-oecd': {
     label: 'Intelligence Hub: import OECD.AI and the EC-OECD STIP Compass AI policies', schedule: 'Monthly (first run after 04:45 UTC, 28 days apart)', minutes: 20,
@@ -185,6 +197,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const db = await openDb(cfg.databaseUrl);
   await migrate(db);
   const deps: WorkerDeps = { db, cfg, ai: createAi(cfg.ai, db), mail: createMailer(cfg.mail, cfg.env) };
+  if (process.argv[2] && !JOBS[process.argv[2]]) {   // a mistyped or outdated job name: list the real ones instead of a stack trace
+    console.error(`Unknown job "${process.argv[2]}". Jobs: ${Object.keys(JOBS).join(', ')}`);
+    await db.close(); process.exit(1);
+  }
   if (process.argv[2]) { console.log(JSON.stringify(await runJob({ ...deps, manual: true }, process.argv[2]), null, 1)); await db.close(); process.exit(0); }   // npm run job -- news
   console.log(`aipolicy worker started; AI providers: ${deps.ai!.status().providers.filter((p) => p.configured).map((p) => p.name).join(', ') || 'none (drafting waits)'}`);
   const loop = async () => { try { await tick(deps); } catch (e) { console.error('[worker] tick:', (e as Error).message); } };

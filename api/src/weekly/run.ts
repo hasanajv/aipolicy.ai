@@ -8,6 +8,10 @@ import { createEdition, prepare, sendEdition, approvalHolds, notifyAdmins, rende
 import { regenerateSection, SECTION_IDS } from './generate.js';
 import { weeklySettings } from './settings.js';
 
+/** True on the live server while no e-mail service is set up (SMTP_URL): the mailer then sends nothing. */
+export const noMailService = (cfg: Pick<Config, 'env' | 'mail'>) => cfg.env === 'production' && !cfg.mail.smtpUrl;
+export const NO_MAIL_MESSAGE = 'Not sent: no e-mail service is set up on the server yet (SMTP_URL, launch checklist phase 6). The edition stays approved; schedule it again once e-mail works.';
+
 /** Due on the configured weekday at or after the preparation time, once per reporting period. */
 export async function weeklyPrepareDue(db: Db, now = new Date()) {
   const s = await weeklySettings(db);
@@ -50,6 +54,13 @@ export async function weeklyTick(db: Db, ai: Ai | null, mail: Mailer, cfg: Confi
   for (const d of due) {
     if (!(await approvalHolds(db, d.id))) {
       await db.query(`UPDATE newsletter_editions SET status = 'awaiting_approval', scheduled_for = NULL, last_error = 'Held back: the content changed after approval. Approve the current version to send it.' WHERE id = $1 AND status = 'scheduled'`, [d.id]);
+      continue;
+    }
+    // No e-mail service on the live server: sending would "succeed" without a single e-mail leaving, and the edition
+    // would be recorded as distributed and shown in the public archive. Hold it instead, with the reason.
+    if (noMailService(cfg)) {
+      await db.query(`UPDATE newsletter_editions SET status = 'approved', scheduled_for = NULL, send_lease_until = NULL, last_error = $2 WHERE id = $1 AND status IN ('scheduled','sending')`, [d.id, NO_MAIL_MESSAGE]);
+      out[`held:${d.id}`] = 'no e-mail service configured';
       continue;
     }
     out[`sent:${d.id}`] = await sendEdition(db, mail, cfg, d.id);

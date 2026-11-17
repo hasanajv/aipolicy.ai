@@ -82,9 +82,17 @@ describe('admin: sign-in and security', () => {
     await staff(ctx, 'a@x.org', 'admin');
     const { call } = await signIn(ctx, 'a@x.org');
     const { secret } = await (await call('POST', '/auth/two-step/setup')).json() as { secret: string };
-    const code = () => totpAt(secret, Math.floor(Date.now() / 30_000));
+    let code = () => totpAt(secret, Math.floor(Date.now() / 30_000));
     expect((await call('POST', '/auth/two-step/enable', { code: code() })).status).toBe(200);
-    await signIn(ctx, 'a@x.org', 'correct horse battery', code); // uses the current code
+    const stepOf = async (c: string) => {
+      const r1 = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email: 'a@x.org', password: 'correct horse battery' }) });
+      return ctx.app.request('/admin/api/auth/login/code', { method: 'POST', headers: { 'content-type': 'application/json', cookie: (r1.headers.get('set-cookie') ?? '').split(';')[0]!, ...W }, body: JSON.stringify({ code: c }) });
+    };
+    expect((await stepOf(code())).status).toBe(401); // the code that switched two-step on is used up too (pre-launch review)
+    await ctx.db.query('UPDATE staff_users SET failed_codes = 0');
+    const code0 = code; code = () => totpAt(secret, Math.floor(Date.now() / 30_000) + 1);   // the next code (accepted for clock drift)
+    void code0;
+    await signIn(ctx, 'a@x.org', 'correct horse battery', code); // uses that code
     const step = async (c: string) => {
       const r1 = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email: 'a@x.org', password: 'correct horse battery' }) });
       const half = (r1.headers.get('set-cookie') ?? '').split(';')[0]!;
@@ -110,7 +118,7 @@ describe('admin: sign-in and security', () => {
     const half = (step1.headers.get('set-cookie') ?? '').split(';')[0]!;
     expect(await step1.json()).toEqual({ next: 'code' });
     expect((await ctx.app.request('/admin/api/dashboard', { headers: { cookie: half } })).status).toBe(401);
-    const again = await signIn(ctx, 'a@x.org', 'correct horse battery', code);
+    const again = await signIn(ctx, 'a@x.org', 'correct horse battery', () => totpAt(secret, Math.floor(Date.now() / 30_000) + 1));   // a fresh code: the one used to switch it on is spent
     expect((await again.call('GET', '/dashboard')).status).toBe(200);
     // The secret is stored encrypted.
     const row = (await ctx.db.query<{ totp_secret_enc: Uint8Array }>('SELECT totp_secret_enc FROM staff_users')).rows[0]!;

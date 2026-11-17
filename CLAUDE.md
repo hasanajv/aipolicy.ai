@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## ⚠ Content rules (non-negotiable)
-The site has been through a credibility pass. Every claim must stay inside what the institute can prove today. Keep these rules in the new codebase's `CLAUDE.md`:
+The site has been through a credibility pass. Every claim must stay inside what aipolicy can prove today. Keep these rules in the new codebase's `CLAUDE.md`:
 
 1. **Pre-launch tense.** The registry is not live, the advisory board is not seated, nothing is externally peer-reviewed. Use "built for", "in development", "in build", "planned". Never describe these as operating.
 2. **"100+" = scope, not coverage.** Always "jurisdictions in scope", never "countries tracked".
