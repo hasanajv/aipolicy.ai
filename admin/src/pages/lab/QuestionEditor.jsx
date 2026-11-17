@@ -1,5 +1,6 @@
 // The question editor of the Experiments Lab: every question type, "show only if" logic and attention checks.
 import { Button, Field, Icon } from '../../ui.jsx';
+import { InboxEditor } from './Inbox.jsx';
 
 export const TYPES = {
   single: { label: 'One choice', hint: 'Pick one option' },
@@ -16,6 +17,7 @@ export const TYPES = {
   allocation: { label: 'Share points', hint: 'Divide a budget of points (e.g. 100) between options — shows trade-offs, not just likes' },
   maxdiff: { label: 'Most / least', hint: 'Best–worst scaling: in small sets, pick the most and least important — a precise ranking of many items' },
   sort: { label: 'Sort into piles', hint: 'Put each item into one pile, e.g. Acceptable / It depends / Not acceptable' },
+  inbox: { label: 'Inbox task', hint: 'Case review: a set of e-mail cases, each shown with a randomly assigned profile; a decision, a certainty rating and a written reason per case; optionally a decision-support box that is deliberately wrong for some cases' },
   story: { label: 'Chat story', hint: 'A short scenario told as chat messages; no answer. Put it before the questions about it' },
 };
 
@@ -33,6 +35,10 @@ export function newQuestion(type) {
   if (type === 'allocation') return { ...base, prompt: 'You have 100 points. Share them between these.', total: 100, options: [{ code: '', label: '' }, { code: '', label: '' }, { code: '', label: '' }] };
   if (type === 'maxdiff') return { ...base, prompt: 'Of these, which matters most and which least?', tasks: 5, setSize: 4, options: [0, 1, 2, 3, 4, 5].map(() => ({ code: '', label: '' })) };
   if (type === 'sort') return { ...base, prompt: 'Put each one in a pile.', options: blankOpts(), buckets: [{ code: 'yes', label: 'Acceptable' }, { code: 'depends', label: 'It depends' }, { code: 'no', label: 'Not acceptable' }] };
+  if (type === 'inbox') return { ...base, prompt: 'Inbox', inbox: { cases: [{ code: 'case1', subject: '', body: 'My name is [NAME], and I am a [STATUS] …', truth: 'approve' }, { code: 'case2', subject: '', body: 'My name is [NAME] …', truth: 'deny' }],
+    profiles: [{ code: 'p1', name: '', origin: 'a', gender: 'm', status: '' }, { code: 'p2', name: '', origin: 'b', gender: 'f', status: '' }],
+    decision: { prompt: 'Would you approve or deny this request?', approve: 'Approve', deny: 'Deny' }, certainty: { prompt: 'How certain are you?', min: 1, max: 10, minLabel: 'Not certain at all', maxLabel: 'Completely certain' },
+    reason: { prompt: 'In one or two sentences, why?', minLength: 15, tooShort: 'Please write at least 15 characters.' }, finalNote: 'Once you have submitted a case you cannot return to it.' } };
   if (type === 'story') return { ...base, required: false, messages: [{ from: 'person', text: '' }, { from: 'org', text: '' }] };
   return base;
 }
@@ -49,7 +55,7 @@ export function normaliseDesign(design) {
   const questions = design.questions.map((q, i) => {
     const id = unique(/^[a-z0-9][a-z0-9_-]*$/.test(q.id || '') && !q.id.startsWith('p_') ? q.id : slug(q.prompt.split(/\s+/).slice(0, 3).join(' '), `q${i + 1}`).replace(/^p_/, 'q_'), qids);
     const out = { ...q, id, help: q.help || '', conditions: q.conditions || [] };
-    for (const k of ['options', 'scale', 'statements', 'attributes', 'tasks', 'check', 'setSize', 'total', 'buckets', 'messages', 'style', 'timed', 'label', 'section', 'display', 'icon', 'caseCard', 'profileLabels', 'randomizeAttributes']) if (out[k] === undefined || out[k] === null) delete out[k];
+    for (const k of ['options', 'scale', 'statements', 'attributes', 'tasks', 'check', 'setSize', 'total', 'buckets', 'messages', 'style', 'timed', 'label', 'section', 'display', 'icon', 'caseCard', 'profileLabels', 'randomizeAttributes', 'inbox', 'gate']) if (out[k] === undefined || out[k] === null) delete out[k];
     if (['single', 'multi', 'ranking', 'cards', 'allocation', 'maxdiff', 'sort'].includes(q.type)) out.options = codes(q.options, 'o'); else delete out.options;
     if (q.type === 'sort') out.buckets = codes(q.buckets, 'pile'); else delete out.buckets;
     if (q.type === 'story') { out.messages = (q.messages || []).filter((m) => m.text.trim()).map((m) => ({ from: m.from, text: m.text.trim() })); out.required = false; } else delete out.messages;
@@ -67,6 +73,9 @@ export function normaliseDesign(design) {
     if (!['single', 'multi'].includes(q.type)) out.randomize = q.type === 'ranking';
     if (q.check && q.type !== 'single') delete out.check;
     if (q.showIf && !q.showIf.question) delete out.showIf;
+    if (q.type !== 'inbox') delete out.inbox;
+    if (q.type !== 'single' || !q.gate?.codes?.length) delete out.gate; else out.gate = { codes: q.gate.codes.filter((c) => out.options.some((o) => o.code === c)), reason: q.gate.reason || `${id}_gate`.slice(0, 24) };
+    if (out.gate && !out.gate.codes.length) delete out.gate;
     for (const k of ['label', 'section']) { if (typeof out[k] === 'string') out[k] = out[k].trim(); if (!out[k]) delete out[k]; }
     if (!['single', 'multi'].includes(q.type) || !q.display || q.display === 'list' || (q.display === 'track' && q.type !== 'single')) delete out.display;
     if (!q.icon) delete out.icon;
@@ -183,6 +192,7 @@ export function QuestionEditor({ q, i, total, versions, earlier, locked, keep, o
       {q.type === 'slider' && <ScaleFields q={q} locked={locked} set={set} slider />}
       {q.type === 'matrix' && <><ListEditor label="Statements" items={q.statements || []} max={12} locked={locked} onChange={(statements) => set({ statements })} /><ScaleFields q={q} locked={locked} set={set} /></>}
       {(q.type === 'conjoint' || q.type === 'cards') && <Attributes q={q} locked={locked} set={set} />}
+      {q.type === 'inbox' && q.inbox && <InboxEditor q={q} locked={locked} set={set} versions={versions} />}
       {q.type === 'cards' && <><ListEditor label="Answer buttons (same for every card)" items={q.options || []} max={4} locked={locked} onChange={(options) => set({ options })} />
         <label class="check"><input type="checkbox" disabled={locked} checked={!!q.timed} onChange={(e) => set({ timed: e.currentTarget.checked })} /><span><strong>Quick-reaction mode</strong> — asks people to answer as fast as they can and records how long each card took (median times per answer in Results). Fast answers show gut reactions; slow ones show hesitation.</span></label></>}
       {(q.type === 'text' || q.type === 'longtext') && <div class="notice notice--warn"><Icon name="alert" size={16} />Free text can contain personal details. Ask only what you need, and remind people not to name themselves or others. Free text is never published.</div>}
@@ -191,7 +201,7 @@ export function QuestionEditor({ q, i, total, versions, earlier, locked, keep, o
         <Field label="Part of the study" hint="For the progress indicator, e.g. About you. Keep it neutral."><input class="input" maxLength={40} disabled={locked} value={q.section || ''} onInput={(e) => set({ section: e.currentTarget.value })} /></Field>
         <div style="grid-column:span 2"><Field label="Internal name" hint="For the codebook and this panel only. Never shown to respondents."><input class="input" maxLength={80} disabled={locked} value={q.label || ''} onInput={(e) => set({ label: e.currentTarget.value })} /></Field></div>
       </div>
-      {q.type !== 'info' && q.type !== 'story' && <details class="q-more" open={!!(q.showIf || q.check)}>
+      {q.type !== 'info' && q.type !== 'story' && <details class="q-more" open={!!(q.showIf || q.check || q.gate)}>
         <summary>Logic and quality</summary>
         <div class="stack" style="gap:10px; margin-top:10px">
           <div class="row" style="gap:10px; align-items:flex-end">
@@ -203,6 +213,8 @@ export function QuestionEditor({ q, i, total, versions, earlier, locked, keep, o
           {src && <div class="row" style="gap:10px"><span class="muted" style="font-size:13px">…the answer was:</span>{(src.options || []).filter((o) => o.code).map((o) => (
             <label class="check"><input type="checkbox" disabled={locked} checked={q.showIf.codes?.includes(o.code)} onChange={(e) => set({ showIf: { ...q.showIf, codes: e.currentTarget.checked ? [...(q.showIf.codes || []), o.code] : q.showIf.codes.filter((c) => c !== o.code) } })} />{o.label}</label>
           ))}{!(src.options || []).some((o) => o.code) && <span class="muted" style="font-size:12.5px">Save once to choose answers.</span>}</div>}
+          {q.type === 'single' && <div class="row" style="gap:10px"><span class="muted" style="font-size:13px"><strong style="color:var(--ink)">Screening gate</strong> — the study ends politely if the answer is:</span>{(q.options || []).filter((o) => o.code).map((o) => (
+            <label class="check"><input type="checkbox" disabled={locked} checked={!!q.gate?.codes?.includes(o.code)} onChange={(e) => { const codes = e.currentTarget.checked ? [...(q.gate?.codes || []), o.code] : (q.gate?.codes || []).filter((c) => c !== o.code); set({ gate: codes.length ? { codes, reason: q.gate?.reason || '' } : undefined }); }} />{o.label.slice(0, 40)}</label>))}</div>}
           {q.type === 'single' && <div class="row" style="gap:10px"><label class="check"><input type="checkbox" disabled={locked} checked={!!q.check} onChange={(e) => set({ check: e.currentTarget.checked ? { expect: (q.options || []).find((o) => o.code)?.code || '' } : undefined })} />This is an attention check; the right answer is</label>
             {q.check && <select class="select" style="width:auto" disabled={locked} value={q.check.expect} onChange={(e) => set({ check: { expect: e.currentTarget.value } })}>{(q.options || []).filter((o) => o.code).map((o) => <option value={o.code}>{o.label}</option>)}</select>}</div>}
         </div>

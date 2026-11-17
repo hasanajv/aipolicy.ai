@@ -12,6 +12,7 @@ export function funnelScreens(raw: Design): FunnelScreen[] {
   for (const q of d.questions) {
     const name = q.label || (q.prompt.length > 70 ? `${q.prompt.slice(0, 68)}…` : q.prompt);
     if (q.type === 'conjoint') for (let t = 1; t <= (q.tasks ?? 1); t++) out.push({ screen: `${q.id}#${t}`, label: `${name} — choice ${t} of ${q.tasks}` });
+    else if (q.type === 'inbox') for (let t = 1; t <= (q.inbox?.cases.length ?? 1); t++) out.push({ screen: `${q.id}#${t}`, label: `${name} — case in position ${t} of ${q.inbox!.cases.length}` });
     else out.push({ screen: q.id, label: name, ...(q.showIf ? { conditional: true } : {}) });
   }
   out.push({ screen: 'completed', label: 'Submitted the answers' });

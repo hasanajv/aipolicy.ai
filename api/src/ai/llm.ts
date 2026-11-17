@@ -44,9 +44,15 @@ export interface AiRequest<T> {
   providers?: ('openai' | 'anthropic')[];
 }
 export interface AiResult<T> { data: T; provider: string; model: string; promptVersion: string; usage?: { input: number; output: number; cached: number; costUsd: number | null; ms: number } }
+export interface RawRequest { task: string; provider: 'openai' | 'anthropic' | 'fake'; model: string; system: string; user: string; temperature: number; maxTokens?: number; ref?: string }
+export interface RawResult { text: string; provider: string; model: string; temperatureApplied: boolean; usage: { input: number; output: number; costUsd: number | null; ms: number } }
 export interface Ai {
   json<T>(req: AiRequest<T>): Promise<AiResult<T>>;
   status(): { enabled: boolean; providers: { name: string; model: string | null; configured: boolean }[] };
+  /** One plain call to ONE named provider and model with the exact system and user text given: no structured output, no
+   *  rewriting, no fallback to another provider or model. For research benchmarks, where what was asked and what came
+   *  back must be recorded as they are. `temperatureApplied` is false where the model family does not accept a temperature. */
+  raw?(req: RawRequest): Promise<RawResult>;
   /** An illustration for a news story (OpenAI image model). Absent when no image provider is configured. */
   image?(req: { task: string; prompt: string }): Promise<{ data: Buffer; mime: string; model: string }>;
   /** Text embeddings for semantic search (OpenAI embeddings model). Absent when none is configured. */
@@ -180,6 +186,30 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
         throw e;
       }
     } : undefined,
+    async raw(req: RawRequest): Promise<RawResult> {
+      if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
+      const t0 = Date.now(), version = 'raw';
+      try {
+        let out: { text: string; model: string; inTok: number; outTok: number; temperatureApplied: boolean };
+        if (req.provider === 'openai') {
+          if (!cfg.openai.apiKey) throw new AiUnavailable('OpenAI is not configured (OPENAI_API_KEY)');
+          const client = new OpenAI({ apiKey: cfg.openai.apiKey, baseURL: cfg.openai.baseUrl }), fixed = REASONING.test(req.model);
+          const res = await client.responses.create({ model: req.model, instructions: req.system, input: req.user, max_output_tokens: req.maxTokens ?? 1000, ...(fixed ? {} : { temperature: req.temperature }) }, { timeout: 120_000, maxRetries: 2 });
+          out = { text: res.output_text, model: res.model, inTok: res.usage?.input_tokens ?? 0, outTok: res.usage?.output_tokens ?? 0, temperatureApplied: !fixed };
+        } else if (req.provider === 'anthropic') {
+          if (!cfg.anthropic.apiKey) throw new AiUnavailable('Anthropic is not configured (ANTHROPIC_API_KEY)');
+          const client = new Anthropic({ apiKey: cfg.anthropic.apiKey, baseURL: cfg.anthropic.baseUrl });
+          // The Messages API of this SDK version has no temperature parameter: the call is made without one and reported as such.
+          const res = await client.messages.create({ model: req.model, max_tokens: req.maxTokens ?? 1000, system: req.system, messages: [{ role: 'user', content: req.user }] });
+          out = { text: res.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join(''), model: res.model, inTok: res.usage.input_tokens, outTok: res.usage.output_tokens, temperatureApplied: false };
+        } else throw new AiUnavailable(`Unknown provider "${req.provider}"`);
+        const ms = Date.now() - t0, cost = await log(req.task, req.provider, out.model, true, null, out.inTok, out.outTok, ms, version, req.ref);
+        return { text: out.text, provider: req.provider, model: out.model, temperatureApplied: out.temperatureApplied, usage: { input: out.inTok, output: out.outTok, costUsd: cost, ms } };
+      } catch (e) {
+        await log(req.task, req.provider, req.model, false, String((e as Error).message ?? e).slice(0, 200), 0, 0, Date.now() - t0, version, req.ref);
+        throw e;
+      }
+    },
     async json<T>(req: AiRequest<T>): Promise<AiResult<T>> {
       if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
       const ready = providers.filter((p) => p.configured && p.run && (!req.providers || req.providers.includes(p.name as 'openai' | 'anthropic')));
@@ -229,6 +259,10 @@ export function fakeAi(handler: (task: string, input: any) => unknown): Ai {
     status: () => ({ enabled: true, providers: [{ name: 'fake', model: 'fake', configured: true }] }),
     // Deterministic bag-of-words vectors: similar texts get similar vectors, enough to test semantic search.
     embed: async ({ texts }) => ({ model: 'fake-embed', vectors: texts.map((t) => { const v = new Array(64).fill(0); for (const w of t.toLowerCase().split(/\W+/).filter((x) => x.length > 2)) { let h = 0; for (const ch of w) h = (h * 31 + ch.charCodeAt(0)) >>> 0; v[h % 64] += 1; } const n = Math.hypot(...v) || 1; return v.map((x) => x / n); }) }),
+    async raw(req: RawRequest) {
+      const r = handler(req.task, { system: req.system, user: req.user, provider: req.provider, model: req.model, temperature: req.temperature });
+      return { text: typeof r === 'string' ? r : JSON.stringify(r), provider: req.provider, model: req.model, temperatureApplied: true, usage: { input: 420, output: 70, costUsd: null, ms: 1 } };
+    },
     async json<T>(req: AiRequest<T>) {
       return { data: req.schema.parse(handler(req.task, req.input)), provider: 'fake', model: req.model ?? 'fake', promptVersion: req.prompt.version, usage: { input: 1000, output: 400, cached: 0, costUsd: null, ms: 1 } };
     },

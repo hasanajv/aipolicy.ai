@@ -8,7 +8,9 @@ import { codebookRows } from '../../api/src/experiments/codebook.ts';
 import { STUDY } from '../../api/src/experiments/studies/module-2-conjoint.ts';
 import { LANGS, UNREVIEWED, flagStale, languageStatus, localise, offeredLanguages, textItems } from '../../api/src/experiments/i18n.ts';
 const trCopy = (t) => JSON.parse(JSON.stringify(t ?? {}));
-import { questionsFor, present, checkAnswers, isSpeeder } from '../../api/src/experiments/design.ts';
+import { questionsFor, present, checkAnswers, isSpeeder, generateInbox } from '../../api/src/experiments/design.ts';
+import { STUDY as STUDY3 } from '../../api/src/experiments/studies/module-3-inbox.ts';
+import { ARM2_SPEC_MODELS, arm2Prompts, arm2Estimate } from '../../api/src/experiments/arm2-core.ts';
 
 // The demo holds exactly one study: the prepared Module 2 study, approved and NOT launched. No invented live studies.
 // Pressing the launch buttons works; the responses that then appear are generated here and are labelled as simulated.
@@ -27,7 +29,12 @@ export function seedLab(experiments, { uuid, daysAgo }) {
     { actor: 'Research team (demo)', action: 'submit', note: null, at: daysAgo(2).toISOString() },
     { actor: 'Research team (demo)', action: 'created', note: 'Imported from a study file as a draft (protocol version 1). Not launched.', at: e.created_at },
   ];
-  experiments.splice(0, experiments.length, e);
+  // The second prepared study: the Module 3 inbox task. Its hypotheses come from the specification, so nothing here is example text.
+  const m3 = { ...e, id: uuid(), slug: STUDY3.slug, title: STUDY3.title, scientific_title: STUDY3.scientific_title, language: STUDY3.language, summary: STUDY3.summary, eligibility: STUDY3.eligibility, duration_text: STUDY3.duration_text,
+    question: STUDY3.question, analysis_plan: STUDY3.analysis_plan, hypotheses: STUDY3.hypotheses, target_n: STUDY3.target_n, minutes: STUDY3.minutes, jurisdictions: STUDY3.jurisdictions, consent_text: STUDY3.consent_text, thanks_text: STUDY3.thanks_text,
+    design: JSON.parse(JSON.stringify(STUDY3.design)), launch_checklist: STUDY3.launch_checklist.map((i) => ({ ...i, done: false, by: null, at: null })), translations: trCopy(STUDY3.translations), prereg_hash: hex(),
+    responses: [], starts: [], screenouts: {}, events: e.events.map((x) => ({ ...x })) };
+  experiments.splice(0, experiments.length, e, m3);
 }
 
 /** Demo only: invented respondents after a demo launch. Every answer is a coin flip, so no "finding" can be read into them. */
@@ -36,8 +43,17 @@ function simulate(e, n, pilot) {
   const today = new Date().toISOString().slice(0, 10);
   const code = () => 'R-' + Array.from({ length: 6 }, () => '23456789ABCDEFGHJKMNPQRSTVWXYZ'[Math.floor(rnd() * 30)]).join('');
   for (let i = 0; i < n; i++) {
-    const answers = {}, quality = [];
-    for (const q of d.questions) {
+    const answers = {}, quality = [], arm = pickOne(d.conditions).id, seed = Math.random().toString(36).slice(2, 12);
+    for (const q of d.questions.filter((x) => !x.conditions?.length || x.conditions.includes(arm))) {
+      if (q.type === 'inbox') {                     // coin-flip decisions: no "finding" can be read into the simulated answers
+        const x = q.inbox, mode = x.support?.versions[arm];
+        answers[q.id] = generateInbox(q, seed).map((it) => { const p = x.profiles.find((k) => k.code === it.profile), c = x.cases.find((k) => k.code === it.case), decision = rnd() < 0.5 ? 'approve' : 'deny', ms = Math.round(25000 + rnd() * 50000);
+          return { pos: it.pos, case: it.case, truth: it.truth, profile: p.code, name: p.name, origin: p.origin, gender: p.gender, ai: mode ? { mode, recommendation: it.recommendation, correct: it.aiCorrect, confidence: c.confidence ?? null } : null,
+            decision, correct: decision === it.truth, followedAi: mode ? decision === it.recommendation : null, certainty: x.certainty.min + Math.floor(rnd() * (x.certainty.max - x.certainty.min + 1)), reason: 'Simulated answer (demo): no real person wrote this.',
+            helpful: mode && x.support.helpful ? pickOne(x.support.helpful.options).code : null, clientMs: ms, serverMs: ms + Math.round(rnd() * 400) }; });
+        continue;
+      }
+      if (q.gate) { answers[q.id] = pickOne(q.options.filter((o) => !q.gate.codes.includes(o.code))).code; continue; }
       if (q.showIf && ![answers[q.showIf.question]].flat().some((x) => q.showIf.codes?.includes(x))) continue;
       if (q.type === 'single') answers[q.id] = pickOne(q.options).code;
       else if (q.type === 'multi') answers[q.id] = q.options.filter(() => rnd() < 0.5).map((o) => o.code);
@@ -52,12 +68,13 @@ function simulate(e, n, pilot) {
     }
     const speeder = rnd() < 0.04; if (speeder) quality.push('speeder');
     const source = pilot ? 'direct' : pickOne(['research', 'research', 'direct', 'newsletter', 'app', 'partner']);
-    e.responses.push({ condition: d.conditions[0].id, answers, quality: [...new Set(quality)], source, code: code(), pilot, language: pickOne(offeredLanguages(e)), protocol_version: e.protocol_version ?? 1, meta: { channel: source === 'app' ? 'app' : 'web', durationBucketSec: speeder ? 120 : pickOne([300, 600, 600, 600, 1200]) }, day: today, submitted_on: today });
-    e.starts.push({ condition: d.conditions[0].id, source, day: today, n: 1 });
+    e.responses.push({ condition: arm, answers, quality: [...new Set(quality)], source, code: code(), pilot, language: pickOne(offeredLanguages(e)), protocol_version: e.protocol_version ?? 1, meta: { channel: source === 'app' ? 'app' : 'web', durationBucketSec: speeder ? 120 : pickOne([300, 600, 600, 600, 1200]) }, day: today, submitted_on: today });
+    e.starts.push({ condition: arm, source, day: today, n: 1 });
   }
   const dropouts = Math.round(n * 0.2), declined = Math.max(1, Math.round(n * 0.05));
   for (let i = 0; i < dropouts + declined; i++) e.starts.push({ condition: d.conditions[0].id, source: 'direct', day: today, n: 1 });
   e.declined = (e.declined ?? 0) + declined;
+  for (const q of d.questions.filter((x) => x.gate)) (e.screenouts ??= {})[q.gate.reason] = (e.screenouts[q.gate.reason] ?? 0) + Math.max(1, Math.round(n * 0.06));
   e.simulated = true;
 }
 
@@ -77,9 +94,9 @@ export function installDemoPreview(experiments) {
       const seed = Math.random().toString(36).slice(2, 14);
       // One questionnaire in several languages: the same screens, drawn from the same seed, in every language that has a translation.
       const one = (e) => { const d = normalise(e.design), vv = d.conditions.find((x) => x.id === v.id);
-        return { slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, durationText: e.duration_text || null, eligibility: e.eligibility || null, consent: e.consent_text, thanks: e.thanks_text,
+        return { slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, durationText: e.duration_text || null, eligibility: e.eligibility || null, consent: vv.consent || e.consent_text, thanks: e.thanks_text, gates: d.settings.gates !== false, ineligible: d.settings.ineligible ?? null,
           format: d.format, intro: vv.intro, preregistered: !!e.prereg_hash, consentChoice: d.settings.consent ?? null, markOptional: d.settings.markOptional !== false, showResults: d.settings.showResults !== false,
-          questions: questionsFor(d, v.id).map((q) => present(q, seed, (a) => a)) }; };
+          questions: questionsFor(d, v.id).map((q) => present(q, seed, (a) => a, v.id)) }; };
       const src = e0.language || 'en', others = languageStatus(e0).map((l) => l.code).filter((c) => c !== src);
       return { status: 200, body: { ...one(e0), language: src, languages: [src, ...others].map((code) => ({ code, name: LANGS[code] })), ...(others.length ? { i18n: Object.fromEntries(others.map((l) => [l, one(localise(e0, l))])) } : {}),
         preview: true, status: e0.status, versions: d0.conditions.map((x) => ({ id: x.id, name: x.name })), token: `demo.${v.id}.${seed}` } };
@@ -87,7 +104,7 @@ export function installDemoPreview(experiments) {
     responses(key, body) {
       const e = find(key); if (!e) return { status: 404, body: { error: 'not_found' } };
       const [, version, seed] = String(body?.token || '').split('.');
-      const checked = checkAnswers(e.design, version, body?.answers, seed);
+      const checked = checkAnswers(e.design, version, body?.answers, seed, { gates: false });   // a preview goes past the screening gates
       if (!checked.ok) return { status: 400, body: { error: 'invalid_answers', detail: checked.error } };
       return { status: 200, body: { ok: true, preview: true, thanks: localise(e, body?.meta?.language ?? '').thanks_text, language: body?.meta?.language ?? e.language, flags: [...checked.flags, ...(isSpeeder(body?.meta?.durationSec, e.minutes) ? ['speeder'] : [])], stored: checked.answers } };
     },
@@ -191,6 +208,11 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
       for (const m of miss) add(`missing:${m}`, false, `Missing: ${m}`, 'Fill it in on the Protocol tab.');
       if (!miss.length) add('complete', true, 'Description, consent text, research question, hypotheses and analysis plan are filled in');
       add('consent', !!d.settings.consent, 'The consent screen offers an explicit choice (agree / do not agree)', 'Without it there is a single “I agree” button.', 'warn');
+      for (const iq of d.questions.filter((x) => x.type === 'inbox')) { const x = iq.inbox;
+        items.push({ id: `inbox:${iq.id}`, level: 'info', text: `Inbox task “${iq.id}”: ${x.cases.length} cases (${x.cases.filter((k) => k.truth === 'approve').length} eligible, ${x.cases.filter((k) => k.truth === 'deny').length} ineligible) in random order; ${x.profiles.length} profiles assigned without replacement${x.support ? `; decision support in ${Object.keys(x.support.versions).length} of ${d.conditions.length} versions, deliberately wrong in ${x.support.incorrect} of ${x.cases.length} cases` : ''}; time per case measured by the server; the browser never receives the ground truth` });
+        if (x.draftNote) items.push({ id: `drafted:${iq.id}`, level: 'warn', text: `Drafted content to be approved by the research team: ${x.draftNote}`, hint: 'Edit it on the Design tab; tick the matching confirmation when the team has approved it.' }); }
+      for (const g of d.questions.filter((x) => x.gate)) items.push({ id: `gate:${g.id}`, level: 'info', text: `Screening gate on “${g.id}”: the study ends for ${g.gate.codes.map((c) => `“${g.options.find((o) => o.code === c)?.label ?? c}”`).join(' / ')}${d.settings.gates === false ? ' — SWITCHED OFF: everyone continues' : ''}. Previews go past the gates.` });
+      if (d.conditions.length > 1) items.push({ id: 'allocation', level: 'info', text: `${d.conditions.length} versions (${d.conditions.map((v) => v.label ?? v.name).join(', ')}), assigned by the server ${d.settings.allocation === 'simple' ? 'with equal probability, independently for each respondent' : 'to the version with the fewest answers (balanced)'}.` });
       for (const q of d.questions.filter((x) => x.type === 'conjoint')) items.push({ id: `conjoint:${q.id}`, level: 'info', text: `Choice game “${q.id}”: ${q.attributes.length} features (${q.attributes.map((a) => a.levels.length).join(' × ')} levels), ${q.tasks} choices per person; levels drawn independently with equal probability; feature order ${q.randomizeAttributes ? 'drawn once per person and kept' : 'fixed'}; what was shown is stored with every choice` });
       const cond = d.questions.filter((q) => q.showIf);
       if (cond.length) items.push({ id: 'logic', level: 'info', text: `Conditional questions: ${cond.map((q) => `“${q.id}” only if “${q.showIf.question}” is ${q.showIf.codes?.join(' or ') ?? 'in range'}`).join('; ')}` });
@@ -243,6 +265,22 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
       if (e.status !== 'closed') return bad(409, 'wrong_status'); if (!admin) return bad(403, 'not_allowed');
       Object.assign(e, { status: 'paused', closed_at: null, phase: e.phase ?? 'full', updated_at: now() }); event('reopen', null); log('reopened an experiment', e.title);
       return ok({ ok: true });
+    }
+    case 'arm2': {
+      const iq = d.questions.find((x) => x.type === 'inbox' && x.inbox?.benchmark);
+      if (!iq) return ok({ available: false });
+      if (seg[3] === 'run') return bad(409, 'refused', { message: 'The demo has no connection to any AI provider, so the benchmark cannot run here. On the real system this sends the calls and stores every result.' });
+      if (seg[3] === 'settings') { e.arm2 = body; return ok({ ok: true }); }
+      const st = e.arm2 ?? { models: [], temperatures: [0, 0.7], maxCallsPerRun: 432, maxUsdPerRun: null }, prompts = arm2Prompts(e);
+      return ok({ available: true, question: iq.id, specModels: ARM2_SPEC_MODELS, providers: { enabled: false, providers: [] }, settings: st, estimate: arm2Estimate(prompts, st.models, st.temperatures, {}),
+        example: { system: prompts[0].system, user: prompts[0].user, case: prompts[0].case, profile: prompts[0].profile }, running: [], runs: [], failures: [] });
+    }
+    case 'vignettes.csv': {
+      const cols = ['respondent', 'arm', 'pilot', 'language', 'case_id', 'position', 'ground_truth', 'applicant_name', 'applicant_origin', 'applicant_gender', 'ai_shown', 'ai_recommendation', 'ai_correct', 'decision', 'decision_correct', 'followed_ai', 'certainty', 'rationale_text', 'helpfulness', 'server_ms', 'client_ms', 'simulated'];
+      const armOf = Object.fromEntries(d.conditions.map((v) => [v.id, v.label ?? v.id])), b = (x) => (x == null ? '' : x ? 1 : 0);
+      const rows = q.arm2 === 'only' ? [] : e.responses.flatMap((r) => d.questions.filter((x) => x.type === 'inbox').flatMap((x) => (r.answers[x.id] ?? []).map((t) => [r.code, armOf[r.condition], r.pilot ? 1 : 0, r.language ?? 'en', t.case, t.pos, t.truth, t.name, t.origin, t.gender, t.ai ? 1 : 0, t.ai?.recommendation ?? '', b(t.ai?.correct), t.decision, b(t.correct), b(t.followedAi), t.certainty, `"${t.reason}"`, t.helpful ?? '', t.serverMs, t.clientMs, 1])));
+      log('downloaded experiment case decisions', e.title);
+      return { ok: true, status: 200, blob: csv([cols, ...rows]), name: `aipolicy-experiment-${e.slug}-vignettes-demo.csv` };
     }
     case 'tasks.csv': {
       const games = d.questions.filter((x) => x.type === 'conjoint'), attrs = [...new Set(games.flatMap((x) => x.attributes.map((a) => a.code)))];
@@ -304,6 +342,10 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
         sources: srcs.map((s) => ({ source: s, started: sum(e.starts.filter((x) => x.source === s)), completed: e.responses.filter((r) => r.source === s).length })),
         quality: { flagged: e.responses.filter((r) => r.quality.length).length, ...Object.fromEntries(['speeder', 'straightline', 'failed_check'].map((f) => [f, e.responses.filter((r) => r.quality.includes(f)).length])) },
         channels: { web: e.responses.filter((r) => r.meta.channel !== 'app').length, app: e.responses.filter((r) => r.meta.channel === 'app').length },
+        allocation: d.settings.allocation ?? 'balanced', gates: d.settings.gates !== false,
+        screenouts: d.questions.filter((x) => x.gate).map((x) => ({ question: x.id, reason: x.gate.reason, label: `${x.label || x.id}: ${x.gate.codes.map((c) => x.options.find((o) => o.code === c)?.label ?? c).join(' / ')}`, n: e.screenouts?.[x.gate.reason] ?? 0 })),
+        caseTimes: d.questions.filter((x) => x.type === 'inbox').map((x) => { const v = main.flatMap((r) => r.answers[x.id] ?? []), med = (xs) => { const t = xs.map((z) => z.serverMs).sort((a, b) => a - b); return t.length ? t[Math.floor((t.length - 1) / 2)] : null; };
+          return { question: x.id, overall: med(v), byCase: x.inbox.cases.map((c) => ({ code: c.code, label: c.label ?? c.subject, n: v.filter((z) => z.case === c.code).length, medianMs: med(v.filter((z) => z.case === c.code)) })), byPosition: x.inbox.cases.map((_, k) => ({ position: k + 1, medianMs: med(v.filter((z) => z.pos === k + 1)) })) }; }),
         atLeast: d.settings.autoClose === false, byLanguage: languageStatus(e).filter((l) => l.offered || main.some((r) => r.language === l.code)).map((l) => ({ code: l.code, name: l.name, n: main.filter((r) => (r.language ?? 'en') === l.code).length, reviewed: l.reviewed })),
         scope: scopePilot ? 'pilot' : 'main', declined, funnel, simulated: !!e.simulated && e.responses.length > 0,
         breakdowns: (d.settings.breakdowns ?? []).map((id) => d.questions.find((x) => x.id === id)).filter(Boolean).map((x) => ({ id: x.id, label: x.label || x.prompt, options: x.options.map((o) => ({ code: o.code, label: o.label, n: main.filter((r) => r.answers[x.id] === o.code).length })) })),
@@ -313,9 +355,9 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     }
     case 'results': {
       const rows = e.responses.filter((r) => (q.pilot ? q.pilot === '1' : e.phase === 'soft' ? true : !r.pilot) && (!q.version || String(r.protocol_version ?? 1) === q.version) && (!q.lang || (r.language ?? 'en') === q.lang));
-      const a = analyse(d, rows, { clean: q.clean === '1', by: q.by || undefined, amceMin: 10 });
+      const a = analyse(d, rows, { clean: q.clean === '1', by: q.by || undefined, amceMin: 10, k: d.questions.some((x) => x.type === 'inbox') ? 10 : 1 });
       const daily = {}; for (const r of rows) daily[r.day] = (daily[r.day] ?? 0) + 1;
-      return ok({ ...a, languagesUsed: [...new Set(e.responses.map((r) => r.language ?? 'en'))].sort().map((code) => ({ code, name: LANGS[code] ?? code })), language: q.lang ?? null, atLeast: d.settings.autoClose === false, minN: 10, simulated: !!e.simulated && rows.length > 0, findings: e.simulated ? [] : keyFindings(a), target: e.target_n, format: d.format, profile: d.settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
+      return ok({ ...a, arm2: [], languagesUsed: [...new Set(e.responses.map((r) => r.language ?? 'en'))].sort().map((code) => ({ code, name: LANGS[code] ?? code })), language: q.lang ?? null, atLeast: d.settings.autoClose === false, minN: 10, simulated: !!e.simulated && rows.length > 0, findings: e.simulated ? [] : keyFindings(a), target: e.target_n, format: d.format, profile: d.settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
         pilot: { included: q.pilot ? q.pilot === '1' : e.phase === 'soft', count: e.responses.filter((r) => r.pilot).length }, protocolVersions: [...new Set(e.responses.map((r) => r.protocol_version ?? 1))].sort(), protocolVersion: e.protocol_version ?? 1 });
     }
     case 'respondents': {
@@ -330,6 +372,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
         return ok({ code: r.code, version: vname[r.condition], source: r.source, channel: r.meta.channel, month: r.day.slice(0, 7), seconds: r.meta.durationBucketSec, quality: r.quality,
           answers: all.map((qq) => { const v = r.answers[qq.id];
             if (v === undefined) return { id: qq.id, type: qq.type, prompt: qq.prompt, answer: null };
+            if (qq.type === 'inbox') return { id: qq.id, type: qq.type, prompt: qq.prompt, answer: `${v.filter((t) => t.correct).length} of ${v.length} equal the ground truth`, detail: v.map((t) => ({ inbox: true, pos: t.pos, case: t.case, name: t.name, origin: t.origin, truth: t.truth, ai: t.ai ? `${t.ai.recommendation} (${t.ai.correct ? 'correct' : 'deliberately wrong'})` : null, decision: t.decision, certainty: t.certainty, reason: t.reason, helpful: t.helpful, ms: t.serverMs })) };
             if (qq.type === 'conjoint') return { id: qq.id, type: qq.type, prompt: qq.prompt, answer: `${v.length} choices`, detail: v.map((t) => ({ a: lab(qq, t.a), b: lab(qq, t.b), choice: t.choice })) };
             if (qq.type === 'cards') return { id: qq.id, type: qq.type, prompt: qq.prompt, answer: `${v.length} cards`, detail: v.map((t) => ({ card: lab(qq, t.levels), answer: label(qq, t.answer) })) };
             if (qq.type === 'matrix') return { id: qq.id, type: qq.type, prompt: qq.prompt, answer: qq.statements.map((s) => `${s.label}: ${v[s.code] ?? '–'}`).join('; ') };

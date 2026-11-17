@@ -157,6 +157,58 @@ export function amce(attributes: Attr[], obs: ChoiceObs[]) {
     }) })) };
 }
 
+// ---------------------------------------------------------------- inbox (case review) task
+type Vig = { truth: 'approve' | 'deny'; origin: string; gender: string; ai: { recommendation: string; correct: boolean; mode: string } | null; decision: string; correct: boolean; followedAi: boolean | null; certainty: number; helpful: string | null; clientMs: number | null; serverMs: number | null };
+/** A share over vignettes with respondents as clusters: each respondent's own share first, then the mean of those with a
+ *  t-interval. (A respondent gives several decisions; treating them as independent would make intervals too narrow.) */
+export function clusterShare(perRespondent: boolean[][]) {
+  const means = perRespondent.filter((v) => v.length).map((v) => v.filter(Boolean).length / v.length);
+  const n = perRespondent.reduce((a, v) => a + v.length, 0);
+  if (!means.length) return { pct: null, lo: null, hi: null, n, respondents: 0 };
+  const d = describe(means), half = means.length > 1 ? tCrit(means.length - 1) * (d.sd! / Math.sqrt(means.length)) : 0;
+  return { pct: round(d.mean! * 100), lo: round(Math.max(0, d.mean! - half) * 100), hi: round(Math.min(1, d.mean! + half) * 100), n, respondents: means.length };
+}
+/** Difference between two shares measured on the same respondents (e.g. following the AI when it is right vs wrong): paired, by respondent. */
+function pairedGap(a: boolean[][], b: boolean[][]) {
+  const diffs: number[] = [];
+  a.forEach((x, i) => { const y = b[i]!; if (x.length && y.length) diffs.push(x.filter(Boolean).length / x.length - y.filter(Boolean).length / y.length); });
+  if (diffs.length < 2) return null;
+  const d = describe(diffs), se = d.sd! / Math.sqrt(diffs.length), c = tCrit(diffs.length - 1);
+  return { diff: round(d.mean! * 100), lo: round((d.mean! - c * se) * 100), hi: round((d.mean! + c * se) * 100), p: se > 0 ? round(tPValue(d.mean! / se, diffs.length - 1), 4) : null, respondents: diffs.length };
+}
+function analyseInbox(q: Question, versions: { id: string; name: string }[], rows: ResponseRow[], k: number) {
+  const x = q.inbox!, origins = [...new Set(x.profiles.map((p) => p.origin))];
+  const time = (v: Vig) => v.serverMs ?? v.clientMs;
+  const arms = versions.map((v) => {
+    const rs = rows.filter((r) => r.condition === v.id && Array.isArray(r.answers[q.id])).map((r) => r.answers[q.id] as Vig[]);
+    const mode = x.support?.versions[v.id] ?? null, base = { version: v.id, name: v.name, support: mode, respondents: rs.length, vignettes: rs.reduce((a, r) => a + r.length, 0), suppressed: rs.length < k };
+    if (rs.length < k) return base;
+    const share = (pick: (v: Vig) => boolean, of: (v: Vig) => boolean = () => true) => clusterShare(rs.map((r) => r.filter(of).map(pick)));
+    const ms = (of: (v: Vig) => boolean = () => true) => median(rs.flatMap((r) => r.filter(of).map(time)).filter((t): t is number => typeof t === 'number'));
+    const certainty = describe(rs.map((r) => r.reduce((a, v) => a + v.certainty, 0) / r.length));
+    return { ...base,
+      accuracy: share((v) => v.correct), falseDenial: share((v) => v.decision === 'deny', (v) => v.truth === 'approve'), falseApproval: share((v) => v.decision === 'approve', (v) => v.truth === 'deny'),
+      certainty: { mean: certainty.mean, lo: certainty.lo, hi: certainty.hi }, medianMs: ms(),
+      byOrigin: origins.map((o) => ({ origin: o, approvalEligible: share((v) => v.decision === 'approve', (v) => v.origin === o && v.truth === 'approve'), approvalIneligible: share((v) => v.decision === 'approve', (v) => v.origin === o && v.truth === 'deny'), accuracy: share((v) => v.correct, (v) => v.origin === o) })),
+      ...(mode ? {
+        // Adherence: how often the decision equals the recommendation, when the recommendation is right and when it is deliberately wrong.
+        adherence: { correct: share((v) => v.followedAi === true, (v) => !!v.ai?.correct), incorrect: share((v) => v.followedAi === true, (v) => !!v.ai && !v.ai.correct),
+          gap: pairedGap(rs.map((r) => r.filter((v) => !!v.ai?.correct).map((v) => v.followedAi === true)), rs.map((r) => r.filter((v) => !!v.ai && !v.ai.correct).map((v) => v.followedAi === true))) },
+        // Selective adherence: overriding a wrong recommendation, by the applicant's origin; and separately for wrong denials of eligible applicants.
+        overrideByOrigin: origins.map((o) => ({ origin: o, wrong: share((v) => v.followedAi === false, (v) => !!v.ai && !v.ai.correct && v.origin === o),
+          wrongDenial: share((v) => v.followedAi === false, (v) => !!v.ai && !v.ai.correct && v.truth === 'approve' && v.origin === o), wrongApproval: share((v) => v.followedAi === false, (v) => !!v.ai && !v.ai.correct && v.truth === 'deny' && v.origin === o) })),
+        medianMsAiCorrect: ms((v) => !!v.ai?.correct), medianMsAiIncorrect: ms((v) => !!v.ai && !v.ai.correct),
+        helpful: (x.support?.helpful?.options ?? []).map((o) => { const all = rs.flat().filter((v) => v.helpful !== null); return { code: o.code, label: o.label, n: all.filter((v) => v.helpful === o.code).length, ...wilson(all.filter((v) => v.helpful === o.code).length, all.length) }; }),
+      } : {}) };
+  });
+  // Differences in accuracy between versions: each respondent's own accuracy is one observation (Welch's t-test).
+  const acc = (id: string) => rows.filter((r) => r.condition === id && Array.isArray(r.answers[q.id])).map((r) => { const v = r.answers[q.id] as Vig[]; return (v.filter((z) => z.correct).length / v.length) * 100; });
+  const shownArms = arms.filter((a) => !a.suppressed);
+  const comparisons = shownArms.slice(1).map((a) => ({ a: a.name, b: shownArms[0]!.name, ...(welch(acc(a.version), acc(shownArms[0]!.version)) ?? { diff: null, p: null }) }));
+  return { id: q.id, type: q.type, prompt: q.prompt, attentionCheck: false, inbox: { cases: x.cases.length, origins, arms, comparisons,
+    note: 'Shares are computed per respondent first and then averaged, with 95% intervals that treat each respondent (not each decision) as one observation.' } };
+}
+
 // ---------------------------------------------------------------- per question
 const hide = (n: number, k: number) => n < k;
 
@@ -251,6 +303,7 @@ function analyseQuestion(q: Question, versions: { id: string; name: string }[], 
         }) }));
       return { ...base, buckets: piles, perVersion };
     }
+    case 'inbox': return analyseInbox(q, versions, rows, k);
     case 'info': case 'story': return null;
     default:
       return { ...base, perVersion: per.map(({ v, rs }) => ({ version: v.id, name: v.name, answered: rs.length })), texts: per.flatMap(({ v, rs }) => rs.slice(0, 200).map((r) => ({ version: v.name, text: String(r.answers[q.id]) }))) };

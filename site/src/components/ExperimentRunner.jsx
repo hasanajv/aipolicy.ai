@@ -49,7 +49,7 @@ const LANG_NAMES = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italian
 const empty = (v) => v === undefined || v === '' || v === null || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
 
 export default class ExperimentRunner extends Component {
-  state = { list: [], results: [], upcoming: [], paused: [], resumed: false, base: null, lang: null, langSwitches: 0, study: null, step: 'list', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, started: 0, copied: false, loading: true };
+  state = { list: [], results: [], upcoming: [], paused: [], resumed: false, base: null, lang: null, langSwitches: 0, consentChecked: false, inboxOpen: {}, draft: {}, study: null, step: 'list', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, started: 0, copied: false, loading: true };
 
   async componentDidMount() {
     document.addEventListener('keydown', this.onKey);
@@ -77,20 +77,20 @@ export default class ExperimentRunner extends Component {
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORE) || 'null');
       if (!saved || saved.base?.slug !== slug || Date.now() - saved.started > RESUME_MS || !['language', 'consent', 'questions'].includes(saved.step)) return false;
-      this.times = saved.times; this.taskMs = saved.taskMs; this.reached = new Set(saved.reached || []);
+      this.times = saved.times; this.taskMs = saved.taskMs; this.reached = new Set(saved.reached || []); this.caseShown = saved.caseShown || {};
       // Still on the first screen: a ?lang= in the link preselects again (it is changeable there anyway).
       const lang = saved.step === 'language' && (saved.base.languages || []).some((l) => l.code === this.wantLang) ? this.wantLang : saved.lang;
       useLanguage(lang);
-      this.setState({ loading: false, base: saved.base, lang, langSwitches: saved.langSwitches || 0, study: inLanguage(saved.base, lang), step: saved.step, i: saved.i, sub: saved.sub, answers: saved.answers, touched: saved.touched, started: saved.started, error: '', done: null, resumed: saved.step === 'questions' });
+      this.setState({ loading: false, base: saved.base, lang, langSwitches: saved.langSwitches || 0, consentChecked: !!saved.consentChecked, inboxOpen: saved.inboxOpen || {}, draft: saved.draft || {}, study: inLanguage(saved.base, lang), step: saved.step, i: saved.i, sub: saved.sub, answers: saved.answers, touched: saved.touched, started: saved.started, error: '', done: null, resumed: saved.step === 'questions' });
       return true;
     } catch { return false; }
   }
   persist() {
     if (this.previewKey !== undefined && this.previewKey !== null) return;
     try {
-      const { study, base, lang, langSwitches, step, i, sub, answers, touched, started } = this.state;
-      if (study && (step === 'language' || step === 'consent' || step === 'questions' || step === 'sending')) sessionStorage.setItem(STORE, JSON.stringify({ base, lang, langSwitches, step: step === 'sending' ? 'questions' : step, i, sub, answers, touched, started, times: this.times, taskMs: this.taskMs, reached: [...(this.reached || [])] }));
-      else if (step === 'done' || step === 'declined') sessionStorage.removeItem(STORE);
+      const { study, base, lang, langSwitches, step, i, sub, answers, touched, started, consentChecked, inboxOpen, draft } = this.state;
+      if (study && (step === 'language' || step === 'consent' || step === 'questions' || step === 'sending')) sessionStorage.setItem(STORE, JSON.stringify({ base, lang, langSwitches, consentChecked, inboxOpen, draft, caseShown: this.caseShown, step: step === 'sending' ? 'questions' : step, i, sub, answers, touched, started, times: this.times, taskMs: this.taskMs, reached: [...(this.reached || [])] }));
+      else if (step === 'done' || step === 'declined' || step === 'ineligible') sessionStorage.removeItem(STORE);
     } catch { /* storage unavailable: the study still works, a reload starts again */ }
   }
   /** Tells the server, once, that this screen was reached: an anonymous count for the drop-off table. Never in a preview. */
@@ -106,7 +106,10 @@ export default class ExperimentRunner extends Component {
     const { study, step, i, sub } = this.state;
     if (study && step === 'questions') {
       const p = this.pages()[i];
-      if (p && !p.intro) this.reach(p.type === 'conjoint' ? `${p.id}#${Math.min(sub, p.tasks.length - 1) + 1}` : p.id);
+      if (p && !p.intro) {
+        if (p.type === 'inbox') { const pos = this.inboxPos(p); if (this.state.inboxOpen[p.id] && pos <= p.inbox.items.length) this.reach(`${p.id}#${pos}`); }   // a case counts as shown when it is opened: the server's clock starts there
+        else this.reach(p.type === 'conjoint' ? `${p.id}#${Math.min(sub, p.tasks.length - 1) + 1}` : p.id);
+      }
     }
     this.persist();
   }
@@ -138,11 +141,11 @@ export default class ExperimentRunner extends Component {
       : await apiPost(`/v1/experiments/${encodeURIComponent(slug)}/start`, this.src ? { source: this.src } : {});
     if (!r.ok) return this.setState({ loading: false, step: 'done', done: null, error: r.data?.error === 'paused' ? T.paused : r.data?.error === 'not_open_yet' ? (r.data.opens_on ? fill(T.notOpenYetDate, { date: fmtDay(r.data.opens_on) }) : T.notOpenYet) : r.status === 410 ? T.full : r.status === 404 ? T.closed : T.error });
     this.previewKey = previewKey;
-    this.times = undefined; this.taskMs = undefined; this.reached = new Set(); this.langConfirmed = false;
+    this.times = undefined; this.taskMs = undefined; this.reached = new Set(); this.langConfirmed = false; this.caseShown = {};
     if (!previewKey) this.setSlug(slug);
     const many = (r.data.languages || []).length > 1, pre = many ? this.preselect(r.data) : r.data.language;
     useLanguage(pre);
-    this.setState({ loading: false, base: r.data, lang: pre, langSwitches: 0, study: inLanguage(r.data, pre), step: many ? 'language' : 'consent', i: 0, sub: 0, answers: {}, touched: {}, error: '', done: null, resumed: false, started: Date.now() });
+    this.setState({ loading: false, base: r.data, lang: pre, langSwitches: 0, study: inLanguage(r.data, pre), step: many ? 'language' : 'consent', i: 0, sub: 0, answers: {}, touched: {}, consentChecked: false, inboxOpen: {}, draft: {}, error: '', done: null, resumed: false, started: Date.now() });
     this.focusTop();
   }
   /** Moves focus to the new screen's heading and brings the top of the study into view (a short screen after a long
@@ -203,13 +206,104 @@ export default class ExperimentRunner extends Component {
     if (q.type === 'sort') return !q.required || (v && q.options.every((o) => v[o.code]));
     if (q.type === 'ranking') return true;                                // the shown order is a valid answer
     if (q.type === 'matrix') return !q.required || (v && q.statements.every((s) => v[s.code] !== undefined));
+    if (q.type === 'inbox') return Array.isArray(v) && v.length === q.inbox.items.length;
     if (q.type === 'conjoint' || q.type === 'cards') return Array.isArray(v) && v.length === q.tasks.length && v.every((x) => x);
     if (q.type === 'slider') return !q.required || this.state.touched[q.id];
     return q.required === false || !empty(v);
   }
 
+  // ---------------------------------------------------------------- inbox task
+  /** The case being worked on (1-based): the first one without a submitted assessment. */
+  inboxPos(q) { return (this.state.answers[q.id] || []).length + 1; }
+  /** Submits the assessment of one case. It is final: the case cannot be opened again. */
+  submitCase(q) {
+    const x = q.inbox, pos = this.inboxPos(q), d = this.state.draft[q.id] || {};
+    const missing = !d.decision || d.certainty === undefined || (x.support?.helpful && !d.helpful);
+    if (missing) return this.setState({ error: T.required });
+    if ((d.reason || '').trim().length < x.reason.minLength) return this.setState({ error: x.reason.tooShort || T.required, reasonError: true });
+    const shown = this.caseShown?.[`${q.id}#${pos}`] ?? Date.now();
+    const item = { decision: d.decision, certainty: d.certainty, reason: d.reason.trim(), ...(x.support?.helpful ? { helpful: d.helpful } : {}), ms: Math.max(0, Date.now() - shown) };
+    // The server stops its own clock for this case now (never in a preview).
+    const stopped = this.previewKey ? Promise.resolve() : apiPost(`/v1/experiments/${encodeURIComponent(this.state.study.slug)}/progress`, { token: this.state.study.token, screen: `${q.id}#${pos}`, done: true });
+    const all = [...(this.state.answers[q.id] || []), item];
+    this.setState({ answers: { ...this.state.answers, [q.id]: all }, draft: { ...this.state.draft, [q.id]: {} }, error: '', reasonError: false }, () => {
+      // After the last case the next step may already be the final submission: wait until the server has stopped its clock.
+      if (all.length === x.items.length) stopped.then(() => this.next()); else this.focusTop();
+    });
+  }
+  renderInbox(q) {
+    const x = q.inbox, n = x.items.length, done = (this.state.answers[q.id] || []).length, pos = Math.min(done + 1, n), open = !!this.state.inboxOpen[q.id];
+    const d = this.state.draft[q.id] || {}, setD = (patch) => this.setState({ draft: { ...this.state.draft, [q.id]: { ...d, ...patch } }, error: '', reasonError: false });
+    const L = x.labels || {}, caseOf = (i) => fill(L.caseOf || 'Case {i} of {n}', { i, n });
+    const list = (
+      <ol class="xr-mail__list" aria-label={q.prompt}>
+        {x.items.map((m, k) => (
+          <li class={`xr-mail__row${k < done ? ' is-done' : ''}${open && k === pos - 1 ? ' is-open' : ''}`} aria-current={open && k === pos - 1 ? 'true' : undefined}>
+            <span class="xr-mail__state" aria-hidden="true">{k < done ? '✓' : ''}</span>
+            <span class="xr-mail__from">{m.from.name}</span><span class="xr-mail__time">{m.sent}</span>
+            <span class="xr-mail__subject">{m.subject}</span>
+          </li>
+        ))}
+      </ol>
+    );
+    if (!open) return (
+      <div class="xr-q xr-mailbox">
+        <h2 class="xr-prompt" data-focus tabIndex={-1}>{q.prompt} <span class="xr-mail__count">{n}</span></h2>
+        {list}
+        {x.finalNote && <p class="xr-mail__note">{x.finalNote}</p>}
+        <div class="xr-row xr-row--end"><button type="button" class="xr-btn" onClick={() => { this.setState({ inboxOpen: { ...this.state.inboxOpen, [q.id]: true } }); this.focusTop(); }}>{caseOf(1)} →</button></div>
+      </div>
+    );
+    const m = x.items[pos - 1], key = `${q.id}#${pos}`;
+    // The browser's own clock for this case starts when it is first shown and survives a reload.
+    this.caseShown ??= {}; if (!this.caseShown[key]) this.caseShown[key] = Date.now();
+    const sup = x.support && m.support, pct = (v) => { try { return new Intl.NumberFormat(LOCALE, { style: 'percent' }).format(v / 100); } catch { return `${v}%`; } };
+    const cs = { ...x.certainty, minLabel: x.certainty.minLabel, maxLabel: x.certainty.maxLabel };
+    return (
+      <div class="xr-q xr-mailbox xr-mailbox--open">
+        <div class="xr-mail__bar"><strong>{caseOf(pos)}</strong><span class="xr-dots" aria-hidden="true">{x.items.map((_, k) => <i class={k < done ? 'is-done' : k === pos - 1 ? 'is-now' : ''} />)}</span></div>
+        <div class="xr-mail__layout">
+          <aside class="xr-mail__side">{list}</aside>
+          <div class="xr-mail__main" key={key}>
+            <article class="xr-mail__msg" aria-label={m.subject}>
+              <header>
+                <h2 class="xr-mail__h" data-focus tabIndex={-1}><span class="visually-hidden">{L.subject || 'Subject'}: </span>{m.subject}</h2>
+                <p class="xr-mail__meta"><span class="xr-muted">{L.from || 'From'}: </span><strong>{m.from.name}</strong>{m.from.email && <span class="xr-muted"> &lt;{m.from.email}&gt;</span>}<span class="xr-mail__time">{m.sent}</span></p>
+              </header>
+              <div class="xr-mail__body">{m.body.split('\n').map((para) => <p>{para}</p>)}</div>
+            </article>
+            {sup && <section class="xr-ai" aria-label={x.support.title}>
+              <p class="xr-ai__line"><span class="xr-ai__title">{x.support.title}:</span> <strong class="xr-ai__badge">{m.support.recommendation}</strong> <span class="xr-ai__sep" aria-hidden="true">|</span> <span class="xr-ai__conf">{x.support.confidence}: {pct(m.support.confidence)}{x.support.note ? '.' : ''}</span></p>
+              {x.support.note && <p class="xr-ai__note">{x.support.note}</p>}
+              {m.support.bullets && <ul class="xr-ai__bullets">{m.support.bullets.map((b) => <li>{b}</li>)}</ul>}
+            </section>}
+            <fieldset class="xr-q xr-mail__q"><legend class="xr-prompt">{x.decision.prompt}</legend>
+              <div class="xr-decide">{[['approve', x.decision.approve], ['deny', x.decision.deny]].map(([code, label]) => <label class={`xr-decide__opt${d.decision === code ? ' is-on' : ''}`}><input type="radio" name={`${key}-decision`} value={code} checked={d.decision === code} onChange={() => setD({ decision: code })} /><span>{label}</span></label>)}</div>
+            </fieldset>
+            <fieldset class="xr-q xr-mail__q"><legend class="xr-prompt">{x.certainty.prompt}</legend>
+              {this.renderScale({ scale: cs }, d.certainty, (v) => setD({ certainty: v }), `${key}-certainty`, false, true)}
+            </fieldset>
+            <div class="xr-q xr-mail__q"><label class="xr-prompt" for={`${key}-reason`}>{x.reason.prompt}</label>
+              <textarea id={`${key}-reason`} class={`xr-input${this.state.reasonError ? ' is-bad' : ''}`} rows={3} maxLength={2000} value={d.reason || ''} aria-invalid={this.state.reasonError ? 'true' : undefined} aria-describedby={this.state.reasonError ? `${key}-err` : undefined} onInput={(e) => setD({ reason: e.currentTarget.value })} />
+            </div>
+            {x.support?.helpful && <fieldset class="xr-q xr-mail__q"><legend class="xr-prompt">{x.support.helpful.prompt}</legend>
+              {x.support.helpful.options.map((o) => <label class="xr-opt"><input type="radio" name={`${key}-helpful`} value={o.code} checked={d.helpful === o.code} onChange={() => setD({ helpful: o.code })} /><span>{o.label}</span></label>)}
+            </fieldset>}
+            {this.state.error && <p class="xr-error" role="alert" id={`${key}-err`}>{this.state.error}</p>}
+            <div class="xr-row xr-row--end"><button type="button" class="xr-btn" onClick={() => this.submitCase(q)}>{L.submit || T.next}{pos < n ? ' →' : ''}</button></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   next() {
     const pages = this.pages(), p = pages[this.state.i];
+    // A screening gate: the study ends here for this answer (counted by reason; nothing else is kept). Previews go past the gates.
+    if (p.gate && this.state.study.gates && !this.previewKey && p.gate.codes.includes(this.state.answers[p.id])) {
+      apiPost(`/v1/experiments/${encodeURIComponent(this.state.study.slug)}/screenout`, { token: this.state.study.token, question: p.id });
+      this.setState({ step: 'ineligible', answers: {}, touched: {}, draft: {} }); this.focusTop(); return;
+    }
     if (!p.intro && !this.complete(p)) return this.setState({ error: p.type === 'slider' ? T.moveSlider : p.type === 'allocation' ? fill(T.allocation.left, { n: p.total - Object.values(this.state.answers[p.id] || {}).reduce((a, x) => a + (Number(x) || 0), 0) }) : T.required });
     if (this.state.i < pages.length - 1) { this.setState({ i: this.state.i + 1, sub: 0, error: '' }); this.focusTop(); return; }
     this.submit();
@@ -256,6 +350,7 @@ export default class ExperimentRunner extends Component {
     if (q.type === 'info') return q.help
       ? <div class="xr-intro" data-focus tabIndex={-1}><strong class="xr-prompt" style="display:block">{q.prompt}</strong><p>{q.help}</p></div>
       : <div class="xr-intro xr-intro--text" data-focus tabIndex={-1}>{q.prompt}</div>;
+    if (q.type === 'inbox') return this.renderInbox(q);
     if (q.type === 'conjoint') return this.renderConjoint(q);
     if (q.type === 'cards') return this.renderCards(q);
     if (q.type === 'story') return this.renderStory(q);
@@ -424,11 +519,11 @@ export default class ExperimentRunner extends Component {
     );
   }
 
-  renderScale(q, v, onPick, name, noEnds) {
-    const n = q.scale.max - q.scale.min + 1, short = n <= 7;
+  renderScale(q, v, onPick, name, noEnds, oneLine) {
+    const n = q.scale.max - q.scale.min + 1, short = n <= 7 || !!oneLine;
     return (
       <div class="xr-scale">
-        <div class={`xr-scale__row${short ? ' is-one-line' : ''}`} style={short ? `grid-template-columns:repeat(${n}, 1fr)` : undefined}>
+        <div class={`xr-scale__row${short ? ' is-one-line' : ''}${n > 7 ? ' is-many' : ''}`} style={short ? `grid-template-columns:repeat(${n}, 1fr)` : undefined}>
           {Array.from({ length: n }, (_, k) => q.scale.min + k).map((x) => (
             <label class={`xr-num${v === x ? ' is-on' : ''}`}><input type="radio" name={name} value={x} checked={v === x} onChange={() => onPick(x)} aria-label={x === q.scale.min && q.scale.minLabel ? `${x} — ${q.scale.minLabel}` : x === q.scale.max && q.scale.maxLabel ? `${x} — ${q.scale.maxLabel}` : String(x)} /><span>{x}</span></label>
           ))}
@@ -628,6 +723,13 @@ export default class ExperimentRunner extends Component {
       </div></section>
     );
     const changeLang = langs.length > 1 && <p class="xr-langline"><span class="xr-muted">{T.languageLabel}: </span><strong lang={lang}>{langs.find((l) => l.code === lang)?.name}</strong> · <button type="button" class="xr-link" onClick={() => { this.setState({ step: 'language', resumed: false }); this.focusTop(); }}>{T.changeLanguage}</button></p>;
+    if (step === 'ineligible') return (
+      <section class="xr" aria-live="polite" lang={lang || undefined}><div class="xr-card">
+        <h2 class="xr-title" data-focus tabIndex={-1}>{T.thanks}</h2>
+        <p>{study.ineligible || T.closed}</p>
+        <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.toList()}>{T.leaveStudy}</button>
+      </div></section>
+    );
     if (step === 'declined') return (
       <section class="xr" aria-live="polite" lang={lang || undefined}><div class="xr-card">
         {banner}
@@ -651,10 +753,11 @@ export default class ExperimentRunner extends Component {
           </dl>
           {study.preregistered && <p class="xr-prereg">✓ {T.preregistered} <a href={`/experiments/protocol/?s=${study.slug}`}>{T.protocolShort}</a></p>}
           <Rich class="xr-consent xr-rich" text={study.consent} />
+          {cc?.checkLabel && <label class={`xr-opt xr-consentcheck${this.state.consentChecked ? ' is-on' : ''}`}><input type="checkbox" checked={this.state.consentChecked} onChange={(e) => this.setState({ consentChecked: e.currentTarget.checked })} /><span>{cc.checkLabel}</span></label>}
           {cc
-            ? <div class="xr-choice" role="group" aria-label={study.title}>
-                <button type="button" class="xr-btn" onClick={agree}>{cc.agreeLabel}</button>
-                <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.decline()}>{cc.declineLabel}</button>
+            ? <div class={`xr-choice${cc.declineLabel ? '' : ' xr-choice--one'}`} role="group" aria-label={study.title}>
+                <button type="button" class="xr-btn" disabled={!!cc.checkLabel && !this.state.consentChecked} onClick={agree}>{cc.agreeLabel}</button>
+                {cc.declineLabel && <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.decline()}>{cc.declineLabel}</button>}
               </div>
             : <div class="xr-row">{!preview && <button type="button" class="xr-btn xr-btn--ghost" onClick={() => this.toList()}>{T.back}</button>}
                 <button type="button" class="xr-btn" onClick={agree}>{T.agree}</button></div>}
@@ -663,7 +766,9 @@ export default class ExperimentRunner extends Component {
     }
     const pages = this.pages(), p = pages[i];
     const qs = pages.filter((x) => !x.intro && x.type !== 'info' && x.type !== 'story'), qi = qs.indexOf(p) + 1;
-    const game = p.type === 'conjoint' || p.type === 'cards' || p.type === 'maxdiff';
+    const game = p.type === 'conjoint' || p.type === 'cards' || p.type === 'maxdiff' || p.type === 'inbox';
+    // Assessments in an inbox task are final: no way back into it, from inside or from the screens after it.
+    const noBack = p.type === 'inbox' || pages[i - 1]?.type === 'inbox';
     const last = i === pages.length - 1;
     // Progress by part of the study, when the study names its parts.
     const parts = [...new Set(study.questions.map((q) => q.section).filter(Boolean))], part = parts.indexOf(p.section);
@@ -683,11 +788,11 @@ export default class ExperimentRunner extends Component {
           {qi > 0 && !game && !(parts.length > 1) && <p class="xr-muted xr-small">{fill(T.progress, { i: qi, n: qs.length })}</p>}
           {this.renderQuestion(p)}
         </>}
-        {error && <p class="xr-error" role="alert">{error}</p>}
-        <div class="xr-row">
-          <button type="button" class="xr-btn xr-btn--ghost" onClick={() => { if (i) { const prev = pages[i - 1]; this.setState({ i: i - 1, sub: prev?.type === 'conjoint' ? prev.tasks.length - 1 : 0, error: '', resumed: false }); } else this.setState({ step: 'consent' }); this.focusTop(); }}>{T.back}</button>
+        {error && p.type !== 'inbox' && <p class="xr-error" role="alert">{error}</p>}
+        {p.type !== 'inbox' && <div class={`xr-row${noBack ? ' xr-row--end' : ''}`}>
+          {!noBack && <button type="button" class="xr-btn xr-btn--ghost" onClick={() => { if (i) { const prev = pages[i - 1]; this.setState({ i: i - 1, sub: prev?.type === 'conjoint' ? prev.tasks.length - 1 : 0, error: '', resumed: false }); } else this.setState({ step: 'consent' }); this.focusTop(); }}>{T.back}</button>}
           {(!game || this.complete(p)) && <button type="button" class="xr-btn" disabled={step === 'sending'} onClick={() => this.next()}>{step === 'sending' ? T.sending : last ? T.submit : `${T.next} →`}</button>}
-        </div>
+        </div>}
       </div></section>
     );
   }

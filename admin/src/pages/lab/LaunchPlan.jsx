@@ -16,10 +16,12 @@ const NEXT = {
 };
 
 /** Opens the private preview as a respondent sees it — in a normal window, or in a phone-sized one. */
-export async function openPreview(e, size) {
+export async function openPreview(e, size, version) {
   let r = await api('GET', `/experiments/${e.id}/share`);
   if (r.ok && !r.data.previewUrl) r = await api('POST', `/experiments/${e.id}/share/preview`);
   if (!r.ok || !r.data.previewUrl) return toast(errText(r), 'bad');
+  // Preview as one version (arm): the preview link takes the version; real respondents are always assigned by the server.
+  if (version) r.data.previewUrl += `&version=${encodeURIComponent(version)}`;
   // Demo: the preview page is published beside the demo and runs inside it (no website server exists to open).
   if (!/^https?:/.test(r.data.previewUrl)) return showPreviewFrame(r.data.previewUrl, size);
   const w = size === 'phone' ? window.open(r.data.previewUrl, 'aipolicy-preview-phone', 'popup=yes,width=390,height=844,scrollbars=yes') : window.open(r.data.previewUrl, '_blank', 'noopener');
@@ -55,6 +57,7 @@ export function LaunchPlan({ e, me, reload, saved, onEditLanguage }) {
   const blank = { scientific_title: e.scientific_title ?? '', eligibility: e.eligibility ?? '', duration_text: e.duration_text ?? '', planned_soft_on: e.planned_soft_on ?? '', planned_full_on: e.planned_full_on ?? '', planned_close_on: e.planned_close_on ?? '', announce_upcoming: !!e.announce_upcoming, target_n: String(e.target_n), autoClose };
   const [plan, setPlan] = useState(blank);
   const [busy, setBusy] = useState('');
+  const [pv, setPv] = useState(e.design.conditions.length > 1 ? e.design.conditions[0].id : '');
   useEffect(() => { setPlan(blank); recheck(); }, [e.updated_at, e.status, saved]);
   const dirty = JSON.stringify(plan) !== JSON.stringify(blank);
   const set = (p) => setPlan({ ...plan, ...p });
@@ -81,7 +84,8 @@ export function LaunchPlan({ e, me, reload, saved, onEditLanguage }) {
       <section class="card card__pad stack" style="gap:12px">
         <ol class="lp-steps" aria-label="Where this study stands">{STAGES.map(([k, l], i) => <li class={i < at ? 'is-done' : i === at ? 'is-now' : ''} aria-current={i === at ? 'step' : undefined}><span>{i < at ? '✓' : i + 1}</span>{l}{i === at && e.status === 'paused' ? ' — paused' : ''}</li>)}</ol>
         <p style="margin:0">{e.status === 'paused' ? 'The study is paused: nobody can start it. Press “Resume” to open it again.' : NEXT[stage]}</p>
-        <div class="row" style="gap:8px"><Button size="sm" onClick={() => openPreview(e, 'desktop')}><Icon name="eye" size={15} />Preview on a computer</Button><Button size="sm" onClick={() => openPreview(e, 'phone')}><Icon name="eye" size={15} />Preview on a phone</Button>
+        <div class="row" style="gap:8px">{e.design.conditions.length > 1 && <label class="row" style="gap:6px; font-size:13px; font-weight:600">Preview as <select class="select" style="width:auto" aria-label="Version to preview" value={pv} onChange={(x) => setPv(x.currentTarget.value)}>{e.design.conditions.map((v) => <option value={v.id}>{v.name}</option>)}</select></label>}
+          <Button size="sm" onClick={() => openPreview(e, 'desktop', pv)}><Icon name="eye" size={15} />Preview on a computer</Button><Button size="sm" onClick={() => openPreview(e, 'phone', pv)}><Icon name="eye" size={15} />Preview on a phone</Button>
           <span class="muted" style="font-size:12.5px">Exactly what respondents see. Answers in a preview are checked but never saved.</span></div>
       </section>
 

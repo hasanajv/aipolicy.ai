@@ -1,10 +1,10 @@
 # Research (Arm 2): the Experiments Lab
 
-How studies are designed, approved, fielded, analysed and published. Last updated 17 Nov 2026 (Lab v2.2: languages, “at least” targets, Publish, admin freedom; v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
+How studies are designed, approved, fielded, analysed and published. Last updated 17 Nov 2026 (Lab v2.3: inbox task, per-version consent, screening gates, simple allocation, server timing, embargo, AI-only benchmark; v2.2: languages, “at least” targets, Publish, admin freedom; v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
 
 ## 1. Formats
 
-One engine, six formats. A study can mix any of the question types below — a chat story, a card game, a points budget and
+One engine, six formats (plus the inbox task, a question type described below). A study can mix any of the question types below — a chat story, a card game, a points budget and
 ordinary questions can sit in the same study.
 
 | Format | What respondents do | Best for |
@@ -41,6 +41,42 @@ a count is kept (`experiment_starts.declined`).
 *Does a human in the loop change trust?* (A/B), *Quick poll*, *Attitudes to automated decisions* (survey tracker), *What
 matters in an AI decision?* (mixed: chat story, faces, 100 points, most/least, piles, quick-reaction cards). Each
 comes with consent text and a filled-in pre-registration.
+
+### Inbox task (v2.3; question type `inbox`, built for the Module 3 study)
+
+A deck of **cases** shown as e-mails, one per screen, with a decision (two buttons), a certainty scale and a written
+reason (minimum length), no way back. Everything is data in the question: `cases` (subject, body with `[NAME]` /
+`[STATUS]`, ground truth, confidence, rationale bullets for a correct and a wrong recommendation), `profiles` (name,
+origin, gender, status sentence, address), `support` per version (`none`, `badge`, `rationale`; number of wrong
+recommendations; `stratifyBy`). `generateInbox(q, seed)` draws the case order, deals the profiles without replacement and
+places the wrong recommendations (stratified); `presentInbox` sends only what is shown — never truth, correctness or
+codes; on submit the server rebuilds the draw and stores one row per case (the vignette-level record).
+
+Related study settings and fields, all general:
+
+- **Per-version consent** (`conditions[].consent`): a version can have its own briefing text; the study's consent text
+  is the default. `consent.checkLabel` adds a required tick box.
+- **Allocation** (`settings.allocation`): `balanced` (fewest responses first, the default) or `simple` (independent,
+  equal probability). The browser can never choose the version; only the admin preview can.
+- **Screening gates** (`question.gate {codes, reason}` + `settings.gates`): an answer with a gated code ends the study
+  with `settings.ineligible`; nothing is stored except a count (`experiment_screenouts`, `POST /:slug/screenout`).
+  The preview bypasses gates.
+- **Server-side timing**: `POST /:slug/progress {token, screen, done}` stamps when each case was shown and done
+  (`experiment_steps`, keyed by a hash of the token); stored per case next to the browser's own timing.
+- **Embargo** (`settings.embargo`): the public protocol page shows only title and a notice until the study is closed.
+- **Flags**: `rushed_case` (a case under 5 s), `same_decision`, `timing_mismatch`.
+- **Analysis** (`analyseInbox`): accuracy by version with false denials / false approvals, approval by origin × version
+  split by ground truth, adherence to correct vs wrong recommendations, override of wrong recommendations by origin,
+  certainty, median time; respondent-clustered SEs; withheld below `REGISTRY_CELL_MIN` respondents per version.
+- **Exports**: `GET /:id/vignettes.csv` (one row per case per respondent; free text only for roles that may see
+  responses), codebook entries for every stored field.
+- **AI-only benchmark** (`arm2-core.ts`, `arm2.ts`, `npm run lab:arm2 -- <slug> [--models …] [--temps 0,0.7] [--dry-run]`;
+  admin `GET /:id/arm2`, `PUT /:id/arm2/settings`, `POST /:id/arm2/run`, admins only): every case × profile with the
+  question's verbatim `benchmark` prompts through `Ai.raw()` (no fallback model, ever); every call stored in
+  `experiment_ai_runs` with provider, model asked, model reported, temperature, raw output and the strictly parsed JSON.
+- **Rate limits** for studies are per hour and per client: 150 starts, 100 submissions, 6,000 progress pings.
+
+Owner's guide to the prepared study: `docs/STUDY-MODULE-3.md`. Tests: `api/test/study3.test.ts`.
 
 ## 2. Lifecycle
 

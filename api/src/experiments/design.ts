@@ -36,7 +36,41 @@ const option = z.object({ code: id, label: z.string().trim().min(1).max(200), ic
 const attribute = z.object({ code: id, label: z.string().trim().min(1).max(80), levels: z.array(option).min(2).max(8) }).strict();
 
 export const FORMATS = ['survey', 'experiment', 'conjoint', 'cards', 'poll', 'mixed'] as const;
-export const TYPES = ['single', 'multi', 'scale', 'slider', 'ranking', 'matrix', 'text', 'longtext', 'info', 'conjoint', 'cards', 'allocation', 'maxdiff', 'sort', 'story'] as const;
+export const TYPES = ['single', 'multi', 'scale', 'slider', 'ranking', 'matrix', 'text', 'longtext', 'info', 'conjoint', 'cards', 'allocation', 'maxdiff', 'sort', 'story', 'inbox'] as const;
+
+// ---- inbox (case review): a bank of case templates and a set of profiles; each respondent reviews every case once, in a
+// random order, each with a different profile (assigned without replacement). A case has a ground truth. In some
+// versions a decision-support box shows a recommendation that is correct for some cases and deliberately wrong for the
+// others (how many, and balanced over which profile attribute, is part of the design). Under every case: a decision, a
+// certainty rating, a mandatory written reason and — where the box is shown — a rating of it. Everything is drawn from
+// the respondent's seed and rebuilt by the server; the browser never receives the ground truth or which
+// recommendations are wrong. Placeholders in a case text: [NAME] and [STATUS] (the profile's status phrase).
+const bullets = z.array(z.string().trim().min(1).max(400)).min(1).max(4);
+const inboxCase = z.object({ code: id, label: z.string().trim().max(120).optional(), subject: z.string().trim().min(1).max(200), body: z.string().trim().min(1).max(3000),
+  truth: z.enum(['approve', 'deny']), confidence: z.number().int().min(1).max(100).optional(),
+  rationale: z.object({ correct: bullets, incorrect: bullets }).strict().optional(), sent: z.string().trim().max(40).optional() }).strict();
+const inboxProfile = z.object({ code: id, name: z.string().trim().min(1).max(80), origin: id, gender: id, status: z.string().trim().min(1).max(200), email: z.string().trim().max(120).optional() }).strict();
+const inboxSpec = z.object({
+  cases: z.array(inboxCase).min(2).max(12), profiles: z.array(inboxProfile).min(2).max(12),
+  decision: z.object({ prompt: z.string().trim().min(1).max(600), approve: z.string().trim().min(1).max(80), deny: z.string().trim().min(1).max(80) }).strict(),
+  certainty: z.object({ prompt: z.string().trim().min(1).max(600), min: z.number().int().min(0).max(1), max: z.number().int().min(3).max(11), minLabel: z.string().trim().max(60), maxLabel: z.string().trim().max(60) }).strict(),
+  reason: z.object({ prompt: z.string().trim().min(1).max(600), minLength: z.number().int().min(0).max(500), tooShort: z.string().trim().max(200).optional() }).strict(),
+  // Decision support: which versions see it, and how ("badge" = recommendation and confidence only; "rationale" = plus the case's bullets).
+  support: z.object({
+    versions: z.record(id, z.enum(['badge', 'rationale'])),
+    title: z.string().trim().min(1).max(120), approve: z.string().trim().min(1).max(80), deny: z.string().trim().min(1).max(80), confidence: z.string().trim().min(1).max(80),
+    badgeNote: z.string().trim().max(200).optional(),
+    incorrect: z.number().int().min(0).max(12), stratifyBy: z.enum(['origin', 'gender']).optional(),
+    helpful: z.object({ prompt: z.string().trim().min(1).max(600), options: z.array(option).min(2).max(8) }).strict().optional(),
+  }).strict().optional(),
+  draftNote: z.string().trim().max(600).optional(),          // for the team only: which parts were drafted and still need approval (shown in the admin, never to respondents)
+  times: z.array(z.string().trim().max(20)).max(12).optional(),   // the time shown on each e-mail, by position in the inbox (not by case)
+  finalNote: z.string().trim().max(400).optional(),          // told before the first case: a submitted decision cannot be changed
+  from: z.string().trim().max(60).optional(), subjectLabel: z.string().trim().max(60).optional(), caseOf: z.string().trim().max(60).optional(), submit: z.string().trim().max(60).optional(),
+  // The AI-only benchmark: the same cases sent to language models with these exact prompts ({vignette_subject}, {vignette_body}).
+  benchmark: z.object({ system: z.string().min(1).max(4000), user: z.string().min(1).max(2000) }).strict().optional(),
+}).strict();
+export type InboxSpec = z.infer<typeof inboxSpec>;
 
 export const questionSchema = z.object({
   id,
@@ -65,6 +99,9 @@ export const questionSchema = z.object({
   display: z.enum(['list', 'track', 'cards']).optional(),    // single / multi: plain list, positions on a labelled track, or cards
   icon: icon.optional(),                                     // a pictogram beside the question
   caseCard: z.boolean().optional(),                          // show the sentences before the final question as a "case" card
+  inbox: inboxSpec.optional(),                               // inbox: the case-review task
+  // Screening gate: if the answer is one of these codes the study ends politely (counted by `reason`; nothing else is kept).
+  gate: z.object({ codes: z.array(id).min(1).max(15), reason: id }).strict().optional(),
   // --- choice game
   profileLabels: z.object({ a: z.string().trim().min(1).max(30), b: z.string().trim().min(1).max(30) }).strict().optional(),   // e.g. Tool A / Tool B
   randomizeAttributes: z.boolean().optional(),               // attribute order drawn once per respondent, the same in all their tasks
@@ -92,6 +129,26 @@ export const questionSchema = z.object({
   if (q.display) need(q.type === 'single' || q.type === 'multi', 'a look can only be chosen for one-choice and several-choices questions', 'display');
   if (q.display === 'track') need(q.type === 'single', 'a track needs a one-choice question', 'display');
   if (q.profileLabels || q.randomizeAttributes) need(q.type === 'conjoint', 'only for a choice game', q.profileLabels ? 'profileLabels' : 'randomizeAttributes');
+  if (q.gate) need(q.type === 'single' && q.gate.codes.every((c) => q.options?.some((o) => o.code === c)), 'a screening gate needs a one-choice question and its own option codes', 'gate');
+  if (q.type === 'inbox') {
+    const x = q.inbox;
+    need(!!x, 'needs cases, profiles and outcome questions', 'inbox');
+    if (x) {
+      need(new Set(x.cases.map((c) => c.code)).size === x.cases.length && new Set(x.profiles.map((c) => c.code)).size === x.profiles.length, 'case and profile codes must be unique', 'inbox');
+      need(x.profiles.length >= x.cases.length, 'needs at least as many profiles as cases (each case gets a different profile)', 'inbox');
+      for (const c of x.cases) need(c.body.includes('[NAME]'), `case "${c.code}" must contain [NAME]`, 'inbox');
+      if (x.support) {
+        need(x.support.incorrect <= x.cases.length, 'more wrong recommendations than cases', 'inbox');
+        need(x.cases.every((c) => c.confidence !== undefined), 'every case needs a confidence value for the decision-support box', 'inbox');
+        if (Object.values(x.support.versions).includes('rationale')) need(x.cases.every((c) => !!c.rationale), 'every case needs rationale bullets (correct and incorrect)', 'inbox');
+        if (x.support.stratifyBy && x.profiles.length === x.cases.length) {
+          const groups = new Map<string, number>(); for (const pr of x.profiles) groups.set(pr[x.support.stratifyBy], (groups.get(pr[x.support.stratifyBy]) ?? 0) + 1);
+          const per = x.support.incorrect / groups.size;
+          need(Number.isInteger(per) && [...groups.values()].every((n) => n >= per), 'the wrong recommendations cannot be spread evenly over the groups', 'inbox');
+        }
+      }
+    }
+  }
   if (q.check) need(q.type === 'single' && !!q.options?.some((o) => o.code === q.check!.expect), 'an attention check needs a single-choice question and one of its codes', 'check');
 });
 
@@ -99,9 +156,16 @@ export const settingsSchema = z.object({
   profile: z.boolean().default(false),          // add the core profile questions at the end
   showResults: z.boolean().default(true),       // after answering, show how others answered (once enough have)
   quotaPerVersion: z.number().int().min(10).max(100_000).optional(),
+  // true: until the study is closed, the public pre-registration page shows only that a plan was fixed (and its fingerprint),
+  // not the question, hypotheses, plan or versions — for studies where knowing them would change how people answer.
+  embargo: z.boolean().optional(),
   // An explicit consent choice: two buttons with the study's own wording. Declining ends the study; only a count is kept.
-  consent: z.object({ agreeLabel: z.string().trim().min(1).max(120), declineLabel: z.string().trim().min(1).max(120), declineMessage: z.string().trim().min(1).max(600) }).strict().optional(),
-  autoClose: z.boolean().optional(),             // false: do NOT close when the target is reached (a target of "at least N")
+  // `checkLabel`: a box the respondent must tick before the agree button works. Without `declineLabel` there is no refusal button.
+  consent: z.object({ agreeLabel: z.string().trim().min(1).max(120), declineLabel: z.string().trim().min(1).max(120).optional(), declineMessage: z.string().trim().min(1).max(600).optional(), checkLabel: z.string().trim().min(1).max(400).optional() }).strict().optional(),
+  autoClose: z.boolean().optional(),
+  allocation: z.enum(['balanced', 'simple']).optional(), // versions: 'balanced' (fewest answers first, default) or 'simple' (equal probability, independent draws)
+  gates: z.boolean().optional(),                 // false: screening gates are switched off (everyone continues)
+  ineligible: z.string().trim().max(800).optional(),   // the message on the polite end screen after a screening gate             // false: do NOT close when the target is reached (a target of "at least N")
   markOptional: z.boolean().optional(),          // false: do not add "(optional)" after questions that may be skipped
   breakdowns: z.array(id).max(4).optional(),     // one-choice questions whose answers the fieldwork page counts (e.g. country, sector)
 }).strict();
@@ -109,7 +173,8 @@ export const settingsSchema = z.object({
 export const designSchema = z.object({
   format: z.enum(FORMATS).default('survey'),
   settings: settingsSchema.default({ profile: false, showResults: true }),
-  conditions: z.array(z.object({ id, name: z.string().trim().min(1).max(80), intro: z.string().trim().max(3000).default('') }).strict()).min(1).max(6),
+  // `consent`: this version's own consent / briefing text (otherwise the study's). `label`: its short name in data files, e.g. "3A".
+  conditions: z.array(z.object({ id, name: z.string().trim().min(1).max(80), intro: z.string().trim().max(3000).default(''), consent: z.string().trim().max(4000).optional(), label: z.string().trim().max(12).optional() }).strict()).min(1).max(6),
   questions: z.array(questionSchema).max(40),
 }).strict().superRefine((d, ctx) => {
   const cids = new Set(d.conditions.map((c) => c.id));
@@ -117,6 +182,7 @@ export const designSchema = z.object({
   if (new Set(d.questions.map((q) => q.id)).size !== d.questions.length) ctx.addIssue({ code: 'custom', message: 'question ids must be unique', path: ['questions'] });
   d.questions.forEach((q, i) => {
     q.conditions.forEach((c) => { if (!cids.has(c)) ctx.addIssue({ code: 'custom', message: `unknown version "${c}"`, path: ['questions', i, 'conditions'] }); });
+    for (const v of Object.keys(q.inbox?.support?.versions ?? {})) if (!cids.has(v)) ctx.addIssue({ code: 'custom', message: `decision support refers to an unknown version "${v}"`, path: ['questions', i, 'inbox'] });
     if (q.showIf) {
       const j = d.questions.findIndex((x) => x.id === q.showIf!.question);
       if (j < 0 || j >= i) ctx.addIssue({ code: 'custom', message: 'show-if must refer to an earlier question', path: ['questions', i, 'showIf'] });
@@ -179,10 +245,46 @@ export function generate(q: Question, seed: string): { a: Profile; b: Profile }[
   return deck;
 }
 
-/** What the respondent's screen needs for one question (labels in place of codes for drawn profiles). */
-export function present(q: Question, seed: string, shuffle: <T>(a: T[]) => T[]) {
+// ---------------------------------------------------------------- inbox: who sees which case, with which profile and which recommendation
+export interface InboxItem { pos: number; case: string; profile: string; truth: 'approve' | 'deny'; aiCorrect: boolean; recommendation: 'approve' | 'deny' }
+/** One respondent's inbox, rebuilt from their seed: the order of the cases, the profile of each (without replacement) and —
+ *  latent in every version — which recommendations are correct. With `stratifyBy`, the wrong ones are spread evenly over that
+ *  profile attribute (e.g. one wrong and one correct per origin). */
+export function generateInbox(q: Question, seed: string): InboxItem[] {
+  const x = q.inbox!, r = rng(`${seed}|${q.id}|inbox`);
+  const mix = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; };
+  const cases = mix(x.cases), profiles = mix(x.profiles).slice(0, cases.length);
+  const wrong = new Set<number>(), want = x.support?.incorrect ?? 0, by = x.support?.stratifyBy;
+  if (by) {
+    const groups = new Map<string, number[]>(); profiles.forEach((p, i) => { const g = groups.get(p[by]); if (g) g.push(i); else groups.set(p[by], [i]); });
+    const per = Math.floor(want / groups.size);
+    for (const idx of [...groups.keys()].sort().map((k) => groups.get(k)!)) for (const i of mix(idx).slice(0, per)) wrong.add(i);
+  }
+  for (const i of mix(cases.map((_, k) => k))) { if (wrong.size >= want) break; wrong.add(i); }
+  const flip = (t: 'approve' | 'deny') => (t === 'approve' ? 'deny' : 'approve');
+  return cases.map((c, i) => ({ pos: i + 1, case: c.code, profile: profiles[i]!.code, truth: c.truth, aiCorrect: !wrong.has(i), recommendation: wrong.has(i) ? flip(c.truth) : c.truth }));
+}
+/** A case as an e-mail from a profile: the placeholders filled in. */
+export const renderCase = (c: { subject: string; body: string }, p: { name: string; status: string }) => ({ subject: c.subject, body: c.body.split('[NAME]').join(p.name).split('[STATUS]').join(p.status) });
+/** What the respondent's screen gets for an inbox in one version: the e-mails in order and, where that version has it, the
+ *  recommendation as displayed. Never the ground truth, the case codes or which recommendations are wrong. */
+function presentInbox(q: Question, seed: string, condition: string) {
+  const x = q.inbox!, mode = x.support?.versions[condition];
+  const items = generateInbox(q, seed).map((it, i) => {
+    const c = x.cases.find((k) => k.code === it.case)!, p = x.profiles.find((k) => k.code === it.profile)!;
+    return { ...renderCase(c, p), from: { name: p.name, email: p.email ?? null }, sent: x.times?.[i] ?? c.sent ?? null,
+      ...(mode ? { support: { recommendation: it.recommendation === 'approve' ? x.support!.approve : x.support!.deny, confidence: c.confidence, ...(mode === 'rationale' ? { bullets: it.aiCorrect ? c.rationale!.correct : c.rationale!.incorrect } : {}) } } : {}) };
+  });
+  return { items, decision: x.decision, certainty: x.certainty, reason: x.reason, finalNote: x.finalNote, labels: { from: x.from, subject: x.subjectLabel, caseOf: x.caseOf, submit: x.submit },
+    ...(mode ? { support: { mode, title: x.support!.title, confidence: x.support!.confidence, ...(mode === 'badge' && x.support!.badgeNote ? { note: x.support!.badgeNote } : {}), helpful: x.support!.helpful } } : {}) };
+}
+
+/** What the respondent's screen needs for one question (labels in place of codes for drawn profiles). `condition` matters
+ *  only for formats whose content depends on the version (inbox). */
+export function present(q: Question, seed: string, shuffle: <T>(a: T[]) => T[], condition = '') {
   const base = { id: q.id, type: q.type, prompt: q.prompt, help: q.help, required: q.required, scale: q.scale, statements: q.statements, showIf: q.showIf,
-    section: q.section, display: q.display, icon: q.icon, caseCard: q.caseCard };
+    section: q.section, display: q.display, icon: q.icon, caseCard: q.caseCard, gate: q.gate };
+  if (q.type === 'inbox') return { ...base, inbox: presentInbox(q, seed, condition) };
   const options = q.options ? (q.randomize && q.type !== 'ranking' ? shuffle(q.options) : q.type === 'ranking' ? shuffle(q.options) : q.options) : undefined;
   if (q.type === 'maxdiff') {
     const lab = (c: string) => q.options!.find((o) => o.code === c)!;
@@ -200,7 +302,10 @@ export function present(q: Question, seed: string, shuffle: <T>(a: T[]) => T[]) 
 }
 
 // ---------------------------------------------------------------- checking answers
-type Answer = string | string[] | number | Record<string, number> | Record<string, string> | { a: Profile; b: Profile; choice: string; order?: string[]; ms?: number }[] | { levels: Profile; answer: string; ms?: number }[] | { set: string[]; best: string; worst: string }[];
+export interface InboxAnswer { pos: number; case: string; truth: 'approve' | 'deny'; profile: string; name: string; origin: string; gender: string;
+  ai: { mode: 'badge' | 'rationale'; recommendation: 'approve' | 'deny'; correct: boolean; confidence: number | null } | null;
+  decision: 'approve' | 'deny'; correct: boolean; followedAi: boolean | null; certainty: number; reason: string; helpful: string | null; clientMs: number | null; serverMs: number | null }
+type Answer = InboxAnswer[] | string | string[] | number | Record<string, number> | Record<string, string> | { a: Profile; b: Profile; choice: string; order?: string[]; ms?: number }[] | { levels: Profile; answer: string; ms?: number }[] | { set: string[]; best: string; worst: string }[];
 
 const visible = (q: Question, out: Record<string, unknown>) => {
   if (!q.showIf) return true;
@@ -212,10 +317,11 @@ const visible = (q: Question, out: Record<string, unknown>) => {
 };
 
 /** Checks a respondent's answers against what their version showed. Returns cleaned answers and quality flags. */
-export function checkAnswers(raw: Design, condition: string, input0: unknown, seed = ''): { ok: true; answers: Record<string, Answer>; flags: string[] } | { ok: false; error: string } {
+export function checkAnswers(raw: Design, condition: string, input0: unknown, seed = '', opts: { gates?: boolean; timing?: Record<string, number> } = {}): { ok: true; answers: Record<string, Answer>; flags: string[] } | { ok: false; error: string } {
   if (!input0 || typeof input0 !== 'object' || Array.isArray(input0)) return { ok: false, error: 'answers' };
   const input = input0 as Record<string, unknown>;
   const qs = questionsFor(raw, condition);
+  const gatesOn = normalise(raw).settings.gates !== false;
   const allowed = new Set(qs.map((q) => q.id));
   for (const k of Object.keys(input)) if (!allowed.has(k) && !(k.endsWith('__ms') && qs.some((q) => (q.timed || q.type === 'conjoint') && `${q.id}__ms` === k))) return { ok: false, error: `unknown:${k}` };
   const out: Record<string, Answer> = {};
@@ -229,7 +335,40 @@ export function checkAnswers(raw: Design, condition: string, input0: unknown, se
     const codes = new Set((q.options ?? []).map((o) => o.code));
     const bad = () => ({ ok: false as const, error: `invalid:${q.id}` });
     switch (q.type) {
-      case 'single': if (typeof v !== 'string' || !codes.has(v)) return bad(); out[q.id] = v; if (q.check && v !== q.check.expect) flags.add('failed_check'); break;
+      case 'single': if (typeof v !== 'string' || !codes.has(v)) return bad(); out[q.id] = v; if (q.check && v !== q.check.expect) flags.add('failed_check');
+        // A screening gate ends the study: such an answer set is never accepted as a completed response.
+        if (q.gate && gatesOn && opts.gates !== false && q.gate.codes.includes(v)) return { ok: false, error: `screened_out:${q.gate.reason}` };
+        break;
+      case 'inbox': {
+        const x = q.inbox!, items = generateInbox(q, seed), mode = x.support?.versions[condition];
+        if (!Array.isArray(v) || v.length !== items.length) return bad();
+        const hcodes = new Set((x.support?.helpful?.options ?? []).map((o) => o.code));
+        const rows: InboxAnswer[] = [];
+        for (const [i, it] of items.entries()) {
+          const a = v[i] as Record<string, unknown> | null;
+          if (!a || typeof a !== 'object' || Array.isArray(a) || Object.keys(a).some((k) => !['decision', 'certainty', 'reason', 'helpful', 'ms'].includes(k))) return bad();
+          if (a.decision !== 'approve' && a.decision !== 'deny') return bad();
+          if (typeof a.certainty !== 'number' || !Number.isInteger(a.certainty) || a.certainty < x.certainty.min || a.certainty > x.certainty.max) return bad();
+          if (typeof a.reason !== 'string' || a.reason.length > 2000) return bad();
+          if (a.reason.trim().length < x.reason.minLength) return { ok: false, error: `too_short:${q.id}` };
+          // The rating of the decision support exists only where the box was shown: required there, refused elsewhere.
+          if (mode && x.support!.helpful) { if (typeof a.helpful !== 'string' || !hcodes.has(a.helpful)) return bad(); } else if (a.helpful !== undefined && a.helpful !== null) return bad();
+          if (a.ms !== undefined && (typeof a.ms !== 'number' || !Number.isFinite(a.ms) || a.ms < 0)) return bad();
+          const c = x.cases.find((k) => k.code === it.case)!, p = x.profiles.find((k) => k.code === it.profile)!;
+          const serverMs = opts.timing?.[`${q.id}#${it.pos}`] ?? null, clientMs = a.ms === undefined ? null : Math.min(3_600_000, Math.round(a.ms as number));
+          rows.push({ pos: it.pos, case: it.case, truth: it.truth, profile: p.code, name: p.name, origin: p.origin, gender: p.gender,
+            ai: mode ? { mode, recommendation: it.recommendation, correct: it.aiCorrect, confidence: c.confidence ?? null } : null,
+            decision: a.decision, correct: a.decision === it.truth, followedAi: mode ? a.decision === it.recommendation : null,
+            certainty: a.certainty, reason: a.reason.trim(), helpful: mode && x.support!.helpful ? (a.helpful as string) : null, clientMs, serverMs });
+          // Implausible timing: a case decided in under five seconds, or the two clocks far apart.
+          const fastest = Math.min(serverMs ?? Infinity, clientMs ?? Infinity);
+          if (fastest < 5000) flags.add('rushed_case');
+          if (serverMs !== null && clientMs !== null && Math.abs(serverMs - clientMs) > Math.max(5000, 0.3 * serverMs)) flags.add('timing_mismatch');
+        }
+        out[q.id] = rows;
+        if (rows.length >= 4 && new Set(rows.map((r) => r.decision)).size === 1) flags.add('same_decision');
+        break;
+      }
       case 'multi':
         if (!Array.isArray(v) || v.length > codes.size || v.some((x) => typeof x !== 'string' || !codes.has(x)) || new Set(v).size !== v.length) return bad();
         out[q.id] = v as string[]; break;

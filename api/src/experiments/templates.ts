@@ -2,6 +2,7 @@
 // public description, consent, pre-registration and design. Everything stays editable until approval.
 import type { Design } from './design.js';
 import { STUDY as MODULE_2 } from './studies/module-2-conjoint.js';
+import { STUDY as MODULE_3 } from './studies/module-3-inbox.js';
 
 const CONSENT = 'This study is run by aipolicy Research. Taking part is voluntary and anonymous: we do not ask for your name, e-mail or contact details, and we do not store your IP address. You can stop at any time; nothing is saved until you submit. Your answers are used for research into how people experience automated decisions and are published only as statistics. By continuing you agree to take part.';
 const THANKS = 'Thank you. Your answers help show how people really feel about automated decisions.';
@@ -180,5 +181,14 @@ export const TEMPLATES: Template[] = [
       consent_text: MODULE_2.consent_text, thanks_text: MODULE_2.thanks_text, design: MODULE_2.design as unknown as Design,
       scientific_title: MODULE_2.scientific_title, eligibility: MODULE_2.eligibility, duration_text: MODULE_2.duration_text, language: MODULE_2.language, jurisdictions: MODULE_2.jurisdictions, launch_checklist: MODULE_2.launch_checklist,
       title: MODULE_2.title, translations: (MODULE_2 as { translations?: Record<string, { review?: string; offer?: boolean; texts: Record<string, string> }> }).translations },
+  },
+  {
+    // The prepared inbox-task experiment, kept as data in api/data/studies/module-3-inbox.json (wording from the specification, word for word).
+    key: 'module-3-inbox', name: 'Inbox task in social assistance (Module 3 experiment)', format: 'mixed',
+    blurb: 'The prepared randomised inbox task: three versions (human only; AI recommendation; AI recommendation with rationale), seven screening questions with two gates, six e-mail cases with randomly assigned applicant profiles, four closing questions and a debriefing.',
+    fields: { summary: MODULE_3.summary, question: MODULE_3.question, hypotheses: MODULE_3.hypotheses, analysis_plan: MODULE_3.analysis_plan, target_n: MODULE_3.target_n, minutes: MODULE_3.minutes,
+      consent_text: MODULE_3.consent_text, thanks_text: MODULE_3.thanks_text, design: MODULE_3.design as unknown as Design,
+      scientific_title: MODULE_3.scientific_title, eligibility: MODULE_3.eligibility, duration_text: MODULE_3.duration_text, language: MODULE_3.language, jurisdictions: MODULE_3.jurisdictions, launch_checklist: MODULE_3.launch_checklist,
+      title: MODULE_3.title, translations: (MODULE_3 as { translations?: Record<string, { review?: string; offer?: boolean; texts: Record<string, string> }> }).translations },
   },
 ];

@@ -787,3 +787,5 @@ kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--rule)
 
 .notice--ok { background: #E3EFE6; color: #1F5132; }
 .notice a { color: inherit; font-weight: 700; overflow-wrap: anywhere; }
+
+.arm2-pre { white-space: pre-wrap; font: 12.5px/1.5 'SF Mono', 'Roboto Mono', monospace; background: var(--paper-2); padding: 12px 14px; margin: 8px 0 0; max-height: 360px; overflow: auto; }

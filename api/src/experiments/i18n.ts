@@ -30,8 +30,9 @@ export function textItems(s: StudyTexts): TextItem[] {
   add('title', 'study', 'Title', s.title); add('summary', 'study', 'Description', s.summary); add('eligibility', 'study', 'Who can take part', s.eligibility);
   add('duration_text', 'study', 'Duration shown', s.duration_text); add('consent_text', 'study', 'Consent text', s.consent_text);
   add('consent.agreeLabel', 'study', 'Button: agree', d.settings.consent?.agreeLabel); add('consent.declineLabel', 'study', 'Button: do not agree', d.settings.consent?.declineLabel);
-  add('consent.declineMessage', 'study', 'Message after “do not agree”', d.settings.consent?.declineMessage); add('thanks_text', 'study', 'Thank-you message / debriefing', s.thanks_text);
-  for (const c of d.conditions) add(`version.${c.id}.intro`, 'study', `Introduction of version “${c.name}”`, c.intro);
+  add('consent.declineMessage', 'study', 'Message after “do not agree”', d.settings.consent?.declineMessage); add('consent.checkLabel', 'study', 'Consent tick box', d.settings.consent?.checkLabel);
+  add('thanks_text', 'study', 'Thank-you message / debriefing', s.thanks_text); add('ineligible', 'study', 'Message after a screening gate', d.settings.ineligible);
+  for (const c of d.conditions) { add(`version.${c.id}.consent`, 'study', `Consent / briefing of version “${c.name}”`, c.consent); add(`version.${c.id}.intro`, 'study', `Introduction of version “${c.name}”`, c.intro); }
   const sections = new Set<string>();
   for (const q of [...d.questions, ...(d.settings.profile ? PROFILE : [])]) {
     const g = `q.${q.id}`, k = (x: string) => `${g}.${x}`;
@@ -44,6 +45,31 @@ export function textItems(s: StudyTexts): TextItem[] {
     for (const a of q.attributes ?? []) { add(k(`attr.${a.code}`), g, 'Feature', a.label); for (const l of a.levels) add(k(`attr.${a.code}.${l.code}`), g, `Level of “${a.label}”`, l.label); }
     if (q.profileLabels) { add(k('profile.a'), g, 'Name of the first profile', q.profileLabels.a); add(k('profile.b'), g, 'Name of the second profile', q.profileLabels.b); }
     (q.messages ?? []).forEach((m, i) => add(k(`msg.${i}`), g, 'Chat message', m.text));
+    for (const [key, what, source] of inboxTexts(q)) add(k(key), g, what, source);
+  }
+  return out;
+}
+
+/** The texts of an inbox task: every case, the status phrase of every profile (names are never translated), the outcome
+ *  questions and the decision-support box. [key, what it is, source text] */
+function inboxTexts(q: Question): [string, string, string | undefined][] {
+  const x = q.inbox; if (!x) return [];
+  const out: [string, string, string | undefined][] = [];
+  for (const c of x.cases) {
+    out.push([`case.${c.code}.subject`, `Case ${c.code}: subject`, c.subject], [`case.${c.code}.body`, `Case ${c.code}: e-mail ([NAME] and [STATUS] are filled in)`, c.body], [`case.${c.code}.sent`, `Case ${c.code}: time shown`, c.sent]);
+    c.rationale?.correct.forEach((b, i) => out.push([`case.${c.code}.correct.${i}`, `Case ${c.code}: rationale when the recommendation is correct (${i + 1})`, b]));
+    c.rationale?.incorrect.forEach((b, i) => out.push([`case.${c.code}.incorrect.${i}`, `Case ${c.code}: rationale when the recommendation is wrong (${i + 1})`, b]));
+  }
+  const seen = new Set<string>();
+  for (const p of x.profiles) if (!seen.has(p.status)) { seen.add(p.status); out.push([`status.${p.origin}`, `Status phrase (${p.origin})`, p.status]); }
+  out.push(['decision.prompt', 'Decision: question', x.decision.prompt], ['decision.approve', 'Decision: approve', x.decision.approve], ['decision.deny', 'Decision: deny', x.decision.deny],
+    ['certainty.prompt', 'Certainty: question', x.certainty.prompt], ['certainty.min', `Certainty: label at ${x.certainty.min}`, x.certainty.minLabel], ['certainty.max', `Certainty: label at ${x.certainty.max}`, x.certainty.maxLabel],
+    ['reason.prompt', 'Written reason: question', x.reason.prompt], ['reason.tooShort', 'Written reason: message when too short', x.reason.tooShort],
+    ['finalNote', 'Note before the first case', x.finalNote], ['from', 'Label: from', x.from], ['subjectLabel', 'Label: subject', x.subjectLabel], ['caseOf', 'Label: case i of n', x.caseOf], ['submit', 'Button: submit the decision', x.submit]);
+  if (x.support) {
+    out.push(['support.title', 'Decision support: title', x.support.title], ['support.approve', 'Decision support: recommend approve', x.support.approve], ['support.deny', 'Decision support: recommend deny', x.support.deny],
+      ['support.confidence', 'Decision support: confidence label', x.support.confidence], ['support.badgeNote', 'Decision support: note without rationale', x.support.badgeNote], ['helpful.prompt', 'Helpfulness: question', x.support.helpful?.prompt]);
+    for (const o of x.support.helpful?.options ?? []) out.push([`helpful.opt.${o.code}`, 'Helpfulness: option', o.label]);
   }
   return out;
 }
@@ -81,11 +107,25 @@ export function localise<T extends StudyTexts>(s: T, lang: string): T {
       ...(q.scale ? { scale: { ...q.scale, minLabel: q.scale.minLabel ? tx(`${g}.scale.min`, q.scale.minLabel) : q.scale.minLabel, maxLabel: q.scale.maxLabel ? tx(`${g}.scale.max`, q.scale.maxLabel) : q.scale.maxLabel } } : {}),
       ...(q.attributes ? { attributes: q.attributes.map((a) => ({ ...a, label: tx(`${g}.attr.${a.code}`, a.label), levels: a.levels.map((l) => ({ ...l, label: tx(`${g}.attr.${a.code}.${l.code}`, l.label) })) })) } : {}),
       ...(q.profileLabels ? { profileLabels: { a: tx(`${g}.profile.a`, q.profileLabels.a), b: tx(`${g}.profile.b`, q.profileLabels.b) } } : {}),
-      ...(q.messages ? { messages: q.messages.map((m, i) => ({ ...m, text: tx(`${g}.msg.${i}`, m.text) })) } : {}) } as Question;
+      ...(q.messages ? { messages: q.messages.map((m, i) => ({ ...m, text: tx(`${g}.msg.${i}`, m.text) })) } : {}),
+      ...(q.inbox ? { inbox: inbox1(q.inbox, (key, src) => (src ? tx(`${g}.${key}`, src) : src) as string) } : {}) } as Question;
   };
+  const inbox1 = (x: NonNullable<Question['inbox']>, t1: (key: string, src: string | undefined) => string): NonNullable<Question['inbox']> => ({ ...x,
+    cases: x.cases.map((c) => ({ ...c, subject: t1(`case.${c.code}.subject`, c.subject), body: t1(`case.${c.code}.body`, c.body), ...(c.sent ? { sent: t1(`case.${c.code}.sent`, c.sent) } : {}),
+      ...(c.rationale ? { rationale: { correct: c.rationale.correct.map((b, i) => t1(`case.${c.code}.correct.${i}`, b)), incorrect: c.rationale.incorrect.map((b, i) => t1(`case.${c.code}.incorrect.${i}`, b)) } } : {}) })),
+    profiles: x.profiles.map((p) => ({ ...p, status: t1(`status.${p.origin}`, p.status) })),
+    decision: { prompt: t1('decision.prompt', x.decision.prompt), approve: t1('decision.approve', x.decision.approve), deny: t1('decision.deny', x.decision.deny) },
+    certainty: { ...x.certainty, prompt: t1('certainty.prompt', x.certainty.prompt), minLabel: t1('certainty.min', x.certainty.minLabel), maxLabel: t1('certainty.max', x.certainty.maxLabel) },
+    reason: { ...x.reason, prompt: t1('reason.prompt', x.reason.prompt), ...(x.reason.tooShort ? { tooShort: t1('reason.tooShort', x.reason.tooShort) } : {}) },
+    ...(x.finalNote ? { finalNote: t1('finalNote', x.finalNote) } : {}), ...(x.from ? { from: t1('from', x.from) } : {}), ...(x.subjectLabel ? { subjectLabel: t1('subjectLabel', x.subjectLabel) } : {}),
+    ...(x.caseOf ? { caseOf: t1('caseOf', x.caseOf) } : {}), ...(x.submit ? { submit: t1('submit', x.submit) } : {}),
+    ...(x.support ? { support: { ...x.support, title: t1('support.title', x.support.title), approve: t1('support.approve', x.support.approve), deny: t1('support.deny', x.support.deny), confidence: t1('support.confidence', x.support.confidence),
+      ...(x.support.badgeNote ? { badgeNote: t1('support.badgeNote', x.support.badgeNote) } : {}),
+      ...(x.support.helpful ? { helpful: { prompt: t1('helpful.prompt', x.support.helpful.prompt), options: x.support.helpful.options.map((o) => ({ ...o, label: t1(`helpful.opt.${o.code}`, o.label) })) } } : {}) } } : {}) });
   const c = d.settings.consent;
-  const design: Design = { ...d, settings: { ...d.settings, ...(c ? { consent: { agreeLabel: tx('consent.agreeLabel', c.agreeLabel), declineLabel: tx('consent.declineLabel', c.declineLabel), declineMessage: tx('consent.declineMessage', c.declineMessage) } } : {}) },
-    conditions: d.conditions.map((v) => ({ ...v, intro: v.intro ? tx(`version.${v.id}.intro`, v.intro) : v.intro })), questions: d.questions.map(q1) };
+  const design: Design = { ...d, settings: { ...d.settings, ...(d.settings.ineligible ? { ineligible: tx('ineligible', d.settings.ineligible) } : {}),
+      ...(c ? { consent: { agreeLabel: tx('consent.agreeLabel', c.agreeLabel), ...(c.declineLabel ? { declineLabel: tx('consent.declineLabel', c.declineLabel) } : {}), ...(c.declineMessage ? { declineMessage: tx('consent.declineMessage', c.declineMessage) } : {}), ...(c.checkLabel ? { checkLabel: tx('consent.checkLabel', c.checkLabel) } : {}) } } : {}) },
+    conditions: d.conditions.map((v) => ({ ...v, intro: v.intro ? tx(`version.${v.id}.intro`, v.intro) : v.intro, ...(v.consent ? { consent: tx(`version.${v.id}.consent`, v.consent) } : {}) })), questions: d.questions.map(q1) };
   return { ...s, title: tx('title', s.title), summary: tx('summary', s.summary), eligibility: s.eligibility ? tx('eligibility', s.eligibility) : s.eligibility, duration_text: s.duration_text ? tx('duration_text', s.duration_text) : s.duration_text,
     consent_text: tx('consent_text', s.consent_text), thanks_text: tx('thanks_text', s.thanks_text), design, _profile: PROFILE.map(q1) } as T;
 }

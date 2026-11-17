@@ -150,6 +150,7 @@ export default function ExperimentDetail({ id, me }) {
             <div class="stack" style="gap:8px; padding-bottom:12px; border-bottom:1px solid var(--rule-2)">
               <div class="row" style="flex-wrap:nowrap"><Field label={`Version ${i + 1} name`}><input class="input" disabled={locked} value={v.name} onInput={(x) => setDesign({ conditions: draft.design.conditions.map((c, k) => (k === i ? { ...c, name: x.currentTarget.value } : c)) })} /></Field>
                 {!locked && draft.design.conditions.length > 1 && !keepVersions?.has(v.id) && <button type="button" class="x" style="margin-top:22px" aria-label={`Remove version ${i + 1}`} onClick={() => setDesign({ conditions: draft.design.conditions.filter((_, k) => k !== i), questions: draft.design.questions.map((q) => ({ ...q, conditions: (q.conditions || []).filter((c) => c !== v.id) })) })}><Icon name="trash" size={18} /></button>}</div>
+              <Field label="This version’s own consent / briefing text (optional)" hint="Shown instead of the study’s consent text to respondents who are assigned this version. Leave empty to use the study’s."><textarea class="textarea" style={v.consent ? 'min-height:200px' : undefined} disabled={locked} value={v.consent || ''} onInput={(x) => setDesign({ conditions: draft.design.conditions.map((c, k) => { if (k !== i) return c; const n = { ...c, consent: x.currentTarget.value }; if (!n.consent) delete n.consent; return n; }) })} /></Field>
               <Field label="What this version shows first (optional)" hint="For a scenario experiment: the scenario. Keep versions identical except for the detail you test."><textarea class="textarea" disabled={locked} value={v.intro} onInput={(x) => setDesign({ conditions: draft.design.conditions.map((c, k) => (k === i ? { ...c, intro: x.currentTarget.value } : c)) })} /></Field>
             </div>
           ))}
@@ -166,7 +167,7 @@ export default function ExperimentDetail({ id, me }) {
 
       {current === 'share' && <Share e={e} />}
       {current === 'respondents' && <Respondents e={e} />}
-      {current === 'results' && <Results e={e} />}
+      {current === 'results' && <Results e={e} me={me} />}
 
       {current === 'history' && <section class="card"><ul class="activity">{e.events.map((x) => <li style="flex-direction:column; gap:2px"><span><strong>{x.actor}</strong> · {({ created: 'created it', submit: 'sent it for review', return: 'requested changes', approve: 'approved it (protocol locked)', launch: 'launched it', 'go-full': 'published it', reopen: 'reopened it', note: 'note', translation: 'edited a translation', language: 'changed a language', amend: 'changed the protocol', plan: 'changed the plan', checklist: 'updated the launch checklist', 'pilot-discarded': 'discarded the pilot answers', invite: 'sent study invitations', pause: 'paused it', close: 'closed it', 'preview-link': 'changed the preview link', 'publish-results': 'published the results', 'unpublish-results': 'took the results offline' })[x.action] || x.action}</span>{x.note && <span class="muted" style="white-space:pre-wrap">“{x.note}”</span>}<time class="muted" style="margin:0; font-size:12px">{ago(x.at)}</time></li>)}</ul></section>}
 

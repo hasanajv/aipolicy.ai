@@ -78,7 +78,8 @@
     "notFound": "This pre-registration is not available.",
     "amendments": "Changes after approval",
     "amendmentsNone": "No changes since the plan was fixed.",
-    "amendmentLine": "Version {v}, {date}: {reason}"
+    "amendmentLine": "Version {v}, {date}: {reason}",
+    "embargoed": "The research question, hypotheses and analysis plan of this study were fixed and fingerprinted before the first answer. They are published here when fieldwork ends, because knowing them in advance could influence how people answer."
   },
   "results": {
     "eyebrow": "Results",

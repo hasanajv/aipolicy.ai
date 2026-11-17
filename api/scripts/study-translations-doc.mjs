@@ -2,6 +2,9 @@
 // and reviewed without the admin panel.   node scripts/study-translations-doc.mjs   (npm run lab:translations-doc)
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+// Any other study (e.g. module-3-inbox) uses the generic generator, which reads the text list from the engine itself.
+if (process.argv[2] && process.argv[2] !== 'module-2-conjoint') { execFileSync('npx', ['tsx', 'src/experiments/translations-doc-cli.ts', process.argv[2]], { stdio: 'inherit', cwd: path.resolve(import.meta.dirname, '..') }); process.exit(0); }
 const root = path.resolve(import.meta.dirname, '..');
 const s = JSON.parse(fs.readFileSync(path.join(root, 'data/studies/module-2-conjoint.json'), 'utf8'));
 const g = JSON.parse(fs.readFileSync(path.join(root, 'data/studies/module-2-conjoint.glossary.json'), 'utf8'));

@@ -30,7 +30,8 @@
     "hub:import-verification": "tsx src/intel/verify-export.ts import",
     "lab:import-study": "tsx src/experiments/import-study-cli.ts",
     "lab:sync-study": "node scripts/sync-study.mjs",
-    "lab:translations-doc": "node scripts/study-translations-doc.mjs"
+    "lab:translations-doc": "node scripts/study-translations-doc.mjs",
+    "lab:arm2": "tsx src/experiments/arm2-cli.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

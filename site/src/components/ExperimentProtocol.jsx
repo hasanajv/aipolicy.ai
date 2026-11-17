@@ -24,19 +24,21 @@ export default class ExperimentProtocol extends Component {
         <p class="xr-eyebrow">{T.eyebrow} · {T.status[p.status] ?? p.status}</p>
         <h1 class="xp-title">{p.title}</h1>
         <p class="xp-lede">{T.intro}</p>
-        {block(T.question, p.question)}
-        {block(T.hypotheses, p.hypotheses)}
-        {block(T.plan, p.analysis_plan)}
+        {p.embargoed ? <section class="xp-block"><p>{T.embargoed}</p></section> : <>
+          {block(T.question, p.question)}
+          {block(T.hypotheses, p.hypotheses)}
+          {block(T.plan, p.analysis_plan)}
+        </>}
         <dl class="xp-facts">
           <div><dt>{T.target}</dt><dd>{p.target_n.toLocaleString('en')}</dd></div>
           <div><dt>{T.approved}</dt><dd>{day(p.approved_at)}</dd></div>
           <div><dt>{T.launched}</dt><dd>{day(p.launched_at)}</dd></div>
           {p.closed_at && <div><dt>{T.closed}</dt><dd>{day(p.closed_at)}</dd></div>}
         </dl>
-        <section class="xp-block"><h2>{T.versions}</h2>
+        {!p.embargoed && <section class="xp-block"><h2>{T.versions}</h2>
           <ul class="xp-versions">{p.versions.map((v) => <li><strong>{v.name}</strong>{v.intro && <span>{v.intro}</span>}</li>)}</ul>
           {p.status !== 'closed' && <p class="xr-muted xr-small">{T.versionsLater}</p>}
-        </section>
+        </section>}
         <section class="xp-block"><h2>{T.amendments}</h2>
           {p.amendments?.length ? <ul class="xp-versions">{p.amendments.map((a) => <li>{T.amendmentLine.replace('{v}', a.version).replace('{date}', day(a.at)).replace('{reason}', a.reason)}</li>)}</ul> : <p class="xr-muted">{T.amendmentsNone}</p>}
         </section>

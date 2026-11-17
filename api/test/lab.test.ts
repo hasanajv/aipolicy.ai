@@ -35,7 +35,7 @@ describe('Experiments Lab', () => {
     const ctx = await setup();
     const a = await person(ctx, 'ana@x.org');
     const t = await (await a('GET', '/experiments/templates')).json() as any;
-    expect(t.items.map((x: any) => x.format)).toEqual(['cards', 'conjoint', 'experiment', 'poll', 'survey', 'mixed', 'mixed']);
+    expect(t.items.map((x: any) => x.format)).toEqual(['cards', 'conjoint', 'experiment', 'poll', 'survey', 'mixed', 'mixed', 'mixed']);
     const { id } = await (await a('POST', '/experiments', { title: 'Cards', template: 'fair-or-not' })).json() as any;
     const e = await (await a('GET', `/experiments/${id}`)).json() as any;
     expect(e.missing).toEqual([]);

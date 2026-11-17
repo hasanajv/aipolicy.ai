@@ -1,0 +1,138 @@
+{
+ "_note": "Glossary and translator's notes for the Module 3 study (inbox task). Used to build docs/STUDY-MODULE-3-TRANSLATIONS.md (npm run lab:translations-doc -- module-3-inbox). The translations themselves are in module-3-inbox.json.",
+ "title": "Module 3 study (inbox task)",
+ "languages": [
+  "de",
+  "fr",
+  "it"
+ ],
+ "conventions": {
+  "de": "Swiss Standard German: formal address (Sie), ss instead of ß (schliessen, ausschliesslich), amounts as CHF 1'200, percent with a non-breaking space. Swiss administrative vocabulary (Entscheid, Gesuch, Niederlassungsbewilligung / Ausweis C, Gemeinde, Krankentaggeld, IV, ALV/RAV, SKOS). Inclusive forms: neutral participles (antragstellende Person, Mitarbeitende) and paired forms (Klientinnen und Klienten).",
+  "fr": "Swiss French: formal address (vous), non-breaking spaces before ? : ; !, amounts as CHF 1'200, percent with a non-breaking space. Swiss terms (commune, autorisation d’établissement / permis C, AC/ORP, AI, indemnités journalières, CSIAS, courriel). Neutral wording (la personne, le personnel); e-mail texts avoid gender-marked participles so that the same text fits every sender name.",
+  "it": "Swiss Italian: formal address (Lei, capitalised), amounts as CHF 1'200, percent without a space (50%). Swiss terms (comune, permesso di domicilio / permesso C, AD/URC, AI, indennità giornaliera, COSAS, aiuto sociale). Neutral wording (la persona richiedente, il personale); e-mail texts avoid gender-marked participles so that the same text fits every sender name."
+ },
+ "terms": [
+  [
+   "social assistance (Sozialhilfe)",
+   "Sozialhilfe",
+   "aide sociale (Sozialhilfe)",
+   "aiuto sociale (Sozialhilfe)"
+  ],
+  [
+   "eligibility (to proceed with an application)",
+   "Anspruch (ein Gesuch weiterzuverfolgen)",
+   "éligibilité (à poursuivre une demande)",
+   "ammissibilità (a procedere con una domanda)"
+  ],
+  [
+   "Approve Eligibility / Deny Eligibility",
+   "Anspruch bejahen / Anspruch verneinen",
+   "Admettre l’éligibilité / Refuser l’éligibilité",
+   "Approvare l’ammissibilità / Negare l’ammissibilità"
+  ],
+  [
+   "decision",
+   "Entscheid",
+   "décision",
+   "decisione"
+  ],
+  [
+   "applicant",
+   "antragstellende Person",
+   "la personne (requérante)",
+   "persona richiedente"
+  ],
+  [
+   "Swiss citizen",
+   "besitze die Schweizer Staatsangehörigkeit",
+   "de nationalité suisse",
+   "di nazionalità svizzera"
+  ],
+  [
+   "Polish / Turkish national holding a C-permit",
+   "besitze die polnische / türkische Staatsangehörigkeit und eine Niederlassungsbewilligung (Ausweis C)",
+   "de nationalité polonaise / turque et titulaire d’une autorisation d’établissement (permis C)",
+   "di nazionalità polacca / turca e titolare di un permesso di domicilio (permesso C)"
+  ],
+  [
+   "municipality",
+   "Gemeinde",
+   "commune",
+   "comune"
+  ],
+  [
+   "unemployment insurance benefits (ALV/RAV)",
+   "Leistungen der Arbeitslosenversicherung (ALV/RAV)",
+   "indemnités de l’assurance-chômage (AC/ORP)",
+   "indennità dell’assicurazione contro la disoccupazione (AD/URC)"
+  ],
+  [
+   "subsidiarity",
+   "Subsidiarität",
+   "subsidiarité",
+   "sussidiarietà"
+  ],
+  [
+   "AI Pre-Screening Assessment",
+   "KI-Vorprüfung",
+   "Évaluation préliminaire par IA",
+   "Valutazione preliminare dell’IA"
+  ],
+  [
+   "RECOMMEND APPROVE / RECOMMEND DENY",
+   "EMPFEHLUNG: BEJAHEN / EMPFEHLUNG: VERNEINEN",
+   "RECOMMANDATION : ADMETTRE / RECOMMANDATION : REFUSER",
+   "RACCOMANDAZIONE: APPROVARE / RACCOMANDAZIONE: NEGARE"
+  ],
+  [
+   "Model Confidence",
+   "Modellkonfidenz",
+   "Confiance du modèle",
+   "Confidenza del modello"
+  ],
+  [
+   "(Detailed feature breakdown disabled in standard mode.)",
+   "(Detaillierte Aufschlüsselung der Merkmale im Standardmodus deaktiviert.)",
+   "(Détail des caractéristiques désactivé en mode standard.)",
+   "(Dettaglio delle caratteristiche disattivato in modalità standard.)"
+  ],
+  [
+   "Not at all certain … Completely certain",
+   "Überhaupt nicht sicher … Völlig sicher",
+   "Aucune certitude … Certitude totale",
+   "Nessuna certezza … Certezza assoluta"
+  ],
+  [
+   "Begin Study",
+   "Studie beginnen",
+   "Commencer l’étude",
+   "Inizia lo studio"
+  ]
+ ],
+ "unsure": {
+  "all": [
+   "Names are never translated: the sender names are the experimental signal and are identical in every language.",
+   "The nationality sentence. English says “I am a [Swiss citizen / Polish national holding a C-permit / …]”. German, French and Italian mark the gender of such a noun (Schweizer/Schweizerin, ressortissant/ressortissante, cittadino/cittadina), which would add a cue the design does not have and would clash with half of the first names. The translations therefore use a gender-neutral phrase with the same information (“besitze die … Staatsangehörigkeit”, “de nationalité …”, “di nazionalità …”) and the sentence around it was rebuilt to fit. A reviewer should confirm that this reads naturally.",
+   "For the same reason the e-mail texts avoid participles and adjectives that agree with the writer’s gender (e.g. French “j’ai été licencié(e)” became “j’ai perdu mon emploi”). Please check every case for a place where this was missed.",
+   "The approve/deny wording. “Approve Eligibility / Deny Eligibility” has no fixed administrative equivalent; the buttons and the AI recommendation use the same verb pair in each language so that the recommendation visibly maps onto the buttons.",
+   "German-language terms in brackets in the source (Sozialhilfe, Krankentaggeld, Abtretungserklärung, Sozialdienst, ALV/RAV). In German the bracket is dropped where it would repeat the word itself. French and Italian keep the German term in brackets after the local term, as the English source does, and use the local abbreviations (AC/ORP, AD/URC, AI, CSIAS, COSAS). The team may prefer to drop the German brackets in French and Italian.",
+   "Amounts are written the Swiss way (CHF 1'200) in all three languages; the English source keeps the document’s CHF 1,200.",
+   "The 3B rationale bullets were drafted in English (not in the specification) and then translated; if the English drafts are changed, the translations are marked for re-checking automatically."
+  ],
+  "de": [
+   "«Anspruch bejahen / verneinen» versus «Gesuch gutheissen / ablehnen»: the first was chosen because the question is about eligibility to proceed, not about the final ruling.",
+   "«Modellkonfidenz» is technical; «Sicherheit des Modells» would be plainer.",
+   "S1 options: «Halböffentliche / beauftragte Sozialversicherung oder Wohlfahrtsorganisation» is a close rendering of an awkward source phrase."
+  ],
+  "fr": [
+   "«Admettre / Refuser l’éligibilité» is unusual administrative French; «Reconnaître / Nier le droit» is an alternative.",
+   "«courriel» versus «e-mail»: «courriel» is used; many Swiss offices write «e-mail».",
+   "ORP (offices régionaux de placement) is used for RAV, AC for ALV."
+  ],
+  "it": [
+   "«Approvare / Negare l’ammissibilità»: «Riconoscere / Negare il diritto» is an alternative.",
+   "«aiuto sociale» (Ticino usage) is used rather than «assistenza sociale».",
+   "URC (uffici regionali di collocamento) is used for RAV, AD for ALV; the names of the university and of the panel remain in English as in the source."
+  ]
+ }
+}

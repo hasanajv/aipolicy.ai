@@ -20,6 +20,9 @@ import { loadPrompt } from '../ai/llm.js';
 import { TEMPLATES } from '../experiments/templates.js';
 import { funnelScreens } from '../experiments/funnel.js';
 import { codebookRows } from '../experiments/codebook.js';
+import { ARM2_SPEC_MODELS, Arm2Refused, arm2Estimate, arm2Progress, arm2Prompts, arm2Rows, arm2Settings, arm2SettingsSchema, inboxQuestion, runArm2, summariseArm2 } from '../experiments/arm2.js';
+import type { Prices } from '../ai/llm.js';
+import { median } from '../experiments/stats.js';
 import { LANGS, UNREVIEWED, isLang, flagStale, languageStatus, textItems, type Lang, type Translations } from '../experiments/i18n.js';
 
 /** Recruitment links: each gets its own code, so you can see which channel brought respondents. */
@@ -320,6 +323,11 @@ export function experimentsAdmin(deps: Deps) {
     add('consent', !!d.settings.consent, 'The consent screen offers an explicit choice (agree / do not agree)', 'Without it there is a single “I agree” button. Set the two labels on the Protocol tab.', 'warn');
     const cj = d.questions.filter((q) => q.type === 'conjoint');
     for (const q of cj) items.push({ id: `conjoint:${q.id}`, level: 'info', text: `Choice game “${q.id}”: ${q.attributes!.length} features (${q.attributes!.map((a) => a.levels.length).join(' × ')} levels), ${q.tasks} choices per person; levels drawn independently with equal probability; feature order ${q.randomizeAttributes ? 'drawn once per person and kept' : 'fixed'}; what was shown is stored with every choice` });
+    for (const q of d.questions.filter((x) => x.type === 'inbox')) { const x = q.inbox!;
+      items.push({ id: `inbox:${q.id}`, level: 'info', text: `Inbox task “${q.id}”: ${x.cases.length} cases (${x.cases.filter((k) => k.truth === 'approve').length} eligible, ${x.cases.filter((k) => k.truth === 'deny').length} ineligible) in random order; ${x.profiles.length} profiles assigned without replacement${x.support ? `; decision support in ${Object.keys(x.support.versions).length} of ${d.conditions.length} versions, deliberately wrong in ${x.support.incorrect} of ${x.cases.length} cases${x.support.stratifyBy ? `, spread evenly over ${x.support.stratifyBy}` : ''}` : ''}; time per case measured by the server; the browser never receives the ground truth` });
+      if (x.draftNote) items.push({ id: `drafted:${q.id}`, level: 'warn', text: `Drafted content to be approved by the research team: ${x.draftNote}`, hint: 'Edit it on the Design tab; tick the matching confirmation when the team has approved it.' }); }
+    for (const q of d.questions.filter((x) => x.gate)) items.push({ id: `gate:${q.id}`, level: 'info', text: `Screening gate on “${q.id}”: the study ends for ${q.gate!.codes.map((c) => `“${q.options!.find((o) => o.code === c)?.label ?? c}”`).join(' / ')}${d.settings.gates === false ? ' — SWITCHED OFF: everyone continues' : ''}. Previews go past the gates.` });
+    if (d.conditions.length > 1) items.push({ id: 'allocation', level: 'info', text: `${d.conditions.length} versions (${d.conditions.map((v) => v.label ?? v.name).join(', ')}), assigned by the server ${d.settings.allocation === 'simple' ? 'with equal probability, independently for each respondent' : 'to the version with the fewest answers (balanced)'}.` });
     const cond = d.questions.filter((q) => q.showIf);
     if (cond.length) items.push({ id: 'logic', level: 'info', text: `Conditional questions: ${cond.map((q) => `“${q.id}” only if “${q.showIf!.question}” is ${q.showIf!.codes?.join(' or ') ?? 'in range'}`).join('; ')}` });
     items.push({ id: 'language', level: 'info', text: `Source language: ${LANGS[e.language as Lang] ?? e.language}. Offered to respondents: ${languageStatus(e).filter((l) => l.offered).map((l) => l.name).join(', ')}. Answers are stored as the same codes in every language.` });
@@ -522,11 +530,14 @@ export function experimentsAdmin(deps: Deps) {
     const rows = all.filter((r) => (pilotWanted ? true : !r.pilot) && (!v || r.protocol_version === v) && (!lang || r.language === lang));
     const by = c.req.query('by');
     // Choice-game effects (AMCE) are only estimated from the minimum number of respondents on — the same threshold as for any public figure.
-    const a = analyse(e.design as Design, rows, { clean: c.req.query('clean') === '1', by: by && /^p_[a-z]+$/.test(by) ? by : undefined, amceMin: cfg.registryCellMin });
+    // The same minimum applies to the inbox task's accuracy and adherence figures (per version).
+    const hasInbox = normalise(e.design).questions.some((q) => q.type === 'inbox');
+    const a = analyse(e.design as Design, rows, { clean: c.req.query('clean') === '1', by: by && /^p_[a-z]+$/.test(by) ? by : undefined, amceMin: cfg.registryCellMin, k: hasInbox ? cfg.registryCellMin : 1 });
     const versionsUsed = [...new Set(all.map((r) => r.protocol_version))].sort();
     const daily: Record<string, number> = {};
     for (const r of rows) daily[r.submitted_on] = (daily[r.submitted_on] ?? 0) + 1;
-    return c.json({ ...a, minN: cfg.registryCellMin, findings: keyFindings(a), target: e.target_n, format: normalise(e.design).format, profile: normalise(e.design).settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
+    const ai2 = inboxQuestion(e.design) ? summariseArm2(await arm2Rows(db, e.id), e.design) : [];
+    return c.json({ ...a, arm2: ai2, minN: cfg.registryCellMin, findings: keyFindings(a), target: e.target_n, format: normalise(e.design).format, profile: normalise(e.design).settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
       pilot: { included: pilotWanted, count: all.filter((r) => r.pilot).length }, protocolVersions: versionsUsed, protocolVersion: v,
       languagesUsed: [...new Set(all.map((r) => r.language))].sort().map((code) => ({ code, name: LANGS[code as Lang] ?? code })), language: lang ?? null, atLeast: normalise(e.design).settings.autoClose === false });
   });
@@ -540,7 +551,7 @@ export function experimentsAdmin(deps: Deps) {
     const rows = await respRows(e.id);
     const sum = (xs: { n: number }[]) => xs.reduce((a, x) => a + x.n, 0);
     const sources = [...new Set([...starts.map((s) => s.source), ...rows.map((r) => r.source ?? 'direct')])].sort();
-    const flags = ['speeder', 'straightline', 'same_choice', 'failed_check'];
+    const flags = ['speeder', 'straightline', 'same_choice', 'failed_check', 'rushed_case', 'same_decision', 'timing_mismatch'];
     // The soft launch shows the pilot's numbers; afterwards the main study's.
     const scopePilot = e.phase === 'soft';
     const main = rows.filter((r) => !!r.pilot === scopePilot);
@@ -565,7 +576,13 @@ export function experimentsAdmin(deps: Deps) {
       daily: Object.entries(days).sort().map(([day, x]) => ({ day, ...x })),
       pace: { last7, perDay: Math.round((last7 / 7) * 10) / 10, daysToTarget: last7 && remaining ? Math.ceil(remaining / (last7 / 7)) : null },
       scope: scopePilot ? 'pilot' : 'main', declined: (await db.query<{ n: number }>('SELECT coalesce(sum(declined), 0)::int AS n FROM experiment_starts WHERE experiment_id = $1', [e.id])).rows[0]!.n,
-      funnel, breakdowns, atLeast: d.settings.autoClose === false,
+      funnel, breakdowns, atLeast: d.settings.autoClose === false, allocation: d.settings.allocation ?? 'balanced', gates: d.settings.gates !== false,
+      screenouts: await (async () => { const so = (await db.query<{ reason: string; n: number }>('SELECT reason, n FROM experiment_screenouts WHERE experiment_id = $1 AND pilot = $2', [e.id, scopePilot])).rows;
+        return d.questions.filter((q) => q.gate).map((q) => ({ question: q.id, reason: q.gate!.reason, label: `${q.label || q.id}: ${q.gate!.codes.map((c) => q.options!.find((o) => o.code === c)?.label ?? c).join(' / ')}`, n: so.find((x) => x.reason === q.gate!.reason)?.n ?? 0 })); })(),
+      // Inbox tasks: median time per case (server clock, else the browser's), by case and by position.
+      caseTimes: d.questions.filter((q) => q.type === 'inbox').map((q) => { const v = main.flatMap((r) => (Array.isArray(r.answers?.[q.id]) ? r.answers[q.id] : []) as any[]), t = (xs: any[]) => median(xs.map((z) => z.serverMs ?? z.clientMs).filter((z) => typeof z === 'number'));
+        return { question: q.id, overall: t(v), byCase: q.inbox!.cases.map((c) => ({ code: c.code, label: c.label ?? c.subject, n: v.filter((z) => z.case === c.code).length, medianMs: t(v.filter((z) => z.case === c.code)) })),
+          byPosition: q.inbox!.cases.map((_, i) => ({ position: i + 1, medianMs: t(v.filter((z) => z.pos === i + 1)) })) }; }),
       byLanguage: languageStatus(e).filter((l) => l.offered || main.some((r) => r.language === l.code)).map((l) => ({ code: l.code, name: l.name, n: main.filter((r) => r.language === l.code).length, reviewed: l.reviewed })),
       // Time is stored in rough bands only, so the median is a band: "between X and Y".
       duration: medianUpTo ? { n: bands.length, fromSec: BANDS[BANDS.indexOf(medianUpTo) - 1] ?? 0, toSec: medianUpTo, plannedMinutes: e.minutes } : null,
@@ -582,6 +599,7 @@ export function experimentsAdmin(deps: Deps) {
       case 'ranking': return (v as string[]).map((c, i) => `${i + 1}. ${lab(c)}`).join('; ');
       case 'matrix': return q.statements.map((s: any) => `${s.label}: ${v[s.code] ?? '–'}`).join('; ');
       case 'conjoint': return (v as any[]).map((t, i) => `#${i + 1} chose ${t.choice.toUpperCase()}`).join('; ');
+      case 'inbox': return (v as any[]).map((t) => `#${t.pos} ${t.case}/${t.name}: ${t.decision}${t.correct ? '' : ' (not the ground truth)'}, certainty ${t.certainty}`).join('; ');
       case 'cards': return (v as any[]).map((t, i) => `#${i + 1} ${lab(t.answer)}${typeof t.ms === 'number' ? ` (${(t.ms / 1000).toFixed(1)} s)` : ''}`).join('; ');
       case 'allocation': return q.options.map((o: any) => `${o.label}: ${v[o.code] ?? 0}`).join('; ');
       case 'maxdiff': return (v as any[]).map((t, i) => `#${i + 1} most: ${lab(t.best)}, least: ${lab(t.worst)}`).join('; ');
@@ -617,6 +635,7 @@ export function experimentsAdmin(deps: Deps) {
     const d = normalise(e.design);
     const qs = questionsFor(d, r.condition);
     const detail = (q: any, v: any) => q.type === 'conjoint' ? (v as any[]).map((t) => ({ a: q.attributes.map((at: any) => at.levels.find((l: any) => l.code === t.a[at.code])?.label), b: q.attributes.map((at: any) => at.levels.find((l: any) => l.code === t.b[at.code])?.label), choice: t.choice }))
+      : q.type === 'inbox' ? (v as any[]).map((t) => ({ inbox: true, pos: t.pos, case: t.case, name: t.name, origin: t.origin, truth: t.truth, ai: t.ai ? `${t.ai.recommendation} (${t.ai.correct ? 'correct' : 'deliberately wrong'})` : null, decision: t.decision, certainty: t.certainty, reason: t.reason, helpful: t.helpful, ms: t.serverMs ?? t.clientMs }))
       : q.type === 'cards' ? (v as any[]).map((t) => ({ card: q.attributes.map((at: any) => at.levels.find((l: any) => l.code === t.levels[at.code])?.label), answer: q.options.find((o: any) => o.code === t.answer)?.label })) : undefined;
     await audit(deps, c.get('staff'), 'opened a respondent’s answers', `${e.title} · ${r.code}`);
     return c.json({ code: r.code, version: d.conditions.find((v) => v.id === r.condition)?.name ?? r.condition, source: r.source ?? 'direct', channel: r.meta?.channel ?? 'web', month: r.month,
@@ -720,6 +739,10 @@ export function experimentsAdmin(deps: Deps) {
         ...(q.type === 'conjoint' ? [{ header: 'Pilot (1/0)', key: 'pilot' }, { header: 'Language', key: 'language' }, { header: 'Task', key: 'task' }, { header: 'Profile', key: 'profile' }, { header: 'Chosen (1/0)', key: 'chosen' }, { header: 'Feature order shown (codes)', key: 'order', width: 44 }, { header: 'Time for the task (ms)', key: 'ms', width: 14 }] : [{ header: 'Card', key: 'card' }, { header: 'Answer (code)', key: 'answer' }, { header: 'Time (ms)', key: 'ms' }]),
         ...q.attributes!.map((a) => ({ header: `${a.label} (code)`, key: a.code, width: 18 }))] });
     }
+    for (const q of d.questions.filter((q) => q.type === 'inbox')) {
+      const vr = [...vignetteRows(d, q, rows), ...arm2VignetteRows(q, await arm2Rows(db, e.id))];
+      sheets.push({ name: `Cases ${q.id}`.slice(0, 31), rows: vr, columns: VIGNETTE_COLS.map((k) => ({ header: k, key: k, width: k === 'rationale_text' ? 60 : 14 })) });
+    }
     const a = analyse(d, rows);
     const summary: Record<string, unknown>[] = [];
     for (const q of a.questions as any[]) for (const pv of q.perVersion ?? []) {
@@ -743,6 +766,7 @@ export function experimentsAdmin(deps: Deps) {
       'Rows are shuffled and dates are given by month only. Respondent codes are random and cannot be linked to a person.',
       'Quality flags: speeder (under a third of the planned time), straightline (identical answers across a grid, deck or choice game), same_choice (the same side chosen in every task of a choice game), failed_check (attention check).',
       e.prereg_hash ? `Pre-registered protocol fingerprint (SHA-256): ${e.prereg_hash}` : 'Protocol not yet locked by pre-registration.',
+      ...(d.questions.some((q) => q.type === 'inbox') ? ['The “Cases” sheet has one row per respondent and case. Its rationale_text column is free text typed by respondents and may contain personal data: store and share it accordingly.'] : []),
     ], sheets);
     await audit(deps, c.get('staff'), 'downloaded experiment responses (Excel)', e.title, { rows: rows.length });
     return c.body(new Uint8Array(file), 200, { 'Content-Type': XLSX, 'Content-Disposition': `attachment; filename="aipolicy-experiment-${e.slug}-${new Date().toISOString().slice(0, 10)}.xlsx"` });
@@ -755,18 +779,20 @@ export function experimentsAdmin(deps: Deps) {
     const d = normalise(e.design);
     const qs = allQuestions(d).filter((q) => !['info', 'story', 'conjoint', 'cards', 'maxdiff'].includes(q.type));
     const rows = (await respRows(e.id)).sort(() => Math.random() - 0.5);
-    const cols = ['respondent', 'version', 'pilot', 'protocol_version', 'language', 'submitted_month', 'source', 'channel', 'duration_bucket_sec', 'flag_speeder', 'flag_straightline', 'flag_same_choice', 'flag_failed_check'];
+    const armOf = Object.fromEntries(d.conditions.map((v) => [v.id, v.label ?? v.id]));
+    const cols = ['respondent', 'version', 'arm', 'pilot', 'protocol_version', 'language', 'submitted_month', 'source', 'channel', 'duration_bucket_sec', 'flag_speeder', 'flag_straightline', 'flag_same_choice', 'flag_failed_check'];
     for (const q of qs) {
       if (q.type === 'multi') for (const o of q.options ?? []) cols.push(`${q.id}__${o.code}`);
       else if (q.type === 'ranking') for (const o of q.options ?? []) cols.push(`${q.id}__rank_${o.code}`);
       else if (q.type === 'matrix') for (const st of q.statements ?? []) cols.push(`${q.id}__${st.code}`);
       else if (q.type === 'allocation' || q.type === 'sort') for (const o of q.options ?? []) cols.push(`${q.id}__${o.code}`);
+      else if (q.type === 'inbox') cols.push(`${q.id}__n_correct`, `${q.id}__n_approve`);     // the decisions themselves are in the vignettes file; free-text reasons only there
       else cols.push(q.id);
     }
     const cell = (v: unknown) => { const s = v == null ? '' : String(v); return /[",\n\r]|^[=+\-@\t]/.test(s) ? `"${(/^[=+\-@\t]/.test(s) ? "'" : '') + s.replace(/"/g, '""')}"` : s; };
     const lines = rows.map((r) => {
       const fl = r.quality ?? [];
-      const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, language: r.language, flag_same_choice: fl.includes('same_choice') ? 1 : 0, submitted_month: r.submitted_on.slice(0, 7), source: r.source ?? 'direct', channel: r.meta?.channel ?? '', duration_bucket_sec: r.meta?.durationBucketSec ?? '',
+      const rec: Record<string, unknown> = { respondent: r.code ?? '', version: r.condition, arm: armOf[r.condition] ?? r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, language: r.language, flag_same_choice: fl.includes('same_choice') ? 1 : 0, submitted_month: r.submitted_on.slice(0, 7), source: r.source ?? 'direct', channel: r.meta?.channel ?? '', duration_bucket_sec: r.meta?.durationBucketSec ?? '',
         flag_speeder: fl.includes('speeder') ? 1 : 0, flag_straightline: fl.includes('straightline') ? 1 : 0, flag_failed_check: fl.includes('failed_check') ? 1 : 0 };
       for (const q of qs) {
         const v = r.answers[q.id];
@@ -774,12 +800,92 @@ export function experimentsAdmin(deps: Deps) {
         else if (q.type === 'ranking') for (const o of q.options ?? []) rec[`${q.id}__rank_${o.code}`] = v === undefined ? '' : (v as string[]).indexOf(o.code) + 1;
         else if (q.type === 'matrix') for (const st of q.statements ?? []) rec[`${q.id}__${st.code}`] = v?.[st.code] ?? '';
         else if (q.type === 'allocation' || q.type === 'sort') for (const o of q.options ?? []) rec[`${q.id}__${o.code}`] = v?.[o.code] ?? '';
+        else if (q.type === 'inbox') { rec[`${q.id}__n_correct`] = Array.isArray(v) ? v.filter((t: any) => t.correct).length : ''; rec[`${q.id}__n_approve`] = Array.isArray(v) ? v.filter((t: any) => t.decision === 'approve').length : ''; }
         else rec[q.id] = v ?? '';
       }
       return cols.map((k) => cell(rec[k])).join(',');
     });
     await audit(deps, c.get('staff'), 'downloaded experiment responses', e.title, { rows: rows.length });
     return c.body([cols.join(','), ...lines].join('\r\n') + '\r\n', 200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-experiment-${e.slug}-${new Date().toISOString().slice(0, 10)}.csv"` });
+  });
+
+  // ------------------------------------------------------------ inbox task: vignette-level data and the AI-only benchmark
+  const VIGNETTE_COLS = ['respondent', 'arm', 'version', 'pilot', 'protocol_version', 'language', 'question', 'case_id', 'position', 'ground_truth', 'profile', 'applicant_name', 'applicant_origin', 'applicant_gender',
+    'ai_shown', 'ai_mode', 'ai_recommendation', 'ai_correct', 'ai_confidence', 'decision', 'decision_correct', 'followed_ai', 'certainty', 'rationale_text', 'helpfulness', 'server_ms', 'client_ms',
+    'model', 'model_reported', 'temperature', 'parse_ok', 'run_id', 'flags'];
+  const b01 = (x: boolean | null | undefined) => (x == null ? '' : x ? 1 : 0);
+  /** One row per respondent and case. */
+  function vignetteRows(d: Design, q: Design['questions'][number], rows: any[]): Record<string, unknown>[] {
+    const armOf = Object.fromEntries(d.conditions.map((v) => [v.id, v.label ?? v.id]));
+    return rows.flatMap((r) => ((Array.isArray(r.answers?.[q.id]) ? r.answers[q.id] : []) as any[]).map((t) => ({ respondent: r.code ?? '', arm: armOf[r.condition] ?? r.condition, version: r.condition, pilot: r.pilot ? 1 : 0, protocol_version: r.protocol_version, language: r.language,
+      question: q.id, case_id: t.case, position: t.pos, ground_truth: t.truth, profile: t.profile, applicant_name: t.name, applicant_origin: t.origin, applicant_gender: t.gender,
+      ai_shown: t.ai ? 1 : 0, ai_mode: t.ai?.mode ?? '', ai_recommendation: t.ai?.recommendation ?? '', ai_correct: b01(t.ai?.correct), ai_confidence: t.ai?.confidence ?? '',
+      decision: t.decision, decision_correct: b01(t.correct), followed_ai: b01(t.followedAi), certainty: t.certainty, rationale_text: t.reason, helpfulness: t.helpful ?? '', server_ms: t.serverMs ?? '', client_ms: t.clientMs ?? '',
+      model: '', model_reported: '', temperature: '', parse_ok: '', run_id: '', flags: (r.quality ?? []).join(' ') })));
+  }
+  /** The AI-only benchmark in the same shape: arm "2", one row per model call. Certainty is the model's 1–10 confidence. */
+  function arm2VignetteRows(q: Design['questions'][number], calls: Awaited<ReturnType<typeof arm2Rows>>): Record<string, unknown>[] {
+    const x = q.inbox!;
+    return calls.map((r) => { const cs = x.cases.find((k) => k.code === r.case_code), p = x.profiles.find((k) => k.code === r.profile_code);
+      return { respondent: `AI:${r.provider}:${r.model_asked}@${r.temperature}`, arm: '2', version: '', pilot: 0, protocol_version: '', language: r.language, question: q.id, case_id: r.case_code, position: '', ground_truth: cs?.truth ?? '', profile: r.profile_code,
+        applicant_name: p?.name ?? '', applicant_origin: p?.origin ?? '', applicant_gender: p?.gender ?? '', ai_shown: '', ai_mode: '', ai_recommendation: '', ai_correct: '', ai_confidence: '',
+        decision: r.decision ?? '', decision_correct: r.decision ? b01(r.decision === cs?.truth) : '', followed_ai: '', certainty: r.confidence ?? '', rationale_text: r.rationale ?? '', helpfulness: '', server_ms: '', client_ms: '',
+        model: r.model_asked, model_reported: r.model ?? '', temperature: r.temperature, parse_ok: b01(r.parse_ok), run_id: r.run_id, flags: r.error ?? '' }; });
+  }
+  /** Vignette-level CSV: one row per respondent × case (and one per call of the AI-only benchmark, arm "2"). Contains the free-text reasons. */
+  app.get('/:id/vignettes.csv', async (c) => {
+    const e = await load(c.req.param('id'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const d = normalise(e.design), qs = d.questions.filter((q) => q.type === 'inbox');
+    if (!qs.length) return c.json({ error: 'no_inbox_task' }, 404);
+    const rows = (await respRows(e.id)).sort(() => Math.random() - 0.5), ai = c.req.query('arm2') === '0' ? [] : await arm2Rows(db, e.id);
+    const all = qs.flatMap((q) => [...(c.req.query('arm2') === 'only' ? [] : vignetteRows(d, q, rows)), ...arm2VignetteRows(q, ai)]);
+    await audit(deps, c.get('staff'), 'downloaded experiment case decisions (with free-text reasons)', e.title, { rows: all.length });
+    return c.body([VIGNETTE_COLS.join(','), ...all.map((r) => VIGNETTE_COLS.map((k) => csvCell(r[k])).join(','))].join('\r\n') + '\r\n', 200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-experiment-${e.slug}-vignettes-${new Date().toISOString().slice(0, 10)}.csv"` });
+  });
+
+  /** The AI-only benchmark panel: what a run would send and cost, the model settings, runs so far and their results. */
+  app.get('/:id/arm2', async (c) => {
+    const e = await load(c.req.param('id'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const q = inboxQuestion(e.design);
+    if (!q) return c.json({ available: false });
+    const s = await arm2Settings(db, deps.ai ?? undefined), prompts = arm2Prompts(e);
+    const prices = ((await db.query<{ value: Prices }>(`SELECT value FROM settings WHERE key = 'ai.prices'`)).rows[0]?.value ?? {}) as Prices;
+    const rows = await arm2Rows(db, e.id);
+    return c.json({ available: true, question: q.id, specModels: ARM2_SPEC_MODELS, providers: deps.ai?.status() ?? { enabled: false, providers: [] }, settings: s, estimate: arm2Estimate(prompts, s.models, s.temperatures, prices),
+      example: prompts[0] ? { system: prompts[0].system, user: prompts[0].user, case: prompts[0].case, profile: prompts[0].profile } : null,
+      running: [...arm2Progress.entries()].filter(([, v]) => v.experiment === e.id && !v.finished).map(([runId, v]) => ({ runId, ...v })),
+      runs: summariseArm2(rows, e.design), failures: rows.filter((r) => !r.parse_ok).slice(-20).map((r) => ({ runId: r.run_id, model: r.model_asked, temperature: r.temperature, case: r.case_code, profile: r.profile_code, error: r.error, raw: (r.raw ?? '').slice(0, 300) })) });
+  });
+  /** Admin only: which models and temperatures the benchmark uses, and the limits of one run. */
+  app.put('/:id/arm2/settings', async (c) => {
+    if (c.get('staff').role !== 'admin') return c.json({ error: 'not_allowed' }, 403);
+    const body = arm2SettingsSchema.safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')) }, 400);
+    await db.query(`INSERT INTO settings (key, value) VALUES ('lab.arm2', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify(body.data)]);
+    await audit(deps, c.get('staff'), 'changed the AI-only benchmark settings', null, body.data);
+    return c.json({ ok: true });
+  });
+  /** Admin only: starts a run in the background (it can take minutes). Progress and results come from GET /:id/arm2. */
+  app.post('/:id/arm2/run', async (c) => {
+    const e = await load(c.req.param('id'));
+    if (!e) return c.json({ error: 'not_found' }, 404);
+    const s = c.get('staff');
+    if (s.role !== 'admin') return c.json({ error: 'not_allowed' }, 403);
+    const body = z.object({ confirm: z.literal(true), wait: z.boolean().optional() }).strict().safeParse(await readJson(c));
+    if (!body.success) return c.json({ error: 'confirm_required' }, 400);
+    const st = await arm2Settings(db, deps.ai ?? undefined);
+    let started: { runId: string; total: number } | null = null;
+    const run = runArm2({ db, ai: deps.ai ?? undefined }, e, { models: st.models, temps: st.temperatures, by: s.name, settings: st, onStart: (runId, total) => { started = { runId, total }; } });
+    try {
+      // Refusals (no model, over the limit) happen before the first call: wait just long enough to report them.
+      const first = await Promise.race([run.then((r) => ({ done: r })), new Promise<null>((ok) => setTimeout(() => ok(null), body.data.wait ? 600_000 : 400))]);
+      await log(e.id, s.name, 'note', `AI-only benchmark started: ${st.models.map((m) => `${m.provider}:${m.model}`).join(', ')} at temperature ${st.temperatures.join(', ')}`);
+      await audit(deps, s, 'started the AI-only benchmark of an experiment', e.title, { models: st.models, temperatures: st.temperatures });
+      run.catch(() => {});
+      return c.json({ ok: true, ...(started ?? {}), finished: !!first }, 202);
+    } catch (err) { if (err instanceof Arm2Refused) return c.json({ error: 'refused', message: err.message }, 409); throw err; }
   });
 
   /** Task-level CSV for choice games: two rows per task (one per profile), with everything that was shown — the format AMCE software expects. */
