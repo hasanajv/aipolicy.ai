@@ -86,6 +86,20 @@ const appStoreId = isApp ? '' : iosAppId();
     )}
 
     <script>
+      // The aipolicy logo always opens the main page afresh: from any page it goes home, and on the home page itself it
+      // reloads and returns to the top (a plain link to the page you are on would keep the scroll position).
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element | null)?.closest?.('a[data-home-link]') as HTMLAnchorElement | null;
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || (e as MouseEvent).button !== 0) return;
+        const home = new URL(a.getAttribute('href') || '/', location.href);
+        if (home.pathname !== location.pathname) return;          // another page: the link itself goes home
+        e.preventDefault();
+        try { history.scrollRestoration = 'manual'; } catch {}
+        window.scrollTo(0, 0);
+        location.replace(home.pathname);
+      });
+    </script>
+    <script>
       // Reading-progress bar (from the design references). Not in the app, which scrolls like a native app.
       if (!document.documentElement.classList.contains('is-app')) {
         const bar = document.createElement('div');
