@@ -1,9 +1,9 @@
 ---
-// AI Enforcement & Litigation Tracker — one action (?id=EN-…). DRAFT: unlisted, noindex, not in the sitemap.
+// AI Enforcement & Litigation Tracker — one action (?id=EN-…). noindex and not in the sitemap (its address carries the id), like every record page.
 import Shell from '../../components/observatory/EnforcementShell.astro';
 import RecordPage from '../../components/observatory/EnforcementRecord.jsx';
 import T from '../../content/enforcement.json';
 ---
-<Shell title={T.record.title} lede={T.record.lede}>
+<Shell title={T.record.title} lede={T.record.lede} section="record" noindex>
   <RecordPage client:load />
 </Shell>

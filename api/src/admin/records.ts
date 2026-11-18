@@ -6,8 +6,7 @@
 //     GET /intel/record-info/:type/:id/versions/:v
 //     GET /incidents/record-info/im_cases/:id          (reports area: Incident Map cases)
 //     GET /incidents/record-info/im_cases/:id/versions/:v
-//   Unified review tasks (M1.12), read view, any signed-in staff member; each sees only the tasks of their own areas:
-//     GET /review                 list with filters and grouping       POST /review/sync   mirror the queues now
+//   Unified review tasks (M1.12) and their decisions (M6.2): admin/review.ts.
 //   Data quality (M1.14), datasets area (advisors have no access); issues limited to the datasets of the person's areas:
 //     GET /datasets/quality       latest report      GET /datasets/quality/issues      POST /datasets/quality/run
 //     POST /datasets/quality/derive   recompute verification dimensions and record versions now (same as the jobs)
@@ -16,10 +15,8 @@ import type { Deps } from '../app.js';
 import { audit, areasFor, isAdminRole, type AdminEnv } from './auth.js';
 import { recordVerification, RECORD_DIMENSIONS, DIMENSION_LABELS, VALUE_LABELS } from '../modules/evidence/verification.js';
 import { recordHistory, versionSnapshot, PUB_STATES, PUB_STATE_MAPPING, type DatasetSubject } from '../modules/publishing/versions.js';
-import { listTasks, taskCounts } from '../modules/review/store.js';
 import { latestQuality, listIssues } from '../modules/quality/report.js';
 import { SUBJECT_LABEL } from '../modules/quality/fields.js';
-import { runReviewSync } from '../jobs/review-sync.js';
 import { runQualityReport } from '../jobs/quality-report.js';
 import { runVerificationSync } from '../jobs/verification-sync.js';
 import { runVersionsSync } from '../jobs/versions-sync.js';
@@ -55,20 +52,6 @@ const viewer = (c: { get: (k: 'staff') => { accountRole: Parameters<typeof areas
   const s = c.get('staff');
   return { areas: areasFor(s.accountRole) as string[], admin: isAdminRole(s.role) };
 };
-
-export function reviewAdmin(deps: Deps) {
-  const { db } = deps;
-  const app = new Hono<AdminEnv>();
-  app.get('/', async (c) => c.json({ ...(await listTasks(db, viewer(c), c.req.query())), counts: await taskCounts(db, viewer(c)) }));
-  app.post('/sync', async (c) => {
-    const r = await runReviewSync(db, c.get('staff').name);
-    await audit(deps, c.get('staff'), 'mirrored the review queues into the review list', null);
-    // Only the queues of the person's own areas are reported back.
-    const v = viewer(c);
-    return c.json({ ok: true, open: (await taskCounts(db, v)).reduce((a, x) => a + x.tasks, 0), queues: Object.keys(r.stats).length });
-  });
-  return app;
-}
 
 export function qualityAdmin(deps: Deps) {
   const { db } = deps;

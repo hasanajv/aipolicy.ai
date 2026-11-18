@@ -1,0 +1,28 @@
+---
+// Page frame of the AI Impact Assessment Registry (/impact-assessments/…). DRAFT pages (migration-plan M3.12 [COPY]):
+// always noindex, never linked from the navigation and left out of the sitemap (astro.config.mjs) until the owner
+// approves the wording in content/impact-assessments.json. Drawn with the Hub's classes (hub.css), so it reads as one family.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/impact-assessments.json';
+import '../../styles/hub.css';
+
+interface Props { title: string; lede?: string; pageTitle?: string; description?: string }
+const { title, lede, pageTitle, description } = Astro.props;
+const C = T.common;
+---
+<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} noindex>
+  <div class="hb">
+    <header class="hb-head hb-head--sub" data-database="impact-assessments">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb"><a href="/impact-assessments/">{C.name}</a><span class="hb-dev">{C.inDevelopment}</span></p>
+        <h1 class="hb-title">{title}</h1>
+        {lede && <p class="hb-lede">{lede}</p>}
+        <p class="hb-devnote" style="margin-top:12px" role="note">{C.draftBanner}</p>
+      </div>
+    </header>
+    <div class="hb-wrap hb-body">
+      <slot />
+      <p class="hb-devnote" data-no-print>{C.devNote} <a href="/impact-assessments/methodology/">{C.methodologyLink}</a></p>
+    </div>
+  </div>
+</BaseLayout>

@@ -112,6 +112,54 @@ const prCheck = (r) => {
     { id: 'notes', ok: true, text: `Shown publicly with the notes: ${award ? '' : '"A tender is not an award." '}"An award is not a deployment." "The supplier is not necessarily the developer."` },
   ];
 };
+// ------------------------------------------------------------------ AI Impact Assessment Registry (sample records only)
+const IA_TYPE = V({ algorithmic_impact: ['Algorithmic or AI impact assessment', 'An assessment of the impacts of an automated decision system or AI system.'], dpia: 'Data protection impact assessment (DPIA)',
+  fundamental_rights: 'Fundamental-rights impact assessment', not_stated: 'Kind not stated in the sources' });
+const IA_COMPLETION = V({ planned: ['Planned', 'A planned assessment is not a completed one.'], completed: ['Completed (as stated by a source)', 'This does not show that the system is lawful, safe or fair.'], not_stated: 'Completion not stated in the sources' });
+const IA_AVAIL = V({ published: 'Document published', on_request: 'Available on request', not_published: 'Not published', not_stated: 'Availability not stated' });
+const IA_CONTENT = V({ stated: 'Stated in the document', not_stated: ['Not stated in the document', 'The documents consulted do not address this.'] });
+const IA_FIELDS = [
+  F('title', 'Title', 'text', 'common', { required: true }), F('summary', 'Summary', 'longtext', 'common', { required: true, help: 'In our own words. Never "the system is safe/lawful/compliant".' }), F('country', 'Country', 'country', 'common', { required: true }),
+  F('assessment_type', 'Kind of assessment', 'enum', 'specific', { vocab: IA_TYPE, required: true, filter: true }),
+  F('completion_status', 'Completion', 'enum', 'specific', { vocab: IA_COMPLETION, required: true, filter: true, help: 'Only as a source states it. A planned or required assessment is not a completed one.' }),
+  F('completion_source_url', 'Completion: source', 'url', 'specific', { required: 'conditional' }), F('authority_name', 'Organisation responsible for the system', 'text', 'specific', { required: true }),
+  F('ai_system_name', 'System assessed (as named)', 'text', 'specific'), F('document_availability', 'Public availability', 'enum', 'specific', { vocab: IA_AVAIL, required: true, filter: true }),
+  F('document_url', 'Document address', 'url', 'specific', { required: 'conditional' }),
+  F('risk_level_stated', 'Risk or impact level (as stated)', 'text', 'specific', { help: 'Verbatim from the document. Never computed from answers or inferred.' }),
+  ...['risks', 'affected_groups', 'consultation', 'mitigation', 'oversight', 'monitoring'].map((c) => F(`${c}_status`, c.replace('_', ' ').replace(/^./, (x) => x.toUpperCase()), 'enum', 'specific', { vocab: IA_CONTENT, required: true, help: 'Stated in the document (quote it) or not stated. Never inferred.' })),
+];
+const IA_SOURCE_TYPES = V({ assessment_document: 'Assessment document (or its published results)', official_register: 'Official register or open-data record', authority_publication: 'Publication of the organisation', other: 'Other' });
+const iarec = (id, o) => rec(id, { dataset: 'impact-assessments', record_type: 'ia_assessments', origin: 'seed:algorithm-register', completion_status: 'not_stated', document_availability: 'not_stated', ...o });
+const IA_RECORDS = [
+  iarec('IA-0000SA01', { title: 'Sample municipality — DPIA of a document scanner (sample)', state: 'candidate', country: 'NL', assessment_type: 'dpia', authority_name: 'Sample municipality', ai_system_name: 'Sample document scanner',
+    review_note: 'Sample: candidate from a sample register entry that names a DPIA. The address given is a guidance page, not the document. Completion is not stated.',
+    sources: [{ url: 'https://register.example.org/entries/1', title: 'Register entry (sample)', publisher: 'Sample register', source_type: 'official_register', role: 'establishes_status', ok: null }],
+    links: [{ target_type: 'algo_systems', target_id: 'SAMPLE-SYS-2', relation: 'ASSESSES', basis: 'seed_origin', state: 'proposed', note: 'Two signals: the register entry itself states this assessment and names the same public body (sample).', target_title: 'Sample register entry (sample)', target_public: false }] }),
+  iarec('IA-0000SA02', { title: 'Sample agency — algorithmic impact assessment of a triage tool (sample)', state: 'in_review', country: 'CA', assessment_type: 'algorithmic_impact', authority_name: 'Sample agency', ai_system_name: 'Sample triage tool',
+    completion_status: 'completed', completion_source_url: 'https://agency.example.org/aia.pdf', document_availability: 'published', document_url: 'https://agency.example.org/aia.pdf', risk_level_stated: 'Impact Level: 2', risk_level_basis: 'register_extract',
+    summary: 'Sample: the sample agency published the results of its algorithmic impact assessment of a tool that sorts applications. The level was copied from the register and is not yet checked in the document.',
+    risks_status: 'not_stated', affected_groups_status: 'not_stated', consultation_status: 'not_stated', mitigation_status: 'not_stated', oversight_status: 'not_stated', monitoring_status: 'not_stated',
+    sources: [{ url: 'https://agency.example.org/aia.pdf', title: 'AIA results (sample)', publisher: 'Sample agency', source_type: 'assessment_document', role: 'establishes_status', ok: true }] }),
+  iarec('IA-0000SA03', { title: 'Sample ministry — fundamental-rights impact assessment of a benefits model (sample)', state: 'published', country: 'DE', assessment_type: 'fundamental_rights', authority_name: 'Sample ministry', ai_system_name: 'Sample benefits model',
+    completion_status: 'completed', completion_source_url: 'https://ministry.example.org/fria.pdf', document_availability: 'published', document_url: 'https://ministry.example.org/fria.pdf', origin: 'manual', created_by_kind: 'person', published_at: day(9),
+    summary: 'Sample: the sample ministry published a fundamental-rights impact assessment of a model that prioritises benefit claims for review. The document lists the groups it considered and the safeguards it describes.',
+    risks_status: 'stated', affected_groups_status: 'stated', consultation_status: 'not_stated', mitigation_status: 'stated', oversight_status: 'stated', monitoring_status: 'not_stated',
+    sources: [{ url: 'https://ministry.example.org/fria.pdf', title: 'FRIA (sample)', publisher: 'Sample ministry', source_type: 'assessment_document', role: 'establishes_status', ok: true, quote: 'Sample quotation.' }] }),
+];
+const iaCheck = (r) => {
+  const req = IA_FIELDS.filter((f) => f.required === true && (r[f.name] == null || r[f.name] === '')).map((f) => f.label);
+  const official = r.sources.some((s) => ['assessment_document', 'official_register', 'authority_publication'].includes(s.source_type));
+  const level = !r.risk_level_stated || r.risk_level_basis === 'checked_in_document';
+  return [
+    { id: 'required', ok: !req.length, text: req.length ? `Required fields are empty: ${req.join(', ')}` : 'Every required field is filled in' },
+    { id: 'official_source', ok: official, text: official ? 'Official source present' : 'No official source' },
+    { id: 'not_certification', ok: true, text: 'The title and summary do not present the assessment as proof that the system is lawful, safe or fair' },
+    { id: 'risk_level', ok: level, text: !r.risk_level_stated ? 'No level recorded (none is ever inferred)' : level ? 'The level is as stated in the document, with its source' : 'The level was copied from the Algorithm Register’s extraction: check it in the document' },
+    { id: 'reachable', ok: r.sources.some((s) => s.ok === true), warn: true, text: r.sources.some((s) => s.ok === true) ? 'A source is known to open' : 'No source is known to open (not checked yet)' },
+    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    { id: 'notes', ok: true, text: `Shown publicly with the notes: "An assessment documents what an organisation examined; it does not show that the system is lawful, safe or fair."${r.completion_status === 'completed' ? '' : ' "Not stated as completed."'}` },
+  ];
+};
 const DATASETS = {
   enforcement: { records, fields: FIELDS, check, label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: 'AI Regulatory Enforcement & Litigation Tracker (sample data)', enums: { procedural_status: STATUS }, sourceTypes: SOURCE_TYPES, eventTypes: EVENT_TYPES, rules: RULES,
     official: ['official_decision', 'court_judgment', 'court_filing', 'authority_announcement', 'official_register', 'official_report'], prepareLabel: 'Link sources and create candidates from our data',
@@ -126,6 +174,14 @@ const DATASETS = {
       { source_id: 'sample-free-account-api', name: 'Sample contract opportunities API (sample)', category: 'procurement_portal', country: 'US', collect: false, connector: 'api_json', access: 'free_registration', access_note: 'needs free account — owner creates' },
       { source_id: 'sample-paid-aggregator', name: 'Sample tender aggregator (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
     origins: [{ origin: 'collector:sample-tender-portal', n: 2 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, links: { systems: { proposed: 1 }, assessments: { proposed: 0 } }, created: 0 } },
+  'impact-assessments': { records: IA_RECORDS, fields: IA_FIELDS, check: iaCheck, label: 'Impact assessment', plural: 'Impact Assessments', prefix: 'IA', name: 'AI Impact Assessment Registry (sample data)', enums: { completion_status: IA_COMPLETION, assessment_type: IA_TYPE },
+    sourceTypes: IA_SOURCE_TYPES, eventTypes: [],
+    rules: [{ id: 'not_proof', text: 'An assessment documents; it does not show that a system is lawful, safe or fair. Levels only as stated; a planned assessment is not a completed one.' }],
+    official: ['assessment_document', 'official_register', 'authority_publication'], prepareLabel: 'Link sources, create candidates from the Algorithm Register and propose related records',
+    sources: [{ source_id: 'sample-open-data-portal', name: 'Sample open-data portal: published assessments (sample)', category: 'register', country: 'CA', collect: true, connector: 'ckan', access: 'public' },
+      { source_id: 'sample-algorithm-register', name: 'Sample algorithm register (sample)', category: 'register', country: 'NL', collect: false, connector: 'manual', access: 'public', access_note: 'read through the Algorithm Register' },
+      { source_id: 'sample-paid-audit-database', name: 'Sample audit database (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
+    origins: [{ origin: 'seed:algorithm-register', n: 2 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, algorithm_register: { created: 0, existing: 2 }, links: { register: { proposed: 0 } } } },
 };
 const fullOf = (ds, r) => ({ ...full(r), checklist: ds.check(r) });
 
@@ -145,7 +201,7 @@ export function observatoryDemo({ method, seg, q, body, me, can, ok, bad, log })
   if (seg[2] === 'entities') return ok({ items: [{ id: 'E-AUTH-0000000001', name: 'Sample authority', type: 'AUTH', country: 'FR', status: 'candidate' }, { id: 'E-CO-0000000002', name: 'Sample company A', type: 'CO', country: null, status: 'candidate' }] });
   if (seg[2] !== 'records') return bad(404, 'not_found');
   if (!seg[3]) {
-    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
+    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : seg[1] === 'impact-assessments' ? iarec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
     let items = list.filter((r) => (q.state === 'open' ? ['candidate', 'in_review'].includes(r.state) : !q.state ? true : r.state === q.state));
     if (q.q) items = items.filter((r) => r.title.toLowerCase().includes(q.q.toLowerCase()));
     return ok({ total: items.length, page: 1, pageSize: 30, items: items.map((r) => ({ ...r, sources: r.sources.length })), counts: Object.entries(countsOf(list)).map(([state, n]) => ({ state, n })), origins: ds.origins });

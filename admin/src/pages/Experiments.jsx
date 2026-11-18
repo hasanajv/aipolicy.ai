@@ -52,7 +52,7 @@ function NewStudy({ open, onClose }) {
   );
 }
 
-export default function Experiments() {
+export default function Experiments({ me } = {}) {
   const { data, loading } = useLoad('/experiments');
   const [creating, setCreating] = useState(false);
   const items = data?.items ?? [];
@@ -68,6 +68,8 @@ export default function Experiments() {
       <PageHeader title="Experiments Lab" sub="Studies the public takes part in on the website and in the app: surveys, A/B experiments, choice games, card games and quick polls. Each is pre-registered, approved by a second person, then fielded, analysed and — if you choose — published."
         actions={<Button variant="primary" onClick={() => setCreating(true)}><Icon name="plus" size={16} />New study</Button>} />
 
+      {me?.superAdmin && items.some((e) => e.awaiting_owner_ethics) && <div class="notice notice--warn" role="status" style="margin-bottom:18px" data-awaiting-ethics-notice><Icon name="alert" size={18} />
+        <span><strong>Awaiting your ethics approval: {items.filter((e) => e.awaiting_owner_ethics).length === 1 ? '1 study' : `${items.filter((e) => e.awaiting_owner_ethics).length} studies`}.</strong> Each study needs your decision for its current protocol before it can be launched. Open the study, then Launch plan → Lifecycle and approvals.</span></div>}
       <div class="grid grid--4" style="margin-bottom:18px">{kpi.map(([l, n]) => <div class="card card__pad stat"><span>{l}</span><strong>{n}</strong></div>)}</div>
 
       <ol class="card card__pad lab-steps" aria-label="How a study goes live">
@@ -87,7 +89,8 @@ export default function Experiments() {
                 const done = pct(e.responses, e.target_n), completion = e.starts ? pct(e.responses, e.starts) : null;
                 return (
                   <a class="card card__pad stack lab-card" href={`#/experiments/${e.id}`}>
-                    <div class="row" style="justify-content:space-between; flex-wrap:nowrap; align-items:flex-start; gap:10px"><strong style="font-size:16px">{e.title}</strong><span class="row" style="gap:6px; flex-wrap:nowrap">{e.status === 'live' && e.phase === 'soft' && <span class="tag">Pilot</span>}{e.lifecycle && LIFE[e.lifecycle] && <span class="tag" title="Lifecycle stage">{LIFE[e.lifecycle]}</span>}<ExpPill s={e.status} /></span></div>
+                    <div class="row" style="justify-content:space-between; flex-wrap:nowrap; align-items:flex-start; gap:10px"><strong style="font-size:16px">{e.title}</strong><span class="row" style="gap:6px; flex-wrap:nowrap">{e.status === 'live' && e.phase === 'soft' && <span class="tag">Pilot</span>}{e.awaiting_owner_ethics ? <span class="tag tag--warn" data-awaiting-ethics title="The ethics decision for this study's current protocol is the owner's (Super Administrator)">{me?.superAdmin ? 'Awaiting your ethics approval' : 'Awaiting the owner’s ethics approval'}</span>
+                      : e.lifecycle && LIFE[e.lifecycle] && <span class="tag" title="Lifecycle stage">{LIFE[e.lifecycle]}</span>}<ExpPill s={e.status} /></span></div>
                     <div class="row" style="gap:8px"><FormatBadge f={e.format} />{e.results_public && <span class="tag">Results published</span>}<span class="muted" style="font-size:12.5px">{e.versions > 1 ? `${e.versions} versions · ` : ''}{e.questions} question{e.questions === 1 ? '' : 's'} · ~{e.minutes} min · updated {ago(e.updated_at)}</span></div>
                     {e.status !== 'closed' && (e.planned_soft_on || e.planned_full_on || e.announce_upcoming || ['approved'].includes(e.status)) && <div class="muted" style="font-size:12.5px">
                       {e.status === 'approved' && <strong style="color:var(--ink)">Ready — not launched. </strong>}

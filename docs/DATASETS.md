@@ -48,7 +48,8 @@ every entry); quotations and official texts remain their authors'; OECD descript
 | `law-and-standards` | 3 | in development | yes | `intel_records` published, not deleted, not merged; published institutions; version from the latest public monthly workbook (`intel_archives`) |
 | `algorithm-register` | 4 | in development | yes | `algo_systems` not hidden, not withdrawn; `algo_sources`; version = latest `algo_snapshots.id` |
 | `news`, `weekly` | — | in development | no (publications; admin only) | published articles; distributed editions |
-| `impact-assessments`, `procurement`, `evaluations`, `enforcement`, `accountability`, `governance-implementation`, `standards-implementation` | 5–11 | planned | never | none |
+| `procurement`, `enforcement` | 6, 8 | in development | yes since migration 110 | published `obs_records` (records, countries) |
+| `impact-assessments`, `evaluations`, `accountability`, `governance-implementation`, `standards-implementation` | 5, 7, 9–11 | planned (see their own sections) | never while planned | none |
 
 `ds_snapshots` (reproducible public snapshots) exists and is empty until M8.5.
 
@@ -79,5 +80,26 @@ pages unlisted until the owner approves their wording, `docs/PROCUREMENT.md` §7
 work (notices and contracts keep their publishers' terms), citation template, `record_unit = 'procurement'`,
 `update_frequency = 'weekly'`, page `/procurement/`, methodology `/procurement/methodology/`, API `/v1/procurement`.
 Counts are read live from published `obs_records`. Rollback: status back to `planned` → every `/v1/procurement` route 404.
-Five observatories (impact assessments, evaluations, accountability, governance implementation, standards
-implementation) remain `planned`.
+
+## AI Impact Assessment Registry (18 Nov 2026, migration 105)
+
+`impact-assessments` (dataset 5) moved from `planned` to `in_development`, still `public = false` (not listed by
+`/v1/datasets`; pages unlisted until the owner approves their wording, `docs/IMPACT-ASSESSMENTS.md` §7). Licence CC BY 4.0
+for aipolicy's own work (assessment documents keep their publishers' terms), citation template, `record_unit =
+'assessment'`, `update_frequency = 'weekly'`, page `/impact-assessments/`, methodology `/impact-assessments/methodology/`,
+API `/v1/impact-assessments`. Counts are read live from published `obs_records`. Rollback: status back to `planned` →
+every `/v1/impact-assessments` route 404. Four observatories (evaluations, accountability, governance implementation,
+standards implementation) remain `planned`.
+
+## Enforcement and Procurement listed (18 Nov 2026, evening, migration 110)
+
+Owner's instruction (`docs/architecture/DECISIONS.md`, "Procurement decisions", item 1): both observatories are listed
+like the existing databases. `public = true` for `enforcement` and `procurement` (status stays `in_development`), so
+`GET /v1/datasets` now lists six datasets (ordered by position: incident-map, bias-registry, law-and-standards,
+algorithm-register, procurement, enforcement). The internal "Planned (brief §4.x)…" descriptions were replaced by the
+pages' approved texts, verbatim (`explorer.description` → description, `common.devNote` → coverage; checked by
+`test/datasets.test.ts`); the tracker's name follows its pages ("AI Enforcement & Litigation Tracker", citation
+updated). Only rows still carrying the earlier values are changed. Counts stay live (published records only: 0 today).
+Exports of both (`/export.csv`, `/export.xlsx`, new `/export.json`) carry two licence columns per record: aipolicy's work
+(CC BY 4.0) and the licence of the source content from the source registry. Rollback: `status = 'planned', public =
+false` (the constraint `ds_datasets_planned_not_public` needs both).

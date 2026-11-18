@@ -45,13 +45,31 @@ const TASKS = [
   { queue: 'lab_approval', dataset: 'research-lab', area: 'experiments', kind: 'approval', title: 'Sample study (demo)', automation_class: 'C', priority: 3, risk: 'normal', reasons: ['Second-person approval of the pre-registered plan'], native_state: 'review', link: '#/experiments', h: 26 },
   { queue: 'news_draft', dataset: 'news', area: 'news', kind: 'editorial_review', title: 'Sample news draft (demo)', automation_class: 'B', priority: 5, risk: 'normal', reasons: [], native_state: 'awaiting_verification', link: '#/aipolicy-news/articles', h: 3 },
   { queue: 'weekly_edition', dataset: 'weekly', area: 'newsletter', kind: 'approval', title: 'AIPolicy Weekly no. 7 (en) (demo)', automation_class: 'B', priority: 3, risk: 'normal', reasons: ['Approval of one exact version'], native_state: 'awaiting_approval', link: '#/newsletter', h: 14 },
-].map((t, i) => ({ id: i + 1, item_count: 1, state: 'open', assignee: null, subject_type: null, subject_id: null, authority: null, verification: null, ...t, opened_at: t.h == null ? null : ago(t.h), age: t.h == null ? 'unknown' : t.h < 24 ? 'today' : t.h < 168 ? 'this week' : 'this month' }));
+].map((t, i) => ({ id: i + 1, item_count: 1, state: 'open', assignee: null, ws_assignee_name: null, deferred_until: null, defer_reason: null, subject_type: null, subject_id: null, authority: null, verification: null, ...t, opened_at: t.h == null ? null : ago(t.h), age: t.h == null ? 'unknown' : t.h < 24 ? 'today' : t.h < 168 ? 'this week' : 'this month' }));
 const DATASETS = { 'law-and-standards': 'Law & Standards', 'incident-map': 'Incident Map', entities: 'Entities', 'bias-registry': 'Bias Registry', advisory: 'Advisory', 'research-lab': 'Research Lab', news: 'AIPolicy News', weekly: 'AIPolicy Weekly' };
 const CLASSES = { A: 'A · fully automatable', B: 'B · AI-assisted, human-approved', C: 'C · human decision' };
 const KINDS = { new_record: 'New record', update: 'Update', editorial_review: 'Editorial review', held: 'Held for decision', candidate: 'Candidate', duplicate: 'Possible duplicate', source_trust: 'Source to trust or dismiss', triage: 'Triage', approval: 'Approval', independence: 'Independence review' };
 
-function review(q, can) {
-  const mine = TASKS.filter((t) => can(t.area));
+// M6.2 workspace (demo): the same decision labels as the API's table (modules/review/workspace.ts); nothing is saved.
+const SLA = { urgent: 3, normal: 14, low: 60 };
+const ACTIONS = {
+  hub_proposal: [{ decision: 'approve', label: 'Approve and publish', effect: 'Verifies the proposal and publishes the record through the Verify screen\'s own step (demo: nothing is saved).', bulk: false },
+    { decision: 'reject', label: 'Reject', effect: 'Rejects the proposal; the record is not changed.', bulk: false },
+    { decision: 'request_changes', label: 'Send back for research', effect: 'Marks the proposal "needs research" with the reason.', bulk: false }],
+  incident_candidate: [{ decision: 'reject', label: 'Dismiss', effect: 'Dismisses the intake candidate (it can be restored). No case is created or changed.', bulk: true }],
+};
+const slaDays = (p) => (p <= 2 ? SLA.urgent : p <= 5 ? SLA.normal : SLA.low);
+const DECISIONS = [];
+function withWorkspace(t, canEdit) {
+  const due = t.opened_at ? new Date(new Date(t.opened_at).getTime() + slaDays(t.priority) * 864e5).toISOString() : null;
+  const deferred = !!t.deferred_until && new Date(t.deferred_until) > new Date();
+  return { ...t, sla_due_at: due, deferred, overdue: t.state !== 'resolved' && !deferred && !!due && new Date(due) < new Date(),
+    actions: canEdit && t.state !== 'resolved' ? (ACTIONS[t.queue] ?? []).map((a) => ({ ...a, bulk: a.bulk && t.risk !== 'high' })) : [] };
+}
+
+function review(q, can, canEdit, me) {
+  const mine = TASKS.filter((t) => can(t.area) && t.state !== 'resolved').map((t) => withWorkspace(t, canEdit))
+    .filter((t) => !q.workspace || (q.workspace === 'mine' ? t.ws_assignee_name === me?.name : q.workspace === 'unassigned' ? !t.ws_assignee_name && !t.assignee : q.workspace === 'overdue' ? t.overdue : t.deferred));
   let items = mine.filter((t) => (!q.dataset || t.dataset === q.dataset) && (!q.class || t.automation_class === q.class) && (!q.risk || t.risk === q.risk) && (!q.queue || t.queue === q.queue)
     && (!q.age || t.age === q.age) && (!q.q || t.title.toLowerCase().includes(q.q.toLowerCase())));
   const group = q.group || 'dataset';
@@ -59,7 +77,8 @@ function review(q, can) {
   const groups = Object.values(items.reduce((o, t) => { const k = key(t); (o[k] ??= { key: k, tasks: 0, items: 0, top_priority: 9 }); o[k].tasks++; o[k].items += t.item_count; o[k].top_priority = Math.min(o[k].top_priority, t.priority); return o; }, {}));
   items = [...items].sort((a, b) => a.priority - b.priority);
   const queues = [...new Set(mine.map((t) => t.queue))].map((id) => ({ id, label: id.replace(/_/g, ' '), dataset: mine.find((t) => t.queue === id).dataset }));
-  return { group, groups, total: items.length, page: 1, pageSize: 50, items, last_sync: ago(0.1),
+  return { group, groups, total: items.length, page: 1, pageSize: 50, items, last_sync: ago(0.1), sla: SLA,
+    workspace: { can_act: canEdit, batch_limit: 25, sla: SLA, rule: 'Demo: decisions, assignments and deferrals change only this page in your browser; nothing is saved or sent. In the real panel each dataset\'s own route carries the decision out.' },
     options: { queues, datasets: [...new Set(mine.map((t) => t.dataset))].map((id) => ({ id, label: DATASETS[id] })), groups: Object.keys({ dataset: 1, queue: 1, priority: 1, risk: 1, class: 1, age: 1, reviewer: 1, authority: 1, verification: 1 }), classes: CLASSES, kinds: KINDS, datasetLabels: DATASETS },
     counts: [...new Set(mine.map((t) => t.dataset))].map((d) => ({ dataset: d, tasks: mine.filter((t) => t.dataset === d).length, items: mine.filter((t) => t.dataset === d).reduce((a, t) => a + t.item_count, 0), high: mine.filter((t) => t.dataset === d && t.risk === 'high').length })) };
 }
@@ -82,7 +101,7 @@ const ISSUES = [
   { id: 4, dataset: 'law-and-standards', subject_type: 'ds_datasets', subject_id: 'law-and-standards', title: 'Law & Standards', pub_state: null, check_id: 'no_licence', field: 'licence', detail: 'the dataset has no licence recorded (owner decision pending)', severity: 'warning' },
 ];
 
-export function recordsDemo({ method, seg, q, can, ok, bad, log }) {
+export function recordsDemo({ method, seg, q, body, me, team = [], canEdit = false, can, ok, bad, log }) {
   if ((seg[0] === 'intel' || seg[0] === 'incidents') && seg[1] === 'record-info') {
     if (!can(seg[0] === 'intel' ? 'hub' : 'reports')) return bad(403, 'not_allowed');
     const type = seg[2], id = decodeURIComponent(seg[3] ?? '');
@@ -92,7 +111,32 @@ export function recordsDemo({ method, seg, q, can, ok, bad, log }) {
   }
   if (seg[0] === 'review') {
     if (seg[1] === 'sync' && method === 'POST') { log('mirrored the review queues into the review list'); return ok({ ok: true, open: TASKS.filter((t) => can(t.area)).length, queues: 12 }); }
-    return ok(review(q, can));
+    if (seg[1] === 'staff') return ok({ items: team.filter((p) => p.active && p.role !== 'reviewer').map((p) => ({ id: p.id, name: p.name, areas: [...new Set(TASKS.map((t) => t.area))] })) });
+    if (seg[1] === 'tasks' && seg[3] === 'history') return ok({ task: { id: Number(seg[2]) }, items: DECISIONS.filter((d) => d.task_id === Number(seg[2])) });
+    if (method === 'POST' && ['decide', 'assign', 'defer'].includes(seg[1])) {
+      if (!canEdit) return bad(403, 'not_allowed');
+      const tasks = TASKS.filter((t) => (body?.ids ?? []).includes(t.id) && can(t.area));
+      if (!tasks.length) return bad(404, 'not_found');
+      const at = new Date().toISOString();
+      if (seg[1] === 'decide') {
+        if ((body?.reason ?? '').trim().length < 3) return bad(400, 'invalid');
+        if (tasks.some((t) => !(ACTIONS[t.queue] ?? []).some((a) => a.decision === body.decision))) return bad(409, 'not_available', { message: 'Open the task to decide it in its own screen.' });
+        for (const t of tasks) { t.state = 'resolved'; DECISIONS.unshift({ task_id: t.id, decision: body.decision, reason: body.reason, actor_name: me?.name, outcome: 'done', at }); }
+        log(`decided review tasks from the review workspace: ${body.decision} (demo)`);
+        return ok({ ok: true, done: tasks.length, results: tasks.map((t) => ({ id: t.id, ok: true, status: 200 })), synced: true });
+      }
+      if (seg[1] === 'assign') {
+        const p = team.find((x) => x.id === body?.staff_id) ?? null;
+        for (const t of tasks) { t.ws_assignee_name = p?.name ?? null; DECISIONS.unshift({ task_id: t.id, decision: p ? 'assign' : 'unassign', reason: null, actor_name: me?.name, outcome: 'done', at }); }
+        log(p ? 'assigned review tasks (demo)' : 'removed the assignment of review tasks (demo)');
+        return ok({ ok: true, changed: tasks.length, to: p?.name ?? null });
+      }
+      if (body?.until && (body?.reason ?? '').trim().length < 3) return bad(400, 'reason_required', { message: 'Write why the task waits.' });
+      for (const t of tasks) { t.deferred_until = body?.until ? `${body.until}T23:59:59Z` : null; t.defer_reason = body?.until ? body.reason : null; }
+      log(body?.until ? 'deferred review tasks (demo)' : 'ended the deferral of review tasks (demo)');
+      return ok({ ok: true, changed: tasks.length, until: body?.until ?? null });
+    }
+    return ok(review(q, can, canEdit, me));
   }
   if (seg[0] === 'datasets' && seg[1] === 'quality') {
     if (!can('datasets')) return bad(403, 'not_allowed');

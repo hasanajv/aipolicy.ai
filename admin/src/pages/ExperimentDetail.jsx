@@ -201,7 +201,7 @@ function LaunchGateNotice({ e, goFull, mode }) {
   if (!L) return null;
   const refusal = goFull ? L.refusals?.goFull : mode === 'soft' ? L.refusals?.soft : L.refusals?.full;
   if (refusal) return <div class="notice notice--red" role="alert" style="margin:0"><Icon name="lock" size={18} /><span><strong>This launch will be refused.</strong> {refusal.message} (Research Lab gate setting; see Lifecycle and approvals on the Launch plan tab.)</span></div>;
-  if (L.warning) return <div class="notice notice--warn" role="alert" style="margin:0"><Icon name="alert" size={18} /><span><strong>{L.warning}</strong> Record the decision under Lifecycle and approvals on the Launch plan tab.</span></div>;
+  if (L.warning) return <div class="notice notice--warn" role="alert" style="margin:0"><Icon name="alert" size={18} /><span><strong>{L.warning}</strong> {L.settings?.ethicsApprover === 'super_admin' ? 'The owner records his decision under Lifecycle and approvals on the Launch plan tab.' : 'Record the decision under Lifecycle and approvals on the Launch plan tab.'}</span></div>;
   return <p class="muted" style="margin:0; font-size:13px">Ethics: {L.currentEthics?.decision?.replace(/_/g, ' ')} by {L.currentEthics?.approving_body} for this protocol version.</p>;
 }
 

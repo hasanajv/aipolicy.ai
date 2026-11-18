@@ -19,6 +19,14 @@
     {
       "label": "Server logs",
       "text": "minimal request logs kept for security and operations."
+    },
+    {
+      "label": "Sign-in by WhatsApp",
+      "text": "if you choose to sign in to a free reader account with WhatsApp once this option is offered, your mobile number, stored encrypted and looked up through a keyed hash, and a six-digit code that Meta's WhatsApp Business service delivers to you. The code is stored only as a keyed hash, works once and expires after 10 minutes. You can remove the number, or delete your account, at any time."
+    },
+    {
+      "label": "Data downloads",
+      "text": "if you download the data files of a database with your reader account, we record which database, the file format, the filters you chose and the time, linked to your account, so that we can see which data is in demand. No network address or browser details are stored with it, and deleting your account deletes these records."
     }
   ]
 }

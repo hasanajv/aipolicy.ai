@@ -320,3 +320,69 @@ export async function legalTimeline(db: Db, type: 'intel_records' | 'intel_insti
   out.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || (b.at ?? '').localeCompare(a.at ?? ''));
   return { subject: { type, id, title: rec.title ?? rec.name, status: rec.status, state: rec.state, today: today() }, entries: out };
 }
+
+// ------------------------------------------------------------------ the public "Changes over time" (owner decision 18 Nov 2026, night, item 8)
+// Published and applied events only: the versions of the record written while it was published (an approved change is
+// applied as a version) and the approved proposals behind them, with their dates and sources. Never a pending proposal,
+// a suggestion, a detected event awaiting review, a source outage, a staff name, a review note or an internal field.
+export interface PublicTimelineEntry {
+  date: string; kind: 'first_published' | 'change';
+  /** Changed public fields; for the status and the legal dates also the values before and after. */
+  fields: { field: string; from?: unknown; to?: unknown }[];
+  /** The change came from an approved proposal (true), and whether change monitoring found it (detected). */
+  approved: boolean; detected: boolean;
+  sources: { url: string; title: string | null }[];
+}
+// Fields never shown: bookkeeping, internal notes and anything that names a person (as the public record page hides them).
+const PUBLIC_HIDE = new Set(['version', 'updated_at', 'state', 'last_verified_at', 'verified_by', 'published_at', 'created_at', 'id', 'created_by', 'verification', 'search', 'origin',
+  'deleted_at', 'merged_into', 'reviewer', 'notes', 'internal_note', 'review_note', 'published_by', 'editor_reviewed_by', 'analysis_origin', 'verification_outcome', 'verification_at']);
+const VALUE_FIELDS = new Set(['status', ...Object.keys(DATE_LABELS)]);
+const publicField = (f: string) => !PUBLIC_HIDE.has(f) && !/(^|_)(by|internal|note|notes|hash|enc|search)$/.test(f);
+const httpUrl = (u: unknown) => typeof u === 'string' && /^https?:\/\/[^\s]+$/i.test(u);
+
+/** null when the record or institution is not published (the public answer is then 404). */
+export async function publicLegalTimeline(db: Db, type: 'intel_records' | 'intel_institutions', id: string): Promise<{ entries: PublicTimelineEntry[]; kind: string | null } | null> {
+  const rec = (await db.query<any>(type === 'intel_records'
+    ? `SELECT id, kind, published_at FROM intel_records WHERE id::text = $1 AND state = 'published' AND deleted_at IS NULL AND merged_into IS NULL`
+    : `SELECT id, NULL::text AS kind, published_at FROM intel_institutions WHERE id::text = $1 AND state = 'published' AND deleted_at IS NULL`, [id])).rows[0];
+  if (!rec) return null;
+  const versions = (await db.query<any>(`SELECT version, changes, at FROM rec_versions WHERE subject_type = $1 AND subject_id = $2 AND pub_state = 'published' ORDER BY version`, [type, id])).rows;
+  const proposals = (await db.query<any>(`SELECT fields, evidence, decided_at, extras->'change_detection' AS cd FROM intel_proposals
+    WHERE target_id::text = $1 AND target_type = $2 AND action = 'update' AND status = 'approved' AND decided_at IS NOT NULL ORDER BY decided_at`, [id, type === 'intel_records' ? 'record' : 'institution'])).rows;
+  const sourcesOf = (p: any) => {
+    const seen = new Set<string>(), out: { url: string; title: string | null }[] = [];
+    for (const e of Array.isArray(p.evidence) ? p.evidence : []) if (httpUrl(e?.url) && !seen.has(e.url)) { seen.add(e.url); out.push({ url: e.url, title: (e.source_title || e.publisher || null) as string | null }); }
+    return out.slice(0, 8);
+  };
+  const used = new Set<number>();
+  const out: PublicTimelineEntry[] = [];
+  const firstPublished = versions[0];
+  for (const v of versions) {
+    const at = new Date(v.at);
+    // Version 1 of most records is the backfill made when versioning began (18 Nov 2026): the first publication date
+    // is the record's own published_at when that is earlier.
+    if (v === firstPublished) { const pub = rec.published_at ? new Date(rec.published_at) : null;
+      out.push({ date: (pub && pub < at ? pub : at).toISOString().slice(0, 10), kind: 'first_published', fields: [], approved: false, detected: false, sources: [] }); continue; }
+    const changes = (v.changes && typeof v.changes === 'object' && !Array.isArray(v.changes) ? v.changes : {}) as Record<string, { from?: unknown; to?: unknown }>;
+    const fields = Object.keys(changes).filter(publicField).sort().map((f) => (VALUE_FIELDS.has(f) ? { field: f, from: changes[f]?.from ?? null, to: changes[f]?.to ?? null } : { field: f }));
+    if (!fields.length) continue;   // only bookkeeping changed: nothing a reader needs
+    // The approved proposal applied as this version: decided at most ten minutes before it, and changing the same fields.
+    let p: any = null, best = Infinity;
+    proposals.forEach((x, i) => {
+      const d = at.getTime() - new Date(x.decided_at).getTime();
+      const overlap = Object.keys(x.fields ?? {}).some((f) => f in changes);
+      if (!used.has(i) && overlap && d >= -60_000 && d <= 600_000 && Math.abs(d) < best) { best = Math.abs(d); p = { x, i }; }
+    });
+    if (p) used.add(p.i);
+    out.push({ date: at.toISOString().slice(0, 10), kind: 'change', fields, approved: !!p, detected: !!p?.x.cd, sources: p ? sourcesOf(p.x) : [] });
+  }
+  // Approved proposals whose version is not among the published ones (e.g. versions recorded before versioning began).
+  proposals.forEach((x, i) => {
+    if (used.has(i)) return;
+    const fields = Object.keys(x.fields ?? {}).filter(publicField).sort().map((f) => (VALUE_FIELDS.has(f) ? { field: f, to: x.fields[f] ?? null } : { field: f }));
+    if (!fields.length || (firstPublished && new Date(x.decided_at) < new Date(firstPublished.at))) return;   // before publication: not a change of the published record
+    out.push({ date: new Date(x.decided_at).toISOString().slice(0, 10), kind: 'change', fields, approved: true, detected: !!x.cd, sources: sourcesOf(x) });
+  });
+  out.sort((a, b) => b.date.localeCompare(a.date) || (a.kind === 'first_published' ? 1 : 0) - (b.kind === 'first_published' ? 1 : 0));
+  return { entries: out, kind: rec.kind ?? null };
+}

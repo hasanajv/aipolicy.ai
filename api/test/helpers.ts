@@ -135,3 +135,12 @@ export async function staffCaller(ctx: { db: Db; cfg: ReturnType<typeof loadConf
   return (method: string, path: string, body?: unknown) => ctx.app.request('/admin/api' + path, {
     method, headers: { 'content-type': 'application/json', 'x-admin-request': '1', cookie: `aip_admin=${token}` }, body: body === undefined ? undefined : JSON.stringify(body) });
 }
+
+/**
+ * Puts the Research Lab gates back to their M7.1 state (all off, approving body free text). Since migration 115 the
+ * ethics gate is on and the owner (Super Administrator) signs each study; the tests of other Lab features that launch
+ * studies use this, and test/lab-gates.test.ts tests the owner rule itself.
+ */
+export async function labGatesOff(db: { query: (sql: string) => Promise<unknown> }) {
+  await db.query(`UPDATE settings SET value = value || '{"ethicsRequired": false, "ethicsApprover": "anyone"}'::jsonb WHERE key = 'lab.gates'`);
+}

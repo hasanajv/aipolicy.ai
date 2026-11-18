@@ -1,10 +1,14 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.4 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1): listed like the existing databases (Intelligence Hub panel, navigation, sitemap, indexed). Changelog v1.13.0. The texts are the drafts unchanged; only the draft banner was removed and the panel labels added.",
+  "panel": {
+    "tag": "E",
+    "kicker": "Database · In development",
+    "figures": { "records": "Actions published", "countries": "Countries" }
+  },
   "common": {
     "titleSuffix": "AI Enforcement & Litigation Tracker — aipolicy",
     "name": "AI Enforcement & Litigation Tracker",
     "inDevelopment": "In development",
-    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
     "devNote": "The tracker is in development. It lists only actions that a person has checked against their official sources and published. It is not a complete list.",
     "methodologyLink": "How the tracker is built",
     "notAFinding": "Not decided. An investigation or a complaint is not a finding of wrongdoing.",
@@ -22,7 +26,10 @@
     "filters": { "status": "Procedural status", "finding": "Finding", "type": "Type of action", "country": "Country", "all": "All" },
     "columns": { "action": "Action", "status": "Status", "authority": "Authority or court", "country": "Country", "date": "Date" },
     "count": "{n} published actions",
-    "download": "Download (CSV, Excel) — free reader account",
+    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "useTitle": "Use the data",
+    "formats": { "csv": "Download as CSV", "xlsx": "Download as Excel", "json": "Download as JSON" },
+    "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the licence of the source content, as its publisher states it.",
     "standingNote": "Every action shows how far it has got. An investigation, a complaint or a preliminary finding is not a decision; a settlement is not a finding of wrongdoing; an overturned decision no longer stands."
   },
   "record": {
@@ -33,7 +40,7 @@
       "status": "Procedural status", "statusAsOf": "Status as of", "finding": "Finding", "outcome": "Outcome", "sanction": "Sanction or measure", "remedy": "Remedy", "appeal": "Appeal", "final": "Final status",
       "decision": "Official decision", "reference": "Case or decision number", "position": "Position of the respondent"
     },
-    "sources": "Sources", "official": "Official source", "steps": "Procedural steps", "related": "Related records", "changes": "Changes to this record",
+    "sources": "Sources", "official": "Official source", "licence": "Licence of the source content", "steps": "Procedural steps", "related": "Related records", "changes": "Changes to this record",
     "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
   },
   "methodology": {

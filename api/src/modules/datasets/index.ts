@@ -5,5 +5,7 @@ import { ENFORCEMENT } from './enforcement/definition.js';
 import './enforcement/collect.js';
 import { PROCUREMENT } from './procurement/definition.js';
 import './procurement/collect.js';
+import { IMPACT_ASSESSMENTS } from './impact-assessments/definition.js';
+import './impact-assessments/collect.js';
 
-export const OBSERVATORY_DEFS = [ENFORCEMENT, PROCUREMENT];
+export const OBSERVATORY_DEFS = [ENFORCEMENT, PROCUREMENT, IMPACT_ASSESSMENTS];

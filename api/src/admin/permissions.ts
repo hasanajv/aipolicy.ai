@@ -38,7 +38,7 @@ export const ROLE_INFO: Record<Role, { label: string; brief: string; help: strin
 
 /** Areas of the admin panel. Each has a `view` and an `edit` capability (`<area>:view`, `<area>:edit`). */
 export const AREA_KEYS = ['dashboard', 'audience', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'hub', 'news', 'advisory', 'enquiries',
-  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'coverage', 'team', 'automation', 'jobs', 'activity', 'security', 'config'] as const;
+  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'coverage', 'team', 'automation', 'jobs', 'health', 'activity', 'security', 'config'] as const;
 export type Area = (typeof AREA_KEYS)[number];
 
 export const AREA_LABEL: Record<Area, string> = {
@@ -47,7 +47,7 @@ export const AREA_LABEL: Record<Area, string> = {
   news: 'AIPolicy News', advisory: 'Advisory engagements', enquiries: 'Contact enquiries', newsletter: 'AIPolicy Weekly editions', subscribers: 'Weekly subscribers (e-mail addresses)',
   datasets: 'Dataset metadata and data quality', observatories: 'Observatories (Enforcement & Litigation, …)', sources: 'Source registry, entities, evidence',
   coverage: 'Coverage matrix and population report (M4.11)',
-  team: 'Team (accounts, resets, sessions)', automation: 'AI & automation settings', jobs: 'Automation control centre (jobs)', activity: 'Activity log (read, verify the chain)',
+  team: 'Team (accounts, resets, sessions)', automation: 'AI & automation settings', jobs: 'Automation control centre (jobs)', health: 'System health and alerts (M6.8)', activity: 'Activity log (read, verify the chain)',
   security: 'Security tools (every session, sign everyone out, anchor)', config: 'Configuration centre (typed settings)',
 };
 
@@ -69,7 +69,7 @@ const view = (...areas: Area[]): Capability[] => areas.map((a) => `${a}:view` as
 // Jobs: analysts and editors read the jobs of their own areas; controls were admin-only inside admin/jobs.ts and are
 // now the capability jobs:edit (admins). Config is new (admins; secrets and restricted settings: super admins).
 const ADMIN: Capability[] = both('dashboard', 'audience', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'hub', 'news', 'advisory', 'enquiries',
-  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'coverage', 'team', 'automation', 'jobs', 'activity', 'config');
+  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'coverage', 'team', 'automation', 'jobs', 'health', 'activity', 'config');
 
 /** THE permission table: role → capabilities. */
 export const ROLE_CAPABILITIES: Record<Role, readonly Capability[]> = {
@@ -105,7 +105,9 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/auth\/(login|login\/code|login\/recovery|logout)$/, 'public'],   // signing in (password, code, recovery code) and out
   [/^\/auth\//, 'session'],                             // own account (password, two-step, recovery codes, own sessions)
   [/^\/(dashboard|meta)$/, rw('dashboard')],
-  [/^\/review(\/|$)/, rw('dashboard')],                 // M1.12 review list: filtered to the person's areas inside; sync = edit
+  [/^\/dashboard\/actions$/, rw('dashboard')],          // M6.1 the prioritised action queue (each entry filtered by capability inside)
+  [/^\/system-health(\/|$)/, rw('health')],             // M6.8 system health; running the checks now = health:edit
+  [/^\/review(\/|$)/, rw('dashboard')],                 // M1.12 review list, M6.2 decisions: filtered to the person's areas inside; decide/assign/defer/sync = edit, then the dataset's own route decides
   [/^\/experiments(\/|$)/, rw('experiments')],
   [/^\/intel(\/|$)/, rw('hub')],                        // Law & Standards, verification, law review, monthly run, Algorithm Register
   [/^\/incidents(\/|$)/, rw('incidents')],              // AI Incident Map

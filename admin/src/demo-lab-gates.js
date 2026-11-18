@@ -1,9 +1,10 @@
 // Demo backend for the Research Lab lifecycle gates (M7.1): the same answers as api/src/admin/lab-gates.ts, in the
-// browser, from sample data. The ethics approver is not decided yet, so every sample record names "(to be decided)".
+// browser, from sample data. The ethics approver is the owner (Super Administrator; owner decision 18 Nov 2026, night,
+// migration 115): the gate is on and only records he signs count.
 import { labLifecycle, currentEthics, ethicsClears, unreviewedLanguages, secondReviewDone, parseGates } from '../../api/src/experiments/lifecycle.ts';
 import { languageStatus } from '../../api/src/experiments/i18n.ts';
 
-export const labGates = parseGates({});
+export const labGates = parseGates({ ethicsRequired: true, ethicsApprover: 'super_admin' });
 const DOC_TYPES = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'text/plain': 'txt', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/msword': 'doc', 'application/vnd.oasis.opendocument.text': 'odt' };
 const LABEL = { approved: 'approved', approved_with_conditions: 'approved with conditions', not_approved: 'not approved', exempt: 'exempt' };
 let docSeq = 1, recSeq = 1;
@@ -13,31 +14,41 @@ export const fingerprintOf = (e) => `${e.prereg_hash ?? 'draft'}:v${e.protocol_v
 
 export function gateStateOf(e) {
   const fp = fingerprintOf(e), ethics = e.ethics ??= [], gates = e.gateRecords ??= [];
-  const current = currentEthics(ethics, fp);
+  const ownerOnly = labGates.ethicsApprover === 'super_admin';
+  const current = currentEthics(ethics, fp, ownerOnly);
   const unreviewed = unreviewedLanguages(languageStatus(e));
   const soft = ['live', 'paused'].includes(e.status) && e.phase === 'soft';
   const secondReview = soft ? secondReviewDone(gates, fp, e.soft_launched_at) : gates.some((g) => g.gate === 'second_review' && g.decision === 'approved');
   const life = labLifecycle({ status: e.status, phase: e.phase ?? 'full', results_public: !!e.results_public, archived_at: e.archived_at ?? null, full_launched_at: e.full_launched_at ?? (e.phase !== 'soft' ? e.launched_at : null), soft_launched_at: e.soft_launched_at ?? null,
     ethicsOk: ethicsClears(current), translationsOk: !unreviewed.length, secondReview });
-  return { fingerprint: fp, protocolVersion: e.protocol_version ?? 1, settings: { ...labGates }, ...life, ethics: ethics.map((r) => ({ ...r, current: r.protocol_fingerprint === fp })),
-    currentEthics: current, ethicsOk: ethicsClears(current), unreviewedLanguages: unreviewed.map((l) => l.code), secondReview, gates };
+  return { fingerprint: fp, protocolVersion: e.protocol_version ?? 1, settings: { ...labGates }, ...life, ethics: ethics.map((r) => ({ ...r, current: r.protocol_fingerprint === fp, counts: r.protocol_fingerprint === fp && (!ownerOnly || r.signed_by_owner === true) })),
+    currentEthics: current, ethicsOk: ethicsClears(current), unreviewedLanguages: unreviewed.map((l) => l.code), secondReview, gates,
+    awaitingOwnerEthics: ownerOnly && !ethicsClears(current) && e.status === 'approved' };
 }
 export function refusalOf(st, kind) {
-  if (st.settings.ethicsRequired && !st.ethicsOk) return { error: 'ethics_approval_required', message: `No approved ethics record for protocol version ${st.protocolVersion} (its current fingerprint). Record the ethics decision first.` };
+  if (st.settings.ethicsRequired && !st.ethicsOk) return { error: 'ethics_approval_required', message: st.settings.ethicsApprover === 'super_admin'
+    ? `Awaiting the owner's ethics approval for protocol version ${st.protocolVersion} (its current fingerprint). The owner (Super Administrator) records his decision first.`
+    : `No approved ethics record for protocol version ${st.protocolVersion} (its current fingerprint). Record the ethics decision first.` };
   if (st.settings.translationReviewRequired && st.unreviewedLanguages.length) return { error: 'translation_review_required', message: `Offered languages not reviewed: ${st.unreviewedLanguages.join(', ')}.`, languages: st.unreviewedLanguages };
   if (kind === 'go-full' && st.settings.secondReviewRequired && !st.secondReview) return { error: 'second_review_required', message: 'The second review after the pilot is not recorded for the current protocol.' };
   return null;
 }
-export const warningOf = (st) => (st.ethicsOk ? null : `No ethics approval is recorded for protocol version ${st.protocolVersion}.${st.settings.ethicsRequired ? ' The ethics gate is on: launching is refused until one is recorded.' : ' The ethics gate is switched off, so launching is not blocked — the owner decides who approves studies.'}`);
+export const warningOf = (st) => (st.ethicsOk ? null : st.settings.ethicsApprover === 'super_admin'
+  ? `Awaiting the owner's ethics approval for protocol version ${st.protocolVersion}.${st.settings.ethicsRequired ? ' The ethics gate is on: launching is refused until the owner (Super Administrator) records his decision.' : ' The ethics gate is switched off, so launching is not blocked.'}`
+  : `No ethics approval is recorded for protocol version ${st.protocolVersion}.${st.settings.ethicsRequired ? ' The ethics gate is on: launching is refused until one is recorded.' : ' The ethics gate is switched off, so launching is not blocked — the owner decides who approves studies.'}`);
 export const lifecycleSummary = (e) => { const st = gateStateOf(e);
-  return { stage: st.stage, steps: st.steps, settings: st.settings, ethicsOk: st.ethicsOk, currentEthics: st.currentEthics, secondReview: st.secondReview, unreviewedLanguages: st.unreviewedLanguages, warning: warningOf(st),
+  return { stage: st.stage, steps: st.steps, settings: st.settings, ethicsOk: st.ethicsOk, currentEthics: st.currentEthics, awaitingOwnerEthics: st.awaitingOwnerEthics, secondReview: st.secondReview, unreviewedLanguages: st.unreviewedLanguages, warning: warningOf(st),
     refusals: { soft: refusalOf(st, 'soft'), full: refusalOf(st, 'full'), goFull: refusalOf(st, 'go-full') } }; };
 
 /** Settings switches: /experiments/settings/gates. */
 export function demoGateSettings({ method, body, ok, bad, me, log }) {
   if (method === 'GET') return ok({ ...labGates });
   if (me.role !== 'admin') return bad(403, 'not_allowed');
+  const superAdmin = me.accountRole === 'super_admin';
+  if (labGates.ethicsApprover === 'super_admin' && typeof body?.ethicsRequired === 'boolean' && body.ethicsRequired !== labGates.ethicsRequired && !superAdmin) return bad(403, 'super_admin_only');
+  if (body?.ethicsApprover && body.ethicsApprover !== labGates.ethicsApprover && !superAdmin) return bad(403, 'super_admin_only');
   for (const k of ['ethicsRequired', 'translationReviewRequired', 'secondReviewRequired']) if (typeof body?.[k] === 'boolean') labGates[k] = body[k];
+  if (['super_admin', 'anyone'].includes(body?.ethicsApprover)) labGates.ethicsApprover = body.ethicsApprover;
   log('changed the Research Lab gate settings'); return ok({ ...labGates });
 }
 
@@ -49,10 +60,14 @@ export function demoGates({ method, seg, q, body, upload, ok, bad, log, me, e })
   if (seg[2] === 'lifecycle') { const st = gateStateOf(e); return ok({ ...st, warning: warningOf(st), refusals: { soft: refusalOf(st, 'soft'), full: refusalOf(st, 'full'), goFull: refusalOf(st, 'go-full') } }); }
   if (seg[2] === 'ethics' && !seg[3] && method === 'POST') {
     const b = body ?? {};
-    if (!b.approving_body || b.approving_body.trim().length < 2 || !LABEL[b.decision]) return bad(400, 'invalid', { fields: ['approving_body', 'decision'] });
+    const owner = labGates.ethicsApprover === 'super_admin';
+    if (owner && me.accountRole !== 'super_admin') return bad(403, 'owner_approval_only', { message: 'The owner (Super Administrator) records the ethics decision for each study.' });
+    if (owner && (!b.decided_on || !b.reference?.trim())) return bad(400, 'invalid', { fields: [!b.decided_on && 'decided_on', !b.reference?.trim() && 'reference'].filter(Boolean), message: 'Give the date of the decision and a reference.' });
+    if (!owner && (!b.approving_body || b.approving_body.trim().length < 2)) return bad(400, 'invalid', { fields: ['approving_body'] });
+    if (!LABEL[b.decision]) return bad(400, 'invalid', { fields: ['decision'] });
     if (b.decision === 'exempt' && !b.exempt_reason?.trim()) return bad(400, 'invalid', { fields: ['exempt_reason'], message: 'An exemption needs its reason.' });
     if (b.decision === 'approved_with_conditions' && !b.conditions?.trim()) return bad(400, 'invalid', { fields: ['conditions'], message: 'List the conditions.' });
-    const r = { id: recSeq++, protocol_version: e.protocol_version ?? 1, protocol_fingerprint: fingerprintOf(e), approving_body: b.approving_body.trim(), decision: b.decision, exempt_reason: b.decision === 'exempt' ? b.exempt_reason : null,
+    const r = { id: recSeq++, protocol_version: e.protocol_version ?? 1, protocol_fingerprint: fingerprintOf(e), approving_body: owner ? 'Owner (Super Administrator)' : b.approving_body.trim(), signed_by_owner: owner, decision: b.decision, exempt_reason: b.decision === 'exempt' ? b.exempt_reason : null,
       decided_on: b.decided_on || null, reference: b.reference || null, conditions: b.conditions || null, note: b.note || null, recorded_by: me.name, recorded_at: now(), documents: [] };
     (e.ethics ??= []).unshift(r);
     event('ethics', `Ethics decision recorded for protocol version ${r.protocol_version}: ${LABEL[r.decision]} (${r.approving_body}${r.reference ? `, ref. ${r.reference}` : ''})`);

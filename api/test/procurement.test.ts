@@ -16,6 +16,7 @@ import { syncReview } from '../src/modules/review/sync.js';
 import { syncVersions } from '../src/modules/publishing/versions.js';
 import { syncSearch } from '../src/modules/search/sync.js';
 import { runQualityReport } from '../src/jobs/quality-report.js';
+import { setSecret } from '../src/modules/config/store.js';
 
 process.env.CRAWL_HOST_GAP_MS = '0';
 const SYSTEM: Actor = { name: 'test collector', kind: 'system' };
@@ -123,19 +124,60 @@ describe('selection rules (deterministic, several languages, no AI)', () => {
 });
 
 describe('sources and collection through the connector interface (saved sample responses)', () => {
-  it('registers free public sources only: four collected, SAM.gov as a free account the owner creates, paid and unlicensed ones not collected', async () => {
+  it('registers free public sources only: four collected, SAM.gov included but off without the key, Rwanda and the unlicensed publishers included, paid ones not collected', async () => {
     const { db } = await setup();
     await syncRegistry(db);
     const l = await linkProcurementSources(db);
     expect(l.missing).toEqual([]);
-    const rows = (await db.query<any>(`SELECT s.id, s.access, s.enabled, s.collection, s.auth_secret_name, l.collect FROM obs_dataset_sources l JOIN src_sources s ON s.id = l.source_id WHERE l.dataset = 'procurement' ORDER BY s.id`)).rows;
-    expect(rows.filter((r) => r.collect).map((r) => r.id)).toEqual(['eu-ted-search-api', 'gb-contracts-finder-ocds', 'gb-find-a-tender-ocds', 'us-usaspending-awards-api']);
-    expect(rows.find((r) => r.id === 'us-sam-opportunities-api')).toMatchObject({ access: 'free_registration', enabled: false, collect: false });
+    const rows = (await db.query<any>(`SELECT s.id, s.access, s.enabled, s.collection, s.auth_secret_name, s.licence, s.terms_note, s.access_note, l.collect FROM obs_dataset_sources l JOIN src_sources s ON s.id = l.source_id WHERE l.dataset = 'procurement' ORDER BY s.id`)).rows;
+    expect(rows.filter((r) => r.collect).map((r) => r.id)).toEqual(['eu-ted-search-api', 'gb-contracts-finder-ocds', 'gb-find-a-tender-ocds', 'us-sam-opportunities-api', 'us-usaspending-awards-api']);
+    expect(rows.find((r) => r.id === 'us-sam-opportunities-api')).toMatchObject({ access: 'free_registration', enabled: true, collect: true,
+      access_note: expect.stringMatching(/^included — switches on when the owner stores the api\.data\.gov key in the configuration centre/) });
     expect(rows.find((r) => r.id === 'int-commercial-tender-databases')).toMatchObject({ access: 'not_collected_paid', collect: false });
-    expect(rows.find((r) => r.id === 'rw-rppa-ocds')).toMatchObject({ access: 'not_collected_terms' });
-    expect(rows.filter((r) => r.collect).every((r) => r.access === 'public' && r.enabled)).toBe(true);
-    await expect(collectForProcurement(db, 'us-sam-opportunities-api', { fetcher: fetcherFor() })).rejects.toThrow(/read by a person|only free public/);
+    // Owner decisions of 18 Nov 2026 (evening): Rwanda with its own licence; Prozorro, Kenya, Croatia with "licence not stated"
+    expect(rows.find((r) => r.id === 'rw-rppa-ocds')).toMatchObject({ access: 'public', licence: 'CC-BY-NC-SA-4.0', collect: false, collection: 'manual' });
+    for (const id of ['ua-prozorro-ocds', 'ke-ppra-ocds', 'hr-narodne-novine-ocds'])
+      expect(rows.find((r) => r.id === id)).toMatchObject({ access: 'public', licence: null, collection: 'manual', terms_note: expect.stringMatching(/^Licence not stated by the publisher/) });
+    expect(rows.filter((r) => r.access.startsWith('not_collected')).map((r) => r.id)).toEqual(['au-austender-ocds', 'int-commercial-tender-databases']);
+    expect(rows.filter((r) => r.collect && r.id !== 'us-sam-opportunities-api').every((r) => r.access === 'public' && r.enabled)).toBe(true);
+    // SAM.gov: nothing is requested without the key, and the schedule leaves it out
+    const log: { url: string; method: string; body: any }[] = [];
+    await expect(collectForProcurement(db, 'us-sam-opportunities-api', { fetcher: fetcherFor(log), env: {} })).rejects.toThrow(/switched off until the owner stores the api\.data\.gov key/);
+    expect(log).toEqual([]);
+    const s = await scheduleProcurementCollection(db, { all: true, env: {} });
+    expect(s.waiting_for_key).toEqual(['us-sam-opportunities-api']);
     await expect(collectForProcurement(db, 'int-commercial-tender-databases', { fetcher: fetcherFor() })).rejects.toThrow();
+  });
+
+  it('SAM.gov switches on with the key: from the configuration centre (resolveSecret), the environment winning; the key travels in a header, never in a stored address', async () => {
+    const { db, cfg } = await setup({ CONFIG_SECRETS_KEY: `1:${Buffer.alloc(32, 7).toString('base64')}` });
+    await syncRegistry(db);
+    await linkProcurementSources(db);
+    const log: { url: string; method: string; body: any; key?: string | null }[] = [];
+    const f = (async (url: string, init: RequestInit) => {
+      if (url.endsWith('/robots.txt')) return new Response('not found', { status: 404 });
+      log.push({ url, method: 'GET', body: null, key: new Headers(init?.headers).get('x-api-key') });
+      if (url.startsWith('https://api.sam.gov/opportunities/v2/search')) return new Response(FIX('sam-opportunities.json'), { headers: { 'content-type': 'application/json' } });
+      return new Response('no', { status: 404 });
+    }) as any;
+    // the configuration centre's stored key (encrypted; resolveSecret decrypts it server-side)
+    await setSecret(db, cfg, 'api_data_gov_key', 'stored-sample-key-0001', { id: null, name: 'test' });
+    const r = await collectForProcurement(db, 'us-sam-opportunities-api', { fetcher: f, now: NOW, cfg, env: {} });
+    expect(r).toMatchObject({ ok: true, items: 3, selected: 2, not_selected: 1, created: 2, failed: [] });
+    expect(log.every((x) => x.key === 'stored-sample-key-0001')).toBe(true);
+    expect(log[0]!.url).toMatch(/postedFrom=11%2F10%2F2026&postedTo=11%2F18%2F2026&title=artificial\+intelligence/);
+    expect(log.some((x) => x.url.includes('stored-sample-key'))).toBe(false);
+    const leaked = (await db.query(`SELECT 1 FROM doc_documents WHERE url LIKE '%sample-key%' UNION ALL SELECT 1 FROM src_attempts WHERE coalesce(url, '') || coalesce(message, '') LIKE '%sample-key%'`)).rows;
+    expect(leaked).toEqual([]);
+    const recs = (await db.query<any>(`SELECT x.* FROM obs_records o JOIN pr_procurements x ON x.id = o.id WHERE o.origin = 'collector:us-sam-opportunities-api' ORDER BY x.notice_id`)).rows;
+    expect(recs[0]).toMatchObject({ procurement_stage: 'award', supplier_name: 'Sample Analytics LLC', value_currency: 'USD', value_type: 'awarded', award_date: '2026-11-10', authority_name: 'SAMPLE DEPARTMENT', contract_id: 'SAMPLE-AWARD-0001' });
+    expect(recs[1]).toMatchObject({ procurement_stage: 'tender', supplier_name: null, award_date: null, tender_deadline: '2026-12-15' });
+    // the environment wins over a stored key
+    log.length = 0;
+    await collectForProcurement(db, 'us-sam-opportunities-api', { fetcher: f, now: NOW, cfg, env: { API_DATA_GOV_KEY: 'env-sample-key-0002' } });
+    expect(log.length).toBeGreaterThan(0);
+    expect(log.every((x) => x.key === 'env-sample-key-0002')).toBe(true);
+    expect((await scheduleProcurementCollection(db, { all: true, cfg, env: {} })).waiting_for_key).toEqual([]);
   });
 
   it('TED, Contracts Finder, Find a Tender (two pages) and USAspending: selected notices become candidates with only what the notice states; once per notice', async () => {
@@ -241,8 +283,8 @@ describe('relationships: proposed through shared entities and names, never confi
   });
 });
 
-describe('the publication rule and the unlisted public API', () => {
-  it('a system cannot publish; a person publishes from review; the public API shows the rules, related records only when confirmed; unlisted; export behind the reader gate', async () => {
+describe('the publication rule and the listed public API', () => {
+  it('a system cannot publish; a person publishes from review; the public API shows the rules, related records only when confirmed; listed; exports behind the reader gate', async () => {
     const ctx = await setup();
     const r = await createRecord(ctx.db, PROCUREMENT, { key: 'test:pub', fields: COMPLETE, sources: SOURCES }, SYSTEM);
     await expect(publishRecord(ctx.db, PROCUREMENT, r.id, SYSTEM)).rejects.toMatchObject({ code: 'person_required' });
@@ -268,18 +310,46 @@ describe('the publication rule and the unlisted public API', () => {
     expect(list.facets.deployment_status.find((x: any) => x.code === 'not_evidenced').n).toBe(1);
     expect((await ctx.call('GET', '/v1/procurement/records?procurement_stage=deployed')).status).toBe(400);
     const meta = await (await ctx.call('GET', '/v1/procurement/meta')).json() as any;
-    expect(meta.wording).toBe('draft');
+    expect(meta.wording).toBe('approved');   // owner's instruction of 18 Nov 2026, evening
     const m = await (await ctx.call('GET', '/v1/procurement/methodology')).json() as any;
     expect(JSON.stringify(m)).toMatch(/A tender is not an award/);
-    // unlisted: not in /v1/datasets; export behind the reader account
-    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).not.toContain('procurement');
-    expect((await ctx.callAnon('GET', '/v1/procurement/export.csv')).status).toBe(401);
-    expect(await (await ctx.call('GET', '/v1/procurement/export.csv')).text()).toContain(r.id);
-    expect((await ctx.db.query(`SELECT 1 FROM reader_downloads WHERE database = 'procurement'`)).rows.length).toBe(1);
+    // listed (migration 110): in /v1/datasets; every export behind the reader account, with a licence per record
+    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).toContain('procurement');
+    for (const f of ['csv', 'xlsx', 'json']) expect((await ctx.callAnon('GET', `/v1/procurement/export.${f}`)).status).toBe(401);
+    const csv = await (await ctx.call('GET', '/v1/procurement/export.csv')).text();
+    expect(csv).toContain(r.id);
+    expect(csv.split('\r\n')[0]).toContain('Licence of aipolicy\'s work,Licence of the source content');
+    expect(csv).toContain('CC BY 4.0,the source\'s own terms');
+    const json = await (await ctx.call('GET', '/v1/procurement/export.json')).json() as any;
+    expect(json).toMatchObject({ dataset: 'procurement', total: 1, licence: { id: 'CC-BY-4.0' } });
+    expect(json.records[0]).toMatchObject({ id: r.id, licence: 'CC BY 4.0', source_licence: 'the source\'s own terms' });
+    expect((await ctx.db.query(`SELECT format FROM reader_downloads WHERE database = 'procurement' ORDER BY format`)).rows.map((x: any) => x.format)).toEqual(['csv', 'json']);
     expect((await ctx.db.query(`SELECT doc_id FROM search_documents WHERE doc_type = 'procurement'`)).rows).toEqual([{ doc_id: r.id }]);
     expect((await syncSearch(ctx.db)).reconciliation.every((x) => x.ok)).toBe(true);
     // the rollback switch
-    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned' WHERE id = 'procurement'`);
+    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'procurement'`);
     expect((await ctx.call('GET', '/v1/procurement/meta')).status).toBe(404);
+  });
+
+  it('third-party content keeps its own licence per record and in downloads: Rwanda CC BY-NC-SA, "licence not stated by the publisher" for Prozorro', async () => {
+    const ctx = await setup();
+    await syncRegistry(ctx.db);
+    const p = await person(ctx.db);
+    const recs: string[] = [];
+    for (const [key, src, url] of [['test:rw', 'rw-rppa-ocds', 'https://data.open-contracting.org/en/publication/145#sample'], ['test:ua', 'ua-prozorro-ocds', 'https://data.open-contracting.org/en/publication/154#sample']] as const) {
+      const r = await createRecord(ctx.db, PROCUREMENT, { key, fields: { ...COMPLETE, title: `${COMPLETE.title} ${key}`, value_source_url: url },
+        sources: [{ ...SOURCES[0]!, url, source_id: src } as any, SOURCES[1]!] }, p);
+      await ctx.db.query(`UPDATE obs_records SET state = 'in_review' WHERE id = $1`, [r.id]);
+      await publishRecord(ctx.db, PROCUREMENT, r.id, p, { acknowledge: true });
+      recs.push(r.id);
+    }
+    const rw = await (await ctx.call('GET', `/v1/procurement/records/${recs[0]}`)).json() as any;
+    expect(rw.sources.map((s: any) => s.licence)).toEqual(['CC-BY-NC-SA-4.0', 'the source\'s own terms']);
+    const ua = await (await ctx.call('GET', `/v1/procurement/records/${recs[1]}`)).json() as any;
+    expect(ua.sources[0].licence).toBe('licence not stated by the publisher');
+    const json = await (await ctx.call('GET', '/v1/procurement/export.json')).json() as any;
+    const by = Object.fromEntries(json.records.map((x: any) => [x.id, x]));
+    expect(by[recs[0]!]).toMatchObject({ licence: 'CC BY 4.0', source_licence: 'CC-BY-NC-SA-4.0; the source\'s own terms' });
+    expect(by[recs[1]!].source_licence).toBe('licence not stated by the publisher; the source\'s own terms');
   });
 });

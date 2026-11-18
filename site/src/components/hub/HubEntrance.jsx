@@ -4,11 +4,17 @@
 // In the app build (`app`) a third panel follows the two: the AI Incident Map, the Bias Registry's database (figures from
 // /v1/incidents/dashboard), marked "Part of the Bias Registry", so that all three databases open from the AI Hub tab.
 // The website's entrance keeps its two panels and reads nothing from the Incident Map.
+// On both, a further group follows: the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database
+// (ObservatoryPanels; owner's instruction of 18 Nov 2026, evening), same panel, figures from their own /meta.
 import { useEffect, useState } from 'preact/hooks';
 import { useApi, num } from './lib.js';
 import { U, ROOT, AR, useAr, longDate } from './register/lib.jsx';
 import { T as IMT, IM, useIm, useImMeta, useShapes, project, groupsOf, groupLabel, Mark } from '../incident/lib.jsx';
 import APP from '../../content/app.json';
+import CV from '../../content/hub/coverage.json';   // the one link to the public coverage view (owner decision 18 Nov 2026, item 9)
+import ENF from '../../content/enforcement.json';
+import PROC from '../../content/procurement.json';
+import { useApi as useObs } from '../observatory/lib.js';
 
 const E = U.entrance, V = E.living;
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
@@ -25,12 +31,12 @@ function MapMotif() {
 }
 /** Right motif: a ledger of declared entries, one square per entry, some filled. Decorative; carries no data. */
 const CELLS = '1101110101101110111011011101011011101101110110111011010111011011101101011101';
-function GridMotif() {
+function GridMotif({ cells = CELLS }) {
   const cols = 19, size = 14, gap = 5;
   return (
     <span class="he-visual he-visual--grid" aria-hidden="true">
       <svg viewBox={`0 0 ${cols * (size + gap) - gap} ${4 * (size + gap) - gap}`} preserveAspectRatio="xMinYMid meet" focusable="false">
-        {[...CELLS].map((c, i) => <rect x={(i % cols) * (size + gap)} y={Math.floor(i / cols) * (size + gap)} width={size} height={size} class={c === '1' ? (i % 7 === 3 ? 'is-b' : 'is-a') : 'is-0'} />)}
+        {[...cells].map((c, i) => <rect x={(i % cols) * (size + gap)} y={Math.floor(i / cols) * (size + gap)} width={size} height={size} class={c === '1' ? (i % 7 === 3 ? 'is-b' : 'is-a') : 'is-0'} />)}
       </svg>
     </span>
   );
@@ -103,6 +109,28 @@ function IncidentPanelApp({ s }) {
 }
 const stateOf = (s) => (s.data ? 'ok' : s.error === 'offline' ? 'offline' : s.error ? 'error' : 'loading');
 
+/** The AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (owner's instruction of 18 Nov 2026,
+ *  evening): two more panels in the same frame and design, in their own group under the Hub's two databases, on the
+ *  website and in the app. Wording from their own content files (name, explorer lede, the devNote's last sentence);
+ *  figures read live from /v1/enforcement/meta and /v1/procurement/meta (published records only, so 0 until a person
+ *  publishes one). The motif is the decorative ledger of the Register's panel, with its own pattern; it carries no data. */
+const EnfMotif = () => <GridMotif cells="1011101101110111010110111011011101011101101110110101110110111011010111011011" />;
+const ProcMotif = () => <GridMotif cells="0111011011101011101101101110110111010111011011101101110101110110111011010111" />;
+const OBS = [{ id: 'enforcement', T: ENF, Visual: EnfMotif }, { id: 'procurement', T: PROC, Visual: ProcMotif }];
+function ObservatoryPanels() {
+  const enf = useObs('/v1/enforcement/meta'), proc = useObs('/v1/procurement/meta');
+  return (
+    <div class="he-panels he-panels--extra he-panels--observatories" role="group" aria-label={E.observatoriesLabel}>
+      {OBS.map(({ id, T, Visual }) => {
+        const s = id === 'enforcement' ? enf : proc, P = T.panel, c = s.data?.records;
+        const t = { tag: P.tag, kicker: P.kicker, name: T.common.name, text: T.explorer.lede, foot: T.common.devNote.split('. ').pop() };
+        return <Panel id={id} t={t} href={`/${id}/`} state={stateOf(s)} Visual={Visual}
+          figures={[[P.figures.records, c?.records], [P.figures.countries, c?.countries]]} />;
+      })}
+    </div>
+  );
+}
+
 export default function HubEntrance({ app = false }) {
   const law = useApi('/stats'), lawDash = useApi('/dashboard'), reg = useAr('/dashboard');
   const I = law.data?.indicators, R = reg.data?.totals;
@@ -118,6 +146,7 @@ export default function HubEntrance({ app = false }) {
           figures={[[G.systems, R?.systems], [G.countries, R?.countries], [G.official, R?.official_entries], [G.sources, R?.sources]]} />
       </div>
       {app && <IncidentPanelApp s={inc} />}
+      <ObservatoryPanels />
 
       <section class="he-living" aria-labelledby="he-living" data-living>
         <div class="he-living__text">
@@ -138,6 +167,7 @@ export default function HubEntrance({ app = false }) {
             </tbody>
           </table>
           <p class="he-living__cad"><span>{V.cadenceLabel}</span> {V.cadence}</p>
+          <p class="he-living__cad" data-coverage-link><a href={`${ROOT}/coverage/`}>{CV.hubLink}</a> — {CV.hubLinkNote}</p>
         </div>
       </section>
     </div>

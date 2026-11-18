@@ -1,9 +1,9 @@
 ---
-// AI Procurement & Vendor Database — one action (?id=PR-…). DRAFT: unlisted, noindex, not in the sitemap.
+// AI Procurement & Vendor Database — one record (?id=PR-…). noindex and not in the sitemap (its address carries the id), like every record page.
 import Shell from '../../components/observatory/ProcurementShell.astro';
 import RecordPage from '../../components/observatory/ProcurementRecord.jsx';
 import T from '../../content/procurement.json';
 ---
-<Shell title={T.record.title} lede={T.record.lede}>
+<Shell title={T.record.title} lede={T.record.lede} section="record" noindex>
   <RecordPage client:load />
 </Shell>

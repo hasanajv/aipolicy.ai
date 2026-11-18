@@ -22,8 +22,15 @@ export interface Config {
   trustProxy: boolean;            // read client IP from X-Forwarded-For (only behind a trusted proxy)
   captcha: { provider: 'none' | 'turnstile'; secret?: string };
   mail: { smtpUrl?: string; from: string; contactInbox: string };
-  // WhatsApp sign-in for reader accounts (account/whatsapp.ts). `meta` is set only when all three values are present.
-  whatsapp: { meta?: { accessToken: string; phoneNumberId: string; templateName: string; templateLang: string; apiVersion: string }; devCodes: boolean };
+  // WhatsApp sign-in for reader accounts (account/whatsapp.ts). `meta` is set only when all three values are present in
+  // the environment. `env` holds whatever the environment gives (each value wins over the configuration centre, which
+  // can supply the rest: the token as a write-only secret, the phone number id, template and the on/off switch as
+  // settings; docs/WHATSAPP-SETUP.md). WhatsApp sign-in is switched off unless WHATSAPP_ENABLED=1 or the setting is on.
+  whatsapp: {
+    meta?: { accessToken: string; phoneNumberId: string; templateName: string; templateLang: string; apiVersion: string };
+    env: { accessToken?: string; phoneNumberId?: string; templateName?: string; templateLang?: string; apiVersion: string; enabled: boolean };
+    devCodes: boolean;
+  };
   consentVersion: string;         // version of the consent text shown on the report form
   reportRetentionMonths: number;
   registryPublicMin: number;      // public Registry statistics appear only once this many reports may be published
@@ -123,6 +130,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       meta: env.WHATSAPP_ACCESS_TOKEN && env.WHATSAPP_PHONE_NUMBER_ID && env.WHATSAPP_TEMPLATE_NAME
         ? { accessToken: env.WHATSAPP_ACCESS_TOKEN, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID, templateName: env.WHATSAPP_TEMPLATE_NAME, templateLang: env.WHATSAPP_TEMPLATE_LANG || 'en', apiVersion: env.WHATSAPP_API_VERSION || 'v21.0' }
         : undefined,
+      env: { accessToken: env.WHATSAPP_ACCESS_TOKEN?.trim() || undefined, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID?.trim() || undefined, templateName: env.WHATSAPP_TEMPLATE_NAME?.trim() || undefined,
+        templateLang: env.WHATSAPP_TEMPLATE_LANG?.trim() || undefined, apiVersion: env.WHATSAPP_API_VERSION || 'v21.0', enabled: env.WHATSAPP_ENABLED === '1' },
       devCodes: env.WHATSAPP_DEV_CODES === '1',
     },
     consentVersion: env.CONSENT_VERSION ?? 'draft-1',

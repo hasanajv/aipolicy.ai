@@ -126,7 +126,7 @@ export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, e
     const order = ['live', 'paused', 'review', 'approved', 'draft', 'closed'];
     return ok({ items: experiments.slice().sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)).map((e) => ({ id: e.id, slug: e.slug, title: e.title, status: e.status, target_n: e.target_n, minutes: e.minutes, created_by: e.created_by,
       updated_at: e.updated_at, launched_at: e.launched_at, closed_at: e.closed_at, planned_soft_on: e.planned_soft_on ?? null, planned_full_on: e.planned_full_on ?? null, planned_close_on: e.planned_close_on ?? null, announce_upcoming: !!e.announce_upcoming, at_least: normalise(e.design).settings.autoClose === false, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1, format: normalise(e.design).format, results_public: e.results_public, questions: e.design.questions.length, versions: e.design.conditions.length,
-      responses: e.responses.filter((r) => !r.pilot).length, pilot: e.responses.filter((r) => r.pilot).length, flagged: e.responses.filter((r) => r.quality.length && !r.pilot).length, starts: starts(e), last7: week(e), archived_at: e.archived_at ?? null, lifecycle: gateStateOf(e).stage })) });
+      responses: e.responses.filter((r) => !r.pilot).length, pilot: e.responses.filter((r) => r.pilot).length, flagged: e.responses.filter((r) => r.quality.length && !r.pilot).length, starts: starts(e), last7: week(e), archived_at: e.archived_at ?? null, lifecycle: gateStateOf(e).stage, awaiting_owner_ethics: gateStateOf(e).awaitingOwnerEthics })) });
   }
   if (p === '/experiments' && method === 'POST') {
     const t = TEMPLATES.find((x) => x.key === body.template), f = t?.fields;

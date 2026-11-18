@@ -18,7 +18,7 @@ import { decrypt, encrypt, hmac, randomToken } from '../crypto.js';
 import { hit } from '../ratelimit.js';
 import { alertsOffToken, readerEmail, readerEmailAad, readerPhone, readerPhoneAad } from '../account/alerts.js';
 import { normalisePhone } from '../account/phone.js';
-import { createWhatsApp, WhatsAppError } from '../account/whatsapp.js';
+import { resolveWhatsApp, WhatsAppError, type WhatsAppSender } from '../account/whatsapp.js';
 import { findReader, readerSessionHash, ticketUrl, TICKET_SECONDS, type Reader } from '../account/downloads.js';
 
 const SAVED_KINDS = ['news', 'record', 'institution', 'research', 'edition'] as const;
@@ -54,7 +54,9 @@ export function accountRoutes(deps: Deps) {
   const phoneHash = (phone: string) => hmac(cfg.hashSecret, `phone|${phone}`);
   const codeHash = (ph: string, code: string) => hmac(cfg.hashSecret, `reader-phone-code|${ph}|${code}`);
   const limited = (c: Context<AccountEnv>) => c.json({ error: 'rate_limited' }, 429);
-  const whatsapp = deps.whatsapp !== undefined ? deps.whatsapp : createWhatsApp(cfg.whatsapp, cfg.env);
+  // The sender is looked up on each request (switched off until the owner switches it on; docs/WHATSAPP-SETUP.md), so a
+  // value stored in the configuration centre applies at once. Tests inject one through deps.whatsapp.
+  const getWhatsApp = async (): Promise<WhatsAppSender | null> => (deps.whatsapp !== undefined ? deps.whatsapp : resolveWhatsApp(db, cfg));
   const base = cfg.publicSiteUrl.replace(/\/$/, '');
   const newSession = async (userId: string) => {
     const session = randomToken();
@@ -65,9 +67,9 @@ export function accountRoutes(deps: Deps) {
 
   // GET /v1/account/methods — which ways of signing in work on this server, so the site offers only those.
   // E-mail needs an e-mail service (in development the link is printed to the server's console instead).
-  app.get('/methods', (c) => {
+  app.get('/methods', async (c) => {
     c.header('Cache-Control', 'public, max-age=60');
-    return c.json({ email: Boolean(cfg.mail.smtpUrl) || cfg.env !== 'production', whatsapp: Boolean(whatsapp) });
+    return c.json({ email: Boolean(cfg.mail.smtpUrl) || cfg.env !== 'production', whatsapp: Boolean(await getWhatsApp()) });
   });
 
   // POST /v1/account/login — always 202 with the same body: the endpoint cannot be used to test whether an address
@@ -148,6 +150,7 @@ export function accountRoutes(deps: Deps) {
   // limit was reached: 202. Only two things are told apart, and neither is about our accounts: WhatsApp sign-in
   // is not switched on (503), and Meta says the number cannot receive WhatsApp messages (422).
   const sendCode = async (c: Context<AccountEnv>, rawPhone: string, linkUser: string | null) => {
+    const whatsapp = await getWhatsApp();
     if (!whatsapp) return c.json({ error: 'whatsapp_not_configured' }, 503);
     const phone = normalisePhone(rawPhone);
     if (!phone) return c.json({ error: 'invalid_phone' }, 400);
@@ -192,7 +195,7 @@ export function accountRoutes(deps: Deps) {
   app.post('/whatsapp/start', async (c) => {
     const body = phoneSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
-    if (!whatsapp) return c.json({ error: 'whatsapp_not_configured' }, 503);
+    if (!(await getWhatsApp())) return c.json({ error: 'whatsapp_not_configured' }, 503);
     const blocked = await guard(c as unknown as Context<Env>, deps, 'account-phone-start', 5, 60, body.data.captchaToken);
     if (blocked) return blocked;
     return sendCode(c, body.data.phone, null);
@@ -201,7 +204,7 @@ export function accountRoutes(deps: Deps) {
   app.post('/whatsapp/verify', async (c) => {
     const body = codeSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
-    if (!whatsapp) return c.json({ error: 'whatsapp_not_configured' }, 503);
+    if (!(await getWhatsApp())) return c.json({ error: 'whatsapp_not_configured' }, 503);
     if (!(await hit(db, cfg.hashSecret, 'account-phone-verify', c.get('clientKey'), 30, 60))) return limited(c);
     const phone = normalisePhone(body.data.phone);
     if (!phone) return c.json({ error: 'invalid_phone' }, 400);
@@ -302,7 +305,7 @@ export function accountRoutes(deps: Deps) {
   app.post('/phone/start', async (c) => {
     const body = phoneSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
-    if (!whatsapp) return c.json({ error: 'whatsapp_not_configured' }, 503);
+    if (!(await getWhatsApp())) return c.json({ error: 'whatsapp_not_configured' }, 503);
     const u = c.get('reader');
     if (!(await hit(db, cfg.hashSecret, 'account-phone-link', u.id, 5, 60))) return limited(c);
     return sendCode(c, body.data.phone, u.id);
@@ -310,7 +313,7 @@ export function accountRoutes(deps: Deps) {
   app.post('/phone/verify', async (c) => {
     const body = codeSchema.safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
-    if (!whatsapp) return c.json({ error: 'whatsapp_not_configured' }, 503);
+    if (!(await getWhatsApp())) return c.json({ error: 'whatsapp_not_configured' }, 503);
     const u = c.get('reader');
     if (!(await hit(db, cfg.hashSecret, 'account-phone-link-verify', u.id, 30, 60))) return limited(c);
     const phone = normalisePhone(body.data.phone);

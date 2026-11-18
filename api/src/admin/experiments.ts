@@ -111,9 +111,9 @@ export function experimentsAdmin(deps: Deps) {
     // The lifecycle stage of each study (derived; see experiments/lifecycle.ts).
     const interfaces = await interfaceStates(db);
     const full = new Map((await db.query<any>('SELECT * FROM experiments')).rows.map((x) => [x.id, { ...x, interfaces }]));
-    const stage = new Map<string, string>();
-    for (const r of rows) if (full.has(r.id)) stage.set(r.id, (await gateState(db, full.get(r.id))).stage);
-    return c.json({ items: rows.map((r) => ({ ...out(r), archived_at: iso(r.archived_at), lifecycle: stage.get(r.id) ?? null })) });
+    const stage = new Map<string, string>(), awaiting = new Set<string>();
+    for (const r of rows) if (full.has(r.id)) { const g = await gateState(db, full.get(r.id)); stage.set(r.id, g.stage); if (g.awaitingOwnerEthics) awaiting.add(r.id); }
+    return c.json({ items: rows.map((r) => ({ ...out(r), archived_at: iso(r.archived_at), lifecycle: stage.get(r.id) ?? null, awaiting_owner_ethics: awaiting.has(r.id) })) });
   });
 
   app.post('/', async (c) => {
@@ -157,7 +157,7 @@ export function experimentsAdmin(deps: Deps) {
     const audience = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM subscriptions WHERE status = 'confirmed' AND study_invites`)).rows[0]!.n;
     const pilot = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1 AND pilot', [e.id])).rows[0]!.n;
     const gs = await gateState(db, e);
-    const lifecycle = { stage: gs.stage, steps: gs.steps, settings: gs.settings, ethicsOk: gs.ethicsOk, currentEthics: gs.currentEthics, secondReview: gs.secondReview, unreviewedLanguages: gs.unreviewedLanguages,
+    const lifecycle = { stage: gs.stage, steps: gs.steps, settings: gs.settings, ethicsOk: gs.ethicsOk, currentEthics: gs.currentEthics, awaitingOwnerEthics: gs.awaitingOwnerEthics, secondReview: gs.secondReview, unreviewedLanguages: gs.unreviewedLanguages,
       warning: ethicsWarning(gs), refusals: { soft: launchRefusal(gs, 'soft'), full: launchRefusal(gs, 'full'), goFull: launchRefusal(gs, 'go-full') } };
     return c.json({ ...out(e), archived_at: iso(e.archived_at), lifecycle, missing: missing(e), events: events.map((x) => ({ ...x, at: iso(x.at) })), responsesByVersion: Object.fromEntries(counts.map((r) => [r.condition, r.n])),
       declined: (await db.query<{ n: number }>('SELECT coalesce(sum(declined), 0)::int AS n FROM experiment_starts WHERE experiment_id = $1', [e.id])).rows[0]!.n,
@@ -369,7 +369,9 @@ export function experimentsAdmin(deps: Deps) {
     // Lifecycle gates (M7.1): the ethics record for the current protocol, the second review after a pilot.
     const gs = await gateState(db, e);
     if (gs.ethicsOk) items.push({ id: 'ethics', level: 'ok', text: `Ethics: ${gs.currentEthics!.decision.replace(/_/g, ' ')} by ${gs.currentEthics!.approving_body}${gs.currentEthics!.reference ? ` (ref. ${gs.currentEthics!.reference})` : ''} for protocol version ${e.protocol_version}` });
-    else items.push({ id: 'ethics', level: gs.settings.ethicsRequired ? 'todo' : 'warn', text: ethicsWarning(gs)!, hint: 'Record the decision under “Lifecycle and approvals” on this tab (approving body, decision, date, reference, documents).' });
+    else items.push({ id: 'ethics', level: gs.settings.ethicsRequired ? 'todo' : 'warn', text: ethicsWarning(gs)!, hint: gs.settings.ethicsApprover === 'super_admin'
+      ? 'The owner (Super Administrator) records his decision under “Lifecycle and approvals” on this tab (decision, date, reference; documents optional).'
+      : 'Record the decision under “Lifecycle and approvals” on this tab (approving body, decision, date, reference, documents).' });
     if (gs.settings.translationReviewRequired) for (const i of items) if (i.id.startsWith('lang:') && i.level === 'warn' && /not reviewed/.test(i.text)) { i.level = 'todo'; i.hint = 'Translation review is required (Research Lab gate setting). Mark it as reviewed, or switch the language off.'; }
     if (['live', 'paused'].includes(e.status) && e.phase === 'soft') add('second_review', gs.secondReview, gs.secondReview ? 'Second review after the pilot recorded' : 'Second review after the pilot not recorded yet', gs.settings.secondReviewRequired ? 'Required before the full launch (Research Lab gate setting).' : 'Recommended before the full launch: a second person looks at the pilot answers.', gs.settings.secondReviewRequired ? 'todo' : 'warn');
     const ownerOpen = list.filter((x) => !x.done).length, admin = c.get('staff').role === 'admin';

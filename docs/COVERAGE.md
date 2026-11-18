@@ -45,7 +45,7 @@ Algorithm Register and all seven observatories, planned ones included.
 | Published | the dataset's own public state (Register: not hidden, not withdrawn) |
 | Awaiting review | Incident Map cases candidate / in review + new intake candidates; Law & Standards proposals pending or needing research + records awaiting verification + bulk-published records not yet reviewed by an editor (M2.6); observatories candidate / in review; Bias Registry reports received, screening, triage, in review or verifying |
 | Rejected | Incident Map rejected cases and dismissed candidates; Law & Standards rejected records and proposals; Register entries hidden by an admin; observatories rejected; Bias Registry rejected |
-| Unresolved duplicates | Incident Map new candidates flagged as possible duplicates (M2.3); Register entries with `possible_duplicate_of` (not hidden). Other datasets: not applicable (no duplicate queue of their own yet) |
+| Unresolved duplicates | Since M4.9 (`docs/DEDUPLICATION.md`): records in at least one open or deferred pair of the deduplication engine (`dd_candidates`; a record in two pairs counts once) — Law & Standards, Incident Map cases, Register entries and every observatory. Also: Incident Map intake candidates flagged as possible duplicates (M2.3); Register entries carrying the Register's own `possible_duplicate_of` flag (not hidden or withdrawn) until a person decided that pair. Bias Registry: not applicable |
 | Last collection | latest of: successful attempt, the source's recorded success, the dataset's own retrieval dates (Register `retrieved_at`, Incident Map candidates `fetched_at`, Hub documents `fetched_at`) |
 | Primary-source coverage | an official tier-1 source of the dataset with a recorded success for the jurisdiction, **or** at least one record whose source authority is "official primary" |
 | Countries covered | country rows with at least one record collected |
@@ -108,5 +108,16 @@ figures above are re-computed on the live server by the nightly job.
 - Legal instruments, registers, regulators, enforcement and research sources are not split out per jurisdiction as
   separate counts (brief §19 lists them); they are available through the drill-down's source list by category. A
   per-category column set is a small follow-up.
-- "Unresolved duplicates" for Law & Standards and the observatories waits for their own duplicate queues (M4.9).
+- ~~"Unresolved duplicates" for Law & Standards and the observatories waits for their own duplicate queues (M4.9).~~ Done 18 Nov 2026 (M4.9, below).
 - Country profiles that reuse these figures (M5.3).
+
+## Unresolved duplicates from the deduplication engine (M4.9, 18 Nov 2026)
+
+The figure now comes from the one deduplication engine (`docs/DEDUPLICATION.md`, migration 095) for every dataset with
+records, and is applicable to Law & Standards and the observatories as well. The daily `dedup` job (04:40 UTC) runs before
+the coverage job (04:50 UTC), so the matrix shows the pairs of the same night.
+
+On a copy of the preview database (`scratchpad/p4e-pg`, engine run, then review-sync and coverage): Algorithm Register 28
+records in 14 open pairs (CA 10, US 6 — 3 of them in Connecticut, Maryland and Vermont — EU 4, NL 4, FR 2, GB 2); Law &
+Standards 0; Incident Map 0; observatories 0 (no records on the copy); Bias Registry not applicable. Before M4.9 the
+Register showed 2 (the two entries its own rule flags); those two pairs are among the 14.

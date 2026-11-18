@@ -20,8 +20,9 @@ Two rules are built into the code, the screens and the database:
   person's staff account. AI is off and is not used.
 
 Status today (18 Nov 2026): **133 candidates** in review from our own Incident Map data, **0 published**, 39 sources
-linked (12 newly registered), public API built, public pages built as **drafts, unlisted** (wording below awaits your
-approval).
+linked (12 newly registered), public API built, public pages **listed** on the website and in the app since your
+instruction of 18 Nov 2026 evening (§5; migration 110, Changelog v1.13.0). The candidates are exported for you in
+`reports/Enforcement tracker candidates 2026-11-18.csv`.
 
 ## 1. Record structure (brief §4.8)
 
@@ -106,16 +107,35 @@ summary and the alleged violation about the legal action, adds dates and the fin
 Commands: admin *Observatories → Enforcement & Litigation → "Link sources and create candidates from our data"* and
 *"Queue collection"* (admins); worker job `enforcement-collect`; queue job `enforcement_collect_source`.
 
-## 5. Public explorer (M3.4, [COPY])
+## 5. Public explorer (M3.4) — listed since 18 Nov 2026, evening
 
-API `/v1/enforcement` (see the scaffold doc §6) is live for published records (none yet). Pages built and **unlisted**
-(no navigation link, `noindex`, excluded from the sitemap, not in `/v1/datasets` because `ds_datasets.public = false`):
-`/enforcement/` (explorer), `/enforcement/record/?id=EN-…`, `/enforcement/methodology/`. Texts in
-`site/src/content/enforcement.json`, marked `_status: DRAFT`. The methodology rules served by the API carry
-`wording: "draft"`. To list the pages after approval: set `public = true` in `ds_datasets`, add a navigation entry
-(M8.6 "Explore" menu), remove `noindex` from `EnforcementShell.astro` and the sitemap exclusion, and change
-`methodology.wording` to `approved`.
+Owner's instruction of 18 Nov 2026, evening (`docs/architecture/DECISIONS.md`, "Procurement decisions", item 1): the
+tracker is listed like the existing databases, with its draft wording now approved (texts unchanged; Changelog v1.13.0).
+
+- **Pages:** `/enforcement/` (explorer), `/enforcement/methodology/` — indexed and in the sitemap;
+  `/enforcement/record/?id=EN-…` stays `noindex` and out of the sitemap, like every record page of the Hub, the Register
+  and the Incident Map. The draft banner is gone; the header carries the Hub's breadcrumb ("Intelligence Hub / AI
+  Enforcement & Litigation Tracker"). Empty state: "No action has been published yet. Records appear here once a person
+  has checked them against their official sources."
+- **Intelligence Hub entrance** (website and app): a panel "E" in the same design under the Hub's two databases
+  (`HubEntrance.jsx` `ObservatoryPanels`), with "Actions published" and "Countries" read live from `/v1/enforcement/meta`
+  (published records only). **App:** listed under More → Databases (`content/app.json`).
+- **Downloads** (block "Use the data", `components/observatory/UseData.jsx`): CSV, Excel and JSON of the published
+  records with the current filters, through the shared `DownloadLink` (free reader account, HMAC ticket, logged in
+  `reader_downloads`). `GET /v1/enforcement/export.json` is new (licence and citation on top, one object per record).
+  Every export carries two licence columns per record: "Licence of aipolicy's work" (CC BY 4.0) and "Licence of the
+  source content" (each source's licence from the source registry; "licence not stated by the publisher" where the
+  registry says so; otherwise "the source's own terms"). The record page shows the licence per source.
+- **API and dataset list:** migration 110 sets `ds_datasets.public = true` (listed by `/v1/datasets`), replaces the
+  internal "Planned (brief §4.8)…" description by the explorer's description and sets the coverage to the page's dev
+  note (both verbatim; `test/datasets.test.ts`), and renames the dataset to its page name "AI Enforcement & Litigation
+  Tracker" (citation follows). `methodology.wording` is `approved`.
+
+Owner's export of the current state (unpublished candidates, labelled as such, with source addresses and licences):
+`reports/Enforcement tracker candidates 2026-11-18.csv` (133 rows, from the copy `scratchpad/p3b-pg`).
 
 ## 6. Rollback
 
-Set `ds_datasets.status = 'planned'` for `enforcement`: every public route answers 404. Records stay internal.
+`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'enforcement'` (a planned dataset may not be
+public): every public route answers 404. Records stay internal. The site pages then show their offline text; remove the
+Hub panel and the app entry to unlist them again.

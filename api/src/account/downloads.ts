@@ -54,7 +54,8 @@ export const DOWNLOADS: Record<string, Download> = {
   '/v1/incidents/export.csv': { database: 'incidents', format: 'csv' },
   '/v1/incidents/dataset': { database: 'incidents', format: 'xlsx' },
   // Observatories on the shared scaffold (M3.0): reader_downloads.database is the dataset id (migration 066).
-  ...Object.fromEntries(OBSERVATORY_DEFS.flatMap((d) => [[`${d.apiPath}/export.csv`, { database: d.dataset as 'enforcement', format: 'csv' as const }], [`${d.apiPath}/export.xlsx`, { database: d.dataset as 'enforcement', format: 'xlsx' as const }]])),
+  ...Object.fromEntries(OBSERVATORY_DEFS.flatMap((d) => [[`${d.apiPath}/export.csv`, { database: d.dataset as 'enforcement', format: 'csv' as const }], [`${d.apiPath}/export.xlsx`, { database: d.dataset as 'enforcement', format: 'xlsx' as const }],
+    [`${d.apiPath}/export.json`, { database: d.dataset as 'enforcement', format: 'json' as const }]])),
 };
 
 export const TICKET_SECONDS = 120;

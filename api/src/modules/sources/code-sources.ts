@@ -102,18 +102,20 @@ CODE_SOURCES.push(
 
 // ------------------------------------------------------------------ AI Procurement & Vendor Database (M3.6)
 // Free public procurement sources only (owner's rule, 18 Nov 2026). Four are collected by the database's own job through
-// its dataset connectors (modules/datasets/procurement/connectors.ts; connector_config.adapter); SAM.gov needs a free
-// api.data.gov key that the owner creates (switched off, no key stored); national OCDS publishers listed by the Open
-// Contracting Partnership's Data Registry are registered with their stated licence and read by a person (bulk files)
-// until a streaming reader for their bulk downloads exists; publishers whose licence is not stated, or does not allow
-// republication under our terms, are recorded as not collected. Addresses checked with one request each on 18 Nov 2026.
+// its dataset connectors (modules/datasets/procurement/connectors.ts; connector_config.adapter); SAM.gov is collected
+// once the owner stores the free api.data.gov key in the configuration centre (off without it); national OCDS publishers
+// listed by the Open Contracting Partnership's Data Registry are registered with their stated licence and read by a
+// person (bulk files) until a streaming reader for their bulk downloads exists — including, by the owner's decision of
+// 18 Nov 2026 (evening), Rwanda (its own CC BY-NC-SA licence kept per record) and the publishers that state no licence
+// (shown as "licence not stated by the publisher"). Addresses checked with one request each on 18 Nov 2026.
 const PR = { datasets: ['procurement'], official: true, tier: 1 as const, category: 'procurement_portal' as const, basis: 'code:procurement_portal', ref: 'modules/datasets/procurement/sources.ts' };
 const OCP = 'https://data.open-contracting.org/en/publication/';
 const ocpSource = (id: string, pub: number, name: string, country: string, licence: string | null, languages: string[], o: { access?: 'public' | 'not_collected_terms' | 'not_collected_robots'; note?: string } = {}): CodeSource => ({
   ...PR, id, name, website: `${OCP}${pub}`, data_url: `${OCP}${pub}`, connector: 'manual', collection: o.access && o.access !== 'public' ? 'none' : 'manual', access: o.access ?? 'public', licence,
   access_note: o.note ?? 'OCDS data (compiled releases) as bulk downloads from the OCP Data Registry, read by a person until a streaming reader for the bulk files exists; candidates follow the same selection rules.',
-  terms_note: licence ? `Licence stated by the publisher in the OCP Data Registry: ${licence}.` : 'No licence stated in the OCP Data Registry.', enabled: false, country, languages,
+  terms_note: licence ? `Licence stated by the publisher in the OCP Data Registry: ${licence}.` : 'Licence not stated by the publisher (none given in the OCP Data Registry).', enabled: false, country, languages,
 });
+const NO_LICENCE_NOTE = 'included (owner decision, 18 Nov 2026): public official data, OCDS bulk file from the OCP Data Registry, read by a person, with full source attribution; "licence not stated by the publisher" is shown per record and in downloads.';
 CODE_SOURCES.push(
   { ...PR, id: 'eu-ted-search-api', name: 'EU Tenders Electronic Daily (TED): Search API v3', website: 'https://ted.europa.eu', api_url: 'https://api.ted.europa.eu/v3/notices/search', connector: 'api_json', collection: 'automatic',
     access: 'public', licence: 'EU reuse: Commission Decision 2011/833/EU', terms_note: 'TED data: reuse is free, with acknowledgement of the source (© European Union, Commission Decision 2011/833/EU). The search API is anonymous and needs no key.',
@@ -131,9 +133,13 @@ CODE_SOURCES.push(
   { ...PR, id: 'us-usaspending-awards-api', name: 'USAspending.gov: awards search API (federal contracts)', website: 'https://www.usaspending.gov', api_url: 'https://api.usaspending.gov/api/v2/search/spending_by_award/',
     connector: 'api_json', collection: 'automatic', access: 'public', licence: 'US government work, public domain (17 U.S.C. 105)', terms_note: 'Public domain; the API is free and needs no key.', enabled: true, country: 'US', languages: ['en'], frequency_hours: 24 * 7,
     config: { adapter: 'usaspending-awards', url: 'https://api.usaspending.gov/api/v2/search/spending_by_award/', keywords: ['artificial intelligence', 'machine learning', 'generative AI', 'large language model', 'computer vision', 'facial recognition'], lookback_days: 8, max_pages: 10, limit: 100 } },
-  { ...PR, id: 'us-sam-opportunities-api', name: 'SAM.gov: contract opportunities API (US federal tenders)', website: 'https://sam.gov', api_url: 'https://api.sam.gov/opportunities/v2/search', connector: 'api_json', collection: 'manual',
-    access: 'free_registration', access_note: 'needs free account — owner creates (a free api.data.gov key for SAM.gov). Switched off until the key exists and can be stored (configuration centre, M6.7); no key is stored.',
-    licence: 'US government work, public domain (17 U.S.C. 105)', terms_note: 'Free; requires an API key from a free SAM.gov / api.data.gov account.', enabled: false, country: 'US', languages: ['en'] },
+  // Owner decision of 18 Nov 2026, evening (item 4): included. The connector reads the key through the configuration
+  // centre (resolveSecret 'api_data_gov_key'; the API_DATA_GOV_KEY environment variable wins); without a key nothing is
+  // requested and the source is left out of every collection run.
+  { ...PR, id: 'us-sam-opportunities-api', name: 'SAM.gov: contract opportunities API (US federal tenders)', website: 'https://sam.gov', api_url: 'https://api.sam.gov/opportunities/v2/search', connector: 'api_json', collection: 'automatic',
+    access: 'free_registration', access_note: 'included — switches on when the owner stores the api.data.gov key in the configuration centre (Free data-portal keys → api.data.gov key). Without the key nothing is requested.',
+    licence: 'US government work, public domain (17 U.S.C. 105)', terms_note: 'Free; requires an API key from a free SAM.gov / api.data.gov account. The key is sent in the X-Api-Key header, never in a stored address.', enabled: true, country: 'US', languages: ['en'], frequency_hours: 24 * 7,
+    config: { adapter: 'sam-opportunities', secret: 'api_data_gov_key', url: 'https://api.sam.gov/opportunities/v2/search', keywords: ['artificial intelligence', 'machine learning'], lookback_days: 8, max_pages: 5, limit: 100 } },
   { ...PR, id: 'int-ocp-data-registry', name: 'Open Contracting Partnership: Data Registry (index of OCDS publishers, bulk downloads)', category: 'civil_society', official: false, tier: 3, basis: 'code:civil_society',
     website: 'https://data.open-contracting.org', connector: 'manual', collection: 'manual', access: 'public', licence: null, terms_note: 'Each dataset keeps its publisher’s licence (listed per publication).',
     access_note: 'Discovery: lists OCDS publishers with their coverage and licence; the national publishers below were registered from it.', enabled: false, country: 'INT' },
@@ -155,14 +161,44 @@ CODE_SOURCES.push(
   ocpSource('ug-ppda-ocds', 130, 'Uganda: Public Procurement and Disposal of Public Assets Authority (OCDS)', 'UG', 'ODC-BY-1.0', ['en']),
   ocpSource('au-austender-ocds', 19, 'Australia: AusTender, Department of Finance (OCDS API)', 'AU', 'CC-BY-3.0-AU', ['en'], { access: 'not_collected_robots',
     note: 'not collected automatically: the robots.txt of the API host answers 403, which the shared HTTP client treats as closed. The bulk file in the OCP Data Registry (CC BY 3.0 AU) may be read by a person.' }),
-  ocpSource('rw-rppa-ocds', 145, 'Rwanda: Public Procurement Authority, Umucyo (OCDS)', 'RW', 'CC-BY-NC-SA-4.0', ['en'], { access: 'not_collected_terms',
-    note: 'not collected: licence CC BY-NC-SA 4.0 (non-commercial, share-alike) does not allow republication under the database’s terms; to be decided by the owner.' }),
-  ocpSource('ua-prozorro-ocds', 154, 'Ukraine: Prozorro (OCDS)', 'UA', null, ['uk'], { access: 'not_collected_terms', note: 'not collected: no licence stated in the OCP Data Registry; to be confirmed before any use.' }),
-  ocpSource('ke-ppra-ocds', 147, 'Kenya: Public Procurement Regulatory Authority (OCDS)', 'KE', null, ['en'], { access: 'not_collected_terms', note: 'not collected: no licence stated in the OCP Data Registry; to be confirmed before any use.' }),
-  ocpSource('hr-narodne-novine-ocds', 80, 'Croatia: Narodne Novine, Electronic Public Procurement Classifieds (OCDS)', 'HR', null, ['hr'], { access: 'not_collected_terms', note: 'not collected: no licence stated in the OCP Data Registry; to be confirmed before any use.' }),
+  // Owner decisions of 18 Nov 2026, evening (items 2 and 3): included. Rwanda's records keep their own licence
+  // (CC BY-NC-SA 4.0: non-commercial, share-alike; our CC BY 4.0 does not apply to them), shown per record and in the
+  // downloads; Prozorro, Kenya PPRA and Croatia are public official data with full attribution and "licence not stated
+  // by the publisher" shown per record.
+  ocpSource('rw-rppa-ocds', 145, 'Rwanda: Public Procurement Authority, Umucyo (OCDS)', 'RW', 'CC-BY-NC-SA-4.0', ['en'], {
+    note: 'included (owner decision, 18 Nov 2026): OCDS bulk file from the OCP Data Registry, read by a person. Its records keep their own licence, CC BY-NC-SA 4.0 (non-commercial, share-alike), shown per record and in downloads; aipolicy’s CC BY 4.0 does not apply to them.' }),
+  ocpSource('ua-prozorro-ocds', 154, 'Ukraine: Prozorro (OCDS)', 'UA', null, ['uk'], { note: NO_LICENCE_NOTE }),
+  ocpSource('ke-ppra-ocds', 147, 'Kenya: Public Procurement Regulatory Authority (OCDS)', 'KE', null, ['en'], { note: NO_LICENCE_NOTE }),
+  ocpSource('hr-narodne-novine-ocds', 80, 'Croatia: Narodne Novine, Electronic Public Procurement Classifieds (OCDS)', 'HR', null, ['hr'], { note: NO_LICENCE_NOTE }),
   { id: 'int-commercial-tender-databases', name: 'Commercial tender and contract-award databases (subscription aggregators)', category: 'company', official: false, tier: 4, basis: 'code:company',
     website: null, datasets: ['procurement'], connector: 'manual', collection: 'none', access: 'not_collected_paid',
     access_note: 'not collected: paid access. Subscription tender aggregators are never bought or used; only free official portals and open data are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
+);
+
+// ------------------------------------------------------------------ AI Impact Assessment Registry (M3.10)
+// Free public sources only (owner's rule, 18 Nov 2026). Canada's Open Government Portal is collected by the registry's
+// own job (modules/datasets/impact-assessments/connectors.ts; connector_config.adapter 'ckan-aia'); the algorithm
+// registers that state assessments are already registered (Algorithm Register) and linked in that module's sources.ts.
+// Addresses checked with one request each on 18 Nov 2026 through the session proxy.
+const IA = { datasets: ['impact-assessments'], official: true, tier: 1 as const, ref: 'modules/datasets/impact-assessments/sources.ts' };
+CODE_SOURCES.push(
+  { ...IA, id: 'ca-open-government-aia-ckan', name: 'Canada Open Government Portal: Algorithmic Impact Assessment results (CKAN API, collection "aia")', category: 'register', basis: 'code:register',
+    website: 'https://search.open.canada.ca/opendata/?search_text=%22Algorithmic+Impact+Assessment%22', api_url: 'https://open.canada.ca/data/api/3/action/package_search', connector: 'ckan', collection: 'automatic',
+    access: 'public', licence: 'OGL-Canada-2.0', terms_note: 'Open Government Licence – Canada (stated on each dataset). The CKAN API is public and needs no key; robots.txt allows /data/api (crawl-delay 20 s; one search a week).',
+    access_note: 'Catalogue metadata only (title, institution, dates, file list). The assessment documents are linked, not downloaded; the JSON questionnaire files (respondent names, answers) are never read.',
+    enabled: true, country: 'CA', languages: ['en', 'fr'], frequency_hours: 24 * 7,
+    config: { adapter: 'ckan-aia', url: 'https://open.canada.ca/data/api/3/action/package_search', fq: 'collection:aia', rows: 100, max_pages: 5 } },
+  { ...IA, id: 'nl-rijksoverheid-dpia', name: 'Netherlands: DPIAs published by the central government (rijksoverheid.nl)', category: 'government', basis: 'code:government',
+    website: 'https://www.rijksoverheid.nl/documenten?trefwoord=DPIA', connector: 'manual', collection: 'manual', access: 'public', licence: 'CC0-1.0',
+    terms_note: 'rijksoverheid.nl: "Voor deze website geldt de Creative Commons zero-verklaring (CC0 1.0)" (copyright page, 18 Nov 2026), except texts marked otherwise.',
+    access_note: 'Read by a person: DPIAs of AI and algorithmic systems (for example of generative AI services) published as reports; no machine-readable listing.', enabled: false, country: 'NL', languages: ['nl', 'en'] },
+  { ...IA, id: 'us-dhs-privacy-impact-assessments', name: 'US Department of Homeland Security: privacy impact assessments', category: 'government', basis: 'code:government',
+    website: 'https://www.dhs.gov/privacy-impact-assessments', connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: 'US government work, public domain (17 U.S.C. 105)',
+    access_note: 'not collected automatically: the site answered HTTP 403 to an automated request on 18 Nov 2026. PIA links named in the federal AI use-case inventory reach the registry through the Algorithm Register seed; a person may read the page.',
+    enabled: false, country: 'US', languages: ['en'] },
+  { id: 'int-commercial-ai-assessment-databases', name: 'Commercial AI risk, audit and assessment databases (subscription services)', category: 'company', official: false, tier: 4, basis: 'code:company',
+    website: null, datasets: ['impact-assessments'], connector: 'manual', collection: 'none', access: 'not_collected_paid',
+    access_note: 'not collected: paid access. Subscription AI-governance and audit databases are never bought or used; only free official publications are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
 );
 
 // ------------------------------------------------------------------ Law & Standards change monitoring (M2.7)

@@ -69,7 +69,7 @@ describe('coverage matrix and population report', () => {
     const reg = (await ctx.db.query<any>(`SELECT count(*)::int AS n, count(*) FILTER (WHERE official)::int AS o FROM src_sources WHERE country = 'FR' AND 'law-and-standards' = ANY(datasets)`)).rows[0];
     expect(reg.n).toBeGreaterThanOrEqual(2);
     // Collected: the record and the two proposals for new records (one pending = candidate, one rejected).
-    expect(fr).toMatchObject({ records_collected: 3, candidates: 1, extracted: 1, published: 1, rejected: 1, awaiting_review: 1, primary_source_records: 1, verified_human: 0, unresolved_duplicates: null,
+    expect(fr).toMatchObject({ records_collected: 3, candidates: 1, extracted: 1, published: 1, rejected: 1, awaiting_review: 1, primary_source_records: 1, verified_human: 0, unresolved_duplicates: 0,
       sources_registered: reg.n, sources_official: reg.o, sources_collected: 1, sources_not_collected: 1, sources_paid: 1, primary_source_coverage: true });
     expect(fr.languages).toContain('fr');
     // The sample law has no status (a required field): it fails validation in the data-quality run.
@@ -149,5 +149,59 @@ describe('coverage matrix and population report', () => {
     expect(x.status).toBe(200);
     expect(x.headers.get('content-type')).toMatch(/spreadsheetml/);
     expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM admin_audit WHERE action = 'downloaded the coverage report'`)).rows[0].n).toBe(3);
+  });
+});
+
+// Owner decision of 18 Nov 2026, night, item 9: the public coverage view. Published records and primary-source coverage
+// only; the Bias Registry under its own public rule; nothing of the internal pipeline.
+describe('public coverage view (/v1/coverage)', () => {
+  it('serves only published aggregates per jurisdiction in scope × public database', async () => {
+    const ctx = await setup();
+    await seed(ctx);
+    const before = await (await ctx.callAnon('GET', '/v1/coverage')).json() as any;
+    expect(before).toMatchObject({ computed: false, rows: [], no_records_label: 'no records published yet' });
+    await computeCoverage(ctx.db, 'test');
+    const res = await ctx.callAnon('GET', '/v1/coverage');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toMatch(/public/);
+    const d = await res.json() as any;
+    const countries = (await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM countries`)).rows[0]!.n;
+    expect(d).toMatchObject({ computed: true, jurisdictions_in_scope: countries });
+    // Only public databases (never planned observatories, never News or the Weekly).
+    const pub = (await ctx.db.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE public AND status <> 'planned' AND kind IN ('database','observatory','registry_aggregate') ORDER BY number NULLS LAST, id`)).rows.map((r) => r.id);
+    expect(d.datasets.map((x: any) => x.id)).toEqual(pub);
+    expect(pub).toEqual(expect.arrayContaining(['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register']));
+    for (const x of d.datasets) expect(x.id).not.toMatch(/^(news|weekly)$/);
+    const row = (code: string) => d.rows.find((r: any) => r.code === code);
+    expect(row('NL').cells['incident-map']).toEqual({ published: 1, primary_source_coverage: expect.any(Boolean) });
+    expect(row('DE').cells['incident-map']).toEqual({ published: 0, primary_source_coverage: expect.any(Boolean) });   // a case in review is not counted
+    expect(row('FR').cells['law-and-standards']).toEqual({ published: 1, primary_source_coverage: true });
+    expect(row('IE').cells.enforcement ?? { published: 0 }).toMatchObject({ published: 0 });   // a candidate is not counted
+    expect(row('NL').cells['algorithm-register'].published).toBe(2);
+    // Bias Registry: nothing per country until the Registry's public threshold is reached.
+    expect(row('AT').cells['bias-registry']).toEqual({ published: null, withheld: 'below_publication_threshold', primary_source_coverage: null });
+    expect(d.datasets.find((x: any) => x.id === 'bias-registry')).toMatchObject({ published: null, withheld: 'below_publication_threshold' });
+    // No internal figure, no sub-national unit, no "no jurisdiction" row, no limitation text, no source counts.
+    const text = JSON.stringify(d);
+    for (const k of ['records_collected', 'candidates', 'extracted', 'awaiting', 'rejected', 'duplicates', 'sources_', 'languages', 'limitations', 'verified', 'last_collection', '(none)', 'Sample town', 'no activity', 'countries tracked'])
+      expect(text, k).not.toContain(k);
+    expect(d.rows.every((r: any) => ['country', 'supranational', 'international'].includes(r.kind))).toBe(true);
+    expect(d.datasets.find((x: any) => x.id === 'law-and-standards')).toMatchObject({ published: 1, jurisdictions_with_records: 1 });
+  });
+
+  it('Bias Registry counts follow the Registry public rule: consented reports only, small counts withheld (zero included)', async () => {
+    for (const [min, cellMin, at] of [['3', '10', { published: null, withheld: 'fewer_than_cell_min', primary_source_coverage: null }], ['3', '2', { published: 3, primary_source_coverage: false }]] as const) {
+      const ctx = await setup({ REGISTRY_PUBLIC_MIN: min, REGISTRY_CELL_MIN: cellMin });
+      await seed(ctx);
+      await ctx.db.query(`UPDATE reports SET consent_publish = true`);
+      await computeCoverage(ctx.db, 'test');
+      const d = await (await ctx.callAnon('GET', '/v1/coverage')).json() as any;
+      expect(d.rows.find((r: any) => r.code === 'AT').cells['bias-registry']).toEqual(at);
+      expect(d.rows.find((r: any) => r.code === 'DE').cells['bias-registry']).toMatchObject({ published: null, withheld: 'fewer_than_cell_min' });   // 0 < N
+      expect(d.datasets.find((x: any) => x.id === 'bias-registry').published).toBe(3);
+      // A report without consent to an aggregated summary is never counted.
+      await ctx.db.query(`UPDATE reports SET consent_publish = false WHERE ref = 'R-1'`);
+      expect((await (await ctx.callAnon('GET', '/v1/coverage')).json() as any).datasets.find((x: any) => x.id === 'bias-registry')).toMatchObject({ published: null, withheld: 'below_publication_threshold' });
+    }
   });
 });

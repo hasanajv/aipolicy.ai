@@ -3,7 +3,9 @@
 import { describe, it, expect } from 'vitest';
 import { setup, ticketFor } from './helpers.js';
 import { normalisePhone } from '../src/account/phone.js';
-import { createWhatsApp, metaSender, WhatsAppError, type WhatsAppSender } from '../src/account/whatsapp.js';
+import crypto from 'node:crypto';
+import { createWhatsApp, metaSender, resolveWhatsApp, whatsAppState, WhatsAppError, type WhatsAppSender } from '../src/account/whatsapp.js';
+import { setSetting, setSecret, listSettings } from '../src/modules/config/store.js';
 import { sendReaderAlerts } from '../src/account/alerts.js';
 import { loadConfig } from '../src/config.js';
 
@@ -321,5 +323,71 @@ describe('WhatsApp Business Cloud API adapter', () => {
     } finally { console.error = orig; }
     expect(logged.length).toBeGreaterThan(0);
     expect(logged.join('\n')).not.toMatch(/41791234567|482913|TEST-TOKEN/);
+  });
+});
+
+// Owner decision of 18 Nov 2026 (night, item 3): the adapter is ready and switched off; the owner switches it on in the
+// configuration centre (docs/WHATSAPP-SETUP.md). The token is read through resolveSecret; the environment always wins.
+describe('WhatsApp sign-in: switched off, set up in the configuration centre', () => {
+  const owner = { id: null, name: 'Owner (test)' };
+  const TOKEN = 'STORED-TOKEN-' + 'x'.repeat(24);
+  const fakeMeta = () => {
+    const calls: { url: string; init: RequestInit }[] = [];
+    const f = (async (url: string, init: RequestInit) => { calls.push({ url, init }); return new Response('{"messages":[{"id":"wamid.Y"}]}', { status: 200 }); }) as unknown as typeof fetch;
+    return { calls, f };
+  };
+  it('stays off with everything filled in until the switch is on; then uses the stored token', async () => {
+    const ctx = await setup({ CONFIG_SECRETS_KEY: `1:${crypto.randomBytes(32).toString('base64')}` });
+    expect(await whatsAppState(ctx.db, ctx.cfg)).toEqual({ enabled: false, present: { accessToken: false, phoneNumberId: false, templateName: false, templateLang: true }, ready: false });
+    await setSetting(ctx.db, 'signin.whatsapp_phone_number_id', '106540352242922', owner);
+    await setSetting(ctx.db, 'signin.whatsapp_template_name', 'aipolicy_sign_in_code', owner);
+    await setSecret(ctx.db, ctx.cfg, 'whatsapp_access_token', TOKEN, owner);
+    // Complete, but not switched on: nothing is offered and nothing can be sent.
+    expect(await resolveWhatsApp(ctx.db, ctx.cfg)).toBeNull();
+    expect(await (await ctx.callAnon('GET', '/v1/account/methods')).json()).toEqual({ email: true, whatsapp: false });
+    expect((await ctx.callAnon('POST', '/v1/account/whatsapp/start', { phone: PHONE })).status).toBe(503);
+    expect((await whatsAppState(ctx.db, ctx.cfg)).present).toEqual({ accessToken: true, phoneNumberId: true, templateName: true, templateLang: true });
+    // Switched on: offered at once (no restart), and the request to Meta carries the stored token.
+    await setSetting(ctx.db, 'signin.whatsapp_enabled', true, owner);
+    expect(await (await ctx.callAnon('GET', '/v1/account/methods')).json()).toEqual({ email: true, whatsapp: true });
+    expect((await whatsAppState(ctx.db, ctx.cfg)).ready).toBe(true);
+    const m = fakeMeta();
+    await (await resolveWhatsApp(ctx.db, ctx.cfg, m.f))!(PHONE, '482913');
+    expect(m.calls[0]!.url).toBe('https://graph.facebook.com/v21.0/106540352242922/messages');
+    expect(m.calls[0]!.init.headers).toMatchObject({ Authorization: `Bearer ${TOKEN}` });
+    expect(JSON.parse(String(m.calls[0]!.init.body)).template).toMatchObject({ name: 'aipolicy_sign_in_code', language: { code: 'en' } });
+    // The state given to the admin panel never holds a value.
+    expect(JSON.stringify(await whatsAppState(ctx.db, ctx.cfg))).not.toMatch(/STORED-TOKEN|106540352242922|aipolicy_sign_in_code/);
+    // Switched off again: gone at once.
+    await setSetting(ctx.db, 'signin.whatsapp_enabled', false, owner);
+    expect(await resolveWhatsApp(ctx.db, ctx.cfg)).toBeNull();
+  });
+  it('lets the environment win for every value, and WHATSAPP_ENABLED=1 switches it on', async () => {
+    const ctx = await setup({ CONFIG_SECRETS_KEY: `1:${crypto.randomBytes(32).toString('base64')}`, WHATSAPP_ACCESS_TOKEN: 'ENV-TOKEN-' + 'y'.repeat(20), WHATSAPP_PHONE_NUMBER_ID: '999990000011111', WHATSAPP_TEMPLATE_NAME: 'env_template' });
+    // Environment values alone no longer switch it on: the switch is needed.
+    expect(await resolveWhatsApp(ctx.db, ctx.cfg)).toBeNull();
+    await setSecret(ctx.db, ctx.cfg, 'whatsapp_access_token', TOKEN, owner);
+    await setSetting(ctx.db, 'signin.whatsapp_phone_number_id', '106540352242922', owner);
+    await setSetting(ctx.db, 'signin.whatsapp_template_language', 'de', owner);
+    await setSetting(ctx.db, 'signin.whatsapp_enabled', true, owner);
+    const m = fakeMeta();
+    await (await resolveWhatsApp(ctx.db, ctx.cfg, m.f))!(PHONE, '111222');
+    expect(m.calls[0]!.url).toContain('/999990000011111/messages');
+    expect(m.calls[0]!.init.headers).toMatchObject({ Authorization: `Bearer ENV-TOKEN-${'y'.repeat(20)}` });
+    expect(JSON.parse(String(m.calls[0]!.init.body)).template).toMatchObject({ name: 'env_template', language: { code: 'de' } });
+    const listed = await listSettings(ctx.db, { WHATSAPP_PHONE_NUMBER_ID: '999990000011111' });
+    expect(listed.find((x) => x.key === 'signin.whatsapp_phone_number_id')).toMatchObject({ envOverride: true, pattern: '^\\d{5,30}$' });
+    const env = await setup({ WHATSAPP_ENABLED: '1', WHATSAPP_ACCESS_TOKEN: 'ENV-TOKEN-' + 'z'.repeat(20), WHATSAPP_PHONE_NUMBER_ID: '999990000011111', WHATSAPP_TEMPLATE_NAME: 'env_template' });
+    expect(await (await env.callAnon('GET', '/v1/account/methods')).json()).toEqual({ email: true, whatsapp: true });
+  });
+  it('checks the values typed into the panel; only a Super Administrator may change them', async () => {
+    const ctx = await setup();
+    await expect(setSetting(ctx.db, 'signin.whatsapp_phone_number_id', '+41 79 123', owner)).rejects.toMatchObject({ code: 'invalid' });
+    await expect(setSetting(ctx.db, 'signin.whatsapp_template_name', 'Sign-in Code', owner)).rejects.toMatchObject({ code: 'invalid' });
+    await expect(setSetting(ctx.db, 'signin.whatsapp_template_language', 'english', owner)).rejects.toMatchObject({ code: 'invalid' });
+    await expect(setSetting(ctx.db, 'signin.whatsapp_enabled', 'yes', owner)).rejects.toMatchObject({ code: 'invalid' });
+    expect((await setSetting(ctx.db, 'signin.whatsapp_template_language', ' en_US ', owner)).value).toBe('en_US');
+    for (const key of ['signin.whatsapp_enabled', 'signin.whatsapp_phone_number_id', 'signin.whatsapp_template_name', 'signin.whatsapp_template_language'])
+      expect((await listSettings(ctx.db)).find((x) => x.key === key)!.editBy).toBe('super_admin');
   });
 });

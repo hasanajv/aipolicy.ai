@@ -14,6 +14,7 @@ import { ask, buildReport, reportDocx } from '../intel/assist.js';
 import { AiUnavailable } from '../ai/llm.js';
 import { readAiControl } from '../ai/control.js';
 import { publicReviewState } from '../intel/review.js';
+import { publicLegalTimeline } from '../intel/change-monitor.js';
 import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 
 const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
@@ -593,6 +594,22 @@ export function intelRoutes(deps: Deps) {
     cache(c, 120);
     return c.json({ record: shape({ ...r, verification_outcome: verification.outcome, verification_at: verification.at, implementation_state: impl, published_at: iso(r.published_at), created_at: iso(r.created_at) }), verification, evidence, versions, history, relationships, provisions, targets, milestones, implementation, developments, documents, institutions });
   });
+
+  // "Changes over time" (owner decision 18 Nov 2026, night, item 8): the published, applied changes of one record or
+  // institution — its versions while published and the approved proposals behind them, with dates and sources. Pending
+  // proposals, suggestions and detected events awaiting review are never included (intel/change-monitor.ts).
+  for (const [seg, type] of [['records', 'intel_records'], ['institutions', 'intel_institutions']] as const) {
+    app.get(`/${seg}/:id/timeline`, async (c) => {
+      const id = c.req.param('id');
+      if (!/^[0-9a-f-]{36}$/.test(id)) return c.json({ error: 'invalid' }, 400);
+      const t = await publicLegalTimeline(db, type, id);
+      if (!t) return c.json({ error: 'not_found' }, 404);
+      const labels = t.kind ? (statusesFor(t.kind as Kind) as Record<string, string>) : {};
+      const label = (f: string, v: unknown) => (f === 'status' && typeof v === 'string' ? labels[v] ?? v.replace(/_/g, ' ') : v);
+      cache(c, 300);
+      return c.json({ items: t.entries.map((e) => ({ ...e, fields: e.fields.map((x) => ('to' in x ? { ...x, ...('from' in x ? { from: label(x.field, x.from) } : {}), to: label(x.field, x.to) } : x)) })) });
+    });
+  }
 
   // Policy diff tool: compare two versions of a record (fields) or two retrieved versions of a source document (text).
   app.get('/records/:id/diff', async (c) => {

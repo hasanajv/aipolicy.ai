@@ -5,6 +5,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, get, apiUrl, fmtDate, recordHref, countryHref, useWatch, flagOf, sectorLabel, themeLabel, fill, implLabel } from './lib.js';
 import { State, Ext, VerifyBadge, VerifyLegend } from './ui.jsx';
 import { L, statusGroup, fmtLong, firstDay, hostOf, Tick, ExtIcon } from './records-ui.jsx';
+import ChangesOverTime from './ChangesOverTime.jsx';
 
 const R = T.record, C = T.common, V = T.verify, P = L.record;
 const DATE_ROWS = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on'];
@@ -301,14 +302,16 @@ export default function RecordPage() {
 
           <section class="hd-panel" aria-labelledby="rp-chg">
             <h2 class="hd-h" id="rp-chg">{P.changes.title}</h2>
-            {edits.length ? (
+            {/* The published, applied changes with dates and sources (owner decision 18 Nov 2026, night, item 8); the
+                record's own version list stays as the fallback while the timeline cannot be read. */}
+            <ChangesOverTime type="records" id={r.id} fieldName={fieldName} firstAt={firstAt} fallback={edits.length ? (
               <ol class="rp-log" data-history>
                 {history.map((h) => <li>
                   <time datetime={h.at}>{fmtDate(h.at)}</time>
                   <div><p class="rp-log__what">{h.created ? P.changes.first : h.fields.length ? fill(P.changes.changed, { fields: h.fields.map(fieldName).join(', ') }) : P.changes.updated}</p>{h.reason && <p class="rp-log__why">{h.reason}</p>}</div>
                 </li>)}
               </ol>
-            ) : <p class="rp-quiet" data-no-changes>{firstAt ? fill(P.changes.none, { date: fmtLong(String(firstAt).slice(0, 10)) }) : P.changes.noneNoDate}</p>}
+            ) : <p class="rp-quiet" data-no-changes>{firstAt ? fill(P.changes.none, { date: fmtLong(String(firstAt).slice(0, 10)) }) : P.changes.noneNoDate}</p>} />
             <h3 class="rp-sub">{P.changes.links}</h3>
             {changeLinks.length ? <ul class="rp-links">{changeLinks.map((x) => { const out = x.from_id === r.id; return <li>{out ? <>{V.thisRecord} {R.rel[x.type]} <a href={recordHref(x.to_id)}>{x.to_title}</a></> : <><a href={recordHref(x.from_id)}>{x.from_title}</a> {R.rel[x.type]} {V.thisRecordLower}</>}</li>; })}</ul>
               : <p class="rp-quiet">{P.changes.linksNone}</p>}

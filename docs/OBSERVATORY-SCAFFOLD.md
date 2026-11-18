@@ -143,3 +143,11 @@ rollback switch, the seed from the Incident Map and the collection through the c
 - Migration 075 extends the shared CHECK lists by reading each from its constraint (both the `'a'::text` and the
   `'{a,b}'::text[]` forms), so values added by other migrations are kept.
 - Admin meta: `can.prepare_label` names the observatory's "prepare" action.
+
+## 10. Additions with the third observatory (M3.9, 18 Nov 2026)
+
+- `obs_links`: relation `ASSESSES` (an assessment → the system it assesses), added to the relation constraint by reading
+  its current values (migration 105) and to `store.ts` `RELATIONS`.
+- A dataset may guard its own rows of `obs_records` with a trigger (`ia_documents_never_certifies`, `WHEN (NEW.dataset =
+  'impact-assessments')`) raising `23514` with a constraint name: the admin API turns it into the rule in words like a
+  CHECK violation.

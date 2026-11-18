@@ -235,20 +235,48 @@ Defined in `src/modules/sources/code-sources.ts` (section "AI Procurement & Vend
   date window, cursor pagination by `links.next`, only on the publisher's own host), `us-usaspending-awards-api`
   (`usaspending-awards`, POST, no key). Origin `code`, so the generic `collect-sources` scheduler leaves them to
   `procurement-collect`.
-- **Free account the owner creates (1):** `us-sam-opportunities-api` — access `free_registration`, switched off, no key
-  stored (api.data.gov key; configuration centre M6.7).
+- **SAM.gov (1), included (owner, 18 Nov 2026 evening):** `us-sam-opportunities-api` — access `free_registration`,
+  "included — switches on when the owner stores the api.data.gov key in the configuration centre". Connector
+  `sam-opportunities` (`connector_config.secret = 'api_data_gov_key'`); the procurement collector reads the key with
+  `resolveSecret()` (the `API_DATA_GOV_KEY` environment variable wins) and sends it in the `X-Api-Key` header. Without a
+  key nothing is requested: `collectForProcurement` refuses and `scheduleProcurementCollection` lists it in
+  `waiting_for_key`.
 - **Registered, read by a person (18):** `eu-ted-bulk-packages`, `int-ocp-data-registry` (discovery) and 16 national OCDS
   publishers from the OCP Data Registry with their stated licences (CA-QC CC BY 4.0, BG CC0, BR CC BY 4.0, CL CC0,
   DE-BMI CC0, NL TenderNed CC0, PE CC BY 4.0, ZA PDDL, GB-Scotland OGL, ZM CC BY 4.0, EC CC BY 3.0 EC, GT CC BY 4.0,
   HN CC BY 4.0, GR Diavgeia CC BY 4.0, DO ODbL, UG ODC-BY).
-- **Not collected (6):** `au-austender-ocds` (`not_collected_robots`: robots.txt of the API host answers 403),
-  `rw-rppa-ocds` (`not_collected_terms`: CC BY-NC-SA), `ua-prozorro-ocds`, `ke-ppra-ocds`, `hr-narodne-novine-ocds`
-  (`not_collected_terms`: no licence stated), `int-commercial-tender-databases` (**"not collected: paid access"**).
+- **Included by the owner's decisions of 18 Nov 2026 evening (4), read by a person like the others:** `rw-rppa-ocds`
+  (licence `CC-BY-NC-SA-4.0`, kept per record and shown in downloads; our CC BY 4.0 does not apply),
+  `ua-prozorro-ocds`, `ke-ppra-ocds`, `hr-narodne-novine-ocds` (no licence stated: `terms_note` "Licence not stated by
+  the publisher …", shown per record and in downloads as "licence not stated by the publisher"). Access `public`,
+  collection `manual`. The per-record wording comes from `SOURCE_LICENCE_SQL` (`modules/observatory/public.ts`).
+- **Not collected (2):** `au-austender-ocds` (`not_collected_robots`: robots.txt of the API host answers 403),
+  `int-commercial-tender-databases` (**"not collected: paid access"**).
 
 Shared client change: `core/http.ts` `RequestOptions.method` accepts `POST` with a `body` (JSON by default) for public
 search endpoints that take their query as a body; a POST is never conditional (no ETag / Last-Modified headers).
 Robots.txt, the SSRF rules, per-host gaps and retries apply unchanged.
 
+
+## AI Impact Assessment Registry (M3.10, 18 Nov 2026)
+
+Defined in `src/modules/sources/code-sources.ts` (section "AI Impact Assessment Registry"), linked in
+`src/modules/datasets/impact-assessments/sources.ts`; details in `docs/IMPACT-ASSESSMENTS.md` §3. Free public sources
+only; each new address checked with one request through the session proxy on 18 Nov 2026.
+
+- **Collected automatically (1):** `ca-open-government-aia-ckan` — Canada's Open Government Portal, CKAN
+  `package_search?fq=collection:aia` (no key; robots.txt allows `/data/api`, crawl-delay 20 s; weekly), dataset connector
+  `ckan-aia` (`src/modules/datasets/impact-assessments/connectors.ts`), licence Open Government Licence – Canada.
+  Catalogue metadata only; the JSON questionnaire files (respondent names) are never read. Origin `code`, so the generic
+  `collect-sources` scheduler leaves it to `impact-assessments-collect`.
+- **Read through the Algorithm Register (7, already registered):** `ca-aia-open-government`, `nl-algoritmeregister`,
+  `uk-atrs`, `us-federal-ai-inventory-2025`, `us-ct-ai-inventory`, `ca-toronto-ai-register` (licence not stated, flagged
+  in the Register), `fr-odap-inventaire` — their impact-assessment field feeds the register seed.
+- **Registered, read by a person (1):** `nl-rijksoverheid-dpia` (CC0 1.0).
+- **Not available yet (1, already registered):** `eu-ai-act-database` (FRIA summaries of public deployers, AI Act
+  Annex VIII C).
+- **Not collected (2):** `us-dhs-privacy-impact-assessments` (`not_collected_robots`: HTTP 403 to an automated request),
+  `int-commercial-ai-assessment-databases` (`not_collected_paid`).
 ## 10. Source discovery, unified (M4.10, 18 Nov 2026)
 
 Migration `085_source_suggestions.sql`; code `api/src/modules/discovery/` (`rules.ts` deterministic rules,

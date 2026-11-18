@@ -1,7 +1,8 @@
 // Sources of the AI Procurement & Vendor Database (M3.6). Free public sources only (owner's rule, 18 Nov 2026); defined
 // in modules/sources/code-sources.ts (registered by sources-sync) and linked here (obs_dataset_sources).
 //   collect: true   read by the database's own job (procurement_collect_source) through its dataset connector;
-//   collect: false  read by a person (bulk files, portals), a free account the owner creates (SAM.gov), or not collected.
+//                   (SAM.gov only once the owner has stored the api.data.gov key: collect.ts sourceKey);
+//   collect: false  read by a person (bulk files, portals), or not collected.
 import type { Db } from '../../../db.js';
 
 export interface ProcurementSource { id: string; role: 'official' | 'discovery' | 'secondary'; collect: boolean; note?: string }
@@ -11,16 +12,17 @@ export const PROCUREMENT_SOURCES: ProcurementSource[] = [
   { id: 'gb-find-a-tender-ocds', role: 'official', collect: true, note: 'OCDS API, OGL v3.0' },
   { id: 'us-usaspending-awards-api', role: 'official', collect: true, note: 'USAspending API, public domain, no key' },
   { id: 'eu-ted-bulk-packages', role: 'official', collect: false, note: 'bulk XML; reader is a follow-up' },
-  { id: 'us-sam-opportunities-api', role: 'official', collect: false, note: 'needs free account — owner creates (api.data.gov key)' },
+  { id: 'us-sam-opportunities-api', role: 'official', collect: true, note: 'included — switches on when the owner stores the api.data.gov key in the configuration centre' },
   { id: 'int-ocp-data-registry', role: 'discovery', collect: false },
   ...['ca-qc-seao-ocds', 'bg-ppa-ocds', 'br-compras-gov-ocds', 'cl-chilecompra-ocds', 'de-bmi-beschaffungsamt-ocds', 'nl-tenderned-ocds', 'pe-oece-ocds', 'za-treasury-etenders-ocds',
     'gb-sct-public-contracts-ocds', 'zm-zppa-ocds', 'ec-sercop-ocds', 'gt-minfin-ocds', 'hn-oncae-ocds', 'gr-diavgeia-ocds', 'do-dgcp-ocds', 'ug-ppda-ocds']
     .map((id) => ({ id, role: 'official' as const, collect: false, note: 'OCDS bulk file (OCP Data Registry), read by a person' })),
   { id: 'au-austender-ocds', role: 'official', collect: false, note: 'not collected: robots.txt answers 403' },
-  { id: 'rw-rppa-ocds', role: 'official', collect: false, note: 'not collected: licence (CC BY-NC-SA)' },
-  { id: 'ua-prozorro-ocds', role: 'official', collect: false, note: 'not collected: licence not stated' },
-  { id: 'ke-ppra-ocds', role: 'official', collect: false, note: 'not collected: licence not stated' },
-  { id: 'hr-narodne-novine-ocds', role: 'official', collect: false, note: 'not collected: licence not stated' },
+  // Owner decisions of 18 Nov 2026, evening: included, read by a person like the other OCDS publishers.
+  { id: 'rw-rppa-ocds', role: 'official', collect: false, note: 'OCDS bulk file, read by a person; records keep CC BY-NC-SA 4.0 (shown per record and in downloads)' },
+  { id: 'ua-prozorro-ocds', role: 'official', collect: false, note: 'OCDS bulk file, read by a person; licence not stated by the publisher (shown per record)' },
+  { id: 'ke-ppra-ocds', role: 'official', collect: false, note: 'OCDS bulk file, read by a person; licence not stated by the publisher (shown per record)' },
+  { id: 'hr-narodne-novine-ocds', role: 'official', collect: false, note: 'OCDS bulk file, read by a person; licence not stated by the publisher (shown per record)' },
   { id: 'int-commercial-tender-databases', role: 'secondary', collect: false, note: 'not collected: paid access' },
 ];
 

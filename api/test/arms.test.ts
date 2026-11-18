@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import ExcelJS from 'exceljs';
 import { armOfToken } from '../src/experiments/token.js';
-import { setup } from './helpers.js';
+import { setup as baseSetup, labGatesOff } from './helpers.js';
+// These tests launch studies for other reasons; the ethics gate (on since migration 115, the owner signs) is tested in
+// lab-gates.test.ts, so here the gates are as M7.1 left them.
+const setup: typeof baseSetup = async (...a) => { const ctx = await baseSetup(...a); await labGatesOff(ctx.db); return ctx; };
 import { hashSecret } from '../src/crypto.js';
 import { sameOrg, normaliseOrg } from '../src/admin/advisory.js';
 

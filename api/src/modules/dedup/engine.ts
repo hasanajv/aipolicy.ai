@@ -200,7 +200,7 @@ export function scoreEntities(a: EntRow, b: EntRow, hostCount: (h: string) => nu
   const shortB = new Set([...b.abbreviations, ...b.names.filter((n) => foldText(n).replace(/ /g, '').length <= 8 && !/ /.test(foldText(n)))].map((x) => foldText(x).replace(/ /g, '')));
   const acA = a.names.map(acronymOf).filter((x): x is string => !!x), acB = b.names.map(acronymOf).filter((x): x is string => !!x);
   const acr = acA.find((x) => shortB.has(x)) ?? acB.find((x) => shortA.has(x));
-  if (acr && !same) add('acronym', 'One name is the initials of the other', 0.4, { acronym: acr });
+  if (acr && !same) add('acronym', 'One name is the initials of the other', 0.5, { acronym: acr });
   const host = a.hosts.find((h) => b.hosts.includes(h) && hostCount(h) <= MAX_SHARED_KEY);
   if (host) add('same_website', 'Same website', 0.4, { host });
   if (a.country && b.country) {

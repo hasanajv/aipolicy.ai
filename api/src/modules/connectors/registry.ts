@@ -59,7 +59,9 @@ export async function loadSource(db: Db, id: string): Promise<ConnectorSource | 
 
 export interface CollectOptions { fetcher?: Fetcher; actor?: string; now?: Date; root?: string; jobId?: number | null; gapMs?: number; retryDelayMs?: number;
   /** Return every item (`all`), for a dataset step that turns items into candidates (M3.3); by default only a sample. */
-  keepItems?: boolean }
+  keepItems?: boolean;
+  /** A key resolved by the caller (resolveSecret) for a source that needs one; handed to the connector, never stored. */
+  secret?: string }
 export interface CollectResult {
   source_id: string; connector: string; ok: boolean; attempt_id: number; error?: string; error_class?: string;
   items: number; rows_total: number | null; documents: number; new_documents: number; changed: number; unchanged: number; not_modified: number;
@@ -88,7 +90,7 @@ export async function collectSource(db: Db, sourceId: string, o: CollectOptions 
   let firstStatus: number | null = null, contentType: string | null = null, bytes = 0;
   try {
     if (con.configSchema) { const p = con.configSchema.safeParse(src.connector_config ?? {}); if (!p.success) throw new ConnectorConfigError(`connector_config: ${p.error.issues.map((i: { message: string }) => i.message).join('; ')}`); }
-    const out = await con.collect(src, { db, http, now: o.now ?? new Date(), fetcher: o.fetcher, log: (m) => res.notes.push(m), conditional: (u) => conditionalFor(db, u, o.root) });
+    const out = await con.collect(src, { db, http, now: o.now ?? new Date(), fetcher: o.fetcher, secret: o.secret, log: (m) => res.notes.push(m), conditional: (u) => conditionalFor(db, u, o.root) });
     res.items = out.items.length; res.rows_total = out.rows_total ?? null; res.notes.push(...out.notes); res.sample = out.items.slice(0, 10); if (o.keepItems) res.all = out.items;
     for (const d of out.documents) {
       const s: StoreResult = await storeDocument(db, { url: d.url, retrieval: d.retrieval, connector: src.connector, retrievedBy: `connector ${con.id}`, source: src, attemptId: attempt, title: d.title, tabular: d.tabular, root: o.root });

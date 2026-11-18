@@ -14,34 +14,27 @@ const Stats = ({ items }) => <div class="grid grid--4" style="gap:12px">{items.m
 
 export default function Dashboard({ me }) {
   const { data, loading } = useLoad('/dashboard');
+  // Needs you now (M6.1): one prioritised list from the server — security alerts, review tasks by queue and priority,
+  // failed jobs, failing sources, items due soon, messages — filtered by what this person may open.
+  const { data: actions } = useLoad('/dashboard/actions');
   const first = me.name.split(' ')[0];
   if (loading && !data) return <><h1 style="font-size:26px; margin-bottom:18px">{greet()}, {first}</h1><div class="card"><Loading /></div></>;
   if (!data) return null;
   const { reports: r, experiments: x, hub: h, advisory: a, newsletter: nl } = data;
-  const maxWeek = Math.max(1, ...(data.weekly ?? []).map((w) => w.n));
-  // Needs you now: only what is waiting, named exactly as in the menu (area · task), most urgent first.
   const q = data.queues ?? {};
-  const tasks = [
-    r && { n: r.new, area: 'Bias Reports', label: 'New reports to read', href: '#/reports?view=triage' },
-    r && { n: data.unreadMessages, area: 'Bias Reports', label: 'Reporters waiting for a reply', href: '#/inbox' },
-    q.briefings != null && { n: q.briefings, area: 'AIPolicy Weekly', label: 'Edition waiting for approval or blocked', href: '#/newsletter' },
-    q.stories != null && { n: q.stories, area: 'AIPolicy News', label: 'Articles awaiting review', href: '#/aipolicy-news/articles?status=awaiting_verification' },
-    q.policy != null && { n: q.policy, area: 'Intelligence Hub', label: 'Proposals to review', href: '#/hub/verify' },
-    x && { n: x.to_approve, area: 'Research', label: 'Studies a colleague sent you to approve', href: '#/experiments' },
-    a && a.holds != null && { n: a.holds, area: 'Advisory', label: 'Independence holds to decide', href: '#/engagements' },
-    data.openEnquiries != null && { n: data.openEnquiries, area: 'Enquiries', label: 'Messages from the contact form', href: '#/enquiries' },
-    r && { n: r.mine, area: 'Bias Reports', label: 'Open reports assigned to you', href: '#/reports?view=mine' },
-    a && { n: a.due_soon, area: 'Advisory', label: 'Engagements due in the next 14 days', href: '#/engagements' },
-    q.failing_jobs > 0 && { n: q.failing_jobs, area: 'Settings · Automation', label: 'Automated jobs that failed or need attention', href: '#/jobs' },
-  ].filter((t) => t && t.n > 0);
+  const maxWeek = Math.max(1, ...(data.weekly ?? []).map((w) => w.n));
+  const tasks = actions?.items ?? [];
   const waiting = tasks.length > 0;
 
   return (
     <div class="stack" style="gap:24px">
       <div class="ph" style="margin:0"><div><h1>{greet()}, {first}</h1><p>{waiting ? `${tasks.length} thing${tasks.length === 1 ? '' : 's'} need${tasks.length === 1 ? 's' : ''} you. Everything else runs by itself.` : 'Nothing is waiting for you right now. Everything runs by itself.'}</p></div></div>
       {waiting && <section aria-labelledby="todo-h" class="card">
-        <div class="card__head"><h2 id="todo-h">Needs you now</h2></div>
-        <ul class="todo">{tasks.map((t) => <li><a href={t.href}><span class="todo__n">{t.n}</span><span class="todo__t"><small>{t.area}</small>{t.label}</span><Icon name="go" size={18} /></a></li>)}</ul>
+        <div class="card__head"><h2 id="todo-h">Needs you now</h2><a href="#/review" class="btn btn--ghost btn--sm">Review list <Icon name="go" size={16} /></a></div>
+        <ul class="todo">{tasks.map((t) => <li><a href={t.link}><span class="todo__n" title={`Priority ${t.priority}`}>{t.count ?? '!'}</span>
+          <span class="todo__t"><small>{t.category_label}{t.priority <= 2 ? ' · urgent' : ''}</small>{t.title}{t.detail || t.since ? <span class="muted" style="display:block; font-size:12.5px">{[t.detail, t.since ? `oldest ${ago(t.since)}` : null].filter(Boolean).join(' · ')}</span> : null}</span>
+          <Icon name="go" size={18} /></a></li>)}</ul>
+        <p class="muted" style="margin:0; padding:10px 18px 14px; font-size:12.5px">Most urgent first. A review task past its review time moves up. Review tasks are mirrored every 10 minutes{actions.review_last_sync ? `; last ${ago(actions.review_last_sync)}` : ''}; everything else is counted now.</p>
       </section>}
 
       <div class="grid grid--2">

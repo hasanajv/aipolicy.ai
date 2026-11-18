@@ -1,0 +1,50 @@
+---
+// Public coverage view (owner decision of 18 Nov 2026, night, item 9): per jurisdiction in scope × database, published
+// records and primary-source coverage only, from GET /v1/coverage. It spans every database, so it uses the Hub's compact
+// header without one database's section menu (HubShell's menu belongs to a single database).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Coverage from '../../components/hub/Coverage.jsx';
+import TL from '../../content/hub/ui.json';
+import TR from '../../content/hub/ui-register.json';
+import X from '../../content/hub/coverage.json';
+import '../../styles/hub.css';
+import '../../styles/hub-register.css';
+import '../../styles/hub-records.css';
+import '../../styles/hub-country.css';
+const T = TL.common, E = TR.entrance;
+---
+<BaseLayout title={X.pageTitle} description={X.description} active="services">
+  <div class="hb">
+    <header class="hb-head hb-head--sub">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb">
+          <a href="/intelligence-hub/">{T.eyebrow}</a>
+          <span class="hb-crumb__sep" aria-hidden="true">/</span><span>{X.crumb}</span>
+          <span class="hb-dev">{T.inDevelopment}</span>
+        </p>
+        <h1 class="hb-title">{X.title}</h1>
+        <p class="hb-lede cv-lede">{X.lede}</p>
+      </div>
+    </header>
+    <div class="hb-wrap hb-body">
+      <Coverage client:load />
+      <p class="hb-devnote" data-no-print>{E.devNote} <a href="/intelligence-hub/methodology/">{E.law.methodology}</a> · <a href="/intelligence-hub/algorithm-register/methodology/">{E.register.methodology}</a></p>
+    </div>
+  </div>
+</BaseLayout>
+<style is:global>
+  /* Layout only: the page reuses the countries index's table and filters (hub-country.css) and the Hub's panels. */
+  .cv-cell { display: inline-flex; flex-direction: column; gap: 2px; }
+  .cv-table td, .cv-table thead th { white-space: normal; }
+  .cv-table td.t { min-width: 9em; }
+  .cv-how { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #3A3F4B; }
+  .cv-how li + li { margin-top: 6px; }
+  .hb .hb-head--sub .hb-lede.cv-lede { white-space: normal; overflow: visible; text-overflow: clip; display: block; -webkit-line-clamp: unset; max-height: none; }
+  .cv-sum thead th.n, .cv-sum td.n { text-align: right; }
+  @media (max-width: 700px) {
+    .cv-table td { white-space: normal; }
+    .cv-cell { flex-direction: row; flex-wrap: wrap; gap: 0 8px; }
+    .cv-sum td { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .cv-sum td.n { text-align: left !important; }
+  }
+</style>

@@ -1,7 +1,8 @@
 // One study's lifecycle and its approvals (M7.1): DRAFT → PROTOCOL REVIEW → ETHICS APPROVAL → TRANSLATION REVIEW → PILOT
 // → SECOND REVIEW → FULL LAUNCH → FIELDWORK → ANALYSIS → PUBLICATION → ARCHIVE, the ethics records (approving body,
 // decision, date, reference, conditions, documents, recorded by), the second review after a pilot, the archive label
-// and — for admins — the Research Lab gate switches. The ethics approver is not decided yet, so the gates are OFF by default.
+// and — for admins — the Research Lab gate switches. Ethics approver (owner decision 18 Nov 2026, night, item 4): the owner,
+// as Super Administrator, signs each study (decision, date, reference; documents optional); the ethics gate is on.
 import { useState } from 'preact/hooks';
 import { api, useLoad, Loading, Button, Field, Icon, toast, errText, fmtDate, saveBlob } from '../../ui.jsx';
 import { DEMO } from 'backend';
@@ -9,7 +10,8 @@ import { DEMO } from 'backend';
 const DECISION = { approved: 'Approved', approved_with_conditions: 'Approved with conditions', not_approved: 'Not approved', exempt: 'Exempt (with reason)' };
 const MARK = { done: '✓', now: '•', todo: '', missing: '!', skipped: '–' };
 const STATE_SR = { done: 'Done: ', now: 'Now: ', todo: 'To come: ', missing: 'Passed without a record: ', skipped: 'Skipped: ' };
-const blankRecord = () => ({ approving_body: DEMO ? '(to be decided)' : '', decision: 'approved', exempt_reason: '', decided_on: '', reference: '', conditions: '', note: '' });
+const today = () => new Date().toISOString().slice(0, 10);
+const blankRecord = (owner) => ({ approving_body: owner ? '' : DEMO ? '(to be decided)' : '', decision: 'approved', exempt_reason: '', decided_on: owner ? today() : '', reference: '', conditions: '', note: '' });
 
 export function LifecyclePanel({ e, me, reload }) {
   const admin = me?.role === 'admin';
@@ -21,13 +23,15 @@ export function LifecyclePanel({ e, me, reload }) {
   if (!L) return <section class="card"><div class="card__head"><h2>Lifecycle and approvals</h2></div><Loading rows={4} /></section>;
   const pilot = ['live', 'paused'].includes(e.status) && e.phase === 'soft';
   const gates = L.settings;
+  const ownerRule = gates.ethicsApprover === 'super_admin';
+  const mayRecord = !ownerRule || !!me?.superAdmin;
 
   const record = async () => {
     setBusy('record');
-    const r = await api('POST', `/experiments/${e.id}/ethics`, { approving_body: f.approving_body.trim(), decision: f.decision, ...(f.decision === 'exempt' ? { exempt_reason: f.exempt_reason.trim() } : {}),
+    const r = await api('POST', `/experiments/${e.id}/ethics`, { ...(ownerRule ? {} : { approving_body: f.approving_body.trim() }), decision: f.decision, ...(f.decision === 'exempt' ? { exempt_reason: f.exempt_reason.trim() } : {}),
       ...(f.decided_on ? { decided_on: f.decided_on } : {}), ...(f.reference.trim() ? { reference: f.reference.trim() } : {}), ...(f.conditions.trim() ? { conditions: f.conditions.trim() } : {}), ...(f.note.trim() ? { note: f.note.trim() } : {}) });
     setBusy('');
-    if (!r.ok) return toast(r.data?.message ?? (r.data?.fields?.includes('approving_body') ? 'Name the approving body (it can say “(to be decided)” for now).' : errText(r)), 'bad');
+    if (!r.ok) return toast(r.data?.message ?? (r.data?.fields?.includes('approving_body') ? 'Name the approving body.' : errText(r)), 'bad');
     toast('Ethics decision recorded'); setF(null); refresh();
   };
   const upload = async (rec, file) => {
@@ -56,18 +60,21 @@ export function LifecyclePanel({ e, me, reload }) {
         <ol class="lp-steps" aria-label="Study lifecycle">{L.steps.map((s, i) => <li class={`is-${s.state}`} aria-current={s.state === 'now' ? 'step' : undefined}><span aria-hidden="true">{MARK[s.state] || i + 1}</span><span class="sr">{STATE_SR[s.state]}</span>{s.label}</li>)}</ol>
         {L.steps.some((s) => s.state === 'missing') && <p class="muted" style="margin:0; font-size:12.5px">A dashed step was passed without a record (for example, launched with no ethics approval recorded while the gate was off).</p>}
 
+        {L.awaitingOwnerEthics && <div class="notice notice--warn" role="status" style="margin:0" data-awaiting-ethics><Icon name="alert" size={18} />
+          <span><strong>{me?.superAdmin ? 'Awaiting your ethics approval' : 'Awaiting the owner’s ethics approval'}</strong> — protocol version {L.protocolVersion}. {me?.superAdmin ? 'Record your decision below (decision, date and reference; documents optional). The study cannot be launched before you approve it.' : 'Only the owner (Super Administrator) records the ethics decision for each study.'}</span></div>}
         <div class={`notice ${L.ethicsOk ? 'notice--ok' : gates.ethicsRequired ? 'notice--red' : 'notice--warn'}`} role={L.ethicsOk ? undefined : 'status'} style="margin:0"><Icon name={L.ethicsOk ? 'check' : 'alert'} size={18} />
           <span>{L.ethicsOk ? <><strong>Ethics: {DECISION[L.currentEthics.decision].toLowerCase()}</strong> by {L.currentEthics.approving_body}{L.currentEthics.reference ? ` (ref. ${L.currentEthics.reference})` : ''}{L.currentEthics.decided_on ? `, ${fmtDate(L.currentEthics.decided_on)}` : ''} — for the current protocol version.</> : <strong>{L.warning}</strong>}
             {!L.ethicsOk && L.ethics.length > 0 && !L.ethics.some((r) => r.current) && ' The earlier records cover an earlier protocol version (the protocol changed since).'}</span></div>
 
         <div class="stack" style="gap:10px">
-          <div class="row" style="justify-content:space-between"><strong>Ethics records</strong>{!f && <Button size="sm" onClick={() => setF(blankRecord())}><Icon name="plus" size={14} />Record a decision</Button>}</div>
+          <div class="row" style="justify-content:space-between"><strong>Ethics records</strong>{!f && mayRecord && <Button size="sm" onClick={() => setF(blankRecord(ownerRule))}><Icon name="plus" size={14} />{ownerRule ? 'Record your decision' : 'Record a decision'}</Button>}</div>
           {f && <div class="card card__pad stack" style="gap:10px; background:var(--paper-2)">
             <div class="grid grid--2" style="gap:12px">
-              <Field label="Approving body" hint="Free text until the owner decides who approves studies."><input class="input" maxLength={300} value={f.approving_body} placeholder="(to be decided)" onInput={(x) => setF({ ...f, approving_body: x.currentTarget.value })} /></Field>
+              {ownerRule ? <Field label="Approver" hint="The owner signs each study (owner decision, 18 Nov 2026). Your name is recorded with the decision."><input class="input" value={`Owner (Super Administrator) — ${me?.name ?? ''}`} disabled /></Field>
+                : <Field label="Approving body" hint="Free text: the body that approved the study."><input class="input" maxLength={300} value={f.approving_body} onInput={(x) => setF({ ...f, approving_body: x.currentTarget.value })} /></Field>}
               <Field label="Decision"><select class="select" value={f.decision} onChange={(x) => setF({ ...f, decision: x.currentTarget.value })}>{Object.entries(DECISION).map(([k, v]) => <option value={k}>{v}</option>)}</select></Field>
-              <Field label="Date of the decision"><input class="input" type="date" value={f.decided_on} onInput={(x) => setF({ ...f, decided_on: x.currentTarget.value })} /></Field>
-              <Field label="Reference number"><input class="input" maxLength={120} value={f.reference} onInput={(x) => setF({ ...f, reference: x.currentTarget.value })} /></Field>
+              <Field label={ownerRule ? 'Date of the decision (required)' : 'Date of the decision'}><input class="input" type="date" value={f.decided_on} onInput={(x) => setF({ ...f, decided_on: x.currentTarget.value })} /></Field>
+              <Field label={ownerRule ? 'Reference (required)' : 'Reference number'} hint={ownerRule ? 'Your own reference for this approval, e.g. ETH-2026-01.' : undefined}><input class="input" maxLength={120} value={f.reference} onInput={(x) => setF({ ...f, reference: x.currentTarget.value })} /></Field>
             </div>
             {f.decision === 'exempt' && <Field label="Reason for the exemption (required)"><textarea class="textarea" value={f.exempt_reason} onInput={(x) => setF({ ...f, exempt_reason: x.currentTarget.value })} /></Field>}
             <Field label={f.decision === 'approved_with_conditions' ? 'Conditions (required)' : 'Conditions (optional)'}><textarea class="textarea" value={f.conditions} onInput={(x) => setF({ ...f, conditions: x.currentTarget.value })} /></Field>
@@ -77,7 +84,7 @@ export function LifecyclePanel({ e, me, reload }) {
           </div>}
           {!L.ethics.length ? <p class="muted" style="margin:0; font-size:13px">No ethics decision recorded yet.</p>
             : <ul class="activity">{L.ethics.map((r) => <li style="flex-direction:column; align-items:stretch; gap:4px">
-              <span><strong>{DECISION[r.decision]}</strong> · {r.approving_body}{r.reference ? ` · ref. ${r.reference}` : ''}{r.decided_on ? ` · ${fmtDate(r.decided_on)}` : ''} <span class={`tag${r.current ? ' tag--ok' : ''}`}>{r.current ? 'current protocol' : `protocol v${r.protocol_version} (earlier)`}</span></span>
+              <span><strong>{DECISION[r.decision]}</strong> · {r.approving_body}{r.reference ? ` · ref. ${r.reference}` : ''}{r.decided_on ? ` · ${fmtDate(r.decided_on)}` : ''} <span class={`tag${r.current ? ' tag--ok' : ''}`}>{r.current ? 'current protocol' : `protocol v${r.protocol_version} (earlier)`}</span>{r.signed_by_owner && <span class="tag">signed by the owner</span>}{ownerRule && r.current && !r.signed_by_owner && <span class="tag tag--warn" title="Recorded before the owner became the approver: it does not clear the gate">not signed by the owner</span>}</span>
               {r.exempt_reason && <span class="muted">Exempt because: {r.exempt_reason}</span>}
               {r.conditions && <span class="muted" style="white-space:pre-wrap">Conditions: {r.conditions}</span>}
               {r.note && <span class="muted">{r.note}</span>}
@@ -109,10 +116,11 @@ export function LifecyclePanel({ e, me, reload }) {
           {e.archived_at ? <Button size="sm" loading={busy === 'unarchive'} onClick={() => archive('unarchive')}>Take out of the archive</Button> : <Button size="sm" loading={busy === 'archive'} onClick={() => archive('archive')}>Archive</Button>}</div>}
 
         {admin && <fieldset class="lp-owner"><legend>Research Lab gates — apply to every study (admins only)</legend>
-          {[['ethicsRequired', 'Ethics approval required', 'Soft and full launch are refused without an approved (or exempt) ethics record for the current protocol. Off until the owner decides who approves studies.'],
+          {ownerRule && <p class="muted" style="margin:0 0 6px; font-size:12.5px">Ethics approver: the owner (Super Administrator) signs each study. Only a Super Administrator can change this rule or the ethics switch.</p>}
+          {[['ethicsRequired', 'Ethics approval required', ownerRule ? 'Soft and full launch are refused until the owner has approved (or exempted) the current protocol of the study.' : 'Soft and full launch are refused without an approved (or exempt) ethics record for the current protocol.'],
             ['translationReviewRequired', 'Translation review required', 'A launch is refused while an offered language is not marked as reviewed.'],
             ['secondReviewRequired', 'Second review required after a pilot', 'The full launch after a pilot is refused until the second review is recorded.']].map(([k, label, hint]) =>
-            <label class="check lp-owner__item"><input type="checkbox" checked={!!gates[k]} disabled={busy === k} onChange={(x) => setGate(k, x.currentTarget.checked)} /><span><strong>{label}</strong> — {gates[k] ? 'on' : 'off'}<small>{hint} When on, nobody can override it, admins included.</small></span></label>)}
+            <label class="check lp-owner__item"><input type="checkbox" checked={!!gates[k]} disabled={busy === k || (k === 'ethicsRequired' && ownerRule && !me?.superAdmin)} onChange={(x) => setGate(k, x.currentTarget.checked)} /><span><strong>{label}</strong> — {gates[k] ? 'on' : 'off'}<small>{hint} When on, nobody can override it, admins included.</small></span></label>)}
         </fieldset>}
       </div>
     </section>

@@ -120,9 +120,9 @@ describe('data quality report', () => {
     // Admin page: per dataset, limited to the datasets of the person's areas; advisors have no access.
     const analyst = await staffCaller(ctx, 'analyst'), editor = await staffCaller(ctx, 'editor'), advisor = await staffCaller(ctx, 'advisor');
     const a = await (await analyst('GET', '/datasets/quality')).json() as any;
-    expect(a.datasets.map((d: any) => d.subject_type)).toEqual(['im_cases', 'enf_actions', 'pr_procurements']);   // + observatories area (M3.0, M3.5)
+    expect(a.datasets.map((d: any) => d.subject_type)).toEqual(['im_cases', 'enf_actions', 'pr_procurements', 'ia_assessments']);   // + observatories area (M3.0, M3.5, M3.9)
     const e = await (await editor('GET', '/datasets/quality')).json() as any;
-    expect(e.datasets.map((d: any) => d.subject_type)).toEqual(['intel_records', 'intel_institutions', 'algo_systems', 'enf_actions', 'pr_procurements']);
+    expect(e.datasets.map((d: any) => d.subject_type)).toEqual(['intel_records', 'intel_institutions', 'algo_systems', 'enf_actions', 'pr_procurements', 'ia_assessments']);
     const ai = await (await analyst('GET', '/datasets/quality/issues')).json() as any;
     expect(new Set(ai.items.map((i: any) => i.dataset))).toEqual(new Set(['incident-map']));
     expect((await editor('GET', '/datasets/quality/issues?check=invalid_country')).status).toBe(200);

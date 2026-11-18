@@ -155,15 +155,17 @@ Until this phase is done the server sends **no e-mail at all**: no newsletter co
 
 Readers can always sign in with an e-mail link (phase 7). Signing in with a code sent by WhatsApp is a second way into
 the same free account. Until the steps below are done, the website shows "Continue with WhatsApp" switched off, with
-"WhatsApp sign-in is not switched on yet", and only e-mail is offered.
+"WhatsApp sign-in is not switched on yet", and only e-mail is offered. Owner decision 18 Nov 2026 (night): ready,
+switched off, installed much later. **Plain step-by-step guide: `docs/WHATSAPP-SETUP.md`** (everything can be entered
+in the admin panel, Settings → Configuration; no server edit needed).
 
 - [ ] **W.1 You:** a Meta Business account (business.facebook.com), verified for your organisation.
 - [ ] **W.2 You:** in Meta for Developers, create an app with the **WhatsApp** product and add a **WhatsApp Business phone number** that sends the codes (a number that is not already used in the WhatsApp app). Note its **phone number ID**.
 - [ ] **W.3 You:** create a message template in the category **Authentication**, with a copy-code button, in English (`en`), and wait until Meta has **approved** it. Note its exact **name**.
 - [ ] **W.4 You:** create a **permanent access token** (a system user in Business Settings, with the permissions `whatsapp_business_messaging` and `whatsapp_business_management`). A temporary token from the app dashboard stops working after a day.
-- [ ] **W.5 Together:** on the server, `nano deploy/.env`, fill in `WHATSAPP_ACCESS_TOKEN=`, `WHATSAPP_PHONE_NUMBER_ID=`, `WHATSAPP_TEMPLATE_NAME=` and `WHATSAPP_TEMPLATE_LANG=en`, save, then run `bash deploy/update.sh`.
+- [ ] **W.5 You:** Admin → Settings → Configuration: store the token (Secrets → WhatsApp Business access token), fill in the phone number ID, template name and language (Reader sign-in), then switch **WhatsApp sign-in** on (`docs/WHATSAPP-SETUP.md`, steps 6–8). Alternative on the server: the same values in `deploy/.env` (`WHATSAPP_ENABLED=1`, `WHATSAPP_ACCESS_TOKEN=`, `WHATSAPP_PHONE_NUMBER_ID=`, `WHATSAPP_TEMPLATE_NAME=`, `WHATSAPP_TEMPLATE_LANG=`), then `bash deploy/update.sh`; a server value always wins.
 - [ ] **W.6 Together:** at /auth/, choose "Continue with WhatsApp", enter your own mobile number and sign in with the code. **First real test:** the request to Meta was written from Meta's published format and has never been sent to Meta.
-- [ ] **W.7 Engineer:** the privacy-page sentences about mobile numbers and WhatsApp (see 8.2) must be approved before W.5.
+- [x] **W.7 Engineer:** the privacy-page sentence about sign-in by WhatsApp: approved by the owner on 18 Nov 2026 and on the privacy page (section 2, Changelog v1.13.1).
 
 Meta charges for these messages; check current prices.
 

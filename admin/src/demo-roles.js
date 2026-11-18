@@ -43,6 +43,8 @@ export const ROLE_CAPABILITIES = {
     "automation:edit",
     "jobs:view",
     "jobs:edit",
+    "health:view",
+    "health:edit",
     "activity:view",
     "activity:edit",
     "config:view",
@@ -94,6 +96,8 @@ export const ROLE_CAPABILITIES = {
     "automation:edit",
     "jobs:view",
     "jobs:edit",
+    "health:view",
+    "health:edit",
     "activity:view",
     "activity:edit",
     "config:view",
@@ -290,6 +294,10 @@ export const AREAS = {
     "analyst",
     "editor",
     "reviewer"
+  ],
+  "health": [
+    "super_admin",
+    "admin"
   ],
   "activity": [
     "super_admin",
@@ -550,6 +558,16 @@ export const MATRIX = {
       "label": "Automation control centre (jobs): change"
     },
     {
+      "id": "health:view",
+      "area": "health",
+      "label": "System health and alerts (M6.8): view"
+    },
+    {
+      "id": "health:edit",
+      "area": "health",
+      "label": "System health and alerts (M6.8): change"
+    },
+    {
       "id": "activity:view",
       "area": "activity",
       "label": "Activity log (read, verify the chain): view"
@@ -637,6 +655,8 @@ export const MATRIX = {
       "automation:edit",
       "jobs:view",
       "jobs:edit",
+      "health:view",
+      "health:edit",
       "activity:view",
       "activity:edit",
       "config:view",
@@ -688,6 +708,8 @@ export const MATRIX = {
       "automation:edit",
       "jobs:view",
       "jobs:edit",
+      "health:view",
+      "health:edit",
       "activity:view",
       "activity:edit",
       "config:view",

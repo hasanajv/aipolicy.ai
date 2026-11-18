@@ -8,6 +8,13 @@ import { Timeline } from './Developments.jsx';
 import WorldMap from './WorldMap.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 import XC from '../../content/hub/ui-country.json';
+import { L as XR } from './records-ui.jsx';
+import ChangesOverTime from './ChangesOverTime.jsx';
+
+// Field names of an institution for its "What changed over time" list (the labels this page already uses).
+const instField = (f) => ({ name: T.institutions.cols.name, type: T.institutions.type, country: T.record.country, mandate: T.profile.mandate, legal_basis: T.institutions.legalBasis,
+  responsibilities: T.record.facts.responsibilities, supervisory_powers: T.profile.powers, enforcement_powers: T.profile.enforcementPowers, established_on: T.institutions.established,
+  website: T.profile.website, status: XR.record.sources.fields.status })[f] ?? String(f).replace(/_/g, ' ');
 
 const C = T.common;
 const REGIONS = ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania'];
@@ -135,6 +142,8 @@ function Institution() {
           </dl>
         </section>
         <section class="hb-section"><h2 class="hb-h2">{T.institutions.records}</h2>{s.data.records.length ? <ul class="hb-recs">{s.data.records.map((r) => <RecordRow r={r} meta={meta} />)}</ul> : <p class="hb-empty">{C.noVerified}</p>}</section>
+        <section class="hb-section" aria-labelledby="inst-chg"><h2 class="hb-h2" id="inst-chg">{XR.record.changes.title}</h2>
+          <ChangesOverTime type="institutions" id={i.id} fieldName={instField} firstAt={i.published_at ?? null} /></section>
         {!!s.data.evidence.length && <section class="hb-section"><h2 class="hb-h2">{C.sources}</h2><ul style="padding-left:18px;font-size:14px;line-height:1.6">{s.data.evidence.map((e) => <li><Ext href={e.url}>{e.publisher || e.url}</Ext>{e.grade ? ` (${e.grade})` : ''}{e.quote ? <> — <q>{e.quote}</q></> : ''}</li>)}</ul></section>}
       </>}
     </State>

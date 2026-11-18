@@ -146,6 +146,20 @@ confirmed link without a person); the publication rule, public API, reader-gated
 Shared expectations updated: `datasets.test.ts` (procurement unlisted, five planned), `review-tasks.test.ts` (17 queues),
 `sources.test.ts` (five paid sources).
 
+## AI Impact Assessment Registry (M3.9–M3.12; 18 Nov 2026)
+
+`test/impact-assessments.test.ts` (8 tests): the rules in the database (`ia_*` constraints and the trigger
+`ia_documents_never_certifies`, which leaves other observatories untouched) and the checklist (certifying words, an
+unchecked level, results before completion, sources not on the record, keyword-rule and wording warnings); the keyword
+rules for the kind and the document-label rule as pure functions; the Algorithm Register seed (only labelled addresses
+become documents, guidance pages only cited, "pending" never a document, structured completion statements, free text
+without an address not seeded, no e-mail copied, a proposed link per candidate, idempotent) with review queue, versions,
+quality and search; the Canadian collection through the dataset connector with a **saved real response**
+(`test/fixtures/impact-assessments/ckan-aia.json`, trimmed, licence in the file): the AIA tool excluded, no document or
+JSON file downloaded, only stated fields, no duplicate of a seeded dataset; two-signal links to register entries and the
+procurement rule's `HAS_ASSESSMENT`; the publication rule, the 400 messages in words, public API, reader-gated export,
+unlisted dataset, rollback.
+
 ## Source discovery and coverage (M4.10, M4.11; 18 Nov 2026)
 
 `test/discovery.test.ts`: the deterministic rules (address key, official hosts, country from the host, classification of
@@ -160,3 +174,26 @@ paid findings registered as not collected). `test/coverage.test.ts`: counts from
 "not applicable", sub-national units, records without a jurisdiction, verification dimensions, the data-quality run,
 Bias Registry small counts withheld), idempotence, administrators only, matrix filters, drill-down, limitations, CSV and
 Excel exports in the activity log. `test/intel.test.ts` (country discovery) now expects suggestions instead of sources.
+
+## Deduplication engine (M4.9; 18 Nov 2026)
+
+`test/dedup.test.ts`: the normalisation (accents, special letters, Cyrillic and Greek, function words of several languages,
+legal forms, word order, acronyms, addresses, CELEX, dates); explained scores (conflicting identifiers, other kinds,
+other countries count against a pair); the engine on seeded records of Law & Standards, the Incident Map, the Register,
+the Enforcement observatory and canonical entities (pairs with reasons, nothing in a dataset changed, a second run
+writes nothing); the `record_duplicate` review tasks with their per-row area; coverage "unresolved duplicates"; the
+decisions through the admin API (publication rule, confirmation, field choice, archive and redirect with versions for
+Law & Standards, sources added and 301 for the Incident Map, `same_system` link for the Register, "different" remembered,
+"related" for entities, the entity merge); roles (pairs only of the person's datasets, edit right to decide, advisors
+refused); the daily job on the shared queue (one per day). Shared expectations updated: `review-tasks.test.ts` (18
+queues), `coverage.test.ts` (Law & Standards duplicates now 0, not "not applicable").
+
+## Admin control centre (M6.1, M6.2, M6.8; 18 Nov 2026)
+
+`test/control-centre.test.ts`: review-workspace decisions forwarded to the datasets' own routes (state, native and
+workspace activity-log lines, append-only `rev_decisions`, task resolved), reasons required, decisions not offered
+refused, batches only for low-risk dismissals within the configured limit, area scoping, the read-only reviewer, native
+refusals recorded, assignment and deferral, SLA ageing from the configured days; the Home action queue for four roles;
+the system health report from seeded rows; alerts opened once, e-mailed only as configured, closed when the check
+passes (a fake mailer collects the mail). The automation catalogue is written with `syncJobCatalog(db, true)` before
+the alert test, as the worker does at start.

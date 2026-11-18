@@ -31,7 +31,9 @@ import { suggestionsAdmin } from './suggestions.js';
 import { coverageAdmin } from './coverage.js';
 import { entitiesAdmin, evidenceAdmin } from './entities.js';
 import { dedupAdmin } from './dedup.js';
-import { recordInfoAdmin, reviewAdmin, qualityAdmin } from './records.js';
+import { recordInfoAdmin, qualityAdmin } from './records.js';
+import { reviewAdmin } from './review.js';
+import { actionQueue, healthAdmin } from './control.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
 import { securityAdmin } from './security.js';
@@ -134,6 +136,9 @@ export function adminApi(deps: Deps) {
     return c.json(out);
   });
 
+  // M6.1: the prioritised action queue of Home (filtered by the viewer's capabilities).
+  app.get('/dashboard/actions', async (c) => c.json(await actionQueue(deps, c)));
+
   app.get('/meta', (c) => c.json({ hubTypes: DOC_TYPES, hubStages: STAGES, frameworks: ['EU AI Act', 'GDPR', 'ISO/IEC 42001', 'NIST AI RMF', 'OECD AI Principles', 'Council of Europe AI Convention', 'UNESCO Recommendation'], services: SERVICES, steps: STEPS, statuses: STATUSES, needsReason: [...NEEDS_REASON], areas: AREAS, minPassword: MIN_PASSWORD, jurisdictions: Object.keys(JURISDICTIONS), topics: Object.keys(TOPICS) }));
 
   // ---------------------------------------------------------------- the arms' own areas
@@ -182,9 +187,12 @@ export function adminApi(deps: Deps) {
   app.use('/observatories', requireArea('observatories'));
   app.use('/observatories/*', requireArea('observatories'));
   app.route('/observatories', observatoryAdmin(deps));   // M3.0 observatory workspaces (Enforcement & Litigation, …)
+  app.use('/system-health', requireArea('health'));
+  app.use('/system-health/*', requireArea('health'));
+  app.route('/system-health', healthAdmin(deps));   // M6.8 system health (administrators)
   app.use('/review', requireArea('dashboard'));
   app.use('/review/*', requireArea('dashboard'));
-  app.route('/review', reviewAdmin(deps));
+  app.route('/review', reviewAdmin(deps, (path, init) => app.request(path, init)));   // M6.2 decisions go to each dataset's own route
   // M1.7/M1.8 canonical entities and documents/claims: the same evidence-core area as the source registry (advisors excluded)
   app.use('/entities', requireArea('sources'));
   app.use('/entities/*', requireArea('sources'));

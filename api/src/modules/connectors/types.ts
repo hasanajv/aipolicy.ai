@@ -43,6 +43,8 @@ export interface ConnectorContext {
   /** The raw fetcher behind the client (tests inject one); only for connectors that call older helpers. */
   fetcher?: Fetcher;
   log(message: string): void;
+  /** A key the caller resolved for this run (configuration centre, resolveSecret; never stored, never logged). */
+  secret?: string;
   /** The ETag / Last-Modified of the latest stored version of an address, offered only when a copy of that version is
    *  stored (sha256), so a 304 answer can be read from the copy. Empty values otherwise. */
   conditional(url: string): Promise<{ etag: string | null; lastModified: string | null; sha256: string | null }>;

@@ -31,7 +31,7 @@ const GREEK: Record<string, string> = {
 export function foldText(s: string | null | undefined): string {
   if (!s) return '';
   let t = String(s).toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '');
-  t = t.replace(/[ßæœøłđðþıħŧŋĸ]/g, (c) => SPECIAL[c] ?? c).replace(/[Ѐ-ӿ]/g, (c) => CYRILLIC[c] ?? '').replace(/[Ͱ-Ͽ]/g, (c) => GREEK[c] ?? '');
+  t = t.replace(/[ßæœøłđðþıħŧŋĸ]/g, (c) => SPECIAL[c] ?? c).replace(/[Ѐ-ӿ]/g, (c) => CYRILLIC[c] ?? '').replace(/ου/g, 'ou').replace(/[Ͱ-Ͽ]/g, (c) => GREEK[c] ?? '');
   return t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
 }
 

@@ -20,6 +20,7 @@ import { readJson } from '../app.js';
 import type { AdminEnv } from './auth.js';
 import { can } from './permissions.js';
 import { ELSEWHERE, settingDef, secretDef } from '../modules/config/registry.js';
+import { whatsAppState } from '../account/whatsapp.js';
 import { ConfigError, listSettings, setSetting, resetSetting, changeHistory, secretStatus, setSecret, clearSecret, rotateSecrets, type Actor } from '../modules/config/store.js';
 import { readAiControl } from '../ai/control.js';
 
@@ -38,7 +39,9 @@ export function configAdmin(deps: Deps) {
     const ai = await readAiControl(db, cfg.ai.startPaused ?? true);
     const settings = (await listSettings(db)).map((s) => ({ ...s, canEdit: mayEdit(c, s.editBy) }));
     return c.json({ settings, elsewhere: ELSEWHERE, ai: { paused: ai.paused, note: 'AI is controlled only in Settings → AI & automation; the configuration centre does not change it.' },
-      canSecrets: can(c.get('staff').accountRole, 'config:secrets') });
+      canSecrets: can(c.get('staff').accountRole, 'config:secrets'),
+      // WhatsApp sign-in: on/off and which of its values are present (never a value; docs/WHATSAPP-SETUP.md).
+      whatsapp: await whatsAppState(db, cfg) });
   });
 
   app.get('/settings/:key/history', async (c) => {

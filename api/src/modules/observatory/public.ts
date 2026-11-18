@@ -98,7 +98,8 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
   if (!new RegExp(`^${d.prefix}-[0-9A-F]{8,12}$`).test(id)) return null;
   const r = (await db.query<any>(`SELECT o.*, x.* FROM ${FROM(d)} WHERE o.id = $1 AND o.dataset = $2 AND (${PUB} OR $3::boolean)`, [id, d.dataset, !!o.preview])).rows[0];
   if (!r) return null;
-  const sources = (await db.query<any>(`SELECT url, title, publisher, source_type, role, date, language, quote, supports, ok, last_checked FROM obs_sources WHERE record_id = $1 ORDER BY position, id`, [id])).rows;
+  const sources = (await db.query<any>(`SELECT s.url, s.title, s.publisher, s.source_type, s.role, s.date, s.language, s.quote, s.supports, s.ok, s.last_checked, ${SOURCE_LICENCE_SQL} AS licence
+    FROM obs_sources s LEFT JOIN src_sources src ON src.id = s.source_id WHERE s.record_id = $1 ORDER BY s.position, s.id`, [id])).rows;
   const events = (await db.query<any>(`SELECT date, event_type, description, source_index FROM obs_events WHERE record_id = $1 ORDER BY position, id`, [id])).rows;
   const related = (await db.query<any>(`SELECT l.target_type, l.target_id, l.relation,
       CASE l.target_type WHEN 'im_cases' THEN (SELECT c.title FROM im_cases c WHERE c.id = l.target_id AND c.state = 'published')
@@ -120,7 +121,7 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
     other_countries: (r.other_countries ?? []).map((c: string) => ({ code: c, name: countryName(c) })), jurisdiction: r.jurisdiction, date: r.date_key, year: r.year,
     ...fields, labels, definitions,
     sources: sources.map((s, i) => ({ index: i, url: s.url, title: s.title, publisher: s.publisher, type: s.source_type, type_label: labelOf(d.sourceTypes, s.source_type), role: s.role, date: s.date,
-      language: s.language, quote: s.quote, supports: s.supports, link_ok: s.ok, last_checked: iso(s.last_checked), official: d.officialSourceTypes.includes(s.source_type) })),
+      language: s.language, quote: s.quote, supports: s.supports, licence: s.licence, link_ok: s.ok, last_checked: iso(s.last_checked), official: d.officialSourceTypes.includes(s.source_type) })),
     events: events.map((e) => ({ date: e.date, type: e.event_type, type_label: labelOf(d.eventTypes, e.event_type), description: e.description, source: e.source_index })),
     related: related.map((x) => ({ type: x.target_type, id: x.target_id, relation: x.relation, title: x.title, url: page(x.target_type, x.target_id) })),
     published_at: iso(r.first_published_at), updated_at: iso(r.public_updated_at ?? r.published_at), last_checked: iso(r.last_checked_at),
@@ -142,16 +143,21 @@ export function metaOf(d: ObservatoryDef) {
 
 // ------------------------------------------------------------------ exports (behind the reader-account gate in app.ts)
 export const exportFields = (d: ObservatoryDef) => publicFields(d).filter((f) => f.kind !== 'entity' && f.export !== false);
-export async function exportRows(db: Db, d: ObservatoryDef, where: string, params: unknown[], recordUrl: (id: string) => string | null = () => null) {
+/** The licence of a source's content as the registry records it (owner decision of 18 Nov 2026: third-party content
+ *  keeps its source's terms; a publisher that states none is shown as such, never as open). SQL over `src` (src_sources). */
+export const SOURCE_LICENCE_SQL = `coalesce(src.licence, CASE WHEN src.terms_note ILIKE 'Licence not stated by the publisher%' OR src.terms_note ILIKE 'No licence stated%' THEN 'licence not stated by the publisher' END, 'the source''s own terms')`;
+export async function exportRows(db: Db, d: ObservatoryDef, where: string, params: unknown[], recordUrl: (id: string) => string | null = () => null, ownLicence: string | null = null) {
   if (!where.includes(PUB)) throw new Error('exportRows: the published condition is missing');
   const rows = (await db.query<any>(`SELECT o.*, x.*, (SELECT count(*)::int FROM obs_sources s WHERE s.record_id = o.id) AS sources_count,
-      (SELECT s.url FROM obs_sources s WHERE s.record_id = o.id AND s.source_type = ANY($${params.length + 1}::text[]) ORDER BY s.position LIMIT 1) AS official_source_url
+      (SELECT s.url FROM obs_sources s WHERE s.record_id = o.id AND s.source_type = ANY($${params.length + 1}::text[]) ORDER BY s.position LIMIT 1) AS official_source_url,
+      (SELECT string_agg(DISTINCT ${SOURCE_LICENCE_SQL}, '; ') FROM obs_sources s LEFT JOIN src_sources src ON src.id = s.source_id WHERE s.record_id = o.id) AS source_licence
     FROM ${FROM(d)} WHERE ${where} ORDER BY o.country, o.date_key, o.id`, [...params, d.officialSourceTypes])).rows;
   const fields = exportFields(d).filter((f) => f.table === 'specific');
-  const head = ['id', 'title', 'summary', 'country', 'date', ...fields.map((f) => f.name), 'sources_count', 'official_source_url', 'published_at', 'updated_at', 'url'];
-  const labels = ['Identifier', 'Title', 'Summary', 'Country', 'Date', ...fields.map((f) => f.label), 'Number of sources', 'Official source', 'Published', 'Last updated', 'Record page'];
+  // Per record, two licences: aipolicy's own work (CC BY 4.0) and the content of its sources (their own terms).
+  const head = ['id', 'title', 'summary', 'country', 'date', ...fields.map((f) => f.name), 'sources_count', 'official_source_url', 'licence', 'source_licence', 'published_at', 'updated_at', 'url'];
+  const labels = ['Identifier', 'Title', 'Summary', 'Country', 'Date', ...fields.map((f) => f.label), 'Number of sources', 'Official source', 'Licence of aipolicy\'s work', 'Licence of the source content', 'Published', 'Last updated', 'Record page'];
   const data = rows.map((r) => [r.id, r.title, r.summary, r.country, r.date_key, ...fields.map((f) => (f.kind === 'enum' ? labelOf(f.vocab, r[f.name]) : Array.isArray(r[f.name]) ? r[f.name].join('; ') : f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : r[f.name] ?? null)),
-    r.sources_count, r.official_source_url, iso(r.first_published_at)?.slice(0, 10) ?? null, iso(r.public_updated_at ?? r.published_at)?.slice(0, 10) ?? null, recordUrl(r.id)]);
+    r.sources_count, r.official_source_url, ownLicence, r.source_licence ?? null, iso(r.first_published_at)?.slice(0, 10) ?? null, iso(r.public_updated_at ?? r.published_at)?.slice(0, 10) ?? null, recordUrl(r.id)]);
   return { head, labels, data };
 }
 export function csvOf(t: { labels: string[]; data: unknown[][] }) {

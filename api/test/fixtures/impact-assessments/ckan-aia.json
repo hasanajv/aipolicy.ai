@@ -1,0 +1,478 @@
+{
+ "_fixture": "Saved sample response of the Open Government Portal CKAN API (package_search?fq=collection:aia), retrieved 18 Nov 2026 through the session proxy, trimmed: 4 of 40 datasets, fields reduced, descriptions shortened, catalogue contact e-mails and user ids removed. Source licence: Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).",
+ "help": "https://open.canada.ca/data/api/3/action/help_show?name=package_search",
+ "success": true,
+ "result": {
+  "count": 4,
+  "results": [
+   {
+    "id": "b8a34d1b-d27f-4506-973c-d2ea2f68c623",
+    "name": "b8a34d1b-d27f-4506-973c-d2ea2f68c623",
+    "type": "info",
+    "collection": "aia",
+    "title": "Algorithmic Impact Assessment - CBSA Traveller Compliance Indicator",
+    "title_translated": {
+     "en": "Algorithmic Impact Assessment - CBSA Traveller Compliance Indicator",
+     "fr": "Évaluation de l'incidence algorithmique - Indicateur de conformité de l'ASFC"
+    },
+    "notes_translated": {
+     "en": "Detailed results from the Algorithmic Impact Assessment (AIA) and Plain Language Summary of the \r\nPeer review and responses for the Traveller Compliance Indicator (TCI).   \r\n\r\nThe AIA is a questionnaire designed to help assess and mitigate the risks associated with deploying an \r\nautomated decision system. The AIA also helps identify the impact level of the automated decision \r\nsystem under the Directive on Automated Decision-Making. The Plain Language Summary is a \r\nsummary of the peer review and the CBSA’s responses to the peer review questions and comments. ",
+     "fr": "Résultats détaillés de l’évaluation de l’incidence algorithmique (EIA) et résumé en langage clair de \r\nl’examen par les pairs et réponses pour l’indicateur de conformité des voyageurs (ICV).   \r\n\r\nL’EIA est un questionnaire conçu pour aider à évaluer et à atténuer les risques associés au \r\ndéploiement d’un système décisionnel automatisé. L’EIA aide également à déterminer le niveau \r\nd’impact du système de décision automatisée en vertu de la Directive sur la prise de décisions \r\nautomatisée. Le résumé en langage clair est un résumé de l’examen par les pairs et des réponses de \r\nl’ASFC aux questions et aux commentaires de l’examen par les pairs. "
+    },
+    "org_title_at_publication": {
+     "en": "Canada Border Services Agency",
+     "fr": "Agence des services frontaliers du Canada"
+    },
+    "date_published": "2026-08-14 00:00:00",
+    "metadata_created": "2026-08-18T18:31:46.947525",
+    "metadata_modified": "2026-08-18T18:31:47.055039",
+    "license_id": "ca-ogl-lgo",
+    "license_title": "Open Government Licence - Canada",
+    "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+    "keywords": {
+     "en": [
+      "aia",
+      "algorithmic",
+      "automated decision making",
+      "algorithmic impact assessment",
+      "border",
+      "automation",
+      "TCI",
+      "traveller compliance",
+      "traveller compliance indicator"
+     ],
+     "fr": [
+      "EIA",
+      "algorithmique",
+      "prise de décision automatisée",
+      "évaluation de l’incidence algorithmique",
+      "frontière",
+      "automatisation",
+      "ICV",
+      "conformité des voyageurs",
+      "Indicateur de conformité des voyageurs"
+     ]
+    },
+    "program_page_url": {
+     "en": "",
+     "fr": ""
+    },
+    "jurisdiction": "federal",
+    "state": "active",
+    "organization": {
+     "name": "cbsa-asfc",
+     "title": "Canada Border Services Agency | Agence des services frontaliers du Canada"
+    },
+    "resources": [
+     {
+      "id": "b86afb9b-fa9f-4e2b-aa00-eaee5c897e32",
+      "name": "CBSA Traveller Compliance Indicator – Algorithmic Impact Assessment ",
+      "name_translated": {
+       "en": "CBSA Traveller Compliance Indicator – Algorithmic Impact Assessment ",
+       "fr": "Indicateur de conformité de l'ASFC  - Évaluation de l'incidence algorithmique  "
+      },
+      "format": "PDF",
+      "language": [
+       "en"
+      ],
+      "resource_type": "assessment",
+      "url": "/data/dataset/b8a34d1b-d27f-4506-973c-d2ea2f68c623/resource/b86afb9b-fa9f-4e2b-aa00-eaee5c897e32/download/cbsa-traveller-compliance-indicator-tci-algorithmic-impact-assessment-aia.pdf",
+      "date_published": "2026-08-14"
+     },
+     {
+      "id": "85a4f74e-52cd-407c-b8d4-c76d70c22f16",
+      "name": "Indicateur de conformité de l'ASFC  - Évaluation de l'incidence algorithmique  ",
+      "name_translated": {
+       "en": "Indicateur de conformité de l'ASFC  - Évaluation de l'incidence algorithmique  ",
+       "fr": "Indicateur de conformité de l'ASFC  - Évaluation de l'incidence algorithmique  "
+      },
+      "format": "PDF",
+      "language": [
+       "fr"
+      ],
+      "resource_type": "assessment",
+      "url": "/data/dataset/b8a34d1b-d27f-4506-973c-d2ea2f68c623/resource/85a4f74e-52cd-407c-b8d4-c76d70c22f16/download/indicateur-de-conformite-de-lasfc-evaluation-de-lincidence-algorithmique.pdf",
+      "date_published": "2026-08-14"
+     },
+     {
+      "id": "1456b0c8-b753-4457-ab2a-2326c605f9da",
+      "name": "CBSA Traveller Compliance Indicator (TCI) – Plain Language Summary of Peer Review and Responses",
+      "name_translated": {
+       "en": "CBSA Traveller Compliance Indicator (TCI) – Plain Language Summary of Peer Review and Responses",
+       "fr": "Indicateur de conformité des voyageurs (ICV) de l'ASFC – Résumé en langage clair de l'examen par les pairs et des réponses"
+      },
+      "format": "PDF",
+      "language": [
+       "en"
+      ],
+      "resource_type": "assessment",
+      "url": "/data/dataset/b8a34d1b-d27f-4506-973c-d2ea2f68c623/resource/1456b0c8-b753-4457-ab2a-2326c605f9da/download/cbsa-traveller-compliance-indicator-tci-plain-language-summary-of-peer-review-and-responses.pdf",
+      "date_published": "2026-08-14"
+     },
+     {
+      "id": "b49a3f3a-c2f1-49f2-b140-06c4426655a0",
+      "name": "Indicateur de conformité des voyageurs (ICV) de l'ASFC – Résumé en langage clair de l'examen par les pairs et des réponses",
+      "name_translated": {
+       "en": "Indicateur de conformité des voyageurs (ICV) de l'ASFC – Résumé en langage clair de l'examen par les pairs et des réponses",
+       "fr": "Indicateur de conformité des voyageurs (ICV) de l'ASFC – Résumé en langage clair de l'examen par les pairs et des réponses"
+      },
+      "format": "PDF",
+      "language": [
+       "fr"
+      ],
+      "resource_type": "assessment",
+      "url": "/data/dataset/b8a34d1b-d27f-4506-973c-d2ea2f68c623/resource/b49a3f3a-c2f1-49f2-b140-06c4426655a0/download/indicateur-de-conformite-des-voyageurs-icv-de-lasfc-resume-en-langage-clair-de-lexamen-par-les-p.pdf",
+      "date_published": "2026-08-14"
+     }
+    ]
+   },
+   {
+    "id": "380f8da2-a18e-4747-a29f-7775450b7283",
+    "name": "380f8da2-a18e-4747-a29f-7775450b7283",
+    "type": "info",
+    "collection": "aia",
+    "title": "Algorithmic Impact Assessment – Internal Activity and Access Monitoring",
+    "title_translated": {
+     "en": "Algorithmic Impact Assessment – Internal Activity and Access Monitoring",
+     "fr": "Évaluation de l’impact algorithmique - Surveillance de l’activité interne et des accès"
+    },
+    "notes_translated": {
+     "en": "The Internal Activity and Access Monitoring (IAAM) initiative aims to strengthen the integrity and oversight of information access within Employment and Social Development Canada (ESDC). This project involves the acquisition and implementation of an enterprise-wide monitoring solution designed to address audit recommendations and enhance investigative capabilities related to employee access and use of information in core departmental applications.\r\n\r\nThe solution will help reduce the time required to gather evidence, improve workload management through automated alert dissemination, and enable near real-time detection of potential misuse or wrongdoing. It is specifically configured to monitor application logs for predefined use cases involving inappropriate access or use of information.\r\n\r\nImportantly, the system is designed to ingest log data only from specific departmental applications",
+     "fr": "L’initiative de Surveillance de l’activité interne et des accès (SAIA) vise à renforcer l’intégrité et la surveillance de l’accès à l’information au sein d’Emploi et Développement social Canada (EDSC). Ce projet met en cause l’acquisition et la mise en œuvre d’une solution de surveillance à l’échelle de l’entreprise conçue pour répondre aux recommandations d’audit et améliorer les capacités d’enquête liées à l’accès des employés et à l’utilisation des renseignements dans les applications ministérielles de base.\r\n\r\nCette solution permettra de réduire le temps nécessaire à la collecte de preuves, d’améliorer la gestion de la charge de travail grâce à la diffusion automatisée d’alertes et de permettre la détection en temps quasi réel d’abus ou d’actes répréhensibles potentiels. Elle est précisément configurée pour surveiller les journaux d’application afin de détecter des cas d’utilisation "
+    },
+    "org_title_at_publication": {
+     "en": "Employment and Social Development Canada",
+     "fr": "Emploi et Développement social Canada"
+    },
+    "date_published": "2025-10-21 00:00:00",
+    "metadata_created": "2025-11-06T16:20:50.941921",
+    "metadata_modified": "2026-06-22T21:01:53.353821",
+    "license_id": "ca-ogl-lgo",
+    "license_title": "Open Government Licence - Canada",
+    "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+    "keywords": {
+     "en": [
+      "algorithmic impact assessment",
+      "AIA",
+      "Internal Activity",
+      "Access Monitoring"
+     ],
+     "fr": [
+      "évaluation d'impact algorithmique",
+      "EIA",
+      "Surveillance des accès",
+      "activité interne"
+     ]
+    },
+    "program_page_url": {
+     "en": "",
+     "fr": ""
+    },
+    "jurisdiction": "federal",
+    "state": "active",
+    "organization": {
+     "name": "esdc-edsc",
+     "title": "Employment and Social Development Canada | Emploi et Développement social Canada"
+    },
+    "resources": [
+     {
+      "id": "7b319e7b-9e9f-40d7-aeaf-489bfcd6435b",
+      "name": "IAAM-AIA_EN-2025-10-28",
+      "name_translated": {
+       "en": "IAAM-AIA_EN-2025-10-28",
+       "fr": "IAAM-AIA_EN-2025-10-28"
+      },
+      "format": "PDF",
+      "language": [
+       "en"
+      ],
+      "resource_type": "dataset",
+      "url": "/data/dataset/380f8da2-a18e-4747-a29f-7775450b7283/resource/7b319e7b-9e9f-40d7-aeaf-489bfcd6435b/download/iaam-aia_en-2025-10-28.pdf",
+      "date_published": ""
+     },
+     {
+      "id": "2abceb76-cfd4-4d54-b044-6456b78ae9a5",
+      "name": "IAAM-AIA_FR-2025-10-28",
+      "name_translated": {
+       "en": "IAAM-AIA_FR-2025-10-28",
+       "fr": "IAAM-AIA_FR-2025-10-28"
+      },
+      "format": "PDF",
+      "language": [
+       "fr"
+      ],
+      "resource_type": "dataset",
+      "url": "/data/dataset/380f8da2-a18e-4747-a29f-7775450b7283/resource/2abceb76-cfd4-4d54-b044-6456b78ae9a5/download/iaam-aia_fr-2025-10-28.pdf",
+      "date_published": ""
+     },
+     {
+      "id": "acd433a2-a9e5-446b-8ca6-051c94c0b097",
+      "name": "IAAM-AIA-2025-10-28",
+      "name_translated": {
+       "en": "IAAM-AIA-2025-10-28",
+       "fr": "IAAM-AIA-2025-10-28"
+      },
+      "format": "JSON",
+      "language": [
+       "en",
+       "fr"
+      ],
+      "resource_type": "dataset",
+      "url": "/data/dataset/380f8da2-a18e-4747-a29f-7775450b7283/resource/acd433a2-a9e5-446b-8ca6-051c94c0b097/download/iaam-aia-2025-10-28.json",
+      "date_published": ""
+     }
+    ]
+   },
+   {
+    "id": "1257e5c1-243f-4ab8-be42-e7433c8ebe70",
+    "name": "1257e5c1-243f-4ab8-be42-e7433c8ebe70",
+    "type": "info",
+    "collection": "aia",
+    "title": "Assessments - Passport Program Facial Recognition System",
+    "title_translated": {
+     "en": "Assessments - Passport Program Facial Recognition System",
+     "fr": "Évaluations - Système de reconnaissance faciale du Programme de passeport"
+    },
+    "notes_translated": {
+     "en": "The Passport Program uses facial recognition technology to support identity authentication, help detect fraud, and prevent passport and travel document issuance to ineligible applicants. \r\n\r\nThis page includes the results from the Algorithmic Impact Assessment (AIA), Gender-based Analysis Plus, and a Peer Review for the Passport Program Facial Recognition System.",
+     "fr": "Le Programme de passeport utilise la technologie de reconnaissance faciale pour faciliter l'authentification de l'identité, aider à détecter la fraude et empêcher la délivrance de passeports et de documents de voyage à des demandeurs non admissibles.\r\n\r\nCette page comprend les résultats de l'évaluation de l’incidence algorithmique (EIA), de l'analyse comparative entre les sexes Plus approfondie et d'un examen par les pairs du Système de reconnaissance faciale du Programme de passeport."
+    },
+    "org_title_at_publication": {
+     "en": "Immigration, Refugees and Citizenship Canada",
+     "fr": "Immigration, Réfugiés et Citoyenneté Canada"
+    },
+    "date_published": "2025-08-20 00:00:00",
+    "metadata_created": "2025-08-20T20:20:44.958115",
+    "metadata_modified": "2025-08-20T20:20:44.958120",
+    "license_id": "ca-ogl-lgo",
+    "license_title": "Open Government Licence - Canada",
+    "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+    "keywords": {
+     "en": [
+      "Algorithmic Impact Assessment",
+      "AIA",
+      "Automation",
+      "Passport",
+      "IRCC",
+      "GBA+",
+      "Gender-based Analysis Plus",
+      "GBA Plus",
+      "Peer Review",
+      "Facial recognition",
+      "FR"
+     ],
+     "fr": [
+      "Évaluation de l’incidence algorithmique",
+      "AIA",
+      "Automatisation",
+      "Passeport",
+      "IRCC",
+      "ACS+",
+      "Analyse comparative entre les sexes Plus",
+      "ACS Plus",
+      "Examen par les pairs",
+      "Reconnaissance faciale",
+      "RF"
+     ]
+    },
+    "program_page_url": {
+     "en": "",
+     "fr": ""
+    },
+    "jurisdiction": "federal",
+    "state": "active",
+    "organization": {
+     "name": "cic",
+     "title": "Immigration, Refugees and Citizenship Canada | Immigration, Réfugiés et Citoyenneté Canada"
+    },
+    "resources": [
+     {
+      "id": "9d45bfac-0e30-4f36-ae8e-b11c4ff9fda5",
+      "name": "Algorithmic Impact Assessment - Passport Program Facial Recognition System (English)",
+      "name_translated": {
+       "en": "Algorithmic Impact Assessment - Passport Program Facial Recognition System (English)",
+       "fr": "Évaluation d'incidence algorithmique - Système de reconnaissance faciale du programme de Passeport (anglais)"
+      },
+      "format": "PDF",
+      "language": [
+       "en"
+      ],
+      "resource_type": "assessment",
+      "url": "https://open.canada.ca/data/dataset/1257e5c1-243f-4ab8-be42-e7433c8ebe70/resource/9d45bfac-0e30-4f36-ae8e-b11c4ff9fda5/download/annex-a.-algorithmic-impact-assessment-facial-recognition-system-en.pdf",
+      "date_published": ""
+     },
+     {
+      "id": "bc604193-d419-45d7-818d-f4b76a41094e",
+      "name": "Algorithmic Impact Assessment - Passport Program Facial Recognition System (French)",
+      "name_translated": {
+       "en": "Algorithmic Impact Assessment - Passport Program Facial Recognition System (French)",
+       "fr": "Évaluation d'incidence algorithmique - Système de reconnaissance faciale du programme de Passeport (français)"
+      },
+      "format": "PDF",
+      "language": [
+       "fr"
+      ],
+      "resource_type": "assessment",
+      "url": "https://open.canada.ca/data/dataset/1257e5c1-243f-4ab8-be42-e7433c8ebe70/resource/bc604193-d419-45d7-818d-f4b76a41094e/download/annex-b.-resultats-de-levaluation-de-lincidence-algorithmique-pdf.pdf",
+      "date_published": ""
+     },
+     {
+      "id": "372b9016-5a9c-46a1-af95-fdc0ab3119c0",
+      "name": "Algorithmic Impact Assessment - Passport Program Facial Recognition System (bilingual)",
+      "name_translated": {
+       "en": "Algorithmic Impact Assessment - Passport Program Facial Recognition System (bilingual)",
+       "fr": "Évaluation d'incidence algorithmique - Système de reconnaissance faciale du programme de Passeport (bilingue)"
+      },
+      "format": "JSON",
+      "language": [
+       "en",
+       "fr"
+      ],
+      "resource_type": "assessment",
+      "url": "https://open.canada.ca/data/dataset/1257e5c1-243f-4ab8-be42-e7433c8ebe70/resource/372b9016-5a9c-46a1-af95-fdc0ab3119c0/download/algorithmic-impact-assessment-passport-program-facial-recognition-system-bilingual.json",
+      "date_published": ""
+     },
+     {
+      "id": "034ed718-1364-413b-84d1-1d82d080015e",
+      "name": "Gender-based Analysis Plus - Passport Program Facial Recognition System (English)",
+      "name_translated": {
+       "en": "Gender-based Analysis Plus - Passport Program Facial Recognition System (English)",
+       "fr": "Analyse comparative entre les sexes plus - Pour le système de reconnaissance faciale du Programme de passeport (anglais)"
+      },
+      "format": "PDF",
+      "language": [
+       "en"
+      ],
+      "resource_type": "assessment",
+      "url": "https://open.canada.ca/data/dataset/1257e5c1-243f-4ab8-be42-e7433c8ebe70/resource/034ed718-1364-413b-84d1-1d82d080015e/download/summary-for-publication-passport-facial-recognition-system-gba-plus.pdf",
+      "date_published": ""
+     },
+     {
+      "id": "17389218-1d1a-4292-b29b-b001a605b105",
+      "name": "Gender-based Analysis Plus - Passport Program Facial Recognition System (French)",
+      "name_translated": {
+       "en": "Gender-based Analysis Plus - Passport Program Facial Recognition System (French)",
+       "fr": "Analyse comparative entre les sexes plus - Pour le système de reconnaissance faciale du Programme de passeport (français)"
+      },
+      "format": "PDF",
+      "language": [
+       "fr"
+      ],
+      "resource_type": "assessment",
+      "url": "https://open.canada.ca/data/dataset/1257e5c1-243f-4ab8-be42-e7433c8ebe70/resource/17389218-1d1a-4292-b29b-b001a605b105/download/analyse-comparative-entre-les-sexes-plus-pour-le-systeme-de-reconnaissance-faciale-du-programme-.pdf",
+      "date_published": ""
+     }
+    ]
+   },
+   {
+    "id": "5423054a-093c-4239-85be-fa0b36ae0b2e",
+    "name": "5423054a-093c-4239-85be-fa0b36ae0b2e",
+    "type": "info",
+    "collection": "aia",
+    "title": "Algorithmic Impact Assessment",
+    "title_translated": {
+     "fr": "Évaluation d'incidence algorithmique",
+     "en": "Algorithmic Impact Assessment"
+    },
+    "notes_translated": {
+     "fr": "L’outil d’évaluation de l’incidence algorithmique (ÉIA) est un outil d’évaluation des risques obligatoire destiné à soutenir la Directive sur la prise de décisions automatisée du Conseil du Trésor. L’outil est un questionnaire qui détermine le niveau d’incidence d’un système de décision automatisé. Il est composé de questions sur les risques et sur les mesures d'atténuation. Les notes d’évaluation sont fondées sur de nombreux facteurs, y compris la conception des systèmes, l’algorithme, le type de décision, l’incidence et les données.\r\n\r\nL’ÉIA est un questionnaire qui a été élaboré sur la base des meilleures pratiques en consultation avec les parties prenantes internes et externes. L’ÉIA a été développée de façon ouverte et est disponible pour le partage et la réutilisation sous une licence ouverte.  Son [dépôt de code source](https://github.com/canada-ca/aia-eia-js) est publiquement acc",
+     "en": "The Algorithmic Impact Assessment (AIA) is a mandatory risk assessment tool intended to support the Treasury Board’s Directive on Automated Decision-Making. The tool is a questionnaire that determines the impact level of an automated decision-system. It is composed of risk and mitigation questions. Assessment scores are based on many factors including systems design, algorithm, decision type, impact and data.\r\n\r\nThe AIA was developed based on best practices in consultation with both internal and external stakeholders. It was developed in the open, and is available to the public for sharing and re-use under an open license. Its [source code repository](https://github.com/canada-ca/aia-eia-js) is publicly available."
+    },
+    "org_title_at_publication": {
+     "fr": "Secrétariat du Conseil du Trésor du Canada",
+     "en": "Treasury Board of Canada Secretariat"
+    },
+    "date_published": "2019-03-08 00:00:00",
+    "metadata_created": "2020-01-30T16:20:50.572568",
+    "metadata_modified": "2024-11-21T01:26:00.981426",
+    "license_id": "ca-ogl-lgo",
+    "license_title": "Open Government Licence - Canada",
+    "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+    "keywords": {
+     "fr": [
+      "EIA",
+      "IA",
+      "Intelligence artificielle"
+     ],
+     "en": [
+      "AIA",
+      "AI",
+      "Artificial Intelligence"
+     ]
+    },
+    "program_page_url": {
+     "fr": "https://www.canada.ca/fr/gouvernement/systeme/gouvernement-numerique/innovations-gouvernementales-numeriques/utilisation-responsable-ai/evaluation-incidence-algorithmique.html",
+     "en": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/algorithmic-impact-assessment.html"
+    },
+    "jurisdiction": "federal",
+    "state": "active",
+    "organization": {
+     "name": "tbs-sct",
+     "title": "Treasury Board of Canada Secretariat | Secrétariat du Conseil du Trésor du Canada"
+    },
+    "resources": [
+     {
+      "id": "7381144a-8e88-4d74-b83b-746c13de4093",
+      "name": "Algorithmic Impact Assessment",
+      "name_translated": {
+       "fr": "Évaluation de l'Incidence Algorithmique (anglais)",
+       "en": "Algorithmic Impact Assessment"
+      },
+      "format": "HTML",
+      "language": [
+       "en"
+      ],
+      "resource_type": "tool",
+      "url": "https://open.canada.ca/aia-eia-js/?lang=en",
+      "date_published": ""
+     },
+     {
+      "id": "d2c32f77-b601-46af-a2a7-46bc2ec97c09",
+      "name": "Algorithmic Impact Assessment (French)",
+      "name_translated": {
+       "fr": "Évaluation de l'Incidence Algorithmique",
+       "en": "Algorithmic Impact Assessment (French)"
+      },
+      "format": "HTML",
+      "language": [
+       "fr"
+      ],
+      "resource_type": "tool",
+      "url": "https://open.canada.ca/aia-eia-js/?lang=fr",
+      "date_published": ""
+     },
+     {
+      "id": "b3bcac90-e633-4c90-9bec-d2bb7202c2c2",
+      "name": "Algorithmic Impact Assessment (Old)",
+      "name_translated": {
+       "fr": "Évaluation d'impact algorithmique (Ancien)",
+       "en": "Algorithmic Impact Assessment (Old)"
+      },
+      "format": "XLS",
+      "language": [
+       "en"
+      ],
+      "resource_type": "tool",
+      "url": "https://open.canada.ca/data/dataset/5423054a-093c-4239-85be-fa0b36ae0b2e/resource/b3bcac90-e633-4c90-9bec-d2bb7202c2c2/download/aiaen.xlsx",
+      "date_published": ""
+     },
+     {
+      "id": "8d68b5a3-5e61-4e94-9d48-8dc63b6e1ba6",
+      "name": "Algorithmic Impact Assessment (Old)",
+      "name_translated": {
+       "fr": "Évaluation d'impact algorithmique (Ancien)",
+       "en": "Algorithmic Impact Assessment (Old)"
+      },
+      "format": "XLS",
+      "language": [
+       "fr"
+      ],
+      "resource_type": "tool",
+      "url": "https://open.canada.ca/data/dataset/5423054a-093c-4239-85be-fa0b36ae0b2e/resource/8d68b5a3-5e61-4e94-9d48-8dc63b6e1ba6/download/aia-en-fr.xlsx",
+      "date_published": ""
+     }
+    ]
+   }
+  ]
+ }
+}

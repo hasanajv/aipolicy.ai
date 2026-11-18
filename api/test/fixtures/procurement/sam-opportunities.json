@@ -1,0 +1,47 @@
+{
+  "_fixture": "CONSTRUCTED sample in the documented shape of the SAM.gov Get Opportunities Public API v2 (opportunitiesData). Not a saved response: no api.data.gov key exists in this sandbox. Every value is a sample; points of contact are a placeholder that the connector must never read. SAM.gov data: US government work, public domain (17 U.S.C. 105).",
+  "totalRecords": 3,
+  "limit": 100,
+  "offset": 0,
+  "opportunitiesData": [
+    {
+      "noticeId": "sample0000000000000000000000000a1",
+      "title": "Artificial intelligence document triage service (sample)",
+      "solicitationNumber": "SAMPLE-AI-0001",
+      "fullParentPathName": "SAMPLE DEPARTMENT.SAMPLE AGENCY.SAMPLE CONTRACTING OFFICE",
+      "postedDate": "2026-11-12",
+      "type": "Award Notice",
+      "baseType": "Award Notice",
+      "naicsCode": "541511",
+      "classificationCode": "DA01",
+      "active": "Yes",
+      "award": { "date": "2026-11-10", "number": "SAMPLE-AWARD-0001", "amount": "250000.00", "awardee": { "name": "Sample Analytics LLC" } },
+      "pointOfContact": [{ "fullName": "Placeholder Person", "email": "placeholder@example.invalid" }],
+      "uiLink": "https://sam.gov/opp/sample0000000000000000000000000a1/view"
+    },
+    {
+      "noticeId": "sample0000000000000000000000000b2",
+      "title": "Machine learning model for maintenance forecasting (sample)",
+      "solicitationNumber": "SAMPLE-ML-0002",
+      "fullParentPathName": "SAMPLE DEPARTMENT.SAMPLE AGENCY",
+      "postedDate": "2026-11-14",
+      "type": "Solicitation",
+      "naicsCode": "541715",
+      "responseDeadLine": "2026-12-15T17:00:00-05:00",
+      "active": "Yes",
+      "award": null,
+      "uiLink": "https://sam.gov/opp/sample0000000000000000000000000b2/view"
+    },
+    {
+      "noticeId": "sample0000000000000000000000000c3",
+      "title": "Janitorial services (sample)",
+      "solicitationNumber": "SAMPLE-JAN-0003",
+      "fullParentPathName": "SAMPLE DEPARTMENT",
+      "postedDate": "2026-11-15",
+      "type": "Solicitation",
+      "naicsCode": "561720",
+      "active": "Yes",
+      "uiLink": "https://sam.gov/opp/sample0000000000000000000000000c3/view"
+    }
+  ]
+}

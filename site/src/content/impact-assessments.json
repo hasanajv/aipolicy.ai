@@ -1,0 +1,60 @@
+{
+  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.12 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "common": {
+    "titleSuffix": "AI Impact Assessment Registry — aipolicy",
+    "name": "AI Impact Assessment Registry",
+    "inDevelopment": "In development",
+    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
+    "devNote": "The registry is in development. It lists only assessments that a person has checked against their sources and published. It is not a complete list.",
+    "methodologyLink": "How the registry is built",
+    "notProofNote": "An assessment documents what an organisation examined. It does not show that the system is lawful, safe, fair or compliant.",
+    "notCompletedNote": "Not stated as completed: the sources do not show a completed assessment.",
+    "levelNote": "The level is shown as the document states it. It is never computed or inferred.",
+    "offline": "The registry could not be loaded. Please try again later.",
+    "empty": "No assessment has been published yet. Records appear here once a person has checked them against their sources."
+  },
+  "explorer": {
+    "pageTitle": "AI Impact Assessment Registry — aipolicy",
+    "title": "AI Impact Assessment Registry",
+    "lede": "Algorithmic and AI impact assessments, fundamental-rights impact assessments, DPIAs about AI systems and other assessments that public bodies publish or refer to — who assessed which system, under which framework, whether it is completed and published, and what the document covers.",
+    "description": "Impact assessments of AI and algorithmic systems, with their framework, completion, availability and contents, each with its source. In development.",
+    "searchLabel": "Search the registry",
+    "searchPlaceholder": "Organisation, system or document",
+    "filters": { "type": "Kind of assessment", "framework": "Legal framework", "completion": "Completion", "availability": "Public availability", "country": "Country", "all": "All" },
+    "columns": { "assessment": "Assessment", "type": "Kind", "organisation": "Organisation", "completion": "Completion", "availability": "Availability", "country": "Country", "date": "Date" },
+    "count": "{n} published records",
+    "download": "Download (CSV, Excel) — free reader account",
+    "standingNote": "Every record shows whether a source states that the assessment was completed and whether the document is published. An assessment is not proof that a system is lawful, safe or fair; levels and conclusions are shown only as the documents state them."
+  },
+  "record": {
+    "title": "Impact assessment",
+    "lede": "One assessment, with the organisation and the system, its framework, its completion and availability, what the document covers, and its sources.",
+    "fields": {
+      "type": "Kind of assessment", "framework": "Legal framework", "frameworkDetail": "Framework as named in the document", "completion": "Completion", "assessed": "Assessment date", "published": "Publication date",
+      "organisation": "Organisation responsible for the system", "author": "Author of the assessment", "reviewer": "Independent reviewer", "system": "System assessed",
+      "document": "Document", "availability": "Public availability", "level": "Risk or impact level (as stated)", "scheme": "Scale", "conclusion": "Conclusion (quoted from the document)",
+      "sector": "Sector", "statusAsOf": "Status as of"
+    },
+    "contents": "What the document covers",
+    "contentNames": { "risks": "Risks assessed", "affected_groups": "Affected groups", "consultation": "Consultation", "mitigation": "Mitigation measures", "oversight": "Human oversight", "monitoring": "Monitoring" },
+    "notStated": "Not stated in the documents consulted. This does not mean the organisation did not consider it.",
+    "sources": "Sources", "official": "Official source", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
+    "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
+  },
+  "methodology": {
+    "pageTitle": "Methodology — AI Impact Assessment Registry — aipolicy",
+    "title": "How the registry is built",
+    "lede": "What one record is, where the records come from, how they are checked, and what completion, availability and levels mean.",
+    "sections": [
+      { "h": "What it is", "p": "A record of impact assessments of AI and algorithmic systems: algorithmic impact assessments, fundamental-rights impact assessments, data protection and privacy impact assessments about AI systems, equality and human-rights assessments, public-sector AI risk assessments, conformity documentation, independent audits and accountability reports. One record is one assessment: the organisation, the system, the framework, whether it is completed and published, and what the document covers." },
+      { "h": "An assessment is not proof", "p": "An assessment documents what an organisation examined. Its existence does not show that a system is lawful, safe, fair or compliant, and the registry never says so. Where a document reaches a conclusion, the record quotes it, with its source." },
+      { "h": "Planned is not completed", "p": "A planned or required assessment is not a completed one. A record shows an assessment as completed only where a source cited on the record states it. An assessment date, a level and a conclusion are shown only for completed assessments." },
+      { "h": "Levels are never inferred", "p": "A risk or impact level is shown only as the document states it, with the document as its source. It is never computed from questionnaire answers or inferred from other facts. Levels from different frameworks are not comparable." },
+      { "h": "What the document covers", "p": "For risks assessed, affected groups, consultation, mitigation, human oversight and monitoring, a record either quotes the document, with its source, or says that the documents consulted do not address it. Nothing is inferred. “Not stated” describes the document, not what the organisation did." },
+      { "h": "Where the records come from", "p": "From free public sources only: algorithm registers that state assessments (for example in the Netherlands, the United Kingdom, the United States, Canada and France) and Canada’s Open Government Portal, where federal institutions publish their Algorithmic Impact Assessments. Candidates are selected by written rules, without AI. Paid databases are not used." },
+      { "h": "How a record is checked", "p": "Every candidate is checked by a person against its sources, completed and published. Nothing is published automatically. Links to a system in the Algorithm Register or to a procurement record are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them." },
+      { "h": "What it is not", "p": "It is not a complete list of AI impact assessments: most are not published, and many registers only say that one exists. A country or organisation with more records is not necessarily one that assesses more. The registry does not evaluate the quality of the assessments or verify that the measures they describe were taken." },
+      { "h": "Licence and citation", "p": "aipolicy's own work in the registry (summaries, classifications, structure and codebook) is available under CC BY 4.0. Assessment documents remain their publishers' and keep their own terms." }
+    ]
+  }
+}

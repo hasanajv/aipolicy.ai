@@ -168,7 +168,7 @@ export async function conditionalFor(db: Db, url: string, root = storageRoot()):
 
 // ------------------------------------------------------------------ storage report (admin)
 /** Sizes under the storage root, by sub-directory (walk capped; `complete` false when the cap was reached). */
-function diskUsage(root: string, cap = 200_000) {
+export function diskUsage(root: string, cap = 200_000) {
   const out: { dir: string; files: number; bytes: number; complete: boolean }[] = [];
   let entries: fs.Dirent[] = [];
   try { entries = fs.readdirSync(root, { withFileTypes: true }); } catch { return out; }

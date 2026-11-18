@@ -7,6 +7,7 @@ const show = (d, v) => {
   if (d.type === 'boolean') return v ? 'On' : 'Off';
   if (d.type === 'enum') return d.options.find((o) => o.value === v)?.label ?? String(v);
   if (d.type === 'email_list') return v.length ? v.join(', ') : 'Nobody';
+  if (d.type === 'text') return v ? String(v) : 'Not set';
   return String(v);
 };
 const showAny = (v) => (v == null ? '—' : Array.isArray(v) ? (v.length ? v.join(', ') : 'none') : typeof v === 'boolean' ? (v ? 'On' : 'Off') : typeof v === 'object' ? Object.entries(v).map(([k, x]) => `${k}: ${x}`).join(', ') : String(v));
@@ -49,8 +50,10 @@ function EditSetting({ d, onClose, onSaved }) {
         {d.type === 'boolean' ? <label class="row" style="gap:8px"><input type="checkbox" checked={!!v} onChange={(e) => setV(e.currentTarget.checked)} />{v ? 'On' : 'Off'}</label>
           : d.type === 'enum' ? <select class="select" value={v} onChange={(e) => setV(e.currentTarget.value)}>{d.options.map((o) => <option value={o.value}>{o.label}</option>)}</select>
           : d.type === 'integer' ? <input class="input" type="number" min={d.min} max={d.max} step="1" value={v} onInput={(e) => setV(e.currentTarget.value)} />
+          : d.type === 'text' ? <input class="input" value={v} maxLength={d.maxLength} placeholder={d.placeholder} spellcheck={false} onInput={(e) => setV(e.currentTarget.value)} />
           : <input class="input" value={v} placeholder="name@example.org, …" onInput={(e) => setV(e.currentTarget.value)} />}
       </Field>
+      {d.envOverride && <div class="notice notice--warn"><Icon name="alert" size={18} /><span>The server environment sets this value ({d.envVar}), and the environment always wins: a value saved here is kept but not used.</span></div>}
       <Field label="Reason (optional)" hint="Kept with the change in the history."><input class="input" maxLength={300} value={reason} onInput={(e) => setReason(e.currentTarget.value)} /></Field>
       {err && <div class="notice notice--red"><Icon name="alert" size={18} />{err}</div>}
     </Dialog>
@@ -76,6 +79,20 @@ function SetSecret({ s, onClose, onSaved }) {
       <Field label="Value"><input class="input" type="password" autocomplete="off" spellcheck={false} value={v} onInput={(e) => setV(e.currentTarget.value)} /></Field>
       {err && <div class="notice notice--red"><Icon name="alert" size={18} />{err}</div>}
     </Dialog>
+  );
+}
+
+/** WhatsApp sign-in at a glance: switched on or off, and which of the four values are still missing (never a value). */
+function WhatsAppStatus({ w }) {
+  const missing = [!w.present.phoneNumberId && 'phone number ID', !w.present.templateName && 'template name', !w.present.accessToken && 'access token (Secrets, below)'].filter(Boolean);
+  const tone = w.ready ? 'notice--ok' : w.enabled ? 'notice--warn' : 'notice--info';
+  return (
+    <div class="card__pad" style="padding-bottom:0">
+      <div class={`notice ${tone}`} role="status" data-whatsapp-status={w.ready ? 'on' : w.enabled ? 'incomplete' : 'off'}><Icon name={w.ready ? 'check' : 'info'} size={18} />
+        <span>{w.ready ? <><strong>WhatsApp sign-in is on.</strong> Readers see “Continue with WhatsApp” on the sign-in page.</>
+          : w.enabled ? <><strong>WhatsApp sign-in is switched on but not complete</strong>, so the site still offers e-mail only. Missing: {missing.join(', ')}.</>
+          : <><strong>WhatsApp sign-in is switched off.</strong> {missing.length ? `Still to fill in before switching it on: ${missing.join(', ')}.` : 'Everything is filled in; switch it on below when you are ready.'} Step-by-step guide: docs/WHATSAPP-SETUP.md.</>}</span></div>
+    </div>
   );
 }
 
@@ -148,13 +165,14 @@ export default function Config() {
       {groups.map((g) => (
         <section class="card" aria-label={g}>
           <div class="card__head"><h2>{g}</h2></div>
+          {g === 'Reader sign-in' && data.whatsapp && <WhatsAppStatus w={data.whatsapp} />}
           <div class="table-wrap" tabIndex={0} role="region" aria-label={`${g} — scroll sideways for more`}>
             <table class="t">
               <thead><tr><th>Setting</th><th>Value</th><th>Who may change</th><th>Last change</th><th><span class="sr">Actions</span></th></tr></thead>
               <tbody>{data.settings.filter((s) => s.group === g).map((s) => (
                 <tr>
                   <td><strong>{s.label}</strong><div class="muted" style="font-size:12.5px">{s.help}</div><div class="muted" style="font-size:12.5px">Used by: {s.usedBy}</div></td>
-                  <td>{show(s, s.value)}{s.isDefault && <span class="pill pill--off" style="margin-left:6px">Default</span>}</td>
+                  <td>{show(s, s.value)}{s.isDefault && <span class="pill pill--off" style="margin-left:6px">Default</span>}{s.envOverride && <span class="pill pill--work" style="margin-left:6px" title={`Set in the server environment (${s.envVar}); the environment wins`}>Server value in use</span>}</td>
                   <td class="muted">{s.editBy === 'super_admin' ? 'Super Administrator' : 'Administrators'}</td>
                   <td class="muted">{s.updatedAt ? <>{s.updatedBy}<br />{fmtDateTime(s.updatedAt)}</> : '—'}</td>
                   <td style="text-align:right; white-space:nowrap"><Button size="sm" variant="ghost" onClick={() => setHist(s)}>History</Button>{s.canEdit && <Button size="sm" onClick={() => setEdit(s)}>Change</Button>}</td>

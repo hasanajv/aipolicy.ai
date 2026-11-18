@@ -52,9 +52,11 @@ import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './
 import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
 import Review from './pages/core/Review.jsx';
+import Health from './pages/core/Health.jsx';
 import Changes from './pages/core/Changes.jsx';
 import Quality from './pages/core/Quality.jsx';
 import Coverage from './pages/core/Coverage.jsx';
+import Duplicates from './pages/core/Duplicates.jsx';
 import Suggestions, { SuggestionDetail } from './pages/core/Suggestions.jsx';
 import ObservatoryArea from './pages/observatory/index.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
@@ -302,15 +304,16 @@ function App() {
   else if (top === 'databases') page = can('automation') ? <Databases /> : <NotAllowed />;
   else if (top === 'incident-map') page = can('incidents') ? <IncidentArea sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;
   else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : <HubPage sub={id} item={route.split('/')[3]} me={me} />;
-  else if (top === 'experiments') page = !can('experiments') ? <NotAllowed /> : id ? <ExperimentDetail key={id} id={id} me={me} /> : <Experiments />;
+  else if (top === 'experiments') page = !can('experiments') ? <NotAllowed /> : id ? <ExperimentDetail key={id} id={id} me={me} /> : <Experiments me={me} />;
   else if (top === 'engagements') page = !can('advisory') ? <NotAllowed /> : id ? <EngagementDetail id={id} me={me} /> : <Engagements me={me} />;
   else if (top === 'firewall') page = can('firewall') ? <Firewall /> : <NotAllowed />;
   else if (top === 'sources') page = !can('sources') ? <NotAllowed /> : id ? <RegistrySourceDetail key={id} id={decodeURIComponent(id)} /> : <AllSources />;
   else if (top === 'datasets') page = can('datasets') ? <Datasets /> : <NotAllowed />;
   else if (top === 'entities') page = !can('sources') ? <NotAllowed /> : id ? <EntityDetail key={id} id={decodeURIComponent(id)} /> : <Entities />;
   else if (top === 'entity-review') page = can('sources') ? <EntityReview /> : <NotAllowed />;
+  else if (top === 'duplicates') page = can('sources') ? <Duplicates key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;
   else if (top === 'evidence') page = !can('sources') ? <NotAllowed /> : id ? <EvidenceDocument key={id} id={decodeURIComponent(id)} /> : <Evidence />;
-  else if (top === 'review') page = <Review />;
+  else if (top === 'review') page = <Review me={me} />;
   else if (top === 'changes') page = can('sources') ? <Changes key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;
   else if (top === 'observatory') { const [, , slug, sub, item] = route.split('/'); page = can('observatories') ? <ObservatoryArea key={`${slug}/${sub}/${item}`} slug={slug} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;
@@ -319,6 +322,7 @@ function App() {
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
   else if (top === 'config') page = can('config') ? <Config me={me} /> : <NotAllowed />;
+  else if (top === 'system-health') page = can('health') ? <Health /> : <NotAllowed />;
   else if (top === 'activity') page = can('activity') ? <Activity me={me} /> : <NotAllowed />;
   else if (top === 'account') page = <Account me={me} onChange={setMe} />;
   else page = <div class="card card__pad"><h1 style="font-size:20px">Page not found</h1><p><a href="#/">Back to Home</a></p></div>;

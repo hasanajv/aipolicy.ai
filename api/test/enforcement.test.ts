@@ -100,13 +100,15 @@ describe('the publication rule: a person, never a system', () => {
     expect(list.total).toBe(1);
     expect(list.facets.procedural_status.find((f: any) => f.code === 'final_decision').n).toBe(1);
     expect((await ctx.call('GET', '/v1/enforcement/records?procedural_status=nonsense')).status).toBe(400);
-    expect(((await (await ctx.call('GET', '/v1/enforcement/meta')).json()) as any).wording).toBe('draft');
+    expect(((await (await ctx.call('GET', '/v1/enforcement/meta')).json()) as any).wording).toBe('approved');   // owner's instruction of 18 Nov 2026, evening
     expect((await ctx.callAnon('GET', '/v1/enforcement/export.csv')).status).toBe(401);   // reader-account gate
     const csv = await ctx.call('GET', '/v1/enforcement/export.csv');
     expect(csv.status).toBe(200);
     expect(await csv.text()).toContain(id);
     expect((await ctx.call('GET', '/v1/enforcement/export.xlsx')).status).toBe(200);
-    expect((await ctx.db.query(`SELECT database FROM reader_downloads WHERE database = 'enforcement'`)).rows.length).toBe(2);
+    const json = await (await ctx.call('GET', '/v1/enforcement/export.json')).json() as any;
+    expect(json.records.find((x: any) => x.id === id)).toMatchObject({ licence: 'CC BY 4.0' });
+    expect((await ctx.db.query(`SELECT database FROM reader_downloads WHERE database = 'enforcement'`)).rows.length).toBe(3);
     // search index: published only
     expect((await ctx.db.query(`SELECT doc_id FROM search_documents WHERE doc_type = 'enforcement'`)).rows).toEqual([{ doc_id: id }]);
     expect((await syncSearch(ctx.db)).reconciliation.every((r) => r.ok)).toBe(true);
@@ -126,7 +128,7 @@ describe('the publication rule: a person, never a system', () => {
 
   it('a planned dataset has no public routes (the rollback switch)', async () => {
     const ctx = await setup();
-    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned' WHERE id = 'enforcement'`);
+    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'enforcement'`);
     expect((await ctx.call('GET', '/v1/enforcement/meta')).status).toBe(404);
   });
 });

@@ -8,6 +8,8 @@
 //   GET /changes       the public list of changes of published records
 //   GET /export.csv    the published records (filters as /records) — needs a free reader account (account/downloads.ts)
 //   GET /export.xlsx   the same as Excel, with a Read me and a Codebook sheet — needs a reader account
+//   GET /export.json   the same as JSON, with licence and citation — needs a reader account
+//   Every export has two licence columns per record: aipolicy's work (CC BY 4.0) and the source content (its own terms).
 //
 // THE PUBLICATION RULE is enforced in modules/observatory/public.ts (PUB in every WHERE clause). A dataset that is still
 // 'planned' in ds_datasets answers 404 everywhere (the rollback of every M3.x milestone).
@@ -81,8 +83,10 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
     if (!(await hit(db, deps.cfg.hashSecret, `${d.dataset}-export`, c.get('clientKey'), 30, 10))) return { error: c.json({ error: 'rate_limited' }, 429) };
     const { ds, facts } = await clock();
     const b = buildWhere(d, q);
-    const t = await exportRows(db, d, b.where, b.params, recordUrl(ds));
     const terms = await datasetTerms(db, d.dataset, { facts });
+    // Per record: aipolicy's own work under the dataset's licence; the source content keeps its own (exportRows).
+    const own = terms.licence ? (terms.licence.id === 'CC-BY-4.0' ? 'CC BY 4.0' : terms.licence.name ?? terms.licence.id) : null;
+    const t = await exportRows(db, d, b.where, b.params, recordUrl(ds), own);
     const link = licenceLink(terms.licence);
     if (link) c.header('Link', link);
     c.header('X-Content-Type-Options', 'nosniff');
@@ -95,6 +99,14 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
     c.header('Content-Type', 'text/csv; charset=utf-8');
     c.header('Content-Disposition', `attachment; filename="aipolicy-ai-${d.dataset}-${new Date().toISOString().slice(0, 10)}.csv"`);
     return c.body(csvOf(x.t!));
+  });
+  // The same records as JSON (as /v1/intel/export.json): licence and citation at the top, one object per record.
+  app.get('/export.json', async (c) => {
+    const x = await exportOf(c);
+    if (x.error) return x.error;
+    c.header('Content-Disposition', `attachment; filename="aipolicy-ai-${d.dataset}-${new Date().toISOString().slice(0, 10)}.json"`);
+    return c.json({ dataset: d.dataset, name: x.ds!.name, exported_at: new Date().toISOString(), total: x.t!.data.length, licence: x.terms!.licence, citation: x.terms!.citation,
+      fields: x.t!.head.map((name, i) => ({ name, label: x.t!.labels[i] })), records: x.t!.data.map((r) => Object.fromEntries(x.t!.head.map((h, i) => [h, r[i] ?? null]))) });
   });
   app.get('/export.xlsx', async (c) => {
     const x = await exportOf(c);

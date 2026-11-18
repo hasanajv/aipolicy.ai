@@ -15,11 +15,13 @@ import { entitiesDemo } from './demo-entities.js';
 import { recordsDemo } from './demo-records.js';
 import { lawReviewDemo } from './demo-law-review.js';
 import { changesDemo } from './demo-changes.js';
+import { duplicatesDemo } from './demo-duplicates.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
 import { coverageDemo } from './demo-coverage.js';
 import { AREAS, ROLE_CAPABILITIES, MATRIX } from './demo-roles.js';
 import { configDemo } from './demo-config.js';
+import { controlDemo } from './demo-control.js';
 
 // The seven-role matrix (M6.6) is generated from the API's permission table: demo-roles.js.
 const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
@@ -244,6 +246,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (p === '/roles') { if (!can('team')) return bad(403, 'not_allowed'); return ok({ ...MATRIX, canAssign: me.accountRole === 'super_admin' }); }
   const cfgOut = configDemo({ method, p, seg, body, me, can, ok, bad, log });
   if (cfgOut) return cfgOut;
+  const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)
+  if (ctlOut) return ctlOut;
   // --- Databases: updates (sample state of the three databases; "Run now" only queues a sample run)
   if (seg[0] === 'automation' && seg[1] === 'databases') {
     if (!can('automation')) return bad(403, 'not_allowed');
@@ -285,11 +289,13 @@ export async function request(method, path, body, { file = false, text = false, 
   if (obs) return obs;
   const chg = changesDemo({ method, seg, body, me, can, ok, bad, log });   // change detection and legal timeline (sample data)
   if (chg) return chg;
+  const dup = duplicatesDemo({ method, seg, q, body, me, can, ok, bad, log });   // duplicate review (sample data)
+  if (dup) return dup;
   const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
   if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });
   if (jb) return jb;
-  const rec = recordsDemo({ method, seg, q, can, ok, bad, log });   // record panels, Review, Data quality (sample data)
+  const rec = recordsDemo({ method, seg, q, body, me, team, canEdit: (ROLE_CAPABILITIES[me.accountRole] ?? []).includes('dashboard:edit'), can, ok, bad, log });   // record panels, Review, Data quality (sample data)
   if (rec) return rec;
   const cov = coverageDemo({ method, p, seg, q, body, can, ok, bad, log, file: (o) => ({ ok: true, status: 200, ...o }) });   // suggested sources and coverage (sample data)
   if (cov) return cov;

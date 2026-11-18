@@ -1,10 +1,14 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.8 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1): listed like the existing databases (Intelligence Hub panel, navigation, sitemap, indexed). Changelog v1.13.0. The texts are the drafts unchanged; only the draft banner was removed and the panel labels added.",
+  "panel": {
+    "tag": "P",
+    "kicker": "Database · In development",
+    "figures": { "records": "Records published", "countries": "Countries" }
+  },
   "common": {
     "titleSuffix": "AI Procurement & Vendor Database — aipolicy",
     "name": "AI Procurement & Vendor Database",
     "inDevelopment": "In development",
-    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
     "devNote": "The database is in development. It lists only procurement records that a person has checked against their sources and published. It is not a complete list.",
     "methodologyLink": "How the database is built",
     "tenderNote": "A tender, not an award: no supplier has been chosen.",
@@ -23,7 +27,10 @@
     "filters": { "stage": "Stage", "technology": "AI technology", "sector": "Sector", "use": "Use of the system", "country": "Country", "all": "All" },
     "columns": { "procurement": "Procurement", "stage": "Stage", "authority": "Authority", "supplier": "Supplier", "value": "Value", "country": "Country", "date": "Date" },
     "count": "{n} published records",
-    "download": "Download (CSV, Excel) — free reader account",
+    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "useTitle": "Use the data",
+    "formats": { "csv": "Download as CSV", "xlsx": "Download as Excel", "json": "Download as JSON" },
+    "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the licence of the source content, as its publisher states it.",
     "standingNote": "Every record shows its stage. A tender is not an award; an award is not a deployment; a supplier is not necessarily the developer of the model. Values are shown with their kind (estimated, awarded, contract total, amount obligated) and are not added up."
   },
   "record": {
@@ -39,7 +46,7 @@
     "clauses": "Clauses disclosed in the documents",
     "clauseNames": { "oversight": "Human oversight", "audit": "Audit rights", "transparency": "Transparency", "data_protection": "Data protection", "accountability": "Accountability" },
     "notDisclosed": "Not disclosed in the documents consulted. This does not mean the contract has no such clause.",
-    "sources": "Sources", "official": "Official source", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
+    "sources": "Sources", "official": "Official source", "licence": "Licence of the source content", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
     "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
   },
   "methodology": {

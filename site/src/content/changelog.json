@@ -1,6 +1,49 @@
 {
   "entries": [
     {
+      "version": "v1.13.2",
+      "date": "2026-11-18",
+      "tag": "intelligence hub · coverage",
+      "title": "Intelligence Hub: approved changes on each law record, and a coverage page",
+      "desc": "Each published record of the Global AI Law & Standards Database, and each published institution, now lists the changes that were approved and applied to it, with their dates and sources. A new page shows, for each jurisdiction in scope and each database, how many records are published and whether an official primary source is covered. Both are in development.",
+      "bullets": [
+        "Law & Standards record pages: \"What changed over time\" now lists each approved change with its date, the old and new value of the legal status and of the legal dates, and the source the change rests on. Below the list: \"Only changes that were approved and applied to the published record are listed. A change we detect is reviewed first and appears here only once it has been approved.\"",
+        "Institution pages: the same list, under \"What changed over time\".",
+        "New page: Coverage by jurisdiction, at /intelligence-hub/coverage/. It counts published records only and carries the note: \"The databases are still being built, and coverage is uneven between jurisdictions. A gap in this table is a gap in our collection, not an absence of activity: where no records are published yet, there may well be laws, cases, registers or procurement that we have not yet collected or checked.\"",
+        "Coverage page, Bias Registry: reports are never published individually; counts per country appear only once enough reports allow aggregate statistics, and any count below the small-count threshold is withheld.",
+        "Intelligence Hub entrance: a link to the coverage page under the update schedule.",
+        "Public API: GET /v1/coverage, GET /v1/intel/records/{id}/timeline and GET /v1/intel/institutions/{id}/timeline, with published data only.",
+        "Experiment pages: the German, French, Italian, Swedish and Estonian page headers added in v1.12.3 are no longer pending review by native speakers; the owner accepted the drafts. The texts are unchanged."
+      ]
+    },
+    {
+      "version": "v1.13.1",
+      "date": "2026-11-18",
+      "tag": "privacy",
+      "title": "Privacy page: sign-in by WhatsApp and data downloads described",
+      "desc": "The privacy page did not say what is stored when a reader signs in with WhatsApp or downloads data files with a reader account. Section 2, \"What we collect and why\", now does.",
+      "bullets": [
+        "Added: \"Sign-in by WhatsApp — if you choose to sign in to a free reader account with WhatsApp once this option is offered, your mobile number, stored encrypted and looked up through a keyed hash, and a six-digit code that Meta's WhatsApp Business service delivers to you. The code is stored only as a keyed hash, works once and expires after 10 minutes. You can remove the number, or delete your account, at any time.\"",
+        "Added: \"Data downloads — if you download the data files of a database with your reader account, we record which database, the file format, the filters you chose and the time, linked to your account, so that we can see which data is in demand. No network address or browser details are stored with it, and deleting your account deletes these records.\"",
+        "WhatsApp sign-in is not switched on yet; the text describes what is stored once it is offered.",
+        "The page's \"Last updated\" date now reads 2026-11-18."
+      ]
+    },
+    {
+      "version": "v1.13.0",
+      "date": "2026-11-18",
+      "tag": "databases · enforcement · procurement",
+      "title": "Two databases in development are now listed: the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database",
+      "desc": "The AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database, both in development, are now listed on the website and in the app like the other databases. Their pages were built earlier but kept unlisted while their wording awaited approval; the owner approved it on 18 November 2026. Records still appear only after a person has checked them against their sources and published them; none has been published yet, and both pages say so.",
+      "bullets": [
+        "Intelligence Hub: two panels, under the two Hub databases, open the AI Enforcement & Litigation Tracker (/enforcement/) and the AI Procurement & Vendor Database (/procurement/). Their figures are read from each database when the page opens and count published records only.",
+        "App: both are listed under \"Databases\" in More, and their panels appear on the AI Hub tab.",
+        "Their explorer, record and methodology pages no longer carry the \"Draft page\" banner and can be found by search engines; the wording is otherwise unchanged.",
+        "Downloads: CSV, Excel and JSON of the published records, free with a reader account, as for the other databases. Each row carries two licences: aipolicy's own work under CC BY 4.0, and the licence of the source content as its publisher states it (for example CC BY-NC-SA 4.0 for Rwanda's procurement data, or \"licence not stated by the publisher\").",
+        "The public dataset list of the API now includes both databases."
+      ]
+    },
+    {
       "version": "v1.12.5",
       "date": "2026-11-18",
       "tag": "data · licence",

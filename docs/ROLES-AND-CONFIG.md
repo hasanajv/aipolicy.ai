@@ -87,6 +87,7 @@ route × role sweep and `requirePermission` are as planned.)
 | Team | ✓ | ✓ | — | — | — | — | — |
 | AI & automation | ✓ | ✓ | — | — | — | — | — |
 | Automation control centre (jobs) | ✓ | ✓ | view | view | — | — | view |
+| System health and alerts (M6.8) | ✓ | ✓ | — | — | — | — | — |
 | Activity log | ✓ | ✓ | — | — | — | — | — |
 | Security tools | ✓ | — | — | — | — | — | — |
 | Configuration centre | ✓ | ✓ | — | — | — | — | — |
@@ -145,9 +146,10 @@ removes the stored value and is recorded the same way.
 | `retention.contact_enquiries` | enum, `no_limit` | Super Admin | recorded policy; no deletion job yet |
 | `retention.inactive_reader_accounts` | enum, `no_limit` | Super Admin | recorded policy; no deletion job yet |
 | `retention.raw_documents` | enum, `no_limit` | Super Admin | recorded policy; no deletion job yet |
-| `notifications.security_alert_recipients` | e-mail list (≤ 5), empty | Super Admin | for M6.8 alerts (not built) |
-| `notifications.failed_job_alerts` | boolean, off | Admin | for M6.8 (not built) |
-| `publication.batch_max_low_risk` | integer 1–100, 25 | Admin | for M6.2 batch decisions (not built) |
+| `notifications.security_alert_recipients` | e-mail list (≤ 5), empty | Super Admin | M6.8 job `system-health` (security alerts, once per alert) |
+| `notifications.failed_job_alerts` | boolean, off | Admin | M6.8 job `system-health` (job and platform alerts to the active Administrators) |
+| `publication.batch_max_low_risk` | integer 1–100, 25 | Admin | M6.2 review workspace (batch dismissals, assignment, deferral) |
+| `review.sla_days_urgent` / `_normal` / `_low` | integer, 3 / 14 / 60 days | Admin | M6.1/M6.2 review time per priority band (1–2, 3–5, 6–9); proposed defaults |
 | `languages.translation_review_required` | boolean, on | Super Admin | recorded policy (owner decision) |
 
 The retention defaults are the owner's decision of 18 November 2026 (no time limit). These settings are honest about
@@ -217,7 +219,7 @@ The configuration page shows the second half of this list read-only, with links 
 - No consumer reads a stored secret yet: AI clients, mailer, WhatsApp, web push, Turnstile and the research export
   still read the environment (deliberately; AI stays paused). Switching each to `resolveSecret()` is a small,
   separate change per consumer.
-- The settings recorded for M6.2 (batch size) and M6.8 (alerts) have no consumer until those milestones.
+- The settings recorded for M6.2 (batch size) and M6.8 (alerts) are read since 18 Nov 2026 (`docs/ADMIN-CONTROL-CENTRE.md`).
 - Per-dataset scoping inside an area (e.g. a Research Analyst limited to some datasets) is not modelled.
 - The UI hides most write buttons by area, not by capability: a read-only reviewer still sees some buttons that the
   server then refuses (403). `/auth/me` returns `capabilities` for the pages to use.

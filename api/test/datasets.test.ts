@@ -5,11 +5,12 @@ import { setup, staffCaller } from './helpers.js';
 import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
 
-const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register'];
-const PLANNED = ['impact-assessments', 'evaluations', 'accountability', 'governance-implementation', 'standards-implementation'];
-// M3.1 (migration 067) and M3.5 (migration 075): the Enforcement & Litigation Tracker and the Procurement & Vendor Database are in
-// development but NOT listed publicly until the owner approves their wording.
-const UNLISTED = ['enforcement', 'procurement'];
+// Migration 110 (owner's instruction of 18 Nov 2026, evening): the Enforcement & Litigation Tracker and the Procurement & Vendor
+// Database are listed like the existing databases (ordered by position: procurement 120, enforcement 140).
+const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'procurement', 'enforcement'];
+const PLANNED = ['evaluations', 'accountability', 'governance-implementation', 'standards-implementation'];
+// In development but not listed publicly: the Impact Assessment Registry (migration 105) until the owner approves its pages.
+const UNLISTED: string[] = ['impact-assessments'];
 const siteJson = (p: string) => JSON.parse(fs.readFileSync(new URL(`../../site/src/content/${p}`, import.meta.url), 'utf8'));
 
 describe('GET /v1/datasets', () => {
@@ -41,8 +42,8 @@ describe('GET /v1/datasets', () => {
 
   it('the database refuses to make a planned observatory public', async () => {
     const ctx = await setup();
-    await expect(ctx.db.query(`UPDATE ds_datasets SET public = true WHERE id = 'impact-assessments'`)).rejects.toThrow();
-    expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 5 });
+    await expect(ctx.db.query(`UPDATE ds_datasets SET public = true WHERE id = 'evaluations'`)).rejects.toThrow();
+    expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 4 });
   });
 
   it('reads record counts live from the datasets\' own tables, with their public filter', async () => {
@@ -98,6 +99,13 @@ describe('GET /v1/datasets', () => {
     expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
     const services = siteJson('services.json');
     expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
+    // migration 110: the two observatories carry their approved page texts verbatim
+    for (const id of ['enforcement', 'procurement']) {
+      const t = siteJson(`${id}.json`);
+      expect(by[id].name).toBe(t.common.name);
+      expect(by[id].description).toBe(t.explorer.description);
+      expect(by[id].coverage).toBe(t.common.devNote);
+    }
     expect(siteJson('registry-pulse.json').method).toBe('Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown.');
   });
 
@@ -157,9 +165,10 @@ describe('admin: dataset registry (read-only)', () => {
       expect(d.records).toBeNull();
     }
     const enf = items.find((x) => x.id === 'enforcement');
-    expect(enf).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });
+    expect(enf).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
     expect(enf.records).toEqual({ records: 0, countries: 0 });   // published records only
-    expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });
+    expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
+    expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 105, unlisted
     expect(items.filter((x) => x.public).map((x) => x.id)).toEqual(PUBLIC);
     const advisor = await staffCaller(ctx, 'advisor');
     expect((await advisor('GET', '/datasets')).status).toBe(403);

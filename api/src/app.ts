@@ -28,6 +28,7 @@ import { healthHandler } from './health.js';
 import { searchRoutes } from './routes/search.js';
 import { datasetRoutes } from './routes/datasets.js';
 import { sourceRoutes } from './routes/sources.js';
+import { coverageRoutes } from './routes/coverage.js';
 import { observatoryRoutes } from './routes/observatory.js';
 import { OBSERVATORY_DEFS } from './modules/datasets/index.js';
 import { adminApi } from './admin/routes.js';
@@ -110,6 +111,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/search', searchRoutes(deps));
   app.route('/v1/datasets', datasetRoutes(deps));     // dataset metadata (M1.4)
   app.route('/v1/sources', sourceRoutes(deps));       // central source registry, public fields only (M1.5)
+  app.route('/v1/coverage', coverageRoutes(deps));     // public coverage view: published counts and primary-source coverage only
   // Observatories on the shared scaffold (M3.0): published records only; 404 while a dataset is planned.
   for (const d of OBSERVATORY_DEFS) app.route(d.apiPath, observatoryRoutes(deps, d));
 

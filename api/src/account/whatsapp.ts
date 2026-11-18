@@ -16,7 +16,14 @@
 // real account before announcing it.
 //
 // Nothing here logs a number, a code or the access token.
+//
+// SWITCHED OFF until the owner switches it on (decision of 18 Nov 2026, night, item 3: "make it ready"). The values can
+// come from the server environment or from the configuration centre (Settings → Configuration: the token as a
+// write-only secret read with resolveSecret, the phone number id, template name and language and the on/off switch as
+// settings); an environment value always wins. Step-by-step guide for the owner: docs/WHATSAPP-SETUP.md.
 import type { Config } from '../config.js';
+import type { Db } from '../db.js';
+import { getSetting, resolveSecret } from '../modules/config/store.js';
 
 /** `recipient`: the number cannot receive WhatsApp messages. `unavailable`: anything else (configuration, Meta, network). */
 export class WhatsAppError extends Error {
@@ -63,5 +70,48 @@ export function createWhatsApp(cfg: Config['whatsapp'], env: Config['env']): Wha
   if (cfg.meta) return metaSender(cfg.meta);
   // The number is shown only by its last two digits, so that even a development log holds no full number.
   if (cfg.devCodes && env === 'development') return async (to, code) => { console.log(`[whatsapp:dev] to=…${to.slice(-2)} code=${code}`); };
+  return null;
+}
+
+export interface WhatsAppState {
+  /** The switch (WHATSAPP_ENABLED=1 or the setting "WhatsApp sign-in"). */
+  enabled: boolean;
+  /** Which of the four values are present (never the values). */
+  present: { accessToken: boolean; phoneNumberId: boolean; templateName: boolean; templateLang: boolean };
+  /** Switched on and complete: codes are sent through Meta. */
+  ready: boolean;
+}
+
+/** Reads the switch and the four values (environment first, then the configuration centre). The token never leaves here. */
+async function readWhatsApp(db: Db, cfg: Config) {
+  const e = cfg.whatsapp.env;
+  const setting = async (key: string) => { try { return String(await getSetting<string>(db, key) ?? '').trim(); } catch { return ''; } };
+  const enabled = e.enabled || (await getSetting<boolean>(db, 'signin.whatsapp_enabled').catch(() => false)) === true;
+  const phoneNumberId = e.phoneNumberId || await setting('signin.whatsapp_phone_number_id');
+  const templateName = e.templateName || await setting('signin.whatsapp_template_name');
+  const templateLang = e.templateLang || await setting('signin.whatsapp_template_language') || 'en';
+  // The environment token wins; otherwise the stored write-only secret (never with an empty environment value).
+  const accessToken = e.accessToken || await resolveSecret(db, cfg, 'whatsapp_access_token', {}).catch(() => undefined) || '';
+  return { enabled, phoneNumberId, templateName, templateLang, accessToken, apiVersion: e.apiVersion };
+}
+
+/** For the admin panel and the guide's checks: on/off and which values are present. */
+export async function whatsAppState(db: Db, cfg: Config): Promise<WhatsAppState> {
+  const w = await readWhatsApp(db, cfg);
+  const present = { accessToken: !!w.accessToken, phoneNumberId: !!w.phoneNumberId, templateName: !!w.templateName, templateLang: !!w.templateLang };
+  return { enabled: w.enabled, present, ready: w.enabled && present.accessToken && present.phoneNumberId && present.templateName };
+}
+
+/**
+ * The sender in use right now, or null when WhatsApp sign-in is switched off or incomplete. Read on every request, so a
+ * value stored in the admin panel applies without a restart. Development console codes (WHATSAPP_DEV_CODES=1, never
+ * production) need no switch, as before.
+ */
+export async function resolveWhatsApp(db: Db, cfg: Config, fetcher: typeof fetch = fetch): Promise<WhatsAppSender | null> {
+  const w = await readWhatsApp(db, cfg);
+  if (w.enabled && w.accessToken && w.phoneNumberId && w.templateName) {
+    return metaSender({ accessToken: w.accessToken, phoneNumberId: w.phoneNumberId, templateName: w.templateName, templateLang: w.templateLang, apiVersion: w.apiVersion }, fetcher);
+  }
+  if (cfg.whatsapp.devCodes && cfg.env === 'development') return createWhatsApp({ ...cfg.whatsapp, meta: undefined }, cfg.env);
   return null;
 }

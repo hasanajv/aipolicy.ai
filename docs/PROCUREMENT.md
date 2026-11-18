@@ -25,10 +25,13 @@ in the documents consulted. Never inferred; the collectors never fill them.
 **Nothing is public without a person.** Every collected notice is a candidate; a person checks it, completes it and
 publishes it. AI is off and not used: notices are selected by written keyword and code rules.
 
-Status today (18 Nov 2026): 29 sources linked (4 collected automatically, 1 free account the owner creates, 18 read by a
-person, 6 not collected), connectors proven with saved real responses, **0 candidates and 0 published** in the preview
-copy (the sandbox cannot resolve public names: the first live run happens on the server), public API built, public pages
-built as **drafts, unlisted** (§7).
+Status today (18 Nov 2026, evening, after your decisions): 29 sources linked (4 collected automatically; SAM.gov
+included, switched on once you store the api.data.gov key in the configuration centre; 22 read by a person, now including
+Rwanda with its own CC BY-NC-SA licence and Prozorro, Kenya PPRA and Croatia with "licence not stated by the publisher";
+2 not collected: AusTender robots, paid aggregators), connectors proven with saved real responses, **0 candidates and 0
+published** in the preview copy (the sandbox cannot resolve public names: the first live run happens on the server),
+public API built, public pages **listed** on the website and in the app (§7; migration 110, Changelog v1.13.0). Export
+for you: `reports/Procurement database 2026-11-18.csv` — headers only, because the database holds no record yet.
 
 ## 1. Record structure (brief §4.6)
 
@@ -85,12 +88,12 @@ Checked on 18 Nov 2026 with one request each through the session's proxy (not fr
 | UK Contracts Finder OCDS (`gb-contracts-finder-ocds`) | public, no key | collected weekly, `publishedFrom/To`, cursor pages | OGL v3.0 |
 | UK Find a Tender OCDS (`gb-find-a-tender-ocds`) | public, no key (answers take up to ~50 s) | collected weekly, `updatedFrom/To`, cursor pages, 120 s timeout | OGL v3.0 |
 | US USAspending.gov awards (`us-usaspending-awards-api`) | public, no key | collected weekly, POST `spending_by_award`, keywords, contract award types A–D | public domain |
-| US SAM.gov opportunities (`us-sam-opportunities-api`) | **free account — owner creates** (api.data.gov key) | switched off, no key stored (M6.7) | public domain |
+| US SAM.gov opportunities (`us-sam-opportunities-api`) | free key (api.data.gov), **included — switches on when the owner stores the api.data.gov key in the configuration centre** | connector `sam-opportunities`, GET `/opportunities/v2/search` (`postedFrom/To`, title keyword, offset pages); key from `resolveSecret('api_data_gov_key')` (the `API_DATA_GOV_KEY` environment variable wins), sent in the `X-Api-Key` header, never in a stored address; without a key nothing is requested and the schedule lists it under `waiting_for_key` | public domain |
 | OCP Data Registry (`int-ocp-data-registry`) | public | discovery of OCDS publishers | per publisher |
 | 16 national OCDS publishers (Québec SEAO, Bulgaria PPA, Brazil Compras.gov.br, ChileCompra, Germany BMI procurement office, Netherlands TenderNed, Peru OECE, South Africa eTenders, Public Contracts Scotland, Zambia ZPPA, Ecuador SERCOP, Guatemala Guatecompras, Honduras ONCAE, Greece Diavgeia, Dominican Republic DGCP, Uganda PPDA) | public | registered, read by a person from the registry's bulk files until a streaming reader exists | CC BY 4.0 / CC0 / PDDL / OGL / CC BY 3.0 EC / ODbL / ODC-BY as stated |
 | AusTender OCDS API (`au-austender-ocds`) | **not collected: robots** | its robots.txt answers 403 (the shared client treats that as closed) | CC BY 3.0 AU |
-| Rwanda RPPA (`rw-rppa-ocds`) | **not collected: terms** | CC BY-NC-SA 4.0 — owner to decide | |
-| Ukraine Prozorro, Kenya PPRA, Croatia Narodne Novine | **not collected: terms** | no licence stated in the registry | |
+| Rwanda RPPA (`rw-rppa-ocds`) | public — **included** (owner, 18 Nov 2026 evening) | read by a person from the OCDS bulk file; its records keep their own licence, shown per source on the record page and in the "Licence of the source content" column of every download; our CC BY 4.0 does not apply to them | CC BY-NC-SA 4.0 |
+| Ukraine Prozorro, Kenya PPRA, Croatia Narodne Novine | public — **included** (owner, 18 Nov 2026 evening) | read by a person from the OCDS bulk files, with full source attribution | "licence not stated by the publisher", shown per record and in downloads |
 | Commercial tender aggregators (`int-commercial-tender-databases`) | **not collected: paid access** | never | |
 
 No portal that forbids automated access is scraped; only APIs and open-data files are read.
@@ -130,6 +133,10 @@ Procurement & Vendors → "Queue collection"* (all collected sources now) and *"
 
 Tests use saved real responses committed as fixtures (`api/test/fixtures/procurement/`: TED search, Contracts Finder,
 Find a Tender two pages, USAspending; trimmed, contact points and party addresses removed, licence in each file).
+SAM.gov (fourth connector, `sam-opportunities`): no key exists in this sandbox, so its fixture
+(`sam-opportunities.json`) is a **constructed** sample in the documented response shape, labelled as such; the test
+proves that nothing is requested without the key, that a key stored in the configuration centre switches it on, that
+the environment variable wins, and that the key never reaches a stored address or an attempt message.
 
 ## 6. Relationships (M3.8) — `links.ts`
 
@@ -142,22 +149,31 @@ constraint `obs_links_confirmed_by_a_person` refuses a confirmed link without it
   naming the same authority entity **and** citing the same document or naming the same AI system entity. 0 today.
 Public pages show only confirmed links to public records (Register entries now included in the public "related" list).
 
-## 7. Public explorer and API ([COPY], unlisted)
+## 7. Public explorer and API — listed since 18 Nov 2026, evening
 
-API `/v1/procurement` (scaffold §6). Pages built and **unlisted** (no navigation link, `noindex`, excluded from the
-sitemap, not in `/v1/datasets`): `/procurement/`, `/procurement/record/?id=PR-…`, `/procurement/methodology/`. Texts in
-`site/src/content/procurement.json` (`_status: DRAFT`); the methodology rules served by the API carry
-`wording: "draft"`. To list them after approval: `ds_datasets.public = true`, a navigation entry (M8.6 "Explore"), remove
-`noindex` in `ProcurementShell.astro` and the sitemap exclusion in `astro.config.mjs`, `methodology.wording = 'approved'`.
+Owner's instruction of 18 Nov 2026, evening (`docs/architecture/DECISIONS.md`, "Procurement decisions", item 1): listed
+like the existing databases; the draft wording in `site/src/content/procurement.json` is approved unchanged (Changelog
+v1.13.0). Exactly as for the tracker (`docs/ENFORCEMENT.md` §5):
+- `/procurement/` and `/procurement/methodology/` indexed and in the sitemap; `/procurement/record/?id=PR-…` `noindex`
+  like every record page; no draft banner; Hub breadcrumb. Empty state: "No procurement record has been published yet.
+  Records appear here once a person has checked them against their sources."
+- Intelligence Hub entrance panel "P" (website and app; "Records published", "Countries" from `/v1/procurement/meta`);
+  app More → Databases.
+- "Use the data": CSV, Excel and JSON (new `/v1/procurement/export.json`) behind the reader account, with the two licence
+  columns per record (aipolicy's work CC BY 4.0; the source content's own licence, e.g. `CC-BY-NC-SA-4.0` for Rwanda,
+  "licence not stated by the publisher" for Prozorro, Kenya PPRA, Croatia). The record page shows each source's licence.
+- Migration 110: `ds_datasets.public = true`, description and coverage from the page texts verbatim;
+  `methodology.wording = 'approved'`.
 
 ## 8. Rollback
 
-`UPDATE ds_datasets SET status = 'planned' WHERE id = 'procurement'`: every public route answers 404; records stay internal.
+`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'procurement'`: every public route answers 404;
+records stay internal.
 
 ## 9. Deferred
 
-Bulk readers (TED eForms packages, OCDS JSONL bulk files of the OCP registry); SAM.gov key (owner's free account; M6.7
-secrets); splitting multi-supplier framework notices into one record per contract (a person does it now); value
+Bulk readers (TED eForms packages, OCDS JSONL bulk files of the OCP registry); the SAM.gov key itself (the owner stores
+it in the configuration centre: Free data-portal keys → api.data.gov key); splitting multi-supplier framework notices into one record per contract (a person does it now); value
 conversion and trends (values of different kinds/currencies are not combined); supplier profiles and timelines as public
 pages ([COPY]); raw storage of OCDS responses keeps officials' contact points as published under OGL — owner/legal to
 decide whether to store those responses as metadata only (privacy minimisation).

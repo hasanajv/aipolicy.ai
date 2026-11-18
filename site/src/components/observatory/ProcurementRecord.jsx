@@ -1,4 +1,4 @@
-// AI Procurement & Vendor Database — one record (DRAFT page, unlisted). /procurement/record/?id=PR-…, published only.
+// AI Procurement & Vendor Database — one record — /procurement/record/?id=PR-…, published only.
 // What was bought, at which stage (a tender is not an award), from whom (the supplier is not necessarily the developer),
 // for how much (value with its kind), whether its use is evidenced (an award is not a deployment), the clauses the
 // documents disclose (quoted, or "not disclosed"), the sources, related records (confirmed only), changes, corrections.
@@ -38,7 +38,7 @@ export default function ProcurementRecord() {
       <dl class="hb-kv">{CLAUSES.map((c) => <div><dt>{R.clauseNames[c]}</dt><dd>{r[`${c}_clause_status`] === 'disclosed'
         ? <><blockquote>{r[`${c}_clause_text`]}</blockquote><Link u={r[`${c}_clause_source`]} /></> : R.notDisclosed}</dd></div>)}</dl>
       <h3>{R.sources}</h3>
-      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}
+      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}{s.licence && <span data-licence>{` · ${R.licence}: ${s.licence}`}</span>}
         {s.quote && <blockquote>{s.quote}</blockquote>}</li>)}</ol>
       {r.events.length > 0 && <><h3>{R.steps}</h3><ul>{r.events.map((e) => <li>{e.date ?? '—'} · {e.type_label}: {e.description}</li>)}</ul></>}
       {r.related.length > 0 && <><h3>{R.related}</h3><ul>{r.related.map((x) => <li>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</li>)}</ul></>}

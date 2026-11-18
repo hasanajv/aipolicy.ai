@@ -181,6 +181,19 @@ describe('change detection: a changed official page (M4.8 + M2.7)', () => {
     const res = await editor('GET', `/intel/timeline/intel_records/${rec}`);
     expect(res.status).toBe(200);
     expect(((await res.json()) as any).entries.some((e: any) => e.kind === 'legal_event' && /amendment:en/.test(e.title))).toBe(true);
+    // Public "Changes over time" (owner decision 18 Nov 2026, night, item 8): published and applied only — the approved
+    // date change with its source; never the pending status proposal, the open suggestion, the detected events or names.
+    const pub = await ctx.callAnon('GET', `/v1/intel/records/${rec}/timeline`);
+    expect(pub.status).toBe(200);
+    const items = ((await pub.json()) as any).items;
+    expect(items.map((e: any) => e.kind)).toEqual(['change', 'first_published']);
+    expect(items[0]).toMatchObject({ approved: true, detected: true, fields: [{ field: 'in_force_on', from: '2025-08-01', to: '2026-09-01' }], sources: [{ url: ACT }] });
+    const text = JSON.stringify(items);
+    expect(text).not.toMatch(/amended|Sample Editor|adopted_on|source_change|legal_event|pending|verified_by/);
+    expect((await ctx.callAnon('GET', `/v1/intel/records/00000000-0000-4000-8000-000000000000/timeline`)).status).toBe(404);
+    await db.query(`UPDATE intel_records SET state = 'awaiting_verification' WHERE id = $1`, [rec]);
+    expect((await ctx.callAnon('GET', `/v1/intel/records/${rec}/timeline`)).status).toBe(404);   // unpublished: nothing at all
+    await db.query(`UPDATE intel_records SET state = 'published' WHERE id = $1`, [rec]);
     // Change pages: editors see the Law & Standards suggestions; analysts see the change but not those suggestions.
     expect(((await (await editor('GET', `/changes/${ch.id}`)).json()) as any).suggestions.length).toBe(4);
     const analyst = await staffCaller(ctx, 'analyst');
@@ -269,7 +282,7 @@ describe('a missing page is not proof that a record is invalid', () => {
 
 describe('Law & Standards change monitoring (M2.7)', () => {
   it('institutional change on an institution\'s website → an update proposal; approving updates the institution, versioned', async () => {
-    const { db } = await setup();
+    const ctx = await setup(); const { db } = ctx;
     const inst = (await db.query<{ id: string }>(`INSERT INTO intel_institutions (country, name, type, website, state, published_at) VALUES ('GB','Sample AI Office','national_ai_office','https://office.example','published', now()) RETURNING id::text AS id`)).rows[0]!.id;
     await recordVersion(db, 'intel_institutions', inst, { by: 'test', origin: 'test' });
     let page = html('The Sample AI Office supervises artificial intelligence in the public sector and publishes guidance.', 'Contact us at the address below for any request.');
@@ -285,6 +298,11 @@ describe('Law & Standards change monitoring (M2.7)', () => {
     expect((await rows(db, `SELECT status, name FROM intel_institutions WHERE id = $1`, [inst]))[0]).toEqual({ status: 'abolished', name: 'Sample AI Office' });
     expect((await rows(db, `SELECT count(*)::int AS n FROM intel_institutions`))[0].n).toBe(1);   // updated, not created
     expect((await rows(db, `SELECT changes FROM rec_versions WHERE subject_id = $1 ORDER BY version DESC LIMIT 1`, [inst]))[0].changes.status).toEqual({ from: 'active', to: 'abolished' });
+    // Public "Changes over time" of the institution: the approved status change with its source.
+    const tl = ((await (await ctx.callAnon('GET', `/v1/intel/institutions/${inst}/timeline`)).json()) as any).items;
+    expect(tl[0]).toMatchObject({ kind: 'change', approved: true, detected: true, fields: [{ field: 'status', from: 'active', to: 'abolished' }], sources: [{ url: 'https://office.example' }] });
+    expect(tl.at(-1).kind).toBe('first_published');
+    expect(JSON.stringify(tl)).not.toMatch(/Sample Editor/);
   });
 
   it('listed items of official legislative sources: matched by number → amendment proposal; an unmatched AI consultation → create proposal', async () => {

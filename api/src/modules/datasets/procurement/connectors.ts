@@ -248,5 +248,65 @@ export const usaspendingConnector: Connector = {
   },
 };
 
-export const PROCUREMENT_CONNECTORS = [tedConnector, ocdsConnector, usaspendingConnector];
+// ------------------------------------------------------------------ SAM.gov contract opportunities (US)
+// Owner decision of 18 Nov 2026, evening: included once the owner stores the free api.data.gov key in the configuration
+// centre. The key comes from the caller (collect.ts samKey → resolveSecret; ctx.secret), is sent in the X-Api-Key
+// header and never appears in an address that is stored or logged. Without it the connector requests nothing.
+// GET /opportunities/v2/search with postedFrom/postedTo (MM/dd/yyyy) and a title keyword, offset pages. Points of
+// contact (names, e-mails, telephones of officials) are never read.
+const SAM_CONFIG = BASE.extend({ secret: z.string().max(80).optional(), keywords: z.array(z.string().min(2).max(80)).max(10).default(['artificial intelligence']) });
+const usDate = (d: Date) => `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}/${d.getUTCFullYear()}`;
+const SAM_STAGE = (type: string): Notice['stage'] => (/award/i.test(type) ? 'award' : /presolicitation|sources sought|special notice|intent/i.test(type) ? 'planning' : 'tender');
+export function samNotice(o: any): Notice | null {
+  const id = text(o?.noticeId);
+  if (!id) return null;
+  const type = String(o.type ?? o.baseType ?? '');
+  const stage = SAM_STAGE(type), award = stage === 'award';
+  const path = (text(o.fullParentPathName) ?? '').split('.').map((x) => x.trim()).filter(Boolean);
+  const amount = award && o.award?.amount != null && Number.isFinite(Number(o.award.amount)) ? Number(o.award.amount) : null;
+  return {
+    key: `sam:${id}`, url: text(o.uiLink) ?? `https://sam.gov/opp/${encodeURIComponent(id)}/view`, title: text(o.title), description: null, language: 'en',
+    country: 'US', authority: path[0] ?? null, procuring_org: path.length > 1 ? path[path.length - 1]! : null,
+    procurement_id: text(o.solicitationNumber), notice_id: id, contract_id: award ? text(o.award?.number) : null,
+    stage, stage_note: type ? null : 'SAM.gov notice without a type: check the stage',
+    tender_status: stage === 'tender' ? (o.active === 'Yes' ? 'active' : 'not_stated') : stage === 'award' ? 'complete' : 'planned', contract_status: award ? 'not_stated' : null,
+    suppliers: award ? uniq([text(o.award?.awardee?.name)]) : [],
+    value: amount != null ? { amount, currency: 'USD', type: 'awarded' } : null,
+    codes: uniq([o.naicsCode ? `NAICS:${o.naicsCode}` : null, o.classificationCode ? `PSC:${o.classificationCode}` : null]), category: null, method: null,
+    published: date10(o.postedDate), deadline: stage === 'tender' ? date10(o.responseDeadLine) : null, award_date: award ? date10(o.award?.date) : null,
+    contract_start: null, contract_end: null, renewal: null,
+    source_type: award ? 'award_notice' : stage === 'planning' ? 'prior_notice' : 'tender_notice', publisher: 'SAM.gov (U.S. General Services Administration)',
+  };
+}
+export const samConnector: Connector = {
+  id: 'procurement-sam', label: 'SAM.gov contract opportunities (US federal notices; api.data.gov key)', family: 'api', methods: ['api_json'], configSchema: SAM_CONFIG, rowGuard: false,
+  appliesTo: (src) => src.connector_config?.adapter === 'sam-opportunities',
+  async collect(src, ctx) {
+    const c = cfgOf(SAM_CONFIG, src);
+    if (!ctx.secret) throw Object.assign(new Error('switched off: no api.data.gov key stored in the configuration centre'), { errorClass: 'validation' });
+    const base = c.url ?? src.api_url ?? 'https://api.sam.gov/opportunities/v2/search';
+    const from = new Date(ctx.now.getTime() - c.lookback_days * 86_400_000);
+    const out: CollectionOutput = { items: [], documents: [], notes: [] };
+    const seen = new Set<string>();
+    for (const kw of c.keywords) {
+      for (let page = 0; page < c.max_pages; page++) {
+        const u = new URL(base);
+        u.searchParams.set('postedFrom', usDate(from)); u.searchParams.set('postedTo', usDate(ctx.now));
+        u.searchParams.set('title', kw); u.searchParams.set('limit', String(c.limit)); u.searchParams.set('offset', String(page * c.limit));
+        const res = await ctx.http.request(u.toString(), { accept: 'application/json', headers: { 'X-Api-Key': ctx.secret }, timeoutMs: c.timeout_ms });
+        if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} from ${u.origin}${u.pathname}`), { status: res.status, errorClass: res.status >= 500 ? 'http_5xx' : 'http_4xx' });
+        let json: any;
+        try { json = JSON.parse(res.body.toString('utf8')); } catch { throw Object.assign(new Error(`not JSON: ${u.origin}${u.pathname}`), { errorClass: 'validation' }); }
+        out.documents.push({ url: u.toString(), role: 'response', retrieval: { ...res, notModified: false } });
+        const rows: any[] = Array.isArray(json?.opportunitiesData) ? json.opportunitiesData : [];
+        for (const o of rows) { const x = samNotice(o); if (x && !seen.has(x.key)) { seen.add(x.key); out.items.push(item(x)); } }
+        if (rows.length < c.limit) break;
+      }
+    }
+    out.rows_total = out.items.length;
+    return out;
+  },
+};
+
+export const PROCUREMENT_CONNECTORS = [tedConnector, ocdsConnector, usaspendingConnector, samConnector];
 for (const c of PROCUREMENT_CONNECTORS) registerConnector(c);

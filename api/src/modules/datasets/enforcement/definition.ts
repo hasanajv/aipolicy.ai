@@ -149,7 +149,7 @@ export const ENFORCEMENT = defineObservatory({
   staleAfterDays: 183,
   sorts: { decided: 'x.decided_on', opened: 'x.opened_on', status: 'x.procedural_status', authority: 'lower(x.authority_name)', sanction: 'x.sanction_amount' },
   methodology: {
-    wording: 'draft',
+    wording: 'approved',   // owner's instruction of 18 Nov 2026, evening (DECISIONS.md, Procurement decisions, item 1)
     rules: [
       { id: 'not_a_finding', text: 'An investigation is never a finding of wrongdoing. The procedural status says how far a matter has got; the finding says what a deciding body found. Where no body has decided, the finding is "No finding".' },
       { id: 'sanction', text: 'An amount is shown as a sanction only where an authority or a court decided it, or a settlement was paid. A proposed or annulled amount is told in the outcome text, never as a figure.' },

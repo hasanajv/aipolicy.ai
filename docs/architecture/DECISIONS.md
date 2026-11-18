@@ -3,6 +3,38 @@
 Decisions taken by the owner (Valon Hasanaj) on the programme in `BRIEF-2026-11-18.md`. Engineers read this before
 starting a milestone. Newest first.
 
+## 18 November 2026, night (answers to the pending-decisions list)
+1. **E-mail sending:** owner "ok" — the owner will set up info@aipolicy.ai and a sending service later; mail stays
+   logged, not sent, until then.
+2. **Free accounts:** owner "ok" — the owner creates Turnstile, CourtListener, api.data.gov, EUR-Lex web service and
+   an uptime monitor; keys go into the configuration centre.
+3. **WhatsApp sign-in:** "make it ready and will install much later" — keep the adapter ready, switched off, with a
+   step-by-step setup guide; no Meta setup now.
+4. **Research ethics approver:** the owner (Valon Hasanaj) signs each experiment manually. The ethics gate is
+   configured with the owner as approver (approval per experiment, recorded with date and reference).
+5. **Translations:** owner trusts the drafted translations; no native-speaker review needed. Remove the "awaiting
+   native review" marks.
+6. **Privacy legal review:** not wanted ("nope"). Recorded; the lead still notes it as a general recommendation only.
+7–10. **Wording approved ("ok"):** the two privacy sentences (WhatsApp sign-in, downloads); a public view of law-change
+   timelines; a public coverage view; the "Explore" menu grouping the observatories. Text to follow the content rules
+   in CLAUDE.md (pre-launch tense, scope not coverage, no invented numbers) and get Changelog entries.
+11. **AI:** owner replied "amazing" to the cost estimate. This is **not** "switch AI on": AI stays off until the owner
+   explicitly says "switch AI on".
+
+## 18 November 2026, evening (Procurement decisions)
+1. **Observatory databases on the website.** Owner: "for now, the databases should be in csv files and also organized
+   directly in website as you have done with other databases before." Enforcement and Procurement are listed on the
+   website like the existing databases (Intelligence Hub presentation, CSV/Excel/JSON downloads for signed-in readers),
+   using their draft wording, which is now treated as approved by this instruction; changelog entry required. Records
+   still appear only after a person has checked and published them (no automatic publication). The current
+   unpublished candidates are also exported as CSV files for the owner (reports/).
+2. **Rwanda procurement data (CC BY-NC-SA): include.** Its records keep their own licence (non-commercial,
+   share-alike), shown per record and in downloads; our CC BY 4.0 does not apply to them.
+3. **Prozorro (Ukraine), Kenya PPRA, Croatia (no licence stated): include.** Collected as public official data with
+   full source attribution and "licence not stated by the publisher" shown per record.
+4. **SAM.gov: include.** Switched on once the owner has created the free api.data.gov key and stored it in the
+   configuration centre.
+
 ## 18 November 2026 (answers to the Phase 0 questions)
 
 1. **Law & Standards records published from the snapshot (M1.2).** Owner: keep "AI-assisted", say the records are to a

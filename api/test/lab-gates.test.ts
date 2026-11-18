@@ -2,7 +2,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { setup } from './helpers.js';
+import { setup, labGatesOff } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { importStudy } from '../src/experiments/study-file.js';
 import { protocolHash } from '../src/experiments/design.js';
@@ -22,9 +22,13 @@ async function person(ctx: Ctx, email: string, role = 'analyst') {
 }
 const j = async (r: Response | Promise<Response>) => (await r).json() as Promise<any>;
 
-async function approved() {
+/** A study approved by protocol review. `owner: true` keeps the gates as migration 115 set them (the owner signs);
+ *  otherwise they are put back to their M7.1 state (all off, approving body free text) for the M7.1 tests. */
+async function approved({ owner = false } = {}) {
   const ctx = await setup();
+  if (!owner) await labGatesOff(ctx.db);
   const a = await person(ctx, 'ana@x.org'), b = await person(ctx, 'ben@x.org'), boss = await person(ctx, 'boss@x.org', 'admin'), ed = await person(ctx, 'ed@x.org', 'editor');
+  const sa = await person(ctx, 'owner@x.org', 'super_admin');
   const { id } = await importStudy(ctx.db, FILE, { by: 'ana' });
   const before = (await ctx.db.query<any>('SELECT * FROM experiments WHERE id = $1', [id])).rows[0];
   expect((await j(a('GET', `/experiments/${id}`))).lifecycle.stage).toBe('draft');
@@ -33,7 +37,7 @@ async function approved() {
   expect((await j(a('GET', `/experiments/${id}`))).lifecycle.stage).toBe('protocol_review');
   expect((await b('POST', `/experiments/${id}/approve`)).status).toBe(200);
   for (const it of json.launch_checklist) expect((await a('POST', `/experiments/${id}/checklist`, { id: it.id, done: true })).status).toBe(200);
-  return { ctx, a, b, boss, ed, id, before };
+  return { ctx, a, b, boss, ed, sa, id, before };
 }
 
 describe('lifecycle (pure)', () => {
@@ -65,9 +69,9 @@ describe('lifecycle (pure)', () => {
 });
 
 describe('ethics gate and records', () => {
-  it('gate OFF (default): launching works as before, with a clear warning that no ethics approval is recorded', async () => {
+  it('gate OFF (the M7.1 setting): launching works as before, with a clear warning that no ethics approval is recorded', async () => {
     const P = await approved();
-    expect(await j(P.a('GET', '/experiments/settings/gates'))).toEqual({ ethicsRequired: false, translationReviewRequired: false, secondReviewRequired: false });
+    expect(await j(P.a('GET', '/experiments/settings/gates'))).toEqual({ ethicsRequired: false, translationReviewRequired: false, secondReviewRequired: false, ethicsApprover: 'anyone' });
     const d = await j(P.a('GET', `/experiments/${P.id}`));
     expect(d.lifecycle.stage).toBe('ethics_approval');
     expect(d.lifecycle.warning).toMatch(/No ethics approval is recorded for protocol version 1\. The ethics gate is switched off/);
@@ -163,5 +167,64 @@ describe('ethics gate and records', () => {
     const after = (await P.ctx.db.query<any>('SELECT * FROM experiments WHERE id = $1', [P.id])).rows[0];
     for (const k of ['title', 'summary', 'question', 'analysis_plan', 'consent_text', 'thanks_text', 'design', 'translations', 'language', 'eligibility', 'scientific_title']) expect(after[k]).toEqual(P.before[k]);
     expect(P.before.design).toEqual(json.design);
+  });
+});
+
+// Owner decision of 18 Nov 2026, night, item 4 (migration 115): the owner, as Super Administrator, signs each experiment.
+describe('the owner as ethics approver (migration 115)', () => {
+  it('is configured by the migration: gate on, the owner approves', async () => {
+    const P = await approved({ owner: true });
+    expect(await j(P.a('GET', '/experiments/settings/gates'))).toEqual({ ethicsRequired: true, translationReviewRequired: false, secondReviewRequired: false, ethicsApprover: 'super_admin' });
+    const d = await j(P.a('GET', `/experiments/${P.id}`));
+    expect(d.lifecycle).toMatchObject({ stage: 'ethics_approval', awaitingOwnerEthics: true });
+    expect(d.lifecycle.warning).toMatch(/^Awaiting the owner's ethics approval for protocol version 1\. The ethics gate is on/);
+    expect(d.lifecycle.refusals.soft).toMatchObject({ error: 'ethics_approval_required' });
+    expect((await j(P.sa('GET', '/experiments'))).items.find((x: any) => x.id === P.id)).toMatchObject({ awaiting_owner_ethics: true, lifecycle: 'ethics_approval' });
+    expect((await j(P.a('GET', `/experiments/${P.id}/checks`))).items.find((i: any) => i.id === 'ethics')).toMatchObject({ level: 'todo', hint: expect.stringMatching(/^The owner \(Super Administrator\) records his decision/) });
+  });
+
+  it('refuses every launch until the owner signs; only he records the decision, with its date and a reference', async () => {
+    const P = await approved({ owner: true });
+    for (const who of [P.a, P.boss, P.sa]) for (const mode of ['soft', 'full']) expect(await j(who('POST', `/experiments/${P.id}/launch`, { mode, anyway: true }))).toMatchObject({ error: 'ethics_approval_required' });
+    // Analysts and administrators cannot record it.
+    for (const who of [P.a, P.boss]) expect(await j(who('POST', `/experiments/${P.id}/ethics`, { approving_body: 'Some board', decision: 'approved', decided_on: '2026-11-18', reference: 'X-1' }))).toMatchObject({ error: 'owner_approval_only' });
+    // Date and reference are required from the owner.
+    expect(await j(P.sa('POST', `/experiments/${P.id}/ethics`, { decision: 'approved' }))).toMatchObject({ error: 'invalid', fields: ['decided_on', 'reference'] });
+    expect(await j(P.sa('POST', `/experiments/${P.id}/ethics`, { decision: 'approved', decided_on: '2026-11-18' }))).toMatchObject({ error: 'invalid', fields: ['reference'] });
+    // Not approved: still refused.
+    expect((await P.sa('POST', `/experiments/${P.id}/ethics`, { decision: 'not_approved', decided_on: '2026-11-18', reference: 'ETH-2026-00' })).status).toBe(201);
+    expect(await j(P.a('POST', `/experiments/${P.id}/launch`, { mode: 'soft' }))).toMatchObject({ error: 'ethics_approval_required' });
+    // Approved by the owner: the approving body is fixed, his name recorded, the launch goes ahead.
+    const rec = await j(P.sa('POST', `/experiments/${P.id}/ethics`, { approving_body: 'ignored', decision: 'approved', decided_on: '2026-11-19', reference: 'ETH-2026-01', note: 'Signed by the owner' }));
+    const life = await j(P.a('GET', `/experiments/${P.id}/lifecycle`));
+    expect(life.ethics[0]).toMatchObject({ id: rec.id, decision: 'approved', approving_body: 'Owner (Super Administrator)', recorded_by: 'owner', signed_by_owner: true, counts: true, decided_on: '2026-11-19', reference: 'ETH-2026-01', current: true });
+    expect(life).toMatchObject({ ethicsOk: true, awaitingOwnerEthics: false, currentEthics: { reference: 'ETH-2026-01', signed_by_owner: true } });
+    // An optional document can be attached to the owner's record.
+    const pdf = new Uint8Array(Buffer.from('%PDF-1.4\n% owner decision\n'));
+    expect((await P.sa.raw(`/experiments/${P.id}/ethics/${rec.id}/documents?name=decision.pdf`, pdf, 'application/pdf')).status).toBe(201);
+    expect((await j(P.a('GET', '/experiments'))).items.find((x: any) => x.id === P.id).awaiting_owner_ethics).toBe(false);
+    expect((await P.a('POST', `/experiments/${P.id}/launch`, { mode: 'soft' })).status).toBe(200);
+    const audit = (await P.ctx.db.query<any>(`SELECT detail FROM admin_audit WHERE action = 'recorded an ethics decision for an experiment' ORDER BY id DESC LIMIT 1`)).rows[0];
+    expect(JSON.stringify(audit)).toMatch(/ETH-2026-01/);
+    // An amendment needs the owner's approval again (per protocol version).
+    expect((await P.a('POST', `/experiments/${P.id}/amend`, { reason: 'Pilot showed a target change is needed', changes: { target_n: 1600 } })).status).toBe(200);
+    expect(await j(P.b('POST', `/experiments/${P.id}/go-full`, {}))).toMatchObject({ error: 'ethics_approval_required' });
+    expect((await P.sa('POST', `/experiments/${P.id}/ethics`, { decision: 'approved', decided_on: '2026-11-20', reference: 'ETH-2026-01a' })).status).toBe(201);
+    expect((await P.b('POST', `/experiments/${P.id}/go-full`, {})).status).toBe(200);
+  });
+
+  it('records made before the owner rule do not count; only a Super Administrator changes the rule', async () => {
+    const P = await approved();   // M7.1 state
+    expect((await P.a('POST', `/experiments/${P.id}/ethics`, { approving_body: '(to be decided)', decision: 'approved', decided_on: '2026-11-18' })).status).toBe(201);
+    expect((await j(P.a('GET', `/experiments/${P.id}/lifecycle`))).ethicsOk).toBe(true);
+    // An administrator cannot make the owner the approver, nor switch the gate off once he is; the Super Administrator can.
+    expect((await P.boss('PUT', '/experiments/settings/gates', { ethicsApprover: 'super_admin' })).status).toBe(403);
+    expect(await j(P.sa('PUT', '/experiments/settings/gates', { ethicsApprover: 'super_admin', ethicsRequired: true }))).toMatchObject({ ethicsApprover: 'super_admin', ethicsRequired: true });
+    expect((await P.boss('PUT', '/experiments/settings/gates', { ethicsRequired: false })).status).toBe(403);
+    expect((await P.boss('PUT', '/experiments/settings/gates', { secondReviewRequired: true })).status).toBe(200);   // the other gates stay the admins'
+    const life = await j(P.a('GET', `/experiments/${P.id}/lifecycle`));
+    expect(life).toMatchObject({ ethicsOk: false, awaitingOwnerEthics: true });
+    expect(life.ethics[0]).toMatchObject({ signed_by_owner: false, counts: false, current: true });
+    expect(currentEthics([{ id: 1, protocol_fingerprint: 'x', protocol_version: 1, decision: 'approved', recorded_at: '2026-01-01', signed_by_owner: false }], 'x', true)).toBeNull();
   });
 });

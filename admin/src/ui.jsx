@@ -63,6 +63,7 @@ export const ERRORS = {
   screening_note_required: 'Say in a sentence why the request fits our services (the screening note).', skip_not_allowed: 'Stages move one at a time.', not_allowed_back: 'An approved engagement cannot be moved back before the engagement stage.',
   wrong_stage: 'The engagement is not at that stage any more. Reload the page.', finished: 'This engagement is closed or declined.', same_stage: 'It is already at that stage.',
   ethics_approval_required: 'No approved ethics record for the current protocol version. Record the ethics decision first (the ethics gate is on).',
+  owner_approval_only: 'The owner (Super Administrator) records the ethics decision for each study.',
   translation_review_required: 'Translation review is required before a launch: mark every offered language as reviewed, or switch it off.',
   payload_too_large: 'Too large (documents: 10 MB at most).',
   second_review_required: 'The second review after the pilot must be recorded before the full launch.', unsupported_type: 'This file type is not accepted. Use PDF, Word, OpenDocument, PNG, JPEG or plain text.',

@@ -36,11 +36,13 @@ export async function getSetting<T = unknown>(db: Db, key: string): Promise<T> {
   return (ok && ok.ok ? ok.value : def.default) as T;
 }
 
-export async function listSettings(db: Db) {
+export async function listSettings(db: Db, env: NodeJS.ProcessEnv = process.env) {
   const rows = new Map((await db.query<ValueRow>('SELECT key, value, updated_by, updated_at FROM cfg_values')).rows.map((r) => [r.key, r]));
   return SETTINGS.map((d) => {
     const r = rows.get(d.key);
-    return { ...d, value: r ? r.value : d.default, isDefault: !r, updatedBy: r?.updated_by ?? null, updatedAt: iso(r?.updated_at) };
+    // A text setting's pattern goes out as its source; envOverride: the environment sets this value and wins (never the value itself).
+    return { ...d, pattern: d.pattern?.source, envOverride: d.envVar ? !!env[d.envVar]?.trim() : undefined,
+      value: r ? r.value : d.default, isDefault: !r, updatedBy: r?.updated_by ?? null, updatedAt: iso(r?.updated_at) };
   });
 }
 

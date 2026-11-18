@@ -201,7 +201,7 @@ export const PROCUREMENT = defineObservatory({
   staleAfterDays: 183,
   sorts: { award: 'x.award_date', tender: 'x.tender_published_on', value: 'x.value_amount', authority: 'lower(x.authority_name)', supplier: 'lower(x.supplier_name)', stage: 'x.procurement_stage' },
   methodology: {
-    wording: 'draft',
+    wording: 'approved',   // owner's instruction of 18 Nov 2026, evening (DECISIONS.md, Procurement decisions, item 1)
     rules: [
       { id: 'tender_not_award', text: 'A tender is not an award. A supplier, an award date and an awarded value are shown only where an award notice, a published contract or an official register shows the award.' },
       { id: 'award_not_deployment', text: 'An award is not a deployment. A contract shows what an authority bought, not whether the system is in use. Use is shown only where a source cited on the record states it.' },

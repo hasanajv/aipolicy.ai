@@ -80,6 +80,16 @@
             "AI Incident Map",
             "/registry/incident-map/",
             "pin"
+          ],
+          [
+            "AI Enforcement & Litigation Tracker",
+            "/enforcement/",
+            "stamp"
+          ],
+          [
+            "AI Procurement & Vendor Database",
+            "/procurement/",
+            "file"
           ]
         ]
       },

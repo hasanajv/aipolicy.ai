@@ -1,5 +1,5 @@
 {
-  "_note": "The respondent runner's own interface strings in the other languages a study can be offered in (English is experiment-runner.json). Same keys; anything missing falls back to English. A study's own texts are translated in the admin panel. pageEyebrow, pageTitle and pageBody in de, fr, it, sv and et were drafted on 18 Nov 2026 and await review by a native speaker (owner decision: draft now, review later).",
+  "_note": "The respondent runner's own interface strings in the other languages a study can be offered in (English is experiment-runner.json). Same keys; anything missing falls back to English. A study's own texts are translated in the admin panel. pageEyebrow, pageTitle and pageBody in de, fr, it, sv and et were drafted on 18 Nov 2026; the owner accepted the drafts without native-speaker review (decision of 18 Nov 2026, night, item 5).",
   "de": {
     "liveEyebrow": "Jetzt offen",
     "minutes": "Etwa {n} Min.",

@@ -18,23 +18,28 @@ export const LAB_STAGES = [
 ] as const;
 export type LabStage = (typeof LAB_STAGES)[number][0];
 
-export interface GateSettings { ethicsRequired: boolean; translationReviewRequired: boolean; secondReviewRequired: boolean }
-export const DEFAULT_GATES: GateSettings = { ethicsRequired: false, translationReviewRequired: false, secondReviewRequired: false };
+/** Who records the ethics decision: 'super_admin' = the owner signs each study himself (owner decision 18 Nov 2026,
+ *  night, item 4; migration 115); 'anyone' = anyone in the Research area, naming the approving body (the M7.1 default). */
+export type EthicsApprover = 'super_admin' | 'anyone';
+export interface GateSettings { ethicsRequired: boolean; translationReviewRequired: boolean; secondReviewRequired: boolean; ethicsApprover: EthicsApprover }
+export const DEFAULT_GATES: GateSettings = { ethicsRequired: false, translationReviewRequired: false, secondReviewRequired: false, ethicsApprover: 'anyone' };
 export const parseGates = (v: unknown): GateSettings => {
   const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
-  return { ethicsRequired: o.ethicsRequired === true, translationReviewRequired: o.translationReviewRequired === true, secondReviewRequired: o.secondReviewRequired === true };
+  return { ethicsRequired: o.ethicsRequired === true, translationReviewRequired: o.translationReviewRequired === true, secondReviewRequired: o.secondReviewRequired === true,
+    ethicsApprover: o.ethicsApprover === 'super_admin' ? 'super_admin' : 'anyone' };
 };
 
 export const ETHICS_DECISIONS = ['approved', 'approved_with_conditions', 'not_approved', 'exempt'] as const;
 export type EthicsDecision = (typeof ETHICS_DECISIONS)[number];
 /** Decisions that allow fieldwork. */
 export const ETHICS_CLEARS: readonly EthicsDecision[] = ['approved', 'approved_with_conditions', 'exempt'];
-export interface EthicsRecord { id: number | string; protocol_fingerprint: string; protocol_version: number; decision: EthicsDecision; recorded_at: string | Date }
+export interface EthicsRecord { id: number | string; protocol_fingerprint: string; protocol_version: number; decision: EthicsDecision; recorded_at: string | Date; signed_by_owner?: boolean }
 export interface GateRecord { gate: string; decision: string; protocol_fingerprint: string | null; recorded_at: string | Date }
 
-/** The decision that counts for a protocol fingerprint: the latest one recorded for it (null when none). */
-export function currentEthics<T extends EthicsRecord>(records: T[], fingerprint: string): T | null {
-  const mine = records.filter((r) => r.protocol_fingerprint === fingerprint);
+/** The decision that counts for a protocol fingerprint: the latest one recorded for it (null when none). With
+ *  `ownerOnly` (approver = the owner as Super Administrator) only the records he signed count. */
+export function currentEthics<T extends EthicsRecord>(records: T[], fingerprint: string, ownerOnly = false): T | null {
+  const mine = records.filter((r) => r.protocol_fingerprint === fingerprint && (!ownerOnly || r.signed_by_owner === true));
   mine.sort((a, b) => new Date(b.recorded_at).getTime() - new Date(a.recorded_at).getTime() || Number(b.id) - Number(a.id));
   return mine[0] ?? null;
 }

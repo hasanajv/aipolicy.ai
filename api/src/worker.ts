@@ -51,6 +51,7 @@
 //   law-monitor   every 6 h    Law & Standards change monitoring (M2.7): watched official sources, legislative listings → proposals (no AI)
 //   enforcement-collect  daily 05:10  Enforcement & Litigation Tracker: queue its linked sources (candidates only; M3.3)
 //   procurement-collect  daily 05:40  AI Procurement & Vendor Database: queue its collected sources that are due (weekly each; candidates only; M3.7)
+//   impact-assessments-collect  daily 05:55  AI Impact Assessment Registry: queue its collected sources that are due (weekly each; candidates only; M3.11)
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
 // (AI & automation). Nothing is ever published or sent without a person's approval.
@@ -93,8 +94,10 @@ import { scheduleDedup } from './jobs/dedup.js';
 import { runSearchSync } from './jobs/search-sync.js';
 import { scheduleDueCollections } from './jobs/collect.js';
 import { runChangeDetection, runLawMonitor } from './jobs/change-detect.js';
+import { runSystemHealth } from './jobs/system-health.js';
 import { scheduleTrackerCollection } from './modules/datasets/enforcement/index.js';
 import { scheduleProcurementCollection } from './modules/datasets/procurement/index.js';
+import { scheduleAssessmentCollection } from './modules/datasets/impact-assessments/index.js';
 import './modules/datasets/index.js';
 import { anchorChain, saveVerification } from './modules/audit/chain.js';
 import { storageRoot } from './intel/archive.js';
@@ -289,7 +292,16 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
   },
   'procurement-collect': {
     label: 'AI Procurement & Vendor Database: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 05:40 UTC (each source weekly; free public sources only; no AI; nothing is published)', due: dailyAt(5, 40), minutes: 5,
-    run: ({ db }) => scheduleProcurementCollection(db),
+    run: ({ db, cfg }) => scheduleProcurementCollection(db, { cfg }),
+  },
+  'impact-assessments-collect': {
+    label: 'AI Impact Assessment Registry: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 05:55 UTC (each source weekly; free public sources only; no AI; nothing is published)', due: dailyAt(5, 55), minutes: 5,
+    run: ({ db }) => scheduleAssessmentCollection(db),
+  },
+  // M6.8: health checks and alerts (sys_alerts); e-mails only as the configuration centre's notification settings say.
+  'system-health': {
+    label: 'System health: run the health checks, open and close alerts, e-mail new alerts as configured', schedule: 'Every 15 minutes (no network, no AI; e-mail only when switched on in Settings → Configuration)', due: every(15), minutes: 5,
+    run: ({ db, cfg, mail }) => runSystemHealth(db, cfg, mail ?? null),
   },
   queue: {
     label: 'Shared job queue: run queued jobs (Run now, registered job types)', schedule: 'Every minute (works the queue for up to 4 minutes; several workers may run it at once)', due: every(1), minutes: 5,
@@ -336,6 +348,8 @@ export const JOB_META: Record<string, Meta> = {
   'enforcement-collect': { area: 'observatories', dataset: 'enforcement' },
   'change-detect': { area: 'sources', dataset: null }, 'law-monitor': { area: 'hub', dataset: 'law-and-standards' },
   'procurement-collect': { area: 'observatories', dataset: 'procurement' },
+  'impact-assessments-collect': { area: 'observatories', dataset: 'impact-assessments' },
+  'system-health': { area: 'health', dataset: null },
 };
 
 /** "Run now" from the automation centre: the job is queued and the worker runs it (never in the web request). */

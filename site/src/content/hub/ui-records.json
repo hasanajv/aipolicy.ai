@@ -111,7 +111,16 @@
       "updated": "Record updated",
       "links": "Amendments and replacements",
       "linksNone": "No amendment, replacement or successor is recorded for this instrument.",
-      "compare": "Compare two versions"
+      "compare": "Compare two versions",
+      "approved": "Change approved: {fields}",
+      "detected": "Found by monitoring the official source; applied only after it was approved.",
+      "value": "{field}: {from} → {to}",
+      "valueSet": "{field}: {to}",
+      "notRecorded": "not recorded",
+      "source": "Source",
+      "publicNote": "Only changes that were approved and applied to the published record are listed. A change we detect is reviewed first and appears here only once it has been approved.",
+      "institutionNone": "No changes recorded since this institution was first published on {date}.",
+      "institutionNoneNoDate": "No changes have been recorded for this institution."
     },
     "summary": { "title": "Summary" },
     "details": { "title": "Recorded details", "note": "As recorded from the sources listed on this page.", "relation": "Relation to AI", "topics": "Sectors and themes" },

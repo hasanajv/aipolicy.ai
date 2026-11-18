@@ -25,7 +25,8 @@ copied into the review list.
 | Suggested sources | `intel_source_suggestions` pending | hub | C (trusting a source) | `#/hub/sources?tab=suggestions` |
 | Incident Map cases | `im_cases` candidate / in review; held → priority 2, risk high | reports | C (new incidents) | `#/incident-map/case/<id>` |
 | Incident Map intake | `im_candidates` new | reports | B | `#/incident-map/candidates` |
-| Entity duplicates | `ent_match_candidates` open / deferred | sources | B (organisation matching) | `#/entity-review` |
+| Entity duplicates | `ent_match_candidates` open / deferred | sources | B (organisation matching) | `#/duplicates/ent-<id>` (since M4.9; was `#/entity-review`) |
+| Possible duplicate records (M4.9) | `dd_candidates` open / deferred, every dataset (`docs/DEDUPLICATION.md`) | per row: hub (Law & Standards, Register), incidents, observatories | B | `#/duplicates/rec-<id>` |
 | Bias Registry | `reports` received / screening / triage — **count only** | reports | C | `#/reports` |
 | Advisory approvals | `engagements` at the approval stage (service shown, never the client) | advisory | C | `#/engagements/<id>` |
 | Advisory independence holds | `engagements` with independence held — administrators only | advisory | C | `#/engagements/<id>` |
@@ -51,9 +52,13 @@ A second run changes nothing.
 entity duplicates 619; every other queue is empty in that copy. All 11 reconciliation checks passed; a second run
 changed nothing.
 
+## Decisions, assignment and SLA (M6.2, 18 Nov 2026)
+
+Approve, reject and request changes (always with a reason), assignment, deferral, SLA ageing and low-risk batches are
+built: see `docs/ADMIN-CONTROL-CENTRE.md` §2 (migration 100, `rev_decisions`). Decisions are carried out by each
+dataset's own admin route; queues whose decision needs the full record on screen still open their own screen.
+
 ## Not done yet
 
-* Decisions from the Review page (approve, reject, request evidence, assign, defer, merge, escalate; batch only for
-  low-risk changes): M6.2, through each module's own functions; `rev_decisions` comes with it.
-* Assignment exists only where the native queue records one (Advisory engagement owner).
+* Merge and escalate from the Review page (merges stay in the duplicate review).
 * Law DB ambiguous legal statuses become review tasks with M2.5.
