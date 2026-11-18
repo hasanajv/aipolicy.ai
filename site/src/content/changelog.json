@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "version": "v1.13.3",
+      "date": "2026-11-18",
+      "tag": "databases · impact assessments · navigation",
+      "title": "The AI Impact Assessment Registry is now listed, and an Explore menu groups the databases",
+      "desc": "The AI Impact Assessment Registry, in development, is now listed on the website and in the app like the other databases. Its pages were built earlier but kept unlisted while their wording awaited approval; the owner approved it on 18 November 2026. Records still appear only after a person has checked them against their sources and published them; none has been published yet, and the page says so. A new Explore menu in the site header, and an Explore group in the app, bring together the databases that are listed and the coverage page.",
+      "bullets": [
+        "Intelligence Hub: a third panel, next to those of the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database, opens the AI Impact Assessment Registry (/impact-assessments/). Its figures are read from the registry when the page opens and count published records only.",
+        "Its explorer and methodology pages no longer carry the \"Draft page\" banner and can be found by search engines; its record pages stay out of search engines, like every record page. The wording is otherwise unchanged, except that the download line now reads \"Download (CSV, Excel, JSON) — free reader account\".",
+        "Downloads: CSV, Excel and JSON of the published records, free with a reader account, as for the other databases. Each row carries two licences: aipolicy's own work under CC BY 4.0, and the licence of the source content as its publisher states it. Each record page shows the licence of each source.",
+        "Explore menu (site header, after Home): Global AI Law & Standards Database, Global Algorithm Register, AI Incident Map, AI Enforcement & Litigation Tracker, AI Procurement & Vendor Database, AI Impact Assessment Registry and Coverage by jurisdiction. Only databases that are listed publicly appear; observatories that are planned or still awaiting approval do not. On small screens the same list is in the menu.",
+        "App: the \"Databases\" group in More is now called \"Explore\" and lists the same pages, adding the AI Impact Assessment Registry and Coverage by jurisdiction; the registry's panel also appears on the AI Hub tab.",
+        "The public dataset list of the API now includes the registry."
+      ]
+    },
+    {
       "version": "v1.13.2",
       "date": "2026-11-18",
       "tag": "intelligence hub · coverage",

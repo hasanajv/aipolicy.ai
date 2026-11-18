@@ -33,6 +33,10 @@ starting a milestone. Newest first.
   jurisdiction (/intelligence-hub/coverage/), with `GET /v1/intel/{records|institutions}/:id/timeline` and
   `GET /v1/coverage`; Changelog v1.13.2.
 - **10 Explore menu:** not done here (navigation is being edited separately).
+- **10 Explore menu, implemented (Changelog v1.13.3):** header "Explore" after Home (same panel design as Services,
+  keyboard accessible), the same list in the mobile menu and as the app's More → Explore group: the six publicly listed
+  databases (incl. the AI Impact Assessment Registry, listed the same day under the "Procurement decisions" item 1,
+  migration 125) and Coverage by jurisdiction. Planned or unlisted observatories (Evaluations) do not appear.
 
 ## 18 November 2026, evening (Procurement decisions)
 1. **Observatory databases on the website.** Owner: "for now, the databases should be in csv files and also organized

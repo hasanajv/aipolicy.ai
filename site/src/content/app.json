@@ -64,7 +64,7 @@
         ]
       },
       {
-        "title": "Databases",
+        "title": "Explore",
         "links": [
           [
             "Global AI Law & Standards Database",
@@ -90,6 +90,16 @@
             "AI Procurement & Vendor Database",
             "/procurement/",
             "file"
+          ],
+          [
+            "AI Impact Assessment Registry",
+            "/impact-assessments/",
+            "clipboard"
+          ],
+          [
+            "Coverage by jurisdiction",
+            "/intelligence-hub/coverage/",
+            "table"
           ]
         ]
       },

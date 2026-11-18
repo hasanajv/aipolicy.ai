@@ -203,7 +203,7 @@ export const IMPACT_ASSESSMENTS = defineObservatory({
   staleAfterDays: 365,
   sorts: { published: 'x.published_on', assessed: 'x.assessed_on', authority: 'lower(x.authority_name)', type: 'x.assessment_type', completion: 'x.completion_status' },
   methodology: {
-    wording: 'draft',
+    wording: 'approved',   // owner's instruction of 18 Nov 2026, evening (DECISIONS.md, Procurement decisions, item 1); listed by migration 125
     rules: [
       { id: 'not_proof', text: 'An impact assessment documents what an organisation examined. Its existence does not show that a system is lawful, safe, fair or compliant, and the registry never says so. Where a document reaches a conclusion, it is quoted with its source.' },
       { id: 'level_not_inferred', text: 'A risk or impact level is shown only as the document states it, with the document as its source. It is never computed from questionnaire answers or inferred from other facts.' },

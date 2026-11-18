@@ -6,12 +6,12 @@ import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
 
 // Migration 110 (owner's instruction of 18 Nov 2026, evening): the Enforcement & Litigation Tracker and the Procurement & Vendor
-// Database are listed like the existing databases (ordered by position: procurement 120, enforcement 140).
-const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'procurement', 'enforcement'];
+// Database are listed like the existing databases; migration 125 lists the Impact Assessment Registry in the same way
+// (ordered by position: impact-assessments 110, procurement 120, enforcement 140).
+const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'enforcement'];
 const PLANNED = ['accountability', 'governance-implementation', 'standards-implementation'];
-// In development but not listed publicly: the Impact Assessment Registry (migration 105) and the Evaluation Observatory (migration 120)
-// until the owner approves their pages.
-const UNLISTED: string[] = ['impact-assessments', 'evaluations'];
+// In development but not listed publicly: the Evaluation Observatory (migration 120) until the owner approves its pages.
+const UNLISTED: string[] = ['evaluations'];
 const siteJson = (p: string) => JSON.parse(fs.readFileSync(new URL(`../../site/src/content/${p}`, import.meta.url), 'utf8'));
 
 describe('GET /v1/datasets', () => {
@@ -43,7 +43,7 @@ describe('GET /v1/datasets', () => {
 
   it('the database refuses to make a planned observatory public', async () => {
     const ctx = await setup();
-    await expect(ctx.db.query(`UPDATE ds_datasets SET public = true WHERE id = 'evaluations'`)).rejects.toThrow();
+    await expect(ctx.db.query(`UPDATE ds_datasets SET public = true WHERE id = 'accountability'`)).rejects.toThrow();
     expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 3 });
   });
 
@@ -100,8 +100,8 @@ describe('GET /v1/datasets', () => {
     expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
     const services = siteJson('services.json');
     expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
-    // migration 110: the two observatories carry their approved page texts verbatim
-    for (const id of ['enforcement', 'procurement']) {
+    // migrations 110 and 125: the three observatories carry their approved page texts verbatim
+    for (const id of ['enforcement', 'procurement', 'impact-assessments']) {
       const t = siteJson(`${id}.json`);
       expect(by[id].name).toBe(t.common.name);
       expect(by[id].description).toBe(t.explorer.description);
@@ -169,10 +169,30 @@ describe('admin: dataset registry (read-only)', () => {
     expect(enf).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
     expect(enf.records).toEqual({ records: 0, countries: 0 });   // published records only
     expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
-    expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 105, unlisted
+    expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 125, listed
     expect(items.find((x) => x.id === 'evaluations')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 120, unlisted
     expect(items.filter((x) => x.public).map((x) => x.id)).toEqual(PUBLIC);
     const advisor = await staffCaller(ctx, 'advisor');
     expect((await advisor('GET', '/datasets')).status).toBe(403);
+  });
+});
+
+describe('Explore menu (M8.6)', () => {
+  it('lists only publicly listed databases, by their own names, on the website and in the app', async () => {
+    const ctx = await setup();
+    const listed = Object.fromEntries(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => [d.id, d]));
+    const nav = siteJson('navigation.json');
+    expect(nav.main.find((x: any) => x.id === 'explore').label).toBe('Explore');
+    const items = nav.exploreMenu.items as { label: string; href: string; dataset?: string }[];
+    for (const x of items.filter((i) => i.dataset)) {
+      expect(listed[x.dataset!], x.dataset).toBeTruthy();   // never a planned or unlisted observatory
+      expect(listed[x.dataset!].name).toBe(x.label);       // the database's own name, verbatim
+      expect(listed[x.dataset!].page_url).toBe(x.href);
+    }
+    for (const id of [...PLANNED, ...UNLISTED]) expect(items.some((i) => i.dataset === id)).toBe(false);
+    expect(items.at(-1)).toEqual({ label: siteJson('hub/coverage.json').title, href: '/intelligence-hub/coverage/' });
+    // the app's Explore group in More is the same list, in the same order
+    const app = siteJson('app.json').more.groups.find((g: any) => g.title === 'Explore');
+    expect(app.links.map(([label, href]: string[]) => ({ label, href }))).toEqual(items.map(({ label, href }) => ({ label, href })));
   });
 });

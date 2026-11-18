@@ -294,8 +294,8 @@ describe('relationships: two signals, proposed, confirmed only by a person', () 
   });
 });
 
-describe('the publication rule and the unlisted public API', () => {
-  it('a system cannot publish; a person publishes from review; the public API states the rules; unlisted; export behind the reader gate; rollback', async () => {
+describe('the publication rule and the public API (listed by migration 125)', () => {
+  it('a system cannot publish; a person publishes from review; the public API states the rules; listed; export behind the reader gate; rollback', async () => {
     const ctx = await setup();
     const r = await createRecord(ctx.db, IMPACT_ASSESSMENTS, { key: 'test:pub', fields: COMPLETE, sources: SOURCES }, SYSTEM);
     await expect(publishRecord(ctx.db, IMPACT_ASSESSMENTS, r.id, SYSTEM)).rejects.toMatchObject({ code: 'person_required' });
@@ -324,16 +324,21 @@ describe('the publication rule and the unlisted public API', () => {
     expect(list.facets.assessment_type.find((x: any) => x.code === 'algorithmic_impact').n).toBe(1);
     expect((await ctx.call('GET', '/v1/impact-assessments/records?completion_status=certified')).status).toBe(400);
     const meta = await (await ctx.call('GET', '/v1/impact-assessments/meta')).json() as any;
-    expect(meta.wording).toBe('draft');
+    expect(meta.wording).toBe('approved');   // owner's instruction of 18 Nov 2026, evening
     const m = await (await ctx.call('GET', '/v1/impact-assessments/methodology')).json() as any;
     expect(JSON.stringify(m)).toMatch(/never computed from questionnaire answers/);
-    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).not.toContain('impact-assessments');
+    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).toContain('impact-assessments');
+    const json = await (await ctx.call('GET', '/v1/impact-assessments/export.json')).json() as any;   // licence and citation on top, two licences per record
+    expect(json.licence).toBeTruthy();
+    expect(JSON.stringify(json)).toContain(r.id);
+    expect(json.fields.map((f: any) => f.label)).toEqual(expect.arrayContaining(["Licence of aipolicy's work", 'Licence of the source content']));
+    expect(json.records[0]).toHaveProperty('source_licence');
     expect((await ctx.callAnon('GET', '/v1/impact-assessments/export.csv')).status).toBe(401);
     expect(await (await ctx.call('GET', '/v1/impact-assessments/export.csv')).text()).toContain(r.id);
-    expect((await ctx.db.query(`SELECT 1 FROM reader_downloads WHERE database = 'impact-assessments'`)).rows.length).toBe(1);
+    expect((await ctx.db.query(`SELECT 1 FROM reader_downloads WHERE database = 'impact-assessments'`)).rows.length).toBe(2);   // CSV and JSON
     expect((await ctx.db.query(`SELECT doc_id FROM search_documents WHERE doc_type = 'impact-assessments'`)).rows).toEqual([{ doc_id: r.id }]);
     expect((await syncSearch(ctx.db)).reconciliation.every((x) => x.ok)).toBe(true);
-    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned' WHERE id = 'impact-assessments'`);
+    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'impact-assessments'`);
     expect((await ctx.call('GET', '/v1/impact-assessments/meta')).status).toBe(404);
   });
 });

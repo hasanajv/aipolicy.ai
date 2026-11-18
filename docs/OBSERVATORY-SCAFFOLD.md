@@ -151,3 +151,14 @@ rollback switch, the seed from the Incident Map and the collection through the c
 - A dataset may guard its own rows of `obs_records` with a trigger (`ia_documents_never_certifies`, `WHEN (NEW.dataset =
   'impact-assessments')`) raising `23514` with a constraint name: the admin API turns it into the rule in words like a
   CHECK violation.
+
+## 11. Additions with the fourth observatory (M3.13, 18 Nov 2026)
+
+- `obs_links`: relation `EVALUATES` (an evaluation → the Register system it evaluates), added by migration 120, which reads
+  the relation constraint in both stored forms (`IN ('A','B')` after 075, `= ANY ('{A,B}'::text[])` after 105) and stops if
+  it cannot read it; `store.ts` `RELATIONS`. Links to other observatories use `RELATES_TO` with target `obs_records`.
+- A second dataset-guard trigger on `obs_records` (`evo_never_certifies`, `WHEN (NEW.dataset = 'evaluations')`).
+- Collection by generic connectors only (sitemap, HTML listing): the shared link parser canonicalises hosts without
+  `www.`, so a `link_pattern` should accept `(www\.)?`.
+- Dedup: `system_entity_id`, `deployer_entity_id`, `evaluator_entity_id` join the observatory entity fields.
+

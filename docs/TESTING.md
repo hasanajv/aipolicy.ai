@@ -157,8 +157,11 @@ without an address not seeded, no e-mail copied, a proposed link per candidate, 
 quality and search; the Canadian collection through the dataset connector with a **saved real response**
 (`test/fixtures/impact-assessments/ckan-aia.json`, trimmed, licence in the file): the AIA tool excluded, no document or
 JSON file downloaded, only stated fields, no duplicate of a seeded dataset; two-signal links to register entries and the
-procurement rule's `HAS_ASSESSMENT`; the publication rule, the 400 messages in words, public API, reader-gated export,
-unlisted dataset, rollback.
+procurement rule's `HAS_ASSESSMENT`; the publication rule, the 400 messages in words, public API, reader-gated export
+(CSV and JSON, two licence columns), listed dataset and `wording: approved` (migration 125), rollback. `test/datasets.test.ts`
+"Explore menu (M8.6)": every entry of `site/src/content/navigation.json` `exploreMenu` names a dataset listed by
+`GET /v1/datasets`, by its own name and page; no planned or unlisted observatory; the app's More → Explore group is the
+same list.
 
 ## Source discovery and coverage (M4.10, M4.11; 18 Nov 2026)
 

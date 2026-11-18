@@ -1,10 +1,14 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.12 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, indexed). Changelog v1.13.3. The texts are the drafts unchanged; only the draft banner was removed, the panel labels added and the download line and labels brought in line with the other two databases (JSON added).",
+  "panel": {
+    "tag": "I",
+    "kicker": "Database · In development",
+    "figures": { "records": "Records published", "countries": "Countries" }
+  },
   "common": {
     "titleSuffix": "AI Impact Assessment Registry — aipolicy",
     "name": "AI Impact Assessment Registry",
     "inDevelopment": "In development",
-    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
     "devNote": "The registry is in development. It lists only assessments that a person has checked against their sources and published. It is not a complete list.",
     "methodologyLink": "How the registry is built",
     "notProofNote": "An assessment documents what an organisation examined. It does not show that the system is lawful, safe, fair or compliant.",
@@ -23,7 +27,10 @@
     "filters": { "type": "Kind of assessment", "framework": "Legal framework", "completion": "Completion", "availability": "Public availability", "country": "Country", "all": "All" },
     "columns": { "assessment": "Assessment", "type": "Kind", "organisation": "Organisation", "completion": "Completion", "availability": "Availability", "country": "Country", "date": "Date" },
     "count": "{n} published records",
-    "download": "Download (CSV, Excel) — free reader account",
+    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "useTitle": "Use the data",
+    "formats": { "csv": "Download as CSV", "xlsx": "Download as Excel", "json": "Download as JSON" },
+    "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the licence of the source content, as its publisher states it.",
     "standingNote": "Every record shows whether a source states that the assessment was completed and whether the document is published. An assessment is not proof that a system is lawful, safe or fair; levels and conclusions are shown only as the documents state them."
   },
   "record": {
@@ -38,7 +45,7 @@
     "contents": "What the document covers",
     "contentNames": { "risks": "Risks assessed", "affected_groups": "Affected groups", "consultation": "Consultation", "mitigation": "Mitigation measures", "oversight": "Human oversight", "monitoring": "Monitoring" },
     "notStated": "Not stated in the documents consulted. This does not mean the organisation did not consider it.",
-    "sources": "Sources", "official": "Official source", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
+    "sources": "Sources", "official": "Official source", "licence": "Licence of the source content", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
     "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
   },
   "methodology": {

@@ -31,7 +31,8 @@ confirmed link without a person).
 **Nothing is public without a person.** Every candidate is checked, completed and published by a person. AI is off and
 not used: candidates are selected by written rules.
 
-Status (18 Nov 2026, on a copy of the preview database): see §8.
+Status (18 Nov 2026, on a copy of the preview database): see §8. Listed on the website and in the app since 18 Nov 2026
+(§7; migration 125, Changelog v1.13.3); 0 records published.
 
 ## 1. Record structure (brief §4.5)
 
@@ -168,16 +169,35 @@ Proposed only, never confirmed automatically:
   "prepare" action; this registry writes the mentions it reads (roles `authority`, `ai_system`). Tested end to end.
 Public pages show only confirmed links to public records.
 
-## 7. Public explorer and API ([COPY], unlisted)
+## 7. Public explorer and API — listed since 18 Nov 2026 (migration 125)
 
 API `/v1/impact-assessments` (scaffold §6): list with filters and facets (kind, framework, completion, availability, six
-contents, sector, country, year), detail with labels and definitions, meta, methodology, changes, CSV/Excel behind the
-reader-account gate. Pages built and **unlisted** (no navigation link, `noindex`, excluded from the sitemap, not in
-`/v1/datasets`): `/impact-assessments/`, `/impact-assessments/record/?id=IA-…`, `/impact-assessments/methodology/`.
-Texts in `site/src/content/impact-assessments.json` (`_status: DRAFT`); the methodology rules served by the API carry
-`wording: "draft"`. To list them after approval: `ds_datasets.public = true` (as migration 110 did for Enforcement and
-Procurement), a navigation entry ("Explore"), remove `noindex` in `ImpactAssessmentShell.astro` and the sitemap
-exclusion in `astro.config.mjs`, `methodology.wording = 'approved'`, a Changelog entry.
+contents, sector, country, year), detail with labels and definitions, meta, methodology, changes, CSV/Excel/JSON behind
+the reader-account gate.
+
+Listed under the owner's instruction of 18 Nov 2026, evening (`docs/architecture/DECISIONS.md`, "Procurement decisions",
+item 1: observatory databases listed on the website like the others, with downloads), exactly as Enforcement and
+Procurement were (`docs/ENFORCEMENT.md` §5; Changelog v1.13.3). The draft texts in `site/src/content/impact-assessments.json`
+are approved unchanged, apart from what listing needs: the draft banner removed, the panel labels added ("I", "Database ·
+In development", "Records published", "Countries"), the download line "Download (CSV, Excel, JSON) — free reader account"
+(JSON added) and the shared labels of the other two databases ("Use the data", "Download as CSV/Excel/JSON", the
+licence-columns sentence, "Licence of the source content").
+
+- **Pages:** `/impact-assessments/` (explorer) and `/impact-assessments/methodology/` indexed and in the sitemap;
+  `/impact-assessments/record/?id=IA-…` stays `noindex` and out of the sitemap, like every record page. Hub breadcrumb
+  ("Intelligence Hub / AI Impact Assessment Registry"). Empty state: "No assessment has been published yet. Records
+  appear here once a person has checked them against their sources."
+- **Intelligence Hub entrance** (website and app): panel "I" after the Enforcement and Procurement panels
+  (`HubEntrance.jsx` `ObservatoryPanels`), "Records published" and "Countries" read live from
+  `/v1/impact-assessments/meta` (published records only). **Explore menu** (header, mobile menu) and the app's More →
+  Explore group list it.
+- **Downloads** ("Use the data", `components/observatory/UseData.jsx`): CSV, Excel and JSON of the published records with
+  the current filters, through `DownloadLink` (free reader account, ticket, `reader_downloads`); two licence columns per
+  record (aipolicy's work CC BY 4.0; the source content's own licence from the source registry). The record page shows
+  each source's licence.
+- **API and dataset list:** migration 125 sets `ds_datasets.public = true` (listed by `/v1/datasets`), replaces the
+  internal "Planned (brief §4.5)…" description by `explorer.description` and sets the coverage to `common.devNote`
+  (both verbatim; `test/datasets.test.ts`); name and citation unchanged. `methodology.wording` is `approved`.
 
 ## 8. Status on a copy of the preview database (18 Nov 2026)
 
@@ -199,8 +219,10 @@ Review, versions and search reconciliations passed.
 
 ## 9. Rollback
 
-`UPDATE ds_datasets SET status = 'planned' WHERE id = 'impact-assessments'`: every public route answers 404; records stay
-internal. Dropping the trigger `ia_documents_never_certifies` restores plain writes to `obs_records`.
+`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'impact-assessments'` (a planned dataset may not be
+public): every public route answers 404; records stay internal. To unlist the pages as well, remove the Hub panel, the
+Explore entries (`content/navigation.json` `exploreMenu`, `content/app.json`) and add the pages back to the sitemap
+exclusion. Dropping the trigger `ia_documents_never_certifies` restores plain writes to `obs_records`.
 
 ## 10. Deferred
 
@@ -210,4 +232,4 @@ source once the EU database opens (Art. 49/71); DPIA listings of further governm
 machine-readable listing exists); a candidate step for register entries that name an assessment without an address
 (about 640 today: kept out to avoid a review queue of sentences); raw storage of the CKAN responses keeps the catalogue's
 functional contact e-mails as published under OGL-Canada — owner to decide whether this source stores metadata only;
-public pages per organisation and statistics on assessment disclosure ([COPY]); listing the pages (owner).
+public pages per organisation and statistics on assessment disclosure ([COPY]).

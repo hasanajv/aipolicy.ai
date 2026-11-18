@@ -1,6 +1,7 @@
 ---
 // App-only "More" tab (removed from the website build): search, the account, and every page of the website in short
-// groups (the four arms, the three databases, taking part, reading, about, help and legal). Labels, addresses and icon
+// groups (the four arms, Explore — the listed databases and the coverage page, the same list as the website's Explore
+// menu, M8.6 — taking part, reading, about, help and legal). Labels, addresses and icon
 // names are in content/app.json (more.groups); every address is a page of the app build.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import nav from '../../content/navigation.json';
@@ -33,6 +34,8 @@ const ICONS: Record<string, string> = {
   lock: '<rect x="4.5" y="9" width="11" height="8" rx="1"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>',
   file: '<path d="M5 3h6.5L15 6.5V17H5zM11 3v4h4M7.5 11h5M7.5 14h5"/>',
   stamp: '<path d="M7.5 3.5h5v4l2 2.5V12h-9V10l2-2.5zM4 15.5h12"/>',
+  clipboard: '<rect x="4.5" y="4" width="11" height="13.5" rx="1"/><path d="M7.5 4V2.8h5V4M7.5 9h5M7.5 12h5M7.5 15h3"/>',
+  table: '<rect x="3" y="4" width="14" height="12" rx="1"/><path d="M3 8h14M3 12h14M8 4v12"/>',
 };
 const icon = (name: string) => ICONS[name] ?? '';
 ---

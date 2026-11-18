@@ -49,7 +49,8 @@ every entry); quotations and official texts remain their authors'; OECD descript
 | `algorithm-register` | 4 | in development | yes | `algo_systems` not hidden, not withdrawn; `algo_sources`; version = latest `algo_snapshots.id` |
 | `news`, `weekly` | — | in development | no (publications; admin only) | published articles; distributed editions |
 | `procurement`, `enforcement` | 6, 8 | in development | yes since migration 110 | published `obs_records` (records, countries) |
-| `impact-assessments`, `evaluations`, `accountability`, `governance-implementation`, `standards-implementation` | 5, 7, 9–11 | planned (see their own sections) | never while planned | none |
+| `impact-assessments` | 5 | in development | yes since migration 125 | published `obs_records` (records, countries) |
+| `evaluations`, `accountability`, `governance-implementation`, `standards-implementation` | 7, 9–11 | planned (see their own sections) | never while planned | none |
 
 `ds_snapshots` (reproducible public snapshots) exists and is empty until M8.5.
 
@@ -114,3 +115,15 @@ updated). Only rows still carrying the earlier values are changed. Counts stay l
 Exports of both (`/export.csv`, `/export.xlsx`, new `/export.json`) carry two licence columns per record: aipolicy's work
 (CC BY 4.0) and the licence of the source content from the source registry. Rollback: `status = 'planned', public =
 false` (the constraint `ds_datasets_planned_not_public` needs both).
+
+## AI Impact Assessment Registry listed (18 Nov 2026, migration 125)
+
+The same owner's instruction, applied to `impact-assessments` exactly as migration 110 did for Enforcement and
+Procurement: `public = true` (status stays `in_development`), so `GET /v1/datasets` lists seven datasets (ordered by
+position: incident-map, bias-registry, law-and-standards, algorithm-register, impact-assessments, procurement,
+enforcement). The internal "Planned (brief §4.5)…" description is replaced by the page's approved text, verbatim
+(`explorer.description` → description, `common.devNote` → coverage; `test/datasets.test.ts`); name and citation were
+already the page's. Only a row still carrying the earlier values is changed. Exports carry the two licence columns.
+Rollback: `status = 'planned', public = false`. The Explore menu (`site/src/content/navigation.json` `exploreMenu`) names
+each listed dataset by its `ds_datasets.name` and `page_url`; `test/datasets.test.ts` ("Explore menu (M8.6)") refuses an
+entry for a dataset that `/v1/datasets` does not list. `evaluations` (migration 120) stays unlisted.

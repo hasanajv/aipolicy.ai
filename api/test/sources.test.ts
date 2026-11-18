@@ -229,9 +229,9 @@ describe('admin: source registry', () => {
     expect(all.total).toBeGreaterThan(200);
     expect(all.items).toHaveLength(50);
     expect(all.facets.origin).toMatchObject({ news_sources: expect.any(Number), algo_sources: 6, im_feeds: FEED_SEEDS.length, code: CODE_SOURCES.length });
-    expect(all.summary.paid).toBe(6);
+    expect(all.summary.paid).toBe(7);   // + commercial evaluation services (M3.14)
     const q = await (await editor('GET', '/sources?q=algoritme')).json() as any;
-    expect(q.items.map((s: any) => s.id)).toEqual(['nl-algoritmeregister']);
+    expect(q.items.map((s: any) => s.id)).toEqual(['nl-algoritmeregister', 'nl-rekenkamer-algoritmes']);   // + Netherlands Court of Audit (M3.14)
     const accent = await (await editor('GET', '/sources?q=sao%20jose')).json() as any;   // folded search: "San José"
     expect(accent.total).toBe(0);
     expect((await (await editor('GET', '/sources?q=san%20jose')).json() as any).items.map((s: any) => s.id)).toEqual(['us-sanjose']);

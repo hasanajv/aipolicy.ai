@@ -1,4 +1,4 @@
-// "Use the data" block of an observatory's explorer (Enforcement, Procurement): the same panel, buttons and download
+// "Use the data" block of an observatory's explorer (Enforcement, Procurement, Impact Assessments): the same panel, buttons and download
 // gate as the Algorithm Register's and the Law & Standards dashboards (hub.css hd-panel / hd-use / hd-btn;
 // components/account/DownloadLink.jsx: free reader account, two-minute ticket, logged in reader_downloads).
 // CSV, Excel and JSON of the published records, with the current filters; every row carries two licences (aipolicy's
