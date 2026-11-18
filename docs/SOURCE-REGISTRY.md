@@ -277,6 +277,31 @@ only; each new address checked with one request through the session proxy on 18 
   Annex VIII C).
 - **Not collected (2):** `us-dhs-privacy-impact-assessments` (`not_collected_robots`: HTTP 403 to an automated request),
   `int-commercial-ai-assessment-databases` (`not_collected_paid`).
+
+## AI System Evaluation & Audit Observatory (M3.14, 18 Nov 2026)
+
+Defined in `src/modules/sources/code-sources.ts` (section "AI System Evaluation & Audit Observatory"), linked in
+`src/modules/datasets/evaluations/sources.ts` (with per-source keyword rules); details in `docs/EVALUATIONS.md` §3. Free
+public sources only, official publishers first; each new address and licence checked with one request through the
+session proxy on 18 Nov 2026.
+
+- **Collected automatically (2), by GENERIC connectors (configuration only, no new connector code):**
+  `gb-aisi-evaluations` — UK AI Security Institute sitemap (`sitemap`, link pattern = evaluations of named models; robots.txt
+  only declares the sitemap; no licence stated on the site: linked and cited, raw copies metadata only);
+  `us-nist-caissi-evaluations` — the NIST CAISSI page (`html_listing`, link pattern = news addresses naming an assessment or
+  evaluation, `min_text: 0`; NIST "public information"; robots.txt allows). Weekly, by `evaluations-collect`.
+  Note: the shared link parser canonicalises hosts without `www.`, so link patterns accept `(www\.)?`.
+- **Read through the Algorithm Register (5, already registered):** `ca-aia-open-government` (peer reviews under the
+  Directive on Automated Decision-Making), `nl-algoritmeregister`, `es-ct-registre-ia`, `us-sf-ai-use-inventory`,
+  `us-vt-ai-inventory` — addresses their sources label as evaluation, audit, peer-review or test reports feed the seed.
+- **Registered, read by a person (4):** `us-nist-frte` (NIST public information), `uk-ico-audits` (OGL v3.0; listing loaded by
+  script), `nl-rekenkamer-algoritmes` (CC0), `sg-aiverify-foundation` (© AI Verify Foundation, no open licence: link only).
+- **Discovery, not collected (2):** `int-arxiv-api` (descriptive metadata CC0 1.0 per its API terms; research papers are
+  cited by a person), `int-openalex-api` (`free_registration`: an unauthenticated request was refused for lack of a key —
+  the owner creates the free key).
+- **Not collected (2):** `us-gao-reports` (`not_collected_robots`: robots.txt answered HTTP 403 to an automated request;
+  the feed itself answered 200, but the platform treats a refused robots.txt as "everything disallowed"),
+  `int-commercial-ai-evaluation-services` (`not_collected_paid`).
 ## 10. Source discovery, unified (M4.10, 18 Nov 2026)
 
 Migration `085_source_suggestions.sql`; code `api/src/modules/discovery/` (`rules.ts` deterministic rules,

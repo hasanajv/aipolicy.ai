@@ -91,6 +91,17 @@ API `/v1/impact-assessments`. Counts are read live from published `obs_records`.
 every `/v1/impact-assessments` route 404. Four observatories (evaluations, accountability, governance implementation,
 standards implementation) remain `planned`.
 
+## AI System Evaluation & Audit Observatory (18 Nov 2026, migration 120)
+
+`evaluations` (dataset 7) moved from `planned` to `in_development`, still `public = false` (not listed by `/v1/datasets`;
+pages unlisted until the owner approves their wording and the listing, `docs/EVALUATIONS.md` §7). Licence CC BY 4.0 for
+aipolicy's own work (evaluation reports keep their publishers' terms), citation template, `record_unit = 'evaluation'`,
+`update_frequency = 'weekly'`, page `/evaluations/`, methodology `/evaluations/methodology/`, API `/v1/evaluations`
+(CSV, Excel and JSON exports behind the reader-account gate). The internal description is still the "Planned (brief
+§4.7)…" text: it is replaced by the pages' approved text when the dataset is listed (as migration 110 did). Counts are
+read live from published `obs_records`. Rollback: status back to `planned` → every `/v1/evaluations` route 404. Three
+observatories (accountability, governance implementation, standards implementation) remain `planned`.
+
 ## Enforcement and Procurement listed (18 Nov 2026, evening, migration 110)
 
 Owner's instruction (`docs/architecture/DECISIONS.md`, "Procurement decisions", item 1): both observatories are listed
