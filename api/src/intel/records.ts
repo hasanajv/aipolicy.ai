@@ -15,6 +15,8 @@ export const EDITABLE = ['kind', 'subtype', 'country', 'institution_id', 'title'
   'main_obligations', 'transparency', 'human_oversight', 'data_governance', 'accountability', 'rights_implications', 'penalties', 'f_risk_based', 'f_transparency', 'f_human_oversight',
   'f_data_governance', 'f_accountability', 'f_rights', 'f_penalties', 'f_public_sector', 'f_sandbox', 'objectives', 'budget', 'budget_amount', 'budget_currency', 'responsibilities',
   'speaker', 'position_type', 'main_positions', 'summary', 'summary_detail', 'key_provisions', 'implications', 'analysis_origin', 'sectors', 'themes', 'tags', 'official_url', 'gazette_ref'] as const;
+/** Institution fields an update proposal may change (M2.7). */
+export const INSTITUTION_FIELDS = ['name', 'original_name', 'type', 'mandate', 'legal_basis', 'responsibilities', 'supervisory_powers', 'enforcement_powers', 'powers_note', 'website', 'established_on', 'status'] as const;
 const ARRAYS = new Set(['regulated_entities', 'technologies', 'sectors', 'themes', 'tags']);
 const ANALYSIS = new Set(['summary', 'summary_detail', 'key_provisions', 'implications']);
 
@@ -120,7 +122,18 @@ export async function applyProposal(outer: Db, proposalId: string, o: { actor: s
   const publish = o.publish !== false;
   const fields = { ...p.fields, ...(o.edits ?? {}) };
   let targetId: string;
-  if (p.target_type === 'institution') {
+  if (p.target_type === 'institution' && p.action === 'update' && p.target_id) {
+    // An update of an existing institution (M2.7: institutional changes detected in its official sources): only the
+    // listed fields change; the institution's version (M1.11) is written below. Before M2.7 every institution proposal
+    // created an institution.
+    const f = Object.fromEntries(Object.entries(fields).filter(([k]) => (INSTITUTION_FIELDS as readonly string[]).includes(k)));
+    const keys = Object.keys(f);
+    const sets = [...keys.map((k, i) => `${k} = $${i + 2}`), 'last_verified_at = now()', `verified_by = $${keys.length + 2}`, 'updated_at = now()'];
+    const r = await db.query(`UPDATE intel_institutions SET ${sets.join(', ')} WHERE id = $1 AND deleted_at IS NULL RETURNING id`, [p.target_id, ...keys.map((k) => f[k] ?? null), o.actor]);
+    if (!r.rows.length) throw Object.assign(new Error('institution not found'), { code: 'not_found' });
+    targetId = p.target_id;
+    await storeEvidence(db, null, targetId, p.id, p.evidence, o.actor, !!o.automatic);
+  } else if (p.target_type === 'institution') {
     const { rows } = await db.query<{ id: string }>(`INSERT INTO intel_institutions (country, name, original_name, type, mandate, established_on, supervisory_powers, enforcement_powers, website, state, confidence, created_by, last_verified_at, verified_by, published_at)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,now(),$12,CASE WHEN $10 = 'published' THEN now() END) RETURNING id`,
       [p.country, fields.name, fields.original_name ?? null, fields.type ?? 'other', fields.mandate ?? null, fields.established_on ?? null, fields.supervisory_powers ?? 'unknown', fields.enforcement_powers ?? 'unknown',

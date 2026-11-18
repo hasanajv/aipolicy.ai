@@ -100,4 +100,69 @@ CODE_SOURCES.push(
     access_note: 'not collected: paid access. Subscription legal databases are never bought or used; only free official publications are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
 );
 
+// ------------------------------------------------------------------ AI Procurement & Vendor Database (M3.6)
+// Free public procurement sources only (owner's rule, 18 Nov 2026). Four are collected by the database's own job through
+// its dataset connectors (modules/datasets/procurement/connectors.ts; connector_config.adapter); SAM.gov needs a free
+// api.data.gov key that the owner creates (switched off, no key stored); national OCDS publishers listed by the Open
+// Contracting Partnership's Data Registry are registered with their stated licence and read by a person (bulk files)
+// until a streaming reader for their bulk downloads exists; publishers whose licence is not stated, or does not allow
+// republication under our terms, are recorded as not collected. Addresses checked with one request each on 18 Nov 2026.
+const PR = { datasets: ['procurement'], official: true, tier: 1 as const, category: 'procurement_portal' as const, basis: 'code:procurement_portal', ref: 'modules/datasets/procurement/sources.ts' };
+const OCP = 'https://data.open-contracting.org/en/publication/';
+const ocpSource = (id: string, pub: number, name: string, country: string, licence: string | null, languages: string[], o: { access?: 'public' | 'not_collected_terms' | 'not_collected_robots'; note?: string } = {}): CodeSource => ({
+  ...PR, id, name, website: `${OCP}${pub}`, data_url: `${OCP}${pub}`, connector: 'manual', collection: o.access && o.access !== 'public' ? 'none' : 'manual', access: o.access ?? 'public', licence,
+  access_note: o.note ?? 'OCDS data (compiled releases) as bulk downloads from the OCP Data Registry, read by a person until a streaming reader for the bulk files exists; candidates follow the same selection rules.',
+  terms_note: licence ? `Licence stated by the publisher in the OCP Data Registry: ${licence}.` : 'No licence stated in the OCP Data Registry.', enabled: false, country, languages,
+});
+CODE_SOURCES.push(
+  { ...PR, id: 'eu-ted-search-api', name: 'EU Tenders Electronic Daily (TED): Search API v3', website: 'https://ted.europa.eu', api_url: 'https://api.ted.europa.eu/v3/notices/search', connector: 'api_json', collection: 'automatic',
+    access: 'public', licence: 'EU reuse: Commission Decision 2011/833/EU', terms_note: 'TED data: reuse is free, with acknowledgement of the source (© European Union, Commission Decision 2011/833/EU). The search API is anonymous and needs no key.',
+    enabled: true, country: 'EU', languages: ['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'pt', 'ro', 'sv', 'cs', 'da', 'fi', 'el', 'bg', 'hu', 'sk', 'sl', 'lt', 'lv', 'et', 'hr', 'mt', 'ga'], frequency_hours: 24 * 7,
+    config: { adapter: 'ted-search-v3', url: 'https://api.ted.europa.eu/v3/notices/search', lookback_days: 8, max_pages: 5, limit: 100, scope: 'ALL' } },
+  { ...PR, id: 'eu-ted-bulk-packages', name: 'EU Tenders Electronic Daily (TED): daily notice packages (bulk XML)', website: 'https://ted.europa.eu/en/simap/developers-corner-for-reusers', connector: 'manual', collection: 'manual',
+    access: 'public', licence: 'EU reuse: Commission Decision 2011/833/EU', terms_note: 'Free bulk download, no key; reuse is free with acknowledgement.', access_note: 'Registered for reconciliation and back-filling; the Search API is collected automatically. An eForms XML reader for the packages is a follow-up.',
+    enabled: false, country: 'EU' },
+  { ...PR, id: 'gb-contracts-finder-ocds', name: 'UK Contracts Finder: OCDS search API', website: 'https://www.contractsfinder.service.gov.uk', api_url: 'https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search',
+    connector: 'api_json', collection: 'automatic', access: 'public', licence: 'OGL-UK-3.0', terms_note: 'Published under the Open Government Licence v3.0; the OCDS API is public and needs no key.', enabled: true, country: 'GB', languages: ['en'], frequency_hours: 24 * 7,
+    config: { adapter: 'ocds-releases', url: 'https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search', from_param: 'publishedFrom', to_param: 'publishedTo', limit: 100, lookback_days: 8, max_pages: 20, country: 'GB', publisher: 'Contracts Finder (Cabinet Office)' } },
+  { ...PR, id: 'gb-find-a-tender-ocds', name: 'UK Find a Tender service: OCDS release packages API', website: 'https://www.find-tender.service.gov.uk', api_url: 'https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages',
+    connector: 'api_json', collection: 'automatic', access: 'public', licence: 'OGL-UK-3.0', terms_note: 'Published under the Open Government Licence v3.0; the OCDS API is public and needs no key. Answers can take close to a minute.', enabled: true, country: 'GB', languages: ['en'], frequency_hours: 24 * 7,
+    config: { adapter: 'ocds-releases', url: 'https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages', from_param: 'updatedFrom', to_param: 'updatedTo', limit: 100, lookback_days: 8, max_pages: 30, timeout_ms: 120000, country: 'GB', publisher: 'Find a Tender (Cabinet Office)' } },
+  { ...PR, id: 'us-usaspending-awards-api', name: 'USAspending.gov: awards search API (federal contracts)', website: 'https://www.usaspending.gov', api_url: 'https://api.usaspending.gov/api/v2/search/spending_by_award/',
+    connector: 'api_json', collection: 'automatic', access: 'public', licence: 'US government work, public domain (17 U.S.C. 105)', terms_note: 'Public domain; the API is free and needs no key.', enabled: true, country: 'US', languages: ['en'], frequency_hours: 24 * 7,
+    config: { adapter: 'usaspending-awards', url: 'https://api.usaspending.gov/api/v2/search/spending_by_award/', keywords: ['artificial intelligence', 'machine learning', 'generative AI', 'large language model', 'computer vision', 'facial recognition'], lookback_days: 8, max_pages: 10, limit: 100 } },
+  { ...PR, id: 'us-sam-opportunities-api', name: 'SAM.gov: contract opportunities API (US federal tenders)', website: 'https://sam.gov', api_url: 'https://api.sam.gov/opportunities/v2/search', connector: 'api_json', collection: 'manual',
+    access: 'free_registration', access_note: 'needs free account — owner creates (a free api.data.gov key for SAM.gov). Switched off until the key exists and can be stored (configuration centre, M6.7); no key is stored.',
+    licence: 'US government work, public domain (17 U.S.C. 105)', terms_note: 'Free; requires an API key from a free SAM.gov / api.data.gov account.', enabled: false, country: 'US', languages: ['en'] },
+  { ...PR, id: 'int-ocp-data-registry', name: 'Open Contracting Partnership: Data Registry (index of OCDS publishers, bulk downloads)', category: 'civil_society', official: false, tier: 3, basis: 'code:civil_society',
+    website: 'https://data.open-contracting.org', connector: 'manual', collection: 'manual', access: 'public', licence: null, terms_note: 'Each dataset keeps its publisher’s licence (listed per publication).',
+    access_note: 'Discovery: lists OCDS publishers with their coverage and licence; the national publishers below were registered from it.', enabled: false, country: 'INT' },
+  ocpSource('ca-qc-seao-ocds', 79, 'Québec: Secrétariat du Conseil du trésor, SEAO (OCDS)', 'CA', 'CC-BY-4.0', ['fr']),
+  ocpSource('bg-ppa-ocds', 162, 'Bulgaria: Public Procurement Agency, CAIS EPP (OCDS)', 'BG', 'CC0-1.0', ['bg']),
+  ocpSource('br-compras-gov-ocds', 157, 'Brazil: Compras.gov.br, federal public procurement (OCDS)', 'BR', 'CC-BY-4.0', ['pt']),
+  ocpSource('cl-chilecompra-ocds', 144, 'Chile: Dirección ChileCompra (OCDS)', 'CL', 'CC0-1.0', ['es']),
+  ocpSource('de-bmi-beschaffungsamt-ocds', 136, 'Germany: Procurement Office of the Federal Ministry of the Interior (OCDS)', 'DE', 'CC0-1.0', ['de']),
+  ocpSource('nl-tenderned-ocds', 133, 'Netherlands: TenderNed, Ministry of Economic Affairs (OCDS)', 'NL', 'CC0-1.0', ['nl']),
+  ocpSource('pe-oece-ocds', 135, 'Peru: Organismo Especializado para las Contrataciones Públicas Eficientes (OCDS)', 'PE', 'CC-BY-4.0', ['es']),
+  ocpSource('za-treasury-etenders-ocds', 143, 'South Africa: National Treasury eTenders (OCDS)', 'ZA', 'PDDL-1.0', ['en']),
+  ocpSource('gb-sct-public-contracts-ocds', 39, 'Scotland: Public Contracts Scotland (OCDS)', 'GB', 'OGL-UK-3.0', ['en']),
+  ocpSource('zm-zppa-ocds', 3, 'Zambia: Public Procurement Authority (OCDS)', 'ZM', 'CC-BY-4.0', ['en']),
+  ocpSource('ec-sercop-ocds', 110, 'Ecuador: Servicio Nacional de Contratación Pública (OCDS)', 'EC', 'CC-BY-3.0-EC', ['es']),
+  ocpSource('gt-minfin-ocds', 142, 'Guatemala: Ministerio de Finanzas Públicas, Guatecompras (OCDS)', 'GT', 'CC-BY-4.0', ['es']),
+  ocpSource('hn-oncae-ocds', 122, 'Honduras: ONCAE, HonduCompras (OCDS)', 'HN', 'CC-BY-4.0', ['es']),
+  ocpSource('gr-diavgeia-ocds', 161, 'Greece: Diavgeia (OCDS)', 'GR', 'CC-BY-4.0', ['el']),
+  ocpSource('do-dgcp-ocds', 22, 'Dominican Republic: Dirección General de Contrataciones Públicas (OCDS)', 'DO', 'ODbL-1.0', ['es']),
+  ocpSource('ug-ppda-ocds', 130, 'Uganda: Public Procurement and Disposal of Public Assets Authority (OCDS)', 'UG', 'ODC-BY-1.0', ['en']),
+  ocpSource('au-austender-ocds', 19, 'Australia: AusTender, Department of Finance (OCDS API)', 'AU', 'CC-BY-3.0-AU', ['en'], { access: 'not_collected_robots',
+    note: 'not collected automatically: the robots.txt of the API host answers 403, which the shared HTTP client treats as closed. The bulk file in the OCP Data Registry (CC BY 3.0 AU) may be read by a person.' }),
+  ocpSource('rw-rppa-ocds', 145, 'Rwanda: Public Procurement Authority, Umucyo (OCDS)', 'RW', 'CC-BY-NC-SA-4.0', ['en'], { access: 'not_collected_terms',
+    note: 'not collected: licence CC BY-NC-SA 4.0 (non-commercial, share-alike) does not allow republication under the database’s terms; to be decided by the owner.' }),
+  ocpSource('ua-prozorro-ocds', 154, 'Ukraine: Prozorro (OCDS)', 'UA', null, ['uk'], { access: 'not_collected_terms', note: 'not collected: no licence stated in the OCP Data Registry; to be confirmed before any use.' }),
+  ocpSource('ke-ppra-ocds', 147, 'Kenya: Public Procurement Regulatory Authority (OCDS)', 'KE', null, ['en'], { access: 'not_collected_terms', note: 'not collected: no licence stated in the OCP Data Registry; to be confirmed before any use.' }),
+  ocpSource('hr-narodne-novine-ocds', 80, 'Croatia: Narodne Novine, Electronic Public Procurement Classifieds (OCDS)', 'HR', null, ['hr'], { access: 'not_collected_terms', note: 'not collected: no licence stated in the OCP Data Registry; to be confirmed before any use.' }),
+  { id: 'int-commercial-tender-databases', name: 'Commercial tender and contract-award databases (subscription aggregators)', category: 'company', official: false, tier: 4, basis: 'code:company',
+    website: null, datasets: ['procurement'], connector: 'manual', collection: 'none', access: 'not_collected_paid',
+    access_note: 'not collected: paid access. Subscription tender aggregators are never bought or used; only free official portals and open data are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
+);
+
 export const FAMILIES = CODE_SOURCES.filter((s) => s.family);

@@ -11,6 +11,10 @@ export interface Config {
   /** STAFF_TOTP_KEYS (M1.3): AES-256-GCM keys for staff two-step secrets, kept apart from the report keys. Unset: the
    *  report keys are still used (the state before M1.3); set: new secrets use it and old ones are re-encrypted. */
   staffTotpKeys?: Map<number, Buffer>;
+  /** CONFIG_SECRETS_KEY (M6.7): AES-256-GCM keys for the configuration centre's write-only secrets (cfg_secrets),
+   *  versioned like the other key sets ("1:<base64>,2:<base64>"; the highest is current). Unset: secrets cannot be
+   *  written (the panel refuses), stored ones cannot be read; everything else works. */
+  configSecretsKeys?: Map<number, Buffer>;
   /** Two-step sign-in is mandatory for every staff account (owner decision, 18 Nov 2026). Only the test suite may
    *  switch it off (STAFF_TWO_STEP_REQUIRED=0 is ignored outside NODE_ENV=test), so older tests keep signing in
    *  with a password alone; the tests of the gate itself switch it on. */
@@ -71,6 +75,14 @@ function parseStaffTotpKeys(raw: string | undefined, reportKeys: Map<number, Buf
   return keys;
 }
 
+/** CONFIG_SECRETS_KEY: same format; must not reuse a report key or a staff two-step key. */
+function parseConfigSecretsKeys(raw: string | undefined, others: Map<number, Buffer>[]): Map<number, Buffer> | undefined {
+  if (!raw || !raw.trim()) return undefined;
+  const keys = parseKeys(raw, 'CONFIG_SECRETS_KEY');
+  for (const k of keys.values()) for (const set of others) for (const o of set.values()) if (k.equals(o)) throw new Error('CONFIG_SECRETS_KEY must not reuse a key from REPORT_ENCRYPTION_KEYS or STAFF_TOTP_KEYS');
+  return keys;
+}
+
 /** AI_START_PAUSED: unset, empty or anything else means paused; only "0" or "false" means not paused. */
 export const aiStartPaused = (v: string | undefined) => !/^(0|false)$/i.test((v ?? '').trim());
 
@@ -87,6 +99,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     throw new Error('CAPTCHA_PROVIDER=turnstile also needs TURNSTILE_SITE_KEY (the site key the website is built with as PUBLIC_TURNSTILE_SITE_KEY). The website does not render the Turnstile widget yet (milestone M2.11): enabling it now would refuse every report, contact and study submission. Keep CAPTCHA_PROVIDER=none until then.');
   const reportKeys = parseKeys(req('REPORT_ENCRYPTION_KEYS', env));
   const staffTotpKeys = parseStaffTotpKeys(env.STAFF_TOTP_KEYS, reportKeys);
+  const configSecretsKeys = parseConfigSecretsKeys(env.CONFIG_SECRETS_KEY, [reportKeys, ...(staffTotpKeys ? [staffTotpKeys] : [])]);
   if (mode === 'production' && !staffTotpKeys) console.warn('[config] WARNING: STAFF_TOTP_KEYS is not set — staff two-step secrets are still encrypted with the report keys (docs/LAUNCH-CHECKLIST.md, "Staff sign-in keys").');
   if (mode === 'production' && provider === 'none') {
     console.warn('[config] WARNING: no captcha configured in production — public endpoints rely on rate limits only.');
@@ -101,6 +114,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     reportKeys,
     hashSecret,
     staffTotpKeys,
+    configSecretsKeys,
     staffTwoStepRequired: mode !== 'test' || !/^(0|false)$/i.test((env.STAFF_TWO_STEP_REQUIRED ?? '0').trim()),
     trustProxy: env.TRUST_PROXY === '1',
     captcha: { provider, secret: env.TURNSTILE_SECRET },

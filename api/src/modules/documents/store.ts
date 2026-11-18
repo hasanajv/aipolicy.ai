@@ -17,6 +17,7 @@ import { storageRoot } from '../../core/storage.js';
 import { httpMetadata } from '../../core/http.js';
 import { extractDocument, type ExtractedDocument, type TabularOptions } from './extract.js';
 import { detectLanguage } from './language.js';
+import { onNewVersion } from '../changes/detect.js';
 
 export const sha256 = (b: Buffer | string) => crypto.createHash('sha256').update(b).digest('hex');
 
@@ -119,9 +120,11 @@ export async function storeDocument(db: Db, i: StoreInput): Promise<StoreResult>
     await db.query(`INSERT INTO doc_raw_files (sha256, storage_path, bytes, mime) VALUES ($1,$2,$3,$4) ON CONFLICT (sha256) DO UPDATE SET last_seen_at = now()`, [hash, raw.path, r.body.length, r.mime || null]);
     if (extraction.text.trim()) { textRel = textPath(hash); writeOnce(path.join(root, textRel), extraction.text); }
   }
-  return db.transaction(async (tx) => {
+  let previousChecksum: string | null = null;
+  const result: StoreResult = await db.transaction(async (tx) => {
     // The document row is locked so two collectors storing the same address at once cannot take the same version number.
     const cur = (await tx.query<{ current_checksum: string | null; content_versions: number }>(`SELECT current_checksum, content_versions FROM doc_documents WHERE id = $1 FOR UPDATE`, [doc.id])).rows[0]!;
+    previousChecksum = cur.current_checksum;
     if (cur.current_checksum === hash) return { ...base, versionId: null, versionNo: cur.content_versions, changed: false, notModified: false, sha256: hash, language: lang.language, extraction };
     const versionNo = cur.content_versions + 1;
     const v = (await tx.query<{ id: number }>(`INSERT INTO doc_versions (document_id, retrieved_at, retrieved_by, http_status, access, content_retrieved, final_url, http_headers, mime, bytes, checksum_sha256,
@@ -141,6 +144,15 @@ export async function storeDocument(db: Db, i: StoreInput): Promise<StoreResult>
         language = coalesce($5, language), title = coalesce(title, $6), updated_at = now() WHERE id = $1`, [doc.id, hash, r.retrievedAt.toISOString(), versionNo, lang.language, extraction.title]);
     return { ...base, versionId: v.id, versionNo, changed: true, notModified: false, sha256: hash, language: lang.language, extraction };
   });
+  // Change detection (M4.8): a new content version is compared with the previous one while its text is in memory (also
+  // when the licence allows metadata only: the diff then uses the paragraph fingerprints every version keeps). A failure
+  // here never fails the retrieval; the nightly change scan looks again where a text is stored.
+  if (result.changed && result.versionId) {
+    try {
+      await onNewVersion(db, { documentId: doc.id, versionId: result.versionId, checksum: hash, previousChecksum, text: extraction.text, policy, detectedBy: `storeDocument (${i.retrievedBy})`, language: lang.language, root });
+    } catch (e) { console.warn(`[change detection] ${i.url}: ${(e as Error).message}`); }
+  }
+  return result;
 }
 
 /** The conditional-request headers of a document's latest connector version, offered only when a copy of that version

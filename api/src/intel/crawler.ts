@@ -18,6 +18,7 @@ import { findFeeds } from '../news/web.js';
 import { fetchDoc, extract, canonical, domainOf, parseSitemap, robotsCheck, sha256, isPdf, isBoilerplate } from './fetch.js';
 import { mentionsAi, gradeOf } from './taxonomy.js';
 import { enqueue, log, isCancelled, type Job } from './queue.js';
+import { recordSuggestion } from '../modules/discovery/suggestions.js';
 
 interface Source {
   id: string; name: string; homepage: string; kind: string | null; feed_url: string | null; query: string | null; jurisdiction: string | null; country: string | null;
@@ -140,7 +141,7 @@ export async function crawlSource(db: Db, job: Job, fetcher: Fetcher = fetch) {
     const seen = new Set<string>();
     const cands = items.map((c) => ({ ...c, url: canonical(c.url) ?? '' })).filter((c) => c.url && !seen.has(c.url) && seen.add(c.url) && keep(src, c));
     stats.candidates = cands.length;
-    const officialLinks = new Map<string, { url: string; text: string }>();
+    const officialLinks = new Map<string, { url: string; text: string; page?: string }>();
     for (const c of cands.slice(0, LIMIT[job.mode])) {
       if (await isCancelled(db, job.id)) { await log(db, job.id, 'warn', 'Cancelled by an administrator'); break; }
       const existing = (await db.query<{ id: string; content_hash: string | null; etag: string | null; last_modified: string | null; fetched_at: string | null; text: string | null; state: string }>(
@@ -159,7 +160,7 @@ export async function crawlSource(db: Db, job: Job, fetcher: Fetcher = fetch) {
         const hash = sha256(text.replace(/\s+/g, ' ').trim());
         for (const l of ex.links) {
           const d = domainOf(l.url);
-          if (d && d !== domainOf(src.homepage) && OFFICIAL_DOMAIN.test(d) && !officialLinks.has(d)) officialLinks.set(d, l);
+          if (d && d !== domainOf(src.homepage) && OFFICIAL_DOMAIN.test(d) && !officialLinks.has(d)) officialLinks.set(d, { ...l, page: c.url });
         }
         if (existing) {
           if (existing.content_hash === hash) { stats.unchanged++; await db.query('UPDATE intel_documents SET fetched_at = now(), etag = $2, last_modified = $3 WHERE id = $1', [existing.id, f.etag, f.lastModified]); continue; }
@@ -197,6 +198,9 @@ export async function crawlSource(db: Db, job: Job, fetcher: Fetcher = fetch) {
         ON CONFLICT (domain) DO UPDATE SET seen = intel_source_suggestions.seen + 1 RETURNING (xmax = 0) AS inserted`,
         [`https://${domain}/`, domain, country, l.text.slice(0, 200) || domain, `Official-looking site linked from ${src.name}`]);
       if ((r.rows[0] as any)?.inserted) stats.suggestions++;
+      // M4.10: the same finding in the unified suggestion list, with its evidence (the page and the link text).
+      await recordSuggestion(db, { url: `https://${domain}/`, name: l.text.slice(0, 200) || domain, country, method: 'hub_link', rule: 'official_host_link',
+        datasets: ['law-and-standards'], evidence: { found_on: l.page ?? src.homepage, text: l.text, detail: `linked from ${src.name}` } });
     }
     await db.query(`UPDATE news_sources SET last_fetched_at = now(), last_success_at = now(), hub_crawls = hub_crawls + 1, last_status = 'ok', last_error = NULL,
         last_change_at = CASE WHEN $2 > 0 THEN now() ELSE last_change_at END WHERE id = $1`, [src.id, stats.new + stats.changed]);

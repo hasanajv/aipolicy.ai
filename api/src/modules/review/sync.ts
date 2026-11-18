@@ -34,6 +34,8 @@ export interface QueueDef {
   select: string;
   /** The native open count the mirror must equal (items, or for count-only queues the count carried by the task). */
   native: string;
+  /** The select returns two more columns, dataset and area, per row (a queue that spans datasets, M4.8). */
+  perRow?: boolean;
 }
 export const QUEUES: QueueDef[] = [
   { queue: 'hub_proposal', label: 'Law & Standards proposals (Verify)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_proposals',
@@ -114,6 +116,22 @@ export const QUEUES: QueueDef[] = [
       CASE WHEN e.status = 'blocked' THEN 'high' ELSE 'normal' END, array_remove(ARRAY[CASE WHEN e.status = 'blocked' THEN coalesce('Blocked: ' || e.block_reason, 'Blocked by a check') END, 'Approval of one exact version'], NULL),
       'open', e.status, NULL::text, '#/newsletter/' || e.id, e.updated_at, false FROM newsletter_editions e WHERE e.status IN ('awaiting_approval','blocked')`,
     native: `SELECT count(*)::int AS n FROM newsletter_editions WHERE status IN ('awaiting_approval','blocked')` },
+  // M4.8 change detection: material suggestions from a changed or unavailable source, one task per change and record
+  // (Law & Standards suggestions that became proposals are reviewed in the hub_proposal queue instead). The dataset and
+  // the admin area are per row; the task opens the change, where the evidence (old and new passage) is shown.
+  { queue: 'source_change', label: 'Changed or unavailable sources (change detection)', dataset: 'evidence', area: 'sources', legacy_table: 'chg_suggestions', perRow: true,
+    select: `SELECT g.k, g.subject_type, g.subject_id, CASE WHEN g.all_unavailable THEN 'source_unavailable' ELSE 'source_change' END, coalesce(g.title, g.subject_id), 1, 'B', g.priority,
+      CASE WHEN g.high THEN 'high' ELSE 'normal' END, g.reasons, 'open', 'open', NULL::text, '#/changes/' || g.change_id, g.opened_at, false, g.dataset, g.area
+      FROM (SELECT coalesce('c' || s.change_id, 'e' || s.legal_event_id) || ':' || s.subject_type || ':' || s.subject_id AS k, min(s.change_id) AS change_id, s.subject_type, s.subject_id, min(s.dataset) AS dataset,
+          min(CASE s.dataset WHEN 'law-and-standards' THEN 'hub' WHEN 'algorithm-register' THEN 'hub' WHEN 'incident-map' THEN 'reports' ELSE 'observatories' END) AS area,
+          bool_and(s.kind = 'source_unavailable') AS all_unavailable, min(s.priority) AS priority, bool_or(s.importance = 'high') AS high, min(s.created_at) AS opened_at,
+          array_agg(DISTINCT CASE s.kind WHEN 'quote_missing' THEN 'Quotation no longer in the source: ' || s.field WHEN 'value_changed' THEN 'Value reads differently: ' || s.field
+            WHEN 'value_missing' THEN 'Value no longer stated: ' || s.field WHEN 'source_unavailable' THEN 'Source unavailable (not proof the record is invalid)' WHEN 'legal_event' THEN 'Legal change detected: ' || s.rule ELSE 'Source changed' END) AS reasons,
+          min(CASE s.subject_type WHEN 'intel_records' THEN (SELECT r.title FROM intel_records r WHERE r.id::text = s.subject_id) WHEN 'intel_institutions' THEN (SELECT i.name FROM intel_institutions i WHERE i.id::text = s.subject_id)
+            WHEN 'im_cases' THEN (SELECT m.title FROM im_cases m WHERE m.id = s.subject_id) WHEN 'algo_systems' THEN (SELECT to_jsonb(a)->>'name' FROM algo_systems a WHERE a.id = s.subject_id)
+            ELSE (SELECT o.title FROM obs_records o WHERE o.id = s.subject_id) END) AS title
+        FROM chg_suggestions s WHERE s.state = 'open' AND s.material GROUP BY 1, s.subject_type, s.subject_id) g`,
+    native: `SELECT count(DISTINCT coalesce('c' || change_id, 'e' || legal_event_id) || ':' || subject_type || ':' || subject_id)::int AS n FROM chg_suggestions WHERE state = 'open' AND material` },
 ];
 
 /** Further queues (one per observatory, M3.0) are registered by modules/observatory/registry.ts when it is defined. */
@@ -135,14 +153,14 @@ export async function syncReview(outer: Db, by = 'review-sync') {
     const stats: Record<string, { open: number; created: number; updated: number; resolved: number; reopened: number }> = {};
     const rec: ReviewReconciliation[] = [];
     for (const q of QUEUES) {
-      const rows = (await db.query<any>(`SELECT * FROM (${q.select}) AS x(${COLS.join(', ')})`)).rows;
+      const rows = (await db.query<any>(`SELECT * FROM (${q.select}) AS x(${[...COLS, ...(q.perRow ? ['row_dataset', 'row_area'] : [])].join(', ')})`)).rows;
       const st = (stats[q.queue] = { open: rows.length, created: 0, updated: 0, resolved: 0, reopened: 0 });
       const seen: string[] = [];
       for (const r of rows) {
-        const hash = crypto.createHash('md5').update(JSON.stringify(COLS.map((c) => (r[c] instanceof Date ? r[c].toISOString() : r[c] ?? null)))).digest('hex');
+        const hash = crypto.createHash('md5').update(JSON.stringify([...COLS, ...(q.perRow ? ['row_dataset', 'row_area'] : [])].map((c) => (r[c] instanceof Date ? r[c].toISOString() : r[c] ?? null)))).digest('hex');
         seen.push(String(r.legacy_id));
         const cur = (await db.query<any>(`SELECT id, content_hash, state FROM rev_tasks WHERE legacy_table = $1 AND legacy_id = $2`, [q.legacy_table, String(r.legacy_id)])).rows[0];
-        const vals = [q.queue, q.dataset, q.area, r.admin_only, r.subject_type, r.subject_id, r.kind, String(r.title).slice(0, 400), r.item_count, r.automation_class, r.priority, r.risk, r.reasons ?? [],
+        const vals = [q.queue, q.perRow ? r.row_dataset : q.dataset, q.perRow ? r.row_area : q.area, r.admin_only, r.subject_type, r.subject_id, r.kind, String(r.title).slice(0, 400), r.item_count, r.automation_class, r.priority, r.risk, r.reasons ?? [],
           r.state, r.native_state, r.assignee, r.link, r.opened_at, q.legacy_table, String(r.legacy_id), hash];
         if (!cur) {
           await db.query(`INSERT INTO rev_tasks (queue, dataset, area, admin_only, subject_type, subject_id, kind, title, item_count, automation_class, priority, risk, reasons, state, native_state, assignee, link, opened_at, legacy_table, legacy_id, content_hash)

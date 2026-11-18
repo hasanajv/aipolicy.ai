@@ -11,7 +11,8 @@ export const CLASS_LABELS = { A: 'A · fully automatable', B: 'B · AI-assisted,
 export const DATASET_LABELS: Record<string, string> = { 'law-and-standards': 'Law & Standards', 'incident-map': 'Incident Map', 'algorithm-register': 'Algorithm Register', entities: 'Entities',
   'bias-registry': 'Bias Registry', advisory: 'Advisory', 'research-lab': 'Research Lab', news: 'AIPolicy News', weekly: 'AIPolicy Weekly', enforcement: 'Enforcement & Litigation' };
 export const KIND_LABELS: Record<string, string> = { new_record: 'New record', update: 'Update', editorial_review: 'Editorial review', held: 'Held for decision', candidate: 'Candidate',
-  duplicate: 'Possible duplicate', source_trust: 'Source to trust or dismiss', triage: 'Triage', approval: 'Approval', independence: 'Independence review' };
+  duplicate: 'Possible duplicate', source_trust: 'Source to trust or dismiss', triage: 'Triage', approval: 'Approval', independence: 'Independence review',
+  source_change: 'Source changed', source_unavailable: 'Source unavailable' };
 const AGE = `CASE WHEN t.opened_at IS NULL THEN 'unknown' WHEN t.opened_at > now() - interval '1 day' THEN 'today' WHEN t.opened_at > now() - interval '7 days' THEN 'this week'
   WHEN t.opened_at > now() - interval '30 days' THEN 'this month' ELSE 'older' END`;
 const AUTH = `(SELECT v.value FROM ev_verification v WHERE v.current AND v.subject_type = t.subject_type AND v.subject_id = t.subject_id AND v.dimension = 'source_authority')`;
@@ -57,7 +58,7 @@ export async function listTasks(db: Db, v: Viewer, q: TaskQuery) {
   return {
     group, groups, total, page, pageSize: PAGE,
     items: items.map((t) => ({ ...t, opened_at: iso(t.opened_at), synced_at: iso(t.synced_at) })),
-    options: { queues: visible.map((x) => ({ id: x.queue, label: x.label, dataset: x.dataset })), datasets: [...new Set(visible.map((x) => x.dataset))].map((d) => ({ id: d, label: DATASET_LABELS[d] ?? d })),
+    options: { queues: visible.map((x) => ({ id: x.queue, label: x.label, dataset: x.dataset })), datasets: [...new Set(visible.filter((x) => !x.perRow).map((x) => x.dataset))].map((d) => ({ id: d, label: DATASET_LABELS[d] ?? d })),
       groups: GROUPS, classes: CLASS_LABELS, kinds: KIND_LABELS, datasetLabels: DATASET_LABELS },
     last_sync: last?.at ?? null,
   };

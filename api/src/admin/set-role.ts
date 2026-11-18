@@ -1,5 +1,6 @@
 // CLI: npm run admin:role -- you@example.org super_admin
-// Gives an EXISTING staff account a role (super_admin, admin, analyst, editor, advisor) and signs it out everywhere,
+// Gives an EXISTING staff account a role (super_admin, admin, analyst, editor, researcher, advisor, reviewer: the seven
+// roles of admin/permissions.ts, M6.6) and signs it out everywhere,
 // so the new rights apply from the next sign-in. This is how the owner's account becomes the Super Administrator: the
 // panel lets only a super admin grant that role, so the first one is promoted here, on the server.
 // Recorded in the activity log as "command line".
@@ -22,6 +23,10 @@ if (!before) { console.error(`No staff account with the address ${addr}. Create 
 if (['super_admin', 'admin'].includes(before.role) && !['super_admin', 'admin'].includes(role)) {
   const others = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM staff_users WHERE role IN ('admin','super_admin') AND active AND id <> $1`, [before.id])).rows[0]!.n;
   if (!others) { console.error('This is the last active admin: the panel always needs one. Nothing changed.'); await db.close(); process.exit(1); }
+}
+if (before.role === 'super_admin' && role !== 'super_admin' && before.active) {
+  const others = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM staff_users WHERE role = 'super_admin' AND active AND id <> $1`, [before.id])).rows[0]!.n;
+  if (!others) { console.error('This is the last active Super Administrator: only a Super Administrator assigns roles. Nothing changed.'); await db.close(); process.exit(1); }
 }
 await db.query('UPDATE staff_users SET role = $2 WHERE id = $1', [before.id, role]);
 const ended = (await db.query('DELETE FROM staff_sessions WHERE user_id = $1 RETURNING id', [before.id])).rows.length;

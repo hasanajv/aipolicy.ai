@@ -20,6 +20,8 @@
     "admin:create": "tsx src/admin/create-admin.ts",
     "admin:role": "tsx src/admin/set-role.ts",
     "admin:rekey-totp": "tsx src/admin/rekey-totp.ts",
+    "config:rekey-secrets": "tsx src/admin/rekey-config-secrets.ts",
+    "roles:sync-demo": "tsx scripts/sync-demo-roles.mts",
     "worker": "tsx src/worker.ts",
     "job": "tsx src/worker.ts",
     "news:import": "tsx src/news/import-edition.ts",

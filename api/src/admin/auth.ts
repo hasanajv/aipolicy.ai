@@ -16,10 +16,10 @@
 //   * Five wrong passwords (or codes) lock the account for 15 minutes; sign-in is also rate-limited per client.
 //   * Every state-changing request must carry the header X-Admin-Request: 1. Browsers cannot add it to
 //     cross-site requests without a CORS preflight, which the admin API never grants.
-//   * Roles: the stored role (`accountRole`) may be super_admin, admin, analyst, editor or advisor. A Super
+//   * Roles (M6.6): the stored role (`accountRole`) is one of the seven roles of admin/permissions.ts, whose table
+//     (role → capability) is the only place rights are granted; AREAS below is derived from it. A Super
 //     Administrator has everything an admin has (`role` is then 'admin', so every existing admin-only check applies
-//     unchanged) plus the 'security' area and the right to grant the role and manage other super admins. The full
-//     seven-role permission matrix is milestone M6.6.
+//     unchanged) plus the security area, assigning roles, secrets and restricted settings.
 import crypto from 'node:crypto';
 import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
@@ -33,12 +33,13 @@ import { hmac, randomToken, hashSecret, verifySecret, dummyVerify, encrypt, decr
 import { toBuffer } from '../db.js';
 import { newTotpSecret, totpStep, otpauthUrl } from './totp.js';
 import { deviceSummary } from './device.js';
+import { AREA_KEYS, rolesWith, capabilitiesOf, type Area, type Role } from './permissions.js';
 
-/** Stored roles. */
-export type Role = 'super_admin' | 'admin' | 'analyst' | 'editor' | 'advisor';
+/** Stored roles and the permission table: admin/permissions.ts (M6.6). */
+export type { Role } from './permissions.js';
+export { ROLES } from './permissions.js';
 /** The role existing module checks compare with ('admin' for a super admin). */
 export type BaseRole = Exclude<Role, 'super_admin'>;
-export const ROLES: readonly Role[] = ['super_admin', 'admin', 'analyst', 'editor', 'advisor'];
 export interface Staff {
   id: string; email: string; name: string;
   /** Permission level for the existing checks: 'admin' for admins and super admins. */
@@ -50,42 +51,11 @@ export interface Staff {
 }
 export type AdminEnv = { Variables: { clientKey: string; staff: Staff; /** token hash of the caller's own session */ sessionHash: string } };
 
-/** Which roles may open which area (stored roles). Kept in one place so the UI can show the same map. */
-export const AREAS = {
-  dashboard: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'],
-  audience: ['super_admin', 'admin', 'editor'],
-  // Registry
-  reports: ['super_admin', 'admin', 'analyst'],
-  // Research
-  experiments: ['super_admin', 'admin', 'analyst'],
-  research: ['super_admin', 'admin', 'analyst'],
-  firewall: ['super_admin', 'admin', 'analyst'],
-  // Intelligence Hub
-  hub: ['super_admin', 'admin', 'editor'],
-  news: ['super_admin', 'admin', 'editor'],
-  // Advisory — kept apart from Registry and Research (methodology: the firewall)
-  advisory: ['super_admin', 'admin', 'advisor'],
-  // Shared
-  enquiries: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'],
-  newsletter: ['super_admin', 'admin', 'editor'],
-  // Evidence core (Phase 1): dataset metadata and the central source registry. Advisors have no access (firewall).
-  // Editing a source is further limited to the roles of the datasets it feeds (modules/sources/permissions.ts).
-  datasets: ['super_admin', 'admin', 'analyst', 'editor'],
-  // Observatories on the shared scaffold (M3.0: Enforcement & Litigation, then the others). Research staff; advisors have no
-  // access (the records name organisations Research examines: the Advisory firewall). Prepare and collect: admins, checked inside.
-  observatories: ['super_admin', 'admin', 'analyst', 'editor'],
-  sources: ['super_admin', 'admin', 'analyst', 'editor'],
-  team: ['super_admin', 'admin'],
-  automation: ['super_admin', 'admin'],
-  // Automation control centre (M4.2): read-only for analysts and editors (only the jobs of their own areas); controls
-  // (run now, pause, retry, schedule, dead letter) are checked again for admins in admin/jobs.ts. Advisors: no access.
-  jobs: ['super_admin', 'admin', 'analyst', 'editor'],
-  activity: ['super_admin', 'admin'],
-  // Super Administrator only (M1.3): every staff session at once, signing everyone out, anchoring the activity log.
-  security: ['super_admin'],
-} as const satisfies Record<string, readonly Role[]>;
-export type Area = keyof typeof AREAS;
-export const areasFor = (role: Role) => (Object.keys(AREAS) as Area[]).filter((a) => (AREAS[a] as readonly Role[]).includes(role));
+/** Which roles may open which area: DERIVED from the permission table (roles holding `<area>:view`). Kept in this
+ *  shape because the existing guards (requireArea), the menu and several modules read it. */
+export const AREAS = Object.fromEntries(AREA_KEYS.map((a) => [a, rolesWith(`${a}:view`)])) as unknown as Record<Area, readonly Role[]>;
+export type { Area } from './permissions.js';
+export const areasFor = (role: Role) => AREA_KEYS.filter((a) => (AREAS[a] as readonly Role[]).includes(role));
 export const isAdminRole = (role: string) => role === 'admin' || role === 'super_admin';
 
 const COOKIE = 'aip_admin';
@@ -243,7 +213,7 @@ const passwordOnly = z.object({ password: z.string().max(200) }).strict();
 const me = (s: Staff, cfg: Pick<Config, 'staffTwoStepRequired'>, extra: Record<string, unknown> = {}) => ({
   id: s.id, email: s.email, name: s.name, role: s.role, accountRole: s.accountRole, superAdmin: s.superAdmin,
   twoStep: s.totp_enabled, twoStepRequired: cfg.staffTwoStepRequired, mustEnrol: cfg.staffTwoStepRequired && !s.totp_enabled,
-  mustChangePassword: s.must_change_password, areas: areasFor(s.accountRole), ...extra });
+  mustChangePassword: s.must_change_password, areas: areasFor(s.accountRole), capabilities: capabilitiesOf(s.accountRole), ...extra });
 
 export function authRoutes(deps: Deps) {
   const { db, cfg } = deps;

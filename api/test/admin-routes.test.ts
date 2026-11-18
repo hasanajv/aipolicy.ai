@@ -1,47 +1,20 @@
-// M1.1 — inventory of every admin route with its guard, and a role sweep.
+// M1.1 / M6.6 — inventory of every admin route with its capability, and a role × route sweep.
 //
 // The admin API is enumerated from the composed application itself (Hono's route table), so a new route is seen
-// automatically. Every route must match one row of INVENTORY below, which states the guard it must have; a route
-// without a row fails the first test ("new admin route without an auth/role assertion"). The sweep then proves the
-// guard on the running app: signed out → 401 for every route; signed in with a role outside the route's area → 403.
-// Allowed roles are not called (no side effects); their behaviour is covered by each module's own tests.
+// automatically. Every route must match one row of the CENTRAL route table (ROUTE_CAPABILITIES in
+// src/admin/permissions.ts), which states the capability it needs (read for GET/HEAD, write for the rest); a route
+// without a row fails the first test (and is refused for everyone at run time). The sweep then proves the guard on the
+// running app for all seven roles: signed out → 401 for every route; a role without the route's capability → 403.
+// Denied calls have no side effects; allowed write calls are not made (their behaviour is covered by each module's own
+// tests). Allowed GET routes without parameters are called once per role and must not answer 403 (a module guard
+// stricter than the matrix would show up here).
 import crypto from 'node:crypto';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { setup } from './helpers.js';
 import { hmac } from '../src/crypto.js';
-import { AREAS, type Role } from '../src/admin/auth.js';
+import { ROUTE_CAPABILITIES, ROLES, capabilityFor, can, type Role } from '../src/admin/permissions.js';
 
-type Guard = keyof typeof AREAS | 'public' | 'session';
-/** Path (below /admin/api) → guard. The first matching row wins. */
-const INVENTORY: [RegExp, Guard][] = [
-  [/^\/auth\/(login|login\/code|login\/recovery|logout)$/, 'public'],   // signing in (password, code, recovery code) and out
-  [/^\/auth\//, 'session'],                             // own account (password, two-step, recovery codes, own sessions): any signed-in staff member
-  [/^\/(dashboard|meta)$/, 'dashboard'],
-  [/^\/experiments(\/|$)/, 'experiments'],
-  [/^\/intel\/law-review(\/|$)/, 'hub'],              // M2.6 primary-source review (editors, admins, super admins; reopen: admins, checked inside)
-  [/^\/intel(\/|$)/, 'hub'],                            // Law & Standards, verification, monthly run, Algorithm Register
-  [/^\/incidents(\/|$)/, 'reports'],                    // Incident Map: same people as Bias Reports
-  [/^\/(reports|reports\.xlsx|inbox|assignees)(\/|$)/, 'reports'],
-  [/^\/engagements(\/|$)/, 'advisory'],
-  [/^\/firewall(\/|$)/, 'firewall'],
-  [/^\/automation(\/|$)/, 'automation'],
-  [/^\/jobs(\/|$)/, 'jobs'],                            // M4.2 automation control centre (controls: admins, checked inside)
-  [/^\/audience$/, 'audience'],
-  [/^\/news(\/|$)/, 'news'],
-  [/^\/(newsletter|subscribers|subscribers\.csv)(\/|$)/, 'newsletter'],
-  [/^\/research(\/|$)/, 'research'],
-  [/^\/enquiries(\/|$)/, 'enquiries'],
-  [/^\/team(\/|$)/, 'team'],
-  [/^\/activity(\/|$)/, 'activity'],                  // the log and its chain status / verification (M1.13)
-  [/^\/security\//, 'security'],                       // Super Administrator only (M1.3): all sessions, sign everyone out, anchor the chain
-  [/^\/datasets(\/|$)/, 'datasets'],                    // M1.4 dataset metadata registry
-  [/^\/sources(\/|$)/, 'sources'],                      // M1.5/M1.6 central source registry
-  [/^\/entities(\/|$)/, 'sources'],                     // M1.7 canonical entities (evidence-core area)
-  [/^\/evidence(\/|$)/, 'sources'],                     // M1.8 documents, passages and claims (evidence-core area)
-  [/^\/review(\/|$)/, 'dashboard'],                    // M1.12 unified review tasks: any staff member; tasks filtered by the person's areas
-  [/^\/observatories(\/|$)/, 'observatories'],        // M3.0 observatory workspaces (prepare/collect: admins, checked inside)
-];
-const ROLES: Role[] = ['super_admin', 'admin', 'analyst', 'editor', 'advisor'];
+const ROUTE_ROWS = ROUTE_CAPABILITIES;
 const UUID = '00000000-0000-4000-8000-000000000000';
 
 /** A concrete address for a route pattern: `:id` → a uuid, `:x{a|b}` → its first choice, `*` → a segment. */
@@ -76,51 +49,80 @@ beforeAll(async () => {
   }
 });
 
-const guardOf = (path: string) => INVENTORY.find(([re]) => re.test(path))?.[1];
+const guardOf = (path: string) => ROUTE_ROWS.find(([re]) => re.test(path))?.[1];
+const kindOf = (method: string, path: string) => capabilityFor(method, path);
 const send = (method: string, path: string, cookie?: string) => ctx.app.request('/admin/api' + concrete(path), {
   method, headers: { 'content-type': 'application/json', 'x-admin-request': '1', ...(cookie ? { cookie } : {}) },
   body: method === 'GET' || method === 'HEAD' ? undefined : '{}',
 });
 
 describe('admin route inventory', () => {
-  it('every admin route has a declared guard (add new routes to INVENTORY with their area)', () => {
+  it('every admin route has a declared capability (add new routes to ROUTE_CAPABILITIES in src/admin/permissions.ts)', () => {
     const missing = routes.filter((r) => !guardOf(r.path)).map((r) => `${r.method} ${r.path}`);
     expect(missing).toEqual([]);
     expect(routes.length).toBeGreaterThan(300);
   });
 
   it('every inventory row still matches a route (no stale rows)', () => {
-    const unused = INVENTORY.filter(([re]) => !routes.some((r) => re.test(r.path))).map(([re]) => String(re));
+    const unused = ROUTE_ROWS.filter(([re]) => !routes.some((r) => re.test(r.path))).map(([re]) => String(re));
     expect(unused).toEqual([]);
   });
 
   it('signed out: every route except sign-in answers 401', async () => {
     const open: string[] = [];
     for (const r of routes) {
-      if (guardOf(r.path) === 'public') continue;
+      if (kindOf(r.method, r.path) === 'public') continue;
       const res = await send(r.method, r.path);
       if (res.status !== 401) open.push(`${r.method} ${r.path} → ${res.status}`);
     }
     expect(open).toEqual([]);
   });
 
-  it('signed in: a role outside the route\'s area gets 403 on every route', async () => {
-    // Control: every sweep session is a valid, full session (a 403 below must come from the area guard).
+  it('signed in: a role without the route\'s capability gets 403 on every route (seven roles)', async () => {
+    // Control: every sweep session is a valid, full session (a 403 below must come from the capability guard).
     for (const role of ROLES) expect((await send('GET', '/dashboard', cookies[role])).status).toBe(200);
     const leaks: string[] = [];
     let checked = 0;
     for (const r of routes) {
-      const g = guardOf(r.path)!;
-      if (g === 'public' || g === 'session') continue;
+      const need = kindOf(r.method, r.path)!;
+      if (need === 'public' || need === 'session') continue;
       for (const role of ROLES) {
-        if ((AREAS[g] as readonly Role[]).includes(role)) continue;
+        if (can(role, need)) continue;
         const res = await send(r.method, r.path, cookies[role]);
         checked++;
         if (res.status !== 403) leaks.push(`${role}: ${r.method} ${r.path} → ${res.status}`);
       }
     }
     expect(leaks).toEqual([]);
-    expect(checked).toBeGreaterThan(500);
+    expect(checked).toBeGreaterThan(1000);
+  });
+
+  it('the read-only reviewer holds no write capability: every non-GET route answers 403', async () => {
+    const open: string[] = [];
+    for (const r of routes) {
+      const need = kindOf(r.method, r.path)!;
+      if (need === 'public' || need === 'session' || r.method === 'GET' || r.method === 'HEAD') continue;
+      const res = await send(r.method, r.path, cookies.reviewer);
+      if (res.status !== 403) open.push(`${r.method} ${r.path} → ${res.status}`);
+    }
+    expect(open).toEqual([]);
+  });
+
+  it('allowed: a role holding the capability is not refused by a stricter module guard (GET routes without parameters)', async () => {
+    // Module checks that are deliberately finer than the matrix (admin-only details inside an area) are listed here.
+    const FINER = new Set<string>([]);
+    const refused: string[] = [];
+    for (const r of routes) {
+      if (r.method !== 'GET' || /[:*]/.test(r.path)) continue;
+      const need = kindOf(r.method, r.path)!;
+      if (need === 'public' || need === 'session') continue;
+      for (const role of ROLES) {
+        if (!can(role, need) || FINER.has(`${role} ${r.path}`)) continue;
+        const res = await send(r.method, r.path, cookies[role]);
+        if (res.status === 403) refused.push(`${role}: GET ${r.path}`);
+      }
+    }
+    expect(refused).toEqual([]);
   });
 
   it('two-step sign-in is mandatory: a session without an authenticator reaches nothing but its own account (M1.3)', async () => {
@@ -131,7 +133,7 @@ describe('admin route inventory', () => {
     const open: string[] = [];
     let checked = 0;
     for (const r of routes) {
-      const g = guardOf(r.path)!;
+      const g = kindOf(r.method, r.path)!;
       if (g === 'public' || g === 'session') continue;
       const res = await req.app.request('/admin/api' + concrete(r.path), { method: r.method, headers: { 'content-type': 'application/json', 'x-admin-request': '1', cookie: `aip_admin=${token}` },
         body: r.method === 'GET' || r.method === 'HEAD' ? undefined : '{}' });

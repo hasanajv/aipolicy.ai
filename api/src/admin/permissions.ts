@@ -1,0 +1,178 @@
+// M6.6 — the seven-role permission matrix (brief §14.7), in ONE table.
+//
+//   * ROLE_CAPABILITIES (role → capabilities) is the only place where rights are granted. Everything else is derived
+//     from it: the area map (AREAS in auth.ts, used by the existing guards and by the admin menu), the read-only
+//     matrix on the Team & roles page (GET /admin/api/roles) and the route guard below.
+//   * ROUTE_CAPABILITIES (admin route → capability) says which capability every admin route needs: `read` for GET/HEAD,
+//     `write` for everything else. `enforceRouteCapabilities` runs on EVERY admin request after sign-in and refuses a
+//     route that has no row (deny by default); the route inventory test (test/admin-routes.test.ts) fails for a route
+//     without a row and proves the guard for every route × every role.
+//   * Least privilege: a capability not listed for a role is refused. The two new roles (Researcher, Read-only
+//     reviewer) start with the minimum the brief gives them; the read-only reviewer holds no write capability at all.
+//   * Mapping of the stored roles (no account changed role in the migration; nobody gained or lost access):
+//       super_admin → Super Administrator (the owner, Valon Hasanaj), admin → Administrator,
+//       analyst → Research Analyst, editor → Editor, advisor → Advisor; new: researcher → Researcher,
+//       reviewer → Read-only reviewer.
+//   * Role changes are made only by a Super Administrator (`team:assign_roles`) and are always written to the activity
+//     log (admin/routes.ts /team, the CLI admin:role). An Administrator may add a person only as a Read-only reviewer.
+//
+// Why a table in code and not in the database: the matrix is reviewed and tested with the code, and nobody can grant
+// themselves a right with a database write that bypasses the activity log. Assignments (who has which role) are data
+// (staff_users.role); the rights of a role are code.
+import type { MiddlewareHandler } from 'hono';
+
+/** Stored roles (staff_users.role). */
+export type Role = 'super_admin' | 'admin' | 'analyst' | 'editor' | 'researcher' | 'advisor' | 'reviewer';
+export const ROLES: readonly Role[] = ['super_admin', 'admin', 'analyst', 'editor', 'researcher', 'advisor', 'reviewer'];
+
+/** The brief's names for the stored roles, with what each may do in plain words (shown on the Team & roles page). */
+export const ROLE_INFO: Record<Role, { label: string; brief: string; help: string }> = {
+  super_admin: { label: 'Super Administrator', brief: 'Super Administrator', help: 'Everything an Administrator can do, plus the system owner’s tools: assigning roles, write-only secrets, restricted settings, other Super Administrators’ accounts, every staff session, anchoring the activity log.' },
+  admin: { label: 'Administrator', brief: 'Administrator', help: 'Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings).' },
+  analyst: { label: 'Research Analyst', brief: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab and research data, the independence register, sources and datasets, general enquiries.' },
+  editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), AIPolicy News, AIPolicy Weekly and its subscribers, Audience, sources and datasets, general enquiries.' },
+  researcher: { label: 'Researcher', brief: 'Researcher', help: 'Research Lab studies and their data, and the independence register. No Bias Registry cases, no Advisory.' },
+  advisor: { label: 'Advisor', brief: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
+  reviewer: { label: 'Read-only reviewer', brief: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, Weekly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries.' },
+};
+
+/** Areas of the admin panel. Each has a `view` and an `edit` capability (`<area>:view`, `<area>:edit`). */
+export const AREA_KEYS = ['dashboard', 'audience', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'hub', 'news', 'advisory', 'enquiries',
+  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'team', 'automation', 'jobs', 'activity', 'security', 'config'] as const;
+export type Area = (typeof AREA_KEYS)[number];
+
+export const AREA_LABEL: Record<Area, string> = {
+  dashboard: 'Home and the review list', audience: 'Audience', reports: 'Bias Registry cases (decrypted text, messages, coding)', incidents: 'AI Incident Map',
+  experiments: 'Research Lab', research: 'Registry research exports (k-anonymous)', firewall: 'Independence register (firewall)', hub: 'Law & Standards, Algorithm Register (Intelligence Hub)',
+  news: 'AIPolicy News', advisory: 'Advisory engagements', enquiries: 'Contact enquiries', newsletter: 'AIPolicy Weekly editions', subscribers: 'Weekly subscribers (e-mail addresses)',
+  datasets: 'Dataset metadata and data quality', observatories: 'Observatories (Enforcement & Litigation, …)', sources: 'Source registry, entities, evidence',
+  team: 'Team (accounts, resets, sessions)', automation: 'AI & automation settings', jobs: 'Automation control centre (jobs)', activity: 'Activity log (read, verify the chain)',
+  security: 'Security tools (every session, sign everyone out, anchor)', config: 'Configuration centre (typed settings)',
+};
+
+/** Capabilities that are not a plain area view/edit. */
+export const SPECIAL = {
+  'team:assign_roles': 'Assign or change a role (any role), incl. adding a person with a role other than Read-only reviewer',
+  'config:restricted': 'Change restricted settings (retention, security notifications)',
+  'config:secrets': 'Set, clear and rotate write-only secrets',
+} as const;
+export type Capability = `${Area}:view` | `${Area}:edit` | keyof typeof SPECIAL;
+
+const both = (...areas: Area[]): Capability[] => areas.flatMap((a) => [`${a}:view`, `${a}:edit`] as Capability[]);
+const view = (...areas: Area[]): Capability[] => areas.map((a) => `${a}:view` as Capability);
+
+// The stored roles' areas on 18 Nov 2026 (auth.ts AREAS before M6.6), so nobody gains or loses access:
+//   admin: every area except security; analyst: reports (+ Incident Map), experiments, research, firewall, enquiries,
+//   datasets, observatories, sources, jobs; editor: audience, hub, news, enquiries, newsletter (+ subscribers),
+//   datasets, observatories, sources, jobs; advisor: advisory, enquiries. Everyone: dashboard.
+// Jobs: analysts and editors read the jobs of their own areas; controls were admin-only inside admin/jobs.ts and are
+// now the capability jobs:edit (admins). Config is new (admins; secrets and restricted settings: super admins).
+const ADMIN: Capability[] = both('dashboard', 'audience', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'hub', 'news', 'advisory', 'enquiries',
+  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'team', 'automation', 'jobs', 'activity', 'config');
+
+/** THE permission table: role → capabilities. */
+export const ROLE_CAPABILITIES: Record<Role, readonly Capability[]> = {
+  super_admin: [...ADMIN, ...both('security'), 'team:assign_roles', 'config:restricted', 'config:secrets'],
+  admin: ADMIN,
+  analyst: [...both('dashboard', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'enquiries', 'datasets', 'observatories', 'sources'), ...view('jobs')],
+  editor: [...both('dashboard', 'audience', 'hub', 'news', 'enquiries', 'newsletter', 'subscribers', 'datasets', 'observatories', 'sources'), ...view('jobs')],
+  researcher: both('dashboard', 'experiments', 'firewall'),
+  advisor: both('dashboard', 'advisory', 'enquiries'),
+  // Read-only: view only; the review list too (it is filtered to these areas). No write capability at all.
+  reviewer: view('dashboard', 'incidents', 'hub', 'news', 'newsletter', 'datasets', 'observatories', 'sources', 'jobs'),
+};
+
+export const ALL_CAPABILITIES: Capability[] = [...AREA_KEYS.flatMap((a) => [`${a}:view`, `${a}:edit`] as Capability[]), ...(Object.keys(SPECIAL) as Capability[])];
+
+const GRANTS = new Map<Role, Set<Capability>>(ROLES.map((r) => [r, new Set(ROLE_CAPABILITIES[r])]));
+/** Whether a stored role holds a capability. Unknown roles hold nothing. */
+export const can = (role: string, cap: Capability) => GRANTS.get(role as Role)?.has(cap) ?? false;
+export const capabilitiesOf = (role: string): Capability[] => [...(GRANTS.get(role as Role) ?? [])];
+/** Roles that may open an area (they hold `<area>:view`): the derived area map. */
+export const rolesWith = (cap: Capability): Role[] => ROLES.filter((r) => can(r, cap));
+
+/** Roles an Administrator without `team:assign_roles` may give a NEW person (least privilege). */
+export const UNPRIVILEGED_ROLE: Role = 'reviewer';
+
+// ------------------------------------------------------------------ route → capability
+/** A route's guard: 'public' (signing in/out), 'session' (own account: any signed-in person), or capabilities. */
+export type RouteGuard = 'public' | 'session' | { read: Capability; write: Capability };
+const rw = (area: Area): RouteGuard => ({ read: `${area}:view`, write: `${area}:edit` });
+
+/** Path below /admin/api → guard. The first matching row wins. A route with no row is refused for everyone. */
+export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
+  [/^\/auth\/(login|login\/code|login\/recovery|logout)$/, 'public'],   // signing in (password, code, recovery code) and out
+  [/^\/auth\//, 'session'],                             // own account (password, two-step, recovery codes, own sessions)
+  [/^\/(dashboard|meta)$/, rw('dashboard')],
+  [/^\/review(\/|$)/, rw('dashboard')],                 // M1.12 review list: filtered to the person's areas inside; sync = edit
+  [/^\/experiments(\/|$)/, rw('experiments')],
+  [/^\/intel(\/|$)/, rw('hub')],                        // Law & Standards, verification, law review, monthly run, Algorithm Register
+  [/^\/incidents(\/|$)/, rw('incidents')],              // AI Incident Map
+  [/^\/assignees$/, { read: 'reports:view', write: 'reports:edit' }],
+  [/^\/(reports|reports\.xlsx|inbox)(\/|$)/, rw('reports')],
+  [/^\/engagements(\/|$)/, rw('advisory')],
+  [/^\/firewall(\/|$)/, rw('firewall')],
+  [/^\/automation(\/|$)/, rw('automation')],
+  [/^\/jobs(\/|$)/, rw('jobs')],                        // M4.2 automation control centre: controls = jobs:edit
+  [/^\/audience$/, rw('audience')],
+  [/^\/news(\/|$)/, rw('news')],
+  [/^\/newsletter(\/|$)/, rw('newsletter')],
+  [/^\/(subscribers|subscribers\.csv)(\/|$)/, rw('subscribers')],
+  [/^\/research(\/|$)/, rw('research')],
+  [/^\/enquiries(\/|$)/, rw('enquiries')],
+  [/^\/roles$/, rw('team')],                            // M6.6 the matrix, read-only
+  [/^\/team(\/|$)/, rw('team')],                        // role changes additionally need team:assign_roles (checked in the route)
+  [/^\/activity(\/|$)/, rw('activity')],                // the log; verifying the chain = activity:edit
+  [/^\/security\//, rw('security')],                    // Super Administrator only
+  [/^\/config\/secrets(\/|$)/, { read: 'config:view', write: 'config:secrets' }],   // M6.7 write-only secrets
+  [/^\/config(\/|$)/, rw('config')],                    // M6.7 typed settings (restricted ones: config:restricted, checked in the route)
+  [/^\/datasets(\/|$)/, rw('datasets')],
+  [/^\/sources(\/|$)/, rw('sources')],
+  [/^\/entities(\/|$)/, rw('sources')],
+  [/^\/evidence(\/|$)/, rw('sources')],
+  [/^\/observatories(\/|$)/, rw('observatories')],
+];
+
+export const guardOf = (path: string): RouteGuard | undefined => ROUTE_CAPABILITIES.find(([re]) => re.test(path))?.[1];
+const isRead = (method: string) => method === 'GET' || method === 'HEAD';
+/** The capability a request needs, 'public'/'session', or undefined when the route has no row. */
+export function capabilityFor(method: string, path: string): Capability | 'public' | 'session' | undefined {
+  const g = guardOf(path);
+  if (!g || typeof g === 'string') return g;
+  return isRead(method.toUpperCase()) ? g.read : g.write;
+}
+
+/** Runs after requireStaff on every admin request: the route's capability, or 403. A route without a row: 403. */
+export function enforceRouteCapabilities(prefix = '/admin/api'): MiddlewareHandler<{ Variables: { staff: { accountRole: string } } }> {
+  return async (c, next) => {
+    const path = c.req.path.startsWith(prefix) ? c.req.path.slice(prefix.length) : c.req.path;
+    const need = capabilityFor(c.req.method, path);
+    if (need === 'public' || need === 'session') return next();
+    if (!need) return c.json({ error: 'not_allowed', reason: 'no_capability_declared' }, 403);
+    if (!can(c.get('staff').accountRole, need)) return c.json({ error: 'not_allowed', capability: need }, 403);
+    await next();
+  };
+}
+
+/** One capability on one route (used for rights finer than the route table, e.g. assigning roles). */
+export function requirePermission(cap: Capability): MiddlewareHandler<{ Variables: { staff: { accountRole: string } } }> {
+  return async (c, next) => (can(c.get('staff').accountRole, cap) ? next() : c.json({ error: 'not_allowed', capability: cap }, 403));
+}
+
+/** The matrix for the Team & roles page (read-only). */
+export function matrix() {
+  return {
+    roles: ROLES.map((r) => ({ id: r, ...ROLE_INFO[r] })),
+    capabilities: [
+      ...AREA_KEYS.flatMap((a) => [{ id: `${a}:view`, area: a, label: `${AREA_LABEL[a]}: view` }, { id: `${a}:edit`, area: a, label: `${AREA_LABEL[a]}: change` }]),
+      ...Object.entries(SPECIAL).map(([id, label]) => ({ id, area: id.split(':')[0], label })),
+    ],
+    grants: Object.fromEntries(ROLES.map((r) => [r, [...ROLE_CAPABILITIES[r]]])),
+    rules: [
+      'Enforced on the server for every admin route; a route without a declared capability is refused.',
+      'Only a Super Administrator assigns or changes roles; every change is written to the activity log and signs the person out.',
+      'An Administrator may add a person only as a Read-only reviewer; a Super Administrator then assigns the role.',
+      'The last active Super Administrator cannot be demoted or deactivated.',
+    ],
+  };
+}

@@ -10,13 +10,16 @@
 //      of the EU AI Act — restricted to outlets published in that country.
 //   3. Promotion: an outlet, NGO or institution that keeps appearing in a country's results becomes a source of its own.
 //
-// Discovered sources are ordinary registry entries (admins can edit, pause or delete them; an edited source is never
-// overwritten). Sources that never work are switched off automatically after three failed crawls.
+// Since M4.10 (18 Nov 2026) what discovery finds is a SUGGESTION in the unified list (src_suggestions; Sources & datasets
+// → Suggested sources), never a monitored source on its own: a person accepts it (a registry row, switched off until a
+// person switches it on), rejects it or merges it with an existing source. A site already monitored is still linked to
+// the country, as before. The GDELT country searches (2.) are generated searches of one registered family, not new sources.
 import type { Db } from '../db.js';
 import type { Fetcher } from '../news/ingest.js';
 import { HUB_UA, domainOf } from './fetch.js';
-import { EU, gradeOf } from './taxonomy.js';
+import { EU } from './taxonomy.js';
 import { log, type Job } from './queue.js';
+import { recordSuggestion } from '../modules/discovery/suggestions.js';
 
 const WDQS = 'https://query.wikidata.org/sparql';
 const OFFICIAL_DOMAIN = /(\.gov(\.[a-z]{2})?$|\.gouv\.[a-z]{2}$|\.gob\.[a-z]{2}$|\.go\.[a-z]{2}$|\.gc\.ca$|\.admin\.ch$|\.europa\.eu$|\.bund\.de$|\.gv\.at$|\.govt\.nz$|\.gov\.uk$|\.public\.lu$|\.overheid\.nl$|parlament|parliament|assembly|congress|senate|\.int$)/i;
@@ -83,21 +86,15 @@ export function selectSources(found: Found[]) {
 }
 
 const CATEGORY: Record<string, string> = { parliament: 'parliament', government: 'government', ministry: 'government', regulator: 'regulator', newspaper: 'media', ai_org: 'research', press: 'media' };
-async function upsertSource(db: Db, s: { id: string; name: string; homepage: string; country: string; role: string; languages: string[]; wikidata?: string; by: string; priority: number }) {
-  const category = s.role === 'press' && OFFICIAL_DOMAIN.test(domainOf(s.homepage)) ? 'government' : CATEGORY[s.role] ?? 'media';
-  const official = ['parliament', 'government', 'regulator'].includes(category);
-  // An existing source on the same site (from the files or the admin panel) is linked to the country instead of duplicated.
-  const dup = (await db.query<{ id: string }>(`SELECT id FROM news_sources WHERE deleted_at IS NULL AND id <> $1 AND (homepage ILIKE $2 OR homepage ILIKE $3)`, [s.id, `%://${domainOf(s.homepage)}%`, `%://www.${domainOf(s.homepage)}%`])).rows[0];
+/** M4.10: a discovered site becomes a suggestion (evidence: where it was found); a site already monitored is linked to the country. */
+async function suggestSource(db: Db, s: { name: string; homepage: string; country: string; role: string; languages: string[]; wikidata?: string; method: 'hub_wikidata' | 'hub_press'; detail: string }) {
+  const dup = (await db.query<{ id: string }>(`SELECT id FROM news_sources WHERE deleted_at IS NULL AND (homepage ILIKE $1 OR homepage ILIKE $2)`, [`%://${domainOf(s.homepage)}%`, `%://www.${domainOf(s.homepage)}%`])).rows[0];
   if (dup) { await db.query(`INSERT INTO intel_source_countries (source_id, country) VALUES ($1,$2) ON CONFLICT DO NOTHING`, [dup.id, s.country]); return 'linked'; }
-  const r = await db.query<{ inserted: boolean }>(`INSERT INTO news_sources (id, name, homepage, kind, active, purpose, hub, crawl_method, start_urls, country, jurisdiction, category, grade, language, languages,
-      frequency_hours, priority, discover, added_by, discovery_role, wikidata_id, tier, to_newsroom)
-    VALUES ($1,$2,$3,'rss',true,'hub',true,'feed','{}',$4,$4,$5,$6,$7,$8,$9,$10,true,$11,$12,$13,$14,false)
-    ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, homepage = EXCLUDED.homepage, languages = EXCLUDED.languages, discovery_role = EXCLUDED.discovery_role
-      WHERE NOT news_sources.managed_in_admin RETURNING (xmax = 0) AS inserted`,
-    [s.id, s.name.slice(0, 200) || domainOf(s.homepage), s.homepage, s.country, category, gradeOf(category), s.languages[0] ?? 'en', s.languages, official ? 48 : 24, Math.min(9, s.priority + (official ? 0 : 1)),
-      s.by, s.role, s.wikidata ?? null, official ? 1 : 2]);
-  await db.query(`INSERT INTO intel_source_countries (source_id, country) VALUES ($1,$2) ON CONFLICT DO NOTHING`, [s.id, s.country]);
-  return r.rows[0]?.inserted ? 'added' : 'updated';
+  const category = s.role === 'press' && OFFICIAL_DOMAIN.test(domainOf(s.homepage)) ? 'government' : CATEGORY[s.role] ?? 'media';
+  const r = await recordSuggestion(db, { url: s.homepage, name: s.name.slice(0, 200) || domainOf(s.homepage), country: s.country, category, languages: s.languages,
+    official: ['parliament', 'government', 'regulator'].includes(category), official_basis: `discovery:${s.role}`, datasets: ['law-and-standards'], method: s.method, rule: `${s.method === 'hub_wikidata' ? 'wikidata' : 'press'}:${s.role}`,
+    evidence: { found_on: s.wikidata ? `https://www.wikidata.org/wiki/${s.wikidata}` : null, text: s.name, detail: s.detail } });
+  return 'skipped' in r ? 'known' : r.created ? 'suggested' : 'seen_again';
 }
 
 // GDELT names countries by its own list; most are the English name without spaces. Exceptions:
@@ -143,13 +140,13 @@ export async function discoverCountry(db: Db, job: Job, fetcher: Fetcher = fetch
   if (!found.length && errors.length >= 6) throw new Error('Wikidata unavailable');
   if (languages.length) await db.query(`UPDATE countries SET languages = $2 WHERE code = $1`, [c.code, languages]);
   const chosen = selectSources(found);
-  const stats: Record<string, number> = { found: found.length, chosen: chosen.length, added: 0, updated: 0, linked: 0 };
+  const stats: Record<string, number> = { found: found.length, chosen: chosen.length, suggested: 0, seen_again: 0, known: 0, linked: 0 };
   for (const f of chosen) {
-    const r = await upsertSource(db, { id: `wd-${c.code.toLowerCase()}-${f.qid.toLowerCase()}`, name: f.name, homepage: f.site, country: c.code, role: f.role, languages, wikidata: f.qid, by: 'discovery:wikidata', priority: c.priority });
+    const r = await suggestSource(db, { name: f.name, homepage: f.site, country: c.code, role: f.role, languages, wikidata: f.qid, method: 'hub_wikidata', detail: `Wikidata ${f.role} of ${c.name} (${f.sitelinks} Wikipedia editions)` });
     stats[r] = (stats[r] ?? 0) + 1;
   }
   await db.query(`UPDATE countries SET discovered_at = now() WHERE code = $1`, [c.code]);
-  await log(db, job.id, 'info', `${c.name}: ${chosen.length} sources chosen from ${found.length} Wikidata entries (${stats.added} new, ${stats.linked} already monitored); languages ${languages.join(', ') || 'unknown'}`);
+  await log(db, job.id, 'info', `${c.name}: ${chosen.length} sites chosen from ${found.length} Wikidata entries (${stats.suggested} new suggestions for review, ${stats.linked} already monitored); languages ${languages.join(', ') || 'unknown'}`);
   return stats;
 }
 
@@ -164,10 +161,10 @@ export async function promoteDomains(db: Db, opts: { minDocs?: number; days?: nu
     if (!d) continue;
     const c = (await db.query<{ priority: number; languages: string[] }>(`SELECT priority, languages FROM countries WHERE code = $1`, [r.country])).rows[0];
     if (!c) continue;
-    const res = await upsertSource(db, { id: `press-${r.country.toLowerCase()}-${d.replace(/[^a-z0-9]+/g, '-').slice(0, 50)}`, name: d, homepage: `https://${d}/`, country: r.country, role: 'press', languages: c.languages, by: 'discovery:press', priority: c.priority });
-    if (res === 'added') added++;
+    const res = await suggestSource(db, { name: d, homepage: `https://${d}/`, country: r.country, role: 'press', languages: c.languages, method: 'hub_press', detail: `${r.n} relevant documents from this site in ${r.country}'s press searches (${opts.days ?? 60} days), e.g. ${r.url}` });
+    if (res === 'suggested') added++;
   }
-  return { candidates: rows.length, added };
+  return { candidates: rows.length, suggested: added };
 }
 
 /** Queue discovery for every country not discovered in the last 30 days (priority countries first). */

@@ -1,0 +1,88 @@
+{
+ "spending_level": "awards",
+ "limit": 3,
+ "results": [
+  {
+   "internal_id": 359811716,
+   "Award ID": "47QFCA26F0023",
+   "Recipient Name": "ACCENTURE FEDERAL SERVICES LLC",
+   "Award Amount": 59694523.0,
+   "Description": "THIS AWARD IS IN SUPPORT OF THE CHIEF DATA ARTIFICIAL INTELLIGENCE OFFICE CDAO WAR DATA PLATFORM WDP CORE INTEGRATION CI",
+   "Awarding Agency": "General Services Administration",
+   "Awarding Sub Agency": "Federal Acquisition Service",
+   "Start Date": "2026-07-28",
+   "End Date": "2027-07-27",
+   "Contract Award Type": "DELIVERY ORDER",
+   "generated_internal_id": "CONT_AWD_47QFCA26F0023_4732_47QTCK18D0036_4732",
+   "Recipient UEI": "C47BNA8GM833",
+   "NAICS": {
+    "code": "541512",
+    "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+   },
+   "PSC": {
+    "code": "DA01",
+    "description": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SUPPORT SERVICES (LABOR)"
+   },
+   "awarding_agency_id": 614,
+   "agency_slug": "general-services-administration"
+  },
+  {
+   "internal_id": 361796057,
+   "Award ID": "47QFHA26F0005",
+   "Recipient Name": "BOOZ ALLEN HAMILTON INC",
+   "Award Amount": 30723225.38,
+   "Description": "OFFICE OF UNDERSECRETARY OF WAR - DATA ANALYTICS AND ARTIFICIAL INTELLIGENCE 2.0",
+   "Awarding Agency": "General Services Administration",
+   "Awarding Sub Agency": "Federal Acquisition Service",
+   "Start Date": "2026-09-15",
+   "End Date": "2027-03-14",
+   "Contract Award Type": "DELIVERY ORDER",
+   "generated_internal_id": "CONT_AWD_47QFHA26F0005_4732_47QFHA24D0005_4732",
+   "Recipient UEI": "JCBMLGPE6Z71",
+   "NAICS": {
+    "code": "541611",
+    "description": "ADMINISTRATIVE MANAGEMENT AND GENERAL MANAGEMENT CONSULTING SERVICES"
+   },
+   "PSC": {
+    "code": "R499",
+    "description": "SUPPORT- PROFESSIONAL: OTHER"
+   },
+   "awarding_agency_id": 614,
+   "agency_slug": "general-services-administration"
+  },
+  {
+   "internal_id": 363134080,
+   "Award ID": "47QFCA26F0033",
+   "Recipient Name": "NAVITAS BUSINESS CONSULTING, INC.",
+   "Award Amount": 6431676.8,
+   "Description": "CHIEF DIGITAL ARTIFICIAL INTELLIGENCE OFFICE ENTERPRISE ARCHITECTURE (CDAO EA) TASK ORDER AWARD",
+   "Awarding Agency": "General Services Administration",
+   "Awarding Sub Agency": "Federal Acquisition Service",
+   "Start Date": "2026-09-08",
+   "End Date": "2027-09-07",
+   "Contract Award Type": "DELIVERY ORDER",
+   "generated_internal_id": "CONT_AWD_47QFCA26F0033_4732_47QTCA20D00EN_4732",
+   "Recipient UEI": "RRMNXHDCWJN3",
+   "NAICS": {
+    "code": "541511",
+    "description": "CUSTOM COMPUTER PROGRAMMING SERVICES"
+   },
+   "PSC": {
+    "code": "DF01",
+    "description": "IT AND TELECOM - IT MANAGEMENT SUPPORT SERVICES (LABOR)"
+   },
+   "awarding_agency_id": 614,
+   "agency_slug": "general-services-administration"
+  }
+ ],
+ "page_metadata": {
+  "page": 1,
+  "hasNext": false,
+  "last_record_unique_id": 363134080,
+  "last_record_sort_value": "643167680"
+ },
+ "messages": [
+  "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+ ],
+ "_fixture": "Saved sample response (retrieved 18 Nov 2026 through the session proxy), trimmed for size: the first 3 awards of a keyword search, hasNext set to false. Contact points (names, e-mails, telephones) removed. Source licence: US federal government data, public domain (17 U.S.C. 105)."
+}

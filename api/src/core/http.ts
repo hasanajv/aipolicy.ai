@@ -376,7 +376,10 @@ export interface HttpClientOptions {
   robotsOnRedirect?: boolean;
 }
 export interface RequestOptions {
-  method?: 'GET' | 'HEAD'; accept?: string; headers?: Record<string, string>;
+  /** POST only for public search endpoints that take their query as a body (TED, USAspending); never conditional. */
+  method?: 'GET' | 'HEAD' | 'POST'; accept?: string; headers?: Record<string, string>;
+  /** The request body of a POST (a JSON text; Content-Type application/json unless a header says otherwise). */
+  body?: string;
   etag?: string | null; lastModified?: string | null;
   maxBytes?: number; timeoutMs?: number;
   /** Check robots.txt first (default true). */
@@ -468,12 +471,14 @@ export function createHttpClient(o: HttpClientOptions): HttpClient {
 
   async function once(u: URL, r: RequestOptions, started: number): Promise<HttpResult> {
     const headers: Record<string, string> = { 'User-Agent': userAgent, Accept: r.accept ?? '*/*', ...(r.headers ?? {}) };
-    if (r.etag) headers['If-None-Match'] = r.etag;
-    if (r.lastModified) headers['If-Modified-Since'] = r.lastModified;
+    const post = r.method === 'POST';
+    if (r.etag && !post) headers['If-None-Match'] = r.etag;
+    if (r.lastModified && !post) headers['If-Modified-Since'] = r.lastModified;
+    if (post && !Object.keys(headers).some((k) => k.toLowerCase() === 'content-type')) headers['Content-Type'] = 'application/json';
     const max = r.maxBytes ?? o.maxBytes ?? 15 * 1024 * 1024;
     return withHost(u.host, gapOf(u.host), async () => {
       let res: Response;
-      try { res = await tracked(u.toString(), { method: r.method ?? 'GET', headers, signal: AbortSignal.timeout(r.timeoutMs ?? o.timeoutMs ?? 20_000) }, r.robots !== false && o.robotsOnRedirect !== false ? robotsGuard : undefined); }
+      try { res = await tracked(u.toString(), { method: r.method ?? 'GET', headers, ...(post ? { body: r.body ?? '' } : {}), signal: AbortSignal.timeout(r.timeoutMs ?? o.timeoutMs ?? 20_000) }, r.robots !== false && o.robotsOnRedirect !== false ? robotsGuard : undefined); }
       catch (e) { throw asHttpError(e); }
       const ct = res.headers.get('content-type');
       const base = { url: u.toString(), finalUrl: res.url || u.toString(), status: res.status, ok: res.ok, notModified: res.status === 304, headers: res.headers,

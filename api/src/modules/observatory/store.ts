@@ -205,17 +205,19 @@ async function writeEvents(db: Db, d: ObservatoryDef, id: string, list: ObsEvent
       [id, position++, date, e.event_type, desc.slice(0, 2000), Number.isInteger(e.source_index) ? e.source_index : null]);
   }
 }
-const RELATIONS = ['RELATES_TO', 'ADDRESSED_BY', 'INVESTIGATES', 'APPLIES'];
+const RELATIONS = ['RELATES_TO', 'ADDRESSED_BY', 'INVESTIGATES', 'APPLIES', 'HAS_ASSESSMENT'];
+const BASES = ['shared_source_document', 'seed_origin', 'person', 'shared_entity_and_name'];
 async function writeLinks(db: Db, id: string, list: ObsLink[], actor: Actor) {
   const keep: number[] = [];
   for (const l of list.slice(0, 100)) {
     if (!['im_cases', 'intel_records', 'algo_systems', 'obs_records'].includes(l.target_type) || !RELATIONS.includes(l.relation)) bad('links', 'unknown link type');
-    const state = ['proposed', 'confirmed', 'rejected'].includes(l.state) ? l.state : 'proposed';
+    // Only a person confirms a link; a system step can only propose one (and the database refuses a confirmation without a person, migration 075).
+    const state = ['proposed', 'confirmed', 'rejected'].includes(l.state) && (l.state !== 'confirmed' || actor.kind === 'person') ? l.state : 'proposed';
     const r = (await db.query<{ id: number }>(`INSERT INTO obs_links (record_id, target_type, target_id, relation, basis, document_id, state, note, created_by, confirmed_by)
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
       ON CONFLICT (record_id, target_type, target_id, relation) DO UPDATE SET state = EXCLUDED.state, note = coalesce(EXCLUDED.note, obs_links.note),
         confirmed_by = CASE WHEN EXCLUDED.state = 'confirmed' AND obs_links.state <> 'confirmed' THEN EXCLUDED.confirmed_by ELSE obs_links.confirmed_by END RETURNING id::int AS id`,
-      [id, l.target_type, String(l.target_id).slice(0, 80), l.relation, ['shared_source_document', 'seed_origin', 'person'].includes(l.basis) ? l.basis : 'person', l.document_id ?? null, state,
+      [id, l.target_type, String(l.target_id).slice(0, 80), l.relation, BASES.includes(l.basis) ? l.basis : 'person', l.document_id ?? null, state,
         cleanText(l.note)?.slice(0, 600) ?? null, actor.name, state === 'confirmed' && actor.kind === 'person' ? actor.name : null])).rows[0]!;
     keep.push(r.id);
   }
@@ -408,6 +410,26 @@ export async function updateRecord(outer: Db, d: ObservatoryDef, id: string, pat
     }
     await afterWrite(db, d, id, actor, 'edited', srcChanged ? [...diff, { field: 'sources', from: cur.sources.length, to: patch.sources!.length }] : diff, cleanText(o.note) ?? null, { claims: patch.claims });
     return loadRecord(db, d, id);
+  });
+}
+
+/**
+ * A system step PROPOSES a link to a related record (never confirms one): a new link only, in state 'proposed', with its
+ * basis and note; the record's trail and version follow. An existing link (proposed, confirmed or rejected by a person)
+ * is left as it is. Returns whether a link was added.
+ */
+export async function proposeLink(outer: Db, d: ObservatoryDef, id: string, l: Omit<ObsLink, 'state' | 'id'>, actor: Actor): Promise<boolean> {
+  if (!['im_cases', 'intel_records', 'algo_systems', 'obs_records'].includes(l.target_type) || !RELATIONS.includes(l.relation) || !BASES.includes(l.basis)) bad('links', 'unknown link type');
+  return outer.transaction(async (db) => {
+    const r = (await db.query(`INSERT INTO obs_links (record_id, target_type, target_id, relation, basis, document_id, state, note, created_by)
+        SELECT $1,$2,$3,$4,$5,$6,'proposed',$7,$8 WHERE EXISTS (SELECT 1 FROM obs_records WHERE id = $1 AND dataset = $9)
+      ON CONFLICT (record_id, target_type, target_id, relation) DO NOTHING RETURNING id`,
+      [id, l.target_type, String(l.target_id).slice(0, 80), l.relation, l.basis, l.document_id ?? null, cleanText(l.note)?.slice(0, 600) ?? null, actor.name, d.dataset])).rows.length > 0;
+    if (!r) return false;
+    await addHistory(db, id, actor, 'link_proposed', [{ field: 'links', from: null, to: `${l.target_type} ${l.target_id} (${l.relation}, proposed)` }], cleanText(l.note) ?? null);
+    await recordVersion(db, d.recordType, id, { by: actor.name, reason: 'link proposed', origin: 'observatory.link_proposed' });
+    await db.query(`UPDATE obs_records SET record_version = coalesce((SELECT max(version) FROM rec_versions WHERE subject_type = $2 AND subject_id = $1), 0) WHERE id = $1`, [id, d.recordType]);
+    return true;
   });
 }
 

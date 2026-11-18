@@ -32,6 +32,8 @@ import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
 import { securityAdmin } from './security.js';
 import { observatoryAdmin } from './observatory.js';
+import { configAdmin } from './config.js';
+import { enforceRouteCapabilities, can, matrix, ROLES, UNPRIVILEGED_ROLE } from './permissions.js';
 
 /** Moving a report to one of these needs a written reason (methodology: every dismissal is recorded with a reason). */
 const PAGE = 25;
@@ -56,6 +58,8 @@ export function adminApi(deps: Deps) {
   app.use('*', csrfGuard);
   app.route('/auth', authRoutes(deps));
   app.use('*', requireStaff(deps));
+  // M6.6: every admin route needs the capability declared for it in admin/permissions.ts (deny by default).
+  app.use('*', enforceRouteCapabilities());
 
   // ---------------------------------------------------------------- overview
   app.get('/dashboard', async (c) => {
@@ -139,9 +143,10 @@ export function adminApi(deps: Deps) {
   app.route('/intel/law-review', lawReviewAdmin(deps));   // M2.6 primary-source review by editors (same hub guard; reopen: admins)
   app.route('/intel/record-info', recordInfoAdmin(deps, ['intel_records', 'intel_institutions', 'algo_systems']));   // M1.9/M1.11 record panels (same hub guard)
   app.route('/intel', intelAdmin(deps));
-  app.use('/incidents/*', requireArea('reports'));   // the AI Incident Map belongs to the Bias Registry: the same people as Bias Reports
-  app.use('/incidents', requireArea('reports'));
-  app.route('/incidents/record-info', recordInfoAdmin(deps, ['im_cases']));   // M1.9/M1.11 record panels (same reports guard)
+  // The AI Incident Map: the same people as Bias Reports, plus the read-only reviewer (M6.6: area 'incidents').
+  app.use('/incidents/*', requireArea('incidents'));
+  app.use('/incidents', requireArea('incidents'));
+  app.route('/incidents/record-info', recordInfoAdmin(deps, ['im_cases']));   // M1.9/M1.11 record panels (same incidents guard)
   app.route('/incidents', incidentsAdmin(deps));
   app.route('/', advisoryAdmin(deps));
   app.use('/automation/*', requireArea('automation'));
@@ -205,9 +210,10 @@ export function adminApi(deps: Deps) {
   });
 
   // ---------------------------------------------------------------- newsletter
-  app.use('/subscribers/*', requireArea('newsletter'));
-  app.use('/subscribers', requireArea('newsletter'));
-  app.use('/subscribers.csv', requireArea('newsletter'));
+  // Subscribers' e-mail addresses: their own area since M6.6 (the read-only reviewer reads Weekly editions, not addresses).
+  app.use('/subscribers/*', requireArea('subscribers'));
+  app.use('/subscribers', requireArea('subscribers'));
+  app.use('/subscribers.csv', requireArea('subscribers'));
   /** The Subscribers page: totals, growth week by week, and the state of this week's issue. */
   app.get('/subscribers/overview', async (c) => {
     const one = async (sql: string) => (await db.query<any>(sql)).rows[0];
@@ -284,11 +290,15 @@ export function adminApi(deps: Deps) {
       FROM staff_users u ORDER BY u.active DESC, u.name`);
     return c.json({ items: rows.map((r: any) => ({ ...r, created_at: iso(r.created_at), last_login_at: iso(r.last_login_at) })) });
   });
-  const roleEnum = z.enum(['super_admin', 'admin', 'analyst', 'editor', 'advisor']);
+  // M6.6: the matrix itself, read-only (rights are code: admin/permissions.ts).
+  app.get('/roles', (c) => c.json({ ...matrix(), canAssign: can(c.get('staff').accountRole, 'team:assign_roles') }));
+  const roleEnum = z.enum(ROLES as [Role, ...Role[]]);
+  /** Assigning a role needs team:assign_roles (Super Administrators); an Administrator may only add a Read-only reviewer. */
+  const mayAssign = (c: Context<AdminEnv>, role: Role, isNew: boolean) => can(c.get('staff').accountRole, 'team:assign_roles') || (isNew && role === UNPRIVILEGED_ROLE);
   app.post('/team', async (c) => {
     const body = z.object({ email: z.email().max(254), name: z.string().trim().min(2).max(120), role: roleEnum }).strict().safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')) }, 400);
-    if (body.data.role === 'super_admin' && !c.get('staff').superAdmin) return c.json({ error: 'super_admin_only' }, 403);
+    if (!mayAssign(c, body.data.role, true)) return c.json({ error: 'super_admin_only', message: 'Only a Super Administrator assigns roles. Add the person as a Read-only reviewer; a Super Administrator then gives them their role.' }, 403);
     const password = tempPassword();
     const { rows } = await db.query<{ id: string }>(`INSERT INTO staff_users (email, name, role, password_hash) VALUES ($1,$2,$3,$4) ON CONFLICT (email) DO NOTHING RETURNING id`,
       [body.data.email.toLowerCase(), body.data.name, body.data.role, await hashSecret(password)]);
@@ -298,6 +308,8 @@ export function adminApi(deps: Deps) {
   });
   /** Never leave the panel without an active admin (an admin or a super admin). */
   const otherActiveAdmins = async (id: string) => (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM staff_users WHERE role IN ('admin','super_admin') AND active AND id <> $1`, [id])).rows[0]!.n;
+  /** Never leave the panel without an active Super Administrator (only they assign roles). */
+  const otherActiveSuperAdmins = async (id: string) => (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM staff_users WHERE role = 'super_admin' AND active AND id <> $1`, [id])).rows[0]!.n;
   // Team member ids are UUIDs; anything else is simply not found (instead of a database error).
   app.use('/team/:id/*', async (c, next) => (/^[0-9a-f-]{36}$/.test(c.req.param('id') ?? '') ? next() : c.json({ error: 'not_found' }, 404)));
   app.use('/team/:id', async (c, next) => (/^[0-9a-f-]{36}$/.test(c.req.param('id') ?? '') ? next() : c.json({ error: 'not_found' }, 404)));
@@ -315,10 +327,12 @@ export function adminApi(deps: Deps) {
     if (m.error) return m.error;
     const { u } = m;
     const s = c.get('staff');
-    if (body.data.role === 'super_admin' && !s.superAdmin) return c.json({ error: 'super_admin_only' }, 403);
     const roleChanges = !!body.data.role && body.data.role !== u.role;
+    // M6.6: role changes only by a Super Administrator (team:assign_roles), always in the activity log (below).
+    if (roleChanges && !mayAssign(c, body.data.role!, false)) return c.json({ error: 'super_admin_only', message: 'Only a Super Administrator changes roles.' }, 403);
     if (u.id === s.id && (body.data.active === false || roleChanges)) return c.json({ error: 'not_on_yourself' }, 400);
     if (isAdminRole(u.role) && (body.data.active === false || (body.data.role && !isAdminRole(body.data.role))) && (await otherActiveAdmins(u.id)) === 0) return c.json({ error: 'last_admin' }, 400);
+    if (u.role === 'super_admin' && u.active && (body.data.active === false || (roleChanges && body.data.role !== 'super_admin')) && (await otherActiveSuperAdmins(u.id)) === 0) return c.json({ error: 'last_super_admin' }, 400);
     await db.query('UPDATE staff_users SET role = COALESCE($2, role), active = COALESCE($3, active), name = COALESCE($4, name) WHERE id = $1', [u.id, body.data.role ?? null, body.data.active ?? null, body.data.name ?? null]);
     // Deactivation or a new role: every session of that person ends now (they sign in again under the new rights).
     const ended = body.data.active === false || roleChanges ? await revokeSessions(db, u.id) : 0;
@@ -372,6 +386,9 @@ export function adminApi(deps: Deps) {
     return c.json({ items: rows.map((r: any) => ({ ...r, seq: r.seq == null ? null : Number(r.seq), at: iso(r.at) })), total, page: p, pageSize: 50 });
   });
   app.route('/', securityAdmin(deps));   // /activity/chain (activity area) and /security/* (super admins)
+  app.use('/config', requireArea('config'));
+  app.use('/config/*', requireArea('config'));
+  app.route('/config', configAdmin(deps));   // M6.7 configuration centre: typed settings, write-only secrets
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   return app;

@@ -103,6 +103,7 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
   const related = (await db.query<any>(`SELECT l.target_type, l.target_id, l.relation,
       CASE l.target_type WHEN 'im_cases' THEN (SELECT c.title FROM im_cases c WHERE c.id = l.target_id AND c.state = 'published')
         WHEN 'intel_records' THEN (SELECT x.title FROM intel_records x WHERE x.id::text = l.target_id AND x.state = 'published' AND x.deleted_at IS NULL)
+        WHEN 'algo_systems' THEN (SELECT coalesce(x.name_en, x.name_original) FROM algo_systems x WHERE x.id = l.target_id AND x.hidden_at IS NULL)
         WHEN 'obs_records' THEN (SELECT x.title FROM obs_records x WHERE x.id = l.target_id AND x.state = 'published') END AS title
     FROM obs_links l WHERE l.record_id = $1 AND l.state = 'confirmed' ORDER BY l.id`, [id])).rows.filter((x) => x.title);
   const changes = (await db.query<any>(`SELECT change, date, note FROM obs_changes WHERE record_id = $1 ORDER BY id DESC`, [id])).rows;
@@ -112,7 +113,8 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
     fields[f.name] = f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : r[f.name] ?? (f.kind === 'list' || f.kind === 'countries' ? [] : null);
     if (f.kind === 'enum') { labels[f.name] = labelOf(f.vocab, r[f.name]); definitions[f.name] = r[f.name] ? f.vocab?.[r[f.name]]?.definition ?? null : null; }
   }
-  const page = (t: string, i: string) => (t === 'im_cases' ? `/registry/incident-map/case/?id=${i}` : t === 'intel_records' ? `/intelligence-hub/record/?id=${i}` : null);
+  const page = (t: string, i: string) => (t === 'im_cases' ? `/registry/incident-map/case/?id=${i}` : t === 'intel_records' ? `/intelligence-hub/record/?id=${i}`
+    : t === 'algo_systems' ? `/intelligence-hub/algorithm-register/system/?id=${encodeURIComponent(i)}` : null);
   return {
     id: r.id, dataset: d.dataset, title: r.title, summary: r.summary, country: r.country, country_name: countryName(r.country),
     other_countries: (r.other_countries ?? []).map((c: string) => ({ code: c, name: countryName(c) })), jurisdiction: r.jurisdiction, date: r.date_key, year: r.year,
