@@ -20,7 +20,7 @@ foundations they need.
 
 - **Migrations** are numbered from `041_…sql` in the order milestones are implemented (the numbers in the tables below
   are indicative). Implemented so far: `041_extensions.sql` (M1.1), `042_datasets.sql` (M1.4), `043_source_registry.sql`
-  (M1.5 and M1.6, one migration); the next free number is `044`. Migrations are additive only (new tables, nullable columns, views, widened CHECKs).
+  (M1.5 and M1.6, one migration); the next free number is `044`. Also implemented: `046_entities.sql` (M1.7) and `047_evidence.sql` (M1.8; documents, passages and claims are new tables filled by the job `evidence-sync`, `intel_documents` is not altered; `docs/ENTITIES-AND-EVIDENCE.md`). Migrations are additive only (new tables, nullable columns, views, widened CHECKs).
   Backfills that touch many rows run as idempotent worker jobs, not inside the migration (start-up migrations stay
   fast on Supabase). Destructive changes (dropping a column or table) are separate milestones, only after one month
   of reconciled operation and the owner's go-ahead.

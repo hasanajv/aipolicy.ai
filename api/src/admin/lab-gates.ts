@@ -53,8 +53,10 @@ export async function gateState(db: Db, e: any) {
     ethicsOk: ethicsClears(current), translationsOk: unreviewed.length === 0, secondReview });
   return {
     fingerprint, protocolVersion: e.protocol_version, settings, ...life,
-    ethics: ethics.map((r) => ({ ...r, recorded_at: iso(r.recorded_at), current: r.protocol_fingerprint === fingerprint, documents: docs.filter((d) => String(d.ethics_id) === String(r.id)).map((d) => ({ ...d, uploaded_at: iso(d.uploaded_at) })) })),
-    currentEthics: current ? { id: current.id, decision: current.decision, approving_body: current.approving_body, reference: current.reference, decided_on: current.decided_on } : null,
+    // Ids are numbers on both engines (PostgreSQL returns int8 as a string).
+    ethics: ethics.map((r) => ({ ...r, id: Number(r.id), recorded_at: iso(r.recorded_at), current: r.protocol_fingerprint === fingerprint,
+      documents: docs.filter((d) => String(d.ethics_id) === String(r.id)).map((d) => ({ ...d, id: Number(d.id), ethics_id: Number(d.ethics_id), uploaded_at: iso(d.uploaded_at) })) })),
+    currentEthics: current ? { id: Number(current.id), decision: current.decision, approving_body: current.approving_body, reference: current.reference, decided_on: current.decided_on } : null,
     ethicsOk: ethicsClears(current), unreviewedLanguages: unreviewed.map((l) => l.code), secondReview,
     gates: gates.map((g) => ({ ...g, recorded_at: iso(g.recorded_at) })),
   };
