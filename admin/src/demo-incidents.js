@@ -113,7 +113,7 @@ const change = (c, kind, note, who) => { c.changes.unshift({ id: Date.now(), cha
 
 export function incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log }) {
   if (seg[0] !== 'incidents') return null;
-  if (!can('reports')) return bad(403, 'not_allowed');
+  if (!can('incidents')) return bad(403, 'not_allowed');
   const admin = me.role === 'admin', who = me.name;
   const s1 = seg[1], s2 = seg[2], s3 = seg[3];
   const count = (st) => cases.filter((c) => c.state === st).length;

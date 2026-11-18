@@ -3,5 +3,7 @@
 // and the sync jobs import it once. New observatories: one folder under modules/datasets/ and one line here.
 import { ENFORCEMENT } from './enforcement/definition.js';
 import './enforcement/collect.js';
+import { PROCUREMENT } from './procurement/definition.js';
+import './procurement/collect.js';
 
-export const OBSERVATORY_DEFS = [ENFORCEMENT];
+export const OBSERVATORY_DEFS = [ENFORCEMENT, PROCUREMENT];

@@ -738,3 +738,7 @@ label.pill:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* Justified running text (class set by justify.js on real paragraphs only). */
 .tj{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+
+/* Coverage matrix (M4.11): a cell that opens its drill-down */
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.linkish:hover strong, .linkish:focus-visible strong { text-decoration: underline; }

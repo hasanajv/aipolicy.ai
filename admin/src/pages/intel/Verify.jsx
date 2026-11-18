@@ -137,6 +137,13 @@ export function ProposalDetail({ id }) {
                 <Field label="Add a value the extraction missed"><select class="select" value={extra} onChange={(e) => setExtra(e.currentTarget.value)}><option value="">Choose a field…</option>{addable.map((k) => <option value={k}>{fieldLabel(k)}</option>)}</select></Field>
                 <Button size="sm" disabled={!extra} onClick={() => { setEdits({ ...edits, [extra]: ARRAYS.has(extra) ? [] : extra.startsWith('f_') ? 'unknown' : '' }); setExtra(''); }}>Add</Button></div>}
             </div></section>
+          {p.extras?.change_detection && <section class="card"><div class="card__head"><h2>Detected change in the official source</h2></div>
+            <div class="card__pad" style="font-size:13px">
+              <p style="margin:0 0 6px">Found by a fixed rule ({p.extras.change_detection.rule}), not by AI{p.extras.change_detection.document_url ? <> in <a href={p.extras.change_detection.document_url} target="_blank" rel="noopener noreferrer">{p.extras.change_detection.document_url}</a></> : null}{p.extras.change_detection.match_basis ? ` · tied to the record by ${p.extras.change_detection.match_basis}` : ''}.</p>
+              {p.extras.change_detection.old_passage && <p style="margin:0 0 4px"><span class="muted">Before: </span><del>{p.extras.change_detection.old_passage}</del></p>}
+              {p.extras.change_detection.new_passage && <p style="margin:0 0 4px"><span class="muted">Now: </span><ins>{p.extras.change_detection.new_passage}</ins></p>}
+              {p.extras.change_detection.change_id && <a href={`#/changes/${p.extras.change_detection.change_id}`}>Open the change</a>}
+            </div></section>}
           {dropped.length > 0 && <section class="card"><div class="card__head"><h2>Removed by the automatic checks</h2></div>
             <ul class="card__pad" style="margin:0; padding-left:34px; font-size:13px">{dropped.map((x) => <li><strong>{fieldLabel(x.field)}</strong>: {x.why}</li>)}</ul>
             <p class="card__pad muted" style="margin:0; padding-top:0; font-size:12.5px">The model proposed these, but no verbatim quote in the document supports them. If the document does say it, add the value above.</p></section>}

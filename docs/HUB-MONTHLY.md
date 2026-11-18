@@ -93,6 +93,19 @@ Not proven: that the worker container on the live server is up at 00:00 UTC on t
 and keys at that time, and how long a full run over all jurisdictions takes. No full run has been made; the trial
 covered three countries.
 
+## Change monitoring between runs (M2.7, 18 Nov 2026)
+
+The monthly run is the reconciliation; the official sources are now also watched in between
+(`docs/CHANGE-DETECTION.md`). Worker `law-monitor` (every 6 hours) re-reads, weekly per address, the official address
+of every published record, the website of every published institution and the official primary sources their claims
+rest on, and reads each official legislative listing (gazettes, parliaments) once a week (`law_listing` jobs). Worker
+`change-detect` (daily 03:25 UTC) also picks up the pages the weekly `hub-recheck` re-read: with AI off,
+`process_document` versions the changed text and stops, and the change is now compared and turned into proposals by
+fixed rules instead of waiting for AI extraction. Every detection is a proposal under Verify (or a review task when
+there is no value to propose); nothing is overwritten; a page that answers 404/410 opens a "source unavailable" task and
+changes nothing. The proposals of a month are counted in the run's "proposed updates" as before (they are
+`intel_proposals` rows with `action = 'update'`). Each record and institution has a **legal timeline** in the admin.
+
 ## The archive
 
 Storage root: `HUB_STORAGE_DIR` (default `api/storage/`, git-ignored). In Docker it is `/app/storage` on the named

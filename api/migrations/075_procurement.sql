@@ -113,7 +113,10 @@ BEGIN
       ('reader_downloads','database','procurement'), ('search_documents','doc_type','procurement')) AS v(tbl, col, val) LOOP
     SELECT pg_get_constraintdef(c.oid) INTO def FROM pg_constraint c WHERE c.conrelid = t.tbl::regclass AND c.contype = 'c' AND pg_get_constraintdef(c.oid) LIKE '%' || t.col || '%' LIMIT 1;
     IF def IS NOT NULL AND position(quote_literal(t.val) IN def) = 0 THEN
-      SELECT array_agg(DISTINCT m[1]) INTO vals FROM regexp_matches(def, '''([a-z_-]+)''', 'g') AS m;
+      -- the values appear either one by one ('a'::text, 'b'::text) or as one array literal ('{a,b}'::text[])
+      SELECT array_agg(DISTINCT v ORDER BY v) INTO vals FROM (
+        SELECT m[1] AS v FROM regexp_matches(def, '''([a-z_-]+)''::text', 'g') AS m
+        UNION SELECT btrim(x, ' "') FROM unnest(string_to_array(substring(def from '''\{([^}]*)\}'''), ',')) AS x) y WHERE v IS NOT NULL AND v <> '';
       EXECUTE (SELECT 'ALTER TABLE ' || t.tbl || ' DROP CONSTRAINT ' || quote_ident(c.conname) FROM pg_constraint c
         WHERE c.conrelid = t.tbl::regclass AND c.contype = 'c' AND pg_get_constraintdef(c.oid) LIKE '%' || t.col || '%' LIMIT 1);
       EXECUTE format('ALTER TABLE %I ADD CONSTRAINT %I CHECK (%I = ANY (%L::text[]))', t.tbl, t.tbl || '_' || t.col || '_check', t.col, array_append(vals, t.val));

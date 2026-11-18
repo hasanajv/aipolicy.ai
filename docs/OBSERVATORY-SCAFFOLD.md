@@ -7,7 +7,8 @@ and quotations, separate verification checks, versions, a review queue, search, 
 with licence and citation, an admin workspace, a public API with downloads — and the rule that **nothing is public
 until a person approves it**. Instead of building that seven times, it is built once. A new observatory is now mostly a
 **definition** (its fields, vocabularies and the checks specific to it) plus one table for its own columns. The first
-observatory built this way is the AI Regulatory Enforcement & Litigation Tracker (`docs/ENFORCEMENT.md`).
+observatory built this way is the AI Regulatory Enforcement & Litigation Tracker (`docs/ENFORCEMENT.md`); the second is
+the AI Procurement & Vendor Database (`docs/PROCUREMENT.md`, migration 075).
 
 The publication rule is enforced by the database itself: a record can only be "published" together with the staff
 accounts of the person who approved it and the person who published it. Collectors, seed steps and AI have no staff
@@ -132,3 +133,13 @@ database refuses a published row without a person, blocking items, warnings), th
 invalid filter 400, meta wording draft, CSV/Excel behind the reader gate and logged, search index published-only and
 reconciled, `/v1/search` unchanged, unpublish with reason, trail, versions, eight dimensions, public changes), the
 rollback switch, the seed from the Incident Map and the collection through the connector interface.
+
+## 9. Additions with the second observatory (M3.5, 18 Nov 2026)
+
+- `obs_links`: relation `HAS_ASSESSMENT`, basis `shared_entity_and_name`, constraint `obs_links_confirmed_by_a_person`
+  (migration 075); `store.ts` `proposeLink()` (a system step proposes, with trail and version; never confirms) and a
+  system actor's "confirmed" in `writeLinks` becomes "proposed".
+- Public detail: confirmed links to Algorithm Register entries (`algo_systems`, not hidden) are listed with their page.
+- Migration 075 extends the shared CHECK lists by reading each from its constraint (both the `'a'::text` and the
+  `'{a,b}'::text[]` forms), so values added by other migrations are kept.
+- Admin meta: `can.prepare_label` names the observatory's "prepare" action.

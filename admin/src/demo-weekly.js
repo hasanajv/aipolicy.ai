@@ -84,7 +84,7 @@ const out = (e) => { const { versions, candidates: _c, tests: _t, deliveries: _d
 
 export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, subscribers }) {
   if (seg[0] !== 'newsletter' && p !== '/subscribers/overview') return null;
-  if (!can('newsletter')) return bad(403, 'not_allowed');
+  if (!can(p === '/subscribers/overview' ? 'subscribers' : 'newsletter')) return bad(403, 'not_allowed');
   const admin = me.role === 'admin';
   if (p === '/subscribers/overview') {
     const weeks = Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setUTCDate(d.getUTCDate() - 7 * (11 - i)); return { week: d.toISOString().slice(0, 10), joined: [1, 2, 0, 3, 2, 4, 3, 5, 4, 6, 5, 7][i], left: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0][i] }; });

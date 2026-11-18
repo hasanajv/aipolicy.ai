@@ -165,4 +165,32 @@ CODE_SOURCES.push(
     access_note: 'not collected: paid access. Subscription tender aggregators are never bought or used; only free official portals and open data are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
 );
 
+// ------------------------------------------------------------------ Law & Standards change monitoring (M2.7)
+// Free official legislative sources read by the law monitor (jobs/change-detect.ts law_listing) for amendments, repeals,
+// drafts, consultations, guidance and entry-into-force dates (fixed rules, no AI). The Hub's own gazette and parliament
+// feeds (legislation.gov.uk new legislation, UK Parliament bills, 16 parliaments) are already in the registry and are
+// read too. Sources that need a key are registered switched off until the owner creates the free account and keys can
+// be configured (M6.7).
+const LAW = { datasets: ['law-and-standards'], official: true, tier: 1 as const };
+CODE_SOURCES.push(
+  { ...LAW, id: 'gb-legislation-ukpga-feed', name: 'legislation.gov.uk: UK Public General Acts (Atom feed)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.legislation.gov.uk/ukpga', feed_url: 'https://www.legislation.gov.uk/ukpga/data.feed', connector: 'rss', collection: 'automatic', access: 'public', licence: 'OGL-UK-3.0',
+    terms_note: 'legislation.gov.uk content is published under the Open Government Licence v3.0; the feeds and the API are free and need no key.', enabled: true, ref: 'jobs/change-detect.ts (law_listing)', country: 'GB', languages: ['en'], frequency_hours: 24 * 7 },
+  { ...LAW, id: 'gb-legislation-uksi-feed', name: 'legislation.gov.uk: UK Statutory Instruments (Atom feed)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.legislation.gov.uk/uksi', feed_url: 'https://www.legislation.gov.uk/uksi/data.feed', connector: 'rss', collection: 'automatic', access: 'public', licence: 'OGL-UK-3.0',
+    terms_note: 'legislation.gov.uk content is published under the Open Government Licence v3.0; the feeds and the API are free and need no key.', enabled: true, ref: 'jobs/change-detect.ts (law_listing)', country: 'GB', languages: ['en'], frequency_hours: 24 * 7 },
+  { ...LAW, id: 'eu-eurlex-rss', name: 'EUR-Lex RSS feeds (Official Journal, legislative procedures)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://eur-lex.europa.eu/content/help/data-reuse/rss.html', connector: 'rss', collection: 'manual', access: 'public',
+    terms_note: 'EUR-Lex reuse is free (Commission Decision 2011/833/EU); the RSS feeds need no account.',
+    access_note: 'Free, no key. The feed addresses (Official Journal L series, procedures on AI) are to be chosen on the EUR-Lex feed page and tested in the registry before automatic collection.', enabled: false, ref: 'jobs/change-detect.ts (law_listing)', country: 'EU' },
+  { ...LAW, id: 'eu-eurlex-webservice', name: 'EUR-Lex web service (SOAP search)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://eur-lex.europa.eu/content/tools/webservices/SearchWebServiceUserManual_v2.00.pdf', api_url: 'https://eur-lex.europa.eu/EURLexWebService', connector: 'search_api', collection: 'automatic', access: 'free_registration',
+    access_note: 'needs free account — owner creates (an EUR-Lex user account registered for the web service). Switched off until the credentials can be configured as a secret (M6.7); the RSS feeds and the Cellar SPARQL endpoint need no account.',
+    terms_note: 'EUR-Lex reuse is free (Commission Decision 2011/833/EU).', enabled: false, ref: 'jobs/change-detect.ts (law_listing)', country: 'EU' },
+  { ...LAW, id: 'us-congress-api', name: 'Congress.gov API (bills, amendments, actions)', category: 'parliament', basis: 'code:parliament',
+    website: 'https://api.congress.gov/', api_url: 'https://api.congress.gov/v3/bill', connector: 'api_json', collection: 'automatic', access: 'free_registration',
+    access_note: 'needs free account — owner creates (a free api.data.gov key, migration-plan M2.7 and M3.6). Switched off until the key can be configured as a secret (M6.7); the API answers 403 without it.',
+    terms_note: 'US government works are in the public domain (17 U.S.C. § 105); the API is free with a key.', enabled: false, ref: 'jobs/change-detect.ts (law_listing)', country: 'US', languages: ['en'] },
+);
+
 export const FAMILIES = CODE_SOURCES.filter((s) => s.family);

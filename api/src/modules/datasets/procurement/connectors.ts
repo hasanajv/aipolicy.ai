@@ -60,7 +60,7 @@ export const alpha2 = (c: unknown): string | null => {
 };
 const cfgOf = <T extends z.ZodTypeAny>(schema: T, src: ConnectorSource): z.infer<T> => {
   const r = schema.safeParse(src.connector_config ?? {});
-  if (!r.success) throw Object.assign(new Error(`connector_config: ${r.error.issues.map((i: { path: (string | number)[]; message: string }) => `${i.path.join('.')}: ${i.message}`).join('; ')}`), { errorClass: 'validation' });
+  if (!r.success) throw Object.assign(new Error(`connector_config: ${r.error.issues.map((i) => `${i.path.map(String).join('.')}: ${i.message}`).join('; ')}`), { errorClass: 'validation' });
   if (src.auth_secret_name) throw Object.assign(new Error(`this source needs a key (${src.auth_secret_name}); keys cannot be configured yet (configuration centre, M6.7)`), { errorClass: 'validation' });
   return r.data;
 };
@@ -86,7 +86,7 @@ export function tedNotice(n: any): Notice | null {
   const type = String(n['notice-type'] ?? '');
   const stage = type.startsWith('can') ? 'award' : type.startsWith('pin') || type === 'pmc' ? 'planning' : 'tender';
   const award = stage === 'award';
-  const natures = uniq((n['contract-nature'] ?? []).map(String));
+  const natures = uniq((n['contract-nature'] ?? []).map((x: unknown) => (String(x) === 'supplies' ? 'goods' : String(x)))).filter((x) => ['goods', 'services', 'works'].includes(x));
   const total = typeof n['total-value'] === 'number' ? n['total-value'] : null;
   const cur = Array.isArray(n['total-value-cur']) ? text(n['total-value-cur'][0]) : text(n['total-value-cur']);
   return {

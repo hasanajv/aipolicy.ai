@@ -4,6 +4,7 @@ import { useState, useMemo } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Field, Dialog, Search, Tabs, toast, errText, ago } from '../../ui.jsx';
 import { Meter, STAGE, Select, num, hashQuery } from './common.jsx';
 import RecordInfo from '../core/RecordInfo.jsx';
+import { LegalTimeline } from '../core/Changes.jsx';
 
 const PAGE = 40;
 export default function IntelCountries() {
@@ -140,6 +141,7 @@ function InstitutionForm({ v0, types, onClose, onSaved }) {
       </div>
       <Field label="Mandate"><textarea class="textarea" value={v.mandate ?? ''} onInput={(e) => set({ mandate: e.currentTarget.value })} /></Field>
       {v0.id && <div style="margin-top:12px"><RecordInfo type="intel_institutions" id={v0.id} /></div>}
+      {v0.id && <div style="margin-top:12px"><LegalTimeline type="intel_institutions" id={v0.id} /></div>}
       <Field label="Legal basis"><input class="input" value={v.legal_basis ?? ''} onInput={(e) => set({ legal_basis: e.currentTarget.value })} /></Field>
     </Dialog>
   );

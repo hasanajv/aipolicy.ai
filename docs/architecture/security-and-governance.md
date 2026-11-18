@@ -7,7 +7,9 @@ no IP addresses are stored, reporters are anonymous, and staff sign-in uses stro
 18 November 2026 (M1.3), **mandatory** two-step codes with one-time recovery codes, a session list with "sign out", and
 a Super Administrator role. The activity log is now **tamper-evident** (M1.13): every entry is chained to the one before,
 the database refuses edits and deletions, and a nightly anchor of the latest fingerprint goes to the archive storage.
-What the brief asks for on top is mainly **more precise roles** (seven instead of four), **two-step
+Since M6.6/M6.7 (18 Nov 2026) the seven roles of the brief are enforced from one permission table on every admin
+route, only the Super Administrator assigns roles, and keys can be stored encrypted and write-only in the new
+configuration centre (`docs/ROLES-AND-CONFIG.md`). What the brief asked for on top was mainly **more precise roles** (seven instead of four), **two-step
 sign-in for every staff account**, the ability to **see and end sessions**, an **activity log that cannot be quietly
 edited**, a **safe place in the admin for keys** (AI, e-mail, WhatsApp, free data-portal keys) and written **retention
 and separation rules** for each kind of data.
@@ -17,58 +19,43 @@ the platform complies is a legal assessment. The list in §9 is what a lawyer sh
 
 ---
 
-## 1. Roles: brief §14.7 vs today
+## 1. Roles: brief §14.7 — implemented (M6.6, 18 Nov 2026)
 
-Today (`api/src/admin/auth.ts`, `AREAS`): **super_admin** (M1.3), admin, analyst, editor, advisor; enforced
-server-side per area by `requireArea` (on the stored role), plus admin-only checks inside modules. A super admin's
-`staff.role` is `'admin'` (so every existing admin-only check applies unchanged) and `staff.accountRole` is
-`'super_admin'`. What only a Super Administrator can do (the system owner's powers in the brief, nothing more): grant
-or remove the role; change, deactivate, reset the password or two-step sign-in of, or sign out another super admin;
-the `security` area (every live staff session, "sign everyone else out", anchor the activity log by hand). The first
-super admin is made on the server (`npm run admin:role -- <e-mail> super_admin`, or `admin:create … --role
-super_admin`, which `deploy/setup.sh` uses for the owner's account). Write-only secrets (`config:secrets`) arrive with
-M6.7; the remaining roles and the table-driven matrix with M6.6.
+**Seven roles, one permission table** (`api/src/admin/permissions.ts`; full description and matrix in
+`docs/ROLES-AND-CONFIG.md`). `ROLE_CAPABILITIES` (role → capability) is the only place a right is granted;
+`ROUTE_CAPABILITIES` declares the capability every admin route needs (read for GET/HEAD, write otherwise), and
+`enforceRouteCapabilities` checks it on every admin request after sign-in — a route without a row is refused for
+everyone (deny by default) and fails the route inventory test. `AREAS` (`admin/auth.ts`) is derived from the table, so
+the older per-area guards and module checks keep working as a second line. Migration `090_seven_roles.sql` only widens
+the role constraint; no account changed role.
 
-| Brief role | Closest today | Gap |
+| Brief role | Stored role | Mapping on 18 Nov 2026 |
 |---|---|---|
-| Super Administrator | **super_admin (M1.3)** | done for team/roles, sessions, audit anchoring; secrets with M6.7 |
-| Administrator | admin | same role does everything, including reading the audit log |
-| Research Analyst | analyst | today analyst also handles Bias Reports and Incident Map; fine, but needs per-dataset scoping |
-| Editor | editor | editor reaches Law DB, Register, News, Weekly, Audience |
-| Researcher | — (analyst) | Lab and research outputs without Registry access does not exist |
-| Advisor | advisor | correct firewall (no Registry, Lab, research data, firewall register); enquiries are scoped server-side by role (`enquiryScope`, `api/src/admin/routes.ts:147`) |
-| Read-only reviewer | — | missing |
+| Super Administrator | `super_admin` | the owner (Valon Hasanaj) — unchanged |
+| Administrator | `admin` | existing admins, unchanged |
+| Research Analyst | `analyst` | existing analysts, unchanged access |
+| Editor | `editor` | existing editors, unchanged access |
+| Researcher | `researcher` | new: Research Lab and its data, independence register; no Registry cases or exports, no Advisory |
+| Advisor | `advisor` | existing advisors, unchanged (firewall: no Registry, Lab, research data, independence register) |
+| Read-only reviewer | `reviewer` | new: reads Law & Standards, Incident Map, News, Weekly editions, observatories, sources, datasets, jobs; **no write capability**; no Registry cases, research data, Advisory, subscribers, enquiries |
 
-Target permission model (table-driven, `perm_*` tables in `data-architecture.md` §9.14): permissions are
-`<area>:<action>` (e.g. `incidents:publish`, `legal:review`, `registry:read_case`, `registry:export`,
-`research:approve_protocol`, `advisory:decide_independence`, `audit:read`, `config:secrets`, `jobs:run`).
+Least privilege: a capability not in the table is refused; the two new roles start with the minimum above. Two areas
+were split so the reviewer can read without seeing sensitive data: the Incident Map (`incidents`, previously under
+Bias Reports) and Weekly subscribers' addresses (`subscribers`, previously under the Weekly) — both given to exactly
+the roles that had them before.
 
-| Permission group | Super admin | Admin | Research analyst | Editor | Researcher | Advisor | Read-only reviewer |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Registry cases (read decrypted, message, code) | ✓ | ✓ | ✓ | | | | |
-| Registry aggregates, public summary | ✓ | ✓ | ✓ | read | read | | read |
-| Incident Map edit / publish | ✓ | ✓ / ✓ | ✓ / ✓ (no "anyway") | ✓ / – | | | read published + queue |
-| Law DB, Register, new observatories: review | ✓ | ✓ | ✓ | ✓ | read | | read |
-| Publish legal status change, enforcement decision | ✓ | ✓ | ✓ | | | | |
-| News, Weekly drafting / approve send | ✓ | ✓ / ✓ | | ✓ / – | | | read |
-| Research Lab design / approve protocol (four-eyes) | ✓ | ✓ | ✓ | | ✓ | | |
-| Unpublished research data and exports | ✓ | ✓ | ✓ | | ✓ | | |
-| Advisory engagements | ✓ | ✓ | | | | ✓ | |
-| Independence decision (firewall) | ✓ | ✓ (documented) | | | | | |
-| Firewall register | ✓ | ✓ | ✓ | | ✓ | | |
-| Sources, jobs: view / run / change schedule | ✓ | ✓ | view/run | view/run | | | view |
-| AI control, budgets, prompts | ✓ | ✓ | | prompts (news/weekly) | | | |
-| Secrets (write-only) | ✓ | | | | | | |
-| Team, roles | ✓ | ✓ (not super admins) | | | | | |
-| Audit log read | ✓ | ✓ (not own entries' deletion — nobody can delete) | | | | | |
+**Role changes only by a Super Administrator** (`team:assign_roles`): the panel refuses a role change by anyone else
+(`super_admin_only`); an Administrator may add a new person only as a Read-only reviewer. Every change is written to
+the hash-chained `admin_audit` (`changed the role of a team member to <role>`, with `previousRole`) and ends the
+person's sessions; nobody changes their own role; the last active Super Administrator cannot be demoted or
+deactivated (panel and `npm run admin:role`). The Team & roles page shows the matrix read-only.
 
-Mapping of existing accounts at migration: admin → Administrator (the first/owner account → Super Administrator, by
-owner choice), analyst → Research Analyst, editor → Editor, advisor → Advisor. No existing user loses or gains access
-on the day of migration; new roles are opt-in assignments.
+What only a Super Administrator can do: assign roles; manage other super admins' accounts; the `security` area
+(every live staff session, sign everyone else out, anchor the activity log); write-only secrets (`config:secrets`);
+restricted settings (`config:restricted`: retention, security notifications).
 
-Enforcement: one middleware `requirePermission(perm)` replacing `requireArea(area)` route by route, with a test that
-walks every registered admin route × every role and compares with the matrix (a route without a declared permission
-fails the test).
+Still open: per-dataset scoping inside an area; the panel hides write buttons by area, not yet by capability (the
+server refuses regardless); `/auth/me` returns the capabilities for that.
 
 ## 2. Authentication
 
@@ -119,7 +106,7 @@ table itself is chained (no second table, no union view):
   locked account; unknown addresses without the typed address), sign-outs, session ends, recovery-code use and
   regeneration, two-step changes; record access in confidential areas (opening a report, a respondent's answers, an
   engagement); edits, approvals and rejections across the modules; downloads (reports, research exports, experiment
-  data, subscriber list, archive files); permission changes (team, roles, super admin, resets), configuration changes
+  data, subscriber list, archive files); permission changes (team, roles — with the previous role, M6.6 —, super admin, resets), configuration changes (configuration-centre settings with previous and new value, secrets set/cleared/re-encrypted without values, M6.7)
   (AI limits, prompts, schedules, settings) and automation changes (pause/resume/run jobs, database updates);
   conflict decisions (firewall holds, independence decisions). AI calls themselves are logged per call in `ai_runs`
   (provider, model, task, tokens, cost); the person who starts an AI operation on internal data is in the activity
@@ -131,8 +118,8 @@ table itself is chained (no second table, no union view):
 
 | Kind | Where today | Target |
 |---|---|---|
-| Bootstrap (`DATABASE_URL`, `HASH_SECRET`, `REPORT_ENCRYPTION_KEYS`, `STAFF_TOTP_KEYS` since M1.3) | `deploy/.env` (root-only; `setup.sh` generates `STAFF_TOTP_KEYS`, `update.sh` adds it to an older `.env`) | stay in env; add `SETTINGS_ENCRYPTION_KEY`, `READER_CONTACT_KEY`; rotation documented for `STAFF_TOTP_KEYS` in `api/.env.example` |
-| AI keys, SMTP URL, WhatsApp token, VAPID private key, Turnstile secret, free data-portal keys | env | encrypted `cfg_secrets` (AES-256-GCM, versioned key), write-only in admin, shown as "set · last 4 · set by · date"; env overrides; never logged, never returned |
+| Bootstrap (`DATABASE_URL`, `HASH_SECRET`, `REPORT_ENCRYPTION_KEYS`, `STAFF_TOTP_KEYS` since M1.3, `CONFIG_SECRETS_KEY` since M6.7) | `deploy/.env` (root-only; `setup.sh` generates `STAFF_TOTP_KEYS` and `CONFIG_SECRETS_KEY`, `update.sh` adds them to an older `.env`) | stay in env; add `READER_CONTACT_KEY`; rotation documented in `api/.env.example` |
+| AI keys, SMTP URL, WhatsApp token, VAPID private key, Turnstile secret, free data-portal keys, research export token | env (authoritative); **since M6.7 optionally `cfg_secrets`** | done (M6.7, migration 091): AES-256-GCM with `CONFIG_SECRETS_KEY` (versioned, must differ from the report and two-step keys; AAD binds each ciphertext to its name); write-only in the admin, shown as "set / not set · set by · date · key version · environment override" (no last characters); Super Administrators only; every set/clear/re-encryption in `cfg_history` (no values) and `admin_audit`; writes refused without the key; rotation by "Re-encrypt with the current key" or `npm run config:rekey-secrets`; env wins over a stored value. Open: no consumer reads a stored secret yet (each switches to `resolveSecret()` separately; AI stays paused) |
 | Stray script `api/tok.mts` | in the repository folder | delete (it computes valid unsubscribe tokens with the real `HASH_SECRET`) |
 
 Never in the repository, never in chat (standing rule). Backups contain ciphertexts only; keys are kept separately
@@ -201,7 +188,7 @@ newsletters never include confidential records (exists for Weekly); no protected
 | Public data integrity | AI hallucination, poisoned sources, prompt injection | quotes verified in code, model has no tools, passages as data, injection flagged (`intel-verify.md`), review before publish | verification dimensions, change review, source trust step |
 | Crawler | SSRF, DNS rebinding, resource exhaustion | public-address check per redirect, streaming caps, timeouts | DNS pinning, per-queue concurrency |
 | Publication rules | accidental mass publication | preview flags refused in production; bulk unpublish admin-only with dry run | permission per publish action, audit chain |
-| Secrets | leakage in repo/logs | env only, logs without bodies | `cfg_secrets`, remove `api/tok.mts`, secret scanning in CI |
+| Secrets | leakage in repo/logs | env; write-only `cfg_secrets` (M6.7, never returned); logs without bodies | remove `api/tok.mts`, secret scanning in CI |
 | Availability | single server | Caddy, Docker restart, nightly backup | off-site backups, restore test, uptime monitor, staging |
 | Supply chain | vulnerable dependencies | lockfiles | `npm audit` / Dependabot-style scanning in CI |
 | Firewall | conflict of interest | name match with aliases, hold, admin decision with reason | entity-based conflict check (same entity across Registry, Incident Map, Research, Advisory), documented approvals in audit chain |

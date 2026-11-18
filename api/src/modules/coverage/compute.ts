@@ -5,10 +5,11 @@
 // record is "no records collected yet", never "no activity".
 //
 // Reads legacy tables in SQL only (boundary rule R4). Bias Registry: counts only (status, country, coding verdict);
-// no report field is read beyond those, and a jurisdiction with fewer than BIAS_CELL_MIN reports has its counts withheld.
+// no report field is read beyond those, and a jurisdiction with fewer than biasCellMin() reports has its counts withheld.
 import type { Db } from '../../db.js';
 
-export const BIAS_CELL_MIN = 5;
+/** The platform's small-count rule for the Bias Registry (REGISTRY_CELL_MIN, default 10; config.ts registryCellMin). */
+export const biasCellMin = () => Number(process.env.REGISTRY_CELL_MIN ?? 10) || 10;
 /** Datasets of the matrix: every ds_datasets row except the two publications (News, Weekly). */
 export const EXCLUDED_DATASETS = ['news', 'weekly'];
 const NONE = '(none)';
@@ -45,20 +46,22 @@ const VERIFIED_SQL = `(${Object.entries(VERIFIED_VALUES).map(([d, vs]) => vs.map
 // ------------------------------------------------------------------ jurisdictions
 
 const SUB_ISO = `^[A-Z]{2}-[A-Z0-9]{1,3}$`;
+/** A record's jurisdiction key: its country when the countries list knows it, else "no jurisdiction recorded". */
+const jOf = (col: string) => `CASE WHEN EXISTS (SELECT 1 FROM countries cc WHERE cc.code = ${col}) THEN ${col} ELSE '${NONE}' END`;
 async function jurisdictions(db: Db, runId: number) {
   await db.query(`DELETE FROM cov_jurisdictions`);
   await db.query(`INSERT INTO cov_jurisdictions (code, name, kind, country, basis, run_id)
-    SELECT code, name, CASE WHEN kind IN ('country','supranational','international') THEN kind ELSE 'country' END, NULL, 'countries', $1 FROM countries`, [runId]);
+    SELECT code, name, CASE WHEN kind IN ('country','supranational','international') THEN kind ELSE 'country' END, NULL, 'countries', $1::bigint FROM countries`, [runId]);
   // Sub-national units present in the data.
   await db.query(`INSERT INTO cov_jurisdictions (code, name, kind, country, basis, run_id)
-    SELECT DISTINCT ON (a.jurisdiction || ':' || a.subnational_unit) a.jurisdiction || ':' || a.subnational_unit, a.subnational_unit, 'subnational', a.jurisdiction, 'algo_systems.subnational_unit', $1
+    SELECT DISTINCT ON (a.jurisdiction || ':' || a.subnational_unit) a.jurisdiction || ':' || a.subnational_unit, a.subnational_unit, 'subnational', a.jurisdiction, 'algo_systems.subnational_unit', $1::bigint
     FROM algo_systems a JOIN countries c ON c.code = a.jurisdiction WHERE a.subnational_unit IS NOT NULL AND btrim(a.subnational_unit) <> '' ON CONFLICT (code) DO NOTHING`, [runId]);
   for (const [t, col] of [['obs_records', 'jurisdiction'], ['src_sources', 'jurisdiction']] as const) {
     await db.query(`INSERT INTO cov_jurisdictions (code, name, kind, country, basis, run_id)
-      SELECT DISTINCT x.${col}, x.${col}, 'subnational', substring(x.${col} from 1 for 2), '${t}.${col}', $1 FROM ${t} x JOIN countries c ON c.code = substring(x.${col} from 1 for 2)
+      SELECT DISTINCT x.${col}, x.${col}, 'subnational', substring(x.${col} from 1 for 2), '${t}.${col}', $1::bigint FROM ${t} x JOIN countries c ON c.code = substring(x.${col} from 1 for 2)
       WHERE x.${col} ~ '${SUB_ISO}' ON CONFLICT (code) DO NOTHING`, [runId]);
   }
-  await db.query(`INSERT INTO cov_jurisdictions (code, name, kind, country, basis, run_id) VALUES ($1, 'No jurisdiction recorded', 'unrecorded', NULL, 'records without a country', $2) ON CONFLICT (code) DO NOTHING`, [NONE, runId]);
+  await db.query(`INSERT INTO cov_jurisdictions (code, name, kind, country, basis, run_id) VALUES ($1, 'No jurisdiction recorded (or a code outside the countries list)', 'unrecorded', NULL, 'records without a country', $2::bigint) ON CONFLICT (code) DO NOTHING`, [NONE, runId]);
   return (await db.query<{ code: string; kind: string }>(`SELECT code, kind FROM cov_jurisdictions`)).rows;
 }
 
@@ -71,39 +74,39 @@ async function jurisdictions(db: Db, runId: number) {
  */
 const RECORDS: Record<string, { sql: string; types: string[] } | null> = {
   'incident-map': { types: ['im_cases'], sql: `
-    SELECT coalesce(c.country, '${NONE}') AS j, NULL::text AS sub, c.id AS sid, 1 AS collected, (c.state = 'candidate')::int AS candidate, 1 AS extracted,
+    SELECT ${jOf('c.country')} AS j, NULL::text AS sub, c.id AS sid, 1 AS collected, (c.state = 'candidate')::int AS candidate, 1 AS extracted,
       (c.state = 'published')::int AS published, (c.state IN ('candidate','in_review'))::int AS awaiting, (c.state = 'rejected')::int AS rejected, 0 AS dup, NULL::timestamptz AS collected_at
     FROM im_cases c
     UNION ALL
-    SELECT coalesce(f.country, '${NONE}'), NULL, NULL, 1, (k.state = 'new')::int, 0, 0, (k.state = 'new')::int, (k.state = 'dismissed')::int,
+    SELECT ${jOf('f.country')}, NULL, NULL, 1, (k.state = 'new')::int, 0, 0, (k.state = 'new')::int, (k.state = 'dismissed')::int,
       (k.state = 'new' AND jsonb_array_length(k.possible_duplicates) > 0)::int, k.fetched_at
     FROM im_candidates k LEFT JOIN im_feeds f ON f.id = k.feed_id WHERE k.state <> 'promoted'` },
   'law-and-standards': { types: ['intel_records'], sql: `
-    SELECT coalesce(r.country, '${NONE}') AS j, NULL::text AS sub, r.id::text AS sid, 1 AS collected, (r.state IN ('discovered','retrieved','processing','classified'))::int AS candidate,
+    SELECT ${jOf('r.country')} AS j, NULL::text AS sub, r.id::text AS sid, 1 AS collected, (r.state IN ('discovered','retrieved','processing','classified'))::int AS candidate,
       (r.state NOT IN ('discovered','retrieved','processing','classified'))::int AS extracted, (r.state = 'published')::int AS published,
       (r.state = 'awaiting_verification' OR EXISTS (SELECT 1 FROM law_reviews lr WHERE lr.record_id = r.id AND lr.state <> 'reviewed' AND r.state = 'published'))::int AS awaiting,
       (r.state = 'rejected')::int AS rejected, 0 AS dup, NULL::timestamptz AS collected_at
     FROM intel_records r WHERE r.deleted_at IS NULL AND r.merged_into IS NULL
     UNION ALL
-    SELECT coalesce(p.country, '${NONE}'), NULL, NULL, (p.action = 'create')::int, (p.action = 'create' AND p.status IN ('pending','needs_research'))::int, 0, 0,
+    SELECT ${jOf('p.country')}, NULL, NULL, (p.action = 'create')::int, (p.action = 'create' AND p.status IN ('pending','needs_research'))::int, 0, 0,
       (p.status IN ('pending','needs_research'))::int, (p.status = 'rejected')::int, 0, NULL
     FROM intel_proposals p WHERE p.status IN ('pending','needs_research','rejected')
     UNION ALL
-    SELECT coalesce(d.country, '${NONE}'), NULL, NULL, 0, 0, 0, 0, 0, 0, 0, d.fetched_at FROM intel_documents d WHERE d.fetched_at IS NOT NULL AND d.state NOT IN ('failed')` },
+    SELECT ${jOf('d.country')}, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, d.fetched_at FROM intel_documents d WHERE d.fetched_at IS NOT NULL AND d.state NOT IN ('failed')` },
   'algorithm-register': { types: ['algo_systems'], sql: `
-    SELECT coalesce(a.jurisdiction, '${NONE}') AS j, CASE WHEN a.subnational_unit IS NOT NULL AND btrim(a.subnational_unit) <> '' THEN a.jurisdiction || ':' || a.subnational_unit END AS sub,
+    SELECT ${jOf('a.jurisdiction')} AS j, CASE WHEN a.subnational_unit IS NOT NULL AND btrim(a.subnational_unit) <> '' THEN a.jurisdiction || ':' || a.subnational_unit END AS sub,
       a.id AS sid, 1 AS collected, 0 AS candidate, (a.withdrawn_at IS NULL)::int AS extracted, (a.withdrawn_at IS NULL AND a.hidden_at IS NULL)::int AS published, 0 AS awaiting,
       (a.hidden_at IS NOT NULL)::int AS rejected, (a.possible_duplicate_of IS NOT NULL AND a.hidden_at IS NULL AND a.withdrawn_at IS NULL)::int AS dup, a.retrieved_at AS collected_at
     FROM algo_systems a` },
   // Counts only; nothing of a report beyond its status, country and whether it was coded.
   'bias-registry': { types: [], sql: `
-    SELECT coalesce(r.country, '${NONE}') AS j, NULL::text AS sub, NULL::text AS sid, 1 AS collected, 0 AS candidate,
+    SELECT ${jOf('r.country')} AS j, NULL::text AS sub, NULL::text AS sid, 1 AS collected, 0 AS candidate,
       (EXISTS (SELECT 1 FROM report_coding c WHERE c.report_id = r.id))::int AS extracted, 0 AS published,
       (r.status IN ('received','screening','triage','in_review','verifying'))::int AS awaiting, (r.status = 'rejected')::int AS rejected, 0 AS dup, NULL::timestamptz AS collected_at
     FROM reports r` },
 };
 const observatorySql = (dataset: string) => `
-  SELECT coalesce(o.country, '${NONE}') AS j, CASE WHEN o.jurisdiction ~ '${SUB_ISO}' THEN o.jurisdiction END AS sub, o.id AS sid, 1 AS collected, (o.state = 'candidate')::int AS candidate,
+  SELECT ${jOf('o.country')} AS j, CASE WHEN o.jurisdiction ~ '${SUB_ISO}' THEN o.jurisdiction END AS sub, o.id AS sid, 1 AS collected, (o.state = 'candidate')::int AS candidate,
     (o.state <> 'candidate')::int AS extracted, (o.state = 'published')::int AS published, (o.state IN ('candidate','in_review'))::int AS awaiting,
     (o.state = 'rejected')::int AS rejected, 0 AS dup, NULL::timestamptz AS collected_at
   FROM obs_records o WHERE o.dataset = '${dataset.replace(/'/g, "''")}' AND o.state <> 'archived'`;
@@ -111,6 +114,8 @@ const observatorySql = (dataset: string) => `
 // ------------------------------------------------------------------ the run
 
 const k = (j: string, d: string) => `${j}|${d}`;
+/** Column types of a cov_cells row in insert order (multi-row VALUES need them on both engines). */
+const CAST = ['text', 'text', 'bigint', 'int', 'int', 'int', 'int', 'int', 'int', 'int', 'int', 'text[]', 'int', 'int', 'int', 'int', 'jsonb', 'int', 'int', 'int', 'int', 'int', 'int', 'boolean', 'timestamptz', 'boolean'];
 
 export async function computeCoverage(outer: Db, by = 'coverage') {
   const started = Date.now();
@@ -208,7 +213,7 @@ export async function computeCoverage(outer: Db, by = 'coverage') {
         }
       }
       // ---- Bias Registry: small counts withheld
-      for (const c of cells.values()) if (c.dataset === 'bias-registry' && c.records_collected != null && c.records_collected > 0 && c.records_collected < BIAS_CELL_MIN) {
+      for (const c of cells.values()) if (c.dataset === 'bias-registry' && c.records_collected != null && c.records_collected > 0 && c.records_collected < biasCellMin()) {
         Object.assign(c, { records_collected: null, extracted: null, awaiting_review: null, rejected: null, suppressed: true });
       }
       for (const c of cells.values()) c.sources_identified = c.sources_registered + c.sources_suggested;
@@ -226,7 +231,7 @@ export async function computeCoverage(outer: Db, by = 'coverage') {
             c.published, c.awaiting_review, c.rejected, c.unresolved_duplicates, c.suppressed, c.last_collection_at, c.primary_source_coverage];
           const base = vals.length;
           vals.push(...v);
-          return `(${v.map((_, n) => `$${base + n + 1}${n === 16 ? '::jsonb' : ''}`).join(',')})`;
+          return `(${v.map((_, n) => `$${base + n + 1}::${CAST[n]}`).join(',')})`;
         });
         await db.query(`INSERT INTO cov_cells (jurisdiction, dataset, run_id, sources_identified, sources_suggested, sources_registered, sources_official, sources_collected, sources_success_recorded,
             sources_not_collected, sources_paid, languages, records_collected, candidates, extracted, valid, verified, verified_human, primary_source_records, published, awaiting_review, rejected,
@@ -235,7 +240,7 @@ export async function computeCoverage(outer: Db, by = 'coverage') {
       // ---- the per-dataset report of the day
       const reports = await datasetReports(db, datasets, qa ? Number(qa.id) : null);
       for (const r of reports) {
-        await db.query(`INSERT INTO cov_dataset_days (day, dataset, run_id, report) VALUES (current_date, $1, $2, $3::jsonb)
+        await db.query(`INSERT INTO cov_dataset_days (day, dataset, run_id, report) VALUES (current_date, $1, $2::bigint, $3::jsonb)
           ON CONFLICT (day, dataset) DO UPDATE SET run_id = EXCLUDED.run_id, report = EXCLUDED.report`, [r.dataset, runId, JSON.stringify(r)]);
       }
       return { cells: list.length, jurisdictions: juris.length, datasets: datasets.length, quality_run: qa ? Number(qa.id) : null,
@@ -258,7 +263,7 @@ export interface DatasetReport {
   sources_not_collected: number; sources_paid: number; sources_without_country: number; languages: string[];
   candidates: number | null; records_collected: number | null; extracted: number | null; valid: number | null; verified: Record<string, number>; verified_human: number | null;
   published: number | null; awaiting_review: number | null; rejected: number | null; unresolved_duplicates: number | null; records_without_jurisdiction: number | null;
-  countries_in_scope: number; countries_covered: number; countries_with_primary_source_coverage: number; countries_no_records_yet: number; subnational_units_covered: number;
+  countries_listed: number; countries_covered: number; countries_with_primary_source_coverage: number; countries_no_records_yet: number; subnational_units_covered: number;
   last_collection_at: string | null; known_gaps: string[]; limitations: string | null;
 }
 
@@ -287,7 +292,11 @@ async function datasetReports(db: Db, datasets: { id: string; status: string; na
     const primary = nat.filter((c) => c.primary_source_coverage).length;
     const unrecorded = top.find((c) => c.kind === 'unrecorded');
     const last = all.map((c) => c.last_collection_at).filter(Boolean).map((x: any) => new Date(x).toISOString()).sort().pop() ?? null;
-    const records = sumOf(top.map((c) => c.records_collected));
+    let records = sumOf(top.map((c) => c.records_collected));
+    // Bias Registry totals are counted directly (the withheld small cells are part of the total; no country is named).
+    const bias = d.id === 'bias-registry' ? (await db.query<any>(`SELECT count(*)::int AS collected, count(*) FILTER (WHERE EXISTS (SELECT 1 FROM report_coding c WHERE c.report_id = r.id))::int AS extracted,
+        count(*) FILTER (WHERE r.status IN ('received','screening','triage','in_review','verifying'))::int AS awaiting, count(*) FILTER (WHERE r.status = 'rejected')::int AS rejected FROM reports r`)).rows[0] : null;
+    if (bias) records = bias.collected;
     const gaps: string[] = [];
     if (d.status === 'planned') gaps.push('Planned observatory: no records collected yet (no schema or collection built).');
     gaps.push(`${countries - covered} of ${countries} jurisdictions in the countries list: no records collected yet (this is not evidence of no activity).`);
@@ -296,17 +305,17 @@ async function datasetReports(db: Db, datasets: { id: string; status: string; na
     if (s.registered > 0 && s.collected === 0) gaps.push(`None of the ${s.registered} registered sources has a successful collection attempt recorded in the source registry yet${s.success ? ` (${s.success} have a success recorded by their own collector)` : ''}.`);
     if (s.not_collected) gaps.push(`${s.not_collected} registered sources are not collected (${s.paid} paid access; the others by terms, robots.txt, login, technical reasons or scope).`);
     if (s.no_country) gaps.push(`${s.no_country} registered sources have no country recorded (international or generated families).`);
-    if (unrecorded && (unrecorded.records_collected ?? 0) > 0) gaps.push(`${unrecorded.records_collected} records have no jurisdiction recorded.`);
+    if (unrecorded && (unrecorded.records_collected ?? 0) > 0) gaps.push(`${unrecorded.records_collected} records have no jurisdiction recorded, or a code outside the countries list.`);
     if (d.id !== 'bias-registry' && qaRun === null) gaps.push('No data-quality run yet: "passing validation" is not computed.');
-    if (d.id === 'bias-registry') gaps.push(`Reports are submissions, not collected from sources; counts per country below ${BIAS_CELL_MIN} reports are withheld; reports are never published individually.`);
+    if (d.id === 'bias-registry') gaps.push(`Reports are submissions, not collected from sources; counts per country below ${biasCellMin()} reports are withheld; reports are never published individually.`);
     out.push({
       dataset: d.id, name: d.name, status: d.status,
       sources_identified: s.registered + suggested, sources_suggested: suggested, sources_registered: s.registered, sources_official: s.official, sources_collected: s.collected,
       sources_success_recorded: s.success, sources_not_collected: s.not_collected, sources_paid: s.paid, sources_without_country: s.no_country, languages: s.languages,
-      candidates: sumOf(top.map((c) => c.candidates)), records_collected: records, extracted: sumOf(top.map((c) => c.extracted)), valid: qaRun === null ? null : sumOf(top.map((c) => c.valid)),
-      verified, verified_human: sumOf(top.map((c) => c.verified_human)), published: sumOf(top.map((c) => c.published)), awaiting_review: sumOf(top.map((c) => c.awaiting_review)),
-      rejected: sumOf(top.map((c) => c.rejected)), unresolved_duplicates: sumOf(top.map((c) => c.unresolved_duplicates)), records_without_jurisdiction: unrecorded ? unrecorded.records_collected : (records === null ? null : 0),
-      countries_in_scope: countries, countries_covered: covered, countries_with_primary_source_coverage: primary, countries_no_records_yet: countries - covered,
+      candidates: sumOf(top.map((c) => c.candidates)), records_collected: records, extracted: bias ? bias.extracted : sumOf(top.map((c) => c.extracted)), valid: qaRun === null ? null : sumOf(top.map((c) => c.valid)),
+      verified, verified_human: sumOf(top.map((c) => c.verified_human)), published: sumOf(top.map((c) => c.published)), awaiting_review: bias ? bias.awaiting : sumOf(top.map((c) => c.awaiting_review)),
+      rejected: bias ? bias.rejected : sumOf(top.map((c) => c.rejected)), unresolved_duplicates: sumOf(top.map((c) => c.unresolved_duplicates)), records_without_jurisdiction: unrecorded ? unrecorded.records_collected : (records === null ? null : 0),
+      countries_listed: countries, countries_covered: covered, countries_with_primary_source_coverage: primary, countries_no_records_yet: countries - covered,
       subnational_units_covered: all.filter((c) => c.kind === 'subnational' && (c.records_collected ?? 0) > 0).length,
       last_collection_at: last, known_gaps: gaps, limitations: notes.get(d.id) ?? null,
     });

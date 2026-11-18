@@ -195,7 +195,8 @@ describe('M1.3 sessions', () => {
 
   it('password change, role change, deactivation, password reset and two-step reset sign the person out', async () => {
     const ctx = await required();
-    await person(ctx, 'boss@x.org');
+    // A Super Administrator: since M6.6 only they change roles (the role change below).
+    await person(ctx, 'boss@x.org', 'super_admin');
     const boss = (await enrolled(ctx, 'boss@x.org')).call;
     const id = await person(ctx, 'ed@x.org', 'editor');
     const ed = await enrolled(ctx, 'ed@x.org');

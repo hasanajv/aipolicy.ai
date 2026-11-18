@@ -139,7 +139,7 @@ export function dateInText(text: string, value: string): boolean {
 export function valueInText(text: string, value: string): boolean {
   const v = value.trim();
   if (!v) return false;
-  if (isDateValue(v)) return dateInText(text, v);
+  if (DATE_VALUE.test(v)) return dateInText(text, v);
   return containsQuote(text, v.replace(/\s*\(original title:[^)]*\)\s*$/i, ''));
 }
 

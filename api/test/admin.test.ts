@@ -142,7 +142,8 @@ describe('admin: sign-in and security', () => {
     expect((await call('GET', '/news/sources')).status).toBe(200);
     expect((await call('GET', '/subscribers')).status).toBe(200);
     const me = await (await call('GET', '/auth/me')).json() as { areas: string[] };
-    expect(me.areas).toEqual(['dashboard', 'audience', 'hub', 'news', 'enquiries', 'newsletter', 'datasets', 'observatories', 'sources', 'jobs']);
+    // M6.6: subscribers' addresses are their own area, held by the same roles as the newsletter before.
+    expect(me.areas).toEqual(['dashboard', 'audience', 'hub', 'news', 'enquiries', 'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'jobs']);
   });
 });
 
@@ -212,9 +213,11 @@ describe('admin: team, newsletter, news', () => {
     const ctx = await setup();
     await staff(ctx, 'boss@x.org', 'admin');
     const { call } = await signIn(ctx, 'boss@x.org');
-    const add = await (await call('POST', '/team', { email: 'New@x.org', name: 'New Person', role: 'editor' })).json() as { id: string; temporaryPassword: string };
+    // M6.6: an Administrator adds people as Read-only reviewers only; a Super Administrator assigns roles.
+    expect((await call('POST', '/team', { email: 'New@x.org', name: 'New Person', role: 'editor' })).status).toBe(403);
+    const add = await (await call('POST', '/team', { email: 'New@x.org', name: 'New Person', role: 'reviewer' })).json() as { id: string; temporaryPassword: string };
     expect(add.temporaryPassword).toMatch(/^[a-z2-9]{4}(-[a-z2-9]{4}){3}$/);
-    expect((await call('POST', '/team', { email: 'new@x.org', name: 'Again', role: 'editor' })).status).toBe(409);
+    expect((await call('POST', '/team', { email: 'new@x.org', name: 'Again', role: 'reviewer' })).status).toBe(409);
     const me = await (await call('GET', '/auth/me')).json() as { id: string };
     expect(((await call('POST', `/team/${me.id}`, { active: false })).status)).toBe(400);
     const second = await signIn(ctx, 'new@x.org', add.temporaryPassword);

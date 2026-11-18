@@ -14,15 +14,14 @@ import { sourcesDemo } from './demo-sources.js';
 import { entitiesDemo } from './demo-entities.js';
 import { recordsDemo } from './demo-records.js';
 import { lawReviewDemo } from './demo-law-review.js';
+import { changesDemo } from './demo-changes.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
+import { coverageDemo } from './demo-coverage.js';
+import { AREAS, ROLE_CAPABILITIES, MATRIX } from './demo-roles.js';
+import { configDemo } from './demo-config.js';
 
-const AREAS = {
-  dashboard: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'], audience: ['super_admin', 'admin', 'editor'], reports: ['super_admin', 'admin', 'analyst'], experiments: ['super_admin', 'admin', 'analyst'], research: ['super_admin', 'admin', 'analyst'], firewall: ['super_admin', 'admin', 'analyst'],
-  hub: ['super_admin', 'admin', 'editor'], news: ['super_admin', 'admin', 'editor'], advisory: ['super_admin', 'admin', 'advisor'],
-  enquiries: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'], newsletter: ['super_admin', 'admin', 'editor'], datasets: ['super_admin', 'admin', 'analyst', 'editor'], observatories: ['super_admin', 'admin', 'analyst', 'editor'], sources: ['super_admin', 'admin', 'analyst', 'editor'],
-  team: ['super_admin', 'admin'], automation: ['super_admin', 'admin'], jobs: ['super_admin', 'admin', 'analyst', 'editor'], activity: ['super_admin', 'admin'], security: ['super_admin'],
-};
+// The seven-role matrix (M6.6) is generated from the API's permission table: demo-roles.js.
 const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
 const HUB_STAGES = ['Proposed', 'In negotiation', 'Published', 'Enacted', 'In force', 'Amended', 'Repealed', 'Withdrawn'];
 const FRAMEWORKS = ['EU AI Act', 'GDPR', 'ISO/IEC 42001', 'NIST AI RMF', 'OECD AI Principles', 'Council of Europe AI Convention', 'UNESCO Recommendation'];
@@ -48,6 +47,8 @@ const team = [
   { id: uuid(), email: 'analyst.two@example.org', name: 'Demo analyst B', role: 'analyst', active: true, totp_enabled: false, must_change_password: false, created_at: daysAgo(40).toISOString(), last_login_at: daysAgo(3).toISOString(), locked: false },
   { id: uuid(), email: 'editor@example.org', name: 'Demo editor', role: 'editor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(60).toISOString(), last_login_at: daysAgo(2).toISOString(), locked: false },
   { id: uuid(), email: 'advisory@example.org', name: 'Demo advisor', role: 'advisor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(30).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
+  { id: uuid(), email: 'researcher@example.org', name: 'Demo researcher', role: 'researcher', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(20).toISOString(), last_login_at: daysAgo(4).toISOString(), locked: false },
+  { id: uuid(), email: 'reviewer@example.org', name: 'Demo read-only reviewer', role: 'reviewer', active: true, totp_enabled: false, must_change_password: false, created_at: daysAgo(10).toISOString(), last_login_at: daysAgo(6).toISOString(), locked: false },
   { id: uuid(), email: 'former@example.org', name: 'Former team member (demo)', role: 'editor', active: false, totp_enabled: false, must_change_password: false, created_at: daysAgo(200).toISOString(), last_login_at: daysAgo(95).toISOString(), locked: false },
 ];
 // The signed-in person: `role` is the permission level the demo modules compare with ('admin' for a super admin, as in
@@ -211,7 +212,7 @@ const ok = (data, status = 200) => ({ ok: true, status, data });
 const bad = (status, error, extra = {}) => ({ ok: false, status, data: { error, ...extra } });
 const areas = () => Object.keys(AREAS).filter((a) => AREAS[a].includes(me.accountRole));
 const can = (a) => AREAS[a].includes(me.accountRole);
-const meOut = () => ({ id: me.id, email: me.email, name: me.name, role: me.role, accountRole: me.accountRole, superAdmin: me.accountRole === 'super_admin', twoStep: me.totp_enabled, twoStepRequired: true, mustEnrol: !me.totp_enabled, mustChangePassword: false, areas: areas(), recoveryCodesLeft: me.totp_enabled ? recoveryLeft : 0 });
+const meOut = () => ({ id: me.id, email: me.email, name: me.name, role: me.role, accountRole: me.accountRole, superAdmin: me.accountRole === 'super_admin', twoStep: me.totp_enabled, twoStepRequired: true, mustEnrol: !me.totp_enabled, mustChangePassword: false, areas: areas(), capabilities: ROLE_CAPABILITIES[me.accountRole] ?? [], recoveryCodesLeft: me.totp_enabled ? recoveryLeft : 0 });
 const nameOf = (id) => team.find((t) => t.id === id)?.name ?? null;
 const paged = (arr, p, size = 25) => { const page = Math.max(1, Number(p) || 1); return { items: arr.slice((page - 1) * size, page * size), total: arr.length, page, pageSize: size }; };
 const csv = (rows) => new Blob([rows.map((r) => r.join(',')).join('\r\n') + '\r\n'], { type: 'text/csv' });
@@ -238,6 +239,11 @@ export async function request(method, path, body, { file = false, text = false, 
   if (p === '/auth/logout') { signedIn = false; log('signed out'); return ok({ ok: true }); }
   if (!signedIn) return bad(401, 'signed_out');
   if (p === '/auth/me') return ok(meOut());
+  // M6.6: the same rule as the API for the one role that may change nothing.
+  if (method !== 'GET' && !p.startsWith('/auth/') && !(ROLE_CAPABILITIES[me.accountRole] ?? []).some((c) => c.endsWith(':edit'))) return bad(403, 'not_allowed');
+  if (p === '/roles') { if (!can('team')) return bad(403, 'not_allowed'); return ok({ ...MATRIX, canAssign: me.accountRole === 'super_admin' }); }
+  const cfgOut = configDemo({ method, p, seg, body, me, can, ok, bad, log });
+  if (cfgOut) return cfgOut;
   // --- Databases: updates (sample state of the three databases; "Run now" only queues a sample run)
   if (seg[0] === 'automation' && seg[1] === 'databases') {
     if (!can('automation')) return bad(403, 'not_allowed');
@@ -277,12 +283,16 @@ export async function request(method, path, body, { file = false, text = false, 
   }
   const obs = observatoryDemo({ method, seg, q, body, me, can, ok, bad, log });   // observatories (sample records only)
   if (obs) return obs;
+  const chg = changesDemo({ method, seg, body, me, can, ok, bad, log });   // change detection and legal timeline (sample data)
+  if (chg) return chg;
   const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
   if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });
   if (jb) return jb;
   const rec = recordsDemo({ method, seg, q, can, ok, bad, log });   // record panels, Review, Data quality (sample data)
   if (rec) return rec;
+  const cov = coverageDemo({ method, p, seg, q, body, can, ok, bad, log, file: (o) => ({ ok: true, status: 200, ...o }) });   // suggested sources and coverage (sample data)
+  if (cov) return cov;
   const src = sourcesDemo({ method, p, seg, q, body, me, can, ok, bad, log });
   if (src) return src;
   const ents = entitiesDemo({ method, p, seg, q, body, me, can, ok, bad, log });
@@ -392,7 +402,7 @@ export async function request(method, path, body, { file = false, text = false, 
 
   // --- newsletter
   if (seg[0] === 'subscribers' || p === '/subscribers.csv') {
-    if (!can('newsletter')) return bad(403, 'not_allowed');
+    if (!can('subscribers')) return bad(403, 'not_allowed');
     if (p === '/subscribers.csv') { log('downloaded the confirmed subscriber list'); return { ok: true, status: 200, blob: csv([['email', 'confirmed_at', 'source'], ...subscribers.filter((s) => s.status === 'confirmed').map((s) => [s.email, s.confirmed_at, s.source])]), name: 'aipolicy-subscribers-demo.csv' }; }
     if (method === 'DELETE') { const i = subscribers.findIndex((s) => s.id === Number(seg[1])); subscribers.splice(i, 1); log('removed a subscriber', `subscriber #${seg[1]}`); return { ok: true, status: 204, data: null }; }
     let list = subscribers;
@@ -419,7 +429,7 @@ export async function request(method, path, body, { file = false, text = false, 
     if (!can('team')) return bad(403, 'not_allowed');
     if (p === '/team' && method === 'GET') return ok({ items: team.slice().sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name)).map((t) => ({ ...t, sessions: sessionsFor(t).length })) });
     if (p === '/team') {
-      if (body.role === 'super_admin' && me.accountRole !== 'super_admin') return bad(403, 'super_admin_only');
+      if (body.role !== 'reviewer' && me.accountRole !== 'super_admin') return bad(403, 'super_admin_only');
       if (team.some((t) => t.email === body.email.toLowerCase())) return bad(409, 'exists');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email) || (body.name || '').trim().length < 2) return bad(400, 'invalid', { fields: ['email'] });
       const u = { id: uuid(), email: body.email.toLowerCase(), name: body.name, role: body.role, active: true, totp_enabled: false, must_change_password: true, created_at: new Date().toISOString(), last_login_at: null, locked: false };
@@ -433,14 +443,15 @@ export async function request(method, path, body, { file = false, text = false, 
     if (seg[2] === 'sessions' && seg[3] === 'revoke') { if (u.id === me.id) return bad(400, 'not_on_yourself'); const n = endAll(); log('signed a team member out everywhere', u.email); return ok({ ok: true, ended: n }); }
     if (seg[2] === 'reset-password') { u.must_change_password = true; endAll(); log('reset a password', u.email); return ok({ temporaryPassword: 'demo-only-xxxx-xxxx' }); }
     if (seg[2] === 'reset-two-step') { u.totp_enabled = false; endAll(); log('reset two-step sign-in', u.email); return ok({ ok: true }); }
-    if (body.role === 'super_admin' && me.accountRole !== 'super_admin') return bad(403, 'super_admin_only');
     const isAdm = (r) => r === 'admin' || r === 'super_admin';
     const roleChanges = !!body.role && body.role !== u.role;
+    if (roleChanges && me.accountRole !== 'super_admin') return bad(403, 'super_admin_only');
     if (u.id === me.id && (body.active === false || roleChanges)) return bad(400, 'not_on_yourself');
     if (isAdm(u.role) && (body.active === false || (body.role && !isAdm(body.role))) && !team.some((t) => t.id !== u.id && isAdm(t.role) && t.active)) return bad(400, 'last_admin');
     if (body.active === false || roleChanges) endAll();
+    const before = u.role;
     Object.assign(u, { role: body.role ?? u.role, active: body.active ?? u.active, name: body.name ?? u.name });
-    log(body.active === false ? 'deactivated team member' : body.active === true ? 'reactivated team member' : 'changed team member', u.email);
+    log(body.active === false ? 'deactivated team member' : body.active === true ? 'reactivated team member' : roleChanges ? `changed the role of a team member to ${u.role} (was ${before})` : 'changed team member', u.email);
     return ok({ ok: true });
   }
 

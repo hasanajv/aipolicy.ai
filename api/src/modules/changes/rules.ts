@@ -59,7 +59,7 @@ export const RULES: Record<Exclude<LegalEventType, 'new_instrument'>, Patterns> 
 export const AI_TERMS = W('artificial intelligence|\\bai\\b|a\\.i\\.|machine learning|algorithm(?:ic|s)?|automated decision|intelligence artificielle|\\bia\\b|künstliche intelligenz|\\bki\\b|inteligencia artificial|intelligenza artificiale|kunstmatige intelligentie|inteligência artificial|algorithme|algoritmo|algoritme|algorithmus');
 
 export interface LegalMatch { type: Exclude<LegalEventType, 'new_instrument'>; language: string; rule: string; sentence: string; date: string | null; number: string | null }
-const sentences = (s: string) => s.split(/(?<=[.;!?])\s+(?=[\p{Lu}\d(])/u).map((x) => x.trim()).filter((x) => x.length > 3);
+const sentences = (s: string) => s.split(/(?<=[^\d\s][.;!?])\s+(?=[\p{Lu}\d(])|\n+/u).map((x) => x.trim()).filter((x) => x.length > 3);
 
 /**
  * Every rule that matches a text, one per (type, sentence), with the date written in that sentence (entry into force:

@@ -153,7 +153,7 @@ copy because the news and discovery jobs have never run there.
   centre (M6.7), so such sources are refused by the connectors.
 - `docs/NEWS-SOURCES.md` and `docs/POLICY-SOURCES.md` are still hand-maintained; generating them from the registry is a
   follow-up.
-- Discovered-source suggestions (`intel_source_suggestions`, news discovery) are unified in M4.10.
+- Discovered-source suggestions (`intel_source_suggestions`, news discovery) are unified in M4.10 (done 18 Nov 2026, §10).
 - `publisher_entity` has its foreign key to `ent_entities` since migration 046 (M1.7, `docs/ENTITIES-AND-EVIDENCE.md`); the values are not filled yet (a person or a later matching step links each publisher).
 
 ## 9. Collection methods and connectors (M4.3, 18 Nov 2026)
@@ -223,3 +223,79 @@ source, keyword rules); `sources-sync` keeps the observatory's id in `src_source
 Litigation Tracker added 12 sources (one collected by configuration: the GOV.UK search API for CMA cases; CourtListener
 recorded as "needs free account — owner creates"; commercial legal databases as "not collected: paid access") and
 linked 27 existing ones — see `ENFORCEMENT.md` §3.
+
+## AI Procurement & Vendor Database (M3.6, 18 Nov 2026)
+
+Defined in `src/modules/sources/code-sources.ts` (section "AI Procurement & Vendor Database"), linked in
+`src/modules/datasets/procurement/sources.ts`; details in `docs/PROCUREMENT.md` §3. Free public sources only.
+
+- **Collected automatically (4)** by the database's own job through three dataset connectors
+  (`src/modules/datasets/procurement/connectors.ts`, chosen by `connector_config.adapter`): `eu-ted-search-api`
+  (`ted-search-v3`, POST, anonymous), `gb-contracts-finder-ocds` and `gb-find-a-tender-ocds` (`ocds-releases`, GET with a
+  date window, cursor pagination by `links.next`, only on the publisher's own host), `us-usaspending-awards-api`
+  (`usaspending-awards`, POST, no key). Origin `code`, so the generic `collect-sources` scheduler leaves them to
+  `procurement-collect`.
+- **Free account the owner creates (1):** `us-sam-opportunities-api` — access `free_registration`, switched off, no key
+  stored (api.data.gov key; configuration centre M6.7).
+- **Registered, read by a person (18):** `eu-ted-bulk-packages`, `int-ocp-data-registry` (discovery) and 16 national OCDS
+  publishers from the OCP Data Registry with their stated licences (CA-QC CC BY 4.0, BG CC0, BR CC BY 4.0, CL CC0,
+  DE-BMI CC0, NL TenderNed CC0, PE CC BY 4.0, ZA PDDL, GB-Scotland OGL, ZM CC BY 4.0, EC CC BY 3.0 EC, GT CC BY 4.0,
+  HN CC BY 4.0, GR Diavgeia CC BY 4.0, DO ODbL, UG ODC-BY).
+- **Not collected (6):** `au-austender-ocds` (`not_collected_robots`: robots.txt of the API host answers 403),
+  `rw-rppa-ocds` (`not_collected_terms`: CC BY-NC-SA), `ua-prozorro-ocds`, `ke-ppra-ocds`, `hr-narodne-novine-ocds`
+  (`not_collected_terms`: no licence stated), `int-commercial-tender-databases` (**"not collected: paid access"**).
+
+Shared client change: `core/http.ts` `RequestOptions.method` accepts `POST` with a `body` (JSON by default) for public
+search endpoints that take their query as a body; a POST is never conditional (no ETag / Last-Modified headers).
+Robots.txt, the SSRF rules, per-host gaps and retries apply unchanged.
+
+## 10. Source discovery, unified (M4.10, 18 Nov 2026)
+
+Migration `085_source_suggestions.sql`; code `api/src/modules/discovery/` (`rules.ts` deterministic rules,
+`suggestions.ts` the list and the decisions, `run.ts` the run), worker job `source-discovery` (daily 04:35 UTC; CLI
+`npm run sources:discover`, `--offline` skips the network), admin API `/admin/api/sources/suggestions`, admin page
+*Sources & datasets → Suggested sources*. **No AI** anywhere: every rule is a fixed pattern and is recorded with what it
+matched.
+
+**One list.** `src_suggestions` holds one row per address (matching key: host without `www`, lower case, path without
+trailing slash, query kept). A second finding of the same address adds its method and evidence instead of a new row.
+Each row records how it was found (`found_by`, `rules`), the evidence (`[{method, rule, found_on, text, detail, at}]`,
+newest first, 20 kept), the proposed country, category, datasets, languages and collection method, whether the address
+looks official (host rules), what robots.txt says, the terms page and licence found, whether it is free and public (and
+why), and — when a registered source is on the same site — that source as a merge candidate. An address that is already
+registered is not suggested (a registered home page also stops suggestions of that site's home page; its feeds and pages
+are still suggested, as merge candidates).
+
+| Path (`found_by`) | Where it comes from |
+|---|---|
+| `hub_link` | official-looking sites linked from pages the Hub crawler read (`intel/crawler.ts`, now writing here too; the earlier `intel_source_suggestions` rows are imported once and decisions taken on either page are kept in step) |
+| `hub_wikidata` | the country discovery job (`discover_sources`, Wikidata): **changed** — a found institution, newspaper or AI organisation is now a suggestion with its Wikidata item as evidence, no longer an active source; a site already monitored is still linked to the country |
+| `hub_press` | outlets that keep appearing in a country's press searches (`promoteDomains`): **changed** the same way |
+| `news_discovery` | press domains the newsroom marks "Suggested" (switched-off `web-…` rows): suggested for merge with that registered row |
+| `document_link` | addresses written in documents collected from official sources (Hub documents of grade A; stored text of connector documents of official registry sources) that the fixed rules classify as a register, regulator, court, legislative portal or gazette, procurement portal, standards body or open-data portal |
+| `rss_autodiscovery` | `<link rel="alternate" type="application/rss+xml">` on the home page of a registered official site without a feed, or of a suggested site |
+| `sitemap` | `Sitemap:` lines in robots.txt |
+| `url_pattern` | publication pages on such a site found by link text or path in the main languages in scope (news, press, decisions and sanctions, publications and guidance, consultations, legislation) |
+| `open_data_catalogue` | free catalogue search APIs without a key: CKAN `package_search` (Data.gov, data.gov.uk, open.canada.ca, data.gov.au, opendata.swiss, data.gov.ie) and the Socrata Discovery API, for "algorithm register", "algorithmic transparency", "AI inventory", "AI use case inventory", "automated decision", "algorithmic impact assessment", "AI procurement", "AI contracts"; only datasets whose title or description speak of algorithms or AI; catalogue list editable in settings `discovery.settings` |
+| `manual` | a person (admin page "Suggest a source"; sources area) |
+
+**Network.** Probes and catalogue searches go through the one HTTP client (SSRF guard with DNS pinning, robots.txt,
+per-host politeness, size limits). At most 40 registered sites and 40 suggestions per run (each again after 30 days);
+catalogues weekly. A failure is recorded for that target only (`src_discovery_probes`). Nothing logs in or goes around a
+paywall: a sign-in form, paywall phrases, 401/402/403 or a robots.txt refusal make the suggestion "not free and public"
+with the matching `not_collected_*` access.
+
+**Decisions (class C, administrators only).** *Accept*: a `src_sources` row is created through the registry's own
+create function (write-through rules and history apply), **switched off** until a person switches it on, `trusted` (a
+person accepted it), with the findings (licence, terms page, robots.txt, access, languages) and a note pointing at the
+suggestion; a "not free and public" finding can only be registered as not collected. *Reject*: with a reason. *Merge*:
+with an existing source; optionally fills that source's **empty** fields only (feed, data or API address, website,
+languages, licence, country), never overwriting; a `suggestion_merged` history line. Every decision is in the activity
+log. Editors and analysts can read the list and suggest a source by hand; the read-only reviewer can read.
+
+**Review list.** Queue `source_suggestion` (class C) in the unified review tasks; a suggestion still pending in the Hub's
+earlier list is counted there (`hub_source`) until decided, so nothing is listed twice.
+
+**On the preview copy** (`scratchpad/p4d-pg`): the offline steps found nothing to suggest (no Hub suggestions, no crawled
+or connector documents with stored text on the copy); the network steps cannot run in the sandbox. On the live server the
+first runs probe the 157 registered official sites without a feed, 40 per run.

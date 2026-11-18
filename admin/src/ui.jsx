@@ -67,7 +67,8 @@ export const ERRORS = {
   payload_too_large: 'Too large (documents: 10 MB at most).',
   second_review_required: 'The second review after the pilot must be recorded before the full launch.', unsupported_type: 'This file type is not accepted. Use PDF, Word, OpenDocument, PNG, JPEG or plain text.',
   two_step_required: 'Two-step sign-in is required for every account. Set it up to continue.', already_on: 'Two-step sign-in is already on.', setup_first: 'Start the set-up first.',
-  super_admin_only: 'Only a Super Administrator can do this.',
+  super_admin_only: 'Only a Super Administrator can do this.', last_super_admin: 'The panel always needs at least one active Super Administrator.',
+  secrets_key_missing: 'Secrets cannot be stored: CONFIG_SECRETS_KEY is not set on the server.', unknown_setting: 'No such setting.', unknown_secret: 'No such secret.',
   error: 'Something went wrong. Please try again.', server_error: 'Something went wrong on the server. Please try again.',
 };
 export const errText = (r) => ERRORS[r?.data?.error] || ERRORS.error;
@@ -97,12 +98,15 @@ export const ExpPill = ({ s }) => <span class={`pill pill--${EXP_STATUS[s]?.tone
 export const ENG_STAGE = { enquiry: 'Enquiry', screening: 'Screening', conflict_check: 'Conflict check', scoping: 'Scoping', proposal: 'Proposal', approval: 'Approval', engagement: 'Engagement', delivery: 'Delivery', report: 'Report', closed: 'Closed', declined: 'Declined' };
 export const ENG_LIFECYCLE = ['enquiry', 'screening', 'conflict_check', 'scoping', 'proposal', 'approval', 'engagement', 'delivery', 'report', 'closed'];
 export const PATH = ['received', 'screening', 'triage', 'in_review', 'verifying', 'published'];
+// The seven roles (M6.6). The rights behind each are the API's permission table (Settings → Team & roles shows it).
 export const ROLE = {
-  super_admin: { label: 'Super Administrator', short: 'Super admin', help: 'Everything an admin can do, plus the system owner’s security tools: granting this role, other super admins’ accounts, signing everyone out, anchoring the activity log.' },
-  admin: { label: 'Admin', help: 'Everything, including the team and the activity log.' },
-  analyst: { label: 'Analyst', help: 'Bias Registry and Research: reports, messages, experiments, research data, the firewall register, general enquiries.' },
-  editor: { label: 'Editor', help: 'Intelligence Hub: the policy monitor, the Hub library and AI Policy News; the newsletter; general enquiries.' },
-  advisor: { label: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees reports or unpublished research (the firewall).' },
+  super_admin: { label: 'Super Administrator', short: 'Super admin', help: 'Everything an Administrator can do, plus the system owner’s tools: assigning roles, write-only secrets, restricted settings, other Super Administrators’ accounts, every staff session, anchoring the activity log.' },
+  admin: { label: 'Administrator', help: 'Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings).' },
+  analyst: { label: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab and research data, the independence register, sources and datasets, general enquiries.' },
+  editor: { label: 'Editor', help: 'Law & Standards (Intelligence Hub), AIPolicy News, AIPolicy Weekly and its subscribers, Audience, sources and datasets, general enquiries.' },
+  researcher: { label: 'Researcher', help: 'Research Lab studies and their data, and the independence register. No Bias Registry cases, no Advisory.' },
+  advisor: { label: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
+  reviewer: { label: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, Weekly, observatories, sources, datasets and jobs. Cannot change anything.' },
 };
 export const StatusPill = ({ s }) => <span class={`pill pill--${STATUS[s]?.tone ?? 'off'}`} title={STATUS[s]?.help}>{STATUS[s]?.label ?? s}</span>;
 export const Severity = ({ n }) => <span class="sev" role="img" aria-label={`Severity ${n} of 5`}>{[1, 2, 3, 4, 5].map((i) => <i class={i <= n ? 'on' : ''} />)}</span>;

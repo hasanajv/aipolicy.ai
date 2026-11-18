@@ -49,7 +49,9 @@ describe('M6.6 permission matrix', () => {
     expect(ROLES).toHaveLength(7);
     for (const r of ROLES) for (const cap of ROLE_CAPABILITIES[r]) expect(ALL_CAPABILITIES).toContain(cap);
     for (const [role, before] of Object.entries(BEFORE)) {
-      const now = areasFor(role as Role).filter((a) => a !== 'config');
+      // Only the areas that existed before M6.6 (and the two split out of them); later areas have their own tests.
+      const known = new Set([...BEFORE.super_admin!, ...Object.keys(SPLIT)]);
+      const now = areasFor(role as Role).filter((a) => known.has(a));
       const expected = [...before, ...Object.entries(SPLIT).filter(([, from]) => before.includes(from)).map(([a]) => a)];
       expect(new Set(now), role).toEqual(new Set(expected));
     }

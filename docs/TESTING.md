@@ -35,10 +35,14 @@ folded `LIKE` (`aip_fold`) otherwise. Nothing in Phase 1 requires either extensi
 
 ## Guards that run with the suite
 
-- **Admin route inventory** (`test/admin-routes.test.ts`): every admin route is read from the composed application and
-  must match a row of `INVENTORY` (its area). A new route without a row fails. The sweep then proves the guard on the
-  running app: signed out → 401 on every route; each role outside the route's area → 403 on every route (more than
-  500 checks). Add new admin routes to `INVENTORY` with their area.
+- **Admin route inventory** (`test/admin-routes.test.ts`, M1.1, central since M6.6): every admin route is read from
+  the composed application and must match a row of `ROUTE_CAPABILITIES` in `src/admin/permissions.ts` (the capability
+  it needs to read and to write). A new route without a row fails — and is refused for everyone at run time. The sweep
+  then proves the guard on the running app for all seven roles: signed out → 401 on every route; each role without the
+  route's capability → 403 on every route (several thousand checks); the read-only reviewer → 403 on every write
+  route; and a role holding the capability is not refused by a stricter module guard on any GET route without
+  parameters. Add new admin routes to `ROUTE_CAPABILITIES`, then `npm run roles:sync-demo` (see
+  `docs/ROLES-AND-CONFIG.md`).
 - **Module boundaries** (`scripts/check-boundaries.mjs`, run by `test/foundation.test.ts`): no dataset module imports
   another (the imports between legacy dataset folders that existed on 18 Nov 2026 are frozen in
   `scripts/boundaries-baseline.json`; a new one fails, a removed one must be deleted from the baseline); sealed modules
@@ -93,6 +97,19 @@ check against **real local HTTP servers** on 127.0.0.1 through the pinned client
 `*.live.test` names): 200/404/503/403, robots.txt 403, HEAD refused then GET, a refused connection, and every host
 unreachable (nothing written). The existing Register and Incident Map test files run unchanged.
 
+## Change detection and Law & Standards monitoring (M4.8, M2.7)
+
+`test/change-detection.test.ts`: pure functions (paragraph fingerprints and diff, dates in seven languages, claimed
+values, instrument numbers, legal-change rules per language, priorities); a watched official page that changes, served
+by a fake fetcher (diff with excerpts, quotation gone, date changed, value no longer stated, amendment and
+entry-into-force rules, proposals with old/new passages, the record and its versions untouched until a proposal is
+approved, outcomes back on the suggestions, idempotent re-runs, legal timeline, roles on the admin routes); a
+metadata-only source (no copy, fingerprints, claims checked against the text in memory); a 404 recorded by a retrieval
+(source unavailable task, no status change, closed when the source answers again) and a watched page that answers 410
+or fails (not judged); an institution abolished (update proposal applied as an update, versioned); listed items (number
+match → amendment proposal; unmatched AI consultation → create proposal; idempotent); the Hub crawler's versions after
+a recheck (repeal proposal). Both engines.
+
 ## Known limits
 
 - The suite does not run in CI yet (no CI is configured in the repository); the scripts are ready for it.
@@ -106,3 +123,40 @@ refused, candidate refused, database refuses a published row without a person, b
 the admin workflow and public API end to end (advisor 403, reader gate on CSV/Excel, search index published-only,
 `/v1/search` unchanged, unpublish), the rollback switch, candidates from Incident Map legal actions and collection
 through the connector interface with a fake fetcher. The admin route inventory has a row for `/observatories`.
+
+## Roles and configuration (M6.6, M6.7; 18 Nov 2026)
+
+`test/roles-config.test.ts`: the permission table (seven roles, existing roles' areas unchanged, least privilege of the
+new roles, the demo copy identical to the API table), role assignment by Super Administrators only (audit entry with
+the previous role, sign-out), typed settings (validation, rights, history with previous values, reset, append-only
+history, AI untouched) and write-only secrets (refused without `CONFIG_SECRETS_KEY`, ciphertext at rest, the value in
+no response, history or log, AAD binding, environment wins, rotation to a new key version). Tests set
+`CONFIG_SECRETS_KEY` through `setup({ CONFIG_SECRETS_KEY: … })`; no real key is used.
+
+## AI Procurement & Vendor Database (M3.5–M3.8; 18 Nov 2026)
+
+`test/procurement.test.ts`: the four rules in the database (`pr_*` constraints) and the checklist; the selection rules
+(strong terms alone, weak terms only with an IT/research code, capital abbreviations, several languages, TED query);
+sources (free public only; SAM.gov free account off; paid and unlicensed not collected); collection through the three
+dataset connectors with **saved real responses** (`test/fixtures/procurement/*.json`: TED, Contracts Finder, Find a
+Tender two pages with a cursor, USAspending — trimmed, contact points removed, licence stated in each file) and a fake
+fetcher that also checks the POST bodies; idempotent re-runs; review queue, versions, quality, search (candidates never
+indexed); proposed links to Algorithm Register entries (two signals required; never confirmed by a system; DB refuses a
+confirmed link without a person); the publication rule, public API, reader-gated export, unlisted dataset, rollback.
+Shared expectations updated: `datasets.test.ts` (procurement unlisted, five planned), `review-tasks.test.ts` (17 queues),
+`sources.test.ts` (five paid sources).
+
+## Source discovery and coverage (M4.10, M4.11; 18 Nov 2026)
+
+`test/discovery.test.ts`: the deterministic rules (address key, official hosts, country from the host, classification of
+registers, procurement, legislative, standards and regulator addresses, RSS autodiscovery, publication-page patterns,
+terms links, licences, paywall and sign-in signs, addresses in text, CKAN and Socrata answers, the free-and-public
+finding); one row per address with merged evidence; registered addresses skipped and same-site finds pointed at their
+source; a full run against a **local fake web** (robots.txt with a sitemap, a home page with a feed and publication
+links, a robots refusal, a terms page with a licence, one CKAN catalogue) and local documents — nothing registered,
+switched on or trusted, robots.txt respected, the second run adds nothing; the Hub's earlier list kept in step; the
+review queue; administrators-only decisions (accept switched off, reject with reason, merge fills empty fields only,
+paid findings registered as not collected). `test/coverage.test.ts`: counts from seeded rows in every dataset (zeros,
+"not applicable", sub-national units, records without a jurisdiction, verification dimensions, the data-quality run,
+Bias Registry small counts withheld), idempotence, administrators only, matrix filters, drill-down, limitations, CSV and
+Excel exports in the activity log. `test/intel.test.ts` (country discovery) now expects suggestions instead of sources.

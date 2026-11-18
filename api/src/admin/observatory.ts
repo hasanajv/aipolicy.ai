@@ -29,15 +29,24 @@ import { metaOf, publicRecord } from '../modules/observatory/public.js';
 import { recordHistory, versionSnapshot } from '../modules/publishing/versions.js';
 import { listEntities } from '../modules/entities/store.js';
 import { prepareTracker, scheduleTrackerCollection } from '../modules/datasets/enforcement/index.js';
+import { prepareProcurement, scheduleProcurementCollection } from '../modules/datasets/procurement/index.js';
 
-const PREPARE: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => prepareTracker(deps.db) };
-const COLLECT: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => scheduleTrackerCollection(deps.db) };
+const PREPARE: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => prepareTracker(deps.db), procurement: (deps) => prepareProcurement(deps.db) };
+const PREPARE_LABEL: Record<string, string> = { enforcement: 'Link sources and create candidates from our data', procurement: 'Link sources and propose related records' };
+const COLLECT: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => scheduleTrackerCollection(deps.db), procurement: (deps) => scheduleProcurementCollection(deps.db, { all: true }) };
 /** Constraint violations of the observatory tables, in words (the database is the last guard of the rules). */
 const CONSTRAINTS: Record<string, string> = {
   enf_no_finding_without_decision: 'An investigation is never a finding of wrongdoing: this finding does not agree with the procedural status.',
   enf_sanction_only_when_decided: 'An amount can be recorded as a sanction only for a decision, a decision under appeal or a settlement. Write a proposed or annulled amount in the outcome.',
   enf_amount_has_currency: 'An amount needs its currency.',
   obs_published_by_a_person: 'Only a person can publish a record.',
+  pr_tender_is_not_award: 'A tender is not an award: a supplier, award date, contract status, contract id or awarded value needs the stage "Award" or "Contract", shown by an award notice or a published contract.',
+  pr_value_with_currency_and_source: 'A value needs its currency, its kind and the source that states it.',
+  pr_no_currency_without_value: 'A currency or a kind of value without a value: remove them or add the value.',
+  pr_award_is_not_deployment: 'An award is not a deployment: "use stated in a source" needs the source that states the system is in use.',
+  pr_supplier_is_not_developer: 'A supplier is not the model developer: the developer needs its own source.',
+  pr_clauses_never_inferred: 'A clause is either disclosed — with its text as published and its source — or not disclosed (then without text). It is never inferred.',
+  obs_links_confirmed_by_a_person: 'Only a person can confirm a link.',
 };
 
 export function observatoryAdmin(deps: Deps) {
@@ -73,7 +82,7 @@ export function observatoryAdmin(deps: Deps) {
     return c.json({ ...metaOf(d), slug: d.slug, all_fields: d.fields.map((f) => ({ name: f.name, label: f.label, kind: f.kind, table: f.table, public: f.public !== false, required: f.required === true ? true : typeof f.required === 'function' ? 'conditional' : false,
         help: f.help ?? null, entity: f.entity ?? null, vocab: f.vocab ? Object.entries(f.vocab).map(([code, e]) => ({ code, ...e })) : null, filter: !!f.filter })),
       rules: d.methodology.rules, wording: d.methodology.wording, sources,
-      can: { prepare: isAdminRole(c.get('staff').role) && !!PREPARE[d.dataset], collect: isAdminRole(c.get('staff').role) && !!COLLECT[d.dataset] } });
+      can: { prepare: isAdminRole(c.get('staff').role) && !!PREPARE[d.dataset], prepare_label: PREPARE_LABEL[d.dataset] ?? null, collect: isAdminRole(c.get('staff').role) && !!COLLECT[d.dataset] } });
   });
 
   app.get('/:slug/records', async (c) => {

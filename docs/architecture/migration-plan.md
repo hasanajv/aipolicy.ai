@@ -116,8 +116,8 @@ Rollback for every M3.x: the dataset stays `planned` in `ds_datasets` and its pu
 | **M4.7** AI task registry and limits | `ai.tasks` settings, per-task model/limits, **global monthly ceiling**, `ai_operations` (outputs apart from records), admin AI page | `062_ai_operations.sql` | budget reached → `ai_unavailable`, Class A continues | M1.1 |
 | **M4.8** Change detection everywhere | version + diff + affected records + field suggestions → review tasks | none | changed source → task; 404 → accessibility broken, record stays | M4.4, M1.12 |
 | **M4.9** Dedup engine | identifiers, URL, hash, trigram, optional embeddings → `ent_match_candidates` and duplicate tasks | none | never auto-merge uncertain | M1.7 |
-| **M4.10** Source discovery unified | Wikidata, link mining, promotion, news-discover → `src_suggestions`; trust step (class C) | `063_source_suggestions.sql` | discovered sources start untrusted | M1.6 |
-| **M4.11** Coverage matrix and population dashboard | per jurisdiction × dataset: sources identified/registered, collected, candidates, verified, published, awaiting review, rejected, duplicates, languages, last collection, limitations | `064_coverage.sql` | figures from real queries only | M1.5, M2.12 |
+| **M4.10** Source discovery unified | Wikidata, link mining, promotion, news-discover → `src_suggestions`; trust step (class C) | `085_source_suggestions.sql` (built 18 Nov 2026; 063 was taken; `docs/SOURCE-REGISTRY.md` §10) | discovered sources start untrusted | M1.6 |
+| **M4.11** Coverage matrix and population dashboard | per jurisdiction × dataset: sources identified/registered, collected, candidates, verified, published, awaiting review, rejected, duplicates, languages, last collection, limitations | `086_coverage.sql` (built 18 Nov 2026; `docs/COVERAGE.md`) | figures from real queries only | M1.5, M2.12 |
 
 ## 6. Phase 5 — Intelligence layer
 

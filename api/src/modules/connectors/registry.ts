@@ -20,6 +20,7 @@ import { NetworkTracker } from '../../net-health.js';
 import { collectable, ACCESS } from '../sources/vocab.js';
 import { storeDocument, conditionalFor, type StoreResult } from '../documents/store.js';
 import { GENERIC_CONNECTORS, ConnectorConfigError } from './generic.js';
+import { recordUnavailable } from '../changes/detect.js';
 import type { CollectedItem, Connector, ConnectorSource } from './types.js';
 
 const REGISTRY = new Map<string, Connector>();
@@ -107,6 +108,13 @@ export async function collectSource(db: Db, sourceId: string, o: CollectOptions 
     res.error_class = (e as { errorClass?: string }).errorClass ?? classifyError(e);
     const status = e instanceof HttpError ? e.status : (e as { status?: number }).status;
     if (status) firstStatus ??= status;
+    // A 404/410 is not proof that the records resting on the address are invalid (M4.8): their review tasks say
+    // "source unavailable"; nothing else changes. Only for an address already known as a document.
+    const url = src.connector_config?.url ?? src.feed_url ?? src.api_url ?? src.data_url ?? src.website;
+    if ((status === 404 || status === 410) && url) {
+      const doc = (await db.query<{ id: string }>(`SELECT id::text AS id FROM doc_documents WHERE url_key = aip_url_key($1)`, [url])).rows[0];
+      if (doc) await recordUnavailable(db, { documentId: doc.id, status, detectedBy: `connector ${con.id}` }).catch(() => null);
+    }
   }
   await db.query(`UPDATE src_attempts SET finished_at = now(), ok = $2, http_status = $3, error_class = $4, message = $5, content_type = $6, bytes = $7, ms = $8, found = $9, new_docs = $10, changed = $11 WHERE id = $1`,
     [attempt, res.ok, firstStatus, res.ok ? null : res.error_class, res.ok ? (res.notes.slice(0, 3).join('; ').slice(0, 500) || null) : res.error, contentType?.slice(0, 120) ?? null, bytes || null, Date.now() - started,

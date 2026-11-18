@@ -340,6 +340,35 @@ Extends `api/src/ai/*`; never required for public pages or Class A jobs.
 7. A page that disappears (404/410) is **not** proof a record is invalid: it sets `source_accessibility = broken`
    and a review task; the record stays published with the dated label.
 
+### As built (M4.8 and M2.7, 18 November 2026)
+
+`docs/CHANGE-DETECTION.md` has the detail. Differences from the sketch above:
+
+- **Migration 080** (080–084 were reserved): `chg_changes`, `chg_suggestions`, `chg_legal_events`, `chg_watches`,
+  `doc_versions.paragraph_fp` (12-hex fingerprint per paragraph, kept for every version, also metadata-only ones), and
+  the `rev_tasks.kind` values `source_change` / `source_unavailable` (CHECK widened keeping earlier values). No new
+  `intel_document_versions` rows: the shared `doc_versions` (M4.4) are the versions; the Hub crawler's own versions are
+  read where they are.
+- **Two paths, one row per change.** `storeDocument` calls `onNewVersion` with the new text in memory (so a
+  metadata-only source is still checked); the daily `change-detect` job scans the versions every other writer recorded
+  (evidence-sync copies of verification retrievals, Hub crawler versions after `hub-recheck`). `change_key` makes both
+  meet in one row; the first scan sets a baseline unless `--backfill`.
+- **Diff** with the `diff` package (`diffArrays` over paragraph fingerprints), stored as hunks; paragraph excerpts only
+  where the licence permits a copy.
+- **Affected records** come from `ev_claims` (with `doc_passages`) of every dataset with claims and from `chg_watches`;
+  matching by `official_url`/`entry_url` alone was not needed because the watches and the claims carry the documents.
+- **Step 4 without AI**: no re-extraction; fixed rules find quotations no longer in the text, claimed values no longer
+  stated, a different date in the same passage, and legal events (keyword/number/date patterns per language).
+- **Step 5**: one review queue `source_change` (per-row dataset and area, a small extension of `QueueDef`: `perRow`);
+  Law & Standards suggestions with a value become `intel_proposals` `action=update` (an institution update is now
+  applied as an update by `applyProposal`); outcomes flow back (`applied` with the record version, `dismissed`).
+- **Step 7**: `source_accessibility` on the record is not touched by this milestone (M1.9 derives it); a 404/410 is a
+  `source_unavailable` suggestion and task, closed automatically when the source answers again.
+- **M2.7 monitor**: worker `law-monitor` (every 6 hours; each watched address and each official listing weekly) and
+  queue type `law_listing` (one per gazette/parliament source and ISO week), through the connector layer and its
+  free-public-sources guard. Congress.gov and the EUR-Lex web service are registered switched off (owner creates the
+  free accounts).
+
 ## 8. Schedules (defaults, configurable per source and dataset in the admin)
 
 | Work | Default |

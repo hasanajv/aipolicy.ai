@@ -1,6 +1,7 @@
 // Admin panel API, mounted at /admin/api. Every route needs a signed-in staff member; each area is limited
 // to the roles in AREAS (auth.ts). Reading a report's protected text, changing anything, and exporting
 // data each write one line to the activity log.
+import { changesAdmin, lawTimelineAdmin } from './changes.js';
 import crypto from 'node:crypto';
 import { Hono, type Context } from 'hono';
 import { z } from 'zod';
@@ -26,6 +27,8 @@ import { jobsAdmin, jobsAttention } from './jobs.js';
 import { audienceAdmin } from './audience.js';
 import { datasetsAdmin } from './datasets.js';
 import { sourcesAdmin } from './sources.js';
+import { suggestionsAdmin } from './suggestions.js';
+import { coverageAdmin } from './coverage.js';
 import { entitiesAdmin, evidenceAdmin } from './entities.js';
 import { recordInfoAdmin, reviewAdmin, qualityAdmin } from './records.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
@@ -141,6 +144,7 @@ export function adminApi(deps: Deps) {
   app.route('/intel/register', algorithmsAdmin(deps));   // the Hub's second database, the Global Algorithm Register (same hub guard)
   app.route('/intel/verification', intelVerifyAdmin(deps));   // the Verification centre (intel-verify.ts); same area as the rest of the Hub
   app.route('/intel/law-review', lawReviewAdmin(deps));   // M2.6 primary-source review by editors (same hub guard; reopen: admins)
+  app.route('/intel/timeline', lawTimelineAdmin(deps));   // M2.7 legal timeline of a record or institution (same hub guard)
   app.route('/intel/record-info', recordInfoAdmin(deps, ['intel_records', 'intel_institutions', 'algo_systems']));   // M1.9/M1.11 record panels (same hub guard)
   app.route('/intel', intelAdmin(deps));
   // The AI Incident Map: the same people as Bias Reports, plus the read-only reviewer (M6.6: area 'incidents').
@@ -168,7 +172,11 @@ export function adminApi(deps: Deps) {
   app.route('/datasets', datasetsAdmin(deps));
   app.use('/sources', requireArea('sources'));
   app.use('/sources/*', requireArea('sources'));
+  app.route('/sources/suggestions', suggestionsAdmin(deps));   // M4.10 suggested sources (same guard; decisions: admins, checked inside)
   app.route('/sources', sourcesAdmin(deps));   // /engagements (advisory) and /firewall (registry & research)
+  app.use('/coverage', requireArea('coverage'));
+  app.use('/coverage/*', requireArea('coverage'));
+  app.route('/coverage', coverageAdmin(deps));   // M4.11 coverage matrix and population dashboard (administrators)
   // M1.12 unified review tasks (read view): every staff member, each seeing only the tasks of their own areas
   app.use('/observatories', requireArea('observatories'));
   app.use('/observatories/*', requireArea('observatories'));
@@ -180,6 +188,10 @@ export function adminApi(deps: Deps) {
   app.use('/entities', requireArea('sources'));
   app.use('/entities/*', requireArea('sources'));
   app.route('/entities', entitiesAdmin(deps));
+  // M4.8 change detection: the same evidence-core area; suggestions limited to the person's datasets (checked inside)
+  app.use('/changes', requireArea('sources'));
+  app.use('/changes/*', requireArea('sources'));
+  app.route('/changes', changesAdmin(deps));
   app.use('/evidence', requireArea('sources'));
   app.use('/evidence/*', requireArea('sources'));
   app.route('/evidence', evidenceAdmin(deps));

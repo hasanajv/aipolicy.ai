@@ -1,4 +1,5 @@
-// Demo backend for the observatories (M3.0) — the Enforcement & Litigation Tracker workspace with SAMPLE records only.
+// Demo backend for the observatories (M3.0) — the Enforcement & Litigation Tracker and the Procurement & Vendor Database
+// workspaces with SAMPLE records only.
 // Every name is generic ("Sample authority", "Sample company A"); no real organisation, person or enforcement case is
 // named, and every record says "(sample)". Nothing is saved; reloading resets it.
 const V = (o) => Object.entries(o).map(([code, label]) => ({ code, label: Array.isArray(label) ? label[0] : label, definition: Array.isArray(label) ? label[1] : undefined }));
@@ -63,42 +64,105 @@ const full = (r) => ({ ...r, checklist: check(r), verification: [{ dimension: 'h
   mentions: [], trail: [{ id: 1, at: r.created_at, actor: r.created_by_kind === 'system' ? 'enforcement seed (sample)' : 'Demo analyst A', actor_kind: r.created_by_kind, action: r.created_by_kind === 'system' ? 'seeded' : 'created', fields: [], note: 'Sample' }],
   versions: { versions: [] }, changes: [] });
 
+// ------------------------------------------------------------------ AI Procurement & Vendor Database (sample records only)
+const STAGE = V({ planning: 'Planned (prior information)', tender: ['Tender', 'A tender is not an award: no supplier has been chosen.'], award: ['Award', 'An award is not a deployment.'], contract: ['Contract', 'A contract is not a deployment.'] });
+const CLAUSE = V({ disclosed: 'Disclosed', not_disclosed: ['Not disclosed', 'The documents consulted do not disclose such a clause.'] });
+const USE = V({ not_evidenced: ['Use not evidenced', 'An award or a contract is not a deployment.'], evidenced: 'Use stated in a source' });
+const TECH = V({ natural_language: 'Language technology (chatbots, NLP, speech)', automated_decision: 'Automated decision-making or scoring', computer_vision: 'Computer vision', not_stated: 'Not stated in the sources' });
+const PR_FIELDS = [
+  F('title', 'Title', 'text', 'common', { required: true }), F('summary', 'Summary', 'longtext', 'common', { required: true }), F('country', 'Country', 'country', 'common', { required: true }),
+  F('procurement_stage', 'Stage', 'enum', 'specific', { vocab: STAGE, required: true, filter: true, help: 'The furthest stage the sources show. A tender is not an award.' }),
+  F('authority_name', 'Contracting authority', 'text', 'specific', { required: true }), F('supplier_name', 'Supplier', 'text', 'specific', { required: 'conditional', help: 'Only with an award. The supplier is not necessarily the developer of the model.' }),
+  F('model_developer_name', 'Developer of the model or system', 'text', 'specific', { help: 'Only where a source states it. Never copied from the supplier.' }), F('model_developer_source_url', 'Developer: source', 'url', 'specific', { required: 'conditional' }),
+  F('technology', 'AI technology', 'enum', 'specific', { vocab: TECH, required: true, filter: true }), F('value_amount', 'Value', 'number', 'specific'), F('value_currency', 'Currency', 'currency', 'specific', { required: 'conditional' }),
+  F('value_source_url', 'Value: source', 'url', 'specific', { required: 'conditional' }), F('status_as_of', 'Status as of', 'date', 'specific', { required: true }),
+  F('deployment_status', 'Use of the system', 'enum', 'specific', { vocab: USE, required: true, filter: true, help: 'An award is not a deployment. "Use stated" needs its own source.' }),
+  ...['oversight', 'audit', 'transparency', 'data_protection', 'accountability'].map((c) => F(`${c}_clause_status`, `${c.replace('_', ' ')} clause`.replace(/^./, (x) => x.toUpperCase()), 'enum', 'specific', { vocab: CLAUSE, required: true, help: 'Disclosed (quote it) or not disclosed in the documents consulted. Never inferred.' })),
+];
+const PR_SOURCE_TYPES = V({ tender_notice: 'Contract notice (call for tenders)', award_notice: 'Award notice', contract_document: 'Contract or framework agreement (published)', official_register: 'Official contract register or open-data record', press: 'Press', other: 'Other' });
+const prec = (id, o) => rec(id, { dataset: 'procurement', record_type: 'pr_procurements', origin: 'collector:sample-tender-portal', deployment_status: 'not_evidenced', procurement_stage: 'tender', ...o });
+const PR_RECORDS = [
+  prec('PR-0000SA01', { title: 'Sample authority — call for tenders for a citizen-enquiry chatbot (sample)', state: 'candidate', country: 'FR', authority_name: 'Sample authority', technology: 'natural_language', status_as_of: '2026-10-01',
+    review_note: 'Sample: collected from a sample tender portal; selected by the written rule (strong term: chatbot). A tender is not an award. Fill the sector and the five clauses.',
+    sources: [{ url: 'https://tenders.example.org/notices/1', title: 'Contract notice (sample)', publisher: 'Sample tender portal', source_type: 'tender_notice', role: 'establishes_status', ok: null }] }),
+  prec('PR-0000SA02', { title: 'Sample municipality — award for a benefits risk-scoring tool (sample)', state: 'in_review', country: 'NL', procurement_stage: 'award', authority_name: 'Sample municipality', supplier_name: 'Sample vendor B',
+    technology: 'automated_decision', value_amount: 250000, value_currency: 'EUR', value_source_url: 'https://tenders.example.org/notices/2', status_as_of: '2026-09-15',
+    summary: 'Sample: the sample municipality awarded a contract for a risk-scoring tool to the sample vendor. The award notice does not say whether the tool is in use.',
+    oversight_clause_status: 'not_disclosed', audit_clause_status: 'not_disclosed', transparency_clause_status: 'not_disclosed', data_protection_clause_status: 'not_disclosed', accountability_clause_status: 'not_disclosed',
+    sources: [{ url: 'https://tenders.example.org/notices/2', title: 'Award notice (sample)', publisher: 'Sample municipality', source_type: 'award_notice', role: 'establishes_status', ok: true }],
+    links: [{ target_type: 'algo_systems', target_id: 'SAMPLE-SYS-1', relation: 'RELATES_TO', basis: 'shared_entity_and_name', state: 'proposed', note: 'Proposed by rule: the same contracting authority (entity) + the supplier is the entry’s developer (sample).', target_title: 'Sample register entry (sample)', target_public: false }] }),
+  prec('PR-0000SA03', { title: 'Sample agency — contract for document image recognition (sample)', state: 'published', country: 'DE', procurement_stage: 'contract', authority_name: 'Sample agency', supplier_name: 'Sample integrator C', technology: 'computer_vision',
+    model_developer_name: 'Sample model lab D', model_developer_source_url: 'https://lab.example.org/press/1', status_as_of: '2026-06-30', origin: 'manual', created_by_kind: 'person', published_at: day(12),
+    summary: 'Sample: the sample agency signed a contract with the sample integrator for image recognition of scanned forms; the integrator resells a model of the sample lab, which the lab’s own announcement states.',
+    oversight_clause_status: 'disclosed', oversight_clause_text: 'Sample: every automated reading is checked by a caseworker before a decision.', audit_clause_status: 'not_disclosed', transparency_clause_status: 'not_disclosed', data_protection_clause_status: 'disclosed',
+    data_protection_clause_text: 'Sample: processing only on servers in the EU.', accountability_clause_status: 'not_disclosed',
+    sources: [{ url: 'https://agency.example.org/contracts/3.pdf', title: 'Contract (sample)', publisher: 'Sample agency', source_type: 'contract_document', role: 'establishes_status', ok: true, quote: 'Sample quotation.' }] }),
+];
+const prCheck = (r) => {
+  const req = PR_FIELDS.filter((f) => f.required === true && (r[f.name] == null || r[f.name] === '')).map((f) => f.label);
+  const award = ['award', 'contract'].includes(r.procurement_stage);
+  const official = r.sources.some((s) => ['tender_notice', 'award_notice', 'contract_document', 'official_register'].includes(s.source_type));
+  return [
+    { id: 'required', ok: !req.length, text: req.length ? `Required fields are empty: ${req.join(', ')}` : 'Every required field is filled in' },
+    { id: 'official_source', ok: official, text: official ? 'Official source present' : 'No official source' },
+    { id: 'tender_not_award', ok: award || !r.supplier_name, text: award || !r.supplier_name ? 'No award facts on a record without an award' : 'A tender is not an award: a supplier is recorded although the sources show no award' },
+    { id: 'developer_rule', ok: !r.model_developer_name || !!r.model_developer_source_url, text: !r.model_developer_name ? 'No developer recorded (the supplier is not assumed to be the developer)' : 'The developer has its own source' },
+    { id: 'reachable', ok: r.sources.some((s) => s.ok === true), warn: true, text: r.sources.some((s) => s.ok === true) ? 'A source is known to open' : 'No source is known to open (not checked yet)' },
+    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    { id: 'notes', ok: true, text: `Shown publicly with the notes: ${award ? '' : '"A tender is not an award." '}"An award is not a deployment." "The supplier is not necessarily the developer."` },
+  ];
+};
+const DATASETS = {
+  enforcement: { records, fields: FIELDS, check, label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: 'AI Regulatory Enforcement & Litigation Tracker (sample data)', enums: { procedural_status: STATUS }, sourceTypes: SOURCE_TYPES, eventTypes: EVENT_TYPES, rules: RULES,
+    official: ['official_decision', 'court_judgment', 'court_filing', 'authority_announcement', 'official_register', 'official_report'], prepareLabel: 'Link sources and create candidates from our data',
+    sources: [{ source_id: 'sample-authority-feed', name: 'Sample authority: press releases (sample)', category: 'regulator', country: 'FR', collect: true, connector: 'rss', access: 'public' },
+      { source_id: 'sample-court-portal', name: 'Sample court portal (sample)', category: 'court', country: 'NL', collect: false, connector: 'manual', access: 'public' },
+      { source_id: 'sample-paid-database', name: 'Sample subscription database (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
+    origins: [{ origin: 'seed:incident-map', n: 2 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, incident_map: { created: 0 }, law_and_standards: { created: 0 } } },
+  procurement: { records: PR_RECORDS, fields: PR_FIELDS, check: prCheck, label: 'Procurement', plural: 'Procurement & Vendors', prefix: 'PR', name: 'AI Procurement & Vendor Database (sample data)', enums: { procurement_stage: STAGE }, sourceTypes: PR_SOURCE_TYPES, eventTypes: [],
+    rules: [{ id: 'tender_not_award', text: 'A tender is not an award; an award is not a deployment; a supplier is not necessarily the developer of the model.' }],
+    official: ['tender_notice', 'award_notice', 'contract_document', 'official_register'], prepareLabel: 'Link sources and propose related records',
+    sources: [{ source_id: 'sample-tender-portal', name: 'Sample tender portal: search API (sample)', category: 'procurement_portal', country: 'EU', collect: true, connector: 'api_json', access: 'public' },
+      { source_id: 'sample-free-account-api', name: 'Sample contract opportunities API (sample)', category: 'procurement_portal', country: 'US', collect: false, connector: 'api_json', access: 'free_registration', access_note: 'needs free account — owner creates' },
+      { source_id: 'sample-paid-aggregator', name: 'Sample tender aggregator (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
+    origins: [{ origin: 'collector:sample-tender-portal', n: 2 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, links: { systems: { proposed: 1 }, assessments: { proposed: 0 } }, created: 0 } },
+};
+const fullOf = (ds, r) => ({ ...full(r), checklist: ds.check(r) });
+
 export function observatoryDemo({ method, seg, q, body, me, can, ok, bad, log }) {
   if (seg[0] !== 'observatories') return null;
   if (!can('observatories')) return bad(403, 'not_allowed');
-  if (!seg[1]) return ok({ items: [{ dataset: 'enforcement', slug: 'enforcement', label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: 'AI Regulatory Enforcement & Litigation Tracker (sample data)', status: 'in_development', listed_publicly: false,
-    counts: records.reduce((a, r) => ({ ...a, [r.state]: (a[r.state] ?? 0) + 1 }), {}) }] });
-  if (seg[1] !== 'enforcement') return bad(404, 'not_found');
+  const countsOf = (list) => list.reduce((a, r) => ({ ...a, [r.state]: (a[r.state] ?? 0) + 1 }), {});
+  if (!seg[1]) return ok({ items: Object.entries(DATASETS).map(([slug, d]) => ({ dataset: slug, slug, label: d.label, plural: d.plural, prefix: d.prefix, name: d.name, status: 'in_development', listed_publicly: false, counts: countsOf(d.records) })) });
+  const ds = DATASETS[seg[1]];
+  if (!ds) return bad(404, 'not_found');
+  const list = ds.records;
   const admin = me.role === 'admin';
-  if (seg[2] === 'meta') return ok({ dataset: 'enforcement', slug: 'enforcement', label: 'Enforcement action', plural: 'Enforcement & Litigation', all_fields: FIELDS, enums: { procedural_status: STATUS }, source_types: SOURCE_TYPES, event_types: EVENT_TYPES,
-    official_source_types: ['official_decision', 'court_judgment', 'court_filing', 'authority_announcement', 'official_register', 'official_report'], rules: RULES, wording: 'draft', can: { prepare: admin, collect: admin },
-    sources: [{ source_id: 'sample-authority-feed', name: 'Sample authority: press releases (sample)', category: 'regulator', country: 'FR', collect: true, connector: 'rss', access: 'public' },
-      { source_id: 'sample-court-portal', name: 'Sample court portal (sample)', category: 'court', country: 'NL', collect: false, connector: 'manual', access: 'public' },
-      { source_id: 'sample-paid-database', name: 'Sample subscription database (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }] });
-  if (seg[2] === 'prepare' && method === 'POST') { if (!admin) return bad(403, 'not_allowed'); log('linked the sources and created the first candidates (sample)'); return ok({ sources: { total: 3 }, incident_map: { created: 0 }, law_and_standards: { created: 0 } }); }
+  if (seg[2] === 'meta') return ok({ dataset: seg[1], slug: seg[1], label: ds.label, plural: ds.plural, all_fields: ds.fields, enums: ds.enums, source_types: ds.sourceTypes, event_types: ds.eventTypes,
+    official_source_types: ds.official, rules: ds.rules, wording: 'draft', can: { prepare: admin, prepare_label: ds.prepareLabel, collect: admin }, sources: ds.sources });
+  if (seg[2] === 'prepare' && method === 'POST') { if (!admin) return bad(403, 'not_allowed'); log('linked the sources (sample)'); return ok(ds.prepared); }
   if (seg[2] === 'collect' && method === 'POST') { if (!admin) return bad(403, 'not_allowed'); return ok({ sources: 1, queued: 1 }, 202); }
   if (seg[2] === 'entities') return ok({ items: [{ id: 'E-AUTH-0000000001', name: 'Sample authority', type: 'AUTH', country: 'FR', status: 'candidate' }, { id: 'E-CO-0000000002', name: 'Sample company A', type: 'CO', country: null, status: 'candidate' }] });
   if (seg[2] !== 'records') return bad(404, 'not_found');
   if (!seg[3]) {
-    if (method === 'POST') { const id = `EN-0000SA${String(records.length + 1).padStart(2, '0')}`; records.unshift(rec(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
-    let items = records.filter((r) => (q.state === 'open' ? ['candidate', 'in_review'].includes(r.state) : !q.state ? true : r.state === q.state));
+    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
+    let items = list.filter((r) => (q.state === 'open' ? ['candidate', 'in_review'].includes(r.state) : !q.state ? true : r.state === q.state));
     if (q.q) items = items.filter((r) => r.title.toLowerCase().includes(q.q.toLowerCase()));
-    return ok({ total: items.length, page: 1, pageSize: 30, items: items.map((r) => ({ ...r, sources: r.sources.length })), counts: Object.entries(records.reduce((a, r) => ({ ...a, [r.state]: (a[r.state] ?? 0) + 1 }), {})).map(([state, n]) => ({ state, n })),
-      origins: [{ origin: 'seed:incident-map', n: 2 }, { origin: 'manual', n: 1 }] });
+    return ok({ total: items.length, page: 1, pageSize: 30, items: items.map((r) => ({ ...r, sources: r.sources.length })), counts: Object.entries(countsOf(list)).map(([state, n]) => ({ state, n })), origins: ds.origins });
   }
-  const r = records.find((x) => x.id === seg[3]);
+  const r = list.find((x) => x.id === seg[3]);
   if (!r) return bad(404, 'not_found');
-  if (!seg[4] && method === 'GET') return ok(full(r));
-  if (!seg[4] && method === 'PUT') { Object.assign(r, body.fields ?? {}); if (body.sources) r.sources = body.sources; if (body.links) r.links = body.links; log('edited a record (sample)', r.id); return ok(full(r)); }
+  if (!seg[4] && method === 'GET') return ok(fullOf(ds, r));
+  if (!seg[4] && method === 'PUT') { Object.assign(r, body.fields ?? {}); if (body.sources) r.sources = body.sources; if (body.links) r.links = body.links; log('edited a record (sample)', r.id); return ok(fullOf(ds, r)); }
   if (seg[4] === 'submit') { r.state = 'in_review'; return ok({ id: r.id, state: r.state }); }
   if (seg[4] === 'publish') {
-    const items = check(r);
+    const items = ds.check(r);
     if (items.some((x) => !x.ok && !x.warn)) return bad(409, 'checklist_open', { open: items.filter((x) => !x.ok && !x.warn).map((x) => x.text) });
     if (items.some((x) => !x.ok && x.warn) && !body?.acknowledge) return bad(409, 'warnings_unacknowledged', { open: items.filter((x) => !x.ok && x.warn).map((x) => x.text) });
     r.state = 'published'; log('approved and published a record (sample)', r.id); return ok({ id: r.id, state: 'published' });
   }
   if (['reject', 'unpublish'].includes(seg[4])) { if (!body?.reason) return bad(400, 'reason_required'); r.state = seg[4] === 'reject' ? 'rejected' : 'unpublished'; return ok({ id: r.id, state: r.state }); }
   if (seg[4] === 'reopen') { r.state = 'in_review'; return ok({ id: r.id, state: r.state }); }
-  if (seg[4] === 'preview') return ok({ id: r.id, title: r.title, procedural_status: r.procedural_status, preview: true, note: 'Sample preview' });
+  if (seg[4] === 'preview') return ok({ id: r.id, title: r.title, preview: true, note: 'Sample preview' });
   return bad(404, 'not_found');
 }

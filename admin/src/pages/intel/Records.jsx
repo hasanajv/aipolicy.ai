@@ -5,6 +5,7 @@ import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pager, Field, D
 import { Pill, STATE, PROPOSAL, KIND, CONF, GRADE, ReasonDialog, Ext, Select, fieldLabel, show, useMeta, hashQuery } from './common.jsx';
 import { ValueInput } from './Verify.jsx';
 import RecordInfo from '../core/RecordInfo.jsx';
+import { LegalTimeline } from '../core/Changes.jsx';
 
 export default function Records() {
   const hq = hashQuery();
@@ -140,6 +141,7 @@ export function RecordDetail({ id }) {
           <dl class="kv">{values.map((k) => <div><dt>{fieldLabel(k)}</dt><dd style="white-space:pre-wrap">{k === 'official_url' ? <Ext href={r[k]} /> : show(r[k])}</dd></div>)}</dl>
           <p class="muted" style="margin:12px 0 0; font-size:12.5px">Summaries are {r.analysis_origin === 'ai' ? 'AI-generated (labelled as such on the website)' : r.analysis_origin === 'mixed' ? 'AI-generated and edited' : 'written by an editor'}. Last verified {r.last_verified_at ? `${fmtDateTime(r.last_verified_at)} by ${r.verified_by ?? '—'} (${r.verification ?? '—'})` : 'never'}.</p></section>}
       <RecordInfo type="intel_records" id={id} />
+      <LegalTimeline type="intel_records" id={id} />
       <section class="card"><div class="card__head"><h2>Versions</h2>{data.versions.length > 1 && <Button size="sm" onClick={() => compare(data.versions[1].version, data.versions[0].version)}>Compare the last two</Button>}</div>
         <ol class="ih-versions">{data.versions.map((x, i) => <li>
           <div class="row" style="justify-content:space-between"><strong>Version {x.version}</strong><span class="muted" style="font-size:12px">{fmtDateTime(x.at)} · {x.actor}{x.verification ? ` · ${x.verification}` : ''}</span></div>

@@ -12,6 +12,12 @@ if [ -f .env ] && ! grep -q '^STAFF_TOTP_KEYS=.\+' .env; then
   echo "STAFF_TOTP_KEYS=1:$(openssl rand -base64 32 | tr -d '\n')" >> .env
   echo "! Added STAFF_TOTP_KEYS to deploy/.env. Copy deploy/.env to your password manager again."
 fi
+# M6.7: the configuration centre's secrets get their own key. Added once to an older deploy/.env, as above.
+if [ -f .env ] && ! grep -q '^CONFIG_SECRETS_KEY=.\+' .env; then
+  sed -i '/^CONFIG_SECRETS_KEY=/d' .env
+  echo "CONFIG_SECRETS_KEY=1:$(openssl rand -base64 32 | tr -d '\n')" >> .env
+  echo "! Added CONFIG_SECRETS_KEY to deploy/.env. Copy deploy/.env to your password manager again."
+fi
 # If the API does not become healthy, "up" fails; the lines further down then show the API's own messages.
 docker compose -f docker-compose.yml up -d --build || true
 docker image prune -f >/dev/null || true

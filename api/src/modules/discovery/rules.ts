@@ -85,11 +85,10 @@ export function classifyAddress(url: string, text = ''): Classification | null {
   const host = hostOf(url);
   let path = '';
   try { path = decodeURIComponent(new URL(url).pathname.toLowerCase()); } catch { /* no path */ }
-  for (const c of CLASSES) {
-    if (c.host?.test(host)) return { category: c.category, datasets: c.datasets, rule: `${c.rule}:host` };
-    if (c.path?.test(path)) return { category: c.category, datasets: c.datasets, rule: `${c.rule}:path` };
-    if (text && c.text?.test(text)) return { category: c.category, datasets: c.datasets, rule: `${c.rule}:text` };
-  }
+  // The address itself first (host, then path, over every class); the words around it only when the address says nothing.
+  for (const c of CLASSES) if (c.host?.test(host)) return { category: c.category, datasets: c.datasets, rule: `${c.rule}:host` };
+  for (const c of CLASSES) if (c.path?.test(path)) return { category: c.category, datasets: c.datasets, rule: `${c.rule}:path` };
+  if (text) for (const c of CLASSES) if (c.text?.test(text)) return { category: c.category, datasets: c.datasets, rule: `${c.rule}:text` };
   return null;
 }
 
@@ -189,8 +188,8 @@ export function pageFacts(html: string) {
 // ------------------------------------------------------------------ addresses in collected documents
 
 /** http(s) and www. addresses written in a text (stored text of a PDF or page), with the words around them. */
-export function urlsInText(text: string, max = 400): { url: string; context: string }[] {
-  const out: { url: string; context: string }[] = [];
+export function urlsInText(text: string, max = 400): { url: string; context: string; before: string }[] {
+  const out: { url: string; context: string; before: string }[] = [];
   const seen = new Set<string>();
   for (const m of text.matchAll(/\b(?:https?:\/\/|www\.)[^\s<>"'()\[\]{}]+/gi)) {
     let raw = m[0].replace(/[.,;:!?»”’)]+$/, '');
@@ -199,7 +198,7 @@ export function urlsInText(text: string, max = 400): { url: string; context: str
     if (!key || seen.has(key)) continue;
     seen.add(key);
     const i = m.index ?? 0;
-    out.push({ url: raw, context: text.slice(Math.max(0, i - 80), i + m[0].length + 40).replace(/\s+/g, ' ').trim() });
+    out.push({ url: raw, context: text.slice(Math.max(0, i - 60), i + m[0].length + 20).replace(/\s+/g, ' ').trim(), before: text.slice(Math.max(0, i - 50), i).replace(/\s+/g, ' ').trim() });
     if (out.length >= max) break;
   }
   return out;

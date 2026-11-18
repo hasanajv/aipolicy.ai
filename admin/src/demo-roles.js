@@ -35,6 +35,8 @@ export const ROLE_CAPABILITIES = {
     "observatories:edit",
     "sources:view",
     "sources:edit",
+    "coverage:view",
+    "coverage:edit",
     "team:view",
     "team:edit",
     "automation:view",
@@ -84,6 +86,8 @@ export const ROLE_CAPABILITIES = {
     "observatories:edit",
     "sources:view",
     "sources:edit",
+    "coverage:view",
+    "coverage:edit",
     "team:view",
     "team:edit",
     "automation:view",
@@ -267,6 +271,10 @@ export const AREAS = {
     "analyst",
     "editor",
     "reviewer"
+  ],
+  "coverage": [
+    "super_admin",
+    "admin"
   ],
   "team": [
     "super_admin",
@@ -502,6 +510,16 @@ export const MATRIX = {
       "label": "Source registry, entities, evidence: change"
     },
     {
+      "id": "coverage:view",
+      "area": "coverage",
+      "label": "Coverage matrix and population report (M4.11): view"
+    },
+    {
+      "id": "coverage:edit",
+      "area": "coverage",
+      "label": "Coverage matrix and population report (M4.11): change"
+    },
+    {
       "id": "team:view",
       "area": "team",
       "label": "Team (accounts, resets, sessions): view"
@@ -611,6 +629,8 @@ export const MATRIX = {
       "observatories:edit",
       "sources:view",
       "sources:edit",
+      "coverage:view",
+      "coverage:edit",
       "team:view",
       "team:edit",
       "automation:view",
@@ -660,6 +680,8 @@ export const MATRIX = {
       "observatories:edit",
       "sources:view",
       "sources:edit",
+      "coverage:view",
+      "coverage:edit",
       "team:view",
       "team:edit",
       "automation:view",

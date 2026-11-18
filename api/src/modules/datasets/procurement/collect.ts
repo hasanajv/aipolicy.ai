@@ -92,7 +92,7 @@ export async function collectForProcurement(db: Db, sourceId: string, o: { fetch
         sources: [{ url: n.url, title: n.title?.slice(0, 600) ?? null, publisher: n.publisher, source_type: n.source_type, role: 'establishes_status', date: n.published, language: n.language, source_id: sourceId, origin: `collector:${sourceId}` }],
       }, COLLECTOR(sourceId));
       if (res.created) stats.created++; else stats.existing++;
-    } catch (e) { stats.failed.push(`${n.key}: ${(e as Error).message.slice(0, 160)}`); }
+    } catch (e) { const x = e as Error & { extra?: { field?: string; message?: string } }; stats.failed.push(`${n.key}: ${x.message}${x.extra?.field ? ` (${x.extra.field}: ${x.extra.message ?? ''})` : ''}`.slice(0, 240)); }
   }
   return stats;
 }
@@ -112,10 +112,17 @@ export const PROCUREMENT_COLLECT = defineJob<z.ZodObject<{ source_id: z.ZodStrin
   },
 });
 
-/** Queue the database's collected sources (worker job procurement-collect). Sources that need a key are left out. */
-export async function scheduleProcurementCollection(db: Db) {
+/**
+ * Queue the database's collected sources that are due (worker job procurement-collect, daily): a source is due when its
+ * last collection attempt is older than its frequency (default weekly; the connectors read the last 8 days). `all`
+ * queues every collected source now (the admin's "Queue collection"). Sources that need a key are left out.
+ */
+export async function scheduleProcurementCollection(db: Db, o: { all?: boolean } = {}) {
   const rows = (await db.query<{ id: string }>(`SELECT s.id FROM obs_dataset_sources l JOIN src_sources s ON s.id = l.source_id
-    WHERE l.dataset = 'procurement' AND l.collect AND s.enabled AND s.access IN ('public','free_registration') AND s.auth_secret_name IS NULL ORDER BY s.id`)).rows;
+    WHERE l.dataset = 'procurement' AND l.collect AND s.enabled AND s.access IN ('public','free_registration') AND s.auth_secret_name IS NULL
+      AND ($1::boolean OR coalesce((SELECT max(a.started_at) FROM src_attempts a WHERE a.source_id = s.id AND a.kind = 'collection'), '-infinity'::timestamptz)
+        < now() - make_interval(hours => coalesce(s.frequency_hours, 168)) + interval '1 hour')
+    ORDER BY s.id`, [!!o.all])).rows;
   let queued = 0;
   for (const s of rows) if ((await PROCUREMENT_COLLECT.enqueue(db, { source_id: s.id }, { sourceRegistryId: s.id })).created) queued++;
   return { sources: rows.length, queued };

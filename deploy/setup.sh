@@ -64,6 +64,7 @@ SITE_ORIGINS=https://$SITE,https://www.$SITE,https://localhost,capacitor://local
 HASH_SECRET=$(secret_b64)
 REPORT_ENCRYPTION_KEYS=1:$(secret_b64)
 STAFF_TOTP_KEYS=1:$(secret_b64)
+CONFIG_SECRETS_KEY=1:$(secret_b64)
 RESEARCH_EXPORT_TOKEN=$(openssl rand -hex 32)
 MAIL_WEBHOOK_SECRET=$(openssl rand -hex 32)
 CAPTCHA_PROVIDER=none

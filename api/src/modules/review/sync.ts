@@ -59,6 +59,15 @@ export const QUEUES: QueueDef[] = [
     select: `SELECT s.id::text, NULL::text, NULL::text, 'source_trust', coalesce(s.name, s.domain), 1, 'C', 6, 'normal', ARRAY[s.reason, 'seen ' || s.seen || ' time(s)'], 'open', s.status, NULL::text,
       '#/hub/sources?tab=suggestions', s.created_at, false FROM intel_source_suggestions s WHERE s.status = 'pending'`,
     native: `SELECT count(*)::int AS n FROM intel_source_suggestions WHERE status = 'pending'` },
+  // M4.10: the unified suggested-sources list (every discovery path). Suggestions still pending in the Hub's earlier list
+  // are counted there (hub_source) until decided, so no item is listed twice.
+  { queue: 'source_suggestion', label: 'Suggested sources (all discovery paths)', dataset: 'sources', area: 'sources', legacy_table: 'src_suggestions',
+    select: `SELECT s.id::text, NULL::text, NULL::text, 'source_trust', coalesce(s.name, s.domain), 1, 'C', CASE WHEN s.official THEN 5 ELSE 7 END, 'normal',
+      array_remove(ARRAY['Found by: ' || array_to_string(s.found_by, ', '), CASE WHEN s.matched_source_id IS NOT NULL THEN 'Same site as a registered source (merge?)' END,
+        CASE WHEN s.free_public = 'no' THEN 'Not free and public: ' || coalesce(s.free_public_basis, '') END], NULL), 'open', s.status, NULL::text,
+      '#/source-suggestions/' || s.id, s.first_seen_at, false
+      FROM src_suggestions s WHERE s.status = 'pending' AND NOT EXISTS (SELECT 1 FROM intel_source_suggestions l WHERE l.status = 'pending' AND ('intel_source_suggestions:' || l.id) = ANY(s.origin_refs))`,
+    native: `SELECT count(*)::int AS n FROM src_suggestions s WHERE s.status = 'pending' AND NOT EXISTS (SELECT 1 FROM intel_source_suggestions l WHERE l.status = 'pending' AND ('intel_source_suggestions:' || l.id) = ANY(s.origin_refs))` },
   { queue: 'incident_case', label: 'Incident Map cases in review', dataset: 'incident-map', area: 'reports', legacy_table: 'im_cases',
     select: `SELECT c.id, 'im_cases', c.id, CASE WHEN c.hold_reason IS NOT NULL THEN 'held' WHEN c.state = 'candidate' THEN 'candidate' ELSE 'editorial_review' END, c.title, 1, 'C',
       CASE WHEN c.hold_reason IS NOT NULL THEN 2 WHEN c.state = 'in_review' THEN 3 ELSE 6 END, CASE WHEN c.hold_reason IS NOT NULL THEN 'high' ELSE 'normal' END,

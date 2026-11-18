@@ -71,3 +71,13 @@ Code: `src/modules/publishing/datasets.ts`, `src/routes/datasets.ts`, `src/admin
 owner approves its pages). Licence CC BY 4.0 (owner decision of 18 Nov 2026) and a citation template are set; record
 counts are read live from `obs_records` (published only) for every observatory on the scaffold
 (`docs/OBSERVATORY-SCAFFOLD.md`). Setting the status back to `planned` makes every `/v1/enforcement` route answer 404.
+
+## AI Procurement & Vendor Database (18 Nov 2026, migration 075)
+
+`procurement` (dataset 6) moved from `planned` to `in_development`, still `public = false` (not listed by `/v1/datasets`;
+pages unlisted until the owner approves their wording, `docs/PROCUREMENT.md` §7). Licence CC BY 4.0 for aipolicy's own
+work (notices and contracts keep their publishers' terms), citation template, `record_unit = 'procurement'`,
+`update_frequency = 'weekly'`, page `/procurement/`, methodology `/procurement/methodology/`, API `/v1/procurement`.
+Counts are read live from published `obs_records`. Rollback: status back to `planned` → every `/v1/procurement` route 404.
+Five observatories (impact assessments, evaluations, accountability, governance implementation, standards
+implementation) remain `planned`.

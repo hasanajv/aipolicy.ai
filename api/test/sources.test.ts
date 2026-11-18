@@ -135,7 +135,7 @@ describe('source registry: backfill and sync', () => {
     expect(STIP_CSV_URL).toBe(STIP_URL);
     const { ctx } = await synced();
     const paid = (await ctx.db.query<any>(`SELECT id, enabled, collection, access_note FROM src_sources WHERE access = 'not_collected_paid' ORDER BY id`)).rows;
-    expect(paid.map((p) => p.id)).toEqual(['eu-cen-cenelec-standards-texts', 'int-commercial-legal-databases', 'int-iec-standards-texts', 'int-iso-standards-texts']);   // + M3.2 (Enforcement)
+    expect(paid.map((p) => p.id)).toEqual(['eu-cen-cenelec-standards-texts', 'int-commercial-legal-databases', 'int-commercial-tender-databases', 'int-iec-standards-texts', 'int-iso-standards-texts']);   // + M3.2 (Enforcement), M3.6 (Procurement)
     for (const p of paid) { expect(p.enabled).toBe(false); expect(p.collection).toBe('none'); expect(p.access_note).toMatch(/^not collected: paid access/); }
   });
 });
@@ -229,7 +229,7 @@ describe('admin: source registry', () => {
     expect(all.total).toBeGreaterThan(200);
     expect(all.items).toHaveLength(50);
     expect(all.facets.origin).toMatchObject({ news_sources: expect.any(Number), algo_sources: 6, im_feeds: FEED_SEEDS.length, code: CODE_SOURCES.length });
-    expect(all.summary.paid).toBe(4);
+    expect(all.summary.paid).toBe(5);
     const q = await (await editor('GET', '/sources?q=algoritme')).json() as any;
     expect(q.items.map((s: any) => s.id)).toEqual(['nl-algoritmeregister']);
     const accent = await (await editor('GET', '/sources?q=sao%20jose')).json() as any;   // folded search: "San José"

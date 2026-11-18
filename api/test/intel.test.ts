@@ -308,16 +308,18 @@ describe('country-specific source discovery', () => {
     const fetcher = async (url: string) => new Response(JSON.stringify(url.includes('P218') ? { results: { bindings: [{ code: { value: 'sq' } }] } } : url.includes('P194') ? wd : { results: { bindings: [] } }), { status: 200 });
     const job = { id: Number(await enqueue(ctx.db, { type: 'discover_sources', country: 'AL' })) } as any;
     const r = await discoverCountry(ctx.db, { ...job, country: 'AL' }, fetcher as any);
-    expect(r).toMatchObject({ chosen: 1, added: 1 });
-    const s = (await ctx.db.query<any>(`SELECT id, category, grade, languages, discovery_role, hub FROM news_sources WHERE id = 'wd-al-q1135960'`)).rows[0];
-    expect(s).toEqual({ id: 'wd-al-q1135960', category: 'parliament', grade: 'A', languages: ['sq'], discovery_role: 'parliament', hub: true });
+    // M4.10: a suggestion for a person to review, with its evidence — never a monitored source on its own.
+    expect(r).toMatchObject({ chosen: 1, suggested: 1 });
+    expect((await ctx.db.query(`SELECT 1 FROM news_sources WHERE id = 'wd-al-q1135960'`)).rows).toHaveLength(0);
+    const s = (await ctx.db.query<any>(`SELECT url, category, official, languages, found_by, status, country, evidence->0->>'found_on' AS found_on FROM src_suggestions WHERE domain = 'parlament.al'`)).rows[0];
+    expect(s).toEqual({ url: 'https://parlament.al', category: 'parliament', official: true, languages: ['sq'], found_by: ['hub_wikidata'], status: 'pending', country: 'AL', found_on: 'https://www.wikidata.org/wiki/Q1135960' });
     expect((await ctx.db.query<any>(`SELECT languages FROM countries WHERE code = 'AL'`)).rows[0].languages).toEqual(['sq']);
 
     // An outlet that keeps covering a country's AI policy becomes a source of its own.
     await ctx.db.query(`INSERT INTO news_sources (id, name, homepage, kind, hub, crawl_method, country, category) VALUES ('gdelt-al-debate','search','https://www.gdeltproject.org','gdelt',true,'search','AL','search')`);
     for (const i of [1, 2, 3]) await ctx.db.query(`INSERT INTO intel_documents (source_id, url, canonical_url, state, country) VALUES ('gdelt-al-debate',$1,$1,'awaiting_verification','AL')`, [`https://news.example.al/ai-${i}`]);
-    expect(await promoteDomains(ctx.db)).toEqual({ candidates: 1, added: 1 });
-    expect((await ctx.db.query<any>(`SELECT category, grade, discovery_role FROM news_sources WHERE id = 'press-al-news-example-al'`)).rows[0]).toEqual({ category: 'media', grade: 'D', discovery_role: 'press' });
+    expect(await promoteDomains(ctx.db)).toEqual({ candidates: 1, suggested: 1 });
+    expect((await ctx.db.query<any>(`SELECT category, found_by, status FROM src_suggestions WHERE domain = 'news.example.al'`)).rows[0]).toEqual({ category: 'media', found_by: ['hub_press'], status: 'pending' });
   });
 });
 

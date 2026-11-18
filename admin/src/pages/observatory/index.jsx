@@ -63,14 +63,14 @@ function Records({ slug }) {
     const r = await api('POST', `/observatories/${slug}/${what}`, {});
     setBusy(false);
     if (!r.ok) return toast(errText(r), 'bad');
-    toast(what === 'prepare' ? `Sources linked: ${r.data.sources?.total ?? 0}. New candidates: ${(r.data.incident_map?.created ?? 0) + (r.data.law_and_standards?.created ?? 0)}.` : `Collection queued for ${r.data.queued} of ${r.data.sources} sources. The worker runs it; new items arrive as candidates.`);
+    toast(what === 'prepare' ? `Sources linked: ${r.data.sources?.total ?? 0}. New candidates: ${r.data.created ?? (r.data.incident_map?.created ?? 0) + (r.data.law_and_standards?.created ?? 0)}.${r.data.links ? ` Links proposed: ${(r.data.links.systems?.proposed ?? 0) + (r.data.links.assessments?.proposed ?? 0)} (a person confirms each).` : ''}` : `Collection queued for ${r.data.queued} of ${r.data.sources} sources. The worker runs it; new items arrive as candidates.`);
     reload();
   };
   return (
     <div class="stack">
       <PageHeader title={meta?.plural ?? 'Records'} sub={meta ? `${meta.label}s. Every record names an organisation: a person checks it against its sources, and publishes it from “In review”. ${meta.wording === 'draft' ? 'Public pages exist but are not linked; their wording waits for approval.' : ''}` : ''}
         back={{ href: '#/observatory', label: 'Observatories' }}
-        actions={<>{meta?.can?.prepare && <Button loading={busy} onClick={() => run('prepare')}>Link sources and create candidates from our data</Button>}{meta?.can?.collect && <Button loading={busy} onClick={() => run('collect')}>Queue collection</Button>}
+        actions={<>{meta?.can?.prepare && <Button loading={busy} onClick={() => run('prepare')}>{meta.can.prepare_label ?? 'Link sources and create candidates from our data'}</Button>}{meta?.can?.collect && <Button loading={busy} onClick={() => run('collect')}>Queue collection</Button>}
           <a class="btn btn--secondary" href={`#/observatory/${slug}/record/new`}><Icon name="plus" size={15} />New record</a></>} />
       <Nav slug={slug} value="" />
       {meta?.rules?.length > 0 && <div class="notice notice--info"><Icon name="info" size={18} /><span><strong>{meta.rules[0].text}</strong></span></div>}

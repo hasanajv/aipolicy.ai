@@ -38,7 +38,7 @@ export const ROLE_INFO: Record<Role, { label: string; brief: string; help: strin
 
 /** Areas of the admin panel. Each has a `view` and an `edit` capability (`<area>:view`, `<area>:edit`). */
 export const AREA_KEYS = ['dashboard', 'audience', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'hub', 'news', 'advisory', 'enquiries',
-  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'team', 'automation', 'jobs', 'activity', 'security', 'config'] as const;
+  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'coverage', 'team', 'automation', 'jobs', 'activity', 'security', 'config'] as const;
 export type Area = (typeof AREA_KEYS)[number];
 
 export const AREA_LABEL: Record<Area, string> = {
@@ -46,6 +46,7 @@ export const AREA_LABEL: Record<Area, string> = {
   experiments: 'Research Lab', research: 'Registry research exports (k-anonymous)', firewall: 'Independence register (firewall)', hub: 'Law & Standards, Algorithm Register (Intelligence Hub)',
   news: 'AIPolicy News', advisory: 'Advisory engagements', enquiries: 'Contact enquiries', newsletter: 'AIPolicy Weekly editions', subscribers: 'Weekly subscribers (e-mail addresses)',
   datasets: 'Dataset metadata and data quality', observatories: 'Observatories (Enforcement & Litigation, …)', sources: 'Source registry, entities, evidence',
+  coverage: 'Coverage matrix and population report (M4.11)',
   team: 'Team (accounts, resets, sessions)', automation: 'AI & automation settings', jobs: 'Automation control centre (jobs)', activity: 'Activity log (read, verify the chain)',
   security: 'Security tools (every session, sign everyone out, anchor)', config: 'Configuration centre (typed settings)',
 };
@@ -68,7 +69,7 @@ const view = (...areas: Area[]): Capability[] => areas.map((a) => `${a}:view` as
 // Jobs: analysts and editors read the jobs of their own areas; controls were admin-only inside admin/jobs.ts and are
 // now the capability jobs:edit (admins). Config is new (admins; secrets and restricted settings: super admins).
 const ADMIN: Capability[] = both('dashboard', 'audience', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'hub', 'news', 'advisory', 'enquiries',
-  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'team', 'automation', 'jobs', 'activity', 'config');
+  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'coverage', 'team', 'automation', 'jobs', 'activity', 'config');
 
 /** THE permission table: role → capabilities. */
 export const ROLE_CAPABILITIES: Record<Role, readonly Capability[]> = {
@@ -127,9 +128,11 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/config\/secrets(\/|$)/, { read: 'config:view', write: 'config:secrets' }],   // M6.7 write-only secrets
   [/^\/config(\/|$)/, rw('config')],                    // M6.7 typed settings (restricted ones: config:restricted, checked in the route)
   [/^\/datasets(\/|$)/, rw('datasets')],
-  [/^\/sources(\/|$)/, rw('sources')],
+  [/^\/sources(\/|$)/, rw('sources')],                  // incl. M4.10 suggested sources (decisions: administrators, checked in the route)
+  [/^\/coverage(\/|$)/, rw('coverage')],               // M4.11 coverage matrix and population report: administrators only
   [/^\/entities(\/|$)/, rw('sources')],
   [/^\/evidence(\/|$)/, rw('sources')],
+  [/^\/changes(\/|$)/, rw('sources')],                  // M4.8 change detection: suggestions limited to the person's datasets inside; run now: administrators
   [/^\/observatories(\/|$)/, rw('observatories')],
 ];
 

@@ -75,7 +75,7 @@ export async function mineText(db: Db, idx: RegistryIndex, st: Stats, text: stri
   for (const u of urlsInText(text)) {
     const host = hostOf(u.url);
     if (!host || host === own) continue;
-    const cls = classifyAddress(u.url, u.context);
+    const cls = classifyAddress(u.url, u.before);   // the words just before the address (a sentence naming it)
     if (!cls) continue;
     let origin = u.url;
     try { const x = new URL(u.url); origin = x.pathname.length > 1 && cls.category === 'register' ? u.url : `${x.origin}/`; } catch { continue; }
@@ -173,7 +173,8 @@ export async function probeTargets(db: Db, http: HttpClient, idx: RegistryIndex,
         AND (p.probed_at IS NULL OR p.probed_at < now() - $2::interval) ORDER BY p.probed_at NULLS FIRST, s.priority, s.id LIMIT $3`, [OFFICIAL_CATS, every, s.probe_limit])).rows;
   const sugg = (await db.query<any>(`SELECT id, name, url, country, datasets, languages, category FROM src_suggestions WHERE status = 'pending' AND probe_status = 'not_probed' AND kind IN ('website','publication_page')
       ORDER BY coalesce(official, false) DESC, seen DESC, id LIMIT $1`, [s.probe_limit])).rows;
-  const targets = [
+  type Target = Parameters<typeof probeSite>[4];
+  const targets: { key: string; t: Target }[] = [
     ...sources.map((r) => ({ key: `src:${r.id}`, t: { url: r.website, country: r.country, datasets: r.datasets, languages: r.languages, name: r.name, category: r.category, sourceId: r.id } })),
     ...sugg.map((r) => ({ key: `sg:${r.id}`, t: { url: r.url, country: r.country, datasets: r.datasets, languages: r.languages, name: r.name, category: r.category, suggestionId: Number(r.id) } })),
   ];

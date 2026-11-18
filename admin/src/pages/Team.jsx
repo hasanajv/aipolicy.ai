@@ -68,13 +68,49 @@ function AllSessions() {
   );
 }
 
+/** M6.6: the permission matrix, read-only (the rights are the API's table; only who holds which role is data). */
+function RoleMatrix() {
+  const { data, loading } = useLoad('/roles');
+  const [open, setOpen] = useState(false);
+  if (loading && !data) return <div class="card card__pad" style="margin-top:18px"><Loading rows={3} /></div>;
+  if (!data) return null;
+  const has = (role, cap) => data.grants[role].includes(cap);
+  // One row per area (view / change), then the special capabilities.
+  const areas = [...new Set(data.capabilities.filter((c) => /:(view|edit)$/.test(c.id)).map((c) => c.area))];
+  const special = data.capabilities.filter((c) => !/:(view|edit)$/.test(c.id));
+  const cell = (role, area) => (has(role, `${area}:edit`) ? <span title="View and change">✓</span> : has(role, `${area}:view`) ? <span class="muted" title="View only">view</span> : <span class="muted" aria-label="No access">—</span>);
+  const label = (area) => data.capabilities.find((c) => c.id === `${area}:view`).label.replace(/: view$/, '');
+  return (
+    <section class="card" style="margin-top:18px" aria-labelledby="matrix-h">
+      <div class="card__head"><h2 id="matrix-h">What each role may do</h2><span class="pill pill--info">Read-only</span></div>
+      <div class="card__pad stack">
+        <ul style="margin:0; padding-left:18px; font-size:13.5px">{data.rules.map((r) => <li>{r}</li>)}</ul>
+        <div><Button size="sm" variant="ghost" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Hide the full matrix' : 'Show the full matrix'}</Button></div>
+        {open && (
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="Permission matrix — scroll sideways for more">
+            <table class="t">
+              <thead><tr><th>Area</th>{data.roles.map((r) => <th style="white-space:nowrap">{r.label}</th>)}</tr></thead>
+              <tbody>
+                {areas.map((a) => <tr><td>{label(a)}</td>{data.roles.map((r) => <td style="text-align:center">{cell(r.id, a)}</td>)}</tr>)}
+                {special.map((c) => <tr><td>{c.label}</td>{data.roles.map((r) => <td style="text-align:center">{has(r.id, c.id) ? '✓' : <span class="muted">—</span>}</td>)}</tr>)}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Team({ me }) {
   const { data, loading, reload } = useLoad('/team');
   const [sessionsOf, setSessionsOf] = useState(null);
   const superAdmin = !!me.superAdmin;
-  const roles = Object.entries(ROLE).filter(([k]) => superAdmin || k !== 'super_admin');
+  // Only a Super Administrator assigns roles (M6.6); an Administrator may add a person as a Read-only reviewer only.
+  const roles = Object.entries(ROLE).filter(([k]) => superAdmin || k === 'reviewer');
   const [adding, setAdding] = useState(false);
-  const [f, setF] = useState({ name: '', email: '', role: 'analyst' });
+  const firstRole = superAdmin ? 'analyst' : 'reviewer';
+  const [f, setF] = useState({ name: '', email: '', role: firstRole });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState('');
   const [secret, setSecret] = useState(null);
@@ -85,7 +121,7 @@ export default function Team({ me }) {
     const r = await api('POST', '/team', { name: f.name.trim(), email: f.email.trim(), role: f.role });
     setBusy('');
     if (!r.ok) return setErr(r.data?.error === 'exists' ? 'Someone with that e-mail is already on the team.' : r.data?.error === 'invalid' ? 'Check the name and e-mail address.' : errText(r));
-    setAdding(false); setSecret({ value: r.data.temporaryPassword, who: f.name.trim() }); setF({ name: '', email: '', role: 'analyst' }); reload();
+    setAdding(false); setSecret({ value: r.data.temporaryPassword, who: f.name.trim() }); setF({ name: '', email: '', role: firstRole }); reload();
   };
   const update = async (u, patch, msg) => {
     const r = await api('POST', `/team/${u.id}`, patch);
@@ -120,10 +156,10 @@ export default function Team({ me }) {
 
   return (
     <div>
-      <PageHeader title="Team" sub="Who can sign in to this panel, and what each person can do."
+      <PageHeader title="Team & roles" sub={superAdmin ? 'Who can sign in to this panel, and which role each person holds. You assign roles; every change is logged and signs the person out.' : 'Who can sign in to this panel, and which role each person holds. Only a Super Administrator assigns roles.'}
         actions={<Button variant="primary" onClick={() => { setAdding(true); setErr(''); }}><Icon name="plus" size={16} />Add a person</Button>} />
       <div class="grid grid--4" style="margin-bottom:18px">
-        {roles.map(([k, v]) => <div class="card card__pad"><strong>{v.label}</strong><div class="muted" style="font-size:13px">{v.help}</div></div>)}
+        {Object.entries(ROLE).map(([k, v]) => <div class="card card__pad"><strong>{v.label}</strong><div class="muted" style="font-size:13px">{v.help}</div></div>)}
       </div>
       <div class="card">
         {loading && !data ? <Loading /> : (
@@ -135,9 +171,9 @@ export default function Team({ me }) {
                   <tr class={u.active ? '' : 'is-off'}>
                     <td><div class="row" style="flex-wrap:nowrap"><span class="avatar" style="background:var(--ink-2)" aria-hidden="true">{initials(u.name)}</span><div><strong>{u.name}</strong>{u.id === me.id && <span class="muted"> (you)</span>}<div class="muted" style="font-size:12.5px">{u.email}</div></div></div></td>
                     <td>
-                      <select class="select" style="width:auto; min-height:34px; padding-top:4px; padding-bottom:4px" aria-label={`Role of ${u.name}`} value={u.role} disabled={!u.active || u.id === me.id || locked}
+                      <select class="select" style="width:auto; min-height:34px; padding-top:4px; padding-bottom:4px" aria-label={`Role of ${u.name}`} value={u.role} disabled={!u.active || u.id === me.id || locked || !superAdmin} title={!superAdmin ? 'Only a Super Administrator changes roles' : undefined}
                         onChange={(e) => update(u, { role: e.currentTarget.value }, 'Role changed. They were signed out and get the new rights at their next sign-in.')}>
-                        {(locked ? Object.entries(ROLE) : roles).map(([k, v]) => <option value={k}>{v.label}</option>)}
+                        {Object.entries(ROLE).map(([k, v]) => <option value={k}>{v.label}</option>)}
                       </select>
                     </td>
                     <td>{!u.active ? <span class="pill pill--off">No access</span> : u.must_change_password ? <span class="pill pill--work">Hasn’t signed in yet</span> : u.totp_enabled ? <span class="pill pill--ok">On</span> : <span class="pill pill--new" title="Required: they set it up at their next sign-in">Not set up yet</span>}{u.locked && <span class="pill pill--new" style="margin-left:6px">Locked</span>}</td>
@@ -166,6 +202,7 @@ export default function Team({ me }) {
         <Field label="Work e-mail" hint="They sign in with this address."><input class="input" type="email" value={f.email} onInput={(e) => setF({ ...f, email: e.currentTarget.value })} /></Field>
         <fieldset style="border:0; padding:0; margin:0" class="stack">
           <legend style="font-size:13px; font-weight:600; margin-bottom:8px">Role</legend>
+          {!superAdmin && <p class="muted" style="margin:0 0 8px; font-size:13px">New people start as Read-only reviewers. A Super Administrator then gives them their role.</p>}
           {roles.map(([k, v]) => <label class="radio-card"><input type="radio" name="role" checked={f.role === k} onChange={() => setF({ ...f, role: k })} /><div><strong>{v.label}</strong><span>{v.help}</span></div></label>)}
         </fieldset>
         {err && <div class="notice notice--red"><Icon name="alert" size={18} />{err}</div>}
@@ -177,6 +214,7 @@ export default function Team({ me }) {
       </Dialog>
 
       <OneTimePassword value={secret?.value} who={secret?.who} onClose={() => setSecret(null)} />
+      <RoleMatrix />
       <MemberSessions user={sessionsOf} onClose={() => setSessionsOf(null)} onChanged={reload} />
       {superAdmin && me.areas.includes('security') && <AllSessions />}
     </div>

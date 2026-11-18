@@ -24,14 +24,14 @@ export const SECTIONS = {
     label: 'AIPolicy Weekly', icon: 'send', count: 'briefings', href: '#/newsletter',
     about: 'The weekly briefing for subscribers. Each week the platform collects what AIPolicy News, the Intelligence Hub, Research and the Bias Registry made public, removes anything internal or confidential before any AI sees it, ranks and deduplicates, writes a 3–5 page draft, checks it, and waits for an admin to approve one exact version. Nothing is sent without that approval.',
     tabs: [['', 'Dashboard'], ['subscribers', 'Subscribers'], ['research', 'Research outputs'], ['settings', 'Settings and prompts'], ['deliverability', 'Deliverability']]
-      .map(([k, label]) => ({ href: `#/newsletter/${k || 'dashboard'}`, label, area: 'newsletter' })),
+      .map(([k, label]) => ({ href: `#/newsletter/${k || 'dashboard'}`, label, area: k === 'subscribers' ? 'subscribers' : 'newsletter' })),
     match: ['newsletter', 'briefings'],
   },
   reports: {
     label: 'Bias Reports', icon: 'flag', count: 'reports', href: '#/reports',
     about: 'Reports of unfair treatment by AI that people send through the website or the app, anonymously. Every answer is coded, so reports can be counted and compared; the reporter’s own words stay encrypted and are shown only in the case file. Each case moves from received to published (or is held, combined or declined) with a full history, and reporters can write to you with their reference ID.',
     tabs: [{ href: '#/reports', label: 'Case queue', area: 'reports' }, { href: '#/reports-overview', label: 'Overview', area: 'reports' }, { href: '#/inbox', label: 'Messages', area: 'reports' }, { href: '#/registry-public', label: 'Public summary', area: 'reports' },
-      { href: '#/incident-map', label: 'Incident Map', area: 'reports' }],
+      { href: '#/incident-map', label: 'Incident Map', area: 'incidents' }],
     match: ['reports', 'inbox', 'reports-overview', 'registry-public', 'incident-map'],
   },
   research: {
@@ -53,17 +53,18 @@ export const SECTIONS = {
   },
   observatories: {
     label: 'Observatories', icon: 'shield', count: null, href: '#/observatory',
-    about: 'The new datasets, each built on one shared scaffold: the AI Regulatory Enforcement & Litigation Tracker first. Candidates come from our own data (Incident Map cases that are legal actions) and from the official sources linked to each observatory; a person completes each record from its official sources, sends it to review and publishes it. An investigation is never a finding of wrongdoing. The public pages exist but are not linked until their wording is approved.',
-    tabs: [{ href: '#/observatory', label: 'All observatories', area: 'observatories' }, { href: '#/observatory/enforcement', label: 'Enforcement & Litigation', area: 'observatories' }, { href: '#/observatory/enforcement/sources', label: 'Enforcement sources', area: 'observatories' }],
+    about: 'The new datasets, each built on one shared scaffold: the AI Regulatory Enforcement & Litigation Tracker first, then the AI Procurement & Vendor Database (a tender is not an award, an award is not a deployment, a supplier is not the developer). Candidates come from our own data (Incident Map cases that are legal actions) and from the official sources linked to each observatory; a person completes each record from its official sources, sends it to review and publishes it. An investigation is never a finding of wrongdoing. The public pages exist but are not linked until their wording is approved.',
+    tabs: [{ href: '#/observatory', label: 'All observatories', area: 'observatories' }, { href: '#/observatory/enforcement', label: 'Enforcement & Litigation', area: 'observatories' }, { href: '#/observatory/enforcement/sources', label: 'Enforcement sources', area: 'observatories' }, { href: '#/observatory/procurement', label: 'Procurement & Vendors', area: 'observatories' }, { href: '#/observatory/procurement/sources', label: 'Procurement sources', area: 'observatories' }],
     match: ['observatory'],
   },
   sources: {
     label: 'Sources & datasets', icon: 'list', count: null, href: '#/sources',
-    about: 'One list of every source the platform reads or has registered, across all datasets: who publishes it, how it is read, whether it may be collected (free, public sources only; paid ones are recorded as “not collected: paid access”), its licence and terms, its health and its history. Each collector keeps its own settings; an edit here is written through to them. Datasets shows the metadata the public API publishes for each dataset. Entities gives one identity to each country, authority, organisation, law and standard named in the datasets (possible duplicates wait for a person in Duplicate review); Evidence shows the documents, quotations and claims behind the records, with each check kept separate. Data quality lists what each dataset is missing or holds in an invalid form, records without sources and records not checked for too long.',
+    about: 'One list of every source the platform reads or has registered, across all datasets: who publishes it, how it is read, whether it may be collected (free, public sources only; paid ones are recorded as “not collected: paid access”), its licence and terms, its health and its history. Each collector keeps its own settings; an edit here is written through to them. Datasets shows the metadata the public API publishes for each dataset. Entities gives one identity to each country, authority, organisation, law and standard named in the datasets (possible duplicates wait for a person in Duplicate review); Evidence shows the documents, quotations and claims behind the records, with each check kept separate. Change detection lists the documents whose content changed or that stopped answering, with suggestions for the records resting on them (never an edit: a person applies them). Data quality lists what each dataset is missing or holds in an invalid form, records without sources and records not checked for too long. Suggested sources collects what the discovery rules find (no AI), for an administrator to accept, reject or merge; nothing found is collected or trusted on its own. Coverage (administrators) shows, per jurisdiction and dataset, the sources and records the platform holds, and the population report with exports.',
     tabs: [{ href: '#/sources', label: 'All sources', area: 'sources' }, { href: '#/datasets', label: 'Datasets', area: 'datasets' },
-      { href: '#/entities', label: 'Entities', area: 'sources' }, { href: '#/entity-review', label: 'Duplicate review', area: 'sources' }, { href: '#/evidence', label: 'Evidence', area: 'sources' },
-      { href: '#/data-quality', label: 'Data quality', area: 'datasets' }],
-    match: ['sources', 'datasets', 'entities', 'entity-review', 'evidence', 'data-quality'],
+      { href: '#/entities', label: 'Entities', area: 'sources' }, { href: '#/entity-review', label: 'Duplicate review', area: 'sources' }, { href: '#/evidence', label: 'Evidence', area: 'sources' }, { href: '#/changes', label: 'Change detection', area: 'sources' },
+      { href: '#/data-quality', label: 'Data quality', area: 'datasets' }, { href: '#/source-suggestions', label: 'Suggested sources', area: 'sources' },
+      { href: '#/coverage', label: 'Coverage', area: 'coverage' }],
+    match: ['sources', 'datasets', 'entities', 'entity-review', 'evidence', 'changes', 'data-quality', 'source-suggestions', 'coverage'],
   },
   advisory: {
     label: 'Advisory', icon: 'briefcase', count: 'holds', href: '#/engagements',
@@ -77,9 +78,9 @@ export const SECTIONS = {
   },
   settings: {
     label: 'Settings', icon: 'key', count: 'failingJobs', href: '#/automation',
-    about: 'The AI models, the automatic schedule and the source lists; every automated job with its runs, failures and controls; who has access; and a log of every action taken in this panel.',
-    tabs: [{ href: '#/automation', label: 'AI & automation', area: 'automation' }, { href: '#/jobs', label: 'Automation', area: 'jobs' }, { href: '#/databases', label: 'Databases: updates', area: 'automation' }, { href: '#/team', label: 'Team & access', area: 'team' }, { href: '#/activity', label: 'Activity log', area: 'activity' }],
-    match: ['automation', 'jobs', 'databases', 'team', 'activity'],
+    about: 'The AI models, the automatic schedule and the source lists; every automated job with its runs, failures and controls; who has access and what each role may do; the configuration centre (typed settings with their history, write-only secrets, and where every other setting lives); and a log of every action taken in this panel.',
+    tabs: [{ href: '#/automation', label: 'AI & automation', area: 'automation' }, { href: '#/jobs', label: 'Automation', area: 'jobs' }, { href: '#/databases', label: 'Databases: updates', area: 'automation' }, { href: '#/team', label: 'Team & roles', area: 'team' }, { href: '#/config', label: 'Configuration', area: 'config' }, { href: '#/activity', label: 'Activity log', area: 'activity' }],
+    match: ['automation', 'jobs', 'databases', 'team', 'config', 'activity'],
   },
 };
 

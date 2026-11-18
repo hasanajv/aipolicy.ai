@@ -162,8 +162,8 @@ export async function getSuggestion(db: Db, id: number) {
 export class SuggestionError extends SourceError {}
 type Actor = { name: string; role: string };
 
-async function pending(db: Db, id: number) {
-  const s = (await db.query<any>(`SELECT * FROM src_suggestions WHERE id = $1 FOR UPDATE`, [id])).rows[0];
+async function pending(db: Db, id: number, lock = true) {
+  const s = (await db.query<any>(`SELECT * FROM src_suggestions WHERE id = $1${lock ? ' FOR UPDATE' : ''}`, [id])).rows[0];
   if (!s) throw new SuggestionError('not_found', 404);
   if (s.status !== 'pending') throw new SuggestionError('already_decided', 409, `This suggestion was already ${s.status}.`);
   return s;
@@ -186,9 +186,12 @@ function connectorOf(s: any): string {
 
 export interface AcceptOptions { name?: string; category?: string; country?: string | null; datasets?: string[]; connector?: string; note?: string | null }
 /** Accept: a new registry row, switched off, from the suggestion's address, findings and evidence. */
+// The registry's createSource and editSource run their own transaction (node-postgres refuses a nested one), so they are
+// called first and the decision is recorded after, claiming the suggestion only while it is still pending. If another
+// person decided it in between, the source just created stays registered, switched off, and the call answers 409.
 export async function acceptSuggestion(outer: Db, id: number, actor: Actor, areas: Record<string, readonly string[]>, o: AcceptOptions = {}) {
-  return outer.transaction(async (db) => {
-    const s = await pending(db, id);
+  {
+    const s = await pending(outer, id, false);
     const datasets = (o.datasets?.length ? o.datasets : s.datasets as string[]).filter((d) => DATASETS.has(d));
     if (!datasets.length) throw new SuggestionError('datasets_required', 400, 'Choose the dataset(s) this source would feed.');
     const category = o.category && o.category in CATEGORIES ? o.category : s.category && s.category in CATEGORIES ? s.category : 'other';
@@ -199,7 +202,7 @@ export async function acceptSuggestion(outer: Db, id: number, actor: Actor, area
     const found = (s.found_by as string[]).map((m) => (METHODS as Record<string, string>)[m] ?? m).join('; ');
     const create: SourceCreate = {
       name: (o.name || s.name || s.domain).slice(0, 300), category: category as any, datasets: datasets as any, connector: connector as any,
-      country: o.country !== undefined ? o.country : s.country, institution: null, website,
+      country: o.country !== undefined ? o.country : s.country, jurisdiction: s.jurisdiction ?? null, institution: null, owner: null, website,
       feed_url: s.kind === 'feed' ? s.url : s.feed_url ?? null, data_url: s.kind === 'dataset' ? s.data_url ?? s.url : s.data_url ?? null, api_url: s.kind === 'api' ? s.url : s.api_url ?? null,
       languages: (s.languages as string[]).filter((l) => /^[a-z]{2,3}$/.test(l)).slice(0, 20), official: !!s.official,
       access: (s.access && ['public', 'free_registration', 'not_collected_paid', 'not_collected_terms', 'not_collected_robots', 'not_collected_login', 'not_collected_technical', 'not_collected_scope'].includes(s.access) ? s.access : 'public') as any,
@@ -210,15 +213,18 @@ export async function acceptSuggestion(outer: Db, id: number, actor: Actor, area
       enabled: false, trusted: true,
       reason: `accepted from source suggestion #${s.id}; switched off until a person switches it on`,
     };
-    const r = await createSource(db, create, actor, areas);
-    // createSource may switch a collector on when asked; a suggestion never is.
-    await db.query(`UPDATE src_sources SET enabled = false WHERE id = $1 AND enabled`, [r.id]);
-    if (r.origin === 'news_sources') await db.query(`UPDATE news_sources SET active = false WHERE id = $1`, [r.id]);
-    if (r.origin === 'im_feeds') await db.query(`UPDATE im_feeds SET enabled = false, disabled_reason = 'Accepted from a source suggestion; switch on in the source registry.' WHERE id = $1`, [r.id]);
-    await db.query(`UPDATE src_suggestions SET status = 'accepted', decided_by = $2, decided_at = now(), decision_note = $3, source_id = $4, updated_at = now() WHERE id = $1`, [s.id, actor.name, o.note ?? null, r.id]);
-    await legacyDecided(db, s, 'added', actor.name);
-    return { source_id: r.id, origin: r.origin, enabled: false, collectable: collectable(create.access ?? 'public') };
-  });
+    const r = await createSource(outer, create, actor, areas);
+    return outer.transaction(async (db) => {
+      // createSource may switch a collector on when asked; a suggestion never is.
+      await db.query(`UPDATE src_sources SET enabled = false WHERE id = $1 AND enabled`, [r.id]);
+      if (r.origin === 'news_sources') await db.query(`UPDATE news_sources SET active = false WHERE id = $1`, [r.id]);
+      if (r.origin === 'im_feeds') await db.query(`UPDATE im_feeds SET enabled = false, disabled_reason = 'Accepted from a source suggestion; switch on in the source registry.' WHERE id = $1`, [r.id]);
+      const claimed = await db.query(`UPDATE src_suggestions SET status = 'accepted', decided_by = $2, decided_at = now(), decision_note = $3, source_id = $4, updated_at = now() WHERE id = $1 AND status = 'pending' RETURNING id`, [s.id, actor.name, o.note ?? null, r.id]);
+      if (!claimed.rows.length) throw new SuggestionError('already_decided', 409, `Decided by someone else meanwhile; the source ${r.id} was registered, switched off.`);
+      await legacyDecided(db, s, 'added', actor.name);
+      return { source_id: r.id, origin: r.origin, enabled: false, collectable: collectable(create.access ?? 'public') };
+    });
+  }
 }
 
 export async function rejectSuggestion(outer: Db, id: number, actor: Actor, note: string) {
@@ -232,9 +238,9 @@ export async function rejectSuggestion(outer: Db, id: number, actor: Actor, note
 
 /** Merge: the suggestion is the same source as a registered one. Optionally fills that source's EMPTY fields (never overwrites). */
 export async function mergeSuggestion(outer: Db, id: number, sourceId: string, actor: Actor, areas: Record<string, readonly string[]>, o: { fill_empty?: boolean; note?: string | null } = {}) {
-  return outer.transaction(async (db) => {
-    const s = await pending(db, id);
-    const src = (await db.query<any>(`SELECT * FROM src_sources WHERE id = $1`, [sourceId])).rows[0];
+  {
+    const s = await pending(outer, id, false);
+    const src = (await outer.query<any>(`SELECT * FROM src_sources WHERE id = $1`, [sourceId])).rows[0];
     if (!src) throw new SuggestionError('source_not_found', 404);
     const filled: string[] = [];
     if (o.fill_empty) {
@@ -249,14 +255,17 @@ export async function mergeSuggestion(outer: Db, id: number, sourceId: string, a
       put('licence', s.licence);
       put('country', s.country);
       if (Object.keys(want).length) {
-        const changes = await editSource(db, sourceId, { ...want, reason: `filled from source suggestion #${s.id} (empty fields only)` } as any, actor, areas);
+        const changes = await editSource(outer, sourceId, { ...want, reason: `filled from source suggestion #${s.id} (empty fields only)` } as any, actor, areas);
         filled.push(...Object.keys(changes));
       }
     }
-    await db.query(`INSERT INTO src_changes (source_id, actor, action, note) VALUES ($1,$2,'suggestion_merged',$3)`,
-      [sourceId, actor.name, `source suggestion #${s.id} (${s.url}) merged into this source${filled.length ? `; filled: ${filled.join(', ')}` : ''}`]);
-    await db.query(`UPDATE src_suggestions SET status = 'merged', decided_by = $2, decided_at = now(), decision_note = $3, source_id = $4, updated_at = now() WHERE id = $1`, [s.id, actor.name, o.note ?? null, sourceId]);
-    await legacyDecided(db, s, 'added', actor.name);
-    return { source_id: sourceId, filled };
-  });
+    return outer.transaction(async (db) => {
+      const claimed = await db.query(`UPDATE src_suggestions SET status = 'merged', decided_by = $2, decided_at = now(), decision_note = $3, source_id = $4, updated_at = now() WHERE id = $1 AND status = 'pending' RETURNING id`, [s.id, actor.name, o.note ?? null, sourceId]);
+      if (!claimed.rows.length) throw new SuggestionError('already_decided', 409, 'Decided by someone else meanwhile.');
+      await db.query(`INSERT INTO src_changes (source_id, actor, action, note) VALUES ($1,$2,'suggestion_merged',$3)`,
+        [sourceId, actor.name, `source suggestion #${s.id} (${s.url}) merged into this source${filled.length ? `; filled: ${filled.join(', ')}` : ''}`]);
+      await legacyDecided(db, s, 'added', actor.name);
+      return { source_id: sourceId, filled };
+    });
+  }
 }
