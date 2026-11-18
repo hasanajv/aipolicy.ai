@@ -21,6 +21,19 @@ starting a milestone. Newest first.
 11. **AI:** owner replied "amazing" to the cost estimate. This is **not** "switch AI on": AI stays off until the owner
    explicitly says "switch AI on".
 
+### 18 November 2026, night — implemented (items 3, 4, 5, 7, 8, 9)
+- **3 WhatsApp:** adapter ready and switched off; token read through the configuration centre (`resolveSecret`, the
+  environment wins); switch and three values as Super-Administrator settings; guide `docs/WHATSAPP-SETUP.md`.
+- **4 Ethics:** migration 115 — gate on, the owner (Super Administrator) records each study's decision with date and
+  reference (documents optional); "Awaiting your ethics approval" in the admin.
+- **5 Translations:** the "awaiting native review" note on the experiment page headers (de, fr, it, sv, et) removed;
+  texts unchanged.
+- **7 Privacy:** the two sentences (sign-in by WhatsApp, data downloads) on the privacy page, section 2; Changelog v1.13.1.
+- **8, 9:** public "What changed over time" on Law & Standards records and institutions, and the public page Coverage by
+  jurisdiction (/intelligence-hub/coverage/), with `GET /v1/intel/{records|institutions}/:id/timeline` and
+  `GET /v1/coverage`; Changelog v1.13.2.
+- **10 Explore menu:** not done here (navigation is being edited separately).
+
 ## 18 November 2026, evening (Procurement decisions)
 1. **Observatory databases on the website.** Owner: "for now, the databases should be in csv files and also organized
    directly in website as you have done with other databases before." Enforcement and Procurement are listed on the

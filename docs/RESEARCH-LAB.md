@@ -119,6 +119,30 @@ A step passed without its record (e.g. launched with no ethics record while the 
 - The two prepared studies are untouched: same files, designs, wording and translations; they import and run as before
   (`test/study.test.ts`, `test/study3.test.ts`; `test/lab-gates.test.ts` runs the gates on Module 2 as imported).
 
+### The owner approves each study (owner decision 18 Nov 2026, night, item 4; migration 115)
+
+The owner (Valon Hasanaj), as **Super Administrator**, signs each experiment's ethics approval himself. Migration
+`115_ethics_owner_approver.sql` configures the gate: `lab.gates` → `ethicsRequired: true`, `ethicsApprover: 'super_admin'`;
+`experiment_ethics.signed_by_owner` marks his records.
+
+- **Per experiment, per protocol version, before launch:** soft and full launch (and go-full after a pilot) are refused
+  (`409 ethics_approval_required`, "Awaiting the owner's ethics approval for protocol version N…") until the owner has
+  recorded *approved*, *approved with conditions* or *exempt* for the study's **current** protocol fingerprint. An
+  amendment needs his approval again. Nobody overrides it, admins included.
+- **Only a Super Administrator records the decision** (`POST /:id/ethics`; others get `403 owner_approval_only`). The
+  decision, its **date** and a **reference** are required; conditions, note and **documents** (PDF, Word, …) optional.
+  The approving body is written as "Owner (Super Administrator)"; his name is in "recorded by", and the activity log
+  entry carries decision, date and reference.
+- Records made before migration 115 (free-text body) stay visible, marked "not signed by the owner", and no longer
+  clear the gate.
+- **Admin:** the Experiments list shows the tag **"Awaiting your ethics approval"** on each study waiting for him
+  (status approved, no clearing record) and a notice with the number of studies; others see "Awaiting the owner's ethics
+  approval". The study's Launch plan → Lifecycle and approvals shows the same notice and his form ("Record your
+  decision": decision, date — today by default —, reference). The checklist and launch dialog say the owner records it.
+- Only a Super Administrator changes the approver or, while it is the owner, the ethics switch; the translation-review
+  and second-review switches stay the administrators'. Tests: `api/test/lab-gates.test.ts` ("the owner as ethics
+  approver"); other Lab tests put the gates back to their M7.1 state (`labGatesOff` in `test/helpers.ts`).
+
 ### Any language (open-ended translations, 18 Nov 2026)
 
 A study can be translated into **any ISO 639-1 language** (static list with each language's own name:

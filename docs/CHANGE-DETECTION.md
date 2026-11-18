@@ -131,7 +131,7 @@ first. Shown under the record (Records) and in the institution dialog (Countries
 
 ## 8. Not done yet
 
-* No public display of changes or timelines (Phase 5 / [COPY]); the public record pages are unchanged.
+* ~~No public display of changes or timelines.~~ Done 18 Nov 2026 (owner decision, night, item 8): see section 9.
 * The source licence decides whether paragraph excerpts are kept; for metadata-only sources the diff has positions and
   counts only, and old passages are the recorded quotations.
 * Re-extraction of changed passages by AI (automation-architecture §7 step 4) is not used: AI is off. The rules do not
@@ -139,3 +139,25 @@ first. Shown under the record (Records) and in the institution dialog (Countries
 * Keys for the EUR-Lex web service and Congress.gov wait for the owner's free accounts and the secrets store (M6.7).
 * Listings are matched to records by number, address and title only; entity aliases (M1.7) are not used yet.
 * The first live run of the watches and listings needs public DNS (the sandbox has none; tested with local fixtures).
+
+## 9. Public "Changes over time" (owner decision 18 Nov 2026, night, item 8)
+
+`GET /v1/intel/records/:id/timeline` and `GET /v1/intel/institutions/:id/timeline` (`publicLegalTimeline` in
+`api/src/intel/change-monitor.ts`, route in `api/src/routes/intel.ts`): built from the same data as the admin legal
+timeline, reduced to what is published and applied:
+
+* the record's versions written while it was published (`rec_versions.pub_state = 'published'`), with the changed
+  public fields (bookkeeping and internal fields removed), and old and new values for the legal status and the legal
+  dates (status as its public label);
+* the approved update proposal behind each version (matched by field and time: decided at most ten minutes before the
+  version), with its sources (the proposal's evidence addresses) and whether change monitoring found it;
+* approved proposals with no matching published version, after first publication;
+* "first published": the record's own `published_at` when earlier than version 1 (the 18 Nov 2026 backfill).
+
+Never included: pending, rejected or needs-research proposals, suggestions (`chg_suggestions`), detected legal events,
+source changes and outages, review notes and reasons, staff names. Unpublished or unknown records answer 404.
+Site: the record page's "What changed over time" panel shows this list (the record's own version list stays as the
+fallback while the timeline cannot be read), and the institution page has the same section
+(`site/src/components/hub/ChangesOverTime.jsx`). Empty state: "No changes recorded since this record was first
+published on {date}." Tests: `api/test/change-detection.test.ts` (record and institution).
+

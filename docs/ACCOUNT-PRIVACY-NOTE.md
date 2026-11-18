@@ -1,5 +1,8 @@
 # Reader accounts: text for the privacy page
 
+Update 18 Nov 2026 (night): the owner approved the two sentences on **sign-in by WhatsApp** and **data downloads**;
+they are on the privacy page, section 2 (`site/src/content/privacy.json`, Changelog v1.13.1). The section below is still a draft.
+
 Status: **draft for the owner**. Nothing below has been added to `site/src/pages/privacy.astro`. The sentences are
 written to be pasted there as a new section once approved. They describe what the code does today
 (`api/src/routes/account.ts`, `api/src/account/alerts.ts`, `api/migrations/026_reader_accounts.sql`); if the code

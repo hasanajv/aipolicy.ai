@@ -197,3 +197,19 @@ refusals recorded, assignment and deferral, SLA ageing from the configured days;
 the system health report from seeded rows; alerts opened once, e-mailed only as configured, closed when the check
 passes (a fake mailer collects the mail). The automation catalogue is written with `syncJobCatalog(db, true)` before
 the alert test, as the worker does at start.
+
+## Owner decisions of 18 Nov 2026, night (WhatsApp, ethics, public timelines, public coverage)
+
+- `test/account-whatsapp.test.ts` ("switched off, set up in the configuration centre"): off with every value filled in
+  until the switch is on; the stored token (resolveSecret) reaches Meta's request; the environment wins value by value;
+  `WHATSAPP_ENABLED=1`; the panel state never holds a value; the text settings are checked and Super-Administrator-only.
+- `test/lab-gates.test.ts` ("the owner as ethics approver"): migration 115's settings, launches refused for everyone
+  until the owner signs, date and reference required, documents, re-approval after an amendment, older records not
+  counting, only a Super Administrator changes the rule. **Since migration 115 the ethics gate is on**: Lab tests that
+  launch studies for other reasons call `labGatesOff(ctx.db)` (`test/helpers.ts`) through a local `setup` wrapper
+  (arms, lab, lab-languages, study, study3).
+- `test/change-detection.test.ts`: the public timeline of a record and of an institution (approved change with its
+  source; never the pending proposal, suggestions, events or names; 404 when unpublished).
+- `test/coverage.test.ts` ("public coverage view"): published aggregates only, public datasets only, nothing internal,
+  the Bias Registry under its public rule (threshold, small counts withheld, consent).
+

@@ -18,7 +18,7 @@ free-text "limitations" notes a person writes. Zero means zero. Where a dataset 
 "not applicable" (for example, the Algorithm Register has no candidate stage). A country without a record reads
 **"no records collected yet"** — never "no activity": absence of records is not evidence that nothing happened.
 
-The page is for administrators only (super admins and admins). There is no public coverage page: a public view would
+The page is for administrators only (super admins and admins). A reduced public view exists since 18 Nov 2026 (see "Public view" below); before that, a public view would
 be a [COPY] milestone for the owner to approve.
 
 ## What is counted
@@ -104,7 +104,7 @@ figures above are re-computed on the live server by the nightly job.
 
 ## Not done yet
 
-- No public coverage page (a [COPY] milestone, with the owner's wording).
+- ~~No public coverage page.~~ Done 18 Nov 2026 (owner decision, night, item 9): see "Public view" below.
 - Legal instruments, registers, regulators, enforcement and research sources are not split out per jurisdiction as
   separate counts (brief §19 lists them); they are available through the drill-down's source list by category. A
   per-category column set is a small follow-up.
@@ -121,3 +121,28 @@ On a copy of the preview database (`scratchpad/p4e-pg`, engine run, then review-
 records in 14 open pairs (CA 10, US 6 — 3 of them in Connecticut, Maryland and Vermont — EU 4, NL 4, FR 2, GB 2); Law &
 Standards 0; Incident Map 0; observatories 0 (no records on the copy); Bias Registry not applicable. Before M4.9 the
 Register showed 2 (the two entries its own rule flags); those two pairs are among the 14.
+
+## Public view (owner decision 18 Nov 2026, night, item 9)
+
+Page `/intelligence-hub/coverage/` ("Coverage by jurisdiction"; `site/src/pages/intelligence-hub/coverage.astro`,
+`site/src/components/hub/Coverage.jsx`, wording `site/src/content/hub/coverage.json`), linked once from the Hub entrance
+(under the update schedule). API `GET /v1/coverage` (`api/src/modules/coverage/public.ts`, `api/src/routes/coverage.ts`).
+
+* Rows: the jurisdictions in scope (the `countries` list: countries, EU, INT). No sub-national rows, no "no
+  jurisdiction" row. Columns: public databases and observatories (`ds_datasets.public`, not planned) and the Bias
+  Registry; never News or the Weekly.
+* Per cell only: published records (`cov_cells.published`) and primary-source coverage. Dataset totals: published
+  records from the run's per-dataset report (they include records without a single jurisdiction, e.g. law
+  instruments without a country), jurisdictions with published records, jurisdictions with primary-source coverage.
+* Never: sources (registered, collected, suggested, paid), candidates, extracted, valid, awaiting review, rejected,
+  duplicates, verification dimensions, last collection, limitations text.
+* Bias Registry: counted live under the Registry's public rule (`routes/registry.ts`): only reports with consent to an
+  aggregated summary, not rejected, merged or coded "not credible"; nothing at all below `REGISTRY_PUBLIC_MIN`
+  (`withheld: below_publication_threshold`); any country count below `REGISTRY_CELL_MIN`, zero included, withheld
+  (`fewer_than_cell_min`). `cov_cells` of the Registry (all reports) are never used here.
+* Empty cell: "No records published yet" — never "no activity". The page carries the note that coverage is in
+  development and that a gap is a gap in our collection, not an absence of activity; "jurisdictions in scope", never
+  "countries tracked" (CLAUDE.md rule 2).
+* Before the first coverage run: `computed: false` and the page says so. Tests: `api/test/coverage.test.ts`
+  ("public coverage view").
+

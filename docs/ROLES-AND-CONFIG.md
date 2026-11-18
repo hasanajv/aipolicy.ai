@@ -151,6 +151,8 @@ removes the stored value and is recorded the same way.
 | `publication.batch_max_low_risk` | integer 1–100, 25 | Admin | M6.2 review workspace (batch dismissals, assignment, deferral) |
 | `review.sla_days_urgent` / `_normal` / `_low` | integer, 3 / 14 / 60 days | Admin | M6.1/M6.2 review time per priority band (1–2, 3–5, 6–9); proposed defaults |
 | `languages.translation_review_required` | boolean, on | Super Admin | recorded policy (owner decision) |
+| `signin.whatsapp_enabled` | boolean, off | Super Admin | WhatsApp sign-in switch (`WHATSAPP_ENABLED=1` also switches on) |
+| `signin.whatsapp_phone_number_id`, `signin.whatsapp_template_name`, `signin.whatsapp_template_language` | text (checked pattern), empty / empty / `en` | Super Admin | WhatsApp sign-in; each environment variable wins (`WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TEMPLATE_NAME`, `WHATSAPP_TEMPLATE_LANG`) |
 
 The retention defaults are the owner's decision of 18 November 2026 (no time limit). These settings are honest about
 their state: most are recorded now for consumers that later milestones build; `getSetting(db, key)` is how such code
@@ -162,7 +164,7 @@ reads them.
 |---|---|---|
 | `openai_api_key`, `anthropic_api_key` | `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | AI clients read the environment only; AI stays paused |
 | `smtp_url` | `SMTP_URL` | mailer reads the environment; e-mail provider not chosen yet |
-| `whatsapp_access_token` | `WHATSAPP_ACCESS_TOKEN` | environment |
+| `whatsapp_access_token` | `WHATSAPP_ACCESS_TOKEN` | WhatsApp sign-in, via `resolveSecret` (environment wins; 18 Nov 2026, `docs/WHATSAPP-SETUP.md`) |
 | `vapid_private_key` | `VAPID_PRIVATE_KEY` | environment |
 | `turnstile_secret` | `TURNSTILE_SECRET` | environment |
 | `courtlistener_token` | `COURTLISTENER_TOKEN` | nothing yet (M3.2) |
@@ -216,7 +218,7 @@ The configuration page shows the second half of this list read-only, with links 
 
 ## 5. Not done here (deferred)
 
-- No consumer reads a stored secret yet: AI clients, mailer, WhatsApp, web push, Turnstile and the research export
+- WhatsApp sign-in reads its stored token since 18 Nov 2026 (owner decision, night, item 3; `docs/WHATSAPP-SETUP.md`); the text type of setting (pattern-checked, empty = not set) was added for its three values. Otherwise (apart from the SAM.gov key, M3.6) no consumer reads a stored secret yet: AI clients, mailer, web push, Turnstile and the research export
   still read the environment (deliberately; AI stays paused). Switching each to `resolveSecret()` is a small,
   separate change per consumer.
 - The settings recorded for M6.2 (batch size) and M6.8 (alerts) are read since 18 Nov 2026 (`docs/ADMIN-CONTROL-CENTRE.md`).
