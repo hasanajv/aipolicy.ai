@@ -13,7 +13,9 @@
         "Bias Registry page: the hero is more compact, the \"Report AI bias\" button is red, and the AI Incident Map panel is larger.",
         "Bias Registry page: the \"Illustrative preview\" section with three sample charts was removed. Real figures will appear there only once enough reports allow it.",
         "Site search now also lists matching entries from the AI Incident Map and the Algorithm Register.",
-        "Every page now opens at its beginning when reached from a link."
+        "Every page now opens at its beginning when reached from a link.",
+        "Home: the note under the scope figure (\"Scope of the tracking programme, not a published coverage count…\") was removed, and \"neutral HQ, Bern\" now reads \"neutral HQ\". The figure is still labelled \"jurisdictions in scope\".",
+        "Home: the four arm circles are larger and show that they open a page. Report page: the form now comes first, with the sample pulse below it."
       ]
     },
     {

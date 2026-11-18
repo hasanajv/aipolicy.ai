@@ -430,7 +430,6 @@ export default class ReportForm extends Component {
       <div class="rs">
         <section class="rs-back"><a href="/registry/">← About the aipolicy Bias Registry</a></section>
         <section class="rs-wrap">
-          {!s.submitted && step === 1 && <RegistryPulse variant={this.props.channel === 'app' ? 'app' : undefined} />}
           <div class="rs-card">
             <div class="rs-top">
               <div class="rs-eyebrow">aipolicy Bias Registry</div>
@@ -507,6 +506,7 @@ export default class ReportForm extends Component {
               )}
             </form>
           </div>
+          {!s.submitted && step === 1 && <RegistryPulse variant={this.props.channel === 'app' ? 'app' : undefined} />}
           <p class="rs-foot">Already sent a report? Open it with your reference ID on the <a href="/report-bias/status/">Check your report</a> page, or see the <a href="/data-request/">Data request (DSAR)</a> page.</p>
         </section>
       </div>

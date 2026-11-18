@@ -371,14 +371,9 @@
         },
         {
           "value": "CH",
-          "label": "neutral HQ, Bern"
+          "label": "neutral HQ"
         }
-      ],
-      "scopeNote": "Scope of the tracking programme, not a published coverage count. The jurisdiction list is published as each entry is sourced and dated —",
-      "scopeLink": {
-        "label": "how we count",
-        "href": "/methodology/"
-      }
+      ]
     },
     "engine": {
       "title": "AIPOLICY ENGINE",
@@ -396,7 +391,8 @@
         "label": "See the full service portfolio →",
         "href": "/services/"
       },
-      "flow": "The Registry collects real-life reports of AI bias. Research runs experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form, and holds a register of algorithms declared by public bodies. Advisory draws on all three, which puts it in a unique position to advise."
+      "flow": "The Registry collects real-life reports of AI bias. Research runs experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form, and holds a register of algorithms declared by public bodies. Advisory draws on all three, which puts it in a unique position to advise.",
+      "open": "Open"
     },
     "problem": {
       "eyebrow": "The Problem",

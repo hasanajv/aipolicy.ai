@@ -241,7 +241,7 @@ export default class HomePage extends Component {
           <a href="/intelligence-hub/" style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(22,26,34,0.22); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" class="hv-home-2">{P.hero.secondary.label}{" "}<span aria-hidden="true" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>{" "}
         </div>{" "}
 
-        <div style="margin-top:56px; display:flex; align-items:center; gap:36px; flex-wrap:wrap; position:relative; z-index:1;">{" "}
+        <div style="margin-top:92px; display:flex; align-items:center; gap:36px; flex-wrap:wrap; position:relative; z-index:1;">{" "}
           <div>{" "}
             <div data-count-to="110" data-count-suffix="+" style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">110+</div>{" "}
             <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">{P.hero.stats[0].label}</div>{" "}
@@ -255,7 +255,6 @@ export default class HomePage extends Component {
             <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">{P.hero.stats[2].label}</div>{" "}
           </div>{" "}
         </div>{" "}
-        <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; line-height:1.5; color:#4A4F5C; margin:14px 0 0; max-width:460px; position:relative; z-index:1;">{P.hero.scopeNote}{" "}<a href="/methodology/">{P.hero.scopeLink.label}</a>.</p>{" "}
       </div>{" "}
 
       <div class="hero-engine">{this.props.engine}</div>{" "}
@@ -279,14 +278,15 @@ export default class HomePage extends Component {
     </div>{" "}
 
     <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap:0; align-items:start;">{" "}
-      <div class="arms-line" aria-hidden="true" style="position:absolute; top:26px; left:12.5%; width:75%; height:2px; background:repeating-linear-gradient(90deg, #C9C2B2 0 8px, transparent 8px 14px); z-index:0;"></div>{" "}
-      <div class="arms-dot" aria-hidden="true" style="position:absolute; top:22px; left:0; width:9px; height:9px; border-radius:50%; background:#8E2E24; box-shadow:0 0 10px 2px rgba(142,46,36,0.5); z-index:0; animation:travelDotA 9s linear infinite; animation-fill-mode:backwards;"></div>{" "}
-      <div class="arms-dot" aria-hidden="true" style="position:absolute; top:22px; left:0; width:9px; height:9px; border-radius:50%; background:#2F5D62; box-shadow:0 0 10px 2px rgba(47,93,98,0.5); z-index:0; animation:travelDotB 9s linear infinite; animation-delay:4.5s; animation-fill-mode:backwards;"></div>{" "}
+      <div class="arms-line" aria-hidden="true" style="position:absolute; top:38px; left:12.5%; width:75%; height:2px; background:repeating-linear-gradient(90deg, #C9C2B2 0 8px, transparent 8px 14px); z-index:0;"></div>{" "}
+      <div class="arms-dot" aria-hidden="true" style="position:absolute; top:34px; left:0; width:9px; height:9px; border-radius:50%; background:#8E2E24; box-shadow:0 0 10px 2px rgba(142,46,36,0.5); z-index:0; animation:travelDotA 9s linear infinite; animation-fill-mode:backwards;"></div>{" "}
+      <div class="arms-dot" aria-hidden="true" style="position:absolute; top:34px; left:0; width:9px; height:9px; border-radius:50%; background:#2F5D62; box-shadow:0 0 10px 2px rgba(47,93,98,0.5); z-index:0; animation:travelDotB 9s linear infinite; animation-delay:4.5s; animation-fill-mode:backwards;"></div>{" "}
       {(v.workCycle ?? []).map((wc, $index) => (<Fragment key={$index}>{" "}
-        <a href={wc?.href} style="text-decoration:none; color:#161A22; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; position:relative; z-index:1; padding:0 12px;">{" "}
-          <div style={`width:52px; height:52px; border-radius:50%; background:#EFEAE0; border:2px solid ${wc?.color ?? ""}; display:flex; align-items:center; justify-content:center; font-family:'Sora'; font-weight:800; font-size:18px; color:${wc?.color ?? ""}; transition:all 0.2s ease; animation:circlePulse 4.5s ease-in-out infinite; animation-delay:${wc?.pulseDelay ?? ""}s;`} class="hv-home-3">{wc?.num}</div>{" "}
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:16px; margin:0;">{wc?.name}</h3>{" "}
+        <a href={wc?.href} class="arm-step" style="text-decoration:none; color:#161A22; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; position:relative; z-index:1; padding:0 12px 10px;">{" "}
+          <div style={`width:76px; height:76px; border-radius:50%; background:#EFEAE0; border:2px solid ${wc?.color ?? ""}; display:flex; align-items:center; justify-content:center; font-family:'Sora'; font-weight:800; font-size:26px; color:${wc?.color ?? ""}; transition:all 0.2s ease; animation:circlePulse 4.5s ease-in-out infinite; animation-delay:${wc?.pulseDelay ?? ""}s;`} class="hv-home-3">{wc?.num}</div>{" "}
+          <h3 class="arm-step__name" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:17px; margin:0;">{wc?.name}</h3>{" "}
           <p style="font-size:13px; line-height:1.45; color:#4A4F5C; margin:0; max-width:180px;">{wc?.desc}</p>{" "}
+          <span class="arm-step__open" style={`color:${wc?.color ?? ""};`}>{P.arms.open}{" "}<span aria-hidden="true">→</span></span>{" "}
         </a>{" "}
       </Fragment>))}{" "}
     </div>{" "}
