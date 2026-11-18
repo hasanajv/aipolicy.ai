@@ -131,6 +131,7 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/sources(\/|$)/, rw('sources')],                  // incl. M4.10 suggested sources (decisions: administrators, checked in the route)
   [/^\/coverage(\/|$)/, rw('coverage')],               // M4.11 coverage matrix and population report: administrators only
   [/^\/entities(\/|$)/, rw('sources')],
+  [/^\/duplicates(\/|$)/, rw('sources')],                // M4.9 duplicate review: pairs limited to the person's datasets; deciding needs that dataset's edit right
   [/^\/evidence(\/|$)/, rw('sources')],
   [/^\/changes(\/|$)/, rw('sources')],                  // M4.8 change detection: suggestions limited to the person's datasets inside; run now: administrators
   [/^\/observatories(\/|$)/, rw('observatories')],

@@ -30,6 +30,7 @@ import { sourcesAdmin } from './sources.js';
 import { suggestionsAdmin } from './suggestions.js';
 import { coverageAdmin } from './coverage.js';
 import { entitiesAdmin, evidenceAdmin } from './entities.js';
+import { dedupAdmin } from './dedup.js';
 import { recordInfoAdmin, reviewAdmin, qualityAdmin } from './records.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
@@ -188,6 +189,10 @@ export function adminApi(deps: Deps) {
   app.use('/entities', requireArea('sources'));
   app.use('/entities/*', requireArea('sources'));
   app.route('/entities', entitiesAdmin(deps));
+  // M4.9 duplicate review across datasets and entities (pairs limited to the person's datasets inside)
+  app.use('/duplicates', requireArea('sources'));
+  app.use('/duplicates/*', requireArea('sources'));
+  app.route('/duplicates', dedupAdmin(deps));
   // M4.8 change detection: the same evidence-core area; suggestions limited to the person's datasets (checked inside)
   app.use('/changes', requireArea('sources'));
   app.use('/changes/*', requireArea('sources'));
