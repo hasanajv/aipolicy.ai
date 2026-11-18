@@ -17,6 +17,7 @@ import { snapshotDir } from './build-snapshot.js';
 import { insertSystems, updateSystems } from './store.js';
 import { automaticSourceIds } from './adapters/index.js';
 import type { RegisterRow } from './merge.js';
+import { recordVersion } from '../modules/publishing/versions.js';
 
 const sha = (b: Buffer) => crypto.createHash('sha256').update(b).digest('hex');
 const str = (v: unknown) => (v == null || v === '' ? null : typeof v === 'string' ? v : JSON.stringify(v));
@@ -97,6 +98,7 @@ export async function importSnapshot(db: Db, o: { dir?: string; force?: boolean;
         [JSON.stringify(snap.rows.map((r) => ({ id: r.id, possible_duplicate_of: r.possible_duplicate_of ?? null, workbook_id: r.workbook_id ?? null })))]);
     }
 
+    await recordVersion(tx, 'algo_systems', snap.rows.map((r) => r.id), { by: `Register snapshot import ${id}`, reason: `Imported from Register snapshot ${id}`, origin: 'algorithms.import' });   // M1.11
     // Coverage and landscape are research tables of the snapshot: replaced as a whole.
     await tx.query(`DELETE FROM algo_coverage`);
     position = 0;

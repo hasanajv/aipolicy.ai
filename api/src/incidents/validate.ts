@@ -2,6 +2,7 @@
 // A row with an error is skipped and reported; a row with warnings only is kept and the warnings are reported.
 // Nothing is guessed: an unknown code is an error (single-value fields) or dropped with a warning (lists).
 import crypto from 'node:crypto';
+import { ISO_PARTIAL_DATE, cleanText, httpUrl as sharedHttpUrl, partialDate } from '../modules/quality/validate.js';
 import { SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, EVIDENCE_GRADES, SOURCE_TYPES, RELATED_KINDS, CONFIDENCE, statusGroupOf, positionRequired, sanctionCounts, type EnumMap } from './constants.js';
 
 export interface CaseSource { url: string; title: string | null; publisher: string | null; type: string | null; date: string | null; language: string | null; retrieved_at: string | null; http_status: number | null;
@@ -24,25 +25,13 @@ interface Validation { case: CaseRow | null; errors: string[]; warnings: string[
 export const publicId = (key: string, length = 6) => `IM-${crypto.createHash('sha256').update(key).digest('hex').slice(0, length).toUpperCase()}`;
 export const slugOf = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
 export const words = (s: string | null | undefined) => (s ?? '').trim().split(/\s+/).filter(Boolean).length;
-export const ISO_DATE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
-export const httpUrl = (v: unknown): string | null => {
-  if (typeof v !== 'string') return null;
-  // http(s) only, and never with a user name or password in it (http://user:pw@host/ would be published as written).
-  try { const u = new URL(v.trim()); return (u.protocol === 'http:' || u.protocol === 'https:') && !u.username && !u.password ? u.toString() : null; } catch { return null; }
-};
-
-const str = (v: unknown): string | null => {
-  if (v == null) return null;
-  const s = (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim();
-  return s || null;
-};
+// Dates, addresses and text cleaning come from the shared validation library (M1.14), with the same rules as before:
+export const ISO_DATE = ISO_PARTIAL_DATE;
+/** http(s) only, and never with a user name or password in it (http://user:pw@host/ would be published as written). */
+export const httpUrl = (v: unknown): string | null => sharedHttpUrl(v);
+const str = cleanText;
 /** A date as the specification allows it: a year, a year and month, or a day. A full timestamp is cut to its day. */
-const date = (v: unknown): string | null => {
-  const s = str(v);
-  if (!s) return null;
-  const d = /^\d{4}-\d{2}-\d{2}[T ]/.test(s) ? s.slice(0, 10) : s;
-  return ISO_DATE.test(d) ? d : null;
-};
+const date = partialDate;
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null);
 const strings = (v: unknown): string[] => (Array.isArray(v) ? [...new Set(v.map(str).filter((x): x is string => !!x))] : typeof v === 'string' && v.trim() ? [v.trim()] : []);
 

@@ -7,6 +7,7 @@
 import type { Db } from '../db.js';
 import { TEXT_FIELDS, ARRAY_FIELDS, NUMBER_FIELDS, REQUIRED_FIELDS, FIELD_LABELS, LEGAL_STATUSES, FEED_SEEDS, DEFAULT_SETTINGS, statusGroupOf, positionRequired, labelOf, type IncidentSettings } from './constants.js';
 import { words, type CaseEvent, type CaseSource } from './validate.js';
+import { recordVersion } from '../modules/publishing/versions.js';
 
 export const PUBLISHED = `c.state = 'published'`;
 export const yearOf = (v: string | null | undefined) => (v && /^\d{4}/.test(v) ? Number(v.slice(0, 4)) : null);
@@ -43,6 +44,8 @@ export function diffFields(old: Record<string, unknown>, patch: Record<string, u
 export async function addHistory(db: Db, caseId: string, actor: string, action: string, fields: FieldDiff[] = [], note: string | null = null) {
   const short = (v: unknown) => (typeof v === 'string' && v.length > 1500 ? `${v.slice(0, 1500)} […]` : v);
   await db.query(`INSERT INTO im_history (case_id, actor, action, fields, note) VALUES ($1,$2,$3,$4::jsonb,$5)`, [caseId, actor, action, JSON.stringify(fields.map((f) => ({ field: f.field, from: short(f.from), to: short(f.to) }))), note]);
+  // Every change of a case writes a history line after the change itself: the shared record version (M1.11) is taken here.
+  await recordVersion(db, 'im_cases', caseId, { by: actor, reason: note ?? action.replace(/_/g, ' '), origin: `incidents.${action}` });
 }
 /** `baseline`: an "added" line written when the IMPORT publishes a case: part of the first dataset, left out of the public list of changes by default. */
 export async function addChange(db: Db, caseId: string, change: 'added' | 'updated' | 'status_changed' | 'corrected' | 'withdrawn', note: string | null, by: string, baseline = false) {

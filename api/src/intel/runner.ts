@@ -12,9 +12,16 @@ import { canonical } from './fetch.js';
 import { syncHubSources } from './sources.js';
 import { discoverCountry, promoteDomains, syncSearchSources } from './discovery.js';
 import { importExternal } from './oecd.js';
+import { leaseHeartbeat } from '../modules/jobs/queue.js';
 import { newsCrawl, newsCycle, newsWrite, newsResearch, newsDiscover } from '../news/jobs.js';
 
 async function runOne(db: Db, ai: Ai | null, job: Job, fetcher: Fetcher = fetch) {
+  // A long job (an OECD import, a big crawl) keeps its lease alive while it works (M4.1); a dead worker stops beating
+  // and the lease expires, so the job is reclaimed.
+  const hb = job.claim_token ? leaseHeartbeat(db, { id: job.id, claim_token: job.claim_token, lease_minutes: job.lease_minutes ?? 20 }) : null;
+  try { return await runOneInner(db, ai, job, fetcher); } finally { await hb?.stop(); }
+}
+async function runOneInner(db: Db, ai: Ai | null, job: Job, fetcher: Fetcher) {
   try {
     let stats: any;
     switch (job.type) {

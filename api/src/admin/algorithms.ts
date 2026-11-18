@@ -11,6 +11,7 @@ import { REGISTER_JOB, queueRefresh, type RunRow } from '../algorithms/refresh.j
 import { currentSnapshot } from '../algorithms/store.js';
 import { automaticSourceIds } from '../algorithms/adapters/index.js';
 import { kindLabel } from '../algorithms/constants.js';
+import { recordVersion } from '../modules/publishing/versions.js';
 
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
 const RUN = `id::int AS id, period, trigger, status, only_sources, snapshot, requested_by, requested_at, started_at, finished_at, stats, sources, log, error`;
@@ -111,6 +112,7 @@ export function algorithmsAdmin(deps: Deps) {
     const r = SYS.test(id) ? (await db.query<any>(`UPDATE algo_systems SET hidden_at = now(), hidden_by = $2, hidden_reason = $3 WHERE id = $1 AND hidden_at IS NULL RETURNING id, name_original`, [id, s.name, b.data.reason])).rows[0] : null;
     if (!r) return c.json({ error: (await db.query(`SELECT 1 FROM algo_systems WHERE id = $1`, [id])).rows.length ? 'already_hidden' : 'not_found' }, (await db.query(`SELECT 1 FROM algo_systems WHERE id = $1`, [id])).rows.length ? 409 : 404);
     await db.query(`INSERT INTO algo_admin_log (system_id, actor, action, note) VALUES ($1,$2,'hidden',$3)`, [id, s.name, b.data.reason]);
+    await recordVersion(db, 'algo_systems', id, { by: s.name, reason: b.data.reason, origin: 'admin.register' });   // M1.11
     await dropWorkbook();
     await audit(deps, s, 'hid an entry of the Global Algorithm Register from the public site', id, { name: r.name_original, reason: b.data.reason });
     return c.json({ ok: true, hidden: true });
@@ -122,6 +124,7 @@ export function algorithmsAdmin(deps: Deps) {
     const r = SYS.test(id) ? (await db.query<any>(`UPDATE algo_systems SET hidden_at = NULL, hidden_by = NULL, hidden_reason = NULL WHERE id = $1 AND hidden_at IS NOT NULL RETURNING id, name_original`, [id])).rows[0] : null;
     if (!r) return c.json({ error: 'not_found' }, 404);
     await db.query(`INSERT INTO algo_admin_log (system_id, actor, action, note) VALUES ($1,$2,'unhidden',$3)`, [id, s.name, b.data.reason ?? null]);
+    await recordVersion(db, 'algo_systems', id, { by: s.name, reason: b.data.reason ?? 'Unhidden', origin: 'admin.register' });   // M1.11
     await dropWorkbook();
     await audit(deps, s, 'made a hidden entry of the Global Algorithm Register public again', id, { name: r.name_original });
     return c.json({ ok: true, hidden: false });
@@ -133,6 +136,7 @@ export function algorithmsAdmin(deps: Deps) {
     const r = SYS.test(id) ? (await db.query<any>(`UPDATE algo_systems SET internal_note = $2 WHERE id = $1 RETURNING id`, [id, b.data.note || null])).rows[0] : null;
     if (!r) return c.json({ error: 'not_found' }, 404);
     await db.query(`INSERT INTO algo_admin_log (system_id, actor, action, note) VALUES ($1,$2,'note',$3)`, [id, s.name, b.data.note || '(note removed)']);
+    await recordVersion(db, 'algo_systems', id, { by: s.name, reason: 'Internal note changed', origin: 'admin.register' });   // M1.11
     await audit(deps, s, 'changed the internal note of an entry of the Global Algorithm Register', id);
     return c.json({ ok: true });
   });

@@ -8,6 +8,7 @@
 import type { Db } from '../db.js';
 import { DEVELOPMENT_CATEGORIES, LEGAL_STATUSES, statusesFor, type Kind } from './taxonomy.js';
 import { enqueue } from './queue.js';
+import { recordVersion } from '../modules/publishing/versions.js';
 
 export const EDITABLE = ['kind', 'subtype', 'country', 'institution_id', 'title', 'original_title', 'original_language', 'title_machine_translated', 'status', 'ai_relation', 'binding',
   'announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on', 'scope', 'regulated_entities', 'technologies', 'risk_classification',
@@ -40,6 +41,7 @@ async function writeVersion(db: Db, id: string, changes: { field: string; from: 
   const snap = await snapshot(db, id);
   await db.query(`INSERT INTO intel_record_versions (record_id, version, snapshot, changes, reason, evidence_ids, proposal_id, actor, verification) VALUES ($1,$2,$3::jsonb,$4::jsonb,$5,$6,$7,$8,$9)`,
     [id, snap.version, JSON.stringify(snap), JSON.stringify(changes), o.reason, o.evidenceIds ?? [], o.proposalId ?? null, o.actor, o.verification ?? null]);
+  await recordVersion(db, 'intel_records', id, { by: o.actor, reason: o.reason, origin: 'intel.records' });   // shared record versions (M1.11)
 }
 
 function clean(patch: Record<string, unknown>) {
@@ -89,6 +91,7 @@ async function findOrCreateInstitution(db: Db, country: string | null, inst: { n
   const { rows } = await db.query<{ id: string }>(`INSERT INTO intel_institutions (country, name, original_name, type, state, created_by, last_verified_at, verified_by, published_at)
     VALUES ($1,$2,$3,$4,$5,$6,CASE WHEN $7 THEN now() END,CASE WHEN $7 THEN $6 END,CASE WHEN $7 THEN now() END) RETURNING id`,
     [country, inst.name, inst.original_name ?? null, inst.type ?? 'other', verified ? 'published' : 'awaiting_verification', actor, verified]);
+  await recordVersion(db, 'intel_institutions', rows[0]!.id, { by: actor, reason: 'Created with a record that names it', origin: 'intel.findOrCreateInstitution' });
   return rows[0]!.id;
 }
 
@@ -175,6 +178,8 @@ export async function applyProposal(outer: Db, proposalId: string, o: { actor: s
   if (p.document_id) await db.query(`UPDATE intel_documents SET state = $2, record_id = coalesce(record_id, $3) WHERE id = $1 AND NOT EXISTS (SELECT 1 FROM intel_proposals x WHERE x.document_id = $1 AND x.status = 'pending')`, [p.document_id, publish ? 'published' : 'verified', p.target_type === 'record' ? targetId : null]);
   // A record verified from a page an external database (e.g. OECD STIP Compass) pointed to is linked back to that entry.
   if (p.document_id && p.target_type === 'record') await db.query(`UPDATE intel_external_refs SET record_id = coalesce(record_id, $2) WHERE id = (SELECT external_ref_id FROM intel_documents WHERE id = $1)`, [p.document_id, targetId]);
+  // Shared record versions (M1.11): the record or institution as it stands after the approval (publication, verification outcome).
+  await recordVersion(db, p.target_type === 'institution' ? 'intel_institutions' : 'intel_records', targetId, { by: o.actor, reason: o.note || (o.automatic ? 'Approved by the automatic rules' : 'Approved proposal'), origin: 'intel.applyProposal' });
   return targetId;
   });
 }

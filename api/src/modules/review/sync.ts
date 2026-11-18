@@ -1,0 +1,140 @@
+// Unified review tasks, read view (M1.12; docs/REVIEW-TASKS.md; migration 053).
+//
+// Every existing review queue is mirrored into rev_tasks by one idempotent step: an open item gets (or keeps) its task,
+// a changed item updates it, an item that left its queue is marked resolved (and reopened if it comes back). The native
+// queues stay authoritative and decisions are still taken in their own screens, to which each task links; nothing here
+// approves, rejects or publishes anything (that is M6.2, through the modules' own decision functions).
+//
+// Queues and their automation class (brief §18: A automatable, B AI-assisted and human-approved, C human decision):
+//   hub_proposal        intel_proposals pending / needs research          Law & Standards   hub         B (high risk: new legal instrument,
+//                       change of status or legal dates, sources disagree — the brief's mandatory human review)
+//   hub_source          intel_source_suggestions pending                  Law & Standards   hub         C (trusting a source)
+//   incident_case       im_cases candidate / in review (held = high)      Incident Map      reports     C (new incidents)
+//   incident_candidate  im_candidates new (monthly intake)                Incident Map      reports     B
+//   entity_duplicate    ent_match_candidates open / deferred              Entities          sources     B (organisation matching)
+//   registry_reports    reports received / screening / triage — ONE COUNT-ONLY TASK; no content, reference or date copied   reports  C
+//   advisory_approval   engagements at the approval stage                 Advisory          advisory    C
+//   advisory_independence engagements whose independence check is held — administrators only   advisory  C
+//   lab_approval        experiments submitted for review (four-eyes)      Research Lab      experiments C (protocol approval)
+//   news_draft          news_stories awaiting verification               AIPolicy News     news        B (news drafting)
+//   weekly_edition      newsletter_editions awaiting approval / blocked   AIPolicy Weekly   newsletter  B
+// The Algorithm Register has no request queue for hiding entries (hide/unhide is an immediate admin action), so there
+// is nothing to mirror for it.
+//
+// Reads the legacy tables in SQL only (rule R4); the sealed Registry and Advisory tables are only counted or reduced to
+// non-confidential fields (no client names, no report data).
+import crypto from 'node:crypto';
+import type { Db } from '../../db.js';
+
+export interface QueueDef {
+  queue: string; label: string; dataset: string; area: string; legacy_table: string;
+  /** Columns: legacy_id, subject_type, subject_id, kind, title, item_count, automation_class, priority, risk, reasons, state, native_state, assignee, link, opened_at, admin_only */
+  select: string;
+  /** The native open count the mirror must equal (items, or for count-only queues the count carried by the task). */
+  native: string;
+}
+export const QUEUES: QueueDef[] = [
+  { queue: 'hub_proposal', label: 'Law & Standards proposals (Verify)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_proposals',
+    select: `SELECT p.id::text AS legacy_id, CASE WHEN p.target_type = 'institution' THEN 'intel_institutions' ELSE 'intel_records' END AS subject_type, p.target_id::text AS subject_id,
+      CASE WHEN p.action = 'create' THEN 'new_record' ELSE 'update' END AS kind, coalesce(nullif(p.title, ''), p.fields->>'title', p.fields->>'name', 'Proposal') AS title, 1 AS item_count,
+      'B' AS automation_class, CASE WHEN p.impact = 'high' THEN 2 WHEN p.confidence = 'low' THEN 3 ELSE 5 END AS priority,
+      CASE WHEN p.impact = 'high' OR EXISTS (SELECT 1 FROM unnest(p.review_reasons) x WHERE x IN ('New legal instrument', 'Change of status', 'Change to legal dates or bindingness') OR x LIKE 'Sources disagree%') THEN 'high' ELSE 'normal' END AS risk,
+      coalesce(p.review_reasons, '{}') AS reasons, CASE WHEN p.status = 'needs_research' THEN 'needs_evidence' ELSE 'open' END AS state, p.status AS native_state, NULL::text AS assignee,
+      '#/hub/verify/' || p.id AS link, p.created_at AS opened_at, false AS admin_only
+      FROM intel_proposals p WHERE p.status IN ('pending','needs_research')`,
+    native: `SELECT count(*)::int AS n FROM intel_proposals WHERE status IN ('pending','needs_research')` },
+  { queue: 'hub_source', label: 'Suggested sources (Law & Standards)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_source_suggestions',
+    select: `SELECT s.id::text, NULL::text, NULL::text, 'source_trust', coalesce(s.name, s.domain), 1, 'C', 6, 'normal', ARRAY[s.reason, 'seen ' || s.seen || ' time(s)'], 'open', s.status, NULL::text,
+      '#/hub/sources?tab=suggestions', s.created_at, false FROM intel_source_suggestions s WHERE s.status = 'pending'`,
+    native: `SELECT count(*)::int AS n FROM intel_source_suggestions WHERE status = 'pending'` },
+  { queue: 'incident_case', label: 'Incident Map cases in review', dataset: 'incident-map', area: 'reports', legacy_table: 'im_cases',
+    select: `SELECT c.id, 'im_cases', c.id, CASE WHEN c.hold_reason IS NOT NULL THEN 'held' WHEN c.state = 'candidate' THEN 'candidate' ELSE 'editorial_review' END, c.title, 1, 'C',
+      CASE WHEN c.hold_reason IS NOT NULL THEN 2 WHEN c.state = 'in_review' THEN 3 ELSE 6 END, CASE WHEN c.hold_reason IS NOT NULL THEN 'high' ELSE 'normal' END,
+      array_remove(ARRAY[CASE WHEN c.hold_reason IS NOT NULL THEN 'Held for editorial decision' END, CASE WHEN c.import_pending IS NOT NULL THEN 'Import changes waiting' END, CASE WHEN c.state = 'candidate' THEN 'Started, not yet sent to review' END], NULL),
+      'open', c.state || CASE WHEN c.hold_reason IS NOT NULL THEN ' (held)' ELSE '' END, NULL::text, '#/incident-map/case/' || c.id, coalesce(c.imported_at, c.created_at), false
+      FROM im_cases c WHERE c.state IN ('candidate','in_review')`,
+    native: `SELECT count(*)::int AS n FROM im_cases WHERE state IN ('candidate','in_review')` },
+  { queue: 'incident_candidate', label: 'Incident Map intake candidates', dataset: 'incident-map', area: 'reports', legacy_table: 'im_candidates',
+    select: `SELECT k.id::text, NULL::text, NULL::text, 'candidate', coalesce(k.title, k.url), 1, 'B', 7, 'normal', coalesce(k.matched_keywords, '{}'), 'open', k.state, NULL::text,
+      '#/incident-map/candidates', k.fetched_at, false FROM im_candidates k WHERE k.state = 'new'`,
+    native: `SELECT count(*)::int AS n FROM im_candidates WHERE state = 'new'` },
+  { queue: 'entity_duplicate', label: 'Entity duplicate review', dataset: 'entities', area: 'sources', legacy_table: 'ent_match_candidates',
+    select: `SELECT m.id::text, 'ent_entities', m.left_id, 'duplicate', coalesce(l.name, m.left_id) || ' / ' || coalesce(r.name, m.right_id), 1, 'B',
+      CASE WHEN m.score >= 0.95 THEN 4 ELSE 6 END, 'normal', ARRAY(SELECT jsonb_object_keys(CASE WHEN jsonb_typeof(m.signals) = 'object' THEN m.signals ELSE '{}'::jsonb END)),
+      CASE WHEN m.state = 'deferred' THEN 'deferred' ELSE 'open' END, m.state, NULL::text, '#/entity-review', m.created_at, false
+      FROM ent_match_candidates m LEFT JOIN ent_entities l ON l.id = m.left_id LEFT JOIN ent_entities r ON r.id = m.right_id WHERE m.state IN ('open','deferred')`,
+    native: `SELECT count(*)::int AS n FROM ent_match_candidates WHERE state IN ('open','deferred')` },
+  // Count and link only: the number of reports waiting, nothing about any report.
+  { queue: 'registry_reports', label: 'Bias Registry reports awaiting triage', dataset: 'bias-registry', area: 'reports', legacy_table: 'reports',
+    select: `SELECT 'awaiting_triage', NULL::text, NULL::text, 'triage', 'Bias Registry reports awaiting triage', n, 'C', 2, 'high', '{}'::text[], 'open', 'received/screening/triage', NULL::text,
+      '#/reports', NULL::timestamptz, false FROM (SELECT count(*)::int AS n FROM reports WHERE status IN ('received','screening','triage')) x WHERE n > 0`,
+    native: `SELECT count(*)::int AS n FROM reports WHERE status IN ('received','screening','triage')` },
+  // No client name or contact: the service and the stage only.
+  { queue: 'advisory_approval', label: 'Advisory approvals pending', dataset: 'advisory', area: 'advisory', legacy_table: 'engagements',
+    select: `SELECT e.id::text, NULL::text, NULL::text, 'approval', 'Engagement awaiting approval (' || replace(coalesce(e.service, 'service not set'), '_', ' ') || ')', 1, 'C', 3, 'normal',
+      ARRAY['Proposal approval by an administrator'], CASE WHEN o.name IS NOT NULL THEN 'assigned' ELSE 'open' END, e.stage, o.name, '#/engagements/' || e.id, e.updated_at, false
+      FROM engagements e LEFT JOIN staff_users o ON o.id = e.owner_id WHERE e.stage = 'approval'`,
+    native: `SELECT count(*)::int AS n FROM engagements WHERE stage = 'approval'` },
+  { queue: 'advisory_independence', label: 'Advisory independence holds (administrators)', dataset: 'advisory', area: 'advisory', legacy_table: 'engagements:independence',
+    select: `SELECT e.id::text, NULL::text, NULL::text, 'independence', 'Independence review needed', 1, 'C', 1, 'high', ARRAY['Firewall check held the engagement'], 'open', 'held', NULL::text,
+      '#/engagements/' || e.id, e.updated_at, true FROM engagements e WHERE e.independence = 'held' AND e.stage NOT IN ('closed')`,
+    native: `SELECT count(*)::int AS n FROM engagements WHERE independence = 'held' AND stage NOT IN ('closed')` },
+  { queue: 'lab_approval', label: 'Research Lab approvals pending', dataset: 'research-lab', area: 'experiments', legacy_table: 'experiments',
+    select: `SELECT x.id::text, NULL::text, NULL::text, 'approval', x.title, 1, 'C', 3, 'normal', array_remove(ARRAY['Second-person approval of the pre-registered plan', CASE WHEN x.submitted_by IS NOT NULL THEN 'submitted by ' || x.submitted_by END], NULL),
+      'open', x.status, NULL::text, '#/experiments/' || x.id, x.updated_at, false FROM experiments x WHERE x.status = 'review'`,
+    native: `SELECT count(*)::int AS n FROM experiments WHERE status = 'review'` },
+  { queue: 'news_draft', label: 'AIPolicy News drafts awaiting the editor', dataset: 'news', area: 'news', legacy_table: 'news_stories',
+    select: `SELECT s.id::text, NULL::text, NULL::text, 'editorial_review', coalesce(s.headline, 'Untitled draft'), 1, 'B', CASE WHEN s.breaking THEN 2 ELSE 5 END,
+      CASE WHEN coalesce(array_length(s.review_reasons, 1), 0) > 0 THEN 'high' ELSE 'normal' END, coalesce(s.review_reasons, '{}'), 'open', s.status, NULL::text,
+      '#/aipolicy-news/articles/' || s.id, coalesce(s.generated_at, s.drafted_at, s.first_seen_at), false FROM news_stories s WHERE s.status = 'awaiting_verification'`,
+    native: `SELECT count(*)::int AS n FROM news_stories WHERE status = 'awaiting_verification'` },
+  { queue: 'weekly_edition', label: 'AIPolicy Weekly editions awaiting approval', dataset: 'weekly', area: 'newsletter', legacy_table: 'newsletter_editions',
+    select: `SELECT e.id::text, NULL::text, NULL::text, 'approval', 'AIPolicy Weekly no. ' || e.number || ' (' || e.language || ')', 1, 'B', CASE WHEN e.status = 'blocked' THEN 2 ELSE 3 END,
+      CASE WHEN e.status = 'blocked' THEN 'high' ELSE 'normal' END, array_remove(ARRAY[CASE WHEN e.status = 'blocked' THEN coalesce('Blocked: ' || e.block_reason, 'Blocked by a check') END, 'Approval of one exact version'], NULL),
+      'open', e.status, NULL::text, '#/newsletter/' || e.id, e.updated_at, false FROM newsletter_editions e WHERE e.status IN ('awaiting_approval','blocked')`,
+    native: `SELECT count(*)::int AS n FROM newsletter_editions WHERE status IN ('awaiting_approval','blocked')` },
+];
+
+const COLS = ['legacy_id', 'subject_type', 'subject_id', 'kind', 'title', 'item_count', 'automation_class', 'priority', 'risk', 'reasons', 'state', 'native_state', 'assignee', 'link', 'opened_at', 'admin_only'] as const;
+
+export interface ReviewReconciliation { check: string; expected: number; actual: number; ok: boolean }
+export class ReviewReconciliationError extends Error {
+  constructor(public readonly reconciliation: ReviewReconciliation[]) { super(`review reconciliation failed: ${reconciliation.filter((r) => !r.ok).map((r) => r.check).join(', ')}`); }
+}
+
+/** Mirror every queue. One transaction; a mismatch between a mirrored and a native count rolls it back. */
+export async function syncReview(outer: Db, by = 'review-sync') {
+  return outer.transaction(async (db) => {
+    const stats: Record<string, { open: number; created: number; updated: number; resolved: number; reopened: number }> = {};
+    const rec: ReviewReconciliation[] = [];
+    for (const q of QUEUES) {
+      const rows = (await db.query<any>(`SELECT * FROM (${q.select}) AS x(${COLS.join(', ')})`)).rows;
+      const st = (stats[q.queue] = { open: rows.length, created: 0, updated: 0, resolved: 0, reopened: 0 });
+      const seen: string[] = [];
+      for (const r of rows) {
+        const hash = crypto.createHash('md5').update(JSON.stringify(COLS.map((c) => (r[c] instanceof Date ? r[c].toISOString() : r[c] ?? null)))).digest('hex');
+        seen.push(String(r.legacy_id));
+        const cur = (await db.query<any>(`SELECT id, content_hash, state FROM rev_tasks WHERE legacy_table = $1 AND legacy_id = $2`, [q.legacy_table, String(r.legacy_id)])).rows[0];
+        const vals = [q.queue, q.dataset, q.area, r.admin_only, r.subject_type, r.subject_id, r.kind, String(r.title).slice(0, 400), r.item_count, r.automation_class, r.priority, r.risk, r.reasons ?? [],
+          r.state, r.native_state, r.assignee, r.link, r.opened_at, q.legacy_table, String(r.legacy_id), hash];
+        if (!cur) {
+          await db.query(`INSERT INTO rev_tasks (queue, dataset, area, admin_only, subject_type, subject_id, kind, title, item_count, automation_class, priority, risk, reasons, state, native_state, assignee, link, opened_at, legacy_table, legacy_id, content_hash)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::text[],$14,$15,$16,$17,$18,$19,$20,$21)`, vals);
+          st.created++;
+        } else if (cur.content_hash !== hash || cur.state === 'resolved') {
+          if (cur.state === 'resolved') st.reopened++; else st.updated++;
+          await db.query(`UPDATE rev_tasks SET queue = $1, dataset = $2, area = $3, admin_only = $4, subject_type = $5, subject_id = $6, kind = $7, title = $8, item_count = $9, automation_class = $10, priority = $11, risk = $12,
+            reasons = $13::text[], state = $14, native_state = $15, assignee = $16, link = $17, opened_at = $18, content_hash = $21, synced_at = now(), resolved_at = NULL WHERE legacy_table = $19 AND legacy_id = $20`, vals);
+        }
+      }
+      st.resolved = (await db.query(`UPDATE rev_tasks SET state = 'resolved', resolved_at = now(), synced_at = now() WHERE legacy_table = $1 AND state <> 'resolved' AND NOT (legacy_id = ANY($2::text[])) RETURNING id`,
+        [q.legacy_table, seen])).rows.length;
+      const native = Number((await db.query<{ n: number }>(q.native)).rows[0]!.n);
+      const mirrored = Number((await db.query<{ n: number }>(`SELECT coalesce(sum(item_count), 0)::int AS n FROM rev_tasks WHERE legacy_table = $1 AND state <> 'resolved'`, [q.legacy_table])).rows[0]!.n);
+      rec.push({ check: `${q.queue}: open items mirrored = native open items`, expected: native, actual: mirrored, ok: native === mirrored });
+    }
+    if (rec.some((r) => !r.ok)) throw new ReviewReconciliationError(rec);
+    await db.query(`INSERT INTO settings (key, value) VALUES ('review.last_sync', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify({ at: new Date().toISOString(), by })]);
+    return { stats, reconciliation: rec };
+  });
+}

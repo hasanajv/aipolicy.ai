@@ -45,7 +45,11 @@
     "check:boundaries": "node scripts/check-boundaries.mjs",
     "sources:sync": "tsx src/jobs/sources-sync.ts",
     "entities:sync": "tsx src/jobs/entities-sync.ts",
-    "evidence:sync": "tsx src/jobs/evidence-sync.ts"
+    "evidence:sync": "tsx src/jobs/evidence-sync.ts",
+    "verification:sync": "tsx src/jobs/verification-sync.ts",
+    "versions:sync": "tsx src/jobs/versions-sync.ts",
+    "review:sync": "tsx src/jobs/review-sync.ts",
+    "quality:report": "tsx src/jobs/quality-report.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

@@ -46,8 +46,11 @@ import Register from './pages/intel/Register.jsx';
 import Archive from './pages/intel/Archive.jsx';
 import AllSources, { SourceDetail as RegistrySourceDetail } from './pages/core/Sources.jsx';
 import Datasets from './pages/core/Datasets.jsx';
+import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
 import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
+import Review from './pages/core/Review.jsx';
+import Quality from './pages/core/Quality.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
 
 // Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
@@ -60,13 +63,13 @@ function useRoute() {
 
 // The menu: one item per area of work (see sections.jsx). Each person sees the areas their role covers.
 const NAV = [
-  { group: null, items: ['home', 'audience'] },
+  { group: null, items: ['home', 'review', 'audience'] },
   { group: 'Publishing', items: ['news', 'newsletter'] },
   { group: 'Evidence', items: ['reports', 'research', 'hub', 'sources'] },
   { group: 'Organisation', items: ['advisory', 'enquiries', 'settings'] },
 ];
 const navItem = (key) => key === 'home' ? { key, href: '#/', icon: 'home', label: 'Home', areas: ['dashboard'] }
-  : { key, ...SECTIONS[key], areas: SECTIONS[key].tabs.length ? SECTIONS[key].tabs.map((t) => t.area) : [{ news: 'news', enquiries: 'enquiries', audience: 'audience' }[key]] };
+  : { key, ...SECTIONS[key], areas: SECTIONS[key].tabs.length ? SECTIONS[key].tabs.map((t) => t.area) : [{ news: 'news', enquiries: 'enquiries', audience: 'audience', review: 'dashboard' }[key]] };
 
 /** If one page fails, show a calm message for that page; the menu and the rest of the panel keep working. */
 class PageGuard extends Component {
@@ -289,6 +292,7 @@ function App() {
   else if (top === 'briefings') { location.replace(id ? `#/newsletter/${id}` : '#/newsletter'); page = null; }   // older links
   else if (top === 'audience') page = can('audience') ? <Audience /> : <NotAllowed />;
   else if (top === 'automation') page = can('automation') ? <Automation /> : <NotAllowed />;
+  else if (top === 'jobs') { const [, , , a, b] = route.split('/'); page = !can('jobs') ? <NotAllowed /> : id === 'run' && a && b ? <AutomationRun key={b} table={a} id={decodeURIComponent(b)} /> : id && a ? <AutomationJob key={`${id}/${a}`} kind={id} name={decodeURIComponent(a)} /> : <Jobs />; }
   else if (top === 'databases') page = can('automation') ? <Databases /> : <NotAllowed />;
   else if (top === 'incident-map') page = can('reports') ? <IncidentArea sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;
   else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : <HubPage sub={id} item={route.split('/')[3]} me={me} />;
@@ -300,6 +304,8 @@ function App() {
   else if (top === 'entities') page = !can('sources') ? <NotAllowed /> : id ? <EntityDetail key={id} id={decodeURIComponent(id)} /> : <Entities />;
   else if (top === 'entity-review') page = can('sources') ? <EntityReview /> : <NotAllowed />;
   else if (top === 'evidence') page = !can('sources') ? <NotAllowed /> : id ? <EvidenceDocument key={id} id={decodeURIComponent(id)} /> : <Evidence />;
+  else if (top === 'review') page = <Review />;
+  else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
   else if (top === 'activity') page = can('activity') ? <Activity me={me} /> : <NotAllowed />;

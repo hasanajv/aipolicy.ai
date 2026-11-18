@@ -20,10 +20,11 @@ import { fetchDoc, extract, sha256 } from './fetch.js';
 import { KINDS, ALL_SUBTYPES, ALL_STATUSES, SECTORS, THEMES, DEVELOPMENT_CATEGORIES, INSTITUTION_TYPES, LEGAL_STATUSES, mentionsAi, guessLanguage, statusesFor, SUBTYPES } from './taxonomy.js';
 import { applyProposal, autoRules, passesAutoRules } from './records.js';
 import { enqueue, log, type Job } from './queue.js';
+import { DATE_SHAPE } from '../modules/quality/validate.js';
 
 const MAX_INPUT = 60_000;
 const nstr = (n: number) => z.string().max(n).nullable();
-const date = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/).nullable();
+const date = z.string().regex(DATE_SHAPE).nullable();   // the shared date shape (modules/quality, M1.14)
 const YN = z.enum(['yes', 'no', 'unknown']);
 const REL_TYPES = ['amends', 'implements', 'replaces', 'supersedes', 'refers_to', 'implements_agreement', 'updates', 'consultation_for', 'enforces', 'interprets', 'related'] as const;
 const FACT_FIELDS = ['status', 'binding', 'announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on', 'institution',
@@ -123,7 +124,7 @@ export function checkRecord(r: ExtractedRecord, text: string): Checked {
   }
   const MK: Record<string, string> = { application: 'applicability', applicable: 'applicability', entry_into_force: 'entry_into_force', in_force: 'entry_into_force', deadline: 'compliance_deadline', consultation: 'consultation_close' };
   const milestones = r.milestones.map((m) => ({ ...m, kind: MK[m.kind] ?? m.kind })).filter((m) => {
-    const ok = quoteIn(m.quote, text) && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(m.due_on) && sameNum(m.quote, m.due_on);
+    const ok = quoteIn(m.quote, text) && DATE_SHAPE.test(m.due_on) && sameNum(m.quote, m.due_on);
     if (!ok) dropped.push({ field: `milestone: ${m.title}`, why: 'quote missing or does not contain the date' });
     return ok;
   });

@@ -16,11 +16,12 @@ import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
 import { SECTORS, THEMES, slugOf } from './taxonomy.js';
 import { sameInstitution, titleSimilarity } from './process.js';
+import { DATE_SHAPE } from '../modules/quality/validate.js';
 
 export const SNAPSHOT_ID = '2026-11';
 export const SNAPSHOT_REASON = `From the ${SNAPSHOT_ID} research snapshot, not verified against the primary text`;
 const ACTOR = `research snapshot ${SNAPSHOT_ID}`;
-const DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/;
+const DATE = DATE_SHAPE;   // the shared date shape (modules/quality, M1.14)
 
 // ---------------------------------------------------------------- vocabulary (snapshot value → Hub value)
 // instrument_type → kind and subtype. `note` is set where the Hub has no exact equivalent.

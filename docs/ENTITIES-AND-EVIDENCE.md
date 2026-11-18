@@ -159,7 +159,7 @@ The mapping tables are in `src/modules/evidence/vocab.ts`.
 | `classification_confidence` | Register `*_basis`: `source_field` → stated by source, `rule` → keyword rule |
 | `human_review` | evidence `human_verified` + `verified_by` (a snapshot publication → bulk-published, not individually reviewed); incident case `published_by` (`import (preview)` → bulk); the manual verification lead → individually reviewed; otherwise not reviewed |
 
-Record-level dimensions (completeness, current status) and their public wording come with M1.9/M1.10.
+Record-level dimensions (completeness, current status and the others per record) are in `docs/VERIFICATION-DIMENSIONS.md` (M1.9); their public wording comes with M1.10.
 
 ### 5.3 Changes and history
 
@@ -228,8 +228,8 @@ Reconciliation: every check passed (902/902 evidence rows, 492/492 sources, 1,03
   then. Co-mention is not a relationship.
 * Canonical AI systems (`SYS`) over Register entries: M2.8. Typed links from dataset rows (`entity_id`,
   `authority_entity_id`, …) and `src_sources.publisher_entity` values: filled when each dataset switches (M2.x).
-* Review items live in `ent_match_candidates`; mirroring them into the unified review queue `rev_tasks` comes with M1.12.
-* Record-level verification dimensions, their public wording and the sealed Registry table: M1.9/M1.10.
+* Review items live in `ent_match_candidates`; since M1.12 they are also mirrored into the unified review list (`rev_tasks`, `docs/REVIEW-TASKS.md`); decisions stay on the Duplicate review page.
+* Record-level verification dimensions are derived since M1.9 (`docs/VERIFICATION-DIMENSIONS.md`); their public wording is M1.10; the sealed Registry table is not built.
 * `intel_source_checks.sha256` / `algo_files` are linked to documents through `doc_versions`; moving raw downloads to
   content-addressed storage (`storage_path`) comes with the connector framework (M4.x).
 * Documents are linked to a registry source only where the dataset states it (Register); matching other documents to

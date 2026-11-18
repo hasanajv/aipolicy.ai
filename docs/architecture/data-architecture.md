@@ -281,6 +281,19 @@ CREATE UNIQUE INDEX ev_verification_current_idx ON ev_verification (subject_type
 Public display: each record page shows the dimensions as separate labelled lines (never a single score, never colour
 alone). The **wording** of these public labels needs the owner's approval (migration-plan M1.9).
 
+**Implemented (18 Nov 2026, M1.9, migration `048_verification_dimensions.sql`; `docs/VERIFICATION-DIMENSIONS.md`).**
+Differences, all deliberate: rows exist for **published** records of the four public datasets only (`subject_type` ∈
+intel_records, intel_institutions, im_cases, algo_systems); columns `basis` (the rule in words), `detail` (e.g. missing
+fields), `native` (the dataset's labels, verbatim), `value_hash` (an unchanged derivation keeps its row) and
+`superseded_at` instead of an `evidence` column; a CHECK constraint holds each dimension's vocabulary. Every dimension
+also accepts `not_recorded`; `current_status` has the extra values `not_confirmed` (checked, status not confirmed) and
+`stated_as_of:<date>` (the status as the source stated it on that date, not re-confirmed — Incident Map `status_as_of`,
+Register last retrieval), so that "confirmed" is only used where a check confirmed it. The sealed
+`registry_verification` table is not built (the Bias Registry's report coding is not one of the four datasets).
+Incident Map source authority comes from the source **type** (court, regulator, official report, legislative record →
+tier 1; study, press, NGO → 3; operator statement → 4). Register classification confidence is stored per record (the
+weakest coded field), 9,821 × 8 rows, rather than a lazy view.
+
 ### 6.2 One authority scale
 
 `authority_tier` 1–4 (host-based, the verification engine's existing scale) becomes the platform scale. The existing
@@ -385,6 +398,15 @@ distributed→published; `research_outputs.published_at` not null and classifica
 
 A `pub_events` table records each transition (subject, from, to, actor, reason, at) and feeds the dataset change logs.
 
+**Implemented (18 Nov 2026, M1.11, migration `049_record_versions.sql`; `docs/RECORD-VERSIONS.md`).** The owner's brief of
+18 Nov names the shared vocabulary **draft, in_review, published, unpublished, withdrawn, archived**; it replaces the
+table above (`internal` split into draft / in_review; `scheduled` not used by the four datasets; `unpublished` added).
+Mapping (SQL function `aip_pub_state`, view `pub_states`; native columns unchanged): Law & Standards records and
+institutions discovered…classified → draft, awaiting_verification/verified → in_review, published → published,
+archived/rejected → archived, deleted → withdrawn if it had been published, else archived; Incident Map candidate →
+draft, in_review (also held) → in_review, published, unpublished, rejected → archived; Register hidden → unpublished,
+withdrawn by its source → archived, else published. News, Weekly and research outputs are not mapped yet.
+
 ## 8. Versioning, review workflow and relationships
 
 ### 8.1 Record versions
@@ -394,6 +416,12 @@ Keep `intel_record_versions` (pattern: full snapshot + field diff + reason + act
 at, UNIQUE(subject_type, subject_id, version)). Existing per-dataset history tables (`im_history`, `algo_changes`,
 `news_story_versions`, `newsletter_versions`, `experiment_amendments`) stay; new datasets use `rec_versions` directly;
 Law DB versions are exposed through a view.
+
+**Implemented (M1.11).** `rec_versions` (snapshot without volatile columns, `changes` as `{field: {from, to}}`, content
+hash, `pub_state` and `native_state` at the version, `changed_by`, `reason`, `origin`; no `review_task_id` yet) for the
+four datasets; written by hooks called after the existing write functions (not rewritten) and by the job
+`versions-sync` (version 1 backfill; changes made without a hook recorded as "unattributed"). `intel_record_versions`
+keeps its own numbering and is not exposed through a view yet.
 
 ### 8.2 Review workflow
 
@@ -415,6 +443,14 @@ Existing queues (`intel_proposals` pending 23, `im_cases` in_review/candidate, `
 awaiting_verification, `newsletter_editions` awaiting_approval, `intel_source_suggestions`) are mirrored into `rev_tasks`
 by a sync job with `legacy_table/legacy_id`, and decisions taken in the unified workspace call the module's existing
 decision function (e.g. `applyProposal`, Incident Map `publish`), so each module's rules keep applying.
+
+**Implemented (18 Nov 2026, M1.12 read view, migration `053_review_tasks.sql`; `docs/REVIEW-TASKS.md`).** `rev_tasks`
+with `queue`, `dataset`, `area` (the admin area whose roles see it), `admin_only`, `kind`, `title`, `item_count`
+(count-only tasks: the Bias Registry), `automation_class`, `priority` 1–9, `risk`, `reasons`, `state` (open, assigned,
+deferred, needs_evidence, resolved), `native_state`, `assignee`, `link` (the existing admin screen), `opened_at`,
+`legacy_table/legacy_id`, `content_hash`. Mirrored queues: the ones listed above plus Incident Map intake candidates,
+entity duplicate-review items, Bias Registry reports awaiting triage (count only), Advisory approvals and independence
+holds, Research Lab approvals. `rev_decisions` and the decisions themselves come with M6.2.
 
 ### 8.3 Typed relationships with evidence
 

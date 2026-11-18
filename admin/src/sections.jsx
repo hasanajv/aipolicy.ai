@@ -3,6 +3,11 @@
 import { Icon } from './ui.jsx';
 
 export const SECTIONS = {
+  review: {
+    label: 'Review', icon: 'check', count: null, href: '#/review',
+    about: 'Everything waiting for a person, from every review queue you have access to: Law & Standards proposals and suggested sources, Incident Map cases and intake candidates, possible duplicate entities, Bias Registry reports awaiting triage (a count only), Advisory and Research Lab approvals, news drafts and Weekly editions. Each task opens its own screen, where the decision is taken as before.',
+    tabs: [], match: ['review'],
+  },
   audience: {
     label: 'Audience', icon: 'users', count: null, href: '#/audience',
     about: 'Who uses the website and the app: visitors and page views week by week, the most-read pages and stories, where people come from, and newsletter, Bias Registry and study numbers in one place.',
@@ -48,10 +53,11 @@ export const SECTIONS = {
   },
   sources: {
     label: 'Sources & datasets', icon: 'list', count: null, href: '#/sources',
-    about: 'One list of every source the platform reads or has registered, across all datasets: who publishes it, how it is read, whether it may be collected (free, public sources only; paid ones are recorded as “not collected: paid access”), its licence and terms, its health and its history. Each collector keeps its own settings; an edit here is written through to them. Datasets shows the metadata the public API publishes for each dataset. Entities gives one identity to each country, authority, organisation, law and standard named in the datasets (possible duplicates wait for a person in Duplicate review); Evidence shows the documents, quotations and claims behind the records, with each check kept separate.',
+    about: 'One list of every source the platform reads or has registered, across all datasets: who publishes it, how it is read, whether it may be collected (free, public sources only; paid ones are recorded as “not collected: paid access”), its licence and terms, its health and its history. Each collector keeps its own settings; an edit here is written through to them. Datasets shows the metadata the public API publishes for each dataset. Entities gives one identity to each country, authority, organisation, law and standard named in the datasets (possible duplicates wait for a person in Duplicate review); Evidence shows the documents, quotations and claims behind the records, with each check kept separate. Data quality lists what each dataset is missing or holds in an invalid form, records without sources and records not checked for too long.',
     tabs: [{ href: '#/sources', label: 'All sources', area: 'sources' }, { href: '#/datasets', label: 'Datasets', area: 'datasets' },
-      { href: '#/entities', label: 'Entities', area: 'sources' }, { href: '#/entity-review', label: 'Duplicate review', area: 'sources' }, { href: '#/evidence', label: 'Evidence', area: 'sources' }],
-    match: ['sources', 'datasets', 'entities', 'entity-review', 'evidence'],
+      { href: '#/entities', label: 'Entities', area: 'sources' }, { href: '#/entity-review', label: 'Duplicate review', area: 'sources' }, { href: '#/evidence', label: 'Evidence', area: 'sources' },
+      { href: '#/data-quality', label: 'Data quality', area: 'datasets' }],
+    match: ['sources', 'datasets', 'entities', 'entity-review', 'evidence', 'data-quality'],
   },
   advisory: {
     label: 'Advisory', icon: 'briefcase', count: 'holds', href: '#/engagements',
@@ -65,9 +71,9 @@ export const SECTIONS = {
   },
   settings: {
     label: 'Settings', icon: 'key', count: 'failingJobs', href: '#/automation',
-    about: 'The AI models, the automatic schedule and the source lists; who has access; and a log of every action taken in this panel.',
-    tabs: [{ href: '#/automation', label: 'AI & automation', area: 'automation' }, { href: '#/databases', label: 'Databases: updates', area: 'automation' }, { href: '#/team', label: 'Team & access', area: 'team' }, { href: '#/activity', label: 'Activity log', area: 'activity' }],
-    match: ['automation', 'databases', 'team', 'activity'],
+    about: 'The AI models, the automatic schedule and the source lists; every automated job with its runs, failures and controls; who has access; and a log of every action taken in this panel.',
+    tabs: [{ href: '#/automation', label: 'AI & automation', area: 'automation' }, { href: '#/jobs', label: 'Automation', area: 'jobs' }, { href: '#/databases', label: 'Databases: updates', area: 'automation' }, { href: '#/team', label: 'Team & access', area: 'team' }, { href: '#/activity', label: 'Activity log', area: 'activity' }],
+    match: ['automation', 'jobs', 'databases', 'team', 'activity'],
   },
 };
 

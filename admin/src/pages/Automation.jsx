@@ -79,7 +79,7 @@ export default function Automation() {
         </div>
       </div>
       <div class="card">
-        <div class="card__head"><h2>Schedule</h2></div>
+        <div class="card__head"><h2>Schedule</h2><a class="btn btn--ghost btn--sm" href="#/jobs">Automation centre: runs, failures, dead letter <Icon name="go" size={16} /></a></div>
         <Jobs jobs={data.jobs} reload={reload} />
       </div>
       <div class="card">

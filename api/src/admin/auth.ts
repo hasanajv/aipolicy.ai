@@ -74,6 +74,9 @@ export const AREAS = {
   sources: ['super_admin', 'admin', 'analyst', 'editor'],
   team: ['super_admin', 'admin'],
   automation: ['super_admin', 'admin'],
+  // Automation control centre (M4.2): read-only for analysts and editors (only the jobs of their own areas); controls
+  // (run now, pause, retry, schedule, dead letter) are checked again for admins in admin/jobs.ts. Advisors: no access.
+  jobs: ['super_admin', 'admin', 'analyst', 'editor'],
   activity: ['super_admin', 'admin'],
   // Super Administrator only (M1.3): every staff session at once, signing everyone out, anchoring the activity log.
   security: ['super_admin'],

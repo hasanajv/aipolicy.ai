@@ -90,7 +90,7 @@ export function newsRoutes(deps: Deps) {
       latest: await Promise.all(recent.filter((r) => !used.has(r.id)).slice(0, 12).map((r) => card(r, { cats: cm }))),
       sections, categories: [...cm].map(([slug, name]) => ({ slug, name })),
       regions: Object.entries(REGIONS).map(([slug, name]) => ({ slug, name, count: regions.find((x) => x.r === slug)?.n ?? 0 })),
-      mostRead: totalViews >= 30 && mr.length >= 3 ? await Promise.all(mr.map(async (r) => ({ ...(await card(r, { cats: cm, withImage: false })), views7d: r.views }))) : null,
+      mostRead: totalViews >= 30 && mr.length >= 3 ? await Promise.all(mr.map(async (r) => ({ ...(await card(r, { cats: cm, withImage: false })) }))) : null /* view numbers stay in the admin only (owner, 18 Nov 2026) */,
       briefing: briefing ? await briefingOut(briefing) : null,
     });
   });

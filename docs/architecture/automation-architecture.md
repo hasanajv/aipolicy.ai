@@ -101,6 +101,41 @@ Rules:
   `im_runs`, `experiment_ai_runs` with common columns (name, dataset, started, finished, status, processed, created,
   updated, rejected, errors, cost). The admin automation centre reads only this view.
 
+### As built (M4.1 and M4.2, 18 November 2026)
+
+What was built differs from the sketch above in these points:
+
+- **Migrations 055 and 056** (not 059/060). `intel_jobs` gained `queue`, `dataset`, `idempotency_key`, `payload`,
+  `lease_minutes`, `claim_token`, `heartbeat_at`, `concurrency_key`, `source_registry_id` (→ `src_sources`), `dead_at`,
+  `last_error_class`, `discarded_at/_by`, `discard_note`. The type CHECK is replaced by the lookup table `job_types`
+  (queue, dataset, label, class, lease, max attempts, `enabled` = per-type pause, origin legacy/registry) with a
+  foreign key. No `jobs` view was added (the table keeps its name); `dead_letter` is a view.
+- **Idempotency index** covers every status except `cancelled` and rows discarded from the dead letter (the sketch had
+  queued/running/succeeded): enqueueing a key whose job is in the dead letter returns that job, so a scheduler cannot
+  bypass a person's retry/discard decision. Discarding frees the key.
+- **Dead letter = `status = 'failed'` with `dead_at`** (no new status), so existing pages that count `failed` still work.
+  Admin: retry one, retry all of a type (optionally one error class), discard with a mandatory note.
+- **Claims** run in a transaction (`FOR UPDATE OF j SKIP LOCKED`, up to 20 candidates); a job with a concurrency key is
+  checked again under `pg_advisory_xact_lock(hashtext(key))`. Keys without a row in `job_concurrency` run **one job at a
+  time**; admins set other limits per key (`host:…`, `source:…`). The legacy Hub/News claim uses the same function.
+- **Leases**: `claim_token` makes finish/fail/heartbeat conditional on still holding the lease; a stale worker changes
+  nothing. Heartbeat every lease/3 through `startHeartbeat` in `api/src/job-lock.ts` (extracted from `withJobLock`, which
+  uses it too); the legacy Hub/News runner now beats as well.
+- **Typed registry** (`api/src/modules/jobs/registry.ts`): `defineJob({ type, payload: zod schema, idempotencyKey,
+  concurrencyKey, run })` returns a typed `enqueue`; the worker job `queue` (every minute, up to 4 minutes, several may
+  run at once) runs registered types. Bad payloads and `PermanentJobError` go straight to the dead letter. The only real
+  registered type so far is `worker_run` ("Run now" from the automation centre). The Register refresh and Incident Map
+  intake are **not** on the queue yet (M4.5/M4.6).
+- **One view of runs**: `automation_runs` is a plain view (always current; no refresh job) over `job_runs`,
+  `intel_jobs`, `intel_verification_runs` (Hub monthly → `hub-monthly`, rechecks → `hub-verify`), `algo_runs`,
+  `im_runs`, `newsletter_editions` (one Weekly preparation each) and `experiment_ai_runs` (grouped per press of Run).
+  `ai_runs` is a cost source (by `ref`), not a run table; `job_locks` decides whether an unfinished tick is `running` or
+  `interrupted`. The catalogue table `automation_jobs` (kind worker/queue/manual, area, dataset, schedule source) is
+  written from the code. Counts come from each table's own stats; where a table does not record a figure it is NULL.
+- **Schedules**: only the monthly trio (`intel.monthly`) and the Weekly preparation (`newsletter.schedule`) are
+  settings and can be changed in the centre; every other schedule is in `worker.ts` and shown read-only with a note.
+  Pause/Resume uses the existing `settings.jobs.paused` for worker jobs and `job_types.enabled` for queue types.
+
 ## 3. Connectors
 
 One interface (generalising the Register's `adapters/types.ts`):

@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, Field, toast, errText, fmtDateTime, fmtDate } from '../../ui.jsx';
 import { STATE, GROUP, GRADE, Pill, IM_ERRORS } from './common.jsx';
+import RecordInfo from '../core/RecordInfo.jsx';
 
 const TEXT = ['title', 'case_name', 'summary', 'what_the_system_did', 'country', 'place', 'date_start', 'date_key', 'sector', 'system_name', 'system_type', 'ai_involved', 'deployer', 'deployer_type', 'developer', 'people_affected',
   'status_as_of', 'outcome', 'sanction_currency', 'subject_position', 'evidence_grade', 'collector_confidence', 'review_note', 'editor_notes', 'hold_reason', 'status_source_url'];
@@ -267,6 +268,8 @@ export default function CaseEditor({ id, me }) {
           {c.changes.length > 0 && <section class="card"><div class="card__head"><h2>Public changes</h2></div>
             <div class="card__pad stack" style="gap:8px">{c.changes.map((x) => <div style="font-size:13.5px"><strong>{fmtDate(x.date)}</strong> · {x.change.replace('_', ' ')}{x.note ? `: ${x.note}` : ''}<div class="muted" style="font-size:12px">by {x.created_by}</div></div>)}
               <p class="muted" style="margin:0; font-size:12.5px">Shown on the public changes page while the case is published.</p></div></section>}
+
+          <RecordInfo type="im_cases" id={c.id} />
 
           <section class="card"><div class="card__head"><h2>Audit trail</h2><span class="muted" style="font-size:13px">{c.history.length} {c.history.length === 1 ? "entry" : "entries"}</span></div>
             <div class="card__pad" style="max-height:560px; overflow:auto"><ul class="timeline">{c.history.map((h) => <li class={['published', 'published_anyway', 'unpublished', 'rejected', 'status_changed'].includes(h.action) ? 'status' : h.action === 'note' ? 'note' : ''}><i />

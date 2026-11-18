@@ -55,6 +55,15 @@ alone. The tests of the gate itself (`test/staff-security.test.ts`, the last tes
 `setup({ STAFF_TWO_STEP_REQUIRED: '1' })`. A test that runs the app with `NODE_ENV: 'production'` must enrol an
 authenticator first (see the `staff` helper in `test/weekly.test.ts`).
 
+## Job queue and automation centre (M4.1, M4.2)
+
+`test/job-queue.test.ts` defines two job types in the test file (one writes keyed records into a table the test
+creates, one always fails) and proves: one job per idempotency key, no duplicate records after a retry, a re-run or a
+crash; dead letter with the last error, manual retry and discard; restart safety (expired lease reclaimed, a stale
+worker cannot finish the job); lease heartbeat; per-host limits; a paused type waits. `test/automation-centre.test.ts`
+puts one row in each run table and checks the view, the catalogue, the controls, the Home count and the roles.
+Heartbeat tests sleep a few hundred milliseconds; under heavy load re-run the file alone.
+
 ## Known limits
 
 - The suite does not run in CI yet (no CI is configured in the repository); the scripts are ready for it.

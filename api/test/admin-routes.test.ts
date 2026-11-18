@@ -24,6 +24,7 @@ const INVENTORY: [RegExp, Guard][] = [
   [/^\/engagements(\/|$)/, 'advisory'],
   [/^\/firewall(\/|$)/, 'firewall'],
   [/^\/automation(\/|$)/, 'automation'],
+  [/^\/jobs(\/|$)/, 'jobs'],                            // M4.2 automation control centre (controls: admins, checked inside)
   [/^\/audience$/, 'audience'],
   [/^\/news(\/|$)/, 'news'],
   [/^\/(newsletter|subscribers|subscribers\.csv)(\/|$)/, 'newsletter'],
@@ -36,6 +37,7 @@ const INVENTORY: [RegExp, Guard][] = [
   [/^\/sources(\/|$)/, 'sources'],                      // M1.5/M1.6 central source registry
   [/^\/entities(\/|$)/, 'sources'],                     // M1.7 canonical entities (evidence-core area)
   [/^\/evidence(\/|$)/, 'sources'],                     // M1.8 documents, passages and claims (evidence-core area)
+  [/^\/review(\/|$)/, 'dashboard'],                    // M1.12 unified review tasks: any staff member; tasks filtered by the person's areas
 ];
 const ROLES: Role[] = ['super_admin', 'admin', 'analyst', 'editor', 'advisor'];
 const UUID = '00000000-0000-4000-8000-000000000000';

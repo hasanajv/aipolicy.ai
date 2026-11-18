@@ -15,6 +15,7 @@ import { coverage, countryFeatures } from '../intel/stats.js';
 import { externalCoverage } from '../intel/oecd.js';
 import { canonical, domainOf } from '../intel/fetch.js';
 import { INSTITUTION_TYPES, KINDS, SUBTYPES, statusesFor, FINDINGS, DIMENSIONS, CRAWL_METHODS, GRADES, gradeOf, LANGUAGES, type Kind } from '../intel/taxonomy.js';
+import { recordVersion } from '../modules/publishing/versions.js';
 
 const uuid = /^[0-9a-f-]{36}$/;
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
@@ -562,6 +563,7 @@ export function intelAdmin(deps: Deps) {
     const d: Record<string, unknown> = { ...b.data, state: b.data.state ?? 'published', created_by: c.get('staff').name, verified_by: c.get('staff').name };
     const cols = Object.keys(d);
     const r = await db.query<{ id: string }>(`INSERT INTO intel_institutions (${cols.join(', ')}, last_verified_at, published_at) VALUES (${cols.map((_, i) => `$${i + 1}`).join(', ')}, now(), CASE WHEN $${cols.indexOf('state') + 1} = 'published' THEN now() END) RETURNING id`, cols.map((k) => d[k]));
+    await recordVersion(db, 'intel_institutions', r.rows[0]!.id, { by: c.get('staff').name, reason: 'Added in the admin panel', origin: 'admin.intel.institutions' });
     await audit(deps, c.get('staff'), 'added an Intelligence Hub institution', b.data.name);
     return c.json({ ok: true, id: r.rows[0]!.id }, 201);
   });
@@ -574,6 +576,7 @@ export function intelAdmin(deps: Deps) {
     if (cols.length) await db.query(`UPDATE intel_institutions SET ${cols.map((k, i) => `${k} = $${i + 2}`).join(', ')}, updated_at = now(), last_verified_at = now(), verified_by = $${cols.length + 2},
       published_at = CASE WHEN state = 'published' THEN coalesce(published_at, now()) END WHERE id = $1`, [c.req.param('id'), ...cols.map((k) => (b.data as any)[k]), c.get('staff').name]);
     delete before.search;
+    await recordVersion(db, 'intel_institutions', c.req.param('id'), { by: c.get('staff').name, reason: 'Edited in the admin panel', origin: 'admin.intel.institutions' });
     await audit(deps, c.get('staff'), 'edited an Intelligence Hub institution', before.name, { before: Object.fromEntries(cols.map((k) => [k, before[k]])), after: b.data });
     return c.json({ ok: true });
   });

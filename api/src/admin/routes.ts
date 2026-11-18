@@ -21,10 +21,12 @@ import { advisoryAdmin } from './advisory.js';
 import { newsAdmin } from './news.js';
 import { weeklyAdmin } from './weekly.js';
 import { automationAdmin } from './automation.js';
+import { jobsAdmin, jobsAttention } from './jobs.js';
 import { audienceAdmin } from './audience.js';
 import { datasetsAdmin } from './datasets.js';
 import { sourcesAdmin } from './sources.js';
 import { entitiesAdmin, evidenceAdmin } from './entities.js';
+import { recordInfoAdmin, reviewAdmin, qualityAdmin } from './records.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
 import { securityAdmin } from './security.js';
@@ -94,7 +96,14 @@ export function adminApi(deps: Deps) {
         ${areas.includes('news') ? "(SELECT count(*)::int FROM news_stories WHERE status = 'awaiting_verification')" : 'NULL::int'} AS stories,
         ${areas.includes('hub') ? "(SELECT count(*)::int FROM intel_proposals WHERE status = 'pending')" : 'NULL::int'} AS policy,
         ${areas.includes('newsletter') ? "(SELECT count(*)::int FROM newsletter_editions WHERE status IN ('awaiting_approval','blocked'))" : 'NULL::int'} AS briefings,
-        ${areas.includes('automation') ? "(SELECT count(*)::int FROM (SELECT DISTINCT ON (job) ok FROM job_runs ORDER BY job, started_at DESC) j WHERE j.ok = false)" : 'NULL::int'} AS failing_jobs`);
+        NULL::int AS failing_jobs`);
+    // No job fails silently (M4.2): jobs of the areas this role covers whose last run failed, stopped or finished with
+    // errors, or whose dead letter is not empty. Shown on Home under "Needs you now" and as the Settings count.
+    if (areas.includes('jobs')) {
+      const att = await jobsAttention(db, areas);
+      (out.queues as Record<string, unknown>).failing_jobs = att.attention;
+      out.automation = { attention: att.attention, failed_jobs: att.failed_jobs, partial_jobs: att.partial_jobs, dead_letter: att.dead_letter, jobs: att.jobs.slice(0, 10) };
+    }
     if (areas.includes('advisory')) out.advisory = await one(`SELECT
         count(*) FILTER (WHERE stage IN ('enquiry','screening','conflict_check','scoping','proposal','approval'))::int AS pipeline,
         count(*) FILTER (WHERE stage IN ('engagement','delivery','report'))::int AS active,
@@ -125,14 +134,19 @@ export function adminApi(deps: Deps) {
   app.route('/intel/monthly', intelMonthlyAdmin(deps));   // monthly run and archive (same hub guard as above)
   app.route('/intel/register', algorithmsAdmin(deps));   // the Hub's second database, the Global Algorithm Register (same hub guard)
   app.route('/intel/verification', intelVerifyAdmin(deps));   // the Verification centre (intel-verify.ts); same area as the rest of the Hub
+  app.route('/intel/record-info', recordInfoAdmin(deps, ['intel_records', 'intel_institutions', 'algo_systems']));   // M1.9/M1.11 record panels (same hub guard)
   app.route('/intel', intelAdmin(deps));
   app.use('/incidents/*', requireArea('reports'));   // the AI Incident Map belongs to the Bias Registry: the same people as Bias Reports
   app.use('/incidents', requireArea('reports'));
+  app.route('/incidents/record-info', recordInfoAdmin(deps, ['im_cases']));   // M1.9/M1.11 record panels (same reports guard)
   app.route('/incidents', incidentsAdmin(deps));
   app.route('/', advisoryAdmin(deps));
   app.use('/automation/*', requireArea('automation'));
   app.use('/automation', requireArea('automation'));
   app.route('/automation', automationAdmin(deps));
+  app.use('/jobs', requireArea('jobs'));
+  app.use('/jobs/*', requireArea('jobs'));
+  app.route('/jobs', jobsAdmin(deps));   // automation control centre (M4.2)
   app.use('/audience', requireArea('audience'));
   app.route('/audience', audienceAdmin(deps));
   app.use('/news/*', requireArea('news'));
@@ -142,10 +156,15 @@ export function adminApi(deps: Deps) {
   // Evidence core (Phase 1): dataset metadata (M1.4) and the central source registry (M1.5, M1.6).
   app.use('/datasets', requireArea('datasets'));
   app.use('/datasets/*', requireArea('datasets'));
+  app.route('/datasets/quality', qualityAdmin(deps));   // M1.14 data quality report (datasets area; issues limited to the person's datasets)
   app.route('/datasets', datasetsAdmin(deps));
   app.use('/sources', requireArea('sources'));
   app.use('/sources/*', requireArea('sources'));
   app.route('/sources', sourcesAdmin(deps));   // /engagements (advisory) and /firewall (registry & research)
+  // M1.12 unified review tasks (read view): every staff member, each seeing only the tasks of their own areas
+  app.use('/review', requireArea('dashboard'));
+  app.use('/review/*', requireArea('dashboard'));
+  app.route('/review', reviewAdmin(deps));
   // M1.7/M1.8 canonical entities and documents/claims: the same evidence-core area as the source registry (advisors excluded)
   app.use('/entities', requireArea('sources'));
   app.use('/entities/*', requireArea('sources'));

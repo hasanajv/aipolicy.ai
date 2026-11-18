@@ -36,6 +36,7 @@ import { ADAPTERS } from './adapters/index.js';
 import type { Adapter, RawFile } from './adapters/types.js';
 import { ensureWorkbook, storeRegisterFile } from './workbook.js';
 import { NetworkTracker } from '../net-health.js';
+import { recordVersion } from '../modules/publishing/versions.js';
 
 export const REGISTER_JOB = 'register-monthly';
 /** A source that returns fewer than this share of the rows the register holds for it is treated as broken, not as a mass withdrawal. */
@@ -241,6 +242,8 @@ export async function runRefresh(db: Db, deps: RefreshDeps = {}, o: { sources?: 
         if (d.touched.length) await tx.query(`UPDATE algo_systems SET last_seen = $2, retrieved_at = $3 WHERE id = ANY($1::text[])`, [d.touched, snap, at]);
         if (d.restored.length) await tx.query(`UPDATE algo_systems SET withdrawn_at = NULL WHERE id = ANY($1::text[])`, [d.restored]);
         if (d.withdrawn.length) await tx.query(`UPDATE algo_systems SET withdrawn_at = $2, updated_at = now() WHERE id = ANY($1::text[])`, [d.withdrawn, at]);
+        await recordVersion(tx, 'algo_systems', [...d.inserts.map((r) => r.id), ...d.updates.map((r) => r.id), ...d.hiddenCarried.map((h) => h.id), ...d.restored, ...d.withdrawn],
+          { by: 'monthly refresh', reason: `Register refresh ${snap} of source ${id}`, origin: 'algorithms.refresh' });   // shared record versions (M1.11)
         const rows = d.changes.map((c) => ({ system_id: c.system_id, change: c.change, fields: c.change === 'withdrawn' ? [{ field: 'withdrawn_at', from: null, to: at.slice(0, 10) }] : c.fields }));
         for (let i = 0; i < rows.length; i += 400) {
           await tx.query(`INSERT INTO algo_changes (snapshot, system_id, source_id, change, fields) SELECT $1, x.system_id, $2, x.change, x.fields FROM jsonb_to_recordset($3::jsonb) AS x(system_id text, change text, fields jsonb)`,

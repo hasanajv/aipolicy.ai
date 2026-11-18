@@ -32,7 +32,7 @@ export default function Dashboard({ me }) {
     data.openEnquiries != null && { n: data.openEnquiries, area: 'Enquiries', label: 'Messages from the contact form', href: '#/enquiries' },
     r && { n: r.mine, area: 'Bias Reports', label: 'Open reports assigned to you', href: '#/reports?view=mine' },
     a && { n: a.due_soon, area: 'Advisory', label: 'Engagements due in the next 14 days', href: '#/engagements' },
-    q.failing_jobs > 0 && { n: q.failing_jobs, area: 'Settings', label: 'Automatic jobs failing', href: '#/automation' },
+    q.failing_jobs > 0 && { n: q.failing_jobs, area: 'Settings · Automation', label: 'Automated jobs that failed or need attention', href: '#/jobs' },
   ].filter((t) => t && t.n > 0);
   const waiting = tasks.length > 0;
 

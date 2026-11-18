@@ -4,11 +4,13 @@
 // look like the same system in two sources are flagged (never removed). Nothing is invented here.
 import crypto from 'node:crypto';
 import { SPEC_FIELDS, kindOf, type SpecField } from './constants.js';
+import { inVocab, isFalsy, missingFields } from '../modules/quality/validate.js';
 
 export type Entry = { [K in SpecField]: string | null } & { source_id: string; source_record_id: string };
 export interface RegisterRow extends Entry { id: string; kind: string; workbook_id?: string | null; possible_duplicate_of?: string | null }
 
-const ENUMS: Record<string, Set<string>> = {
+/** The Register's controlled vocabularies (exported for the data quality report, M1.14). */
+export const ENUMS: Record<string, Set<string>> = {
   level: new Set(['national', 'regional', 'local', 'supranational', 'other_public']),
   status: new Set(['in_use', 'in_development', 'pilot', 'decommissioned', 'planned', 'not_stated']),
   developer_type: new Set(['in_house', 'external', 'mixed', 'not_stated']),
@@ -60,10 +62,10 @@ export function validateEntry(raw: Record<string, unknown>, problems: Problem[] 
   const e: Record<string, any> = {};
   for (const f of SPEC_FIELDS) e[f] = raw[f] === undefined || raw[f] === '' ? null : raw[f];
   const sid = (e.source_id as string | null) ?? null, rid = (e.source_record_id as string | null) ?? null;
-  const miss = REQUIRED.filter((k) => !e[k]);
+  const miss = missingFields(e, REQUIRED, isFalsy);   // shared validation library (M1.14); a falsy value is missing, as before
   if (miss.length) { problems.push({ source_id: sid, source_record_id: rid, problem: `missing ${miss.join(',')}` }); return null; }
   for (const [k, allowed] of Object.entries(ENUMS)) {
-    if (!allowed.has(e[k])) {
+    if (!inVocab(e[k], allowed)) {
       problems.push({ source_id: sid, source_record_id: rid, problem: `${k}=${JSON.stringify(e[k])} not valid; set to not_stated` });
       if (allowed.has('not_stated')) e[k] = 'not_stated';
     }

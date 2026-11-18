@@ -14,6 +14,7 @@ import { audit } from './auth.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, SOURCE_TYPES, RELATED_KINDS, CONFIDENCE, STATES, STATUS_GROUPS, FIELD_LABELS,
   adminMeta, countryName, labelOf } from '../incidents/constants.js';
+import { recordVersion } from '../modules/publishing/versions.js';
 import { EDITABLE_FIELDS, PUBLIC_FIELDS, EditorialError, addChange, addHistory, checklist, diffFields, ensureFeeds, incidentSettings, setIncidentSettings, iso, loadCase, moveCase, publishCase, replaceSources, replaceTimeline, setFields,
   sourceContent, eventContent, reachable, caseAfter, guardPublished, type FieldDiff, type CheckItem } from '../incidents/store.js';
 import { hit } from '../ratelimit.js';
@@ -462,6 +463,7 @@ export function incidentsAdmin(deps: Deps) {
     // A case that was ever public is kept (unpublished), so its public history stays explainable.
     if (cur.first_published_at) return c.json({ error: 'was_published', message: 'A case that was public is unpublished, not deleted.' }, 409);
     await db.query(`DELETE FROM im_cases WHERE id = $1`, [cur.id]);
+    await recordVersion(db, 'im_cases', cur.id, { by: c.get('staff').name, reason: 'Deleted (never published)', origin: 'admin.incidents.delete' });   // M1.11
     await audit(deps, c.get('staff'), 'deleted a never-published case of the AI Incident Map', cur.id, { title: cur.title, key: cur.key, state: cur.state });
     return c.json({ ok: true });
   });

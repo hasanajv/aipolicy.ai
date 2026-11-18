@@ -12,12 +12,14 @@ import { seedRegistry, demoRegistry } from './demo-registry.js';
 import { seedLab, demoLab, AUDIENCE as LAB_AUDIENCE, installDemoPreview } from './demo-lab.js';
 import { sourcesDemo } from './demo-sources.js';
 import { entitiesDemo } from './demo-entities.js';
+import { recordsDemo } from './demo-records.js';
+import { jobsDemo, jobsAttention } from './demo-jobs.js';
 
 const AREAS = {
   dashboard: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'], audience: ['super_admin', 'admin', 'editor'], reports: ['super_admin', 'admin', 'analyst'], experiments: ['super_admin', 'admin', 'analyst'], research: ['super_admin', 'admin', 'analyst'], firewall: ['super_admin', 'admin', 'analyst'],
   hub: ['super_admin', 'admin', 'editor'], news: ['super_admin', 'admin', 'editor'], advisory: ['super_admin', 'admin', 'advisor'],
   enquiries: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'], newsletter: ['super_admin', 'admin', 'editor'], datasets: ['super_admin', 'admin', 'analyst', 'editor'], sources: ['super_admin', 'admin', 'analyst', 'editor'],
-  team: ['super_admin', 'admin'], automation: ['super_admin', 'admin'], activity: ['super_admin', 'admin'], security: ['super_admin'],
+  team: ['super_admin', 'admin'], automation: ['super_admin', 'admin'], jobs: ['super_admin', 'admin', 'analyst', 'editor'], activity: ['super_admin', 'admin'], security: ['super_admin'],
 };
 const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
 const HUB_STAGES = ['Proposed', 'In negotiation', 'Published', 'Enacted', 'In force', 'Amended', 'Repealed', 'Withdrawn'];
@@ -271,6 +273,10 @@ export async function request(method, path, body, { file = false, text = false, 
     }
     return bad(404, 'not_found');
   }
+  const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });
+  if (jb) return jb;
+  const rec = recordsDemo({ method, seg, q, can, ok, bad, log });   // record panels, Review, Data quality (sample data)
+  if (rec) return rec;
   const src = sourcesDemo({ method, p, seg, q, body, me, can, ok, bad, log });
   if (src) return src;
   const ents = entitiesDemo({ method, p, seg, q, body, me, can, ok, bad, log });
@@ -322,6 +328,7 @@ export async function request(method, path, body, { file = false, text = false, 
     if (can('hub')) out.hub = hubDash();
     if (can('advisory')) { const act = (e) => ['engagement', 'delivery', 'report'].includes(e.stage); out.advisory = { pipeline: engagements.filter((e) => ['enquiry', 'screening', 'conflict_check', 'scoping', 'proposal', 'approval'].includes(e.stage)).length, active: engagements.filter(act).length, due_soon: engagements.filter((e) => act(e) && e.due_on && e.due_on < day(-14)).length }; if (me.role === 'admin') out.advisory.holds = engagements.filter((e) => e.independence === 'held').length; }
     out.queues = { ...intelQueues(can), policy: can('hub') ? hubPending() : null };
+    if (can('jobs')) { const att = jobsAttention(can); out.queues.failing_jobs = att.attention; out.automation = att; }
     if (can('activity')) out.activity = audit.slice(0, 8);
     return ok(out);
   }

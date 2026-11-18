@@ -29,6 +29,8 @@ import { canonical, domainOf } from './fetch.js';
 import { tierOfLink } from './oecd.js';
 import { SUBTYPES, LEGAL_STATUSES, statusesFor, guessLanguage, type Kind } from './taxonomy.js';
 import { retrieve, readEvidence, storageRoot, type Retrieved, type BrowserFetch, type Access } from './verify-fetch.js';
+import { recordVersion } from '../modules/publishing/versions.js';
+import { DATE_SHAPE } from '../modules/quality/validate.js';
 
 // 1.0  the baseline run of 17 Nov 2026.
 // 1.1  stricter contradiction guards after reading the baseline's contradictions: a bare page or publication date, the date
@@ -247,7 +249,7 @@ export function recordedStage(kind: string | null, status: string | null): numbe
 export const INJECTION = /(ignore|disregard|forget|override)\s+(all\s+|any\s+|the\s+)?(previous|prior|above|earlier|your)\s+(instructions?|prompts?|rules?|guidance)|you are (now )?(an? )?(ai|assistant|language model|chatbot)|system prompt|as an ai (language )?model|mark (this|it|the|all|every)[^.\n]{0,40}\b(as )?(verified|supported|confirmed)|(set|return|output|respond with)[^.\n]{0,40}\b(verdict|"?supported"?|document_identified|json)\b|do not (tell|inform|mention to) (the )?(user|reviewer|human)/i;
 
 export interface Assessment { outcome: SourceOutcome; reason: string; documentIdentified: boolean | null; claims: ClaimResult[]; discarded: string[] }
-const isoish = /^\d{4}(-\d{2}(-\d{2})?)?$/;
+const isoish = DATE_SHAPE;   // the shared date shape (modules/quality, M1.14)
 const digits = (s: string) => plain(s);
 
 /** Turn the model's answer into a source outcome. Every quote is checked against the retrieved text; a verdict whose quote
@@ -455,6 +457,7 @@ async function insertDecision(db: Db, runId: string, s: Pick<Subject, 'type' | '
     [runId, s.id, d.outcome, d.confidence_existence, d.confidence_status, d.confidence_implementation, d.check_ids, d.supported_fields, d.unresolved_fields, JSON.stringify(d.contradictions), JSON.stringify(d.proposed_corrections), d.summary.slice(0, 2000), d.needs_human_review, by, at ?? null])).rows[0]!;
   // The latest decision is copied onto the subject for filtering; the history stays in intel_record_verifications.
   await db.query(`UPDATE ${SUBJECT_TABLE[s.type]} SET verification_outcome = $2, verification_at = $3 WHERE id = $1 AND (verification_at IS NULL OR verification_at <= $3)`, [s.id, d.outcome, row.created_at]);
+  if (s.type !== 'proposal') await recordVersion(db, s.type === 'record' ? 'intel_records' : 'intel_institutions', s.id, { by, reason: `Verification decision: ${d.outcome}`, origin: 'intel.verify' });   // M1.11
   return Number(row.id);
 }
 

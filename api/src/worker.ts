@@ -32,8 +32,14 @@
 //                                tables into src_sources, reconcile the counts (jobs/sources-sync.ts). No network, no AI
 //   entities-sync daily 02:40  canonical entities (M1.7): seed and keep ent_* in step with the dataset tables, duplicate-review
 //                                items, reconcile the counts (jobs/entities-sync.ts). Never merges an uncertain match. No network, no AI
+//   queue      every minute   the shared job queue (M4.1): job types registered in code (modules/jobs/registry.ts), e.g. "Run
+//                                now" from the automation centre; leases with heartbeat, retries, dead letter, per-source limits
 //   evidence-sync daily 02:55  documents, passages and claims (M1.8) from the existing evidence tables, reconcile the counts
 //                                (jobs/evidence-sync.ts). The existing tables stay authoritative. No network, no AI
+//   verification-sync daily 03:10  record-level verification dimensions of every published record (M1.9; jobs/verification-sync.ts)
+//   versions-sync daily 03:20  record versions: version 1 of new records, unattributed changes, reconcile (M1.11)
+//   review-sync   every 10 min   mirror every review queue into rev_tasks, reconcile the counts (M1.12)
+//   quality-report daily 03:40  data quality report of the four public datasets (M1.14). All four: no network, no AI
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
 // (AI & automation). Nothing is ever published or sent without a person's approval.
@@ -66,23 +72,44 @@ import { sendReaderAlerts } from './account/alerts.js';
 import { runSourcesSync } from './jobs/sources-sync.js';
 import { runEntitiesSync } from './jobs/entities-sync.js';
 import { runEvidenceSync } from './jobs/evidence-sync.js';
+import { runVerificationSync } from './jobs/verification-sync.js';
+import { runVersionsSync } from './jobs/versions-sync.js';
+import { runReviewSync } from './jobs/review-sync.js';
+import { runQualityReport } from './jobs/quality-report.js';
 import { anchorChain, saveVerification } from './modules/audit/chain.js';
 import { storageRoot } from './intel/archive.js';
+import { z } from 'zod';
+import { PermanentJobError } from './modules/jobs/queue.js';
+import { defineJob, runRegisteredQueue, registeredJobs, ensureRegisteredTypes } from './modules/jobs/registry.js';
+import { syncCatalog, type CatalogEntry } from './modules/jobs/automation.js';
+import { monthlySettings, nextScheduled } from './intel/monthly.js';
+import { weeklySettings } from './weekly/settings.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
   /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
   now?: () => Date;
   /** Set when a job is started by hand from the command line (npm run job -- <name>). */
   manual?: boolean }
-type Due = (now: Date, last: Date | null) => boolean;
+/** Is the job due? `next` (when known from the code) says when it will next be due, for the automation centre. */
+type Due = ((now: Date, last: Date | null) => boolean) & { next?: (now: Date, last: Date | null) => Date };
 
 const sameDay = (a: Date, b: Date) => a.toISOString().slice(0, 10) === b.toISOString().slice(0, 10);
-const every = (min: number): Due => (now, last) => !last || now.getTime() - last.getTime() >= min * 60_000 - 5_000;
-const dailyAt = (h: number, m: number, dow?: number): Due => (now, last) => {
+const atUtc = (d: Date, h: number, m: number) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, m));
+const every = (min: number): Due => Object.assign((now: Date, last: Date | null) => !last || now.getTime() - last.getTime() >= min * 60_000 - 5_000,
+  { next: (now: Date, last: Date | null) => (!last ? now : new Date(Math.max(now.getTime(), last.getTime() + min * 60_000))) });
+const dailyAt = (h: number, m: number, dow?: number, minGapDays = 0): Due => Object.assign((now: Date, last: Date | null) => {
   if (dow !== undefined && now.getUTCDay() !== dow) return false;
   if (now.getUTCHours() * 60 + now.getUTCMinutes() < h * 60 + m) return false;
-  return !last || !sameDay(now, last);
-};
+  return !last || (!sameDay(now, last) && now.getTime() - last.getTime() >= minGapDays * 864e5);
+}, { next: (now: Date, last: Date | null) => {
+  for (let d = 0; d < 400; d++) {
+    const t = atUtc(new Date(now.getTime() + d * 864e5), h, m);
+    if (dow !== undefined && t.getUTCDay() !== dow) continue;
+    if (last && (sameDay(t, last) || t.getTime() - last.getTime() < minGapDays * 864e5)) continue;
+    return t.getTime() < now.getTime() ? now : t;
+  }
+  return atUtc(now, h, m);
+} });
 
 export const JOBS: Record<string, { label: string; schedule: string; due: Due; minutes: number; /** Keep the lock alive while the run works (a run that can take longer than `minutes`). */ heartbeat?: boolean; run: (d: WorkerDeps) => Promise<unknown> }> = {
   news: {
@@ -128,7 +155,8 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
   },
   'hub-oecd': {
     label: 'Intelligence Hub: import OECD.AI and the EC-OECD STIP Compass AI policies', schedule: 'Monthly (first run after 04:45 UTC, 28 days apart)', minutes: 20,
-    due: (now, last) => now.getUTCHours() * 60 + now.getUTCMinutes() >= 285 && (!last || now.getTime() - last.getTime() >= 28 * 864e5),
+    due: Object.assign((now: Date, last: Date | null) => now.getUTCHours() * 60 + now.getUTCMinutes() >= 285 && (!last || now.getTime() - last.getTime() >= 28 * 864e5),
+      { next: (now: Date, last: Date | null) => { const t = new Date(Math.max(now.getTime(), last ? last.getTime() + 28 * 864e5 : 0)); return t.getUTCHours() * 60 + t.getUTCMinutes() >= 285 ? t : atUtc(t, 4, 45); } }),
     run: async ({ db }) => ({ queued: await enqueue(db, { type: 'import_external', priority: 4 }) }),
   },
   'hub-discovery': {
@@ -165,7 +193,7 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
   },
   pulse: {
     label: 'Registry pulse: fortnightly figures', schedule: 'Every other Monday, 06:00 UTC', minutes: 10,
-    due: (now, last) => dailyAt(6, 0, 1)(now, last) && (!last || now.getTime() - last.getTime() >= 13 * 864e5),
+    due: dailyAt(6, 0, 1, 13),
     run: async ({ db, cfg }) => { const p = await publishPulse(db, cfg); return { live: p.live, total: 'total' in p ? p.total : 0 }; },
   },
   'sources-sync': {
@@ -180,6 +208,23 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Documents, passages and claims: copy the existing evidence into the shared tables', schedule: 'Daily, 02:55 UTC (no network, no AI)', due: dailyAt(2, 55), minutes: 30,
     run: async ({ db }) => { const r = await runEvidenceSync(db); return { ...r.stats, claims: r.totals.claims, documents: r.totals.documents }; },
   },
+  // Phase 1 shared record layer (M1.9, M1.11, M1.12, M1.14): derivations and mirrors; no network, no AI, nothing decided.
+  'verification-sync': {
+    label: 'Verification dimensions: derive the separate checks of every published record', schedule: 'Daily, 03:10 UTC, after evidence-sync (no network, no AI)', due: dailyAt(3, 10), minutes: 30,
+    run: async ({ db }) => (await runVerificationSync(db)).stats,
+  },
+  'versions-sync': {
+    label: 'Record versions: version 1 of new records, changes made without a hook', schedule: 'Daily, 03:20 UTC (no network, no AI)', due: dailyAt(3, 20), minutes: 30,
+    run: async ({ db }) => (await runVersionsSync(db)).stats,
+  },
+  'review-sync': {
+    label: 'Review tasks: mirror every review queue into the unified review list', schedule: 'Every 10 minutes (no network, no AI; decisions stay in each module)', due: every(10), minutes: 5,
+    run: async ({ db }) => (await runReviewSync(db)).stats,
+  },
+  'quality-report': {
+    label: 'Data quality report: missing fields, invalid values, outdated records, records without sources', schedule: 'Daily, 03:40 UTC (no network, no AI; nothing is corrected)', due: dailyAt(3, 40), minutes: 20,
+    run: async ({ db }) => { const r = await runQualityReport(db); return { run_id: r.run_id, issues: r.stats.issues_listed }; },
+  },
   'audit-anchor': {
     label: 'Activity log: verify the chain and anchor its latest hash', schedule: 'Daily, 01:50 UTC (writes to the archive storage; a broken chain fails the run)', due: dailyAt(1, 50), minutes: 15,
     run: async ({ db }) => {
@@ -188,6 +233,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
       if (!report.ok) throw new Error(`activity log chain broken at entry ${report.firstBreak?.seq ?? '?'} (${report.firstBreak?.reason}); anchor written to ${file}`);
       return { entries: report.count, seq: anchor.seq, hash: anchor.hash, file, anchorsChecked: report.anchorsChecked };
     },
+  },
+  queue: {
+    label: 'Shared job queue: run queued jobs (Run now, registered job types)', schedule: 'Every minute (works the queue for up to 4 minutes; several workers may run it at once)', due: every(1), minutes: 5,
+    run: (d) => runRegisteredQueue(d.db, d, { minutes: 4 }),
   },
   retention: {
     label: 'Retention schedule', schedule: 'Daily, 03:30 UTC', due: dailyAt(3, 30), minutes: 30,
@@ -204,6 +253,90 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     }),
   },
 };
+
+/**
+ * What the automation centre (M4.2) needs to know about each scheduled job besides its schedule: the admin area whose
+ * roles may read it, its dataset (ds_datasets id; null = the platform), the run tables its runs are recorded in (the
+ * first is its own; job_runs is the worker tick), and the setting that holds its schedule (otherwise the schedule is in
+ * this file and read-only in the admin).
+ */
+type Meta = { area: string; dataset: string | null; runTables?: string[]; scheduleSetting?: 'monthly' | 'weekly'; class?: 'A' | 'B' | 'C' };
+export const JOB_META: Record<string, Meta> = {
+  news: { area: 'news', dataset: 'news', class: 'B' }, 'news-publish': { area: 'news', dataset: 'news' }, 'news-daily': { area: 'news', dataset: 'news', class: 'B' },
+  'news-discover': { area: 'news', dataset: 'news' },
+  hub: { area: 'hub', dataset: 'law-and-standards', class: 'B' }, 'hub-schedule': { area: 'hub', dataset: 'law-and-standards' }, 'hub-recheck': { area: 'hub', dataset: 'law-and-standards' },
+  'hub-verify': { area: 'hub', dataset: 'law-and-standards', runTables: ['intel_verification_runs', 'job_runs'], class: 'B' },
+  'hub-oecd': { area: 'hub', dataset: 'law-and-standards' }, 'hub-discovery': { area: 'hub', dataset: 'law-and-standards' }, 'hub-coverage': { area: 'hub', dataset: 'law-and-standards' },
+  'hub-monthly': { area: 'hub', dataset: 'law-and-standards', runTables: ['intel_verification_runs', 'job_runs'], scheduleSetting: 'monthly', class: 'B' },
+  [REGISTER_JOB]: { area: 'hub', dataset: 'algorithm-register', runTables: ['algo_runs', 'job_runs'], scheduleSetting: 'monthly' },
+  [INCIDENTS_JOB]: { area: 'reports', dataset: 'incident-map', runTables: ['im_runs', 'job_runs'], scheduleSetting: 'monthly' },
+  weekly: { area: 'newsletter', dataset: 'weekly', runTables: ['newsletter_editions', 'job_runs'], scheduleSetting: 'weekly', class: 'B' },
+  invite: { area: 'experiments', dataset: null }, 'reader-alerts': { area: 'automation', dataset: null }, pulse: { area: 'reports', dataset: 'bias-registry' },
+  'sources-sync': { area: 'sources', dataset: null }, 'entities-sync': { area: 'sources', dataset: null }, 'evidence-sync': { area: 'sources', dataset: null },
+  'audit-anchor': { area: 'automation', dataset: null }, queue: { area: 'automation', dataset: null }, retention: { area: 'automation', dataset: null },
+  'verification-sync': { area: 'datasets', dataset: null }, 'versions-sync': { area: 'datasets', dataset: null }, 'review-sync': { area: 'dashboard', dataset: null }, 'quality-report': { area: 'datasets', dataset: null },
+};
+
+/** "Run now" from the automation centre: the job is queued and the worker runs it (never in the web request). */
+export const WORKER_RUN = defineJob<z.ZodObject<{ job: z.ZodString }>, WorkerDeps>({
+  type: 'worker_run', label: 'Run a scheduled job now (automation centre)', queue: 'control', area: 'automation',
+  payload: z.object({ job: z.string().max(60) }), leaseMinutes: 30, maxAttempts: 3, priority: 2,
+  concurrencyKey: (p) => `worker:${p.job}`,
+  run: async (ctx, p) => {
+    if (!JOBS[p.job] || p.job === 'queue') throw new PermanentJobError(`not a job that can be run by hand: ${p.job}`);
+    const r = await runJob({ ...ctx.deps, manual: true }, p.job);
+    if (r === null) throw new Error('busy: this job is running right now; tried again later');   // retried with backoff
+    // The job's own failure is recorded in its run (job_runs) and shown there; this queue job did its work.
+    await ctx.log(r.ok ? 'info' : 'warn', r.ok ? `${p.job} finished` : `${p.job} failed: ${'error' in r ? r.error : ''}`);
+    return { job: p.job, ok: r.ok };
+  },
+});
+
+/** Queue types run by intel/runner.ts: which admin area reads them and which job adds them to the queue. */
+const LEGACY_QUEUED_BY: Record<string, string> = {
+  crawl_source: 'hub-schedule, the monthly run or the Crawler page', process_document: 'crawls and rechecks', discover: 'hub-schedule', discover_sources: 'hub-discovery and the monthly run',
+  import_external: 'hub-oecd', recheck: 'hub-recheck', embed: 'document processing', coverage: 'the Crawler page', briefing: 'the AI briefings page',
+  news_crawl: 'news', news_cycle: 'news', news_write: 'news cycles', news_research: 'news cycles', news_discover: 'news-discover',
+};
+
+/** The automation centre's catalogue: every scheduled job, every queue job type and the Lab's AI benchmark. */
+export async function jobCatalog(db: Db): Promise<(CatalogEntry & { runnable: boolean; paused?: boolean })[]> {
+  await ensureRegisteredTypes(db);
+  const registered = new Map(registeredJobs().map((j) => [j.type, j]));
+  const workers = Object.entries(JOBS).map(([name, j]) => {
+    const m = JOB_META[name] ?? { area: 'automation', dataset: null };
+    return { kind: 'worker' as const, name, label: j.label, dataset: m.dataset, area: m.area, schedule: j.schedule, scheduleSource: m.scheduleSetting ? 'setting' as const : 'code' as const,
+      runTables: m.runTables ?? ['job_runs'], class: m.class ?? 'A', runnable: name !== 'queue' };
+  });
+  const types = (await db.query<{ type: string; dataset: string | null; label: string; class: 'A' | 'B' | 'C'; origin: string }>(`SELECT type, dataset, label, class, origin FROM job_types ORDER BY type`)).rows;
+  const queue = types.map((t) => ({ kind: 'queue' as const, name: t.type, label: t.label, dataset: t.dataset,
+    area: registered.get(t.type)?.area ?? (t.type.startsWith('news_') ? 'news' : t.origin === 'legacy' ? 'hub' : 'automation'),
+    schedule: LEGACY_QUEUED_BY[t.type] ? `Queued by ${LEGACY_QUEUED_BY[t.type]}` : 'Queued by other jobs or by hand', scheduleSource: 'queue' as const,
+    runTables: ['intel_jobs'], class: t.class, runnable: ['coverage', 'discover', 'news_discover', 'recheck'].includes(t.type) }));
+  const manual = [{ kind: 'manual' as const, name: 'lab-benchmark', label: 'Research Lab: AI benchmark runs', dataset: null, area: 'experiments', schedule: 'Started by hand on a study page (Research Lab)',
+    scheduleSource: 'manual' as const, runTables: ['experiment_ai_runs'], class: 'B' as const, runnable: false }];
+  return [...workers, ...queue, ...manual];
+}
+const catalogSynced = new WeakSet<Db>();
+/** Writes the catalogue to automation_jobs once per process and database (the view joins it for dataset and area). */
+export async function syncJobCatalog(db: Db, force = false) {
+  const entries = await jobCatalog(db);
+  if (force || !catalogSynced.has(db)) { await syncCatalog(db, entries); catalogSynced.add(db); }
+  return entries;
+}
+
+/** When a scheduled job is next due (null: paused or no schedule). */
+export async function nextRunOf(db: Db, name: string, last: Date | null, now = new Date()): Promise<Date | null> {
+  const meta = JOB_META[name];
+  if (meta?.scheduleSetting === 'monthly') return nextScheduled(now, await monthlySettings(db));
+  if (meta?.scheduleSetting === 'weekly') {
+    const s = (await weeklySettings(db)).schedule;
+    const [h, m] = s.prepareAt.split(':').map(Number);
+    for (let d = 0; d < 8; d++) { const t = atUtc(new Date(now.getTime() + d * 864e5), h!, m!); if (t.getUTCDay() === s.weekday && t.getTime() >= now.getTime()) return t; }
+    return null;
+  }
+  return JOBS[name]?.due.next?.(now, last) ?? null;
+}
 
 export async function pausedJobs(db: Db): Promise<string[]> {
   return ((await db.query<{ value: string[] }>(`SELECT value FROM settings WHERE key = 'jobs.paused'`)).rows[0]?.value) ?? [];
@@ -251,6 +384,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const { ensureAiControl } = await import('./ai/control.js');
   await ensureAiControl(db, !!cfg.ai.startPaused);   // first start: AI paused unless AI_START_PAUSED=0 (QA F3)
   await ensureAiPrices(db);   // list prices of the configured models (18 Nov 2026); an admin's prices are kept
+  await syncJobCatalog(db, true);   // job types and the automation centre's catalogue (M4.1/M4.2)
   const deps: WorkerDeps = { db, cfg, ai: createAi(cfg.ai, db), mail: createMailer(cfg.mail, cfg.env) };
   if (process.argv[2] && !JOBS[process.argv[2]]) {   // a mistyped or outdated job name: list the real ones instead of a stack trace
     console.error(`Unknown job "${process.argv[2]}". Jobs: ${Object.keys(JOBS).join(', ')}`);

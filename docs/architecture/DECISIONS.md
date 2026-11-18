@@ -41,3 +41,9 @@ starting a milestone. Newest first.
   v1.12.3. Legal review of the privacy page is still recommended before launch.
 - **Experiment page header translations (same decision).** Drafted for de, fr, it, sv, et; marked as awaiting review
   by a native speaker.
+- **Traffic (owner, 18 Nov).** All views and traffic visible in the admin (Audience); no public view counts anywhere.
+  The public news API no longer returns per-article view numbers (most-read ordering kept).
+- **Advisory step 05 wording (owner: "do as you think is best").** "the clauses … that it satisfies" → "the clauses …
+  it was assessed against" (Changelog v1.12.4).
+- **E-mail (owner).** Later; the owner will open info@aipolicy.ai. Sending mail (sign-in links, newsletter,
+  confirmations) needs an SMTP or e-mail-sending service tied to that mailbox; until then mail is logged, not sent.

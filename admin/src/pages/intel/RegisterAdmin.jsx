@@ -4,6 +4,7 @@
 import { useState } from 'preact/hooks';
 import { api, useLoad, Loading, Empty, Button, Icon, Dialog, Field, Pager, Search, toast, errText, fmtDateTime, useDebounced } from '../../ui.jsx';
 import { num } from './common.jsx';
+import RecordInfo from '../core/RecordInfo.jsx';
 
 export function RegisterSystems({ onChange }) {
   const [q, setQ] = useState('');
@@ -47,6 +48,7 @@ export function RegisterSystems({ onChange }) {
           {dlg.kind === 'hide' && <p style="margin:0">The entry leaves the website, the app, the public API, the CSV and the Excel download at once. It stays in the database and the monthly refresh keeps it up to date, but it stays hidden until someone unhides it.</p>}
           {dlg.kind === 'unhide' && <p style="margin:0">Hidden by {dlg.sys.hidden_by} on {fmtDateTime(dlg.sys.hidden_at)}: “{dlg.sys.hidden_reason}”. Unhiding makes the entry public again as it is in its source today.</p>}
           <Field label={dlg.kind === 'hide' ? 'Reason (required, internal)' : dlg.kind === 'unhide' ? 'Reason (optional, internal)' : 'Note (internal, never public)'}><textarea class="textarea" style="min-height:80px" value={dlg.text} onInput={(e) => setDlg({ ...dlg, text: e.currentTarget.value })} /></Field>
+          <RecordInfo type="algo_systems" id={dlg.sys.id} />
           {dlg.sys.log.length > 0 && <div><strong style="font-size:13px">History of this entry in the panel</strong><div style="font-size:12.5px; margin-top:4px; max-height:140px; overflow:auto">{dlg.sys.log.map((l) => <div class="muted">{fmtDateTime(l.at)} · {l.actor} · {l.action.replace(/_/g, ' ')}{l.note ? `: ${l.note}` : ''}</div>)}</div></div>}
         </div>}
       </Dialog>
