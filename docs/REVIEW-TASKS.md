@@ -21,6 +21,7 @@ copied into the review list.
 | Queue | Native source (open items) | Area | Class | Link |
 |---|---|---|---|---|
 | Law & Standards proposals | `intel_proposals` pending / needs research (→ "needs evidence") | hub | B; risk high for a new legal instrument, a change of status or legal dates, disagreeing sources, high impact | `#/hub/verify/<id>` |
+| Law & Standards primary-source review (M2.6) | `law_review_worklist` not yet reviewed (bulk-published records; priority 3–7 by the brief's order) | hub | C (an editor's review) | `#/hub/law-review/<id>` |
 | Suggested sources | `intel_source_suggestions` pending | hub | C (trusting a source) | `#/hub/sources?tab=suggestions` |
 | Incident Map cases | `im_cases` candidate / in review; held → priority 2, risk high | reports | C (new incidents) | `#/incident-map/case/<id>` |
 | Incident Map intake | `im_candidates` new | reports | B | `#/incident-map/candidates` |

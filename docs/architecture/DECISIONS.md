@@ -52,3 +52,6 @@ starting a milestone. Newest first.
   credit to aipolicy). Third-party content inside the data keeps its source's terms: Register entries keep each
   register's licence (shown per source); quotations and official texts remain the property of their authors; OECD
   descriptions stay internal. Implemented in dataset metadata, methodology pages, downloads and API (M8.5 part).
+- **Licence, implemented (Changelog v1.12.5).** Bias Registry: no licence recorded while it publishes nothing; when its
+  aggregate statistics go public they follow the same CC BY 4.0 rule (lead's decision under the owner's "as you think
+  is best"). Individual reports are never published under any licence.

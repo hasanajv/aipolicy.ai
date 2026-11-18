@@ -47,7 +47,7 @@ are refused by a database constraint.
 | Claim support | `verification_outcome`: verified_primary, verified_multiple, secondary_only → supported; partially_verified, outdated → partly supported; contradicted → contradicted; unable_to_verify → not stated; access_blocked, broken_link, not_applicable, none → not assessed. **A bill is never shown as more than partly supported** (the verification engine's rule, kept and checked by the reconciliation) |
 | Completeness | required: title, kind, subtype, status, summary (institutions: name, type); optional fields listed |
 | Classification confidence | individually reviewed → confirmed by a person; `analysis_origin` ai/mixed or `origin` pipeline (institutions: snapshot publication) → AI-suggested; otherwise not recorded |
-| Human review | `verified_by` a snapshot publication or import → bulk-published, not individually reviewed; `verification = 'human'` and a named person → individually reviewed; automatic rules or nothing → not reviewed |
+| Human review | records (M2.6): reviewed by an editor in the primary-source review (`law_reviews.state = 'reviewed'`) → individually reviewed, with the date in `detail.reviewed_on` (never the name); a bulk-published record not yet reviewed (`law_reviews` row, or `verified_by` a snapshot publication or import) → bulk-published, not individually reviewed — also after an approved correction named a person; otherwise `verification = 'human'` and a named person → individually reviewed; automatic rules or nothing → not reviewed |
 | Current status | outcome `outdated` → possibly outdated; verified_primary / verified_multiple → confirmed current on the date of the check; any other outcome → checked, status not confirmed; no decision → not checked |
 
 The secondary-only case shows the point of separate dimensions: claim support "supported", source authority "tier 3 ·
@@ -83,7 +83,7 @@ human review not reviewed; current status "as stated by the source at the last r
 quality → Recompute verification and versions*) runs in one transaction. Checks, any failure rolls back: current rows =
 published records × 8 per record type; every published record has all eight; every snapshot-published law record is
 shown as bulk-published; no bulk publication or import is shown as an individual review; no bill is shown as
-supported; no current row for a record that is not published. A second run changes nothing. Rollback: delete the rows
+supported; no current row for a record that is not published. Since M2.6 also: records reviewed by an editor = records shown as individually reviewed; a bulk-published record is never individually reviewed before that review. `refreshRecordVerification` recomputes one record at once after "mark reviewed" or a reopen. A second run changes nothing. Rollback: delete the rows
 (nothing reads them outside the admin panel).
 
 ## Admin

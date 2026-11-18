@@ -42,7 +42,7 @@ describe('unified review tasks', () => {
     const r = await syncReview(ctx.db, 'test');
     expect(r.reconciliation.filter((x) => !x.ok)).toEqual([]);
     expect(Object.fromEntries(Object.entries(r.stats).map(([k, v]) => [k, v.open]))).toEqual({
-      hub_proposal: 2, hub_source: 1, incident_case: 2, incident_candidate: 1, entity_duplicate: 1, registry_reports: 1, advisory_approval: 1, advisory_independence: 1, lab_approval: 1, news_draft: 1, weekly_edition: 1,
+      hub_proposal: 2, law_review: 0, hub_source: 1, incident_case: 2, incident_candidate: 1, entity_duplicate: 1, registry_reports: 1, advisory_approval: 1, advisory_independence: 1, lab_approval: 1, news_draft: 1, weekly_edition: 1,
     });
     expect(QUEUES.length).toBe(12);
     expect(JSON.stringify((await ctx.db.query(`SELECT * FROM intel_proposals ORDER BY id`)).rows) + JSON.stringify((await ctx.db.query(`SELECT * FROM im_cases ORDER BY id`)).rows)).toBe(native);

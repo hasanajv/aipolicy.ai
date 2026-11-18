@@ -209,6 +209,7 @@ ON CONFLICT (doc_type, doc_id) DO NOTHING;
 CREATE INDEX IF NOT EXISTS search_documents_tsv_idx ON search_documents USING gin (tsv);
 CREATE INDEX IF NOT EXISTS search_documents_name_tsv_idx ON search_documents USING gin (name_tsv);
 CREATE INDEX IF NOT EXISTS search_documents_names_idx ON search_documents USING gin (names_list);
+CREATE INDEX IF NOT EXISTS search_documents_ids_idx ON search_documents USING gin (ids);
 CREATE INDEX IF NOT EXISTS search_documents_countries_idx ON search_documents USING gin (countries);
 CREATE INDEX IF NOT EXISTS search_documents_dataset_idx ON search_documents (dataset, doc_type);
 DO $$

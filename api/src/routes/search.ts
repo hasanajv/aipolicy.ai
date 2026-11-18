@@ -63,20 +63,31 @@ const words = (q: string) => q.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\
 export const tsPrefix = (q: string) => words(q).map((w) => `${w}:*`).join(' & ') || null;
 /** Whole-word query: every word must be a word of the document. */
 export const tsWhole = (q: string) => words(q).join(' & ') || null;
+/** Fold the query once, with the index's own folding (unaccent where available), so the group queries get constants. */
+async function foldedParams(db: Deps['db'], q: string, typed: string, country: string | null): Promise<(string | null)[]> {
+  const f = (await db.query<{ p: string | null; w: string | null; qf: string }>(`SELECT aip_search_fold($1::text) AS p, aip_search_fold($2::text) AS w,
+    btrim(regexp_replace(aip_search_fold($3::text), '\\s+', ' ', 'g')) AS qf`, [tsPrefix(q), tsWhole(q), typed])).rows[0]!;
+  return [tsPrefix(q) ? f.p : null, tsWhole(q) ? f.w : null, country, typed, f.qf];
+}
 const day = (v: unknown) => (v == null ? null : (v instanceof Date ? v.toISOString() : String(v)).slice(0, 10));
 
-// $1 prefix tsquery, $2 whole-word tsquery, $3 country or null, $4 the query as typed (trimmed, single spaces).
-const QF = `btrim(regexp_replace(aip_search_fold($4::text), '\\s+', ' ', 'g'))`;
-const PREFIX = `to_tsquery('simple', aip_search_fold($1::text))`;
-const WHOLE = `to_tsquery('simple', aip_search_fold($2::text))`;
-const HIT = `(d.tsv @@ ${PREFIX} OR upper($4::text) = ANY(d.ids))`;
-const TIER = `CASE WHEN ${QF} = ANY(d.names_list) OR upper($4::text) = ANY(d.ids) THEN 0 WHEN d.tsv @@ ${WHOLE} THEN 1 ELSE 2 END`;
-const COUNTRY = `($3::text IS NULL OR $3::text = ANY(d.countries))`;
+// The query is folded once (aip_search_fold, the same function the index uses) before the group queries; then
+// $1 = folded prefix tsquery text, $2 = folded whole-word tsquery text, $3 = country or null, $4 = the query as typed
+// (trimmed, single spaces), $5 = the folded query (exact-name comparison). Constants, so the GIN indexes are used.
+const QF = `$5::text`;
+const PREFIX = `to_tsquery('simple', $1::text)`;
+const WHOLE = `to_tsquery('simple', $2::text)`;
+const IDS = `d.ids @> ARRAY[upper($4::text)]`;
+const HIT = `(d.tsv @@ ${PREFIX} OR ${IDS})`;
+const TIER = `CASE WHEN ${QF} = ANY(d.names_list) OR ${IDS} THEN 0 WHEN d.tsv @@ ${WHOLE} THEN 1 ELSE 2 END`;
+// Names every parameter, so PostgreSQL can type them whichever conditions a query uses.
+const TYPED = `($1::text IS NULL OR $2::text IS NULL OR $3::text IS NULL OR $4::text IS NULL OR $5::text IS NULL OR true)`;
+const COUNTRY = `($3::text IS NULL OR d.countries @> ARRAY[$3::text])`;
 const SELECT = `d.doc_type, d.doc_id, d.title, d.summary, d.country, d.countries, d.date, d.url_path, d.attrs, c.name AS country_name`;
 // Near spellings (fallback only): the names must be similar as a whole (trigram index), and every word typed must be a
 // word beginning of a name or a near spelling of a name word of about the same length (so "internal" does not find
 // "international", while "transparancy" finds "transparency").
-const FUZZY = `(${QF} <<% d.names_fold AND NOT EXISTS (SELECT 1 FROM unnest(regexp_split_to_array(aip_search_fold($2::text), ' & ')) qw
+const FUZZY = `(${QF} <<% d.names_fold AND NOT EXISTS (SELECT 1 FROM unnest(regexp_split_to_array($2::text, ' & ')) qw
   WHERE NOT EXISTS (SELECT 1 FROM unnest(tsvector_to_array(d.name_tsv)) w WHERE w LIKE qw || '%' OR (length(qw) >= 4 AND abs(length(w) - length(qw)) <= 2 AND similarity(w, qw) >= 0.4))))`;
 const MATCH: Record<number, Match> = { 0: 'exact', 1: 'word', 2: 'prefix', 3: 'fuzzy' };
 
@@ -107,7 +118,7 @@ export function searchRoutes(deps: Deps) {
     if (!(await hit(db, deps.cfg.hashSecret, 'search', c.get('clientKey'), 120, 10))) return c.json({ error: 'rate_limited' }, 429);
     const { q, type, dataset, country, limit } = p.data;
     const typed = q.replace(/\s+/g, ' ').trim();
-    const params = [tsPrefix(q), tsWhole(q), country ?? null, typed];
+    const params = await foldedParams(db, q, typed, country ?? null);
     const wanted = (t: SearchType) => (!type || type === t) && (!dataset || TYPE_DATASET[t] === dataset);
 
     const runGroup = async (t: SearchType, fuzzy: boolean) => {
@@ -116,7 +127,7 @@ export function searchRoutes(deps: Deps) {
       const order = fuzzy ? `strict_word_similarity(${QF}, d.names_fold) DESC, d.doc_id` : `tier, ts_rank(d.tsv, ${PREFIX}) DESC, ${TIE[t] ?? ''} d.doc_id`;
       const rows = (await db.query<any>(`SELECT ${SELECT}, ${fuzzy ? '3' : TIER} AS tier, count(*) OVER()::int AS total
         FROM search_documents d LEFT JOIN countries c ON c.code = d.country
-        WHERE d.doc_type = '${t}' AND ${COUNTRY} AND ${where} AND ($1::text IS NOT NULL OR $2::text IS NOT NULL OR true)
+        WHERE d.doc_type = '${t}' AND ${COUNTRY} AND ${where} AND ${TYPED}
         ORDER BY ${order} LIMIT ${n}`, params)).rows;
       let total = rows[0]?.total ?? 0, list = rows;
       let hidden: string[] = [];
@@ -144,7 +155,7 @@ export function searchRoutes(deps: Deps) {
     const hiddenResearch = results.flatMap((r) => r.hidden);
     const countryFacet = !groups.some((g) => g.count) && !country ? [] : (await db.query<any>(`SELECT x.code, c.name, count(*)::int AS n FROM search_documents d
         CROSS JOIN LATERAL unnest(d.countries) AS x(code) LEFT JOIN countries c ON c.code = x.code
-        WHERE ${fuzzy ? FUZZY : HIT} AND ($1::text IS NULL OR $2::text IS NULL OR $3::text IS NULL OR true) AND NOT (d.doc_type = 'research' AND d.doc_id = ANY($5::text[]))
+        WHERE ${fuzzy ? FUZZY : HIT} AND ${TYPED} AND NOT (d.doc_type = 'research' AND d.doc_id = ANY($6::text[]))
           ${type ? `AND d.doc_type = '${type}'` : ''} ${dataset ? `AND d.dataset = '${dataset}'` : ''}
         GROUP BY 1, 2 ORDER BY 3 DESC, 1 LIMIT 30`, [...params, hiddenResearch])).rows;
     c.header('Cache-Control', 'public, max-age=60');
@@ -162,11 +173,11 @@ export function searchRoutes(deps: Deps) {
     const q = (c.req.query('q') ?? '').trim();
     if (q.length < 2 || q.length > 120) return c.json({ error: 'invalid' }, 400);
     if (!(await hit(db, deps.cfg.hashSecret, 'search-suggest', c.get('clientKey'), 300, 10))) return c.json({ error: 'rate_limited' }, 429);
-    const params = [tsPrefix(q), null, null, q.replace(/\s+/g, ' ')];
+    const params = await foldedParams(db, q, q.replace(/\s+/g, ' '), null);
     if (!params[0]) { c.header('Cache-Control', 'public, max-age=300'); return c.json({ q, items: [] }); }
     // Names only (titles and the record's own aliases), never body text; names that start with the query first.
     const pick = async (t: SearchType, n: number) => (await db.query<any>(`SELECT d.title, d.url_path FROM search_documents d
-      WHERE d.doc_type = '${t}' AND d.name_tsv @@ ${PREFIX} AND ($2::text IS NULL OR true) AND ($3::text IS NULL OR true)
+      WHERE d.doc_type = '${t}' AND d.name_tsv @@ ${PREFIX} AND ${TYPED}
       ORDER BY CASE WHEN aip_search_fold(d.title) LIKE replace(replace(replace(${QF}, '\\', '\\\\'), '%', '\\%'), '_', '\\_') || '%' THEN 0 ELSE 1 END,
         ${t === 'record' ? 'd.date DESC NULLS LAST,' : ''} d.title LIMIT ${n}`, params)).rows.map((r) => ({ type: t, title: r.title, url_path: r.url_path }));
     const items = [...(await pick('country', 3)), ...(await pick('institution', 3)), ...(await pick('record', 8))].slice(0, 8);

@@ -99,13 +99,13 @@ export async function storeDocument(db: Db, i: StoreInput): Promise<StoreResult>
     return { ...base, versionId: null, versionNo: null, changed: false, notModified: true, sha256: doc.current_checksum, language: null, extraction: null };
   }
   const hash = sha256(r.body);
-  const extraction = await extractDocument(r.body, r.mime, r.finalUrl || i.url, { ...i.tabular, contentType: r.contentType, contentLanguage: r.headers.get('content-language') });
-  const lang = detectLanguage(extraction.text, extraction.declaredLanguage);
-  if (doc.current_checksum === hash) {
+  if (doc.current_checksum === hash) {   // unchanged: nothing to extract or store again
     await touch();
     await db.query(`UPDATE doc_raw_files SET last_seen_at = now() WHERE sha256 = $1`, [hash]);
-    return { ...base, versionId: null, versionNo: doc.content_versions, changed: false, notModified: false, sha256: hash, language: lang.language, extraction };
+    return { ...base, versionId: null, versionNo: doc.content_versions, changed: false, notModified: false, sha256: hash, language: null, extraction: null };
   }
+  const extraction = await extractDocument(r.body, r.mime, r.finalUrl || i.url, { ...i.tabular, contentType: r.contentType, contentLanguage: r.headers.get('content-language') });
+  const lang = detectLanguage(extraction.text, extraction.declaredLanguage);
   let storagePath: string | null = null, textRel: string | null = null;
   if (policy === 'raw_stored') {
     const raw = storeRaw(r.body, root);

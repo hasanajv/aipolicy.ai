@@ -91,7 +91,7 @@ export function recordsDemo({ method, seg, q, can, ok, bad, log }) {
     return ok(recordInfo(type, id));
   }
   if (seg[0] === 'review') {
-    if (seg[1] === 'sync' && method === 'POST') { log('mirrored the review queues into the review list'); return ok({ ok: true, open: TASKS.filter((t) => can(t.area)).length, queues: 11 }); }
+    if (seg[1] === 'sync' && method === 'POST') { log('mirrored the review queues into the review list'); return ok({ ok: true, open: TASKS.filter((t) => can(t.area)).length, queues: 12 }); }
     return ok(review(q, can));
   }
   if (seg[0] === 'datasets' && seg[1] === 'quality') {
