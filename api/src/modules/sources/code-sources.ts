@@ -201,6 +201,58 @@ CODE_SOURCES.push(
     access_note: 'not collected: paid access. Subscription AI-governance and audit databases are never bought or used; only free official publications are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
 );
 
+// ------------------------------------------------------------------ AI System Evaluation & Audit Observatory (M3.14)
+// Free public sources only (owner's rule, 18 Nov 2026); official publishers first. Two are collected by the observatory's
+// own job through GENERIC connectors (configuration only; modules/datasets/evaluations/collect.ts); the algorithm
+// registers that link evaluation, audit and peer-review reports are already registered (Algorithm Register) and linked
+// in that module's sources.ts. Addresses and licences checked with one request each on 18 Nov 2026 through the session proxy.
+const EV = { datasets: ['evaluations'], official: true, tier: 1 as const, ref: 'modules/datasets/evaluations/sources.ts' };
+CODE_SOURCES.push(
+  { ...EV, id: 'gb-aisi-evaluations', name: 'UK AI Security Institute: published evaluations of named models (sitemap)', category: 'government', basis: 'code:government',
+    website: 'https://www.aisi.gov.uk', feed_url: 'https://www.aisi.gov.uk/sitemap.xml', connector: 'sitemap', collection: 'automatic', access: 'public', licence: null,
+    terms_note: 'robots.txt (18 Nov 2026) only declares the sitemap. No licence is stated on the site: records link to and cite the pages; no text is copied (raw copies: metadata and checksum only).',
+    access_note: 'Only addresses of evaluations of named models are read (link pattern: /blog/pre-deployment-evaluation-of-…, /blog/our-evaluation-of-…, the international joint testing exercise). The sitemap gives no titles: a person replaces the title read from the address.',
+    enabled: true, country: 'GB', languages: ['en'], frequency_hours: 24 * 7,
+    config: { url: 'https://www.aisi.gov.uk/sitemap.xml', link_pattern: '^https://(www\\.)?aisi\\.gov\\.uk/blog/(pre-deployment-evaluation-of-|our-evaluation-of-|international-joint-testing-exercise)', max_items: 100 } },
+  { ...EV, id: 'us-nist-caissi-evaluations', name: 'NIST Center for Advancing Innovation and Standards for Super Intelligence (CAISSI, formerly CAISI): published assessments of named models', category: 'government', basis: 'code:government',
+    website: 'https://www.nist.gov/caissi', connector: 'html_listing', collection: 'automatic', access: 'public', licence: 'US-Gov-public-information',
+    terms_note: 'NIST: "With the exception of material marked as copyrighted, information presented on NIST sites are considered public information and may be distributed or copied" (copyrights-disclaimers page, 18 Nov 2026). robots.txt allows /caissi and /news-events.',
+    access_note: 'The CAISSI page lists its news; only links whose address names an assessment or evaluation are read (link pattern). /caisi redirects to /caissi.',
+    enabled: true, country: 'US', languages: ['en'], frequency_hours: 24 * 7,
+    config: { url: 'https://www.nist.gov/caissi', link_pattern: '^https://(www\\.)?nist\\.gov/news-events/news/\\d{4}/\\d{2}/[a-z0-9-]*(assessment|evaluation)[a-z0-9-]*$', min_text: 0, max_items: 50 } },
+  { ...EV, id: 'us-nist-frte', name: 'NIST Face Recognition Technology Evaluation (FRTE): results per algorithm version', category: 'government', basis: 'code:government',
+    website: 'https://pages.nist.gov/frvt/html/frvt11.html', connector: 'manual', collection: 'manual', access: 'public', licence: 'US-Gov-public-information',
+    terms_note: 'NIST public information (copyrights-disclaimers page, 18 Nov 2026).',
+    access_note: 'Read by a person: a government testing programme whose results apply to each submitted algorithm version and test date; one record per published report, never a ranking across metrics.', enabled: false, country: 'US', languages: ['en'] },
+  { ...EV, id: 'uk-ico-audits', name: 'UK Information Commissioner’s Office: audits and overview reports', category: 'regulator', basis: 'code:regulator',
+    website: 'https://ico.org.uk/action-weve-taken/audits-and-overview-reports/', connector: 'manual', collection: 'manual', access: 'public', licence: 'OGL-UK-3.0',
+    terms_note: '"All text content is available under the Open Government Licence v3.0, except where otherwise stated" (ico.org.uk footer, 18 Nov 2026).',
+    access_note: 'Read by a person: the listing is loaded by a script (no machine-readable list); audits of AI use (for example AI in recruitment) are recorded by hand.', enabled: false, country: 'GB', languages: ['en'] },
+  { ...EV, id: 'nl-rekenkamer-algoritmes', name: 'Netherlands Court of Audit (Algemene Rekenkamer): audits of government algorithms', category: 'government', basis: 'code:government',
+    website: 'https://www.rekenkamer.nl/onderwerpen/a/algoritmes', connector: 'manual', collection: 'manual', access: 'public', licence: 'CC0-1.0',
+    terms_note: 'rekenkamer.nl: "Tenzij anders vermeld is op de inhoud van deze website de Creative Commons zero verklaring (CC0) van toepassing" (copyright page, 18 Nov 2026); credit requested.',
+    access_note: 'Read by a person: audit reports and the list of algorithms audited; no machine-readable listing.', enabled: false, country: 'NL', languages: ['nl', 'en'] },
+  { ...EV, id: 'sg-aiverify-foundation', name: 'AI Verify Foundation (Singapore): testing programmes and published testing reports', category: 'other', official: false, tier: 3, basis: 'code:other',
+    website: 'https://aiverifyfoundation.sg/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: '"© 2026 AI Verify Foundation"; no open licence stated (home page, 18 Nov 2026): linked and cited only.',
+    access_note: 'Read by a person: reports of its testing programmes (testers and developers are named in each report; independence only as stated).', enabled: false, country: 'SG', languages: ['en'] },
+  { ...EV, id: 'us-gao-reports', name: 'US Government Accountability Office: reports (RSS)', category: 'government', basis: 'code:government',
+    website: 'https://www.gao.gov', feed_url: 'https://www.gao.gov/rss/reports.xml', connector: 'rss', collection: 'none', access: 'not_collected_robots', licence: 'US government work, public domain (17 U.S.C. 105)',
+    access_note: 'not collected automatically: robots.txt answered HTTP 403 to an automated request on 18 Nov 2026 (the feed itself answered 200); the platform treats a refused robots.txt as "everything disallowed". A person may read GAO audits of agency AI use.',
+    enabled: false, country: 'US', languages: ['en'] },
+  { ...EV, id: 'int-arxiv-api', name: 'arXiv API (research papers: descriptive metadata)', category: 'research', official: false, tier: 4, basis: 'code:research',
+    website: 'https://arxiv.org', api_url: 'https://export.arxiv.org/api/query', connector: 'api_xml', collection: 'manual', access: 'public', licence: 'CC0-1.0',
+    terms_note: '"You are free to use descriptive metadata about arXiv e-prints under the terms of the Creative Commons Universal (CC0 1.0) Public Domain Declaration" (API terms of use, 18 Nov 2026); papers keep their own licences; one request every three seconds.',
+    access_note: 'Discovery only: a person may cite a research evaluation found here. Not collected (official publishers first).', enabled: false, country: 'INT', languages: ['en'] },
+  { ...EV, id: 'int-openalex-api', name: 'OpenAlex API (research works)', category: 'research', official: false, tier: 4, basis: 'code:research',
+    website: 'https://openalex.org', api_url: 'https://api.openalex.org/works', connector: 'api_json', collection: 'none', access: 'free_registration', licence: 'CC0-1.0',
+    access_note: 'needs a free API key — the owner creates it (an unauthenticated request was refused on 18 Nov 2026: "This request has no API key"). Not collected until a key is configured.',
+    enabled: false, country: 'INT', languages: ['en'] },
+  { id: 'int-commercial-ai-evaluation-services', name: 'Commercial AI evaluation, benchmark and audit services (subscription leaderboards and audit databases)', category: 'company', official: false, tier: 4, basis: 'code:company',
+    website: null, datasets: ['evaluations'], connector: 'manual', collection: 'none', access: 'not_collected_paid',
+    access_note: 'not collected: paid access. Subscription evaluation and audit databases are never bought or used; only free public publications are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
+);
+
 // ------------------------------------------------------------------ Law & Standards change monitoring (M2.7)
 // Free official legislative sources read by the law monitor (jobs/change-detect.ts law_listing) for amendments, repeals,
 // drafts, consultations, guidance and entry-into-force dates (fixed rules, no AI). The Hub's own gazette and parliament

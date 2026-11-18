@@ -18,7 +18,8 @@ const GATED = ['/v1/intel/export.csv', '/v1/intel/export.json', '/v1/intel/datas
   '/v1/algorithms/export.csv', '/v1/algorithms/dataset', '/v1/incidents/export.csv', '/v1/incidents/dataset',
   '/v1/enforcement/export.csv', '/v1/enforcement/export.xlsx', '/v1/procurement/export.csv', '/v1/procurement/export.xlsx',
   '/v1/impact-assessments/export.csv', '/v1/impact-assessments/export.xlsx',
-  '/v1/enforcement/export.json', '/v1/procurement/export.json', '/v1/impact-assessments/export.json'];   // M3.0 observatories (Enforcement, Procurement, Impact Assessments): CSV, Excel, JSON
+  '/v1/enforcement/export.json', '/v1/procurement/export.json', '/v1/impact-assessments/export.json',
+  '/v1/evaluations/export.csv', '/v1/evaluations/export.xlsx', '/v1/evaluations/export.json'];   // M3.0 observatories (Enforcement, Procurement, Impact Assessments, Evaluations): CSV, Excel, JSON
 
 describe('bulk downloads need a reader account', () => {
   it('gives nothing without a session: CSV, JSON and Excel of all three databases', async () => {

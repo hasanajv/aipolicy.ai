@@ -135,7 +135,7 @@ describe('source registry: backfill and sync', () => {
     expect(STIP_CSV_URL).toBe(STIP_URL);
     const { ctx } = await synced();
     const paid = (await ctx.db.query<any>(`SELECT id, enabled, collection, access_note FROM src_sources WHERE access = 'not_collected_paid' ORDER BY id`)).rows;
-    expect(paid.map((p) => p.id)).toEqual(['eu-cen-cenelec-standards-texts', 'int-commercial-ai-assessment-databases', 'int-commercial-legal-databases', 'int-commercial-tender-databases', 'int-iec-standards-texts', 'int-iso-standards-texts']);   // + M3.2 (Enforcement), M3.6 (Procurement), M3.10 (Impact Assessments)
+    expect(paid.map((p) => p.id)).toEqual(['eu-cen-cenelec-standards-texts', 'int-commercial-ai-assessment-databases', 'int-commercial-ai-evaluation-services', 'int-commercial-legal-databases', 'int-commercial-tender-databases', 'int-iec-standards-texts', 'int-iso-standards-texts']);   // + M3.2 (Enforcement), M3.6 (Procurement), M3.10 (Impact Assessments), M3.14 (Evaluations)
     for (const p of paid) { expect(p.enabled).toBe(false); expect(p.collection).toBe('none'); expect(p.access_note).toMatch(/^not collected: paid access/); }
   });
 });

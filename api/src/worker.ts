@@ -52,6 +52,7 @@
 //   enforcement-collect  daily 05:10  Enforcement & Litigation Tracker: queue its linked sources (candidates only; M3.3)
 //   procurement-collect  daily 05:40  AI Procurement & Vendor Database: queue its collected sources that are due (weekly each; candidates only; M3.7)
 //   impact-assessments-collect  daily 05:55  AI Impact Assessment Registry: queue its collected sources that are due (weekly each; candidates only; M3.11)
+//   evaluations-collect  daily 06:05  AI System Evaluation & Audit Observatory: queue its collected sources that are due (weekly each; candidates only; M3.15)
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
 // (AI & automation). Nothing is ever published or sent without a person's approval.
@@ -98,6 +99,7 @@ import { runSystemHealth } from './jobs/system-health.js';
 import { scheduleTrackerCollection } from './modules/datasets/enforcement/index.js';
 import { scheduleProcurementCollection } from './modules/datasets/procurement/index.js';
 import { scheduleAssessmentCollection } from './modules/datasets/impact-assessments/index.js';
+import { scheduleEvaluationCollection } from './modules/datasets/evaluations/index.js';
 import './modules/datasets/index.js';
 import { anchorChain, saveVerification } from './modules/audit/chain.js';
 import { storageRoot } from './intel/archive.js';
@@ -298,6 +300,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'AI Impact Assessment Registry: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 05:55 UTC (each source weekly; free public sources only; no AI; nothing is published)', due: dailyAt(5, 55), minutes: 5,
     run: ({ db }) => scheduleAssessmentCollection(db),
   },
+  'evaluations-collect': {
+    label: 'AI System Evaluation & Audit Observatory: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 06:05 UTC (each source weekly; free public sources only; no AI; nothing is published)', due: dailyAt(6, 5), minutes: 5,
+    run: ({ db }) => scheduleEvaluationCollection(db),
+  },
   // M6.8: health checks and alerts (sys_alerts); e-mails only as the configuration centre's notification settings say.
   'system-health': {
     label: 'System health: run the health checks, open and close alerts, e-mail new alerts as configured', schedule: 'Every 15 minutes (no network, no AI; e-mail only when switched on in Settings → Configuration)', due: every(15), minutes: 5,
@@ -349,6 +355,7 @@ export const JOB_META: Record<string, Meta> = {
   'change-detect': { area: 'sources', dataset: null }, 'law-monitor': { area: 'hub', dataset: 'law-and-standards' },
   'procurement-collect': { area: 'observatories', dataset: 'procurement' },
   'impact-assessments-collect': { area: 'observatories', dataset: 'impact-assessments' },
+  'evaluations-collect': { area: 'observatories', dataset: 'evaluations' },
   'system-health': { area: 'health', dataset: null },
 };
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CONSTRUCTED for the tests (not a copy): the shape of the UK AI Security Institute's public sitemap
+     (https://www.aisi.gov.uk/sitemap.xml, a urlset with loc and lastmod), with sample addresses. The site states no
+     licence, so no real response is committed. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.aisi.gov.uk</loc><lastmod>2026-10-15T15:37:24.842Z</lastmod></url>
+  <url><loc>https://www.aisi.gov.uk/blog</loc><lastmod>2026-11-01T00:00:00.000Z</lastmod></url>
+  <url><loc>https://www.aisi.gov.uk/blog/pre-deployment-evaluation-of-sample-model-a</loc><lastmod>2025-11-13T16:44:10.008Z</lastmod></url>
+  <url><loc>https://www.aisi.gov.uk/blog/our-evaluation-of-sample-model-b-cyber-capabilities</loc><lastmod>2026-05-08T00:21:25.507Z</lastmod></url>
+  <url><loc>https://www.aisi.gov.uk/blog/international-joint-testing-exercise-sample</loc><lastmod>2026-02-01T00:00:00.000Z</lastmod></url>
+  <url><loc>https://www.aisi.gov.uk/blog/our-approach-to-evaluations</loc><lastmod>2025-06-01T00:00:00.000Z</lastmod></url>
+  <url><loc>https://www.aisi.gov.uk/research/a-sample-research-paper-on-evaluation-methods</loc><lastmod>2026-03-01T00:00:00.000Z</lastmod></url>
+  <url><loc>https://www.aisi.gov.uk/careers</loc><lastmod>2026-10-17T00:52:44.141Z</lastmod></url>
+</urlset>

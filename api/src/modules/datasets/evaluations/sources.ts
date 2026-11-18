@@ -1,0 +1,50 @@
+// Sources of the AI System Evaluation & Audit Observatory (M3.14). Free public sources only (owner's rule, 18 Nov 2026);
+// official publishers first. The new ones are defined in modules/sources/code-sources.ts (registered by sources-sync);
+// the algorithm registers that link to evaluation, audit and peer-review reports are already in the registry (from the
+// Algorithm Register) and are linked here.
+//   collect: true   read by the observatory's own job (evaluation_collect_source) through a generic connector
+//                   (configuration only) and turned into candidates by the written rules of collect.ts;
+//   collect: false  read through the Algorithm Register seed (seed.ts), read by a person, or not collected.
+// `keywords` are the per-source selection rules of collect.ts (obs_dataset_sources.keywords); empty = the definition's.
+import type { Db } from '../../../db.js';
+
+export interface EvaluationSource { id: string; role: 'official' | 'discovery' | 'secondary'; collect: boolean; note?: string; keywords?: string[]; /** The institution that publishes the pages (collected sources). */ publisher?: string }
+const VIA_REGISTER = 'read through the Algorithm Register (labelled evaluation, audit and peer-review addresses in its impact-assessment field); candidates by the register seed';
+export const EVALUATION_SOURCES: EvaluationSource[] = [
+  // collected: AI security institutes' own publication lists (the address pattern of the connector configuration selects evaluations of named models)
+  { id: 'gb-aisi-evaluations', role: 'official', collect: true, note: 'sitemap; only addresses of evaluations of named models (connector link pattern); licence not stated on the site: linked and cited, no text copied',
+    keywords: ['evaluation', 'testing', 'assessment'], publisher: 'UK AI Security Institute' },
+  { id: 'us-nist-caissi-evaluations', role: 'official', collect: true, note: 'CAISSI (formerly CAISI) page at NIST: links to its published assessments and evaluations of named models; NIST public information',
+    keywords: ['assessment', 'evaluation'], publisher: 'US National Institute of Standards and Technology (CAISSI)' },
+  // through the Algorithm Register seed
+  { id: 'ca-aia-open-government', role: 'official', collect: false, note: `${VIA_REGISTER} (Canada: peer reviews required by the Directive on Automated Decision-Making)` },
+  { id: 'nl-algoritmeregister', role: 'official', collect: false, note: VIA_REGISTER },
+  { id: 'es-ct-registre-ia', role: 'official', collect: false, note: VIA_REGISTER },
+  { id: 'us-sf-ai-use-inventory', role: 'official', collect: false, note: VIA_REGISTER },
+  { id: 'us-vt-ai-inventory', role: 'official', collect: false, note: `${VIA_REGISTER} (field "Third-party bias test (source)")` },
+  // registered, read by a person
+  { id: 'us-nist-frte', role: 'official', collect: false, note: 'government testing programme (face recognition); results per algorithm version and date; read by a person, never compared across metrics' },
+  { id: 'uk-ico-audits', role: 'official', collect: false, note: 'ICO audits and overview reports (OGL v3.0); listing loaded by script: read by a person' },
+  { id: 'nl-rekenkamer-algoritmes', role: 'official', collect: false, note: 'Netherlands Court of Audit: audits of government algorithms (CC0); read by a person' },
+  { id: 'sg-aiverify-foundation', role: 'secondary', collect: false, note: 'AI Verify Foundation (Singapore) testing programmes and reports; no open licence stated: linked and cited only; read by a person' },
+  { id: 'us-gao-reports', role: 'official', collect: false, note: 'not collected: robots.txt refused automated access (HTTP 403, 18 Nov 2026); a person may read GAO audits of agency AI use' },
+  { id: 'int-arxiv-api', role: 'discovery', collect: false, note: 'research papers (descriptive metadata CC0 1.0): a person may cite an evaluation found here; not collected (official publishers first)' },
+  { id: 'int-openalex-api', role: 'discovery', collect: false, note: 'needs a free API key — the owner creates it; not collected until then' },
+  { id: 'int-commercial-ai-evaluation-services', role: 'secondary', collect: false, note: 'not collected: paid access' },
+];
+
+/** Link the observatory's sources that exist in the registry (idempotent; a person's later change of `collect` or `keywords` is kept). */
+export async function linkEvaluationSources(db: Db, by = 'evaluation sources') {
+  let linked = 0;
+  const missing: string[] = [];
+  for (const s of EVALUATION_SOURCES) {
+    const r = await db.query(`INSERT INTO obs_dataset_sources (dataset, source_id, role, collect, keywords, note, added_by) SELECT 'evaluations', id, $2, $3, $4::text[], $5, $6 FROM src_sources WHERE id = $1
+      ON CONFLICT (dataset, source_id) DO NOTHING RETURNING source_id`, [s.id, s.role, s.collect, s.keywords ?? [], s.note ?? null, by]);
+    if (r.rows.length) linked++;
+    else if (!(await db.query(`SELECT 1 FROM src_sources WHERE id = $1`, [s.id])).rows.length) missing.push(s.id);
+  }
+  await db.query(`UPDATE src_sources s SET datasets = ARRAY(SELECT DISTINCT x FROM unnest(s.datasets || ARRAY['evaluations']) x ORDER BY 1)
+    WHERE s.id IN (SELECT source_id FROM obs_dataset_sources WHERE dataset = 'evaluations') AND NOT ('evaluations' = ANY(s.datasets))`);
+  const total = Number((await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM obs_dataset_sources WHERE dataset = 'evaluations'`)).rows[0]!.n);
+  return { linked, total, missing };
+}
