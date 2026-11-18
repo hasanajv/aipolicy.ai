@@ -1,20 +1,20 @@
 {
  "snapshot": "2026-11",
- "built_at": "2026-11-17T22:52:53.493Z",
+ "built_at": "2026-11-18T07:09:34.964Z",
  "built_by": "npm run incidents:build-snapshot",
- "data_as_of": "2026-11-17T22:26:13.000Z",
- "cases_sha256_uncompressed": "033a3d3acf1274d885a75c82de40d386a6c113e8c29d03662dcd72205ebd70a5",
+ "data_as_of": "2026-11-18T06:55:26.000Z",
+ "cases_sha256_uncompressed": "701fa05ddca6d7683644dad681bb1e0a3963d299c369d2765e129d10a72aae4a",
  "counts": {
   "lines_read": 185,
   "cases": 185,
   "skipped_invalid": 0,
   "duplicates_by_key": 0,
-  "cases_with_warnings": 17,
+  "cases_with_warnings": 12,
   "possible_duplicates": 5,
   "countries": 35,
-  "sources": 458,
+  "sources": 492,
   "with_point": 90,
-  "held_for_editorial_decision": 30,
+  "held_for_editorial_decision": 1,
   "hold_list_problems": 0,
   "would_publish_with_publish_established": 11,
   "by_collector": {
@@ -24,31 +24,34 @@
    "core_and_genai": 44
   },
   "by_status_group": {
-   "established": 104,
-   "alleged_or_pending": 52,
-   "reported": 29
+   "established": 91,
+   "alleged_or_pending": 55,
+   "reported": 31,
+   "not_upheld": 8
   },
   "by_legal_status": {
-   "final_court_ruling": 42,
-   "regulator_decision": 38,
-   "reported_only": 22,
-   "settlement_no_admission": 21,
-   "pending_litigation": 15,
-   "acknowledged_by_operator": 12,
-   "official_inquiry_finding": 12,
+   "final_court_ruling": 35,
+   "regulator_decision": 35,
+   "reported_only": 24,
+   "settlement_no_admission": 22,
+   "pending_litigation": 17,
+   "official_inquiry_finding": 11,
+   "acknowledged_by_operator": 10,
+   "regulator_decision_under_appeal": 7,
    "study_or_audit_finding": 7,
+   "claim_rejected_or_no_violation_found": 6,
    "court_ruling_under_appeal": 6,
-   "regulator_decision_under_appeal": 6,
-   "regulator_investigation_open": 4
+   "regulator_investigation_open": 3,
+   "decision_annulled": 2
   },
   "by_evidence_grade": {
-   "A": 103,
-   "B": 43,
-   "C": 39
+   "A": 105,
+   "B": 44,
+   "C": 36
   },
   "by_confidence": {
-   "medium": 171,
-   "high": 14
+   "medium": 170,
+   "high": 15
   },
   "by_sector": {
    "consumer_and_platforms": 39,
@@ -145,24 +148,24 @@
  },
  "files": {
   "cases.json.gz": {
-   "bytes": 201859,
-   "sha256": "bcc5769a188ce3476809d8da746ea356a3da7b075cc22323d45e4fcb72ff1c8f"
+   "bytes": 211235,
+   "sha256": "e2043d46b2776f03604cecf298b533222179cec665b05b0f9cdc6f3aba9a6b2b"
   },
   "validation-report.json": {
-   "bytes": 5543,
-   "sha256": "4859975de1027b70c1754f865143bb6f02c0dff0e178dd8daee5cb0806efbfdb"
+   "bytes": 4584,
+   "sha256": "61a79be523d6d287b29b8521e0f03d8bdeed28036609b16423c748e32bbbb23c"
   },
   "hold.json": {
-   "bytes": 4814,
-   "sha256": "21713efa7c73b027680a24286f199d68f484af0b70dfdf5c23428c9d2df1c0d2"
+   "bytes": 281,
+   "sha256": "f246a590da2c1872c7923da4425b87b2d489f1a6ad72675a82c57c1374299daa"
   },
   "demo-cases.json": {
-   "bytes": 63532,
-   "sha256": "cab9f784e0248513f67b9d8acbf52ec75b0589deaca68d619a76479779e2b038"
+   "bytes": 79533,
+   "sha256": "363b99769b2852611fd3fc66318dc692625072496c4cecfc45d80f0e9fbe7422"
   },
   "demo-meta.json": {
-   "bytes": 22418,
-   "sha256": "ced9e9bcd576dd1894a824a93ce9a8342f2e6951e27c7a80352b34e5f61306bb"
+   "bytes": 23327,
+   "sha256": "e4f316a1ea1902a4effa8a8b83090920d7506d8cab5ef30accd3ded2de4350e0"
   }
  }
 }

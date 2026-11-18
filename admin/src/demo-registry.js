@@ -177,7 +177,7 @@ export function demoRegistry({ method, p, seg, q, body, ok, bad, log, reports, t
     const facts = [['not_told', share('disclosure', ['no', 'on_request', 'after'], ['dk']), elig.length], ['no_reasons', share('explanation', ['none', 'refused', 'generic'], ['not_asked']), elig.length], ['ongoing', share('ongoing', ['yes'], ['dk']), elig.length]]
       .filter(([, v]) => v != null).map(([id, v, of]) => ({ id, pct: v, of }));
     const preview = { live: true, total: elig.length, newInPeriod: null, topSectors: top, topGround: g ? { label: labelOf('bias_basis', g.k), pct: pct(g.n, elig.length) } : null, rising: null, facts };
-    if (method === 'POST') { log('updated the Registry pulse'); return ok({ live: false }); }
+    if (method === 'POST') { log('updated the Bias Registry pulse'); return ok({ live: false }); }
     return ok({ published: { live: false, threshold: 50, publishedAt: new Date(Date.now() - 3 * 864e5).toISOString() }, preview, threshold: 50 });
   }
   if (p === '/reports.xlsx') {

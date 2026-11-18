@@ -33,14 +33,30 @@ const CODE = /^[a-z_]{2,40}$/;
 /** Request parameter → column. The enum filters take one code or several separated by commas. */
 const ENUM_FILTERS: Record<string, string> = { kind: 's.kind', level: 's.level', status: 's.status', policy_area: 's.policy_area', function: 's.function', technology: 's.technology', role: 's.automation_level',
   personal_data: 's.personal_data', impact_assessment: 's.impact_assessment' };
+/** The codes each enum filter accepts (those of /meta). Any other value is answered with 400, never with an empty list. */
+const ENUM_CODES: Record<string, Record<string, unknown>> = { kind: KINDS, level: LEVELS, status: STATUSES, policy_area: POLICY_AREAS, function: FUNCTIONS, technology: TECHNOLOGIES, role: AUTOMATION_LEVELS,
+  personal_data: YES_NO, impact_assessment: YES_NO };
 const FACETS: Record<string, { col: string; labels?: Record<string, string> }> = {
   country: { col: 's.jurisdiction' }, kind: { col: 's.kind' }, level: { col: 's.level', labels: LEVELS }, status: { col: 's.status', labels: STATUSES }, policy_area: { col: 's.policy_area', labels: POLICY_AREAS },
   function: { col: 's.function', labels: FUNCTIONS }, technology: { col: 's.technology', labels: TECHNOLOGIES }, role: { col: 's.automation_level', labels: AUTOMATION_LEVELS },
   personal_data: { col: 's.personal_data', labels: YES_NO }, impact_assessment: { col: 's.impact_assessment', labels: YES_NO }, source: { col: 's.source_id' },
 };
-/** Sort key → ORDER BY expression (the direction is added from a fixed pair). */
+/** Replaced by the position of the country code in the list of codes ordered by country name. */
+const COUNTRY_ORDER = '/*country-by-name*/';
+/**
+ * A text as it is sorted: leading punctuation, quotes, brackets, dashes and spaces are ignored (a name that starts with
+ * `"`, `(` or `-` is filed under its first letter or digit, not before A), and so are capitals and accents (aip_fold).
+ */
+const sortKey = (col: string) => `aip_fold(regexp_replace(coalesce(${col}, ''), '^[[:punct:][:space:]„“”‘’‚«»‹›–—‐‑‒―¿¡·•…]+', ''))`;
+const NAME_KEY = sortKey('s.name_original');
+/** Official register entries first, then the other kinds in the order of /meta `kinds` (the codes are constants of this code base). */
+const KIND_ORDER = `array_position(ARRAY[${Object.keys(KINDS).map((k) => `'${k}'`).join(',')}]::text[], s.kind)`;
+/** Sort key → ORDER BY expression (the direction is added from a fixed pair). `official` is completed in the route: kind, then country name, then name. */
 const SORTS: Record<string, string> = {
-  name: 'lower(s.name_original)', public_body: 'lower(s.public_body)', country: 's.jurisdiction', status: 's.status', start_date: 's.start_date', kind: 's.kind', source: 's.source_id', level: 's.level',
+  official: KIND_ORDER,
+  // Sorting follows what the reader sees: the country NAME (COUNTRY_ORDER, below), the source NAME, and "In use since" as a date
+  // (start_sort, migration 037: the leading year or ISO date; anything else is NULL and comes last in both directions).
+  name: NAME_KEY, public_body: sortKey('s.public_body'), country: COUNTRY_ORDER, status: 's.status', start_date: 's.start_sort', kind: 's.kind', source: 'lower(src.name)', level: 's.level',
   policy_area: 's.policy_area', function: 's.function', technology: 's.technology', updated: 's.source_updated', retrieved: 's.retrieved_at',
 };
 
@@ -58,8 +74,9 @@ function build(q: Query, skip?: string): Built {
   if (text && text.length >= 2) {
     const like = p(likeOf(text));
     const words = tsQuery(text);
-    const or = [`s.name_original ILIKE ${like}`, `s.name_en ILIKE ${like}`, `s.public_body ILIKE ${like}`, `s.id = upper(${p(text)})`];
-    if (words) { or.unshift(`s.search @@ to_tsquery('simple', ${p(words)})`); ts = params.length; }
+    // Accent-insensitive: both sides go through aip_fold (migration 037), so "quebec" finds "Québec".
+    const or = [`aip_fold(s.name_original) ILIKE aip_fold(${like})`, `aip_fold(s.name_en) ILIKE aip_fold(${like})`, `aip_fold(s.public_body) ILIKE aip_fold(${like})`, `aip_fold(s.subnational_unit) ILIKE aip_fold(${like})`, `s.id = upper(${p(text)})`];
+    if (words) { const w = p(words); ts = params.length; or.unshift(`s.search @@ to_tsquery('simple', ${w})`, `s.search_fold @@ to_tsquery('simple', aip_fold(${w}))`); }
     where.push(`(${or.join(' OR ')})`);
   }
   const countries = list(q.country?.toUpperCase(), /^[A-Z]{2}$/);
@@ -71,7 +88,7 @@ function build(q: Query, skip?: string): Built {
   const sources = list(q.source, /^[a-z0-9-]{2,60}$/);
   if (sources.length && skip !== 'source') where.push(`s.source_id = ANY(${p(sources)}::text[])`);
   const body = q.body?.trim().slice(0, 900);
-  if (body) where.push(`lower(s.public_body) = lower(${p(body)})`);
+  if (body) where.push(`aip_fold(s.public_body) = aip_fold(${p(body)})`);   // the same body whatever its accents and capitals
   const language = list(q.language?.toLowerCase(), /^[a-z]{2}$/);
   if (language.length) where.push(`s.language = ANY(${p(language)}::text[])`);
   const yf = Number(q.year_from), yt = Number(q.year_to);
@@ -83,7 +100,7 @@ function build(q: Query, skip?: string): Built {
 function invalid(q: Query): string | null {
   const bad = (name: string, re: RegExp) => q[name] !== undefined && q[name] !== '' && q[name]!.split(',').some((x) => !re.test(x.trim()));
   if (bad('country', /^[A-Za-z]{2}$/)) return 'country';
-  for (const name of Object.keys(ENUM_FILTERS)) if (bad(name, CODE)) return name;
+  for (const name of Object.keys(ENUM_FILTERS)) if (bad(name, CODE) || (q[name] ?? '').split(',').map((x) => x.trim()).filter(Boolean).some((x) => !Object.hasOwn(ENUM_CODES[name]!, x))) return name;
   if (bad('source', /^[a-z0-9-]{2,60}$/)) return 'source';
   if (bad('language', /^[A-Za-z]{2}$/)) return 'language';
   for (const y of ['year_from', 'year_to']) if (q[y] !== undefined && q[y] !== '' && !/^\d{4}$/.test(q[y]!)) return y;
@@ -126,6 +143,7 @@ const changeItem = (r: any) => ({ id: r.id, name: r.name_original, public_body: 
 // ---------------------------------------------------------------- breakdowns shared by the dashboard, a country and a source
 /** `scope` is a WHERE fragment over alias s with its parameters. */
 async function breakdowns(db: Db, scope: string, params: unknown[]) {
+  const thisYear = new Date().getUTCFullYear();
   const group = async (col: string) => (await db.query<{ code: string; n: number }>(`SELECT ${col} AS code, count(*)::int AS n FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows;
   const derived = async (col: string, basis: string, labels: Record<string, string>) => (await db.query<any>(`SELECT ${col} AS code, count(*)::int AS n, count(*) FILTER (WHERE ${basis} = 'source_field')::int AS from_source,
     count(*) FILTER (WHERE ${basis} = 'rule')::int AS by_rule FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows
@@ -139,7 +157,10 @@ async function breakdowns(db: Db, scope: string, params: unknown[]) {
     by_function: await derived('s.function', 's.function_basis', FUNCTIONS),
     by_technology: await derived('s.technology', 's.technology_basis', TECHNOLOGIES),
     by_role: await derived('s.automation_level', 's.automation_basis', AUTOMATION_LEVELS),
-    by_year: years.filter((y) => y.year != null).map((y) => ({ year: y.year!, n: y.n })),
+    // A start date in the future (a planned system, or a typing error in the source) is kept in the data but not plotted:
+    // by_year stops at the current year and `future` counts the rest.
+    by_year: years.filter((y) => y.year != null && y.year <= thisYear).map((y) => ({ year: y.year!, n: y.n })),
+    future: years.filter((y) => y.year != null && y.year > thisYear).reduce((n, y) => n + y.n, 0),
     undated: years.find((y) => y.year == null)?.n ?? 0,
   };
 }
@@ -180,7 +201,14 @@ const DERIVED_RULES = [
 export function algorithmRoutes(deps: Deps) {
   const { db } = deps;
   const app = new Hono<Env>();
-  const cache = (c: any, s = 300) => c.header('Cache-Control', `public, max-age=${s}`);
+  // Lists and aggregates may be kept for a minute; the fixed texts (meta, methodology, landscape, coverage) for five.
+  // One system is always asked for again (no-cache), so an entry that is hidden disappears at once.
+  const cache = (c: any, s = 60) => c.header('Cache-Control', `public, max-age=${s}`);
+  // Every route is limited per client (generously). /systems, /export.csv and /dataset have their own, tighter limits below.
+  app.use('*', async (c, next) => {
+    if (!(await hit(db, deps.cfg.hashSecret, 'algo-read', c.get('clientKey'), 900, 10))) return c.json({ error: 'rate_limited' }, 429);
+    await next();
+  });
   const clock = async () => {
     const snap = await currentSnapshot(db);
     const settings = await monthlySettings(db);
@@ -199,7 +227,7 @@ export function algorithmRoutes(deps: Deps) {
   // ---------------------------------------------------------------- meta
   app.get('/meta', async (c) => {
     const k = await clock();
-    cache(c);
+    cache(c, 300);
     return c.json({ ...k,
       kinds: Object.entries(KINDS).map(([code, v]) => ({ code, label: v.label, definition: v.definition })),
       enums: Object.fromEntries(Object.entries({ ...ENUMS, kind: Object.fromEntries(Object.entries(KINDS).map(([code, v]) => [code, v.label])) })
@@ -245,14 +273,24 @@ export function algorithmRoutes(deps: Deps) {
     if (bad) return c.json({ error: 'invalid', field: bad }, 400);
     if (!(await hit(db, deps.cfg.hashSecret, 'algo-systems', c.get('clientKey'), 240, 10))) return c.json({ error: 'rate_limited' }, 429);
     const pageSize = Math.min(PAGE_MAX, Math.max(1, Number(q.pageSize) || PAGE));
-    const page = Math.max(1, Number(q.page) || 1);
     const b = build(q);
     const dir = q.dir === 'desc' ? 'DESC' : 'ASC';
     const sort = q.sort && SORTS[q.sort] ? q.sort : null;
-    const order = sort ? `${SORTS[sort]} ${dir} NULLS LAST, lower(s.name_original), s.id`
-      : b.ts ? `ts_rank(s.search, to_tsquery('simple', $${b.ts})) DESC, lower(s.name_original), s.id` : `s.jurisdiction, lower(s.name_original), s.id`;
+    const listParams = [...b.params];
+    const byCountryName = async () => {
+      const codes = (await db.query<{ code: string }>(`SELECT DISTINCT jurisdiction AS code FROM algo_systems`)).rows.map((r) => r.code).sort((x, y) => countryName(x).localeCompare(countryName(y), 'en'));
+      listParams.push(codes);
+      return `array_position($${listParams.length}::text[], s.jurisdiction)`;
+    };
+    const rank = b.ts ? `greatest(ts_rank(s.search, to_tsquery('simple', $${b.ts})), ts_rank(s.search_fold, to_tsquery('simple', aip_fold($${b.ts}))))` : '';
+    // Without q and without sort the default is `official`: official register entries first, then the other kinds, each by country name and system name.
+    const official = async (d: string) => `${KIND_ORDER} ${d} NULLS LAST, ${await byCountryName()}, ${NAME_KEY}, s.id`;
+    const order = sort === 'official' ? await official(dir) : sort ? `${SORTS[sort] === COUNTRY_ORDER ? await byCountryName() : SORTS[sort]} ${dir} NULLS LAST, ${NAME_KEY}, s.id`
+      : b.ts ? `${rank} DESC, ${NAME_KEY}, s.id` : await official(dir);
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems s WHERE ${b.where}`, b.params)).rows[0]!.n;
-    const items = (await db.query<any>(`SELECT ${LIST_COLS} FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, b.params)).rows;
+    // A page beyond the last one is answered with the last page (the totals stay right), never with an empty list at an impossible offset.
+    const page = Math.min(Math.max(1, Number(q.page) || 1), Math.max(1, Math.ceil(total / pageSize)));
+    const items = (await db.query<any>(`SELECT ${LIST_COLS} FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, listParams)).rows;
     const facets: Record<string, { code: string; label: string; n: number }[]> = {};
     if (q.facets !== '0') {
       const names = new Map((await db.query<{ id: string; name: string }>(`SELECT id, name FROM algo_sources WHERE ingested`)).rows.map((r) => [r.id, r.name]));
@@ -263,7 +301,7 @@ export function algorithmRoutes(deps: Deps) {
       }
     }
     cache(c);
-    return c.json({ total, page, pageSize, pages: Math.ceil(total / pageSize), sort: sort ?? (b.ts ? 'relevance' : 'country'), dir: dir.toLowerCase(), items: items.map(listItem), facets });
+    return c.json({ total, page, pageSize, pages: Math.ceil(total / pageSize), sort: sort ?? (b.ts ? 'relevance' : 'official'), dir: dir.toLowerCase(), items: items.map(listItem), facets });
   });
 
   app.get('/systems/:id', async (c) => {
@@ -275,7 +313,7 @@ export function algorithmRoutes(deps: Deps) {
     const dups = (await db.query<any>(`SELECT s.id, s.name_original, s.public_body, s.kind, s.source_id, src.name AS source_name, s.withdrawn_at FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id
       WHERE (s.id = $2 OR s.possible_duplicate_of = $1) AND ${VISIBLE} ORDER BY s.id`, [id, r.possible_duplicate_of])).rows;
     const history = (await db.query<any>(`SELECT ch.snapshot, ch.change, ch.fields, ch.created_at FROM algo_changes ch WHERE ch.system_id = $1 ORDER BY ch.id DESC`, [id])).rows;
-    cache(c);
+    c.header('Cache-Control', 'no-cache');
     return c.json({
       id: r.id, kind: r.kind, kind_label: kindLabel(r.kind), country: r.jurisdiction, country_name: countryName(r.jurisdiction), name: r.name_original, role: r.automation_level,
       ...Object.fromEntries(SPEC_FIELDS.map((f) => [f, f === 'retrieved_at' ? iso(r[f]) : r[f] ?? null])),
@@ -342,14 +380,14 @@ export function algorithmRoutes(deps: Deps) {
   // ---------------------------------------------------------------- landscape, coverage
   app.get('/landscape', async (c) => {
     const rows = (await db.query<any>(`SELECT * FROM algo_landscape ORDER BY country, name`)).rows;
-    cache(c);
+    cache(c, 300);
     return c.json({ total: rows.length, items: rows.map(landscapeItem) });
   });
   app.get('/coverage', async (c) => {
     const rows = (await db.query<any>(`SELECT * FROM algo_coverage ORDER BY position`)).rows;
     const by: Record<string, number> = {};
     for (const r of rows) by[r.result] = (by[r.result] ?? 0) + 1;
-    cache(c);
+    cache(c, 300);
     return c.json({ total: rows.length, by_result: by,
       results: { ingested: 'Register found and taken in', found_not_ingested: 'Register or inventory found, not taken in', none_found: 'No register found', not_checked: 'Not checked individually' },
       items: rows.map(coverageItem) });
@@ -362,7 +400,7 @@ export function algorithmRoutes(deps: Deps) {
     if (q.country && !/^[A-Za-z]{2}$/.test(q.country)) return c.json({ error: 'invalid', field: 'country' }, 400);
     if (q.snapshot && !/^[0-9a-z-]{4,20}$/.test(q.snapshot)) return c.json({ error: 'invalid', field: 'snapshot' }, 400);
     if (q.page && !/^\d{1,6}$/.test(q.page)) return c.json({ error: 'invalid', field: 'page' }, 400);
-    const page = Math.max(1, Number(q.page) || 1), pageSize = 50;
+    const pageSize = 50;
     const where: string[] = ['true'], params: unknown[] = [];
     if (q.snapshot) { params.push(q.snapshot); where.push(`ch.snapshot = $${params.length}`); }
     if (q.type) { params.push(q.type); where.push(`ch.change = $${params.length}`); }
@@ -370,6 +408,7 @@ export function algorithmRoutes(deps: Deps) {
     const snapshots = (await db.query<any>(`SELECT sn.id, sn.kind, sn.data_as_of, sn.imported_at, count(ch.id) FILTER (WHERE ch.change = 'new')::int AS new, count(ch.id) FILTER (WHERE ch.change = 'changed')::int AS changed,
       count(ch.id) FILTER (WHERE ch.change = 'withdrawn')::int AS withdrawn FROM algo_snapshots sn LEFT JOIN algo_changes ch ON ch.snapshot = sn.id AND NOT EXISTS (SELECT 1 FROM algo_systems h WHERE h.id = ch.system_id AND h.hidden_at IS NOT NULL) GROUP BY sn.id ORDER BY sn.imported_at DESC, sn.id DESC`)).rows;
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL WHERE ${where.join(' AND ')}`, params)).rows[0]!.n;
+    const page = Math.min(Math.max(1, Number(q.page) || 1), Math.max(1, Math.ceil(total / pageSize)));
     const items = (await db.query<any>(`${CHANGE_SQL} WHERE ${where.join(' AND ')} ORDER BY ch.id DESC LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, params)).rows;
     cache(c);
     return c.json({ snapshots: snapshots.map((s) => ({ id: s.id, kind: s.kind, baseline: s.kind === 'baseline', data_as_of: iso(s.data_as_of), date: iso(s.imported_at), new: s.new, changed: s.changed, withdrawn: s.withdrawn })),
@@ -382,7 +421,7 @@ export function algorithmRoutes(deps: Deps) {
     const k = await clock();
     const s = (await db.query<any>(`SELECT count(*)::int AS listed, count(*) FILTER (WHERE ingested)::int AS ingested, count(*) FILTER (WHERE refresh_mode = 'automatic')::int AS automatic,
       count(*) FILTER (WHERE refresh_mode = 'manual')::int AS manual FROM algo_sources`)).rows[0];
-    cache(c);
+    cache(c, 300);
     return c.json({ ...k,
       what_it_is: 'A database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories. One row is one system as described in one source entry.',
       caveat: 'The register shows what public bodies declare, not everything they use.',

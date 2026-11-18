@@ -5,7 +5,7 @@ import ExcelJS from 'exceljs';
 export interface Sheet { name: string; columns: { header: string; key: string; width?: number }[]; rows: Record<string, unknown>[] }
 
 /** Text that starts like a formula is stored as text, so a cell can never run as a formula in Excel. */
-const safe = (v: unknown) => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
+const safe = (v: unknown) => (typeof v === 'string' && /^\s*[=+\-@]/.test(v) ? `'${v}` : v);
 
 export async function workbook(title: string, about: string[], sheets: Sheet[]): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();

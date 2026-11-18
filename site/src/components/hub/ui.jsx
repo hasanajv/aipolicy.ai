@@ -1,6 +1,6 @@
 // Small shared building blocks for the Intelligence Hub islands.
 import { useState } from 'preact/hooks';
-import { T, HUB, fmtDate, fmtPeriod, recordHref, countryHref, statusLabel, subtypeLabel, fill, flagOf, outcomeGroup, outcomeLabel, implLabel, num } from './lib.js';
+import { T, HUB, fmtDate, fmtPeriod, recordHref, countryHref, statusLabel, subtypeLabel, fill, flagOf, outcomeGroup, outcomeLabel, implLabel, num, safeUrl } from './lib.js';
 
 const C = T.common;
 
@@ -68,7 +68,7 @@ export function ShareButton() {
   return <button type="button" class="hb-btn hb-btn--ghost" onClick={async () => { try { await navigator.clipboard.writeText(location.href); set(true); setTimeout(() => set(false), 2000); } catch { /* clipboard blocked */ } }}>{done ? C.copied : C.share}</button>;
 }
 
-export const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> (opens in a new tab)</span></a>;
+export const Ext = ({ href, children }) => (safeUrl(href) == null ? <span>{children}</span> : <a href={safeUrl(href)} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> (opens in a new tab)</span></a>);
 
 // ---------------------------------------------------------------- verification
 const V = T.verify;

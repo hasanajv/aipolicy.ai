@@ -144,7 +144,7 @@ function Shell({ me, onSignOut, children, route }) {
 
 function SignIn({ onDone }) {
   const [step, setStep] = useState('password');
-  const [email, setEmail] = useState(DEMO ? 'director@aipolicy.ai' : '');
+  const [email, setEmail] = useState(DEMO ? 'director@example.org' : '');
   const [password, setPassword] = useState(DEMO ? 'demo password' : '');
   const [code, setCode] = useState('');
   const [error, setError] = useState('');

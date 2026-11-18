@@ -6,7 +6,7 @@ const NEXT = { enquiry: 'scoping', scoping: 'proposal', proposal: 'active', acti
 
 export function Independence({ e, me }) {
   const v = e.independence;
-  if (v === 'clear' || v === 'cleared_by_director') return <span class="pill pill--ok" title="No conflict with organisations Research or the Registry is examining">Independence: clear</span>;
+  if (v === 'clear' || v === 'cleared_by_director') return <span class="pill pill--ok" title="No conflict with organisations Research or the Bias Registry is examining">Independence: clear</span>;
   if (v === 'declined') return <span class="pill pill--off">Declined (independence)</span>;
   if (me.role === 'admin' && v === 'held') return <span class="pill pill--new">Firewall hold</span>;
   return <span class="pill pill--work" title="A director is checking independence">Independence review</span>;
@@ -32,7 +32,7 @@ export function NewEngagementDialog({ open, onClose, from }) {
   return (
     <Dialog open={open} onClose={onClose} title="Open an engagement" wide
       footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" loading={busy} onClick={save}>Open engagement</Button></>}>
-      <div class="notice notice--info"><Icon name="shield" size={16} /><span>Every new engagement goes through an automatic independence check against organisations our Registry or Research is examining. If it needs a closer look, a director decides — you’ll see the result on the engagement.</span></div>
+      <div class="notice notice--info"><Icon name="shield" size={16} /><span>Every new engagement goes through an automatic independence check against organisations our Bias Registry or Research is examining. If it needs a closer look, a director decides — you’ll see the result on the engagement.</span></div>
       <div class="grid grid--2" style="gap:12px">
         <Field label="Client organisation"><input class="input" value={f.client_org} onInput={set('client_org')} /></Field>
         <Field label="Service"><select class="select" value={f.service} onChange={set('service')}>{(meta?.services ?? ['Bias audit']).map((s) => <option value={s}>{s}</option>)}</select></Field>
@@ -81,7 +81,7 @@ export function EngagementDetail({ id, me }) {
         {me.role === 'admin' && e.independence === 'held' ? <>
           <div class="notice notice--red"><Icon name="wall" size={18} /><span><strong>Firewall hold.</strong> {e.independence_note} The advisor only sees “independence review” and not why.</span></div>
           <div class="row"><Button variant="primary" onClick={() => setDlg({ kind: 'clear' })}>Clear — no conflict</Button><Button variant="danger" onClick={() => setDlg({ kind: 'refuse' })}>Decline the engagement</Button></div>
-        </> : !independent && e.independence !== 'declined' ? <p class="muted" style="margin:0">A director is checking that this client is not connected to work by our Registry or Research. Nothing can move past scoping until it’s done.</p>
+        </> : !independent && e.independence !== 'declined' ? <p class="muted" style="margin:0">A director is checking that this client is not connected to work by our Bias Registry or Research. Nothing can move past scoping until it’s done.</p>
           : me.role === 'admin' && e.independence_note ? <p class="muted" style="margin:0; font-size:13px">{e.independence_note}</p> : null}
         <label class="check"><input type="checkbox" checked={e.no_veto_confirmed} disabled={finished} onChange={(x) => post('no-veto', { confirmed: x.currentTarget.checked }, x.currentTarget.checked ? 'Confirmed' : 'Confirmation withdrawn')} />
           <span><strong>The contract gives the client no veto</strong> over our findings — no right to approve, delay or suppress them. <span class="muted">Required before work starts.</span></span></label>

@@ -68,6 +68,7 @@ export function mapNyc(all: Record<string, string>[], updated: string, retrieved
 }
 export const usNyc: Adapter = {
   name: 'NYC Algorithmic Tools Compliance Report', sources: ['us-nyc-algorithmic-tools'],
+  rekeys: true,   // the record id starts with the reporting year: every yearly list gives every tool a new id
   async run(ctx) {
     const s = await socrata(ctx, 'data.cityofnewyork.us', 'jaw4-yuem');
     need(s.records, 'year', 'agency', 'tool_name');
@@ -100,6 +101,7 @@ export function mapCt(all: Record<string, string>[], updated: string, retrieved:
 }
 export const usCt: Adapter = {
   name: 'Connecticut AI system inventory', sources: ['us-ct-ai-inventory'],
+  rekeys: true,   // the record id starts with the inventory year
   async run(ctx) {
     const s = await socrata(ctx, 'data.ct.gov', '8kut-uzcx');
     need(s.records, 'Inventory Date', 'Agency', 'System Name', 'Primary Purpose');

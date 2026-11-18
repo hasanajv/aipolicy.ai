@@ -86,7 +86,7 @@ export const ENG_STAGE = { enquiry: 'Enquiry', scoping: 'Scoping', proposal: 'Pr
 export const PATH = ['received', 'screening', 'triage', 'in_review', 'verifying', 'published'];
 export const ROLE = {
   admin: { label: 'Admin', help: 'Everything, including the team and the activity log.' },
-  analyst: { label: 'Analyst', help: 'Registry and Research: reports, messages, experiments, research data, the firewall register, general enquiries.' },
+  analyst: { label: 'Analyst', help: 'Bias Registry and Research: reports, messages, experiments, research data, the firewall register, general enquiries.' },
   editor: { label: 'Editor', help: 'Intelligence Hub: the policy monitor, the Hub library and AI Policy News; the newsletter; general enquiries.' },
   advisor: { label: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees reports or unpublished research (the firewall).' },
 };

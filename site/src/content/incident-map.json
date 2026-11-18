@@ -5,7 +5,7 @@
     "arm": "Bias Registry",
     "inDevelopment": "In development",
     "titleSuffix": "AI Incident Map — aipolicy Bias Registry",
-    "devNote": "The AI Incident Map is in development. It is a selection of documented cases, not a count of all harm caused by automated systems, and coverage is uneven between countries and languages. A pending case or a settlement is an allegation, not a finding.",
+    "devNote": "The AI Incident Map is in development. It is a selection of documented cases, not a count of all harm caused by automated systems, and coverage is uneven between countries and languages. A pending case or a settlement is an allegation, not a finding. Some cases are shown although the claim was not upheld, so that the record is complete.",
     "methodologyLink": "Methodology",
     "loading": "Loading…",
     "error": "This could not be loaded. Please try again later.",
@@ -71,6 +71,12 @@
       "long": "Reported",
       "short": "Reported by the press, civil society, a study or an audit. No court or regulator has ruled in the sources.",
       "mark": "Hollow triangle"
+    },
+    "not_upheld": {
+      "label": "Not upheld",
+      "long": "Not upheld",
+      "short": "A court or regulator examined the matter and rejected the claim or found no violation, or a court annulled an earlier decision. Not a finding of harm.",
+      "mark": "Hollow square"
     }
   },
   "banner": {
@@ -93,6 +99,10 @@
       "reported": {
         "kicker": "Reported — not examined by a court or regulator in the sources",
         "note": "This case rests on press, NGO, study or audit reporting. In the sources consulted, no court or regulator has examined it."
+      },
+      "not_upheld": {
+        "kicker": "Not upheld — not a finding of harm",
+        "note": ""
       }
     },
     "settlementNote": "The matter was settled. A settlement without admission is not a finding, and the organisation did not accept liability.",
@@ -110,6 +120,7 @@
     "next": "Next update: {date}",
     "readTitle": "How to read this.",
     "read": "Every case here is documented by a court, a regulator, an official inquiry or the press, and each one shows how far the matter has got. A pending case or a settlement is an allegation, not a finding. The map is a selection of documented cases, not a count of all harm.",
+    "readNotUpheld": "Some cases are shown although the claim was not upheld or the decision was later annulled, so that the record is complete; they are not findings of harm.",
     "readMore": "What each status means",
     "kpis": {
       "cases": [
@@ -132,10 +143,17 @@
         "Reported",
         "press, civil society, study or audit"
       ],
+      "not_upheld": [
+        "Not upheld",
+        "claim rejected or decision annulled"
+      ],
       "official": [
         "With an official source",
         "{pct}% of the cases"
-      ]
+      ],
+      "officialAll": "of all cases, not narrowed by the filters",
+      "filtered": "Filtered",
+      "filteredNote": "The figures above count the {n} of {total} cases that match the filters."
     },
     "filters": {
       "label": "Filter the map and the charts",
@@ -159,8 +177,10 @@
       "legend": "Cases per country",
       "none": "No case recorded",
       "markers": "Markers",
-      "cluster": "Several cases at one place",
+      "cluster": "Several cases close together",
       "clusterTip": "{n} cases here. Select to zoom in.",
+      "clusterTipList": "{n} cases here. Select to list them.",
+      "clusterList": "Cases close together",
       "noPlace": "{n} of these cases have no specific place and are counted on their country only.",
       "noPlace1": "1 of these cases has no specific place and is counted on its country only.",
       "offMap": "Not drawn on this map:",
@@ -195,6 +215,8 @@
       "yearBtn": "{year}: {n} cases. Select to show only this year.",
       "yearBtn1": "{year}: 1 case. Select to show only this year.",
       "earlier": "Before {year}",
+      "pick": "Year",
+      "pickAll": "All years",
       "insight": "{n} of the {total} cases shown have a key date in {from} or later.",
       "year": "Year",
       "total": "Total",
@@ -334,6 +356,7 @@
     "resultsHeading": "Results",
     "caption": "Published cases matching the search and filters",
     "empty": "No published case matches this search. Try fewer filters, or clear them all.",
+    "invalid": "A filter in this link is not valid, so no cases can be shown.",
     "note": "A legal status in the group “Alleged or pending” is an allegation or a decision that is not final, not a finding. Open a case to read the organisation's position and the sources.",
     "deployer": "Deployer",
     "affected": "People affected (as stated)",
@@ -371,6 +394,11 @@
     "summaryTitle": "Summary",
     "summaryNote": "Written by aipolicy from the sources below, in neutral wording.",
     "summaryAlleged": "This summary describes allegations. They have not been decided by a court or regulator.",
+    "summaryNotUpheld": {
+      "claim_rejected_or_no_violation_found": "The claim described here was examined and not upheld.",
+      "decision_annulled": "The decision described here was later annulled by a court.",
+      "other": "The matter described here was examined and not upheld."
+    },
     "positionTitle": "The organisation's position",
     "positionNote": "What {name} has said publicly about this matter, as found in the sources.",
     "positionNoteAnon": "What the organisation has said publicly about this matter, as found in the sources.",
@@ -479,6 +507,8 @@
     "count": "{n} changes",
     "count1": "1 change",
     "empty": "No change has been recorded yet. The first monthly update will appear here.",
+    "baseline": "The {n} cases published when the map was first loaded ({date}) are its starting point and are not listed here as changes.",
+    "baseline1": "The 1 case published when the map was first loaded ({date}) is its starting point and is not listed here as a change.",
     "keyTitle": "Kinds of change"
   },
   "methodology": {
@@ -538,11 +568,12 @@
       },
       {
         "id": "groups",
-        "title": "The three groups on the map",
+        "title": "The four groups on the map",
         "body": [
-          "For the map, the timeline and the headline figures, the legal statuses are gathered into three groups. Each has its own marker shape, so the groups can be told apart without relying on colour."
+          "For the map, the timeline and the headline figures, the legal statuses are gathered into four groups. Each has its own marker shape, so the groups can be told apart without relying on colour."
         ],
-        "groups": true
+        "groups": true,
+        "notUpheld": "Some matters were examined and did not end against the organisation: a court or regulator rejected the claim or found no violation, or a court annulled an earlier decision. These cases are included so that the record is complete. They form a group of their own, “Not upheld”, and are not findings of harm."
       },
       {
         "id": "wording",
@@ -699,7 +730,9 @@
       "pending_litigation": "Pending litigation",
       "regulator_investigation_open": "Regulator investigation open",
       "study_or_audit_finding": "Finding of a study or audit",
-      "reported_only": "Reported only"
+      "reported_only": "Reported only",
+      "claim_rejected_or_no_violation_found": "Claim rejected or no violation found",
+      "decision_annulled": "Decision annulled"
     },
     "evidence_grade": {
       "A": "Grade A",
@@ -752,12 +785,20 @@
       "reported_only": [
         "The case is described in press or NGO reporting that meets the grade C standard.",
         "It has not been examined by a court or regulator in the sources consulted."
+      ],
+      "claim_rejected_or_no_violation_found": [
+        "A court, tribunal or regulator examined the matter and rejected the claim, found no violation, or found the system compliant.",
+        "It is not a finding of harm. It covers only the claim and the points that the court or regulator examined."
+      ],
+      "decision_annulled": [
+        "An earlier decision, fine or ban against the organisation was annulled or cancelled by a court, and no later ruling has restored it.",
+        "It is not a finding of harm. The earlier decision is shown only as part of the history of the case."
       ]
     },
     "evidence_grade": {
       "A": "An official primary document was retrieved and read: a court judgment or order, a regulator's decision or press release, an official inquiry, audit, ombudsman or parliamentary report, or the organisation's own published admission.",
       "B": "The official act is established through at least two independent, reputable secondary sources because the primary document could not be retrieved; or the case rests on a peer-reviewed study or on the organisation's own disclosed analysis.",
-      "C": "Press or NGO reporting only: at least two independent outlets, or one in-depth investigation with documents by a major outlet or NGO. Always labelled “reported”."
+      "C": "Press or NGO reporting only (at least two independent outlets, or one in-depth investigation). The legal status shown is as those sources report it."
     },
     "gradeShort": {
       "A": "Official primary document retrieved",
@@ -782,6 +823,10 @@
     "reported": [
       "study_or_audit_finding",
       "reported_only"
+    ],
+    "not_upheld": [
+      "claim_rejected_or_no_violation_found",
+      "decision_annulled"
     ]
   },
   "languages": {
@@ -828,10 +873,9 @@
       "figuresLabel": "Figures read from the Incident Map just now",
       "figures": {
         "cases": "Cases documented",
-        "countries": "Countries",
-        "established": "Established by a court, regulator or inquiry",
-        "alleged_or_pending": "Alleged or pending"
+        "countries": "Countries"
       },
+      "groupsLabel": "Cases by status",
       "figuresLoading": "Reading the figures…",
       "figuresOffline": "Live figures are not connected in this build.",
       "figuresError": "The figures could not be read just now.",

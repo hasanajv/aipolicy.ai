@@ -461,6 +461,126 @@
   "review_note": null
  },
  {
+  "id": "IM-AB1BAE",
+  "key": "ca-clearview-ai-joint-privacy-investigation",
+  "collector": "north_america",
+  "title": "Canada: privacy commissioners find Clearview AI's face database violated privacy laws",
+  "case_name": "PIPEDA Findings #2021-001 (joint investigation of Clearview AI, Inc.); Clearview AI Inc v British Columbia (Information and Privacy Commissioner), 2026 BCCA 67",
+  "summary": "The federal Privacy Commissioner and the privacy authorities of Quebec, British Columbia and Alberta jointly investigated Clearview AI, which built a database of more than three billion facial images scraped from the internet and let clients match photographs against it. In February 2021 they found Clearview had collected, used and disclosed personal information without consent and for an inappropriate purpose, violating federal and provincial privacy laws. Clearview disagreed; it had stopped serving Canada in July 2020. In December 2021 the three provincial authorities issued binding orders. British Columbia's order was upheld on judicial review in December 2024 and by the province's Court of Appeal on 18 February 2026.",
+  "what_the_system_did": "Clearview scraped images of faces from websites and social media, converted them into biometric identifiers and offered a search tool matching uploaded photos against the database, mainly to law enforcement.",
+  "country": "CA",
+  "other_countries": [],
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "date_start": "2020-02",
+  "date_key": "2021-02-02",
+  "sector": "policing_and_security",
+  "system_name": "Clearview AI",
+  "system_type": "facial_or_biometric_recognition",
+  "ai_involved": "ai_or_machine_learning",
+  "deployer": "Clearview AI, Inc.",
+  "deployer_type": "company",
+  "developer": "Clearview AI, Inc.",
+  "harm_types": [
+   "privacy_or_data_protection_violation"
+  ],
+  "affected_groups": [
+   "people in Canada whose images were scraped from the internet"
+  ],
+  "protected_grounds": [
+   "none_stated"
+  ],
+  "people_affected": "database of more than three billion images (worldwide)",
+  "legal_status": "regulator_decision",
+  "status_as_of": "2026-02-18",
+  "outcome": "Findings of contravention (2 Feb 2021); binding orders from the Quebec, British Columbia and Alberta authorities (announced 14 Dec 2021) to cease service, stop collection and delete images. The British Columbia order was upheld by the B.C. Supreme Court (Dec 2024) and the B.C. Court of Appeal (18 Feb 2026), as reported.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": "Clearview expressly disagreed with the findings and argued there was no harm to individuals; it also challenged the commissioners' jurisdiction.",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2020-07",
+    "event": "Clearview tells Canadian authorities it will cease offering its services in Canada.",
+    "source": 1
+   },
+   {
+    "date": "2021-02-02",
+    "event": "Joint report of findings issued.",
+    "source": 0
+   },
+   {
+    "date": "2021-12-14",
+    "event": "OPC announces binding orders issued by the three provincial authorities.",
+    "source": 1
+   },
+   {
+    "date": "2024-12",
+    "event": "Supreme Court of British Columbia upholds the B.C. commissioner's order on judicial review, as reported.",
+    "source": 2
+   },
+   {
+    "date": "2026-02-18",
+    "event": "Court of Appeal for British Columbia dismisses Clearview's appeal (2026 BCCA 67), as reported.",
+    "source": 2
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+    "title": "PIPEDA Findings #2021-001: Joint investigation of Clearview AI, Inc.",
+    "publisher": "Office of the Privacy Commissioner of Canada",
+    "type": "regulator_decision",
+    "date": "2021-02-02",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:54:43.000Z",
+    "http_status": 200,
+    "supports": "Findings on consent and appropriate purpose; Clearview's response.",
+    "quote": "Clearview expressly disagreed with our findings."
+   },
+   {
+    "url": "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2021/an_211214/",
+    "title": "Announcement: Clearview AI ordered to comply with recommendations to stop collecting, sharing images",
+    "publisher": "Office of the Privacy Commissioner of Canada",
+    "type": "regulator_decision",
+    "date": "2021-12-14",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:54:43.000Z",
+    "http_status": 200,
+    "supports": "Provincial orders, three-billion-image database, July 2020 withdrawal from Canada.",
+    "quote": null
+   },
+   {
+    "url": "https://www.blg.com/en/insights/2026/03/court-of-appeal-upholds-broad-reach-of-provincial-privacy-laws",
+    "title": "Beyond BC: Court of Appeal upholds broad reach of provincial privacy laws",
+    "publisher": "Borden Ladner Gervais LLP",
+    "type": "press",
+    "date": "2026-03-02",
+    "language": "en",
+    "retrieved_at": "2026-11-18T05:23:51.000Z",
+    "http_status": 200,
+    "supports": "B.C. Court of Appeal decision of 18 February 2026 (2026 BCCA 67) dismissing Clearview's appeal; December 2024 B.C. Supreme Court ruling upholding the order.",
+    "quote": "Clearview’s appeal was dismissed."
+   },
+   {
+    "url": "https://www.biometricupdate.com/202602/appeals-court-confirms-clearview-ai-biometric-data-collection-violates-bc-privacy-law",
+    "title": "Appeals Court confirms Clearview AI biometric data collection violates BC privacy law",
+    "publisher": "Biometric Update",
+    "type": "press",
+    "date": "2026-02",
+    "language": "en",
+    "retrieved_at": "2026-11-18T05:20:26.000Z",
+    "http_status": 200,
+    "supports": "Independent report of the B.C. Court of Appeal ruling.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "high",
+  "review_note": "The B.C. court steps rest on a law-firm note and a trade-press report (the judgment itself, 2026 BCCA 67, could not be opened: bccourts.ca certificate error, CanLII 403). The outcomes of Clearview's challenges to the Alberta and Quebec orders were not verified (the law-firm note refers to an Alberta King's Bench judicial-review decision without giving its result) - the row therefore states only the British Columbia outcome. Whether Clearview sought leave to appeal to the Supreme Court of Canada was not found. date_start is when use in Canada was publicly reported (February 2020)."
+ },
+ {
   "id": "IM-F0487C",
   "key": "it-foodinho-glovo-rider-algorithm",
   "collector": "europe",
@@ -702,6 +822,133 @@
   "related": [],
   "collector_confidence": "medium",
   "review_note": "Dutch-language sources. The date of the DUO apology statement (1 March 2024) is taken from the DUO follow-up page, which refers to findings of 1 March 2024; confirm. The AP dates the selection 2013-2022, DUO says 2012-2023. Protected ground \"other\" = type of education and distance."
+ },
+ {
+  "id": "IM-BD870E",
+  "key": "us-ar-medicaid-home-care-rugs-algorithm",
+  "collector": "north_america",
+  "title": "Arkansas Medicaid home-care hours set by RUGs algorithm; court barred its use",
+  "case_name": "Ledgerwood v. Arkansas Department of Human Services (Pulaski County Circuit Court)",
+  "summary": "In January 2016 Arkansas's Department of Human Services began using the Resource Utilization Groups (RUGs) methodology with the ArPath assessment tool to set attendant-care hours for ARChoices Medicaid waiver beneficiaries, replacing nurses' discretion. Seven beneficiaries sued in January 2017; their lawyers said hours were cut although conditions had not improved. The court issued a restraining order in February 2017 and on 14 May 2018 ruled that the department had not substantially complied with notice requirements, barring use of RUGs until properly promulgated. The department appealed; on 11 April 2019 the Arkansas Supreme Court dismissed the appeal as moot after the department adopted a new rule and the injunction was dissolved.",
+  "what_the_system_did": "An assessment tool fed answers about a beneficiary's condition into the RUGs algorithm, which sorted the person into a group with a fixed allocation of weekly attendant-care hours.",
+  "country": "US",
+  "other_countries": [],
+  "place": "Little Rock, Arkansas",
+  "lat": 34.7465,
+  "lon": -92.2896,
+  "date_start": "2016-01",
+  "date_key": "2018-05-14",
+  "sector": "social_benefits",
+  "system_name": "Resource Utilization Groups (RUGs) methodology with ArPath assessment",
+  "system_type": "eligibility_or_entitlement_decision",
+  "ai_involved": "rule_based_automation",
+  "deployer": "Arkansas Department of Human Services",
+  "deployer_type": "public_body",
+  "developer": null,
+  "harm_types": [
+   "wrongful_denial_of_benefit_or_service",
+   "denial_of_due_process"
+  ],
+  "affected_groups": [
+   "Medicaid home-care (ARChoices) beneficiaries with physical disabilities and frail elderly people"
+  ],
+  "protected_grounds": [
+   "disability",
+   "age"
+  ],
+  "people_affected": null,
+  "legal_status": "final_court_ruling",
+  "status_as_of": "2019-04-11",
+  "outcome": "Temporary restraining order (7 Feb 2017); ruling of 14 May 2018 barring use of RUGs statewide until properly promulgated; court-ordered publication of assessment data. The department's appeal was dismissed as moot on 11 April 2019 after a new rule was promulgated and the injunction dissolved.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": "The department said it adopted RUGs as the objective allocation tool expected by federal Medicaid authorities when approving the waiver, and appealed the 2018 ruling.",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2016-01",
+    "event": "DHS begins using the RUGs methodology to allocate attendant-care hours.",
+    "source": 0
+   },
+   {
+    "date": "2017-01-26",
+    "event": "Seven beneficiaries file suit in Pulaski County Circuit Court.",
+    "source": 0
+   },
+   {
+    "date": "2017-02-07",
+    "event": "Court enters a temporary restraining order protecting the plaintiffs' hours.",
+    "source": 0
+   },
+   {
+    "date": "2018-05-14",
+    "event": "Court rules DHS did not substantially comply with notice requirements and bars use of RUGs.",
+    "source": 0
+   },
+   {
+    "date": "2018-05-21",
+    "event": "Court again orders DHS to stop using the algorithm and sets a contempt hearing.",
+    "source": 2
+   },
+   {
+    "date": "2019-04-11",
+    "event": "Arkansas Supreme Court dismisses the department's appeal as moot: a new rule had been adopted and the injunction dissolved.",
+    "source": 3
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/find-home-community-based-services-for-adults-seniors/archoices-in-homecare/court-ordered-information/",
+    "title": "Court Ordered Information (ARChoices in Homecare)",
+    "publisher": "Arkansas Department of Human Services",
+    "type": "operator_statement",
+    "date": "2018",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:59:40.000Z",
+    "http_status": 200,
+    "supports": "DHS's own account of the tool, the lawsuit, the TRO, the May 2018 ruling and its appeal.",
+    "quote": "DHS was barred from using the RUGs methodology to allocate attendant care hours for any beneficiary in the state"
+   },
+   {
+    "url": "https://arlegalaid.org/news-events/newsroom.html/article/2017/01/30/seven-individuals-with-disabilities-continue-the-legal-fight-against-secretive-medicaid-home-care-cuts",
+    "title": "Seven Individuals With Disabilities Continue the Legal Fight Against Secretive Medicaid Home Care Cuts",
+    "publisher": "Legal Aid of Arkansas",
+    "type": "ngo_report",
+    "date": "2017-01-30",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:59:39.000Z",
+    "http_status": 200,
+    "supports": "Plaintiffs' account: hours cut after algorithm replaced nurse discretion; filing of the suit.",
+    "quote": null
+   },
+   {
+    "url": "https://www.arkansasonline.com/news/2018/may/22/judge-end-care-hours-setup-20180522-1/",
+    "title": "Arkansas judge orders state to end care-hours setup, sets hearing on whether to hold DHS in contempt",
+    "publisher": "Arkansas Democrat-Gazette",
+    "type": "press",
+    "date": "2018-05-22",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:59:39.000Z",
+    "http_status": 200,
+    "supports": "Second order in May 2018 to stop using the algorithm (only the article's opening was accessible).",
+    "quote": null
+   },
+   {
+    "url": "https://cases.justia.com/arkansas/supreme-court/2019-cv-18-639.pdf",
+    "title": "Arkansas Department of Human Services v. [appellees], 2019 Ark. 100 (opinion of 11 April 2019)",
+    "publisher": "Supreme Court of Arkansas (copy hosted by Justia)",
+    "type": "court_ruling",
+    "date": "2019-04-11",
+    "language": "en",
+    "retrieved_at": "2026-11-18T06:41:59.000Z",
+    "http_status": 200,
+    "supports": "Appeal against the permanent injunction dismissed as moot after a new rule was promulgated and the injunction dissolved.",
+    "quote": "We accordingly find that the instant case is moot and therefore dismiss the appeal."
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "The Arkansas Supreme Court opinion of 11 April 2019 (2019 Ark. 100) was retrieved and added: the appeal was dismissed as moot, so the 2018 circuit-court ruling was never reviewed on the merits and the injunction had by then been dissolved following a new rule. The circuit-court orders themselves were not retrieved (known through the department's court-ordered notice, the claimants' lawyers and the press). The ruling was on rulemaking notice, not on the algorithm's accuracy."
  },
  {
   "id": "IM-C28765",
@@ -1059,228 +1306,288 @@
   "review_note": "German-language court notices. The 2026 notice anonymises the company (\"Unternehmerin\"); the link to Österreichische Post is made through the 2020 BVwG notice and the matching facts - a reviewer should confirm identity. The intermediate procedural steps (2021 and 2024 Supreme Court rulings; date of the 16 million euro ruling) are summarised loosely. Scope: statistical profiling of individuals, not an automated decision. The fine also covered other breaches (parcel-frequency data, DPIA, records)."
  },
  {
-  "id": "IM-DD9A26",
-  "key": "au-robodebt-income-averaging-debt-recovery",
-  "collector": "rest_of_world",
-  "title": "Robodebt: automated income-averaging welfare debts raised by Australia's Centrelink",
-  "case_name": "Royal Commission into the Robodebt Scheme; Prygodicz v Commonwealth of Australia",
-  "summary": "From 2015 the Australian Government ran a scheme to recover alleged welfare overpayments going back to 2010-11 that relied heavily on 'income averaging' to assess income and entitlement. The Government says the scheme ended in 2020 after the Federal Court found it unlawful in late 2019. A Royal Commission reported on 7 July 2023 that the scheme produced inaccurate results, did not comply with the Social Security Act and was 'neither fair nor legal'. Debts were refunded or cancelled, a class action settled in 2021 for A$112 million, and a further A$548.5 million settlement received court approval in June 2026.",
-  "what_the_system_did": "A debt-recovery scheme that relied heavily on 'income averaging' of annual income to assess entitlement and raise debts against welfare recipients.",
-  "country": "AU",
-  "other_countries": [],
-  "place": null,
-  "lat": null,
-  "lon": null,
-  "date_start": "2015",
-  "date_key": "2023-07-07",
-  "sector": "social_benefits",
-  "system_name": "Robodebt Scheme",
-  "system_type": "automated_debt_or_enforcement",
-  "ai_involved": "rule_based_automation",
-  "deployer": "Department of Human Services / Centrelink (now Services Australia), Commonwealth of Australia",
-  "deployer_type": "public_body",
-  "developer": null,
-  "harm_types": [
-   "financial_loss_or_wrongful_debt",
-   "psychological_harm",
-   "denial_of_due_process"
-  ],
-  "affected_groups": [
-   "current and former welfare recipients"
-  ],
-  "protected_grounds": [
-   "socioeconomic_status"
-  ],
-  "people_affected": "\"more than 500,000 victims\" (Australian Government statement, 7 July 2023)",
-  "legal_status": "official_inquiry_finding",
-  "status_as_of": "2026-06-23",
-  "outcome": "Scheme ended; about A$751 million refunded and about A$1.763 billion in debts cancelled (as stated by the class-action law firm); A$112 million class settlement approved 11 June 2021; further A$548.5 million settlement, scheme approved by the Federal Court 23 June 2026; Royal Commission made recommendations including more oversight of automated decision-making.",
-  "sanction_amount": null,
-  "sanction_currency": null,
-  "subject_position": "The Government that received the report described the scheme as unlawful; a former Prime Minister apologised for it in June 2020, according to the APRA overview of the report.",
-  "evidence_grade": "A",
-  "timeline": [
-   {
-    "date": "2015",
-    "event": "Scheme implemented by the then Government.",
-    "source": 0
-   },
-   {
-    "date": "2019",
-    "event": "Class action commenced; Federal Court found the scheme unlawful in late 2019, per the Government statement.",
-    "source": 0
-   },
-   {
-    "date": "2020-05",
-    "event": "Commonwealth announced refunds of repaid debts, about A$751 million.",
-    "source": 2
-   },
-   {
-    "date": "2021-06-11",
-    "event": "Federal Court approved first class-action settlement providing A$112 million.",
-    "source": 2
-   },
-   {
-    "date": "2023-07-07",
-    "event": "Royal Commission final report delivered and published.",
-    "source": 0
-   },
-   {
-    "date": "2025-07",
-    "event": "Parties agreed a further settlement of A$548.5 million in the appeal.",
-    "source": 2
-   },
-   {
-    "date": "2026-06-23",
-    "event": "Federal Court approved the settlement distribution scheme.",
-    "source": 2
-   }
-  ],
-  "sources": [
-   {
-    "url": "https://ministers.pmc.gov.au/gallagher/2023/final-report-royal-commission-robodebt-scheme",
-    "title": "Final report of the Royal Commission into the Robodebt Scheme",
-    "publisher": "Australian Government, Ministers' media centre (Prime Minister and Cabinet portfolio)",
-    "type": "official_report",
-    "date": "2023-07-07",
-    "language": "en",
-    "retrieved_at": "2026-11-17T21:55:39.000Z",
-    "http_status": 200,
-    "supports": "Report delivery date; quoted Royal Commission finding; start in 2015; end in 2020; more than 500,000 victims.",
-    "quote": "Robodebt was a crude and cruel mechanism, neither fair nor legal, and it made many people feel like criminals."
-   },
-   {
-    "url": "https://www.apra.gov.au/sites/default/files/2024-02/Robodebt%20Royal%20Commision%20-%20Overview%20of%20Final%20Report.pdf",
-    "title": "Robodebt Royal Commission – Overview of Final Report",
-    "publisher": "Australian Prudential Regulation Authority",
-    "type": "official_report",
-    "date": "2024-02",
-    "language": "en",
-    "retrieved_at": "2026-11-17T21:55:37.000Z",
-    "http_status": 200,
-    "supports": "Summary of Royal Commission findings: inaccurate results, non-compliance with Social Security Act; income averaging; 2020 apology.",
-    "quote": null
-   },
-   {
-    "url": "https://gordonlegal.com.au/robodebt-class-action/",
-    "title": "Robodebt Class Action Appeal Settlement",
-    "publisher": "Gordon Legal (applicants' solicitors)",
-    "type": "press",
-    "date": "2025-11-23",
-    "language": "en",
-    "retrieved_at": "2026-11-17T21:55:36.000Z",
-    "http_status": 200,
-    "supports": "Class action history, settlement amounts and approval dates, refund and cancellation figures.",
-    "quote": null
-   }
-  ],
-  "related": [
-   {
-    "kind": "other",
-    "note": "Royal Commission report (official site could not be retrieved in this session)",
-    "url": "https://robodebt.royalcommission.gov.au/publications/report"
-   }
-  ],
-  "collector_confidence": "medium",
-  "review_note": "The Royal Commission report itself and the Federal Court judgments (Amato 2019; Prygodicz [2021] FCA 634) could not be retrieved (official sites blocked automated access); the finding is quoted from the Government's own statement. Settlement and refund figures rest on the applicants' law firm page only; whether the settlements were made without admission of liability was not verified."
- },
- {
-  "id": "IM-FEEA0C",
-  "key": "es-bosco-electricity-social-bonus-software",
-  "collector": "europe",
-  "title": "Spanish Supreme Court orders disclosure of BOSCO social-bonus software source code",
-  "case_name": "Tribunal Supremo, Sala de lo Contencioso-Administrativo, sentencia of 11 September 2025, recurso de casación 7878/2024",
-  "summary": "BOSCO is an application developed by the Spanish Ministry for the Ecological Transition that electricity companies use to check whether applicants qualify for the \"bono social\", a discount on electricity bills for vulnerable consumers. The foundation Civio, which says errors in the software led to eligible people being refused the aid, sought access to its source code from 2018 and was refused by the administration and lower courts. On 11 September 2025 the Supreme Court upheld Civio's appeal and ordered the administration to give it access to the source code.",
-  "what_the_system_did": "The application automatically verified, from data held by public bodies, whether an applicant met the legal conditions for the electricity social bonus and returned the result to the electricity company.",
-  "country": "ES",
+  "id": "IM-C9DCD1",
+  "key": "at-ams-jobseeker-algorithm-amas",
+  "collector": "core_and_genai",
+  "title": "Austria: AMS labour-market chances algorithm (AMAS): regulator's ban annulled by court",
+  "case_name": "Datenschutzbehörde decision of 19 August 2020; BVwG W256 2235360-1 (2020 and 1 September 2025); VwGH Ro 2021/04/0010 (21 December 2023)",
+  "summary": "Austria's public employment service (AMS) developed an algorithm, AMAS, to sort jobseekers into three groups by predicted labour-market chances, using factors such as gender, age, care duties and origin; tested from 2018, it was due for nationwide use in 2021. In August 2020 the data protection authority prohibited it, citing a missing legal basis and profiling. According to Austrian press reports, the Federal Administrative Court set that decision aside in December 2020, the Supreme Administrative Court sent the case back in a ruling published in February 2024, and in September 2025 the Federal Administrative Court again annulled the authority's decision. AMS says the project is discontinued and its data deleted.",
+  "what_the_system_did": "A statistical model calculated each jobseeker's labour-market integration chance and assigned one of three categories intended to guide counsellors' allocation of support measures; counsellors were to keep the final decision.",
+  "country": "AT",
   "other_countries": [],
   "place": null,
   "lat": null,
   "lon": null,
   "date_start": "2018",
-  "date_key": "2025-09-11",
-  "sector": "social_benefits",
-  "system_name": "BOSCO",
+  "date_key": "2025-09-01",
+  "sector": "employment",
+  "system_name": "Arbeitsmarktchancen-Assistenzsystem (AMAS)",
   "system_type": "eligibility_or_entitlement_decision",
   "ai_involved": "rule_based_automation",
-  "deployer": "Ministry for the Ecological Transition (Spain)",
+  "deployer": "Arbeitsmarktservice Österreich (AMS)",
   "deployer_type": "public_body",
-  "developer": "Ministry for the Ecological Transition (Spain)",
+  "developer": "Synthesis Forschung (per AlgorithmWatch)",
   "harm_types": [
-   "wrongful_denial_of_benefit_or_service",
-   "denial_of_due_process"
+   "discrimination",
+   "privacy_or_data_protection_violation"
   ],
   "affected_groups": [
-   "applicants for the electricity social bonus"
+   "jobseekers registered with AMS",
+   "women",
+   "jobseekers with care duties",
+   "jobseekers with disabilities",
+   "older jobseekers"
   ],
   "protected_grounds": [
-   "socioeconomic_status"
+   "sex_or_gender",
+   "age",
+   "disability",
+   "nationality_or_migration_status"
   ],
   "people_affected": null,
-  "legal_status": "final_court_ruling",
-  "status_as_of": "2025-09-17",
-  "outcome": "Administration ordered to give Civio access to the BOSCO source code.",
+  "legal_status": "decision_annulled",
+  "status_as_of": "2025-09-04",
+  "outcome": "The authority's prohibition (2020) was annulled without replacement by the Federal Administrative Court in September 2025, as reported; no finding of unlawfulness stands. The system never entered regular operation; AMS states the project is ended and the data deleted.",
   "sanction_amount": null,
   "sanction_currency": null,
-  "subject_position": "The administration argued that disclosing the source code was improper for reasons including intellectual property, protection of personal data and public security (as recorded in the judgment).",
-  "evidence_grade": "A",
+  "subject_position": "The head of AMS said in September 2025 that AMS had been certified to have acted lawfully; AMS says counsellors would always have taken the final decision (APA via Vienna.at; ORF).",
+  "evidence_grade": "B",
   "timeline": [
    {
     "date": "2018",
-    "event": "Civio begins requesting the source code, according to Civio.",
+    "event": "AMAS enters test operation at AMS, as reported.",
+    "source": 5
+   },
+   {
+    "date": "2020-08",
+    "event": "Data protection authority prohibits the use of AMAS by decision of 19 August 2020.",
+    "source": 3
+   },
+   {
+    "date": "2020-12",
+    "event": "Federal Administrative Court sets aside the authority's decision; the authority appeals to the Supreme Administrative Court.",
+    "source": 4
+   },
+   {
+    "date": "2024-02-12",
+    "event": "Supreme Administrative Court ruling reported: profiling confirmed, public interest recognised, case returned to the Federal Administrative Court.",
     "source": 2
    },
    {
-    "date": "2025-09-11",
-    "event": "Supreme Court judgment upholding the appeal in cassation.",
+    "date": "2025-09-04",
+    "event": "Reported: Federal Administrative Court annuls the 2020 decision without replacement; AMS says the project is dead.",
     "source": 0
-   },
-   {
-    "date": "2025-09-17",
-    "event": "Judicial press office announces the judgment.",
-    "source": 1
    }
   ],
   "sources": [
    {
-    "url": "https://coiiclm.org/wp-content/uploads/2025/09/sentencia-codigo-fuente-aplicacion-BOSCO.pdf",
-    "title": "Tribunal Supremo, Sala de lo Contencioso-Administrativo, sentencia de 11/09/2025, R. Casación 7878/2024 (copy)",
-    "publisher": "Tribunal Supremo (copy hosted by coiiclm.org)",
-    "type": "court_ruling",
-    "date": "2025-09-11",
-    "language": "es",
-    "retrieved_at": "2026-11-17T22:00:28.000Z",
+    "url": "https://orf.at/stories/3404475/",
+    "title": "AMS gewinnt Rechtsstreit über AMS-Algorithmus",
+    "publisher": "ORF.at",
+    "type": "press",
+    "date": "2025-09-04",
+    "language": "de",
+    "retrieved_at": "2026-11-17T21:55:42.000Z",
     "http_status": 200,
-    "supports": "The judgment: upholding of the appeal and the administration's arguments.",
+    "supports": "Federal Administrative Court annulled the DSB decision of 19 August 2020; AMAS data deleted; project ended.",
+    "quote": "hob den Bescheid der Datenschutzbehörde vom 19. August 2020 nach mehr als fünf Jahren endgültig ersatzlos auf"
+   },
+   {
+    "url": "https://www.vienna.at/gericht-gibt-ams-bei-algorithmus-recht-projekt-bleibt-aber-beendet/9648149",
+    "title": "Gericht gibt AMS bei Algorithmus recht: Projekt bleibt aber beendet",
+    "publisher": "Vienna.at (APA)",
+    "type": "press",
+    "date": "2025-09-04",
+    "language": "de",
+    "retrieved_at": "2026-11-17T21:58:48.000Z",
+    "http_status": 200,
+    "supports": "Same ruling; AMS statement by Johannes Kopf; EUR 2.5 million development value lost.",
     "quote": null
    },
    {
-    "url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico",
-    "title": "El Tribunal Supremo condena a la Administración a facilitar a una Fundación Ciudadana el código fuente de la aplicación informática que acredita a los beneficiarios del bono social eléctrico",
-    "publisher": "Consejo General del Poder Judicial",
-    "type": "court_ruling",
-    "date": "2025-09-17",
-    "language": "es",
-    "retrieved_at": "2026-11-17T22:00:28.000Z",
+    "url": "https://orf.at/stories/3348524/",
+    "title": "VwGH sieht weiter Klärungsbedarf bei AMS-Algorithmus",
+    "publisher": "ORF.at",
+    "type": "press",
+    "date": "2024-02-12",
+    "language": "de",
+    "retrieved_at": "2026-11-17T21:55:42.000Z",
     "http_status": 200,
-    "supports": "Official announcement of the ruling and description of BOSCO.",
+    "supports": "Supreme Administrative Court ruling: profiling confirmed; admissibility depends on whether counsellors' decisions are decisively determined by the score.",
     "quote": null
    },
    {
-    "url": "https://civio.es/novedades/2025/09/17/civio-abre-camino-en-la-transparencia-algoritmica-el-supremo-condena-al-gobierno-a-entregar-el-codigo-fuente-de-bosco/",
-    "title": "Civio abre camino en la transparencia algorítmica: el Supremo condena al Gobierno a entregar el código fuente de BOSCO",
-    "publisher": "Civio",
+    "url": "https://orf.at/stories/3178332/",
+    "title": "AMS-Algorithmus gekippt – weitere Vorgehensweise unklar",
+    "publisher": "ORF.at",
+    "type": "press",
+    "date": "2020-08-21",
+    "language": "de",
+    "retrieved_at": "2026-11-17T21:55:43.000Z",
+    "http_status": 200,
+    "supports": "DSB decision of August 2020 and its reasons.",
+    "quote": null
+   },
+   {
+    "url": "https://netzpolitik.org/2020/automatisierte-entscheidungen-gericht-macht-weg-fuer-den-ams-algorithmus-wieder-frei/",
+    "title": "Gericht macht Weg für den AMS-Algorithmus wieder frei",
+    "publisher": "netzpolitik.org",
+    "type": "press",
+    "date": "2020-12",
+    "language": "de",
+    "retrieved_at": "2026-11-17T21:57:40.000Z",
+    "http_status": 200,
+    "supports": "December 2020 Federal Administrative Court ruling; DSB reasoning.",
+    "quote": null
+   },
+   {
+    "url": "https://futurezone.at/netzpolitik/gericht-erlaubt-einsatz-von-ams-algorithmus/401136678",
+    "title": "Gericht erlaubt Einsatz von AMS-Algorithmus",
+    "publisher": "futurezone.at",
+    "type": "press",
+    "date": "2020-12-21",
+    "language": "de",
+    "retrieved_at": "2026-11-17T21:58:12.000Z",
+    "http_status": 200,
+    "supports": "Test operation since autumn 2018; criteria used; planned regular operation January 2021.",
+    "quote": null
+   },
+   {
+    "url": "https://algorithmwatch.org/en/austrias-employment-agency-ams-rolls-out-discriminatory-algorithm/",
+    "title": "Austria's employment agency rolls out discriminatory algorithm, sees no problem",
+    "publisher": "AlgorithmWatch",
     "type": "ngo_report",
-    "date": "2025-09-17",
-    "language": "es",
-    "retrieved_at": "2026-11-17T22:00:28.000Z",
+    "date": "2019-10-06",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:57:41.000Z",
     "http_status": 200,
-    "supports": "Claimant's account: requests since 2018, alleged errors denying aid to eligible people.",
+    "supports": "Model documentation showing negative weights for women, people with disabilities and people over 30.",
     "quote": null
    }
   ],
   "related": [],
   "collector_confidence": "medium",
-  "review_note": "The Supreme Court ruling is about access to source code; the claim that software errors wrongly denied the bonus is Civio's (worded as such). Spanish-language sources; judgment copy from a third-party site, date taken from its header. date_start refers to the start of Civio's requests."
+  "review_note": "DECISION ANNULLED: the regulator's ban no longer stands. None of the Austrian decisions could be opened (ris.bka.gv.at answers 503 to automated requests; tried again on 18 November 2026), so all court steps rest on Austrian press (ORF and APA-based reports, which may share one wire source) - grade B. The press calls the September 2025 annulment final ('endgültig'); whether the authority sought further review was not found - if it did, change to 'regulator_decision_under_appeal'. Case numbers in case_name come from search-result listings (BVwG W256 2235360-1, 1 September 2025), not from opened documents. German sources read by the collector."
+ },
+ {
+  "id": "IM-316839",
+  "key": "it-garante-openai-chatgpt-fine-annulled",
+  "collector": "core_and_genai",
+  "title": "Italy: Garante's EUR 15 million fine on OpenAI over ChatGPT, annulled by a court in 2026",
+  "case_name": "Garante per la protezione dei dati personali, provvedimento n. 755 of 2 November 2024; Tribunale di Roma, judgment of 18 March 2026 (R.G. 4785/2025)",
+  "summary": "After temporarily blocking ChatGPT in 2023, Italy's data protection authority announced in December 2024 a EUR 15 million fine on OpenAI and ordered a six-month public information campaign. According to the authority, OpenAI had processed users' personal data to train ChatGPT without an adequate legal basis, breached transparency duties, failed to notify a March 2023 data breach and lacked age-verification mechanisms. OpenAI challenged the decision. The Rome court suspended the fine in 2025 and annulled the decision on 18 March 2026, holding that the Italian authority no longer had competence once OpenAI's Irish establishment was recognised under the GDPR one-stop-shop; the court did not examine the merits.",
+  "what_the_system_did": "ChatGPT collected and processed users' and third parties' personal data, including for model training; the authority examined the legal basis, transparency and age checks.",
+  "country": "IT",
+  "other_countries": [],
+  "place": null,
+  "lat": null,
+  "lon": null,
+  "date_start": "2023-03",
+  "date_key": "2026-03-18",
+  "sector": "consumer_and_platforms",
+  "system_name": "ChatGPT",
+  "system_type": "generative_ai",
+  "ai_involved": "ai_or_machine_learning",
+  "deployer": "OpenAI",
+  "deployer_type": "company",
+  "developer": "OpenAI",
+  "harm_types": [
+   "privacy_or_data_protection_violation"
+  ],
+  "affected_groups": [
+   "ChatGPT users in Italy",
+   "minors"
+  ],
+  "protected_grounds": [
+   "age"
+  ],
+  "people_affected": null,
+  "legal_status": "decision_annulled",
+  "status_as_of": "2026-06-05",
+  "outcome": "Fine of EUR 15 million and campaign order annulled on competence grounds (no ruling on the alleged violations); guarantee posted by OpenAI declared ineffective; costs shared, as reported.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": "OpenAI challenged the decision and, according to Reuters as summarised, welcomed the judgment and reaffirmed its commitment to user privacy. The Garante declined to comment.",
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2023-03",
+    "event": "Garante opens its investigation and temporarily restricts ChatGPT in Italy.",
+    "source": 0
+   },
+   {
+    "date": "2024-12-20",
+    "event": "Garante announces the EUR 15 million fine and information-campaign order (decision no. 755 of 2 November 2024).",
+    "source": 0
+   },
+   {
+    "date": "2025-03",
+    "event": "Rome court suspends payment of the fine pending the merits, as reported.",
+    "source": 2
+   },
+   {
+    "date": "2026-03-18",
+    "event": "Tribunale di Roma annuls the Garante's decision for lack of competence.",
+    "source": 1
+   },
+   {
+    "date": "2026-06-05",
+    "event": "Reasons for the judgment reported as published.",
+    "source": 3
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432",
+    "title": "ChatGPT, il Garante privacy chiude l'istruttoria. OpenAI dovrà realizzare una campagna informativa di sei mesi e pagare una sanzione di 15 milioni di euro",
+    "publisher": "Garante per la protezione dei dati personali",
+    "type": "regulator_decision",
+    "date": "2024-12-20",
+    "language": "it",
+    "retrieved_at": "2026-11-17T22:04:46.000Z",
+    "http_status": 200,
+    "supports": "The authority's findings, the EUR 15 million fine and the campaign order.",
+    "quote": null
+   },
+   {
+    "url": "https://www.diritto.it/open-ai-annullata-la-sanzione-del-garante-privacy/",
+    "title": "OpenAI vince contro il Garante privacy: perché il Tribunale di Roma ha annullato la sanzione da 15 milioni",
+    "publisher": "Diritto.it",
+    "type": "press",
+    "date": "2026",
+    "language": "it",
+    "retrieved_at": "2026-11-17T22:05:41.000Z",
+    "http_status": 200,
+    "supports": "Judgment of 18 March 2026; annulment on competence (one-stop-shop) grounds; merits not examined.",
+    "quote": null
+   },
+   {
+    "url": "https://www.freevacy.com/news/reuters/italian-court-overturns-eur15m-gdpr-fine-against-openai/7241",
+    "title": "Italian court overturns €15m GDPR fine against OpenAI",
+    "publisher": "Freevacy (summary of Reuters report)",
+    "type": "press",
+    "date": "2026-03",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:05:45.000Z",
+    "http_status": 200,
+    "supports": "Annulment; March 2025 suspension; OpenAI's and the Garante's reactions.",
+    "quote": null
+   },
+   {
+    "url": "https://iusletter.com/dalla-redazione/intelligenza-artificiale/openai-garante-privacy-pubblicate-le-motivazioni-della-sentenza-che-definisce-le-regole-dello-sportello-unico-europeo/",
+    "title": "OpenAI-Garante Privacy: pubblicate le motivazioni della sentenza",
+    "publisher": "Iusletter",
+    "type": "press",
+    "date": "2026-06-05",
+    "language": "it",
+    "retrieved_at": "2026-11-17T22:05:44.000Z",
+    "http_status": 200,
+    "supports": "Court section, date and docket number; reasons published.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "DECISION ANNULLED: the fine and the campaign order no longer stand; the court ruled on competence only, so the authority's 2024 statements are worded as its own and not as standing findings. No source found on 18 November 2026 says whether the Garante appealed to the Court of Cassation - if it did, change to 'court_ruling_under_appeal'. Sources cite different judgment numbers (4785/2025 vs 4153/2026). The judgment was not retrieved; the annulment rests on Italian legal press and a summary of a Reuters report. Italian read by the collector."
  }
 ]

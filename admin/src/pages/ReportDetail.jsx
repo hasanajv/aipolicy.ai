@@ -15,7 +15,7 @@ const TEMPLATES = [
   ['Acknowledge', 'Thank you for your report. A member of our team has read it and will check it over the coming days. You can follow its progress here with your reference ID.'],
   ['Ask for detail', 'Thank you for your report. To check it, could you tell us roughly when this happened and what the decision letter or message said? Please leave out names, addresses and account numbers.'],
   ['Point to help', 'Thank you for your report. You asked for help: depending on your country, an equality body, a data protection authority or a consumer organisation can advise you for free. Tell us your country and we will name the right one.'],
-  ['Closing', 'Thank you. We have finished checking your report and it is now part of the Registry’s anonymised statistics. You can still delete it at any time with your reference ID.'],
+  ['Closing', 'Thank you. We have finished checking your report and it is now part of the Bias Registry’s anonymised statistics. You can still delete it at any time with your reference ID.'],
 ];
 
 const answer = (r, id) => r.sections.flatMap((s) => s.items).find((i) => i.id === id);

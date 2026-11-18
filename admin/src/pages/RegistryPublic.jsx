@@ -63,7 +63,7 @@ export default function RegistryPublic() {
   const pct = Math.min(100, Math.round((s.total / s.threshold) * 100));
   return (
     <div class="stack" style="gap:18px">
-      <PageHeader title="Public summary" sub="What the website’s Registry page and the app’s AI Bias tab show: totals and trends only, never a single report. This page previews it, including before it goes live." />
+      <PageHeader title="Public summary" sub="What the website’s Bias Registry page and the app’s AI Bias tab show: totals and trends only, never a single report. This page previews it, including before it goes live." />
 
       <section class={`card card__pad pub-state ${s.live ? 'is-live' : ''}`}>
         <div>

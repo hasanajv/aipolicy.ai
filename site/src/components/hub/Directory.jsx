@@ -1,7 +1,7 @@
 // Directory-style Intelligence Hub pages: countries index, institutions, implementation tracker, international,
 // sectors, calendar, search results and the watchlist. Each default-exported page picks its view by `view`.
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { T, HUB, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, fill, readQuery, qs, useWatch, useSmall } from './lib.js';
+import { T, HUB, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, fill, readQuery, patchQuery, useQuerySync, qs, useWatch, useSmall } from './lib.js';
 import { State, RecordRow, Select, Ext, Pager } from './ui.jsx';
 import { ImplementationRows } from './CountryProfile.jsx';
 import { Timeline } from './Developments.jsx';
@@ -34,6 +34,14 @@ function Countries() {
   const small = useSmall();
   const [q, setQ] = useState(''), [region, setRegion] = useState(''), [only, setOnly] = useState(true);
   const [sort, setSort] = useState({ key: 'name', dir: 'asc' }), [page, setPage] = useState(1);
+  // Search, region, "only with records" and the sort are kept in the address, so a link (or Back) shows the same list.
+  const [synced, setSynced] = useState(false);
+  useQuerySync(() => {
+    const u = readQuery(), [key, dir] = String(u.sort ?? '').split(':');
+    setQ(u.q ?? ''); setRegion(REGIONS.includes(u.region) ? u.region : ''); setOnly(u.all !== '1');
+    setSort(CI_COLS.some((c) => c[0] === key) && ['asc', 'desc'].includes(dir) ? { key, dir } : { key: 'name', dir: 'asc' }); setSynced(true);
+  });
+  useEffect(() => { if (synced) patchQuery({ q: q.trim(), region, all: only ? '' : '1', sort: sort.key === 'name' && sort.dir === 'asc' ? '' : `${sort.key}:${sort.dir}` }); }, [synced, q, region, only, sort]);
   const all = s.data?.items ?? [];
   const withRecords = s.data?.summary?.with_records ?? all.filter((c) => c.records > 0).length;
   const rows = useMemo(() => ciSort(all.filter((c) => (!only || c.records > 0) && (!q || c.name.toLowerCase().includes(q.trim().toLowerCase())) && (!region || c.region === region)), sort.key, sort.dir), [s.data, q, region, only, sort]);

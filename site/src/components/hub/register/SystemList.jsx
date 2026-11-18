@@ -5,7 +5,7 @@
 // The server answers every query (/v1/algorithms/systems); on phones the rows are compact cards and the filters a sheet.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import '../../../styles/hub-records.css';
-import { U, useAr, useArMeta, readQuery, writeQuery, qs, fill, num, arUrl, systemHref, arCountryHref, flag, countryName, enumLabel, enumOptions, kindLabel, kindShort, kindList, isBlank, sourceDate, ArState } from './lib.jsx';
+import { U, useAr, useArMeta, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, qs, fill, num, arUrl, systemHref, arCountryHref, flag, countryName, enumLabel, enumOptions, kindLabel, kindShort, kindList, isBlank, sourceDate, ArState } from './lib.jsx';
 
 const E = U.explorer, F = E.f;
 const MAIN = ['country', 'kind', 'status', 'policy_area'];
@@ -47,43 +47,66 @@ export default function SystemList() {
   const [more, setMore] = useState(false);
   const [copied, setCopied] = useState(false);
   const panel = useRef(null);
-  useEffect(() => {
+  // The view is read from the address on load and again on Back/Forward; every discrete change (a filter, the sort,
+  // the page) adds a history entry, so Back returns to the previous view instead of leaving the page.
+  const tidy = (n) => { [n.year_from, n.year_to] = orderYears(n.year_from, n.year_to); return n; };
+  useQuerySync(() => {
     const q = readQuery();
-    const n = { ...EMPTY, ...Object.fromEntries(KEYS.filter((k) => q[k] != null).map((k) => [k, q[k]])), page: Math.max(1, Number(q.page) || 1) };
+    const n = tidy({ ...EMPTY, ...Object.fromEntries(KEYS.filter((k) => q[k] != null).map((k) => [k, q[k]])), page: Math.max(1, Number(q.page) || 1) });
     if (!(n.sort in SORTS)) { n.sort = ''; n.dir = ''; }
     if (!['asc', 'desc'].includes(n.dir)) n.dir = '';
     if (!SIZES.includes(n.pageSize) || n.pageSize === '25') n.pageSize = '';
-    setF(n); setMore(MORE.some((k) => n[k])); setReady(true);
-  }, []);
-  const set = (p) => { const n = { ...f, page: 1, ...p }; setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '' }); };
-  useEffect(() => {
-    if (!sheet) return;
-    const esc = (e) => e.key === 'Escape' && setSheet(false);
-    document.addEventListener('keydown', esc); document.documentElement.classList.add('rx-noscroll'); panel.current?.focus();
-    return () => { document.removeEventListener('keydown', esc); document.documentElement.classList.remove('rx-noscroll'); };
-  }, [sheet]);
+    setF(n); setMore((m) => m || MORE.some((k) => n[k])); setReady(true);
+  });
+  const set = (p, o = { push: true }) => { const n = tidy({ ...f, page: 1, ...p }); setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '' }, o); };
+  useSheetDialog(sheet, () => setSheet(false), panel);
 
   const filters = Object.fromEntries(FILTERS.map((k) => [k, f[k]]));
+  // Without a search and without a chosen sort the API lists official register entries first, then by country and name.
   const s = useAr(ready ? `/systems${qs({ ...filters, q: f.q, sort: f.sort, dir: f.sort ? (f.dir || SORTS[f.sort]) : '', pageSize: f.pageSize, page: f.page > 1 ? f.page : '' })}` : null);
   const countries = useAr('/countries'), sources = useAr('/sources');
   const countryList = (Array.isArray(countries.data) ? countries.data : countries.data?.items ?? []).slice().sort((a, b) => countryName(a.code, a.name).localeCompare(countryName(b.code, b.name)));
   const sourceList = (Array.isArray(sources.data) ? sources.data : sources.data?.items ?? []).filter((x) => x.ingested !== false && (x.entries ?? x.entries_ingested ?? x.n ?? 1) > 0).sort((a, b) => String(a.name).localeCompare(String(b.name)));
   const yn = Object.entries(E.yn);
-  const active = FILTERS.filter((k) => f[k]);
+  // A value the register does not know (a mistyped or outdated link) is never shown as a filter chip.
+  const codes = { status: 'status', policy_area: 'policy_area', level: 'level', function: 'function', technology: 'technology', role: 'automation_level' };
+  const known = (k) => {
+    const vals = String(f[k]).split(',');
+    if (k === 'country') return !countryList.length || vals.every((c) => countryList.some((x) => x.code === c));
+    if (k === 'kind') return vals.every((c) => kindList(meta).some((x) => x.code === c));
+    if (k === 'source') return !sourceList.length || vals.every((c) => sourceList.some((x) => x.id === c));
+    if (k === 'personal_data' || k === 'impact_assessment') return vals.every((c) => c in E.yn);
+    if (k === 'year_from' || k === 'year_to') return /^(19|20)\d{2}$/.test(f[k]);
+    if (!codes[k]) return true;
+    const list = enumOptions(meta, codes[k]).map(([c]) => c);
+    return vals.every((c) => list.includes(c));
+  };
+  const invalid = s.error === 400;
+  const active = FILTERS.filter((k) => f[k] && known(k));
+  const bad = invalid || (FILTERS.some((k) => f[k] && !known(k)) && !!s.data && !s.data.items?.length);
+  const each = (v, fn) => String(v).split(',').map(fn).join(', ');
   const moreActive = MORE.filter((k) => f[k]).length;
   const exportQs = qs({ ...filters, q: f.q });
   const chipLabel = (k) => ({
     country: countryName(f.country, countryList.find((c) => c.code === f.country)?.name), kind: kindLabel(meta, f.kind), status: `${F.status}: ${enumLabel(meta, 'status', f.status)}`,
-    policy_area: enumLabel(meta, 'policy_area', f.policy_area), level: enumLabel(meta, 'level', f.level), function: enumLabel(meta, 'function', f.function), technology: enumLabel(meta, 'technology', f.technology),
-    role: enumLabel(meta, 'automation_level', f.role), personal_data: fill(E.ynChip.personal_data, { v: E.yn[f.personal_data] ?? f.personal_data }), impact_assessment: fill(E.ynChip.impact_assessment, { v: E.yn[f.impact_assessment] ?? f.impact_assessment }),
+    policy_area: each(f.policy_area, (c) => enumLabel(meta, 'policy_area', c)), level: each(f.level, (c) => enumLabel(meta, 'level', c)), function: each(f.function, (c) => enumLabel(meta, 'function', c)), technology: each(f.technology, (c) => enumLabel(meta, 'technology', c)),
+    role: each(f.role, (c) => enumLabel(meta, 'automation_level', c)), personal_data: fill(E.ynChip.personal_data, { v: E.yn[f.personal_data] ?? f.personal_data }), impact_assessment: fill(E.ynChip.impact_assessment, { v: E.yn[f.impact_assessment] ?? f.impact_assessment }),
     source: sourceList.find((x) => x.id === f.source)?.name ?? f.source, body: `${F.body}: ${f.body}`, year_from: fill(E.yearChipFrom, { y: f.year_from }), year_to: fill(E.yearChipTo, { y: f.year_to }),
   })[k] ?? f[k];
   const onSort = (k) => { const cur = f.sort === k ? (f.dir || SORTS[k]) : null; set({ sort: k, dir: cur ? (cur === 'asc' ? 'desc' : 'asc') : SORTS[k] }); };
   const dir = f.sort ? (f.dir || SORTS[f.sort]) : null;
   const sortValue = f.sort ? `${f.sort}:${dir}` : '';
   const reset = () => set({ ...EMPTY });
-  const dirty = active.length > 0 || !!f.q || !!f.sort;
+  const dirty = FILTERS.some((k) => f[k]) || !!f.q || !!f.sort;
   const d = s.data;
+  // A page beyond the last one (an old link, or the list got shorter) falls back to the last page.
+  // (The API answers the last page itself and says which page it returned; an older API answers an empty page.)
+  useEffect(() => {
+    if (!d || f.page <= 1) return;
+    const last = Math.max(1, Math.ceil((d.total ?? 0) / (d.pageSize || 25)));
+    if (d.items?.length && d.page && d.page < f.page) set({ page: d.page }, { push: false });
+    else if (!d.items?.length && d.total > 0 && f.page > last) set({ page: last }, { push: false });
+  }, [d]);
   const from = d ? (d.page - 1) * d.pageSize + 1 : 0, to = d ? Math.min(d.total, d.page * d.pageSize) : 0;
   const copyLink = async () => { try { await navigator.clipboard.writeText(location.href); } catch { /* clipboard blocked */ } setCopied(true); setTimeout(() => setCopied(false), 2000); };
   const nFilters = active.length + (f.q ? 1 : 0);
@@ -99,7 +122,7 @@ export default function SystemList() {
       <form class="rx-bar" role="search" onSubmit={(e) => { e.preventDefault(); set({ q: String(new FormData(e.currentTarget).get('q') ?? '').trim() }); }}>
         <Field label={E.search} cls="rx-q"><input type="search" name="q" value={f.q} placeholder={E.searchPlaceholder} onChange={(e) => set({ q: e.currentTarget.value.trim() })} /></Field>
         {sheet && <div class="rx-back" onClick={() => setSheet(false)} />}
-        <div id="rx-filters" ref={panel} tabindex="-1" class={`rx-filters ${sheet ? 'is-open' : ''}`} role="group" aria-label={E.filters}>
+        <div id="rx-filters" ref={panel} tabindex="-1" class={`rx-filters ${sheet ? 'is-open' : ''}`} role={sheet ? 'dialog' : 'group'} aria-modal={sheet ? 'true' : undefined} aria-label={E.filters}>
           <div class="rx-sheethead"><strong>{E.filters}</strong><button type="button" class="hd-btn hd-btn--line" onClick={() => setSheet(false)}>{E.close}</button></div>
           <div class="rx-filters__body">
             <div class="rx-main">
@@ -132,7 +155,7 @@ export default function SystemList() {
       {!!active.length && <ul class="rx-chips" aria-label={E.activeLabel}>{active.map((k) => <li data-chip={k}><span>{chipLabel(k)}</span><button type="button" aria-label={fill(E.removeFilter, { name: chipLabel(k) })} onClick={() => set({ [k]: '' })}><i aria-hidden="true">×</i></button></li>)}</ul>}
 
       <div class="rx-sum">
-        <p class="rx-count" role="status" data-count={d?.total ?? ''}>{d ? <><b>{d.total === 1 ? E.count1 : fill(E.count, { n: num(d.total) })}</b>{d.total > d.pageSize ? <span> · {fill(E.range, { from: num(from), to: num(to) })}</span> : null}{f.sort ? <span> · {fill(E.sortChip, { name: E.sortOptions[sortValue] ?? E.cols[f.sort] })}</span> : null}</> : ''}</p>
+        <p class="rx-count" role="status" data-count={d?.total ?? ''}>{d && !bad ? <><b>{d.total === 1 ? E.count1 : fill(E.count, { n: num(d.total) })}</b>{d.total > d.pageSize ? <span> · {fill(E.range, { from: num(from), to: num(to) })}</span> : null}{f.sort ? <span> · {fill(E.sortChip, { name: E.sortOptions[sortValue] ?? E.cols[f.sort] })}</span> : null}</> : ''}</p>
         <p class="rx-tools">
           <a class="rx-tool" data-export href={arUrl(`/export.csv${exportQs}`)} title={E.csvTitle}>{E.csv}</a>
           <button type="button" class="rx-tool" data-copy-link onClick={copyLink}><span aria-live="polite">{copied ? E.copied : E.copyLink}</span></button>
@@ -140,7 +163,8 @@ export default function SystemList() {
       </div>
 
       <h2 class="visually-hidden">{E.resultsHeading}</h2>
-      <ArState s={s} empty={d && !d.items.length} emptyText={E.empty}>
+      {bad ? <p class="hb-note rx-invalid" role="alert" data-invalid>{E.invalid} <button type="button" class="rx-tool" data-clear-invalid onClick={reset}>{E.reset}</button></p> : null}
+      <ArState s={bad ? { loading: false, data: {}, error: null } : s} empty={!bad && d && !d.items.length} emptyText={E.empty}>
         {d && <>
           <div class="rx-tablewrap" aria-busy={s.loading}><table class="rx-table ax-table" data-results>
             <caption class="visually-hidden">{E.caption}</caption>

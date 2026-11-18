@@ -43,9 +43,12 @@ export function scrubContact(c: string): string {
   });
 }
 
-/** A text that a spreadsheet would read as a formula gets a leading apostrophe (numbers such as -12.5 are left alone). */
+/**
+ * A text that a spreadsheet would read as a formula gets a leading apostrophe (numbers such as -12.5 are left alone).
+ * Leading white space counts: a tab, a carriage return or a space before the = + - @ does not stop a spreadsheet.
+ */
 export function guardFormula(v: string): string {
-  return v && '=+-@'.includes(v[0]!) && !/^[+-]?[\d.,]+$/.test(v) ? `'${v}` : v;
+  return v && /^\s*[=+\-@]/.test(v) && !/^\s*[+-]?[\d.,]+\s*$/.test(v) ? `'${v}` : v;
 }
 
 export interface Problem { source_id: string | null; source_record_id: string | null; problem: string }

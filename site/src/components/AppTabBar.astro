@@ -5,7 +5,7 @@ interface Props { active?: string }
 const { active } = Astro.props;
 const path = Astro.url.pathname;
 const current = (id: string, href: string) =>
-  id === 'home' ? path === '/' : id === 'bias' ? path === href || path.startsWith('/report-bias/')
+  id === 'home' ? path === '/' : id === 'bias' ? path === href || path.startsWith('/report-bias/') || path === '/registry' || path.startsWith('/registry/')
   : id === 'news' ? path === href || path === '/app/experiments/' : id === 'hub' ? path === href || path.startsWith('/intelligence-hub/') : path === href;
 void active;
 const icons: Record<string, string> = {

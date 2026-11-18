@@ -3,7 +3,7 @@
 // a differing cell is marked with a rule and heavier type as well as the word "differs" for screen readers, never by
 // colour alone. Counts and categories only: no score, no ranking. Below: regions and groups, convergence and trends.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { T, HUB, useApi, useMeta, fill, num, fmtDate, recordHref, countryHref, flagOf, readQuery, writeQuery, qs, themeLabel } from './lib.js';
+import { T, HUB, useApi, useMeta, fill, num, fmtDate, recordHref, countryHref, flagOf, readQuery, writeQuery, patchQuery, qs, themeLabel } from './lib.js';
 import { State, Select } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 
@@ -224,6 +224,11 @@ export default function Compare() {
   const meta = useMeta();
   const [cs, setCs] = useState(null), [gs, setGs] = useState([]), [view, setViewState] = useState('diff');
   const [pickG, setPickG] = useState('');
+  useEffect(() => {
+    // More countries in the address than the page compares (or codes it does not know): the address is trimmed to the ones shown.
+    const q = readQuery(), given = (q.countries ?? '').split(',').filter(Boolean), kept = [...new Set(given.map((x) => x.toUpperCase()).filter((x) => BY[x]))].slice(0, MAX);
+    if (q.countries != null && kept.join(',') !== given.join(',')) patchQuery({ countries: kept.join(',') });
+  }, []);
   useEffect(() => { const q = readQuery(); setCs([...new Set((q.countries ?? '').toUpperCase().split(',').filter((x) => BY[x]))].slice(0, MAX)); setGs((q.groups ?? '').split(',').filter(Boolean)); setViewState(q.view === 'all' ? 'all' : 'diff'); }, []);
   const save = (c, g = gs, v = view) => { setCs(c); setGs(g); setViewState(v); writeQuery({ countries: c.join(','), groups: g.join(','), view: v === 'all' ? 'all' : '' }); };
   const list = cs ?? [];

@@ -6,7 +6,9 @@
 //   (a) intake        reads the official feeds and pages of im_feeds and keeps items that match the keyword rules as
 //                     CANDIDATES for a person (de-duplicated by address, and against the sources of existing cases);
 //   (b) link health   opens every source address of the PUBLISHED cases again (politely: robots.txt, a pause per host)
-//                     and records whether it still opens; a case whose first source is dead is flagged;
+//                     and records whether it still opens; a case whose first source is dead is flagged. For cases in
+//                     review it opens only the addresses nobody has seen open yet (a case made by hand, a replaced
+//                     source), so that such a case can pass the checklist; "Check links now" does the same on demand;
 //   (c) status flags  flags alleged or pending cases whose legal status is older than N months ("status review due");
 //   (d) snapshot      stores the published dataset (Excel and JSON) and the run log under HUB_STORAGE_DIR/incident-map/.
 // One failing feed or link never fails the run. The worker runs it on the Hub's monthly schedule (settings
@@ -19,15 +21,18 @@ import type { Db } from '../db.js';
 import type { Ai } from '../ai/llm.js';
 import type { Fetcher } from '../news/ingest.js';
 import { parseFeed, canonicalUrl, stripHtml } from '../news/ingest.js';
-import { publicHttpUrl, safeFetch, parseRobots, robotsAllows } from '../news/web.js';
+import { publicHttpUrl, safeFetch, parseRobots, robotsAllows, readCapped } from '../news/web.js';
 import { links as pageLinks } from '../intel/fetch.js';
 import { storageRoot } from '../intel/archive.js';
 import { readAiControl } from '../ai/control.js';
-import { monthlySettings, periodOf, triggerOf, type MonthlySettings } from '../intel/monthly.js';
+import { monthlySettings, periodOf, openTrigger, type MonthlySettings } from '../intel/monthly.js';
+import { withJobLock } from '../job-lock.js';
 import { PUBLISHED, incidentSettings, ensureFeeds, addHistory, iso } from './store.js';
 import { buildWorkbook, exportRows, workbookName } from './workbook.js';
 
 export const INCIDENTS_JOB = 'incidents-monthly';
+/** Length of the job lock in minutes. A run that takes longer keeps it alive (job-lock.ts heartbeat). */
+export const INCIDENTS_LOCK_MINUTES = 90;
 export const INCIDENTS_UA = 'aipolicy-research/1.0 (AI Incident Map: official feeds and link check; +https://aipolicy.ai)';
 const AGENT = 'aipolicy-research';
 /** Feed items older than this are not taken as candidates (some feeds carry their whole history). */
@@ -61,7 +66,9 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
       await pause(u.host);
       try {
         const res = await safeFetch(`${u.origin}/robots.txt`, fetcher, { headers: headers('text/plain'), signal: AbortSignal.timeout(15_000) });
-        rules = res.ok ? parseRobots((await res.text()).slice(0, 500_000), AGENT) : [];
+        // 401/403 on robots.txt itself: the site refuses robots, so nothing is read (the same rule as the register's downloads and the newsroom).
+        if (res.status === 401 || res.status === 403) rules = [{ allow: false, path: '/' }];
+        else rules = res.ok ? parseRobots((await readCapped(res, 500_000).catch(() => Buffer.alloc(0))).toString('utf8'), AGENT) : [];
       } catch { rules = []; }   // no robots.txt to read: nothing is disallowed
       robots.set(u.origin, rules);
     }
@@ -76,38 +83,49 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
       await pause(u.host);
       const res = await safeFetch(u.toString(), fetcher, { headers: headers(accept), signal: AbortSignal.timeout(45_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length > maxBytes) throw new Error(`larger than ${Math.round(maxBytes / 1024 / 1024)} MB`);
+      // Read as a stream and stop at the limit: a body without a Content-Length is never held in memory whole.
+      const buf = await readCapped(res, maxBytes).catch((e) => { throw (e as { code?: string }).code === 'TOO_LARGE' ? new Error(`larger than ${Math.round(maxBytes / 1024 / 1024)} MB`) : e; });
       return { body: buf.toString('utf8'), contentType: res.headers.get('content-type') ?? '' };
     },
     /**
      * Does this address still open? HEAD first, GET when the server does not answer HEAD properly.
-     * ok = true (2xx/3xx), false (404, 410, 5xx, no such host), or null when it cannot be judged from here
-     * (401/403/429: the site refuses automated readers; robots.txt does not allow the check; a time-out).
+     * ok = true (2xx/3xx), false (a 4xx such as 404 or 410, or no such host), or null when it cannot be judged from
+     * here: 401/403/429 (the site refuses automated readers), robots.txt does not allow the check, and a server error
+     * (5xx) or a time-out, which are tried a second time first: a site that is down for an hour is not a dead link.
+     * `quick` (the "Check links now" button): one attempt, shorter time limits.
      */
-    async check(url: string): Promise<{ ok: boolean | null; status: number | null; note: string | null }> {
+    async check(url: string, o: { quick?: boolean } = {}): Promise<{ ok: boolean | null; status: number | null; note: string | null }> {
       const u = publicHttpUrl(url);
       if (!u) return { ok: null, status: null, note: 'not a public http(s) address' };
-      if (!(await allowed(u))) return { ok: null, status: null, note: 'robots.txt does not allow an automatic check' };
-      const judge = (status: number) => (status >= 200 && status < 400 ? { ok: true, status, note: null }
+      try { if (!(await allowed(u))) return { ok: null, status: null, note: 'robots.txt does not allow an automatic check' }; }
+      catch { return { ok: null, status: null, note: 'robots.txt could not be read' }; }
+      type Verdict = { ok: boolean | null; status: number | null; note: string | null; again?: boolean };
+      const judge = (status: number): Verdict => (status >= 200 && status < 400 ? { ok: true, status, note: null }
         : [401, 403, 429].includes(status) ? { ok: null, status, note: `HTTP ${status}: the site refuses automatic readers; check by hand` }
+        : status >= 500 ? { ok: null, status, note: `HTTP ${status}: the server answered with an error; check by hand`, again: true }
         : { ok: false, status, note: `HTTP ${status}` });
-      try {
-        await pause(u.host);
-        let res = await safeFetch(u.toString(), fetcher, { method: 'HEAD', headers: headers('*/*'), signal: AbortSignal.timeout(25_000) });
-        if (res.status >= 400) {   // many servers answer HEAD with 403, 404 or 405 although the page is there
+      const once = async (): Promise<Verdict> => {
+        try {
           await pause(u.host);
-          res = await safeFetch(u.toString(), fetcher, { method: 'GET', headers: { ...headers('*/*'), Range: 'bytes=0-2047' }, signal: AbortSignal.timeout(30_000) });
-          try { await res.body?.cancel(); } catch { /* nothing to release */ }
+          let res = await safeFetch(u.toString(), fetcher, { method: 'HEAD', headers: headers('*/*'), signal: AbortSignal.timeout(o.quick ? 8_000 : 25_000) });
+          if (res.status >= 400) {   // many servers answer HEAD with 403, 404 or 405 although the page is there
+            await pause(u.host);
+            res = await safeFetch(u.toString(), fetcher, { method: 'GET', headers: { ...headers('*/*'), Range: 'bytes=0-2047' }, signal: AbortSignal.timeout(o.quick ? 10_000 : 30_000) });
+            try { await res.body?.cancel(); } catch { /* nothing to release */ }
+          }
+          return judge(res.status);
+        } catch (e) {
+          const m = (e as Error).message ?? '';
+          const code = (e as any)?.code ?? (e as any)?.cause?.code ?? '';
+          if (/ENOTFOUND/.test(`${code} ${m}`)) return { ok: false, status: null, note: 'the host name no longer exists' };
+          if (/^refused: not a public/.test(m)) return { ok: null, status: null, note: 'not a public http(s) address' };
+          if ((e as Error).name === 'TimeoutError' || /timeout|aborted|EAI_AGAIN/i.test(`${code} ${m}`)) return { ok: null, status: null, note: 'no answer in time', again: true };
+          return { ok: null, status: null, note: `could not be opened: ${m.slice(0, 120)}` };
         }
-        return judge(res.status);
-      } catch (e) {
-        const m = (e as Error).message ?? '';
-        const code = (e as any)?.cause?.code ?? '';
-        if (/ENOTFOUND|EAI_AGAIN/.test(`${code} ${m}`)) return { ok: false, status: null, note: 'the host name no longer exists' };
-        if ((e as Error).name === 'TimeoutError' || /timeout|aborted/i.test(m)) return { ok: null, status: null, note: 'no answer in time' };
-        return { ok: null, status: null, note: `could not be opened: ${m.slice(0, 120)}` };
-      }
+      };
+      let v = await once();
+      if (v.again && !o.quick) v = await once();
+      return { ok: v.ok, status: v.status, note: v.note };
     },
   };
 }
@@ -187,8 +205,18 @@ async function intake(db: Db, client: ReturnType<typeof politeClient>, deps: Inc
 }
 
 // ---------------------------------------------------------------- (b) link health
+/**
+ * Which sources the monthly check opens: every source of a PUBLISHED case, and, for cases that are not public yet
+ * (candidate, in review), the sources nobody has ever seen open (no status from the collector, never checked). Without
+ * the second part a case made by hand, or one whose sources an editor replaced, could never pass "a source that opens".
+ */
+const LINK_SCOPE = `(${PUBLISHED} OR (c.state IN ('candidate','in_review') AND s.last_checked IS NULL AND s.http_status IS NULL))`;
+const writeCheck = (db: Db, sourceId: number, at: Date, res: { ok: boolean | null; status: number | null; note: string | null }) =>
+  db.query(`UPDATE im_sources SET last_checked = $2, http_status = coalesce($3, http_status), ok = $4, check_note = $5 WHERE id = $1`, [sourceId, at.toISOString(), res.status, res.ok, res.note]);
+const DEAD_FIRST = `coalesce((SELECT s.ok = false FROM im_sources s WHERE s.case_id = c.id ORDER BY s.position LIMIT 1), false)`;
+
 async function linkHealth(db: Db, client: ReturnType<typeof politeClient>, deps: IncidentDeps, o: { dryRun: boolean }, note: (l: 'info' | 'warn' | 'error', m: string) => void) {
-  const rows = (await db.query<any>(`SELECT s.id::int AS id, s.case_id, s.position, s.url, s.ok FROM im_sources s JOIN im_cases c ON c.id = s.case_id WHERE ${PUBLISHED} ORDER BY s.url, s.case_id`)).rows;
+  const rows = (await db.query<any>(`SELECT s.id::int AS id, s.case_id, s.position, s.url, s.ok, c.state FROM im_sources s JOIN im_cases c ON c.id = s.case_id WHERE ${LINK_SCOPE} ORDER BY s.url, s.case_id`)).rows;
   const byUrl = new Map<string, any[]>();
   for (const r of rows) byUrl.set(r.url, [...(byUrl.get(r.url) ?? []), r]);
   // Interleave hosts, so the pause per host does not add up address after address.
@@ -200,20 +228,43 @@ async function linkHealth(db: Db, client: ReturnType<typeof politeClient>, deps:
     if (res.ok === true) ok++; else if (res.ok === false) broken++; else unknown++;
     for (const s of byUrl.get(url)!) {
       if (res.ok === false) brokenList.push({ case_id: s.case_id, url, note: res.note ?? 'does not open', primary: s.position === 0 });
-      if (!o.dryRun) await db.query(`UPDATE im_sources SET last_checked = $2, http_status = coalesce($3, http_status), ok = $4, check_note = $5 WHERE id = $1`, [s.id, nowOf(deps).toISOString(), res.status, res.ok, res.note]);
+      if (!o.dryRun) await writeCheck(db, s.id, nowOf(deps), res);
     }
     if (res.ok === false) note('warn', `link: ${url} → ${res.note}`);
   }
   let dead = brokenList.filter((b) => b.primary).length;
   if (!o.dryRun) {
     const before = new Set((await db.query<{ id: string }>(`SELECT id FROM im_cases WHERE dead_primary_source`)).rows.map((r) => r.id));
-    const after = (await db.query<{ id: string }>(`UPDATE im_cases c SET dead_primary_source = coalesce((SELECT s.ok = false FROM im_sources s WHERE s.case_id = c.id ORDER BY s.position LIMIT 1), false) WHERE ${PUBLISHED} OR c.dead_primary_source
+    const after = (await db.query<{ id: string }>(`UPDATE im_cases c SET dead_primary_source = ${DEAD_FIRST} WHERE c.state IN ('published','candidate','in_review') OR c.dead_primary_source
       RETURNING c.id, c.dead_primary_source`)).rows as any[];
     for (const c of after) if (c.dead_primary_source && !before.has(c.id)) await addHistory(db, c.id, 'monthly check', 'flag', [], 'The first source of this case no longer opens. Replace the link or put a working source first.');
     dead = after.filter((c) => c.dead_primary_source).length;
   }
-  note('info', `links: ${urls.length} addresses of published cases checked; ${ok} open, ${broken} do not open, ${unknown} could not be judged`);
+  const notPublic = new Set(rows.filter((r) => r.state !== 'published').map((r) => r.url)).size;
+  note('info', `links: ${urls.length} addresses checked (published cases${notPublic ? `, and ${notPublic} never-checked addresses of cases in review` : ''}); ${ok} open, ${broken} do not open, ${unknown} could not be judged`);
   return { checked: urls.length, ok, broken, unknown, dead, brokenList };
+}
+
+/**
+ * "Check links now" on one case (admin panel): opens every source of the case once, politely and with the same
+ * safety rules as the monthly check (public addresses only, robots.txt, one attempt each, a time budget), and records
+ * the result. It changes nothing else about the case. Sources not reached within the budget stay as they were.
+ */
+export async function checkCaseLinks(db: Db, caseId: string, deps: IncidentDeps & { budgetMs?: number } = {}, by = 'link check') {
+  const sources = (await db.query<any>(`SELECT id::int AS id, position, url FROM im_sources WHERE case_id = $1 ORDER BY position, id`, [caseId])).rows;
+  const client = politeClient({ fetcher: deps.fetcher, gapMs: deps.gapMs });
+  const deadline = Date.now() + (deps.budgetMs ?? 45_000);
+  const results: { url: string; ok: boolean | null; status: number | null; note: string | null; checked: boolean }[] = [];
+  for (const s of sources) {
+    if (Date.now() > deadline) { results.push({ url: s.url, ok: null, status: null, note: 'not reached in the time available; press the button again', checked: false }); continue; }
+    const res = await client.check(s.url, { quick: true });
+    await writeCheck(db, s.id, nowOf(deps), res);
+    results.push({ url: s.url, ...res, checked: true });
+  }
+  await db.query(`UPDATE im_cases c SET dead_primary_source = ${DEAD_FIRST} WHERE c.id = $1`, [caseId]);
+  const n = (v: boolean | null) => results.filter((r) => r.checked && r.ok === v).length;
+  await addHistory(db, caseId, by, 'link_check', [], `Links checked by hand: ${n(true)} open, ${n(false)} do not open, ${n(null)} could not be judged${results.some((r) => !r.checked) ? `, ${results.filter((r) => !r.checked).length} not reached` : ''}.`);
+  return { checked: results.filter((r) => r.checked).length, ok: n(true), broken: n(false), unknown: n(null), results };
 }
 
 // ---------------------------------------------------------------- (c) status review flags
@@ -321,46 +372,73 @@ export const RUN_COLS = `id::int AS id, period, trigger, status, requested_by, r
 export const shapeRun = (r: RunRow, full = false) => ({ id: r.id, period: r.period, trigger: r.trigger, status: r.status, requested_by: r.requested_by, requested_at: iso(r.requested_at), started_at: iso(r.started_at),
   finished_at: iso(r.finished_at), stats: r.stats ?? {}, error: r.error, feeds: r.feeds ?? [], log: (r.log ?? []).slice(full ? -300 : -40) });
 
-/** Queue a run for the worker. If one is already waiting or running, that one is returned and nothing is added. */
-export async function queueRun(db: Db, o: { by: string; trigger: 'scheduled' | 'manual' | 'command_line'; now?: Date }): Promise<{ run: RunRow; created: boolean }> {
-  const open = (await db.query<RunRow>(`SELECT ${RUN_COLS} FROM im_runs WHERE status IN ('queued','running') ORDER BY id LIMIT 1`)).rows[0];
-  if (open && o.trigger !== 'scheduled') return { run: open, created: false };
-  const period = periodOf(o.now ?? new Date());
-  const r = (await db.query<RunRow>(`INSERT INTO im_runs (period, trigger, requested_by) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING ${RUN_COLS}`, [period, o.trigger, o.by])).rows[0];
-  if (r) return { run: r, created: true };
-  return { run: (await db.query<RunRow>(`SELECT ${RUN_COLS} FROM im_runs WHERE period = $1 AND trigger = 'scheduled'`, [period])).rows[0]!, created: false };
+/**
+ * Queue a run for the worker. If one is already waiting or running, that one is returned and nothing is added: the
+ * database itself allows one open run only (im_runs_open_idx, migration 037), so two people pressing "Run now" at the
+ * same moment get the same run. A scheduled run that finds another run open is queued at a later tick of its window.
+ */
+export async function queueRun(db: Db, o: { by: string; trigger: 'scheduled' | 'manual' | 'command_line'; now?: Date; period?: string }): Promise<{ run: RunRow; created: boolean }> {
+  const openRun = async () => (await db.query<RunRow>(`SELECT ${RUN_COLS} FROM im_runs WHERE status IN ('queued','running') ORDER BY id LIMIT 1`)).rows[0];
+  const period = o.period ?? periodOf(o.now ?? new Date());
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const open = await openRun();
+    if (open && o.trigger !== 'scheduled') return { run: open, created: false };
+    const scheduled = o.trigger === 'scheduled' ? (await db.query<RunRow>(`SELECT ${RUN_COLS} FROM im_runs WHERE period = $1 AND trigger = 'scheduled'`, [period])).rows[0] : undefined;
+    if (scheduled) return { run: scheduled, created: false };
+    if (open) return { run: open, created: false };
+    const r = (await db.query<RunRow>(`INSERT INTO im_runs (period, trigger, requested_by) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING ${RUN_COLS}`, [period, o.trigger, o.by])).rows[0];
+    if (r) return { run: r, created: true };
+    // Someone else queued a run between our look and our insert: look again (theirs is open now).
+  }
+  const run = await openRun() ?? (await db.query<RunRow>(`SELECT ${RUN_COLS} FROM im_runs ORDER BY id DESC LIMIT 1`)).rows[0]!;
+  return { run, created: false };
 }
-export async function executeNextRun(db: Db, deps: IncidentDeps = {}): Promise<RunRow | null> {
+export async function executeNextRun(db: Db, deps: IncidentDeps = {}, o: { steps?: Step[]; onResult?: (r: RunResult) => void } = {}): Promise<RunRow | null> {
   const run = (await db.query<RunRow>(`UPDATE im_runs SET status = 'running', started_at = now(), stats = jsonb_set(stats, '{attempts}', to_jsonb(coalesce((stats->>'attempts')::int, 0) + 1))
     WHERE id = (SELECT id FROM im_runs WHERE status = 'queued' ORDER BY id LIMIT 1) RETURNING ${RUN_COLS}`)).rows[0];
   if (!run) return null;
   try {
-    const r = await runMonthly(db, deps, { by: run.requested_by, runId: run.id });
+    const r = await runMonthly(db, deps, { by: run.requested_by, runId: run.id, steps: o.steps });
     await db.query(`UPDATE im_runs SET status = $2, finished_at = now(), stats = stats || $3::jsonb, feeds = $4::jsonb, log = $5::jsonb WHERE id = $1`, [run.id, r.status, JSON.stringify(r.totals), JSON.stringify(r.feeds), JSON.stringify(r.log.slice(-300))]);
+    o.onResult?.(r);
   } catch (e) {
     await db.query(`UPDATE im_runs SET status = 'failed', finished_at = now(), error = $2 WHERE id = $1`, [run.id, (e as Error).message.slice(0, 500)]);
   }
   return (await db.query<RunRow>(`SELECT ${RUN_COLS} FROM im_runs WHERE id = $1`, [run.id])).rows[0]!;
 }
-/** Is the monthly check due at `now`? The Hub's own trigger moment and catch-up window (settings "intel.monthly"). */
+/**
+ * Is the monthly check due at `now`? The Hub's own trigger moment and catch-up window (settings "intel.monthly").
+ * Returns the period of the trigger (its month), so a window that crosses a month end still belongs to one run.
+ */
 export function incidentsDue(now: Date, s: MonthlySettings): string | null {
-  if (!s.enabled) return null;
-  const t = triggerOf(now, s).getTime();
-  return now.getTime() >= t && now.getTime() < t + s.catchupDays * 864e5 ? periodOf(now) : null;
+  const t = openTrigger(now, s);
+  return t ? periodOf(t) : null;
 }
+const dayOf = (d: Date) => d.toISOString().slice(0, 10);
 /** The worker job (every minute, under its own lock): queue this month's check once, then carry out whatever is waiting. */
 export async function incidentsJob(db: Db, deps: IncidentDeps = {}, o: { force?: boolean } = {}) {
   const now = nowOf(deps);
+  // A run left "running" by a worker that stopped. Only a run that started longer ago than the job lock lasts is taken
+  // up again (three times at most): a younger one may still be worked on by whoever held the lock before us.
   await db.query(`UPDATE im_runs SET status = CASE WHEN coalesce((stats->>'attempts')::int, 0) >= 3 THEN 'failed' ELSE 'queued' END,
-    error = CASE WHEN coalesce((stats->>'attempts')::int, 0) >= 3 THEN 'interrupted three times' ELSE error END WHERE status = 'running'`);
-  let queued: number | null = null;
+    finished_at = CASE WHEN coalesce((stats->>'attempts')::int, 0) >= 3 THEN now() ELSE finished_at END,
+    error = CASE WHEN coalesce((stats->>'attempts')::int, 0) >= 3 THEN 'interrupted three times' ELSE error END
+    WHERE status = 'running' AND (started_at IS NULL OR started_at < now() - make_interval(mins => $1))`, [INCIDENTS_LOCK_MINUTES]);
+  let queued: number | null = null, retried: number | null = null;
   const period = o.force ? periodOf(now) : incidentsDue(now, await monthlySettings(db));
   if (period) {
-    const q = await queueRun(db, o.force ? { by: 'manual (command line)', trigger: 'command_line', now } : { by: 'scheduler', trigger: 'scheduled', now });
+    const q = await queueRun(db, o.force ? { by: 'manual (command line)', trigger: 'command_line', now } : { by: 'scheduler', trigger: 'scheduled', now, period });
     if (q.created) queued = q.run.id;
+    // The scheduled run of this period FAILED: try it again once a day while the catch-up window is open.
+    else if (!o.force && q.run.trigger === 'scheduled' && q.run.period === period && q.run.status === 'failed'
+      && String(q.run.stats?.retry_day ?? (q.run.finished_at ? dayOf(new Date(q.run.finished_at)) : '')) < dayOf(now)) {
+      const again = (await db.query<{ id: number }>(`UPDATE im_runs SET status = 'queued', error = NULL, finished_at = NULL, stats = jsonb_build_object('retry_day', $2::text, 'retries', coalesce((stats->>'retries')::int, 0) + 1)
+        WHERE id = $1 AND status = 'failed' AND NOT EXISTS (SELECT 1 FROM im_runs WHERE status IN ('queued','running')) RETURNING id::int AS id`, [q.run.id, dayOf(now)])).rows[0];
+      if (again) retried = again.id;
+    }
   }
   const run = await executeNextRun(db, deps);
-  return { queued, ran: run ? { id: run.id, trigger: run.trigger, status: run.status, ...(run.stats ?? {}) } : null };
+  return { queued, ...(retried ? { retried } : {}), ran: run ? { id: run.id, trigger: run.trigger, status: run.status, ...(run.stats ?? {}) } : null };
 }
 
 // ---------------------------------------------------------------- command line
@@ -376,15 +454,25 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const db = await openDb(cfg.databaseUrl);
   await migrate(db);
   try {
-    let runId: number | null = null;
-    if (!dryRun) runId = (await db.query<{ id: number }>(`INSERT INTO im_runs (period, trigger, status, requested_by, started_at) VALUES ($1, 'command_line', 'running', 'npm run incidents:monthly', now()) RETURNING id::int AS id`, [periodOf(new Date())])).rows[0]!.id;
-    const r = await runMonthly(db, { aiStartPaused: !!cfg.ai.startPaused }, { dryRun, by: 'npm run incidents:monthly', runId, steps });
-    if (runId) await db.query(`UPDATE im_runs SET status = $2, finished_at = now(), stats = $3::jsonb, feeds = $4::jsonb, log = $5::jsonb WHERE id = $1`, [runId, r.status, JSON.stringify(r.totals), JSON.stringify(r.feeds), JSON.stringify(r.log.slice(-300))]);
+    // A dry run writes nothing and needs no lock. A real run goes through the SAME lock and queue as the worker job, so
+    // it can never work at the same time as the scheduled run, and it is recorded as one run (im_runs).
+    const got: { r: RunResult | null } = { r: null };
+    if (dryRun) got.r = await runMonthly(db, { aiStartPaused: !!cfg.ai.startPaused }, { dryRun, by: 'npm run incidents:monthly', steps });
+    else {
+      const held = await withJobLock(db, INCIDENTS_JOB, INCIDENTS_LOCK_MINUTES, async () => {
+        const q = await queueRun(db, { by: 'npm run incidents:monthly', trigger: 'command_line' });
+        if (!q.created) console.log(`  A run was already waiting (run ${q.run.id}, asked for by ${q.run.requested_by}): carrying that one out.`);
+        await executeNextRun(db, { aiStartPaused: !!cfg.ai.startPaused }, { steps, onResult: (x) => { got.r = x; } });
+      }, { heartbeat: true });
+      if (held.busy) throw new Error('The monthly check is running already (the worker holds its lock). Nothing was started; try again when it has finished.');
+    }
+    const r = got.r;
+    if (!r) throw new Error('The run did not finish: see the run in the admin panel (Bias Reports → Incident Map).');
     const t = r.totals;
     console.log(`AI Incident Map monthly check${dryRun ? ' (dry run: nothing was written)' : ''}: ${r.status}`);
     console.log(`  Intake: ${t.feeds_ok} of ${t.feeds} feeds read, ${t.items_read} items, ${t.items_matched} match the keywords, ${t.candidates_new} new candidates${dryRun ? ' would be added' : ''} (${t.candidates_waiting} waiting for a person).`);
     for (const f of r.feeds) console.log(f.status === 'ok' ? `    ${f.feed_id}: ${f.items} items, ${f.matched} matched, ${f.new_candidates} new` : `    ${f.feed_id}: FAILED: ${f.error}`);
-    console.log(`  Links: ${t.links_checked} source addresses of published cases checked; ${t.links_ok} open, ${t.links_broken} do not open, ${t.links_unknown} could not be judged; ${t.cases_dead_primary_source} cases with a dead first source.`);
+    console.log(`  Links: ${t.links_checked} source addresses checked (published cases, and never-checked addresses of cases in review); ${t.links_ok} open, ${t.links_broken} do not open, ${t.links_unknown} could not be judged; ${t.cases_dead_primary_source} cases with a dead first source.`);
     console.log(`  Status: ${t.status_review_due} alleged or pending cases are due for a status review.`);
     console.log(`  Snapshot: ${dryRun ? 'not written (dry run)' : `${t.published_cases} published cases, ${t.files} files stored`}. AI: ${t.ai}.`);
     if (args.includes('--list')) for (const c of r.candidates) console.log(`    + [${c.matched_keywords.join(', ')}] ${c.title.slice(0, 110)}  ${c.url}`);

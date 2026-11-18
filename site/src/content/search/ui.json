@@ -49,6 +49,11 @@
   "retry": "Try again",
   "rateLimited": "Too many searches in a short time. Please wait a few minutes and try again.",
   "offline": "Search is not connected on this version of the site.",
+  "databases": {
+    "title": "In the databases",
+    "incidents": { "name": "AI Incident Map", "all": "See all results in the AI Incident Map" },
+    "systems": { "name": "Algorithm Register", "all": "See all results in the Algorithm Register" }
+  },
   "browseTitle": "Browse instead",
   "browse": [
     { "label": "Intelligence Hub", "href": "/intelligence-hub/" },

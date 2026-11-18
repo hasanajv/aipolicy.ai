@@ -37,10 +37,10 @@ const R = [
 ];
 const records = R.map(([country, kind, subtype, title, status, dates], i) => ({ id: id(), country, kind, subtype, title, status, ...dates, ai_relation: 'ai_specific', state: 'published', confidence: i % 3 ? 'high' : 'medium', evidence_grade: 'A',
   verification: 'human', version: 2, origin: 'pipeline', summary: 'Sample text. An invented summary for the demo.', analysis_origin: 'ai', sectors: [], themes: ['transparency'], f_transparency: 'yes', official_url: `https://example.org/sample/${i}`,
-  last_verified_at: ago(24 * (i + 1)), verified_by: 'Lea Rossi', updated_at: ago(24 * (i + 1)), merged_into: null,
-  versions: [{ version: 2, changes: [{ field: 'status', from: 'adopted', to: status }], reason: 'Sample: status confirmed on the official page', actor: 'Lea Rossi', verification: 'human', at: ago(24 * (i + 1)) },
-    { version: 1, changes: [{ field: 'title', from: null, to: title }, { field: 'status', from: null, to: 'adopted' }], reason: 'Created from verified evidence', actor: 'Lea Rossi', verification: 'human', at: ago(24 * (i + 30)) }],
-  evidence: [{ id: n++, field: 'status', quote: 'Sample quote from the official page.', url: `https://example.org/sample/${i}`, publisher: 'Sample official source', grade: 'A', quote_found: true, human_verified: true, verified_by: 'Lea Rossi' }],
+  last_verified_at: ago(24 * (i + 1)), verified_by: 'Demo editor', updated_at: ago(24 * (i + 1)), merged_into: null,
+  versions: [{ version: 2, changes: [{ field: 'status', from: 'adopted', to: status }], reason: 'Sample: status confirmed on the official page', actor: 'Demo editor', verification: 'human', at: ago(24 * (i + 1)) },
+    { version: 1, changes: [{ field: 'title', from: null, to: title }, { field: 'status', from: null, to: 'adopted' }], reason: 'Created from verified evidence', actor: 'Demo editor', verification: 'human', at: ago(24 * (i + 30)) }],
+  evidence: [{ id: n++, field: 'status', quote: 'Sample quote from the official page.', url: `https://example.org/sample/${i}`, publisher: 'Sample official source', grade: 'A', quote_found: true, human_verified: true, verified_by: 'Demo editor' }],
   milestones: [], implementation: [], targets: [], relationships: [] }));
 
 const DOC_TEXT = 'Sample text. The National Assembly adopted the Law on Artificial Intelligence on 10 April 2026. Providers of high-risk AI systems must ensure human oversight and inform people when they interact with an AI system. The law enters into force on 1 January 2027.';
@@ -186,7 +186,7 @@ export function hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged 
     if (s3) { b.status = s3 === 'publish' ? 'published' : 'rejected'; return ok({ ok: true }); }
     return ok({ briefing: b });
   }
-  if (s1 === 'audit') return ok({ items: [{ actor: 'Lea Rossi', action: 'verified and published an Intelligence Hub proposal', target: records[0].title, detail: { edited: ['summary'] }, at: ago(5) }] });
+  if (s1 === 'audit') return ok({ items: [{ actor: 'Demo editor', action: 'verified and published an Intelligence Hub proposal', target: records[0].title, detail: { edited: ['summary'] }, at: ago(5) }] });
   return null;
 }
 

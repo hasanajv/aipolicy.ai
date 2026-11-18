@@ -1,0 +1,159 @@
+[
+ {
+  "id": "IM-3D8E6F",
+  "key": "us-apple-card-goldman-sachs-nydfs-investigation",
+  "collector": "north_america",
+  "title": "Apple Card credit-limit complaints: New York regulator found no unlawful discrimination",
+  "case_name": "NYDFS Report on Apple Card Investigation (March 2021)",
+  "summary": "After consumer complaints that the Apple Card's underwriting gave women lower credit limits than their husbands, the New York State Department of Financial Services investigated Apple and the card's issuer, Goldman Sachs Bank. Its March 2021 report, based on records, interviews and analysis of underwriting data for approximately 400,000 New York applicants, stated that the investigation did not produce evidence of unlawful discrimination under fair lending law. The Department nevertheless noted persisting disparities in access to credit and called for modernising credit scoring and anti-discrimination rules. This entry records an allegation that the regulator did not substantiate.",
+  "what_the_system_did": "Goldman Sachs' automated underwriting model set approval and credit limits for Apple Card applicants using credit-report and income data.",
+  "country": "US",
+  "other_countries": [],
+  "place": "New York",
+  "lat": 40.7127,
+  "lon": -74.006,
+  "date_start": "2019",
+  "date_key": "2021-03-23",
+  "sector": "finance_credit_insurance",
+  "system_name": "Apple Card underwriting",
+  "system_type": "credit_or_insurance_scoring",
+  "ai_involved": "unclear",
+  "deployer": "Goldman Sachs Bank USA (issuer of Apple Card)",
+  "deployer_type": "company",
+  "developer": null,
+  "harm_types": [
+   "discrimination"
+  ],
+  "affected_groups": [
+   "Apple Card applicants in New York (complainants alleged disadvantage to women)"
+  ],
+  "protected_grounds": [
+   "sex_or_gender"
+  ],
+  "people_affected": "underwriting data for approximately 400,000 New York applicants analysed",
+  "legal_status": "claim_rejected_or_no_violation_found",
+  "status_as_of": "2021-03-23",
+  "outcome": "No fair lending violation found; no sanction. Report recommends modernising credit scoring and anti-discrimination law.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": null,
+  "evidence_grade": "A",
+  "timeline": [
+   {
+    "date": "2021-03-23",
+    "event": "DFS issues its report: no evidence of unlawful discrimination.",
+    "source": 0
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231",
+    "title": "DFS Issues Findings on the Apple Card and Its Underwriter Goldman Sachs Bank",
+    "publisher": "New York State Department of Financial Services",
+    "type": "regulator_decision",
+    "date": "2021-03-23",
+    "language": "en",
+    "retrieved_at": "2026-11-17T21:58:25.000Z",
+    "http_status": 200,
+    "supports": "Scope of the investigation and conclusion that no fair lending violation was found.",
+    "quote": "did not produce evidence of unlawful discrimination against applicants under fair lending law"
+   }
+  ],
+  "related": [],
+  "collector_confidence": "high",
+  "review_note": "IMPORTANT: the regulator found NO violation. Included at the commissioning lead's request so the outcome is recorded accurately; editors should decide whether a not-substantiated allegation belongs on a harm map. date_start (2019) is approximate (not stated in the retrieved release); the allegation that women received lower limits than husbands is the complaint as characterised in the release's discussion of spouses - verify wording against the full report."
+ },
+ {
+  "id": "IM-DA17A4",
+  "key": "us-walters-v-openai-defamation",
+  "collector": "core_and_genai",
+  "title": "Georgia court rejects defamation claim against OpenAI over false ChatGPT output",
+  "case_name": "Walters v. OpenAI, L.L.C., No. 23-A-04860-2 (Superior Court of Gwinnett County, Georgia)",
+  "summary": "A radio host sued OpenAI in Georgia in 2023 after ChatGPT, asked by a journalist to summarise a real lawsuit, produced a false statement that the host had been accused of embezzling from a gun-rights foundation. The journalist did not publish the claim. On 19 May 2025 the court granted summary judgment for OpenAI: it held that, given ChatGPT's warnings and the journalist's own doubts, the output could not reasonably be read as stating actual facts; that the plaintiff, a public figure, had shown neither negligence nor actual malice; and that he had not shown recoverable damages. The claim therefore failed.",
+  "what_the_system_did": "ChatGPT, unable to access a linked court complaint, generated a fictitious summary attributing fraud and embezzlement allegations to a named person.",
+  "country": "US",
+  "other_countries": [],
+  "place": "Gwinnett County, Georgia",
+  "lat": 33.9567,
+  "lon": -84.0227,
+  "date_start": "2023",
+  "date_key": "2025-05-19",
+  "sector": "media_and_information",
+  "system_name": "ChatGPT",
+  "system_type": "generative_ai",
+  "ai_involved": "ai_or_machine_learning",
+  "deployer": "OpenAI",
+  "deployer_type": "company",
+  "developer": "OpenAI",
+  "harm_types": [
+   "reputational_harm"
+  ],
+  "affected_groups": [
+   "a radio host named in false chatbot output"
+  ],
+  "protected_grounds": [
+   "none_stated"
+  ],
+  "people_affected": "1",
+  "legal_status": "claim_rejected_or_no_violation_found",
+  "status_as_of": "2025-05-19",
+  "outcome": "Summary judgment for OpenAI; claim dismissed. No liability found.",
+  "sanction_amount": null,
+  "sanction_currency": null,
+  "subject_position": null,
+  "evidence_grade": "B",
+  "timeline": [
+   {
+    "date": "2023",
+    "event": "Defamation suit filed against OpenAI in Georgia state court.",
+    "source": 1
+   },
+   {
+    "date": "2025-05-19",
+    "event": "Judge Tracie Cason grants OpenAI summary judgment.",
+    "source": 0
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://reason.com/volokh/2025/05/20/openai-wins-libel-lawsuit-brought-by-gun-rights-activist-over-hallucinated-embezzlement-claims/",
+    "title": "OpenAI Wins Libel Lawsuit Brought by Gun Rights Activist Over Hallucinated Embezzlement Claims",
+    "publisher": "The Volokh Conspiracy (Reason)",
+    "type": "press",
+    "date": "2025-05-20",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:06:55.000Z",
+    "http_status": 200,
+    "supports": "Extensive quotation of the order and its independent grounds.",
+    "quote": null
+   },
+   {
+    "url": "https://www.covingtonblogs.com/2025/06/16/georgia-court-dismisses-defamation-suit-against-ai-developer-openai/",
+    "title": "Georgia Court Dismisses Defamation Suit Against AI Developer OpenAI",
+    "publisher": "Covington & Burling (Inside Global Tech)",
+    "type": "press",
+    "date": "2025-06-16",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:06:56.000Z",
+    "http_status": 200,
+    "supports": "Summary of the grounds: no reasonable reader, no fault, no damages.",
+    "quote": null
+   },
+   {
+    "url": "https://www.barandbench.com/news/litigation/us-court-dismisses-defamation-case-against-openai-over-inaccurate-chatgpt-response",
+    "title": "US court dismisses defamation case against OpenAI over inaccurate ChatGPT response",
+    "publisher": "Bar and Bench",
+    "type": "press",
+    "date": "2025-05",
+    "language": "en",
+    "retrieved_at": "2026-11-17T22:06:56.000Z",
+    "http_status": 200,
+    "supports": "Date of order, judge and case number.",
+    "quote": null
+   }
+  ],
+  "related": [],
+  "collector_confidence": "medium",
+  "review_note": "The order itself was not retrieved; grounds are taken from quotations in secondary sources. Whether an appeal was filed was not found; 'final' means no appeal is reported in the sources consulted — verify. Month of the ChatGPT output (May 2023) and the 'no damages' ground should be checked against the order. This is a case where the claim of harm was REJECTED; editors should decide whether it belongs on a harm map. The plaintiff is named in the case name only."
+ }
+]

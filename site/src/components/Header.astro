@@ -104,6 +104,9 @@ const inactiveStyle = 'font-weight:500;';
 
   .menu-toggle { display:none; width:40px; height:40px; border-radius:50%; border:1px solid #DCD6C8; background:transparent; color:#161A22; cursor:pointer; align-items:center; justify-content:center; padding:0; flex-shrink:0; }
   .menu-toggle:hover { border-color:#B23B2E; color:#B23B2E; }
+  /* a 44 px tap area around the 40 px button: nothing visible changes */
+  .menu-toggle { position:relative; }
+  .menu-toggle::after { content:''; position:absolute; inset:-2px; }
   .menu-toggle__bars { position:relative; width:16px; height:12px; display:block; }
   .menu-toggle__bars span { position:absolute; left:0; width:16px; height:1.6px; background:currentColor; transition:transform 0.2s ease, opacity 0.2s ease; }
   .menu-toggle__bars span:nth-child(1) { top:0; }

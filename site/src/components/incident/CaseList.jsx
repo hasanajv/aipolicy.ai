@@ -6,7 +6,7 @@
 // the status group's marker, so an allegation is never listed without being marked as one.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import '../../styles/hub-records.css';
-import { T, GROUPS, useIm, useImMeta, readQuery, writeQuery, qs, fill, num, imUrl, caseHref, flag, countryName, enumLabel, enumOptions, groupLabel, longDate, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
+import { T, groupsOf, groupShort, useIm, useImMeta, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, qs, fill, num, imUrl, caseHref, flag, countryName, enumLabel, enumOptions, groupLabel, longDate, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
 
 const E = T.explorer, F = E.f, C = T.common;
 const MAIN = ['country', 'status_group', 'sector', 'status'];
@@ -45,43 +45,62 @@ export default function CaseList() {
   const [more, setMore] = useState(false);
   const [copied, setCopied] = useState(false);
   const panel = useRef(null);
-  useEffect(() => {
+  // The view is read from the address on load and again on Back/Forward; every discrete change (a filter, the sort,
+  // the page, the view) adds a history entry, so Back returns to the previous view instead of leaving the page.
+  const tidy = (n) => { [n.year_from, n.year_to] = orderYears(n.year_from, n.year_to); return n; };
+  useQuerySync(() => {
     const q = readQuery();
-    const n = { ...EMPTY, ...Object.fromEntries(KEYS.filter((k) => q[k] != null).map((k) => [k, q[k]])), page: Math.max(1, Number(q.page) || 1) };
+    const n = tidy({ ...EMPTY, ...Object.fromEntries(KEYS.filter((k) => q[k] != null).map((k) => [k, q[k]])), page: Math.max(1, Number(q.page) || 1) });
     if (!(n.sort in SORTS)) { n.sort = ''; n.dir = ''; }
     if (!['asc', 'desc'].includes(n.dir)) n.dir = '';
     if (!SIZES.includes(n.pageSize) || n.pageSize === '25') n.pageSize = '';
     if (n.view !== 'cards') n.view = '';
-    setF(n); setMore(MORE.some((k) => n[k])); setReady(true);
-  }, []);
-  const set = (p) => { const n = { ...f, page: 1, ...p }; setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '' }); };
-  useEffect(() => {
-    if (!sheet) return;
-    const esc = (e) => e.key === 'Escape' && setSheet(false);
-    document.addEventListener('keydown', esc); document.documentElement.classList.add('rx-noscroll'); panel.current?.focus();
-    return () => { document.removeEventListener('keydown', esc); document.documentElement.classList.remove('rx-noscroll'); };
-  }, [sheet]);
+    setF(n); setMore((m) => m || MORE.some((k) => n[k])); setReady(true);
+  });
+  const set = (p, o = { push: true }) => { const n = tidy({ ...f, page: 1, ...p }); setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '' }, o); };
+  useSheetDialog(sheet, () => setSheet(false), panel);
 
   const filters = Object.fromEntries(FILTERS.map((k) => [k, f[k]]));
   const s = useIm(ready ? `/cases${qs({ ...filters, q: f.q, sort: f.sort, dir: f.sort ? (f.dir || SORTS[f.sort]) : '', pageSize: f.pageSize, page: f.page > 1 ? f.page : '' })}` : null);
   const dash = useIm('/dashboard');
   const countryList = (dash.data?.by_country ?? []).map((c) => [c.code, countryName(c.code, c.name)]).sort((a, b) => a[1].localeCompare(b[1]));
   const cname = (code, name) => countryName(code, name ?? countryList.find((c) => c[0] === code)?.[1]);
-  const active = FILTERS.filter((k) => f[k]);
+  // A value the Incident Map does not know (a mistyped or outdated link) is never shown as a filter chip.
+  const GROUPS = groupsOf(meta);
+  const codes = { status_group: GROUPS, sector: 'sector', status: 'legal_status', system_type: 'system_type', harm: 'harm_types', grounds: 'protected_grounds', deployer_type: 'deployer_type', ai: 'ai_involved', grade: ['A', 'B', 'C'] };
+  const known = (k) => {
+    const vals = String(f[k]).split(',');
+    if (k === 'country') return vals.every((c) => /^[A-Z]{2}$/.test(c) && (countryList.some((x) => x[0] === c) || !/^(unknown region|[A-Z]{2})$/i.test(countryName(c))));
+    if (k === 'year_from' || k === 'year_to') return /^(19|20)\d{2}$/.test(f[k]);
+    const list = Array.isArray(codes[k]) ? codes[k] : enumOptions(meta, codes[k]).map(([c]) => c);
+    return vals.every((c) => list.includes(c));
+  };
+  const invalid = s.error === 400;
+  const active = FILTERS.filter((k) => f[k] && known(k));
+  const bad = invalid || (FILTERS.some((k) => f[k] && !known(k)) && !!s.data && !s.data.items?.length);
+  const each = (v, fn) => String(v).split(',').map(fn).join(', ');
   const moreActive = MORE.filter((k) => f[k]).length;
   const exportQs = qs({ ...filters, q: f.q });
   const chipLabel = (k) => ({
-    country: cname(f.country), status_group: groupLabel(meta, f.status_group), sector: enumLabel(meta, 'sector', f.sector), status: enumLabel(meta, 'legal_status', f.status),
-    system_type: enumLabel(meta, 'system_type', f.system_type), harm: enumLabel(meta, 'harm_types', f.harm), grounds: `${F.grounds}: ${enumLabel(meta, 'protected_grounds', f.grounds)}`,
-    grade: fill(E.gradeChip, { v: f.grade }), deployer_type: enumLabel(meta, 'deployer_type', f.deployer_type), ai: enumLabel(meta, 'ai_involved', f.ai),
+    country: each(f.country, (c) => cname(c)), status_group: each(f.status_group, (c) => groupLabel(meta, c)), sector: each(f.sector, (c) => enumLabel(meta, 'sector', c)), status: each(f.status, (c) => enumLabel(meta, 'legal_status', c)),
+    system_type: each(f.system_type, (c) => enumLabel(meta, 'system_type', c)), harm: each(f.harm, (c) => enumLabel(meta, 'harm_types', c)), grounds: `${F.grounds}: ${each(f.grounds, (c) => enumLabel(meta, 'protected_grounds', c))}`,
+    grade: fill(E.gradeChip, { v: f.grade }), deployer_type: each(f.deployer_type, (c) => enumLabel(meta, 'deployer_type', c)), ai: each(f.ai, (c) => enumLabel(meta, 'ai_involved', c)),
     year_from: fill(E.yearChipFrom, { y: f.year_from }), year_to: fill(E.yearChipTo, { y: f.year_to }),
   })[k] ?? f[k];
   const onSort = (k) => { const cur = f.sort === k ? (f.dir || SORTS[k]) : null; set({ sort: k, dir: cur ? (cur === 'asc' ? 'desc' : 'asc') : SORTS[k] }); };
   const dir = f.sort ? (f.dir || SORTS[f.sort]) : null;
   const sortValue = f.sort ? `${f.sort}:${dir}` : '';
   const reset = () => set({ ...EMPTY, view: f.view });
-  const dirty = active.length > 0 || !!f.q || !!f.sort;
+  const dirty = FILTERS.some((k) => f[k]) || !!f.q || !!f.sort;
   const d = s.data;
+  // A page beyond the last one (an old link, or the list got shorter) falls back to the last page.
+  // (The API answers the last page itself and says which page it returned; an older API answers an empty page.)
+  useEffect(() => {
+    if (!d || f.page <= 1) return;
+    const last = Math.max(1, Math.ceil((d.total ?? 0) / (d.pageSize || 25)));
+    if (d.items?.length && d.page && d.page < f.page) set({ page: d.page }, { push: false });
+    else if (!d.items?.length && d.total > 0 && f.page > last) set({ page: last }, { push: false });
+  }, [d]);
   const from = d ? (d.page - 1) * d.pageSize + 1 : 0, to = d ? Math.min(d.total, d.page * d.pageSize) : 0;
   const copyLink = async () => { try { await navigator.clipboard.writeText(location.href); } catch { /* clipboard blocked */ } setCopied(true); setTimeout(() => setCopied(false), 2000); };
   const nFilters = active.length + (f.q ? 1 : 0);
@@ -99,7 +118,7 @@ export default function CaseList() {
       <form class="rx-bar" role="search" onSubmit={(e) => { e.preventDefault(); set({ q: String(new FormData(e.currentTarget).get('q') ?? '').trim() }); }}>
         <Field label={E.search} cls="rx-q"><input type="search" name="q" value={f.q} placeholder={E.searchPlaceholder} onChange={(e) => set({ q: e.currentTarget.value.trim() })} /></Field>
         {sheet && <div class="rx-back" onClick={() => setSheet(false)} />}
-        <div id="rx-filters" ref={panel} tabindex="-1" class={`rx-filters ${sheet ? 'is-open' : ''}`} role="group" aria-label={E.filters}>
+        <div id="rx-filters" ref={panel} tabindex="-1" class={`rx-filters ${sheet ? 'is-open' : ''}`} role={sheet ? 'dialog' : 'group'} aria-modal={sheet ? 'true' : undefined} aria-label={E.filters}>
           <div class="rx-sheethead"><strong>{E.filters}</strong><button type="button" class="hd-btn hd-btn--line" onClick={() => setSheet(false)}>{E.close}</button></div>
           <div class="rx-filters__body">
             <div class="rx-main">
@@ -131,7 +150,7 @@ export default function CaseList() {
       {!!active.length && <ul class="rx-chips" aria-label={E.activeLabel}>{active.map((k) => <li data-chip={k}><span>{chipLabel(k)}</span><button type="button" aria-label={fill(E.removeFilter, { name: chipLabel(k) })} onClick={() => set({ [k]: '' })}><i aria-hidden="true">×</i></button></li>)}</ul>}
 
       <div class="rx-sum">
-        <p class="rx-count" role="status" data-count={d?.total ?? ''}>{d ? <><b>{d.total === 1 ? E.count1 : fill(E.count, { n: num(d.total) })}</b>{d.total > d.pageSize ? <span> · {fill(E.range, { from: num(from), to: num(to) })}</span> : null}{f.sort ? <span> · {fill(E.sortChip, { name: E.sortOptions[sortValue] ?? E.cols[f.sort] })}</span> : null}</> : ''}</p>
+        <p class="rx-count" role="status" data-count={d?.total ?? ''}>{d && !bad ? <><b>{d.total === 1 ? E.count1 : fill(E.count, { n: num(d.total) })}</b>{d.total > d.pageSize ? <span> · {fill(E.range, { from: num(from), to: num(to) })}</span> : null}{f.sort ? <span> · {fill(E.sortChip, { name: E.sortOptions[sortValue] ?? E.cols[f.sort] })}</span> : null}</> : ''}</p>
         <p class="rx-tools">
           <span class="ix-view" role="group" aria-label={E.view}>
             <button type="button" data-view-btn="table" aria-pressed={!cards} onClick={() => set({ view: '', page: f.page })}>{E.viewTable}</button>
@@ -143,7 +162,8 @@ export default function CaseList() {
       </div>
 
       <h2 class="visually-hidden">{E.resultsHeading}</h2>
-      <ImState s={s} empty={d && !d.items.length} emptyText={E.empty}>
+      {bad ? <p class="hb-note rx-invalid" role="alert" data-invalid>{E.invalid} <button type="button" class="rx-tool" data-clear-invalid onClick={reset}>{E.reset}</button></p> : null}
+      <ImState s={bad ? { loading: false, data: {}, error: null } : s} empty={!bad && d && !d.items.length} emptyText={E.empty}>
         {d && <>
           {cards ? (
             <ul class="ix-cards" data-results aria-busy={s.loading}>{d.items.map((r) => (
@@ -190,7 +210,7 @@ export default function CaseList() {
         </>}
       </ImState>
       {d && d.total > 25 && <p class="rx-per"><label><span>{E.perPage}</span><select data-page-size value={f.pageSize || '25'} onChange={(e) => set({ pageSize: e.currentTarget.value === '25' ? '' : e.currentTarget.value })}>{SIZES.map((n) => <option value={n}>{n}</option>)}</select></label></p>}
-      <ul class="ix-key" aria-label={T.dash.map.markers}>{GROUPS.map((g) => <li><Mark g={g} size={12} /><b>{groupLabel(meta, g)}</b> <span>{T.groups[g].short}</span></li>)}</ul>
+      <ul class="ix-key" aria-label={T.dash.map.markers}>{GROUPS.map((g) => <li><Mark g={g} size={12} /><b>{groupLabel(meta, g)}</b> <span>{groupShort(meta, g)}</span></li>)}</ul>
       <p class="ar-rest ix-note">{E.note}</p>
     </div>
   );

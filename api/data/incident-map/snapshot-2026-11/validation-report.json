@@ -1,6 +1,6 @@
 {
  "snapshot": "2026-11",
- "built_at": "2026-11-17T22:52:53.493Z",
+ "built_at": "2026-11-18T07:09:34.964Z",
  "collectors": {
   "europe": {
    "file": true,
@@ -38,15 +38,7 @@
    "line": 12,
    "key": "fr-cnaf-benefit-risk-scoring-algorithm",
    "warnings": [
-    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
-   ]
-  },
-  {
-   "collector": "europe",
-   "line": 20,
-   "key": "gb-home-office-visa-streaming-tool",
-   "warnings": [
-    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status pending_litigation: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -54,15 +46,7 @@
    "line": 25,
    "key": "gb-uber-eats-facial-verification-settlement",
    "warnings": [
-    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
-   ]
-  },
-  {
-   "collector": "europe",
-   "line": 46,
-   "key": "no-ib-2020-grade-awarding-model",
-   "warnings": [
-    "evidence grade C with legal status regulator_investigation_open: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status settlement_no_admission: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -70,23 +54,7 @@
    "line": 48,
    "key": "rs-social-card-registry",
    "warnings": [
-    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
-   ]
-  },
-  {
-   "collector": "north_america",
-   "line": 15,
-   "key": "us-clearview-ai-aclu-illinois-bipa-settlement",
-   "warnings": [
-    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
-   ]
-  },
-  {
-   "collector": "north_america",
-   "line": 35,
-   "key": "us-clearview-ai-bipa-mdl-class-settlement",
-   "warnings": [
-    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status pending_litigation: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -94,15 +62,15 @@
    "line": 37,
    "key": "us-jefferson-parish-facial-recognition-arrest-georgia",
    "warnings": [
-    "evidence grade C with legal status settlement_no_admission: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status settlement_no_admission: the status is shown as the press or NGO sources report it"
    ]
   },
   {
-   "collector": "rest_of_world",
-   "line": 26,
-   "key": "ug-ndaga-muntu-national-id-exclusion",
+   "collector": "north_america",
+   "line": 45,
+   "key": "us-nj-woodbridge-facial-recognition-arrest",
    "warnings": [
-    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status settlement_no_admission: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -110,7 +78,7 @@
    "line": 33,
    "key": "in-hyderabad-police-facial-recognition-pil",
    "warnings": [
-    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status pending_litigation: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -118,15 +86,7 @@
    "line": 34,
    "key": "br-sergipe-facial-recognition-misidentifications",
    "warnings": [
-    "evidence grade C with legal status acknowledged_by_operator: grade C cases are labelled \"reported\""
-   ]
-  },
-  {
-   "collector": "rest_of_world",
-   "line": 40,
-   "key": "jp-jr-east-facial-recognition-released-prisoners",
-   "warnings": [
-    "evidence grade C with legal status acknowledged_by_operator: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status acknowledged_by_operator: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -134,7 +94,7 @@
    "line": 41,
    "key": "br-sao-paulo-smart-sampa-facial-recognition-detentions",
    "warnings": [
-    "evidence grade C with legal status study_or_audit_finding: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status study_or_audit_finding: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -142,7 +102,7 @@
    "line": 11,
    "key": "us-compas-recidivism-risk-scores",
    "warnings": [
-    "evidence grade C with legal status study_or_audit_finding: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status study_or_audit_finding: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -150,7 +110,7 @@
    "line": 18,
    "key": "us-wolf-river-electric-v-google-ai-overview",
    "warnings": [
-    "evidence grade C with legal status pending_litigation: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status pending_litigation: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -158,7 +118,7 @@
    "line": 19,
    "key": "no-noyb-complaint-chatgpt-false-murder-claim",
    "warnings": [
-    "evidence grade C with legal status regulator_investigation_open: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status regulator_investigation_open: the status is shown as the press or NGO sources report it"
    ]
   },
   {
@@ -166,7 +126,7 @@
    "line": 26,
    "key": "us-neda-tessa-eating-disorder-chatbot",
    "warnings": [
-    "evidence grade C with legal status acknowledged_by_operator: grade C cases are labelled \"reported\""
+    "evidence grade C with legal status acknowledged_by_operator: the status is shown as the press or NGO sources report it"
    ]
   }
  ],

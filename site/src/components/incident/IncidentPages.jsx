@@ -7,7 +7,7 @@
 //                the fallback text and the sections the API does not carry (how this differs, limits).
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../../styles/hub-records.css';
-import { T, IM, GROUPS, useIm, useImMeta, fill, num, longDate, yearOf, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, statusDefinition, gradeDefinition, readQuery, writeQuery, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
+import { T, IM, groupsOf, yearRow, groupShort, useIm, useImMeta, orderYears, fill, num, longDate, yearOf, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, statusDefinition, gradeDefinition, readQuery, writeQuery, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
 import { YearStrip } from './IncidentDashboard.jsx';
 
 const C = T.common;
@@ -17,12 +17,13 @@ function TimelinePage() {
   const L = T.timeline, F = T.dash.filters;
   const [f, setF] = useState({ group: '', sector: '', from: '', to: '' });
   useEffect(() => { const q = readQuery(); setF((x) => ({ ...x, ...Object.fromEntries(Object.keys(x).filter((k) => q[k]).map((k) => [k, q[k]])) })); }, []);
-  const set = (p) => { const n = { ...f, ...p }; if (n.from && n.to && Number(n.from) > Number(n.to)) { if ('from' in p) n.to = n.from; else n.from = n.to; } setF(n); writeQuery(n); };
+  const set = (p) => { const n = { ...f, ...p }; [n.from, n.to] = orderYears(n.from, n.to); setF(n); writeQuery(n); };
   const s = useIm('/timeline'), meta = useImMeta();
+  const GROUPS = groupsOf(meta);
   const all = useMemo(() => (s.data?.items ?? []).map((e) => ({ ...e, y: e.year ?? yearOf(e.date), g: groupOf(meta, null, e.status_group) })), [s.data, meta]);
   const pre = all.filter((e) => (!f.group || e.g === f.group) && (!f.sector || e.sector === f.sector));
   const items = pre.filter((e) => (!f.from || (e.y != null && e.y >= Number(f.from))) && (!f.to || (e.y != null && e.y <= Number(f.to))));
-  const strip = useMemo(() => { const m = new Map(); for (const e of pre) { if (e.y == null) continue; const r = m.get(e.y) ?? { year: e.y, n: 0, established: 0, alleged_or_pending: 0, reported: 0 }; r.n += 1; r[e.g] += 1; m.set(e.y, r); } return [...m.values()]; }, [s.data, f.group, f.sector, meta]);
+  const strip = useMemo(() => { const m = new Map(); for (const e of pre) { if (e.y == null) continue; const r = m.get(e.y) ?? yearRow(meta, e.y); r.n += 1; r[e.g] = (r[e.g] ?? 0) + 1; m.set(e.y, r); } return [...m.values()]; }, [s.data, f.group, f.sector, meta]);
   const years = [...new Set(items.map((e) => e.y))].sort((a, b) => (b ?? -1) - (a ?? -1));
   const allYears = [...new Set(all.map((e) => e.y).filter(Boolean))].sort((a, b) => b - a);
   const filtered = Object.values(f).some(Boolean);
@@ -94,7 +95,7 @@ function ChangesPage() {
           <p class="rx-count" role="status" data-count={total}>{s.data ? <b>{total === 1 ? L.count1 : fill(L.count, { n: num(total) })}</b> : ''}</p>
         </div>
         <ImState s={s} empty={s.data && !items.length} emptyText={L.empty}>
-          {s.data && <div class="hd-scroll" tabindex="0" role="region" aria-labelledby="im-chg"><table class="hd-grid ar-grid--wrap im-chgtable" data-changes>
+          {s.data && <div class="hd-scroll" tabindex="0" role="group" aria-labelledby="im-chg"><table class="hd-grid ar-grid--wrap im-chgtable" data-changes>
             <thead><tr><th scope="col">{L.date}</th><th scope="col">{L.change}</th><th scope="col">{L.case}</th><th scope="col">{L.what}</th></tr></thead>
             <tbody>{items.map((x) => (
               <tr data-change={x.change}><td class="im-chgtable__d"><time datetime={x.date}>{longDate(x.date)}</time></td>
@@ -103,6 +104,7 @@ function ChangesPage() {
                 <td class="ar-notes">{x.note ?? ''}</td></tr>))}</tbody>
           </table></div>}
         </ImState>
+        {s.data?.baseline?.cases > 0 && !s.data.baseline.included && <p class="ar-rest" data-baseline>{fill(s.data.baseline.cases === 1 ? L.baseline1 : L.baseline, { n: num(s.data.baseline.cases), date: longDate(s.data.baseline.date) })}</p>}
         {(page > 1 || more) && <nav class="hb-pager" aria-label="Pages">
           <button type="button" class="hb-btn hb-btn--ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}>← {T.explorer.previous}</button>
           <span>{pages ? fill(T.explorer.page, { n: page, m: pages }) : page}</span>
@@ -140,6 +142,9 @@ function MethodologyPage() {
   const s = useIm('/methodology'), meta = useImMeta();
   const m = s.data?.methodology ?? s.data;
   const statuses = enumOptions(meta, 'legal_status');
+  const GROUPS = groupsOf(meta);
+  // The paragraph on the cases that were not upheld comes with the data; the strings file is the fallback.
+  const notUpheld = arr(m?.legal_statuses?.not_upheld);
   return (
     <div class="ar-method im-method">
       <nav class="ar-toc" aria-label={L.toc}>
@@ -161,7 +166,7 @@ function MethodologyPage() {
                 <thead><tr>{L.gradeCols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
                 <tbody>{['A', 'B', 'C'].map((g) => <tr><th scope="row"><GradeBadge grade={g} /></th><td>{gradeDefinition(meta, g)}</td></tr>)}</tbody>
               </table></div>}
-              {x.statuses && <div class="hd-scroll" tabindex="0" role="region" aria-labelledby={`${x.id}-h`}><table class="hd-grid ar-grid--wrap im-deftable im-deftable--status" data-statuses>
+              {x.statuses && <div class="hd-scroll" tabindex="0" role="group" aria-labelledby={`${x.id}-h`}><table class="hd-grid ar-grid--wrap im-deftable im-deftable--status" data-statuses>
                 <thead><tr>{L.statusCols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
                 <tbody>{GROUPS.flatMap((g) => statuses.filter(([code]) => groupOf(meta, code) === g).map(([code, label]) => {
                   const [means, not] = statusDefinition(meta, code);
@@ -170,9 +175,10 @@ function MethodologyPage() {
               </table></div>}
               {x.groups && <div class="hd-scroll"><table class="hd-grid ar-grid--wrap im-deftable" data-groups>
                 <thead><tr>{L.groupCols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
-                <tbody>{GROUPS.map((g) => <tr><td class="im-deftable__m"><Mark g={g} size={18} title={T.groups[g].mark} /></td><th scope="row">{groupLabel(meta, g)}</th>
-                  <td>{meta?.status_groups?.find((y) => y.code === g)?.definition ?? T.groups[g].short}<span class="ar-sub">{(meta?.status_groups?.find((y) => y.code === g)?.statuses ?? T.statusGroups[g]).map((c) => enumLabel(meta, 'legal_status', c)).join(' · ')}</span></td></tr>)}</tbody>
+                <tbody>{GROUPS.map((g) => <tr data-group={g}><td class="im-deftable__m"><Mark g={g} size={18} title={T.groups[g]?.mark} /></td><th scope="row">{groupLabel(meta, g)}</th>
+                  <td>{meta?.status_groups?.find((y) => y.code === g)?.definition ?? groupShort(meta, g)}<span class="ar-sub">{(meta?.status_groups?.find((y) => y.code === g)?.statuses ?? T.statusGroups[g] ?? []).map((c) => enumLabel(meta, 'legal_status', c)).join(' · ')}</span></td></tr>)}</tbody>
               </table></div>}
+              {x.groups && (notUpheld.length || x.notUpheld) && <div class="hb-prose" style="margin-top:12px" data-not-upheld-note data-from={notUpheld.length ? 'api' : 'static'}>{(notUpheld.length ? notUpheld : [x.notUpheld]).map((p) => <p>{p}</p>)}</div>}
               {!!a?.after?.length && <div class="hb-prose" style="margin-top:12px">{a.after.map((p) => <p>{p}</p>)}</div>}
               {x.contact && <p class="rp-actions" style="margin-top:14px"><a class="hd-btn" href="/contact/">{L.contactBtn}</a></p>}
             </section>

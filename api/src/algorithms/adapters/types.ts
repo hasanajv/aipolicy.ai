@@ -21,6 +21,11 @@ export interface Adapter {
   name: string;
   /** The source ids this adapter fills (one download can feed two sources). */
   sources: string[];
+  /**
+   * The source gives its entries new ids with every edition (a yearly list with the year in the id). The refresh then
+   * recognises an entry by its public body and name, so it keeps its register id instead of being withdrawn and added anew.
+   */
+  rekeys?: boolean;
   run(ctx: AdapterContext): Promise<AdapterResult>;
 }
 export type { Entry };

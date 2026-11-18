@@ -5,7 +5,7 @@
 //   - a refusal (401, 403, 429, a CAPTCHA page) is an error that is recorded: nothing is retried around it, no login,
 //     no browser automation.
 import type { Fetcher } from '../news/ingest.js';
-import { publicHttpUrl, safeFetch, parseRobots, robotsAllows } from '../news/web.js';
+import { publicHttpUrl, safeFetch, parseRobots, robotsAllows, readCapped } from '../news/web.js';
 import type { AdapterContext } from './adapters/types.js';
 
 export const REGISTER_UA = 'aipolicy-research/1.0 (public-sector algorithm register)';
@@ -32,7 +32,7 @@ export function createContext(o: { fetcher?: Fetcher; now?: Date; gapMs?: number
         const res = await safeFetch(`${u.origin}/robots.txt`, fetcher, { headers: headers('text/plain'), signal: AbortSignal.timeout(20_000) });
         if (res.status === 401 || res.status === 403) rules = [{ allow: false, path: '/' }];
         else if (res.ok) {
-          const txt = (await res.text()).slice(0, 500_000);
+          const txt = (await readCapped(res, 500_000).catch(() => Buffer.alloc(0))).toString('utf8');
           rules = parseRobots(txt, AGENT);
           // Crawl-delay of the group that applies to us (our agent, else "*"); other robots' groups are not ours.
           let cd = 0, agents: string[] = [], lastWasAgent = false, own = -1;
@@ -64,9 +64,8 @@ export function createContext(o: { fetcher?: Fetcher; now?: Date; gapMs?: number
       const res = await safeFetch(u.toString(), fetcher, { headers: headers(opts.accept ?? '*/*'), signal: AbortSignal.timeout(o.timeoutMs ?? 120_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status} from ${u.host}${u.pathname}`);
       const max = opts.maxBytes ?? 80 * 1024 * 1024;
-      if (Number(res.headers.get('content-length') ?? 0) > max) throw new Error(`file larger than ${max} bytes at ${u.host}${u.pathname}`);
-      const data = Buffer.from(await res.arrayBuffer());
-      if (data.length > max) throw new Error(`file larger than ${max} bytes at ${u.host}${u.pathname}`);
+      // Read as a stream and stop at the limit: a body without a Content-Length is never held in memory whole.
+      const data = await readCapped(res, max).catch((e) => { throw (e as { code?: string }).code === 'TOO_LARGE' ? new Error(`file larger than ${max} bytes at ${u.host}${u.pathname}`) : e; });
       return { status: res.status, data, contentType: res.headers.get('content-type'), url: res.url || u.toString() };
     },
   };

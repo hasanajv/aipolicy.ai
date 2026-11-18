@@ -8,17 +8,17 @@
 // Counts only: nothing on this page scores or ranks a country or an organisation.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../../styles/hub-records.css';
-import { T, IM, GROUPS, INK, TEAL, useIm, useImMeta, useAllCases, fill, num, pct, pctText, longDate, yearOf, imUrl, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, money, readQuery, writeQuery, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
+import { T, IM, groupsOf, yearRow, groupFill, groupShort, INK, TEAL, useIm, useImMeta, useAllCases, fill, num, pct, pctText, longDate, yearOf, imUrl, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, money, readQuery, writeQuery, orderYears, contactHref, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
 import IncidentMap from './IncidentMap.jsx';
 
 const D = T.dash, F = D.filters, C = T.common;
 const EMPTY = { group: '', sector: '', harm: '', from: '', to: '' };
 
-function Kpi({ value, label, sub, href, g }) {
+function Kpi({ value, label, sub, href, g, tag, k }) {
   const Tag = href ? 'a' : 'div';
   return (
-    <Tag class="hd-kpi" href={href} data-kpi={g ?? ''}>
-      <span class="hd-kpi__n">{value != null ? num(value) : '–'}</span>
+    <Tag class={`hd-kpi${g ? ' im-kpi--group' : ''}`} href={href} data-kpi={g ?? k ?? ''} data-value={value ?? ''}>
+      <span class="hd-kpi__n">{value != null ? num(value) : '–'}{tag && <span class="im-kpi__tag" data-kpi-filtered>{tag}</span>}</span>
       <span class="hd-kpi__l">{g && <Mark g={g} size={12} />}{label}</span>
       <span class="hd-kpi__s">{sub}</span>
     </Tag>
@@ -32,7 +32,7 @@ function Bars({ items, color = TEAL, of }) {
   return (
     <ul class={`hd-bars im-bars${of ? ' ar-bars--pct' : ''}`}>
       {items.map((x) => (
-        <li data-code={x.code}>
+        <li data-code={x.code} data-group={x.group}>
           <span class="hd-bars__l">{x.mark}{x.href ? <a href={x.href}>{x.label}</a> : x.label}</span>
           <span class="hd-bars__t"><i style={`width:${Math.max(1.5, (x.n / top) * 100)}%;background:${x.color ?? color}`} /></span>
           <span class="hd-bars__v">{num(x.n)}{of ? <small> {pctText(x.n, of)}%</small> : null}</span>
@@ -48,6 +48,11 @@ const facet = (f) => (Array.isArray(f) ? f.map((x) => ({ code: x.code ?? x.value
 
 /** Columns per year, stacked by status group; each column is a button that filters the page to that year. */
 export function YearStrip({ rows, from, to, onPick, meta }) {
+  // On narrow screens a column is about 18 px wide: too small to tap. The columns are then drawn as a chart only and
+  // the year is chosen from a select under it.
+  const [narrow, setNarrow] = useState(false);
+  const GROUPS = groupsOf(meta);
+  useEffect(() => { const m = matchMedia('(max-width: 860px)'); const up = () => setNarrow(m.matches); up(); m.addEventListener('change', up); return () => m.removeEventListener('change', up); }, []);
   const NOW = new Date().getUTCFullYear(), FIRST = NOW - 15;
   const by = new Map(rows.map((r) => [Number(r.year), r]));
   const early = rows.filter((r) => Number(r.year) < FIRST);
@@ -66,10 +71,9 @@ export function YearStrip({ rows, from, to, onPick, meta }) {
       <ul class="hd-legend im-years__key">{GROUPS.map((g) => <li><i class={`im-seg im-seg--${g}`} aria-hidden="true" /><Mark g={g} size={11} />{groupLabel(meta, g)}</li>)}</ul>
       <div class="im-years__plot" role="group" aria-label={D.timeline.label}>
         <div class="im-years__grid" aria-hidden="true">{ticks.map((v) => <span style={`bottom:${(v / top) * 100}%`}><b>{v}</b></span>)}</div>
-        {cols.map((c) => (
-          <button type="button" class={`im-year ${active(c) ? 'is-on' : ''} ${(from || to) && !active(c) ? 'is-off' : ''}`} data-year={c.key} data-n={c.n} aria-pressed={!!active(c)} disabled={!c.n && !active(c)}
-            aria-label={c.n === 1 ? fill(D.timeline.yearBtn1, { year: c.label }) : fill(D.timeline.yearBtn, { year: c.label, n: c.n })} title={`${c.label}: ${plural(c.n)}`}
-            onClick={() => (single(c) ? onPick('', '') : onPick(c.from, c.to))}>
+        {cols.map((c) => {
+          const cls = `im-year ${active(c) ? 'is-on' : ''} ${(from || to) && !active(c) ? 'is-off' : ''}`;
+          const inner = <>
             <span class="im-year__col">
               <span class="im-year__n">{c.n || ''}</span>
               <span class="im-year__bar" style={`height:${(c.n / top) * 100}%`}>
@@ -77,9 +81,19 @@ export function YearStrip({ rows, from, to, onPick, meta }) {
               </span>
             </span>
             <span class="im-year__l"><span class="im-year__full">{c.key === 'early' ? c.short : c.label}</span><span class="im-year__short">{c.short}</span></span>
-          </button>
-        ))}
+          </>;
+          return narrow
+            ? <div class={`${cls} im-year--static`} data-year={c.key} data-n={c.n} title={`${c.label}: ${plural(c.n)}`}>{inner}<span class="visually-hidden">{`${c.label}: ${plural(c.n)}`}</span></div>
+            : <button type="button" class={cls} data-year={c.key} data-n={c.n} aria-pressed={!!active(c)} disabled={!c.n && !active(c)}
+              aria-label={c.n === 1 ? fill(D.timeline.yearBtn1, { year: c.label }) : fill(D.timeline.yearBtn, { year: c.label, n: c.n })} title={`${c.label}: ${plural(c.n)}`}
+              onClick={() => (single(c) ? onPick('', '') : onPick(c.from, c.to))}>{inner}</button>;
+        })}
       </div>
+      {narrow && <p class="im-years__pick" data-no-print><label class="rx-field"><span>{D.timeline.pick}</span>
+        <select data-year-pick value={String(cols.find((c) => (from || to) && single(c))?.key ?? '')} onChange={(e) => { const c = cols.find((x) => String(x.key) === e.currentTarget.value); if (c) onPick(c.from, c.to); else onPick('', ''); }}>
+          <option value="">{D.timeline.pickAll}</option>
+          {cols.filter((c) => c.n || single(c)).map((c) => <option value={String(c.key)}>{`${c.label} (${num(c.n)})`}</option>)}
+        </select></label></p>}
       <figcaption>
         {total > 0 && <p class="hd-insight">{fill(D.timeline.insight, { n: num(recent), total: num(total), from: recentFrom })}</p>}
         <p class="hb-small hb-muted" style="margin:0">{fill(D.timeline.toDate, { year: NOW })}</p>
@@ -94,9 +108,18 @@ export function YearStrip({ rows, from, to, onPick, meta }) {
 
 export default function IncidentDashboard({ app = false }) {
   const [f, setF] = useState(EMPTY);
-  useEffect(() => { const q = readQuery(); setF({ ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).filter((k) => q[k]).map((k) => [k, q[k]])) }); }, []);
-  const set = (p) => { const n = { ...f, ...p }; if (n.from && n.to && Number(n.from) > Number(n.to)) { if ('from' in p) n.to = n.from; else n.from = n.to; } setF(n); writeQuery(n); };
-  const s = useIm('/dashboard'), map = useIm('/map'), tl = useIm('/timeline'), all = useAllCases(), meta = useImMeta();
+  const meta = useImMeta();
+  const GROUPS = groupsOf(meta);
+  // A value the page does not know (a mistyped link) is dropped rather than shown as a filter that matches nothing;
+  // a "from" year later than the "to" year is put in order.
+  const clean = (n) => {
+    const year = (v) => (/^(19|20)\d{2}$/.test(v) ? v : '');
+    const [from, to] = orderYears(year(n.from), year(n.to));
+    return { group: GROUPS.includes(n.group) ? n.group : '', sector: enumOptions(meta, 'sector').some(([c]) => c === n.sector) ? n.sector : '', harm: enumOptions(meta, 'harm_types').some(([c]) => c === n.harm) ? n.harm : '', from, to };
+  };
+  useEffect(() => { const q = readQuery(); const n = clean({ ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).filter((k) => q[k]).map((k) => [k, q[k]])) }); setF(n); writeQuery(n); }, [meta]);
+  const set = (p) => { const n = clean({ ...f, ...p }); setF(n); writeQuery(n); };
+  const s = useIm('/dashboard'), map = useIm('/map'), tl = useIm('/timeline'), all = useAllCases();
   const d = s.data, t = d?.totals;
   const filtered = Object.values(f).some(Boolean);
   const grp = (c) => groupOf(meta, c.legal_status, c.status_group);
@@ -139,7 +162,7 @@ export default function IncidentDashboard({ app = false }) {
   const years = useMemo(() => {
     if (!filtered) return d?.by_year ?? [];
     const m = new Map();
-    for (const c of cases ?? []) { const y = yearOf(c.date_key); if (y == null) continue; const r = m.get(y) ?? { year: y, n: 0, established: 0, alleged_or_pending: 0, reported: 0 }; r.n += 1; r[grp(c)] += 1; m.set(y, r); }
+    for (const c of cases ?? []) { const y = yearOf(c.date_key); if (y == null) continue; const r = m.get(y) ?? yearRow(meta, y); r.n += 1; r[grp(c)] = (r[grp(c)] ?? 0) + 1; m.set(y, r); }
     return [...m.values()];
   }, [filtered, cases, d, meta]);
   // The year strip keeps every year of the other filters in view, so a selected year can be changed in one click.
@@ -149,7 +172,7 @@ export default function IncidentDashboard({ app = false }) {
     for (const c of all.data) {
       if ((f.group && grp(c) !== f.group) || (f.sector && c.sector !== f.sector) || (f.harm && !(c.harm_types ?? []).includes(f.harm))) continue;
       const y = yearOf(c.date_key); if (y == null) continue;
-      const r = m.get(y) ?? { year: y, n: 0, established: 0, alleged_or_pending: 0, reported: 0 }; r.n += 1; r[grp(c)] += 1; m.set(y, r);
+      const r = m.get(y) ?? yearRow(meta, y); r.n += 1; r[grp(c)] = (r[grp(c)] ?? 0) + 1; m.set(y, r);
     }
     return [...m.values()];
   }, [filtered, all.data, f.group, f.sector, f.harm, d, meta]);
@@ -165,6 +188,10 @@ export default function IncidentDashboard({ app = false }) {
   const noneStated = B.grounds.rows.find((r) => r.code === 'none_stated')?.n ?? 0;
   const chips = [f.group && ['group', groupLabel(meta, f.group)], f.sector && ['sector', enumLabel(meta, 'sector', f.sector)], f.harm && ['harm', enumLabel(meta, 'harm_types', f.harm)], (f.from || f.to) && ['years', f.from && f.to ? (f.from === f.to ? f.from : `${f.from}–${f.to}`) : f.from ? fill(T.explorer.yearChipFrom, { y: f.from }) : fill(T.explorer.yearChipTo, { y: f.to })]].filter(Boolean);
   const clear = (k) => set(k === 'years' ? { from: '', to: '' } : { [k]: '' });
+  // The headline tiles follow the filters: counted from the cases shown, marked as filtered, with a way back.
+  const narrow = filtered && !!cases;
+  const K = narrow ? { cases: cases.length, countries: new Set(cases.map((c) => c.country).filter(Boolean)).size, ...Object.fromEntries(GROUPS.map((g) => [g, cases.filter((c) => grp(c) === g).length])) } : { cases: t?.cases, countries: t?.countries, ...Object.fromEntries(GROUPS.map((g) => [g, t?.[g]])) };
+  const ktag = narrow ? D.kpis.filtered : null;
   const ready = !!(d || all.data);
 
   return (
@@ -179,21 +206,22 @@ export default function IncidentDashboard({ app = false }) {
       </div>
 
       <div class="im-read" role="note" data-read>
-        <p><strong>{D.readTitle}</strong> {D.read} <a href={`${IM}/methodology/#status`}>{D.readMore} →</a></p>
-        <ul class="im-read__key" aria-label={D.map.markers}>{GROUPS.map((g) => <li><Mark g={g} size={13} /><b>{groupLabel(meta, g)}</b></li>)}</ul>
+        <p><strong>{D.readTitle}</strong> {D.read} {D.readNotUpheld} <a href={`${IM}/methodology/#status`}>{D.readMore} →</a></p>
+        <ul class="im-read__key" aria-label={D.map.markers}>{GROUPS.map((g) => <li data-key={g}><Mark g={g} size={13} /><b>{groupLabel(meta, g)}</b></li>)}</ul>
       </div>
 
       <ImState s={s}>
         {t && (
-          <div class="hd-kpis" data-kpis>
-            <Kpi value={t.cases} label={D.kpis.cases[0]} sub={D.kpis.cases[1]} href={casesHref()} />
-            <Kpi value={t.countries} label={D.kpis.countries[0]} sub={D.kpis.countries[1]} />
-            <Kpi value={t.established} g="established" label={D.kpis.established[0]} sub={D.kpis.established[1]} href={casesHref({ status_group: 'established' })} />
-            <Kpi value={t.alleged_or_pending} g="alleged_or_pending" label={D.kpis.alleged_or_pending[0]} sub={D.kpis.alleged_or_pending[1]} href={casesHref({ status_group: 'alleged_or_pending' })} />
-            <Kpi value={t.reported} g="reported" label={D.kpis.reported[0]} sub={D.kpis.reported[1]} href={casesHref({ status_group: 'reported' })} />
-            <Kpi value={t.with_official_source} label={D.kpis.official[0]} sub={fill(D.kpis.official[1], { pct: pct(t.with_official_source ?? 0, t.cases) })} />
+          // Two rows in one frame: the three figures about the whole set, then one tile per status group. The group
+          // tiles add up to the number of cases (data-kpi-sum), so the second row reads as the breakdown of the first.
+          <div class="hd-kpis im-kpis" data-kpis data-groups={GROUPS.length} data-kpi-sum={GROUPS.reduce((n, g) => n + (K[g] ?? 0), 0)}>
+            <Kpi k="cases" value={K.cases} tag={ktag} label={D.kpis.cases[0]} sub={D.kpis.cases[1]} href={casesHref(narrow ? exFilters : {})} />
+            <Kpi k="countries" value={K.countries} tag={ktag} label={D.kpis.countries[0]} sub={D.kpis.countries[1]} />
+            <Kpi k="official" value={t.with_official_source} label={D.kpis.official[0]} sub={narrow ? D.kpis.officialAll : fill(D.kpis.official[1], { pct: pct(t.with_official_source ?? 0, t.cases) })} />
+            {GROUPS.map((g) => <Kpi value={K[g]} tag={ktag} g={g} label={D.kpis[g]?.[0] ?? groupLabel(meta, g)} sub={D.kpis[g]?.[1] ?? ''} href={casesHref({ ...(narrow ? exFilters : {}), status_group: g })} />)}
           </div>
         )}
+        {t && narrow && <p class="im-kpinote" data-kpi-note role="status"><span class="im-kpi__tag">{D.kpis.filtered}</span> {fill(D.kpis.filteredNote, { n: num(K.cases), total: num(ALL) })} <button type="button" class="rx-tool" data-kpi-reset onClick={() => set(EMPTY)}>{F.reset}</button></p>}
       </ImState>
 
       <section class="hd-panel im-stage" aria-labelledby="im-map-h">
@@ -217,7 +245,7 @@ export default function IncidentDashboard({ app = false }) {
         <div class="im-filtersum" data-filter-summary>
           <p class="rx-count" role="status" data-shown={cases ? cases.length : ''}>{cases ? <><b>{cases.length === 1 ? fill(F.active1, { total: num(ALL) }) : fill(F.active, { n: num(cases.length), total: num(ALL) })}</b></> : ''}</p>
           {!!chips.length && <ul class="rx-chips" aria-label={T.explorer.activeLabel}>{chips.map(([k, l]) => <li data-chip={k}><span>{l}</span><button type="button" aria-label={fill(T.explorer.removeFilter, { name: l })} onClick={() => clear(k)}><i aria-hidden="true">×</i></button></li>)}</ul>}
-          {filtered && <p class="im-filtersum__a"><button type="button" class="rx-tool" data-reset onClick={() => { setF(EMPTY); writeQuery(EMPTY); }}>{F.reset}</button><a class="rx-tool" href={casesHref(exFilters)}>{F.inExplorer} →</a></p>}
+          {filtered && <p class="im-filtersum__a"><button type="button" class="rx-tool" data-reset onClick={() => set(EMPTY)}>{F.reset}</button><a class="rx-tool" href={casesHref(exFilters)}>{F.inExplorer} →</a></p>}
         </div>
 
         {(map.error || all.error) && !map.loading ? <ImState s={map.error ? map : all} /> : <IncidentMap meta={meta} countries={countries} points={points} cases={cases} loading={map.loading || all.loading} />}
@@ -273,7 +301,7 @@ export default function IncidentDashboard({ app = false }) {
         <section class="hd-panel" aria-labelledby="im-status">
           <h2 class="hd-h" id="im-status">{D.status.title}</h2>
           <p class="hd-note">{D.status.note}</p>
-          <ImState s={s.data ? s : all}>{ready && <Bars of={N} items={GROUPS.flatMap((g) => B.status.rows.filter((r) => r.n > 0 && groupOf(meta, r.code) === g).sort((a, b) => b.n - a.n).map((r) => ({ code: r.code, label: enumLabel(meta, 'legal_status', r.code), n: r.n, mark: <Mark g={g} size={11} />, color: g === 'established' ? INK : g === 'alleged_or_pending' ? '#B8801F' : '#8A8F98', href: casesHref({ status: r.code, ...exFilters, status_group: '' }) })))} />}</ImState>
+          <ImState s={s.data ? s : all}>{ready && <Bars of={N} items={GROUPS.flatMap((g) => B.status.rows.filter((r) => r.n > 0 && groupOf(meta, r.code) === g).sort((a, b) => b.n - a.n).map((r) => ({ code: r.code, label: enumLabel(meta, 'legal_status', r.code), n: r.n, mark: <Mark g={g} size={11} />, color: groupFill(g), group: g, href: casesHref({ status: r.code, ...exFilters, status_group: '' }) })))} />}</ImState>
         </section>
         <div class="hd-col">
           <section class="hd-panel" aria-labelledby="im-deployer">
@@ -294,7 +322,7 @@ export default function IncidentDashboard({ app = false }) {
         <p class="hd-note">{D.sanctions.note}</p>
         <ImState s={s} empty={d && !sanctions.length} emptyText={D.sanctions.empty}>{d && (
           <>
-            <div class="hd-scroll" tabindex="0" role="region" aria-labelledby="im-sanctions"><table class="hd-grid ar-grid--wrap im-sanctions" data-sanctions>
+            <div class="hd-scroll" tabindex="0" role="group" aria-labelledby="im-sanctions"><table class="hd-grid ar-grid--wrap im-sanctions" data-sanctions>
               <thead><tr><th scope="col">{D.sanctions.case}</th><th scope="col">{D.sanctions.country}</th><th scope="col" class="n">{D.sanctions.amount}</th><th scope="col">{D.sanctions.status}</th></tr></thead>
               <tbody>{sanctions.slice(0, 10).map((x) => (
                 <tr data-id={x.id}><th scope="row" class="w"><a href={caseHref(x.id)}>{x.title}</a>{x.deployer && <span class="ar-sub">{x.deployer}</span>}</th>
@@ -324,12 +352,12 @@ export default function IncidentDashboard({ app = false }) {
             <h2 class="hd-h" id="im-use">{D.use.title}</h2>
             <p class="hd-note">{D.use.note}</p>
             <p class="hd-use__a"><a class="hd-btn" data-dataset href={imUrl('/dataset')}>{D.use.excel}</a><a class="hd-btn hd-btn--line" data-csv href={imUrl('/export.csv')}>{D.use.csv}</a><a class="hd-btn hd-btn--line" href={`${IM}/methodology/`}>{D.use.methodology}</a></p>
-            <p class="hd-note im-use__corr">{D.use.correctionNote} <a href="/contact/" data-correction>{D.use.correction} →</a></p>
+            <p class="hd-note im-use__corr">{D.use.correctionNote} <a href={contactHref()} data-correction>{D.use.correction} →</a></p>
           </div>
           <div>
             <p class="hd-cite__l">{D.use.cite}</p>
             <p class="hd-cite">{fill(D.use.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '' })}</p>
-            <p class="hb-small hb-muted" style="margin:12px 0 0">{D.read}</p>
+            <p class="hb-small hb-muted" style="margin:12px 0 0">{D.read} {D.readNotUpheld}</p>
           </div>
         </div>
       </section>

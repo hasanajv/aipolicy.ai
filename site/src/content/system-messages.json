@@ -5,6 +5,11 @@
     "rateLimited": "Too many attempts from this connection. Please wait an hour and try again.",
     "offline": "We could not reach our server. Check your connection and try again — nothing was sent."
   },
+  "contactPrefill": {
+    "incidentMap": "About the AI Incident Map:",
+    "incidentCase": "Incident Map case {id}",
+    "incidentCaseTitle": "Incident Map case {id}: {title}"
+  },
   "submitting": "Sending…",
   "deletePage": {
     "title": "Delete your report",

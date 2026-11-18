@@ -2,16 +2,20 @@
 // The page that matters most for fairness. Its order is fixed:
 //   top      the legal status in words, what that status means and does not mean, and the date it was established;
 //            for a matter that is not decided, the line "Allegation — not a finding" (or "Reported — not examined by
-//            a court or regulator in the sources") stands above everything else; under it the evidence grade;
+//            a court or regulator in the sources") stands above everything else; for a matter that was examined and
+//            not upheld the line is "Not upheld — not a finding of harm", and a sentence above the summary says that
+//            the claim was not upheld or that the decision was annulled; under it the evidence grade;
 //   main     the summary, the organisation's position (always shown when the matter is not established; when the
 //            data carries none the page says "No public statement found in the sources consulted" and never invents
-//            one), the facts as sourced, the timeline with source references, and every source with its type;
+//            one; for an established matter and for one that was not upheld the position is optional: it is shown
+//            when the case carries one and no gap is shown when it does not), the facts as sourced, the timeline with source references, and every source with its type;
 //   side     about this record, related items, corrections, how to request a correction or add a position, how to cite.
 // Modelled on the Hub record pages (hub/RecordPage.jsx, hub/register/SystemPage.jsx; .rp-* styles). Nothing on this
 // page is added by the page: no names, no figures and no wording beyond what the case and the strings file carry.
 import { useEffect, useState } from 'preact/hooks';
+import { setDescription } from '../hub/lib.js';
 import '../../styles/hub-records.css';
-import { T, IM, useIm, useImMeta, fill, longDate, imUrl, caseHref, casesHref, flag, countryName, enumLabel, groupOf, groupLabel, bannerTone, statusDefinition, gradeDefinition, langName, hostOf, isUrl, money, Mark, GradeBadge, ImState, Ext } from './lib.jsx';
+import { T, IM, useIm, useImMeta, fill, longDate, imUrl, caseHref, casesHref, flag, countryName, enumLabel, groupOf, groupLabel, bannerTone, statusDefinition, gradeDefinition, langName, hostOf, isUrl, safeUrl, contactHref, money, Mark, GradeBadge, ImState, Ext } from './lib.jsx';
 
 const P = T.case, C = T.common, BN = T.banner;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{1,80}$/;
@@ -41,9 +45,11 @@ export default function CasePage() {
   useEffect(() => {
     if (!title) return;
     document.title = `${title} — ${C.titleSuffix}`;
+    // The description always starts with the legal status, so a link preview never shows a case without it.
+    setDescription(`${enumLabel(meta, 'legal_status', r.legal_status)}. ${r.summary ?? ''}`);
     const h = document.querySelector('.hb-title'); if (h) h.textContent = title;
     const l = document.querySelector('.hb-ledebox'); if (l) l.style.display = 'none';
-  }, [title]);
+  }, [title, meta]);
   if (id === null) return <p class="hb-muted" role="status">{C.loading}</p>;
   if (!id) return <p class="hb-empty" data-empty>{P.missingId} <a href={`${IM}/cases/`}>{P.toList} →</a></p>;
   if (!ok || s.error === 404) return <p class="hb-empty" data-empty data-not-found>{C.notFound} <a href={`${IM}/cases/`}>{P.toList} →</a></p>;
@@ -57,6 +63,10 @@ export default function CasePage() {
   const fromApi = means !== (T.definitions.legal_status[status]?.[0] ?? '');
   const extra = fromApi ? '' : status === 'settlement_no_admission' ? BN.settlementNote : status === 'study_or_audit_finding' ? BN.studyNote : '';
   const general = tone === 'alleged_or_pending' && status !== 'settlement_no_admission' ? B.note : !fromApi && tone !== 'reported' ? B.note : '';
+  const notUpheld = group === 'not_upheld';
+  // The organisation's position must be shown for a matter that is alleged, pending or reported (the API says so in
+  // subject_position_required); for the other groups it is shown when the case carries one.
+  const positionRequired = r.subject_position_required ?? !['established', 'not_upheld'].includes(group);
   const cName = countryName(r.country, r.country_name);
   const others = (r.other_countries ?? []).map((c) => (typeof c === 'string' ? countryName(c) : countryName(c.code, c.name)));
   const sources = r.sources ?? [];
@@ -89,7 +99,7 @@ export default function CasePage() {
           {B.kicker && <p class="im-kicker" data-kicker><Mark g={group} size={13} />{B.kicker}</p>}
           <p class="im-top__k">{BN.label}</p>
           <p class="rp-head" data-status-label>{!B.kicker && <Mark g={group} size={20} />}{enumLabel(meta, 'legal_status', status)}</p>
-          <p class="rp-meaning" data-status-definition>{means}{notMeans && !fromApi ? ` ${notMeans}` : ''}</p>
+          <p class="rp-meaning" data-status-definition>{means}{notMeans && !fromApi && group !== 'not_upheld' ? ` ${notMeans}` : ''}</p>
           {(extra || general) && <p class="rp-meaning im-top__note" data-status-note>{extra || general}</p>}
           <ul class="rp-facts">
             {r.status_as_of && <li class="rp-facts__strong" data-status-as-of>{fill(BN.asOf, { date: longDate(r.status_as_of) })}</li>}
@@ -100,7 +110,7 @@ export default function CasePage() {
         </div>
         <div class="rp-top__src">
           {first ? <>
-            <a class="rp-official" data-first-source href={first.url} target="_blank" rel="noopener noreferrer"><span>{P.open}</span><ExtIcon /><span class="visually-hidden"> {C.opensNew}</span></a>
+            <a class="rp-official" data-first-source href={safeUrl(first.url)} target="_blank" rel="noopener noreferrer"><span>{P.open}</span><ExtIcon /><span class="visually-hidden"> {C.opensNew}</span></a>
             <p class="rp-host rp-host--ref">{T.sourceTypes[first.type] ?? enumLabel(meta, 'source_type', first.type)}{first.publisher ? ` · ${first.publisher}` : ''}</p>
             <p class="rp-host">{hostOf(first.url)}</p>
           </> : null}
@@ -117,16 +127,17 @@ export default function CasePage() {
           <section class="hd-panel" aria-labelledby="im-sum">
             <h2 class="hd-h" id="im-sum">{P.summaryTitle}</h2>
             <p class="hd-note">{P.summaryNote}</p>
-            {!established && tone !== 'appeal' && tone !== 'reported' && <p class="im-allegnote" data-summary-alleged>{P.summaryAlleged}</p>}
+            {!established && !notUpheld && tone !== 'appeal' && tone !== 'reported' && <p class="im-allegnote" data-summary-alleged>{P.summaryAlleged}</p>}
+            {notUpheld && <p class="im-allegnote im-allegnote--not_upheld" data-summary-not-upheld>{P.summaryNotUpheld[status] ?? P.summaryNotUpheld.other}</p>}
             <p class="rp-text" data-summary>{r.summary}</p>
           </section>
 
-          {(!established || r.subject_position_required || position) && <section class={`hd-panel im-position ${position ? '' : 'im-position--none'}`} aria-labelledby="im-pos" data-position={position ? 'stated' : 'none'}>
+          {(position || positionRequired) && <section class={`hd-panel im-position ${position ? '' : 'im-position--none'}`} aria-labelledby="im-pos" data-position={position ? 'stated' : 'none'}>
             <h2 class="hd-h" id="im-pos">{P.positionTitle}</h2>
             <p class="hd-note">{r.deployer ? fill(P.positionNote, { name: r.deployer }) : P.positionNoteAnon}</p>
             {position ? <blockquote class="im-position__q" data-position-text>{position}</blockquote> : <p class="im-position__none" data-position-none>{P.positionNone}</p>}
             {posSrc != null && srcNo(Number(posSrc)) && <p class="rp-foot">{P.positionSource}: <a href={`#src-${srcNo(Number(posSrc))}`}>{fill(P.sourceRef, { n: srcNo(Number(posSrc)) })}</a></p>}
-            <p class="rp-foot">{P.positionAdd} <a href="/contact/">{P.requestBtn} →</a></p>
+            <p class="rp-foot">{P.positionAdd} <a href={contactHref(r.id)} data-contact-position>{P.requestBtn} →</a></p>
           </section>}
 
           <section class="hd-panel" aria-labelledby="im-facts">
@@ -184,7 +195,7 @@ export default function CasePage() {
           </section>
         </div>
 
-        <aside class="rp-side">
+        <div class="rp-side">
           <section class="hd-panel" aria-labelledby="im-rec" data-record>
             <h2 class="hd-h" id="im-rec">{P.recordTitle}</h2>
             <dl class="ar-prov">
@@ -198,7 +209,7 @@ export default function CasePage() {
           <section class="hd-panel im-request" aria-labelledby="im-req" data-request>
             <h2 class="hd-h" id="im-req">{P.requestTitle}</h2>
             <p class="rp-text rp-text--s">{P.requestText}</p>
-            <p class="rp-actions"><a class="hd-btn" href="/contact/" data-contact>{P.requestBtn}</a></p>
+            <p class="rp-actions"><a class="hd-btn" href={contactHref(r.id)} data-contact>{P.requestBtn}</a></p>
           </section>
 
           <section class="hd-panel" aria-labelledby="im-corr" data-corrections>
@@ -212,9 +223,12 @@ export default function CasePage() {
           {!!related.length && <section class="hd-panel" aria-labelledby="im-rel" data-related>
             <h2 class="hd-h" id="im-rel">{P.relatedTitle}</h2>
             <ul class="rp-links">{related.map((x) => {
-              const href = x.id && !x.url ? caseHref(x.id) : x.url;
-              const text = x.note ?? x.title ?? href;
-              return <li><span class="rp-links__m">{P.relatedKinds[x.kind] ?? x.kind_label ?? P.relatedKinds.other} · </span>{href ? (isUrl(href) && !/aipolicy\.ai/.test(href) ? <Ext href={href}>{text}</Ext> : <a href={href}>{text}</a>) : text}</li>;
+              // A related item is linked only when its address is http(s), or a path of this site; anything else is text.
+              const raw = x.id && !x.url ? caseHref(x.id) : x.url;
+              const local = typeof raw === 'string' && /^\/(?!\/)/.test(raw) ? raw : null;
+              const href = local ?? safeUrl(raw);
+              const text = x.note ?? x.title ?? raw;
+              return <li><span class="rp-links__m">{P.relatedKinds[x.kind] ?? x.kind_label ?? P.relatedKinds.other} · </span>{href ? (!local && !/^https?:\/\/([^/]*\.)?aipolicy\.ai(\/|$)/i.test(href) ? <Ext href={href}>{text}</Ext> : <a href={href}>{text}</a>) : text}</li>;
             })}</ul>
           </section>}
 
@@ -237,7 +251,7 @@ export default function CasePage() {
               <li><a href={`${IM}/cases/`}>{P.toList} →</a></li>
             </ul>
           </section>
-        </aside>
+        </div>
       </div>
     </article>
   );

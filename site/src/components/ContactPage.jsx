@@ -2,11 +2,27 @@
 // The class mirrors the reference's Component (state + renderVals); markup is unchanged.
 import { Component, Fragment } from 'preact';
 import msgs from '../content/system-messages.json';
-import { apiEnabled, apiPost } from '../lib/api.js';
+import { API_BASE, apiEnabled, apiPost } from '../lib/api.js';
 // Sends to the aipolicy API (../api) when PUBLIC_API_BASE is set; otherwise front-end only, as in the reference.
 
 export default class ContactPage extends Component {
   state = { contactSent: false };
+  // A link from a database page says what the message is about (?topic=incident-map&case=IM-…): the message field then
+  // starts with one line naming the database and the case, so the visitor does not have to look the number up.
+  // The line is only ever written into an empty field (or over the shorter line this code wrote itself).
+  componentDidMount() {
+    let q; try { q = new URLSearchParams(location.search); } catch { return; }
+    if (q.get('topic') !== 'incident-map') return;
+    const P = msgs.contactPrefill, id = String(q.get('case') ?? '').toUpperCase();
+    const put = (line, over) => { const f = document.getElementById('c-6'); if (f && (!f.value || f.value === over)) { f.value = line; } return line; };
+    if (!/^IM-[0-9A-F]{6,8}$/.test(id)) { put(`${P.incidentMap}\n\n`); return; }
+    const first = put(`${P.incidentCase.replace('{id}', id)}\n\n`);
+    if (!apiEnabled) return;
+    fetch(`${API_BASE}/v1/incidents/cases/${encodeURIComponent(id)}`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { const t = (d?.case ?? d?.item ?? d)?.title; if (t) put(`${P.incidentCaseTitle.replace('{id}', id).replace('{title}', String(t).replace(/\s+/g, ' ').slice(0, 200))}\n\n`, first); })
+      .catch(() => { /* the line without the title stays */ });
+  }
   renderVals() {
     // (newsletter sign-up lives in the shared Footer)
     return { contactSent: this.state.contactSent, contactNotSent: !this.state.contactSent, submitContact: (e) => this.submit(e), sending: !!this.state.sending, sendError: this.state.sendError || '' };

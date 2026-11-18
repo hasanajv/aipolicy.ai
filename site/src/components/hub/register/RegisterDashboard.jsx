@@ -54,7 +54,7 @@ function Breakdown({ items, field, meta, total, color, filter, kind, limit, blan
 }
 
 /** Columns, one per year, one series. Each column carries its value; the table underneath holds every number. */
-function YearChart({ data, undated }) {
+function YearChart({ data, undated, future }) {
   const FROM = 2012;
   const all = [...data].filter((r) => /^\d{4}$/.test(String(r.year))).map((r) => ({ year: Number(r.year), n: r.n })).sort((a, b) => a.year - b.year);
   if (!all.length) return <p class="hb-empty">{U.common.notStated}</p>;
@@ -86,7 +86,7 @@ function YearChart({ data, undated }) {
       </svg>
       <figcaption>
         <p class="hd-insight">{fill(D.yearInsight, { n: num(recent), total: num(total), pct: pct(recent, total), from: recentFrom })}</p>
-        <p class="hb-small hb-muted">* {fill(D.yearToDate, { year: NOW })} {before > 0 ? `${fill(D.yearEarlierOut, { n: num(before), from: FROM })} ` : ''}{later > 0 ? `${fill(D.yearLaterOut, { n: num(later), year: NOW })} ` : ''}{undated != null ? fill(D.yearUndated, { n: num(undated) }) : ''}</p>
+        <p class="hb-small hb-muted">* {fill(D.yearToDate, { year: NOW })} {before > 0 ? `${fill(D.yearEarlierOut, { n: num(before), from: FROM })} ` : ''}{later > 0 ? `${fill(D.yearLaterOut, { n: num(later), year: NOW })} ` : ''}{undated != null ? fill(D.yearUndated, { n: num(undated) }) : ''}{future > 0 ? <span data-year-future> {fill(future === 1 ? D.yearFuture1 : D.yearFuture, { n: num(future) })}</span> : null}</p>
         <details class="hd-table"><summary>{U.common.table}</summary>
           <div class="hd-scroll"><table><thead><tr><th>{D.year}</th><th>{D.systemsCol}</th></tr></thead>
             <tbody>{before > 0 && <tr><th scope="row">{fill(D.yearBefore, { from: FROM })}</th><td>{num(before)}</td></tr>}{items.map((r) => <tr><th scope="row">{r.year}</th><td>{num(r.n)}</td></tr>)}</tbody></table></div>
@@ -135,6 +135,9 @@ export default function RegisterDashboard({ app = false }) {
   const inUse = d?.by_status?.find((x) => x.code === 'in_use')?.n;
   const years = d ? (Array.isArray(d.by_year) ? d.by_year : d.by_year?.items ?? []) : [];
   const undated = d ? (d.undated ?? d.by_year?.undated ?? d.by_year_undated) : null;
+  // Start dates in the future (a planned system, or a typing error in the source) are not columns: the API counts them
+  // apart (`future`) and the chart states the number in a line underneath.
+  const future = d ? Number(d.future ?? d.by_year?.future ?? 0) || 0 : 0;
   const kq = kind || undefined;
   const cname = new Map((d?.by_country ?? []).map((r) => [r.code, r.name]));
   return (
@@ -225,7 +228,7 @@ export default function RegisterDashboard({ app = false }) {
         <section class="hd-panel" aria-labelledby="ar-year">
           <h2 class="hd-h" id="ar-year">{D.yearTitle}</h2>
           <p class="hd-note">{D.yearNote}</p>
-          <ArState s={s}>{d && <YearChart data={years} undated={undated} />}</ArState>
+          <ArState s={s}>{d && <YearChart data={years} undated={undated} future={future} />}</ArState>
         </section>
         <section class="hd-panel" aria-labelledby="ar-trans">
           <h2 class="hd-h" id="ar-trans">{D.transTitle}</h2>
@@ -239,7 +242,7 @@ export default function RegisterDashboard({ app = false }) {
           <h2 class="hd-h" id="ar-top">{D.countriesTitle}</h2>
           <p class="hd-note">{D.countriesNote}</p>
           <ArState s={s}>{d && (
-            <div class="hd-scroll" tabindex="0" role="region" aria-labelledby="ar-top"><table class="hd-grid">
+            <div class="hd-scroll" tabindex="0" role="group" aria-labelledby="ar-top"><table class="hd-grid">
               <thead><tr><th scope="col">{D.country}</th><th scope="col" class="n">{D.systemsCol}</th><th scope="col" class="n">{D.official}</th><th scope="col">{D.shareCol}</th></tr></thead>
               <tbody>{(d.by_country ?? []).slice(0, 10).map((r) => (
                 <tr><th scope="row"><a href={arCountryHref(r.code)}>{flag(r.code) && <span aria-hidden="true">{flag(r.code)} </span>}{countryName(r.code, r.name)}</a></th>
@@ -260,7 +263,7 @@ export default function RegisterDashboard({ app = false }) {
         <h2 class="hd-h" id="ar-src">{D.sourcesTitle}</h2>
         <p class="hd-note">{D.sourcesNote}</p>
         <ArState s={s}>{d && (
-          <div class="hd-scroll" tabindex="0" role="region" aria-labelledby="ar-src"><table class="hd-grid ar-grid--wrap">
+          <div class="hd-scroll" tabindex="0" role="group" aria-labelledby="ar-src"><table class="hd-grid ar-grid--wrap">
             <thead><tr><th scope="col">{D.source}</th><th scope="col">{D.kind}</th><th scope="col" class="n">{D.systemsCol}</th></tr></thead>
             <tbody>{(d.top_sources ?? []).slice(0, 10).map((r) => (
               <tr><th scope="row" class="w"><a href={systemsHref({ source: r.id })}>{r.name}</a><span class="ar-sub">{countryName(r.country, cname.get(r.country))}</span></th>

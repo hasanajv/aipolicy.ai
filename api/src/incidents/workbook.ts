@@ -5,7 +5,7 @@
 import ExcelJS from 'exceljs';
 import type { Db } from '../db.js';
 import { cell } from '../algorithms/workbook.js';
-import { CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS, METHODOLOGY, SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, EVIDENCE_GRADES, SOURCE_TYPES, STATUS_GROUPS, countryName, labelOf,
+import { CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS, METHODOLOGY, SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, EVIDENCE_GRADES, SOURCE_TYPES, STATUS_GROUPS, countryName, labelOf, sanctionCounts,
   type EnumMap } from './constants.js';
 import { PUBLISHED, dataAsOf } from './store.js';
 
@@ -22,7 +22,8 @@ export function exportRow(r: any): Record<string, unknown> {
     system_type: labelOf(SYSTEM_TYPES, r.system_type), ai_involved: labelOf(AI_INVOLVED, r.ai_involved), deployer: r.deployer, deployer_type: labelOf(DEPLOYER_TYPES, r.deployer_type), developer: r.developer,
     harm_types: many(HARM_TYPES, r.harm_types), affected_groups: (r.affected_groups ?? []).join('; '), protected_grounds: many(PROTECTED_GROUNDS, r.protected_grounds), people_affected: r.people_affected,
     legal_status: labelOf(LEGAL_STATUSES, r.legal_status), status_group: STATUS_GROUPS.find((g) => g.code === r.status_group)?.label ?? null, status_as_of: r.status_as_of, outcome: r.outcome,
-    sanction_amount: r.sanction_amount == null ? null : Number(r.sanction_amount), sanction_currency: r.sanction_currency, subject_position: r.subject_position, evidence_grade: r.evidence_grade, summary: r.summary,
+    // Not upheld: an annulled or rejected amount is not a sanction; it is told in the outcome text only.
+    sanction_amount: r.sanction_amount == null || !sanctionCounts(r.status_group) ? null : Number(r.sanction_amount), sanction_currency: sanctionCounts(r.status_group) ? r.sanction_currency : null, subject_position: r.subject_position, evidence_grade: r.evidence_grade, summary: r.summary,
     what_the_system_did: r.what_the_system_did, status_source_url: r.status_source_url, sources_count: r.sources_count ?? null, first_source_url: r.first_source_url ?? null, published_at: day(r.first_published_at),
     updated_at: day(r.public_updated_at ?? r.published_at),
   };
@@ -72,7 +73,7 @@ export async function buildWorkbook(db: Db, now = new Date()): Promise<{ data: B
   line('What it is not', { bold: true });
   for (const t of METHODOLOGY.what_it_is_not) line(`• ${t}`);
   line('How to read a case', { bold: true });
-  line('Each case shows its legal status and the date at which the sources establish it, its evidence grade, and its sources. Pending and settled matters are allegations. A settlement is not a finding of wrongdoing. For a matter that is not established, the organisation\'s position is given.');
+  line('Each case shows its legal status and the date at which the sources establish it, its evidence grade, and its sources. Pending and settled matters are allegations. A settlement is not a finding of wrongdoing. For a matter that is alleged, pending or reported, the organisation\'s position is given. Cases in the group "Not upheld" are shown so the record is complete: they are not findings of harm, and an annulled fine is described in the outcome, not given as a sanction amount.');
   line('Legal statuses', { bold: true });
   for (const g of STATUS_GROUPS) { line(`${g.label}: ${g.definition}`); for (const s of g.statuses) line(`   ${LEGAL_STATUSES[s]!.label}: ${LEGAL_STATUSES[s]!.definition}`); }
   line('Evidence grades', { bold: true });

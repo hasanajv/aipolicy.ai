@@ -861,3 +861,17 @@ th[aria-sort="ascending"] .hb-sort, th[aria-sort="descending"] .hb-sort { color:
   .visually-hidden { display: none !important; }
 }
 .hd-sched__note { margin: 12px 0 0; font-size: 13px; color: #9AA0AB; }
+
+/* ---- field focus: the site's own rule (global.css: outline none on :focus) has the same weight as the Hub's and wins
+   wherever its stylesheet happens to load later (the Incident Map pages). This one is heavier, on every page. */
+.hb input:not([type="checkbox"]):not([type="radio"]):not([data-bare]):focus-visible, .hb select:not([data-bare]):focus-visible, .hb textarea:not([data-bare]):focus-visible { outline: 2px solid #161A22; outline-offset: 2px; }
+/* ---- tap targets on phones and tablets: 44 px high without changing how anything looks (padding taken back by margin) */
+@media (max-width: 860px) {
+  .hb-crumb > a:not(.hb-switch) { padding-block: 15px; margin-block: -15px; }
+  .hb .hb-crumb > a.hb-switch { min-height: 44px; margin-block: -6px; }
+}
+/* ---- small inline targets (labels of bars, rows of short link lists): at least 24 px high */
+/* (inline boxes: the padding enlarges the area that takes the tap and moves nothing) */
+.hd-bars__l a, .rp-links a, .hd-more a, .im-cl a, .hd-note a, .rp-foot a, .ar-rest a, .hb-map-def a, .hb-devnote a { padding-block: 4px; }
+/* ---- the note shown when a link carries a filter the database does not know */
+.rx-invalid { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }

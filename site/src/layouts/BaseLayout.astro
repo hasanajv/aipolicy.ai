@@ -71,6 +71,42 @@ const appStoreId = isApp ? '' : iosAppId();
     <slot name="head" />
   </head>
   <body>
+    <script is:inline>
+      // Every page opens at its beginning. A link to another page must never leave the reader at the old scroll
+      // position (this happens when the site is shown inside a frame that is as tall as the page, where the outer
+      // window keeps its place). Not applied when going back or forward, on reload, or when the address names a
+      // section (#...).
+      (function () {
+        try {
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          var kind = nav ? nav.type : 'navigate';
+          if (kind !== 'navigate' || location.hash) return;
+          var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+          var moved = false;
+          var top = function () {
+            if (moved) return;
+            window.scrollTo(0, 0);
+            if (framed) {
+              // Inside a frame only the outer window can scroll. Bringing the top of this page into view (and, as a
+              // second way, giving it focus without a visible ring) asks the outer window to show it.
+              try {
+                var mark = document.getElementById('page-top');
+                if (!mark) { mark = document.createElement('span'); mark.id = 'page-top'; mark.tabIndex = -1; mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;outline:none;'; document.body.insertBefore(mark, document.body.firstChild); }
+                mark.scrollIntoView({ block: 'start', inline: 'nearest' });
+                mark.focus({ preventScroll: false });
+              } catch (e) {}
+            }
+          };
+          addEventListener('wheel', function () { moved = true; }, { passive: true, once: true });
+          addEventListener('touchmove', function () { moved = true; }, { passive: true, once: true });
+          addEventListener('keydown', function () { moved = true; }, { once: true });
+          addEventListener('pointerdown', function () { moved = true; }, { passive: true, once: true });
+          top();
+          document.addEventListener('DOMContentLoaded', top);
+          addEventListener('load', function () { top(); setTimeout(top, 250); });
+        } catch (e) {}
+      })();
+    </script>
     <a href="#main" class="skip-link">Skip to content</a>
     {/* Demonstration builds only (PUBLIC_DEMO=1, with a database filled by api/scripts/seed-demo.mts): every page says so. */}
     {import.meta.env.PUBLIC_DEMO === '1' && <div role="note" style="background:#B23B2E;color:#fff;font:600 13px/1.4 Sora,sans-serif;padding:8px 16px;text-align:center;">Demonstration data. Hub records come from an unverified research snapshot and are shown here for inspection only. Not public.</div>}

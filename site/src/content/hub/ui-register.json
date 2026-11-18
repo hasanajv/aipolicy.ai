@@ -1,5 +1,6 @@
 {
   "entrance": {
+    "appPageTitle": "AI Hub — aipolicy",
     "pageTitle": "aipolicy Intelligence Hub — two open databases on AI governance",
     "description": "The aipolicy Intelligence Hub, in development, holds two separate open databases: the Global AI Law & Standards Database (laws, strategies, institutions; built to cover 100+ jurisdictions in scope) and the Global Algorithm Register (algorithmic and AI systems that public bodies have declared in official registers).",
     "eyebrow": "Two open databases",
@@ -243,7 +244,9 @@
     "keySource": "Dark bars: as stated or mapped from the source",
     "mapOff": "Too small for this map, or not a country:",
     "yearLaterOut": "{n} systems give a start year after {year} and are not shown.",
-    "yearToDate": "{year} to date."
+    "yearToDate": "{year} to date.",
+    "yearFuture": "{n} entries give a start date in the future, as published.",
+    "yearFuture1": "1 entry gives a start date in the future, as published."
   },
   "explorer": {
     "title": "Systems",
@@ -320,6 +323,7 @@
     "copied": "Link copied",
     "perPage": "Rows per page",
     "empty": "No system in the register matches these filters. Remove a filter or change the search.",
+    "invalid": "A filter in this link is not valid, so no systems can be shown.",
     "originalNote": "Names and descriptions are shown as published, in the original language. Policy area is our classification, assigned by rule.",
     "previous": "Previous",
     "next": "Next",
@@ -330,6 +334,8 @@
   "system": {
     "title": "Register entry",
     "articleLabel": "Register entry",
+    "description": "One entry of the Global Algorithm Register: the system, the public body that declared it, its status and the official source.",
+    "metaDescription": "{name}: an entry of {body} ({country}) in the Global Algorithm Register, with its status and official source.",
     "missingId": "No entry was requested. Choose a system from the list.",
     "toList": "All systems",
     "nameEn": "English name given by the source",

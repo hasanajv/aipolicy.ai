@@ -4,9 +4,9 @@
 import { useEffect, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../../lib/api.js';
 import U from '../../../content/hub/ui-register.json';
-import { fill, num, qs, readQuery, writeQuery, flagOf, useSmall, fmtDate } from '../lib.js';
+import { fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, flagOf, useSmall, fmtDate } from '../lib.js';
 
-export { U, apiEnabled, fill, num, qs, readQuery, writeQuery, useSmall, fmtDate };
+export { U, apiEnabled, fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, useSmall, fmtDate };
 export const ROOT = '/intelligence-hub';
 export const AR = `${ROOT}/algorithm-register`;
 export const arUrl = (path) => `${API_BASE}/v1/algorithms${path}`;
@@ -80,7 +80,7 @@ export function longDate(v) {
 /** A date as the source wrote it: shown in ISO form when it is one, otherwise word for word. */
 export const sourceDate = (v) => (/^\d{4}(-\d{2}){0,2}(T.*)?$/.test(String(v ?? '')) ? fmtDate(String(v).slice(0, 10)) : String(v ?? ''));
 export const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return String(url ?? ''); } };
-export const isUrl = (v) => /^https?:\/\//i.test(String(v ?? ''));
+export const isUrl = (v) => safeUrl(v) != null;
 
 /** Loading, offline, error and empty states, in the register's own words. */
 export function ArState({ s, children, empty, emptyText }) {

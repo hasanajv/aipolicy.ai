@@ -37,7 +37,44 @@ function Result({ item }) {
   );
 }
 
+// The two databases that have their own search (the AI Incident Map and the Algorithm Register) are asked directly:
+// the five best matches of each are listed under the site-wide results, with a link to the full list in the database.
+const DBS = [
+  { id: 'incidents', api: (q) => `/v1/incidents/cases?q=${encodeURIComponent(q)}&pageSize=5&facets=0`, all: (q) => `/registry/incident-map/cases/?q=${encodeURIComponent(q)}`, href: (i) => `/registry/incident-map/case/?id=${encodeURIComponent(i.id)}`,
+    title: (i) => i.title, tag: (i) => i.labels?.legal_status, group: (i) => i.status_group, groupLabel: (i) => i.labels?.status_group, meta: (i) => [i.country_name, i.year].filter(Boolean) },
+  { id: 'systems', api: (q) => `/v1/algorithms/systems?q=${encodeURIComponent(q)}&pageSize=5&facets=0`, all: (q) => `/intelligence-hub/algorithm-register/systems/?q=${encodeURIComponent(q)}`, href: (i) => `/intelligence-hub/algorithm-register/system/?id=${encodeURIComponent(i.id)}`,
+    title: (i) => i.name, tag: (i) => i.labels?.kind, meta: (i) => [i.public_body, i.country_name].filter(Boolean) },
+];
+// The marker of an Incident Map status group, as on the map itself (filled circle = established, diamond = alleged or
+// pending, hollow triangle = reported, hollow square = not upheld): the status is always in words beside it.
+function GroupMark({ g }) {
+  const shape = g === 'established' ? <circle cx="6" cy="6" r="4.8" fill="#161A22" />
+    : g === 'alleged_or_pending' ? <path d="M6 1.1L10.9 6L6 10.9L1.1 6Z" fill="#B8801F" stroke="#161A22" stroke-width="1" />
+      : g === 'reported' ? <path d="M6 1.6L10.8 10.4L1.2 10.4Z" fill="#fff" stroke="#161A22" stroke-width="1.4" />
+        : g === 'not_upheld' ? <rect x="1.7" y="1.7" width="8.6" height="8.6" fill="#fff" stroke="#161A22" stroke-width="1" />
+          : null;
+  return shape ? <svg class="gs-mark" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false" style="flex:none;vertical-align:-1px;margin-right:6px;overflow:visible">{shape}</svg> : null;
+}
+function DbGroup({ db, res, q }) {
+  const L = U.databases[db.id];
+  return (
+    <section class="gs-group gs-group--db" data-db={db.id} aria-labelledby={`gs-h-${db.id}`}>
+      <div class="gs-group__head">
+        <h2 class="gs-group__title" id={`gs-h-${db.id}`}>{L.name} <span class="gs-group__n">{res.total}</span></h2>
+        <a class="gs-link" data-db-all href={db.all(q)}>{L.all} →</a>
+      </div>
+      <ul class="gs-list">{res.items.map((i) => (
+        <li class="gs-item" key={i.id}>
+          <p class="gs-item__meta">{db.tag(i) && <span class="gs-tag gs-tag--original_record" data-group={db.group?.(i)} title={db.groupLabel?.(i)}>{db.group && <GroupMark g={db.group(i)} />}{db.tag(i)}</span>}{db.meta(i).map((m) => <span>{m}</span>)}</p>
+          <h3 class="gs-item__title"><a href={db.href(i)}>{db.title(i)}</a></h3>
+        </li>
+      ))}</ul>
+    </section>
+  );
+}
+
 export default function GlobalSearch() {
+  const [dbs, setDbs] = useState({ q: '', done: false, res: {} });
   const [text, setText] = useState('');
   const [f, setF] = useState({ q: '', type: '' });
   const [state, setState] = useState('idle');           // idle | short | loading | done | failed | rate
@@ -52,6 +89,10 @@ export default function GlobalSearch() {
     if (x.q.trim().length < 2) { setData(null); setState(x.q.trim() ? 'short' : 'idle'); return; }
     if (!apiEnabled) return;
     setState('loading');
+    const term = x.q.trim();
+    setDbs((d) => (d.q === term ? d : { q: term, done: false, res: {} }));
+    Promise.all(DBS.map((db) => getJson(db.api(term)).then((r) => [db.id, r.ok && Array.isArray(r.data?.items) && r.data.items.length ? { total: r.data.total ?? r.data.items.length, items: r.data.items.slice(0, 5) } : null]).catch(() => [db.id, null])))
+      .then((list) => { if (n === seq.current) setDbs({ q: term, done: true, res: Object.fromEntries(list) }); });
     const p = new URLSearchParams({ q: x.q.trim() });
     if (x.type) { p.set('type', x.type); p.set('limit', '20'); }
     const r = await getJson(`/v1/search?${p}`);
@@ -98,6 +139,8 @@ export default function GlobalSearch() {
   const groups = (data?.groups ?? []).filter((g) => g.items?.length);
   const counts = data?.counts ?? {};
   const total = data?.total ?? 0;
+  const dbHits = !f.type && dbs.q === f.q.trim() ? DBS.filter((db) => dbs.res[db.id]) : [];
+  const dbWait = !f.type && !(dbs.done && dbs.q === f.q.trim());   // the databases have not answered yet
 
   return (
     <div class="gs-app">
@@ -143,7 +186,8 @@ export default function GlobalSearch() {
         {state === 'rate' && <p class="gs-state">{U.rateLimited}</p>}
         {state === 'failed' && <p class="gs-state">{U.failed} <button type="button" class="gs-link" onClick={() => load(f)}>{U.retry}</button></p>}
 
-        {state === 'done' && total === 0 && (
+        {state === 'done' && total === 0 && dbWait && <p class="gs-state gs-state--busy">{U.loading}</p>}
+        {state === 'done' && total === 0 && !dbWait && !dbHits.length && (
           <div class="gs-state"><p class="gs-state__lead">{fill(U.empty, { q: data.q })}</p><p>{U.emptyHint}</p></div>
         )}
         {state === 'done' && total > 0 && (
@@ -164,8 +208,14 @@ export default function GlobalSearch() {
             <p class="gs-legend">{U.legend}</p>
           </>
         )}
+        {state === 'done' && !!dbHits.length && (
+          <div class="gs-dbs" data-databases>
+            <p class="gs-summary gs-dbs__title">{U.databases.title}</p>
+            {dbHits.map((db) => <DbGroup db={db} res={dbs.res[db.id]} q={f.q.trim()} />)}
+          </div>
+        )}
 
-        {(!apiEnabled || state === 'failed' || state === 'rate' || (state === 'done' && total === 0)) && (
+        {(!apiEnabled || state === 'failed' || state === 'rate' || (state === 'done' && total === 0 && !dbWait && !dbHits.length)) && (
           <nav class="gs-browse" aria-label={U.browseTitle}>
             <h2 class="gs-browse__title">{U.browseTitle}</h2>
             <ul>{U.browse.map((b) => <li><a href={b.href}>{b.label}</a></li>)}</ul>

@@ -74,15 +74,19 @@ export default class ArmPage extends Component {
     const v = this.renderVals();
     // `compact` (opt-in, used by the Research arm): a shorter hero so the block that follows is on the first screen.
     // Layout only — see .arm-c-* in styles/arm-visuals.css. Other arm pages do not pass it and are unchanged.
+    // `compact="slim"` (the Bias Registry arm): slimmer still — a small plate and the figures as one line — so the
+    // panel that follows (the AI Incident Map) is on the first screen. `ctaRed`: the hero button in the brand red.
     const p0 = this.props;
+    const slim = p0.compact === 'slim';
+    const cls = (base) => (p0.compact ? `${base}${slim ? ` ${base}--slim` : ''}` : undefined);
 
     return (
 <Fragment>
-<section class={p0.compact ? 'arm-c-back' : undefined} style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
+<section class={cls('arm-c-back')} style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
   <a href="/services/" style="text-decoration:none; font-size:13.5px; font-weight:700; color:#B23B2E;">← All services</a>
 </section>
 
-<section class={p0.compact ? 'arm-c-hero' : undefined} style="max-width:1440px; margin:0 auto; padding:28px 32px 48px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:40px; align-items:center;">{" "}
+<section class={cls('arm-c-hero')} style="max-width:1440px; margin:0 auto; padding:28px 32px 48px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:40px; align-items:center;">{" "}
   <div>{" "}
     <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">{" "}
       <div style="width:56px; height:56px; border-radius:50%; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; font-family:'Sora', sans-serif; font-weight:800; font-size:19px; flex-shrink:0;">{v.num}</div>{" "}
@@ -91,7 +95,7 @@ export default class ArmPage extends Component {
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.7vw,42px); line-height:1.05; margin:0 0 20px;"><span style="color:#B23B2E;">ai</span>policy{v.armNameRest}</h1>{" "}
     <p style="font-size:15px; line-height:1.6; color:#4A4F5C; max-width:600px; margin:0 0 32px; text-wrap:pretty;">{v.intro}</p>{" "}
     <div style="display:flex; gap:16px; flex-wrap:wrap;">{" "}
-      <a href={v.ctaHrefResolved} style="text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:16px 26px; border-radius:2px; white-space:nowrap; display:inline-block;">{v.ctaLabelResolved}</a>{" "}
+      <a href={v.ctaHrefResolved} class={p0.ctaRed ? 'arm-cta arm-cta--red' : undefined} style="text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:16px 26px; border-radius:2px; white-space:nowrap; display:inline-block;">{v.ctaLabelResolved}</a>{" "}
     </div>{" "}
   </div>{" "}
   <div class="arm-plate" aria-hidden="true" style={`--accent:${v.accentColor ?? "#B23B2E"};`}>{" "}
@@ -146,7 +150,7 @@ export default class ArmPage extends Component {
   </div>
 </section>
 
-<section class={p0.compact ? 'arm-c-stats' : undefined} style="border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8; background:#EFEAE0;">{" "}
+<section class={cls('arm-c-stats')} style="border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8; background:#EFEAE0;">{" "}
   <div style="max-width:1440px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(140px, 100%), 1fr));">{" "}
     {(v.stats ?? []).map((st, $index) => (<Fragment key={$index}>{" "}
       <div style={`padding:26px 24px; border-right:${st?.borderRight ?? ""};`}>{" "}

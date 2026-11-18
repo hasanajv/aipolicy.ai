@@ -1,6 +1,6 @@
 // Live Registry statistics from GET /v1/registry/stats: totals and trends only, never a single report.
-// Renders nothing until the API says the statistics are live (enough reports may be published); the page's
-// labelled sample shapes stay in place until then and are hidden once real figures are shown.
+// Renders nothing until the API says the statistics are live (enough reports may be published). The page no longer
+// carries sample shapes; `replace` (optional) still hides any element a page wants replaced by the real figures.
 import { Component, Fragment } from 'preact';
 import t from '../content/registry-stats.json';
 import { apiEnabled, API_BASE } from '../lib/api.js';

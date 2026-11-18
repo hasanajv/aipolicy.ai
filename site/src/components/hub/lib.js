@@ -65,9 +65,63 @@ export function readQuery() {
   if (typeof location === 'undefined') return {};
   return Object.fromEntries(new URLSearchParams(location.search));
 }
-export function writeQuery(obj) {
+/** Write the view to the address. `push: true` adds a history entry (a discrete change: a filter, a sort, a page), so
+ *  Back returns to the previous view; without it the current entry is replaced (typing). The same address is never added twice. */
+export function writeQuery(obj, { push = false } = {}) {
   const q = new URLSearchParams(Object.entries(obj).filter(([, v]) => v !== '' && v != null && v !== false));
-  history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}`);
+  const url = `${location.pathname}${q.toString() ? `?${q}` : ''}`;
+  if (url === location.pathname + location.search) return;
+  try { history[push ? 'pushState' : 'replaceState'](null, '', url); } catch { /* history not available */ }
+}
+/** Change some parameters of the address and keep the others (several parts of a page may each keep one there). */
+export function patchQuery(patch, { push = false } = {}) {
+  const q = new URLSearchParams(location.search);
+  for (const [k, v] of Object.entries(patch)) { if (v === '' || v == null || v === false) q.delete(k); else q.set(k, v); }
+  const url = `${location.pathname}${q.toString() ? `?${q}` : ''}`;
+  if (url === location.pathname + location.search) return;
+  try { history[push ? 'pushState' : 'replaceState'](null, '', url); } catch { /* history not available */ }
+}
+/** Run `read` once on load and again whenever the visitor goes back or forward, so the page follows the address. */
+export function useQuerySync(read) {
+  useEffect(() => { read(); const h = () => read(); window.addEventListener('popstate', h); return () => window.removeEventListener('popstate', h); }, []);
+}
+/** Two year bounds in the right order: a "from" later than the "to" is swapped, never silently changed to something else. */
+export function orderYears(from, to) { return from && to && Number(from) > Number(to) ? [to, from] : [from, to]; }
+/** The filter sheet of the explorers on phones, as a modal dialog: focus moves in, Tab stays inside, Escape closes,
+ *  the page behind does not scroll, and focus returns to the button that opened it. */
+export function useSheetDialog(open, close, panel) {
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement;
+    const items = () => [...(panel.current?.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? [])].filter((el) => el.offsetParent !== null);
+    const key = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      const l = items(); if (!l.length) { e.preventDefault(); return; }
+      const first = l[0], last = l[l.length - 1], a = document.activeElement;
+      if (!panel.current?.contains(a)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && (a === first || a === panel.current)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', key); document.documentElement.classList.add('rx-noscroll'); panel.current?.focus();
+    return () => { document.removeEventListener('keydown', key); document.documentElement.classList.remove('rx-noscroll'); try { opener?.focus?.(); } catch { /* gone */ } };
+  }, [open]);
+}
+/** Set the page's description (and the one used for link previews) from loaded data. */
+export function setDescription(text) {
+  const t = String(text ?? '').replace(/\s+/g, ' ').trim(); if (!t || typeof document === 'undefined') return;
+  const cut = t.length > 300 ? `${t.slice(0, t.lastIndexOf(' ', 297))}…` : t;
+  for (const [attr, name] of [['name', 'description'], ['property', 'og:description']]) {
+    let m = document.head.querySelector(`meta[${attr}="${name}"]`);
+    if (!m) { m = document.createElement('meta'); m.setAttribute(attr, name); document.head.appendChild(m); }
+    m.setAttribute('content', cut);
+  }
+}
+/** Only http: and https: addresses are ever made into links; anything else is shown as text. */
+export function safeUrl(v) {
+  const s = String(v ?? '').trim();
+  if (!/^https?:\/\//i.test(s)) return null;
+  try { const u = new URL(s); return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : null; } catch { return null; }
 }
 export const qs = (obj) => { const q = new URLSearchParams(Object.entries(obj).filter(([, v]) => v !== '' && v != null)); return q.toString() ? `?${q}` : ''; };
 

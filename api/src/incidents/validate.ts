@@ -2,7 +2,7 @@
 // A row with an error is skipped and reported; a row with warnings only is kept and the warnings are reported.
 // Nothing is guessed: an unknown code is an error (single-value fields) or dropped with a warning (lists).
 import crypto from 'node:crypto';
-import { SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, EVIDENCE_GRADES, SOURCE_TYPES, RELATED_KINDS, CONFIDENCE, statusGroupOf, type EnumMap } from './constants.js';
+import { SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, EVIDENCE_GRADES, SOURCE_TYPES, RELATED_KINDS, CONFIDENCE, statusGroupOf, positionRequired, sanctionCounts, type EnumMap } from './constants.js';
 
 export interface CaseSource { url: string; title: string | null; publisher: string | null; type: string | null; date: string | null; language: string | null; retrieved_at: string | null; http_status: number | null;
   supports: string | null; quote: string | null }
@@ -27,7 +27,8 @@ export const words = (s: string | null | undefined) => (s ?? '').trim().split(/\
 export const ISO_DATE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
 export const httpUrl = (v: unknown): string | null => {
   if (typeof v !== 'string') return null;
-  try { const u = new URL(v.trim()); return u.protocol === 'http:' || u.protocol === 'https:' ? u.toString() : null; } catch { return null; }
+  // http(s) only, and never with a user name or password in it (http://user:pw@host/ would be published as written).
+  try { const u = new URL(v.trim()); return (u.protocol === 'http:' || u.protocol === 'https:') && !u.username && !u.password ? u.toString() : null; } catch { return null; }
 };
 
 const str = (v: unknown): string | null => {
@@ -106,9 +107,10 @@ export function validateCase(raw: unknown, collector: string | null = null): Val
   });
   const related: CaseRelated[] = (Array.isArray(r.related) ? r.related : []).map((x: any) => ({ kind: RELATED_KINDS[str(x?.kind) ?? ''] ? str(x.kind)! : 'other', note: str(x?.note), url: httpUrl(x?.url) })).filter((x) => x.note || x.url);
   const subject_position = str(r.subject_position);
-  if (legal_status && statusGroupOf(legal_status) !== 'established' && !subject_position) warnings.push('subject_position is empty although the matter is not established (specification rule 5)');
-  if (evidence_grade === 'C' && legal_status && legal_status !== 'reported_only') warnings.push(`evidence grade C with legal status ${legal_status}: grade C cases are labelled "reported"`);
+  if (legal_status && positionRequired(statusGroupOf(legal_status)) && !subject_position) warnings.push('subject_position is empty although the matter is not established (specification rule 5)');
+  if (evidence_grade === 'C' && legal_status && legal_status !== 'reported_only') warnings.push(`evidence grade C with legal status ${legal_status}: the status is shown as the press or NGO sources report it`);
   const amount = num(r.sanction_amount);
+  if (amount != null && legal_status && !sanctionCounts(statusGroupOf(legal_status))) warnings.push(`sanction_amount with legal status ${legal_status}: the amount is not listed as a sanction; state the annulled or rejected amount in outcome`);
   if (amount != null && !str(r.sanction_currency)) warnings.push('sanction_amount without sanction_currency');
 
   if (errors.length) return { case: null, errors, warnings };

@@ -2,7 +2,7 @@
 // 50 rows per page. The type is shown only when something more specific than "other" is recorded; the role is shown
 // only when a published record names one; "linked instruments" counts the published records that name the body.
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { T, HUB, useApi, fill, num, countryHref, flagOf, readQuery, writeQuery } from './lib.js';
+import { T, HUB, useApi, fill, num, countryHref, flagOf, readQuery, writeQuery, useQuerySync } from './lib.js';
 import { State, Select, Pager } from './ui.jsx';
 
 const I = T.institutions, C = T.common;
@@ -13,8 +13,9 @@ const text = (v) => (v ?? '').toString().toLowerCase();
 export default function Institutions() {
   const s = useApi('/institutions');
   const [f, setF] = useState({ region: '', country: '', q: '', sort: 'country', dir: 'asc', page: 1 });
-  useEffect(() => { const q = readQuery(); setF((x) => ({ ...x, ...q, page: Number(q.page) || 1 })); }, []);
-  const set = (p) => { const n = { ...f, page: 1, ...p }; setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '', sort: n.sort === 'country' && n.dir === 'asc' ? '' : n.sort, dir: n.dir === 'asc' ? '' : n.dir }); };
+  useQuerySync(() => { const q = readQuery(); setF({ region: '', country: '', q: '', sort: 'country', dir: 'asc', ...q, page: Number(q.page) || 1 }); });
+  // A filter, the sort or the page adds a history entry (Back returns to the previous view); typing in the search does not.
+  const set = (p) => { const n = { ...f, page: 1, ...p }; setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '', sort: n.sort === 'country' && n.dir === 'asc' ? '' : n.sort, dir: n.dir === 'asc' ? '' : n.dir }, { push: !('q' in p) }); };
   const all = s.data?.items ?? [];
   const regions = useMemo(() => [...new Set(all.map((i) => i.region).filter(Boolean))].sort(), [all]);
   const countries = useMemo(() => [...new Map(all.filter((i) => i.country && (!f.region || i.region === f.region)).map((i) => [i.country, i.country_name])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [all, f.region]);

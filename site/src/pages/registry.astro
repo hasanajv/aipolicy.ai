@@ -6,8 +6,6 @@ import RegistryStats from '../components/RegistryStats.jsx';
 import IncidentPanel from '../components/incident/IncidentPanel.jsx';
 import arm from '../content/arms/registry.json';
 import '../styles/arm-visuals.css';
-const heights = [38, 62, 45, 70, 30, 55, 20];
-const v = { sectorBars: heights.map((h, i) => ({ x: 4 + i * 30, y: 105 - h, h, opacity: (0.55 + (h / 70) * 0.45).toFixed(2) })) };
 ---
 <BaseLayout title={"aipolicy Bias Registry — Report AI Bias Anonymously"} description={"A confidential registry for reporting unequal treatment or bias from AI systems, anonymous by default."} active="services">
 <div>
@@ -15,9 +13,10 @@ const v = { sectorBars: heights.map((h, i) => ({ x: 4 + i * 30, y: 105 - h, h, o
 
   
 
-  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
-    <!-- The AI Incident Map (a database of this arm, docs/INCIDENT-MAP.md): one large panel, directly under the hero
-         and its figures. Its numbers are read live from /v1/incidents/dashboard. Nothing else on this page moved. -->
+  <ArmPage client:load compact="slim" ctaRed {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
+    <!-- The AI Incident Map (a database of this arm, docs/INCIDENT-MAP.md): one large panel, directly under the slim
+         hero and its one-line figures, so the whole panel is on the first screen of a laptop. Its numbers are read
+         live from /v1/incidents/dashboard. -->
     <section id="incident-map">
       <IncidentPanel client:load />
     </section>
@@ -46,44 +45,10 @@ const v = { sectorBars: heights.map((h, i) => ({ x: 4 + i * 30, y: 105 - h, h, o
     <p style="font-size:14.5px; line-height:1.6; color:#4A4F5C; margin:0 0 8px; max-width:720px;">Collecting testimony directly is considerably harder than indexing coverage — it requires anonymity that holds, verification that is documented, and an intake process built for people describing something that harmed them. Our <a href="/methodology/">methodology page</a> sets out how we do it and what we will not claim from it.</p>
   </section>
 
-  <RegistryStats client:idle replace="[data-registry-sample]" />
+  <!-- Live statistics: rendered only once the API says they are live (enough reports); nothing is shown before. -->
+  <RegistryStats client:idle />
 
-  <section data-registry-sample style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">
-    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Illustrative preview</div>
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(22px,2.8vw,30px); line-height:1.15; margin:0 0 14px;">The registry, in aggregate.</h2>
-    <p style="font-size:16px; color:#4A4F5C; margin:0 0 12px; max-width:680px;">This is how verified reports will be shown publicly once the registry is live: aggregate patterns only, never at the level of an individual report. Reporting is open now; the public dataset is in development.</p>
-    <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11.5px; color:#4A4F5C; margin:0 0 32px;">Figures below are sample shapes, not live data.</p>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:16px; margin-bottom:16px;">
-      <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:24px;">
-        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#4A4F5C; margin-bottom:18px;">Reports by sector</div>
-        <svg width="100%" height="110" viewBox="0 0 220 110" preserveAspectRatio="xMidYMax meet">
-          {(v.sectorBars ?? []).map((b, $index) => (<Fragment>
-            <rect x={b?.x} y={b?.y} width="20" height={b?.h} fill="#8E2E24" opacity={b?.opacity}></rect>
-          </Fragment>))}
-          <line x1="0" y1="105" x2="220" y2="105" stroke="#DCD6C8" stroke-width="1"></line>
-        </svg>
-      </div>
-      <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:24px; display:flex; flex-direction:column; align-items:center;">
-        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#4A4F5C; margin-bottom:18px; align-self:flex-start;">Severity distribution</div>
-        <svg width="110" height="110" viewBox="0 0 42 42">
-          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#DCD6C8" stroke-width="6"></circle>
-          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#4A9E6E" stroke-width="6" stroke-dasharray="28 72" stroke-dashoffset="0"></circle>
-          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#C98A2E" stroke-width="6" stroke-dasharray="34 66" stroke-dashoffset="-28"></circle>
-          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#8E2E24" stroke-width="6" stroke-dasharray="38 62" stroke-dashoffset="-62"></circle>
-        </svg>
-      </div>
-      <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:24px;">
-        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#4A4F5C; margin-bottom:18px;">Monthly trend</div>
-        <svg width="100%" height="110" viewBox="0 0 220 110" preserveAspectRatio="xMidYMax meet">
-          <polyline points="0,80 30,70 60,74 90,55 120,50 150,38 180,42 220,20" fill="none" stroke="#8E2E24" stroke-width="2.5"></polyline>
-          <line x1="0" y1="105" x2="220" y2="105" stroke="#DCD6C8" stroke-width="1"></line>
-        </svg>
-      </div>
-    </div>
-    <p style="font-size:14px; color:#4A4F5C; margin:0 0 56px;">Shapes above are illustrative pending live data. Full breakdowns by sector, country and time — <a href="/auth/">sign in for subscriber access</a>.</p>
-  </section>
-
-  <section style="max-width:1440px; margin:0 auto; padding:0 32px 120px;">
+  <section style="max-width:1440px; margin:56px auto 0; padding:0 32px 120px;">
     <div class="cta-box" style="background:#161A22; color:#F6F3EC; padding:56px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;">
       <div style="max-width:640px;">
         <div style="font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#E8785A; margin-bottom:14px;">Did an algorithm decide against you?</div>

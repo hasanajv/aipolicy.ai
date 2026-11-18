@@ -1,6 +1,6 @@
 // Global developments: a filterable feed of verified events (also exports the timeline used elsewhere).
 import { useEffect, useState } from 'preact/hooks';
-import { T, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, readQuery, writeQuery, qs, fill } from './lib.js';
+import { T, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, readQuery, writeQuery, useQuerySync, qs, fill } from './lib.js';
 import { State, Pager, Count, Select, VerifyBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 
@@ -33,8 +33,8 @@ export function Timeline({ items, showCountry = true, verify = false }) {
 export default function Developments() {
   const meta = useMeta();
   const [f, setF] = useState({ country: '', region: '', group: '', category: '', sector: '', since: '', until: '', q: '', all: '', page: 1 });
-  useEffect(() => { const q = readQuery(); setF((x) => ({ ...x, ...q, page: Number(q.page) || 1 })); }, []);
-  const set = (p) => { const n = { ...f, page: 1, ...p }; setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '' }); };
+  useQuerySync(() => { const q = readQuery(); setF({ country: '', region: '', group: '', category: '', sector: '', since: '', until: '', q: '', all: '', ...q, page: Number(q.page) || 1 }); });
+  const set = (p) => { const n = { ...f, page: 1, ...p }; setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '' }, { push: true }); };
   const { all, ...rest } = f;
   const s = useApi(`/developments${qs({ ...rest, verified: all ? '' : '1' })}`);
   const hidden = s.data ? s.data.totalUnfiltered - s.data.total : 0;

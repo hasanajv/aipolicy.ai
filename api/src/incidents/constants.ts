@@ -59,20 +59,29 @@ export const LEGAL_STATUSES: EnumMap = {
   regulator_investigation_open: { label: 'Regulator investigation open', definition: 'A regulator has opened an investigation or announced charges. Nothing has been decided.' },
   study_or_audit_finding: { label: 'Study or audit finding', definition: 'A peer-reviewed study, or an analysis the operator itself disclosed, reports the problem. No court or regulator has ruled on it.' },
   reported_only: { label: 'Reported only', definition: 'The case rests on press or civil-society reporting. No court, regulator or official inquiry has made a finding.' },
+  claim_rejected_or_no_violation_found: { label: 'Claim rejected or no violation found', definition: 'A court, tribunal or regulator examined the matter and rejected the claim, found no violation, or found the system compliant.' },
+  decision_annulled: { label: 'Decision annulled', definition: 'An earlier decision, fine or ban against the organisation was annulled or cancelled by a court, and no later ruling has restored it.' },
 };
-export const STATUS_GROUPS: { code: 'established' | 'alleged_or_pending' | 'reported'; label: string; definition: string; statuses: string[] }[] = [
+export type StatusGroupCode = 'established' | 'alleged_or_pending' | 'reported' | 'not_upheld';
+export const STATUS_GROUPS: { code: StatusGroupCode; label: string; definition: string; statuses: string[] }[] = [
   { code: 'established', label: 'Established', definition: 'Decided by a court or regulator, found by an official inquiry, or acknowledged by the organisation itself.',
     statuses: ['final_court_ruling', 'regulator_decision', 'official_inquiry_finding', 'acknowledged_by_operator'] },
   { code: 'alleged_or_pending', label: 'Alleged or pending', definition: 'Under appeal, settled without admission, or not yet decided. These are allegations, not findings.',
     statuses: ['court_ruling_under_appeal', 'regulator_decision_under_appeal', 'settlement_no_admission', 'pending_litigation', 'regulator_investigation_open'] },
   { code: 'reported', label: 'Reported', definition: 'Reported by a study, an audit, the press or civil society. No court or regulator has ruled.',
     statuses: ['study_or_audit_finding', 'reported_only'] },
+  { code: 'not_upheld', label: 'Not upheld', definition: 'The matter was examined and the claim was not upheld, or an earlier decision against the organisation was annulled. Shown so the record is complete: these are not findings of harm.',
+    statuses: ['claim_rejected_or_no_violation_found', 'decision_annulled'] },
 ];
+/** The organisation's position must be recorded for these groups (a matter that is neither established nor decided in the organisation's favour). */
+export const positionRequired = (group: string | null | undefined) => group !== 'established' && group !== 'not_upheld';
+/** A sanction amount is listed as a sanction only outside the group "not upheld": an annulled fine is not a sanction (it is told in the outcome text). */
+export const sanctionCounts = (group: string | null | undefined) => group !== 'not_upheld';
 export const statusGroupOf = (status: string | null | undefined) => STATUS_GROUPS.find((g) => g.statuses.includes(status ?? ''))?.code ?? null;
 export const EVIDENCE_GRADES: EnumMap = {
   A: { label: 'A: official document', definition: 'An official primary document was retrieved: a court judgment or order, a regulator\'s decision or press release, the report of an official inquiry, audit office, ombudsman or parliament, or the operator\'s own published admission.' },
   B: { label: 'B: official act through secondary sources, or a study', definition: 'The official act is established through at least two independent reputable secondary sources (the primary document could not be retrieved), or the case rests on a peer-reviewed study or the operator\'s own disclosed analysis.' },
-  C: { label: 'C: press or civil-society reporting', definition: 'Press or NGO reporting only: at least two independent outlets, or one in-depth investigation with documents. Always labelled "reported".' },
+  C: { label: 'C: press or civil-society reporting', definition: 'Press or NGO reporting only (at least two independent outlets, or one in-depth investigation). The legal status shown is as those sources report it.' },
 };
 export const SOURCE_TYPES: EnumMap = plain({ court_ruling: 'Court ruling', regulator_decision: 'Regulator decision', official_report: 'Official report', legislative_record: 'Legislative record', operator_statement: 'Statement by the operator',
   peer_reviewed_study: 'Peer-reviewed study', press: 'Press', ngo_report: 'NGO report' });
@@ -140,11 +149,11 @@ export const CODEBOOK: [string, string][] = [
   ['Types of harm / Protected grounds / Affected groups', 'What happened to people, on which grounds where the sources state them, and who was affected in the sources\' words.'],
   ['People affected', 'The number as the source states it, with its qualifier (for example "about 26,000 families").'],
   ['Legal status', 'How far the matter has got. Pending and settled matters are allegations; a settlement is not a finding of wrongdoing.'],
-  ['Status group', 'Established (court, regulator, official inquiry, or acknowledged by the operator), alleged or pending, or reported.'],
+  ['Status group', 'Established (court, regulator, official inquiry, or acknowledged by the operator), alleged or pending, reported, or not upheld (the claim was rejected, no violation was found, or an earlier decision was annulled: not a finding of harm).'],
   ['Status as of', 'The date at which our sources establish the legal status.'],
-  ['Outcome / Sanction', 'Fines, compensation, withdrawal of the system or changes of law, as sourced. Amounts are in the currency of the decision and are not converted.'],
-  ['Position of the organisation', 'What the organisation has said, for every case that is not decided by a court or regulator, found by an official inquiry or acknowledged by the operator.'],
-  ['Evidence grade', 'A: an official document was retrieved. B: the official act is established through two independent secondary sources, or the case rests on a study. C: press or civil-society reporting only.'],
+  ['Outcome / Sanction', 'Fines, compensation, withdrawal of the system or changes of law, as sourced. Amounts are in the currency of the decision and are not converted. A fine that was annulled is described in the outcome and is not given as a sanction amount.'],
+  ['Position of the organisation', 'What the organisation has said, for every case that is alleged, pending or reported. Optional where the matter is established or was not upheld.'],
+  ['Evidence grade', 'A: an official document was retrieved. B: the official act is established through two independent secondary sources, or the case rests on a study. C: press or NGO reporting only (at least two independent outlets, or one in-depth investigation); the legal status shown is as those sources report it.'],
   ['Sources', 'Every source of the case with its type, publisher, date and what it establishes. The first source is the strongest.'],
 ];
 
@@ -174,9 +183,10 @@ export const METHODOLOGY = {
     'Private individuals are not named, even where the press names them. The formal name of published litigation may appear. Organisations, public bodies and public officials acting officially are named.',
   ],
   evidence_grades: { intro: 'Every case carries an evidence grade that says what kind of source it rests on.', note: 'Cases below grade C are not included.' },
-  legal_statuses: { intro: 'Every case shows its legal status and the date at which our sources establish it. The statuses fall into three groups.',
+  legal_statuses: { intro: 'Every case shows its legal status and the date at which our sources establish it. The statuses fall into four groups.',
+    not_upheld: 'Some matters were examined and did not end against the organisation: a court, tribunal or regulator rejected the claim, found no violation or found the system compliant, or a court annulled an earlier decision, fine or ban. We include these cases so that the record is complete, and we show them as a group of their own, "Not upheld". They are not findings of harm and are not counted as such. Where a fine was annulled, the amount is mentioned in the outcome of the case and is not listed among the sanctions.',
     note: 'Cases that are alleged or pending are reviewed at regular intervals, because appeals are decided and investigations are closed. A case whose status is older than the review interval is checked again.' },
-  subject_position: 'For every case that is not decided by a court or regulator, found by an official inquiry or acknowledged by the operator, the entry records what the organisation has said, with its source. Where we found no statement, the entry says so: "No public statement found in the sources consulted". We do not invent or paraphrase a position that was not made.',
+  subject_position: 'For every case that is alleged, pending or reported (not decided by a court or regulator, not found by an official inquiry, not acknowledged by the operator), the entry records what the organisation has said, with its source. For a matter that was not upheld the position is shown where the sources give one. Where a position is required and we found no statement, the entry says so: "No public statement found in the sources consulted". We do not invent or paraphrase a position that was not made.',
   publication: 'Nothing is published automatically. Every case is checked by a person against its sources before it appears, and every publication, edit and withdrawal is recorded with the name of the person and the time. A monthly check looks for new decisions on official feeds, tests that every source link still works and flags cases whose status needs a new look; it only prepares work for a person and publishes nothing.',
   corrections: {
     text: 'We correct errors openly. When a published case is corrected, the correction is dated and shown on the case page and in the list of changes, and it says what was changed. When a legal status changes (for example, an appeal is decided), the change is recorded with its source. A case that no longer meets the inclusion rules is withdrawn, and the withdrawal is recorded.',

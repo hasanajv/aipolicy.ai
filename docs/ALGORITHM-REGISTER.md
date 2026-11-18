@@ -35,7 +35,7 @@ of the workbook, as a code: `official_register`, `research_compilation`, `commer
   enums: { status, level, policy_area, function, technology, automation_level, … with labels } }`
 - `GET /dashboard` → `{ data_as_of, next_update, totals: { systems, official_entries, countries, sources, public_bodies },
   by_kind: [{code,label,n}], by_country: [{code,name,n,official}], by_level, by_status, by_policy_area: [{code,label,n,from_source,by_rule}],
-  by_function, by_technology, by_role, by_year: [{year,n}] (+ `undated`), top_sources: [{id,name,kind,country,n}],
+  by_function, by_technology, by_role, by_year: [{year,n}] (+ `undated`, `future`), top_sources: [{id,name,kind,country,n}],
   top_bodies: [{country,name,n}], transparency: { impact_assessment_stated, personal_data_stated, human_oversight_text,
   legal_basis_text, risk_label, developer_stated } (each `{n, pct}`), latest_changes: […] }`
   Optional `?kind=official_register` restricts every figure.
@@ -78,8 +78,8 @@ No field of the contract was renamed. These are clarifications and additions.
 - **`/systems`**: enum filters accept one code or several separated by commas (`status=in_use,pilot`). `body` is the exact
   public body name (case-insensitive). `q` searches name, English name, body, developer and description (word prefixes),
   and also finds an id. Extra parameters: `language=nl`, `withdrawn=exclude|include|only` (default `exclude`), `facets=0`
-  (skip the facet counts, for paging). `sort` is one of `relevance` (default with `q`), `name`, `public_body`, `country` (default
-  without `q`), `status`, `start_date`, `kind`, `source`, `level`, `policy_area`, `function`, `technology`, `updated`, `retrieved`;
+  (skip the facet counts, for paging). `sort` is one of `relevance` (default with `q`), `official` (default without `q`,
+  since 18 November 2026; see below), `name`, `public_body`, `country`, `status`, `start_date`, `kind`, `source`, `level`, `policy_area`, `function`, `technology`, `updated`, `retrieved`;
   `dir=asc|desc`. `pageSize` 1 to 100 (default 25). The response also has `pages`, `sort`, `dir`. An unknown value returns
   `400 { error: "invalid", field }`. Items also carry `role` (the automation level code) and `withdrawn_at`.
 - **Facets**: `facets: { country, kind, level, status, policy_area, function, technology, role, personal_data, impact_assessment, source }`,
@@ -109,8 +109,45 @@ No field of the contract was renamed. These are clarifications and additions.
 - **Withdrawn systems** are kept and can be opened by id; they are left out of totals and lists unless `withdrawn=include|only`.
 - **Downloads**: `/export.csv` (UTF-8 with BOM; a cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe) and `/dataset`
   (the Excel workbook of the current snapshot, written when the snapshot is imported or refreshed).
-- **Caching and limits**: `Cache-Control: public, max-age=300`. Rate limits per client: `/systems` 240 per 10 minutes, `/export.csv`
-  30 per 10 minutes, `/dataset` 20 per hour.
+- **Caching and limits** (changed 18 November 2026): lists and aggregates `Cache-Control: public, max-age=60`; the fixed
+  texts (`/meta`, `/methodology`, `/landscape`, `/coverage`) `max-age=300`; **one system (`/systems/:id`) `no-cache`**, so a
+  hidden entry disappears at once. Rate limits per client: every route together 900 requests per 10 minutes
+  (`429 { error: "rate_limited" }`), and within that `/systems` 240 per 10 minutes, `/export.csv` 30 per 10 minutes,
+  `/dataset` 20 per hour.
+
+### Changes after the audits of 18 November 2026 (what a client can see)
+
+Nothing of the contract was renamed or removed. Additions and corrections:
+
+- **Search ignores accents** (`q` of `/systems` and `/export.csv`, and the `body` filter): `quebec` finds "Québec",
+  `body=ville de quebec` is the body "Ville de Québec". Both sides are folded the same way (SQL function `aip_fold`,
+  migration 037). `q` now also matches the state / region / city.
+- **Sorting follows what is shown.** `sort=country` (and the default order) sorts by the country **name**, not the ISO
+  code. `sort=source` sorts by the source **name**, not its id. `sort=start_date` ("In use since") is a **date sort**: the
+  leading year or ISO date of the source's wording is read (`2021`, `2021-03`, `2021-03-15`; column `start_sort`);
+  anything that cannot be read as a date ("March 2020", empty) comes **last in both directions**.
+- **A page beyond the last one answers the last page** (`page` in the response is the page returned; `total` and `pages`
+  are right), for `/systems` and `/changes`. Use `page`, `pageSize` and `total` of the response for "showing x–y of n".
+- **`by_year` stops at the current year; `future` counts the rest.** A start date in the future (a planned system, or a
+  typing error in the source) is kept in the data and can be filtered (`year_from`), but it is not part of `by_year`.
+  New field `future` (a number) next to `undated`, in `/dashboard`, `/countries/:code` and `/sources/:id`:
+  `sum(by_year.n) + future + undated = totals.systems`. **Frontend: do not plot `future`; state it in a line under the
+  chart if it is not 0.**
+- **A NUL character** in an address or query answers `400 { error: "invalid" }` (it used to be a 500).
+- **The default sort is `official`** (18 November 2026, later the same day). `GET /systems` without `q` and without
+  `sort` returns official register entries first (kind `official_register`), then the other kinds in the order of
+  `/meta` → `kinds`, and inside a kind by country **name**, then by system name. The response says `sort: "official"`
+  (it used to say `country`). `sort=official` can also be asked for; `dir=desc` reverses the order of the kinds only.
+  With `q` the default is still `relevance`. `sort=country` is unchanged and still available.
+- **Names sort under their first letter or digit.** `sort=name`, `sort=public_body` and the name used as the second
+  key of every other sort ignore leading punctuation, quotes, brackets, dashes and spaces (`"Laura": …`, `[System 1]`,
+  `(…)`, `- …` no longer come before A), and ignore capitals and accents (`aip_fold`). Only the order changes; the
+  names are returned as the source wrote them.
+- **An unknown enum value answers 400**, as this document always said: `status=nope` used to answer `200` with no
+  results, because only the form of the value was checked. Now every enum filter of `/systems` and `/export.csv`
+  (`kind`, `level`, `status`, `policy_area`, `function`, `technology`, `role`, `personal_data`, `impact_assessment`)
+  accepts only the codes of `/meta` (for `role`: the codes of `enums.automation_level`); anything else, also inside a
+  comma list, answers `400 { error: "invalid", field }`. An empty value is still "no filter".
 
 ## Backend: where things are (17 November 2026)
 
@@ -143,8 +180,30 @@ flagged, not removed. The build was compared row by row with the Python merge: 9
   cleared (recorded as a change). The retrieval time is not a change.
 - **Failures.** A source that cannot be retrieved, that is closed by robots.txt, or that returns fewer than half the rows the
   register holds for it, keeps its rows untouched; the error is stored on the source (`last_refresh_status: failed`,
-  `last_refresh_error`) and in the run.
-- **Snapshots.** Every refresh records a snapshot: `2026-12`, or `2026-12-r2` for a second refresh in the same month.
+  `last_refresh_error`) and in the run. The same holds when enough rows come back but fewer than half of the register's
+  entries are **found again** among them (the source changed its ids or its format): that used to be accepted as
+  "everything withdrawn, everything new". The rule applies to a source with at least 4 live entries; below that a share
+  means nothing, and a real replacement of one or two entries goes through.
+- **Sources that re-key every edition.** New York City and Connecticut publish a yearly list with the year in the entry's
+  id. Their adapters declare `rekeys`: an entry whose id is unknown is recognised by its public body and name (when
+  exactly one entry of the register and one row of the download share them) and **keeps its register id**; it is a
+  "changed" row if a field differs, otherwise nothing is recorded. Entries that cannot be matched one to one are new
+  and withdrawn as before. The match rule above does not apply to these two sources.
+- **A hidden entry stays hidden under a new id.** When a new row has the same public body and name as a hidden row of
+  the same source, it arrives hidden with the same reason; the run report (`sources[].hidden_carried`, a warning in the
+  log) and the entry's administration log say so. If it is a different system after all, unhide it in the panel.
+- **Snapshots.** A refresh in which at least one source was refreshed records a snapshot: `2026-12`, or `2026-12-r2` for a
+  second refresh in the same month. A refresh in which **every source failed records none**: `data_as_of`, the snapshot
+  and the public list of changes do not move, the run is "failed" with `snapshot: null`, and the sources it did not touch
+  keep their status. The snapshot row is written in the same transaction as the first refreshed source, so a crash
+  cannot leave an empty snapshot behind.
+- **Runs.** One waiting or running refresh only (`algo_runs_open_idx`, migration 037): "Run refresh now" pressed twice
+  queues one run. The 90-minute job lock is pushed forward while a run works; a run left "running" is taken up again
+  only once it is older than the lock. A scheduled refresh that **failed** is tried again once a day while the catch-up
+  window is open. The window now crosses a month end (schedule on day 28). `npm run register:refresh` holds the same
+  lock as the worker job (a dry run needs none).
+- **Downloads** are cut off at the size limit while they are read (80 MB by default), not after. Only public addresses
+  are fetched (see `docs/INCIDENT-MAP.md`, Monthly check).
 - **Archive.** Raw files as downloaded, the run log and the Excel export, under `HUB_STORAGE_DIR/algorithm-register/<snapshot>/`
   (rows in `algo_files`). Back up the storage volume, as for the Hub's archive.
 - **Politeness.** User-Agent `aipolicy-research/1.0 (public-sector algorithm register)`; robots.txt honoured (including a
@@ -221,3 +280,8 @@ Admin → Intelligence Hub → Algorithm Register (`/admin/api/intel/register`, 
 
 The shared monthly schedule of the three databases is in Admin → Settings → Databases: updates
 (`/admin/api/automation/databases`, admin only).
+
+Added 18 November 2026: the admin list of systems searches without regard to accents; **Switch refresh off** asks for
+confirmation and says what happens to the source's entries; the result is confirmed by name. Tests of the audit
+findings: `api/test/audit-register.test.ts`. Migration `037_database_audit_fixes.sql` adds `algo_systems.search_fold`
+and `start_sort` (generated columns), the function `aip_fold` and the index `algo_runs_open_idx`.

@@ -161,5 +161,8 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 
 /* Weekly newsletter sign-up buttons: the brand red (footer on every page, and the news sign-up box). */
 .nl-subscribe:hover, .nl-subscribe:focus-visible { background:#8E2E24 !important; }
+/* a 44 px tap area around the 34 px button: nothing visible changes */
+.nl-subscribe { position:relative; }
+.nl-subscribe::after { content:''; position:absolute; inset:-5px 0; }
 .np-signup__form .np-btn--ink { background:#B23B2E; border-color:#B23B2E; color:#F6F3EC; }
 .np-signup__form .np-btn--ink:hover { background:#8E2E24; border-color:#8E2E24; }

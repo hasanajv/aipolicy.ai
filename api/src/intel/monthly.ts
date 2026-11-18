@@ -70,6 +70,19 @@ export function scheduledPeriod(now: Date, s: MonthlySettings): string | null {
   const t = triggerOf(now, s).getTime();
   return now.getTime() >= t && now.getTime() < t + s.catchupDays * 864e5 ? previousPeriod(now) : null;
 }
+/**
+ * For the two databases that follow the Hub's schedule (the Algorithm Register and the Incident Map): the trigger
+ * moment whose catch-up window `now` is in, or null. Unlike scheduledPeriod it also looks at LAST month's trigger, so
+ * a schedule late in the month (day 28 with three catch-up days) keeps its whole window across the month end.
+ */
+export function openTrigger(now: Date, s: MonthlySettings): Date | null {
+  if (!s.enabled) return null;
+  for (const back of [0, 1]) {
+    const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - back, s.day, s.hour, 0, 0));
+    if (now.getTime() >= t.getTime() && now.getTime() < t.getTime() + s.catchupDays * 864e5) return t;
+  }
+  return null;
+}
 /** The next trigger moment after `now`. */
 export function nextScheduled(now: Date, s: MonthlySettings): Date | null {
   if (!s.enabled) return null;

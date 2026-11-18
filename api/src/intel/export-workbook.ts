@@ -445,7 +445,7 @@ export async function buildDataset(db: Db, opts: { scope: Scope; run?: RunRef | 
 
 // ---------------------------------------------------------------- writing
 /** Text that starts like a formula is stored as text, so a cell can never run as a formula in Excel (as in admin/excel.ts). */
-const safe = (v: unknown) => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
+const safe = (v: unknown) => (typeof v === 'string' && /^\s*[=+\-@]/.test(v) ? `'${v}` : v);
 const cell = (v: unknown): unknown => (v == null ? null : Array.isArray(v) ? v.join('; ') : v instanceof Date ? v.toISOString() : typeof v === 'object' ? JSON.stringify(v) : typeof v === 'string' ? safe(v.length > 32000 ? `${v.slice(0, 32000)}…` : v) : v);
 const pct = (a: number, b: number) => (b ? `${a} of ${b}` : `${a} of 0`);
 

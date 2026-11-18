@@ -62,7 +62,7 @@ const sampleStories = DESK.map(([kind, jurisdictions, topics, significance, head
   if (status === 'published') {
     // Keep the sample edition on today's date, whatever the time of day.
     const t = new Date(hoursAgo(h)), start = new Date(); start.setUTCHours(0, 5 + k * 7, 0, 0);
-    Object.assign(base, { published_at: (t < start ? start : t).toISOString(), decided_by: 'Lea Rossi' });
+    Object.assign(base, { published_at: (t < start ? start : t).toISOString(), decided_by: 'Demo editor' });
   }
   if (status === 'rejected') Object.assign(base, { rejected_by_ai: true, reject_reason: REJ[flag] });
   return base;
@@ -141,7 +141,7 @@ const JOBS = [
   ['reverify', 'Policy database: re-check official pages', 'Sundays, 04:15 UTC', 80, { checked: 14, unchanged: 13, changed: 1 }],
   ['briefing', 'Weekly Briefing: draft', 'Mondays, 05:45 UTC', 6, { grounding_ok: true, notified: 1 }],
   ['send', 'Weekly Briefing: send approved issues', 'Every minute (approved issues only)', 0.02, { sent: 0 }],
-  ['pulse', 'Registry pulse: fortnightly figures', 'Every other Monday, 06:00 UTC', 300, { live: false, total: 0 }],
+  ['pulse', 'Bias Registry pulse: fortnightly figures', 'Every other Monday, 06:00 UTC', 300, { live: false, total: 0 }],
   ['retention', 'Retention schedule', 'Daily, 03:30 UTC', 8, { reportsRedacted: 0, articleTextsDeleted: 212 }],
 ].map(([name, label, schedule, h, stats]) => ({ name, label, schedule, paused: false, last: { started_at: hoursAgo(h), finished_at: hoursAgo(h - 0.01), ok: true, stats, error: null } }));
 const SOURCES = REGISTER.sources.map((s) => ({ newsroom_url: s.newsroom ?? null, items_today: 0, stories_30d: 0, language: s.language ?? 'en', id: s.id, name: s.name, homepage: s.homepage, kind: s.kind, category: s.category, region: s.region, country: s.country ?? null, tier: s.tier, purpose: s.purpose ?? 'news', active: s.active !== false, discover: !!s.discover, feed_url: s.feed ?? null, last_fetched_at: null, last_status: null, last_error: null, items_7d: 0, health: s.active === false ? 'off' : 'unverified' }));

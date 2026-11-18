@@ -2,7 +2,8 @@
 //
 // Roles mirror the Bias Reports: an analyst reviews, edits and publishes like an admin. Three things are admin only,
 // as in the study plan: publishing a case although its checklist has open items ("Publish anyway", logged), deleting
-// a case, and removing a public correction. Every change writes the case's own audit trail (im_history) and the
+// a case, removing a public correction, saving an edit that would leave a PUBLISHED case with a newly open checklist
+// item ("Save anyway", logged), and unpublishing several cases at once. Every change writes the case's own audit trail (im_history) and the
 // panel's activity log; every change the public can see on a published case writes the public list of changes.
 // The monthly check is never run in the web request: it is queued (im_runs) and the worker carries it out.
 import { Hono } from 'hono';
@@ -14,9 +15,11 @@ import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, SOURCE_TYPES, RELATED_KINDS, CONFIDENCE, STATES, STATUS_GROUPS, FIELD_LABELS,
   adminMeta, countryName, labelOf } from '../incidents/constants.js';
 import { EDITABLE_FIELDS, PUBLIC_FIELDS, EditorialError, addChange, addHistory, checklist, diffFields, ensureFeeds, incidentSettings, setIncidentSettings, iso, loadCase, moveCase, publishCase, replaceSources, replaceTimeline, setFields,
-  sourceContent, eventContent, reachable, type FieldDiff } from '../incidents/store.js';
+  sourceContent, eventContent, reachable, caseAfter, guardPublished, type FieldDiff, type CheckItem } from '../incidents/store.js';
+import { hit } from '../ratelimit.js';
+import { publicHttpUrl } from '../news/web.js';
 import { ISO_DATE, httpUrl, publicId, slugOf } from '../incidents/validate.js';
-import { INCIDENTS_JOB, RUN_COLS, queueRun, shapeRun, type RunRow } from '../incidents/monthly.js';
+import { INCIDENTS_JOB, RUN_COLS, queueRun, shapeRun, checkCaseLinks, type RunRow } from '../incidents/monthly.js';
 import { publicCase } from '../routes/incidents.js';
 
 const ID = /^IM-[0-9A-F]{4,12}$/;
@@ -39,6 +42,9 @@ const fieldsSchema = z.object({
 }).strict();
 const sourceSchema = z.object({ url: z.string().trim().max(2000), title: str(600), publisher: str(300), type: codeOf(SOURCE_TYPES), date: isoDate, language: str(12), supports: str(1200), quote: str(1200) }).strict();
 const eventSchema = z.object({ date: isoDate, event: z.string().trim().min(1).max(1200), source: z.number().int().min(0).max(200).nullable().optional() }).strict();
+/** A feed is fetched by the worker from inside our network: its address must be a public one (no localhost, no private or link-local address). */
+const feedUrl = (v: unknown): string | null => { const u = httpUrl(v); return u && publicHttpUrl(u) ? u : null; };
+const NOT_PUBLIC = 'A feed needs a name and a public web address (not localhost or an internal address).';
 const NO_LEGAL_STATUS = 'The legal status is changed with its own action, which asks for the source of the new status.';
 
 export function incidentsAdmin(deps: Deps) {
@@ -101,7 +107,7 @@ export function incidentsAdmin(deps: Deps) {
       worker: { last_tick: iso(worker?.at), last_ok_tick: iso(worker?.ok_at), job_paused: paused },
       current: open ? shapeRun(open, true) : null, last_run: last ? shapeRun(last, true) : null, runs: runs.map((r) => { const { log: _l, feeds: _f, ...rest } = shapeRun(r); return rest; }),
       recent: recent.map((r) => ({ ...r, at: iso(r.at) })), files: files.map((f) => ({ ...f, created_at: iso(f.created_at) })),
-      can: { publish: true, publish_anyway: isAdmin(c), delete: isAdmin(c) },
+      can: { publish: true, publish_anyway: isAdmin(c), save_anyway: isAdmin(c), bulk_unpublish: isAdmin(c), delete: isAdmin(c) },
     });
   });
   app.get('/meta', (c) => c.json(meta()));
@@ -134,7 +140,7 @@ export function incidentsAdmin(deps: Deps) {
     if (q.attention === '1') where.push(ATTENTION);
     if (q.held === '1') where.push('c.hold_reason IS NOT NULL');
     const text = q.q?.trim().slice(0, 120);
-    if (text) { const like = p(likeOf(text)); where.push(`(c.title ILIKE ${like} OR c.deployer ILIKE ${like} OR c.case_name ILIKE ${like} OR c.key ILIKE ${like} OR c.id = upper(${p(text)}))`); }
+    if (text) { const like = p(likeOf(text)); where.push(`(aip_fold(c.title) ILIKE aip_fold(${like}) OR aip_fold(c.deployer) ILIKE aip_fold(${like}) OR aip_fold(c.case_name) ILIKE aip_fold(${like}) OR c.key ILIKE ${like} OR c.id = upper(${p(text)}))`); }
     const page = Math.max(1, Math.min(10_000, Number(q.page) || 1));
     const sorts: Record<string, string> = { updated: 'c.updated_at DESC', date: 'c.date_key DESC NULLS LAST', title: 'lower(c.title)', country: 'c.country, lower(c.title)', status: 'c.legal_status, lower(c.title)', grade: 'c.evidence_grade, lower(c.title)',
       state: 'c.state, lower(c.title)' };
@@ -149,6 +155,7 @@ export function incidentsAdmin(deps: Deps) {
     return c.json({ total, page, pageSize: PAGE, items: rows.map((r) => ({ ...r, country_name: countryName(r.country), published_at: iso(r.published_at), updated_at: iso(r.updated_at), edited_at: iso(r.edited_at),
         review_note: r.review_note ? String(r.review_note).slice(0, 240) : null,
         labels: { legal_status: labelOf(LEGAL_STATUSES, r.legal_status), status_group: STATUS_GROUPS.find((g) => g.code === r.status_group)?.label ?? null, sector: labelOf(SECTORS, r.sector) } })),
+      can: { publish_anyway: isAdmin(c), bulk_unpublish: isAdmin(c) },
       counts: { by_state: Object.fromEntries(states.map((s) => [s.state, s.n])), attention, held: (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM im_cases WHERE hold_reason IS NOT NULL`)).rows[0]!.n }, countries: countries.map((x) => ({ code: x.code, name: countryName(x.code), n: x.n })) });
   });
 
@@ -186,7 +193,7 @@ export function incidentsAdmin(deps: Deps) {
   // ---------------------------------------------------------------- one case
   app.get('/cases/:id', async (c) => {
     const item = ID.test(c.req.param('id')) ? await full(c.req.param('id')) : null;
-    return item ? c.json({ ...item, can: { publish: true, publish_anyway: isAdmin(c), delete: isAdmin(c) && !item.first_published_at } }) : c.json({ error: 'not_found' }, 404);
+    return item ? c.json({ ...item, can: { publish: true, publish_anyway: isAdmin(c), save_anyway: isAdmin(c), delete: isAdmin(c) && !item.first_published_at } }) : c.json({ error: 'not_found' }, 404);
   });
   /** "Preview as public": the exact shape the public API would return for this case, whatever its state. */
   app.get('/cases/:id/preview', async (c) => {
@@ -194,18 +201,27 @@ export function incidentsAdmin(deps: Deps) {
     return item ? c.json(item) : c.json({ error: 'not_found' }, 404);
   });
 
-  /** Edit any field, the sources and the timeline. On a published case a public change is listed publicly. */
+  /**
+   * Edit any field, the sources and the timeline. On a published case a public change is listed publicly, and an edit
+   * that would open a checklist item (the sources emptied, the summary emptied, the organisation's position removed
+   * from a matter that is not established …) is refused with 409 "checklist_would_open": the case would stay public
+   * without satisfying the rule it was published under. An admin may send `anyway: true`; that is logged.
+   */
+  const overrideNote = (open: CheckItem[]) => `Saved although the checklist of this published case now has open items: ${open.map((x) => x.text).join(' | ')}`;
   app.put('/cases/:id', async (c) => {
     const raw = await body(c);
-    if (raw?.fields && 'legal_status' in raw.fields) return c.json({ error: 'use_status_change', message: NO_LEGAL_STATUS }, 400);
-    const b = z.object({ fields: fieldsSchema.optional(), sources: z.array(sourceSchema).max(60).optional(), timeline: z.array(eventSchema).max(80).optional(), public_note: z.string().trim().max(600).optional() }).strict().safeParse(raw);
+    if (raw == null || typeof raw !== 'object' || Array.isArray(raw) || (raw.fields !== undefined && (raw.fields == null || typeof raw.fields !== 'object' || Array.isArray(raw.fields)))) return c.json({ error: 'invalid', fields: ['fields'] }, 400);
+    if (raw.fields && 'legal_status' in raw.fields) return c.json({ error: 'use_status_change', message: NO_LEGAL_STATUS }, 400);
+    const b = z.object({ fields: fieldsSchema.optional(), sources: z.array(sourceSchema).max(60).optional(), timeline: z.array(eventSchema).max(80).optional(), public_note: z.string().trim().max(600).optional(), anyway: z.boolean().optional() }).strict().safeParse(raw);
     if (!b.success) return c.json({ error: 'invalid', fields: [...new Set(b.error.issues.map((i) => i.path.slice(0, 2).join('.')))] }, 400);
-    const cur = await loadCase(db, c.req.param('id'));
-    if (!cur || !ID.test(c.req.param('id'))) return c.json({ error: 'not_found' }, 404);
+    const cur = ID.test(c.req.param('id')) ? await loadCase(db, c.req.param('id')) : null;
+    if (!cur) return c.json({ error: 'not_found' }, 404);
     const s = c.get('staff');
     const patch: Record<string, unknown> = { ...(b.data.fields ?? {}) };
     if (patch.status_source_url) { const u = httpUrl(patch.status_source_url); if (!u) return c.json({ error: 'invalid', fields: ['fields.status_source_url'] }, 400); patch.status_source_url = u; }
-    if (patch.key && patch.key !== cur.key && (await db.query(`SELECT 1 FROM im_cases WHERE key = $1 AND id <> $2`, [patch.key, cur.id])).rows.length) return c.json({ error: 'key_taken' }, 409);
+    // The key is the collector's stable slug: the import finds the case by it. Changing it would make the next import add the case a second time.
+    if (patch.key !== undefined && patch.key !== cur.key) return c.json({ error: 'key_immutable', message: 'The key of a case cannot be changed after it is created: the import recognises the case by it.' }, 400);
+    delete patch.key;
     for (const r of (patch.related as any[] | undefined) ?? []) { if (r.url) { r.url = httpUrl(r.url); if (!r.url) return c.json({ error: 'invalid', fields: ['fields.related'] }, 400); } r.note = r.note ?? null; r.url = r.url ?? null; }
     let sources: any[] | undefined;
     if (b.data.sources) {
@@ -219,25 +235,35 @@ export function incidentsAdmin(deps: Deps) {
     if (tlChanged) diff.push({ field: 'timeline', from: cur.timeline.map((t: any) => `${t.date ?? ''} ${t.event}`.trim()), to: b.data.timeline!.map((t) => `${t.date ?? ''} ${t.event}`.trim()) });
     if (!diff.length) return c.json({ ok: true, changed: [] });
     const changed = diff.map((d) => d.field);
-    await db.transaction(async (tx) => {
-      const edited = [...new Set([...(cur.edited_fields ?? []), ...changed])];
-      const values = Object.fromEntries(diff.filter((d) => d.field !== 'sources' && d.field !== 'timeline').map((d) => [d.field, d.to]));
-      await tx.query(`UPDATE im_cases SET edited_fields = $2::text[], edited_at = now(), edited_by = $3, updated_at = now() WHERE id = $1`, [cur.id, edited, s.name]);
-      await setFields(tx, cur.id, values);
-      if (srcChanged) await replaceSources(tx, cur.id, sources!);
-      if (tlChanged) await replaceTimeline(tx, cur.id, b.data.timeline!.map((t) => ({ date: t.date ?? null, event: t.event, source: t.source ?? null })));
-      await addHistory(tx, cur.id, s.name, 'edited', diff, b.data.public_note ?? null);
-      const pub = changed.filter((f) => PUBLIC_FIELDS.includes(f));
-      if (cur.state === 'published' && pub.length) await addChange(tx, cur.id, 'updated', b.data.public_note || `Updated: ${pub.map((f) => (FIELD_LABELS[f] ?? f).toLowerCase()).join(', ')}.`, s.name);
-    });
-    await audit(deps, s, cur.state === 'published' ? 'edited a published case of the AI Incident Map' : 'edited a case of the AI Incident Map', cur.id, { fields: changed });
-    return c.json({ ok: true, changed });
+    const values = Object.fromEntries(diff.filter((d) => d.field !== 'sources' && d.field !== 'timeline').map((d) => [d.field, d.to]));
+    let overridden: CheckItem[] = [], state = cur.state as string;
+    try {
+      await db.transaction(async (tx) => {
+        // The row as it is NOW, locked: the checklist of the resulting case is judged before anything is written.
+        await tx.query(`SELECT 1 FROM im_cases WHERE id = $1 FOR UPDATE`, [cur.id]);
+        const now = await loadCase(tx, cur.id);
+        if (!now) throw new EditorialError('not_found', 404);
+        state = now.state;
+        overridden = guardPublished(now, caseAfter(now, values, srcChanged ? sources : undefined), { anyway: b.data.anyway, canOverride: isAdmin(c) });
+        const edited = [...new Set([...(cur.edited_fields ?? []), ...changed])];
+        await tx.query(`UPDATE im_cases SET edited_fields = $2::text[], edited_at = now(), edited_by = $3, updated_at = now() WHERE id = $1`, [cur.id, edited, s.name]);
+        await setFields(tx, cur.id, values);
+        if (srcChanged) await replaceSources(tx, cur.id, sources!);
+        if (tlChanged) await replaceTimeline(tx, cur.id, b.data.timeline!.map((t) => ({ date: t.date ?? null, event: t.event, source: t.source ?? null })));
+        await addHistory(tx, cur.id, s.name, overridden.length ? 'edited_anyway' : 'edited', diff, [b.data.public_note, overridden.length ? overrideNote(overridden) : null].filter(Boolean).join(' — ') || null);
+        const pub = changed.filter((f) => PUBLIC_FIELDS.includes(f));
+        if (state === 'published' && pub.length) await addChange(tx, cur.id, 'updated', b.data.public_note || `Updated: ${pub.map((f) => (FIELD_LABELS[f] ?? f).toLowerCase()).join(', ')}.`, s.name);
+      });
+    } catch (e) { return fail(c, e); }
+    await audit(deps, s, overridden.length ? 'edited a published case of the AI Incident Map although its checklist now has open items' : state === 'published' ? 'edited a published case of the AI Incident Map' : 'edited a case of the AI Incident Map', cur.id,
+      { fields: changed, ...(overridden.length ? { open: overridden.map((x) => x.text) } : {}) });
+    return c.json({ ok: true, changed, ...(overridden.length ? { open: overridden.map((x) => x.text) } : {}) });
   });
 
-  /** Change (or confirm) the legal status. Always asks for the source that establishes it; on a published case the change is public. */
+  /** Change (or confirm) the legal status. Always asks for the source that establishes it; on a published case the change is public (and judged against the checklist like any edit). */
   app.post('/cases/:id/status', async (c) => {
     const b = z.object({ legal_status: z.string().refine((v) => v in LEGAL_STATUSES), status_as_of: z.string().trim().regex(ISO_DATE), source_url: z.string().trim().min(8).max(2000), source_title: str(600), source_publisher: str(300),
-      source_type: codeOf(SOURCE_TYPES), source_date: isoDate, note: z.string().trim().max(600).optional(), subject_position: str(4000), outcome: str(4000) }).strict().safeParse(await body(c));
+      source_type: codeOf(SOURCE_TYPES), source_date: isoDate, note: z.string().trim().max(600).optional(), subject_position: str(4000), outcome: str(4000), anyway: z.boolean().optional() }).strict().safeParse(await body(c));
     if (!b.success) return c.json({ error: 'invalid', fields: b.error.issues.map((i) => i.path.join('.')) }, 400);
     const url = httpUrl(b.data.source_url);
     if (!url) return c.json({ error: 'invalid', fields: ['source_url'], message: 'The source of the new status must be a web address.' }, 400);
@@ -250,22 +276,47 @@ export function incidentsAdmin(deps: Deps) {
     if (b.data.outcome !== undefined) patch.outcome = b.data.outcome;
     const diff = diffFields(cur, patch);
     const newSource = !cur.sources.some((x: any) => x.url === url);
-    await db.transaction(async (tx) => {
-      await setFields(tx, cur.id, patch, 'status_review_due = false');
-      const edited = [...new Set([...(cur.edited_fields ?? []), ...diff.map((d) => d.field), ...(newSource ? ['sources'] : [])])];
-      await tx.query(`UPDATE im_cases SET edited_fields = $2::text[], edited_at = now(), edited_by = $3 WHERE id = $1`, [cur.id, edited, s.name]);
-      if (newSource) {
-        await replaceSources(tx, cur.id, [...cur.sources, { url, title: b.data.source_title ?? null, publisher: b.data.source_publisher ?? null, type: b.data.source_type ?? null, date: b.data.source_date ?? b.data.status_as_of, language: null,
-          supports: `Establishes the legal status: ${LEGAL_STATUSES[b.data.legal_status]!.label}.`, quote: null, retrieved_at: new Date().toISOString(), http_status: null }]);
-        diff.push({ field: 'sources', from: `${cur.sources.length} sources`, to: `${cur.sources.length + 1} sources (added ${url})` });
-      }
-      await addHistory(tx, cur.id, s.name, changedStatus ? 'status_changed' : 'status_confirmed', diff, b.data.note ?? null);
-      if (cur.state === 'published' && changedStatus) await addChange(tx, cur.id, 'status_changed',
-        `Legal status changed from "${labelOf(LEGAL_STATUSES, cur.legal_status) ?? 'not set'}" to "${LEGAL_STATUSES[b.data.legal_status]!.label}" (as of ${b.data.status_as_of}).${b.data.note ? ` ${b.data.note}` : ''}`, s.name);
-      else if (cur.state === 'published' && diff.length) await addChange(tx, cur.id, 'updated', b.data.note || `Legal status confirmed as of ${b.data.status_as_of}.`, s.name);
-    });
-    await audit(deps, s, changedStatus ? 'changed the legal status of a case in the AI Incident Map' : 'confirmed the legal status of a case in the AI Incident Map', cur.id, { from: cur.legal_status, to: b.data.legal_status, source: url });
-    return c.json({ ok: true, changed: changedStatus });
+    const added = { url, title: b.data.source_title ?? null, publisher: b.data.source_publisher ?? null, type: b.data.source_type ?? null, date: b.data.source_date ?? b.data.status_as_of, language: null,
+      supports: `Establishes the legal status: ${LEGAL_STATUSES[b.data.legal_status]!.label}.`, quote: null, retrieved_at: new Date().toISOString(), http_status: null };
+    let overridden: CheckItem[] = [], state = cur.state as string;
+    try {
+      await db.transaction(async (tx) => {
+        await tx.query(`SELECT 1 FROM im_cases WHERE id = $1 FOR UPDATE`, [cur.id]);
+        const now = await loadCase(tx, cur.id);
+        if (!now) throw new EditorialError('not_found', 404);
+        state = now.state;
+        overridden = guardPublished(now, caseAfter(now, patch, newSource ? [...now.sources, added] : undefined), { anyway: b.data.anyway, canOverride: isAdmin(c) });
+        await setFields(tx, cur.id, patch, 'status_review_due = false');
+        const edited = [...new Set([...(cur.edited_fields ?? []), ...diff.map((d) => d.field), ...(newSource ? ['sources'] : [])])];
+        await tx.query(`UPDATE im_cases SET edited_fields = $2::text[], edited_at = now(), edited_by = $3 WHERE id = $1`, [cur.id, edited, s.name]);
+        if (newSource) {
+          await replaceSources(tx, cur.id, [...cur.sources, added]);
+          diff.push({ field: 'sources', from: `${cur.sources.length} sources`, to: `${cur.sources.length + 1} sources (added ${url})` });
+        }
+        await addHistory(tx, cur.id, s.name, changedStatus ? 'status_changed' : 'status_confirmed', diff, [b.data.note, overridden.length ? overrideNote(overridden) : null].filter(Boolean).join(' — ') || null);
+        if (state === 'published' && changedStatus) await addChange(tx, cur.id, 'status_changed',
+          `Legal status changed from "${labelOf(LEGAL_STATUSES, cur.legal_status) ?? 'not set'}" to "${LEGAL_STATUSES[b.data.legal_status]!.label}" (as of ${b.data.status_as_of}).${b.data.note ? ` ${b.data.note}` : ''}`, s.name);
+        else if (state === 'published' && diff.length) await addChange(tx, cur.id, 'updated', b.data.note || `Legal status confirmed as of ${b.data.status_as_of}.`, s.name);
+      });
+    } catch (e) { return fail(c, e); }
+    await audit(deps, s, changedStatus ? 'changed the legal status of a case in the AI Incident Map' : 'confirmed the legal status of a case in the AI Incident Map', cur.id,
+      { from: cur.legal_status, to: b.data.legal_status, source: url, ...(overridden.length ? { open: overridden.map((x) => x.text), anyway: true } : {}) });
+    return c.json({ ok: true, changed: changedStatus, ...(overridden.length ? { open: overridden.map((x) => x.text) } : {}) });
+  });
+
+  /**
+   * "Check links now": open every source of this case once (politely, public addresses only) and record whether it
+   * opens. For a case made by hand, or one whose sources were replaced, this is how "a source that opens" gets known
+   * without waiting for the monthly check. It changes nothing else, and nothing public except the link result.
+   */
+  app.post('/cases/:id/check-links', async (c) => {
+    const cur = await exists(c.req.param('id'));
+    if (!cur) return c.json({ error: 'not_found' }, 404);
+    if (!(await hit(db, deps.cfg.hashSecret, 'im-check-links', String(c.get('staff').id ?? c.get('staff').name), 30, 10))) return c.json({ error: 'rate_limited', message: 'Too many link checks in a short time. Wait a few minutes.' }, 429);
+    const r = await checkCaseLinks(db, cur.id, { fetcher: deps.newsFetcher, ...(deps.cfg.env === 'test' ? { gapMs: 0 } : {}) }, c.get('staff').name);
+    await audit(deps, c.get('staff'), 'checked the links of a case of the AI Incident Map', cur.id, { ok: r.ok, broken: r.broken, unknown: r.unknown });
+    const item = await full(cur.id);
+    return c.json({ ...r, sources: item?.sources ?? [], checklist: item?.checklist ?? [], checklist_open: item?.checklist_open ?? 0 });
   });
 
   /** A public correction note. */
@@ -328,13 +379,19 @@ export function incidentsAdmin(deps: Deps) {
       } catch (e) { return fail(c, e); }
     });
   }
-  /** Bulk actions on the list. `dry: true` answers what would happen, for the confirmation that lists what becomes public. */
+  /**
+   * Bulk actions on the list. `dry: true` answers what would happen, for the confirmation that lists what becomes public
+   * (or, for "unpublish", what leaves the public site). Unpublishing several cases at once is for an admin only and
+   * asks for a reason: it is the way back from a mistaken mass publication (for example an import with a preview flag).
+   */
   app.post('/cases/bulk', async (c) => {
-    const b = z.object({ ids: z.array(z.string().regex(ID)).min(1).max(100), action: z.enum(['publish', 'reject', 'reopen']), dry: z.boolean().optional(), anyway: z.boolean().optional(), reason: z.string().trim().max(1500).optional() })
+    const b = z.object({ ids: z.array(z.string().regex(ID)).min(1).max(100), action: z.enum(['publish', 'reject', 'reopen', 'unpublish']), dry: z.boolean().optional(), anyway: z.boolean().optional(), reason: z.string().trim().max(1500).optional() })
       .strict().safeParse(await body(c));
     if (!b.success) return c.json({ error: 'invalid' }, 400);
-    if (b.data.action === 'reject' && !b.data.dry && !(b.data.reason && b.data.reason.length >= 5)) return c.json({ error: 'reason_required' }, 400);
+    if (b.data.action === 'unpublish' && !isAdmin(c)) return c.json({ error: 'not_allowed', message: 'Only an admin can unpublish several cases at once.' }, 403);
+    if ((b.data.action === 'reject' || b.data.action === 'unpublish') && !b.data.dry && !(b.data.reason && b.data.reason.length >= 5)) return c.json({ error: 'reason_required' }, 400);
     const s = c.get('staff'), override = isAdmin(c);
+    const target = { reject: 'rejected', reopen: 'in_review', unpublish: 'unpublished' } as const;
     const results: { id: string; title: string | null; deployer?: string | null; legal_status?: string | null; state: string | null; ok: boolean; open: string[]; error?: string }[] = [];
     for (const id of [...new Set(b.data.ids)]) {
       const cur = await loadCase(db, id);
@@ -347,39 +404,45 @@ export function incidentsAdmin(deps: Deps) {
         if (!b.data.dry) await db.transaction((tx) => publishCase(tx, id, { by: s.name, anyway: b.data.anyway, canOverride: override }));
         results.push({ ...base, ok: true, open, state: b.data.dry ? base.state : 'published' });
       } else {
+        const to = target[b.data.action];
         try {
-          if (!b.data.dry) await db.transaction((tx) => moveCase(tx, id, b.data.action === 'reject' ? 'rejected' : 'in_review', { by: s.name, reason: b.data.reason ?? null }));
-          else if (cur.state === 'published') throw new EditorialError('wrong_state');
-          results.push({ ...base, ok: true, open: [], state: b.data.dry ? base.state : b.data.action === 'reject' ? 'rejected' : 'in_review' });
+          if (to === 'unpublished' ? cur.state !== 'published' : cur.state === 'published') throw new EditorialError('wrong_state');
+          if (!b.data.dry) await db.transaction((tx) => moveCase(tx, id, to, { by: s.name, reason: b.data.reason ?? null }));
+          results.push({ ...base, ok: true, open: [], state: b.data.dry ? base.state : to });
         } catch (e) { results.push({ ...base, ok: false, open: [], error: e instanceof EditorialError ? e.code : 'failed' }); }
       }
     }
     const done = results.filter((r) => r.ok);
-    if (!b.data.dry && done.length) await audit(deps, s, `${b.data.action === 'publish' ? 'published' : b.data.action === 'reject' ? 'rejected' : 'reopened'} ${done.length} cases of the AI Incident Map`, done.map((r) => r.id).join(', ').slice(0, 400),
-      { ids: done.map((r) => r.id), anyway: !!b.data.anyway });
+    const verb = { publish: 'published', reject: 'rejected', reopen: 'reopened', unpublish: 'unpublished' }[b.data.action];
+    if (!b.data.dry && done.length) await audit(deps, s, `${verb} ${done.length} cases of the AI Incident Map`, done.map((r) => r.id).join(', ').slice(0, 400),
+      { ids: done.map((r) => r.id), anyway: !!b.data.anyway, ...(b.data.reason ? { reason: b.data.reason } : {}) });
     return c.json({ dry: !!b.data.dry, action: b.data.action, done: done.length, skipped: results.length - done.length, results, can_override: override });
   });
   /** Apply (or set aside) what a later snapshot of the researchers changed on a published case. A person decides, never the import. */
   app.post('/cases/:id/import-pending', async (c) => {
-    const b = z.object({ action: z.enum(['apply', 'dismiss']) }).strict().safeParse(await body(c));
+    const b = z.object({ action: z.enum(['apply', 'dismiss']), anyway: z.boolean().optional() }).strict().safeParse(await body(c));
     if (!b.success) return c.json({ error: 'invalid' }, 400);
     const cur = ID.test(c.req.param('id')) ? await loadCase(db, c.req.param('id')) : null;
     if (!cur) return c.json({ error: 'not_found' }, 404);
     const p = cur.import_pending;
     if (!p) return c.json({ error: 'nothing_pending' }, 409);
     const s = c.get('staff');
-    await db.transaction(async (tx) => {
+    let overridden: CheckItem[] = [];
+    try { await db.transaction(async (tx) => {
       if (b.data.action === 'apply') {
+        // Applying the researchers' version is an edit of a published case like any other: it must not open the checklist.
+        overridden = guardPublished(cur, caseAfter(cur, p.values ?? {}, p.sources ?? undefined), { anyway: b.data.anyway, canOverride: isAdmin(c) });
         await setFields(tx, cur.id, p.values ?? {});
         if (p.sources) await replaceSources(tx, cur.id, p.sources);
         if (p.timeline) await replaceTimeline(tx, cur.id, p.timeline);
-        await addHistory(tx, cur.id, s.name, 'edited', p.fields ?? [], `Applied the researchers' snapshot ${p.snapshot}.`);
+        await addHistory(tx, cur.id, s.name, overridden.length ? 'edited_anyway' : 'edited', p.fields ?? [], `Applied the researchers' snapshot ${p.snapshot}.${overridden.length ? ` ${overrideNote(overridden)}` : ''}`);
         const fields = (p.fields ?? []).map((f: FieldDiff) => f.field);
         if (cur.state === 'published') await addChange(tx, cur.id, fields.includes('legal_status') ? 'status_changed' : 'updated', `Updated: ${fields.map((f: string) => (FIELD_LABELS[f] ?? f).toLowerCase()).join(', ')}.`, s.name);
       } else await addHistory(tx, cur.id, s.name, 'note', [], `Set aside the differences of the researchers' snapshot ${p.snapshot}.`);
       await tx.query(`UPDATE im_cases SET import_pending = NULL WHERE id = $1`, [cur.id]);
-    });
-    await audit(deps, s, b.data.action === 'apply' ? 'applied a snapshot update to a published case of the AI Incident Map' : 'set aside a snapshot update of the AI Incident Map', cur.id);
+    }); } catch (e) { return fail(c, e); }
+    await audit(deps, s, b.data.action === 'apply' ? 'applied a snapshot update to a published case of the AI Incident Map' : 'set aside a snapshot update of the AI Incident Map', cur.id,
+      overridden.length ? { open: overridden.map((x) => x.text), anyway: true } : undefined);
     return c.json({ ok: true });
   });
   /** Clear a flag of the monthly check once a person has looked. */
@@ -441,8 +504,8 @@ export function incidentsAdmin(deps: Deps) {
     language: str(12), enabled: z.boolean().optional(), disabled_reason: str(600) }).strict();
   app.post('/feeds', async (c) => {
     const b = feedSchema.safeParse(await body(c));
-    const url = b.success ? httpUrl(b.data.url) : null;
-    if (!b.success || !url) return c.json({ error: 'invalid', message: 'A feed needs a name and a web address.' }, 400);
+    const url = b.success ? feedUrl(b.data.url) : null;
+    if (!b.success || !url) return c.json({ error: 'invalid', message: NOT_PUBLIC }, 400);
     let id = slugOf(`${b.data.country ?? 'int'}-${b.data.name}`).slice(0, 56) || 'feed';
     for (let n = 2; (await db.query(`SELECT 1 FROM im_feeds WHERE id = $1`, [id])).rows.length; n++) id = `${id.replace(/-\d+$/, '')}-${n}`;
     if ((await db.query(`SELECT 1 FROM im_feeds WHERE url = $1`, [url])).rows.length) return c.json({ error: 'already_there' }, 409);
@@ -456,8 +519,8 @@ export function incidentsAdmin(deps: Deps) {
     if (!b.success) return c.json({ error: 'invalid' }, 400);
     const cur = (await db.query<any>(`SELECT * FROM im_feeds WHERE id = $1`, [c.req.param('id')])).rows[0];
     if (!cur) return c.json({ error: 'not_found' }, 404);
-    const url = b.data.url !== undefined ? httpUrl(b.data.url) : cur.url;
-    if (!url) return c.json({ error: 'invalid' }, 400);
+    const url = b.data.url !== undefined ? feedUrl(b.data.url) : cur.url;
+    if (!url) return c.json({ error: 'invalid', message: NOT_PUBLIC }, 400);
     const next = { ...cur, ...b.data, url };
     await db.query(`UPDATE im_feeds SET name = $2, publisher = $3, url = $4, kind = $5, country = $6, language = $7, enabled = $8, disabled_reason = $9 WHERE id = $1`,
       [cur.id, next.name, next.publisher ?? null, url, next.kind, next.country ?? null, next.language ?? null, next.enabled, next.enabled ? null : next.disabled_reason ?? cur.disabled_reason ?? `Switched off by ${c.get('staff').name}.`]);
@@ -482,6 +545,6 @@ export function incidentsAdmin(deps: Deps) {
 }
 // Kept in one place so a test can assert that every route answers 401 without a session.
 export const INCIDENT_ADMIN_ROUTES: [string, string][] = [['GET', ''], ['GET', '/meta'], ['POST', '/run'], ['GET', '/runs/1'], ['GET', '/cases'], ['POST', '/cases'], ['GET', '/cases/IM-000000'], ['GET', '/cases/IM-000000/preview'],
-  ['PUT', '/cases/IM-000000'], ['POST', '/cases/IM-000000/status'], ['POST', '/cases/IM-000000/corrections'], ['DELETE', '/cases/IM-000000/corrections/1'], ['POST', '/cases/IM-000000/notes'], ['POST', '/cases/IM-000000/publish'],
+  ['PUT', '/cases/IM-000000'], ['POST', '/cases/IM-000000/status'], ['POST', '/cases/IM-000000/check-links'], ['POST', '/cases/IM-000000/corrections'], ['DELETE', '/cases/IM-000000/corrections/1'], ['POST', '/cases/IM-000000/notes'], ['POST', '/cases/IM-000000/publish'],
   ['POST', '/cases/IM-000000/unpublish'], ['POST', '/cases/IM-000000/reject'], ['POST', '/cases/IM-000000/reopen'], ['POST', '/cases/IM-000000/to-candidate'], ['POST', '/cases/bulk'], ['POST', '/cases/IM-000000/import-pending'],
   ['POST', '/cases/IM-000000/flags'], ['DELETE', '/cases/IM-000000'], ['GET', '/candidates'], ['POST', '/candidates/decide'], ['GET', '/feeds'], ['POST', '/feeds'], ['PUT', '/feeds/x'], ['DELETE', '/feeds/x'], ['PUT', '/settings']];

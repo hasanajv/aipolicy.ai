@@ -17,6 +17,7 @@ export default function Register() {
   const { data: d, loading, reload } = useLoad('/intel/register');
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [switchOff, setSwitchOff] = useState(null);   // the source whose automatic refresh is about to be switched off
   const [changesOf, setChangesOf] = useState(null);
   const [runLog, setRunLog] = useState(null);
   if (loading && !d) return <div class="card"><Loading rows={8} /></div>;
@@ -36,9 +37,12 @@ export default function Register() {
   };
   const shown = live ?? last;
   const toggleSource = async (x) => {
-    const r = await api('PUT', `/intel/register/sources/${x.id}`, { refresh_enabled: !x.refresh_enabled });
-    if (!r.ok) return toast(r.data?.message || errText(r), 'bad');
-    toast(x.refresh_enabled ? 'Automatic refresh switched off: the source is carried forward' : 'Automatic refresh switched on');
+    const off = x.refresh_enabled !== false;
+    setBusy(true);
+    const r = await api('PUT', `/intel/register/sources/${x.id}`, { refresh_enabled: !off });
+    setBusy(false);
+    if (!r.ok) return toast(`Nothing was changed. ${r.data?.message || errText(r)}`, 'bad');
+    toast(off ? `Automatic refresh switched off for “${x.name}”. Its entries stay public and are carried forward.` : `Automatic refresh switched on for “${x.name}”. The next monthly refresh downloads it again.`);
     reload();
   };
   const openLog = async (id) => { const r = await api('GET', `/intel/register/runs/${id}`); if (r.ok) setRunLog(r.data); else toast(errText(r), 'bad'); };
@@ -106,7 +110,7 @@ export default function Register() {
               <td>{x.mode === 'automatic' && x.refresh_enabled === false ? <span class="pill pill--new">Automatic: switched off</span> : <Pill map={MODE} v={x.mode} />}</td>
               <td>{x.last_refreshed ? <>{fmtDateTime(x.last_refreshed)}<div class="muted" style="font-size:12px">{ago(x.last_refreshed)}</div></> : '—'}</td>
               <td><Pill map={SRC} v={x.status} />{x.error && <div class="err-text" style="font-size:12px; max-width:320px">{x.error}</div>}</td>
-              <td style="text-align:right; white-space:nowrap">{x.mode === 'automatic' && <Button size="sm" onClick={() => toggleSource(x)}>{x.refresh_enabled === false ? 'Switch refresh on' : 'Switch refresh off'}</Button>}</td>
+              <td style="text-align:right; white-space:nowrap">{x.mode === 'automatic' && <Button size="sm" onClick={() => (x.refresh_enabled === false ? toggleSource(x) : setSwitchOff(x))}>{x.refresh_enabled === false ? 'Switch refresh on' : 'Switch refresh off'}</Button>}</td>
             </tr>)}</tbody></table></div></section>
 
       <RegisterSystems onChange={reload} />
@@ -126,6 +130,12 @@ export default function Register() {
       <Dialog wide open={!!runLog} title={runLog ? `Run log${runLog.snapshot ? `: snapshot ${runLog.snapshot}` : ''}` : ''} onClose={() => setRunLog(null)} footer={<Button variant="primary" onClick={() => setRunLog(null)}>Close</Button>}>
         {runLog && <div style="font-size:12.5px; max-height:420px; overflow:auto">{runLog.error && <div class="err-text">{runLog.error}</div>}{runLog.log.length === 0 && <span class="muted">This run has no log lines{runLog.status === 'queued' ? ' yet: it is waiting for the worker' : ''}.</span>}
           {runLog.log.map((l) => <div class={l.level === 'error' ? 'err-text' : 'muted'}>{fmtDateTime(l.at)} · {l.message}</div>)}</div>}
+      </Dialog>
+ <Dialog open={!!switchOff} title="Switch the automatic refresh of this source off?" onClose={() => setSwitchOff(null)}
+        footer={<><Button variant="ghost" onClick={() => setSwitchOff(null)}>Cancel</Button><Button variant="red" loading={busy} onClick={async () => { await toggleSource(switchOff); setSwitchOff(null); }}>Switch refresh off</Button></>}>
+        {switchOff && <div class="stack" style="gap:10px"><p style="margin:0"><strong>{switchOff.name}</strong> ({num(switchOff.rows)} {switchOff.rows === 1 ? 'entry' : 'entries'})</p>
+          <p style="margin:0">The monthly refresh will no longer download this source. Its entries stay public exactly as they are today and are carried forward from month to month: new, changed and withdrawn systems of this source are no longer noticed until you switch the refresh on again.</p>
+          <p class="muted" style="margin:0; font-size:13px">The switch is recorded in the activity log with your name.</p></div>}
       </Dialog>
       <Dialog open={confirm} title="Run the refresh now?" onClose={() => setConfirm(false)}
         footer={<><Button variant="ghost" onClick={() => setConfirm(false)}>Cancel</Button><Button variant="primary" loading={busy} onClick={run}>Queue the refresh</Button></>}>

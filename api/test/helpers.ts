@@ -1,10 +1,17 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import type { Db } from '../src/db.js';
 import { migrate } from '../src/migrate.js';
 import { loadConfig } from '../src/config.js';
 import { createApp, type Deps } from '../src/app.js';
 import type { Mail } from '../src/mailer.js';
+
+// Nothing a test stores may land in the real api/storage: every test process gets its own storage folder, unless the
+// test file (or the caller) has already chosen one.
+if (!process.env.HUB_STORAGE_DIR) process.env.HUB_STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'aipolicy-test-storage-'));
 
 function pgliteDb(pg: PGlite): Db {
   const db: Db = {

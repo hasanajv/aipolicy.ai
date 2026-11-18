@@ -68,3 +68,9 @@
   .gs-btn { height: 52px; padding: 0 26px; }
   .gs-item__title { font-size: 19px; }
 }
+
+/* Matches in the two databases that have their own search (AI Incident Map, Algorithm Register). */
+.gs-dbs { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--rule, #DCD6C8); }
+.gs-dbs__title { font-weight: 700; color: var(--ink); margin: 0; }
+.gs-dbs .gs-group:first-of-type { margin-top: 18px; }
+.gs a.gs-link { display: inline-block; text-decoration: none; }

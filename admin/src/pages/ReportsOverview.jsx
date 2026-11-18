@@ -38,7 +38,7 @@ export default function ReportsOverview() {
   ];
   return (
     <div class="stack" style="gap:18px">
-      <PageHeader title="Overview" sub="Where the Registry’s work stands and what the reports are about. Click any bar to open those reports in the case queue." />
+      <PageHeader title="Overview" sub="Where the Bias Registry’s work stands and what the reports are about. Click any bar to open those reports in the case queue." />
       <div class="grid grid--4">
         <a class="card card__pad stat stat--link" href="#/reports?view=open"><span>Open cases</span><strong>{data.open}</strong></a>
         <a class="card card__pad stat stat--link" href="#/reports?view=high"><span>High priority (7+)</span><strong class={data.high ? 'is-red' : ''}>{data.high}</strong></a>

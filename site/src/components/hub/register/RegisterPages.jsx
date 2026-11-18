@@ -2,24 +2,26 @@
 // Changes and Methodology. Each reads its own endpoint of /v1/algorithms; tables scroll inside their own container.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../../../styles/hub-records.css';
-import { U, AR, useAr, useArMeta, fill, num, pct, pct1, pctText, longDate, readQuery, writeQuery, qs, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, kindList, isBlank, isUrl, hostOf, ArState } from './lib.jsx';
+import { U, AR, useAr, useArMeta, safeUrl, fill, num, pct, pct1, pctText, longDate, readQuery, writeQuery, qs, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, kindList, isBlank, isUrl, hostOf, ArState } from './lib.jsx';
+import { patchQuery, useQuerySync } from '../lib.js';
 import { Bars } from './RegisterDashboard.jsx';
 
 const C = U.common;
 const list = (d) => (Array.isArray(d) ? d : d?.items ?? []);
-const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> {C.opensNew}</span></a>;
-function Linked({ text }) {
+const Ext = ({ href, children }) => (safeUrl(href) == null ? <span>{children}</span> : <a href={safeUrl(href)} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> {C.opensNew}</span></a>);
+function Linked({ text, plain = false }) {
   const parts = String(text ?? '').split(/(https?:\/\/[^\s<>"')\]]+)/g);
-  return <>{parts.map((p, i) => (i % 2 ? <Ext href={p.replace(/[.,;]+$/, '')}>{hostOf(p)}</Ext> : p))}</>;
+  // `plain`: the same words without links (inside a <summary>, which must not hold another control).
+  return <>{parts.map((p, i) => (i % 2 ? (plain ? hostOf(p) : <Ext href={p.replace(/[.,;]+$/, '')}>{hostOf(p)}</Ext>) : p))}</>;
 }
 /** A long note from the research files: the first lines, the rest behind "More". Nothing is cut from the text. */
 function Clamp({ text, max = 200 }) {
   const t = String(text ?? '');
   if (t.length <= max + 60) return <Linked text={t} />;
   const cut = t.lastIndexOf(' ', max);
-  return <details class="ar-clamp"><summary><span class="ar-clamp__lead"><Linked text={t.slice(0, cut)} />…</span> <span class="ar-clamp__more">{C.more}</span></summary><p><Linked text={t} /></p></details>;
+  return <details class="ar-clamp"><summary><span class="ar-clamp__lead"><Linked text={t.slice(0, cut)} plain />…</span> <span class="ar-clamp__more">{C.more}</span></summary><p><Linked text={t} /></p></details>;
 }
-const Scroll = ({ label, children, cls = '' }) => <div class={`ar-tablewrap ${cls}`} tabindex="0" role="region" aria-label={label}>{children}</div>;
+const Scroll = ({ label, children, cls = '' }) => <div class={`ar-tablewrap ${cls}`} tabindex="0" role="group" aria-label={label}>{children}</div>;
 
 // ------------------------------------------------------------------------------------------------ countries
 function Countries() {
@@ -196,7 +198,11 @@ function CoverageTable({ rows, meta }) {
 }
 function Landscape() {
   const a = useAr('/landscape'), b = useAr('/coverage'), meta = useArMeta();
-  const [res, setRes] = useState(''), [q, setQ] = useState('');
+  const [res, setResState] = useState(''), [q, setQState] = useState('');
+  // The coverage filter is kept in the address (?result=&place=), like the filters of the other list pages.
+  useQuerySync(() => { const u = readQuery(); setResState(u.result ?? ''); setQState(u.place ?? ''); });
+  const setRes = (v) => { setResState(v); patchQuery({ result: v }, { push: true }); };
+  const setQ = (v) => { setQState(v); patchQuery({ place: v.trim() }); };
   const regs = list(a.data).slice().sort((x, y) => String(x.country).localeCompare(String(y.country)) || String(x.name).localeCompare(String(y.name)));
   const cov = list(b.data);
   const results = useMemo(() => { const m = new Map(); for (const r of cov) m.set(resultOf(r), (m.get(resultOf(r)) ?? 0) + 1); return [...m]; }, [b.data]);

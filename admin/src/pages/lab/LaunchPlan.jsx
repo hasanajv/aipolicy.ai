@@ -45,7 +45,27 @@ function showPreviewFrame(url, size) {
   const done = () => { wrap.remove(); document.removeEventListener('keydown', esc); };
   const esc = (ev) => { if (ev.key === 'Escape') done(); };
   close.onclick = done; document.addEventListener('keydown', esc);
-  bar.appendChild(close); wrap.appendChild(bar); wrap.appendChild(frame); document.body.appendChild(wrap); close.focus();
+  bar.appendChild(close); wrap.appendChild(bar); document.body.appendChild(wrap); close.focus();
+  // The preview page (preview.html) is added to the published demo by a separate step. A copy of the demo without it
+  // would show the sign-in screen or a "not found" page in the frame, so the page is checked first and, when it is
+  // not there, the overlay says so.
+  previewAvailable(url).then((ok) => {
+    if (!wrap.isConnected) return;
+    if (ok) { wrap.appendChild(frame); return; }
+    const note = document.createElement('div');
+    note.setAttribute('role', 'status'); note.setAttribute('data-preview-missing', '');
+    note.style.cssText = 'margin:auto;max-width:460px;background:#F6F3EC;color:#161A22;padding:26px 28px;font:500 15px/1.55 Sora,sans-serif;border-left:4px solid #B23B2E';
+    note.innerHTML = '<strong style="display:block;font-size:16px;margin-bottom:6px">The respondent preview is not included in this copy of the demo</strong>The study itself is unchanged. In the live admin panel this button opens the study as a respondent sees it.';
+    wrap.appendChild(note);
+  });
+}
+async function previewAvailable(url) {
+  try {
+    const res = await fetch(String(url).split('?')[0], { cache: 'no-store' });
+    if (!res.ok) return false;
+    const html = await res.text();
+    return html.includes('__aipolicyDemoPreview');   // the preview page's own script; the admin shell does not have it
+  } catch { return false; }
 }
 
 export function LaunchPlan({ e, me, reload, saved, onEditLanguage }) {

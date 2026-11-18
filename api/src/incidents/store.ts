@@ -5,7 +5,7 @@
 // that changes a case writes a line to im_history with who did it; every change the public can see on a published
 // case writes a line to im_changes.
 import type { Db } from '../db.js';
-import { TEXT_FIELDS, ARRAY_FIELDS, NUMBER_FIELDS, REQUIRED_FIELDS, FIELD_LABELS, LEGAL_STATUSES, FEED_SEEDS, DEFAULT_SETTINGS, statusGroupOf, labelOf, type IncidentSettings } from './constants.js';
+import { TEXT_FIELDS, ARRAY_FIELDS, NUMBER_FIELDS, REQUIRED_FIELDS, FIELD_LABELS, LEGAL_STATUSES, FEED_SEEDS, DEFAULT_SETTINGS, statusGroupOf, positionRequired, labelOf, type IncidentSettings } from './constants.js';
 import { words, type CaseEvent, type CaseSource } from './validate.js';
 
 export const PUBLISHED = `c.state = 'published'`;
@@ -44,8 +44,9 @@ export async function addHistory(db: Db, caseId: string, actor: string, action: 
   const short = (v: unknown) => (typeof v === 'string' && v.length > 1500 ? `${v.slice(0, 1500)} […]` : v);
   await db.query(`INSERT INTO im_history (case_id, actor, action, fields, note) VALUES ($1,$2,$3,$4::jsonb,$5)`, [caseId, actor, action, JSON.stringify(fields.map((f) => ({ field: f.field, from: short(f.from), to: short(f.to) }))), note]);
 }
-export async function addChange(db: Db, caseId: string, change: 'added' | 'updated' | 'status_changed' | 'corrected' | 'withdrawn', note: string | null, by: string) {
-  await db.query(`INSERT INTO im_changes (case_id, change, note, created_by) VALUES ($1,$2,$3,$4)`, [caseId, change, note, by]);
+/** `baseline`: an "added" line written when the IMPORT publishes a case: part of the first dataset, left out of the public list of changes by default. */
+export async function addChange(db: Db, caseId: string, change: 'added' | 'updated' | 'status_changed' | 'corrected' | 'withdrawn', note: string | null, by: string, baseline = false) {
+  await db.query(`INSERT INTO im_changes (case_id, change, note, created_by, baseline) VALUES ($1,$2,$3,$4,$5)`, [caseId, change, note, by, baseline]);
   await db.query(`UPDATE im_cases SET public_updated_at = now() WHERE id = $1`, [caseId]);
 }
 
@@ -69,16 +70,25 @@ export const sourceContent = (s: any): Omit<CaseSource, 'http_status' | 'retriev
   supports: s.supports ?? null, quote: s.quote ?? null });
 export const eventContent = (t: any): CaseEvent => ({ date: t.date ?? null, event: t.event, source: t.source ?? t.source_index ?? null });
 
+/**
+ * The sources a case will have after its list is replaced: the link health of an address that stays is kept, a new
+ * address starts with what the caller knows (normally nothing). Pure, so an edit can be judged before it is written.
+ */
+export function mergedSources(old: any[], next: Partial<CaseSource>[]): any[] {
+  const byUrl = new Map(old.map((s) => [s.url, s]));
+  return next.map((s, position) => {
+    const o = byUrl.get(s.url!);
+    return { position, url: s.url, title: s.title ?? null, publisher: s.publisher ?? null, type: s.type ?? null, date: s.date ?? null, language: s.language ?? null, retrieved_at: s.retrieved_at ?? o?.retrieved_at ?? null,
+      supports: s.supports ?? null, quote: s.quote ?? null, http_status: o?.last_checked ? o.http_status : s.http_status ?? o?.http_status ?? null, last_checked: o?.last_checked ?? null, ok: o?.ok ?? null, check_note: o?.check_note ?? null };
+  });
+}
 /** Replace the sources of a case. The link health of an address that stays is kept. */
 export async function replaceSources(db: Db, id: string, sources: Partial<CaseSource>[]) {
-  const old = new Map((await sourcesOf(db, id)).map((s) => [s.url, s]));
+  const merged = mergedSources(await sourcesOf(db, id), sources);
   await db.query(`DELETE FROM im_sources WHERE case_id = $1`, [id]);
-  let position = 0;
-  for (const s of sources) {
-    const o = old.get(s.url!);
+  for (const s of merged) {
     await db.query(`INSERT INTO im_sources (case_id, position, url, title, publisher, type, date, language, retrieved_at, supports, quote, http_status, last_checked, ok, check_note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
-      [id, position++, s.url, s.title ?? null, s.publisher ?? null, s.type ?? null, s.date ?? null, s.language ?? null, s.retrieved_at ?? o?.retrieved_at ?? null, s.supports ?? null, s.quote ?? null,
-        o?.last_checked ? o.http_status : s.http_status ?? o?.http_status ?? null, o?.last_checked ?? null, o?.ok ?? null, o?.check_note ?? null]);
+      [id, s.position, s.url, s.title, s.publisher, s.type, s.date, s.language, s.retrieved_at, s.supports, s.quote, s.http_status, s.last_checked, s.ok, s.check_note]);
   }
   await db.query(`UPDATE im_cases c SET dead_primary_source = coalesce((SELECT s.ok = false FROM im_sources s WHERE s.case_id = c.id ORDER BY s.position LIMIT 1), false) WHERE c.id = $1`, [id]);
 }
@@ -97,7 +107,8 @@ export async function loadCase(db: Db, id: string) {
 }
 
 // ---------------------------------------------------------------- the pre-publication checklist
-export interface CheckItem { id: string; ok: boolean; text: string; hint?: string }
+/** `warn`: an item that is worth a look but never blocks a publication or an edit (ok stays true). */
+export interface CheckItem { id: string; ok: boolean; text: string; hint?: string; warn?: boolean }
 /** Reachable as far as we know: the monthly check found it, or (not checked yet) the collector retrieved it. */
 export const reachable = (s: { ok: boolean | null; http_status: number | null; last_checked?: unknown }) => s.ok === true || (s.ok == null && s.http_status != null && s.http_status >= 200 && s.http_status < 400);
 /**
@@ -116,20 +127,53 @@ export function checklist(c: any): CheckItem[] {
     { id: 'status_source', ok: !!c.status_source_url && sources.some((s) => s.url === c.status_source_url),
       text: c.status_source_url && sources.some((s) => s.url === c.status_source_url) ? 'The legal status has a source' : 'The legal status has no source among the sources of the case',
       hint: 'Choose the source that establishes the legal status (normally the court or regulator document).' },
-    { id: 'subject_position', ok: group === 'established' || !!c.subject_position?.trim(),
-      text: group === 'established' ? 'Decided or acknowledged: the organisation\'s position is not required' : c.subject_position?.trim() ? 'The organisation\'s position is recorded' : 'The organisation\'s position is missing',
-      hint: 'For a matter that is not established, record what the organisation said, or "No public statement found in the sources consulted".' },
+    { id: 'subject_position', ok: !positionRequired(group) || !!c.subject_position?.trim(),
+      text: group === 'established' ? 'Decided or acknowledged: the organisation\'s position is not required' : group === 'not_upheld' ? 'Not upheld: the organisation\'s position is optional' : c.subject_position?.trim() ? 'The organisation\'s position is recorded' : 'The organisation\'s position is missing',
+      hint: 'For a matter that is alleged, pending or reported, record what the organisation said, or "No public statement found in the sources consulted".' },
     { id: 'summary', ok: n >= 15 && n <= 125, text: n < 15 ? `The summary is very short (${n} words)` : n > 125 ? `The summary has ${n} words (about 110 at most)` : `The summary has ${n} words`,
       hint: 'About 110 words at most, neutral, in our own words.' },
     { id: 'title', ok: !!c.title && c.title.length <= 90, text: !c.title ? 'There is no title' : c.title.length > 90 ? `The title has ${c.title.length} characters (90 at most)` : 'The title fits' },
   ];
   if (c.hold_reason?.trim()) items.push({ id: 'hold', ok: false, text: `Held for editorial decision: ${c.hold_reason.trim().slice(0, 600)}`, hint: 'Decide the point, then clear the hold in the case (Internal). Until then only an admin can publish it, and that is logged.' });
-  if (c.evidence_grade === 'C' && c.legal_status && c.legal_status !== 'reported_only') items.push({ id: 'grade', ok: false, text: `Evidence grade C with the status "${labelOf(LEGAL_STATUSES, c.legal_status)}"`,
-    hint: 'A case that rests on press or NGO reporting only is labelled "Reported only".' });
+  // A warning that never blocks (ok: true): the public text says the status of a grade C case is shown as its sources report it.
+  if (c.evidence_grade === 'C' && c.legal_status && c.legal_status !== 'reported_only') items.push({ id: 'grade', ok: true, warn: true, text: `Evidence grade C with the status "${labelOf(LEGAL_STATUSES, c.legal_status)}": the status is as press or NGO sources report it`,
+    hint: 'Check that the sources really report this status. Where an official document can be found, add it and raise the grade.' });
+  if (c.sanction_amount != null && group === 'not_upheld') items.push({ id: 'annulled_amount', ok: true, warn: true, text: 'The sanction amount of a matter that was not upheld is not shown as a sanction',
+    hint: 'The public case shows the amount only where the outcome text mentions it: write the annulled amount into the outcome.' });
   if (c.dead_primary_source) items.push({ id: 'dead_source', ok: false, text: 'The first source no longer opens', hint: 'Replace the link or put a working source first.' });
   if (c.review_note?.trim() && c.state !== 'published' && !c.first_published_at) items.push({ id: 'review_note', ok: false, text: `The collector asks for a check: ${c.review_note.trim().slice(0, 400)}`,
     hint: 'Check the point, then clear the note for the reviewer (or publish anyway if it is settled).' });
   return items;
+}
+
+/**
+ * A PUBLISHED case must keep satisfying the checklist it was published under. Given the case as it is and as an edit
+ * would leave it, this returns the checklist items the edit would OPEN (items that were already open stay the
+ * business of whoever published it anyway). The caller refuses the edit with 409 unless an admin says "save anyway".
+ */
+export function wouldOpen(before: any, after: any): CheckItem[] {
+  if (before.state !== 'published') return [];
+  const wasOpen = new Set(checklist(before).filter((x) => !x.ok).map((x) => x.id));
+  return checklist(after).filter((x) => !x.ok && !wasOpen.has(x.id));
+}
+/** The case as it would be after an edit: fields replaced, the status group and the dead-first-source flag recomputed. */
+export function caseAfter(cur: any, patch: Record<string, unknown>, sources?: Partial<CaseSource>[]): any {
+  const next = { ...cur, ...patch };
+  next.sources = sources ? mergedSources(cur.sources ?? [], sources) : cur.sources ?? [];
+  next.status_group = statusGroupOf(next.legal_status);
+  if (sources) next.dead_primary_source = next.sources[0]?.ok === false;
+  return next;
+}
+/**
+ * Refuse (409 "checklist_would_open") an edit that would leave a published case with a newly open checklist item,
+ * unless `anyway` is set by someone who may override (an admin). Returns the items that were overridden, for the log.
+ * Call it inside the transaction, on the row as it is there, BEFORE anything is written.
+ */
+export function guardPublished(before: any, after: any, o: { anyway?: boolean; canOverride?: boolean }): CheckItem[] {
+  const open = wouldOpen(before, after);
+  if (open.length && !(o.anyway && o.canOverride)) throw new EditorialError('checklist_would_open', 409, { open: open.map((x) => x.text), open_items: open.map((x) => ({ id: x.id, text: x.text, hint: x.hint ?? null })), canOverride: !!o.canOverride,
+    message: 'This case is published. With this change it would no longer pass the pre-publication checklist.' });
+  return open;
 }
 
 // ---------------------------------------------------------------- editorial moves

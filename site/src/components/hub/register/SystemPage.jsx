@@ -8,13 +8,14 @@
 //   side     how to cite, provenance (source, owner, licence, dates), possible duplicates.
 // Nothing on this page is written by us except the four classification codes, and those are marked as ours.
 import { useEffect, useState } from 'preact/hooks';
+import { setDescription } from '../lib.js';
 import '../../../styles/hub-records.css';
-import { U, AR, useAr, useArMeta, fill, longDate, sourceDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindDefinition, langName, isBlank, hostOf, isUrl, ArState } from './lib.jsx';
+import { U, AR, useAr, useArMeta, safeUrl, fill, longDate, sourceDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindDefinition, langName, isBlank, hostOf, isUrl, ArState } from './lib.jsx';
 
 const P = U.system, C = U.common;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{1,80}$/;
 const ExtIcon = () => <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>;
-const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> {C.opensNew}</span></a>;
+const Ext = ({ href, children }) => (safeUrl(href) == null ? <span>{children}</span> : <a href={safeUrl(href)} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> {C.opensNew}</span></a>);
 const Blank = () => <span class="rp-blank" data-not-stated>{C.notStated}</span>;
 /** Source text with its web addresses made into links; everything else exactly as published. */
 function Linked({ text }) {
@@ -46,6 +47,7 @@ export default function SystemPage() {
   useEffect(() => {
     if (!name) return;
     document.title = `${name} — ${C.titleSuffix}`;
+    setDescription(fill(P.metaDescription, { name, body: r.public_body ?? C.notStated, country: countryName(r.country ?? r.jurisdiction, r.country_name) }));
     const h = document.querySelector('.hb-title'); if (h) { h.firstChild.textContent = name; if (r.language) h.setAttribute('lang', r.language); }
     document.querySelectorAll('.hb-nav__list a').forEach((a) => { if (a.getAttribute('href') === `${AR}/systems/`) a.setAttribute('aria-current', 'page'); });
   }, [name]);
@@ -57,7 +59,7 @@ export default function SystemPage() {
   const country = r.country ?? r.jurisdiction, cName = countryName(country, r.country_name);
   const status = r.status ?? 'not_stated', withdrawn = !!r.withdrawn_at;
   const src = r.source ?? {}, srcName = src.name ?? r.source_name, srcId = src.id ?? r.source_id;
-  const entryUrl = isUrl(r.entry_url) ? r.entry_url : null;
+  const entryUrl = safeUrl(r.entry_url);
   const dups = (r.possible_duplicates ?? []).map((x) => (typeof x === 'string' ? { id: x } : x));
   const history = r.history ?? [];
   const edits = history.filter((h) => h.change !== 'new');
@@ -155,7 +157,7 @@ export default function SystemPage() {
           </section>
         </div>
 
-        <aside class="rp-side">
+        <div class="rp-side">
           <section class="hd-panel" aria-labelledby="ar-prov" data-provenance>
             <h2 class="hd-h" id="ar-prov">{P.provTitle}</h2>
             <dl class="ar-prov">
@@ -195,7 +197,7 @@ export default function SystemPage() {
               <li><a href={arCountryHref(country)}>{fill(P.moreFromCountry, { name: cName })} →</a></li>
             </ul>
           </section>
-        </aside>
+        </div>
       </div>
     </article>
   );

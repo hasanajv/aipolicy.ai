@@ -95,9 +95,9 @@
 .im-pt__ring { fill: none; stroke: #B23B2E; stroke-width: 2.4; }
 .im-pt__leg { stroke: #161A22; opacity: .45; }
 .im-badge { cursor: pointer; }
-.im-badge circle { fill: #161A22; stroke: #fff; }
+.im-badge .im-badge__c { fill: #161A22; stroke: #fff; stroke-width: 1.6; }
 .im-badge text { fill: #F6F3EC; font-family: 'SF Mono', 'Roboto Mono', monospace; font-weight: 700; text-anchor: middle; pointer-events: none; }
-.im-badge:hover circle, .im-badge.is-sel circle { fill: #B23B2E; }
+.im-badge:hover .im-badge__c, .im-badge.is-sel .im-badge__c { fill: #B23B2E; }
 .im-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; }
 .im-zoom button { width: 34px; height: 34px; padding: 0; font: 700 18px/1 'SF Mono', 'Roboto Mono', monospace; background: #fff; color: #161A22; border: 1px solid #161A22; border-radius: 0; cursor: pointer; }
 .im-zoom button + button { border-top: 0; }
@@ -114,7 +114,7 @@
 .im-card { position: relative; border: 1px solid #DCD6C8; border-top: 3px solid #161A22; background: #FBFAF6; padding: 16px 18px 18px; }
 .im-card--alleged_or_pending { border-top-color: #B8801F; }
 .im-card--reported { border-top: 3px dashed #6B7078; }
-.im-card__x { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; padding: 0; background: transparent; border: 0; font: 400 22px/1 'Sora', sans-serif; color: #4A4F5C; cursor: pointer; }
+.im-card__x { position: absolute; top: 1px; right: 1px; width: 44px; height: 44px; padding: 0; background: transparent; border: 0; font: 400 22px/1 'Sora', sans-serif; color: #4A4F5C; cursor: pointer; }
 .im-card__x:hover { color: #B23B2E; }
 .im-card__k { margin: 0 0 10px; font: 700 11px/1.3 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #4A4F5C; }
 .im-card__st { margin: 0 34px 8px 0; }
@@ -381,9 +381,10 @@
   .im-filtersum__a { margin-left: 0; }
   .im-maptools { align-items: stretch; }
   .im-views { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-  .im-views button { height: 40px; flex: none; }
-  .im-listbtn { height: 40px; width: 100%; margin: 0; }
-  .im-zoom button { width: 40px; height: 40px; }
+  .im-views button { height: 44px; flex: none; }
+  .im-listbtn { height: 44px; width: 100%; margin: 0; }
+  .im-zoom button { width: 44px; height: 44px; }
+  .im-filters .rx-field select { height: 44px; font-size: 16px; }
   .im-side .im-card--hint .im-key { grid-template-columns: minmax(0, 1fr); }
   .im-years__plot { height: 190px; gap: 1px; padding-left: 20px; }
   .im-years__grid { left: 20px; }
@@ -395,6 +396,8 @@
   .im .hd-bars li, .im .hd-bars.ar-bars--pct li { grid-template-columns: minmax(0, 9.2em) minmax(20px, 1fr) 5.2em; }
   .im-list { padding: 2px 14px 8px; max-height: 520px; }
   .im-cl a { display: inline-block; padding: 4px 0; }
+  .im-cl--pick li { padding: 0; align-items: center; }
+  .im-cl--pick a { display: block; padding: 12px 0; }
   .im-card__go { min-height: 44px; }
   .im-deftable--status td { min-width: 180px; }
 }
@@ -411,3 +414,114 @@
 .im-srcflags { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; }
 .im-srcflag { font: 600 11px/1.3 'SF Mono', 'Roboto Mono', monospace; letter-spacing: .03em; padding: 3px 7px; border: 1px solid #161A22; color: #161A22; }
 .im-srcflag--down { border: 1px dashed #8E2E24; color: #8E2E24; }
+
+/* ---- headline tiles that follow the filters */
+.im-kpi__tag { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 6px; font: 700 10px/1.3 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #161A22; border: 1px solid #161A22; background: #fff; }
+.im-kpinote { margin: 10px 0 0; font-size: 13.5px; line-height: 1.5; color: #3A3F4B; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.im-kpinote .im-kpi__tag { margin-left: 0; }
+/* ---- the year strip on narrow screens: the columns are a chart, the year is chosen from the select under it */
+.im-year--static { cursor: default; }
+.im-years__pick { margin: 12px 0 0; max-width: 260px; }
+.im-years__pick select { height: 44px; font-size: 16px; }
+/* ---- touch devices of any width: the map's controls are 44 px */
+@media (any-pointer: coarse) {
+  .im-zoom button { width: 44px; height: 44px; }
+  .im-views button, .im-listbtn { height: 44px; }
+}
+
+/* ---------- The Incident Map panel on the arm page, made unmistakable (owner request, 18 November 2026) ----------
+   Full container width, a taller and readable mini map with larger markers, a larger title and figures, a stronger
+   frame that is always there, and a strong hover. The hero button above it is red, so the "Open" bar is ink with a
+   red arrow block and turns red on hover. The figures wrap by themselves: nothing here assumes how many there are. */
+.imp-wrap { padding-top: 14px; }
+.imp-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 15px; letter-spacing: .12em; color: #161A22; }
+.imp-eyebrow::before { content: ''; flex: none; width: 34px; height: 4px; background: #B23B2E; }
+.imp { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); border: 1px solid #161A22; border-top: 5px solid #161A22; box-shadow: 10px 10px 0 #E4DFD2; cursor: pointer; }
+.imp:hover { border-color: #B23B2E; border-top-color: #B23B2E; box-shadow: 14px 14px 0 #D9D2C2; transform: translate(-3px, -3px); }
+.imp-main { padding: 20px 32px 18px; }
+.imp-name { margin-top: 14px; font-size: clamp(30px, 3.3vw, 46px); line-height: 1.04; }
+.imp-text { font-size: 15.5px; line-height: 1.55; }
+.imp-data { border-left: 1px solid #161A22; }
+.imp-visual { flex: 1 1 210px; min-height: 210px; }
+.imp-pt--other { fill: #F1EEE6; stroke: #161A22; stroke-width: 2; }
+.imp-figs { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.imp-fig { padding: 12px 16px 13px 18px; }
+.imp-fig dd { font-size: clamp(30px, 2.9vw, 40px); min-height: 34px; }
+.imp-open { padding: 0 0 0 32px; min-height: 56px; font-size: 17.5px; }
+.imp-open .imp-open__go { align-self: stretch; display: grid; place-items: center; width: 76px; background: #B23B2E; color: #F6F3EC; font-size: 22px; transition: background .15s ease, width .15s ease; }
+.imp:hover .imp-open .imp-open__go, .imp:focus-within .imp-open .imp-open__go { transform: none; background: #8F2E24; width: 92px; }
+@media (max-width: 900px) {
+  .imp { grid-template-columns: minmax(0, 1fr); box-shadow: 6px 6px 0 #E4DFD2; }
+  .imp-data { border-left: 0; border-top: 1px solid #161A22; }
+  .imp-visual { flex-basis: 190px; min-height: 190px; }
+}
+@media (max-width: 560px) {
+  .imp-wrap { padding: 18px 20px 0; }
+  .imp-eyebrow { font-size: 13.5px; }
+  .imp-main { padding: 18px 18px 18px; }
+  .imp-name { font-size: 30px; margin-top: 14px; }
+  .imp-visual { flex-basis: 170px; min-height: 170px; }
+  .imp-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .imp-fig dd { font-size: 28px; }
+  .imp-open { padding-left: 18px; font-size: 16px; }
+  .imp-open .imp-open__go { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .imp-open .imp-open__go { transition: none; } }
+
+/* A taller screen gives the mini map more room; the whole panel still fits on the first screen (1440×900). */
+@media (min-width: 901px) and (min-height: 860px) { .imp-visual { flex-basis: 285px; min-height: 285px; } .imp-main { padding-top: 28px; } .imp-text { font-size: 16.5px; } }
+
+/* ------------------------------------------------------------------------------------------------ the fourth group
+   "Not upheld": the matter was examined and the claim was not upheld, or a decision was annulled. Never a finding.
+   Its marker is a hollow square with a thin outline (shape, not colour, tells the groups apart); its surfaces are
+   neutral grey and paper, with no ochre and no red anywhere. A group without a shape of its own is a small ring. */
+.im-mark--not_upheld rect { fill: #fff; stroke: #161A22; stroke-width: 1; }
+.im-mark__ring { fill: #fff; stroke: #161A22; stroke-width: 1.2; }
+.im-st--not_upheld { border: 1px solid #8A8F98; background: #F1EEE6; color: #3A3F4B; font-weight: 600; }
+.im-seg--not_upheld { background: #EFEAE0 radial-gradient(circle, #5E636D 0.85px, transparent 1.15px) 0 0 / 4px 4px; box-shadow: inset 0 0 0 1px #5E636D; }
+.im-seg-group button[aria-pressed="true"] .im-mark rect, .im-tip .im-mark rect { stroke: #F6F3EC; }
+.im-pt--not_upheld .im-pt__s { fill: #fff; stroke: #161A22; stroke-width: 1.1; }
+.im-pt--not_upheld:hover .im-pt__s { stroke-width: 2; }
+.im-card--not_upheld, .ix-card--not_upheld { border-top-color: #8A8F98; }
+.im-card--not_upheld .im-card__warn { color: #3A3F4B; }
+.im-top--not_upheld { border-top: 4px solid #8A8F98; }
+.im-top--not_upheld .im-kicker { color: #161A22; background: #F1EEE6; border-bottom-color: #DCD6C8; }
+.im-allegnote--not_upheld { background: #F1EEE6; border-left-color: #8A8F98; color: #161A22; }
+.imp-pt--not_upheld { fill: #fff; stroke: #161A22; stroke-width: 1.1; }
+@media print { .im-top--not_upheld .im-kicker { background: #fff; } }
+
+/* Headline tiles: seven of them. One frame, two rows: the three figures about the whole set, then the four status
+   groups, which add up to the number of cases. The lines between tiles are the gaps of the grid. */
+.im .im-kpis { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; background: #DCD6C8; }
+.im .im-kpis .hd-kpi { grid-column: span 4; border: 0 !important; background: #EFEAE0; padding: 18px 20px; }
+.im .im-kpis a.hd-kpi:hover { background: #E8E2D5; }
+.im .im-kpis .im-kpi--group { grid-column: span 3; background: #F6F3EC; padding: 14px 20px 15px; }
+.im .im-kpis a.im-kpi--group:hover { background: #EFEAE0; }
+.im .im-kpis .im-kpi--group .hd-kpi__n { font-size: 26px; }
+.im .im-kpis .im-kpi--group .hd-kpi__l { margin-top: 6px; }
+.im .im-kpis[data-groups="3"] .im-kpi--group { grid-column: span 4; }
+.im .im-kpis[data-groups="5"] .im-kpi--group, .im .im-kpis[data-groups="6"] .im-kpi--group { grid-column: span 2; }
+@media (max-width: 760px) {
+  .im .im-kpis .hd-kpi { padding: 14px 14px; }
+  .im .im-kpis .im-kpi--group, .im .im-kpis[data-groups] .im-kpi--group { grid-column: span 6; padding: 12px 14px 13px; }
+  .im .im-kpis .hd-kpi__n { font-size: 26px; }
+  .im .im-kpis .im-kpi--group .hd-kpi__n { font-size: 22px; }
+}
+@media (max-width: 560px) {
+  .im .im-kpis .hd-kpi { grid-column: span 6; }
+  .im .im-kpis .hd-kpi:first-child { grid-column: 1 / -1; }
+  .im-seg-group button[data-group-btn="all"] { grid-column: 1 / -1; }
+}
+
+/* The arm-page panel: two large figures, then one line with the count of every status group and its marker. */
+.imp-groups { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #E8E2D5; }
+.imp-groups li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 7px; padding: 10px 10px 11px 18px; border-left: 1px solid #E8E2D5; min-width: 0; font: 600 12px/1.3 'Sora', sans-serif; color: #3A3F4B; }
+.imp-groups li:first-child { border-left: 0; }
+.imp-groups b { grid-column: 1 / -1; grid-row: 1; font: 700 19px/1.1 'SF Mono', 'Roboto Mono', monospace; letter-spacing: -0.01em; color: #161A22; min-height: 21px; }
+.imp-groups .im-mark { align-self: center; }
+@media (max-width: 560px) {
+  .imp-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .imp-groups li:nth-child(2n+1) { border-left: 0; }
+  .imp-groups li:nth-child(n+3) { border-top: 1px solid #E8E2D5; }
+}
+.im-case[data-group="not_upheld"] .im-position { border-top-color: #8A8F98; }

@@ -254,13 +254,48 @@ describe('algorithm register: public API', () => {
     expect(page3.items).toHaveLength(2);
     expect(page3.facets).toEqual({});
     expect((await ctx.get('/systems?pageSize=5000')).body.pageSize).toBe(100);
-    expect((await ctx.get('/systems?page=99')).body.items).toEqual([]);
+    const beyond = (await ctx.get('/systems?page=99&pageSize=4')).body;                          // a page beyond the last one: the last page, never an impossible range
+    expect(beyond).toMatchObject({ total: 6, page: 2, pages: 2 });
+    expect(beyond.items).toHaveLength(2);
     for (const bad of ['sort=id%3BDROP', 'dir=up', 'country=Netherlands', 'status=In%20use', 'year_from=20x1', 'page=-1', 'source=a%27b', 'withdrawn=maybe']) {
       const r = await ctx.get(`/systems?${bad}`);
       expect(r.status, bad).toBe(400);
       expect(r.body.error).toBe('invalid');
     }
     expect((await ctx.db.query(`SELECT count(*)::int AS n FROM algo_systems`)).rows[0]).toEqual({ n: 6 });
+  });
+
+  it('the default sort is `official`; names sort without leading punctuation; an unknown enum value is 400 for every enum filter', async () => {
+    const own = await ready();   // its own database: names are changed below
+    const ids = async (p: string) => (await own.get(`/systems?facets=0&${p}`)).body.items.map((i: any) => i.id);
+    // official register entries first (Netherlands before United States by NAME), then the other kinds in the order of /meta kinds, each by country name and system name
+    const def = (await own.get('/systems')).body;
+    expect(def).toMatchObject({ sort: 'official', dir: 'asc' });
+    expect(def.items.map((i: any) => i.id)).toEqual([ID.r2, ID.r1, ID.r3, ID.us, ID.p2, ID.p1]);
+    expect(def.items.map((i: any) => i.kind)).toEqual(['official_register', 'official_register', 'official_register', 'official_register', 'research_compilation', 'research_compilation']);
+    expect(await ids('sort=official')).toEqual([ID.r2, ID.r1, ID.r3, ID.us, ID.p2, ID.p1]);
+    expect((await ids('sort=official&dir=desc')).slice(0, 2)).toEqual([ID.p2, ID.p1]);
+    expect((await own.get('/meta')).body.sorts).toEqual(expect.arrayContaining(['relevance', 'official', 'name', 'country']));
+    expect((await own.get('/systems?q=parkeer')).body.sort).toBe('relevance');                     // with a search the default stays relevance
+    expect((await own.get('/systems?sort=country')).body.sort).toBe('country');
+    // names that start with a quote, a bracket or a dash are filed under their first letter; capitals and accents do not matter
+    const rename = (id: string, name: string) => own.db.query(`UPDATE algo_systems SET name_original = $2 WHERE id = $1`, [id, name]);
+    await rename(ID.r1, '"Zorro" camera'); await rename(ID.r3, '(alpha) scan'); await rename(ID.p2, '– Élan'); await rename(ID.us, '„benefit“ triage');
+    expect(await ids('sort=name')).toEqual([ID.r3, ID.us, ID.p2, ID.r2, ID.p1, ID.r1]);       // alpha, benefit, elan, =HYPERLINK, Parkeercontrole, Zorro
+    expect(await ids('sort=name&dir=desc')).toEqual([ID.r1, ID.p1, ID.r2, ID.p2, ID.us, ID.r3]);
+    expect(await ids('')).toEqual([ID.r3, ID.r2, ID.r1, ID.us, ID.p2, ID.p1]);                   // the default order uses the same name key inside a country
+    await own.db.query(`UPDATE algo_systems SET public_body = $2 WHERE id = $1`, [ID.r3, '"Agentschap" voor uitkeringen']);
+    expect((await ids('sort=public_body'))[0]).toBe(ID.r3);
+    expect((await ids('sort=public_body&dir=desc')).at(-1)).toBe(ID.r3);
+    // an unknown enum value is an error for every enum filter, also inside a list and for the CSV; it never looks like "no results"
+    for (const bad of ['status=nope', 'kind=nope', 'level=nope', 'policy_area=nope', 'function=nope', 'technology=nope', 'role=nope', 'personal_data=maybe', 'impact_assessment=maybe', 'status=in_use,nope', 'kind=official_register,constructor']) {
+      const r = await own.get(`/systems?${bad}`);
+      expect(r.status, bad).toBe(400);
+      expect(r.body, bad).toEqual({ error: 'invalid', field: bad.split('=')[0] });
+      expect((await own.get(`/export.csv?${bad}`)).status, bad).toBe(400);
+    }
+    expect((await own.get('/systems?status=in_use,pilot&kind=official_register&role=human_decides_with_support&personal_data=yes')).status).toBe(200);
+    expect((await own.get('/systems?status=')).body.total).toBe(6);                                // an empty value is no filter
   });
 
   it('one system: every field, labels, source, possible duplicates', async () => {
@@ -447,14 +482,16 @@ describe('algorithm register: monthly refresh', () => {
     const broken: Adapter = { name: 'broken', sources: ['xx-register'], run: async () => { throw new Error('HTTP 503 from register.example/data.json'); } };
     const shrunk = fake('eu-jrc-pstw', () => []);
     const r = await runRefresh(ctx.db, { adapters: { broken, shrunk }, now }, { by: 'test' });
-    expect(r).toMatchObject({ status: 'failed', snapshot: '2026-12', totals: { ok: 0, failed: 2, new: 0, changed: 0, withdrawn: 0 } });
+    // No source could be refreshed: no snapshot is recorded, so the public "data as of" does not move (audit M3).
+    expect(r).toMatchObject({ status: 'failed', snapshot: null, totals: { ok: 0, failed: 2, new: 0, changed: 0, withdrawn: 0 } });
+    expect((await ctx.db.query<any>(`SELECT id FROM algo_snapshots`)).rows.map((x) => x.id)).toEqual(['2026-11']);
     expect(r.sources.find((s) => s.source_id === 'xx-register')).toMatchObject({ status: 'failed', error: 'HTTP 503 from register.example/data.json' });
     expect(r.sources.find((s) => s.source_id === 'eu-jrc-pstw')!.error).toMatch(/returned 0 rows where the register holds 2/);
     expect((await ctx.db.query<any>(`SELECT id, content_hash, last_seen, withdrawn_at, retrieved_at FROM algo_systems ORDER BY id`)).rows).toEqual(before);
     expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM algo_changes`)).rows[0].n).toBe(0);
     const src = new Map<string, any>((await ctx.get('/sources')).body.items.map((s: any) => [s.id, s]));
     expect(src.get('xx-register')).toMatchObject({ last_refresh_status: 'failed', last_refresh_error: 'HTTP 503 from register.example/data.json', last_refreshed: '2026-11-17T10:00:00.000Z', entries: 3 });
-    expect(src.get('us-list')).toMatchObject({ last_refresh_status: 'carried_forward' });
+    expect(src.get('us-list')).toMatchObject({ last_refresh_status: 'baseline' });   // nothing was recorded for the sources the failed run did not touch
 
     // One source failing does not stop the others: partial.
     const fine = fake('eu-jrc-pstw', () => [strip(row({ source_id: 'eu-jrc-pstw', source_record_id: 'PSTW-1', public_body: 'Gemeente  UTRECHT', language: 'en', level: 'local' })),
@@ -521,8 +558,10 @@ describe('algorithm register: worker job and schedule', () => {
     expect(q.created).toBe(true);
     expect((await queueRefresh(ctx.db, { by: 'Valon Hasanaj', trigger: 'manual' })).run.id).toBe(q.run.id);
     expect((await registerJob(ctx.db, at('2027-02-10T10:00:00Z'))).ran).toMatchObject({ id: q.run.id, trigger: 'manual', status: 'completed', snapshot: '2027-02' });
-    // An interrupted run is taken up again.
-    await ctx.db.query(`UPDATE algo_runs SET status = 'running' WHERE id = $1`, [q.run.id]);
+    // An interrupted run is taken up again, once it is older than the job lock (a younger one may still be worked on).
+    await ctx.db.query(`UPDATE algo_runs SET status = 'running', started_at = now() - interval '5 minutes' WHERE id = $1`, [q.run.id]);
+    expect(await registerJob(ctx.db, at('2027-02-10T10:04:00Z'))).toEqual({ queued: null, ran: null });
+    await ctx.db.query(`UPDATE algo_runs SET started_at = now() - interval '91 minutes' WHERE id = $1`, [q.run.id]);
     expect((await registerJob(ctx.db, at('2027-02-10T10:05:00Z'))).ran).toMatchObject({ id: q.run.id, status: 'completed', attempts: 2 });
   });
 
@@ -756,7 +795,9 @@ describe('algorithm register: administration of entries (hide, notes, sources, r
     expect(r.totals.sources).toBe(0);
     expect(r.log.map((l) => l.message).join(' ')).toMatch(/switched off in the admin panel.*xx-register/);
     expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM algo_systems WHERE source_id = 'xx-register' AND withdrawn_at IS NULL`)).rows[0].n).toBe(3);
-    expect((await ctx.db.query<any>(`SELECT last_refresh_status FROM algo_sources WHERE id = 'xx-register'`)).rows[0].last_refresh_status).toBe('carried_forward');
+    // Nothing was refreshed, so the run records no snapshot; the source simply stays as it was.
+    expect(r.snapshot).toBeNull();
+    expect((await ctx.db.query<any>(`SELECT last_refresh_status FROM algo_sources WHERE id = 'xx-register'`)).rows[0].last_refresh_status).toBe('baseline');
   });
 
   it('Databases — updates: the three databases side by side, one schedule, run now is queued', async () => {

@@ -13,32 +13,113 @@ const HOST_GAP_MS = Number(process.env.CRAWL_HOST_GAP_MS ?? 1500);
 const lastHit = new Map<string, number>();
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// ------------------------------------------------------------------ which addresses are public
+/** The four bytes of an IPv4 address in dotted form, or null. */
+function v4Bytes(ip: string): number[] | null {
+  const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
+  if (!m) return null;
+  const b = m.slice(1).map(Number);
+  return b.every((x) => x <= 255) ? b : null;
+}
+/** The sixteen bytes of an IPv6 address (any textual form, with or without an embedded IPv4 tail), or null. */
+function v6Bytes(ip: string): number[] | null {
+  let s = ip.replace(/%.*$/, '').toLowerCase();   // a zone id is not part of the address
+  const tail = /^(.*:)(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})$/.exec(s);
+  if (tail) { const b = v4Bytes(tail[2]!); if (!b) return null; s = `${tail[1]}${((b[0]! << 8) | b[1]!).toString(16)}:${((b[2]! << 8) | b[3]!).toString(16)}`; }
+  const halves = s.split('::');
+  if (halves.length > 2) return null;
+  const groups = (x: string) => (x ? x.split(':') : []);
+  const head = groups(halves[0]!), rest = halves.length === 2 ? groups(halves[1]!) : [];
+  const fill = 8 - head.length - rest.length;
+  if (halves.length === 1 ? head.length !== 8 : fill < 1) return null;
+  const all = [...head, ...Array(halves.length === 2 ? fill : 0).fill('0'), ...rest];
+  if (all.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return null;
+  return all.flatMap((g) => { const n = parseInt(g, 16); return [n >> 8, n & 255]; });
+}
+/** Not a globally routable unicast IPv4 address (RFC 6890 special-purpose ranges, multicast, reserved). */
+function nonGlobalV4([a, b, c]: number[]): boolean {
+  return a === 0 || a === 10 || a === 127 || (a === 100 && b! >= 64 && b! <= 127) || (a === 169 && b === 254) || (a === 172 && b! >= 16 && b! <= 31)
+    || (a === 192 && b === 0 && c === 0) || (a === 192 && b === 0 && c === 2) || (a === 192 && b === 88 && c === 99) || (a === 192 && b === 168)
+    || (a === 198 && (b === 18 || b === 19)) || (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113) || a! >= 224;
+}
+/**
+ * Is this IP address (IPv4 or IPv6, as text) one we must never fetch? Everything that is not a public unicast address:
+ * loopback, private, link-local, carrier NAT, documentation and benchmark ranges, multicast, reserved. An IPv6 address
+ * that only wraps an IPv4 one (IPv4-mapped ::ffff:a.b.c.d in either spelling, IPv4-compatible, NAT64 64:ff9b::/96 and
+ * 64:ff9b:1::/48, 6to4 2002::/16) is judged by the IPv4 address inside it. Unparseable input counts as private.
+ */
+export function privateIp(ip: string): boolean {
+  const raw = ip.replace(/^\[|\]$/g, '');
+  const v4 = v4Bytes(raw);
+  if (v4) return nonGlobalV4(v4);
+  const b = v6Bytes(raw);
+  if (!b) return true;
+  const zero = (from: number, to: number) => b.slice(from, to).every((x) => x === 0);
+  if (zero(0, 10) && b[10] === 0xff && b[11] === 0xff) return nonGlobalV4(b.slice(12));        // ::ffff:0:0/96  IPv4-mapped
+  if (zero(0, 12)) return true;                                                                 // ::, ::1 and the old IPv4-compatible form
+  if (b[0] === 0 && b[1] === 0x64 && b[2] === 0xff && b[3] === 0x9b) return b[4] === 0 && b[5] === 0 && zero(6, 12) ? nonGlobalV4(b.slice(12)) : true;   // NAT64 (well-known prefix; the local-use one is refused)
+  if (b[0] === 0x20 && b[1] === 0x02) return nonGlobalV4(b.slice(2, 6));                        // 6to4
+  if ((b[0]! & 0xfe) === 0xfc) return true;                                                     // fc00::/7  unique local
+  if (b[0] === 0xfe && (b[1]! & 0xc0) === 0x80) return true;                                    // fe80::/10 link-local
+  if (b[0] === 0xfe && (b[1]! & 0xc0) === 0xc0) return true;                                    // fec0::/10 site-local (deprecated)
+  if (b[0] === 0xff) return true;                                                               // multicast
+  if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0x0d && b[3] === 0xb8) return true;            // 2001:db8::/32 documentation
+  if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0 && b[3] === 0) return true;                  // 2001::/32 Teredo
+  return false;
+}
+
+/** An http(s) address on a public host, or null. A host written as an IP address is checked against every non-public range. */
 export function publicHttpUrl(raw: string): URL | null {
   try {
     const u = new URL(raw);
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
-    const h = u.hostname.toLowerCase();
-    if (h === 'localhost' || h.endsWith('.local') || h.endsWith('.internal') || /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || h === '[::1]' || /^\[?f[cd]/.test(h)) return null;
+    const h = u.hostname.toLowerCase().replace(/\.$/, '');
+    if (!h || h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) return null;
+    const literal = h.replace(/^\[|\]$/g, '');
+    if (isIP(literal) && privateIp(literal)) return null;
     return u;
   } catch { return null; }
 }
 
 // An address that resolves to this machine or a private network must never be fetched (a feed or page could point
 // or redirect there to reach internal services). Checked for every redirect step, and for where the name resolves.
-const privateIp = (ip: string) => {
-  const v4 = ip.replace(/^::ffff:/i, '');
-  if (/^\d+\.\d+\.\d+\.\d+$/.test(v4)) {
-    const [a, b] = v4.split('.').map(Number) as [number, number];
-    return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
-  }
-  const h = ip.toLowerCase();
-  return h === '::1' || h === '::' || /^f[cd]/.test(h) || /^fe[89ab]/.test(h);
-};
+export type HostResolver = (host: string) => Promise<{ address: string }[]>;
+const dnsResolver: HostResolver = (host) => lookup(host, { all: true });
+let resolver: HostResolver = dnsResolver;
+/** Tests only: replace the DNS lookup (the test machine has no network). Pass null to restore the real one. */
+export function setHostResolver(fn: HostResolver | null) { resolver = fn ?? dnsResolver; }
+/**
+ * Does the host resolve to public addresses only? Fails CLOSED: a name that cannot be resolved is refused (the error
+ * keeps the resolver's code, so a caller can still tell "no such host" from "no answer").
+ */
 async function resolvesPublic(host: string): Promise<boolean> {
   const h = host.replace(/^\[|\]$/g, '');
   if (isIP(h)) return !privateIp(h);
-  try { return (await lookup(h, { all: true })).every((a) => !privateIp(a.address)); }
-  catch { return true; } // unresolvable: the request itself will fail
+  let found: { address: string }[];
+  try { found = await resolver(h); }
+  catch (e) { throw Object.assign(new Error(`refused: the host name ${h} could not be resolved`), { code: (e as { code?: string }).code ?? 'ELOOKUP' }); }
+  return found.length > 0 && found.every((a) => !privateIp(a.address));
+}
+
+/**
+ * The body of a response as bytes, read as a stream and abandoned as soon as it is larger than `max` (a Content-Length
+ * that already says so is refused before anything is read). Throws an error whose code is 'TOO_LARGE'.
+ */
+export async function readCapped(res: Response, max: number): Promise<Buffer> {
+  const tooLarge = () => Object.assign(new Error(`larger than ${max} bytes`), { code: 'TOO_LARGE' });
+  if (Number(res.headers.get('content-length') ?? 0) > max) { try { await res.body?.cancel(); } catch { /* nothing to release */ } throw tooLarge(); }
+  if (!res.body) return Buffer.alloc(0);
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { try { await reader.cancel(); } catch { /* nothing to release */ } throw tooLarge(); }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks);
 }
 
 /** fetch() that follows at most 5 redirects itself, checking every address on the way. */
@@ -65,10 +146,9 @@ export async function politeGet(url: string, fetcher: Fetcher, accept: string, e
   if (wait > 0) await sleep(wait);
   lastHit.set(u.host, Date.now());
   const res = await safeFetch(u.toString(), fetcher, { headers: { 'User-Agent': UA, Accept: accept, ...extra }, signal: AbortSignal.timeout(15_000) });
-  const len = Number(res.headers.get('content-length') ?? 0);
-  if (len > MAX_BYTES) return { res, body: '', tooLarge: true };
-  const body = res.status === 304 ? '' : await res.text();
-  return { res, body: body.length > MAX_BYTES ? '' : body, tooLarge: body.length > MAX_BYTES };
+  if (res.status === 304) return { res, body: '', tooLarge: false };
+  try { return { res, body: (await readCapped(res, MAX_BYTES)).toString('utf8'), tooLarge: false }; }
+  catch (e) { if ((e as { code?: string }).code === 'TOO_LARGE') return { res, body: '', tooLarge: true }; throw e; }
 }
 
 // ------------------------------------------------------------------ robots.txt

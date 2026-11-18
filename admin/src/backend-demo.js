@@ -35,12 +35,12 @@ const refCode = () => 'AIP-' + Array.from({ length: 6 }, () => '0123456789ABCDEF
 
 // ---------------------------------------------------------------- people
 const team = [
-  { id: uuid(), email: 'director@aipolicy.ai', name: 'Valon Hasanaj', role: 'admin', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(120).toISOString(), last_login_at: daysAgo(0, 8).toISOString(), locked: false },
-  { id: uuid(), email: 'analyst.one@aipolicy.ai', name: 'Demo analyst A', role: 'analyst', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(90).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
-  { id: uuid(), email: 'analyst.two@aipolicy.ai', name: 'Demo analyst B', role: 'analyst', active: true, totp_enabled: false, must_change_password: false, created_at: daysAgo(40).toISOString(), last_login_at: daysAgo(3).toISOString(), locked: false },
-  { id: uuid(), email: 'editor@aipolicy.ai', name: 'Lea Rossi', role: 'editor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(60).toISOString(), last_login_at: daysAgo(2).toISOString(), locked: false },
-  { id: uuid(), email: 'advisory@aipolicy.ai', name: 'Noah Meier', role: 'advisor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(30).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
-  { id: uuid(), email: 'former@aipolicy.ai', name: 'Former Volunteer', role: 'editor', active: false, totp_enabled: false, must_change_password: false, created_at: daysAgo(200).toISOString(), last_login_at: daysAgo(95).toISOString(), locked: false },
+  { id: uuid(), email: 'director@example.org', name: 'Valon Hasanaj', role: 'admin', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(120).toISOString(), last_login_at: daysAgo(0, 8).toISOString(), locked: false },
+  { id: uuid(), email: 'analyst.one@example.org', name: 'Demo analyst A', role: 'analyst', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(90).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
+  { id: uuid(), email: 'analyst.two@example.org', name: 'Demo analyst B', role: 'analyst', active: true, totp_enabled: false, must_change_password: false, created_at: daysAgo(40).toISOString(), last_login_at: daysAgo(3).toISOString(), locked: false },
+  { id: uuid(), email: 'editor@example.org', name: 'Demo editor', role: 'editor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(60).toISOString(), last_login_at: daysAgo(2).toISOString(), locked: false },
+  { id: uuid(), email: 'advisory@example.org', name: 'Demo advisor', role: 'advisor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(30).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
+  { id: uuid(), email: 'former@example.org', name: 'Former team member (demo)', role: 'editor', active: false, totp_enabled: false, must_change_password: false, created_at: daysAgo(200).toISOString(), last_login_at: daysAgo(95).toISOString(), locked: false },
 ];
 let me = { ...team[0] };
 
@@ -95,13 +95,13 @@ const enquiries = [
   { id: 12, name: 'Sample Person', email: 'person@example.org', organisation: 'Example University', country: 'Germany', interest: 'Research collaboration', message: 'We are planning a study on automated hiring and would like to discuss access to the coded registry data.', note: null, handled_at: null, handled_by: null, created_at: daysAgo(0, 9).toISOString() },
   { id: 11, name: 'Sample Journalist', email: 'press@example.com', organisation: 'Example Newsroom', country: 'Switzerland', interest: 'Press', message: 'Could someone comment on the evaluation/deployment gap for a piece next week?', note: null, handled_at: null, handled_by: null, created_at: daysAgo(1).toISOString() },
   { id: 10, name: 'Sample Compliance Lead', email: 'compliance@example.net', organisation: 'Example Insurer AG', country: 'Switzerland', interest: 'Bias audit (Advisory)', message: 'We would like a pre-deployment fairness review of a pricing model before Q2.', note: null, handled_at: null, handled_by: null, created_at: daysAgo(2).toISOString() },
-  { id: 9, name: 'Sample Student', email: 'student@example.edu', organisation: null, country: 'Austria', interest: 'Other', message: 'Are you offering internships next year?', note: 'Replied with the volunteer form.', handled_at: daysAgo(5).toISOString(), handled_by: 'Lea Rossi', created_at: daysAgo(6).toISOString() },
+  { id: 9, name: 'Sample Student', email: 'student@example.edu', organisation: null, country: 'Austria', interest: 'Other', message: 'Are you offering internships next year?', note: 'Replied with the volunteer form.', handled_at: daysAgo(5).toISOString(), handled_by: 'Demo editor', created_at: daysAgo(6).toISOString() },
 ];
-const FIRST = ['anna', 'ben', 'carla', 'david', 'elena', 'felix', 'greta', 'hugo', 'ines', 'jan', 'kim', 'luca', 'mia', 'noah', 'olga', 'paul', 'rosa', 'sven', 'tara', 'urs'];
+// Sample subscribers carry neutral, numbered addresses: no invented personal names.
 const subscribers = Array.from({ length: 46 }, (_, i) => {
   const pending = i % 9 === 4;
   const d = Math.floor(rnd() * 120);
-  return { id: 100 + i, email: `${FIRST[i % FIRST.length]}.${['example.org', 'example.com', 'example.net'][i % 3].split('.')[0]}${i}@${['example.org', 'example.com', 'example.net'][i % 3]}`, status: pending ? 'pending' : 'confirmed', source: pick(['footer', 'newsroom', 'about', 'app']), created_at: daysAgo(d).toISOString(), confirmed_at: pending ? null : daysAgo(Math.max(0, d - 1)).toISOString(), segments: !pending && i % 11 === 0 ? ['test'] : [] };
+  return { id: 100 + i, email: `subscriber-${String(i + 1).padStart(3, '0')}@example.org`, status: pending ? 'pending' : 'confirmed', source: pick(['footer', 'newsroom', 'about', 'app']), created_at: daysAgo(d).toISOString(), confirmed_at: pending ? null : daysAgo(Math.max(0, d - 1)).toISOString(), segments: !pending && i % 11 === 0 ? ['test'] : [] };
 }).sort((a, b) => b.created_at.localeCompare(a.created_at));
 const sources = [
   ['eu-commission', 'European Commission', 'https://commission.europa.eu', 'EU'], ['eu-ai-office', 'EU AI Office', 'https://digital-strategy.ec.europa.eu', 'EU'],
@@ -162,9 +162,9 @@ const ENG = [['Sample Bank SA', 'Bias audit', 'active', 'Measure', 'clear', true
   ['Sample Insurer', 'Bias audit', 'enquiry', null, 'held', false, null, null], ['Sample Health Group', 'ISO/IEC 42001 readiness', 'scoping', null, 'clear', false, 22000, -60],
   ['Sample City Council', 'Workshop', 'delivered', null, 'cleared_by_director', true, 6000, 5], ['Sample Telecom', 'Expert report', 'active', 'Data audit', 'clear', true, 15000, -20]];
 const engagements = ENG.map(([client_org, service, stage, step, independence, veto, value, due], i) => ({ id: uuid(), client_org, contact_name: 'Sample Contact', contact_email: 'contact@example.com', service, system_desc: 'Sample system description.', stage, step, independence,
-  independence_note: independence === 'held' ? 'Matches firewall entry #1 (Sample Insurer AG, Registry investigation)' : independence === 'cleared_by_director' ? 'Matched a closed study; cleared: different legal entity (sample)' : null,
-  no_veto_confirmed: veto, value_chf: value, due_on: due == null ? null : day(due), owner: 'Noah Meier', notes: '', created_at: daysAgo(30 - i * 3).toISOString(), updated_at: daysAgo(i).toISOString(),
-  events: [{ actor: 'Noah Meier', action: 'created', note: null, at: daysAgo(30 - i * 3).toISOString() }, { actor: 'system', action: independence === 'held' ? 'independence review needed' : 'independence check clear', note: null, at: daysAgo(30 - i * 3).toISOString() }].reverse() }));
+  independence_note: independence === 'held' ? 'Matches firewall entry #1 (Sample Insurer AG, Bias Registry investigation)' : independence === 'cleared_by_director' ? 'Matched a closed study; cleared: different legal entity (sample)' : null,
+  no_veto_confirmed: veto, value_chf: value, due_on: due == null ? null : day(due), owner: 'Demo advisor', notes: '', created_at: daysAgo(30 - i * 3).toISOString(), updated_at: daysAgo(i).toISOString(),
+  events: [{ actor: 'Demo advisor', action: 'created', note: null, at: daysAgo(30 - i * 3).toISOString() }, { actor: 'system', action: independence === 'held' ? 'independence review needed' : 'independence check clear', note: null, at: daysAgo(30 - i * 3).toISOString() }].reverse() }));
 const sameOrg = (a, b) => { const n = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w && !['ag', 'gmbh', 'sa', 'inc', 'ltd', 'llc', 'plc', 'group', 'holding'].includes(w)).join(' ');
   const x = n(a), y = n(b); if (!x || !y) return false; if (x === y) return true; const [sh, lo] = x.length <= y.length ? [x, y] : [y, x]; return sh.replace(/ /g, '').length >= 4 && ` ${lo} `.includes(` ${sh} `); };
 
@@ -174,8 +174,8 @@ const exportsLog = [
 ];
 const audit = [];
 const log = (action, target = null, who = me.name, at = new Date()) => audit.unshift({ id: audit.length + 1, actor_name: who, action, target, at: at.toISOString() });
-[['signed in', null, 'Demo analyst A', 1], ['opened report', reports[5].ref, 'Demo analyst A', 1], ['moved report to triage', reports[5].ref, 'Demo analyst A', 1], ['hid a headline', HEADLINES[5].slice(0, 60), 'Lea Rossi', 2],
-  ['marked enquiry done', 'enquiry #9', 'Lea Rossi', 5], ['exported research data (internal, k=5)', null, 'Demo analyst A', 12], ['added team member (analyst)', 'analyst.two@aipolicy.ai', 'Valon Hasanaj', 40]]
+[['signed in', null, 'Demo analyst A', 1], ['opened report', reports[5].ref, 'Demo analyst A', 1], ['moved report to triage', reports[5].ref, 'Demo analyst A', 1], ['hid a headline', HEADLINES[5].slice(0, 60), 'Demo editor', 2],
+  ['marked enquiry done', 'enquiry #9', 'Demo editor', 5], ['exported research data (internal, k=5)', null, 'Demo analyst A', 12], ['added team member (analyst)', 'analyst.two@example.org', 'Valon Hasanaj', 40]]
   .reverse().forEach(([a, t, w, d]) => log(a, t, w, daysAgo(d)));
 
 // ---------------------------------------------------------------- helpers

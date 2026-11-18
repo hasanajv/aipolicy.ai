@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, fmtDate, toast, errText } from '../ui.jsx';
 
-const REASON = { registry_investigation: 'Registry investigation', research_study: 'Research study' };
+const REASON = { registry_investigation: 'Bias Registry investigation', research_study: 'Research study' };
 
 export function AddFirewallDialog({ open, onClose, onDone, prefill }) {
   const [f, setF] = useState({ organisation: '', aliases: '', reason: 'registry_investigation', note: '', report_ref: '' });
@@ -48,16 +48,16 @@ export default function Firewall() {
   };
   return (
     <div>
-      <PageHeader title="Firewall register" sub="Organisations our Registry or Research is examining. Advisory can’t take them on as clients while they are listed — and advisors never see this list."
+      <PageHeader title="Firewall register" sub="Organisations our Bias Registry or Research is examining. Advisory can’t take them on as clients while they are listed — and advisors never see this list."
         actions={<Button variant="primary" onClick={() => setAdding(true)}><Icon name="plus" size={16} />Add an organisation</Button>} />
       <div class="grid grid--4" style="margin-bottom:18px">
-        {[['Firewall', 'Registry findings never reach Advisory clients before publication, and Advisory gets no advance notice of an investigation.'],
+        {[['Firewall', 'Bias Registry findings never reach Advisory clients before publication, and Advisory gets no advance notice of an investigation.'],
           ['Recusal', 'No engagement with an organisation under open investigation. Matching engagements are held for an admin decision.'],
           ['No client veto', 'Work can’t start until the contract is confirmed to give the client no say over findings.']].map(([t, d]) => <div class="card card__pad"><strong>{t}</strong><div class="muted" style="font-size:13px">{d}</div></div>)}
       </div>
       {data?.holds > 0 && <div class="notice notice--warn" style="margin-bottom:14px"><Icon name="info" size={18} />{data.holds} engagement{data.holds === 1 ? ' is' : 's are'} on hold because of this register. An admin decides each one.</div>}
       <div class="card">
-        {loading && !data ? <Loading /> : !open.length ? <Empty icon="wall" title="No organisations listed" text="Add one when the Registry opens an investigation or Research starts examining an organisation’s systems." /> : (
+        {loading && !data ? <Loading /> : !open.length ? <Empty icon="wall" title="No organisations listed" text="Add one when the Bias Registry opens an investigation or Research starts examining an organisation’s systems." /> : (
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Table — scroll sideways for more">
             <table class="t">
               <thead><tr><th>Organisation</th><th>Why</th><th>Listed</th><th>Note</th><th><span class="sr">Actions</span></th></tr></thead>

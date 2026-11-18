@@ -5,7 +5,7 @@
 // Access: hover or focus shows the value; arrow keys move between jurisdictions and Enter opens the profile; on touch
 // screens the first tap selects and the panel under the map carries the link; the same values are listed as a table.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { T, HUB, get, countryHref, fill, num, flagOf, useSmall } from './lib.js';
+import { T, HUB, get, countryHref, fill, num, flagOf, useSmall, patchQuery } from './lib.js';
 import { Select } from './ui.jsx';
 
 const M = T.map;
@@ -23,7 +23,10 @@ export default function WorldMap({ initialMetric = 'law', metricInUrl = false })
   const [failed, setFailed] = useState(false);
   const [members, setMembers] = useState(null);
   const [metric, setMetricState] = useState(initialMetric);
-  const [group, setGroup] = useState('');
+  const [group, setGroupState] = useState('');
+  // The highlighted group of countries is kept in the address (?highlight=), so a link shows the same map.
+  const setGroup = (g) => { setGroupState(g); patchQuery({ highlight: g }); };
+  useEffect(() => { const read = () => { const g = new URLSearchParams(location.search).get('highlight') ?? ''; setGroupState(GROUPS.some(([c]) => c === g) ? g : ''); }; read(); window.addEventListener('popstate', read); return () => window.removeEventListener('popstate', read); }, []);
   const [tip, setTip] = useState(null);
   const [sel, setSel] = useState(null);
   const box = useRef(null);
@@ -32,7 +35,7 @@ export default function WorldMap({ initialMetric = 'law', metricInUrl = false })
   useEffect(() => { metricsPromise ??= get('/map-metrics').catch(() => null); metricsPromise.then((d) => (d ? setData(d) : setFailed(true))); }, []);
   useEffect(() => { if (!group || members) return; groupsPromise ??= get('/countries').then((d) => new Map(d.items.map((f) => [f.code, f.groups]))).catch(() => new Map()); groupsPromise.then(setMembers); }, [group]);
   useEffect(() => { if (!metricInUrl) return; const m = new URLSearchParams(location.search).get('metric'); if (m && M.metrics[m]) setMetricState(m); }, []);
-  const setMetric = (m) => { setMetricState(m); if (metricInUrl) { const q = new URLSearchParams(location.search); q.set('metric', m); history.replaceState(null, '', `${location.pathname}?${q}`); } };
+  const setMetric = (m) => { setMetricState(m); if (metricInUrl) { patchQuery({ metric: m }); } };
 
   const defs = data?.metrics ?? {};
   const def = defs[metric];

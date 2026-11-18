@@ -67,14 +67,14 @@ function Overview() {
         <section class="card"><div class="card__head"><h2>By status group</h2></div>
           <div class="table-wrap"><table class="t"><thead><tr><th>Group</th><th class="num">Cases</th><th class="num">Published</th></tr></thead>
             <tbody>{d.counts.by_status_group.map((g) => <tr><td><Pill map={GROUP} v={g.code} /></td><td class="num">{num(g.n)}</td><td class="num">{num(g.published)}</td></tr>)}</tbody></table></div>
-          <div class="card__pad muted" style="font-size:13px; border-top:1px solid var(--rule-2)">Rejected cases are not counted. Established: decided by a court or regulator, found by an official inquiry, or acknowledged by the organisation.</div></section>
+          <div class="card__pad muted" style="font-size:13px; border-top:1px solid var(--rule-2)">Rejected cases are not counted. Established: decided by a court or regulator, found by an official inquiry, or acknowledged by the organisation. Not upheld: the claim was rejected, no violation was found, or an earlier decision was annulled; shown so the record is complete, not a finding of harm.</div></section>
 
         <section class="card"><div class="card__head"><h2>Monthly check</h2>{shown && <Pill map={RUN} v={shown.status} />}</div>
           <div class="card__pad stack" style="gap:10px">
             <dl class="kv">
               <div><dt>Next scheduled</dt><dd>{s.next_scheduled ? `${fmtDateTime(s.next_scheduled)} (day ${s.day}, ${String(s.hour_utc).padStart(2, '0')}:00 UTC)` : 'Switched off'}</dd></div>
               <div><dt>{live ? 'Current run' : 'Last run'}</dt><dd>{shown ? `${fmtDateTime(shown.finished_at ?? shown.started_at ?? shown.requested_at)} · asked for by ${shown.requested_by}` : 'No check has run yet'}</dd></div>
-              {last && <div><dt>Last result</dt><dd>{num(last.stats.feeds_ok ?? 0)} of {num(last.stats.feeds ?? 0)} feeds read · {num(last.stats.candidates_new ?? 0)} new candidates · {num(last.stats.links_checked ?? 0)} links checked, {num(last.stats.links_broken ?? 0)} broken · {num(last.stats.status_review_due ?? 0)} status reviews due</dd></div>}
+              {last && <div><dt>Last result</dt><dd>{num(last.stats.feeds_ok ?? 0)} of {num(last.stats.feeds ?? 0)} feeds read · {num(last.stats.candidates_new ?? 0)} new candidates · {num(last.stats.links_checked ?? 0)} {last.stats.links_checked === 1 ? 'link' : 'links'} checked, {num(last.stats.links_broken ?? 0)} broken · {num(last.stats.status_review_due ?? 0)} status reviews due</dd></div>}
             </dl>
             <p class="muted" style="margin:0; font-size:13px">Same clock as the Intelligence Hub monthly run. The check reads official feeds for candidates, opens every source link of the published cases again, flags old statuses and stores a snapshot of the published data. It uses no AI and never publishes, edits or removes a case.</p>
             {shown?.error && <div class="notice notice--red"><Icon name="alert" size={18} /><span>{shown.error}</span></div>}
@@ -100,15 +100,16 @@ function Overview() {
 
       <Dialog open={confirm} title="Run the monthly check now?" onClose={() => setConfirm(false)}
         footer={<><Button variant="ghost" onClick={() => setConfirm(false)}>Cancel</Button><Button variant="primary" loading={busy} onClick={run}>Queue the check</Button></>}>
-        <p style="margin:0">The worker reads the official feeds for new candidates, opens every source link of the published cases, flags alleged or pending cases whose status is old, and stores a snapshot. It takes several minutes.
+        <p style="margin:0">The worker reads the official feeds for new candidates, opens every source link of the published cases (and the links nobody has checked yet of cases in review), flags alleged or pending cases whose status is old, and stores a snapshot. It takes several minutes.
           It uses no AI and it never publishes or changes a case: it only prepares work for you.</p>
       </Dialog>
     </div>
   );
 }
 const Count = ({ n }) => <strong class={n > 0 ? 'is-red' : 'muted'} style="font-size:17px">{num(n ?? 0)}</strong>;
-const ACTION = { published: 'published', published_anyway: 'published (with open checklist items)', unpublished: 'unpublished', rejected: 'rejected', reopened: 'reopened', edited: 'edited', created: 'started', status_changed: 'changed the legal status of',
-  status_confirmed: 'confirmed the legal status of', corrected: 'added a correction to', note: 'left a note on', flag: 'flagged', correction_removed: 'removed a correction from' };
+const ACTION = { import_withdrawn: 'moved back to review (the snapshot no longer passes the checklist)', published: 'published', published_anyway: 'published (with open checklist items)', unpublished: 'unpublished', rejected: 'rejected', reopened: 'reopened', edited: 'edited', created: 'started', status_changed: 'changed the legal status of',
+  status_confirmed: 'confirmed the legal status of', corrected: 'added a correction to', note: 'left a note on', flag: 'flagged', correction_removed: 'removed a correction from',
+  edited_anyway: 'edited (checklist items now open)', link_check: 'checked the links of' };
 
 // ---------------------------------------------------------------- candidates inbox
 function Candidates() {
@@ -116,6 +117,7 @@ function Candidates() {
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
   const [start, setStart] = useState(null);
+  const [dismissAll, setDismissAll] = useState(null);   // the ids about to be dismissed together, while the confirmation is open
   const [busy, setBusy] = useState(false);
   const dq = useDebounced(q);
   const { data: d, loading, reload } = useLoad(`/incidents/candidates?state=${state}&page=${page}${dq ? `&q=${encodeURIComponent(dq)}` : ''}`);
@@ -141,7 +143,7 @@ function Candidates() {
         <div class="seg" role="group" aria-label="Which candidates">{[['new', `Waiting (${num(c.new ?? 0)})`], ['dismissed', `Dismissed (${num(c.dismissed ?? 0)})`], ['promoted', `Became a case (${num(c.promoted ?? 0)})`]].map(([k, label]) =>
           <button type="button" class={`btn btn--sm ${state === k ? 'btn--primary' : 'btn--secondary'}`} aria-pressed={state === k} onClick={() => { setState(k); setPage(1); }}>{label}</button>)}</div>
         <Search value={q} onInput={(v) => { setQ(v); setPage(1); }} placeholder="Search title, publisher or address" />
-        {state === 'new' && d?.items.length > 1 && <Button size="sm" onClick={() => decide(d.items.map((i) => i.id), 'dismiss')}>Dismiss all {d.items.length} on this page</Button>}
+        {state === 'new' && d?.items.length > 1 && <Button size="sm" onClick={() => setDismissAll(d.items.map((i) => i.id))}>Dismiss all {d.items.length} on this page</Button>}
       </div>
       <section class="card">
         {loading && !d ? <Loading rows={6} /> : !d?.items.length ? <Empty icon="inbox" title={state === 'new' ? 'No candidates waiting' : 'Nothing here'} text={state === 'new' ? 'The monthly check adds items from the official feeds that match the keyword rules.' : undefined} /> :
@@ -158,6 +160,10 @@ function Candidates() {
             </tr>)}</tbody></table></div>}
         {d && <Pager page={d.page} total={d.total} pageSize={d.pageSize} onPage={setPage} />}
       </section>
+      <Dialog open={!!dismissAll} title={dismissAll ? `Dismiss all ${dismissAll.length} candidates on this page?` : ''} onClose={() => setDismissAll(null)}
+        footer={<><Button variant="ghost" onClick={() => setDismissAll(null)}>Cancel</Button><Button variant="red" onClick={async () => { const ids = dismissAll; setDismissAll(null); await decide(ids, 'dismiss'); }}>Dismiss {dismissAll?.length ?? 0}</Button></>}>
+        <p style="margin:0">The {dismissAll?.length ?? 0} candidates shown on this page move to “Dismissed”. Nothing is deleted and nothing was public: each can be restored from there, and none of them is offered again by a later monthly check.</p>
+      </Dialog>
       <Dialog open={!!start} title="Start a case from this candidate" onClose={() => setStart(null)}
         footer={<><Button variant="ghost" onClick={() => setStart(null)}>Cancel</Button><Button variant="primary" loading={busy} disabled={!start?.title.trim() || !/^[A-Za-z]{2}$/.test(start?.country.trim() ?? '')} onClick={promote}>Start the case</Button></>}>
         {start && <div class="stack" style="gap:12px">

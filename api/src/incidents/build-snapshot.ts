@@ -5,7 +5,7 @@
 // Reads <root>/<collector>/cases.jsonl for the collectors of constants.ts, validates every row against the data
 // specification (validate.ts) and writes api/data/incident-map/snapshot-<id>/: cases.json.gz (the valid cases),
 // validation-report.json (every skipped row with its reasons, every warning, duplicates), demo-cases.json (a few
-// decided cases, used only as sample data by the admin panel's demo build) and manifest.json (counts, sha256 of each
+// decided cases and up to two that were not upheld, used only as sample data by the admin panel's demo build) and manifest.json (counts, sha256 of each
 // file). Safe to run again while the collectors are still writing: an invalid or half-written line is skipped and
 // reported, never fatal. An optional <root>/build/hold.json ([{ key, reason }]) is copied into the snapshot (hold.json) and
 // onto its cases (hold_reason): those cases stay in review whatever import flag is used. Helper fields the collectors
@@ -88,7 +88,10 @@ export function buildSnapshot(root: string, id = SNAPSHOT_ID, outBase = DATA_DIR
     if (seen.has(k)) possible.push({ a: seen.get(k)!.key, b: r.key, why: 'same country, organisation and type of system' }); else seen.set(k, r);
   }
   // Sample data for the admin demo build: decided cases with an official document (real cases, facts as collected).
-  const demo = rows.filter((r) => !r.hold_reason && r.evidence_grade === 'A' && statusGroupOf(r.legal_status) === 'established').sort((a, b) => b.sources.length - a.sources.length || a.key.localeCompare(b.key)).slice(0, 10);
+  // Two cases of the group "not upheld" are added when the research files have them, so the demo shows all four groups.
+  const bySources = (a: CaseRow, b: CaseRow) => b.sources.length - a.sources.length || a.key.localeCompare(b.key);
+  const demo = [...rows.filter((r) => !r.hold_reason && r.evidence_grade === 'A' && statusGroupOf(r.legal_status) === 'established').sort(bySources).slice(0, 10),
+    ...rows.filter((r) => !r.hold_reason && r.evidence_grade !== 'C' && statusGroupOf(r.legal_status) === 'not_upheld').sort(bySources).slice(0, 2)];
 
   const out = snapshotDir(id, outBase);
   fs.mkdirSync(out, { recursive: true });

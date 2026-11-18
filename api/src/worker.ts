@@ -46,8 +46,8 @@ import { enqueue } from './intel/queue.js';
 import { snapshotCoverage } from './intel/stats.js';
 import { scheduleDiscovery } from './intel/discovery.js';
 import { monthlyJob } from './intel/monthly.js';
-import { registerJob, REGISTER_JOB } from './algorithms/refresh.js';
-import { incidentsJob, INCIDENTS_JOB } from './incidents/monthly.js';
+import { registerJob, REGISTER_JOB, REGISTER_LOCK_MINUTES } from './algorithms/refresh.js';
+import { incidentsJob, INCIDENTS_JOB, INCIDENTS_LOCK_MINUTES } from './incidents/monthly.js';
 import { runWaitingVerification } from './intel/verify.js';
 import { openBrowser, verifierFetcher } from './intel/verify-fetch.js';
 import { weeklyTick } from './weekly/run.js';
@@ -71,7 +71,7 @@ const dailyAt = (h: number, m: number, dow?: number): Due => (now, last) => {
   return !last || !sameDay(now, last);
 };
 
-export const JOBS: Record<string, { label: string; schedule: string; due: Due; minutes: number; run: (d: WorkerDeps) => Promise<unknown> }> = {
+export const JOBS: Record<string, { label: string; schedule: string; due: Due; minutes: number; /** Keep the lock alive while the run works (a run that can take longer than `minutes`). */ heartbeat?: boolean; run: (d: WorkerDeps) => Promise<unknown> }> = {
   news: {
     label: 'AIPolicy News: crawl, assess, select and write', schedule: 'Every 10 minutes (each source at its own frequency; a cycle at most every 20 minutes)', due: every(10), minutes: 12,
     run: async ({ db, ai, fetcher }) => {
@@ -131,11 +131,11 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     run: ({ db, ai, now, manual }) => monthlyJob(db, { ai, now }, { force: manual }),
   },
   [REGISTER_JOB]: {
-    label: 'Intelligence Hub: Global Algorithm Register monthly refresh', schedule: 'Every minute (queues the refresh once on the Hub\'s monthly day and hour, default day 1 at 00:00 UTC, and carries out refreshes asked for in the admin panel; no AI)', due: every(1), minutes: 90,
+    label: 'Intelligence Hub: Global Algorithm Register monthly refresh', schedule: 'Every minute (queues the refresh once on the Hub\'s monthly day and hour, default day 1 at 00:00 UTC, and carries out refreshes asked for in the admin panel; no AI)', due: every(1), minutes: REGISTER_LOCK_MINUTES, heartbeat: true,
     run: ({ db, fetcher, now, manual }) => registerJob(db, { fetcher, now }, { force: manual }),
   },
   [INCIDENTS_JOB]: {
-    label: 'Bias Registry: AI Incident Map monthly check', schedule: 'Every minute (queues the check once on the Hub\'s monthly day and hour, default day 1 at 00:00 UTC, and carries out checks asked for in the admin panel; no AI; never publishes)', due: every(1), minutes: 90,
+    label: 'Bias Registry: AI Incident Map monthly check', schedule: 'Every minute (queues the check once on the Hub\'s monthly day and hour, default day 1 at 00:00 UTC, and carries out checks asked for in the admin panel; no AI; never publishes)', due: every(1), minutes: INCIDENTS_LOCK_MINUTES, heartbeat: true,
     run: ({ db, cfg, fetcher, now, manual }) => incidentsJob(db, { fetcher, now, aiStartPaused: !!cfg.ai.startPaused }, { force: manual }),
   },
   weekly: {
@@ -189,7 +189,7 @@ export async function runJob(d: WorkerDeps, job: string) {
       await d.db.query(`UPDATE job_runs SET finished_at = now(), ok = false, error = $2 WHERE id = $1`, [rows[0]!.id, (e as Error).message.slice(0, 500)]);
       return { ok: false, error: (e as Error).message };
     }
-  });
+  }, { heartbeat: !!def.heartbeat });
   return held.busy ? null : held.value;
 }
 

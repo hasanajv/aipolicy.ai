@@ -39,6 +39,13 @@ export function createApp(deps: Deps) {
   // capacitor://localhost): allow them to be embedded cross-site. Registered first, so it runs after secureHeaders.
   app.use('/v1/news/images/*', async (c, next) => { await next(); c.res.headers.set('Cross-Origin-Resource-Policy', 'cross-origin'); });
   app.use('*', secureHeaders({ crossOriginResourcePolicy: 'same-site' }));
+  // A NUL character cannot be stored or compared by PostgreSQL (it answers with an error). In an address or a query it
+  // is never a legitimate value: answer 400 here, once, instead of a 500 from whichever route meets it.
+  app.use('*', async (c, next) => {
+    const raw = c.req.url;
+    if (raw.includes('%00') || raw.includes('\u0000')) return c.json({ error: 'invalid' }, 400);
+    await next();
+  });
   app.use('*', async (c, next) => { await next(); if (!c.res.headers.get('Cache-Control')) c.header('Cache-Control', 'no-store'); });
   // Client key for rate limiting: the visitor's IP (from the proxy when TRUST_PROXY=1). Only ever used inside an HMAC.
   const clientKey = (c: Context) => {
@@ -93,6 +100,8 @@ export function createApp(deps: Deps) {
     // server fault: PostgreSQL reports it as 22P02. A reference to something that does not exist is 23503.
     const pgCode = (err as { code?: unknown }).code;
     if (pgCode === '22P02') return c.json({ error: 'invalid' }, 400);
+    // 22021: a text value PostgreSQL cannot hold (a NUL character sent inside a JSON body). The caller's mistake as well.
+    if (pgCode === '22021') return c.json({ error: 'invalid' }, 400);
     if (pgCode === '23503') return c.json({ error: 'not_found' }, 404);
     // Log the error class only — never request bodies, which may contain testimony.
     console.error(`[api] ${c.req.method} ${new URL(c.req.url).pathname}: ${err.name}: ${err.message}`);

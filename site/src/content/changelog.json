@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "version": "v1.12.1",
+      "date": "2026-11-18",
+      "tag": "bias registry",
+      "title": "Incident Map: fourth group \"Not upheld\"; Bias Registry page tightened",
+      "desc": "After an independent review of the AI Incident Map, cases are now sorted into four groups instead of three, several case records were corrected, and the Bias Registry page was shortened so that the Incident Map is visible at once. All of this remains in development.",
+      "bullets": [
+        "New group \"Not upheld\": matters in which a court or regulator rejected the claim, found no violation, or annulled an earlier decision. They are shown so that the record is complete and are not findings of harm.",
+        "Evidence grade C (press or NGO reporting only) no longer means the case is always labelled \"reported\": the legal status shown is the one those sources report, and the text says so.",
+        "Case records corrected after a source check, including statuses that had changed on appeal. Sources whose address named a private person were replaced.",
+        "Bias Registry page: the hero is more compact, the \"Report AI bias\" button is red, and the AI Incident Map panel is larger.",
+        "Bias Registry page: the \"Illustrative preview\" section with three sample charts was removed. Real figures will appear there only once enough reports allow it.",
+        "Site search now also lists matching entries from the AI Incident Map and the Algorithm Register.",
+        "Every page now opens at its beginning when reached from a link."
+      ]
+    },
+    {
       "version": "v1.12.0",
       "date": "2026-11-17",
       "tag": "bias registry",

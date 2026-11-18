@@ -3,7 +3,7 @@
 // every filter, the sort, the page — in the URL, so a link or the CSV download is exactly what is on screen.
 // The server answers every query (/v1/intel/records); on phones the rows are compact cards and the filters a sheet.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { T, HUB, useApi, useMeta, readQuery, writeQuery, qs, useWatch, fill, num, apiUrl, fmtDate, recordHref, countryHref, flagOf, implLabel } from './lib.js';
+import { T, HUB, useApi, useMeta, readQuery, writeQuery, useQuerySync, useSheetDialog, qs, useWatch, fill, num, apiUrl, fmtDate, recordHref, countryHref, flagOf, implLabel } from './lib.js';
 import { State, Pager, VerifyLegend } from './ui.jsx';
 import { L, StatusChip, EvBadge, IN_FORCE_STATUSES, DRAFT_STATUSES, statusGroup } from './records-ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
@@ -79,21 +79,17 @@ export default function RecordList({ kind, secondary }) {
   const [more, setMore] = useState(false);
   const [copied, setCopied] = useState(false);
   const panel = useRef(null);
-  useEffect(() => {
+  // Read from the address on load and on Back/Forward; a change of filter, sort or page adds a history entry.
+  useQuerySync(() => {
     const q = readQuery();
-    const n = { ...EMPTY, ...Object.fromEntries(KEYS.filter((k) => q[k] != null).map((k) => [k, q[k]])), page: Number(q.page) || 1 };
+    const n = { ...EMPTY, ...Object.fromEntries(KEYS.filter((k) => q[k] != null).map((k) => [k, q[k]])), page: Math.max(1, Number(q.page) || 1) };
     if (!(n.sort in SORTS)) { n.sort = ''; n.dir = ''; }
     if (!['asc', 'desc'].includes(n.dir)) n.dir = '';
     if (n.pageSize !== '50') n.pageSize = '';
-    setF(n); setMore(MORE.some((k) => n[k])); setReady(true);
-  }, []);
-  const set = (p) => { const n = { ...f, page: 1, ...p }; setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '' }); };
-  useEffect(() => {
-    if (!sheet) return;
-    const esc = (e) => e.key === 'Escape' && setSheet(false);
-    document.addEventListener('keydown', esc); document.documentElement.classList.add('rx-noscroll'); panel.current?.focus();
-    return () => { document.removeEventListener('keydown', esc); document.documentElement.classList.remove('rx-noscroll'); };
-  }, [sheet]);
+    setF(n); setMore((m) => m || MORE.some((k) => n[k])); setReady(true);
+  });
+  const set = (p) => { const n = { ...f, page: 1, ...p }; setF(n); writeQuery({ ...n, page: n.page > 1 ? n.page : '' }, { push: true }); };
+  useSheetDialog(sheet, () => setSheet(false), panel);
 
   const filters = Object.fromEntries(FILTERS.map((k) => [k, f[k]]));
   // With no sort chosen: most recently in force or adopted first, undated last.
@@ -131,7 +127,7 @@ export default function RecordList({ kind, secondary }) {
       <form class="rx-bar" role="search" onSubmit={(e) => { e.preventDefault(); set({ q: String(new FormData(e.currentTarget).get('q') ?? '').trim() }); }}>
         <Field label={E.search} cls="rx-q"><input type="search" name="q" value={f.q} placeholder={E.searchPlaceholder} onChange={(e) => set({ q: e.currentTarget.value.trim() })} /></Field>
         {sheet && <div class="rx-back" onClick={() => setSheet(false)} />}
-        <div id="rx-filters" ref={panel} tabindex="-1" class={`rx-filters ${sheet ? 'is-open' : ''}`} role="group" aria-label={E.filters}>
+        <div id="rx-filters" ref={panel} tabindex="-1" class={`rx-filters ${sheet ? 'is-open' : ''}`} role={sheet ? 'dialog' : 'group'} aria-modal={sheet ? 'true' : undefined} aria-label={E.filters}>
           <div class="rx-sheethead"><strong>{E.filters}</strong><button type="button" class="hd-btn hd-btn--line" onClick={() => setSheet(false)}>{T.common.close}</button></div>
           <div class="rx-filters__body">
             <div class="rx-main">

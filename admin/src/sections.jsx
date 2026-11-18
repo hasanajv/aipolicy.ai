@@ -5,7 +5,7 @@ import { Icon } from './ui.jsx';
 export const SECTIONS = {
   audience: {
     label: 'Audience', icon: 'users', count: null, href: '#/audience',
-    about: 'Who uses the website and the app: visitors and page views week by week, the most-read pages and stories, where people come from, and newsletter, Registry and study numbers in one place.',
+    about: 'Who uses the website and the app: visitors and page views week by week, the most-read pages and stories, where people come from, and newsletter, Bias Registry and study numbers in one place.',
     tabs: [], match: ['audience'],
   },
   news: {
@@ -17,7 +17,7 @@ export const SECTIONS = {
   },
   newsletter: {
     label: 'AIPolicy Weekly', icon: 'send', count: 'briefings', href: '#/newsletter',
-    about: 'The weekly briefing for subscribers. Each week the platform collects what AIPolicy News, the Intelligence Hub, Research and the Registry made public, removes anything internal or confidential before any AI sees it, ranks and deduplicates, writes a 3–5 page draft, checks it, and waits for an admin to approve one exact version. Nothing is sent without that approval.',
+    about: 'The weekly briefing for subscribers. Each week the platform collects what AIPolicy News, the Intelligence Hub, Research and the Bias Registry made public, removes anything internal or confidential before any AI sees it, ranks and deduplicates, writes a 3–5 page draft, checks it, and waits for an admin to approve one exact version. Nothing is sent without that approval.',
     tabs: [['', 'Dashboard'], ['subscribers', 'Subscribers'], ['research', 'Research outputs'], ['settings', 'Settings and prompts'], ['deliverability', 'Deliverability']]
       .map(([k, label]) => ({ href: `#/newsletter/${k || 'dashboard'}`, label, area: 'newsletter' })),
     match: ['newsletter', 'briefings'],

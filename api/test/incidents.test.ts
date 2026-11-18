@@ -93,7 +93,7 @@ describe('incident map: validation and snapshot', () => {
     expect(s.manifest.counts.skipped_invalid).toBe(2);
     expect(s.manifest.counts.duplicates_by_key).toBe(1);
     expect(s.rows.find((r) => r.key === 'nl-established-a')!.title).toBe('Later line wins');
-    expect(s.manifest.counts.by_status_group).toEqual({ established: 2, alleged_or_pending: 2, reported: 1 });
+    expect(s.manifest.counts.by_status_group).toEqual({ not_upheld: 0, established: 2, alleged_or_pending: 2, reported: 1 });
     expect(s.manifest.counts.would_publish_with_publish_established).toBe(2);
     expect(s.manifest.collectors_without_file).toEqual(['north_america', 'rest_of_world', 'core_and_genai']);
     const report = JSON.parse(fs.readFileSync(path.join(s.out, 'validation-report.json'), 'utf8'));
@@ -137,7 +137,12 @@ describe('incident map: import and the publication rule', () => {
     const pub = (await ctx.db.query<any>(`SELECT key, published_by FROM im_cases WHERE state = 'published' ORDER BY key`)).rows;
     expect(pub).toEqual([{ key: 'fr-regulator-d', published_by: PREVIEW_PUBLISHER }, { key: 'nl-established-a', published_by: PREVIEW_PUBLISHER }]);
     expect((await get(ctx, '/cases')).body.total).toBe(2);
-    expect((await get(ctx, '/changes')).body.items.map((i: any) => i.change)).toEqual(['added', 'added']);
+    // What the import published is the baseline, not news: left out of the list of changes unless asked for.
+    const news = (await get(ctx, '/changes')).body;
+    expect(news).toMatchObject({ total: 0, items: [], months: [], baseline: { cases: 2, included: false } });
+    const all = (await get(ctx, '/changes?baseline=include')).body;
+    expect(all.items.map((i: any) => [i.change, i.baseline])).toEqual([['added', true], ['added', true]]);
+    expect(all.months[0]).toMatchObject({ added: 2 });
   });
 
   it('--publish-preview publishes every case that passes the blocking checklist points, whatever its group', async () => {
@@ -270,13 +275,13 @@ describe('incident map: public API', () => {
     const meta = (await get(ctx, '/meta')).body;
     for (const e of ['sector', 'system_type', 'harm_types', 'protected_grounds', 'legal_status', 'evidence_grade', 'deployer_type', 'ai_involved']) expect(meta.enums[e][0]).toMatchObject({ code: expect.any(String), label: expect.any(String) });
     expect(meta.enums.legal_status.every((s: any) => s.definition.length > 20)).toBe(true);
-    expect(meta.status_groups.map((g: any) => [g.code, g.statuses.length])).toEqual([['established', 4], ['alleged_or_pending', 5], ['reported', 2]]);
+    expect(meta.status_groups.map((g: any) => [g.code, g.statuses.length])).toEqual([['established', 4], ['alleged_or_pending', 5], ['reported', 2], ['not_upheld', 2]]);
     expect(meta.schedule).toMatchObject({ day: 1, hour_utc: 0 });
     expect(meta.next_update).toMatch(/^\d{4}-\d{2}-01T00:00/);
     const d = (await get(ctx, '/dashboard')).body;
     expect(d.data_as_of).toMatch(/^20/);
-    expect(d.totals).toMatchObject({ cases: 3, countries: 3, established: 2, alleged_or_pending: 1, reported: 0, with_official_source: 3 });
-    expect(d.by_year).toEqual([{ year: 2021, n: 1, established: 1, alleged_or_pending: 0, reported: 0 }, { year: 2022, n: 1, established: 1, alleged_or_pending: 0, reported: 0 }, { year: 2024, n: 1, established: 0, alleged_or_pending: 1, reported: 0 }]);
+    expect(d.totals).toMatchObject({ cases: 3, countries: 3, established: 2, alleged_or_pending: 1, reported: 0, not_upheld: 0, with_official_source: 3 });
+    expect(d.by_year).toEqual([{ year: 2021, n: 1, established: 1, alleged_or_pending: 0, reported: 0, not_upheld: 0 }, { year: 2022, n: 1, established: 1, alleged_or_pending: 0, reported: 0, not_upheld: 0 }, { year: 2024, n: 1, established: 0, alleged_or_pending: 1, reported: 0, not_upheld: 0 }]);
     expect(d.by_harm.find((h: any) => h.code === 'discrimination')).toMatchObject({ label: 'Discrimination', n: 2 });
     expect(d.by_grounds.map((g: any) => g.code).sort()).toEqual(['nationality_or_migration_status', 'none_stated', 'race_or_ethnicity']);
     expect(d.by_deployer_type.map((x: any) => x.code).sort()).toEqual(['company', 'police_or_justice', 'public_body']);
@@ -390,7 +395,7 @@ describe('incident map: admin', () => {
     const a = ID('nl-established-a'), e = ID('au-settled-e');
     const ov = await (await analyst('GET', '')).json() as any;
     expect(ov.counts.by_state.find((s: any) => s.code === 'in_review').n).toBe(5);
-    expect(ov.counts.by_status_group.map((g: any) => g.n)).toEqual([2, 2, 1]);
+    expect(ov.counts.by_status_group.map((g: any) => g.n)).toEqual([2, 2, 1, 0]);
     expect(ov.can).toMatchObject({ publish: true, publish_anyway: false });
     const one = await (await analyst('GET', `/cases/${e}`)).json() as any;
     expect(one.checklist.find((x: any) => x.id === 'subject_position')).toMatchObject({ ok: false });
@@ -713,7 +718,9 @@ describe('incident map: monthly check', () => {
     const c = await loadCase(ctx.db, ID('gb-reported-c'));
     expect(checklist(c).filter((x) => !x.ok)).toEqual([]);
     expect(checklist({ ...c, summary: 'Too short.', status_source_url: null, sources: [] }).filter((x) => !x.ok).map((x) => x.id)).toEqual(['source', 'status_source', 'summary']);
-    expect(checklist({ ...c, legal_status: 'regulator_decision' }).filter((x) => !x.ok).map((x) => x.id)).toEqual(['grade']);
+    // grade C with another status than "reported only" is listed as a warning and blocks nothing (owner's decision of 18 November 2026)
+    expect(checklist({ ...c, legal_status: 'regulator_decision' }).filter((x) => !x.ok)).toEqual([]);
+    expect(checklist({ ...c, legal_status: 'regulator_decision' }).find((x) => x.id === 'grade')).toMatchObject({ ok: true, warn: true });
   });
 });
 

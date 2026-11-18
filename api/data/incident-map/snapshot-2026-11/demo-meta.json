@@ -313,6 +313,18 @@
     "label": "Reported only",
     "definition": "The case rests on press or civil-society reporting. No court, regulator or official inquiry has made a finding.",
     "group": "reported"
+   },
+   {
+    "code": "claim_rejected_or_no_violation_found",
+    "label": "Claim rejected or no violation found",
+    "definition": "A court, tribunal or regulator examined the matter and rejected the claim, found no violation, or found the system compliant.",
+    "group": "not_upheld"
+   },
+   {
+    "code": "decision_annulled",
+    "label": "Decision annulled",
+    "definition": "An earlier decision, fine or ban against the organisation was annulled or cancelled by a court, and no later ruling has restored it.",
+    "group": "not_upheld"
    }
   ],
   "evidence_grade": [
@@ -329,7 +341,7 @@
    {
     "code": "C",
     "label": "C: press or civil-society reporting",
-    "definition": "Press or NGO reporting only: at least two independent outlets, or one in-depth investigation with documents. Always labelled \"reported\"."
+    "definition": "Press or NGO reporting only (at least two independent outlets, or one in-depth investigation). The legal status shown is as those sources report it."
    }
   ],
   "source_type": [
@@ -476,6 +488,15 @@
    "statuses": [
     "study_or_audit_finding",
     "reported_only"
+   ]
+  },
+  {
+   "code": "not_upheld",
+   "label": "Not upheld",
+   "definition": "The matter was examined and the claim was not upheld, or an earlier decision against the organisation was annulled. Shown so the record is complete: these are not findings of harm.",
+   "statuses": [
+    "claim_rejected_or_no_violation_found",
+    "decision_annulled"
    ]
   }
  ],
@@ -800,9 +821,9 @@
   "NL": "Netherlands",
   "AR": "Argentina",
   "AU": "Australia",
+  "CA": "Canada",
   "IT": "Italy",
   "US": "United States",
-  "AT": "Austria",
-  "ES": "Spain"
+  "AT": "Austria"
  }
 }

@@ -5,18 +5,28 @@
 //
 // Fairness rules this file carries for every page:
 //   - a case is always shown with its status group, and the group is drawn as a shape as well as a colour
-//     (filled circle = established, diamond = pending or alleged, hollow triangle = reported);
+//     (filled circle = established, diamond = pending or alleged, hollow triangle = reported, hollow square with a
+//     thin outline = not upheld). The groups and their order come from /meta.status_groups (groupsOf); GROUPS is the
+//     fallback when the API has not answered. A case that was not upheld is never drawn or worded as a finding;
 //   - labels and definitions of codes come from /meta when the API gives them, the strings file is the fallback.
 import { useEffect, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import T from '../../content/incident-map.json';
-import { fill, num, qs, readQuery, writeQuery, flagOf, useSmall, fmtDate } from '../hub/lib.js';
+import { fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, flagOf, useSmall, fmtDate } from '../hub/lib.js';
 
-export { T, apiEnabled, fill, num, qs, readQuery, writeQuery, useSmall, fmtDate };
+export { T, apiEnabled, fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, useSmall, fmtDate };
 export const ARM = '/registry';
 export const IM = `${ARM}/incident-map`;
 export const imUrl = (path) => `${API_BASE}/v1/incidents${path}`;
-export const GROUPS = ['established', 'alleged_or_pending', 'reported'];
+export const GROUPS = ['established', 'alleged_or_pending', 'reported', 'not_upheld'];
+/** The status groups in the API's order (/meta.status_groups); the four known ones until the API has answered. */
+export const groupsOf = (meta) => { const l = (meta?.status_groups ?? []).map((x) => x.code).filter(Boolean); return l.length ? l : GROUPS; };
+/** An empty per-year row: { year, n, <one count per group> }. */
+export const yearRow = (meta, year) => ({ year, n: 0, ...Object.fromEntries(groupsOf(meta).map((g) => [g, 0])) });
+/** What a group covers, in one sentence: our short line for the groups we know, the API's definition for any other. */
+export const groupShort = (meta, g) => T.groups[g]?.short ?? meta?.status_groups?.find((x) => x.code === g)?.definition ?? '';
+/** The fill of a group's bar in a chart (a CSS background; never the only cue: every bar carries the group's marker). */
+export const groupFill = (g) => ({ established: INK, alleged_or_pending: OCHRE, reported: '#8A8F98', not_upheld: 'repeating-linear-gradient(90deg, #8A8F98 0 1.5px, #E9E4D8 1.5px 5px)' }[g] ?? '#8A8F98');
 export const INK = '#161A22', TEAL = '#008C99', OCHRE = '#B8801F';
 
 export async function imGet(path) {
@@ -87,9 +97,9 @@ export function statusDefinition(meta, code) {
 export const gradeDefinition = (meta, g) => listOf(meta, 'evidence_grade').find((x) => x.code === g)?.definition ?? T.definitions.evidence_grade[g] ?? '';
 /** The status group of a legal status: the API's grouping first (meta.status_groups), the strings file as the fallback. */
 export function groupOf(meta, status, given) {
-  if (GROUPS.includes(given)) return given;
+  if (given && groupsOf(meta).includes(given)) return given;
   const g = (meta?.status_groups ?? []).find((x) => (x.statuses ?? []).includes(status))?.code;
-  return g ?? GROUPS.find((k) => T.statusGroups[k].includes(status)) ?? 'reported';
+  return g ?? GROUPS.find((k) => T.statusGroups[k]?.includes(status)) ?? (GROUPS.includes(given) ? given : 'reported');
 }
 export const groupLabel = (meta, g, long = false) => (long ? T.groups[g]?.long : null) ?? meta?.status_groups?.find((x) => x.code === g)?.label ?? T.groups[g]?.label ?? human(g);
 /** The tone of the status banner on a case page. */
@@ -122,7 +132,9 @@ export function longDate(v) {
 }
 export const yearOf = (v) => { const m = String(v ?? '').match(/^(\d{4})/); return m ? Number(m[1]) : null; };
 export const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return String(url ?? ''); } };
-export const isUrl = (v) => /^https?:\/\//i.test(String(v ?? ''));
+export const isUrl = (v) => safeUrl(v) != null;
+/** Where a correction or a position for a case is sent: the contact form, told which database and which case. */
+export const contactHref = (id) => `/contact/?topic=incident-map${id ? `&case=${encodeURIComponent(id)}` : ''}`;
 export const plural = (n) => (n === 1 ? C.case1 : fill(C.cases, { n: num(n) }));
 /** An amount as the source states it: the figure with its currency code, never converted. */
 export function money(amount, currency) {
@@ -131,21 +143,25 @@ export function money(amount, currency) {
   return `${currency ? `${currency} ` : ''}${Number.isFinite(n) ? n.toLocaleString('en') : amount}`;
 }
 
-/** The marker of a status group: the same three shapes on the map, in the legend, in badges and in the charts. */
+/** The marker of a status group: the same four shapes on the map, in the legend, in badges and in the charts.
+ *  Not upheld is a hollow square with a thin outline: the quietest of the four, and no shape it could be taken for.
+ *  A group this file has no shape for (the API may add one) is a small ring. */
 export function Mark({ g, size = 12, title }) {
   const s = size, h = s / 2;
   return (
     <svg class={`im-mark im-mark--${g}`} viewBox={`0 0 ${s} ${s}`} width={s} height={s} aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined} aria-label={title} focusable="false">
       {g === 'established' ? <circle cx={h} cy={h} r={h - 1.2} />
         : g === 'alleged_or_pending' ? <path d={`M${h} 1.1L${s - 1.1} ${h}L${h} ${s - 1.1}L1.1 ${h}Z`} />
-          : <path d={`M${h} 1.6L${s - 1.2} ${s - 1.6}L1.2 ${s - 1.6}Z`} />}
+          : g === 'reported' ? <path d={`M${h} 1.6L${s - 1.2} ${s - 1.6}L1.2 ${s - 1.6}Z`} />
+            : g === 'not_upheld' ? <rect x={s * 0.14} y={s * 0.14} width={s * 0.72} height={s * 0.72} />
+              : <circle class="im-mark__ring" cx={h} cy={h} r={h - 2} />}
     </svg>
   );
 }
 /** Legal status as a badge: the group's marker, then the status in words. Never a colour alone. */
 export function StatusBadge({ meta, status, group, short = false }) {
   const g = groupOf(meta, status, group);
-  return <span class={`im-st im-st--${g}`} data-group={g} data-status={status} title={short ? enumLabel(meta, 'legal_status', status) : undefined}><Mark g={g} size={11} /><span>{short ? groupLabel(meta, g) : enumLabel(meta, 'legal_status', status)}</span></span>;
+  return <span class={`im-st im-st--${g}`} data-group={g} data-status={status} title={enumLabel(meta, 'legal_status', status)}><Mark g={g} size={11} /><span>{short ? groupLabel(meta, g) : enumLabel(meta, 'legal_status', status)}</span></span>;
 }
 export const GradeBadge = ({ grade }) => (grade ? <span class={`im-grade im-grade--${grade}`} data-grade={grade} title={T.definitions.gradeShort[grade]}>{grade}</span> : null);
 
@@ -157,7 +173,7 @@ export function ImState({ s, children, empty, emptyText }) {
   if (empty) return <p class="hb-empty" data-empty>{emptyText}</p>;
   return children;
 }
-export const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> {C.opensNew}</span></a>;
+export const Ext = ({ href, children }) => (safeUrl(href) == null ? <span>{children}</span> : <a href={safeUrl(href)} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> {C.opensNew}</span></a>);
 
 // ---------------------------------------------------------------- map projection
 // The country shapes (/intelligence-hub/map.json, made by scripts/gen-hub-data.mts) are drawn in the Natural Earth 1

@@ -91,15 +91,15 @@ const articles = [
   A('awaiting_verification', 'Parliament adopts law creating a national AI supervisory authority', 'policy', ['DE'], null),
   A('awaiting_verification', 'Regulator finds errors in automated benefit decisions', 'society', ['AU'], 'number'),
   A('awaiting_verification', 'Two governments agree joint testing of advanced AI models', 'politics', ['JP', 'KR'], 'quote'),
-  A('scheduled', 'Study measures bias in automated hiring across five countries', 'research', ['INT'], null, { scheduled_for: ahead(4), approved_by: 'Lea Rossi', approved_at: ago(1) }),
+  A('scheduled', 'Study measures bias in automated hiring across five countries', 'research', ['INT'], null, { scheduled_for: ahead(4), approved_by: 'Demo editor', approved_at: ago(1) }),
   A('published', 'Court limits police use of facial recognition', 'safety', ['NL'], null, { published_at: ago(5), approved_by: 'Valon Hasanaj', approved_at: ago(5) }),
-  A('published', 'Regulator publishes first guidance under national AI law', 'policy', ['KR'], null, { published_at: ago(28), approved_by: 'Lea Rossi', approved_at: ago(28), corrections: [{ at: ago(20), kind: 'correction', text: 'Sample: an earlier version gave the wrong name of the regulator.' }], public_updated_at: ago(20) }),
+  A('published', 'Regulator publishes first guidance under national AI law', 'policy', ['KR'], null, { published_at: ago(28), approved_by: 'Demo editor', approved_at: ago(28), corrections: [{ at: ago(20), kind: 'correction', text: 'Sample: an earlier version gave the wrong name of the regulator.' }], public_updated_at: ago(20) }),
 ];
 const PIC = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#2F5D62"/><text x="320" y="190" font-family="sans-serif" font-size="28" fill="#F6F3EC" text-anchor="middle">Sample image</text></svg>')}`;
 const images = [
   { id: 1, story_id: articles[0].id, kind: 'official', url: 'https://example.org/sample.jpg', page_url: 'https://example.org/sample', source_name: 'Sample parliament', creator: null, copyright_holder: null, licence: null, licence_url: null, attribution: null, width: null, height: null, status: 'candidate', reason: 'No licence on record for this source: needs an editor’s decision', alt: 'Sample: the parliament chamber', decided_by: null, decided_at: null, stored: false, preview: null },
   { id: 2, story_id: articles[1].id, kind: 'publisher', url: 'https://example.org/sample2.jpg', page_url: 'https://example.org/sample2', source_name: 'Sample newsroom', creator: null, copyright_holder: null, licence: null, licence_url: null, attribution: null, width: null, height: null, status: 'candidate', reason: 'No licence on record for this source: needs an editor’s decision', alt: '', decided_by: null, decided_at: null, stored: false, preview: null },
-  { id: 3, story_id: articles[4].id, kind: 'licensed_api', url: 'https://example.org/sample3.jpg', page_url: 'https://example.org/sample3', source_name: 'Sample (Openverse)', creator: 'Sample photographer', copyright_holder: null, licence: 'CC BY 4.0', licence_url: 'https://creativecommons.org/licenses/by/4.0/', attribution: 'Photo: Sample photographer, CC BY 4.0', width: 1600, height: 900, status: 'approved', reason: 'Sample', alt: 'Sample: a courthouse', decided_by: 'Lea Rossi', decided_at: ago(5), stored: true, preview: PIC },
+  { id: 3, story_id: articles[4].id, kind: 'licensed_api', url: 'https://example.org/sample3.jpg', page_url: 'https://example.org/sample3', source_name: 'Sample (Openverse)', creator: 'Sample photographer', copyright_holder: null, licence: 'CC BY 4.0', licence_url: 'https://creativecommons.org/licenses/by/4.0/', attribution: 'Photo: Sample photographer, CC BY 4.0', width: 1600, height: 900, status: 'approved', reason: 'Sample', alt: 'Sample: a courthouse', decided_by: 'Demo editor', decided_at: ago(5), stored: true, preview: PIC },
 ];
 articles[4].image = images[2]; articles[4].images = [images[2]]; articles[0].images = [images[0]]; articles[1].images = [images[1]];
 
@@ -107,7 +107,7 @@ const JT = ['news_crawl', 'news_crawl', 'news_crawl', 'news_cycle', 'news_write'
 let jobs = JT.map((type, i) => { const s = type === 'news_crawl' ? src(i * 3) : null; const status = i === 0 ? 'running' : i === 1 ? 'queued' : i === 6 ? 'failed' : 'succeeded';
   return { id: 900 - i, type, status, source: s ? { id: s.id, name: s.name, country: s.country, method: s.kind } : null, story: type === 'news_write' || type === 'news_research' ? { id: articles[0].id, headline: articles[0].headline } : null,
     attempts: i === 6 ? 3 : 1, max_attempts: 3, stats: status === 'succeeded' ? (type === 'news_crawl' ? { added: 4 - (i % 4) } : type === 'news_cycle' ? { assessed: 18 } : { words: 236 }) : {}, error: i === 6 ? 'Sample: HTTP 403' : null,
-    requested_by: i === 4 ? 'Lea Rossi' : 'scheduler', last_log: status === 'succeeded' ? 'Sample log line' : null, created_at: ago(i * 0.2 + 0.1), run_after: ago(i * 0.2), started_at: status === 'queued' ? null : ago(i * 0.2),
+    requested_by: i === 4 ? 'Demo editor' : 'scheduler', last_log: status === 'succeeded' ? 'Sample log line' : null, created_at: ago(i * 0.2 + 0.1), run_after: ago(i * 0.2), started_at: status === 'queued' ? null : ago(i * 0.2),
     finished_at: ['running', 'queued'].includes(status) ? null : ago(i * 0.2 - 0.01), duration_ms: status === 'queued' ? null : 2000 + i * 900 }; });
 
 const series = (k, f) => Array.from({ length: k }, (_, i) => ({ day: day(k - 1 - i), ...f(i) }));

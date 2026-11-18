@@ -85,7 +85,7 @@ export function algorithmsAdmin(deps: Deps) {
     if (q.country && /^[A-Za-z]{2}$/.test(q.country)) where.push(`s.jurisdiction = ${p(q.country.toUpperCase())}`);
     if (q.source && /^[a-z0-9-]{2,60}$/.test(q.source)) where.push(`s.source_id = ${p(q.source)}`);
     const text = q.q?.trim().slice(0, 120);
-    if (text) { const like = p(`%${text.replace(/[%_\\]/g, (m) => '\\' + m)}%`); where.push(`(s.name_original ILIKE ${like} OR s.name_en ILIKE ${like} OR s.public_body ILIKE ${like} OR s.id = upper(${p(text)}))`); }
+    if (text) { const like = p(`%${text.replace(/[%_\\]/g, (m) => '\\' + m)}%`); where.push(`(aip_fold(s.name_original) ILIKE aip_fold(${like}) OR aip_fold(s.name_en) ILIKE aip_fold(${like}) OR aip_fold(s.public_body) ILIKE aip_fold(${like}) OR s.id = upper(${p(text)}))`); }
     const page = Math.max(1, Math.min(10_000, Number(q.page) || 1)), size = 25;
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems s WHERE ${where.join(' AND ')}`, params)).rows[0]!.n;
     const rows = (await db.query<any>(`SELECT s.id, s.name_original, s.name_en, s.public_body, s.jurisdiction, s.source_id, src.name AS source_name, s.status, s.withdrawn_at, s.hidden_at, s.hidden_by, s.hidden_reason, s.internal_note
