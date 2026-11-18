@@ -1,0 +1,68 @@
+{
+  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.16 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "common": {
+    "titleSuffix": "AI System Evaluation & Audit Observatory — aipolicy",
+    "name": "AI System Evaluation & Audit Observatory",
+    "inDevelopment": "In development",
+    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
+    "devNote": "The observatory is in development. It lists only evaluations that a person has checked against their sources and published. It is not a complete list.",
+    "methodologyLink": "How the observatory is built",
+    "scopeNote": "An evaluation result applies only to the version, configuration and date tested. It does not show that a system is safe, fair or compliant.",
+    "selfReportNote": "Self-reported by the developer: the developer of the system carried out this evaluation. It is not an independent evaluation.",
+    "independenceNote": "Independence not stated: the sources do not say whether the evaluator is independent.",
+    "outcomeNote": "Shown as the report states it. It is never computed or inferred.",
+    "notStatedScope": "Not stated in the report",
+    "offline": "The observatory could not be loaded. Please try again later.",
+    "empty": "No evaluation has been published yet. Records appear here once a person has checked them against their sources."
+  },
+  "explorer": {
+    "pageTitle": "AI System Evaluation & Audit Observatory — aipolicy",
+    "title": "AI System Evaluation & Audit Observatory",
+    "lede": "Evaluations, audits, peer reviews and tests of AI systems and models published by AI safety and security institutes, regulators, public auditors, public bodies and researchers — who evaluated which version of which system, when, how, whether they are independent, and what the report found.",
+    "description": "Published evaluations and audits of AI systems and models, with the version, configuration and date tested, the evaluator and its independence, each with its source. In development.",
+    "searchLabel": "Search the observatory",
+    "searchPlaceholder": "System, evaluator or report",
+    "filters": { "type": "Kind of evaluation", "category": "Category", "evaluator": "Kind of evaluator", "independence": "Independence", "availability": "Public availability", "country": "Country", "all": "All" },
+    "columns": { "evaluation": "Evaluation", "type": "Kind", "system": "System or model", "evaluator": "Evaluator", "independence": "Independence", "tested": "Tested", "country": "Country" },
+    "count": "{n} published records",
+    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "useTitle": "Use the data",
+    "formats": { "csv": "Download as CSV", "xlsx": "Download as Excel", "json": "Download as JSON" },
+    "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the licence of the source content, as its publisher states it.",
+    "standingNote": "Every record states the version, configuration and date tested, who carried out the evaluation and whether a source says they are independent. A result applies only to what was tested; results from different reports are not compared."
+  },
+  "record": {
+    "title": "Evaluation",
+    "lede": "One evaluation, with the system and the version tested, the evaluator and its independence, the method, the results as the report states them, and its sources.",
+    "fields": {
+      "type": "Kind of evaluation", "category": "Main category", "otherCategories": "Other categories", "system": "System or model", "systemKind": "Kind of system", "developer": "Developer",
+      "deployer": "Organisation using the system", "version": "Version tested", "configuration": "Configuration tested", "tested": "Test period",
+      "evaluator": "Evaluator", "evaluatorKind": "Kind of evaluator", "independence": "Independence", "publisher": "Publisher", "published": "Publication date",
+      "report": "Report", "availability": "Public availability", "outcome": "Pass/fail, score or rating (as stated)", "scheme": "Scale", "sector": "Sector", "statusAsOf": "Status as of"
+    },
+    "scope": "What was tested",
+    "contents": "What the report states",
+    "contentNames": { "methodology": "Methodology", "benchmark": "Benchmark or test set", "sample": "Sample", "population": "Population", "task": "Task", "groups": "Groups and fairness dimensions",
+      "results": "Results", "findings": "Main findings", "limitations": "Limitations", "uncertainty": "Statistical uncertainty", "replication": "Replication" },
+    "notStated": "Not stated in the reports consulted. This does not mean the evaluator did not consider it.",
+    "sources": "Sources", "official": "Primary source", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
+    "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
+  },
+  "methodology": {
+    "pageTitle": "Methodology — AI System Evaluation & Audit Observatory — aipolicy",
+    "title": "How the observatory is built",
+    "lede": "What one record is, where the records come from, how they are checked, and what the version tested, independence and results mean.",
+    "sections": [
+      { "h": "What it is", "p": "A record of published evaluations of AI systems and models: pre-deployment and post-deployment tests, audits, peer reviews, red-teaming exercises, benchmark studies, conformity tests and research studies, by AI safety and security institutes, regulators, public auditors, public bodies, independent auditors, standards bodies, researchers and civil society. One record is one evaluation: what was tested, by whom, when and how, and what the report states." },
+      { "h": "A result applies only to what was tested", "p": "An evaluation result applies only to the version, configuration and date tested. Every record states the version, the configuration and the test period as the report states them, or says that the report does not state them. A result is never carried over to another version, another configuration or a later date." },
+      { "h": "Nothing is inferred", "p": "A pass or fail, a score or a rating is shown only as the report states it, verbatim, with the report as its source. It is never computed from the results or inferred from other facts. Methodology, sample, population, task, groups, results, findings, limitations, uncertainty and replication are quoted from the report, or marked “not stated in the report”." },
+      { "h": "Who evaluated, and whether they are independent", "p": "Who carried out an evaluation, and whether the evaluator is independent, is shown only as a source states it, with that source. It is never assumed from the publisher, the address or the kind of organisation. Where no source says so, the record says “independence not stated”. An evaluation carried out and published by the developer of the system is labelled “self-reported by the developer” and is never shown as independent." },
+      { "h": "An evaluation is not a certificate", "p": "An evaluation describes what was tested and what the report found. The observatory never says that a system is safe, secure, fair, lawful or compliant. Where a report reaches a conclusion, it is quoted with its source." },
+      { "h": "No comparisons across incompatible results", "p": "Results are quoted as each report states them and are never re-computed. Results measured with different metrics, on different populations, tasks or versions are not compared. Any comparison states the metric, the population, the task and the context." },
+      { "h": "Where the records come from", "p": "From free public sources only: evaluations published by AI safety and security institutes (for example in the United Kingdom and the United States), algorithm registers that link to evaluation, audit and peer-review reports (for example in Canada, the Netherlands, Spain and the United States), and, read by a person, reports of public auditors, regulators and government testing programmes. Candidates are selected by written rules, without AI. Paid databases are not used." },
+      { "h": "How a record is checked", "p": "Every candidate is checked by a person against its sources, completed and published. Nothing is published automatically. Links to a system in the Algorithm Register, to a procurement record or to an impact assessment are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them." },
+      { "h": "What it is not", "p": "It is not a complete list of AI evaluations: most are not published, and many are published by developers about their own systems. A system or country with more records is not necessarily one that is tested more. The observatory does not repeat the tests, assess the quality of the methods or verify the results." },
+      { "h": "Licence and citation", "p": "aipolicy's own work in the observatory (summaries, classifications, structure and codebook) is available under CC BY 4.0. Evaluation reports remain their publishers' and keep their own terms." }
+    ]
+  }
+}

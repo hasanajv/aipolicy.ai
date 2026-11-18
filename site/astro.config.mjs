@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://aipolicy.ai',
   trailingSlash: 'always',
-  integrations: [preact(), sitemap({ filter: (page) => !/\/(auth|account|search|research\/output|404|registry\/delete|newsletter\/confirm|newsletter\/unsubscribe|newsletter\/preferences|newsletter\/edition|newsroom|newsroom\/story|news\/(search|bookmarks|article)|report-bias\/status|app|get-app|experiments|intelligence-hub\/(record|search|institution|sector)|registry\/incident-map\/case|enforcement\/record|procurement\/record|impact-assessments)\//.test(page) })],
+  integrations: [preact(), sitemap({ filter: (page) => !/\/(auth|account|search|research\/output|404|registry\/delete|newsletter\/confirm|newsletter\/unsubscribe|newsletter\/preferences|newsletter\/edition|newsroom|newsroom\/story|news\/(search|bookmarks|article)|report-bias\/status|app|get-app|experiments|intelligence-hub\/(record|search|institution|sector)|registry\/incident-map\/case|enforcement\/record|procurement\/record|impact-assessments|evaluations)\//.test(page) })],
   vite: {
     server: { fs: { strict: true, deny: ['../internal/**', '**/internal/**'] } },
   },

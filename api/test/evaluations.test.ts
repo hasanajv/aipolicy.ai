@@ -195,6 +195,7 @@ describe('candidates from the Algorithm Register (written rules, no AI)', () => 
     expect(candidatesOf({ impact_assessment_detail: 'Auditrapport: https://x.example/a\nFairness analyse: https://x.example/b\nPrivacy notice: https://x.example/c' }).map((c) => c.url)).toEqual(['https://x.example/a', 'https://x.example/b']);
     expect(candidatesOf({ impact_assessment_detail: 'An audit will be carried out; report to be published at https://x.example/audit' })).toEqual([]);
     expect(candidatesOf({ impact_assessment_detail: 'Pre-deployment testing conducted: Yes' })).toEqual([]);
+    expect(candidatesOf({ impact_assessment_detail: 'Third-party bias test (source): Yes, tests have been performed. Recent test: https://journal.example/a' })[0]!.label).toBe('Third-party bias test (source): Recent test');
     expect(slugWords('https://www.aisi.gov.uk/blog/pre-deployment-evaluation-of-sample-model-a')).toBe('pre-deployment evaluation of sample model a');
   });
 

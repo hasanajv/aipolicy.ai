@@ -1,5 +1,5 @@
-// Demo backend for the observatories (M3.0) — the Enforcement & Litigation Tracker and the Procurement & Vendor Database
-// workspaces with SAMPLE records only.
+// Demo backend for the observatories (M3.0) — the Enforcement & Litigation Tracker, the Procurement & Vendor Database, the
+// Impact Assessment Registry and the Evaluation Observatory workspaces with SAMPLE records only.
 // Every name is generic ("Sample authority", "Sample company A"); no real organisation, person or enforcement case is
 // named, and every record says "(sample)". Nothing is saved; reloading resets it.
 const V = (o) => Object.entries(o).map(([code, label]) => ({ code, label: Array.isArray(label) ? label[0] : label, definition: Array.isArray(label) ? label[1] : undefined }));
@@ -160,6 +160,53 @@ const iaCheck = (r) => {
     { id: 'notes', ok: true, text: `Shown publicly with the notes: "An assessment documents what an organisation examined; it does not show that the system is lawful, safe or fair."${r.completion_status === 'completed' ? '' : ' "Not stated as completed."'}` },
   ];
 };
+const EV_TYPE = V({ pre_deployment_test: 'Pre-deployment test', audit: 'Audit', peer_review: ['Peer review of a system', 'A review of a system by qualified experts.'], benchmark_study: 'Benchmark study', research_study: 'Research study', other: 'Other evaluation', not_stated: 'Kind not stated in the sources' });
+const EV_INDEP = V({ independent_stated: ['Independent (as stated by a source)', 'A source cited on the record states that the evaluator is independent.'], commissioned: 'Commissioned by the developer or the user', joint_with_developer: 'Carried out with the developer',
+  self_reported_by_developer: ['Self-reported by the developer', 'The developer of the system evaluated it. A self-reported evaluation is not an independent one.'], internal_to_deployer: 'Internal to the organisation using the system', not_stated: ['Independence not stated', 'The sources do not say whether the evaluator is independent. It is not assumed.'] });
+const EV_SCOPE = V({ stated: ['Stated in the report', 'A result applies only to this.'], not_stated: 'Not stated in the report' });
+const EV_FIELDS = [
+  F('title', 'Title', 'text', 'common', { required: true }), F('summary', 'Summary', 'longtext', 'common', { required: true, help: 'In our own words. Never "the system is safe/compliant/fair"; never a pass/fail or a score the report does not state.' }), F('country', 'Country of the evaluator', 'country', 'common', { required: true }),
+  F('evaluation_type', 'Kind of evaluation', 'enum', 'specific', { vocab: EV_TYPE, required: true, filter: true }), F('system_name', 'System or model evaluated (as named)', 'text', 'specific', { required: true }),
+  F('version_status', 'Version tested: stated?', 'enum', 'specific', { vocab: EV_SCOPE, required: true, filter: true, help: 'A result applies only to the version tested.' }), F('version_tested', 'Version tested', 'text', 'specific', { required: 'conditional' }),
+  F('configuration_status', 'Configuration tested: stated?', 'enum', 'specific', { vocab: EV_SCOPE, required: true }), F('tested_status', 'Test period: stated?', 'enum', 'specific', { vocab: EV_SCOPE, required: true }),
+  F('evaluator_name', 'Evaluator', 'text', 'specific', { required: true, help: 'Who performed the evaluation, as a source states it. Never assumed.' }), F('evaluator_source', 'Evaluator: source', 'url', 'specific', { required: 'conditional' }),
+  F('independence', 'Independence', 'enum', 'specific', { vocab: EV_INDEP, required: true, filter: true, help: 'Only as a source states it. An evaluation by the developer is self-reported.' }),
+  F('report_url', 'Report address', 'url', 'specific', { required: 'conditional' }), F('outcome_stated', 'Pass/fail, score or rating (as stated)', 'text', 'specific', { help: 'Verbatim from the report. Never computed, never inferred.' }),
+];
+const EV_SOURCE_TYPES = V({ evaluation_report: 'Evaluation, test or audit report', official_register: 'Official register or open-data record', developer_publication: 'Publication of the developer (self-report)', other: 'Other' });
+const evrec = (id, o) => rec(id, { dataset: 'evaluations', record_type: 'evo_evaluations', origin: 'seed:algorithm-register', independence: 'not_stated', report_availability: 'not_stated', ...o });
+const EV_RECORDS = [
+  evrec('EV-0000SA01', { title: 'Sample agency — peer review of a triage model (sample)', state: 'candidate', country: 'CA', evaluation_type: 'peer_review', system_name: 'Sample triage model', report_availability: 'published', report_url: 'https://agency.example.org/peer-review.pdf',
+    review_note: 'Sample: candidate from a sample register entry that links a peer review. Who reviewed, independence, version and test dates are not yet recorded: read them in the report.',
+    sources: [{ url: 'https://register.example.org/entries/7', title: 'Register entry (sample)', publisher: 'Sample register', source_type: 'official_register', role: 'establishes_status', ok: null }, { url: 'https://agency.example.org/peer-review.pdf', title: 'Peer review (sample)', source_type: 'evaluation_report', role: 'supporting', ok: null }],
+    links: [{ target_type: 'algo_systems', target_id: 'SAMPLE-SYS-3', relation: 'EVALUATES', basis: 'seed_origin', state: 'proposed', note: 'Two signals: the register entry itself links this report and names the same public body (sample).', target_title: 'Sample register entry (sample)', target_public: false }] }),
+  evrec('EV-0000SA02', { title: 'Sample institute — pre-deployment test of Sample Model 1.0 (sample)', state: 'in_review', country: 'GB', evaluation_type: 'pre_deployment_test', system_name: 'Sample Model', origin: 'collector:sample-institute-sitemap',
+    version_status: 'stated', version_tested: '1.0 (sample)', configuration_status: 'not_stated', tested_status: 'stated', evaluator_name: 'Sample institute', evaluator_source: 'https://institute.example.org/report', independence: 'joint_with_developer',
+    report_availability: 'published', report_url: 'https://institute.example.org/report',
+    summary: 'Sample: the sample institute tested version 1.0 of a sample model before release, with access given by the developer. The report states the tasks and the results; it states no pass or fail.',
+    sources: [{ url: 'https://institute.example.org/report', title: 'Report (sample)', publisher: 'Sample institute', source_type: 'evaluation_report', role: 'establishes_status', ok: true }] }),
+  evrec('EV-0000SA03', { title: 'Sample developer — model card evaluation of Sample Model 2 (sample)', state: 'published', country: 'US', evaluation_type: 'benchmark_study', system_name: 'Sample Model 2', origin: 'manual', created_by_kind: 'person', published_at: day(5),
+    version_status: 'stated', version_tested: '2.0 (sample)', configuration_status: 'stated', tested_status: 'not_stated', evaluator_name: 'Sample developer', evaluator_source: 'https://developer.example.org/model-card', independence: 'self_reported_by_developer',
+    report_availability: 'published', report_url: 'https://developer.example.org/model-card',
+    summary: 'Sample: the developer of a sample model published benchmark results for version 2.0 in its model card. A self-reported evaluation, not an independent one.',
+    sources: [{ url: 'https://developer.example.org/model-card', title: 'Model card (sample)', publisher: 'Sample developer', source_type: 'developer_publication', role: 'establishes_status', ok: true }] }),
+];
+const evCheck = (r) => {
+  const req = EV_FIELDS.filter((f) => f.required === true && (r[f.name] == null || r[f.name] === '')).map((f) => f.label);
+  const official = r.sources.some((s) => ['evaluation_report', 'official_register', 'developer_publication'].includes(s.source_type));
+  const scope = ['version_status', 'configuration_status', 'tested_status'].every((k) => r[k]);
+  const self = r.independence === 'self_reported_by_developer';
+  return [
+    { id: 'required', ok: !req.length, text: req.length ? `Required fields are empty: ${req.join(', ')}` : 'Every required field is filled in' },
+    { id: 'official_source', ok: official, text: official ? 'Primary source present' : 'No primary source' },
+    { id: 'not_certification', ok: true, text: 'The title and summary do not say that the system is safe, secure, compliant, lawful or fair' },
+    { id: 'scope_answered', ok: scope, text: scope ? 'The version, configuration and date tested are recorded (stated or not stated)' : 'A result applies only to the version, configuration and date tested: say whether the report states each' },
+    { id: 'evaluator_source', ok: !r.evaluator_name || !!r.evaluator_source, text: !r.evaluator_name ? 'Evaluator not yet recorded (never assumed)' : r.evaluator_source ? 'The evaluator has its source' : 'Who performed the evaluation needs a source' },
+    { id: 'self_report', ok: true, text: self ? 'Self-reported by the developer (labelled as such)' : 'Not an evaluation by the developer' },
+    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    { id: 'notes', ok: true, text: `Shown publicly with the notes: "This result applies only to the version, configuration and date tested. It does not show that the system is safe, fair or compliant."${self ? ' "Self-reported by the developer."' : r.independence === 'not_stated' ? ' "Independence not stated."' : ''}` },
+  ];
+};
 const DATASETS = {
   enforcement: { records, fields: FIELDS, check, label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: 'AI Regulatory Enforcement & Litigation Tracker (sample data)', enums: { procedural_status: STATUS }, sourceTypes: SOURCE_TYPES, eventTypes: EVENT_TYPES, rules: RULES,
     official: ['official_decision', 'court_judgment', 'court_filing', 'authority_announcement', 'official_register', 'official_report'], prepareLabel: 'Link sources and create candidates from our data',
@@ -182,6 +229,14 @@ const DATASETS = {
       { source_id: 'sample-algorithm-register', name: 'Sample algorithm register (sample)', category: 'register', country: 'NL', collect: false, connector: 'manual', access: 'public', access_note: 'read through the Algorithm Register' },
       { source_id: 'sample-paid-audit-database', name: 'Sample audit database (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
     origins: [{ origin: 'seed:algorithm-register', n: 2 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, algorithm_register: { created: 0, existing: 2 }, links: { register: { proposed: 0 } } } },
+  evaluations: { records: EV_RECORDS, fields: EV_FIELDS, check: evCheck, label: 'Evaluation', plural: 'Evaluations', prefix: 'EV', name: 'AI System Evaluation & Audit Observatory (sample data)', enums: { evaluation_type: EV_TYPE, independence: EV_INDEP },
+    sourceTypes: EV_SOURCE_TYPES, eventTypes: [],
+    rules: [{ id: 'scope', text: 'A result applies only to the version, configuration and date tested. Nothing is inferred; who evaluated and independence only with a source; self-reports labelled.' }],
+    official: ['evaluation_report', 'official_register', 'developer_publication'], prepareLabel: 'Link sources, create candidates from the Algorithm Register and propose related records',
+    sources: [{ source_id: 'sample-institute-sitemap', name: 'Sample institute: published evaluations (sample)', category: 'government', country: 'GB', collect: true, connector: 'sitemap', access: 'public' },
+      { source_id: 'sample-algorithm-register', name: 'Sample algorithm register (sample)', category: 'register', country: 'CA', collect: false, connector: 'manual', access: 'public', access_note: 'read through the Algorithm Register' },
+      { source_id: 'sample-paid-benchmark-service', name: 'Sample benchmark subscription (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
+    origins: [{ origin: 'seed:algorithm-register', n: 1 }, { origin: 'collector:sample-institute-sitemap', n: 1 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, algorithm_register: { created: 0, existing: 1 }, links: { register: { proposed: 0 }, impact_assessments: { proposed: 0 }, procurement: { proposed: 0 } } } },
 };
 const fullOf = (ds, r) => ({ ...full(r), checklist: ds.check(r) });
 
@@ -201,7 +256,7 @@ export function observatoryDemo({ method, seg, q, body, me, can, ok, bad, log })
   if (seg[2] === 'entities') return ok({ items: [{ id: 'E-AUTH-0000000001', name: 'Sample authority', type: 'AUTH', country: 'FR', status: 'candidate' }, { id: 'E-CO-0000000002', name: 'Sample company A', type: 'CO', country: null, status: 'candidate' }] });
   if (seg[2] !== 'records') return bad(404, 'not_found');
   if (!seg[3]) {
-    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : seg[1] === 'impact-assessments' ? iarec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
+    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : seg[1] === 'impact-assessments' ? iarec : seg[1] === 'evaluations' ? evrec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
     let items = list.filter((r) => (q.state === 'open' ? ['candidate', 'in_review'].includes(r.state) : !q.state ? true : r.state === q.state));
     if (q.q) items = items.filter((r) => r.title.toLowerCase().includes(q.q.toLowerCase()));
     return ok({ total: items.length, page: 1, pageSize: 30, items: items.map((r) => ({ ...r, sources: r.sources.length })), counts: Object.entries(countsOf(list)).map(([state, n]) => ({ state, n })), origins: ds.origins });

@@ -49,7 +49,18 @@ const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 const hash8 = (s: string) => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
 const clean = (u: string) => u.replace(/[.,:]+$/, '');
 /** The label as a report title: the source's words just before the address, without list punctuation and field codes. */
-const labelText = (l: string) => l.replace(/^[\s;,|)]+|[\s(:–-]+$/g, '').replace(/^(other published documents|avaluació de l'execució)\s*:\s*/i, '').replace(/\s+/g, ' ').trim();
+const labelText = (l: string, seg: string) => {
+  let t = l.replace(/^[\s;,|)]+|[\s(:–-]+$/g, '').replace(/^(other published documents|avaluació de l'execució)\s*:\s*/i, '').replace(/\s+/g, ' ').trim();
+  // A label inside running text: keep its last sentence, with the source's field name when that sentence is short
+  // ("Third-party bias test (source): … Recent test:" → "Third-party bias test (source): Recent test").
+  const parts = t.split(/(?<=[.!?])\s+(?=[A-Z])/);
+  if (parts.length > 1) {
+    t = parts[parts.length - 1]!;
+    const field = /^([^:]{3,60}):/.exec(seg)?.[1]?.trim();
+    if (field && t.length < 30 && !t.toLowerCase().startsWith(field.toLowerCase())) t = `${field}: ${t}`;
+  }
+  return t;
+};
 
 export interface SeedCandidate { url: string; label: string; type: string | null; category: string | null; segment: string }
 /**
@@ -69,7 +80,7 @@ export function candidatesOf(a: { impact_assessment_detail: string | null }): Se
       last = m.index! + m[0].length;
       if (seen.has(url) || !EVAL_LABEL.test(label) || PENDING.test(seg)) continue;
       seen.add(url);
-      out.push({ url, label: labelText(label).slice(0, 300) || 'Report linked by the register entry', type: typeByRule(label) ?? typeByRule(seg), category: categoryByRule(label),
+      out.push({ url, label: labelText(label, seg).slice(0, 300) || 'Report linked by the register entry', type: typeByRule(label) ?? typeByRule(seg), category: categoryByRule(label),
         segment: seg.replace(EMAIL, '[e-mail removed]').slice(0, 600) });
     }
   }
