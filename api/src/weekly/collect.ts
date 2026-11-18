@@ -13,13 +13,13 @@ import type { Db } from '../db.js';
 import { regionOf } from '../news/stages.js';
 import { scan, eligibility, type Classification } from './confidential.js';
 
-export interface Candidate {
+interface Candidate {
   ref: string; module: 'news' | 'hub' | 'research' | 'registry'; title: string; summary: string | null; country: string | null; region: string | null; topic: string | null; dev_type: string | null;
   status_label: string | null; event_date: string | null; published_date: string | null; url: string | null; internal_url: string | null; classification: Classification; verification: string | null; links: string[];
 }
 const d10 = (v: unknown) => (v == null ? null : new Date(v as string).toISOString().slice(0, 10));
 
-export async function gather(db: Db, start: string, end: string, site: string): Promise<Candidate[]> {
+async function gather(db: Db, start: string, end: string, site: string): Promise<Candidate[]> {
   const out: Candidate[] = [];
   const range = [start, end];
   // ---------------------------------------------------------------- AIPolicy News

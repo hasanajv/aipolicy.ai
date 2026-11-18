@@ -17,6 +17,7 @@
 //   - a bill is never verified as adopted or in force;
 //   - the engine never edits a proposal's fields and never approves or publishes anything. Corrections are proposals for a person.
 import path from 'node:path';
+import { NetworkTracker } from '../net-health.js';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import type { Db } from '../db.js';
@@ -513,6 +514,10 @@ export async function runVerification(db: Db, ai: Ai | null, runId: string, opts
   const done = new Set((await db.query<any>(`SELECT coalesce(proposal_id, record_id, institution_id) AS id FROM intel_record_verifications WHERE run_id = $1`, [runId])).rows.map((r) => r.id));
   const failed: { subject: string; title: string; error: string }[] = [];
   let spent = (await runStats(db, runId)).ai.cost_usd ?? 0, calls = 0, budgetHit = false, aiDown: string | null = null, processed = 0, stopped = false;
+  // Hosts reached and hosts not reachable at all in this run: a network outage must not become "broken link" or
+  // "access blocked" decisions on published records (QA F2). See net-health.ts.
+  const network = new NetworkTracker();
+  let networkStop: string | null = null;
 
   // One retrieval per URL per run, shared by every subject that cites it.
   const cache = new Map<string, Promise<Retrieved>>();
@@ -527,7 +532,10 @@ export async function runVerification(db: Db, ai: Ai | null, runId: string, opts
           if (text != null) return { url, finalUrl: prev.final_url ?? url, method: prev.method, httpStatus: prev.http_status, access: prev.access, contentRetrieved: prev.content_retrieved, mime: prev.mime, bytes: prev.bytes, sha256: prev.sha256, title: prev.page_title,
             language: prev.language, text, evidencePath: prev.evidence_path, note: prev.content_retrieved ? null : prev.outcome_reason } as Retrieved;
         }
-        return retrieve(url, fetcher, { browser: opts.browser, storageDir: root });
+        const r = await retrieve(url, fetcher, { browser: opts.browser, storageDir: root });
+        if (r.network) network.failedUrl(url, r.network);
+        else if (r.httpStatus != null || r.contentRetrieved) network.reachedUrl(url);
+        return r;
       })();
       cache.set(k, p);
     }
@@ -556,6 +564,10 @@ export async function runVerification(db: Db, ai: Ai | null, runId: string, opts
     const rows: CheckRow[] = existing.map((x) => ({ ...x, id: Number(x.id) }));
     const todo = s.sources.filter((src) => !existing.some((x) => x.url === src.url));
     const fetched = await Promise.all(todo.map(async (src) => ({ src, r: await get(src.url) })));
+    // A source whose host could not be reached at all says nothing about the record: nothing is written for this subject
+    // (no source check, no decision), so its previous decision stands and a resumed run tries it again.
+    const unreachable = fetched.filter((x) => x.r.network);
+    if (unreachable.length) throw new Error(`network: ${unreachable.length} source(s) could not be reached (${unreachable.map((x) => x.r.note).filter(Boolean)[0] ?? 'DNS, connection or time-out'}); nothing was recorded`);
     // Institutions cite every source of their country row: the model reads at most a few, those that name the body first.
     const withDet = fetched.map((x) => ({ ...x, det: x.r.contentRetrieved ? deterministic(s, x.r.text) : null }));
     const order = [...withDet].sort((a, b) => Number(b.det?.identified ?? false) - Number(a.det?.identified ?? false) || tierOfLink(a.src.url) - tierOfLink(b.src.url));
@@ -587,11 +599,13 @@ export async function runVerification(db: Db, ai: Ai | null, runId: string, opts
   const worker = async () => {
     for (;;) {
       if (opts.shouldStop?.()) { stopped = true; return; }
+      if (networkStop) return;
       const s = queue[next++];
       if (!s) return;
       try { const o = await one(s); log(`  [${done.size + processed + 1}/${subjects.length}] ${s.country ?? 'INT'} · ${s.title.slice(0, 70)} → ${o}`); }
       catch (e) { failed.push({ subject: s.id, title: s.title, error: (e as Error).message.slice(0, 300) }); log(`  FAILED ${s.country ?? 'INT'} · ${s.title.slice(0, 70)}: ${(e as Error).message.slice(0, 200)}`); }
       processed++;
+      if (!networkStop && network.tripped()) { networkStop = network.message(); log(`${ENGINE}: run ${runId} stopped: ${networkStop}`); }
       if (processed % 10 === 0) await progress().catch(() => {});
     }
   };
@@ -599,11 +613,11 @@ export async function runVerification(db: Db, ai: Ai | null, runId: string, opts
   await progress();
   const stats = { ...(await runStats(db, runId)), subjects: subjects.length, failed_subjects: failed.length, ai_budget_usd: budget, ai_budget_hit: budgetHit };
   const decided = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_record_verifications WHERE run_id = $1`, [runId])).rows[0]!.n;
-  const status = stopped ? 'paused' : decided >= subjects.length && !failed.length && !budgetHit ? 'completed' : 'partial';
+  const status = networkStop ? 'failed' : stopped ? 'paused' : decided >= subjects.length && !failed.length && !budgetHit ? 'completed' : 'partial';
   await db.query(`UPDATE intel_verification_runs SET status = $2, stats = $3::jsonb, finished_at = CASE WHEN $2 = 'paused' THEN NULL ELSE now() END, error = $4 WHERE id = $1`,
-    [runId, status, JSON.stringify(stats), failed.length ? `${failed.length} subject(s) failed; resume the run to retry them` : budgetHit ? 'AI budget reached' : null]);
+    [runId, status, JSON.stringify(stats), networkStop ?? (failed.length ? `${failed.length} subject(s) failed; resume the run to retry them` : budgetHit ? 'AI budget reached' : null)]);
   log(`${ENGINE}: run ${runId} ${status}`);
-  return { id: runId, status, stats };
+  return { id: runId, status, stats, ...(networkStop ? { error: networkStop } : {}) };
 }
 
 // ------------------------------------------------------------------ manual checks and human decisions

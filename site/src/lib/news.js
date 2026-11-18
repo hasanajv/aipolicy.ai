@@ -7,7 +7,7 @@ import U from '../content/news/ui.json';
 export { apiEnabled };
 
 /** Build-time API address: NEWS_BUILD_API (e.g. http://localhost:8787) or an absolute PUBLIC_API_BASE. */
-export function buildApi() {
+function buildApi() {
   const env = typeof process !== 'undefined' ? process.env : {};
   const raw = env.NEWS_BUILD_API || (import.meta.env.PUBLIC_API_BASE && import.meta.env.PUBLIC_API_BASE !== 'same-origin' ? import.meta.env.PUBLIC_API_BASE : '');
   return raw ? raw.replace(/\/$/, '') : '';
@@ -39,7 +39,6 @@ export async function getJson(path) {
 export const articleHref = (slug) => (isApp ? `/news/article/?slug=${encodeURIComponent(slug)}` : `/news/${slug}/`);
 export const sectionHref = (slug) => `/news/section/${slug}/`;
 export const regionHref = (slug) => `/news/region/${slug}/`;
-export const categories = U.categories;
 export const categoryName = (slug, fallback) => fallback || U.categories.find((c) => c.slug === slug)?.name || slug;
 
 // ------------------------------------------------------------------ images

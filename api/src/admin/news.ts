@@ -645,7 +645,7 @@ export function newsAdmin(deps: Deps) {
   });
   app.put('/prices', async (c) => {
     if (!isAdmin(c)) return c.json({ error: 'forbidden' }, 403);
-    const b = z.record(z.string().regex(/^[a-z0-9._-]{2,80}$/i), z.object({ input: z.number().min(0).max(1000), output: z.number().min(0).max(1000), cached: z.number().min(0).max(1000).optional() })).safeParse(await readJson(c));
+    const b = z.record(z.string().regex(/^[a-z0-9._-]{2,80}$/i), z.object({ input: z.number().min(0).max(1000), output: z.number().min(0).max(1000), cached: z.number().min(0).max(1000).optional(), per_image: z.number().min(0).max(100).optional() })).safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid' }, 400);
     await db.query(`INSERT INTO settings (key, value, updated_by, updated_at) VALUES ('ai.prices', $1::jsonb, $2, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()`, [JSON.stringify(b.data), by(c)]);
     await db.query(`UPDATE settings SET value = jsonb_build_object('text', 'Prices were last set by ' || $1 || ' on ' || to_char(now(), 'YYYY-MM-DD') || '.') WHERE key = 'ai.prices.note'`, [by(c)]);

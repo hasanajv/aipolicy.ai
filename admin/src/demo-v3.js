@@ -1,6 +1,5 @@
 // Demo answers for the admin v3 screens: report overview and Excel, experiment response table and Excel,
 // Intelligence Hub overview, source headlines, and story pictures. Excel files are built in the browser.
-import CRAWL from '../../api/editions/2026-11-15-crawl.json';
 
 const count = (arr, f) => { const m = new Map(); for (const x of arr) for (const k of [].concat(f(x))) m.set(k, (m.get(k) ?? 0) + 1); return [...m.entries()].map(([k, n]) => ({ k: String(k), n })).sort((a, b) => b.n - a.n); };
 

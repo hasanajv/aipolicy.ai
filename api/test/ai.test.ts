@@ -32,10 +32,12 @@ function mockProviders(opts: { openai: 'fail' | 'ok'; anthropic: 'ok' | 'refusal
 const cfgFor = (base: string): AiConfig => ({ enabled: true, order: ['openai', 'anthropic'],
   openai: { apiKey: 'test', model: 'your-openai-model', baseUrl: `${base}/oa` }, anthropic: { apiKey: 'test', model: 'claude-opus-5-5', baseUrl: `${base}/an` } });
 const schema = z.object({ answer: z.string() });
+/** The models of these tests get a price: a model with no price is refused by the gate (cost control). */
+const priced = (db: Awaited<ReturnType<typeof setup>>['db']) => db.query(`UPDATE settings SET value = value || '{"your-openai-model": {"input": 1, "output": 2}, "claude-opus-5-5": {"input": 4, "output": 20}, "gpt-4o": {"input": 2.5, "output": 10}}'::jsonb WHERE key = 'ai.prices'`);
 
 describe('AI layer', () => {
   it('falls back from the primary provider to Claude and logs both attempts', async () => {
-    const { db } = await setup();
+    const { db } = await setup(); await priced(db);
     const m = await mockProviders({ openai: 'fail', anthropic: 'ok' });
     try {
       const ai = createAi(cfgFor(m.base), db);
@@ -52,7 +54,7 @@ describe('AI layer', () => {
   });
 
   it('uses the primary provider when it works, and treats a refusal as a failure', async () => {
-    const { db } = await setup();
+    const { db } = await setup(); await priced(db);
     const m = await mockProviders({ openai: 'ok', anthropic: 'refusal' });
     try {
       const ai = createAi(cfgFor(m.base), db);
@@ -86,7 +88,7 @@ describe('grounding checks', () => {
 describe('raw calls for research benchmarks (pre-launch review)', () => {
   it('gives a reasoning model room to think on top of the limit for its answer, and leaves other models exactly as asked', async () => {
     const { RAW_REASONING_HEADROOM } = await import('../src/ai/llm.js');
-    const { db } = await setup();
+    const { db } = await setup(); await priced(db);
     const m = await mockProviders({ openai: 'ok', anthropic: 'ok' });
     try {
       const ai = createAi(cfgFor(m.base), db);

@@ -12,13 +12,13 @@
 import { useEffect, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import T from '../../content/incident-map.json';
-import { fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, flagOf, useSmall, fmtDate } from '../hub/lib.js';
+import { fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, flagOf } from '../hub/lib.js';
 
-export { T, apiEnabled, fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, useSmall, fmtDate };
-export const ARM = '/registry';
+export { T, fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl };
+const ARM = '/registry';
 export const IM = `${ARM}/incident-map`;
 export const imUrl = (path) => `${API_BASE}/v1/incidents${path}`;
-export const GROUPS = ['established', 'alleged_or_pending', 'reported', 'not_upheld'];
+const GROUPS = ['established', 'alleged_or_pending', 'reported', 'not_upheld'];
 /** The status groups in the API's order (/meta.status_groups); the four known ones until the API has answered. */
 export const groupsOf = (meta) => { const l = (meta?.status_groups ?? []).map((x) => x.code).filter(Boolean); return l.length ? l : GROUPS; };
 /** An empty per-year row: { year, n, <one count per group> }. */

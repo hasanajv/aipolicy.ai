@@ -60,22 +60,5 @@
       "accent": "#B23B2E",
       "isAdvisory": true
     }
-  ],
-  "scenarios": [
-    {
-      "situation": "We’re deploying a hiring or credit model and need it audited before launch.",
-      "arm": "aipolicy Advisory",
-      "href": "/advisory/"
-    },
-    {
-      "situation": "We need citable, peer-reviewable evidence of bias in a specific sector.",
-      "arm": "aipolicy Research",
-      "href": "/research/"
-    },
-    {
-      "situation": "I need to check what the law requires in a given country, right now.",
-      "arm": "aipolicy Intelligence Hub",
-      "href": "/intelligence-hub/"
-    }
   ]
 }

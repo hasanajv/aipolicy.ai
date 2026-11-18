@@ -1,73 +1,42 @@
-// Interactive island recreated from design reference pages/Auth.dc.html.
-// The class mirrors the reference's Component (state + renderVals); markup is unchanged.
-import { Component, Fragment } from 'preact';
+// /auth/: sign in to a free reader account, by e-mail link or by WhatsApp code (components/account/SignIn.jsx).
+// The visual frame is that of design reference pages/Auth.dc.html; there are no passwords and no plans.
+// ?next=/page/ (a page on this site): where to go after signing in. Wording: content/account/ui.json.
+import { useEffect, useState } from 'preact/hooks';
 import Logo from './Logo.jsx';
-// TODO(backend): accounts are not built yet (Hub/Advisory client login) — see internal/Backend Readiness Spec.
+import SignIn from './account/SignIn.jsx';
+import U from '../content/account/ui.json';
+import { isSignedIn, onAccountChange, safeNext } from '../lib/account.js';
+import '../styles/account.css';
 
-export default class AuthPage extends Component {
-  state = { isSignup: false };
+const T = U.auth;
 
-  renderVals() {
-    const isSignup = this.state.isSignup;
-    return {
-      isSignup,
-      mode: isSignup
-        ? { title: 'Create your account', subtitle: 'For institutional clients of Advisory, Research and Intelligence Hub.', cta: 'Sign up' }
-        : { title: 'Welcome back', subtitle: 'Log in to your aipolicy account.', cta: 'Log in' },
-      loginBg: isSignup ? 'transparent' : '#161A22',
-      loginColor: isSignup ? '#161A22' : '#F6F3EC',
-      signupBg: isSignup ? '#161A22' : 'transparent',
-      signupColor: isSignup ? '#F6F3EC' : '#161A22',
-      setLogin: () => this.setState({ isSignup: false }),
-      setSignup: () => this.setState({ isSignup: true }),
-      // The reference navigated to Account.dc.html; signed-in pages are not built yet, so this is a no-op.
-      submitAuth: (e) => { e.preventDefault(); },
-    };
-  }
+export default function AuthPage() {
+  const [signedIn, setSignedIn] = useState(false);
+  const [next, setNext] = useState('');
+  useEffect(() => {
+    setSignedIn(isSignedIn());
+    setNext(safeNext(new URLSearchParams(location.search).get('next') || ''));
+    return onAccountChange(() => setSignedIn(isSignedIn()));
+  }, []);
+  const done = () => { location.href = next || '/account/'; };
 
-  render() {
-    const v = this.renderVals();
-
-    return (
-<Fragment>
-<div>{" "}
-  
-
-  
-
-  <section style="max-width:440px; margin:0 auto; padding:100px 32px 140px;">{" "}
-    <Logo size={40} showWordmark={false} />{" "}
-    <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:32px; margin:24px 0 8px;">{v.mode?.title}</h1>{" "}
-    <p style="font-size:15px; color:#4A4F5C; margin:0 0 32px;">{v.mode?.subtitle}</p>{" "}
-
-    <div style="display:flex; border:1px solid #DCD6C8; margin-bottom:28px;">{" "}
-      <button type="button" aria-pressed={!v.isSignup} onClick={v.setLogin} style={`flex:1; padding:12px; font-family:'Sora'; font-size:14px; font-weight:700; border:none; cursor:pointer; background:${v.loginBg ?? ""}; color:${v.loginColor ?? ""};`}>Log in</button>{" "}
-      <button type="button" aria-pressed={v.isSignup} onClick={v.setSignup} style={`flex:1; padding:12px; font-family:'Sora'; font-size:14px; font-weight:700; border:none; cursor:pointer; background:${v.signupBg ?? ""}; color:${v.signupColor ?? ""};`}>Sign up</button>{" "}
-    </div>{" "}
-
-    <form style="display:flex; flex-direction:column; gap:16px;" onSubmit={v.submitAuth}>{" "}
-      {(v.isSignup) && (<Fragment>{" "}
-        <div>{" "}
-          <label for="a-1" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Organisation</label>{" "}
-          <input id="a-1" type="text" style="width:100%; box-sizing:border-box; font-family:'Sora'; font-size:15px; padding:13px; border:1px solid #DCD6C8;" />{" "}
-        </div>{" "}
-      </Fragment>)}{" "}
-      <div>{" "}
-        <label for="a-2" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Email</label>{" "}
-        <input id="a-2" type="email" style="width:100%; box-sizing:border-box; font-family:'Sora'; font-size:15px; padding:13px; border:1px solid #DCD6C8;" />{" "}
-      </div>{" "}
-      <div>{" "}
-        <label for="a-3" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Password</label>{" "}
-        <input id="a-3" type="password" style="width:100%; box-sizing:border-box; font-family:'Sora'; font-size:15px; padding:13px; border:1px solid #DCD6C8;" />{" "}
-      </div>{" "}
-      <button type="submit" style="font-family:'Sora'; font-size:15px; font-weight:700; padding:15px; background:#161A22; color:#F6F3EC; border:none; cursor:pointer; margin-top:8px;">{v.mode?.cta}</button>{" "}
-    </form>{" "}
-    <p style="font-size:14px; color:#4A4F5C; margin-top:24px; text-align:center;">Institutional access for Advisory, Research and Intelligence Hub clients. Registry reporting never requires an account.</p>{" "}
-  </section>{" "}
-
-  
-</div>
-</Fragment>
-    );
-  }
+  return (
+    <section class="acct acct--auth" style="max-width:440px; margin:0 auto; padding:100px 32px 140px;">
+      <Logo size={40} showWordmark={false} />
+      <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:32px; margin:24px 0 8px;">{T.title}</h1>
+      {signedIn ? (
+        <>
+          <p style="font-size:15px; color:#4A4F5C; margin:0 0 32px;">{T.signedIn}</p>
+          <a class="acct__btn" href="/account/">{T.toAccount}</a>
+        </>
+      ) : (
+        <>
+          <p style="font-size:15px; color:#4A4F5C; margin:0 0 32px;">{T.intro}</p>
+          <SignIn next={next} onSignedIn={done} idPrefix="auth" />
+          <p class="acct__muted" style="margin-top:24px;">{T.stored} <a href={U.privacyHref}>{U.privacyLink}</a></p>
+          <p style="font-size:14px; color:#4A4F5C; margin-top:24px; text-align:center;">{T.noAccountNeeded}</p>
+        </>
+      )}
+    </section>
+  );
 }

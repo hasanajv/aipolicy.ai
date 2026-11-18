@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { armOfToken } from '../src/experiments/token.js';
 import { setup } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 
@@ -89,8 +90,9 @@ describe('Experiments Lab', () => {
     const sent: string[] = [];
     for (let i = 0; i < 8; i++) {
       const { h, s } = await L.start(i < 4 ? 'app' : undefined);
-      sent.push(s.token.split('.')[1]);
-      const ai = s.token.split('.')[1] === 'ai';
+      const arm = armOfToken(L.ctx.cfg.hashSecret, s.token, ['ai', 'human'])!;
+      sent.push(arm);
+      const ai = arm === 'ai';
       const answers: Record<string, unknown> = { fair: ai ? 2 + (i % 3) : 5 + (i % 3), trust: ai ? 30 : 70, check: i === 0 ? 'never' : 'often', appeal: i % 3 ? 'no' : 'yes', why: 'Sample reason' };
       expect((await L.submit(h, s.token, answers, { durationSec: i === 1 ? 5 : 200 })).status).toBe(201);
     }
@@ -177,6 +179,15 @@ describe('Experiments Lab', () => {
     const list = await (await L.ctx.call('GET', '/v1/experiments')).json() as any;
     expect(list.results.map((x: any) => x.slug)).toEqual([L.slug]);
     await L.a('POST', `/experiments/${L.id}/unpublish-results`);
+    expect((await L.ctx.call('GET', `/v1/experiments/${L.slug}/results`)).status).toBe(404);
+  });
+
+  it('QA F10: results cannot be published with no respondents outside the pilot', async () => {
+    const L = await launched('quick-poll', { REGISTRY_CELL_MIN: '3' });
+    await L.a('POST', `/experiments/${L.id}/close`);
+    const r = await L.a('POST', `/experiments/${L.id}/publish-results`, { summary: 'Most respondents said no. Self-selected sample.' });
+    expect(r.status).toBe(409);
+    expect((await r.json() as any).error).toBe('no_respondents');
     expect((await L.ctx.call('GET', `/v1/experiments/${L.slug}/results`)).status).toBe(404);
   });
 

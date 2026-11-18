@@ -7,7 +7,6 @@
   "label": "Search terms",
   "placeholder": "A country, a law, an institution or a topic",
   "button": "Search",
-  "clear": "Clear search",
   "suggestions": "Suggestions",
   "filterLabel": "Show",
   "all": "All",
@@ -17,7 +16,9 @@
     "country": { "name": "Countries", "one": "Country profile" },
     "news": { "name": "News articles", "one": "News article" },
     "newsletter": { "name": "Weekly editions", "one": "Weekly edition" },
-    "research": { "name": "Research", "one": "Research output" }
+    "research": { "name": "Research", "one": "Research output" },
+    "incident": { "name": "AI Incident Map" },
+    "algorithm": { "name": "Algorithm Register" }
   },
   "sourceKinds": {
     "original_record": "Original record",

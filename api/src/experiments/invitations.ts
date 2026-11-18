@@ -15,7 +15,7 @@ export async function queueInvitation(db: Db, experimentId: string, by: string) 
   await db.query(`INSERT INTO experiment_invitations (experiment_id, created_by) VALUES ($1,$2) ON CONFLICT (experiment_id) DO NOTHING`, [experimentId, by]);
 }
 
-export function invitationEmail(cfg: Pick<Config, 'publicSiteUrl' | 'publicApiUrl'>, e: { slug: string; title: string; summary: string; minutes: number; design: { format?: string } }, token: string) {
+function invitationEmail(cfg: Pick<Config, 'publicSiteUrl' | 'publicApiUrl'>, e: { slug: string; title: string; summary: string; minutes: number; design: { format?: string } }, token: string) {
   const site = cfg.publicSiteUrl.replace(/\/$/, '');
   const link = `${site}/experiments/?s=${e.slug}&src=email`;
   const stop = `${site}/newsletter/unsubscribe/?token=${encodeURIComponent(token)}&scope=studies`;

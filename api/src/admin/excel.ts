@@ -2,7 +2,7 @@
 // and a cover sheet saying what the file contains and what it leaves out.
 import ExcelJS from 'exceljs';
 
-export interface Sheet { name: string; columns: { header: string; key: string; width?: number }[]; rows: Record<string, unknown>[] }
+interface Sheet { name: string; columns: { header: string; key: string; width?: number }[]; rows: Record<string, unknown>[] }
 
 /** Text that starts like a formula is stored as text, so a cell can never run as a formula in Excel. */
 const safe = (v: unknown) => (typeof v === 'string' && /^\s*[=+\-@]/.test(v) ? `'${v}` : v);

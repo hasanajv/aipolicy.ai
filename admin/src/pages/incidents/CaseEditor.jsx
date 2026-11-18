@@ -258,7 +258,7 @@ export default function CaseEditor({ id, me }) {
 
           <section class="card"><div class="card__head"><h2>Corrections</h2><Button size="sm" onClick={() => setDlg({ kind: 'correction', note: '' })}><Icon name="plus" size={14} />Add</Button></div>
             <div class="card__pad stack" style="gap:10px">{c.corrections.length === 0 ? <p class="muted" style="margin:0; font-size:13px">A correction is a dated public note on the case page that says what was changed. None yet.</p>
-              : c.corrections.map((x) => <div style="font-size:13.5px"><strong>{x.date}</strong> · {x.note}<div class="muted" style="font-size:12px">by {x.created_by}{c.can.publish_anyway && <> · <button type="button" class="linkbtn" style="font-size:12px" onClick={() => act('DELETE', `/corrections/${x.id}`, undefined, 'Correction removed')}>remove</button></>}</div></div>)}</div></section>
+              : c.corrections.map((x) => <div style="font-size:13.5px"><strong>{x.date}</strong> · {x.note}<div class="muted" style="font-size:12px">by {x.created_by}{c.can.publish_anyway && <> · <button type="button" class="linkbtn" style="font-size:12px" onClick={() => setDlg({ kind: 'remove-correction', id: x.id, date: x.date, note: x.note })}>Remove correction</button></>}</div></div>)}</div></section>
 
           <section class="card"><div class="card__head"><h2>Internal notes</h2></div>
             <div class="card__pad stack" style="gap:10px"><textarea class="textarea" style="min-height:64px" aria-label="Internal note" placeholder="A note for colleagues. Never public." value={note} onInput={(e) => setNote(e.currentTarget.value)} />
@@ -301,6 +301,11 @@ export default function CaseEditor({ id, me }) {
         footer={<><Button variant="ghost" onClick={() => setDlg(null)}>Cancel</Button><Button variant="primary" loading={busy} onClick={() => save((dlg.note ?? '').trim() || undefined)}>Save and update</Button></>}>
         {dlg?.kind === 'save' && <div class="stack" style="gap:12px"><p style="margin:0">This case is published. Your changes become public at once and are listed on the changes page as an update. If you are correcting an error, also add a correction note.</p>
           <Field label="Public note for the list of changes (optional)" hint="If empty, the list names the fields that changed."><input class="input" maxLength={600} value={dlg.note} onInput={(e) => setDlg({ ...dlg, note: e.currentTarget.value })} /></Field></div>}
+      </Dialog>
+      <Dialog open={dlg?.kind === 'remove-correction'} title="Remove this public correction?" onClose={() => setDlg(null)}
+        footer={<><Button variant="ghost" onClick={() => setDlg(null)}>Cancel</Button><Button variant="danger" loading={busy} onClick={() => act('DELETE', `/corrections/${dlg.id}`, undefined, 'Correction removed')}>Remove correction</Button></>}>
+        {dlg?.kind === 'remove-correction' && <div class="stack" style="gap:12px"><p style="margin:0">The note dated {dlg.date} disappears from the public case page. Remove a correction only if it was added by mistake; the removal is kept in the case history. To correct a correction, add a new one instead.</p>
+          <blockquote style="margin:0; padding-left:12px; border-left:3px solid #ddd; font-size:13.5px">{dlg.note}</blockquote></div>}
       </Dialog>
       <Dialog open={dlg?.kind === 'correction'} title="Add a public correction" onClose={() => setDlg(null)}
         footer={<><Button variant="ghost" onClick={() => setDlg(null)}>Cancel</Button><Button variant="primary" loading={busy} disabled={(dlg?.note ?? '').trim().length < 10} onClick={() => act('POST', '/corrections', { note: dlg.note.trim() }, 'Correction added')}>Add the correction</Button></>}>

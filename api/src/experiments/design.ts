@@ -29,14 +29,14 @@ import { z } from 'zod';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,23}$/, 'lowercase letters, digits, - or _');
 /** Pictograms a question or an answer card can carry. Presentation only: simple line drawings, never part of the data. */
-export const ICONS = ['case', 'person', 'organisation', 'shared', 'rules', 'priority', 'time', 'signoff', 'document', 'scale', 'chart', 'people'] as const;
+const ICONS = ['case', 'person', 'organisation', 'shared', 'rules', 'priority', 'time', 'signoff', 'document', 'scale', 'chart', 'people'] as const;
 const icon = z.enum(ICONS);
 // `icon` and `separate` change how an answer option looks (a pictogram; set apart from an ordered track, e.g. "Prefer not to answer"), not what is stored.
 const option = z.object({ code: id, label: z.string().trim().min(1).max(200), icon: icon.optional(), separate: z.boolean().optional() }).strict();
 const attribute = z.object({ code: id, label: z.string().trim().min(1).max(80), levels: z.array(option).min(2).max(8) }).strict();
 
-export const FORMATS = ['survey', 'experiment', 'conjoint', 'cards', 'poll', 'mixed'] as const;
-export const TYPES = ['single', 'multi', 'scale', 'slider', 'ranking', 'matrix', 'text', 'longtext', 'info', 'conjoint', 'cards', 'allocation', 'maxdiff', 'sort', 'story', 'inbox'] as const;
+const FORMATS = ['survey', 'experiment', 'conjoint', 'cards', 'poll', 'mixed'] as const;
+const TYPES = ['single', 'multi', 'scale', 'slider', 'ranking', 'matrix', 'text', 'longtext', 'info', 'conjoint', 'cards', 'allocation', 'maxdiff', 'sort', 'story', 'inbox'] as const;
 
 // ---- inbox (case review): a bank of case templates and a set of profiles; each respondent reviews every case once, in a
 // random order, each with a different profile (assigned without replacement). A case has a ground truth. In some
@@ -70,9 +70,8 @@ const inboxSpec = z.object({
   // The AI-only benchmark: the same cases sent to language models with these exact prompts ({vignette_subject}, {vignette_body}).
   benchmark: z.object({ system: z.string().min(1).max(4000), user: z.string().min(1).max(2000) }).strict().optional(),
 }).strict();
-export type InboxSpec = z.infer<typeof inboxSpec>;
 
-export const questionSchema = z.object({
+const questionSchema = z.object({
   id,
   type: z.enum(TYPES),
   prompt: z.string().trim().min(1).max(600),
@@ -152,7 +151,7 @@ export const questionSchema = z.object({
   if (q.check) need(q.type === 'single' && !!q.options?.some((o) => o.code === q.check!.expect), 'an attention check needs a single-choice question and one of its codes', 'check');
 });
 
-export const settingsSchema = z.object({
+const settingsSchema = z.object({
   profile: z.boolean().default(false),          // add the core profile questions at the end
   showResults: z.boolean().default(true),       // after answering, show how others answered (once enough have)
   quotaPerVersion: z.number().int().min(10).max(100_000).optional(),
@@ -246,7 +245,7 @@ export function generate(q: Question, seed: string): { a: Profile; b: Profile }[
 }
 
 // ---------------------------------------------------------------- inbox: who sees which case, with which profile and which recommendation
-export interface InboxItem { pos: number; case: string; profile: string; truth: 'approve' | 'deny'; aiCorrect: boolean; recommendation: 'approve' | 'deny' }
+interface InboxItem { pos: number; case: string; profile: string; truth: 'approve' | 'deny'; aiCorrect: boolean; recommendation: 'approve' | 'deny' }
 /** One respondent's inbox, rebuilt from their seed: the order of the cases, the profile of each (without replacement) and —
  *  latent in every version — which recommendations are correct. With `stratifyBy`, the wrong ones are spread evenly over that
  *  profile attribute (e.g. one wrong and one correct per origin). */

@@ -7,7 +7,7 @@ import '../../styles/hub-records.css';
 export { L };
 
 /** Legal statuses by stage. A "pre" status is a proposal: never law, never shown with in-force wording. */
-export const STATUS_GROUP = { announced: 'pre', under_consultation: 'pre', drafted: 'pre', introduced: 'pre', under_review: 'pre', in_preparation: 'pre', adopted: 'adopted', published: 'adopted',
+const STATUS_GROUP = { announced: 'pre', under_consultation: 'pre', drafted: 'pre', introduced: 'pre', under_review: 'pre', in_preparation: 'pre', adopted: 'adopted', published: 'adopted',
   in_force: 'applies', partially_applicable: 'applies', fully_applicable: 'applies', amended: 'applies', being_implemented: 'adopted', completed: 'adopted',
   repealed: 'ended', withdrawn: 'ended', superseded: 'ended', expired: 'ended' };
 export const IN_FORCE_STATUSES = ['in_force', 'partially_applicable', 'fully_applicable', 'amended'];

@@ -20,12 +20,10 @@ Points to check in particular:
 | `home` | News home |
 | `sectionsLabel` | Sections |
 | `menu` | Menu |
-| `closeMenu` | Close menu |
 | `searchLabel` | Search AIPolicy News |
 | `searchPlaceholder` | Search articles |
 | `searchButton` | Search |
 | `breaking` | Breaking |
-| `lead` | Lead story |
 | `topStories` | Top stories |
 | `latest` | Latest |
 | `loadMore` | Load more |
@@ -35,24 +33,19 @@ Points to check in particular:
 | `loading` | Loading… |
 | `readMore` | Read the article |
 | `minRead` | min read |
-| `sources` | sources |
-| `source` | source |
 | `via` | Reported by |
 | `updated` | Updated |
 | `published` | Published |
-| `eventDate` | Event date |
 | `regionsTitle` | By region |
 | `regionsIntro` | AI developments by where they happen. |
 | `articlesCount` | articles in the last 90 days |
 | `mostRead` | Most read |
 | `mostReadNote` | Based on page views in the last seven days. |
-| `views` | views |
 | `briefing` | Daily Briefing |
 | `briefingIntro` | The day's most important AI developments in brief, written from the articles AIPolicy News published. |
 | `briefingArchive` | Earlier briefings |
 | `briefingNone` | No briefing has been published yet. One appears once at least two articles are published in a day. |
 | `briefingRead` | Read the Daily Briefing |
-| `allSections` | All sections |
 | `sectionMore` | More in this section |
 | `sectionEmpty` | No articles in this section yet. |
 | `regionEmpty` | No articles for this region yet. |
@@ -102,10 +95,7 @@ Points to check in particular:
 | `article.sourcesTitle` | Sources |
 | `article.sourcesIntro` | This article is based on the following reporting and official material. Follow the links to read the originals. |
 | `article.official` | Official source |
-| `article.cited` | Cited |
 | `article.originalTitle` | Original title |
-| `article.inLanguage` | In |
-| `article.corrections` | Corrections and updates |
 | `article.correction` | Correction |
 | `article.update` | Update |
 | `article.relatedIntel` | Related Intelligence |
@@ -117,7 +107,6 @@ Points to check in particular:
 | `article.previous` | Previous article |
 | `article.next` | Next article |
 | `article.share` | Share |
-| `article.copyLink` | Copy link |
 | `article.copied` | Link copied |
 | `article.save` | Save |
 | `article.saved` | Saved |
@@ -184,7 +173,6 @@ New pages: `/newsletter/` (archive), `/newsletter/edition/?n=` (one edition), `/
 | `archiveFailed` | The archive could not be loaded. Please try again later. |
 | `archiveOffline` | The archive is not connected yet on this version of the site. |
 | `edition` | No. |
-| `published` | Published |
 | `period` | Reporting period |
 | `pages` | pages |
 | `readOnline` | Read online |
@@ -209,7 +197,6 @@ New pages: `/newsletter/` (archive), `/newsletter/edition/?n=` (one edition), `/
 | `contactPage` | contact page |
 | `allEditions` | All editions |
 | `previous` | Previous edition |
-| `nextEdition` | Next edition |
 | `share` | Share |
 | `copied` | Link copied |
 | `save` | Save |

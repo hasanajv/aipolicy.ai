@@ -18,7 +18,7 @@ const IA_NONE = /(no impact assessments? (have|has|were|was|completed)|there are
 const IA_POS = /(completed|carried out|undertaken|conducted|approved|in place|signed off|produced|published|has been done|was done|reviewed|updated)/i;
 
 /** The record's body, cut into its headed sections: heading id → plain text. */
-export function sections(body: string): Map<string, string | null> {
+function sections(body: string): Map<string, string | null> {
   const raw = new Map<string, string>();
   let cur: string | null = null;
   for (const p of body.split(/(<h[234][^>]*id="[^"]+"[^>]*>[\s\S]*?<\/h[234]>)/)) {
@@ -30,7 +30,7 @@ export function sections(body: string): Map<string, string | null> {
 }
 const first = (s: Map<string, string | null>, ...keys: string[]) => { for (const k of keys) { const v = s.get(k); if (v && !NA.test(v)) return v; } return null; };
 
-export function mapAtrsRecord(d: any, retrieved: string): Row {
+function mapAtrsRecord(d: any, retrieved: string): Row {
   const md = d.details?.metadata ?? {};
   const s = sections(d.details?.body ?? '');
   const title = strip(d.title ?? '');

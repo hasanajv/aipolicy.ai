@@ -35,6 +35,7 @@ import { createContext } from './http.js';
 import { ADAPTERS } from './adapters/index.js';
 import type { Adapter, RawFile } from './adapters/types.js';
 import { ensureWorkbook, storeRegisterFile } from './workbook.js';
+import { NetworkTracker } from '../net-health.js';
 
 export const REGISTER_JOB = 'register-monthly';
 /** A source that returns fewer than this share of the rows the register holds for it is treated as broken, not as a mass withdrawal. */
@@ -60,6 +61,8 @@ export interface RefreshResult {
   run_id: number | null; snapshot: string | null; dry_run: boolean; status: 'completed' | 'partial' | 'failed'; started_at: string; finished_at: string;
   totals: { sources: number; ok: number; failed: number; rows: number; new: number; changed: number; withdrawn: number; restored: number; carried_forward: number };
   sources: SourceResult[]; log: { at: string; level: 'info' | 'warn' | 'error'; message: string }[];
+  /** Set when the run stopped because it could not reach a large share of the hosts (net-health.ts): "network: …". */
+  network_error?: string | null;
 }
 
 const nowOf = (d: RefreshDeps) => (d.now ?? (() => new Date()))();
@@ -178,16 +181,28 @@ export async function runRefresh(db: Db, deps: RefreshDeps = {}, o: { sources?: 
     if (!dry) await db.query(`UPDATE algo_sources SET last_refresh_status = 'failed', last_refresh_error = $2, updated_at = now() WHERE id = $1`, [id, error.slice(0, 500)]);
   };
 
+  // Every download first, then the writes. A run that could not reach a large share of the hosts it tried is a network
+  // outage (DNS down, no route): it writes nothing at all, not even "failed" on the sources (QA F2).
+  const network = new NetworkTracker();
+  const fetched: { adapter: Adapter; ids: string[]; counts: Map<string, number>; out?: Awaited<ReturnType<Adapter['run']>>; error?: string }[] = [];
   for (const adapter of todo) {
     const ids = adapter.sources.filter((s) => known.has(s) && (!wanted || wanted.has(s)));
     const counts = new Map<string, number>();
     for (const id of ids) counts.set(id, (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems WHERE source_id = $1 AND withdrawn_at IS NULL`, [id])).rows[0]!.n);
-    let out;
     try {
-      const ctx = createContext({ fetcher: deps.fetcher, now: nowOf(deps), gapMs: deps.gapMs, log: (m) => note('info', `${adapter.name}: ${m}`) });
-      out = await adapter.run(ctx);
-    } catch (e) {
-      for (const id of ids) await failSource(id, (e as Error).message, counts.get(id)!);
+      const ctx = createContext({ fetcher: deps.fetcher, now: nowOf(deps), gapMs: deps.gapMs, network, log: (m) => note('info', `${adapter.name}: ${m}`) });
+      fetched.push({ adapter, ids, counts, out: await adapter.run(ctx) });
+    } catch (e) { fetched.push({ adapter, ids, counts, error: (e as Error).message }); }
+  }
+  if (network.tripped()) {
+    const message = network.message();
+    note('error', message);
+    return { run_id: o.runId ?? null, snapshot: null, dry_run: dry, status: 'failed', started_at: started.toISOString(), finished_at: new Date().toISOString(),
+      totals: { sources: 0, ok: 0, failed: 0, rows: 0, new: 0, changed: 0, withdrawn: 0, restored: 0, carried_forward: 0 }, sources: [], log, network_error: message };
+  }
+  for (const { adapter, ids, counts, out, error } of fetched) {
+    if (!out) {
+      for (const id of ids) await failSource(id, error ?? 'download failed', counts.get(id)!);
       continue;
     }
     raws.push({ sourceIds: ids, files: out.raw });
@@ -303,8 +318,8 @@ export async function executeNextRun(db: Db, deps: RefreshDeps = {}): Promise<Ru
   if (!run) return null;
   try {
     const r = await runRefresh(db, deps, { sources: run.only_sources, by: run.requested_by, runId: run.id });
-    await db.query(`UPDATE algo_runs SET status = $2, finished_at = now(), snapshot = $3, stats = stats || $4::jsonb, sources = $5::jsonb, log = $6::jsonb WHERE id = $1`,
-      [run.id, r.status, r.snapshot, JSON.stringify(r.totals), JSON.stringify(r.sources.map(({ examples: _e, ...s }) => s)), JSON.stringify(r.log.slice(-300))]);
+    await db.query(`UPDATE algo_runs SET status = $2, finished_at = now(), snapshot = $3, stats = stats || $4::jsonb, sources = $5::jsonb, log = $6::jsonb, error = $7 WHERE id = $1`,
+      [run.id, r.status, r.snapshot, JSON.stringify(r.totals), JSON.stringify(r.sources.map(({ examples: _e, ...s }) => s)), JSON.stringify(r.log.slice(-300)), r.network_error ?? null]);
   } catch (e) {
     await db.query(`UPDATE algo_runs SET status = 'failed', finished_at = now(), error = $2 WHERE id = $1`, [run.id, (e as Error).message.slice(0, 500)]);
   }

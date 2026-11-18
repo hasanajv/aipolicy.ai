@@ -11,16 +11,16 @@ export interface Item {
   required?: boolean; optional?: boolean; options?: Option[]; exclusive?: string[]; maxLength?: number; minLength?: number;
   sensitive?: boolean; specialCategory?: boolean; scale?: boolean; randomize?: boolean; default?: string; note?: string; prompts?: string[];
 }
-export interface Consent { id: string; label: string; required?: boolean; requires?: string[]; minorBlocked?: boolean }
-export interface Instrument { instrument: string; version: string; steps: string[]; items: Item[]; consents: Consent[]; missingCodes: Record<string, string> }
+interface Consent { id: string; label: string; required?: boolean; requires?: string[]; minorBlocked?: boolean }
+interface Instrument { instrument: string; version: string; steps: string[]; items: Item[]; consents: Consent[]; missingCodes: Record<string, string> }
 
 export const instrument: Instrument = JSON.parse(
   fs.readFileSync(new URL('../instrument/report-instrument.json', import.meta.url), 'utf8'));
 
-export const items = instrument.items;
+const items = instrument.items;
 export const byId = new Map(items.map((i) => [i.id, i]));
 export const coded = items.filter((i) => i.type === 'single' || i.type === 'multi');
-export const textItems = items.filter((i) => i.type === 'text' || i.type === 'longtext');
+const textItems = items.filter((i) => i.type === 'text' || i.type === 'longtext');
 
 /** Hash of the exact consent wording shown, stored with each report (proof of what was agreed to). */
 export const consentTextHash = crypto.createHash('sha256')

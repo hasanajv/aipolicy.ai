@@ -127,10 +127,10 @@ export const qs = (obj) => { const q = new URLSearchParams(Object.entries(obj).f
 
 // ---------------------------------------------------------------- watchlist (this browser only)
 const KEY = 'aipolicy_hub_watch';
-export function readWatch() {
+function readWatch() {
   try { return { countries: [], records: [], searches: [], ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { countries: [], records: [], searches: [] }; }
 }
-export function writeWatch(w) {
+function writeWatch(w) {
   try { localStorage.setItem(KEY, JSON.stringify(w)); } catch { /* storage off */ }
   try { window.dispatchEvent(new Event('hubwatch')); } catch { /* no window */ }
 }
@@ -147,7 +147,7 @@ export function useWatch() {
 }
 
 // ---------------------------------------------------------------- verification vocabulary (labels come from the API)
-export const OUTCOME_GROUP = { verified_primary: 'verified', verified_multiple: 'verified', partially_verified: 'partial', secondary_only: 'partial', access_blocked: 'unresolved', broken_link: 'unresolved', contradicted: 'unresolved', outdated: 'unresolved', unable_to_verify: 'unresolved', not_applicable: 'other' };
+const OUTCOME_GROUP = { verified_primary: 'verified', verified_multiple: 'verified', partially_verified: 'partial', secondary_only: 'partial', access_blocked: 'unresolved', broken_link: 'unresolved', contradicted: 'unresolved', outdated: 'unresolved', unable_to_verify: 'unresolved', not_applicable: 'other' };
 export const outcomeGroup = (o) => (o ? OUTCOME_GROUP[o] ?? 'other' : 'none');
 export const outcomeLabel = (meta, o) => (o && o !== 'not_verified' ? meta?.verificationOutcomes?.[o]?.label ?? o.replace(/_/g, ' ') : meta?.notVerified?.label ?? T.verify.notVerified);
 export const implLabel = (meta, s) => meta?.implementationStates?.[s]?.label ?? T.verify.impl[s] ?? s;

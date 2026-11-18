@@ -11,7 +11,7 @@ import { gradeOf } from './taxonomy.js';
 const OFFICIAL = ['government', 'regulator', 'parliament', 'court', 'gazette', 'multilateral', 'standards'];
 interface HubSource { id: string; name: string; homepage: string; crawlMethod: string; feed: string | null; startUrls: string[]; country: string; category: string; language: string; aiOnly: boolean; frequencyHours: number; priority: number }
 
-export function loadHubSources(file = new URL('../../hub-sources.json', import.meta.url)): HubSource[] {
+function loadHubSources(file = new URL('../../hub-sources.json', import.meta.url)): HubSource[] {
   return JSON.parse(fs.readFileSync(file, 'utf8')).sources;
 }
 

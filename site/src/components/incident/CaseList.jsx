@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import '../../styles/hub-records.css';
 import { T, groupsOf, groupShort, useIm, useImMeta, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, qs, fill, num, imUrl, caseHref, flag, countryName, enumLabel, enumOptions, groupLabel, longDate, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
+import DownloadLink from '../account/DownloadLink.jsx';
 
 const E = T.explorer, F = E.f, C = T.common;
 const MAIN = ['country', 'status_group', 'sector', 'status'];
@@ -156,7 +157,7 @@ export default function CaseList() {
             <button type="button" data-view-btn="table" aria-pressed={!cards} onClick={() => set({ view: '', page: f.page })}>{E.viewTable}</button>
             <button type="button" data-view-btn="cards" aria-pressed={cards} onClick={() => set({ view: 'cards', page: f.page })}>{E.viewCards}</button>
           </span>
-          <a class="rx-tool" data-export href={imUrl(`/export.csv${exportQs}`)} title={E.csvTitle}>{E.csv}</a>
+          <DownloadLink class="rx-tool" data-export href={imUrl(`/export.csv${exportQs}`)} title={E.csvTitle}>{E.csv}</DownloadLink>
           <button type="button" class="rx-tool" data-copy-link onClick={copyLink}><span aria-live="polite">{copied ? E.copied : E.copyLink}</span></button>
         </p>
       </div>

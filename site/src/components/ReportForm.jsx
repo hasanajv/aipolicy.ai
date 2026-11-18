@@ -196,11 +196,8 @@ export default class ReportForm extends Component {
     const body = this.payload();
     if (this.props.onPayload) this.props.onPayload(body);
     if (!apiEnabled) {
-      // Front-end only (no backend connected). TODO(backend): see internal/Backend Readiness Spec.
-      const ref = 'aipolicy-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-      this.clearDraft();
-      this.setState({ submitted: true, refId: ref });
-      window.scrollTo(0, 0);
+      // This build has no API connected: nothing can be sent, so no success and no made-up reference ID. The draft is kept.
+      this.setState({ submitError: msgs.errors.notConnected });
       return;
     }
     this.setState({ submitting: true, submitError: '' });

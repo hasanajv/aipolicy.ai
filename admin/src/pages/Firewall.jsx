@@ -4,15 +4,15 @@ import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, 
 const REASON = { registry_investigation: 'Bias Registry investigation', research_study: 'Research study' };
 
 export function AddFirewallDialog({ open, onClose, onDone, prefill }) {
-  const [f, setF] = useState({ organisation: '', aliases: '', reason: 'registry_investigation', note: '', report_ref: '' });
+  const [f, setF] = useState({ organisation: '', aliases: '', reason: 'registry_investigation', note: '', report_ref: '', entity_ref: '' });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  useEffect(() => { if (open) { setErr(''); setF({ organisation: prefill?.organisation || '', aliases: '', reason: prefill?.reason || 'registry_investigation', note: '', report_ref: prefill?.report_ref || '' }); } }, [open]);
+  useEffect(() => { if (open) { setErr(''); setF({ organisation: prefill?.organisation || '', aliases: '', reason: prefill?.reason || 'registry_investigation', note: '', report_ref: prefill?.report_ref || '', entity_ref: '' }); } }, [open]);
   const save = async () => {
     setErr('');
     if (f.organisation.trim().length < 2) return setErr('Name the organisation.');
     setBusy(true);
-    const r = await api('POST', '/firewall', { organisation: f.organisation.trim(), aliases: f.aliases.split(',').map((a) => a.trim()).filter(Boolean), reason: f.reason, note: f.note || undefined, report_ref: f.report_ref || undefined });
+    const r = await api('POST', '/firewall', { organisation: f.organisation.trim(), aliases: f.aliases.split(',').map((a) => a.trim()).filter(Boolean), reason: f.reason, note: f.note || undefined, report_ref: f.report_ref || undefined, entity_ref: f.entity_ref.trim() || undefined });
     setBusy(false);
     if (!r.ok) return setErr(errText(r));
     toast(r.data.holds ? `Added — ${r.data.holds} engagement${r.data.holds === 1 ? '' : 's'} put on hold` : 'Added to the register');
@@ -31,6 +31,7 @@ export function AddFirewallDialog({ open, onClose, onDone, prefill }) {
         <Field label="Report reference (optional)"><input class="input" value={f.report_ref} onInput={(e) => setF({ ...f, report_ref: e.currentTarget.value.toUpperCase() })} placeholder="AIP-…" /></Field>
         <Field label="Note (optional)"><input class="input" value={f.note} onInput={(e) => setF({ ...f, note: e.currentTarget.value })} /></Field>
       </div>
+      <Field label="Entity reference (optional)" hint="A stable identifier of the organisation, e.g. its entity id once canonical entities exist. An engagement with the same reference is held even under another name."><input class="input" value={f.entity_ref} onInput={(e) => setF({ ...f, entity_ref: e.currentTarget.value })} /></Field>
       {err && <div class="notice notice--red"><Icon name="alert" size={18} />{err}</div>}
     </Dialog>
   );
@@ -62,7 +63,7 @@ export default function Firewall() {
             <table class="t">
               <thead><tr><th>Organisation</th><th>Why</th><th>Listed</th><th>Note</th><th><span class="sr">Actions</span></th></tr></thead>
               <tbody>{open.map((x) => <tr>
-                <td><strong>{x.organisation}</strong>{x.aliases.length > 0 && <div class="muted" style="font-size:12.5px">also: {x.aliases.join(', ')}</div>}</td>
+                <td><strong>{x.organisation}</strong>{x.aliases.length > 0 && <div class="muted" style="font-size:12.5px">also: {x.aliases.join(', ')}</div>}{x.entity_ref && <div class="muted" style="font-size:12px; font-family:var(--mono)">entity {x.entity_ref}</div>}</td>
                 <td>{REASON[x.reason]}{x.report_ref && <div class="muted" style="font-size:12px; font-family:var(--mono)">{x.report_ref}</div>}</td>
                 <td class="muted">{fmtDate(x.opened_at)} · {x.opened_by}</td>
                 <td class="muted">{x.note || '—'}</td>

@@ -31,10 +31,10 @@ async function sparql(fetcher: Fetcher, query: string, timeoutMs = 60_000): Prom
 const v = (b: any, k: string) => b[k]?.value as string | undefined;
 const qid = (uri?: string) => uri?.split('/').pop() ?? '';
 
-export interface Found { role: string; qid: string; name: string; site: string; sitelinks: number }
+interface Found { role: string; qid: string; name: string; site: string; sitelinks: number }
 
 /** The Wikidata queries for one country. Large countries time out on broad queries, so each is retried stricter. */
-export async function wikidataCountry(fetcher: Fetcher, cc: string): Promise<{ found: Found[]; languages: string[]; errors: string[] }> {
+async function wikidataCountry(fetcher: Fetcher, cc: string): Promise<{ found: Found[]; languages: string[]; errors: string[] }> {
   const C = `?c wdt:P297 "${cc}".`;
   const lbl = `OPTIONAL { ?item rdfs:label ?l FILTER(lang(?l) = "en") }`;
   const alive = `FILTER NOT EXISTS { ?item wdt:P576 ?gone }`;

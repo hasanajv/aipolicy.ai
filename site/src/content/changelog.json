@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "version": "v1.12.2",
+      "date": "2026-11-18",
+      "tag": "intelligence hub",
+      "title": "Law database: honest label for records from the research snapshot",
+      "desc": "Records of the Global AI Law & Standards Database that were published in bulk from the November 2026 research snapshot were labelled \"AI-assisted, reviewed by an editor\". They had not been reviewed one by one by an editor, so the label now says what is true.",
+      "bullets": [
+        "The summary label of these records now reads: \"AI-assisted research, checked against its sources by automated verification; editorial review is in progress. Provided for information only: aipolicy accepts no responsibility for errors or omissions. Always consult the official text.\"",
+        "Their approval line reads \"Published from the November 2026 research snapshot\" instead of \"Published by an editor\". A record switches to the editor wording once an editor has reviewed it.",
+        "AIPolicy News: the saved-articles page no longer says there are no accounts; it points to the free aipolicy account for keeping saved items across devices.",
+        "Privacy and data request pages: /registry/delete is now a link."
+      ]
+    },
+    {
       "version": "v1.12.1",
       "date": "2026-11-18",
       "tag": "bias registry",

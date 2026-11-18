@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import ExcelJS from 'exceljs';
+import { armOfToken } from '../src/experiments/token.js';
 import { setup } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { sameOrg, normaliseOrg } from '../src/admin/advisory.js';
@@ -62,19 +63,27 @@ describe('experiments', () => {
 
     // First respondent.
     const s1 = await (await pub(ctx, 'POST', `/v1/experiments/${slug}/start`)).json() as { token: string; intro: string; questions: { id: string }[] };
-    const v1 = s1.token.split('.')[1];
+    const v1 = armOfToken(ctx.cfg.hashSecret, s1.token, ['ai', 'human']);   // the token carries an opaque code (QA F19)
+    expect(s1.token.split('.')[1]).not.toMatch(/^(ai|human)$/);
     expect(s1.questions.map((q) => q.id)).toEqual(v1 === 'ai' ? ['fair', 'appeal', 'why', 'aiq'] : ['fair', 'appeal', 'why']);
     expect((await pub(ctx, 'POST', `/v1/experiments/${slug}/responses`, { token: s1.token, answers: { fair: 9, appeal: 'yes' } })).status).toBe(400);
     expect((await pub(ctx, 'POST', `/v1/experiments/${slug}/responses`, { token: s1.token, answers: { appeal: 'yes' } })).status).toBe(400);
     // Choosing your own version by editing the token fails.
     const forged = s1.token.split('.'); forged[1] = v1 === 'ai' ? 'human' : 'ai';
     expect((await pub(ctx, 'POST', `/v1/experiments/${slug}/responses`, { token: forged.join('.'), answers: { fair: 3, appeal: 'yes' } })).status).toBe(400);
+    // QA F19: the token names no version in plain text; an old-style token (plain id, correctly signed) still works.
+    expect(s1.token).not.toMatch(/\.(ai|human)\./);
+    const { hmac } = await import('../src/crypto.js');
+    const p = s1.token.split('.'); p[1] = v1!; const legacy = p.slice(0, 5).join('.');
+    const old = `${legacy}.${hmac(ctx.cfg.hashSecret, `experiment-token|${legacy}`)}`;
+    const oldRes = await pub(ctx, 'POST', `/v1/experiments/${slug}/responses`, { token: old, answers: { fair: 9, appeal: 'yes' } });
+    expect(((await oldRes.json()) as any).error).toBe('invalid_answers');   // the token is accepted and read as its version; only the answers (9 is out of range) are refused
     expect((await pub(ctx, 'POST', `/v1/experiments/${slug}/responses`, { token: s1.token, answers: { fair: 3, appeal: 'yes', why: ['opaque', 'bias'] }, meta: { channel: 'app', durationSec: 140 } })).status).toBe(201);
     expect((await pub(ctx, 'POST', `/v1/experiments/${slug}/responses`, { token: s1.token, answers: { fair: 3, appeal: 'yes' } })).status).toBe(409); // once only
 
     // Balanced assignment: the next respondent gets the other version.
     const s2 = await (await pub(ctx, 'POST', `/v1/experiments/${slug}/start`)).json() as { token: string };
-    expect(s2.token.split('.')[1]).not.toBe(v1);
+    expect(armOfToken(ctx.cfg.hashSecret, s2.token, ['ai', 'human'])).not.toBe(v1);
     await pub(ctx, 'POST', `/v1/experiments/${slug}/responses`, { token: s2.token, answers: { fair: 6, appeal: 'no' } });
 
     const r = await (await a('GET', `/experiments/${id}/results`)).json() as { total: number; versions: { n: number }[]; questions: { id: string; perVersion: { mean?: number }[] }[] };
@@ -128,7 +137,10 @@ describe('advisory and the firewall', () => {
     expect(seen).not.toHaveProperty('independence_note');
     expect(JSON.stringify(seen)).not.toContain('Registry investigation');
     expect(((await (await adv('GET', `/engagements/${clean.id}`)).json()) as { independence: string }).independence).toBe('clear');
-    expect((await adv('POST', `/engagements/${held.id}/stage`, { stage: 'proposal' })).status).toBe(409);
+    // Lifecycle (M7.4): the held engagement cannot get past the conflict check.
+    expect((await adv('POST', `/engagements/${held.id}/stage`, { stage: 'screening' })).status).toBe(200);
+    expect((await adv('POST', `/engagements/${held.id}/stage`, { stage: 'conflict_check', note: 'Deployer asking for a bias audit' })).status).toBe(200);
+    expect((await adv('POST', `/engagements/${held.id}/stage`, { stage: 'scoping' })).status).toBe(409);
     const dash = await (await adv('GET', '/dashboard')).json() as { advisory: Record<string, number> };
     expect(dash.advisory).not.toHaveProperty('holds');
 
@@ -139,10 +151,14 @@ describe('advisory and the firewall', () => {
     expect((await boss('POST', `/engagements/${held.id}/independence`, { decision: 'decline', note: 'Open registry investigation' })).status).toBe(200);
     expect(((await (await adv('GET', `/engagements/${held.id}`)).json()) as { stage: string }).stage).toBe('declined');
 
-    // No client veto: cannot start work until confirmed.
-    expect((await adv('POST', `/engagements/${clean.id}/stage`, { stage: 'active' })).status).toBe(409);
+    // No client veto: cannot start work until confirmed (the approval into ENGAGEMENT is refused without it).
+    for (const [stage, note] of [['screening'], ['conflict_check', 'Deployer asking for a bias audit'], ['scoping'], ['proposal'], ['approval']]) {
+      expect((await adv('POST', `/engagements/${clean.id}/stage`, { stage, ...(note ? { note } : {}) })).status).toBe(200);
+    }
+    expect((await boss('POST', `/engagements/${clean.id}/approval`, { decision: 'approve', reason: 'Scope and fee agreed' })).status).toBe(409);
     await adv('POST', `/engagements/${clean.id}/no-veto`, { confirmed: true });
-    expect((await adv('POST', `/engagements/${clean.id}/stage`, { stage: 'active', step: 'Data audit' })).status).toBe(200);
+    expect((await boss('POST', `/engagements/${clean.id}/approval`, { decision: 'approve', reason: 'Scope and fee agreed' })).status).toBe(200);
+    expect((await adv('POST', `/engagements/${clean.id}/stage`, { stage: 'delivery', step: 'Data audit' })).status).toBe(200);
 
     // A new firewall entry puts an already running engagement on hold.
     const added = await (await an('POST', '/firewall', { organisation: 'Other Bank', reason: 'research_study' })).json() as { holds: number };

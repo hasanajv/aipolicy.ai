@@ -46,17 +46,17 @@ Technical rules (fixed by the system):
 - "watch_next": three to five upcoming developments, deadlines or milestones from the material, with their date when the material gives one.
 - "platform": short notes on Intelligence Hub updates, Registry figures and the most relevant AIPolicy News articles, only from the material.`;
 
-export const hashOf = (c: unknown) => crypto.createHash('sha256').update(JSON.stringify(c)).digest('hex');
+const hashOf = (c: unknown) => crypto.createHash('sha256').update(JSON.stringify(c)).digest('hex');
 export const textOf = (c: Edition) => [c.headline, c.intro, c.editorial_note, ...c.key_developments.map((k) => k.text), ...c.at_a_glance.map((a) => `${a.label} ${a.text}`),
   ...c.sections.flatMap((s) => [s.title, s.intro ?? '', ...s.items.flatMap((i) => [i.heading, i.what, i.where ?? '', i.who ?? '', i.why, i.next ?? ''])]), ...c.watch_next.map((w) => w.text), ...c.platform.map((p) => p.text)].join('\n');
-export const wordsOf = (c: Edition) => textOf(c).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+const wordsOf = (c: Edition) => textOf(c).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
 async function material(db: Db, editionId: string) {
   return (await db.query<any>(`SELECT * FROM newsletter_candidates WHERE edition_id = $1 AND included AND eligible ORDER BY section, score DESC NULLS LAST`, [editionId])).rows;
 }
 
 /** Ids belong in "cites", not in the text: remove "(N2)" / "(see sources N2, H1)" left in prose. */
-export function stripIds<T>(v: T): T {
+function stripIds<T>(v: T): T {
   if (typeof v === 'string') return v.replace(/\s*\((?:see\s+)?(?:sources?\s+)?[NHRG]\d{1,3}(?:\s*(?:,|and)\s*[NHRG]\d{1,3})*\)/g, '').replace(/\s+([.,;:])/g, '$1') as any;
   if (Array.isArray(v)) return v.map(stripIds) as any;
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'cites' ? x : stripIds(x)])) as any;
@@ -111,7 +111,7 @@ export async function regenerateSection(db: Db, ai: Ai, editionId: string, secti
 }
 
 const PRE_ADOPTION = /^(announced|under_consultation|drafted|introduced|under_review|in_preparation|negotiation)$/;
-export async function checkEdition(db: Db, editionId: string, c: Edition) {
+async function checkEdition(db: Db, editionId: string, c: Edition) {
   const all = (await db.query<any>(`SELECT * FROM newsletter_candidates WHERE edition_id = $1`, [editionId])).rows;
   const byCite = new Map(all.map((x) => [x.cite, x]));
   const items: { id: string; ok: boolean; severity: 'block' | 'review' | 'info'; label: string; detail?: string; group: 'quality' | 'confidentiality' | 'design' }[] = [];

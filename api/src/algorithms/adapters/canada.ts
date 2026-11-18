@@ -17,7 +17,7 @@ const REG_ID = 'fcbc0200-79ba-4fa4-94a6-00e32facea6b';
 const GC_STATUS: Record<string, string> = { 'in production': 'in_use', 'in development': 'in_development', retired: 'decommissioned' };
 const GC_DEV: Record<string, string> = { 'government of canada': 'in_house', vendor: 'external' };   // "Open source" and "Other" are not mapped
 
-export function mapGcRegister(records: Record<string, string>[], pkg: any, res: any, retrieved: string): Row[] {
+function mapGcRegister(records: Record<string, string>[], pkg: any, res: any, retrieved: string): Row[] {
   const out: Row[] = [];
   for (const r of records) {
     const g = (k: string) => clean(r[k]);
@@ -96,7 +96,7 @@ function qcBodyType(port: string, org: string): string | null {
 }
 const own = <T>(m: Record<string, T>, k: string): T | undefined => (Object.prototype.hasOwnProperty.call(m, k) ? m[k] : undefined);
 
-export function mapQuebec(records: Record<string, string>[], pkg: any, res: any, retrieved: string): Row[] {
+function mapQuebec(records: Record<string, string>[], pkg: any, res: any, retrieved: string): Row[] {
   const out: Row[] = [];
   for (const r of records) {
     const cat = clean(r.Categorie), c = (cat ?? '').toLowerCase(), ben = clean(r.Benefices), name = strip(r.Nom_actif_informationnel ?? '');
@@ -140,7 +140,7 @@ const ON_PACKAGE = 'artificial-intelligence-ai-use-cases-in-the-ontario-public-s
 const ON_RESOURCE = '70c67d83-ded3-45e5-adcc-8335db98e6b1';
 const ON_FILE_URL = `https://data.ontario.ca/dataset/29c77a6b-22d3-434e-94d5-51b25d8d8cc0/resource/${ON_RESOURCE}/download/4._ai_use_cases_in_the_ops.csv`;
 const pyNone = (v: string | null) => v ?? 'None';
-export function mapOntario(records: Record<string, string>[], retrieved: string): Row[] {
+function mapOntario(records: Record<string, string>[], retrieved: string): Row[] {
   return records.map((raw) => {
     const r: Record<string, string> = Object.fromEntries(Object.entries(raw).map(([k, v]) => [strip(k), v]));
     const g = (k: string) => clean(r[k]);

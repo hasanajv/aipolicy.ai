@@ -21,7 +21,6 @@
     "case1": "1 case",
     "openCase": "Open case",
     "close": "Close",
-    "asStated": "as stated in the sources",
     "eu": "European Union"
   },
   "nav": {
@@ -198,15 +197,12 @@
       "asMap": "Show as a map",
       "asList": "Show as a list",
       "listTitle": "Cases by country",
-      "listCaption": "Cases shown on the map, by country",
       "hintTitle": "Select a marker or a country",
       "hint": "A marker opens one case. A country lists its cases. Use the filters above to narrow what is shown.",
       "countryCases": "Cases recorded in this country",
       "countryAll": "See all in the explorer",
       "countryMore": "and {n} more",
-      "summaryLoading": "Loading the summary…",
-      "place": "Place",
-      "noPlaceTag": "No specific place"
+      "summaryLoading": "Loading the summary…"
     },
     "timeline": {
       "title": "Cases over time",
@@ -260,7 +256,6 @@
       "country": "Country",
       "amount": "Amount as stated",
       "status": "Legal status",
-      "outcome": "Outcome",
       "count": "{n} of {total} cases have an amount stated in a source.",
       "empty": "No case shown has an amount stated in a source."
     },
@@ -271,7 +266,7 @@
     },
     "use": {
       "title": "Use the data",
-      "note": "The published cases can be downloaded with their sources, legal status and evidence grade. Please keep the legal status and its date with any case you reuse.",
+      "note": "With a free account, the published cases can be downloaded with their sources, legal status and evidence grade. Please keep the legal status and its date with any case you reuse.",
       "excel": "Download the cases (Excel)",
       "csv": "Download as CSV",
       "methodology": "Read the methodology",
@@ -380,7 +375,6 @@
       "system": "System",
       "systemType": "Type of system",
       "what": "What the system did",
-      "ai": "AI or rule-based",
       "deployer": "Used by",
       "developer": "Developed by",
       "affected": "Who was affected",
@@ -403,7 +397,6 @@
     "positionNote": "What {name} has said publicly about this matter, as found in the sources.",
     "positionNoteAnon": "What the organisation has said publicly about this matter, as found in the sources.",
     "positionNone": "No public statement found in the sources consulted.",
-    "positionEstablished": "This matter was decided or reported on by the body named above. A public statement by the organisation is shown where the sources carry one.",
     "positionAdd": "Is this your organisation? Send us your position and we will add it.",
     "positionSource": "Source of this statement",
     "timelineTitle": "Timeline",
@@ -445,8 +438,7 @@
       "id": "Case number",
       "published": "Published",
       "updated": "Last updated",
-      "statusAsOf": "Status as of",
-      "grade": "Evidence grade"
+      "statusAsOf": "Status as of"
     },
     "historyTitle": "History of this record",
     "moreCountry": "More cases in {name}",
@@ -478,7 +470,6 @@
     "count": "{n} cases in {years} years",
     "yearCount": "{n} cases",
     "yearCount1": "1 case",
-    "jump": "Jump to year",
     "undated": "Without a key date"
   },
   "changes": {
@@ -515,8 +506,6 @@
     "title": "Methodology",
     "lede": "What the Incident Map includes, how cases are graded and worded, what each legal status means, and how to ask for a correction.",
     "toc": "On this page",
-    "apiTitle": "Rules in force for the current data",
-    "apiNote": "The text below is delivered with the data, so that the rules shown here are the rules the published cases were checked against.",
     "sections": [
       {
         "id": "what",

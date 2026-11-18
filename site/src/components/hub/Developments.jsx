@@ -1,5 +1,5 @@
 // Global developments: a filterable feed of verified events (also exports the timeline used elsewhere).
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { T, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, readQuery, writeQuery, useQuerySync, qs, fill } from './lib.js';
 import { State, Pager, Count, Select, VerifyBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';

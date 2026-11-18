@@ -41,7 +41,9 @@ label are unchanged; nothing is pre-selected; there is no time pressure.
 It is not in the live database yet. Either:
 
 - on the server: `cd api && npm run lab:import-study -- data/studies/module-2-conjoint.json --by "Your Name"` — creates the
-  draft if it does not exist; run twice, the second time it says *already exists* and changes nothing; or
+  draft if it does not exist; run twice, the second time it says *already exists* and changes nothing. A draft imported
+  before the translations existed (English only) is refreshed with `--update-draft` (only while it is still a draft with
+  no responses; see RESEARCH-LAB.md); or
 - in the admin: Research → Experiments → **New study** → *AI tools in welfare offices (Module 2 conjoint study)*.
 
 ## 3. Open, edit, preview

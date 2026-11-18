@@ -56,8 +56,7 @@
     "next": "Next",
     "page": "Page {n} of {m}",
     "pagesLabel": "Pages",
-    "resultsLabel": "Research outputs",
-    "backToResearch": "aipolicy Research"
+    "resultsLabel": "Research outputs"
   },
   "output": {
     "pageTitle": "Research output — aipolicy Research",
@@ -99,8 +98,5 @@
     },
     "international": "International",
     "institutionLabel": "Institution"
-  },
-  "researchPage": {
-    "libraryLink": "Open the research library"
   }
 }

@@ -6,12 +6,12 @@ import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pager, Field, Dialog, toast, errText, fmtDateTime, ago } from '../../ui.jsx';
 import { Pill, KIND, Ext, Select, ReasonDialog, show, num, hashQuery } from './common.jsx';
 
-export const OUTCOME = {
+const OUTCOME = {
   verified_primary: ['ok', 'Verified: official primary source'], verified_multiple: ['ok', 'Verified: several independent sources'], partially_verified: ['work', 'Partially verified'],
   secondary_only: ['new', 'Secondary source only'], access_blocked: ['off', 'Access blocked'], broken_link: ['bad', 'Broken link'], contradicted: ['bad', 'Contradicted'], outdated: ['bad', 'Outdated'],
   unable_to_verify: ['new', 'Unable to verify'], not_applicable: ['off', 'Not applicable'],
 };
-export const CHECK = {
+const CHECK = {
   supports: ['ok', 'Supports'], partly_supports: ['work', 'Partly supports'], does_not_support: ['new', 'Does not support'], contradicts: ['bad', 'Contradicts'], retrieved_not_assessed: ['info', 'Retrieved, not assessed'],
   access_blocked: ['off', 'Access blocked'], broken_link: ['bad', 'Broken link'], error: ['bad', 'Error'],
 };
@@ -24,13 +24,13 @@ const fieldName = (f) => f.replace(/^_/, '').replace(/_on$/, ' date').replace(/_
 const of = (n, d, what) => `${num(n)} of ${num(d)} ${what}`;
 
 /** The latest outcome with its three confidences. Also used on the proposal page in Verify. */
-export function OutcomeLine({ v }) {
+function OutcomeLine({ v }) {
   if (!v) return <span class="pill pill--off">Not checked against its sources yet</span>;
   return <span><Pill map={OUTCOME} v={v.outcome} /> <span class="muted" style="font-size:12.5px">existence {CONF[v.confidence_existence]?.[1]} · status {CONF[v.confidence_status]?.[1]} · implementation {CONF[v.confidence_implementation]?.[1]}</span></span>;
 }
 
 /** One source check: what was requested, what came back, and the words found. */
-export function CheckCard({ k }) {
+function CheckCard({ k }) {
   const [text, setText] = useState(null);
   const claims = (k.claims ?? []).filter((c) => !c.field.startsWith('_')), extra = (k.claims ?? []).filter((c) => c.field.startsWith('_') && (c.quote || c.field === '_document_kind'));
   const load = async () => { const r = await api('GET', `/intel/verification/checks/${k.id}/evidence`); if (r.ok) setText(r.data); else toast(errText(r), 'bad'); };

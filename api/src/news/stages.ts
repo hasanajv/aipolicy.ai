@@ -24,7 +24,7 @@ export function similarity(a: Set<string>, b: Set<string>) {
   if (inter < Math.min(2, a.size, b.size)) return 0;   // one shared word never makes the same event
   return inter / Math.min(a.size, b.size);            // overlap coefficient: robust to headlines of different length
 }
-export const normTitle = (s: string) => [...tokens(s)].sort().join(' ');
+const normTitle = (s: string) => [...tokens(s)].sort().join(' ');
 
 /** 64-bit simhash over word shingles, as 16 hex digits. Near-identical texts differ in few bits. */
 export function simhash(text: string) {
@@ -175,7 +175,7 @@ export async function markRepeats(db: Db) {
 }
 
 // ------------------------------------------------------------------ pre-score (stage 4)
-export interface ScoredItem { title: string; summary: string | null; published_at: string; fetched_at?: string; dated?: boolean; source_id: string; tier: number; category: string | null; grade?: string | null; editorial_relevance?: number }
+interface ScoredItem { title: string; summary: string | null; published_at: string; fetched_at?: string; dated?: boolean; source_id: string; tier: number; category: string | null; grade?: string | null; editorial_relevance?: number }
 const OFFICIAL = new Set(['government', 'regulator', 'parliament', 'court', 'multilateral', 'standards', 'hub']);
 const SIGNAL: [RegExp, number][] = [
   [/\b(law|act|bill|regulation|regulator|directive|decree|ordinance|executive order|parliament|congress|senate|ministry|minister|commission|court|ruling|lawsuit|fine|ban|sanction|investigation|treaty|agreement|summit|strategy|consultation|guidance|standard|code of practice|export control|antitrust)\b/i, 3],
@@ -187,7 +187,7 @@ const SIGNAL: [RegExp, number][] = [
 ];
 const PROMOTIONAL_SOURCE = (i: ScoredItem) => i.category === 'company';
 
-export function preScore(items: ScoredItem[], now = Date.now()) {
+function preScore(items: ScoredItem[], now = Date.now()) {
   const bySource = new Map<string, ScoredItem>();
   for (const i of items) if (!bySource.has(i.source_id)) bySource.set(i.source_id, i);
   const srcs = [...bySource.values()];

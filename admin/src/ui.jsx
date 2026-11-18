@@ -5,13 +5,15 @@ import { request } from 'backend';
 // ---------------------------------------------------------------- data
 let onSignedOut = () => {};
 let onMustChange = () => {};
-export const setAuthHandlers = (out, change) => { onSignedOut = out; onMustChange = change; };
+let onMustEnrol = () => {};
+export const setAuthHandlers = (out, change, enrol = () => {}) => { onSignedOut = out; onMustChange = change; onMustEnrol = enrol; };
 
 /** Calls the API. 401 → back to sign-in; a temporary password → change-password screen. */
 export async function api(method, path, body, opts) {
   const r = await request(method, path, body, opts);
   if (r.status === 401 && !path.startsWith('/auth/login')) onSignedOut();
   if (r.status === 403 && r.data?.error === 'password_change_required') onMustChange();
+  if (r.status === 403 && r.data?.error === 'two_step_required') onMustEnrol();
   return r;
 }
 
@@ -50,13 +52,22 @@ export const ERRORS = {
   rate_limited: 'Too many attempts from this connection. Wait a few minutes and try again.', wrong_code: 'That code is not right. Codes change every 30 seconds — try the current one.',
   weak_password: 'Choose a password of at least 12 characters.', wrong_password: 'Your current password is not right.', same_password: 'The new password must be different.',
   reason_required: 'Please write a short reason. It is kept in the report’s history.', exists: 'That already exists.', last_admin: 'The panel always needs at least one active admin.',
-  not_on_yourself: 'You can’t remove your own admin access. Ask another admin.', invalid: 'Please check the highlighted fields.', not_allowed: 'Your role doesn’t include this area.',
+  not_on_yourself: 'You can’t change your own role or access here. Ask another admin.', invalid: 'Please check the highlighted fields.', not_allowed: 'Your role doesn’t include this area.',
   redacted: 'This report’s text has been deleted under the retention schedule, so messages can’t be sent.', no_feed: 'Add a feed address first.', invalid_assignee: 'That person can’t take reports.',
   draft_locked: 'This can only be changed while it is a draft.', incomplete: 'Some parts are still missing — see the list.',
   second_person_required: 'Someone other than the person who sent it for review has to approve it.', wrong_status: 'That step isn’t possible at this stage. Reload the page.',
   protocol_changed: 'The protocol no longer matches its approved fingerprint. Duplicate the study and approve it again.',
-  summary_required: 'Write a plain-language summary before publishing.', unpublish_first: 'Unpublish it first.',
+  summary_required: 'Write a plain-language summary before publishing.', no_respondents: 'There are no respondents outside the pilot, so there are no results to publish.', unpublish_first: 'Unpublish it first.',
   independence_review: 'This engagement is waiting for an independence review. A director will decide.', no_veto_required: 'Confirm the contract gives the client no veto over findings first.',
+  conflict_check_required: 'Run the conflict check for the current client name first.', approval_required: 'An admin must approve the proposal (with a reason) to start the engagement.',
+  screening_note_required: 'Say in a sentence why the request fits our services (the screening note).', skip_not_allowed: 'Stages move one at a time.', not_allowed_back: 'An approved engagement cannot be moved back before the engagement stage.',
+  wrong_stage: 'The engagement is not at that stage any more. Reload the page.', finished: 'This engagement is closed or declined.', same_stage: 'It is already at that stage.',
+  ethics_approval_required: 'No approved ethics record for the current protocol version. Record the ethics decision first (the ethics gate is on).',
+  translation_review_required: 'Translation review is required before a launch: mark every offered language as reviewed, or switch it off.',
+  payload_too_large: 'Too large (documents: 10 MB at most).',
+  second_review_required: 'The second review after the pilot must be recorded before the full launch.', unsupported_type: 'This file type is not accepted. Use PDF, Word, OpenDocument, PNG, JPEG or plain text.',
+  two_step_required: 'Two-step sign-in is required for every account. Set it up to continue.', already_on: 'Two-step sign-in is already on.', setup_first: 'Start the set-up first.',
+  super_admin_only: 'Only a Super Administrator can do this.',
   error: 'Something went wrong. Please try again.', server_error: 'Something went wrong on the server. Please try again.',
 };
 export const errText = (r) => ERRORS[r?.data?.error] || ERRORS.error;
@@ -82,9 +93,12 @@ export const EXP_STATUS = {
   closed: { label: 'Closed', tone: 'off', help: 'Finished. Results stay available.' },
 };
 export const ExpPill = ({ s }) => <span class={`pill pill--${EXP_STATUS[s]?.tone ?? 'off'}`} title={EXP_STATUS[s]?.help}>{EXP_STATUS[s]?.label ?? s}</span>;
-export const ENG_STAGE = { enquiry: 'Enquiry', scoping: 'Scoping', proposal: 'Proposal', active: 'In progress', delivered: 'Delivered', closed: 'Closed', declined: 'Declined' };
+// Advisory lifecycle (M7.4): ENQUIRY → SCREENING → CONFLICT CHECK → SCOPING → PROPOSAL → APPROVAL → ENGAGEMENT → DELIVERY → REPORT → CLOSE.
+export const ENG_STAGE = { enquiry: 'Enquiry', screening: 'Screening', conflict_check: 'Conflict check', scoping: 'Scoping', proposal: 'Proposal', approval: 'Approval', engagement: 'Engagement', delivery: 'Delivery', report: 'Report', closed: 'Closed', declined: 'Declined' };
+export const ENG_LIFECYCLE = ['enquiry', 'screening', 'conflict_check', 'scoping', 'proposal', 'approval', 'engagement', 'delivery', 'report', 'closed'];
 export const PATH = ['received', 'screening', 'triage', 'in_review', 'verifying', 'published'];
 export const ROLE = {
+  super_admin: { label: 'Super Administrator', help: 'Everything an admin can do, plus the system owner’s security tools: granting this role, other super admins’ accounts, signing everyone out, anchoring the activity log.' },
   admin: { label: 'Admin', help: 'Everything, including the team and the activity log.' },
   analyst: { label: 'Analyst', help: 'Bias Registry and Research: reports, messages, experiments, research data, the firewall register, general enquiries.' },
   editor: { label: 'Editor', help: 'Intelligence Hub: the policy monitor, the Hub library and AI Policy News; the newsletter; general enquiries.' },

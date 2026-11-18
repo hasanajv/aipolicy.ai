@@ -14,7 +14,7 @@ async function hasVector(db: Db) {
   return vectorCol;
 }
 
-export function chunk(text: string, size = 1400, max = 24): string[] {
+function chunk(text: string, size = 1400, max = 24): string[] {
   const parts = text.split(/\n{2,}|(?<=[.!?。])\s+(?=[A-ZÄÖÜÀ-ÝЀ-ӿ一-鿿])/u), out: string[] = [];
   let cur = '';
   for (const p of parts) {
@@ -38,7 +38,7 @@ async function store(db: Db, ai: Ai, owner: 'record' | 'document' | 'institution
   return texts.length;
 }
 
-export function recordText(r: any) {
+function recordText(r: any) {
   return [r.title, r.original_title, r.summary, r.summary_detail, r.scope, r.main_obligations, r.transparency, r.human_oversight, r.risk_classification, r.penalties, r.objectives, r.main_positions, r.key_provisions]
     .filter(Boolean).join('\n\n');
 }

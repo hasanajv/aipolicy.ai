@@ -1,7 +1,7 @@
 // Institutions directory: one compact, sortable table (/v1/intel/institutions). Filter by region, country or name;
 // 50 rows per page. The type is shown only when something more specific than "other" is recorded; the role is shown
 // only when a published record names one; "linked instruments" counts the published records that name the body.
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { T, HUB, useApi, fill, num, countryHref, flagOf, readQuery, writeQuery, useQuerySync } from './lib.js';
 import { State, Select, Pager } from './ui.jsx';
 

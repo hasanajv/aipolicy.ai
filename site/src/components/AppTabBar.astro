@@ -1,12 +1,20 @@
 ---
-/** App-only bottom navigation. The centre tab is the aipolicy mark (the app icon) and opens Experiments. */
+/** App-only bottom navigation. The centre tab is the aipolicy mark (the app icon) and opens AI News. AI Bias opens the
+ * Bias Registry (/registry/) and AI Hub the Intelligence Hub entrance (/intelligence-hub/): the website's own pages. */
 import app from '../content/app.json';
 interface Props { active?: string }
 const { active } = Astro.props;
 const path = Astro.url.pathname;
-const current = (id: string, href: string) =>
-  id === 'home' ? path === '/' : id === 'bias' ? path === href || path.startsWith('/report-bias/') || path === '/registry' || path.startsWith('/registry/')
-  : id === 'news' ? path === href || path === '/app/experiments/' : id === 'hub' ? path === href || path.startsWith('/intelligence-hub/') : path === href;
+// Which tab a page belongs to. Every page lights exactly one tab: the Bias Registry and its report form light AI Bias,
+// the Intelligence Hub lights AI Hub, news, the newsletter and the studies light AI News, the home screen lights Home
+// and every other page (it is reached from More) lights More.
+const under = (...roots: string[]) => roots.some((r) => path === r || path === r.replace(/\/$/, '') || path.startsWith(r));
+const tabOf = path === '/' ? 'home'
+  : under('/registry/', '/report-bias/') ? 'bias'
+  : under('/intelligence-hub/') ? 'hub'
+  : under('/app/news/', '/news/', '/newsletter/', '/newsroom/', '/app/experiments/', '/experiments/') ? 'news'
+  : 'more';
+const current = (id: string, _href: string) => id === tabOf;
 void active;
 const icons: Record<string, string> = {
   home: '<path d="M3.5 9.5 10 4l6.5 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-4V17H4.5a1 1 0 0 1-1-1z"/>',

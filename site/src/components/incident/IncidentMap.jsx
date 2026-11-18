@@ -13,7 +13,7 @@
 // view from west to east, Enter opens the selected case, + and − zoom, Escape clears. "Show as a list" replaces the
 // drawing with the same cases as text.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { T, IM, groupsOf, groupShort, imGet, fill, num, project, useShapes, caseHref, casesHref, flag, countryName, enumLabel, groupOf, groupLabel, plural, Mark, StatusBadge, GradeBadge } from './lib.jsx';
+import { T, groupsOf, groupShort, imGet, fill, num, project, useShapes, caseHref, casesHref, flag, countryName, enumLabel, groupOf, groupLabel, plural, Mark, StatusBadge, GradeBadge } from './lib.jsx';
 
 const M = T.dash.map, C = T.common;
 const W = 960, H = 470, MIN_W = 60;

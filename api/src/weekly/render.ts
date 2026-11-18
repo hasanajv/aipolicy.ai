@@ -13,7 +13,7 @@ const esc = (s: string | null | undefined) => (s ?? '').replace(/&/g, '&amp;').r
 const SECTION_TITLES: Record<string, string> = { policy: 'Global AI policy and regulation', research: 'Research, technology and innovation', society: 'AI and society', watch: 'What to watch and platform intelligence' };
 const fmtDay = (d: string) => new Date(`${d.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export interface RenderCtx { number: number | null; provisional: boolean; periodStart: string; periodEnd: string; publishedOn: string; site: string; unsubscribe: string | null; preferences: string | null; webUrl: string | null; pdfUrl: string | null;
+interface RenderCtx { number: number | null; provisional: boolean; periodStart: string; periodEnd: string; publishedOn: string; site: string; unsubscribe: string | null; preferences: string | null; webUrl: string | null; pdfUrl: string | null;
   sources: Map<string, { title: string; url: string | null; internal_url: string | null; module: string }> }
 
 export async function renderContext(db: Db, editionId: string, site: string, links: { unsubscribe?: string | null; preferences?: string | null } = {}, api?: string): Promise<RenderCtx> {

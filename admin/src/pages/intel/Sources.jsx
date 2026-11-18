@@ -71,7 +71,7 @@ function Registry() {
 }
 
 const EMPTY = { name: '', homepage: '', country: '', countries: '', institution: '', category: 'government', grade: '', language: 'en', crawl_method: 'feed', feed_url: '', start_urls: '', include_patterns: '', frequency_hours: 24, priority: 5, active: true, ai_only: false, notes: '' };
-export function SourceForm({ open, onClose, source, meta, onSaved }) {
+function SourceForm({ open, onClose, source, meta, onSaved }) {
   const init = source ? { ...EMPTY, ...Object.fromEntries(Object.entries(source).map(([k, v]) => [k, v ?? ''])), countries: (source.countries ?? []).join(', '), start_urls: (source.start_urls ?? []).join('\n'), include_patterns: (source.include_patterns ?? []).join('\n') } : EMPTY;
   const [v, setV] = useState(init);
   const [busy, setBusy] = useState(false);

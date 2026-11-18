@@ -5,7 +5,7 @@ import webpush from 'web-push';
 import type { Db } from '../db.js';
 
 export const pushConfigured = () => !!(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY && process.env.VAPID_SUBJECT);
-export const TOPICS = ['breaking', 'briefing'] as const;
+const TOPICS = ['breaking', 'briefing'] as const;
 
 export async function subscribe(db: Db, sub: { endpoint: string; keys: { p256dh: string; auth: string } }, topics: string[], platform: 'web' | 'app') {
   const t = topics.filter((x) => (TOPICS as readonly string[]).includes(x));

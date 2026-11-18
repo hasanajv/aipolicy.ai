@@ -200,7 +200,7 @@ const COE = ['AL', 'AD', 'AM', 'AT', 'AZ', 'BE', 'BA', 'BG', 'HR', 'CY', 'CZ', '
 const OECD = ['AU', 'AT', 'BE', 'CA', 'CL', 'CO', 'CR', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IL', 'IT', 'JP', 'KR', 'LV', 'LT', 'LU', 'MX', 'NL', 'NZ', 'NO', 'PL', 'PT', 'SK', 'SI', 'ES', 'SE', 'CH', 'TR', 'GB', 'US'];
 const MIDDLE_EAST = [...M49_SUB(['Western Asia']).filter((c) => !['AM', 'AZ', 'GE', 'CY'].includes(c)), 'EG', 'IR'];
 
-export interface Group { code: string; name: string; kind: 'region' | 'organisation'; definition: string; members: string[]; sourceUrl?: string; roles?: Record<string, string>; since?: Record<string, string> }
+interface Group { code: string; name: string; kind: 'region' | 'organisation'; definition: string; members: string[]; sourceUrl?: string; roles?: Record<string, string>; since?: Record<string, string> }
 export const GROUPS: Group[] = [
   { code: 'eu', name: 'European Union', kind: 'region', definition: 'The 27 EU member states. EU law (for example the EU AI Act, a regulation) applies directly in each of them; it is recorded once, under EU, and shown on each member\'s profile as directly applicable EU law.', members: EU, sourceUrl: 'https://european-union.europa.eu/principles-countries-history/eu-countries_en' },
   { code: 'eea', name: 'European Economic Area', kind: 'organisation', definition: 'EU member states plus Iceland, Liechtenstein and Norway.', members: [...EU, 'IS', 'LI', 'NO'], sourceUrl: 'https://www.efta.int/eea' },

@@ -36,14 +36,14 @@ export function Cover({ category, label, ratio = '3 / 2', compact = false }) {
     </div>
   );
 }
-export const Visual = ({ item, sizes, eager, ratio, compact }) =>
+const Visual = ({ item, sizes, eager, ratio, compact }) =>
   item.image ? <Picture img={item.image} sizes={sizes} eager={eager} ratio={ratio} /> : <Cover category={item.category} ratio={ratio} compact={compact} />;
 
-export const Kicker = ({ item, link = true }) => item.category ? (
+const Kicker = ({ item, link = true }) => item.category ? (
   link ? <a class="np-kicker" href={sectionHref(item.category.slug)}>{categoryName(item.category.slug, item.category.name)}</a>
     : <span class="np-kicker">{categoryName(item.category.slug, item.category.name)}</span>) : null;
 
-export function Meta({ item, now, showSource = true }) {
+function Meta({ item, now, showSource = true }) {
   const place = placeLine(item.countries);
   return (
     <p class="np-meta">

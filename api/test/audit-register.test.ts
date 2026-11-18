@@ -286,3 +286,32 @@ describe('browser audit: search, sorting, paging and the chart of start years', 
     expect((await ctx.get('/countries/US')).body.future).toBe(1);
   });
 });
+
+describe('QA F2: a network or DNS outage does not mark register sources as failed', () => {
+  it('stops the run as failed ("network: …") and writes nothing when most hosts cannot be reached', async () => {
+    const { setHostResolver } = await import('../src/news/web.js');
+    const { testResolver } = await import('./setup.js');
+    const ctx = await ready();
+    const before = (await ctx.db.query<any>(`SELECT id, last_refresh_status, last_refresh_error FROM algo_sources ORDER BY id`)).rows;
+    const snapshots = (await ctx.db.query<any>(`SELECT count(*)::int AS n FROM algo_snapshots`)).rows[0].n;
+    // The adapter reads four hosts, as a real one does with pages, files and an API; none can be looked up.
+    const reader: Adapter = { name: 'reader', sources: [S], run: async (c) => {
+      for (const h of ['a', 'b', 'c', 'd']) await c.get(`https://${h}.register.example/data.json`).catch(() => null);
+      throw new Error('nothing could be downloaded');
+    } };
+    setHostResolver(async (h) => { throw Object.assign(new Error(`getaddrinfo ENOTFOUND ${h}`), { code: 'ENOTFOUND' }); });
+    let r;
+    try { r = await runRefresh(ctx.db, { adapters: { reader }, now, gapMs: 0, fetcher: async () => new Response('[]') }, { by: 'test' }); }
+    finally { setHostResolver(testResolver); }
+    expect(r.status).toBe('failed');
+    expect(r.network_error).toMatch(/^network: 4 of 4 hosts/);
+    expect(r.sources).toEqual([]);
+    expect((await ctx.db.query<any>(`SELECT id, last_refresh_status, last_refresh_error FROM algo_sources ORDER BY id`)).rows).toEqual(before);
+    expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM algo_snapshots`)).rows[0].n).toBe(snapshots);
+    // A real failure of one source on a reachable network is still recorded as before.
+    const broken: Adapter = { name: 'broken', sources: [S], run: async () => { throw new Error('HTTP 500 from register.example/data.json'); } };
+    const r2 = await runRefresh(ctx.db, { adapters: { broken }, now, gapMs: 0 }, { by: 'test' });
+    expect(r2.network_error ?? null).toBeNull();
+    expect((await ctx.db.query<any>(`SELECT last_refresh_status FROM algo_sources WHERE id = $1`, [S])).rows[0].last_refresh_status).toBe('failed');
+  });
+});

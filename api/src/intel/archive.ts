@@ -51,7 +51,7 @@ export function resolveStored(rel: string, root = storageRoot()): string | null 
 export const sha256File = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const safeName = (s: string) => s.replace(/[^A-Za-z0-9._ -]+/g, '_').slice(0, 160);
 
-export interface StoreInput {
+interface StoreInput {
   relDir: string; filename: string; data: Buffer | string; kind: ArchiveKind; title: string; internal: boolean; by: string;
   runId?: string | null; period?: string | null; datasetVersion?: string | null; records?: number | null; coverage?: Record<string, unknown>;
 }
@@ -108,7 +108,7 @@ export async function registerOriginals(db: Db, by = 'system', dir = ORIGINAL_DI
   return out;
 }
 
-export const MIME: Record<string, string> = {
+const MIME: Record<string, string> = {
   '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.csv': 'text/csv; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
 };

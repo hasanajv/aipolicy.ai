@@ -69,7 +69,7 @@ export function columns(): string[] {
   return cols;
 }
 
-export function buildDataset(rows: Row[], k: number) {
+function buildDataset(rows: Row[], k: number) {
   const recs = rows.map((r) => {
     const a = answersOf(r);
     const rec: Record<string, unknown> = {
@@ -130,7 +130,7 @@ export async function exportCsv(db: Deps['db'], scope: 'internal' | 'external', 
 
 // ---------------------------------------------------------------- the public Research library
 /** The only rows the public API may return. Used by every library query, including the related-research lookup. */
-export const LIBRARY = `o.published_at IS NOT NULL AND o.slug IS NOT NULL AND o.status IN ('published','completed') AND o.classification = 'public'`;
+const LIBRARY = `o.published_at IS NOT NULL AND o.slug IS NOT NULL AND o.status IN ('published','completed') AND o.classification = 'public'`;
 /** Topics of a row: the topics list plus the older single topic, lower-cased, without duplicates. */
 const TOPICS = `ARRAY(SELECT DISTINCT lower(t) FROM unnest(o.topics || ARRAY[o.topic]) t WHERE t IS NOT NULL AND t <> '' ORDER BY 1)`;
 const DATE = `coalesce(o.published_on, o.published_at::date)`;
@@ -142,7 +142,7 @@ const day = (d: unknown) => (d == null ? null : (d instanceof Date ? d.toISOStri
 const text = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
 /** A short text for a card, cut at a word. */
 const excerpt = (s: string | null) => { if (!s || s.length <= 300) return s; const cut = s.slice(0, 300); return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:–-]+$/, '')}…`; };
-export const outputPath = (slug: string) => `/research/output/?slug=${encodeURIComponent(slug)}`;
+const outputPath = (slug: string) => `/research/output/?slug=${encodeURIComponent(slug)}`;
 
 const listQuery = z.object({
   q: z.string().trim().min(2).max(100).optional(),

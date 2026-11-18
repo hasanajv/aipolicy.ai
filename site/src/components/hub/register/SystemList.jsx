@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import '../../../styles/hub-records.css';
 import { U, useAr, useArMeta, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, qs, fill, num, arUrl, systemHref, arCountryHref, flag, countryName, enumLabel, enumOptions, kindLabel, kindShort, kindList, isBlank, sourceDate, ArState } from './lib.jsx';
+import DownloadLink from '../../account/DownloadLink.jsx';
 
 const E = U.explorer, F = E.f;
 const MAIN = ['country', 'kind', 'status', 'policy_area'];
@@ -25,7 +26,7 @@ function Pick({ label, value, onChange, options, any = U.common.all, cls }) {
 const Year = ({ label, value, onChange }) => (
   <Field label={label}><input type="number" inputmode="numeric" min="1950" max="2100" step="1" placeholder={E.yearPlaceholder} value={value} onChange={(e) => onChange(/^(19|20)\d{2}$/.test(e.currentTarget.value) ? e.currentTarget.value : '')} /></Field>
 );
-export const StatusChip = ({ meta, status }) => <span class={`rx-st rx-st--${ST[status ?? 'not_stated'] ?? 'adopted'}`}>{enumLabel(meta, 'status', status ?? 'not_stated')}</span>;
+const StatusChip = ({ meta, status }) => <span class={`rx-st rx-st--${ST[status ?? 'not_stated'] ?? 'adopted'}`}>{enumLabel(meta, 'status', status ?? 'not_stated')}</span>;
 
 function Pager({ page, total, pageSize, onPage }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
@@ -157,7 +158,7 @@ export default function SystemList() {
       <div class="rx-sum">
         <p class="rx-count" role="status" data-count={d?.total ?? ''}>{d && !bad ? <><b>{d.total === 1 ? E.count1 : fill(E.count, { n: num(d.total) })}</b>{d.total > d.pageSize ? <span> · {fill(E.range, { from: num(from), to: num(to) })}</span> : null}{f.sort ? <span> · {fill(E.sortChip, { name: E.sortOptions[sortValue] ?? E.cols[f.sort] })}</span> : null}</> : ''}</p>
         <p class="rx-tools">
-          <a class="rx-tool" data-export href={arUrl(`/export.csv${exportQs}`)} title={E.csvTitle}>{E.csv}</a>
+          <DownloadLink class="rx-tool" data-export href={arUrl(`/export.csv${exportQs}`)} title={E.csvTitle}>{E.csv}</DownloadLink>
           <button type="button" class="rx-tool" data-copy-link onClick={copyLink}><span aria-live="polite">{copied ? E.copied : E.copyLink}</span></button>
         </p>
       </div>

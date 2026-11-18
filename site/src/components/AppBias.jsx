@@ -1,4 +1,7 @@
-// App "AI Bias" tab: report action, the documented cases (swipeable case files) and the priority sectors.
+// App "AI Bias" tab, lower part. The tab opens the Bias Registry page (/registry/): the arm heading, the red report
+// button and the AI Incident Map panel come from the website's own components; this block follows them in the app
+// build only: the link to check a report, the live pulse and statistics (shown once live), the documented cases
+// (swipeable case files) and the priority sectors.
 // Wording comes from content/home.json (shared with the website home). Each case shows its public
 // source and the standing note stays above the cases (content rule 6).
 import { Component } from 'preact';
@@ -81,16 +84,9 @@ export default class AppBias extends Component {
   }
 
   render() {
-    const report = P.start.paths[0];
     return (
-      <div class="ah">
+      <div class="ah ah--registry" data-app-bias>
         <section class="ah-hero">
-          <h1 class="ah-title ah-title--page">{this.props.title}</h1>
-          <a class="ah-path ah-path--red" href={report.href}>
-            <span class="ah-path__title">{report.title}</span>
-            <span class="ah-path__desc">{report.desc}</span>
-            <span class="ah-path__cta">{report.cta}<span aria-hidden="true"> →</span></span>
-          </a>
           <a class="ah-row" href="/report-bias/status/">{stats.checkReport}<span aria-hidden="true">›</span></a>
         </section>
         <section class="ah-section ah-section--tight"><RegistryPulse variant="app" /></section>
@@ -122,12 +118,7 @@ export default class AppBias extends Component {
             <span class="ah-cf__count">{pad(this.state.at + 1)} / {pad(home.cases.length)}</span>
             <span class="ah-cf__bar"><span style={`width:${((this.state.at + 1) / home.cases.length) * 100}%`}></span></span>
           </div>
-          <a class="ah-imcard" href={P.problem.incidentMap.href} data-incident-map-card>
-            <span class="ah-imcard__marks" aria-hidden="true"><svg viewBox="0 0 54 16" width="54" height="16"><circle cx="8" cy="8" r="6" fill="#161A22" /><path d="M27 1.5 33.5 8 27 14.5 20.5 8Z" fill="#D9A441" stroke="#161A22" stroke-width="1.3" /><path d="M46 2.2 52.4 13.4H39.6Z" fill="#fff" stroke="#161A22" stroke-width="1.5" /></svg></span>
-            <span class="ah-imcard__title">{P.problem.incidentMap.appTitle}</span>
-            <span class="ah-imcard__desc">{P.problem.incidentMap.appDesc}</span>
-            <span class="ah-imcard__cta">{P.problem.incidentMap.appCta}<span aria-hidden="true"> →</span></span>
-          </a>
+          <a class="ah-row" href={P.problem.incidentMap.href} data-incident-map-link>{P.problem.incidentMap.link}<span aria-hidden="true">›</span></a>
         </section>
 
         <section class="ah-section">

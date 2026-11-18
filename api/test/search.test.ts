@@ -52,6 +52,21 @@ beforeAll(async () => {
   await db.query(`UPDATE research_outputs SET slug = 'open-dataset-on-transparency-registers', published_at = now() WHERE title LIKE 'Open dataset%'`);
   await db.query(`UPDATE research_outputs SET slug = 'completed-transparency-review', published_at = now() WHERE title LIKE 'Completed%'`);
   await db.query(`UPDATE research_outputs SET slug = 'transparency-study-with-a-contact', published_at = now() WHERE title LIKE 'Transparency study with%'`);
+
+  // QA F4/F16: the AI Incident Map and the Algorithm Register, with rows that must never be found.
+  await db.query(`INSERT INTO im_cases (id, key, title, summary, country, deployer, state, legal_status, date_key) VALUES
+    ('IM-UB0001', 'uber-a', 'Uber drivers dismissed by an algorithm', 'Drivers were removed from the platform by automated decisions.', 'NL', 'Uber B.V.', 'published', 'final_court_ruling', '2021-03-11'),
+    ('IM-UB0002', 'uber-b', 'Facial recognition in São Paulo metro', 'A court stopped the use of facial recognition.', 'BR', 'ViaQuatro', 'published', 'final_court_ruling', '2023-05-01'),
+    ('IM-UB0003', 'uber-c', 'Uber case still in review', 'Not public.', 'GB', 'Uber London', 'in_review', 'pending_litigation', '2024-01-01')`);
+  await db.query(`INSERT INTO algo_snapshots (id, kind, data_as_of) VALUES ('2026-11', 'baseline', now())`);
+  await db.query(`INSERT INTO algo_sources (id, name) VALUES ('test-src', 'Test register')`);
+  const sys = (id: string, name: string, body: string, extra = '') => db.query(`INSERT INTO algo_systems (id, kind, source_id, source_record_id, entry_url, retrieved_at, jurisdiction, level, public_body, name_original, first_seen, last_seen${extra ? ', ' + extra.split('=')[0] : ''})
+    VALUES ($1, 'official_register', 'test-src', $1, 'https://example.org/' || $1, now(), 'CL', 'national', $3, $2, '2026-11', '2026-11'${extra ? ', now()' : ''})`, [id, name, body]);
+  await sys('AR-0001', 'Sistema de Atención Ciudadana', 'Servicio Gubernamental de Datos');
+  await sys('AR-0002', 'Chatbot Québec Uber-Vérification', 'Municipalité de Québec');
+  await sys('AR-0003', 'Uber hidden entry', 'Ministry', 'hidden_at=');
+  await sys('AR-0004', 'Uber withdrawn entry', 'Ministry', 'withdrawn_at=');
+  await db.query(`INSERT INTO intel_institutions (country, name, type, mandate, state) VALUES ('CL','Consejo Gubernamental de Transformación','regulator','A council.','published')`);
 });
 
 describe('integrated search', () => {
@@ -60,8 +75,8 @@ describe('integrated search', () => {
     expect(r.status).toBe(200);
     expect(r.headers.get('cache-control')).toBe('public, max-age=60');
     expect(r.data.q).toBe('transparency');
-    expect(r.data.groups.map((g: any) => g.type)).toEqual(['record', 'institution', 'country', 'news', 'newsletter', 'research']);
-    expect(r.data.counts).toEqual({ record: 1, institution: 1, country: 0, news: 1, newsletter: 1, research: 2 });
+    expect(r.data.groups.map((g: any) => g.type)).toEqual(['record', 'institution', 'country', 'news', 'newsletter', 'research', 'incident', 'algorithm']);
+    expect(r.data.counts).toEqual({ record: 1, institution: 1, country: 0, news: 1, newsletter: 1, research: 2, incident: 0, algorithm: 0 });
     expect(r.data.total).toBe(6);
 
     const rec = group(r.data, 'record').items[0];
@@ -97,7 +112,7 @@ describe('integrated search', () => {
     expect(news.data.groups.map((g: any) => g.type)).toEqual(['news']);
     expect(news.data.counts.record).toBe(1);
     const de = await get('/v1/search?q=transparency&country=de');
-    expect(de.data.counts).toEqual({ record: 1, institution: 1, country: 0, news: 0, newsletter: 0, research: 0 });
+    expect(de.data.counts).toEqual({ record: 1, institution: 1, country: 0, news: 0, newsletter: 0, research: 0, incident: 0, algorithm: 0 });
     expect((await get('/v1/search?q=transparency&country=EU')).data.counts).toMatchObject({ record: 0, news: 1 });
     expect(group((await get('/v1/search?q=transparency&limit=1')).data, 'research').items).toHaveLength(1);
   });
@@ -117,6 +132,28 @@ describe('integrated search', () => {
     expect(t.map((i: any) => i.title)).toEqual(['Algorithmic Transparency Act']);
     expect((await get('/v1/search/suggest?q=network')).data.items[0]).toMatchObject({ type: 'institution', title: 'Federal Network Agency' });
     expect(t.length).toBeLessThanOrEqual(8);
+  });
+
+  it('QA F4/F16: finds published Incident Map cases and visible register entries, by words and word beginnings only', async () => {
+    const r = await get('/v1/search?q=Uber');
+    expect(r.status).toBe(200);
+    expect(group(r.data, 'incident').items.map((i: any) => i.id)).toEqual(['IM-UB0001']);              // not the case in review
+    expect(group(r.data, 'incident').items[0]).toMatchObject({ url_path: '/registry/incident-map/case/?id=IM-UB0001', country: 'NL', status_group: 'established', source_kind: 'incident_case' });
+    expect(group(r.data, 'incident').items[0].tag).toBeTruthy();
+    expect(group(r.data, 'algorithm').items.map((i: any) => i.id)).toEqual(['AR-0002']);                // not hidden, not withdrawn, not "Gubernamental"
+    expect(group(r.data, 'algorithm').items[0]).toMatchObject({ url_path: '/intelligence-hub/algorithm-register/system/?id=AR-0002', public_body: 'Municipalité de Québec', source_kind: 'register_entry' });
+    // "Uber" is inside "Gubernamental": no institution, no register entry by that body
+    expect(group(r.data, 'institution').count).toBe(0);
+    expect(titles(r.data).join(' | ')).not.toMatch(/Gubernamental|Atención/);
+    // accent-insensitive, word beginnings
+    expect(group((await get('/v1/search?q=sao%20paulo')).data, 'incident').items.map((i: any) => i.id)).toEqual(['IM-UB0002']);
+    expect(group((await get('/v1/search?q=quebec')).data, 'algorithm').items.map((i: any) => i.id)).toEqual(['AR-0002']);
+    expect(group((await get('/v1/search?q=gubern')).data, 'institution').count).toBe(1);               // a word beginning still matches
+    expect(group((await get('/v1/search?q=Gubernamental')).data, 'algorithm').items.map((i: any) => i.id)).toEqual(['AR-0001']);
+    // type and country filters apply to the new groups as well
+    expect(group((await get('/v1/search?q=uber&type=incident&country=GB')).data, 'incident').count).toBe(0);
+    expect((await get('/v1/search?q=uber&type=algorithm')).data.groups.map((g: any) => g.type)).toEqual(['algorithm']);
+    expect((await get('/v1/search/suggest?q=uber')).data.items.map((i: any) => i.title)).not.toContain('Consejo Gubernamental de Transformación');
   });
 
   it('is rate limited', async () => {

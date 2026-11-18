@@ -7,7 +7,7 @@
 //                the fallback text and the sections the API does not carry (how this differs, limits).
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../../styles/hub-records.css';
-import { T, IM, groupsOf, yearRow, groupShort, useIm, useImMeta, orderYears, fill, num, longDate, yearOf, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, statusDefinition, gradeDefinition, readQuery, writeQuery, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
+import { T, groupsOf, yearRow, groupShort, useIm, useImMeta, orderYears, fill, num, longDate, yearOf, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, statusDefinition, gradeDefinition, readQuery, writeQuery, Mark, GradeBadge, ImState } from './lib.jsx';
 import { YearStrip } from './IncidentDashboard.jsx';
 
 const C = T.common;

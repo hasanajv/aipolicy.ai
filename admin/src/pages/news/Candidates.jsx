@@ -2,8 +2,8 @@
 // A story is a cluster of source items about one event. Keyboard: j/k move, Enter opens, s select, g write now,
 // r reject, x mark for a bulk action.
 import { useEffect, useState } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, Field, Pager, Search, toast, ago, fmtDateTime, useDebounced } from '../../ui.jsx';
-import { Pill, STATUS, CONF, SENS, CATEGORY, Dims, Select, Ext, num, msg, hashQuery } from './common.jsx';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Pager, Search, toast, ago, fmtDateTime, useDebounced } from '../../ui.jsx';
+import { Pill, STATUS, CONF, SENS, CATEGORY, Dims, Select, Ext, msg, hashQuery } from './common.jsx';
 
 const VIEWS = { candidates: 'Open candidates', assessed: 'Assessed', discovered: 'Not assessed', selected: 'Selected', awaiting_generation: 'Awaiting writing', duplicate: 'Duplicates', rejected: 'Rejected' };
 

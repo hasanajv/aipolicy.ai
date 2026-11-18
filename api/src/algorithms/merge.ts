@@ -32,7 +32,7 @@ export function stableId(sourceId: string, sourceRecordId: string): string {
   return 'AR-' + crypto.createHash('sha256').update(`${sourceId}\u001f${sourceRecordId}`).digest('hex').slice(0, 10).toUpperCase();
 }
 /** The key of a row inside its source: the source's own id, or the normalised body and name when it has none. */
-export const recordKey = (e: { source_record_id?: string | null; public_body: string | null; name_original: string | null }) =>
+const recordKey = (e: { source_record_id?: string | null; public_body: string | null; name_original: string | null }) =>
   String(e.source_record_id || `${norm(e.public_body)}|${norm(e.name_original)}`);
 
 /** Organisational mailboxes are kept; an address that looks like first.last@ is treated as personal and removed. */

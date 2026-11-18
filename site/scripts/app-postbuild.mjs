@@ -6,7 +6,6 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 
 const out = new URL('../app-dist/', import.meta.url).pathname;
-const svg = fs.readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8');
 
 // Icons: the favicon mark (Sora "a" + red diamond) on ink, drawn with satori so the letter is real Sora.
 // pad > 0 shrinks the mark into the maskable safe zone.

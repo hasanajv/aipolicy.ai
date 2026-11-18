@@ -156,16 +156,35 @@ sequenceDiagram
 
 ## 8. The worker and the schedule
 
-| Job | When | What |
+The jobs below are the list in `api/src/worker.ts` (`JOBS`); the admin panel's AI & automation page shows the same list.
+
+| Job | When (UTC) | What |
 |---|---|---|
-| `news` | every 30 min | collect news sources, group, rank, draft, check |
+| `news` | every 10 min | AIPolicy News: queue due source crawls (each source at its own frequency) and a cycle (at most every 20 min); crawl, assess, select, write, check |
+| `news-publish` | every minute | publish scheduled articles that are due |
+| `news-daily` | daily 19:40 | the Daily Briefing from the day's published articles |
+| `news-discover` | daily 04:20 | suggest new sources from domains that keep reporting assessed stories |
 | `hub` | every 5 min | Intelligence Hub job queue: crawl, process, embed (see INTELLIGENCE-HUB.md) |
 | `hub-schedule` | every 30 min | queue due source crawls; bring in AI-policy news |
-| `hub-recheck` | Sundays 04:15 UTC | re-read official pages of published records |
-| `hub-coverage` | daily 02:15 UTC | country coverage snapshot |
-| `briefing` | Mondays 05:00 UTC | draft last week's newsletter, e-mail admins to approve |
-| `send` | every minute | send approved briefings whose time has come |
-| `retention` | daily 03:30 UTC | retention schedule; delete article text after 30 days, AI logs after 13 months |
+| `hub-recheck` | Sundays 04:15 | re-read official pages of published records |
+| `hub-verify` | every 5 min | verification rechecks started in the admin panel that are too large for the web request |
+| `hub-oecd` | monthly (first run after 04:45, 28 days apart) | import OECD.AI and the EC-OECD STIP Compass AI policies |
+| `hub-discovery` | daily 03:05 | discover each country's sources (each country once a month) |
+| `hub-coverage` | daily 02:15 | country coverage snapshot |
+| `hub-monthly` | every minute | the Hub's monthly monitoring run: started once on the configured day and hour (settings `intel.monthly`, default day 1 00:00), then advanced step by step |
+| `register-monthly` | every minute | Global Algorithm Register: queues the refresh on the Hub's monthly day and hour and carries out refreshes asked for in the admin panel; no AI |
+| `incidents-monthly` | every minute | AI Incident Map: queues the monthly check on the Hub's monthly day and hour and carries out checks asked for in the admin panel; no AI, never publishes |
+| `weekly` | every minute | AIPolicy Weekly: the weekly preparation (configured day and time), requests from the admin panel, and sending editions an admin approved once their time comes |
+| `invite` | every minute | e-mail invitations for studies launched with that option |
+| `reader-alerts` | every hour | reader accounts: daily or weekly e-mail updates for followed countries and topics (published items only) |
+| `pulse` | every other Monday 06:00 | Registry pulse: headline figures (aggregates only) |
+| `sources-sync` | every hour | central source registry: keep the list of sources in step (no network, no AI) |
+| `retention` | daily 03:30 | retention schedule; delete article text after 30 days, AI logs after 13 months |
+
+A network outage never turns into "broken" links: the link checks of `incidents-monthly`, `register-monthly` and the
+Hub's verification treat a host that cannot be reached at all (DNS, connection, time-out) as "could not be judged", and
+a run that cannot reach more than 30% of the hosts it tried writes nothing and is recorded as failed with an error that
+starts with `network:` (api/src/net-health.ts).
 
 Each job takes a lock in the database, so two workers never run the same job, and records its run in `job_runs`. Admins can pause, resume or run any job from AI & automation. Run one job by hand: `npm run job -- news`.
 

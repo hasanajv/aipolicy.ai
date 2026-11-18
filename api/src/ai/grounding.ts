@@ -2,7 +2,6 @@
 //   quoteIn      — an evidence quote must appear word for word (after normalising spacing, case and typography)
 //                  in the source it cites.
 //   unknownNumbers — every number in a draft (years, amounts, percentages, counts) must appear in the sources.
-//   unknownCitations — every citation id must exist in the material the model was given.
 
 export const normalise = (s: string) => s.normalize('NFKC').toLowerCase()
   .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'").replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
@@ -31,5 +30,3 @@ export function unknownNumbers(draft: string, sources: string[]): string[] {
   for (const src of sources) for (const n of numbersOf(src)) { known.add(n); known.add(n.replace(/%$/, '')); }
   return numbersOf(draft).filter((n) => !known.has(n) && !known.has(n.replace(/%$/, '')));
 }
-
-export const unknownCitations = (cited: string[], known: Set<string>) => cited.filter((c) => !known.has(c));

@@ -17,7 +17,7 @@ export const EDITABLE = ['kind', 'subtype', 'country', 'institution_id', 'title'
 const ARRAYS = new Set(['regulated_entities', 'technologies', 'sectors', 'themes', 'tags']);
 const ANALYSIS = new Set(['summary', 'summary_detail', 'key_provisions', 'implications']);
 
-export interface RulesConfig { enabled: boolean; minConfidence: 'high' | 'medium'; grades: string[]; allowReviewReasons: boolean }
+interface RulesConfig { enabled: boolean; minConfidence: 'high' | 'medium'; grades: string[]; allowReviewReasons: boolean }
 export async function autoRules(db: Db): Promise<RulesConfig> {
   const v = (await db.query<{ value: any }>(`SELECT value FROM settings WHERE key = 'intel.rules'`)).rows[0]?.value ?? {};
   return { enabled: !!v.autoPublish, minConfidence: v.minConfidence === 'medium' ? 'medium' : 'high', grades: Array.isArray(v.grades) && v.grades.length ? v.grades : ['A'], allowReviewReasons: false };

@@ -200,7 +200,8 @@ export function newsRoutes(deps: Deps) {
   app.get('/briefing', async (c) => {
     const day = c.req.query('day');
     const b = (await db.query<any>(`SELECT * FROM news_briefings WHERE status = 'published' ${day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? 'AND day = $1' : ''} ORDER BY day DESC LIMIT 1`, day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? [day] : [])).rows[0];
-    if (!b) return c.json({ error: 'not_found' }, 404);
+    // No briefing yet (or none that day): an empty briefing, not an error (QA F12). The page shows "no briefing yet".
+    if (!b) { cache(c, 60); return c.json({ day: null, headline: null, intro: null, publishedAt: null, items: [], none: true }); }
     cache(c, 300);
     return c.json(await briefingOut(b));
   });

@@ -4,7 +4,7 @@
 //
 // Anonymous: no cookies, no identifiers. The API assigns the version and draws the choice tasks and cards; a
 // recruitment link (?src=newsletter) travels inside the signed start token. Deep link: /experiments/?s=<slug>.
-import { Component, Fragment } from 'preact';
+import { Component } from 'preact';
 import EN from '../content/experiment-runner.json';
 import I18N from '../content/experiment-runner-i18n.json';
 import { API_BASE, apiEnabled, apiPost } from '../lib/api.js';
@@ -20,6 +20,22 @@ const merge = (a, b) => (b && typeof b === 'object' && !Array.isArray(b) ? Objec
 const useLanguage = (lang) => { T = I18N[lang] ? merge(EN, I18N[lang]) : EN; LOCALE = LOCALES[lang] ?? 'en-GB'; };
 /** The study as shown in one language: the same screens, codes and token; only the words differ. */
 const inLanguage = (base, lang) => (base && lang && lang !== base.language && base.i18n?.[lang] ? { ...base, ...base.i18n[lang] } : base);
+/**
+ * The page's own header (eyebrow, title, intro: elements marked data-xr-head="eyebrow|title|body") follows the study's
+ * language while a study is open (QA F11). The words come from experiment-runner-i18n.json (keys pageEyebrow,
+ * pageTitle, pageBody); where a language has none, the English header stays as written. Nothing is invented here.
+ */
+const HEAD_KEYS = { eyebrow: 'pageEyebrow', title: 'pageTitle', body: 'pageBody' };
+function headerIn(lang) {
+  if (typeof document === 'undefined') return;
+  for (const el of document.querySelectorAll('[data-xr-head]')) {
+    if (el.dataset.xrEn === undefined) el.dataset.xrEn = el.textContent;
+    const t = lang && lang !== 'en' ? I18N[lang]?.[HEAD_KEYS[el.dataset.xrHead]] : null;
+    const text = typeof t === 'string' && t ? t : el.dataset.xrEn;
+    if (el.textContent !== text) el.textContent = text;
+    if (t) el.setAttribute('lang', lang); else el.removeAttribute('lang');
+  }
+}
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 const query = () => (typeof location === 'undefined' ? new URLSearchParams() : new URLSearchParams(location.search));
 const fmtDay = (d) => { try { return new Date(`${d}T12:00:00`).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return d; } };
@@ -104,6 +120,7 @@ export default class ExperimentRunner extends Component {
   }
   componentDidUpdate() {
     const { study, step, i, sub } = this.state;
+    headerIn(study && step !== 'list' ? this.state.lang : null);
     if (study && step === 'questions') {
       const p = this.pages()[i];
       if (p && !p.intro) {

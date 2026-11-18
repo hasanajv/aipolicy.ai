@@ -7,7 +7,10 @@ and Weekly, the Intelligence Hub, the Research Lab, reader accounts, search and 
 npm install
 cp .env.example .env              # fill in HASH_SECRET and REPORT_ENCRYPTION_KEYS
 npm run dev                       # http://localhost:8787  (set DATABASE_URL=pglite://memory to skip Postgres)
-npm test                          # 270 tests (17 November 2026) against an in-memory Postgres (PGlite)
+npm test                          # all tests against an in-memory Postgres (PGlite)
+npm run test:pg                   # the same tests on a throw-away real PostgreSQL server (docs/TESTING.md)
+npm run check:boundaries          # module-boundary lint (also part of npm test)
+npm run sources:sync              # keep the central source registry in step (also the hourly worker job)
 docker compose up                 # Postgres 17 + API (+ admin panel at /admin)
 npm run admin:create -- you@example.org "Your Name"   # first admin account; prints a temporary password
 ```
@@ -32,6 +35,14 @@ one-time data load (Intelligence Hub snapshot, the two studies).
 | `POST /v1/subscriptions/unsubscribe` | One-click unsubscribe; keeps a suppression hash only | token |
 | `POST /v1/contact` | Contact enquiry: stored, then e-mailed to `CONTACT_INBOX` | captcha, 5/h |
 | `GET /v1/health` | Liveness | — |
+| `GET /v1/datasets` · `GET /v1/datasets/:id` | Dataset metadata: description, coverage, update policy, version, licence, citation, limitations, methodology link and record counts read live (`../docs/DATASETS.md`). Planned observatories are never listed | cached 5 min |
+| `GET /v1/sources` · `GET /v1/sources/:id` | The central source registry, non-sensitive fields only; `access=not_collected` lists sources registered but not collected, e.g. "Not collected: paid access" (`../docs/SOURCE-REGISTRY.md`) | 120 per 10 min, cached 5 min |
+| `GET /v1/account/methods` | Which sign-in ways this server offers: `{ email, whatsapp }` | cached 60 s |
+| `POST /v1/account/login` · `POST /v1/account/session` | Reader sign-in by e-mail link (`next`: a page on the site to return to) | captcha, 5/h per client, 3 links per address in 15 min |
+| `POST /v1/account/whatsapp/start` · `/whatsapp/verify` | Reader sign-in by a 6-digit WhatsApp code: same account system and session as e-mail. `503 whatsapp_not_configured` until `WHATSAPP_*` is set | captcha, 5/h per client, 3 codes per number in 15 min; codes: 10 min, single use, 5 tries |
+| `POST/DELETE /v1/account/email` · `POST /v1/account/phone/{start,verify}` · `DELETE /v1/account/phone` | Signed-in reader adds the other sign-in way (verified by the same flows) or removes one while another remains | reader session |
+| `POST /v1/account/download-ticket` | `{ path }` of one bulk download with its filters → `{ url, expires_in }`: the same address with a 2-minute ticket | reader session, 60 per 10 min |
+| `GET /v1/intel/export.{csv,json}` · `/v1/intel/dataset/download` · `/v1/algorithms/{export.csv,dataset}` · `/v1/incidents/{export.csv,dataset}` | Bulk downloads of the three databases. **Need a reader account** (`Authorization: Bearer` or `?ticket=`), otherwise `401 sign_in_required`; each download is recorded (reader, database, format, filters, time; no IP) | reader session or ticket, 60/h per reader |
 
 ## Admin panel
 
@@ -49,6 +60,8 @@ The staff panel is served at `/admin` (UI in `../admin`, API under `/admin/api`)
 | `GET /research/exports` · `POST /research/export` | De-identified CSV with k-anonymity. The person and the purpose are recorded |
 | `GET/POST /team[/:id]` · `POST /team/:id/{reset-password,reset-two-step}` | Admins only |
 | `GET /activity` | Admins only. Append-only activity log |
+| `GET /datasets` | Dataset metadata registry incl. planned observatories (read-only). Admin, analyst, editor |
+| `GET /sources` · `GET /sources/meta` · `GET /sources/:id` · `POST /sources` · `PUT /sources/:id` · `POST /sources/:id/{enable,test}` · `POST /sources/sync` | Central source registry: list, search, filter, add, edit, switch on/off, test connectivity (SSRF-safe helper), history. Admin, analyst, editor; editing limited to the roles of the datasets a source feeds; every write logged |
 
 ## Security and privacy model
 
@@ -58,6 +71,9 @@ The staff panel is served at `/admin` (UI in `../admin`, API under `/admin/api`)
 - **Coarse data only:** age and gender are the form's bands; the submission date is stored to the day.
 - **Retention** (`npm run purge`, run daily): reports are reduced to coded fields after `REPORT_RETENTION_MONTHS` (24); rate-limit rows and idempotency keys after 24 h; unconfirmed sign-ups after 7 days; contact enquiries after 36 months.
 - CORS is limited to `SITE_ORIGINS`; bodies over 64 KB are refused; unknown fields are rejected.
+- **Reader accounts** (`src/routes/account.ts`): no passwords. E-mail address and mobile number are encrypted by the app and looked up by keyed hashes; sign-in links, WhatsApp codes and session tokens are stored only as keyed hashes. Numbers, codes, links and tokens are never logged. Codes compare in constant time.
+- **Download tickets** (`src/account/downloads.ts`): an HMAC (`HASH_SECRET`) over the reader id, the exact path and query, and an expiry 2 minutes ahead. Nothing is stored; a ticket opens only that file with those filters, and dies with the account.
+- **WhatsApp sign-in** (`src/account/whatsapp.ts`): WhatsApp Business Platform Cloud API, an approved authentication template carrying the code. Set `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TEMPLATE_NAME` (and `WHATSAPP_TEMPLATE_LANG`, default `en`). In development, `WHATSAPP_DEV_CODES=1` prints the code to the console instead of sending it (ignored in production). Not yet tried against Meta: see `../docs/LAUNCH-CHECKLIST.md`, "WhatsApp sign-in".
 
 ## Not built yet (needs decisions or accounts first)
 
@@ -113,7 +129,7 @@ npm run register:refresh -- --source nl-algoritmeregister # refresh one source a
 See `../docs/ARCHITECTURE.md` for the full picture. In short:
 
 - `npm run worker` runs the schedule (docker compose starts it as the `worker` service).
-- `npm run job -- news` runs one job now. Job names: `news`, `news-publish`, `news-daily`, `news-discover`, `hub`, `hub-schedule`, `hub-recheck`, `hub-verify`, `hub-oecd`, `hub-discovery`, `hub-coverage`, `hub-monthly`, `register-monthly`, `weekly`, `invite`, `reader-alerts`, `pulse`, `retention`. In Docker: `docker compose exec worker node dist/worker.js <job>`.
+- `npm run job -- news` runs one job now. Job names: `news`, `news-publish`, `news-daily`, `news-discover`, `hub`, `hub-schedule`, `hub-recheck`, `hub-verify`, `hub-oecd`, `hub-discovery`, `hub-coverage`, `hub-monthly`, `register-monthly`, `incidents-monthly`, `weekly`, `invite`, `reader-alerts`, `pulse`, `sources-sync`, `retention` (the list in `src/worker.ts`). In Docker: `docker compose exec worker node dist/worker.js <job>`.
 - Set `OPENAI_API_KEY` + `OPENAI_MODEL` (primary) and `ANTHROPIC_API_KEY` (fallback). Prompts are in `prompts/`.
 - `npm run job -- hub-monthly` starts the Intelligence Hub monthly run for the previous month (if it does not exist) and advances it one step; the worker normally does this itself on day 1 at 00:00 UTC (settings `intel.monthly`). It is a worker job, not a system cron, and has not been exercised in production: see `../docs/HUB-MONTHLY.md`. `npm run hub:monthly -- status` shows the schedule and the latest runs.
 - `npm run job -- incidents-monthly` queues and carries out the monthly check of the AI Incident Map (Bias Registry) now: candidates from official feeds, link check of published cases, status review flags, snapshot. `npm run incidents:monthly -- --dry-run` reads and reports without writing. `npm run incidents:build-snapshot -- "<research folder>"` and `npm run incidents:import-snapshot` rebuild and load the cases (always in review). No AI; it never publishes. See `../docs/INCIDENT-MAP.md`.

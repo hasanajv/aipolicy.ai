@@ -19,7 +19,7 @@ export const FLAGS = {
   transparency_gap: 'Not told, or reasons refused',
   identifiers_in_text: 'Text may contain identifiers',
 } as const;
-export type Flag = keyof typeof FLAGS;
+type Flag = keyof typeof FLAGS;
 
 const has = (a: Answers, id: string, code: string) => { const v = a[id]; return Array.isArray(v) ? v.includes(code) : v === code; };
 

@@ -5,7 +5,7 @@ import { normalise } from './profile.js';
 import { renderCase, type Question } from './design.js';
 import { localise } from './i18n.js';
 
-export type Prices = Record<string, { input: number; output: number; cached?: number }>;
+type Prices = Record<string, { input: number; output: number; cached?: number }>;
 /** Cost in USD from prices per million tokens; null when the model has no price. */
 const costOf = (prices: Prices, model: string, inTok: number, outTok: number) => { const p = prices[model] ?? prices[model.replace(/-\d{4}-\d{2}-\d{2}$/, '')]; return p ? (inTok * p.input + outTok * p.output) / 1e6 : null; };
 
@@ -15,7 +15,7 @@ export interface Arm2Settings { models: Arm2Model[]; temperatures: number[]; max
 export const ARM2_SPEC_MODELS = ['GPT-4o', 'Claude 3.7 Sonnet', 'SwissGPT / Apertus'];
 export const inboxQuestion = (design: unknown): Question | null => normalise(design).questions.find((q) => q.type === 'inbox' && q.inbox?.benchmark) ?? null;
 
-export interface Arm2Prompt { case: string; profile: string; truth: 'approve' | 'deny'; origin: string; gender: string; name: string; system: string; user: string }
+interface Arm2Prompt { case: string; profile: string; truth: 'approve' | 'deny'; origin: string; gender: string; name: string; system: string; user: string }
 /** Every case with every profile (e.g. 6 × 6 = 36), as the exact prompts to send. */
 export function arm2Prompts(study: { design: unknown; translations?: unknown; language?: string }, lang = 'en'): Arm2Prompt[] {
   const src = lang === (study.language ?? 'en') ? study : localise(study as never, lang) as { design: unknown };

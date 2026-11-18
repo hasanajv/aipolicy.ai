@@ -56,7 +56,7 @@ export default function WeeklyOverview({ me }) {
   );
 }
 
-export function CreateEdition({ open, onClose }) {
+function CreateEdition({ open, onClose }) {
   const today = new Date(); const end = new Date(today.getTime() - 864e5), start = new Date(end.getTime() - 6 * 864e5);
   const [f, setF] = useState({ start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10), targetPages: 4, language: 'en', categories: ['policy', 'research', 'society', 'watch'], note: '' });
   const [busy, setBusy] = useState(false);

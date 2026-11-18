@@ -24,7 +24,7 @@ const need = (records: Record<string, string>[], ...cols: string[]) => {
 
 // ---------------------------------------------------------------- New York City (Local Law 35 of 2022)
 const COMP_TO_FUNCTION: Record<string, string> = { matching: 'matching_or_allocation', classification: 'classification_or_detection', ranking: 'prioritisation_or_triage', forecasting: 'prediction_or_forecasting' };
-export function mapNyc(all: Record<string, string>[], updated: string, retrieved: string): { rows: Row[]; latest: string } {
+function mapNyc(all: Record<string, string>[], updated: string, retrieved: string): { rows: Row[]; latest: string } {
   const latest = all.reduce((m, r) => (r.year! > m ? r.year! : m), '');
   const out: Row[] = [], seen = new Map<string, number>();
   for (const r of all.filter((x) => x.year === latest)) {
@@ -78,7 +78,7 @@ export const usNyc: Adapter = {
 };
 
 // ---------------------------------------------------------------- Connecticut (Public Act 23-16)
-export function mapCt(all: Record<string, string>[], updated: string, retrieved: string): Row[] {
+function mapCt(all: Record<string, string>[], updated: string, retrieved: string): Row[] {
   const key = (r: Record<string, string>) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(r['Inventory Date'] ?? ''); if (!m) throw new Error(`Inventory Date is not a date: ${r['Inventory Date']}`); return `${m[3]}-${m[1]}-${m[2]}`; };
   const latest = all.reduce((m, r) => (key(r) > m ? key(r) : m), '');
   const out: Row[] = [], seen = new Map<string, number>();
@@ -110,7 +110,7 @@ export const usCt: Adapter = {
 };
 
 // ---------------------------------------------------------------- New York State
-export function mapNys(all: Record<string, string>[], meta: any, updated: string, retrieved: string): Row[] {
+function mapNys(all: Record<string, string>[], meta: any, updated: string, retrieved: string): Row[] {
   return all.map((r) => {
     const g = (k: string) => clean((r[k] ?? '').replace(/ /g, ' '));
     const man = g('AI System Manufacturer Name'), cap = g('Primary AI System Capability'), oth = g('AI System Capability (if State Entity selected Other)');
@@ -135,7 +135,7 @@ export const usNyState: Adapter = {
 };
 
 // ---------------------------------------------------------------- San Francisco (Administrative Code Chapter 22J)
-export function mapSf(all: Record<string, string>[], updated: string, retrieved: string): Row[] {
+function mapSf(all: Record<string, string>[], updated: string, retrieved: string): Row[] {
   const out: Row[] = [], seen = new Map<string, number>();
   for (const raw of all) {
     const r: Record<string, string> = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k.replace(/ /g, ''), v]));
@@ -180,7 +180,7 @@ const PD_NO = /(no tracta dades de caràcter personal|no demana cap dada persona
 const PD_YES = /(^sí(?![\p{L}\p{N}_])|tracta dades de caràcter personal|tracta dades personals|tracta les dades personals|accedeixen a dades personals|es tractaran aquelles dades personals)/iu;
 const own = <T>(m: Record<string, T>, k: string | null): T | undefined => (k != null && Object.prototype.hasOwnProperty.call(m, k) ? m[k] : undefined);
 const flat = (s: string) => cp(s.replace(/[\s\u001c-\u001f\u0085]+/g, ' ')).slice(0, 300).join('');
-export function mapCatalonia(all: Record<string, string>[], retrieved: string): Row[] {
+function mapCatalonia(all: Record<string, string>[], retrieved: string): Row[] {
   const na = (x: string | undefined) => { const v = strip(x ?? ''); return v === '' || v === 'NA' ? null : v; };
   const iso = (x: string | undefined) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(strip(x ?? '')); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
   return all.map((a) => {

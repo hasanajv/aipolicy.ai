@@ -15,7 +15,7 @@ const many = (m: EnumMap, v: string[] | null) => (v ?? []).map((x) => labelOf(m,
 export const workbookName = (d = new Date()) => `aipolicy-ai-incident-map-${d.toISOString().slice(0, 10)}.xlsx`;
 
 /** One published case as exported (CSV and the Cases sheet): labels instead of codes, lists joined with "; ". Internal fields are not part of it. */
-export function exportRow(r: any): Record<string, unknown> {
+function exportRow(r: any): Record<string, unknown> {
   return {
     id: r.id, title: r.title, case_name: r.case_name, country: r.country, country_name: countryName(r.country), other_countries: (r.other_countries ?? []).join('; '), place: r.place,
     lat: r.lat == null ? null : Number(r.lat), lon: r.lon == null ? null : Number(r.lon), date_start: r.date_start, date_key: r.date_key, sector: labelOf(SECTORS, r.sector), system_name: r.system_name,

@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { U, AR, useAr, useArMeta, fill, num, pct, pct1, pctText, longDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, isBlank, readQuery, writeQuery, ArState } from './lib.jsx';
 import RegisterMap from './RegisterMap.jsx';
+import DownloadLink from '../../account/DownloadLink.jsx';
 
 const D = U.dash;
 const TEAL = '#008C99', INK = '#161A22';
@@ -114,7 +115,7 @@ function Transparency({ t, total }) {
   );
 }
 
-export function ChangeList({ items, meta }) {
+function ChangeList({ items, meta }) {
   return (
     <ul class="hd-news ar-chglist">{items.map((x) => (
       <li data-change={x.change}>
@@ -285,7 +286,7 @@ export default function RegisterDashboard({ app = false }) {
           <div>
             <h2 class="hd-h" id="ar-use">{D.useTitle}</h2>
             <p class="hd-note">{D.useNote}</p>
-            <p class="hd-use__a"><a class="hd-btn" data-dataset href={arUrl('/dataset')}>{D.excel}</a><a class="hd-btn hd-btn--line" data-csv href={arUrl(`/export.csv${kind ? `?kind=${kind}` : ''}`)}>{D.csv}</a><a class="hd-btn hd-btn--line" href={`${AR}/methodology/`}>{D.methodology}</a></p>
+            <p class="hd-use__a"><DownloadLink class="hd-btn" data-dataset href={arUrl('/dataset')}>{D.excel}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-csv href={arUrl(`/export.csv${kind ? `?kind=${kind}` : ''}`)}>{D.csv}</DownloadLink><a class="hd-btn hd-btn--line" href={`${AR}/methodology/`}>{D.methodology}</a></p>
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>

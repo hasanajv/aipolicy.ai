@@ -21,7 +21,7 @@ type SubjectType = keyof typeof TYPES;
 const isType = (t: string | undefined): t is SubjectType => !!t && t in TYPES;
 
 // The filters of the centre, as conditions on the subject (s) and its latest decision (v, may be null).
-export const FILTERS: Record<string, { label: string; where: string }> = {
+const FILTERS: Record<string, { label: string; where: string }> = {
   unverified: { label: 'Unverified', where: `v.id IS NULL` },
   needs_review: { label: 'Needs human review', where: `v.needs_human_review` },
   contradicted: { label: 'Contradicted', where: `v.outcome = 'contradicted'` },

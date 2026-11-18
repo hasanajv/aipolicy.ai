@@ -6,6 +6,7 @@ import { scan, eligibility } from '../src/weekly/confidential.js';
 import { clusters } from '../src/weekly/select.js';
 import { weeklyTick } from '../src/weekly/run.js';
 import { unsubscribeToken } from '../src/routes/subscriptions.js';
+import { totpAt } from '../src/admin/totp.js';
 
 const W = { 'x-admin-request': '1' };
 const today = new Date();
@@ -39,7 +40,13 @@ async function staff(ctx: any, role: string) {
   await ctx.db.query(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,$3,$4,false)`, [email, role === 'admin' ? 'Ada' : 'Eddie', role, await hashSecret('correct horse battery')]);
   const res = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email, password: 'correct horse battery' }) });
   const cookie = (res.headers.get('set-cookie') ?? '').split(';')[0]!;
-  return (method: string, path: string, body?: unknown) => ctx.app.request('/admin/api' + path, { method, headers: { 'content-type': 'application/json', cookie, ...W }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const call = (method: string, path: string, body?: unknown) => ctx.app.request('/admin/api' + path, { method, headers: { 'content-type': 'application/json', cookie, ...W }, body: body === undefined ? undefined : JSON.stringify(body) });
+  // A production-mode server requires two-step sign-in (M1.3): enrol an authenticator first.
+  if ((await res.json() as { next: string }).next === 'enrol') {
+    const { secret } = await (await call('POST', '/auth/two-step/setup')).json() as { secret: string };
+    await call('POST', '/auth/two-step/enable', { code: totpAt(secret, Math.floor(Date.now() / 30_000)) });
+  }
+  return call;
 }
 
 async function seed(ctx: any) {

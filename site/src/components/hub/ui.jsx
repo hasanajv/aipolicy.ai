@@ -1,5 +1,4 @@
 // Small shared building blocks for the Intelligence Hub islands.
-import { useState } from 'preact/hooks';
 import { T, HUB, fmtDate, fmtPeriod, recordHref, countryHref, statusLabel, subtypeLabel, fill, flagOf, outcomeGroup, outcomeLabel, implLabel, num, safeUrl } from './lib.js';
 
 const C = T.common;
@@ -63,11 +62,6 @@ export function Select({ label, value, onChange, options, any = C.all }) {
   );
 }
 
-export function ShareButton() {
-  const [done, set] = useState(false);
-  return <button type="button" class="hb-btn hb-btn--ghost" onClick={async () => { try { await navigator.clipboard.writeText(location.href); set(true); setTimeout(() => set(false), 2000); } catch { /* clipboard blocked */ } }}>{done ? C.copied : C.share}</button>;
-}
-
 export const Ext = ({ href, children }) => (safeUrl(href) == null ? <span>{children}</span> : <a href={safeUrl(href)} target="_blank" rel="noopener noreferrer">{children}<span class="visually-hidden"> (opens in a new tab)</span></a>);
 
 // ---------------------------------------------------------------- verification
@@ -100,19 +94,6 @@ export function VerifyLegend({ meta, open = false, impl = false }) {
   );
 }
 
-/** One live figure with its denominator and, on tap or click, its definition. */
-export function Indicator({ i, href }) {
-  if (!i) return null;
-  return (
-    <div class="hb-ind" data-stat>
-      <p class="hb-ind__value"><strong data-value={i.value}>{num(i.value)}</strong>{i.of != null && <span class="hb-ind__of" data-of={i.of}> {fill(V.of, { n: num(i.of) })}</span>}</p>
-      <p class="hb-ind__label">{href ? <a href={href}>{i.label}</a> : i.label}</p>
-      {i.of != null && i.of_label && <p class="hb-ind__den">{fill(V.ofLabel, { n: num(i.of), what: i.of_label })}</p>}
-      <details class="hb-def"><summary title={i.definition}>{V.definition}</summary><p>{i.definition}</p></details>
-    </div>
-  );
-}
-
 /** The date of the latest monitoring run, kept apart from "last verified", which belongs to a single record. */
 export function MonitoringLine({ monitoring, lastVerified }) {
   const run = monitoring?.last_run, dataset = monitoring?.dataset;
@@ -139,16 +120,5 @@ export function VerifyBreakdown({ items, total }) {
       </div>
       <ul class="hb-vlist">{shown.map((x) => <li><VerifyBadge outcome={x.code === 'not_verified' ? null : x.code} label={x.label} /><b data-outcome-count={x.code}>{num(x.n)}</b> <span class="hb-muted">{fill(V.of, { n: num(total) })}</span></li>)}</ul>
     </div>
-  );
-}
-
-/** Folding section: open on wide screens, folded on phones and in the app (except those marked `keep`). */
-export function Fold({ id, title, note, count, small, keep = false, children }) {
-  return (
-    <details class="hb-fold hb-section" id={id} open={!small || keep}>
-      <summary><h2 class="hb-h2" id={`${id}-h`}>{title}{count != null && <span class="hb-fold__n">{count}</span>}</h2></summary>
-      {note && <p class="hb-sub">{note}</p>}
-      {children}
-    </details>
   );
 }

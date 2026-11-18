@@ -18,6 +18,7 @@ The menu follows aipolicy's four arms. Each person only sees their own part of t
 | Advisory | **Engagements** | Client work from enquiry to delivery, then *Scope → Data audit → Measure → Remediate → Certify* | ✓ | | | ✓ |
 | Audience | **Enquiries** | Contact-form messages. Advisory requests go to advisors, everything else to analysts and editors | ✓ | ✓ | ✓ | ✓ |
 | Audience | **Newsletter** | Subscribers, removal on request, confirmed list as CSV | ✓ | | ✓ | |
+| Evidence | **Sources & datasets** | One list of every source across all datasets (search, filters, add, edit, switch on/off, test connectivity, history); the dataset metadata registry. Editing a source is limited to the people who look after the datasets it feeds (News, Law & Standards, Register: editors; Incident Map: analysts) | ✓ | ✓ | ✓ | |
 | Settings | **Team**, **Activity log** | People and roles; the append-only log | ✓ | | | |
 
 ### How the panel enforces the website's promises

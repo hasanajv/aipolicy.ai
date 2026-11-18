@@ -6,8 +6,8 @@ import { slugOf } from '../intel/taxonomy.js';
 import { newsSettings } from './config.js';
 import { regionsOf } from './stages.js';
 
-export const EDITABLE = ['headline', 'dek', 'body', 'category', 'tags', 'jurisdictions', 'event_date', 'image_asset_id', 'breaking', 'priority'] as const;
-export type Editable = (typeof EDITABLE)[number];
+const EDITABLE = ['headline', 'dek', 'body', 'category', 'tags', 'jurisdictions', 'event_date', 'image_asset_id', 'breaking', 'priority'] as const;
+type Editable = (typeof EDITABLE)[number];
 const SNAP = `headline, dek, body, category, tags, jurisdictions, regions, event_date, image_asset_id, breaking, scheduled_for, slug, status, words`;
 
 export async function saveVersion(db: Db, storyId: string, source: 'ai' | 'editor' | 'system', editor: string | null, note: string | null) {
@@ -84,7 +84,7 @@ export async function approve(db: Db, id: string, by: string, when: 'now' | 'slo
   return { status: at ? 'scheduled' : 'published', at: at?.toISOString() ?? null };
 }
 
-export async function publishNow(db: Db, id: string) {
+async function publishNow(db: Db, id: string) {
   await db.query(`UPDATE news_stories SET status = 'published', published_at = coalesce(published_at, now()), scheduled_for = NULL, updated_at = now() WHERE id = $1`, [id]);
   await rebuildSite(db);
 }
@@ -115,7 +115,7 @@ export async function reject(db: Db, id: string, by: string, reason: string) {
 /** The website's article pages are built ahead of time. When SITE_REBUILD_HOOK is set (a deploy hook URL), a rebuild is
  *  requested after a publication change, at most every 10 minutes; until then the site's live article page serves it. */
 let lastRebuild = 0;
-export async function rebuildSite(_db: Db) {
+async function rebuildSite(_db: Db) {
   const hook = process.env.SITE_REBUILD_HOOK;
   if (!hook || Date.now() - lastRebuild < 600_000) return false;
   lastRebuild = Date.now();

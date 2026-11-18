@@ -11,7 +11,8 @@ export default function NewsBriefing({ compact = false }) {
   const load = async (day) => {
     setState('loading');
     const r = await getJson(`/v1/news/briefing${day ? `?day=${day}` : ''}`);
-    if (r.ok) { setB(r.data); setState('ok'); } else setState(r.status === 404 ? 'none' : 'failed');
+    // No briefing yet: the API answers 200 with an empty briefing ({ none: true }); an older API answered 404.
+    if (r.ok && r.data?.headline && !r.data.none) { setB(r.data); setState('ok'); } else setState(r.ok || r.status === 404 ? 'none' : 'failed');
   };
   useEffect(() => {
     if (!apiEnabled) return;

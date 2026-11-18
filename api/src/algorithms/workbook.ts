@@ -29,7 +29,7 @@ const stated = (v: unknown) => !(v == null || v === '' || v === 'not_stated' || 
 const day = (v: unknown) => (v ? new Date(v as string).toISOString().slice(0, 10) : null);
 
 // Entries an admin has hidden from the public site are not exported.
-export const REGISTER_SQL = `SELECT s.*, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE s.hidden_at IS NULL
+const REGISTER_SQL = `SELECT s.*, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE s.hidden_at IS NULL
   ORDER BY s.jurisdiction, s.source_id, s.body_norm, lower(s.name_original), s.id`;
 /** One register row as exported (Register sheet and CSV): codes as stored, the kind as its label. */
 export function exportRow(r: any): Record<string, unknown> {
@@ -37,7 +37,7 @@ export function exportRow(r: any): Record<string, unknown> {
     withdrawn_at: day(r.withdrawn_at) };
 }
 
-export async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<{ data: Buffer; rows: number }> {
+async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<{ data: Buffer; rows: number }> {
   const rows = (await db.query<any>(REGISTER_SQL)).rows;
   const sources = (await db.query<any>(`SELECT * FROM algo_sources ORDER BY ingested DESC, jurisdiction, name`)).rows;
   const landscape = (await db.query<any>(`SELECT * FROM algo_landscape ORDER BY country, name`)).rows;
@@ -152,7 +152,7 @@ export async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): P
   return { data: Buffer.from(await wb.xlsx.writeBuffer()), rows: rows.length };
 }
 
-export interface StoredFile { id: string; snapshot: string | null; kind: string; filename: string; storage_path: string; bytes: number; sha256: string; created_at: string }
+interface StoredFile { id: string; snapshot: string | null; kind: string; filename: string; storage_path: string; bytes: number; sha256: string; created_at: string }
 /** Write a file under <storage>/algorithm-register/… and record it (same path again: replaced, same row). */
 export async function storeRegisterFile(db: Db, f: { relDir: string; filename: string; data: Buffer; kind: 'workbook' | 'raw' | 'run_log'; snapshot?: string | null; runId?: number | string | null; sourceId?: string | null }, root = storageRoot()): Promise<StoredFile> {
   const safe = (s: string) => s.replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 160);

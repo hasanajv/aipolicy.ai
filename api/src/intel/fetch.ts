@@ -11,7 +11,7 @@ import { publicHttpUrl, safeFetch, parseRobots, robotsAllows, articleText, pageT
 
 export const HUB_UA = 'aipolicy-intelligence-hub/1.0 (+https://aipolicy.ai/intelligence-hub/methodology/)';
 const AGENT = 'aipolicy-intelligence-hub';
-export const MAX_DOC_BYTES = 15 * 1024 * 1024;
+const MAX_DOC_BYTES = 15 * 1024 * 1024;
 export const MAX_TEXT = 400_000;
 const GAP = () => Number(process.env.CRAWL_HOST_GAP_MS ?? 1500);
 const lastHit = new Map<string, number>();
@@ -72,6 +72,8 @@ async function spacing(host: string) {
 // ------------------------------------------------------------------ fetching
 export interface Fetched {
   url: string; finalUrl: string; status: number; notModified: boolean; blocked?: 'robots' | 'refused' | 'access' | 'too_large';
+  /** Set with blocked 'refused' when the refusal was a failed DNS lookup (a network failure, not a private address). */
+  lookupFailed?: boolean;
   mime: string; bytes: number; body?: Buffer; etag: string | null; lastModified: string | null;
 }
 export async function fetchDoc(url: string, fetcher: Fetcher, opts: { etag?: string | null; lastModified?: string | null; accept?: string; maxBytes?: number; timeoutMs?: number } = {}): Promise<Fetched> {
@@ -87,7 +89,7 @@ export async function fetchDoc(url: string, fetcher: Fetcher, opts: { etag?: str
   let res: Response;
   // Redirects are followed one step at a time and every step is checked (no request to a private address, ever).
   try { res = await safeFetch(u.toString(), fetcher, { headers, signal: AbortSignal.timeout(opts.timeoutMs ?? 20_000) }); }
-  catch (e) { if (/^refused/.test((e as Error).message)) return { ...base, blocked: 'refused' }; throw e; }
+  catch (e) { if (/^refused/.test((e as Error).message)) return { ...base, blocked: 'refused', ...((e as { lookup?: boolean }).lookup ? { lookupFailed: true } : {}) }; throw e; }
   const out: Fetched = { ...base, finalUrl: res.url || url, status: res.status, mime: (res.headers.get('content-type') ?? '').split(';')[0]!.trim().toLowerCase(),
     etag: res.headers.get('etag'), lastModified: res.headers.get('last-modified') };
   if (res.status === 304) return { ...out, notModified: true };
@@ -103,7 +105,7 @@ export async function fetchDoc(url: string, fetcher: Fetcher, opts: { etag?: str
 }
 
 // ------------------------------------------------------------------ text extraction
-export interface Extracted { title: string; text: string; pages?: number; needsOcr: boolean; kind: 'html' | 'pdf' | 'text' | 'xml' | 'other'; links: { url: string; text: string }[]; published?: string | null; lang?: string | null }
+interface Extracted { title: string; text: string; pages?: number; needsOcr: boolean; kind: 'html' | 'pdf' | 'text' | 'xml' | 'other'; links: { url: string; text: string }[]; published?: string | null; lang?: string | null }
 const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 const clean = (s: string) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -123,7 +125,7 @@ export function pageText(html: string): string {
 
 const LANG_SEG = /^\/([a-z]{2,3}(?:[-_][a-z]{2})?)(\/|$)/i;
 /** The same page in another language ("/en/x" ↔ "/de/x", or a <link rel="alternate" hreflang>): not a separate document. */
-export function languageAlternates(html: string, base: string): Set<string> {
+function languageAlternates(html: string, base: string): Set<string> {
   const out = new Set<string>();
   for (const m of html.matchAll(/<link\b[^>]*hreflang[^>]*>/gi)) { const h = /href\s*=\s*["']([^"']+)["']/i.exec(m[0])?.[1]; const c = h && canonical(decode(h), base); if (c) out.add(c); }
   return out;
@@ -157,13 +159,13 @@ export function links(html: string, base: string): { url: string; text: string }
 }
 
 const metaContent = (html: string, re: RegExp) => html.match(re)?.[0].match(/content=["']([^"']+)["']/i)?.[1] ?? null;
-export function pageDate(html: string): string | null {
+function pageDate(html: string): string | null {
   const v = metaContent(html, /<meta[^>]+(?:property|name)=["'](?:article:published_time|dcterms\.date|DC\.date|dc\.date\.issued|citation_publication_date|date)["'][^>]*>/i)
     ?? /<time[^>]+datetime=["']([^"']+)["']/i.exec(html)?.[1] ?? null;
   const m = v && /(\d{4})-(\d{2})-(\d{2})/.exec(v);
   return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
 }
-export const htmlLang = (html: string) => (/<html[^>]*\blang=["']?([a-z]{2,3})/i.exec(html)?.[1] ?? null)?.toLowerCase() ?? null;
+const htmlLang = (html: string) => (/<html[^>]*\blang=["']?([a-z]{2,3})/i.exec(html)?.[1] ?? null)?.toLowerCase() ?? null;
 
 export async function extract(f: Fetched): Promise<Extracted> {
   const body = f.body!;

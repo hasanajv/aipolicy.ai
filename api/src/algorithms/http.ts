@@ -7,13 +7,19 @@
 import type { Fetcher } from '../news/ingest.js';
 import { publicHttpUrl, safeFetch, parseRobots, robotsAllows, readCapped } from '../news/web.js';
 import type { AdapterContext } from './adapters/types.js';
+import { networkFailure, type NetworkTracker } from '../net-health.js';
 
-export const REGISTER_UA = 'aipolicy-research/1.0 (public-sector algorithm register)';
+const REGISTER_UA = 'aipolicy-research/1.0 (public-sector algorithm register)';
 const AGENT = 'aipolicy-research';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export function createContext(o: { fetcher?: Fetcher; now?: Date; gapMs?: number; log?: (m: string) => void; timeoutMs?: number } = {}): AdapterContext {
+/** `network`: counts the hosts reached and those not reachable at all, for the run's circuit breaker (net-health.ts). */
+export function createContext(o: { fetcher?: Fetcher; now?: Date; gapMs?: number; log?: (m: string) => void; timeoutMs?: number; network?: NetworkTracker } = {}): AdapterContext {
   const fetcher: Fetcher = o.fetcher ?? ((url, init) => fetch(url, init));
+  const tracked = async (url: string, init: RequestInit) => {
+    try { const res = await safeFetch(url, fetcher, init); o.network?.reachedUrl(url); return res; }
+    catch (e) { const k = networkFailure(e); if (k) o.network?.failedUrl(url, k); throw e; }
+  };
   const gap = o.gapMs ?? Number(process.env.REGISTER_HOST_GAP_MS ?? process.env.CRAWL_HOST_GAP_MS ?? 1500);
   const lastHit = new Map<string, number>();
   const robots = new Map<string, { allow: boolean; path: string }[]>();
@@ -29,7 +35,7 @@ export function createContext(o: { fetcher?: Fetcher; now?: Date; gapMs?: number
     if (!rules) {
       await pause(u.host);
       try {
-        const res = await safeFetch(`${u.origin}/robots.txt`, fetcher, { headers: headers('text/plain'), signal: AbortSignal.timeout(20_000) });
+        const res = await tracked(`${u.origin}/robots.txt`, { headers: headers('text/plain'), signal: AbortSignal.timeout(20_000) });
         if (res.status === 401 || res.status === 403) rules = [{ allow: false, path: '/' }];
         else if (res.ok) {
           const txt = (await readCapped(res, 500_000).catch(() => Buffer.alloc(0))).toString('utf8');
@@ -61,7 +67,7 @@ export function createContext(o: { fetcher?: Fetcher; now?: Date; gapMs?: number
       if (!u) throw new Error(`refused: not a public http(s) address (${url})`);
       if (!(await allowed(u))) throw new Error(`robots.txt of ${u.host} does not allow ${u.pathname}`);
       await pause(u.host);
-      const res = await safeFetch(u.toString(), fetcher, { headers: headers(opts.accept ?? '*/*'), signal: AbortSignal.timeout(o.timeoutMs ?? 120_000) });
+      const res = await tracked(u.toString(), { headers: headers(opts.accept ?? '*/*'), signal: AbortSignal.timeout(o.timeoutMs ?? 120_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status} from ${u.host}${u.pathname}`);
       const max = opts.maxBytes ?? 80 * 1024 * 1024;
       // Read as a stream and stop at the limit: a body without a Content-Length is never held in memory whole.

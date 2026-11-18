@@ -27,6 +27,7 @@ import { storageRoot } from '../intel/archive.js';
 import { readAiControl } from '../ai/control.js';
 import { monthlySettings, periodOf, openTrigger, type MonthlySettings } from '../intel/monthly.js';
 import { withJobLock } from '../job-lock.js';
+import { NetworkTracker, networkFailure, networkNote, type NetworkKind } from '../net-health.js';
 import { PUBLISHED, incidentSettings, ensureFeeds, addHistory, iso } from './store.js';
 import { buildWorkbook, exportRows, workbookName } from './workbook.js';
 
@@ -49,6 +50,8 @@ export interface RunResult {
     cases_dead_primary_source: number; status_review_due: number; published_cases: number; files: number; ai: string };
   feeds: FeedResult[]; candidates: { title: string; url: string; publisher: string | null; matched_keywords: string[] }[]; broken: { case_id: string; url: string; note: string; primary: boolean }[];
   log: { at: string; level: 'info' | 'warn' | 'error'; message: string }[];
+  /** Set when the run stopped because it could not reach a large share of the hosts (net-health.ts): "network: …". */
+  network_error?: string | null;
 }
 const nowOf = (d: IncidentDeps) => (d.now ?? (() => new Date()))();
 
@@ -60,12 +63,18 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
   const last = new Map<string, number>(), robots = new Map<string, { allow: boolean; path: string }[]>();
   const pause = async (host: string) => { const wait = (last.get(host) ?? 0) + gap - Date.now(); if (wait > 0) await sleep(wait); last.set(host, Date.now()); };
   const headers = (accept: string) => ({ 'User-Agent': INCIDENTS_UA, Accept: accept });
+  // Which hosts this run reached and which it could not reach at all (DNS, connection, time-out): the circuit breaker.
+  const network = new NetworkTracker();
+  const fetchTracked = async (url: string, init: RequestInit) => {
+    try { const res = await safeFetch(url, fetcher, init); network.reachedUrl(url); return res; }
+    catch (e) { const k = networkFailure(e); if (k) network.failedUrl(url, k); throw e; }
+  };
   async function allowed(u: URL): Promise<boolean> {
     let rules = robots.get(u.origin);
     if (!rules) {
       await pause(u.host);
       try {
-        const res = await safeFetch(`${u.origin}/robots.txt`, fetcher, { headers: headers('text/plain'), signal: AbortSignal.timeout(15_000) });
+        const res = await fetchTracked(`${u.origin}/robots.txt`, { headers: headers('text/plain'), signal: AbortSignal.timeout(15_000) });
         // 401/403 on robots.txt itself: the site refuses robots, so nothing is read (the same rule as the register's downloads and the newsroom).
         if (res.status === 401 || res.status === 403) rules = [{ allow: false, path: '/' }];
         else rules = res.ok ? parseRobots((await readCapped(res, 500_000).catch(() => Buffer.alloc(0))).toString('utf8'), AGENT) : [];
@@ -75,13 +84,14 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
     return robotsAllows(rules, u.pathname + u.search);
   }
   return {
+    network,
     /** GET a page or feed as text. Throws with a plain reason. */
     async text(url: string, accept = '*/*', maxBytes = 6 * 1024 * 1024): Promise<{ body: string; contentType: string }> {
       const u = publicHttpUrl(url);
       if (!u) throw new Error('not a public http(s) address');
       if (!(await allowed(u))) throw new Error(`robots.txt of ${u.host} does not allow this address`);
       await pause(u.host);
-      const res = await safeFetch(u.toString(), fetcher, { headers: headers(accept), signal: AbortSignal.timeout(45_000) });
+      const res = await fetchTracked(u.toString(), { headers: headers(accept), signal: AbortSignal.timeout(45_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       // Read as a stream and stop at the limit: a body without a Content-Length is never held in memory whole.
       const buf = await readCapped(res, maxBytes).catch((e) => { throw (e as { code?: string }).code === 'TOO_LARGE' ? new Error(`larger than ${Math.round(maxBytes / 1024 / 1024)} MB`) : e; });
@@ -89,17 +99,19 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
     },
     /**
      * Does this address still open? HEAD first, GET when the server does not answer HEAD properly.
-     * ok = true (2xx/3xx), false (a 4xx such as 404 or 410, or no such host), or null when it cannot be judged from
-     * here: 401/403/429 (the site refuses automated readers), robots.txt does not allow the check, and a server error
-     * (5xx) or a time-out, which are tried a second time first: a site that is down for an hour is not a dead link.
+     * ok = true (2xx/3xx), false (a 4xx such as 404 or 410), or null when it cannot be judged from here: 401/403/429
+     * (the site refuses automated readers), robots.txt does not allow the check, a server error (5xx), and every
+     * network-level failure (the name could not be looked up, the connection failed, no answer in time; `network` says
+     * which). Server errors and network failures are tried a second time first: a site that is down for an hour, or a
+     * name server that does not answer, is not a dead link (QA F2).
      * `quick` (the "Check links now" button): one attempt, shorter time limits.
      */
-    async check(url: string, o: { quick?: boolean } = {}): Promise<{ ok: boolean | null; status: number | null; note: string | null }> {
+    async check(url: string, o: { quick?: boolean } = {}): Promise<{ ok: boolean | null; status: number | null; note: string | null; network?: NetworkKind }> {
       const u = publicHttpUrl(url);
       if (!u) return { ok: null, status: null, note: 'not a public http(s) address' };
       try { if (!(await allowed(u))) return { ok: null, status: null, note: 'robots.txt does not allow an automatic check' }; }
       catch { return { ok: null, status: null, note: 'robots.txt could not be read' }; }
-      type Verdict = { ok: boolean | null; status: number | null; note: string | null; again?: boolean };
+      type Verdict = { ok: boolean | null; status: number | null; note: string | null; again?: boolean; network?: NetworkKind };
       const judge = (status: number): Verdict => (status >= 200 && status < 400 ? { ok: true, status, note: null }
         : [401, 403, 429].includes(status) ? { ok: null, status, note: `HTTP ${status}: the site refuses automatic readers; check by hand` }
         : status >= 500 ? { ok: null, status, note: `HTTP ${status}: the server answered with an error; check by hand`, again: true }
@@ -107,25 +119,25 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
       const once = async (): Promise<Verdict> => {
         try {
           await pause(u.host);
-          let res = await safeFetch(u.toString(), fetcher, { method: 'HEAD', headers: headers('*/*'), signal: AbortSignal.timeout(o.quick ? 8_000 : 25_000) });
+          let res = await fetchTracked(u.toString(), { method: 'HEAD', headers: headers('*/*'), signal: AbortSignal.timeout(o.quick ? 8_000 : 25_000) });
           if (res.status >= 400) {   // many servers answer HEAD with 403, 404 or 405 although the page is there
             await pause(u.host);
-            res = await safeFetch(u.toString(), fetcher, { method: 'GET', headers: { ...headers('*/*'), Range: 'bytes=0-2047' }, signal: AbortSignal.timeout(o.quick ? 10_000 : 30_000) });
+            res = await fetchTracked(u.toString(), { method: 'GET', headers: { ...headers('*/*'), Range: 'bytes=0-2047' }, signal: AbortSignal.timeout(o.quick ? 10_000 : 30_000) });
             try { await res.body?.cancel(); } catch { /* nothing to release */ }
           }
           return judge(res.status);
         } catch (e) {
           const m = (e as Error).message ?? '';
-          const code = (e as any)?.code ?? (e as any)?.cause?.code ?? '';
-          if (/ENOTFOUND/.test(`${code} ${m}`)) return { ok: false, status: null, note: 'the host name no longer exists' };
           if (/^refused: not a public/.test(m)) return { ok: null, status: null, note: 'not a public http(s) address' };
-          if ((e as Error).name === 'TimeoutError' || /timeout|aborted|EAI_AGAIN/i.test(`${code} ${m}`)) return { ok: null, status: null, note: 'no answer in time', again: true };
+          // A failed lookup (even ENOTFOUND), a failed connection or a time-out: the network of this machine, not the link.
+          const kind = networkFailure(e) ?? (/aborted/i.test(m) ? 'timeout' : null);
+          if (kind) return { ok: null, status: null, note: networkNote(kind), again: true, network: kind };
           return { ok: null, status: null, note: `could not be opened: ${m.slice(0, 120)}` };
         }
       };
       let v = await once();
       if (v.again && !o.quick) v = await once();
-      return { ok: v.ok, status: v.status, note: v.note };
+      return { ok: v.ok, status: v.status, note: v.note, ...(v.network ? { network: v.network } : {}) };
     },
   };
 }
@@ -221,17 +233,31 @@ async function linkHealth(db: Db, client: ReturnType<typeof politeClient>, deps:
   for (const r of rows) byUrl.set(r.url, [...(byUrl.get(r.url) ?? []), r]);
   // Interleave hosts, so the pause per host does not add up address after address.
   const urls = [...byUrl.keys()].sort((a, b) => crypto.createHash('md5').update(a).digest('hex').localeCompare(crypto.createHash('md5').update(b).digest('hex')));
-  let ok = 0, broken = 0, unknown = 0;
+  let ok = 0, broken = 0, unknown = 0, unreachable = 0;
   const brokenList: RunResult['broken'] = [];
+  // First every address is opened; only then is anything written. A run that could not reach a large share of the
+  // hosts is a network outage (DNS down, no route): it writes nothing at all and keeps the previous statuses (QA F2).
+  const results: { url: string; res: Awaited<ReturnType<typeof client.check>> }[] = [];
   for (const url of urls) {
     const res = await client.check(url);
+    results.push({ url, res });
     if (res.ok === true) ok++; else if (res.ok === false) broken++; else unknown++;
+    if (res.network) unreachable++;
+  }
+  if (client.network.tripped()) {
+    const message = client.network.message();
+    note('error', `links: ${message}`);
+    return { checked: urls.length, ok, broken, unknown, dead: 0, brokenList: [], networkError: message };
+  }
+  for (const { url, res } of results) {
     for (const s of byUrl.get(url)!) {
       if (res.ok === false) brokenList.push({ case_id: s.case_id, url, note: res.note ?? 'does not open', primary: s.position === 0 });
-      if (!o.dryRun) await writeCheck(db, s.id, nowOf(deps), res);
+      // A host this machine could not reach says nothing about the link: its previous status stays as it was.
+      if (!o.dryRun && !res.network) await writeCheck(db, s.id, nowOf(deps), res);
     }
     if (res.ok === false) note('warn', `link: ${url} → ${res.note}`);
   }
+  if (unreachable) note('warn', `links: ${unreachable} addresses could not be reached at the network level (DNS, connection or time-out); their previous status is kept`);
   let dead = brokenList.filter((b) => b.primary).length;
   if (!o.dryRun) {
     const before = new Set((await db.query<{ id: string }>(`SELECT id FROM im_cases WHERE dead_primary_source`)).rows.map((r) => r.id));
@@ -242,7 +268,7 @@ async function linkHealth(db: Db, client: ReturnType<typeof politeClient>, deps:
   }
   const notPublic = new Set(rows.filter((r) => r.state !== 'published').map((r) => r.url)).size;
   note('info', `links: ${urls.length} addresses checked (published cases${notPublic ? `, and ${notPublic} never-checked addresses of cases in review` : ''}); ${ok} open, ${broken} do not open, ${unknown} could not be judged`);
-  return { checked: urls.length, ok, broken, unknown, dead, brokenList };
+  return { checked: urls.length, ok, broken, unknown, dead, brokenList, networkError: null as string | null };
 }
 
 /**
@@ -258,7 +284,7 @@ export async function checkCaseLinks(db: Db, caseId: string, deps: IncidentDeps 
   for (const s of sources) {
     if (Date.now() > deadline) { results.push({ url: s.url, ok: null, status: null, note: 'not reached in the time available; press the button again', checked: false }); continue; }
     const res = await client.check(s.url, { quick: true });
-    await writeCheck(db, s.id, nowOf(deps), res);
+    if (!res.network) await writeCheck(db, s.id, nowOf(deps), res);   // a host not reached at all keeps its previous status
     results.push({ url: s.url, ...res, checked: true });
   }
   await db.query(`UPDATE im_cases c SET dead_primary_source = ${DEAD_FIRST} WHERE c.id = $1`, [caseId]);
@@ -326,9 +352,11 @@ export async function runMonthly(db: Db, deps: IncidentDeps = {}, o: { dryRun?: 
   const t: RunResult['totals'] = { feeds: 0, feeds_ok: 0, feeds_failed: 0, items_read: 0, items_matched: 0, candidates_new: 0, candidates_waiting: 0, links_checked: 0, links_ok: 0, links_broken: 0, links_unknown: 0,
     cases_dead_primary_source: 0, status_review_due: 0, published_cases: 0, files: 0, ai: '' };
   let feeds: FeedResult[] = [], candidates: RunResult['candidates'] = [], broken: RunResult['broken'] = [];
-  let failedSteps = 0;
+  let failedSteps = 0, networkError: string | null = null;
   const step = async (name: Step, fn: () => Promise<void>) => {
     if (!steps.includes(name)) return;
+    // After a network outage was detected nothing else is written: no flags, no history notes, no snapshot (QA F2).
+    if (networkError) { note('warn', `${name}: not run, because the run could not reach the network`); return; }
     try { await fn(); } catch (e) { failedSteps++; note('error', `${name}: ${(e as Error).message}`); }
   };
   await step('intake', async () => {
@@ -340,6 +368,7 @@ export async function runMonthly(db: Db, deps: IncidentDeps = {}, o: { dryRun?: 
   await step('links', async () => {
     const r = await linkHealth(db, client, deps, { dryRun }, note);
     t.links_checked = r.checked; t.links_ok = r.ok; t.links_broken = r.broken; t.links_unknown = r.unknown; t.cases_dead_primary_source = r.dead; broken = r.brokenList;
+    if (r.networkError) networkError = r.networkError;
   });
   await step('status', async () => {
     t.status_review_due = await flagStatusReviews(db, started, settings.statusReviewMonths, dryRun);
@@ -349,7 +378,7 @@ export async function runMonthly(db: Db, deps: IncidentDeps = {}, o: { dryRun?: 
   t.published_cases = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM im_cases c WHERE ${PUBLISHED}`)).rows[0]!.n;
   t.candidates_waiting = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM im_candidates WHERE state = 'new'`)).rows[0]!.n;
   const period = periodOf(started);
-  if (!dryRun) await step('snapshot', async () => {
+  if (!dryRun && !networkError) await step('snapshot', async () => {
     const wb = await buildWorkbook(db, started);
     await storeIncidentFile(db, { period, filename: workbookName(started), data: wb.data, kind: 'workbook', runId: o.runId, cases: wb.cases }, deps.storageDir);
     const json = await publishedJson(db, started);
@@ -357,8 +386,8 @@ export async function runMonthly(db: Db, deps: IncidentDeps = {}, o: { dryRun?: 
     t.files = 2;
     note('info', `snapshot: ${wb.cases} published cases stored as Excel and JSON under incident-map/${period}/`);
   });
-  const status: RunResult['status'] = failedSteps >= steps.length || (steps.includes('intake') && t.feeds > 0 && t.feeds_ok === 0 && steps.length === 1) ? 'failed' : failedSteps || t.feeds_failed ? 'partial' : 'completed';
-  const result: RunResult = { run_id: o.runId ?? null, dry_run: dryRun, status, started_at: started.toISOString(), finished_at: new Date().toISOString(), totals: t, feeds, candidates: candidates.slice(0, 200), broken, log };
+  const status: RunResult['status'] = networkError ? 'failed' : failedSteps >= steps.length || (steps.includes('intake') && t.feeds > 0 && t.feeds_ok === 0 && steps.length === 1) ? 'failed' : failedSteps || t.feeds_failed ? 'partial' : 'completed';
+  const result: RunResult = { run_id: o.runId ?? null, dry_run: dryRun, status, started_at: started.toISOString(), finished_at: new Date().toISOString(), totals: t, feeds, candidates: candidates.slice(0, 200), broken, log, network_error: networkError };
   if (!dryRun) {
     try { await storeIncidentFile(db, { period, filename: `run-log-${started.toISOString().slice(0, 10)}${o.runId ? `-run-${o.runId}` : ''}.json`, data: Buffer.from(JSON.stringify(result, null, 1)), kind: 'run_log', runId: o.runId }, deps.storageDir); t.files++; }
     catch (e) { note('error', `run log: ${(e as Error).message}`); }
@@ -399,7 +428,8 @@ export async function executeNextRun(db: Db, deps: IncidentDeps = {}, o: { steps
   if (!run) return null;
   try {
     const r = await runMonthly(db, deps, { by: run.requested_by, runId: run.id, steps: o.steps });
-    await db.query(`UPDATE im_runs SET status = $2, finished_at = now(), stats = stats || $3::jsonb, feeds = $4::jsonb, log = $5::jsonb WHERE id = $1`, [run.id, r.status, JSON.stringify(r.totals), JSON.stringify(r.feeds), JSON.stringify(r.log.slice(-300))]);
+    await db.query(`UPDATE im_runs SET status = $2, finished_at = now(), stats = stats || $3::jsonb, feeds = $4::jsonb, log = $5::jsonb, error = $6 WHERE id = $1`,
+      [run.id, r.status, JSON.stringify(r.totals), JSON.stringify(r.feeds), JSON.stringify(r.log.slice(-300)), r.network_error ?? null]);
     o.onResult?.(r);
   } catch (e) {
     await db.query(`UPDATE im_runs SET status = 'failed', finished_at = now(), error = $2 WHERE id = $1`, [run.id, (e as Error).message.slice(0, 500)]);
@@ -470,6 +500,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     if (!r) throw new Error('The run did not finish: see the run in the admin panel (Bias Reports → Incident Map).');
     const t = r.totals;
     console.log(`AI Incident Map monthly check${dryRun ? ' (dry run: nothing was written)' : ''}: ${r.status}`);
+    if (r.network_error) console.log(`  Stopped: ${r.network_error}.`);
     console.log(`  Intake: ${t.feeds_ok} of ${t.feeds} feeds read, ${t.items_read} items, ${t.items_matched} match the keywords, ${t.candidates_new} new candidates${dryRun ? ' would be added' : ''} (${t.candidates_waiting} waiting for a person).`);
     for (const f of r.feeds) console.log(f.status === 'ok' ? `    ${f.feed_id}: ${f.items} items, ${f.matched} matched, ${f.new_candidates} new` : `    ${f.feed_id}: FAILED: ${f.error}`);
     console.log(`  Links: ${t.links_checked} source addresses checked (published cases, and never-checked addresses of cases in review); ${t.links_ok} open, ${t.links_broken} do not open, ${t.links_unknown} could not be judged; ${t.cases_dead_primary_source} cases with a dead first source.`);

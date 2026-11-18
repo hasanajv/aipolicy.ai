@@ -13,7 +13,7 @@ export const noMailService = (cfg: Pick<Config, 'env' | 'mail'>) => cfg.env === 
 export const NO_MAIL_MESSAGE = 'Not sent: no e-mail service is set up on the server yet (SMTP_URL, launch checklist phase 6). The edition stays approved; schedule it again once e-mail works.';
 
 /** Due on the configured weekday at or after the preparation time, once per reporting period. */
-export async function weeklyPrepareDue(db: Db, now = new Date()) {
+async function weeklyPrepareDue(db: Db, now = new Date()) {
   const s = await weeklySettings(db);
   const [h, m] = s.schedule.prepareAt.split(':').map(Number);
   if (now.getUTCDay() !== s.schedule.weekday || now.getUTCHours() * 60 + now.getUTCMinutes() < h! * 60 + m!) return null;

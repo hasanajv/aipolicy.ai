@@ -20,12 +20,12 @@ import { KINDS, SUBTYPES, LEGAL_STATUSES, POLICY_STATUSES, CONSULTATION_STATUSES
   CRAWL_METHODS, SECTORS, THEMES, statusesFor, type Kind } from './taxonomy.js';
 
 export type Scope = 'public' | 'internal';
-export const METHODOLOGY_VERSION = 'Hub methodology 1.0 (taxonomy.ts) + research snapshot codebook 2026-11 v1.0.0';
+const METHODOLOGY_VERSION = 'Hub methodology 1.0 (taxonomy.ts) + research snapshot codebook 2026-11 v1.0.0';
 export const AWAITING = 'awaiting verification';
 export const NOT_VERIFIED = 'not yet verified';
 export const NOT_ASSESSED = 'Not assessed';
 
-export interface Column { key: string; header: string; desc: string; width?: number; link?: boolean; internal?: boolean }
+interface Column { key: string; header: string; desc: string; width?: number; link?: boolean; internal?: boolean }
 export interface SheetDef { name: string; about: string; columns: Column[]; rows: Record<string, unknown>[] }
 export interface RunRef { id: string; period: string | null; label?: string; started_at: string | Date | null; finished_at: string | Date | null }
 export interface Coverage {
@@ -223,7 +223,7 @@ async function latestDecisions(db: Db) {
   return new Map<string, any>(rows.map((r) => [r.subject_id, r]));
 }
 
-export function loadCodebook(dir = ORIGINAL_DIR): any[] {
+function loadCodebook(dir = ORIGINAL_DIR): any[] {
   try { const j = JSON.parse(fs.readFileSync(path.join(dir, 'codebook.json'), 'utf8')); return Array.isArray(j) ? j : []; } catch { return []; }
 }
 

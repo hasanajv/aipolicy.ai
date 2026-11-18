@@ -4,6 +4,7 @@ import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, Field, toast, errText, ago, fmtDateTime, fmtDate } from '../ui.jsx';
 
 const RUN = { queued: ['info', 'Queued'], running: ['work', 'Running'], paused: ['work', 'Paused'], completed: ['ok', 'Completed'], partial: ['new', 'Partial'], failed: ['bad', 'Failed'], cancelled: ['off', 'Cancelled'] };
+const DL_NAMES = { intel: 'Global AI Law & Standards Database', algorithms: 'Global Algorithm Register', incidents: 'AI Incident Map' };
 const num = (n) => (typeof n === 'number' ? n.toLocaleString('en-GB') : n ?? '—');
 const n = (v, one, many) => `${num(v ?? 0)} ${(v ?? 0) === 1 ? one : many}`;
 const result = (key, s = {}) => key === 'register' ? `${n(s.ok, 'source', 'sources')} refreshed, ${num(s.failed ?? 0)} failed · ${num(s.new ?? 0)} new, ${num(s.changed ?? 0)} changed, ${num(s.withdrawn ?? 0)} withdrawn`
@@ -69,6 +70,14 @@ export default function Databases() {
             <div class="row" style="margin-top:auto; padding-top:4px"><Button variant="primary" disabled={x.running || x.imported === false} onClick={() => setConfirm(x)}>{x.running ? 'Running or queued' : 'Run now'}</Button><a class="btn btn--secondary" href={x.href}>Open its page</a></div>
           </div>
         </section>); })}</div>
+
+      {d.downloads && <section class="card" data-downloads><div class="card__head"><h2>Downloads in the last {d.downloads.days} days</h2></div>
+        <div class="card__pad">
+          <p class="muted" style="margin:0 0 10px; font-size:13px">CSV, JSON and Excel files of the three databases need a free reader account. Counts only: who downloaded what is not shown here. {num(d.downloads.total)} downloads by {n(d.downloads.readers, 'reader', 'readers')}.</p>
+          {d.downloads.rows.length ? <table class="t"><thead><tr><th scope="col">Database</th><th scope="col">Format</th><th scope="col" style="text-align:right">Downloads</th><th scope="col" style="text-align:right">Readers</th></tr></thead>
+            <tbody>{d.downloads.rows.map((r) => <tr><td>{DL_NAMES[r.database] ?? r.database}</td><td>{r.format.toUpperCase()}</td><td style="text-align:right">{num(r.n)}</td><td style="text-align:right">{num(r.readers)}</td></tr>)}</tbody></table>
+            : <p style="margin:0">No downloads yet.</p>}
+        </div></section>}
 
       <Dialog open={!!confirm} title={confirm ? `Run now: ${confirm.name}?` : ''} onClose={() => setConfirm(null)}
         footer={<><Button variant="ghost" onClick={() => setConfirm(null)}>Cancel</Button><Button variant="primary" loading={busy} onClick={run}>Queue it</Button></>}>

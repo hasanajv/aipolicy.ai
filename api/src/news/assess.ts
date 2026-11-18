@@ -16,7 +16,7 @@ import { storyItems, regionsOf, tokens } from './stages.js';
 
 const SENSITIVITY = ['legal', 'political', 'allegation', 'conflicting', 'health', 'security'] as const;
 const dim = z.number().min(0).max(10);
-export const assessmentSchema = (categories: string[], tags: string[]) => z.object({
+const assessmentSchema = (categories: string[], tags: string[]) => z.object({
   assessments: z.array(z.object({
     id: z.string(),
     is_news: z.boolean(),
@@ -104,7 +104,7 @@ export async function assessStories(db: Db, ai: Ai, s: NewsSettings, opts: { ids
 
 // ------------------------------------------------------------------ selection
 const CONF = { high: 3, medium: 2, low: 1 } as const;
-export interface Pick { id: string; score: number; category: string | null; countries: string[]; regions: string[]; orgs: string[]; commercial: boolean; breaking: boolean; headline: string }
+interface Pick { id: string; score: number; category: string | null; countries: string[]; regions: string[]; orgs: string[]; commercial: boolean; breaking: boolean; headline: string }
 
 /** Choose from `cands` (best first) given what is already chosen today. Pure function: the rules in one place. */
 export function choose(cands: Pick[], already: Pick[], s: NewsSettings) {

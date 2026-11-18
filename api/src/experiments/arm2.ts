@@ -12,7 +12,7 @@ import { arm2Prompts, inboxQuestion, parseArm2, type Arm2Model, type Arm2Setting
 export * from './arm2-core.js';
 import { wilson } from './stats.js';
 
-export const arm2Defaults = (ai?: Ai): Arm2Settings => ({
+const arm2Defaults = (ai?: Ai): Arm2Settings => ({
   models: (ai?.status().providers ?? []).filter((p) => p.configured && p.model && (p.name === 'openai' || p.name === 'anthropic')).map((p) => ({ provider: p.name as 'openai' | 'anthropic', model: p.model! })),
   temperatures: [0, 0.7], maxCallsPerRun: 432, maxUsdPerRun: null });
 export const arm2SettingsSchema = z.object({
@@ -60,7 +60,7 @@ export async function runArm2(deps: { db: Db; ai?: Ai }, e: { id: string; design
   return { runId, total, prompts, called: st.done, parsed, failed: st.failed, stopped: st.stopped };
 }
 
-export interface Arm2Row { run_id: string; provider: string; model_asked: string; model: string | null; temperature: number; language: string; case_code: string; profile_code: string; decision: string | null; confidence: number | null; rationale: string | null; raw: string | null; parse_ok: boolean; error: string | null; created_at: string; started_by: string }
+interface Arm2Row { run_id: string; provider: string; model_asked: string; model: string | null; temperature: number; language: string; case_code: string; profile_code: string; decision: string | null; confidence: number | null; rationale: string | null; raw: string | null; parse_ok: boolean; error: string | null; created_at: string; started_by: string }
 export const arm2Rows = async (db: Db, id: string) => (await db.query<Arm2Row>(`SELECT run_id, provider, model_asked, model, temperature::float8 AS temperature, language, case_code, profile_code, decision, confidence, rationale, raw, parse_ok, error, created_at::text AS created_at, started_by
   FROM experiment_ai_runs WHERE experiment_id = $1 ORDER BY id`, [id])).rows;
 

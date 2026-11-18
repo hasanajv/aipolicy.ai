@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'preact/hooks';
 import { api, saveBlob, toast, errText, Button, useLoad, PageHeader, Loading, Empty, Pager, Search, StatusPill, Severity, fmtDate, useDebounced, Icon } from '../ui.jsx';
 
-export const QUEUE_VIEWS = [
+const QUEUE_VIEWS = [
   { id: 'triage', label: 'Needs a first look', help: 'New reports nobody has opened a step on yet.' },
   { id: 'high', label: 'High priority', help: 'Open reports with priority 7 or more: serious, ongoing, safety or legal harm, evidence.' },
   { id: 'waiting', label: 'Waiting for our reply', help: 'The reporter wrote to us and nobody has read it yet.' },

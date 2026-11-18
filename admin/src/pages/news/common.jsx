@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { ERRORS, Icon } from '../../ui.jsx';
 
-export const base = '/news';
 export const href = (sub, q) => `#/aipolicy-news${sub ? `/${sub}` : ''}${q ? `?${new URLSearchParams(q)}` : ''}`;
 
 export const STATUS = {

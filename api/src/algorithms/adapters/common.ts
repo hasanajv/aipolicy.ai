@@ -5,7 +5,7 @@ import { SPEC_FIELDS } from '../constants.js';
 import * as derive from '../derive.js';
 
 export type Row = Record<string, string | null | undefined>;
-export const sha1 = (s: string) => crypto.createHash('sha1').update(s, 'utf8').digest('hex');
+const sha1 = (s: string) => crypto.createHash('sha1').update(s, 'utf8').digest('hex');
 export const isoSeconds = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 /** Decode a downloaded file as UTF-8, without a byte-order mark. */
 export const utf8 = (b: Buffer) => { const s = b.toString('utf8'); return s.charCodeAt(0) === 0xfeff ? s.slice(1) : s; };
@@ -70,8 +70,6 @@ export function clip(s: string | null | undefined, n = 4000): [string | null, bo
 export const labelled = (pairs: [string, string | null | undefined][]) => { const out = pairs.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`); return out.length ? out.join('\n') : null; };
 /** 'h' + 12 hex of sha1 of the parts joined with "|" (the collectors' id for entries without one). */
 export const hid = (...parts: (string | null | undefined)[]) => 'h' + sha1(parts.map((p) => p || '').join('|')).slice(0, 12);
-/** 16 hex of sha1 of the parts joined with "|" (Europe collectors). */
-export const stableHash = (...parts: (string | null | undefined)[]) => sha1(parts.map((p) => p || '').join('|')).slice(0, 16);
 
 // HTML entities: numeric ones and the named ones that occur in the registers' HTML.
 const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', euro: '€', eacute: 'é', egrave: 'è', ecirc: 'ê', euml: 'ë', aacute: 'á', agrave: 'à', acirc: 'â', auml: 'ä', aring: 'å',
@@ -79,7 +77,7 @@ const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', a
   Eacute: 'É', Egrave: 'È', Aacute: 'Á', Agrave: 'À', Auml: 'Ä', Aring: 'Å', Ouml: 'Ö', Oslash: 'Ø', Uuml: 'Ü', Ccedil: 'Ç', Ntilde: 'Ñ', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
   hellip: '…', bull: '•', middot: '·', laquo: '«', raquo: '»', copy: '©', reg: '®', trade: '™', deg: '°', pound: '£', sect: '§', times: '×', frac12: '½', shy: '­', zwnj: '‌', zwj: '‍', rarr: '→', larr: '←',
   iexcl: '¡', iquest: '¿', ordm: 'º', ordf: 'ª', sup2: '²', sup3: '³', micro: 'µ', para: '¶', plusmn: '±', atilde: 'ã', otilde: 'õ', Atilde: 'Ã', Otilde: 'Õ', yacute: 'ý', aelig: 'æ', AElig: 'Æ', oelig: 'œ', OElig: 'Œ' };
-export function unescapeHtml(s: string): string {
+function unescapeHtml(s: string): string {
   return s.replace(/&(#x[0-9a-fA-F]+|#\d+|[A-Za-z][A-Za-z0-9]*);?/g, (m, e: string) => {
     if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); try { return String.fromCodePoint(n); } catch { return m; } }
     return Object.prototype.hasOwnProperty.call(NAMED, e) && m.endsWith(';') ? NAMED[e]! : m;
@@ -121,7 +119,7 @@ const REVIEWED_ORG = new Set(['accounts.receivable@cqc.org.uk', 'risk.strat@nhs.
   'strategic.surveillance@foodgov.onmicrosoft.com', 'smart.cambridge@cambridgeshire.gov.uk', 'nhsbsa.pecs@nhsbsa.nhs.uk', 'kasko.oppimisteknologiat@hel.fi', 'brand.events@hel.fi', 'sotepe.sotebot.hester@hel.fi',
   'talpa.asiakaspalvelu@hel.fi']);
 const REVIEWED_PERSONAL = new Set(['greenhamp@ealing.gov.uk', 'squiresm@ealing.gov.uk', 'guy.schnidrig@blv.admin.ch', 'david.mcnabb2@gov.scot']);
-export function looksPersonalEmail(addr: string): boolean {
+function looksPersonalEmail(addr: string): boolean {
   const a = addr.toLowerCase();
   if (REVIEWED_ORG.has(a)) return false;
   if (REVIEWED_PERSONAL.has(a)) return true;

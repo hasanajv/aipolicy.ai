@@ -122,7 +122,13 @@ the rules described below.
 ### Study files, plan and launch checklist
 
 - **Study file:** `api/data/studies/*.json` holds a complete study. `npm run lab:import-study -- <file> [--by Name]` creates
-  it as a draft if its slug is new; otherwise it reports *already exists*. It never overwrites, launches or deletes.
+  it as a draft if its slug is new; otherwise it reports *already exists*. It never launches or deletes, and it never
+  overwrites unless asked: `npm run lab:import-study -- <file> --update-draft` replaces an existing study with the file
+  **only while it is still a draft with no responses at all** (pilot or real): texts, design and translations are
+  replaced, the launch checklist starts again as not done, and the history notes *Draft replaced from the study file*.
+  Edits made to that draft in the admin panel are lost. A study that was submitted, approved or launched, or that has a
+  response, is refused and left unchanged. Use it to refresh an outdated draft (for example a Module 2 draft imported
+  before the translations existed).
   `npm run lab:sync-study` regenerates the bundled template from the JSON.
 - **Plan** (`PUT /:id/plan`, any time before closing, logged): scientific title, who can take part, duration text, planned
   soft-launch / full-launch / close dates, *announce as upcoming*. **Dates are plans: nothing is scheduled.**

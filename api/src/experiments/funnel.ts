@@ -3,7 +3,7 @@
 import { normalise } from './profile.js';
 import type { Design } from './design.js';
 
-export interface FunnelScreen { screen: string; label: string; conditional?: boolean }
+interface FunnelScreen { screen: string; label: string; conditional?: boolean }
 
 /** Consent → agreed → every question screen (each task of a choice game is its own screen) → submitted. */
 export function funnelScreens(raw: Design): FunnelScreen[] {

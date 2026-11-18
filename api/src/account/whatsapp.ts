@@ -1,0 +1,67 @@
+// Sends the one-time sign-in code through WhatsApp: the WhatsApp Business Platform Cloud API (Meta Graph API).
+//
+//   POST https://graph.facebook.com/{version}/{phone-number-id}/messages      Authorization: Bearer {access token}
+//   { messaging_product: "whatsapp", recipient_type: "individual", to: "<number>", type: "template",
+//     template: { name, language: { code }, components: [
+//       { type: "body",   parameters: [{ type: "text", text: "<code>" }] },
+//       { type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: "<code>" }] } ] } }
+//
+// The template must be an approved AUTHENTICATION-category template with a copy-code (or one-tap) button: Meta fixes
+// its text ("<code> is your verification code."), and the code is passed both as the body parameter and as the
+// button parameter. A new conversation with a person can only be opened with an approved template, so a plain text
+// message cannot be used for codes.
+//
+// NOT TESTED AGAINST META: this was written from the published request format without access to a Meta account or
+// to the documentation at the time of writing (see docs/LAUNCH-CHECKLIST.md, "WhatsApp sign-in"). Test it with the
+// real account before announcing it.
+//
+// Nothing here logs a number, a code or the access token.
+import type { Config } from '../config.js';
+
+/** `recipient`: the number cannot receive WhatsApp messages. `unavailable`: anything else (configuration, Meta, network). */
+export class WhatsAppError extends Error {
+  constructor(public kind: 'recipient' | 'unavailable', public code?: number) { super(`whatsapp_${kind}`); this.name = 'WhatsAppError'; }
+}
+/** Sends `code` to `to` (E.164, with the leading "+"). Throws WhatsAppError. */
+export type WhatsAppSender = (to: string, code: string) => Promise<void>;
+
+// Graph API error codes that mean "this recipient cannot be reached on WhatsApp" rather than "we are misconfigured":
+// 131026 message undeliverable (among the causes: the number is not on WhatsApp), 131030 recipient not in the allowed
+// list (a Meta test number may only write to registered recipients), 131021 recipient is the sender itself.
+const RECIPIENT_ERRORS = new Set([131026, 131030, 131021]);
+
+export function metaSender(cfg: NonNullable<Config['whatsapp']['meta']>, fetcher: typeof fetch = fetch): WhatsAppSender {
+  const url = `https://graph.facebook.com/${cfg.apiVersion}/${encodeURIComponent(cfg.phoneNumberId)}/messages`;
+  return async (to, code) => {
+    const body = {
+      messaging_product: 'whatsapp', recipient_type: 'individual', to: to.replace(/^\+/, ''), type: 'template',
+      template: { name: cfg.templateName, language: { code: cfg.templateLang }, components: [
+        { type: 'body', parameters: [{ type: 'text', text: code }] },
+        { type: 'button', sub_type: 'url', index: '0', parameters: [{ type: 'text', text: code }] },
+      ] },
+    };
+    let res: Response;
+    try {
+      res = await fetcher(url, { method: 'POST', headers: { Authorization: `Bearer ${cfg.accessToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15_000) });
+    } catch { throw new WhatsAppError('unavailable'); }
+    if (res.ok) return;
+    const err = (await res.json().catch(() => null) as { error?: { code?: number } } | null)?.error;
+    const code_ = typeof err?.code === 'number' ? err.code : undefined;
+    // Only Meta's numeric code is kept: its message can repeat the number.
+    console.error(`[whatsapp] send refused: HTTP ${res.status}${code_ ? `, Meta error ${code_}` : ''}`);
+    throw new WhatsAppError(code_ !== undefined && RECIPIENT_ERRORS.has(code_) ? 'recipient' : 'unavailable', code_);
+  };
+}
+
+/**
+ * The sender for this server, or null when WhatsApp sign-in is not switched on.
+ *   * WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID and WHATSAPP_TEMPLATE_NAME set: Meta.
+ *   * Development only (never production), with WHATSAPP_DEV_CODES=1: nothing is sent; the code is printed to the
+ *     server's console, as the development mailer prints sign-in links.
+ */
+export function createWhatsApp(cfg: Config['whatsapp'], env: Config['env']): WhatsAppSender | null {
+  if (cfg.meta) return metaSender(cfg.meta);
+  // The number is shown only by its last two digits, so that even a development log holds no full number.
+  if (cfg.devCodes && env === 'development') return async (to, code) => { console.log(`[whatsapp:dev] to=…${to.slice(-2)} code=${code}`); };
+  return null;
+}

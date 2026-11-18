@@ -10,7 +10,7 @@ const q = (a: string[]) => a.map((s) => `'${s}'`).join(',');
 const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
 
 /** The SQL behind each indicator: one place, also quoted on the methodology page. */
-export const INDICATORS: Record<string, { label: string; rule: string; sql: string }> = {
+const INDICATORS: Record<string, { label: string; rule: string; sql: string }> = {
   ai_law: { label: 'Dedicated AI legislation', rule: 'A published legal record that is AI-specific, is a law, regulation, decree or executive order, and is at least adopted (adopted, published, in force, partially or fully applicable, amended).',
     sql: `r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND r.subtype IN ('law','regulation','decree','executive_order') AND r.status IN (${q(ADOPTED)})` },
   strategy: { label: 'National AI strategy', rule: 'A published policy record of type national AI strategy or national AI action plan that is adopted, being implemented or completed.',
@@ -26,7 +26,7 @@ export const INDICATORS: Record<string, { label: string; rule: string; sql: stri
   enforcement: { label: 'Implementing or enforcing AI legislation', rule: 'An AI-specific legal record that is in force, partially or fully applicable or amended; or a published enforcement action or court decision on AI.',
     sql: `((r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND r.status IN (${q(APPLIES)})) OR r.kind IN ('enforcement','court'))` },
 };
-export const INSTITUTION_RULE = 'A published institution record of type AI regulatory authority or national AI office.';
+const INSTITUTION_RULE = 'A published institution record of type AI regulatory authority or national AI office.';
 
 export const STAGES: Record<string, { label: string; rule: string; order: number }> = {
   no_verified_information: { order: 0, label: 'No verified information yet', rule: 'Nothing about this country has been verified and published yet. This is not a finding that it has no AI governance.' },
@@ -35,9 +35,9 @@ export const STAGES: Record<string, { label: string; rule: string; order: number
   ai_law_adopted: { order: 3, label: 'AI law adopted, not yet applicable', rule: 'An AI-specific law or regulation is adopted or published but not yet in force or applicable.' },
   ai_law_applicable: { order: 4, label: 'AI law in force or applicable', rule: 'An AI-specific law or regulation is in force, partially or fully applicable, or amended.' },
 };
-export const STAGE_NOTE = 'Stages describe where a country\'s formal AI-specific legislation stands. They are not a ranking and not a judgement of quality: a country may govern AI well through other laws, institutions or courts. EU member states are shown with the EU\'s own stage as "EU law applies", separately from national legislation.';
+const STAGE_NOTE = 'Stages describe where a country\'s formal AI-specific legislation stands. They are not a ranking and not a judgement of quality: a country may govern AI well through other laws, institutions or courts. EU member states are shown with the EU\'s own stage as "EU law applies", separately from national legislation.';
 
-export const COVERAGE_RULE = { sources: 'Official sources monitored: 0 → 0, 1 → 10, 2 → 20, 3 or more → 30 points.', activity: 'Documents retrieved in the last 90 days: 2 points each, up to 20.', verified: 'Verified, published records: 6 points each, up to 30.', recency: 'Last verification within 30 days → 20, within 90 → 12, within a year → 6, older or never → 0.', note: 'Coverage measures how well we research a country, never how much regulation it has. A low score means "we know less", not "it does less".' };
+const COVERAGE_RULE = { sources: 'Official sources monitored: 0 → 0, 1 → 10, 2 → 20, 3 or more → 30 points.', activity: 'Documents retrieved in the last 90 days: 2 points each, up to 20.', verified: 'Verified, published records: 6 points each, up to 30.', recency: 'Last verification within 30 days → 20, within 90 → 12, within a year → 6, older or never → 0.', note: 'Coverage measures how well we research a country, never how much regulation it has. A low score means "we know less", not "it does less".' };
 
 async function rowsBy(db: Db, sql: string): Promise<Map<string, number>> {
   const rows = (await db.query<{ country: string; n: number }>(`SELECT r.country, count(*)::int AS n FROM intel_records r WHERE ${PUB} AND r.country IS NOT NULL AND ${sql} GROUP BY r.country`)).rows;
@@ -140,7 +140,7 @@ export async function snapshotCoverage(db: Db) {
 
 // ---------------------------------------------------------------- comparison
 const TRI = ['f_risk_based', 'f_transparency', 'f_human_oversight', 'f_data_governance', 'f_accountability', 'f_rights', 'f_penalties', 'f_public_sector', 'f_sandbox'] as const;
-export const COMPARE_DIMENSIONS: Record<string, string> = {
+const COMPARE_DIMENSIONS: Record<string, string> = {
   ai_law: 'AI-specific legislation', model: 'Regulatory model', strategy: 'National AI strategy', institutions: 'Institutional architecture', stage: 'Development stage of AI legislation',
   implementation: 'Implementation progress', enforcement: 'Enforcement', f_rights: 'Fundamental rights protections', f_transparency: 'Transparency requirements', f_human_oversight: 'Human oversight',
   f_risk_based: 'Risk-based regulation', f_public_sector: 'Public-sector AI governance', f_sandbox: 'Regulatory sandbox', f_penalties: 'Penalties', commitments: 'International commitments', sectors: 'Sectoral approaches',

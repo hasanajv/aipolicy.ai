@@ -5,7 +5,7 @@ import { Row, newRow, stripHtml, clip, cleanContactEU, isoSeconds, strip, cp, py
 import * as derive from '../derive.js';
 
 const SID = 'nl-algoritmeregister';
-export const NL_URL = 'https://algoritmes.overheid.nl/api/downloads/site-data/json';
+const NL_URL = 'https://algoritmes.overheid.nl/api/downloads/site-data/json';
 // Register van Overheidsorganisaties type (organisation_details.roo_type) → [type of body, level]
 const ROO: Record<string, [string | null, string]> = {
   Gemeente: ['municipality', 'local'], Provincie: ['regional_government', 'regional'], Waterschap: ['other', 'regional'], 'Regionaal samenwerkingsorgaan': ['other', 'regional'],
@@ -19,7 +19,7 @@ const DATE = /^\d{4}(-\d{2}){0,2}$/;
 const join = (xs: (string | null | undefined)[], sep = ' ') => xs.filter(Boolean).join(sep);
 const grouping = (list: any[] | null | undefined) => (list ?? []).filter((g) => strip(g.title ?? '')).map((g) => strip(g.title) + (strip(g.link ?? '') ? ` (${strip(g.link)})` : ''));
 
-export function mapNl(d: any, retrieved: string): { rows: Row[]; unmapped: string[] } {
+function mapNl(d: any, retrieved: string): { rows: Row[]; unmapped: string[] } {
   const orgs = new Map<string, any>((d.organisation_details ?? []).map((o: any) => [o.org_id, o]));
   const rows: Row[] = [], unmapped = new Set<string>();
   for (const a of d.algoritme_versions ?? []) {

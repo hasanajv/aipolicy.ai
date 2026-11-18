@@ -23,13 +23,20 @@ import { hubDatasetRoutes } from './routes/hub-dataset.js';
 import { algorithmRoutes } from './routes/algorithms.js';
 import { incidentRoutes } from './routes/incidents.js';
 import { accountRoutes } from './routes/account.js';
+import { DOWNLOADS, requireReader } from './account/downloads.js';
+import { healthHandler } from './health.js';
 import { searchRoutes } from './routes/search.js';
+import { datasetRoutes } from './routes/datasets.js';
+import { sourceRoutes } from './routes/sources.js';
 import { adminApi } from './admin/routes.js';
 import { adminUi } from './admin/static.js';
 import type { Fetcher } from './news/ingest.js';
 import type { Ai } from './ai/llm.js';
+import type { WhatsAppSender } from './account/whatsapp.js';
 
-export interface Deps { cfg: Config; db: Db; mail: Mailer; captcha: CaptchaVerifier; newsFetcher?: Fetcher; ai?: Ai | null }
+export interface Deps { cfg: Config; db: Db; mail: Mailer; captcha: CaptchaVerifier; newsFetcher?: Fetcher; ai?: Ai | null;
+  /** WhatsApp code sender for reader sign-in. Left out: made from the configuration (null = not switched on). */
+  whatsapp?: WhatsAppSender | null }
 export type Env = { Variables: { clientKey: string } };
 
 export function createApp(deps: Deps) {
@@ -71,11 +78,14 @@ export function createApp(deps: Deps) {
     c.header('X-Robots-Tag', 'noindex, nofollow');
     await next();
   });
-  app.use('/admin/api/*', bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) }));
+  // One exception to the small-body rule: ethics-approval documents of a study (M7.1, admin/lab-gates.ts), up to 10 MB.
+  const adminBody = bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
+  const ethicsUpload = bodyLimit({ maxSize: 10 * 1024 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
+  app.use('/admin/api/*', (c, next) => (c.req.method === 'POST' && /^\/admin\/api\/experiments\/[0-9a-f-]{36}\/ethics\/\d+\/documents$/i.test(c.req.path) ? ethicsUpload : adminBody)(c, next));
   app.route('/admin/api', adminApi(deps));
   if (deps.cfg.adminUiDir) app.route('/admin', adminUi(deps.cfg.adminUiDir));
 
-  app.get('/v1/health', (c) => c.json({ ok: true }));
+  app.get('/v1/health', healthHandler(deps.db));   // checks the database too (QA F15)
   app.route('/v1/reports', reportRoutes(deps));
   app.route('/v1/subscriptions', subscriptionRoutes(deps));
   app.route('/v1/contact', contactRoutes(deps));
@@ -87,12 +97,16 @@ export function createApp(deps: Deps) {
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));
   app.route('/v1/hub', hubRoutes(deps));
+  // Bulk data files (CSV, JSON, Excel) need a free reader account; everything else below stays public.
+  for (const path of Object.keys(DOWNLOADS)) app.use(path, requireReader(deps));
   app.route('/v1/intel/dataset', hubDatasetRoutes(deps));
   app.route('/v1/intel', intelRoutes(deps));
   app.route('/v1/algorithms', algorithmRoutes(deps));   // the Hub's second database: the Global Algorithm Register
   app.route('/v1/incidents', incidentRoutes(deps));     // the Bias Registry's database: the AI Incident Map (published cases only)
   app.route('/v1/account', accountRoutes(deps));
   app.route('/v1/search', searchRoutes(deps));
+  app.route('/v1/datasets', datasetRoutes(deps));     // dataset metadata (M1.4)
+  app.route('/v1/sources', sourceRoutes(deps));       // central source registry, public fields only (M1.5)
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {

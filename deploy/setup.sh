@@ -69,6 +69,12 @@ CAPTCHA_PROVIDER=none
 SMTP_URL=
 MAIL_FROM='$MAIL_FROM_DEFAULT'
 CONTACT_INBOX=info@$SITE
+# WhatsApp sign-in for reader accounts (optional): fill in after the Meta set-up in docs/LAUNCH-CHECKLIST.md,
+# then run: bash deploy/update.sh. Empty: only e-mail sign-in is offered.
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_TEMPLATE_NAME=
+WHATSAPP_TEMPLATE_LANG=en
 AI_ENABLED=1
 AI_START_PAUSED=1
 AI_PROVIDER_ORDER=openai,anthropic

@@ -137,19 +137,3 @@ export function developerType(text: Text, hasExternalName?: boolean | null): str
   return 'not_stated';
 }
 
-export function functionFromLabel(label: Text): Coded | null {
-  for (const lab of labels(label)) { const code = map(D.SRC_FUNCTION_MAP as Record<string, string | null>, lab); if (code) return [code, 'source_field']; }
-  return null;
-}
-export function technologyFromLabel(label: Text): Coded | null {
-  for (const lab of labels(label)) { const code = map(D.SRC_TECHNOLOGY_MAP as Record<string, string | null>, lab); if (code) return [code, 'source_field']; }
-  return null;
-}
-export function technologyFromLabelSet(labs: (string | null | undefined)[] | null | undefined): Coded | null {
-  const fired = new Set<string>();
-  for (const lab of labs ?? []) { const code = map(D.SRC_TECHNOLOGY_MAP as Record<string, string | null>, normText(lab).trim()); if (code) fired.add(code); }
-  if (!fired.size) return null;
-  if (fired.has('rule_based') && [...fired].some((c) => LEARNING.has(c))) return ['mixed', 'source_field'];
-  for (const c of D.TECHNOLOGY_PRECEDENCE) if (fired.has(c)) return [c, 'source_field'];
-  return null;
-}

@@ -132,6 +132,12 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 .is-app .site-header__actions .icon-btn { width:38px !important; height:38px !important; background:#FFFFFF; }
 .is-app .site-header__bar { padding:12px 20px !important; }
 .is-app .site-header__logo svg, .is-app .site-header__logo img { max-height:34px; width:auto; }
+/* App back button (every page that is not the first page of a tab): left of the logo, 44 px target. */
+.app-back { display:flex; align-items:center; justify-content:center; flex:none; width:44px; height:44px; margin:-3px -8px -3px -12px; border-radius:50%; color:#161A22; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.app-back:active { background:#EFEAE0; }
+.app-back:focus-visible { outline:3px solid #B23B2E; outline-offset:-3px; }
+.is-app .app-back + .site-header__logo { margin-right:auto; }
+.is-app .site-header__bar { gap:14px !important; }
 
 /* App-only screens (My reports, More) */
   .app-screen { max-width:640px; margin:0 auto; padding:4px 20px 40px; }
@@ -166,3 +172,7 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 .nl-subscribe::after { content:''; position:absolute; inset:-5px 0; }
 .np-signup__form .np-btn--ink { background:#B23B2E; border-color:#B23B2E; color:#F6F3EC; }
 .np-signup__form .np-btn--ink:hover { background:#8E2E24; border-color:#8E2E24; }
+
+/* Justified running text (class set by a small script on real paragraphs only). */
+.tj { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; overflow-wrap: break-word; }
+@media (max-width: 420px) { .tj { hyphenate-limit-chars: 6 3 2; } }

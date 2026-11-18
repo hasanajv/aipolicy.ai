@@ -103,9 +103,11 @@ export default function Automation() {
   </>;
 }
 
-/** The owner's master switch for AI spending: pause everything, or set one daily ceiling for all AI use. */
+/** The owner's master switch for AI spending: pause everything, or set a daily and a monthly ceiling for all AI use. */
 function AiControl({ control, reload }) {
   const [limit, setLimit] = useState(control.dailyUsd == null ? '' : String(control.dailyUsd));
+  const [month, setMonth] = useState(control.monthlyUsd == null ? '' : String(control.monthlyUsd));
+  const [ask, setAsk] = useState(control.askPerDay == null ? '' : String(control.askPerDay));
   const [busy, setBusy] = useState(false);
   const save = async (next) => {
     setBusy(true);
@@ -116,10 +118,13 @@ function AiControl({ control, reload }) {
     reload();
   };
   const dailyUsd = limit.trim() === '' ? null : Math.max(0, Number(limit) || 0);
+  const monthlyUsd = month.trim() === '' ? null : Math.max(0, Number(month) || 0);
+  const askPerDay = ask.trim() === '' ? null : Math.max(0, Math.floor(Number(ask) || 0));
+  const limits = { dailyUsd, monthlyUsd, askPerDay };
   return (
     <section class="card" style={`border-left:4px solid ${control.paused ? '#B23B2E' : '#2F5D62'}`}>
       <div class="card__head"><h2>{control.paused ? 'AI is paused: nothing is being spent' : 'AI is on'}</h2>
-        <Button variant={control.paused ? 'primary' : 'ghost'} disabled={busy} onClick={() => save({ paused: !control.paused, dailyUsd })}>{control.paused ? 'Switch AI on' : 'Pause all AI'}</Button></div>
+        <Button variant={control.paused ? 'primary' : 'ghost'} disabled={busy} onClick={() => save({ paused: !control.paused, ...limits })}>{control.paused ? 'Switch AI on' : 'Pause all AI'}</Button></div>
       <div class="card__body stack">
         <p class="muted" style="margin:0">{control.paused
           ? 'While paused, no AI call is made anywhere, so there is no AI cost. The website, app, bias reports, experiments and the Intelligence Hub keep working, and sources are still read. What needs AI waits: news articles are not written, new Hub documents are not processed, and source checks use text matching only.'
@@ -127,9 +132,13 @@ function AiControl({ control, reload }) {
         <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap">
           <label class="field" style="margin:0"><span>Daily limit for all AI, in US dollars</span>
             <input type="number" min="0" max="1000" step="0.5" value={limit} onInput={(e) => setLimit(e.currentTarget.value)} placeholder="no limit" style="width:140px" /></label>
-          <Button variant="ghost" disabled={busy} onClick={() => save({ paused: control.paused, dailyUsd })}>Save limit</Button>
-          <span class="muted" style="font-size:13px">Spent today: ${Number(control.spentTodayUsd || 0).toFixed(2)}{control.dailyUsd != null ? ` of $${control.dailyUsd}` : ''}. When the limit is reached, AI stops until the next day (UTC).</span>
+          <label class="field" style="margin:0"><span>Monthly limit for all AI, in US dollars</span>
+            <input type="number" min="0" max="10000" step="1" value={month} onInput={(e) => setMonth(e.currentTarget.value)} placeholder="no limit" style="width:140px" /></label>
+          <label class="field" style="margin:0"><span>Ask questions per day (all visitors)</span>
+            <input type="number" min="0" max="100000" step="1" value={ask} onInput={(e) => setAsk(e.currentTarget.value)} placeholder={`server default (${control.askPerDayDefault ?? 300})`} style="width:170px" /></label>
+          <Button variant="ghost" disabled={busy} onClick={() => save({ paused: control.paused, ...limits })}>Save limits</Button>
         </div>
+        <p class="muted" style="margin:0; font-size:13px">Spent today: ${Number(control.spentTodayUsd || 0).toFixed(2)}{control.dailyUsd != null ? ` of $${control.dailyUsd}` : ''}. Spent this month: ${Number(control.spentMonthUsd || 0).toFixed(2)}{control.monthlyUsd != null ? ` of $${control.monthlyUsd}` : ''}. When a limit is reached, AI stops until the next day or the next month (UTC). A model without a price is never called: add its price under AIPolicy News, AI costs, Prices.</p>
       </div>
     </section>
   );

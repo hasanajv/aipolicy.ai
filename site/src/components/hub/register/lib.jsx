@@ -6,12 +6,12 @@ import { API_BASE, apiEnabled } from '../../../lib/api.js';
 import U from '../../../content/hub/ui-register.json';
 import { fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, flagOf, useSmall, fmtDate } from '../lib.js';
 
-export { U, apiEnabled, fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, useSmall, fmtDate };
+export { U, fill, num, qs, readQuery, writeQuery, useQuerySync, orderYears, useSheetDialog, safeUrl, useSmall };
 export const ROOT = '/intelligence-hub';
 export const AR = `${ROOT}/algorithm-register`;
 export const arUrl = (path) => `${API_BASE}/v1/algorithms${path}`;
 
-export async function arGet(path) {
+async function arGet(path) {
   const res = await fetch(arUrl(path), { credentials: 'omit', referrerPolicy: 'no-referrer' });
   if (!res.ok) { try { await res.body?.cancel(); } catch { /* nothing to release */ } const e = new Error(String(res.status)); e.status = res.status; throw e; }
   return res.json();

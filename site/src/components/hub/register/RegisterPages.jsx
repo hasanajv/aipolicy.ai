@@ -2,7 +2,7 @@
 // Changes and Methodology. Each reads its own endpoint of /v1/algorithms; tables scroll inside their own container.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../../../styles/hub-records.css';
-import { U, AR, useAr, useArMeta, safeUrl, fill, num, pct, pct1, pctText, longDate, readQuery, writeQuery, qs, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, kindList, isBlank, isUrl, hostOf, ArState } from './lib.jsx';
+import { U, AR, useAr, useArMeta, safeUrl, fill, num, pct, pctText, longDate, readQuery, writeQuery, qs, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, kindList, isBlank, isUrl, hostOf, ArState } from './lib.jsx';
 import { patchQuery, useQuerySync } from '../lib.js';
 import { Bars } from './RegisterDashboard.jsx';
 

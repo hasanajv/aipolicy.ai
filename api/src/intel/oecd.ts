@@ -45,7 +45,7 @@ export function parseDelimited(text: string, delim = '|'): string[][] {
 }
 
 const AI_TAGS = new Set(['artificial intelligence', 'artificial intelligence policy', 'ai strategy', 'machine learning', 'generative ai', 'trustworthy ai', 'ai ethics', 'algorithms']);
-export function isAiInitiative(r: Record<string, string>) {
+function isAiInitiative(r: Record<string, string>) {
   const tags = (r.Tags ?? '').split('¬').map((t) => t.trim().toLowerCase());
   if (tags.some((t) => AI_TAGS.has(t))) return true;
   const text = `${r.NameEnglish ?? ''} ${r.ShortDescription ?? ''}`.toLowerCase();
@@ -97,7 +97,7 @@ export async function importStip(db: Db, job: Job, fetcher: Fetcher = fetch, opt
 
 /** A for official domains, B for files an international organisation hosts (OECD), otherwise E until a person grades the source. */
 const INTL = /(^|\.)(oecd\.ai|oecd\.org|unesco\.org|un\.org|coe\.int)$/i;
-export const gradeOfLink = (l: string) => (OFFICIAL.test(domainOf(l)) && !INTL.test(domainOf(l)) ? 'A' : INTL.test(domainOf(l)) ? 'B' : 'E');
+const gradeOfLink = (l: string) => (OFFICIAL.test(domainOf(l)) && !INTL.test(domainOf(l)) ? 'A' : INTL.test(domainOf(l)) ? 'B' : 'E');
 
 // ------------------------------------------------------------------ source tiers for verification (intel/verify.ts)
 // The tier of a source comes from its host, never from what a dataset calls it:
@@ -143,7 +143,7 @@ async function queueLinks(db: Db, refId: number, country: string | null, title: 
 // responses). We page through it politely (100 per request, one request a second). Staff names and e-mails of the
 // OECD editors that the endpoint also returns are dropped and never stored.
 export const OECD_AI_API = 'https://api.oecd.ai/policy-initiatives/public';
-export const OECD_AI_FILES = 'https://api.oecd.ai/storage/';
+const OECD_AI_FILES = 'https://api.oecd.ai/storage/';
 const names = (xs: any[] | null | undefined) => (xs ?? []).map((x) => x?.name).filter(Boolean) as string[];
 const plain = (html: string | null | undefined) => html ? html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : null;
 

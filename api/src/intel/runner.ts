@@ -14,7 +14,7 @@ import { discoverCountry, promoteDomains, syncSearchSources } from './discovery.
 import { importExternal } from './oecd.js';
 import { newsCrawl, newsCycle, newsWrite, newsResearch, newsDiscover } from '../news/jobs.js';
 
-export async function runOne(db: Db, ai: Ai | null, job: Job, fetcher: Fetcher = fetch) {
+async function runOne(db: Db, ai: Ai | null, job: Job, fetcher: Fetcher = fetch) {
   try {
     let stats: any;
     switch (job.type) {

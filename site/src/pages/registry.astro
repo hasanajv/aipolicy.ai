@@ -5,6 +5,8 @@ import ArmPage from '../components/ArmPage.jsx';
 import RegistryStats from '../components/RegistryStats.jsx';
 import IncidentPanel from '../components/incident/IncidentPanel.jsx';
 import arm from '../content/arms/registry.json';
+import AppBias from '../components/AppBias.jsx';
+import { isApp } from '../lib/app-mode.js';
 import '../styles/arm-visuals.css';
 ---
 <BaseLayout title={"aipolicy Bias Registry — Report AI Bias Anonymously"} description={"A confidential registry for reporting unequal treatment or bias from AI systems, anonymous by default."} active="services">
@@ -20,6 +22,9 @@ import '../styles/arm-visuals.css';
     <section id="incident-map">
       <IncidentPanel client:load />
     </section>
+    {/* App build only (the AI Bias tab opens this page): check a report, live pulse and statistics, the documented
+        cases and the priority sectors. */}
+    {isApp && <AppBias client:load />}
   </ArmPage>
   
 
@@ -46,7 +51,7 @@ import '../styles/arm-visuals.css';
   </section>
 
   <!-- Live statistics: rendered only once the API says they are live (enough reports); nothing is shown before. -->
-  <RegistryStats client:idle />
+  {!isApp && <RegistryStats client:idle />}
 
   <section style="max-width:1440px; margin:56px auto 0; padding:0 32px 120px;">
     <div class="cta-box" style="background:#161A22; color:#F6F3EC; padding:56px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;">

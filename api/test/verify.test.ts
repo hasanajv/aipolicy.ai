@@ -347,7 +347,8 @@ describe('a run over proposals', () => {
     const id = await proposal(ctx, { urls: [OFFICIAL, 'https://down.ruritania.gov/act'] });
     const pages: Record<string, any> = { [OFFICIAL]: { status: 403 } };
     const w = web(pages);
-    const failing = (async (url: string, init: any) => { if (url.startsWith('https://down.')) throw new Error('socket hang up'); return w.fetcher(url, init); }) as any;
+    // The server answers with an error (a socket that fails is a network failure instead: see "QA F2" below).
+    const failing = (async (url: string, init: any) => { if (url.startsWith('https://down.')) return new Response('', { status: 500 }); return w.fetcher(url, init); }) as any;
     const r1 = await run(ctx, ai, failing, dir);
     expect(r1.status).toBe('completed');
     expect((await row(ctx, `SELECT access FROM intel_source_checks WHERE proposal_id = $1 ORDER BY url`, [id])).map((r) => r.access)).toEqual(['error', 'blocked_access']);
@@ -595,5 +596,62 @@ describe('rechecks after publication (pre-launch review)', () => {
     expect((await row(ctx, `SELECT outcome FROM intel_record_verifications WHERE run_id = $1 AND record_id = $2`, [started.data.id, recordId]))[0].outcome).toBe('verified_primary');
     expect((await runJob({ db: ctx.db, cfg: ctx.cfg, ai, mail: async () => {}, fetcher: w.fetcher }, 'hub-verify'))!.stats).toEqual({ waiting: 0 });
     delete process.env.HUB_STORAGE_DIR;
+  });
+});
+
+describe('QA F2: a network outage does not turn into "broken link" or "access blocked" decisions', () => {
+  it('nothing is recorded for subjects whose sources could not be reached; many unreachable hosts stop the run as failed', async () => {
+    const { setHostResolver } = await import('../src/news/web.js');
+    const { testResolver } = await import('./setup.js');
+    const ctx = await setup();
+    const dir = store();
+    // Four proposals, each on its own host; every lookup fails (DNS down).
+    for (let i = 0; i < 4; i++) await proposal(ctx, { urls: [`https://laws${i}.ruritania.gov/act`], fields: { title: `Act number ${i} (Law No. ${i}/2026)` } });
+    setHostResolver(async (h) => { throw Object.assign(new Error(`getaddrinfo ENOTFOUND ${h}`), { code: 'ENOTFOUND' }); });
+    let r: any;
+    try { r = await run(ctx, null, web({}).fetcher, dir); }
+    finally { setHostResolver(testResolver); }
+    expect(r.status).toBe('failed');
+    const runRow = (await row(ctx, `SELECT status, error FROM intel_verification_runs WHERE id = $1`, [r.id]))[0];
+    expect(runRow.error).toMatch(/^network: /);
+    expect((await row(ctx, `SELECT count(*)::int AS n FROM intel_source_checks`))[0].n).toBe(0);
+    expect((await row(ctx, `SELECT count(*)::int AS n FROM intel_record_verifications`))[0].n).toBe(0);
+    expect((await row(ctx, `SELECT count(*)::int AS n FROM intel_proposals WHERE verification_outcome IS NOT NULL`))[0].n).toBe(0);
+  });
+  it('one unreachable host: that subject is left undecided (resumable), the others are decided', async () => {
+    const ctx = await setup(), dir = store(), { ai } = honest();
+    const down = await proposal(ctx, { urls: [OFFICIAL, 'https://down.ruritania.gov/act'] });
+    const fine = await proposal(ctx, { fields: { title: 'Second Act (Law No. 13/2026)' } });
+    const w = web({ [OFFICIAL]: ACT });
+    const failing = (async (url: string, init: any) => { if (url.startsWith('https://down.')) throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNRESET' } }); return w.fetcher(url, init); }) as any;
+    const r = await run(ctx, ai, failing, dir);
+    expect(r.status).toBe('partial');
+    expect((await row(ctx, `SELECT count(*)::int AS n FROM intel_record_verifications WHERE proposal_id = $1`, [down]))[0].n).toBe(0);
+    expect((await row(ctx, `SELECT count(*)::int AS n FROM intel_source_checks WHERE proposal_id = $1`, [down]))[0].n).toBe(0);
+    expect((await row(ctx, `SELECT count(*)::int AS n FROM intel_record_verifications WHERE proposal_id = $1`, [fine]))[0].n).toBe(1);
+  });
+});
+
+describe('QA F18: approving a proposal a source contradicts needs a note', () => {
+  it('refuses without a note, accepts with one and logs it', async () => {
+    const W = { 'x-admin-request': '1' };
+    const ctx = await setup();
+    const id = await proposal(ctx);
+    await ctx.db.query(`UPDATE intel_proposals SET verification_outcome = 'contradicted' WHERE id = $1`, [id]);
+    await ctx.db.query('INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,$3,$4,false)', ['ed@aipolicy.ai', 'ed', 'editor', await hashSecret('correct horse battery')]);
+    const login = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email: 'ed@aipolicy.ai', password: 'correct horse battery' }) });
+    const cookie = (login.headers.get('set-cookie') ?? '').split(';')[0]!;
+    const approve = async (body: unknown) => { const r = await ctx.app.request(`/admin/api/intel/proposals/${id}/approve`, { method: 'POST', headers: { 'content-type': 'application/json', cookie, ...W }, body: JSON.stringify(body) }); return { status: r.status, data: await r.json() as any }; };
+    const no = await approve({ publish: true });
+    expect(no.status).toBe(400);
+    expect(no.data.error).toBe('note_required');
+    expect((await approve({ publish: true, note: '  ' })).status).toBe(400);
+    expect((await row(ctx, `SELECT status FROM intel_proposals WHERE id = $1`, [id]))[0].status).toBe('pending');
+    const yes = await approve({ publish: true, note: 'Checked the gazette myself: the source quoted is about an older draft.' });
+    expect(yes.status).toBe(200);
+    expect((await row(ctx, `SELECT status, decision_note FROM intel_proposals WHERE id = $1`, [id]))[0]).toMatchObject({ status: 'approved', decision_note: expect.stringMatching(/older draft/) });
+    const logged = (await row(ctx, `SELECT * FROM admin_audit ORDER BY id DESC LIMIT 1`))[0];
+    expect(JSON.stringify(logged)).toMatch(/contradicted/);
+    expect(JSON.stringify(logged)).toMatch(/older draft/);
   });
 });

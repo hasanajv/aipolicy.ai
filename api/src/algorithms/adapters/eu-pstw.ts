@@ -7,7 +7,7 @@ import * as derive from '../derive.js';
 
 const SID = 'eu-jrc-pstw';
 const LANDING = 'https://data.jrc.ec.europa.eu/dataset/e8e7bddd-8510-4936-9fa6-7e1b399cbd92';
-export const PSTW_URL = 'https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2026-09/pstw_dataset.csv';
+const PSTW_URL = 'https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2026-09/pstw_dataset.csv';
 const ISO: Record<string, string> = { Albania: 'AL', Andorra: 'AD', Austria: 'AT', Belgium: 'BE', 'Bosnia and Herzegovina': 'BA', Bulgaria: 'BG', Croatia: 'HR', Cyprus: 'CY', Czechia: 'CZ', Denmark: 'DK', Estonia: 'EE',
   'European Union': 'EU', Finland: 'FI', France: 'FR', Georgia: 'GE', Germany: 'DE', Greece: 'GR', Hungary: 'HU', Iceland: 'IS', Ireland: 'IE', Italy: 'IT', Latvia: 'LV', Lithuania: 'LT', Luxembourg: 'LU', Malta: 'MT',
   Moldova: 'MD', Monaco: 'MC', Netherlands: 'NL', 'North Macedonia': 'MK', Norway: 'NO', Poland: 'PL', Portugal: 'PT', Romania: 'RO', 'San Marino': 'SM', Serbia: 'RS', Slovakia: 'SK', Slovenia: 'SI', Spain: 'ES',
@@ -20,7 +20,7 @@ const COLLAB: Record<string, string> = { 'Fully internal': 'in_house', 'Private 
   'GovTech + Private corporation + Other PAs': 'external', 'Other PAs + Universities/Research organisations': 'external' };
 const has = (m: object, k: string | null): k is string => k != null && Object.prototype.hasOwnProperty.call(m, k);
 
-export function mapPstw(records: Record<string, string>[], retrieved: string): { rows: Row[]; inSource: number; skipped: Record<string, number>; unknown: string[] } {
+function mapPstw(records: Record<string, string>[], retrieved: string): { rows: Row[]; inSource: number; skipped: Record<string, number>; unknown: string[] } {
   const rows: Row[] = [], skipped: Record<string, number> = {}, unknown: string[] = [];
   const source = records.filter((a) => a['PSTW ID']);
   for (const a of source) {

@@ -85,7 +85,6 @@ function simulate(e, n, pilot) {
  */
 export function installDemoPreview(experiments) {
   if (typeof window === 'undefined') return;
-  const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const find = (key) => experiments.find((e) => e.preview_key && e.preview_key === key);
   window.__aipolicyDemoPreview = {
     start(key, version) {
@@ -396,6 +395,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     case 'publish-results':
       if (e.status !== 'closed') return bad(409, 'wrong_status');
       if (!body?.summary || body.summary.length < 20) return bad(400, 'invalid');
+      if (!e.responses.filter((r) => !r.pilot).length) return bad(409, 'no_respondents');
       Object.assign(e, { results_public: true, results_summary: body.summary, results_published_at: new Date().toISOString() }); log('published experiment results', e.title); return ok({ ok: true });
     case 'unpublish-results': e.results_public = false; log('took experiment results offline', e.title); return ok({ ok: true });
     case 'responses.csv': {

@@ -19,9 +19,9 @@ import { requireArea, audit, AREAS, type AdminEnv, type Role } from './auth.js';
 
 export const STATUSES = ['received', 'screening', 'triage', 'in_review', 'verifying', 'published', 'held', 'merged', 'rejected'] as const;
 export const NEEDS_REASON = new Set(['held', 'merged', 'rejected']);
-export const VERIFICATION = ['unverified', 'plausible', 'corroborated', 'verified', 'not_credible'] as const;
-export const AI_ROLE = ['unknown', 'likely', 'confirmed', 'not_ai'] as const;
-export const REGISTRY_FRAMEWORKS: Record<string, string> = {
+const VERIFICATION = ['unverified', 'plausible', 'corroborated', 'verified', 'not_credible'] as const;
+const AI_ROLE = ['unknown', 'likely', 'confirmed', 'not_ai'] as const;
+const REGISTRY_FRAMEWORKS: Record<string, string> = {
   eu_ai_act: 'EU AI Act', gdpr_art22: 'GDPR Art. 22 (automated decisions)', gdpr_transparency: 'GDPR Art. 13–15 (information, access)',
   eu_equality: 'EU equality directives', national_equality: 'National equality or anti-discrimination law',
   consumer: 'Consumer protection', sector: 'Sector rules (credit, insurance, health, employment)', human_rights: 'Human rights law (ECHR, ICCPR)',

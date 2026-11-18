@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import ExcelJS from 'exceljs';
 import { describe, it, expect } from 'vitest';
-import { setup } from './helpers.js';
+import { setup, ticketFor } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { validateCase, publicId } from '../src/incidents/validate.js';
 import { buildSnapshot } from '../src/incidents/build-snapshot.js';
@@ -365,6 +365,17 @@ describe('incident map: public API', () => {
     expect(wb.getWorksheet('Timeline')!.rowCount).toBe(1 + 2 + 1 + 2);
     const deployers = wb.getWorksheet('Cases')!.getColumn(16).values.map(String);
     expect(deployers).toContain(`'=Example Biometrics Inc`);
+    // Both files need a reader account: nothing without one, the same file with a download ticket.
+    for (const p of ['/v1/incidents/export.csv', '/v1/incidents/dataset']) {
+      const anon = await ctx.callAnon('GET', p);
+      expect(anon.status).toBe(401);
+      expect(await anon.json()).toEqual({ error: 'sign_in_required' });
+      const byTicket = await ctx.callAnon('GET', await ticketFor(ctx, p));
+      expect(byTicket.status).toBe(200);
+      expect(byTicket.headers.get('cache-control')).toBe('private, no-store');
+    }
+    expect((await ctx.db.query<any>(`SELECT format, count(*)::int AS n FROM reader_downloads WHERE database = 'incidents' GROUP BY 1 ORDER BY 1`)).rows).toEqual([{ format: 'csv', n: 2 }, { format: 'xlsx', n: 2 }]);
+    expect((await ctx.callAnon('GET', '/v1/incidents/cases')).status).toBe(200);   // reading stays public
   });
 });
 

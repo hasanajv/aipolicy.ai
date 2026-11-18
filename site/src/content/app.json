@@ -10,7 +10,7 @@
     {
       "id": "bias",
       "label": "AI Bias",
-      "href": "/app/ai-bias/"
+      "href": "/registry/"
     },
     {
       "id": "news",
@@ -21,7 +21,7 @@
     {
       "id": "hub",
       "label": "AI Hub",
-      "href": "/app/ai-hub/"
+      "href": "/intelligence-hub/"
     },
     {
       "id": "more",
@@ -34,83 +34,179 @@
   },
   "more": {
     "title": "More",
-    "account": "Login / Sign up",
+    "account": "Sign in / My account",
+    "search": "Search aipolicy",
     "version": "App version",
     "groups": [
       {
-        "title": "The project",
+        "title": "The four arms",
+        "links": [
+          [
+            "Bias Registry",
+            "/registry/",
+            "shield"
+          ],
+          [
+            "Research",
+            "/research/",
+            "flask"
+          ],
+          [
+            "Intelligence Hub",
+            "/intelligence-hub/",
+            "globe"
+          ],
+          [
+            "Advisory",
+            "/advisory/",
+            "compass"
+          ]
+        ]
+      },
+      {
+        "title": "Databases",
+        "links": [
+          [
+            "Global AI Law & Standards Database",
+            "/intelligence-hub/law-and-standards/",
+            "scale"
+          ],
+          [
+            "Global Algorithm Register",
+            "/intelligence-hub/algorithm-register/",
+            "grid"
+          ],
+          [
+            "AI Incident Map",
+            "/registry/incident-map/",
+            "pin"
+          ]
+        ]
+      },
+      {
+        "title": "Take part",
+        "links": [
+          [
+            "Report AI bias",
+            "/report-bias/",
+            "flag"
+          ],
+          [
+            "Check a report you sent",
+            "/report-bias/status/",
+            "check"
+          ],
+          [
+            "Experiments",
+            "/app/experiments/",
+            "spark"
+          ]
+        ]
+      },
+      {
+        "title": "Read",
+        "links": [
+          [
+            "AI Policy News",
+            "/app/news/",
+            "news"
+          ],
+          [
+            "AIPolicy Weekly",
+            "/newsletter/",
+            "mail"
+          ],
+          [
+            "Subscribe to AIPolicy Weekly",
+            "/newsletter/#subscribe",
+            "bell"
+          ],
+          [
+            "Research library",
+            "/research/library/",
+            "book"
+          ]
+        ]
+      },
+      {
+        "title": "About",
         "links": [
           [
             "About",
-            "/about/"
+            "/about/",
+            "info"
           ],
           [
             "Services",
-            "/services/"
-          ],
-          [
-            "Methodology & independence",
-            "/methodology/"
+            "/services/",
+            "layers"
           ],
           [
             "Alignment programme",
-            "/alignment/"
-          ]
-        ]
-      },
-      {
-        "title": "Resources",
-        "links": [
-          [
-            "AIPolicy Weekly",
-            "/newsletter/"
+            "/alignment/",
+            "target"
           ],
           [
-            "In the news",
-            "/in-the-news/"
-          ],
-          [
-            "Press & media kit",
-            "/press/"
+            "Methodology & independence",
+            "/methodology/",
+            "ruler"
           ],
           [
             "Changelog",
-            "/changelog/"
+            "/changelog/",
+            "clock"
           ],
           [
-            "Contact",
-            "/contact/"
+            "Press & media kit",
+            "/press/",
+            "mega"
+          ],
+          [
+            "In the news",
+            "/in-the-news/",
+            "quote"
           ]
         ]
       },
       {
-        "title": "Privacy & legal",
+        "title": "Help and legal",
         "links": [
           [
+            "Contact",
+            "/contact/",
+            "chat"
+          ],
+          [
             "Privacy",
-            "/privacy/"
+            "/privacy/",
+            "lock"
           ],
           [
             "Data request (DSAR)",
-            "/data-request/"
+            "/data-request/",
+            "file"
           ],
           [
             "Imprint",
-            "/imprint/"
+            "/imprint/",
+            "stamp"
           ]
         ]
       }
-    ]
+    ],
+    "accountHref": "/account/",
+    "accountGroup": "Your account",
+    "searchHref": "/search/"
   },
   "offline": "You're offline. Pages you've opened are still available; reports can't be sent until you're back online.",
-  "aiBias": {
-    "title": "AI Bias"
-  },
   "news": {
     "title": "AI News"
   },
   "hub": {
     "title": "AI Hub",
-    "latest": "Latest in the corpus"
-  }
+    "incident": {
+      "partOf": "Part of the Bias Registry"
+    }
+  },
+  "back": "Back"
 }

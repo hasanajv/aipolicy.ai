@@ -6,6 +6,8 @@ import W from '../../content/weekly/ui.json';
 import { getJson, apiEnabled } from '../../lib/news.js';
 import { apiPost } from '../../lib/api.js';
 import { publicOrigin } from '../../lib/app-mode.js';
+/** "1 page", "3 pages" (QA F17). */
+const pagesText = (n) => `${n} ${Number(n) === 1 ? W.page : W.pages}`;
 
 const day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
 const SAVED = 'aipolicy.weekly.saved';
@@ -27,7 +29,7 @@ export function WeeklyArchive() {
     <ol class="wk-archive">
       {items.map((e) => (
         <li class="wk-archive__item">
-          <p class="wk-archive__meta"><span class="wk-num">{W.edition} {e.number}</span> · {day(e.publishedOn)} · {W.period} {day(e.periodStart)} – {day(e.periodEnd)}{e.pages ? ` · ${e.pages} ${W.pages}` : ''}</p>
+          <p class="wk-archive__meta"><span class="wk-num">{W.edition} {e.number}</span> · {day(e.publishedOn)} · {W.period} {day(e.periodStart)} – {day(e.periodEnd)}{e.pages ? ` · ${pagesText(e.pages)}` : ''}</p>
           <h2 class="wk-archive__title"><a href={`/newsletter/edition/?n=${e.number}`}>{e.headline}</a></h2>
           {e.summary && <p class="wk-archive__summary">{e.summary}</p>}
           {e.categories?.length > 0 && <p class="wk-archive__sections"><span class="visually-hidden">{W.sectionsLabel}: </span>{e.categories.map((c) => W.sections[c] ?? c).join(' · ')}</p>}
@@ -111,7 +113,7 @@ export function WeeklyEdition() {
       <div class="wk-tools">
         <button type="button" class="np-btn" onClick={share}>{W.share}</button>
         <button type="button" class="np-btn" aria-pressed={saved} onClick={toggleSave}>{saved ? W.saved : W.save}</button>
-        {e.pdf && <a class="np-btn" href={e.pdf} target="_blank" rel="noopener">{W.pdf}{e.pages ? ` · ${e.pages} ${W.pages}` : ''}</a>}
+        {e.pdf && <a class="np-btn" href={e.pdf} target="_blank" rel="noopener">{W.pdf}{e.pages ? ` · ${pagesText(e.pages)}` : ''}</a>}
         {note && <span class="wk-muted" role="status">{note}</span>}
       </div>
       <div class="wk-body">

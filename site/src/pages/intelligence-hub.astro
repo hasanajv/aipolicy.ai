@@ -5,8 +5,11 @@
 import HubShell from '../components/hub/HubShell.astro';
 import HubEntrance from '../components/hub/HubEntrance.jsx';
 import U from '../content/hub/ui-register.json';
+import { isApp } from '../lib/app-mode.js';
 const E = U.entrance;
+// App build: this page is the AI Hub tab, and a third panel (the AI Incident Map, the Bias Registry's database) follows
+// the two Hub databases. The website's entrance is unchanged.
 ---
-<HubShell entrance title="aipolicy Intelligence Hub" lede={E.lede} section="" pageTitle={E.pageTitle} description={E.description}>
-  <HubEntrance client:load />
+<HubShell entrance title="aipolicy Intelligence Hub" lede={E.lede} section="" pageTitle={isApp ? E.appPageTitle : E.pageTitle} description={E.description}>
+  <HubEntrance client:load app={isApp} />
 </HubShell>

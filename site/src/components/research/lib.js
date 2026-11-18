@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import T from '../../content/research/library-ui.json';
 
-export { T, apiEnabled };
+export { T };
 export const LIBRARY = '/research/library/';
 export const outputHref = (slug) => `/research/output/?slug=${encodeURIComponent(slug)}`;
 export const libraryHref = (filters) => { const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => v)); return `${LIBRARY}${q.toString() ? `?${q}` : ''}`; };

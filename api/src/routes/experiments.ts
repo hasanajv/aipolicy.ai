@@ -18,6 +18,7 @@ import crypto from 'node:crypto';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { guard, readJson, type Deps, type Env } from '../app.js';
+import { armCode, armFromCode } from '../experiments/token.js';
 import { hit } from '../ratelimit.js';
 import { hmac } from '../crypto.js';
 import { checkAnswers, durationBucket, isSpeeder, normalise, present, questionsFor, type Design } from '../experiments/design.js';
@@ -38,6 +39,9 @@ export function experimentRoutes(deps: Deps) {
   const { db, cfg } = deps;
   const app = new Hono<Env>();
   const sign = (payload: string) => hmac(cfg.hashSecret, `experiment-token|${payload}`);
+  // The assigned version travels in the token as an opaque code, not as its id (QA F19; experiments/token.ts).
+  const armOf = (e: any, seed: string, code: string) => armFromCode(cfg.hashSecret, e.id, seed, code, normalise(e.design).conditions.map((x) => x.id));
+  const tokenFor = (e: any, version: string, seed: string, src: string) => { const payload = `${e.id}.${armCode(cfg.hashSecret, e.id, seed, version)}.${Date.now()}.${seed}.${src}`; return `${payload}.${sign(payload)}`; };
   const bySlug = async (slug: string, statuses: string[]) => (/^[a-z0-9-]{1,60}$/.test(slug)
     ? (await db.query<any>(`SELECT * FROM experiments WHERE slug = $1 AND status = ANY($2::text[])`, [slug, statuses])).rows[0] ?? null : null);
   const byPreview = async (key: string) => (/^[A-Za-z0-9_-]{20,64}$/.test(key)
@@ -135,8 +139,8 @@ export function experimentRoutes(deps: Deps) {
     await reach(e.id, 'consent', e.phase === 'soft');
     if (crypto.randomInt(50) === 0) await db.query(`DELETE FROM experiment_steps WHERE shown_at < now() - interval '1 day'`);   // timing rows of people who never finished
     const seed = crypto.randomBytes(9).toString('base64url');
-    const payload = `${e.id}.${v.id}.${Date.now()}.${seed}.${src}`;   // the recruitment link travels in the signed token
-    return c.json({ ...screen(e, v, seed), token: `${payload}.${sign(payload)}` });
+    // The recruitment link travels in the signed token; the version only as an opaque code.
+    return c.json({ ...screen(e, v, seed), token: tokenFor(e, v.id, seed, src) });
   });
 
   app.post('/preview/:key/start', async (c) => {
@@ -147,10 +151,9 @@ export function experimentRoutes(deps: Deps) {
     const wanted = new URL(c.req.url).searchParams.get('version');
     const v = d.conditions.find((x) => x.id === wanted) ?? d.conditions[crypto.randomInt(d.conditions.length)]!;
     const seed = crypto.randomBytes(9).toString('base64url');
-    const payload = `${e.id}.${v.id}.${Date.now()}.${seed}.preview`;
     // A preview shows every language that has a translation, complete or not, so it can be checked before it is offered.
     const all = languageStatus(e).map((l) => l.code);
-    return c.json({ ...screen(e, v, seed, all), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: `${payload}.${sign(payload)}` });
+    return c.json({ ...screen(e, v, seed, all), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: tokenFor(e, v.id, seed, 'preview') });
   });
 
   const submitSchema = z.object({
@@ -166,10 +169,12 @@ export function experimentRoutes(deps: Deps) {
     const parts = token.split('.');
     if (parts.length !== 6) return null;
     const payload = parts.slice(0, 5).join('.');
-    const [expId, version, issued, seed, src] = parts as [string, string, string, string, string];
+    const [expId, code, issued, seed, src] = parts as [string, string, string, string, string];
     const expected = Buffer.from(sign(payload)), given = Buffer.from(parts[5]!);
     const good = given.length === expected.length && crypto.timingSafeEqual(given, expected);
     if (!good || expId !== e.id || Date.now() - Number(issued) > TOKEN_HOURS * 3_600_000) return null;
+    const version = armOf(e, seed, code);
+    if (!version) return null;
     return { version, seed, payload, source: src };
   }
 

@@ -47,7 +47,7 @@ const slug = (s, fallback) => (s || '').toLowerCase().normalize('NFKD').replace(
 const unique = (base, taken) => { let x = base, i = 2; while (taken.has(x)) x = `${base.slice(0, 21)}_${i++}`; taken.add(x); return x; };
 // A pictogram and "set apart" are looks of an answer option; they are kept, never invented.
 const codes = (list, prefix) => { const taken = new Set(); return (list || []).filter((o) => o.label.trim()).map((o, j) => ({ code: unique(/^[a-z0-9][a-z0-9_-]*$/.test(o.code || '') && o.code ? o.code : slug(o.label, `${prefix}${j + 1}`), taken), label: o.label.trim(), ...(o.icon ? { icon: o.icon } : {}), ...(o.separate ? { separate: true } : {}) })); };
-export const ICONS = { case: 'Case file', person: 'One person', organisation: 'Organisation', shared: 'Person and system', rules: 'Rules / checklist', priority: 'Priority', time: 'Time', signoff: 'Sign-off', document: 'Document', scale: 'Balance', chart: 'Chart', people: 'People' };
+const ICONS = { case: 'Case file', person: 'One person', organisation: 'Organisation', shared: 'Person and system', rules: 'Rules / checklist', priority: 'Priority', time: 'Time', signoff: 'Sign-off', document: 'Document', scale: 'Balance', chart: 'Chart', people: 'People' };
 
 /** Gives every question, option, statement, attribute and level a stable, readable code for the data file. */
 export function normaliseDesign(design) {

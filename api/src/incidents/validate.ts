@@ -18,7 +18,7 @@ export interface CaseRow {
   /** Set by the snapshot build from <research folder>/build/hold.json: the case must stay in review until an editor decides. */
   hold_reason?: string | null;
 }
-export interface Validation { case: CaseRow | null; errors: string[]; warnings: string[] }
+interface Validation { case: CaseRow | null; errors: string[]; warnings: string[] }
 
 /** The public id: IM- and the first six hexadecimal characters of the SHA-256 of the key. The same on every server. */
 export const publicId = (key: string, length = 6) => `IM-${crypto.createHash('sha256').update(key).digest('hex').slice(0, length).toUpperCase()}`;

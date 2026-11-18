@@ -2,11 +2,12 @@
 // filters, the rest behind "More filters"), a dense table that sorts from its column headers, and the whole view —
 // every filter, the sort, the page — in the URL, so a link or the CSV download is exactly what is on screen.
 // The server answers every query (/v1/intel/records); on phones the rows are compact cards and the filters a sheet.
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, readQuery, writeQuery, useQuerySync, useSheetDialog, qs, useWatch, fill, num, apiUrl, fmtDate, recordHref, countryHref, flagOf, implLabel } from './lib.js';
 import { State, Pager, VerifyLegend } from './ui.jsx';
 import { L, StatusChip, EvBadge, IN_FORCE_STATUSES, DRAFT_STATUSES, statusGroup } from './records-ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
+import DownloadLink from '../account/DownloadLink.jsx';
 
 const F = T.lists.filters, X = T.explorer, E = L.explorer;
 const MAIN = ['country', 'status', 'subtype', 'outcome'];
@@ -168,7 +169,7 @@ export default function RecordList({ kind, secondary }) {
       <div class="rx-sum">
         <p class="rx-count" role="status" data-count={d?.total ?? ''}>{d ? <><b>{d.total === 1 ? E.count1 : fill(E.count, { n: num(d.total) })}</b>{d.total > d.pageSize ? <span> · {fill(E.range, { from: num(from), to: num(to) })}</span> : null}{f.sort ? <span> · {fill(E.sortChip, { name: E.sortOptions[sortValue] ?? f.sort })}</span> : null}</> : ''}</p>
         <p class="rx-tools">
-          <a class="rx-tool" data-export href={apiUrl(`/export.csv${exportQs}`)} title={E.csvTitle}>{E.csv}</a>
+          <DownloadLink class="rx-tool" data-export href={apiUrl(`/export.csv${exportQs}`)} title={E.csvTitle}>{E.csv}</DownloadLink>
           <button type="button" class="rx-tool" data-copy-link onClick={copyLink}><span aria-live="polite">{copied ? E.copied : E.copyLink}</span></button>
           {(active.length > 0 || f.q) && <button type="button" class="rx-tool" onClick={() => toggle('searches', { id: location.search, label: `${document.title.split(' — ')[0]} · ${nFilters} filter${nFilters > 1 ? 's' : ''}`, href: location.pathname + location.search })}>{E.saveSearch}</button>}
         </p>

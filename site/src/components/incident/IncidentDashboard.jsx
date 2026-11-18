@@ -8,8 +8,9 @@
 // Counts only: nothing on this page scores or ranks a country or an organisation.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../../styles/hub-records.css';
-import { T, IM, groupsOf, yearRow, groupFill, groupShort, INK, TEAL, useIm, useImMeta, useAllCases, fill, num, pct, pctText, longDate, yearOf, imUrl, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, money, readQuery, writeQuery, orderYears, contactHref, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
+import { T, IM, groupsOf, yearRow, groupFill, INK, TEAL, useIm, useImMeta, useAllCases, fill, num, pct, pctText, longDate, yearOf, imUrl, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, money, readQuery, writeQuery, orderYears, contactHref, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
 import IncidentMap from './IncidentMap.jsx';
+import DownloadLink from '../account/DownloadLink.jsx';
 
 const D = T.dash, F = D.filters, C = T.common;
 const EMPTY = { group: '', sector: '', harm: '', from: '', to: '' };
@@ -43,8 +44,6 @@ function Bars({ items, color = TEAL, of }) {
 }
 const tally = (rows, get) => { const m = new Map(); for (const r of rows) for (const c of [].concat(get(r) ?? [])) if (c != null && c !== '') m.set(c, (m.get(c) ?? 0) + 1); return [...m].map(([code, n]) => ({ code, n })); };
 const ordered = (rows) => [...rows].sort((a, b) => (a.code === 'other') - (b.code === 'other') || b.n - a.n);
-/** A facet of /cases as [{code,n}], whatever its shape (a list or a map). */
-const facet = (f) => (Array.isArray(f) ? f.map((x) => ({ code: x.code ?? x.value, n: x.n ?? x.count ?? 0 })) : f && typeof f === 'object' ? Object.entries(f).map(([code, n]) => ({ code, n: typeof n === 'number' ? n : n?.n ?? 0 })) : null);
 
 /** Columns per year, stacked by status group; each column is a button that filters the page to that year. */
 export function YearStrip({ rows, from, to, onPick, meta }) {
@@ -159,12 +158,6 @@ export default function IncidentDashboard({ app = false }) {
     deployer: breakdown(d?.by_deployer_type, (c) => c.deployer_type),
     grade: breakdown(d?.by_grade ?? d?.by_evidence_grade, (c) => c.evidence_grade),
   };
-  const years = useMemo(() => {
-    if (!filtered) return d?.by_year ?? [];
-    const m = new Map();
-    for (const c of cases ?? []) { const y = yearOf(c.date_key); if (y == null) continue; const r = m.get(y) ?? yearRow(meta, y); r.n += 1; r[grp(c)] = (r[grp(c)] ?? 0) + 1; m.set(y, r); }
-    return [...m.values()];
-  }, [filtered, cases, d, meta]);
   // The year strip keeps every year of the other filters in view, so a selected year can be changed in one click.
   const stripYears = useMemo(() => {
     if (!filtered || !all.data) return d?.by_year ?? [];
@@ -351,7 +344,7 @@ export default function IncidentDashboard({ app = false }) {
           <div>
             <h2 class="hd-h" id="im-use">{D.use.title}</h2>
             <p class="hd-note">{D.use.note}</p>
-            <p class="hd-use__a"><a class="hd-btn" data-dataset href={imUrl('/dataset')}>{D.use.excel}</a><a class="hd-btn hd-btn--line" data-csv href={imUrl('/export.csv')}>{D.use.csv}</a><a class="hd-btn hd-btn--line" href={`${IM}/methodology/`}>{D.use.methodology}</a></p>
+            <p class="hd-use__a"><DownloadLink class="hd-btn" data-dataset href={imUrl('/dataset')}>{D.use.excel}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-csv href={imUrl('/export.csv')}>{D.use.csv}</DownloadLink><a class="hd-btn hd-btn--line" href={`${IM}/methodology/`}>{D.use.methodology}</a></p>
             <p class="hd-note im-use__corr">{D.use.correctionNote} <a href={contactHref()} data-correction>{D.use.correction} →</a></p>
           </div>
           <div>

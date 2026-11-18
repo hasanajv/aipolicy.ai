@@ -17,9 +17,10 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import type { Fetcher } from '../news/ingest.js';
 import { publicHttpUrl, safeFetch, parseRobots, robotsAllows } from '../news/web.js';
+import { networkFailure, networkNote, type NetworkKind } from '../net-health.js';
 import { fetchDoc, extract, robotsCheck, sha256, isPdf, pageText, domainOf, MAX_TEXT, type Fetched } from './fetch.js';
 
-export const VERIFY_AGENT = 'aipolicy-research-verifier/1.0 (+https://aipolicy.ai/intelligence-hub/methodology/; source verification, low volume)';
+const VERIFY_AGENT = 'aipolicy-research-verifier/1.0 (+https://aipolicy.ai/intelligence-hub/methodology/; source verification, low volume)';
 /** A fetcher that identifies itself as the research verifier (fetchDoc otherwise sends the crawler's name). */
 export const verifierFetcher = (inner: Fetcher = fetch): Fetcher => (url, init) => inner(url, { ...init, headers: { ...(init.headers as Record<string, string> | undefined), 'User-Agent': VERIFY_AGENT } });
 
@@ -28,6 +29,8 @@ export interface Retrieved {
   url: string; finalUrl: string; method: 'http' | 'browser'; httpStatus: number | null; access: Access; contentRetrieved: boolean;
   mime: string | null; bytes: number | null; sha256: string | null; title: string | null; language: string | null; text: string;
   evidencePath: string | null; note: string | null;
+  /** Set when the host could not be reached at all (DNS, connection, time-out): says nothing about the source (QA F2). */
+  network?: NetworkKind;
   /** What plain HTTP returned before the browser was tried (kept for the audit trail). */
   httpFirst?: { status: number | null; access: Access; note: string | null };
 }
@@ -41,7 +44,7 @@ const LOGIN = /(sign in to continue|log in to continue|please (log|sign) in|subs
 export const storageRoot = () => path.resolve(process.env.HUB_STORAGE_DIR || fileURLToPath(new URL('../../storage', import.meta.url)));
 
 /** Keep the retrieved text (never the binary) at evidence/<sha256 of the body>.txt under the storage root. */
-export function storeEvidence(hash: string, text: string, root = storageRoot()): string {
+function storeEvidence(hash: string, text: string, root = storageRoot()): string {
   let rel = path.posix.join('evidence', `${hash}.txt`);
   let file = path.join(root, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -77,7 +80,7 @@ function perHost<T>(url: string, fn: () => Promise<T>): Promise<T> {
 
 /** All visible text of a page (navigation included). Used when the main-content extraction is short, which usually means
  *  the heading and the date sit outside <main> or <article>. */
-export function visibleText(html: string): string {
+function visibleText(html: string): string {
   const body = (/<body\b[\s\S]*<\/body>/i.exec(html)?.[0] ?? html).replace(/<(script|style|noscript|svg|template|iframe)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
   return body.replace(/<\/(p|div|li|h[1-6]|tr|td|th|section|article|header|footer|br|dd|dt|blockquote)>|<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -100,8 +103,10 @@ async function viaHttp(url: string, fetcher: Fetcher, root: string): Promise<Ret
   try { f = await fetchDoc(url, fetcher, { timeoutMs: 25_000 }); }
   catch (e) {
     const msg = String((e as Error).name === 'TimeoutError' || /timed? ?out|aborted/i.test((e as Error).message) ? 'timeout' : (e as Error).message).slice(0, 200);
-    return { ...out, access: msg === 'timeout' ? 'timeout' : 'error', note: msg === 'timeout' ? 'No answer within 25 seconds' : `Request failed: ${msg}` };
+    const network = networkFailure(e) ?? (msg === 'timeout' ? 'timeout' : null);
+    return { ...out, access: msg === 'timeout' ? 'timeout' : 'error', note: msg === 'timeout' ? 'No answer within 25 seconds' : `Request failed: ${msg}`, ...(network ? { network } : {}) };
   }
+  if (f.lookupFailed) return { ...out, access: 'error', note: `Request failed: ${networkNote('lookup')}`, network: 'lookup' };
   out.finalUrl = f.finalUrl || url; out.httpStatus = f.status || null; out.mime = f.mime || null;
   if (f.blocked === 'robots') return { ...out, access: 'blocked_robots', note: 'robots.txt does not allow this address to be fetched (or the site refused to serve its robots.txt, which the Hub treats as a refusal)' };
   if (f.blocked === 'refused') return { ...out, access: 'refused', note: 'Not a public http(s) address' };

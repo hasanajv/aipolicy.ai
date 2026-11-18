@@ -46,6 +46,12 @@ export const SECTIONS = {
       { href: '#/hub/ai', label: 'AI & costs', area: 'hub' }, { href: '#/hub/analytics', label: 'Analytics', area: 'hub' }, { href: '#/hub/audit', label: 'Audit trail', area: 'hub' }],
     match: ['hub'],
   },
+  sources: {
+    label: 'Sources & datasets', icon: 'list', count: null, href: '#/sources',
+    about: 'One list of every source the platform reads or has registered, across all datasets: who publishes it, how it is read, whether it may be collected (free, public sources only; paid ones are recorded as “not collected: paid access”), its licence and terms, its health and its history. Each collector keeps its own settings; an edit here is written through to them. Datasets shows the metadata the public API publishes for each dataset.',
+    tabs: [{ href: '#/sources', label: 'All sources', area: 'sources' }, { href: '#/datasets', label: 'Datasets', area: 'datasets' }],
+    match: ['sources', 'datasets'],
+  },
   advisory: {
     label: 'Advisory', icon: 'briefcase', count: 'holds', href: '#/engagements',
     about: 'Paid work for organisations (audits, assessments, workshops). The independence register makes sure Advisory never works for an organisation whose systems our Research is examining.',

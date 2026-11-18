@@ -1,7 +1,7 @@
 // AI & automation (admin only): which models are configured, what they cost in tokens, the prompts in use,
 // the scheduled jobs (last run, pause, run now) and the health of every source.
 import fs from 'node:fs';
-import { readAiControl, writeAiControl, aiSpentToday } from '../ai/control.js';
+import { readAiControl, writeAiControl, aiSpentToday, aiSpentThisMonth } from '../ai/control.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Hono } from 'hono';
@@ -52,17 +52,22 @@ export function automationAdmin(deps: Deps) {
         (SELECT count(*)::int FROM news_stories WHERE status IN ('selected','awaiting_generation')) AS stories_undrafted,
         (SELECT count(*)::int FROM intel_proposals WHERE status = 'pending') AS policy_waiting,
         (SELECT count(*)::int FROM newsletter_editions WHERE status IN ('awaiting_approval','blocked')) AS editions_waiting`)).rows[0];
-    const control = { ...(await readAiControl(db, !!deps.cfg.ai.startPaused, true)), spentTodayUsd: await aiSpentToday(db) };
+    const control = { ...(await readAiControl(db, !!deps.cfg.ai.startPaused, true)), spentTodayUsd: await aiSpentToday(db), spentMonthUsd: await aiSpentThisMonth(db),
+      askPerDayDefault: Number(process.env.INTEL_ASK_DAILY_MAX ?? 300) };
     return c.json({ ai: deps.ai?.status() ?? { enabled: false, providers: [] }, control, usage, recentErrors, jobs, prompts, sources, countrySearches: searches, queues });
   });
 
   // The owner's master switch and daily ceiling for all AI spending.
   app.put('/ai-control', async (c) => {
-    const body = z.object({ paused: z.boolean(), dailyUsd: z.number().min(0).max(1000).nullable() }).strict().safeParse(await c.req.json().catch(() => null));
+    const body = z.object({ paused: z.boolean(), dailyUsd: z.number().min(0).max(1000).nullable(), monthlyUsd: z.number().min(0).max(10000).nullable().optional(),
+      askPerDay: z.number().int().min(0).max(100000).nullable().optional() }).strict().safeParse(await c.req.json().catch(() => null));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
+    const before = await readAiControl(db, !!deps.cfg.ai.startPaused, true);
     const saved = await writeAiControl(db, body.data, c.get('staff').name);
-    await audit(deps, c.get('staff'), saved.paused ? 'paused all AI (no AI spending)' : 'switched AI on', `daily limit ${saved.dailyUsd == null ? 'none' : '$' + saved.dailyUsd}`);
-    return c.json({ ...saved, spentTodayUsd: await aiSpentToday(db) });
+    const usd = (v: number | null) => (v == null ? 'none' : '$' + v);
+    await audit(deps, c.get('staff'), saved.paused === before.paused ? 'changed the AI limits' : saved.paused ? 'paused all AI (no AI spending)' : 'switched AI on',
+      `daily limit ${usd(saved.dailyUsd)}, monthly limit ${usd(saved.monthlyUsd)}, Ask questions per day ${saved.askPerDay ?? 'server default'}`);
+    return c.json({ ...saved, spentTodayUsd: await aiSpentToday(db), spentMonthUsd: await aiSpentThisMonth(db) });
   });
 
   app.put('/jobs/:job', async (c) => {
@@ -115,7 +120,12 @@ export function automationAdmin(deps: Deps) {
     const im = (await db.query<any>(`SELECT count(*) FILTER (WHERE state = 'published')::int AS published, count(*) FILTER (WHERE state = 'in_review')::int AS in_review, (SELECT count(*)::int FROM im_candidates WHERE state = 'new') AS candidates FROM im_cases`)).rows[0];
     const run = (r: any, at = 'requested_at') => (r ? { id: r.id, period: r.period, status: r.status, trigger: r.trigger ?? null, requested_by: r.requested_by, requested_at: iso(r[at]), started_at: iso(r.started_at), finished_at: iso(r.finished_at),
       error: r.error ?? null, stats: r.stats ?? {} } : null);
+    // Bulk downloads by signed-in readers (reader_downloads, account/downloads.ts): counts only, never who.
+    const dl = (await db.query<{ database: string; format: string; n: number; readers: number }>(
+      `SELECT database, format, count(*)::int AS n, count(DISTINCT user_id)::int AS readers FROM reader_downloads WHERE downloaded_at > now() - interval '30 days' GROUP BY 1, 2 ORDER BY 1, 2`)).rows;
+    const downloads = { days: 30, total: dl.reduce((t, r) => t + r.n, 0), readers: (await db.query<{ n: number }>(`SELECT count(DISTINCT user_id)::int AS n FROM reader_downloads WHERE downloaded_at > now() - interval '30 days'`)).rows[0]!.n, rows: dl };
     return { schedule: { enabled: settings.enabled, day: settings.day, hour_utc: settings.hour, next_scheduled: next, note: 'One schedule for the three databases. It is carried out by the worker service; if the worker is not running, nothing starts.' },
+      downloads,
       databases: [
         { key: 'hub', name: 'Global AI Law & Standards Database', arm: 'Intelligence Hub', job: MONTHLY_JOB, href: '#/hub/monthly',
           what: 'Laws, regulations, strategies and institutions on AI, country by country.', mode: 'candidates', mode_label: 'Candidates for review',

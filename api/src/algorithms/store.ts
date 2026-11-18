@@ -10,7 +10,7 @@ const TYPE = (c: string) => (c === 'start_year' ? 'integer' : c === 'retrieved_a
 const RECORDSET = COLS.map((c) => `"${c}" ${TYPE(c)}`).join(', ');
 const LIST = COLS.map((c) => `"${c}"`).join(', ');
 
-export const hashOf = (r: object) => contentHash(r as Record<string, unknown>, DIFF_FIELDS);
+const hashOf = (r: object) => contentHash(r as Record<string, unknown>, DIFF_FIELDS);
 const shape = (r: RegisterRow, snapshot: string) => ({ ...r, workbook_id: r.workbook_id ?? null, possible_duplicate_of: r.possible_duplicate_of ?? null,
   start_year: yearOf(r.start_date), body_norm: norm(r.public_body), content_hash: hashOf(r), first_seen: snapshot, last_seen: snapshot });
 

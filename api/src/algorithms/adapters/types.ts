@@ -1,5 +1,3 @@
-import type { Entry } from '../merge.js';
-
 /** One downloaded file, kept exactly as retrieved (archived under the Hub storage volume). */
 export interface RawFile { name: string; url: string; data: Buffer; contentType?: string | null }
 export interface AdapterResult {
@@ -28,4 +26,3 @@ export interface Adapter {
   rekeys?: boolean;
   run(ctx: AdapterContext): Promise<AdapterResult>;
 }
-export type { Entry };

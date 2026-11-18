@@ -370,9 +370,15 @@ export function intelAdmin(deps: Deps) {
   app.post('/proposals/:id/approve', async (c) => {
     const b = decisionSchema.safeParse(await body(c) ?? {});
     if (!b.success) return c.json({ error: 'invalid' }, 400);
+    // A proposal whose source check says "contradicted" (a retrieved source states something different) is approved
+    // only with a note saying why (QA F18). The note is kept on the proposal and in the activity log.
+    const outcome = uuid.test(c.req.param('id')) ? (await db.query<{ o: string | null }>(`SELECT verification_outcome AS o FROM intel_proposals WHERE id = $1`, [c.req.param('id')])).rows[0]?.o ?? null : null;
+    if (outcome === 'contradicted' && (b.data.note ?? '').trim().length < 3)
+      return c.json({ error: 'note_required', message: 'A source check contradicts this proposal. Write a note saying why you approve it anyway.' }, 400);
     try {
       const target = await applyProposal(db, c.req.param('id'), { actor: c.get('staff').name, edits: b.data.edits, publish: b.data.publish !== false, note: b.data.note });
-      await audit(deps, c.get('staff'), b.data.publish === false ? 'verified an Intelligence Hub proposal' : 'verified and published an Intelligence Hub proposal', target, { proposal: c.req.param('id'), edited: Object.keys(b.data.edits ?? {}) });
+      await audit(deps, c.get('staff'), b.data.publish === false ? 'verified an Intelligence Hub proposal' : 'verified and published an Intelligence Hub proposal', target,
+        { proposal: c.req.param('id'), edited: Object.keys(b.data.edits ?? {}), ...(outcome === 'contradicted' ? { source_check: outcome, note: b.data.note!.trim() } : {}) });
       return c.json({ ok: true, target });
     } catch (e) { return errOut(c, e); }
   });

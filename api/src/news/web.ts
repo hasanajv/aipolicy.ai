@@ -7,7 +7,7 @@ import { isIP } from 'node:net';
 import type { Fetcher } from './ingest.js';
 
 export const UA = 'aipolicy-newsroom/1.0 (+https://aipolicy.ai/newsroom/)';
-export const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 5 * 1024 * 1024;
 const HOST_GAP_MS = Number(process.env.CRAWL_HOST_GAP_MS ?? 1500);
 
 const lastHit = new Map<string, number>();
@@ -83,21 +83,24 @@ export function publicHttpUrl(raw: string): URL | null {
 
 // An address that resolves to this machine or a private network must never be fetched (a feed or page could point
 // or redirect there to reach internal services). Checked for every redirect step, and for where the name resolves.
-export type HostResolver = (host: string) => Promise<{ address: string }[]>;
+type HostResolver = (host: string) => Promise<{ address: string }[]>;
 const dnsResolver: HostResolver = (host) => lookup(host, { all: true });
 let resolver: HostResolver = dnsResolver;
 /** Tests only: replace the DNS lookup (the test machine has no network). Pass null to restore the real one. */
 export function setHostResolver(fn: HostResolver | null) { resolver = fn ?? dnsResolver; }
 /**
  * Does the host resolve to public addresses only? Fails CLOSED: a name that cannot be resolved is refused (the error
- * keeps the resolver's code, so a caller can still tell "no such host" from "no answer").
+ * keeps the resolver's code and carries `lookup: true`, so a caller can tell a failed lookup from a refusal of a private
+ * address). A failed lookup is a network-level failure, not proof that the host is gone: getaddrinfo answers ENOTFOUND
+ * both for a name that does not exist and, on many systems, when no name server answers at all. Callers that record
+ * link health treat it as "could not be judged" (net-health.ts).
  */
 async function resolvesPublic(host: string): Promise<boolean> {
   const h = host.replace(/^\[|\]$/g, '');
   if (isIP(h)) return !privateIp(h);
   let found: { address: string }[];
   try { found = await resolver(h); }
-  catch (e) { throw Object.assign(new Error(`refused: the host name ${h} could not be resolved`), { code: (e as { code?: string }).code ?? 'ELOOKUP' }); }
+  catch (e) { throw Object.assign(new Error(`refused: the host name ${h} could not be resolved`), { code: (e as { code?: string }).code ?? 'ELOOKUP', lookup: true }); }
   return found.length > 0 && found.every((a) => !privateIp(a.address));
 }
 

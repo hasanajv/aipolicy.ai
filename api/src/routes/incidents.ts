@@ -21,7 +21,7 @@ import { buildWorkbook, exportRows, workbookName } from '../incidents/workbook.j
 const PUB = PUBLISHED;
 const PAGE = 25, PAGE_MAX = 100;
 /** The most items one /timeline answer carries (events=all has one item per timeline event of every published case). */
-export const TIMELINE_MAX = 5000;
+const TIMELINE_MAX = 5000;
 const likeOf = (q: string) => `%${q.replace(/[%_\\]/g, (m) => '\\' + m)}%`;
 const tsQuery = (q: string) => q.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter((w) => w.length > 1).slice(0, 10).map((w) => `${w}:*`).join(' & ') || null;
 const csvCell = (v: unknown) => { const x = guardFormula(v == null ? '' : String(v)); return /[",\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };

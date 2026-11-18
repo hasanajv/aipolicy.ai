@@ -2,17 +2,6 @@ import { useLoad, Loading, Icon, ago, fmtDate } from '../ui.jsx';
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 
-function Task({ href, n, label, hint, alert }) {
-  return (
-    <a class={`card task ${n > 0 && alert ? 'task--alert' : n === 0 ? 'task--calm' : ''}`} href={href}>
-      <span class="task__n">{n ?? '–'}</span>
-      <span class="task__label">{label}</span>
-      <span class="task__hint">{hint}</span>
-      <span class="task__go"><Icon name="go" size={18} /></span>
-    </a>
-  );
-}
-
 function Arm({ n, name, href, link, children }) {
   return (
     <section class="card">
@@ -28,7 +17,7 @@ export default function Dashboard({ me }) {
   const first = me.name.split(' ')[0];
   if (loading && !data) return <><h1 style="font-size:26px; margin-bottom:18px">{greet()}, {first}</h1><div class="card"><Loading /></div></>;
   if (!data) return null;
-  const { reports: r, experiments: x, hub: h, advisory: a, newsletter: nl, news: nw } = data;
+  const { reports: r, experiments: x, hub: h, advisory: a, newsletter: nl } = data;
   const maxWeek = Math.max(1, ...(data.weekly ?? []).map((w) => w.n));
   // Needs you now: only what is waiting, named exactly as in the menu (area · task), most urgent first.
   const q = data.queues ?? {};

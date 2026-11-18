@@ -22,7 +22,6 @@ const P = {
   chart: <><path d="M8 40h32M13 40V26M22 40V14M31 40V20" /></>,
   people: <><circle cx="16" cy="16" r="5" /><circle cx="32" cy="16" r="5" /><path d="M6 38c0-7 4-11 10-11s10 4 10 11M26 29c1-1 3-2 6-2 6 0 10 4 10 11" /></>,
 };
-export const hasIcon = (name) => !!P[name];
 export default function Pictogram({ name, size = 44 }) {
   if (!P[name]) return null;
   return <svg class="xr-pic" width={size} height={size} viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">{P[name]}</svg>;

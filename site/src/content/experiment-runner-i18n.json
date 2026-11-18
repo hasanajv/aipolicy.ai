@@ -71,8 +71,7 @@
   "maxdiff": {
    "most": "Am meisten",
    "least": "Am wenigsten",
-   "setOf": "Gruppe {i} von {n}",
-   "needBoth": "Wählen Sie eines als «am meisten» und ein anderes als «am wenigsten»."
+   "setOf": "Gruppe {i} von {n}"
   },
   "sort": {
    "hint": "Wählen Sie für jedes Element einen Stapel.",
@@ -101,7 +100,6 @@
   "declinedTitle": "Sie haben die Studie verlassen",
   "leaveStudy": "Zurück zu allen Studien",
   "resumed": "Sie sind wieder dort, wo Sie aufgehört haben. Ihre bisherigen Antworten sind noch vorhanden, nur auf diesem Gerät.",
-  "scaleLegend": "{min} = {minLabel} · {max} = {maxLabel}",
   "selected": "Ausgewählt",
   "previewDeclined": "Vorschau: In der echten Studie wird nur die Zahl der Ablehnungen gezählt.",
   "tools": {
@@ -184,8 +182,7 @@
   "maxdiff": {
    "most": "Le plus",
    "least": "Le moins",
-   "setOf": "Série {i} sur {n}",
-   "needBoth": "Choisissez un élément comme « le plus » et un autre comme « le moins »."
+   "setOf": "Série {i} sur {n}"
   },
   "sort": {
    "hint": "Choisissez une pile pour chaque élément.",
@@ -214,7 +211,6 @@
   "declinedTitle": "Vous avez quitté l’étude",
   "leaveStudy": "Retour à toutes les études",
   "resumed": "Vous êtes de retour là où vous vous étiez arrêté·e. Vos réponses sont toujours là, sur cet appareil uniquement.",
-  "scaleLegend": "{min} = {minLabel} · {max} = {maxLabel}",
   "selected": "Sélectionné",
   "previewDeclined": "Aperçu : dans l’étude réelle, seul le nombre de refus est compté.",
   "tools": {
@@ -297,8 +293,7 @@
   "maxdiff": {
    "most": "Più",
    "least": "Meno",
-   "setOf": "Serie {i} di {n}",
-   "needBoth": "Scelga un elemento come «più» e un altro come «meno»."
+   "setOf": "Serie {i} di {n}"
   },
   "sort": {
    "hint": "Scelga una pila per ogni elemento.",
@@ -327,7 +322,6 @@
   "declinedTitle": "Ha lasciato lo studio",
   "leaveStudy": "Torna a tutti gli studi",
   "resumed": "È di nuovo al punto in cui si era interrotto/a. Le Sue risposte sono ancora qui, solo su questo dispositivo.",
-  "scaleLegend": "{min} = {minLabel} · {max} = {maxLabel}",
   "selected": "Selezionato",
   "previewDeclined": "Anteprima: nello studio reale viene contato solo il numero di rifiuti.",
   "tools": {
@@ -410,8 +404,7 @@
   "maxdiff": {
    "most": "Mest",
    "least": "Minst",
-   "setOf": "Omgång {i} av {n}",
-   "needBoth": "Välj ett som mest och ett annat som minst."
+   "setOf": "Omgång {i} av {n}"
   },
   "sort": {
    "hint": "Välj en hög för varje alternativ.",
@@ -440,7 +433,6 @@
   "declinedTitle": "Du har lämnat studien",
   "leaveStudy": "Tillbaka till alla studier",
   "resumed": "Du är tillbaka där du slutade. Dina svar hittills finns kvar, bara på den här enheten.",
-  "scaleLegend": "{min} = {minLabel} · {max} = {maxLabel}",
   "selected": "Vald",
   "previewDeclined": "Förhandsvisning: i den riktiga studien räknas endast antalet som avböjer.",
   "tools": {
@@ -523,8 +515,7 @@
   "maxdiff": {
    "most": "Kõige rohkem",
    "least": "Kõige vähem",
-   "setOf": "Komplekt {i}/{n}",
-   "needBoth": "Valige üks kõige olulisemaks ja teine kõige vähem oluliseks."
+   "setOf": "Komplekt {i}/{n}"
   },
   "sort": {
    "hint": "Valige iga üksuse jaoks hunnik.",
@@ -553,7 +544,6 @@
   "declinedTitle": "Olete uuringust lahkunud",
   "leaveStudy": "Tagasi kõigi uuringute juurde",
   "resumed": "Olete tagasi seal, kus pooleli jäite. Teie senised vastused on alles, ainult selles seadmes.",
-  "scaleLegend": "{min} = {minLabel} · {max} = {maxLabel}",
   "selected": "Valitud",
   "previewDeclined": "Eelvaade: päris uuringus loetakse ainult keeldumiste arvu.",
   "tools": {

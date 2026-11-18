@@ -10,7 +10,7 @@ import { minimal } from './confidential.js';
 import { weeklySettings, weeklyGate } from './settings.js';
 
 const MODULE_ORDER = ['hub', 'research', 'registry', 'news'];   // on a tie, the primary record before the article about it
-export const WDIMS = ['global', 'policy', 'research', 'society', 'novelty', 'international', 'evidence'] as const;
+const WDIMS = ['global', 'policy', 'research', 'society', 'novelty', 'international', 'evidence'] as const;
 const dim = z.number().min(0).max(10);
 const scoreSchema = z.object({ scores: z.array(z.object({ id: z.string(), section: z.enum(['policy', 'research', 'society', 'watch', 'platform']), dims: z.object(Object.fromEntries(WDIMS.map((d) => [d, dim])) as Record<(typeof WDIMS)[number], typeof dim>),
   confidence: z.enum(['high', 'medium', 'low']), why: z.string().max(240) })) });

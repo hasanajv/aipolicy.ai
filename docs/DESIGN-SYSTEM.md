@@ -119,7 +119,7 @@ it, is at least 42 px tall, wraps to full width on phones; filter state is writt
 ## Charts (conventions already used in the Hub)
 
 - One hue per chart. Bars for one magnitude per category use a single colour and no legend; the title names the
-  series (`HubCharts.astro`).
+  series.
 - Ordinal data (the map's development stages) uses one blue ramp, light → dark: `--s0 #E4E0D6` (no data),
   `--s1 #86B6EF`, `--s2 #3987E5`, `--s3 #1C5CAB`, `--s4 #0D366B`. "No verified information" is the neutral
   `--s0`, never the lightest blue.
@@ -153,13 +153,10 @@ Don't
 | File (`site/src/styles/`) | What |
 |---|---|
 | `global.css` | Tokens, focus outlines, skip link, reduced-motion and print rules, app-shell rules |
-| `page-hero.css` | The hero (`.ph…`), buttons (`.ph-btn…`), status note and facts strip — loaded on every page |
-| `home.css` | Website home: pillar sequence (`.pf…`), live blocks (`.hl…`), report band, case studies (`.cs…`) |
 | `hover.css` | Hover states for the pages that still use inline styles |
 | `hub.css` | Intelligence Hub frame, cards, tables, filters, status pills, timeline, chart ramp |
 | `news.css`, `weekly.css` | AIPolicy News and AIPolicy Weekly |
 | `survey.css`, `experiment-runner.css` | Report form and experiments |
 | `components/Header.astro`, `Footer.astro` | Their own scoped styles |
 
-Many static pages still carry inline styles from the original design references. When you next edit one of their
-heroes, move it to `page-hero.css` classes rather than copying the inline block.
+Many static pages still carry inline styles from the original design references.

@@ -10,17 +10,20 @@ import { weeklyDemo } from './demo-weekly.js';
 import { demoV3, workbook } from './demo-v3.js';
 import { seedRegistry, demoRegistry } from './demo-registry.js';
 import { seedLab, demoLab, AUDIENCE as LAB_AUDIENCE, installDemoPreview } from './demo-lab.js';
+import { sourcesDemo } from './demo-sources.js';
 
 const AREAS = {
   dashboard: ['admin', 'analyst', 'editor', 'advisor'], audience: ['admin', 'editor'], reports: ['admin', 'analyst'], experiments: ['admin', 'analyst'], research: ['admin', 'analyst'], firewall: ['admin', 'analyst'],
   hub: ['admin', 'editor'], news: ['admin', 'editor'], advisory: ['admin', 'advisor'],
-  enquiries: ['admin', 'analyst', 'editor', 'advisor'], newsletter: ['admin', 'editor'], team: ['admin'], automation: ['admin'], activity: ['admin'],
+  enquiries: ['admin', 'analyst', 'editor', 'advisor'], newsletter: ['admin', 'editor'], datasets: ['admin', 'analyst', 'editor'], sources: ['admin', 'analyst', 'editor'],
+  team: ['admin'], automation: ['admin'], activity: ['admin'],
 };
 const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
 const HUB_STAGES = ['Proposed', 'In negotiation', 'Published', 'Enacted', 'In force', 'Amended', 'Repealed', 'Withdrawn'];
 const FRAMEWORKS = ['EU AI Act', 'GDPR', 'ISO/IEC 42001', 'NIST AI RMF', 'OECD AI Principles', 'Council of Europe AI Convention', 'UNESCO Recommendation'];
 const SERVICES = ['Bias audit', 'EU AI Act conformity assessment', 'ISO/IEC 42001 readiness', 'Expert report', 'Workshop'];
-const STEPS = ['Scope', 'Data audit', 'Measure', 'Remediate', 'Certify'];
+const STEPS = ['Scope', 'Data audit', 'Measure', 'Remediate', 'Report'];
+const ENG_LIFECYCLE = ['enquiry', 'screening', 'conflict_check', 'scoping', 'proposal', 'approval', 'engagement', 'delivery', 'report', 'closed'];
 const STATUSES = ['received', 'screening', 'triage', 'in_review', 'verifying', 'published', 'held', 'merged', 'rejected'];
 const NEEDS_REASON = ['held', 'merged', 'rejected'];
 const JUR = ['EU', 'UK', 'US', 'CH', 'INT', 'DE', 'FR', 'CA', 'BR', 'IN', 'CN', 'JP', 'KR', 'AU'];
@@ -158,12 +161,18 @@ const firewall = [
   { id: 1, organisation: 'Sample Insurer AG', aliases: ['SampleIns'], reason: 'registry_investigation', note: 'Pricing model reports (sample)', report_ref: null, opened_by: 'Demo analyst A', opened_at: daysAgo(14).toISOString(), closed_at: null, closed_by: null },
   { id: 2, organisation: 'Sample Hiring Platform GmbH', aliases: [], reason: 'research_study', note: 'CV screening study (sample)', report_ref: null, opened_by: 'Demo analyst B', opened_at: daysAgo(40).toISOString(), closed_at: null, closed_by: null },
 ];
-const ENG = [['Sample Bank SA', 'Bias audit', 'active', 'Measure', 'clear', true, 48000, -10], ['Sample Retailer AG', 'EU AI Act conformity assessment', 'proposal', null, 'clear', false, 36000, -40],
-  ['Sample Insurer', 'Bias audit', 'enquiry', null, 'held', false, null, null], ['Sample Health Group', 'ISO/IEC 42001 readiness', 'scoping', null, 'clear', false, 22000, -60],
-  ['Sample City Council', 'Workshop', 'delivered', null, 'cleared_by_director', true, 6000, 5], ['Sample Telecom', 'Expert report', 'active', 'Data audit', 'clear', true, 15000, -20]];
+const ENG = [['Sample Bank SA', 'Bias audit', 'delivery', 'Measure', 'clear', true, 48000, -10], ['Sample Retailer AG', 'EU AI Act conformity assessment', 'approval', null, 'clear', true, 36000, -40],
+  ['Sample Insurer', 'Bias audit', 'conflict_check', null, 'held', false, null, null], ['Sample Health Group', 'ISO/IEC 42001 readiness', 'scoping', null, 'clear', false, 22000, -60],
+  ['Sample City Council', 'Workshop', 'report', 'Report', 'cleared_by_director', true, 6000, 5], ['Sample Telecom', 'Expert report', 'delivery', 'Data audit', 'clear', true, 15000, -20],
+  ['Sample Logistics', 'Bias audit', 'screening', null, 'clear', false, null, null]];
 const engagements = ENG.map(([client_org, service, stage, step, independence, veto, value, due], i) => ({ id: uuid(), client_org, contact_name: 'Sample Contact', contact_email: 'contact@example.com', service, system_desc: 'Sample system description.', stage, step, independence,
   independence_note: independence === 'held' ? 'Matches firewall entry #1 (Sample Insurer AG, Bias Registry investigation)' : independence === 'cleared_by_director' ? 'Matched a closed study; cleared: different legal entity (sample)' : null,
   no_veto_confirmed: veto, value_chf: value, due_on: due == null ? null : day(due), owner: 'Demo advisor', notes: '', created_at: daysAgo(30 - i * 3).toISOString(), updated_at: daysAgo(i).toISOString(),
+  screening_note: ENG_LIFECYCLE.indexOf(stage) > 1 ? 'Deployer of the system; within our services (sample)' : null, client_entity_ref: null,
+  conflict_checked_at: daysAgo(30 - i * 3).toISOString(), conflict_checked_org: client_org,
+  conflictChecks: [{ client_org, client_entity_ref: null, method: 'name', result: independence === 'held' || independence === 'cleared_by_director' ? 'match' : 'clear', matches: independence === 'held' ? [{ firewall_entry_id: 1, via: 'name', organisation: 'Sample Insurer AG', reason: 'registry_investigation' }] : [], checked_by: 'system', checked_at: daysAgo(30 - i * 3).toISOString() }],
+  approvals: [...(independence === 'cleared_by_director' ? [{ kind: 'independence', decision: 'cleared', reason: 'Different legal entity (sample)', approver_name: 'Valon Hasanaj', approver_role: 'admin', stage: 'conflict_check', at: daysAgo(25).toISOString() }] : []),
+    ...(ENG_LIFECYCLE.indexOf(stage) >= 6 ? [{ kind: 'proposal', decision: 'approved', reason: 'Scope, fee and independence confirmed (sample)', approver_name: 'Valon Hasanaj', approver_role: 'admin', stage: 'approval', at: daysAgo(20 - i).toISOString() }] : [])],
   events: [{ actor: 'Demo advisor', action: 'created', note: null, at: daysAgo(30 - i * 3).toISOString() }, { actor: 'system', action: independence === 'held' ? 'independence review needed' : 'independence check clear', note: null, at: daysAgo(30 - i * 3).toISOString() }].reverse() }));
 const sameOrg = (a, b) => { const n = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w && !['ag', 'gmbh', 'sa', 'inc', 'ltd', 'llc', 'plc', 'group', 'holding'].includes(w)).join(' ');
   const x = n(a), y = n(b); if (!x || !y) return false; if (x === y) return true; const [sh, lo] = x.length <= y.length ? [x, y] : [y, x]; return sh.replace(/ /g, '').length >= 4 && ` ${lo} `.includes(` ${sh} `); };
@@ -217,7 +226,11 @@ export async function request(method, path, body, { file = false, text = false }
       const next = s.enabled ? new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + (n.getUTCDate() > s.day || (n.getUTCDate() === s.day && n.getUTCHours() >= s.hour) ? 1 : 0), s.day, s.hour)).toISOString() : null;
       const hub = demoDatabases.hub(), reg = demoDatabases.register(), im = incidentsSummary();
       const tick = new Date(Date.now() - 40_000).toISOString();
+      // Sample counts of reader downloads in the last 30 days (signed-in readers only; counts, never who).
+      const dlRows = [['algorithms', 'csv', 41, 29], ['algorithms', 'xlsx', 63, 47], ['incidents', 'csv', 22, 18], ['incidents', 'xlsx', 35, 30], ['intel', 'csv', 88, 52], ['intel', 'json', 9, 4]].map(([database, format, n, readers]) => ({ database, format, n, readers }));
+      const downloads = { days: 30, total: dlRows.reduce((t, r) => t + r.n, 0), readers: 121, rows: dlRows };
       return { schedule: { enabled: s.enabled, day: s.day, hour_utc: s.hour, next_scheduled: next, note: 'One schedule for the three databases. It is carried out by the worker service; if the worker is not running, nothing starts.' },
+        downloads,
         databases: [
           { key: 'hub', name: 'Global AI Law & Standards Database', arm: 'Intelligence Hub', href: '#/hub/monthly', what: 'Laws, regulations, strategies and institutions on AI, country by country.', mode: 'candidates', mode_label: 'Candidates for review',
             mode_text: 'The monthly run re-checks the official sources of every jurisdiction and proposes changes. An editor verifies each one before it is public. It uses AI only when AI is switched on.',
@@ -242,6 +255,8 @@ export async function request(method, path, body, { file = false, text = false }
     }
     return bad(404, 'not_found');
   }
+  const src = sourcesDemo({ method, p, seg, q, body, me, can, ok, bad, log });
+  if (src) return src;
   const im = incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log });
   if (im) return im;
   const nw = newsDemo({ method, p, seg, q, body, me, can, ok, bad, log });
@@ -283,7 +298,7 @@ export async function request(method, path, body, { file = false, text = false }
       responses: experiments.filter((e) => e.status === 'live').reduce((a, e) => a + e.responses.length, 0), responses7: experiments.reduce((a, e) => a + e.responses.filter((r) => r.day > day(7)).length, 0) };
     if (can('firewall')) out.firewallOpen = firewall.filter((f) => !f.closed_at).length;
     if (can('hub')) out.hub = hubDash();
-    if (can('advisory')) { out.advisory = { pipeline: engagements.filter((e) => ['enquiry', 'scoping', 'proposal'].includes(e.stage)).length, active: engagements.filter((e) => e.stage === 'active').length, due_soon: engagements.filter((e) => e.stage === 'active' && e.due_on && e.due_on < day(-14)).length }; if (me.role === 'admin') out.advisory.holds = engagements.filter((e) => e.independence === 'held').length; }
+    if (can('advisory')) { const act = (e) => ['engagement', 'delivery', 'report'].includes(e.stage); out.advisory = { pipeline: engagements.filter((e) => ['enquiry', 'screening', 'conflict_check', 'scoping', 'proposal', 'approval'].includes(e.stage)).length, active: engagements.filter(act).length, due_soon: engagements.filter((e) => act(e) && e.due_on && e.due_on < day(-14)).length }; if (me.role === 'admin') out.advisory.holds = engagements.filter((e) => e.independence === 'held').length; }
     out.queues = { ...intelQueues(can), policy: can('hub') ? hubPending() : null };
     if (can('activity')) out.activity = audit.slice(0, 8);
     return ok(out);
@@ -424,34 +439,75 @@ export async function request(method, path, body, { file = false, text = false }
     if (seg[2] === 'responses.csv') { log('downloaded experiment responses', e.title); return { ok: true, status: 200, blob: csv([['version', 'submitted_month', ...e.design.questions.map((q) => q.id)], ...e.responses.map((r) => [r.condition, r.day.slice(0, 7), ...e.design.questions.map((q) => [].concat(r.answers[q.id] ?? '').join('|'))])]), name: `aipolicy-experiment-${e.slug}-demo.csv` }; }
   }
 
-  // --- advisory
+  // --- advisory (lifecycle M7.4; the same rules as api/src/admin/advisory.ts canMove)
   if (seg[0] === 'engagements') {
     if (!can('advisory')) return bad(403, 'not_allowed');
     const admin = me.role === 'admin';
-    const shown = (e) => { const o = { ...e, events: undefined }; if (!admin) { delete o.independence_note; if (['held', 'pending'].includes(o.independence)) o.independence = 'review'; } return o; };
-    if (p === '/engagements' && method === 'GET') return ok({ items: engagements.slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at)).map(shown), services: SERVICES, steps: STEPS });
+    const indep = (e) => ['clear', 'cleared_by_director'].includes(e.independence);
+    const fwHit = (e) => firewall.find((f) => !f.closed_at && ([f.organisation, ...f.aliases].some((n) => sameOrg(e.client_org, n)) || (e.client_entity_ref && f.entity_ref && f.entity_ref.trim().toLowerCase() === e.client_entity_ref.trim().toLowerCase())));
+    const runCheck = (e, by) => { const hit = fwHit(e); e.conflictChecks.unshift({ client_org: e.client_org, client_entity_ref: e.client_entity_ref || null, method: 'name', result: hit ? 'match' : 'clear', matches: hit ? [{ firewall_entry_id: hit.id, via: 'name', organisation: hit.organisation, reason: hit.reason }] : [], checked_by: by, checked_at: new Date().toISOString() });
+      e.conflict_checked_at = new Date().toISOString(); e.conflict_checked_org = e.client_org;
+      if (hit && !['held', 'declined', 'cleared_by_director'].includes(e.independence)) { e.independence = 'held'; e.independence_note = `Matches firewall entry #${hit.id} (${hit.organisation})`; e.events.unshift({ actor: 'system', action: 'independence review needed', at: new Date().toISOString() }); }
+      else if (!hit) { if (e.independence === 'pending') e.independence = 'clear'; e.events.unshift({ actor: 'system', action: 'independence check clear', at: new Date().toISOString() }); } };
+    const canMove = (e, to, note, viaApproval) => {
+      const OPEN = ENG_LIFECYCLE.slice(0, -1);
+      if (!OPEN.includes(e.stage)) return [409, 'finished'];
+      if (to === 'declined') return note ? null : [400, 'reason_required'];
+      if (to === 'closed') return e.stage === 'report' || note ? null : [400, 'reason_required'];
+      const i = ENG_LIFECYCLE.indexOf(e.stage), j = ENG_LIFECYCLE.indexOf(to);
+      if (j === i) return to === 'delivery' ? null : [409, 'same_stage'];
+      if (j === i - 1) return to === 'engagement' || e.stage === 'engagement' ? [409, 'not_allowed_back'] : note ? null : [400, 'reason_required'];
+      if (j !== i + 1) return [409, 'skip_not_allowed'];
+      if (to === 'conflict_check' && !(note || e.screening_note)) return [400, 'screening_note_required'];
+      if (to === 'scoping' && !(e.conflict_checked_at && e.conflict_checked_org === e.client_org)) return [409, 'conflict_check_required'];
+      if (['scoping', 'proposal', 'approval', 'engagement', 'delivery', 'report'].includes(to) && !indep(e)) return [409, 'independence_review'];
+      if (to === 'engagement' && !viaApproval) return [409, 'approval_required'];
+      if (['engagement', 'delivery'].includes(to) && !e.no_veto_confirmed) return [409, 'no_veto_required'];
+      return null;
+    };
+    const shown = (e) => { const o = { ...e, events: undefined, conflictChecks: undefined, approvals: undefined }; if (!admin) { delete o.independence_note; if (['held', 'pending'].includes(o.independence)) o.independence = 'review'; } return o; };
+    if (p === '/engagements' && method === 'GET') return ok({ items: engagements.slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at)).map(shown), services: SERVICES, steps: STEPS, lifecycle: ENG_LIFECYCLE });
     if (p === '/engagements') {
-      const hit = firewall.find((f) => !f.closed_at && [f.organisation, ...f.aliases].some((n) => sameOrg(body.client_org, n)));
-      const e = { id: uuid(), ...body, stage: 'enquiry', step: null, independence: hit ? 'held' : 'clear', independence_note: hit ? `Matches firewall entry #${hit.id} (${hit.organisation})` : null, no_veto_confirmed: false, owner: me.name, notes: '', created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
-        events: [{ actor: 'system', action: hit ? 'independence review needed' : 'independence check clear', at: new Date().toISOString() }, { actor: me.name, action: 'created', at: new Date().toISOString() }] };
+      const e = { id: uuid(), ...body, stage: 'enquiry', step: null, independence: 'pending', independence_note: null, no_veto_confirmed: false, owner: me.name, notes: '', screening_note: null, created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+        events: [{ actor: me.name, action: 'created', at: new Date().toISOString() }], conflictChecks: [], approvals: [] };
+      runCheck(e, 'system');
       engagements.unshift(e); if (body.enquiry_id) { const q2 = enquiries.find((x) => x.id === body.enquiry_id); if (q2 && !q2.handled_at) { q2.handled_at = new Date().toISOString(); q2.handled_by = me.name; } } log('opened an engagement', e.client_org); return ok({ id: e.id }, 201);
     }
     const e = engagements.find((x) => x.id === seg[1]);
     if (!e) return bad(404, 'not_found');
     const ev = (action, note) => { e.events.unshift({ actor: me.name, action, note: note || null, at: new Date().toISOString() }); e.updated_at = new Date().toISOString(); };
-    if (method === 'GET') return ok({ ...shown(e), events: e.events.filter((x) => admin || !/independence (review|cleared|declined)/.test(x.action)).map((x) => ({ ...x, note: admin ? x.note : null })), services: SERVICES, steps: STEPS });
-    if (method === 'PUT') { Object.assign(e, body); ev('edited'); return ok({ ok: true }); }
+    if (method === 'GET') {
+      const nextStage = ENG_LIFECYCLE[ENG_LIFECYCLE.indexOf(e.stage) + 1];
+      const r = nextStage && !['closed', 'declined'].includes(e.stage) ? canMove(e, nextStage, undefined, nextStage === 'engagement' && admin) : null;
+      return ok({ ...shown(e), events: e.events.filter((x) => admin || !/independence (review|cleared|declined)/.test(x.action)).map((x) => ({ ...x, note: admin || !/^independence/.test(x.action) ? x.note : null })),
+        conflictChecks: e.conflictChecks.map((c) => (admin ? c : { client_org: c.client_org, checked_by: c.checked_by, checked_at: c.checked_at, result: c.result === 'clear' ? 'clear' : 'review' })),
+        approvals: e.approvals.filter((a) => admin || a.kind === 'proposal'), next: nextStage ? { stage: nextStage, ...(r ? { ok: false, status: r[0], error: r[1] } : { ok: true }) } : null, services: SERVICES, steps: STEPS, lifecycle: ENG_LIFECYCLE });
+    }
+    if (method === 'PUT') { const renamed = body.client_org && body.client_org !== e.client_org; Object.assign(e, body); if (renamed) { if (e.independence === 'clear') e.independence = 'pending'; runCheck(e, me.name); } ev('edited'); return ok({ ok: true }); }
     if (seg[2] === 'no-veto') { e.no_veto_confirmed = body.confirmed; ev(body.confirmed ? 'confirmed the contract has no client veto' : 'withdrew the no-veto confirmation'); return ok({ ok: true }); }
+    if (seg[2] === 'conflict-check') { runCheck(e, me.name); log('ran the conflict check of an engagement', e.client_org); return ok({ ok: true, result: indep(e) ? 'clear' : 'review' }); }
     if (seg[2] === 'stage') {
-      const indep = ['clear', 'cleared_by_director'].includes(e.independence);
-      if (['proposal', 'active', 'delivered'].includes(body.stage) && !indep) return bad(409, 'independence_review');
-      if (body.stage === 'active' && !e.no_veto_confirmed) return bad(409, 'no_veto_required');
-      if (body.stage === 'declined' && !body.note) return bad(400, 'reason_required');
-      const step = body.stage === 'active' ? (body.step || e.step || 'Scope') : null;
-      ev(body.stage === 'active' && e.stage === 'active' ? `step: ${step}` : `moved to ${body.stage}${step ? ` (${step})` : ''}`, body.note); e.stage = body.stage; e.step = step;
+      const r = canMove(e, body.stage, body.note); if (r) return bad(r[0], r[1]);
+      if (body.stage === 'delivery' && body.step === 'Report') return bad(400, 'invalid');
+      const step = body.stage === 'delivery' ? (body.step || (STEPS.slice(0, 4).includes(e.step) ? e.step : 'Scope')) : body.stage === 'report' ? 'Report' : null;
+      const back = ENG_LIFECYCLE.indexOf(body.stage) < ENG_LIFECYCLE.indexOf(e.stage);
+      ev(body.stage === e.stage ? `step: ${step}` : `${back ? 'moved back' : 'moved'} to ${body.stage}${step ? ` (${step})` : ''}`, body.note);
+      if (body.stage === 'conflict_check' && body.note) e.screening_note = body.note;
+      const entering = body.stage === 'conflict_check' && e.stage !== 'conflict_check';
+      e.stage = body.stage; e.step = step; if (entering) runCheck(e, 'system');
       log(`moved an engagement to ${body.stage}${step ? ' · ' + step : ''}`, e.client_org); return ok({ ok: true });
     }
-    if (seg[2] === 'independence') { if (!admin) return bad(403, 'not_allowed'); if ((body.note || '').length < 5) return bad(400, 'reason_required'); if (body.decision === 'clear') { e.independence = 'cleared_by_director'; ev('independence cleared', body.note); } else { e.independence = 'declined'; e.stage = 'declined'; ev('independence declined', body.note); } log(body.decision === 'clear' ? 'cleared a firewall hold' : 'declined an engagement (firewall)', e.client_org); return ok({ ok: true }); }
+    if (seg[2] === 'approval') {
+      if (!admin) return bad(403, 'not_allowed'); if ((body.reason || '').trim().length < 5) return bad(400, 'reason_required'); if (e.stage !== 'approval') return bad(409, 'wrong_stage');
+      const approve = body.decision === 'approve';
+      if (approve) { const r = canMove(e, 'engagement', undefined, true); if (r) return bad(r[0], r[1]); }
+      e.approvals.unshift({ kind: 'proposal', decision: approve ? 'approved' : 'rejected', reason: body.reason, approver_name: me.name, approver_role: me.role, stage: e.stage, at: new Date().toISOString() });
+      e.stage = approve ? 'engagement' : 'proposal'; ev(approve ? 'approved the proposal (moved to engagement)' : 'sent the proposal back', body.reason);
+      log(approve ? 'approved an engagement proposal' : 'sent an engagement proposal back', e.client_org); return ok({ ok: true });
+    }
+    if (seg[2] === 'independence') { if (!admin) return bad(403, 'not_allowed'); if ((body.note || '').length < 5) return bad(400, 'reason_required');
+      e.approvals.unshift({ kind: 'independence', decision: body.decision === 'clear' ? 'cleared' : 'declined', reason: body.note, approver_name: me.name, approver_role: me.role, stage: e.stage, at: new Date().toISOString() });
+      if (body.decision === 'clear') { e.independence = 'cleared_by_director'; ev('independence cleared', body.note); } else { e.independence = 'declined'; e.stage = 'declined'; ev('independence declined', body.note); } log(body.decision === 'clear' ? 'cleared a firewall hold' : 'declined an engagement (firewall)', e.client_org); return ok({ ok: true }); }
   }
   if (seg[0] === 'firewall') {
     if (!can('firewall')) return bad(403, 'not_allowed');

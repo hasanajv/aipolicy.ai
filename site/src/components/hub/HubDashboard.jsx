@@ -7,6 +7,7 @@ import COUNTRIES from '../../data/hub-countries.json';
 import { State, VerifyBreakdown, VerifyLegend } from './ui.jsx';
 import WorldMap from './WorldMap.jsx';
 import Changes from './Changes.jsx';
+import DownloadLink from '../account/DownloadLink.jsx';
 
 const D = T.dash, L = T.landing;
 const SERIES = [['law', '#008C99'], ['draft', '#B23B2E'], ['policy', '#B8801F'], ['other', '#5A68B0']];   // validated categorical order (dataviz validator)
@@ -267,7 +268,7 @@ export default function HubDashboard({ app = false }) {
           <div>
             <h2 class="hd-h" id="hd-use">{D.useTitle}</h2>
             <p class="hd-note">{D.useNote}</p>
-            <p class="hd-use__a"><a class="hd-btn" href={apiUrl('/export.csv')}>{D.download}</a><a class="hd-btn hd-btn--line" href={`${HUB}/methodology/`}>{D.methodology}</a></p>
+            <p class="hd-use__a"><DownloadLink class="hd-btn" href={apiUrl('/export.csv')}>{D.download}</DownloadLink><a class="hd-btn hd-btn--line" href={`${HUB}/methodology/`}>{D.methodology}</a></p>
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>

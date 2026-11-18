@@ -11,6 +11,8 @@ import { overview, countryFeatures, coverage, compareCountries, compareRegions, 
 import { searchAll, type Filters } from '../intel/search.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { ask, buildReport, reportDocx } from '../intel/assist.js';
+import { AiUnavailable } from '../ai/llm.js';
+import { readAiControl } from '../ai/control.js';
 
 const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
 const PAGE = 25;
@@ -23,7 +25,7 @@ const PRE = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'pre').
 // ---------------------------------------------------------------- verification: the public vocabulary
 // The latest decision of the verification engine is stored on each record (migration 028). These are the labels and
 // definitions shown to readers. A record without a decision is "not yet verified against the primary source".
-export const VERIFICATION_OUTCOMES: Record<string, { label: string; definition: string; group: 'verified' | 'partial' | 'unresolved' | 'other' }> = {
+const VERIFICATION_OUTCOMES: Record<string, { label: string; definition: string; group: 'verified' | 'partial' | 'unresolved' | 'other' }> = {
   verified_primary:   { group: 'verified',   label: 'Verified against a primary source', definition: 'An official primary source (the official text or the issuing body\'s own page) was retrieved and identified, and passages found in it support the recorded facts.' },
   verified_multiple:  { group: 'verified',   label: 'Verified by several independent sources', definition: 'Two or more independent retrieved sources agree on the title and the legal status, but no official primary text has confirmed all of it.' },
   partially_verified: { group: 'partial',    label: 'Partially verified', definition: 'Retrieved sources support that the instrument exists, but not everything recorded about it (typically its legal status) has been confirmed.' },
@@ -35,20 +37,20 @@ export const VERIFICATION_OUTCOMES: Record<string, { label: string; definition: 
   unable_to_verify:   { group: 'unresolved', label: 'Could not be verified', definition: 'Sources were retrieved, but none of them states the recorded facts.' },
   not_applicable:     { group: 'other',      label: 'Verification not applicable', definition: 'The record is of a kind that has no primary text to check against.' },
 };
-export const NOT_VERIFIED = { code: 'not_verified', label: 'Not yet verified against the primary source', definition: 'No verification decision has been recorded for this record. It is shown as recorded from its listed sources and should be treated as under review.' };
+const NOT_VERIFIED = { code: 'not_verified', label: 'Not yet verified against the primary source', definition: 'No verification decision has been recorded for this record. It is shown as recorded from its listed sources and should be treated as under review.' };
 // "Verified against a primary source" means exactly that one outcome. VERIFIED also includes agreement of several
 // independent sources without a primary text; it is used for the developments feed and the "any verified outcome" filter.
 const PRIMARY = ['verified_primary'];
 const VERIFIED = Object.entries(VERIFICATION_OUTCOMES).filter(([, v]) => v.group === 'verified').map(([k]) => k);
 const UNRESOLVED = Object.entries(VERIFICATION_OUTCOMES).filter(([, v]) => v.group === 'unresolved').map(([k]) => k);
 const outcomeLabel = (o: string | null | undefined) => (o ? VERIFICATION_OUTCOMES[o]?.label ?? o.replace(/_/g, ' ') : NOT_VERIFIED.label);
-export const SOURCE_TIERS: Record<string, { label: string; definition: string }> = {
+const SOURCE_TIERS: Record<string, { label: string; definition: string }> = {
   1: { label: 'Tier 1 — primary official source', definition: 'The body that made or holds the instrument: official gazette, parliament, government, regulator, court.' },
   2: { label: 'Tier 2 — international organisation', definition: 'Intergovernmental organisations and their policy observatories (for example the OECD, UNESCO, the Council of Europe).' },
   3: { label: 'Tier 3 — reputable secondary source', definition: 'Academic and research institutions, established legal publishers, major news organisations.' },
   4: { label: 'Tier 4 — other source', definition: 'Any other source. Used to find developments, never to establish legal status.' },
 };
-export const CHECK_OUTCOMES: Record<string, string> = {
+const CHECK_OUTCOMES: Record<string, string> = {
   supports: 'Supports the record', partly_supports: 'Supports part of the record', does_not_support: 'Does not state the recorded facts', contradicts: 'Contradicts the record',
   retrieved_not_assessed: 'Retrieved, not yet assessed', access_blocked: 'Access blocked', broken_link: 'Broken link', error: 'Could not be retrieved',
 };
@@ -62,7 +64,7 @@ const IMPL = `(CASE WHEN ${MS(`m.status IN ('delayed','missed')`)} OR ${UP(`u.ki
   WHEN ${MS(`m.status = 'met'`)} OR ${UP('true')} THEN 'in_progress'
   WHEN ${MS(`m.status = 'scheduled'`)} THEN 'planned'
   ELSE 'not_assessed' END)`;
-export const IMPLEMENTATION_STATES: Record<string, { label: string; definition: string }> = {
+const IMPLEMENTATION_STATES: Record<string, { label: string; definition: string }> = {
   planned:      { label: 'Planned', definition: 'Milestones are scheduled; none has been confirmed as met and no implementation step is recorded.' },
   in_progress:  { label: 'In progress', definition: 'At least one implementation step or met milestone is recorded, and further milestones are scheduled or open.' },
   completed:    { label: 'Completed', definition: 'Every recorded milestone has been confirmed as met and none is still scheduled.' },
@@ -79,7 +81,7 @@ const LIST_COLS = `r.id, r.kind, r.subtype, r.country, c.name AS country_name, c
   r.verification_outcome, r.verification_at, ${IMPL} AS implementation_state, i.name AS institution_name`;
 
 /** The live statistics of the landing page: one definition per figure, shown to readers next to the number. */
-export const STAT_DEFS: Record<string, { label: string; definition: string; of: string }> = {
+const STAT_DEFS: Record<string, { label: string; definition: string; of: string }> = {
   jurisdictions: { label: 'Jurisdictions with published records', of: 'jurisdictions in the database', definition: 'Jurisdictions (countries and the European Union) with at least one published record. A jurisdiction without a record may still have AI governance that has not been recorded yet.' },
   strategies: { label: 'National AI strategies and action plans', of: 'published records', definition: 'Published policy records of type national AI strategy or national AI action plan, at any recorded status (in preparation, adopted, expired).' },
   laws_in_force: { label: 'Laws and regulations in force', of: 'published legal records', definition: 'Published legal records (laws, regulations, decrees, orders, binding decisions, provisions in wider laws) whose recorded status is in force, partially applicable, fully applicable or amended. Drafts, bills, guidance and standards are not counted.' },
@@ -91,7 +93,7 @@ export const STAT_DEFS: Record<string, { label: string; definition: string; of: 
 };
 const BINS: [number, number | null][] = [[1, 2], [3, 5], [6, 10], [11, null]];
 /** The map can be coloured by one of these at a time. Classes are categories, never a score or a ranking. */
-export const MAP_METRICS: Record<string, { label: string; definition: string; classes?: Record<string, string>; bins?: [number, number | null][]; zero?: string }> = {
+const MAP_METRICS: Record<string, { label: string; definition: string; classes?: Record<string, string>; bins?: [number, number | null][]; zero?: string }> = {
   strategy: { label: 'National AI strategy', definition: 'Whether a published policy record of type national AI strategy or national AI action plan exists, and whether its recorded status is adopted (adopted, being implemented, completed) or still in preparation.',
     classes: { adopted: 'Adopted strategy or action plan', in_preparation: 'Strategy announced or in preparation', none: 'None in the published records', no_records: 'No published records yet' } },
   law: { label: 'AI-specific law status', definition: 'The furthest stage reached by any published AI-specific law, regulation, decree or executive order of the jurisdiction itself. A proposal is never shown as adopted. EU regulations are recorded under the European Union, not under each member state.',
@@ -100,7 +102,7 @@ export const MAP_METRICS: Record<string, { label: string; definition: string; cl
   verified: { label: 'Primary-source verification', definition: 'The number of published records whose latest verification decision is "verified against a primary source".', bins: BINS, zero: 'No record verified against a primary source yet' },
   monitoring: { label: 'Monitoring coverage', definition: 'The number of active official sources (government, parliament, regulator, court, official gazette) in the source registry for the jurisdiction. It measures our monitoring, not the jurisdiction.', bins: BINS, zero: 'No official source monitored yet' },
 };
-export const COMPARE_DEFINITIONS: Record<string, string> = {
+const COMPARE_DEFINITIONS: Record<string, string> = {
   ai_law: 'Yes when a published AI-specific law, regulation, decree or executive order is at least adopted. "EU law applies" marks member states bound by EU regulations recorded under the European Union.',
   model: 'A plain description derived from the kinds of published records: a horizontal AI law, AI provisions in existing laws, guidance-led, or policy and strategy only.',
   strategy: 'Yes when a published national AI strategy or action plan is adopted, being implemented or completed.',
@@ -541,6 +543,8 @@ export function intelRoutes(deps: Deps) {
       LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE r.id = $1 AND r.deleted_at IS NULL`, [id])).rows[0];
     if (!r || (r.state !== 'published' && !r.merged_into)) return c.json({ error: 'not_found' }, 404);
     if (r.merged_into) return c.json({ merged_into: r.merged_into }, 301);
+    // Records bulk-published from a research snapshot were not reviewed one by one by an editor: the page says so.
+    r.published_from_snapshot = r.verification === 'human' && /^Snapshot /.test(String(r.verified_by ?? ''));
     delete r.search; delete r.created_by; delete r.verified_by; // staff names stay internal
     const evidence = (await db.query<any>(`SELECT e.id, e.field, e.claim, e.quote, e.url, e.source_title, e.publisher, e.grade, e.published_on, e.retrieved_at, e.page, e.section, e.doc_hash, e.quote_found, e.human_verified, e.document_id
       FROM intel_evidence e WHERE e.record_id = $1 ORDER BY e.grade NULLS LAST, e.field, e.id`, [id])).rows.map((e) => ({ ...e, retrieved_at: iso(e.retrieved_at) }));
@@ -792,10 +796,15 @@ export function intelRoutes(deps: Deps) {
     if (!(await hit(db, deps.cfg.hashSecret, 'intel-ask', c.get('clientKey'), 20, 60))) return c.json({ error: 'rate_limited' }, 429);
     // A ceiling for everyone together (the per-visitor limit alone can be spread over many addresses): AI calls cost money.
     const today = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ai_runs WHERE task = 'intel.ask' AND at >= date_trunc('day', now())`)).rows[0]!.n;
-    if (today >= Number(process.env.INTEL_ASK_DAILY_MAX ?? 300)) return c.json({ error: 'rate_limited' }, 429);
+    // The limit is set in the admin panel (AI & automation, "Ask questions per day"); without one, INTEL_ASK_DAILY_MAX (300).
+    const askMax = (await readAiControl(db, !!deps.cfg.ai.startPaused)).askPerDay ?? Number(process.env.INTEL_ASK_DAILY_MAX ?? 300);
+    if (today >= askMax) return c.json({ error: 'rate_limited' }, 429);
     const f = body.data.filters ?? {};
-    const r = await ask(db, deps.ai ?? null, body.data.question, { country: codes(f.country?.join(',')), kind: (f.kind ?? []).filter((k) => (KINDS as readonly string[]).includes(k)), sector: f.sector, since: isDate(f.since), until: isDate(f.until) }).catch((e) => ({ error: 'failed', message: (e as Error).message }));
-    if ('error' in r) return c.json({ error: r.error }, r.error === 'unavailable' ? 503 : 502);
+    const r = await ask(db, deps.ai ?? null, body.data.question, { country: codes(f.country?.join(',')), kind: (f.kind ?? []).filter((k) => (KINDS as readonly string[]).includes(k)), sector: f.sector, since: isDate(f.since), until: isDate(f.until) })
+      // AI paused, over its daily limit or not configured: "unavailable" (503) with the reason, not a failure (QA F12).
+      .catch((e) => (e instanceof AiUnavailable ? { error: 'unavailable' as const, reason: /paused/i.test((e as Error).message) ? 'ai_paused' : /limit/i.test((e as Error).message) ? 'ai_limit' : 'ai_unavailable' }
+        : { error: 'failed' as const, message: (e as Error).message }));
+    if ('error' in r) return c.json({ error: r.error, ...('reason' in r ? { reason: r.reason } : {}) }, r.error === 'unavailable' ? 503 : 502);
     return c.json(r);
   });
 

@@ -1,0 +1,53 @@
+# Testing
+
+Milestone M1.1 of `docs/architecture/migration-plan.md` (test and CI foundation).
+
+```bash
+cd api
+npm test                 # the whole suite on PGlite (embedded PostgreSQL), as before
+npx tsc --noEmit --noUnusedLocals -p tsconfig.json
+npm run test:pg          # the same suite on a real PostgreSQL server (opt-in)
+npm run test:pg -- test/sources.test.ts    # one file
+npm run check:boundaries # module-boundary lint (also run inside the suite)
+```
+
+## Two engines
+
+`test/helpers.ts` `setup()` gives every test context a fresh, migrated database:
+
+- **PGlite (default).** In memory, with `pg_trgm` and `unaccent` loaded from PGlite's contrib bundle.
+  **Transactions are real** (`src/db-pglite.ts`): `transaction()` runs `BEGIN/COMMIT/ROLLBACK`, a failure rolls back every
+  write, and work outside the open transaction waits until it ends (as with a connection pool). A transaction inside a
+  transaction becomes a savepoint (node-postgres refuses nesting; code must not rely on it).
+- **PostgreSQL (`npm run test:pg`).** `scripts/test-pg.mjs` creates a throw-away server with the local binaries
+  (`PG_BIN`, else `pg_config --bindir`, else the newest `/usr/lib/postgresql/<n>/bin`) in a temporary folder, on a free
+  port bound to 127.0.0.1, migrates a template database once and lets each test context copy it; everything is removed
+  afterwards. Run as root, the server runs as the `postgres` user. With `TEST_PG_URL` set (a role that may create
+  databases), that server is used instead and only the databases the run created are dropped. Nothing else is
+  touched. Checked here with PostgreSQL 16.15; production uses 17 (Supabase).
+
+## Extensions and their fallback
+
+Migration `041_extensions.sql` creates `pg_trgm` and `unaccent` where the server offers them (both are trusted
+extensions since PostgreSQL 13; Supabase offers both; PGlite loads both) and does not fail where it cannot.
+`src/core/extensions.ts` reports what exists; `fuzzyMatchSql()` uses trigram similarity when `pg_trgm` exists and
+folded `LIKE` (`aip_fold`) otherwise. Nothing in Phase 1 requires either extension.
+
+## Guards that run with the suite
+
+- **Admin route inventory** (`test/admin-routes.test.ts`): every admin route is read from the composed application and
+  must match a row of `INVENTORY` (its area). A new route without a row fails. The sweep then proves the guard on the
+  running app: signed out → 401 on every route; each role outside the route's area → 403 on every route (more than
+  500 checks). Add new admin routes to `INVENTORY` with their area.
+- **Module boundaries** (`scripts/check-boundaries.mjs`, run by `test/foundation.test.ts`): no dataset module imports
+  another (the imports between legacy dataset folders that existed on 18 Nov 2026 are frozen in
+  `scripts/boundaries-baseline.json`; a new one fails, a removed one must be deleted from the baseline); sealed modules
+  (Bias Registry reports, Advisory) are imported only by their own routes, the admin composition and the worker;
+  `src/core/*` imports no module, dataset, route or admin code; shared `src/modules/*` import no legacy dataset, route
+  or admin code (they may read legacy tables in SQL).
+- **Rollback** (`test/foundation.test.ts`): failed transactions leave nothing behind, on both engines.
+
+## Known limits
+
+- The suite does not run in CI yet (no CI is configured in the repository); the scripts are ready for it.
+- End-to-end browser tests are not in the repository.

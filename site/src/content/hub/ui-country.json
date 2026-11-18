@@ -55,9 +55,7 @@
       "stage": "Stage",
       "lastDate": "Last recorded date",
       "status": "Status",
-      "date": "Date",
-      "institution": "Institution",
-      "role": "Type and recorded role"
+      "date": "Date"
     },
     "notRecorded": "not recorded",
     "showAll": "Show all ({n})",
@@ -84,8 +82,7 @@
       "international": "International commitments",
       "discussion": "Consultations and debate",
       "sectors": "Policy areas",
-      "findings": "Research findings",
-      "briefingOpen": "Read the briefing"
+      "findings": "Research findings"
     },
     "evidence": {
       "title": "How well this profile is evidenced",

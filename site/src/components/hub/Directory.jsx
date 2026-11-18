@@ -90,7 +90,7 @@ function Countries() {
   );
 }
 
-export function Watchlist() {
+function Watchlist() {
   const { w, toggle } = useWatch();
   const W = T.watch;
   const n = w.countries.length + w.records.length + w.searches.length;

@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import ExcelJS from 'exceljs';
 import { describe, it, expect } from 'vitest';
-import { setup } from './helpers.js';
+import { setup, ticketFor } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { fakeAi } from '../src/ai/llm.js';
 import { runQueue } from '../src/intel/runner.js';
@@ -462,6 +462,11 @@ describe('workbook, archive and public dataset', () => {
       verification_coverage: { denominator: 0, verified: 0, not_yet_verified: 0 }, download: { xlsx: '/v1/intel/dataset/download?period=2026-10&format=xlsx' } });
     const files = (await ctx.db.query<any>(`SELECT * FROM intel_archives WHERE run_id = $1`, [id])).rows;
     const pubWb = files.find((f) => f.kind === 'workbook' && !f.internal), intWb = files.find((f) => f.kind === 'workbook' && f.internal);
+    // The files need a reader account: nothing without one, the same file with a download ticket.
+    for (const p of [meta.download.xlsx, meta.download.csv]) {
+      expect((await ctx.callAnon('GET', p)).status).toBe(401);
+      expect((await ctx.callAnon('GET', await ticketFor(ctx, p))).status).toBe(200);
+    }
     const dl = await ctx.call('GET', meta.download.xlsx);
     expect(dl.status).toBe(200);
     expect(dl.headers.get('content-disposition')).toContain('aipolicy-hub-2026-10-public.xlsx');

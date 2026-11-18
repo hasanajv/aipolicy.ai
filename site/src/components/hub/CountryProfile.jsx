@@ -4,11 +4,12 @@
 // chronology, and — below the substance — how well the profile is evidenced, its sources, and how to cite or download it.
 // A jurisdiction with nothing recorded gets one panel that says so, and says that this is not a finding.
 import { useEffect, useState } from 'preact/hooks';
-import { T, HUB, useApi, useMeta, get, fill, num, fmtDate, recordHref, countryHref, apiUrl, useWatch, flagOf, statusLabel, outcomeGroup } from './lib.js';
+import { T, HUB, useApi, useMeta, get, fill, num, fmtDate, recordHref, countryHref, apiUrl, useWatch, flagOf, statusLabel } from './lib.js';
 import { State, StatusBadge, Ext, VerifyBadge, VerifyLegend, VerifyBreakdown, ImplBadge, MonitoringLine } from './ui.jsx';
 import { isSignedIn, accountFetch, onAccountChange } from '../../lib/account.js';
 import { articleHref, categoryName, longDate } from '../../lib/news.js';
 import X from '../../content/hub/ui-country.json';
+import DownloadLink from '../account/DownloadLink.jsx';
 
 const P = T.profile, C = T.common, V = T.verify, N = X.profile;
 const PAGE = 10;   // rows shown before "Show all (n)"
@@ -378,7 +379,7 @@ export default function CountryProfile({ slug }) {
           </div>
           <div>
             <p class="cy-line">{fill(N.cite.downloadNote, { name })}</p>
-            <p class="cy-cite__a"><a class="cy-btn cy-btn--solid" data-download href={apiUrl(`/export.csv?country=${code}`)}>{N.cite.download}</a><a class="cy-btn" href={`${HUB}/methodology/`}>{N.cite.methodology}</a></p>
+            <p class="cy-cite__a"><DownloadLink class="cy-btn cy-btn--solid" data-download href={apiUrl(`/export.csv?country=${code}`)}>{N.cite.download}</DownloadLink><a class="cy-btn" href={`${HUB}/methodology/`}>{N.cite.methodology}</a></p>
           </div>
         </div>
       </section>}
@@ -402,4 +403,3 @@ export function ImplementationRows({ items, showCountry }) {
     ))}</ul>
   );
 }
-export { statusLabel, outcomeGroup };

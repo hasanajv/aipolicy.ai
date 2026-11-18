@@ -18,7 +18,7 @@
 import { normalise, PROFILE } from './profile.js';
 import type { Design, Question } from './design.js';
 
-export interface ResponseRow { condition: string; answers: Record<string, any>; quality?: string[] | null }
+interface ResponseRow { condition: string; answers: Record<string, any>; quality?: string[] | null }
 
 // ---------------------------------------------------------------- numerics
 function lgamma(x: number): number {
@@ -45,7 +45,7 @@ const ibeta = (a: number, b: number, x: number) => {
   return x < (a + 1) / (a + b + 2) ? (bt * betacf(a, b, x)) / a : 1 - (bt * betacf(b, a, 1 - x)) / b;
 };
 /** Two-sided p-value of Student's t with df degrees of freedom. */
-export const tPValue = (t: number, df: number) => ibeta(df / 2, 0.5, df / (df + t * t));
+const tPValue = (t: number, df: number) => ibeta(df / 2, 0.5, df / (df + t * t));
 function gammq(a: number, x: number) {               // upper regularised gamma Q(a, x)
   if (x <= 0) return 1;
   if (x < a + 1) { let sum = 1 / a, del = sum, ap = a; for (let n = 0; n < 300; n++) { del *= x / ++ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 3e-12) break; } return 1 - sum * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
@@ -53,7 +53,7 @@ function gammq(a: number, x: number) {               // upper regularised gamma 
   for (let i = 1; i < 300; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-30) d = 1e-30; c = b + an / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-12) break; }
   return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
 }
-export const chiSquareP = (x2: number, df: number) => gammq(df / 2, x2 / 2);
+const chiSquareP = (x2: number, df: number) => gammq(df / 2, x2 / 2);
 
 const round = (x: number, d = 1) => Math.round(x * 10 ** d) / 10 ** d;
 export const median = (xs: number[]) => { if (!xs.length) return null; const a = xs.slice().sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m]! : Math.round((a[m - 1]! + a[m]!) / 2); };
@@ -63,7 +63,7 @@ export function wilson(k: number, n: number) {
   const z = 1.96, p = k / n, den = 1 + (z * z) / n, mid = (p + (z * z) / (2 * n)) / den, half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / den;
   return { pct: round(p * 100), lo: round(Math.max(0, mid - half) * 100), hi: round(Math.min(1, mid + half) * 100) };
 }
-export function describe(vals: number[]) {
+function describe(vals: number[]) {
   const n = vals.length;
   if (!n) return { n, mean: null, sd: null, lo: null, hi: null };
   const mean = vals.reduce((a, b) => a + b, 0) / n;
@@ -71,7 +71,7 @@ export function describe(vals: number[]) {
   const half = n > 1 ? 1.96 * (sd / Math.sqrt(n)) : 0;
   return { n, mean: round(mean, 2), sd: round(sd, 2), lo: round(mean - half, 2), hi: round(mean + half, 2) };
 }
-export function welch(a: number[], b: number[]) {
+function welch(a: number[], b: number[]) {
   if (a.length < 2 || b.length < 2) return null;
   const da = describe(a), db = describe(b);
   const va = da.sd! ** 2 / a.length, vb = db.sd! ** 2 / b.length;
@@ -82,7 +82,7 @@ export function welch(a: number[], b: number[]) {
   return { diff: round(da.mean! - db.mean!, 2), t: round(t, 2), df: round(df, 1), p: round(tPValue(t, df), 4), d: pooled ? round((da.mean! - db.mean!) / pooled, 2) : null };
 }
 /** Chi-square test of independence on a versions × options table of counts. */
-export function chiSquare(table: number[][]) {
+function chiSquare(table: number[][]) {
   const rows = table.filter((r) => r.reduce((a, b) => a + b, 0) > 0);
   if (rows.length < 2) return null;
   const cols = rows[0]!.map((_, j) => rows.reduce((a, r) => a + r[j]!, 0));
@@ -99,7 +99,7 @@ export function chiSquare(table: number[][]) {
 
 // ---------------------------------------------------------------- choice games: AMCE
 /** Critical value of Student's t for a two-sided 95% interval. */
-export function tCrit(df: number) {
+function tCrit(df: number) {
   if (!(df > 0)) return NaN;
   let lo = 1.5, hi = 100;
   for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (tPValue(mid, df) > 0.05) lo = mid; else hi = mid; }
@@ -161,7 +161,7 @@ export function amce(attributes: Attr[], obs: ChoiceObs[]) {
 type Vig = { truth: 'approve' | 'deny'; origin: string; gender: string; ai: { recommendation: string; correct: boolean; mode: string } | null; decision: string; correct: boolean; followedAi: boolean | null; certainty: number; helpful: string | null; clientMs: number | null; serverMs: number | null };
 /** A share over vignettes with respondents as clusters: each respondent's own share first, then the mean of those with a
  *  t-interval. (A respondent gives several decisions; treating them as independent would make intervals too narrow.) */
-export function clusterShare(perRespondent: boolean[][]) {
+function clusterShare(perRespondent: boolean[][]) {
   const means = perRespondent.filter((v) => v.length).map((v) => v.filter(Boolean).length / v.length);
   const n = perRespondent.reduce((a, v) => a + v.length, 0);
   if (!means.length) return { pct: null, lo: null, hi: null, n, respondents: 0 };

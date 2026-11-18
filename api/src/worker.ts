@@ -26,6 +26,14 @@
 //   reader-alerts every hour  reader accounts: the daily or weekly e-mail update for followed countries and topics (published items only)
 //   pulse      every other Monday 06:00  Registry pulse: headline figures for the report page and the app (aggregates only)
 //   retention  daily 03:30    retention schedule (reports, tokens, cached article text, AI logs)
+//   audit-anchor  daily 01:50  activity log (M1.13): verify the hash chain against the database and earlier anchors, then
+//                                write the latest seq, hash and count to HUB_STORAGE_DIR/audit-anchors/; a broken chain fails the run
+//   sources-sync  every hour    central source registry: load the JSON seeds (once managed in the database), mirror the connector
+//                                tables into src_sources, reconcile the counts (jobs/sources-sync.ts). No network, no AI
+//   entities-sync daily 02:40  canonical entities (M1.7): seed and keep ent_* in step with the dataset tables, duplicate-review
+//                                items, reconcile the counts (jobs/entities-sync.ts). Never merges an uncertain match. No network, no AI
+//   evidence-sync daily 02:55  documents, passages and claims (M1.8) from the existing evidence tables, reconcile the counts
+//                                (jobs/evidence-sync.ts). The existing tables stay authoritative. No network, no AI
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
 // (AI & automation). Nothing is ever published or sent without a person's approval.
@@ -55,6 +63,11 @@ import { runRetention } from './jobs/retention.js';
 import { publishPulse } from './registry/pulse.js';
 import { sendInvitations } from './experiments/invitations.js';
 import { sendReaderAlerts } from './account/alerts.js';
+import { runSourcesSync } from './jobs/sources-sync.js';
+import { runEntitiesSync } from './jobs/entities-sync.js';
+import { runEvidenceSync } from './jobs/evidence-sync.js';
+import { anchorChain, saveVerification } from './modules/audit/chain.js';
+import { storageRoot } from './intel/archive.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
   /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
@@ -155,6 +168,27 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     due: (now, last) => dailyAt(6, 0, 1)(now, last) && (!last || now.getTime() - last.getTime() >= 13 * 864e5),
     run: async ({ db, cfg }) => { const p = await publishPulse(db, cfg); return { live: p.live, total: 'total' in p ? p.total : 0 }; },
   },
+  'sources-sync': {
+    label: 'Source registry: keep the central list of sources in step', schedule: 'Every hour (no network, no AI)', due: every(60), minutes: 10,
+    run: ({ db }) => runSourcesSync(db),
+  },
+  'entities-sync': {
+    label: 'Canonical entities: keep entities, names and mentions in step with the datasets', schedule: 'Daily, 02:40 UTC (no network, no AI)', due: dailyAt(2, 40), minutes: 30,
+    run: async ({ db }) => { const r = await runEntitiesSync(db); return { ...r.stats, open_review_items: r.totals.open_review_items }; },
+  },
+  'evidence-sync': {
+    label: 'Documents, passages and claims: copy the existing evidence into the shared tables', schedule: 'Daily, 02:55 UTC (no network, no AI)', due: dailyAt(2, 55), minutes: 30,
+    run: async ({ db }) => { const r = await runEvidenceSync(db); return { ...r.stats, claims: r.totals.claims, documents: r.totals.documents }; },
+  },
+  'audit-anchor': {
+    label: 'Activity log: verify the chain and anchor its latest hash', schedule: 'Daily, 01:50 UTC (writes to the archive storage; a broken chain fails the run)', due: dailyAt(1, 50), minutes: 15,
+    run: async ({ db }) => {
+      const { report, anchor, file } = await anchorChain(db, storageRoot());
+      await saveVerification(db, report, 'audit-anchor job');
+      if (!report.ok) throw new Error(`activity log chain broken at entry ${report.firstBreak?.seq ?? '?'} (${report.firstBreak?.reason}); anchor written to ${file}`);
+      return { entries: report.count, seq: anchor.seq, hash: anchor.hash, file, anchorsChecked: report.anchorsChecked };
+    },
+  },
   retention: {
     label: 'Retention schedule', schedule: 'Daily, 03:30 UTC', due: dailyAt(3, 30), minutes: 30,
     run: async ({ db }) => ({
@@ -209,11 +243,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const { loadConfig } = await import('./config.js');
   const { openDb } = await import('./open-db.js');
   const { createMailer } = await import('./mailer.js');
-  const { createAi } = await import('./ai/llm.js');
+  const { createAi, ensureAiPrices } = await import('./ai/llm.js');
   const { migrate } = await import('./migrate.js');
   const cfg = loadConfig();
   const db = await openDb(cfg.databaseUrl);
   await migrate(db);
+  const { ensureAiControl } = await import('./ai/control.js');
+  await ensureAiControl(db, !!cfg.ai.startPaused);   // first start: AI paused unless AI_START_PAUSED=0 (QA F3)
+  await ensureAiPrices(db);   // list prices of the configured models (18 Nov 2026); an admin's prices are kept
   const deps: WorkerDeps = { db, cfg, ai: createAi(cfg.ai, db), mail: createMailer(cfg.mail, cfg.env) };
   if (process.argv[2] && !JOBS[process.argv[2]]) {   // a mistyped or outdated job name: list the real ones instead of a stack trace
     console.error(`Unknown job "${process.argv[2]}". Jobs: ${Object.keys(JOBS).join(', ')}`);

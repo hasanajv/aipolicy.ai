@@ -147,12 +147,28 @@ Until this phase is done the server sends **no e-mail at all**: no newsletter co
 - [ ] **7.4 Together:** Admin → **AIPolicy Weekly**: the e-mail records should show as OK. Send a test edition to yourself. Then subscribe on the website with your own address and confirm from the e-mail; sign in to a reader account at /auth/.
 - [ ] **7.5 Engineer:** connect the sending service's bounce reports to the server.
 
+## WhatsApp sign-in (optional)
+
+Readers can always sign in with an e-mail link (phase 7). Signing in with a code sent by WhatsApp is a second way into
+the same free account. Until the steps below are done, the website shows "Continue with WhatsApp" switched off, with
+"WhatsApp sign-in is not switched on yet", and only e-mail is offered.
+
+- [ ] **W.1 You:** a Meta Business account (business.facebook.com), verified for your organisation.
+- [ ] **W.2 You:** in Meta for Developers, create an app with the **WhatsApp** product and add a **WhatsApp Business phone number** that sends the codes (a number that is not already used in the WhatsApp app). Note its **phone number ID**.
+- [ ] **W.3 You:** create a message template in the category **Authentication**, with a copy-code button, in English (`en`), and wait until Meta has **approved** it. Note its exact **name**.
+- [ ] **W.4 You:** create a **permanent access token** (a system user in Business Settings, with the permissions `whatsapp_business_messaging` and `whatsapp_business_management`). A temporary token from the app dashboard stops working after a day.
+- [ ] **W.5 Together:** on the server, `nano deploy/.env`, fill in `WHATSAPP_ACCESS_TOKEN=`, `WHATSAPP_PHONE_NUMBER_ID=`, `WHATSAPP_TEMPLATE_NAME=` and `WHATSAPP_TEMPLATE_LANG=en`, save, then run `bash deploy/update.sh`.
+- [ ] **W.6 Together:** at /auth/, choose "Continue with WhatsApp", enter your own mobile number and sign in with the code. **First real test:** the request to Meta was written from Meta's published format and has never been sent to Meta.
+- [ ] **W.7 Engineer:** the privacy-page sentences about mobile numbers and WhatsApp (see 8.2) must be approved before W.5.
+
+Meta charges for these messages; check current prices.
+
 ## Phase 8: spam protection and legal texts (before announcing)
 
 - [ ] **8.1 Spam protection is not built into the website forms yet.** At launch the forms are protected by rate limits only (for example 5 reports an hour per visitor).
   - **Engineer:** add Cloudflare Turnstile to the forms. **You:** free Cloudflare account → Turnstile → add aipolicy.ai, and enter the two keys where the engineer shows you.
   - Until that is done, leave `CAPTCHA_PROVIDER=none` on the server. Switching it on earlier makes every form fail.
-- [ ] **8.2 Engineer:** draft the privacy-page additions (reader accounts, app updates, studies in the app). **You:** approve.
+- [ ] **8.2 Engineer:** draft the privacy-page additions (reader accounts, sign-in by WhatsApp, download records, app updates, studies in the app). **You:** approve.
 - [ ] **8.3 You:** approve the draft wording lists (`docs/NEWS-WORDING.md`, `HUB-WORDING.md`, `REGISTRY-WORDING.md`, `RESEARCH-WORDING.md`, and the app wording). **Engineer:** Changelog entries.
 - [ ] **8.4 You:** legal prerequisites before real bias reports are accepted: the data-protection impact assessment, the record of processing, and the final consent text.
 - [ ] **8.5 You:** e-mail **ai@oecd.org** to confirm you may reuse OECD.AI data in the Intelligence Hub.
@@ -223,6 +239,7 @@ What does **not** happen by itself:
 | OpenAI | by use | news: capped at $3 a day / $60 a month by default (Admin → AIPolicy News → Settings); each Hub verification run: capped at $5 by default; "Ask Intelligence Hub" answers and the Weekly also use AI. Set a hard monthly limit in your OpenAI account as well. Spending is shown in Admin → Intelligence Hub → AI & costs |
 | The AI-only benchmark of the inbox study | by use | only when someone starts it on purpose; it makes many AI calls |
 | E-mail sending service | free tier at first | grows with the number of subscribers |
+| WhatsApp sign-in codes (optional) | by use | Meta charges for these messages; check current prices |
 | Mailbox for info@aipolicy.ai | a few euros a month | |
 | Domain | yearly, as today | |
 | Apple Developer | $99 a year | |
@@ -248,5 +265,8 @@ A new server starts with **AI paused**. While paused, no AI call is made anywher
 
 - **Keeps working:** the website, the app, bias reports, both experiments, the Intelligence Hub as published, the newsletter sign-up, and the reading of news and Hub sources.
 - **Waits:** news articles are not written, new Hub documents are not processed, and source checks use text matching only. Nothing is lost; the work is done when AI is switched on.
-- **To switch on:** Admin, Settings, AI & automation, "Switch AI on". Set the daily limit there too. It is one ceiling for all AI use per day (default 5 US dollars); when it is reached, AI stops until the next day.
+- **Paused unless you say otherwise:** the server stores "paused" at its first start (unless `AI_START_PAUSED` is `0`). After that only the admin panel switches AI on or off; a restart keeps your choice.
+- **Limits for all AI together** (Admin, Settings, AI & automation): a **daily limit** (default US$1.50) and a **monthly limit** for the calendar month, UTC (default US$45, the most the cost review of 18 Nov 2026 recommends for the first month). The page shows what was spent today and this month. When a limit is reached, AI stops until the next day or the next month. The same page sets how many **Ask questions** the Hub answers per day, all visitors together (empty = the server value, 300; the cost review recommends 50 at first).
+- **No model runs without a price:** a model with no price in the price table (Admin, AIPolicy News, AI costs, Prices) is refused, so every call is counted toward both limits. The list prices of `gpt-6-luna` (US$0.10 / 0.50 per million tokens in / out) and `gpt-image-2` (US$5 / 30, about US$0.042 per image) as read on 18 Nov 2026 are added at start-up where missing; check them against OpenAI's page before switching on. Any other model (a benchmark model, an Anthropic fallback) needs its price first.
+- **To switch on:** Admin, Settings, AI & automation: check the two limits, then "Switch AI on". The change is recorded in the activity log.
 - **To stop spending again:** the same page, "Pause all AI".

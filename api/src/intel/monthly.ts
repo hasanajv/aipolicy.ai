@@ -116,7 +116,7 @@ export async function verificationEngine(): Promise<VerifyStep | null> {
           const id: string = o.runId ?? await mod.createRun(db, { kind: 'recheck', label: o.label, scope: o.scope, by: o.by });
           const until = Date.now() + o.budgetMs;
           const r = await mod.runVerification(db, ai, id, { shouldStop: () => Date.now() > until, ...(o.fetcher ? { fetcher: o.fetcher } : {}) });
-          return { id, status: String(r?.status ?? 'completed') };
+          return { id, status: String(r?.status ?? 'completed'), ...(r?.error ? { error: String(r.error) } : {}) };
         };
       } else if (typeof mod.startVerification === 'function') {
         engine = async (db, ai, o) => {

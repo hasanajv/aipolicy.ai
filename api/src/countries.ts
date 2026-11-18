@@ -44,7 +44,7 @@ const FORMAL: Record<string, string> = {
   CD: 'Democratic Republic of the Congo', CG: 'Republic of the Congo', PS: 'Palestine', VA: 'Holy See', MM: 'Myanmar',
   FM: 'Micronesia', KN: 'Saint Kitts and Nevis', LC: 'Saint Lucia', VC: 'Saint Vincent and the Grenadines', CZ: 'Czechia',
 };
-export interface Country { code: string; name: string; region: string; subregion: string; kind: 'country' | 'supranational' | 'international' }
+interface Country { code: string; name: string; region: string; subregion: string; kind: 'country' | 'supranational' | 'international' }
 
 export const COUNTRIES: Country[] = [
   ...Object.entries(M49).flatMap(([region, subs]) => Object.entries(subs).flatMap(([subregion, codes]) =>

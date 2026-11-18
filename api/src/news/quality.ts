@@ -5,7 +5,7 @@ import { quoteIn, unknownNumbers, normalise } from '../ai/grounding.js';
 import { tokens, similarity } from './stages.js';
 
 export interface Check { id: string; ok: boolean; severity: 'block' | 'review' | 'info'; label: string; detail?: string }
-export interface Article { headline: string; subtitle: string; paragraphs: string[]; category: string | null; claims: { text: string; type: string; source: number | null; quote: string | null }[]; event_date: string | null; attributions: number[] }
+interface Article { headline: string; subtitle: string; paragraphs: string[]; category: string | null; claims: { text: string; type: string; source: number | null; quote: string | null }[]; event_date: string | null; attributions: number[] }
 export interface Evidence { index: number; publisher: string; url: string; text: string; date: string; official: boolean; dated?: boolean }
 
 const words = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));

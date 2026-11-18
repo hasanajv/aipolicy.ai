@@ -3,7 +3,8 @@
   "errors": {
     "generic": "Something went wrong and nothing was sent. Please try again, or write to info@aipolicy.ai.",
     "rateLimited": "Too many attempts from this connection. Please wait an hour and try again.",
-    "offline": "We could not reach our server. Check your connection and try again — nothing was sent."
+    "offline": "We could not reach our server. Check your connection and try again — nothing was sent.",
+    "notConnected": "Reporting is not connected in this preview: nothing was sent and no reference ID was created. Your answers stay saved on this device."
   },
   "contactPrefill": {
     "incidentMap": "About the AI Incident Map:",

@@ -2,7 +2,7 @@
 // to the roles in AREAS (auth.ts). Reading a report's protected text, changing anything, and exporting
 // data each write one line to the activity log.
 import crypto from 'node:crypto';
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { z } from 'zod';
 import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
@@ -22,9 +22,11 @@ import { newsAdmin } from './news.js';
 import { weeklyAdmin } from './weekly.js';
 import { automationAdmin } from './automation.js';
 import { audienceAdmin } from './audience.js';
+import { datasetsAdmin } from './datasets.js';
+import { sourcesAdmin } from './sources.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
-export { STATUSES } from './registry.js';
-import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, type AdminEnv, type Role } from './auth.js';
+import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
+import { securityAdmin } from './security.js';
 
 /** Moving a report to one of these needs a written reason (methodology: every dismissal is recorded with a reason). */
 const PAGE = 25;
@@ -93,10 +95,10 @@ export function adminApi(deps: Deps) {
         ${areas.includes('newsletter') ? "(SELECT count(*)::int FROM newsletter_editions WHERE status IN ('awaiting_approval','blocked'))" : 'NULL::int'} AS briefings,
         ${areas.includes('automation') ? "(SELECT count(*)::int FROM (SELECT DISTINCT ON (job) ok FROM job_runs ORDER BY job, started_at DESC) j WHERE j.ok = false)" : 'NULL::int'} AS failing_jobs`);
     if (areas.includes('advisory')) out.advisory = await one(`SELECT
-        count(*) FILTER (WHERE stage IN ('enquiry','scoping','proposal'))::int AS pipeline,
-        count(*) FILTER (WHERE stage = 'active')::int AS active,
+        count(*) FILTER (WHERE stage IN ('enquiry','screening','conflict_check','scoping','proposal','approval'))::int AS pipeline,
+        count(*) FILTER (WHERE stage IN ('engagement','delivery','report'))::int AS active,
         count(*) FILTER (WHERE independence = 'held')::int AS holds,
-        count(*) FILTER (WHERE stage = 'active' AND due_on < current_date + 14)::int AS due_soon
+        count(*) FILTER (WHERE stage IN ('engagement','delivery','report') AND due_on < current_date + 14)::int AS due_soon
       FROM engagements`);
     if (areas.includes('firewall')) out.firewallOpen = (await one<{ n: number }>('SELECT count(*)::int AS n FROM firewall_entries WHERE closed_at IS NULL')).n;
     // Advisors must not learn about holds from counts (they only see their own "under review" items).
@@ -135,7 +137,14 @@ export function adminApi(deps: Deps) {
   app.use('/news/*', requireArea('news'));
   app.route('/news', newsAdmin(deps));
   app.use('/newsletter/*', requireArea('newsletter'));
-  app.route('/newsletter', weeklyAdmin(deps));   // /engagements (advisory) and /firewall (registry & research)
+  app.route('/newsletter', weeklyAdmin(deps));
+  // Evidence core (Phase 1): dataset metadata (M1.4) and the central source registry (M1.5, M1.6).
+  app.use('/datasets', requireArea('datasets'));
+  app.use('/datasets/*', requireArea('datasets'));
+  app.route('/datasets', datasetsAdmin(deps));
+  app.use('/sources', requireArea('sources'));
+  app.use('/sources/*', requireArea('sources'));
+  app.route('/sources', sourcesAdmin(deps));   // /engagements (advisory) and /firewall (registry & research)
 
   // ---------------------------------------------------------------- reports (Registry): see registry.ts
   app.route('/', registryAdmin(deps));
@@ -228,22 +237,25 @@ export function adminApi(deps: Deps) {
     return c.body(csv, 200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-registry-${body.data.scope}-${new Date().toISOString().slice(0, 10)}.csv"` });
   });
 
-  // ---------------------------------------------------------------- team
+  // ---------------------------------------------------------------- team (M1.3: super admins, sessions, sign-out everywhere)
   app.get('/assignees', requireArea('reports'), async (c) => {
-    const { rows } = await db.query(`SELECT id, name FROM staff_users WHERE active AND role IN ('admin','analyst') ORDER BY name`);
+    const { rows } = await db.query(`SELECT id, name FROM staff_users WHERE active AND role IN ('super_admin','admin','analyst') ORDER BY name`);
     return c.json({ items: rows });
   });
   app.use('/team/*', requireArea('team'));
   app.use('/team', requireArea('team'));
   app.get('/team', async (c) => {
-    const { rows } = await db.query(`SELECT id, email, name, role, active, totp_enabled, must_change_password, created_at, last_login_at,
-        (locked_until IS NOT NULL AND locked_until > now()) AS locked FROM staff_users ORDER BY active DESC, name`);
+    const { rows } = await db.query(`SELECT u.id, u.email, u.name, u.role, u.active, u.totp_enabled, u.must_change_password, u.created_at, u.last_login_at,
+        (u.locked_until IS NOT NULL AND u.locked_until > now()) AS locked,
+        (SELECT count(*)::int FROM staff_sessions s WHERE s.user_id = u.id AND s.expires_at > now() AND (s.stage = 'totp' OR s.last_seen_at > now() - interval '120 minutes')) AS sessions
+      FROM staff_users u ORDER BY u.active DESC, u.name`);
     return c.json({ items: rows.map((r: any) => ({ ...r, created_at: iso(r.created_at), last_login_at: iso(r.last_login_at) })) });
   });
-  const roleEnum = z.enum(['admin', 'analyst', 'editor', 'advisor']);
+  const roleEnum = z.enum(['super_admin', 'admin', 'analyst', 'editor', 'advisor']);
   app.post('/team', async (c) => {
     const body = z.object({ email: z.email().max(254), name: z.string().trim().min(2).max(120), role: roleEnum }).strict().safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid', fields: body.error.issues.map((i) => i.path.join('.')) }, 400);
+    if (body.data.role === 'super_admin' && !c.get('staff').superAdmin) return c.json({ error: 'super_admin_only' }, 403);
     const password = tempPassword();
     const { rows } = await db.query<{ id: string }>(`INSERT INTO staff_users (email, name, role, password_hash) VALUES ($1,$2,$3,$4) ON CONFLICT (email) DO NOTHING RETURNING id`,
       [body.data.email.toLowerCase(), body.data.name, body.data.role, await hashSecret(password)]);
@@ -251,42 +263,71 @@ export function adminApi(deps: Deps) {
     await audit(deps, c.get('staff'), `added team member (${body.data.role})`, body.data.email.toLowerCase());
     return c.json({ id: rows[0].id, temporaryPassword: password }, 201);
   });
-  /** Never leave the panel without an active admin. */
-  const otherActiveAdmins = async (id: string) => (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM staff_users WHERE role = 'admin' AND active AND id <> $1`, [id])).rows[0]!.n;
+  /** Never leave the panel without an active admin (an admin or a super admin). */
+  const otherActiveAdmins = async (id: string) => (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM staff_users WHERE role IN ('admin','super_admin') AND active AND id <> $1`, [id])).rows[0]!.n;
   // Team member ids are UUIDs; anything else is simply not found (instead of a database error).
   app.use('/team/:id/*', async (c, next) => (/^[0-9a-f-]{36}$/.test(c.req.param('id') ?? '') ? next() : c.json({ error: 'not_found' }, 404)));
   app.use('/team/:id', async (c, next) => (/^[0-9a-f-]{36}$/.test(c.req.param('id') ?? '') ? next() : c.json({ error: 'not_found' }, 404)));
+  /** The person a team action is about. Only a super admin may act on a super admin's account. */
+  const member = async (c: Context<AdminEnv>) => {
+    const u = (await db.query<{ id: string; email: string; name: string; role: Role; active: boolean }>('SELECT id, email, name, role, active FROM staff_users WHERE id = $1', [c.req.param('id')])).rows[0];
+    if (!u) return { error: c.json({ error: 'not_found' }, 404) } as const;
+    if (u.role === 'super_admin' && !c.get('staff').superAdmin) return { error: c.json({ error: 'super_admin_only' }, 403) } as const;
+    return { u } as const;
+  };
   app.post('/team/:id', async (c) => {
     const body = z.object({ role: roleEnum.optional(), active: z.boolean().optional(), name: z.string().trim().min(2).max(120).optional() }).strict().safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
-    const id = c.req.param('id');
-    const u = (await db.query<{ id: string; email: string; role: Role; active: boolean }>('SELECT id, email, role, active FROM staff_users WHERE id = $1', [id])).rows[0];
-    if (!u) return c.json({ error: 'not_found' }, 404);
+    const m = await member(c);
+    if (m.error) return m.error;
+    const { u } = m;
     const s = c.get('staff');
-    if (id === s.id && (body.data.active === false || (body.data.role && body.data.role !== 'admin'))) return c.json({ error: 'not_on_yourself' }, 400);
-    if (u.role === 'admin' && (body.data.active === false || (body.data.role && body.data.role !== 'admin')) && (await otherActiveAdmins(id)) === 0) return c.json({ error: 'last_admin' }, 400);
-    await db.query('UPDATE staff_users SET role = COALESCE($2, role), active = COALESCE($3, active), name = COALESCE($4, name) WHERE id = $1', [id, body.data.role ?? null, body.data.active ?? null, body.data.name ?? null]);
-    if (body.data.active === false) await db.query('DELETE FROM staff_sessions WHERE user_id = $1', [id]);
-    await audit(deps, s, body.data.active === false ? 'deactivated team member' : body.data.active === true ? 'reactivated team member' : 'changed team member', u.email, body.data);
-    return c.json({ ok: true });
+    if (body.data.role === 'super_admin' && !s.superAdmin) return c.json({ error: 'super_admin_only' }, 403);
+    const roleChanges = !!body.data.role && body.data.role !== u.role;
+    if (u.id === s.id && (body.data.active === false || roleChanges)) return c.json({ error: 'not_on_yourself' }, 400);
+    if (isAdminRole(u.role) && (body.data.active === false || (body.data.role && !isAdminRole(body.data.role))) && (await otherActiveAdmins(u.id)) === 0) return c.json({ error: 'last_admin' }, 400);
+    await db.query('UPDATE staff_users SET role = COALESCE($2, role), active = COALESCE($3, active), name = COALESCE($4, name) WHERE id = $1', [u.id, body.data.role ?? null, body.data.active ?? null, body.data.name ?? null]);
+    // Deactivation or a new role: every session of that person ends now (they sign in again under the new rights).
+    const ended = body.data.active === false || roleChanges ? await revokeSessions(db, u.id) : 0;
+    await audit(deps, s, body.data.active === false ? 'deactivated team member' : body.data.active === true ? 'reactivated team member' : roleChanges ? `changed the role of a team member to ${body.data.role}` : 'changed team member', u.email,
+      { ...body.data, ...(roleChanges ? { previousRole: u.role } : {}), sessionsEnded: ended });
+    return c.json({ ok: true, sessionsEnded: ended });
   });
   app.post('/team/:id/reset-password', async (c) => {
-    const id = c.req.param('id');
+    const m = await member(c);
+    if (m.error) return m.error;
     const password = tempPassword();
-    const { rows } = await db.query<{ email: string }>(`UPDATE staff_users SET password_hash = $2, must_change_password = true, failed_logins = 0, locked_until = NULL WHERE id = $1 RETURNING email`, [id, await hashSecret(password)]);
-    if (!rows[0]) return c.json({ error: 'not_found' }, 404);
-    await db.query('DELETE FROM staff_sessions WHERE user_id = $1', [id]);
-    await audit(deps, c.get('staff'), 'reset a password', rows[0].email);
+    await db.query(`UPDATE staff_users SET password_hash = $2, must_change_password = true, failed_logins = 0, locked_until = NULL WHERE id = $1`, [m.u.id, await hashSecret(password)]);
+    const ended = await revokeSessions(db, m.u.id);
+    await audit(deps, c.get('staff'), 'reset a password', m.u.email, { sessionsEnded: ended });
     return c.json({ temporaryPassword: password });
   });
   app.post('/team/:id/reset-two-step', async (c) => {
-    const { rows } = await db.query<{ email: string }>('UPDATE staff_users SET totp_enabled = false, totp_secret_enc = NULL, totp_last_step = NULL, failed_codes = 0 WHERE id = $1 RETURNING email', [c.req.param('id')]);
-    if (!rows[0]) return c.json({ error: 'not_found' }, 404);
-    await audit(deps, c.get('staff'), 'reset two-step sign-in', rows[0].email);
-    return c.json({ ok: true });
+    const m = await member(c);
+    if (m.error) return m.error;
+    await db.query('UPDATE staff_users SET totp_enabled = false, totp_secret_enc = NULL, totp_key = NULL, totp_last_step = NULL, failed_codes = 0 WHERE id = $1', [m.u.id]);
+    await db.query('DELETE FROM staff_recovery_codes WHERE user_id = $1', [m.u.id]);
+    // Two-step sign-in is mandatory: they are signed out and enrol a new authenticator at their next sign-in.
+    const ended = await revokeSessions(db, m.u.id);
+    await audit(deps, c.get('staff'), 'reset two-step sign-in', m.u.email, { sessionsEnded: ended });
+    return c.json({ ok: true, sessionsEnded: ended });
+  });
+  // Another person's sessions: see them, end them all (effective on their next request).
+  app.get('/team/:id/sessions', async (c) => {
+    const m = await member(c);
+    if (m.error) return m.error;
+    return c.json({ items: (await listSessions(db, m.u.id, sessionHashOf(c))).map(({ current: _c, ...x }) => x) });
+  });
+  app.post('/team/:id/sessions/revoke', async (c) => {
+    const m = await member(c);
+    if (m.error) return m.error;
+    if (m.u.id === c.get('staff').id) return c.json({ error: 'not_on_yourself' }, 400);   // own sessions: My account
+    const ended = await revokeSessions(db, m.u.id);
+    await audit(deps, c.get('staff'), 'signed a team member out everywhere', m.u.email, { sessionsEnded: ended });
+    return c.json({ ok: true, ended });
   });
 
-  // ---------------------------------------------------------------- activity log
+  // ---------------------------------------------------------------- activity log (M1.13: tamper-evident) and security
   app.get('/activity', requireArea('activity'), async (c) => {
     const q = c.req.query();
     const params: unknown[] = [];
@@ -294,9 +335,10 @@ export function adminApi(deps: Deps) {
     if (q.q) { params.push(like(q.q.trim().slice(0, 100))); w = `WHERE actor_name ILIKE $1 OR action ILIKE $1 OR target ILIKE $1`; }
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM admin_audit ${w}`, params)).rows[0]!.n;
     const p = page(q.page);
-    const { rows } = await db.query(`SELECT id, actor_name, action, target, at FROM admin_audit ${w} ORDER BY at DESC, id DESC LIMIT 50 OFFSET ${(p - 1) * 50}`, params);
-    return c.json({ items: rows.map((r: any) => ({ ...r, at: iso(r.at) })), total, page: p, pageSize: 50 });
+    const { rows } = await db.query(`SELECT id, seq, actor_name, action, target, at FROM admin_audit ${w} ORDER BY at DESC, id DESC LIMIT 50 OFFSET ${(p - 1) * 50}`, params);
+    return c.json({ items: rows.map((r: any) => ({ ...r, seq: r.seq == null ? null : Number(r.seq), at: iso(r.at) })), total, page: p, pageSize: 50 });
   });
+  app.route('/', securityAdmin(deps));   // /activity/chain (activity area) and /security/* (super admins)
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   return app;

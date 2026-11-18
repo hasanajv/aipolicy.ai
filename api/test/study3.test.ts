@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
+import { armOfToken } from '../src/experiments/token.js';
 import { setup } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { designSchema, generateInbox, checkAnswers, present, renderCase, type Design, type Question, type InboxAnswer } from '../src/experiments/design.js';
@@ -49,7 +50,7 @@ async function published(env: Record<string, string> = {}) {
   expect((await owner('POST', `/experiments/${id}/launch`, { mode: 'full', anyway: true })).status).toBe(200);
   let n = 0;
   const start = async (body: unknown = {}) => { const h = { 'x-forwarded-for': `10.3.${Math.floor(n / 250)}.${(n++ % 250) + 1}` }; const res = await ctx.call('POST', `/v1/experiments/${slug}/start`, body, h); return { h, res, s: await res.clone().json() as any }; };
-  const arm = (s: any) => s.token.split('.')[1] as string;
+  const arm = (s: any) => armOfToken(ctx.cfg.hashSecret, s.token, ARMS) as string;   // an opaque code in the token (QA F19)
   const submit = (h: Record<string, string>, token: string, answers: unknown, meta: Record<string, unknown> = { durationSec: 500 }) => ctx.call('POST', `/v1/experiments/${slug}/responses`, { token, answers, meta }, h);
   const step = (h: Record<string, string>, token: string, screen: string, done = false) => ctx.call('POST', `/v1/experiments/${slug}/progress`, { token, screen, ...(done ? { done } : {}) }, h);
   /** Start until the server happens to assign the wanted arm (the browser cannot ask for one). */
@@ -133,7 +134,7 @@ describe('Module 3: allocation and the inbox engine', () => {
     for (const a of ARMS) expect(seen[a]!).toBeGreaterThan(45), expect(seen[a]!).toBeLessThan(95);              // 70 expected each
     for (const body of [{ version: 'arm1' }, { condition: 'arm1' }, { arm: 'arm1', source: 'x' }]) expect((await P.ctx.call('POST', `/v1/experiments/${P.slug}/start?version=arm1`, body, { 'x-forwarded-for': '10.99.0.1' })).status).toBeLessThan(500);
     const forced: string[] = [];
-    for (let i = 0; i < 40; i++) { const res = await P.ctx.call('POST', `/v1/experiments/${P.slug}/start?version=arm1`, {}, { 'x-forwarded-for': `10.98.0.${i + 1}` }); forced.push(((await res.json()) as any).token.split('.')[1]); }
+    for (let i = 0; i < 40; i++) { const res = await P.ctx.call('POST', `/v1/experiments/${P.slug}/start?version=arm1`, {}, { 'x-forwarded-for': `10.98.0.${i + 1}` }); forced.push(armOfToken(P.ctx.cfg.hashSecret, ((await res.json()) as any).token, ARMS)!); }
     expect(new Set(forced).size).toBeGreaterThan(1);                                                              // ?version= has no effect outside a preview
     // A token belongs to its arm: answers shaped for another arm are refused.
     const a1 = await P.startIn('arm1');
@@ -249,7 +250,7 @@ describe('Module 3: gates, timing, progress and exports on the API', () => {
     // Preview: the gates are passed.
     const share = await j(P.owner('POST', `/experiments/${P.id}/share/preview`)); const key = share.previewUrl.split('k=')[1];
     for (const v of ARMS) { const pv = await j(P.ctx.call('POST', `/v1/experiments/preview/${key}/start?version=${v}`, {}));
-      expect(pv.token.split('.')[1]).toBe(v); expect(pv.versions.map((x: any) => x.id)).toEqual(ARMS);                                          // the arm chooser of the preview
+      expect(armOfToken(P.ctx.cfg.hashSecret, pv.token, ARMS)).toBe(v); expect(pv.token.split('.')[1]).not.toBe(v); expect(pv.versions.map((x: any) => x.id)).toEqual(ARMS);                                          // the arm chooser of the preview
       const out = await P.ctx.call('POST', `/v1/experiments/preview/${key}/responses`, { token: pv.token, answers: answersFor(v, undefined, { s1: 'private_other' }), meta: { language: 'de' } });
       expect(out.status).toBe(200); expect((await out.json() as any).stored.inbox).toHaveLength(6); }
     // Gates switched off by the admin: a "private sector" respondent now completes.

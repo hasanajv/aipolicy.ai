@@ -24,6 +24,7 @@ import { ARM2_SPEC_MODELS, Arm2Refused, arm2Estimate, arm2Progress, arm2Prompts,
 import type { Prices } from '../ai/llm.js';
 import { median } from '../experiments/stats.js';
 import { LANGS, UNREVIEWED, isLang, flagStale, languageStatus, textItems, type Lang, type Translations } from '../experiments/i18n.js';
+import { labGatesAdmin, gateState, launchRefusal, ethicsWarning } from './lab-gates.js';
 
 /** Recruitment links: each gets its own code, so you can see which channel brought respondents. */
 const SOURCES: [string, string][] = [['newsletter', 'Weekly Newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']];
@@ -88,8 +89,11 @@ export function experimentsAdmin(deps: Deps) {
     ...e, created_at: iso(e.created_at), updated_at: iso(e.updated_at), approved_at: iso(e.approved_at), launched_at: iso(e.launched_at), closed_at: iso(e.closed_at), soft_launched_at: iso(e.soft_launched_at), full_launched_at: iso(e.full_launched_at), results_published_at: iso(e.results_published_at),
   });
 
+  // Lifecycle gates (M7.1): settings, ethics records and documents, second review, archive. Before '/:id' on purpose.
+  app.route('/', labGatesAdmin(deps, load, log));
+
   app.get('/', async (c) => {
-    const { rows } = await db.query<any>(`SELECT e.id, e.slug, e.title, e.status, e.target_n, e.minutes, e.created_by, e.updated_at, e.launched_at, e.closed_at,
+    const { rows } = await db.query<any>(`SELECT e.id, e.slug, e.archived_at, e.title, e.status, e.target_n, e.minutes, e.created_by, e.updated_at, e.launched_at, e.closed_at,
         coalesce(e.design->>'format', 'survey') AS format, e.results_public, e.phase, e.protocol_version,
         e.planned_soft_on::text AS planned_soft_on, e.planned_full_on::text AS planned_full_on, e.planned_close_on::text AS planned_close_on, e.announce_upcoming, (e.design->'settings'->>'autoClose' = 'false') AS at_least,
         jsonb_array_length(e.design->'questions') AS questions, jsonb_array_length(e.design->'conditions') AS versions,
@@ -99,7 +103,11 @@ export function experimentsAdmin(deps: Deps) {
         (SELECT coalesce(sum(n), 0)::int FROM experiment_starts s WHERE s.experiment_id = e.id) AS starts,
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND r.submitted_on > current_date - 7) AS last7
       FROM experiments e ORDER BY CASE e.status WHEN 'live' THEN 0 WHEN 'review' THEN 1 WHEN 'approved' THEN 2 WHEN 'paused' THEN 3 WHEN 'draft' THEN 4 ELSE 5 END, e.updated_at DESC`);
-    return c.json({ items: rows.map(out) });
+    // The lifecycle stage of each study (derived; see experiments/lifecycle.ts).
+    const full = new Map((await db.query<any>('SELECT * FROM experiments')).rows.map((x) => [x.id, x]));
+    const stage = new Map<string, string>();
+    for (const r of rows) if (full.has(r.id)) stage.set(r.id, (await gateState(db, full.get(r.id))).stage);
+    return c.json({ items: rows.map((r) => ({ ...out(r), archived_at: iso(r.archived_at), lifecycle: stage.get(r.id) ?? null })) });
   });
 
   app.post('/', async (c) => {
@@ -142,7 +150,10 @@ export function experimentsAdmin(deps: Deps) {
     const invitation = (await db.query<any>('SELECT status, recipients, failures, created_by, created_at, finished_at FROM experiment_invitations WHERE experiment_id = $1', [e.id])).rows[0] ?? null;
     const audience = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM subscriptions WHERE status = 'confirmed' AND study_invites`)).rows[0]!.n;
     const pilot = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1 AND pilot', [e.id])).rows[0]!.n;
-    return c.json({ ...out(e), missing: missing(e), events: events.map((x) => ({ ...x, at: iso(x.at) })), responsesByVersion: Object.fromEntries(counts.map((r) => [r.condition, r.n])),
+    const gs = await gateState(db, e);
+    const lifecycle = { stage: gs.stage, steps: gs.steps, settings: gs.settings, ethicsOk: gs.ethicsOk, currentEthics: gs.currentEthics, secondReview: gs.secondReview, unreviewedLanguages: gs.unreviewedLanguages,
+      warning: ethicsWarning(gs), refusals: { soft: launchRefusal(gs, 'soft'), full: launchRefusal(gs, 'full'), goFull: launchRefusal(gs, 'go-full') } };
+    return c.json({ ...out(e), archived_at: iso(e.archived_at), lifecycle, missing: missing(e), events: events.map((x) => ({ ...x, at: iso(x.at) })), responsesByVersion: Object.fromEntries(counts.map((r) => [r.condition, r.n])),
       declined: (await db.query<{ n: number }>('SELECT coalesce(sum(declined), 0)::int AS n FROM experiment_starts WHERE experiment_id = $1', [e.id])).rows[0]!.n,
       languages: languageStatus(e), translations: undefined, atLeast: normalise(e.design).settings.autoClose === false,
       publicUrl: `${cfg.publicSiteUrl.replace(/\/$/, '')}/experiments/?s=${e.slug}`, researchUrl: `${cfg.publicSiteUrl.replace(/\/$/, '')}/research/#experiments`,
@@ -347,12 +358,18 @@ export function experimentsAdmin(deps: Deps) {
     add('approval', approved, approved ? `Approved by ${e.approved_by} (a second person); the protocol is locked` : e.status === 'review' ? 'Waiting for a second person to approve it' : 'Not yet sent for review',
       e.status === 'review' ? 'The person who sent it for review cannot approve it (four-eyes rule).' : 'Send it for review; a second person approves and the protocol is locked.');
     if (e.prereg_hash) add('fingerprint', e.prereg_hash === protocolHash(e), 'The protocol matches its fingerprint', 'The protocol was changed outside the amendment process. Do not launch; duplicate and re-approve.');
+    // Lifecycle gates (M7.1): the ethics record for the current protocol, the second review after a pilot.
+    const gs = await gateState(db, e);
+    if (gs.ethicsOk) items.push({ id: 'ethics', level: 'ok', text: `Ethics: ${gs.currentEthics!.decision.replace(/_/g, ' ')} by ${gs.currentEthics!.approving_body}${gs.currentEthics!.reference ? ` (ref. ${gs.currentEthics!.reference})` : ''} for protocol version ${e.protocol_version}` });
+    else items.push({ id: 'ethics', level: gs.settings.ethicsRequired ? 'todo' : 'warn', text: ethicsWarning(gs)!, hint: 'Record the decision under “Lifecycle and approvals” on this tab (approving body, decision, date, reference, documents).' });
+    if (gs.settings.translationReviewRequired) for (const i of items) if (i.id.startsWith('lang:') && i.level === 'warn' && /not reviewed/.test(i.text)) { i.level = 'todo'; i.hint = 'Translation review is required (Research Lab gate setting). Mark it as reviewed, or switch the language off.'; }
+    if (['live', 'paused'].includes(e.status) && e.phase === 'soft') add('second_review', gs.secondReview, gs.secondReview ? 'Second review after the pilot recorded' : 'Second review after the pilot not recorded yet', gs.settings.secondReviewRequired ? 'Required before the full launch (Research Lab gate setting).' : 'Recommended before the full launch: a second person looks at the pilot answers.', gs.settings.secondReviewRequired ? 'todo' : 'warn');
     const ownerOpen = list.filter((x) => !x.done).length, admin = c.get('staff').role === 'admin';
     if (e.approved_by && e.approved_by === e.submitted_by) items.push({ id: 'four_eyes', level: 'warn', text: 'Approved by the same person who sent it for review', hint: 'Recommended: have a second person review before publishing.' });
     // For an admin the owner's confirmations advise but do not block ("Publish anyway").
     if (admin) for (const i of items) if (i.id.startsWith('owner:') && i.level === 'todo') i.level = 'warn';
     return c.json({ items, checklist: list, ownerOpen, advisory: admin, blocking: items.filter((i) => i.level === 'todo').length,
-      readyToLaunch: e.status === 'approved' && (ownerOpen === 0 || admin) && e.prereg_hash === protocolHash(e) });
+      readyToLaunch: e.status === 'approved' && (ownerOpen === 0 || admin) && e.prereg_hash === protocolHash(e) && !launchRefusal(gs, 'soft'), gates: gs.settings });
   });
 
   /** Status changes. Each checks where the study is now, who may do it, and logs the step. */
@@ -377,13 +394,18 @@ export function experimentsAdmin(deps: Deps) {
     await db.query('UPDATE experiments SET submitted_by = $2 WHERE id = $1', [e.id, s.name]);
     return null;
   });
-  transition('return', ['review'], 'draft', (_e, _s, note) => (note ? null : Response.json({ error: 'reason_required' }, { status: 400 })));
+  transition('return', ['review'], 'draft', async (e, s, note) => {
+    if (!note) return Response.json({ error: 'reason_required' }, { status: 400 });
+    await db.query(`INSERT INTO experiment_gate_records (experiment_id, gate, decision, note, protocol_version, protocol_fingerprint, recorded_by) VALUES ($1,'protocol_review','changes_requested',$2,$3,$4,$5)`, [e.id, note, e.protocol_version, protocolHash(e), s.name]);
+    return null;
+  });
   transition('approve', ['review'], 'approved', async (e, s) => {
     // Four-eyes rule: the person who submitted a study cannot approve it.
     // …except an admin, for whom a second reviewer is a recommendation (the History says when they approved their own study).
     const own = e.submitted_by === s.name;
     if (own && (s as { role?: string }).role !== 'admin') return Response.json({ error: 'second_person_required' }, { status: 403 });
     await db.query('UPDATE experiments SET approved_by = $2, approved_at = now(), prereg_hash = $3 WHERE id = $1', [e.id, s.name, protocolHash(e)]);
+    await db.query(`INSERT INTO experiment_gate_records (experiment_id, gate, decision, protocol_version, protocol_fingerprint, recorded_by) VALUES ($1,'protocol_review','approved',$2,$3,$4)`, [e.id, e.protocol_version, protocolHash(e), s.name]);
     if (own) await log(e.id, s.name, 'note', 'Approved by the same person who sent it for review (admin). Recommended: have a second person review before publishing.');
     return null;
   });
@@ -421,6 +443,9 @@ export function experimentsAdmin(deps: Deps) {
     }
     if (e.status !== 'approved') return c.json({ error: 'wrong_status', status: e.status }, 409);
     if (e.prereg_hash !== protocolHash(e)) return c.json({ error: 'protocol_changed' }, 409);
+    // Lifecycle gates that are switched on (ethics approval, translation review): never overridden, not even by an admin.
+    const refused = launchRefusal(await gateState(db, e), body.data.mode);
+    if (refused) return c.json(refused, 409);
     // The owner's checklist (ethics approval, data protection …): confirmed before any launch, pilot included — advisory for an admin.
     const gate = await checklistGate(e, s, body.data.anyway);
     if (gate) return gate;
@@ -442,6 +467,8 @@ export function experimentsAdmin(deps: Deps) {
     const s = c.get('staff');
     const last = (await db.query<{ amended_by: string }>('SELECT amended_by FROM experiment_amendments WHERE experiment_id = $1 ORDER BY version DESC LIMIT 1', [e.id])).rows[0];
     if (last && last.amended_by === s.name && s.role !== 'admin') return c.json({ error: 'second_person_required' }, 403);
+    const refused = launchRefusal(await gateState(db, e), 'go-full');
+    if (refused) return c.json(refused, 409);
     const gate = await checklistGate(e, s, body.data.anyway);
     if (gate) return gate;
     if (body.data.pilot === 'discard') {
@@ -698,6 +725,9 @@ export function experimentsAdmin(deps: Deps) {
     if (e.status !== 'closed') return c.json({ error: 'wrong_status', status: e.status }, 409);
     const body = z.object({ summary: z.string().trim().min(20).max(2000) }).strict().safeParse(await readJson(c));
     if (!body.success) return c.json({ error: 'invalid', fields: ['summary'] }, 400);
+    // Results of nobody are not results (QA F10): at least one respondent outside the pilot is required.
+    const respondents = (await respRows(e.id)).filter((r) => !r.pilot).length;
+    if (!respondents) return c.json({ error: 'no_respondents', message: 'There are no respondents outside the pilot, so there are no results to publish.' }, 409);
     await db.query('UPDATE experiments SET results_public = true, results_summary = $2, results_published_at = now(), updated_at = now() WHERE id = $1', [e.id, body.data.summary]);
     await log(e.id, c.get('staff').name, 'publish-results', null);
     await audit(deps, c.get('staff'), 'published experiment results', e.title);

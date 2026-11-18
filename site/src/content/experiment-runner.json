@@ -110,12 +110,9 @@
     "newsEyebrow": "New study · aipolicy Research",
     "newsGo": "Take part",
     "openEyebrow": "Open now",
-    "openTitle": "Take part in our research",
-    "openLede": "Studies you can join today. Each one is anonymous and takes a few minutes; its plan was fixed before the first answer.",
     "resultsEyebrow": "Published results",
     "seeAll": "All studies",
     "blockTitle": "Experiments",
-    "blockEyebrow": "Take part",
     "pausedNote": "Paused — no new answers are being collected at the moment."
   },
   "story": {
@@ -133,8 +130,7 @@
   "maxdiff": {
     "most": "Most",
     "least": "Least",
-    "setOf": "Set {i} of {n}",
-    "needBoth": "Choose one as most and a different one as least."
+    "setOf": "Set {i} of {n}"
   },
   "sort": {
     "hint": "Choose a pile for each item.",
@@ -163,7 +159,6 @@
   "declinedTitle": "You have left the study",
   "leaveStudy": "Back to all studies",
   "resumed": "You are back where you left off. Your answers so far are still here, on this device only.",
-  "scaleLegend": "{min} = {minLabel} · {max} = {maxLabel}",
   "selected": "Selected",
   "previewDeclined": "Preview: in the real study only the number of refusals is counted.",
   "tools": {

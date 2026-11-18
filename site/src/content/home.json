@@ -202,12 +202,6 @@
     "Accountable",
     "Explainable"
   ],
-  "hubStatuses": [
-    "AUDIT",
-    "SCAN",
-    "ANALYZE",
-    "FLAG"
-  ],
   "regTicker": [
     {
       "time": "14:22:11",
@@ -245,18 +239,6 @@
       "tag": "NEW RULE",
       "tagColor": "#E8785A"
     }
-  ],
-  "regLogMessages": [
-    "mapping obligation to AI Act Annex III…",
-    "cross-referencing enforcement precedent…",
-    "checking conformity deadline drift…",
-    "syncing country taxonomy…"
-  ],
-  "hubLogMessages": [
-    "cross-referencing prior disparity findings…",
-    "sampling model outputs across protected attributes…",
-    "computing subgroup error-rate deltas…",
-    "matching pattern against registry precedent…"
   ],
   "scanTicker": [
     {
@@ -350,12 +332,10 @@
       "titleRest": "AI, for all.",
       "intro": "A Swiss-based research project investigating how automated systems treat people unfairly — and turning what we find into audits, evidence built for peer review and regulatory intelligence across the jurisdictions in scope.",
       "primary": {
-        "label": "Report AI Bias — 3 minutes",
-        "href": "/report-bias/"
+        "label": "Report AI Bias — 3 minutes"
       },
       "secondary": {
-        "label": "Explore Intelligence Hub",
-        "href": "/intelligence-hub/"
+        "label": "Explore Intelligence Hub"
       },
       "stats": [
         {
@@ -404,10 +384,7 @@
       "source": "Source:",
       "incidentMap": {
         "href": "/registry/incident-map/",
-        "link": "See all documented cases in the AI Incident Map",
-        "appTitle": "AI Incident Map",
-        "appDesc": "A sourced map and timeline of documented cases, each with its legal status and its sources. In development.",
-        "appCta": "Open the map"
+        "link": "See all documented cases in the AI Incident Map"
       }
     },
     "sectors": {
@@ -417,39 +394,6 @@
       "report": {
         "label": "Report an incident in this sector →",
         "href": "/report-bias/"
-      }
-    },
-    "start": {
-      "eyebrow": "Start here",
-      "title": "Three ways in.",
-      "intro": "The same evidence base serves people harmed by AI, the institutions deploying it, and those writing the rules.",
-      "paths": [
-        {
-          "tag": "01 — INDIVIDUALS",
-          "title": "An AI system treated me unfairly.",
-          "desc": "File a report in about three minutes. Anonymous by default, no account required, with optional routing to legal and advocacy support.",
-          "cta": "Report AI bias",
-          "href": "/report-bias/"
-        },
-        {
-          "tag": "02 — INSTITUTIONS",
-          "title": "We deploy AI and need to prove it is fair.",
-          "desc": "Independent pre- and post-deployment fairness audits, EU AI Act and ISO 42001 conformity work, and expert-witness reporting for courts and regulators.",
-          "cta": "Talk to Advisory",
-          "href": "/advisory/"
-        },
-        {
-          "tag": "03 — POLICY, PRESS & RESEARCH",
-          "title": "I need the law, the evidence or the data.",
-          "desc": "Track AI law and enforcement across the jurisdictions in the corpus, map obligations between frameworks, and cite our research and monthly briefing as they publish.",
-          "cta": "Open the Intelligence Hub",
-          "href": "/intelligence-hub/"
-        }
-      ],
-      "notSure": "Not sure which applies?",
-      "contact": {
-        "label": "Contact aipolicy →",
-        "href": "/contact/"
       }
     }
   }

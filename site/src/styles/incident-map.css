@@ -93,7 +93,6 @@
 .im-pt--reported .im-pt__s { fill: #fff; stroke: #161A22; stroke-width: 1.7; }
 .im-pt:hover .im-pt__s { stroke-width: 2.6; }
 .im-pt__ring { fill: none; stroke: #B23B2E; stroke-width: 2.4; }
-.im-pt__leg { stroke: #161A22; opacity: .45; }
 .im-badge { cursor: pointer; }
 .im-badge .im-badge__c { fill: #161A22; stroke: #fff; stroke-width: 1.6; }
 .im-badge text { fill: #F6F3EC; font-family: 'SF Mono', 'Roboto Mono', monospace; font-weight: 700; text-anchor: middle; pointer-events: none; }

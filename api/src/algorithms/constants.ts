@@ -23,7 +23,7 @@ export const KINDS: Record<string, { label: string; workbook: string; definition
     definition: 'A project reported in an official survey (for example a national council\'s survey of AI projects in courts).' },
 };
 /** Kind by source id. Every source not listed is an official register. (build/build_workbook.py TIERS + build/tiers.json) */
-export const SOURCE_KINDS: Record<string, string> = {
+const SOURCE_KINDS: Record<string, string> = {
   'eu-jrc-pstw': 'research_compilation',
   'fr-odap-inventaire': 'non_official_open_database',
   'us-federal-ai-inventory-2025-cots': 'commercial_ai_category',
@@ -61,11 +61,8 @@ export const AUTOMATION_LEVELS: Labels = {
 };
 export const BASES: Labels = { source_field: 'Mapped from the source\'s own category', rule: 'Keyword rule on the source text', not_coded: 'Not coded' };
 export const CHANGE_TYPES: Labels = { new: 'New', changed: 'Changed', withdrawn: 'Withdrawn' };
-export const REFRESH_MODES: Labels = { automatic: 'Downloaded again automatically each month', manual: 'Carried forward; updated by hand', none: 'Not in the register' };
-export const AUTOMATION_FEASIBILITY: Labels = { high: 'Stable file or API', medium: 'Structured web pages', low: 'PDF or manual' };
-export const COVERAGE_STATUSES: Labels = {
-  ingested: 'Register found and taken in', found_not_ingested: 'Register found, not taken in', none_found: 'No register found',
-};
+const REFRESH_MODES: Labels = { automatic: 'Downloaded again automatically each month', manual: 'Carried forward; updated by hand', none: 'Not in the register' };
+const AUTOMATION_FEASIBILITY: Labels = { high: 'Stable file or API', medium: 'Structured web pages', low: 'PDF or manual' };
 const titled = (code: string) => { const s = code.replace(/_/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
 export const labelOf = (map: Labels, code: string | null | undefined) => (code == null || code === '' ? null : map[code] ?? titled(code));
 export const kindLabel = (code: string | null | undefined) => (code ? KINDS[code]?.label ?? titled(code) : null);

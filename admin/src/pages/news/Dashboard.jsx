@@ -1,6 +1,6 @@
 // AIPolicy News → Dashboard: the newsroom's state now, counted from the database at request time.
 import { useLoad, PageHeader, Loading, Empty, Button, Icon, ago, fmtDateTime } from '../../ui.jsx';
-import { Stat, HBars, DayCols, Cost, num, usd, href, usePoll } from './common.jsx';
+import { Stat, HBars, DayCols, num, usd, href, usePoll } from './common.jsx';
 
 export default function NewsDashboard() {
   const { data: d, loading, reload } = useLoad('/news/overview');

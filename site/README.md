@@ -21,7 +21,7 @@ npm run preview   # serve dist/
 | `src/components/HomePage.jsx`, `src/content/home.json` | Website home (the app's home is `AppHome.jsx`, same wording file) |
 | `src/components/ArmPage.jsx` | Shared arm-page template (Registry, Research, Intelligence Hub, Advisory) |
 | `src/components/Logo.astro` / `Logo.jsx` | Code-drawn wordmark (geometry in `src/lib/logo.js`) |
-| `src/components/*Page.jsx`, `ReportBiasForm.jsx`, `HubSearch.jsx` | Preact islands for the interactive pages |
+| `src/components/*Page.jsx`, `ReportForm.jsx` | Preact islands for the interactive pages |
 | `src/content/*.json` | All lists and data lifted from the references (cases, arms, ledger, threads, changelog entries, form options, navigation…) |
 | `src/styles/global.css` | Tokens, focus outlines, skip link, reduced-motion and print rules |
 | `src/styles/hover.css` | `:hover` states from the references (they style inline elements, so they use `!important`) |

@@ -93,6 +93,30 @@ describe('Module 2 study file', () => {
     expect(funnelScreens(design).filter((s) => s.screen.startsWith('choice#'))).toHaveLength(6);
   });
 
+  it('--update-draft replaces a draft with no responses, and refuses everything else', async () => {
+    const ctx = await setup();
+    const first = await importStudy(ctx.db, FILE, { by: 'Owner' });
+    const row = async () => (await ctx.db.query<any>('SELECT status, title, translations FROM experiments WHERE id = $1', [first.id])).rows[0];
+    // An outdated draft (as on the preview database: no translations yet).
+    await ctx.db.query(`UPDATE experiments SET title = 'Outdated draft', translations = '{}'::jsonb WHERE id = $1`, [first.id]);
+    const up = await importStudy(ctx.db, FILE, { by: 'Owner', updateDraft: true });
+    expect(up).toMatchObject({ status: 'updated', id: first.id });
+    expect((await row()).title).toBe(json.title);
+    expect(Object.keys((await row()).translations).sort()).toEqual(Object.keys(json.translations ?? {}).sort());
+    expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM experiment_events WHERE experiment_id = $1 AND note LIKE 'Draft replaced%'`, [first.id])).rows[0].n).toBe(1);
+    // Not a draft any more: refused, unchanged.
+    await ctx.db.query(`UPDATE experiments SET status = 'review', title = 'In review' WHERE id = $1`, [first.id]);
+    expect(await importStudy(ctx.db, FILE, { by: 'Owner', updateDraft: true })).toMatchObject({ status: 'refused', studyStatus: 'review' });
+    expect((await row()).title).toBe('In review');
+    // A draft with a response (pilot answers kept from an earlier run): refused, unchanged.
+    await ctx.db.query(`UPDATE experiments SET status = 'draft' WHERE id = $1`, [first.id]);
+    await ctx.db.query(`INSERT INTO experiment_responses (experiment_id, condition, answers, meta, quality, source, code, pilot, protocol_version, language) VALUES ($1, 'x', '{}'::jsonb, '{}'::jsonb, '{}', 'direct', 'R-TEST', true, 1, 'en')`, [first.id]);
+    expect(await importStudy(ctx.db, FILE, { by: 'Owner', updateDraft: true })).toMatchObject({ status: 'refused', responses: 1 });
+    expect((await row()).title).toBe('In review');
+    // Without the option nothing is ever replaced.
+    expect((await importStudy(ctx.db, FILE, { by: 'Owner' })).status).toBe('exists');
+  });
+
   it('imports as a draft, is idempotent and never launches or overwrites', async () => {
     const ctx = await setup();
     const first = await importStudy(ctx.db, FILE, { by: 'Owner' });

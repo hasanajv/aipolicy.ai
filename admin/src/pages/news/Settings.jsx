@@ -1,7 +1,7 @@
 // AIPolicy News → Settings: edition, scoring weights, thresholds, models, limits, budgets, automatic publication,
 // slots, the taxonomy and the Daily Briefings. Models, budgets, generation limits and automatic publication: admins only.
 import { useState } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Field, toast, fmtDateTime } from '../../ui.jsx';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Field, toast } from '../../ui.jsx';
 import { msg, href } from './common.jsx';
 
 const ADMIN_ONLY = new Set(['models', 'budget', 'generation', 'autopublish']);

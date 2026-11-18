@@ -195,7 +195,7 @@ export default function RecordPage() {
 
   const facts = FACTS.filter((k) => r[k] != null && !(Array.isArray(r[k]) && !r[k].length));
   const analysis = ANALYSIS.filter((k) => r[k]);
-  const originLabel = r.analysis_origin === 'editor' ? V.summaryEditor : r.verification === 'human' ? (r.analysis_origin === 'mixed' ? V.summaryMixed : V.summaryAiReviewed) : V.summaryAiUnreviewed;
+  const originLabel = r.analysis_origin === 'editor' ? V.summaryEditor : r.published_from_snapshot ? V.summarySnapshot : r.verification === 'human' ? (r.analysis_origin === 'mixed' ? V.summaryMixed : V.summaryAiReviewed) : V.summaryAiUnreviewed;
   const changeLinks = d.relationships.filter((x) => CHANGE_RELS.includes(x.type));
   const related = d.relationships.filter((x) => !CHANGE_RELS.includes(x.type));
   const history = d.history ?? d.versions.map((v, i, all) => ({ version: v.version, at: v.at, created: i === all.length - 1, reason: v.reason, fields: i === all.length - 1 ? [] : (v.changes ?? []).map((c) => c.field) }));
@@ -379,7 +379,7 @@ export default function RecordPage() {
               {vf.history.length ? <ol class="rp-log rp-log--s">{vf.history.map((h) => <li><time datetime={h.at}>{fmtDate(h.at)}</time><div><p class="rp-log__what">{h.label}</p><p class="rp-log__why">{V.runKinds[h.run_kind] ?? h.run_kind} · {h.sources_checked === 1 ? V.sourcesChecked1 : fill(V.sourcesChecked, { n: h.sources_checked })}</p></div></li>)}</ol>
                 : <p class="rp-quiet">{V.historyNone}</p>}
               <h3 class="rp-sub">{P.detail.approval}</h3>
-              <p class="rp-text rp-text--s">{r.verification ? V.approvedBy[r.verification] : V.approvedUnknown}{r.last_verified_at ? ` · ${fmtDate(r.last_verified_at)}` : ''}</p>
+              <p class="rp-text rp-text--s">{r.published_from_snapshot ? V.approvedSnapshot : r.verification ? V.approvedBy[r.verification] : V.approvedUnknown}{r.last_verified_at ? ` · ${fmtDate(r.last_verified_at)}` : ''}</p>
               <VerifyLegend meta={meta} />
             </details>
           </section>

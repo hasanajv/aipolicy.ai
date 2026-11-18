@@ -74,15 +74,10 @@
     "offline": "The Algorithm Register database is not connected in this build.",
     "notFound": "No entry with this identifier is in the register.",
     "all": "All",
-    "yes": "Yes",
-    "no": "No",
     "opensNew": "(opens in a new tab)",
     "systems": "{n} systems",
-    "system1": "1 system",
     "eu": "European Union (institutions)",
-    "withdrawn": "Withdrawn from its source",
     "table": "View the figures as a table",
-    "share": "{pct}% of {n}",
     "more": "More"
   },
   "nav": {
@@ -215,7 +210,6 @@
     "allSources": "All sources",
     "bodiesTitle": "Public bodies with the most entries",
     "bodiesNote": "Names as written by the sources.",
-    "body": "Public body",
     "transTitle": "How transparent are the entries?",
     "transNote": "Share of the entries shown in which the source states each item. A low share is a statement about what is published, not about the systems.",
     "trans": {
@@ -232,13 +226,12 @@
     "changesEmpty": "No changes have been recorded yet. The first monthly comparison will appear here.",
     "allChanges": "All changes",
     "useTitle": "Use the data",
-    "useNote": "The whole register can be downloaded. Each row carries its source, the link to the official entry and the date it was retrieved. The licence of each source is listed on the Sources page and must be respected when the data is reused.",
+    "useNote": "The whole register can be downloaded with a free account. Each row carries its source, the link to the official entry and the date it was retrieved. The licence of each source is listed on the Sources page and must be respected when the data is reused.",
     "excel": "Download the register (Excel)",
     "csv": "Download as CSV",
     "methodology": "Read the methodology",
     "cite": "Suggested citation",
     "citation": "aipolicy Intelligence Hub, Global Algorithm Register, data as of {date}. aipolicy.ai/intelligence-hub/algorithm-register",
-    "explore": "Browse all systems",
     "yearEarlierOut": "{n} systems with a start year before {from} are not shown.",
     "keyOurs": "Teal bars: our classification, assigned by rule",
     "keySource": "Dark bars: as stated or mapped from the source",
@@ -339,7 +332,6 @@
     "missingId": "No entry was requested. Choose a system from the list.",
     "toList": "All systems",
     "nameEn": "English name given by the source",
-    "body": "Public body",
     "kindLabel": "Kind of record",
     "statusLabel": "Status",
     "statusSource": "Source wording",
@@ -349,7 +341,6 @@
     "withdrawnHead": "Withdrawn from its source",
     "withdrawnText": "This entry was no longer found in its source at the update of {date}. It is kept here, marked as withdrawn, and not deleted.",
     "official": "Open the official entry",
-    "officialFile": "Open the official source file",
     "noOfficial": "No link recorded",
     "descTitle": "Description",
     "descNote": "Shown as published by the source. It has not been translated, shortened or edited.",
@@ -398,7 +389,6 @@
       "source": "Source register",
       "owner": "Published by",
       "licence": "Licence or terms",
-      "mandate": "Legal or policy mandate",
       "entry": "Official entry",
       "sourceId": "Identifier in the source",
       "retrieved": "Retrieved",
@@ -418,7 +408,6 @@
       "changed": "Changed",
       "withdrawn": "Withdrawn from its source"
     },
-    "changedFields": "Changed: {fields}",
     "from": "Before",
     "to": "After",
     "field": "Field",
@@ -449,7 +438,6 @@
       "sources": "Sources"
     },
     "note": "National includes supranational bodies. A country missing from this list has no entry in the register; that is not a finding that it uses no algorithms. See Registers worldwide for what was looked for.",
-    "barLabel": "Share of the largest country",
     "heading": "{n} countries"
   },
   "country": {
@@ -506,7 +494,6 @@
     "refreshDef": "Automatic: the source is downloaded again from its official address at each monthly update. Manual: the entries are carried forward as last retrieved until a person updates them; the date shows when that was.",
     "noMandate": "None stated",
     "details": "Licence and mandate",
-    "open": "Open the source",
     "browse": "Browse its entries",
     "summary": "{n} sources taken in, {m} found but not taken in.",
     "lastStatus": {
@@ -524,9 +511,7 @@
     "caption": "Public-sector algorithm registers identified worldwide",
     "cols": {
       "name": "Register",
-      "owner": "Owner",
       "country": "Country",
-      "level": "Level",
       "status": "Status",
       "started": "Started",
       "mandatory": "Mandatory or voluntary",
@@ -539,11 +524,9 @@
     "covCaption": "Coverage of the search for registers",
     "covCols": {
       "unit": "Country, state, province or city",
-      "level": "Level",
       "result": "Result",
       "register": "Register",
-      "entries": "Entries",
-      "notes": "Notes"
+      "entries": "Entries"
     },
     "filterResult": "Result",
     "filterCountry": "Search a country or unit",
@@ -563,9 +546,7 @@
       "discontinued": "Discontinued",
       "announced": "Announced"
     },
-    "open": "Open",
     "evidence": "Evidence",
-    "summary": "{n} units checked or listed",
     "empty": "Nothing matches this filter."
   },
   "changes": {
@@ -587,7 +568,6 @@
     "caption": "Changes recorded in the Algorithm Register",
     "cols": {
       "system": "System",
-      "body": "Public body",
       "country": "Country",
       "change": "Change",
       "snapshot": "Update",
@@ -831,7 +811,6 @@
       ]
     ],
     "liveTitle": "The register today",
-    "liveNote": "Counted from the database when this page opened.",
     "related": "Related pages",
     "relatedLinks": [
       [

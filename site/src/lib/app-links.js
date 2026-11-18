@@ -2,8 +2,8 @@
 // Store links and signing ids live in content/app-promo.json; empty values switch the feature off.
 import promo from '../content/app-promo.json';
 
-export const APP_ID = 'ai.aipolicy.app';
-export const SITE_HOSTS = ['aipolicy.ai', 'www.aipolicy.ai'];
+const APP_ID = 'ai.aipolicy.app';
+const SITE_HOSTS = ['aipolicy.ai', 'www.aipolicy.ai'];
 
 /** The numeric App Store id inside a link like https://apps.apple.com/app/aipolicy/id1234567890 (or ''). */
 export const iosAppId = (url = promo.iosUrl) => (/\/id(\d{5,})/.exec(url ?? '') ?? [])[1] ?? '';

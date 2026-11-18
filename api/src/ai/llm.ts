@@ -11,7 +11,7 @@
 // The schema is enforced three times: by the provider (structured output), by zod on our side, and afterwards by
 // the grounding checks of each pipeline. Keys come from the environment only.
 import crypto from 'node:crypto';
-import { readAiControl, aiSpentToday } from './control.js';
+import { readAiControl, aiSpentToday, aiSpentThisMonth } from './control.js';
 import fs from 'node:fs';
 import { z } from 'zod';
 import Anthropic from '@anthropic-ai/sdk';
@@ -78,9 +78,28 @@ export function providerSchema(schema: z.ZodType): Record<string, unknown> {
 
 type Attempt = (req: AiRequest<unknown>, schema: Record<string, unknown>, user: string) => Promise<{ text: string; model: string; inTok: number; outTok: number; cached?: number }>;
 
-/** Prices per million tokens, set by an admin (settings "ai.prices": { model: { input, output, cached? } }). Matching
- *  is by exact model id, or a dated snapshot of it (gpt-5-mini-2025-08-07 uses gpt-5-mini). No price → cost unknown. */
-export type Prices = Record<string, { input: number; output: number; cached?: number }>;
+/** Prices per million tokens, set by an admin (settings "ai.prices": { model: { input, output, cached?, per_image? } }).
+ *  Matching is by exact model id, or a dated snapshot of it (gpt-5-mini-2025-08-07 uses gpt-5-mini). A model with no
+ *  price is REFUSED by the gate below: its cost could not be counted toward the daily and monthly ceilings. */
+export type Prices = Record<string, { input: number; output: number; cached?: number; per_image?: number }>;
+/**
+ * Official list prices of the configured models that the table seeded in migration 021 (August 2025) lacks, as read on
+ * 18 Nov 2026 from OpenAI's pricing page (reports/AI-COST-ESTIMATE-2026-11.md, section 5), US$ per million tokens.
+ * gpt-image-2: text input 5.00, cached 1.25, image output 30.00; about US$0.042 per 1536x1024 medium image (section
+ * 6.2), used when the provider reports no token counts for an image. Added to settings "ai.prices" at start-up where
+ * the model has no price yet (ensureAiPrices); a price an admin set is never changed.
+ */
+export const LIST_PRICES_2026_11_18: Prices = {
+  'gpt-6-luna': { input: 0.10, cached: 0.01, output: 0.50 },
+  'gpt-image-2': { input: 5.00, cached: 1.25, output: 30.00, per_image: 0.042 },
+};
+export async function ensureAiPrices(db: Db) {
+  await db.query(`INSERT INTO settings (key, value, updated_by) VALUES ('ai.prices', '{}'::jsonb, 'system') ON CONFLICT (key) DO NOTHING`);
+  for (const [model, price] of Object.entries(LIST_PRICES_2026_11_18))
+    await db.query(`UPDATE settings SET value = jsonb_set(value, ARRAY[$1::text], $2::jsonb), updated_at = now() WHERE key = 'ai.prices' AND NOT (value ? $1::text)`, [model, JSON.stringify(price)]);
+}
+/** The refusal for a model whose cost could not be counted. */
+export const unpriced = (model: string) => new AiUnavailable(`no price set for model ${model}: add its price in the admin (AIPolicy News, AI costs, Prices) before use`);
 export function priceOf(prices: Prices, model: string | null | undefined) {
   if (!model) return null;
   if (prices[model]) return prices[model]!;
@@ -151,8 +170,8 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
     priceCache = { at: Date.now(), prices: v };
     return v;
   };
-  const log = async (task: string, provider: string, model: string | null, ok: boolean, error: string | null, inTok: number, outTok: number, ms: number, version: string, ref?: string, cached = 0) => {
-    const cost = costOf(await prices(), model, inTok, outTok, cached);
+  const log = async (task: string, provider: string, model: string | null, ok: boolean, error: string | null, inTok: number, outTok: number, ms: number, version: string, ref?: string, cached = 0, fixedCost: number | null = null) => {
+    const cost = fixedCost ?? costOf(await prices(), model, inTok, outTok, cached);
     await db.query('INSERT INTO ai_runs (task, provider, model, ok, error, input_tokens, output_tokens, ms, prompt_version, ref, cached_tokens, cost_usd) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)',
       [task, provider, model, ok, error, inTok, outTok, ms, version, ref ?? null, cached, cost]).catch(() => {});
     return cost;
@@ -160,17 +179,22 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
 
   const embedClient = cfg.openai.apiKey && cfg.openai.embedModel ? new OpenAI({ apiKey: cfg.openai.apiKey, baseURL: cfg.openai.baseUrl }) : null;
   const imageClient = cfg.openai.apiKey && cfg.openai.imageModel ? new OpenAI({ apiKey: cfg.openai.apiKey, baseURL: cfg.openai.baseUrl }) : null;
-  // Every AI call passes this gate first: the server switch, the owner's pause, and the owner's daily ceiling.
-  const gate = async () => {
+  // Every AI call passes this gate first (json, raw, image, embed: the only ways this client reaches a provider, and no
+  // other code in the API holds a provider SDK): the server switch, the owner's pause, the price of the model (a model
+  // with no price is refused: its cost could not be counted), the daily and the monthly ceiling for all AI together.
+  const gate = async (models: (string | null | undefined)[] = []) => {
     if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
     const control = await readAiControl(db, !!cfg.startPaused);
     if (control.paused) throw new AiUnavailable('AI is paused in the admin panel (Settings, AI & automation); no AI call was made');
+    const table = await prices();
+    for (const m of models) if (m && !priceOf(table, m)) throw unpriced(m);
     if (control.dailyUsd != null && (await aiSpentToday(db)) >= control.dailyUsd) throw new AiUnavailable(`The daily AI limit of $${control.dailyUsd} is reached; AI resumes tomorrow (UTC)`);
+    if (control.monthlyUsd != null && (await aiSpentThisMonth(db)) >= control.monthlyUsd) throw new AiUnavailable(`The monthly AI limit of $${control.monthlyUsd} is reached; AI resumes next month (UTC)`);
   };
   return {
     status: () => ({ enabled: cfg.enabled, providers: providers.map(({ name, model, configured }) => ({ name, model, configured })) }),
     embed: embedClient ? async (req) => {
-      await gate();
+      await gate([cfg.openai.embedModel]);
       const t0 = Date.now();
       try {
         const res = await embedClient.embeddings.create({ model: cfg.openai.embedModel!, input: req.texts, dimensions: 1536 });
@@ -182,13 +206,16 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       }
     } : undefined,
     image: imageClient ? async (req) => {
-      await gate();
+      await gate([cfg.openai.imageModel]);
       const t0 = Date.now();
       try {
         const res = await imageClient.images.generate({ model: cfg.openai.imageModel!, prompt: req.prompt, size: '1536x1024', quality: 'medium', output_format: 'webp', output_compression: 80, n: 1 });
         const b64 = res.data?.[0]?.b64_json;
         if (!b64) throw new Error('no image returned');
-        await log(req.task, 'openai', cfg.openai.imageModel!, true, null, res.usage?.input_tokens ?? 0, res.usage?.output_tokens ?? 0, Date.now() - t0, 'image');
+        const outTok = res.usage?.output_tokens ?? 0;
+        // No token counts in the answer: the image is still counted, at the price per image.
+        const perImage = outTok ? null : priceOf(await prices(), cfg.openai.imageModel)?.per_image ?? null;
+        await log(req.task, 'openai', cfg.openai.imageModel!, true, null, res.usage?.input_tokens ?? 0, outTok, Date.now() - t0, 'image', undefined, 0, perImage);
         return { data: Buffer.from(b64, 'base64'), mime: 'image/webp', model: cfg.openai.imageModel! };
       } catch (e) {
         const msg = e instanceof OpenAI.APIError ? `APIError ${e.status ?? ''}`.trim() : (e as Error).message.slice(0, 200);
@@ -197,7 +224,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       }
     } : undefined,
     async raw(req: RawRequest): Promise<RawResult> {
-      await gate();
+      await gate(req.provider === 'fake' ? [] : [req.model]);
       const t0 = Date.now(), version = 'raw';
       try {
         let out: { text: string; model: string; inTok: number; outTok: number; temperatureApplied: boolean };
@@ -226,8 +253,13 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
     },
     async json<T>(req: AiRequest<T>): Promise<AiResult<T>> {
       await gate();
-      const ready = providers.filter((p) => p.configured && p.run && (!req.providers || req.providers.includes(p.name as 'openai' | 'anthropic')));
-      if (!ready.length) throw new AiUnavailable();
+      const allowed = providers.filter((p) => p.configured && p.run && (!req.providers || req.providers.includes(p.name as 'openai' | 'anthropic')));
+      if (!allowed.length) throw new AiUnavailable();
+      // Only providers whose model has a price are tried; when none has one, the call is refused and nothing is called.
+      const table = await prices();
+      const modelOf = (p: (typeof allowed)[number]) => (p.name === 'openai' ? req.model || p.model : p.model);
+      const ready = allowed.filter((p) => priceOf(table, modelOf(p)));
+      if (!ready.length) throw unpriced(modelOf(allowed[0]!) ?? allowed[0]!.name);
       const schema = providerSchema(req.schema);
       const user = JSON.stringify(req.input);
       const errors: string[] = [];

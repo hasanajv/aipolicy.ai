@@ -1,3 +1,4 @@
+import './justify.js';
 import { render, Component } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import '@fontsource/sora/400.css';
@@ -24,6 +25,7 @@ import Research from './pages/Research.jsx';
 import Team from './pages/Team.jsx';
 import Activity from './pages/Activity.jsx';
 import Account from './pages/Account.jsx';
+import { EnrolSteps, RecoveryCodes } from './pages/TwoStep.jsx';
 import NewsArea from './pages/news/index.jsx';
 import Automation from './pages/Automation.jsx';
 import Audience from './pages/Audience.jsx';
@@ -42,6 +44,8 @@ import External from './pages/intel/External.jsx';
 import Monthly from './pages/intel/Monthly.jsx';
 import Register from './pages/intel/Register.jsx';
 import Archive from './pages/intel/Archive.jsx';
+import AllSources, { SourceDetail as RegistrySourceDetail } from './pages/core/Sources.jsx';
+import Datasets from './pages/core/Datasets.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
 
 // Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
@@ -56,7 +60,7 @@ function useRoute() {
 const NAV = [
   { group: null, items: ['home', 'audience'] },
   { group: 'Publishing', items: ['news', 'newsletter'] },
-  { group: 'Evidence', items: ['reports', 'research', 'hub'] },
+  { group: 'Evidence', items: ['reports', 'research', 'hub', 'sources'] },
   { group: 'Organisation', items: ['advisory', 'enquiries', 'settings'] },
 ];
 const navItem = (key) => key === 'home' ? { key, href: '#/', icon: 'home', label: 'Home', areas: ['dashboard'] }
@@ -105,7 +109,6 @@ function Shell({ me, onSignOut, children, route }) {
     }, 350);
     return () => clearTimeout(t);
   }, [route]);
-  const active = (href) => { const h = href.slice(1); return h === '/' ? route === '/' : route === h || route.startsWith(h + '/'); };
   return (
     <>
       <header>
@@ -132,7 +135,7 @@ function Shell({ me, onSignOut, children, route }) {
           </nav>
           <div class="side__foot">
             <span class="avatar" aria-hidden="true">{initials(me.name)}</span>
-            <a class="side__who" href="#/account" style="padding:0; display:block; text-decoration:none"><strong>{me.name}</strong><span>{ROLE[me.role]?.label} · My account</span></a>
+            <a class="side__who" href="#/account" style="padding:0; display:block; text-decoration:none"><strong>{me.name}</strong><span>{ROLE[me.accountRole ?? me.role]?.label} · My account</span></a>
             <button type="button" onClick={onSignOut} aria-label="Sign out" title="Sign out"><Icon name="out" size={19} /></button>
           </div>
         </aside>
@@ -143,7 +146,7 @@ function Shell({ me, onSignOut, children, route }) {
 }
 
 function SignIn({ onDone }) {
-  const [step, setStep] = useState('password');
+  const [step, setStep] = useState('password');   // password | code | recovery
   const [email, setEmail] = useState(DEMO ? 'director@example.org' : '');
   const [password, setPassword] = useState(DEMO ? 'demo password' : '');
   const [code, setCode] = useState('');
@@ -151,12 +154,14 @@ function SignIn({ onDone }) {
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault(); setError(''); setBusy(true);
-    const r = step === 'password' ? await api('POST', '/auth/login', { email, password }) : await api('POST', '/auth/login/code', { code });
+    const r = step === 'password' ? await api('POST', '/auth/login', { email, password })
+      : step === 'code' ? await api('POST', '/auth/login/code', { code }) : await api('POST', '/auth/login/recovery', { code });
     setBusy(false);
-    if (!r.ok) { setError(errText(r)); if (r.data?.error === 'signed_out') setStep('password'); return; }
+    if (!r.ok) { setError(errText(r)); if (r.data?.error === 'signed_out' || r.data?.error === 'locked') { setStep('password'); setCode(''); } return; }
     if (r.data.next === 'code') { setStep('code'); setCode(DEMO ? '123456' : ''); return; }
     onDone(r.data.me);
   };
+  const toStep = (s) => { setStep(s); setCode(''); setError(''); };
   return (
     <main class="auth">
       <div class="card auth__card">
@@ -164,23 +169,52 @@ function SignIn({ onDone }) {
         {step === 'password' ? <>
           <h1>Sign in</h1>
           <p class="lead">For the aipolicy team only.</p>
-        </> : <>
+        </> : step === 'code' ? <>
           <h1>Enter your code</h1>
           <p class="lead">Open your authenticator app and type the 6-digit code for <strong>aipolicy admin</strong>.</p>
+        </> : <>
+          <h1>Use a recovery code</h1>
+          <p class="lead">Type one of the recovery codes you saved when you set up two-step sign-in. Each code works once.</p>
         </>}
         <form onSubmit={submit} noValidate>
           {step === 'password' ? <>
             <Field label="E-mail"><input class="input" type="email" autocomplete="username" required value={email} onInput={(e) => setEmail(e.currentTarget.value)} autoFocus /></Field>
             <Field label="Password"><input class="input" type="password" autocomplete="current-password" required value={password} onInput={(e) => setPassword(e.currentTarget.value)} /></Field>
-          </> : (
+          </> : step === 'code' ? (
             <Field label="6-digit code"><input class="input code" inputMode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxLength={6} value={code} onInput={(e) => setCode(e.currentTarget.value.replace(/\D/g, ''))} autoFocus /></Field>
+          ) : (
+            <Field label="Recovery code" hint="For example abcde-fgh23"><input class="input" style="font-family:var(--mono); letter-spacing:.08em" autocomplete="off" autocapitalize="off" spellcheck={false} maxLength={20} value={code} onInput={(e) => setCode(e.currentTarget.value)} autoFocus /></Field>
           )}
           {error && <div class="notice notice--red" role="alert"><Icon name="alert" size={18} />{error}</div>}
           <Button variant="primary" type="submit" block loading={busy}>{step === 'password' ? 'Sign in' : 'Continue'}</Button>
-          {step === 'code' && <button type="button" class="linkbtn" onClick={() => { setStep('password'); setError(''); }}>Use a different account</button>}
+          {step === 'code' && <button type="button" class="linkbtn" onClick={() => toStep('recovery')}>Lost your phone? Use a recovery code</button>}
+          {step === 'recovery' && <button type="button" class="linkbtn" onClick={() => toStep('code')}>Use the code from the app instead</button>}
+          {step !== 'password' && <button type="button" class="linkbtn" onClick={() => toStep('password')}>Use a different account</button>}
         </form>
-        <p class="auth__foot"><Icon name="lock" size={13} /> Sign-ins are recorded. Lost access? Ask an admin to reset it.</p>
+        <p class="auth__foot"><Icon name="lock" size={13} /> Sign-ins are recorded. Two-step sign-in is required for every account. Lost access? Ask an admin to reset it.</p>
         {DEMO && <p class="auth__foot">Demo: the fields are filled in for you — press <strong>Sign in</strong>, then <strong>Continue</strong>.</p>}
+      </div>
+    </main>
+  );
+}
+
+/** First sign-in without an authenticator: two-step sign-in is mandatory, so nothing else opens until it is set up. */
+function EnrolTwoStep({ me, onDone, onSignOut }) {
+  const [codes, setCodes] = useState(null);
+  return (
+    <main class="auth">
+      <div class="card auth__card">
+        <div class="auth__brand"><span class="brand__mark">a</span><strong>aipolicy admin</strong></div>
+        {!codes ? <>
+          <h1>Set up two-step sign-in</h1>
+          <p class="lead">Welcome, {me.name}. Every aipolicy staff account signs in with a password <em>and</em> a 6-digit code from an authenticator app. This takes about two minutes and is needed once.</p>
+          <EnrolSteps onDone={setCodes} />
+        </> : <>
+          <h1>Save your recovery codes</h1>
+          <p class="lead">Two-step sign-in is on. Other devices signed in with your password alone have been signed out.</p>
+          <RecoveryCodes codes={codes} onDone={onDone} doneLabel="Continue to the panel" />
+        </>}
+        <p class="auth__foot"><button type="button" class="linkbtn" onClick={onSignOut}>Sign out</button></p>
       </div>
     </main>
   );
@@ -225,17 +259,19 @@ function App() {
   const route = useRoute();
   const [me, setMe] = useState(undefined); // undefined = checking, null = signed out
   const [mustChange, setMustChange] = useState(false);
+  const [mustEnrol, setMustEnrol] = useState(false);
 
   useEffect(() => {
-    setAuthHandlers(() => setMe(null), () => setMustChange(true));
-    api('GET', '/auth/me').then((r) => { setMe(r.ok ? r.data : null); if (r.ok && r.data.mustChangePassword) setMustChange(true); });
+    setAuthHandlers(() => setMe(null), () => setMustChange(true), () => setMustEnrol(true));
+    api('GET', '/auth/me').then((r) => { setMe(r.ok ? r.data : null); if (r.ok && r.data.mustChangePassword) setMustChange(true); if (r.ok && r.data.mustEnrol) setMustEnrol(true); });
   }, []);
 
   if (me === undefined) return <main class="auth"><h1 class="sr">aipolicy admin</h1><div class="skeleton" style="width:200px" role="status" aria-label="Loading" /></main>;
-  if (!me) return <SignIn onDone={(m) => { setMe(m); setMustChange(!!m.mustChangePassword); }} />;
+  const signOut = async () => { await api('POST', '/auth/logout'); setMe(null); setMustChange(false); setMustEnrol(false); location.hash = '#/'; };
+  if (!me) return <SignIn onDone={(m) => { setMe(m); setMustChange(!!m.mustChangePassword); setMustEnrol(!!m.mustEnrol); }} />;
   if (mustChange) return <ChangePassword me={me} onDone={() => { setMustChange(false); setMe({ ...me, mustChangePassword: false }); }} />;
+  if (mustEnrol) return <EnrolTwoStep me={me} onSignOut={signOut} onDone={() => { setMustEnrol(false); setMe({ ...me, twoStep: true, mustEnrol: false }); }} />;
 
-  const signOut = async () => { await api('POST', '/auth/logout'); setMe(null); location.hash = '#/'; };
   const can = (a) => me.areas.includes(a);
   const [, top, id] = route.split('/');
   let page;
@@ -257,6 +293,8 @@ function App() {
   else if (top === 'experiments') page = !can('experiments') ? <NotAllowed /> : id ? <ExperimentDetail key={id} id={id} me={me} /> : <Experiments />;
   else if (top === 'engagements') page = !can('advisory') ? <NotAllowed /> : id ? <EngagementDetail id={id} me={me} /> : <Engagements me={me} />;
   else if (top === 'firewall') page = can('firewall') ? <Firewall /> : <NotAllowed />;
+  else if (top === 'sources') page = !can('sources') ? <NotAllowed /> : id ? <RegistrySourceDetail key={id} id={decodeURIComponent(id)} /> : <AllSources />;
+  else if (top === 'datasets') page = can('datasets') ? <Datasets /> : <NotAllowed />;
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
   else if (top === 'activity') page = can('activity') ? <Activity /> : <NotAllowed />;

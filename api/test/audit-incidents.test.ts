@@ -421,7 +421,8 @@ describe('audit L1–L12', () => {
     expect(await flaky.check('https://example.org/hiccup')).toMatchObject({ ok: true, status: 200 });
     expect(await flaky.check('https://example.org/slow')).toMatchObject({ ok: null, note: 'no answer in time' });
     expect(await flaky.check('https://example.org/gone')).toMatchObject({ ok: false, status: 410 });
-    expect(await flaky.check('https://nobody.nxdomain-test/x')).toMatchObject({ ok: false, note: 'the host name no longer exists' });
+    // QA F2: a failed lookup is not proof that the host is gone (the name service may be down): could not be judged.
+    expect(await flaky.check('https://nobody.nxdomain-test/x')).toMatchObject({ ok: null, network: 'lookup', note: expect.stringMatching(/could not be looked up/) });
     // L12
     const asked: string[] = [];
     const closed = politeClient({ gapMs: 0, fetcher: async (u: string) => { asked.push(u); return robots404(u) ? new Response('Forbidden', { status: 403 }) : new Response('ok'); } });
@@ -603,5 +604,56 @@ describe('browser audit: search, sorting, paging, the list of changes, grade C',
     expect(grades.map((i: any) => i.legal_status).sort()).toEqual(['final_court_ruling', 'reported_only']);
     expect((await pub(ctx, `/cases/${ID('gb-grade-c-i')}`)).body.definitions.evidence_grade).toBe('Press or NGO reporting only (at least two independent outlets, or one in-depth investigation). The legal status shown is as those sources report it.');
     expect((await importSnapshot(ctx.db, { dir: snapshot(MORE).out, publish: 'preview' })).published_existing).toBe(0);   // and a second run does not change its mind
+  });
+});
+
+describe('QA F2: a network or DNS outage does not mark sources broken', () => {
+  const robots404 = (u: string) => new URL(u).pathname === '/robots.txt';
+  /** Gives each source of a published case its own host, so the run sees several hosts. */
+  async function spread(ctx: Ctx) {
+    const rows = (await ctx.db.query<any>(`SELECT s.id::int AS id FROM im_sources s JOIN im_cases c ON c.id = s.case_id WHERE c.state = 'published' ORDER BY s.id`)).rows;
+    for (const [i, r] of rows.entries()) await ctx.db.query(`UPDATE im_sources SET url = $2, ok = true, http_status = 200, last_checked = '2026-10-01T00:00:00Z', check_note = NULL WHERE id = $1`, [r.id, `https://host${i}.example/doc`]);
+    return rows.length;
+  }
+  it('every lookup fails: nothing is written, the run fails with "network:", previous statuses are kept', async () => {
+    const ctx = await ready();
+    const n = await spread(ctx);
+    expect(n).toBeGreaterThanOrEqual(4);
+    const before = (await ctx.db.query<any>(`SELECT id, ok, last_checked FROM im_sources ORDER BY id`)).rows;
+    const historyBefore = (await ctx.db.query<any>(`SELECT count(*)::int AS n FROM im_history`)).rows[0].n;
+    setHostResolver(async (h) => { throw Object.assign(new Error(`getaddrinfo ENOTFOUND ${h}`), { code: 'ENOTFOUND' }); });
+    try {
+      await queueRun(ctx.db, { by: 'test', trigger: 'manual' });
+      const { executeNextRun } = await import('../src/incidents/monthly.js');
+      let res: any = null;
+      const run = await executeNextRun(ctx.db, { fetcher: ok200, gapMs: 0, storageDir: fs.mkdtempSync(path.join(os.tmpdir(), 'im-f2-')) }, { onResult: (r) => { res = r; } });
+      expect(run!.status).toBe('failed');
+      expect(run!.error).toMatch(/^network: /);
+      expect(res.network_error).toMatch(/^network: /);
+      expect(res.totals.links_broken).toBe(0);
+      expect(res.totals.cases_dead_primary_source).toBe(0);
+    } finally { setHostResolver(testResolver); }
+    expect((await ctx.db.query<any>(`SELECT id, ok, last_checked FROM im_sources ORDER BY id`)).rows).toEqual(before);
+    expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM im_history`)).rows[0].n).toBe(historyBefore);
+    expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM im_cases WHERE dead_primary_source`)).rows[0].n).toBe(0);
+  });
+  it('connections refused on most hosts: the breaker trips as well; a single unreachable host is only "could not be judged"', async () => {
+    const ctx = await ready();
+    await spread(ctx);
+    const refused = async (u: string) => { if (new URL(u).hostname !== 'host0.example') throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNREFUSED' } }); return robots404(u) ? new Response('', { status: 404 }) : new Response('ok'); };
+    const r = await runMonthly(ctx.db, { fetcher: refused, gapMs: 0 }, { steps: ['links', 'status'] });
+    expect(r.status).toBe('failed');
+    expect(r.network_error).toMatch(/could not be reached/);
+    expect(r.log.some((l) => /status: not run/.test(l.message))).toBe(true);
+    // One host down among many that answer: its sources keep their status, the others are written, nothing is flagged.
+    const one = async (u: string) => { if (new URL(u).hostname === 'host1.example') throw Object.assign(new Error('getaddrinfo EAI_AGAIN'), { code: 'EAI_AGAIN' }); return robots404(u) ? new Response('', { status: 404 }) : new Response('ok'); };
+    const r2 = await runMonthly(ctx.db, { fetcher: one, gapMs: 0 }, { steps: ['links'] });
+    expect(r2.status).toBe('completed');
+    expect(r2.totals.links_broken).toBe(0);
+    const s1 = (await ctx.db.query<any>(`SELECT ok, last_checked FROM im_sources WHERE url = 'https://host1.example/doc'`)).rows[0];
+    expect(s1.ok).toBe(true);                                                              // kept, not overwritten
+    expect(new Date(s1.last_checked).toISOString()).toBe('2026-10-01T00:00:00.000Z');
+    const s0 = (await ctx.db.query<any>(`SELECT last_checked FROM im_sources WHERE url = 'https://host0.example/doc'`)).rows[0];
+    expect(new Date(s0.last_checked).toISOString()).not.toBe('2026-10-01T00:00:00.000Z');
   });
 });

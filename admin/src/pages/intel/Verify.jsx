@@ -70,6 +70,7 @@ export function ProposalDetail({ id }) {
   const { data, loading, reload } = useLoad(`/intel/proposals/${id}`);
   const [edits, setEdits] = useState({});
   const [dlg, setDlg] = useState(null);
+  const [approveDlg, setApproveDlg] = useState(null);   // { publish } while the "contradicted" confirmation is open
   const [busy, setBusy] = useState('');
   const [link, setLink] = useState('');
   const [extra, setExtra] = useState('');
@@ -84,6 +85,7 @@ export function ProposalDetail({ id }) {
   const byField = (k) => evidence.filter((e) => e.field === k || (k.startsWith('f_') && (e.field === k.slice(2) || e.field === k)) || (/_on$/.test(k) && String(e.quote ?? '').includes(String(fields[k] ?? '').slice(0, 4)) && fields[k]));
   const dropped = p.checks?.dropped ?? [];
   const keys = Object.keys(fields).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  const contradicted = p.verification_outcome === 'contradicted';
   const changed = Object.fromEntries(Object.entries(edits).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(p.fields[k])));
   const decide = async (action, body, key = action) => {
     if (busy) return false; // one decision at a time
@@ -153,8 +155,8 @@ export function ProposalDetail({ id }) {
                 <Button disabled={!link} loading={busy === 'link'} onClick={() => decide('link', { target_id: link })}>Link as the same record</Button></div>
             </div></section>}
           {open && <section class="card card__pad ih-actions">
-            <Button variant="primary" loading={busy === 'approve'} onClick={() => decide('approve', { edits: changed, publish: true })}><Icon name="check" size={16} />Approve and publish</Button>
-            <Button loading={busy === 'approve-v'} onClick={() => decide('approve', { edits: changed, publish: false }, 'approve-v')}>Approve, publish later</Button>
+            <Button variant="primary" loading={busy === 'approve'} onClick={() => (contradicted ? setApproveDlg({ publish: true }) : decide('approve', { edits: changed, publish: true }))}><Icon name="check" size={16} />Approve and publish</Button>
+            <Button loading={busy === 'approve-v'} onClick={() => (contradicted ? setApproveDlg({ publish: false }) : decide('approve', { edits: changed, publish: false }, 'approve-v'))}>Approve, publish later</Button>
             <Button onClick={() => setDlg('research')}>Needs more research</Button>
             <Button variant="ghost" onClick={() => setDlg('reject')}>Reject</Button>
             {Object.keys(changed).length > 0 && <span class="muted" style="font-size:12.5px">{Object.keys(changed).length} value(s) edited — they are saved with your approval.</span>}
@@ -164,6 +166,9 @@ export function ProposalDetail({ id }) {
       <ReasonDialog open={!!dlg} title={dlg === 'reject' ? 'Reject this proposal' : 'Send back for further research'} confirm={dlg === 'reject' ? 'Reject' : 'Send back'} danger={dlg === 'reject'} min={3}
         text={dlg === 'reject' ? 'Nothing is changed in the database. The reason helps improve the pipeline.' : 'The document is processed again with high priority; the proposal stays open.'}
         onClose={() => setDlg(null)} onConfirm={(note) => decide(dlg, { note })} />
+      <ReasonDialog open={!!approveDlg} title="Approve although a source contradicts it?" confirm={approveDlg?.publish ? 'Approve and publish' : 'Approve, publish later'} label="Why you approve it anyway" min={3}
+        text="The source check found a retrieved source that states something different from this proposal. Approve only if you have checked the source yourself. Your note is kept with the decision and in the activity log."
+        onClose={() => setApproveDlg(null)} onConfirm={(note) => decide('approve', { edits: changed, publish: approveDlg.publish, note }, approveDlg.publish ? 'approve' : 'approve-v')} />
     </div>
   );
 }

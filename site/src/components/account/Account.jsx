@@ -1,13 +1,17 @@
-// The reader's account page: completes sign-in from the e-mailed link (?token=), then shows saved items, followed
-// countries and topics, the e-mail setting, sign out and delete. Wording: content/account/ui.json.
+// The reader's account page: completes sign-in from the e-mailed link (?token=, then back to ?next= when given),
+// or signs in here (components/account/SignIn.jsx); then shows the ways to sign in (e-mail, WhatsApp: add one,
+// remove one while another remains), saved items, followed countries and topics, the e-mail setting, sign out and
+// delete. Wording: content/account/ui.json.
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/account/ui.json';
 import { isApp } from '../../lib/app-mode.js';
 import { appPathFor } from '../../lib/app-links.js';
-import { apiEnabled, isSignedIn, openLink, accountFetch, signOut, deleteAccount, savedItems, toggleSaved } from '../../lib/account.js';
+import { apiEnabled, isSignedIn, openLink, accountFetch, signOut, deleteAccount, savedItems, toggleSaved, safeNext, signInMethods } from '../../lib/account.js';
+import SignIn, { PhoneCode } from './SignIn.jsx';
 import '../../styles/account.css';
 
 const T = U.account;
+const A = U.auth;
 const FREQUENCIES = ['weekly', 'daily', 'off'];
 // Saved paths are website paths; the app has the same pages, except that articles open through the live article page.
 const href = (path) => (isApp ? appPathFor(path) ?? path : path);
@@ -23,6 +27,12 @@ export default function Account() {
   const [followError, setFollowError] = useState('');
   const [alertsMsg, setAlertsMsg] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [linkError, setLinkError] = useState('');
+  const [methods, setMethods] = useState({ email: true, whatsapp: false });
+  const [adding, setAdding] = useState('');            // '' | 'email' | 'phone'
+  const [newEmail, setNewEmail] = useState('');
+  const [emailSent, setEmailSent] = useState('');
+  const [methodMsg, setMethodMsg] = useState({ text: '', error: false });
 
   const load = async () => {
     if (!isSignedIn()) return setState('signedOut');
@@ -41,7 +51,18 @@ export default function Account() {
       const off = q.get('alerts_off');
       if (token || off) history.replaceState(null, '', location.pathname);   // keep the token out of the address bar and history
       if (off && apiEnabled) { await accountFetch('/alerts-off', { method: 'POST', body: { token: off } }); setNotice(T.alertsOffDone); }
-      if (token && apiEnabled && !(await openLink(token)) && !isSignedIn()) return setState('linkFailed');
+      const next = safeNext(q.get('next') || '');
+      if (token && apiEnabled) {
+        const r = await openLink(token);
+        if (r.ok && r.data?.status === 'email_added') setNotice(T.emailAdded);
+        else if (r.ok && next) return location.replace(next);   // back to the page whose download or follow needed the account
+        else if (!r.ok) {
+          setLinkError(r.data?.error === 'sign_in_first' ? T.linkOtherDevice : r.data?.error === 'in_use' ? A.errors.inUse : T.linkFailed);
+          if (!isSignedIn()) return setState('linkFailed');
+          setNotice(r.data?.error === 'sign_in_first' ? T.linkOtherDevice : r.data?.error === 'in_use' ? A.errors.inUse : T.linkFailed);
+        }
+      }
+      signInMethods().then(setMethods);
       load();
     })();
   }, []);
@@ -65,6 +86,18 @@ export default function Account() {
     const r = await accountFetch('/me', { method: 'POST', body: { alert_frequency: v } });
     if (r.ok) { setMe({ ...me, alert_frequency: v }); setAlertsMsg(T.alertsSaved); } else setAlertsMsg(T.failed);
   };
+  // ---- ways to sign in
+  const addEmail = async (e) => {
+    e.preventDefault();
+    setMethodMsg({ text: '', error: false });
+    const r = await accountFetch('/email', { method: 'POST', body: { email: newEmail.trim() } });
+    if (r.ok) { setEmailSent(newEmail.trim()); setAdding(''); } else setMethodMsg({ text: r.status === 429 ? T.limit : T.failed, error: true });
+  };
+  const removeMethod = async (kind) => {
+    setMethodMsg({ text: '', error: false });
+    const r = await accountFetch(kind === 'email' ? '/email' : '/phone', { method: 'DELETE' });
+    if (r.ok) { setMethodMsg({ text: T.methodRemoved, error: false }); load(); } else setMethodMsg({ text: r.status === 409 ? T.lastMethod : T.failed, error: true });
+  };
   const onSignOut = async () => { await signOut(); setNotice(T.signedOutDone); setState('signedOut'); };
   const onDelete = async (e) => {
     e.preventDefault();
@@ -74,8 +107,8 @@ export default function Account() {
 
   const head = <><p class="acct__eyebrow">{U.eyebrow}</p><h1 class="acct__title">{T.title}</h1>{notice && <p class="acct__note" role="status">{notice}</p>}</>;
   if (state === 'starting' || state === 'loading') return <section class="acct" aria-busy="true">{head}<p role="status">{state === 'starting' ? T.signingIn : T.loading}</p></section>;
-  if (state === 'linkFailed') return <section class="acct">{head}<p class="acct__error" role="alert">{T.linkFailed}</p><a class="acct__btn" href="/auth/">{T.newLink}</a></section>;
-  if (state === 'signedOut') return <section class="acct">{head}<p>{apiEnabled ? T.signedOutText : U.auth.unavailable}</p>{apiEnabled && <a class="acct__btn" href="/auth/">{T.signIn}</a>}</section>;
+  if (state === 'linkFailed') return <section class="acct">{head}<p class="acct__error" role="alert">{linkError || T.linkFailed}</p><a class="acct__btn" href="/auth/">{T.newLink}</a></section>;
+  if (state === 'signedOut') return <section class="acct">{head}<p>{apiEnabled ? T.signedOutText : U.auth.unavailable}</p>{apiEnabled && <SignIn idPrefix="acct-si" onSignedIn={() => { setNotice(''); signInMethods().then(setMethods); load(); }} />}</section>;
   if (state === 'failed') return <section class="acct">{head}<p class="acct__error" role="alert">{T.failed}</p><button type="button" class="acct__btn" onClick={load}>{T.retry}</button></section>;
 
   const following = (kind) => follows.filter((f) => f.kind === kind);
@@ -83,7 +116,41 @@ export default function Account() {
   return (
     <section class="acct">
       {head}
-      <p class="acct__who">{T.signedInAs} <strong data-account-email>{me.email}</strong><br /><span class="acct__muted">{T.free}</span></p>
+      <p class="acct__who">{T.signedInAs} <strong data-account-email>{me.email || me.phone}</strong><br /><span class="acct__muted">{T.free}</span></p>
+
+      <section class="acct__section" aria-labelledby="acct-methods">
+        <h2 id="acct-methods" class="acct__h2">{T.methodsTitle}</h2>
+        <p class="acct__muted">{T.methodsIntro}</p>
+        <ul class="acct__methods">
+          <li data-method="email">
+            <div><span class="acct__kind">{T.emailMethod}</span>{me.email ? <strong>{me.email}</strong> : <span class="acct__muted">{T.notAdded}</span>}</div>
+            {me.email
+              ? (me.phone && <button type="button" class="acct__small" data-remove="email" onClick={() => removeMethod('email')}>{T.removeMethod}<span class="visually-hidden">: {T.emailMethod}</span></button>)
+              : adding !== 'email' && <button type="button" class="acct__small" data-add="email" onClick={() => { setAdding('email'); setEmailSent(''); }}>{T.addEmail}</button>}
+          </li>
+          <li data-method="whatsapp">
+            <div><span class="acct__kind">{T.whatsappMethod}</span>{me.phone ? <strong>{me.phone}</strong> : <span class="acct__muted">{methods.whatsapp ? T.notAdded : A.whatsappOff}</span>}</div>
+            {me.phone
+              ? (me.email && <button type="button" class="acct__small" data-remove="whatsapp" onClick={() => removeMethod('phone')}>{T.removeMethod}<span class="visually-hidden">: {T.whatsappMethod}</span></button>)
+              : methods.whatsapp && adding !== 'phone' && <button type="button" class="acct__small" data-add="whatsapp" onClick={() => setAdding('phone')}>{T.addWhatsApp}</button>}
+          </li>
+        </ul>
+        {adding === 'email' && (
+          <form class="acct__form" onSubmit={addEmail} data-add-email>
+            <div>
+              <label for="acct-new-email">{A.emailLabel}</label>
+              <input id="acct-new-email" type="email" required maxlength={254} autocomplete="email" inputmode="email" autocapitalize="off" value={newEmail} onInput={(e) => setNewEmail(e.currentTarget.value)} />
+            </div>
+            <div class="acct__row"><button type="submit" class="acct__btn">{T.addEmailButton}</button><button type="button" class="acct__link" onClick={() => setAdding('')}>{T.cancel}</button></div>
+          </form>
+        )}
+        {emailSent && <p class="acct__note" role="status">{T.addEmailSent.split('{email}')[0]}<strong>{emailSent}</strong>{T.addEmailSent.split('{email}')[1]}</p>}
+        {adding === 'phone' && (
+          <PhoneCode idPrefix="acct-add" start="/phone/start" verify="/phone/verify" sendLabel={T.addWhatsAppButton} verifyLabel={T.addVerify}
+            onCancel={() => setAdding('')} cancelLabel={T.cancel} onDone={() => { setAdding(''); setMethodMsg({ text: T.phoneAdded, error: false }); load(); }} />
+        )}
+        <p class={methodMsg.error ? 'acct__error' : 'acct__ok'} role="status">{methodMsg.text}</p>
+      </section>
 
       <section class="acct__section" aria-labelledby="acct-saved">
         <h2 id="acct-saved" class="acct__h2">{T.savedTitle}</h2>
@@ -135,7 +202,8 @@ export default function Account() {
       <section class="acct__section" aria-labelledby="acct-alerts">
         <h2 id="acct-alerts" class="acct__h2">{T.alertsTitle}</h2>
         <p class="acct__muted">{T.alertsIntro}</p>
-        <fieldset>
+        {!me.email && <p class="acct__note" data-email-needed>{T.emailNeeded}</p>}
+        <fieldset disabled={!me.email}>
           <legend class="visually-hidden">{T.alertsTitle}</legend>
           <div class="acct__radios">
             {FREQUENCIES.map((v) => (

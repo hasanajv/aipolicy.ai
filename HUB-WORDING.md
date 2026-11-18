@@ -25,22 +25,15 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `common.error`: “This could not be loaded. Please try again later.”
 - `common.offline`: “The Intelligence Hub database is not connected in this build.”
 - `common.noVerified`: “No verified information yet”
-- `common.noVerifiedNote`: “Nothing about this has been verified and published yet. This is not a finding that no regulation exists.”
-- `common.noneIdentified`: “No regulation identified”
 - `common.seeMethodology`: “How this is defined”
 - `common.methodologyLink`: “Methodology”
 - `common.lastVerified`: “Last verified”
 - `common.verified`: “Verified”
-- `common.verifiedBy.human`: “Verified by an editor”
-- `common.verifiedBy.automatic`: “Verified by an automatic rule”
-- `common.updated`: “Updated”
 - `common.source`: “Source”
 - `common.sources`: “Sources”
-- `common.official`: “Official source”
 - `common.international`: “International”
 - `common.more`: “More”
 - `common.all`: “All”
-- `common.any`: “Any”
 - `common.apply`: “Apply”
 - `common.reset`: “Reset”
 - `common.previous`: “Previous”
@@ -48,18 +41,11 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `common.page`: “Page {n} of {m}”
 - `common.results`: “{n} results”
 - `common.result1`: “1 result”
-- `common.open`: “Open”
 - `common.close`: “Close”
 - `common.save`: “Save”
 - `common.saved`: “Saved”
-- `common.share`: “Copy link”
-- `common.copied`: “Link copied”
-- `common.download`: “Download”
 - `common.print`: “Print or save as PDF”
-- `common.aiLabel`: “Analysis — drafted by AI from the sources, checked by an editor”
 - `common.editorLabel`: “Analysis — written by an editor”
-- `common.mixedLabel`: “Analysis — drafted by AI, edited by an editor”
-- `common.officialBlock`: “From the official sources”
 - `common.machineTranslation`: “Machine translation — the original-language text is authoritative”
 - `common.dateUnknown`: “date not recorded”
 - `common.kinds.legal`: “Legislation and regulation”
@@ -73,8 +59,6 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `common.aiRelation.ai_specific`: “AI-specific”
 - `common.aiRelation.ai_provisions`: “AI provisions in a wider law”
 - `common.aiRelation.indirect`: “Indirectly relevant to AI”
-- `common.binding`: “Binding”
-- `common.nonBinding`: “Not binding”
 - `common.positionTypes.official_government`: “Official government position”
 - `common.positionTypes.regulator`: “Regulatory authority”
 - `common.positionTypes.parliamentary`: “Parliament”
@@ -128,13 +112,10 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 
 - `watch.title`: “Your watchlist”
 - `watch.note`: “Saved in this browser only. We do not keep accounts, so nothing is sent to us.”
-- `watch.follow`: “Follow”
-- `watch.following`: “Following”
 - `watch.empty`: “Follow countries and save records to find them here.”
 - `watch.countries`: “Countries you follow”
 - `watch.records`: “Saved records”
 - `watch.searches`: “Saved searches”
-- `watch.saveSearch`: “Save this search”
 - `watch.alerts`: “E-mail alerts for followed countries — in build”
 - `watch.remove`: “Remove”
 
@@ -151,8 +132,6 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `overview.mapTitle`: “World map”
 - `overview.latestTitle`: “Latest developments”
 - `overview.latestEmpty`: “No verified developments yet.”
-- `overview.upcomingTitle`: “Upcoming milestones”
-- `overview.upcomingEmpty`: “No verified upcoming milestones yet.”
 - `overview.recentTitle`: “Recently updated profiles”
 - `overview.highlightsTitle`: “Highlights”
 - `overview.highlightsNote`: “Observations generated automatically from verified records by fixed rules. Each one links to the records behind it.”
@@ -161,27 +140,18 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `overview.allDevelopments`: “All developments”
 - `overview.calendar`: “Calendar”
 - `overview.totals`: “{records} verified records · {institutions} institutions · {sources} monitored sources”
-- `overview.lastCrawl`: “Last source check”
 - `overview.lastVerified`: “Last verification”
 
 ## World map (overview and countries)
 
 - `map.label`: “World map of AI governance”
-- `map.layer`: “Show”
 - `map.group`: “Highlight”
 - `map.noGroup`: “All countries”
-- `map.layers.stage`: “Development stage”
 - `map.layers.ai_law`: “AI-specific legislation”
 - `map.layers.strategy`: “National AI strategy”
 - `map.layers.proposals`: “Active legislative proposals”
 - `map.layers.sandbox`: “Regulatory sandbox”
 - `map.layers.institution`: “Dedicated AI institution”
-- `map.layers.enforcement`: “Implementation or enforcement”
-- `map.layers.recent`: “Developments in the last 90 days”
-- `map.has`: “Recorded”
-- `map.hasNot`: “Not recorded”
-- `map.outside`: “Outside the selected group”
-- `map.noData`: “No verified information yet”
 - `map.euApplies`: “EU AI law applies directly”
 - `map.hint`: “Select a country to open its profile. The full list of countries is below the map.”
 - `map.legend`: “Legend”
@@ -191,11 +161,8 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 
 - `countries.title`: “Countries”
 - `countries.lede`: “Every country has a profile, from the first day. How deeply we have researched it so far is shown by its coverage score — not how much it regulates.”
-- `countries.filter`: “Find a country”
 - `countries.region`: “Region”
-- `countries.stage`: “Stage”
 - `countries.records`: “Verified records”
-- `countries.coverage`: “Coverage”
 - `countries.updated`: “Updated”
 - `countries.allRegions`: “All regions”
 
@@ -203,49 +170,17 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 
 - `profile.titleSuffix`: “AI governance profile”
 - `profile.descTemplate`: “{name}: AI laws, strategies, institutions, implementation and international commitments, from verified official sources — aipolicy Intelligence Hub.”
-- `profile.region`: “Region”
-- `profile.groups`: “Member of”
-- `profile.stage`: “Development stage of AI-specific legislation”
-- `profile.counts.legal`: “Legal instruments”
-- `profile.counts.policies`: “Policies and strategies”
-- `profile.counts.proposals`: “Active proposals”
-- `profile.counts.institutions`: “Institutions”
-- `profile.counts.consultations`: “Open consultations”
-- `profile.counts.discussions`: “Discussions”
-- `profile.coverage`: “Coverage of our research”
-- `profile.coverageParts.sources`: “Official sources monitored”
-- `profile.coverageParts.activity`: “Documents in the last 90 days”
-- `profile.coverageParts.verified`: “Verified records”
-- `profile.coverageParts.recency`: “Recency of verification”
-- `profile.coverageNote`: “Coverage measures how well we have researched this country, not how much it regulates.”
-- `profile.gaps`: “Known gaps”
 - `profile.researchNote`: “Research note”
 - `profile.briefing`: “Intelligence briefing”
 - `profile.briefingNote`: “Drafted by AI from the verified records listed, checked and published by an editor. Data as of {date}.”
-- `profile.briefingRefs`: “Records cited”
-- `profile.sections.legal`: “Legislation and regulation”
-- `profile.sections.eu`: “EU law that applies directly”
-- `profile.sections.policy`: “National AI strategies and policies”
-- `profile.sections.research`: “Research and innovation (not regulation)”
-- `profile.sections.institutions`: “Institutions and governance actors”
 - `profile.sections.implementation`: “Implementation and enforcement”
 - `profile.sections.enforcement`: “Enforcement actions and court decisions”
-- `profile.sections.discussion`: “Political and institutional discussion”
-- `profile.sections.consultation`: “Consultations”
-- `profile.sections.international`: “International cooperation and commitments”
-- `profile.sections.sectors`: “AI governance by sector”
-- `profile.sections.chronology`: “Chronology”
-- `profile.sections.findings`: “Research findings”
-- `profile.euNote`: “As an EU member state, {name} is bound by EU regulations such as the AI Act directly. They are recorded once, under the European Union.”
 - `profile.discussionNote`: “Each item is labelled by whose position it is. Official government positions are kept apart from political commentary, stakeholder opinion and media reporting.”
-- `profile.atTitle`: “State of regulation on a date”
 - `profile.atLabel`: “Date”
 - `profile.atGo`: “Show”
 - `profile.atUnknown`: “No dates recorded”
 - `profile.atNotYet`: “Not yet introduced”
 - `profile.atNote`: “Reconstructed from the dates recorded for each instrument.”
-- `profile.chronoFilter`: “Show”
-- `profile.chronoAll`: “All developments”
 - `profile.role`: “Role”
 - `profile.framework`: “Framework”
 - `profile.signed`: “Signed”
@@ -255,9 +190,7 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `profile.mandate`: “Mandate”
 - `profile.website`: “Website”
 - `profile.targets`: “Targets and progress”
-- `profile.noTargets`: “No measurable targets recorded.”
 - `profile.findingsNote`: “When no record exists, researchers record what the search found. These findings are different and are never merged:”
-- `profile.sectorsEmpty`: “No sector-specific records yet.”
 - `profile.notFound`: “This country is not in the database.”
 
 ## /intelligence-hub/record/ — record page
@@ -265,7 +198,6 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `record.notFound`: “This record is not available.”
 - `record.merged`: “This record was merged into another record.”
 - `record.goMerged`: “Open the current record”
-- `record.originalTitle`: “Original title”
 - `record.type`: “Type”
 - `record.status`: “Status”
 - `record.institution`: “Responsible institution”
@@ -298,12 +230,10 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `record.analysis.summary_detail`: “Detailed summary”
 - `record.analysis.key_provisions`: “Key provisions”
 - `record.analysis.implications`: “Policy implications”
-- `record.officialUrl`: “Official document”
 - `record.provisions`: “Provisions”
 - `record.provisionsNote`: “Verbatim from the official text, in its original language.”
 - `record.milestones`: “Milestones”
 - `record.implementation`: “Implementation”
-- `record.relationships`: “Related records”
 - `record.rel.amends`: “amends”
 - `record.rel.implements`: “implements”
 - `record.rel.replaces`: “replaces”
@@ -315,19 +245,9 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `record.rel.enforces`: “enforces”
 - `record.rel.interprets`: “interprets”
 - `record.rel.related`: “is related to”
-- `record.evidence`: “Evidence”
-- `record.evidenceNote`: “Every fact above is backed by at least one source. Quotes are verbatim; “found in text” means our system matched the quote word for word in the retrieved document.”
 - `record.ev.field`: “Supports”
-- `record.ev.source`: “Source”
-- `record.ev.grade`: “Grade”
-- `record.ev.quote`: “Quote”
-- `record.ev.retrieved`: “Retrieved”
-- `record.ev.found`: “Found in text”
-- `record.ev.human`: “Checked by an editor”
 - `record.documents`: “Source documents”
-- `record.versions`: “Version history”
 - `record.version`: “Version {n}”
-- `record.diffTitle`: “Compare versions”
 - `record.diffFrom`: “From”
 - `record.diffTo`: “To”
 - `record.diffFields`: “Changes to the record”
@@ -337,8 +257,6 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `record.added`: “added”
 - `record.removed`: “removed”
 - `record.datesNew`: “New dates in the later version”
-- `record.institutions`: “Institutions”
-- `record.developments`: “Developments”
 - `record.title2`: “Record”
 
 ## /regulations/ and /policies/
@@ -361,10 +279,6 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `lists.filters.since`: “From”
 - `lists.filters.until`: “To”
 - `lists.filters.q`: “Keywords”
-- `lists.filters.sort`: “Sort”
-- `lists.filters.sortDate`: “Latest first”
-- `lists.filters.sortTitle`: “Title”
-- `lists.filters.sortUpdated`: “Recently updated”
 - `lists.filters.category`: “Type of development”
 - `lists.filters.institution`: “Institution”
 - `lists.empty`: “No verified records match these filters yet.”
@@ -384,13 +298,8 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 
 - `developments.title`: “Global developments”
 - `developments.lede`: “A continuously updated feed of verified AI governance developments: new bills and laws, consultations, guidance, enforcement, court decisions, strategies, institutions and agreements.”
-- `developments.event`: “Event”
-- `developments.published`: “Reported”
 - `developments.significance`: “Routine | Notable | Major”
 - `developments.status`: “Status after”
-- `developments.confidence`: “Confidence”
-- `developments.grade`: “Source grade”
-- `developments.record`: “Record”
 
 ## /implementation/
 
@@ -431,21 +340,13 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `compare.title`: “Compare countries and regions”
 - `compare.lede`: “Side by side, dimension by dimension, from verified records. Each value links to the records behind it. No ranking is calculated.”
 - `compare.countries`: “Countries”
-- `compare.regions`: “Regions”
-- `compare.add`: “Add”
-- `compare.addCountry`: “Add a country”
 - `compare.addRegion`: “Add a region”
 - `compare.remove`: “Remove {name}”
-- `compare.pick`: “Choose at least one country or region.”
 - `compare.dimension`: “Dimension”
 - `compare.share`: “{n} of {of}”
 - `compare.withInfo`: “With verified information”
-- `compare.stageDist`: “Stages”
 - `compare.convergence`: “Convergence and divergence”
 - `compare.convergenceLabel`: “Analysis — computed from recorded features, not a judgement”
-- `compare.clusters`: “Groups of similar approaches”
-- `compare.similar`: “Most similar pairs”
-- `compare.different`: “Most different pairs”
 - `compare.shared`: “Shared features”
 - `compare.trends`: “Trends over time”
 - `compare.trendsNote`: “Verified records per year by governance theme.”
@@ -546,7 +447,6 @@ Rules followed: pre-launch tense (the Hub is "in development"); every figure is 
 - `methodology.institutionRule`: “Dedicated AI supervisory institution”
 - `methodology.stages`: “Development stages”
 - `methodology.statuses`: “Legal status”
-- `methodology.statusesNote`: “Adoption is not entry into force, and entry into force is not full applicability.”
 - `methodology.grades`: “Source grades”
 - `methodology.gradesNote`: “A grade describes the kind of source, not whether a fact is certain. Legal status is only ever established from official sources.”
 - `methodology.findings`: “When nothing is recorded”

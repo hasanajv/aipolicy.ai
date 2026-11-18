@@ -11,7 +11,6 @@
 .hv-alignm-2:hover{transform:translateY(-3px) !important;box-shadow:0 16px 32px rgba(22,26,34,0.1) !important}
 .hv-alignm-3:hover{transform:translateY(-3px) !important;box-shadow:0 16px 32px rgba(22,26,34,0.1) !important}
 /* About */
-.hv-about-1:hover{background:#EFEAE0 !important}
 .hv-about-2:hover{border-color:#B23B2E !important;transform:translateY(-3px) !important;box-shadow:0 14px 28px rgba(22,26,34,0.1) !important}
 /* Services */
 .hv-servic-1:hover{box-shadow:0 16px 36px var(--hv-servic-1-0) !important;background:var(--hv-servic-1-1) !important;border-color:var(--hv-servic-1-2) !important;transform:translateY(-3px) !important}
@@ -21,9 +20,6 @@
 .hv-home-2:hover{background:#000000 !important;transform:translateY(-2px) !important;box-shadow:0 14px 36px rgba(22,26,34,0.3) !important}
 .hv-home-3:hover{transform:scale(1.08) !important;background:#B23B2E !important;border-color:#B23B2E !important;color:#F6F3EC !important;box-shadow:0 8px 20px rgba(178,59,46,0.3) !important}
 .hv-home-4:hover{background:#EFEAE0 !important;border-color:#B23B2E !important;transform:translateY(-3px) !important;box-shadow:0 14px 28px rgba(22,26,34,0.1) !important}
-.hv-home-5:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}
-.hv-home-6:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}
-.hv-home-7:hover{transform:translateY(-4px) !important;border-color:#B23B2E !important;box-shadow:0 22px 44px rgba(0,0,0,0.4) !important}
 
 /* Decorative watermark number on capability cards: drawn by CSS so it is not read as text */
 .hv-wm{position:absolute;top:-10px;right:6px;line-height:1;pointer-events:none}

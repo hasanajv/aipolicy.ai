@@ -5,7 +5,7 @@ import { ERRORS, Icon } from '../../ui.jsx';
 export const href = (sub) => `#/newsletter${sub ? `/${sub}` : ''}`;
 
 /** The edition's status, in the order of the workflow. */
-export const PIPELINE = [
+const PIPELINE = [
   ['draft', 'Draft'], ['data_check', 'Data check'], ['generating', 'AI generation'], ['quality_review', 'Quality review'], ['confidentiality_review', 'Confidentiality review'],
   ['awaiting_approval', 'Awaiting approval'], ['approved', 'Approved'], ['scheduled', 'Scheduled'], ['sending', 'Sending'], ['distributed', 'Distributed'],
 ];
@@ -21,7 +21,7 @@ export const MODULE = { news: 'AIPolicy News', hub: 'Intelligence Hub', research
 export const SECTION = { policy: 'Global AI policy and regulation', research: 'Research, technology and innovation', society: 'AI and society', watch: 'What to watch and platform intelligence', platform: 'Platform intelligence' };
 export const DIMS = { global: 'Global significance', policy: 'Policy and regulatory importance', research: 'Research significance', society: 'Societal and economic implications', novelty: 'Novelty', international: 'International relevance', evidence: 'Evidence quality' };
 export const SEGMENT = { all: 'All confirmed subscribers', test: 'Test group only', topics: 'Subscribers whose topics match this edition' };
-export const GROUP = { quality: 'Quality', confidentiality: 'Confidentiality', design: 'Design and length' };
+const GROUP = { quality: 'Quality', confidentiality: 'Confidentiality', design: 'Design and length' };
 export const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const REQUEST = { prepare: 'Prepare the edition (collect, select, write, check)', select: 'Run the selection again', section: 'Rewrite a section' };
 

@@ -74,7 +74,7 @@ export const eventContent = (t: any): CaseEvent => ({ date: t.date ?? null, even
  * The sources a case will have after its list is replaced: the link health of an address that stays is kept, a new
  * address starts with what the caller knows (normally nothing). Pure, so an edit can be judged before it is written.
  */
-export function mergedSources(old: any[], next: Partial<CaseSource>[]): any[] {
+function mergedSources(old: any[], next: Partial<CaseSource>[]): any[] {
   const byUrl = new Map(old.map((s) => [s.url, s]));
   return next.map((s, position) => {
     const o = byUrl.get(s.url!);
@@ -151,7 +151,7 @@ export function checklist(c: any): CheckItem[] {
  * would leave it, this returns the checklist items the edit would OPEN (items that were already open stay the
  * business of whoever published it anyway). The caller refuses the edit with 409 unless an admin says "save anyway".
  */
-export function wouldOpen(before: any, after: any): CheckItem[] {
+function wouldOpen(before: any, after: any): CheckItem[] {
   if (before.state !== 'published') return [];
   const wasOpen = new Set(checklist(before).filter((x) => !x.ok).map((x) => x.id));
   return checklist(after).filter((x) => !x.ok && !wasOpen.has(x.id));

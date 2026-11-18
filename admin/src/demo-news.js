@@ -116,7 +116,6 @@ export function newsDemo({ method, p, seg, q, body, me, can, ok, bad, log }) {
   if (!can('news')) return bad(403, 'not_allowed');
   const admin = me.role === 'admin';
   const part = seg[1];
-  const find = (id) => stories.find((s) => s.id === id) ?? articles.find((a) => a.id === id);
   // -------------------------------------------------------------- dashboard
   if (part === 'overview') return ok({
     sources: { total: sources.length, active: sources.filter((s) => s.active).length, errors: sources.filter((s) => s.last_error).length, never: 0 },

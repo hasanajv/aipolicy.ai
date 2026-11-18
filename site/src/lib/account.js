@@ -1,4 +1,5 @@
-// Free reader accounts (api/src/routes/account.ts): sign-in by e-mail link, saved items, follows.
+// Free reader accounts (api/src/routes/account.ts): sign-in by e-mail link or WhatsApp code, saved items, follows,
+// and the download tickets for the databases' data files (see downloads.js).
 // The session token lives in localStorage on this device and is sent as `Authorization: Bearer …`.
 // No cookies are used: the website, the API and the phone app are different origins.
 import { API_BASE, apiEnabled } from './api.js';
@@ -8,7 +9,7 @@ const KEY = 'aipolicy_reader_session';
 const EVENT = 'aipolicy-account';
 const announce = () => { try { window.dispatchEvent(new CustomEvent(EVENT)); } catch {} };
 
-export function getToken() { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } }
+function getToken() { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } }
 function setToken(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch {} savedPromise = null; announce(); }
 export const isSignedIn = () => apiEnabled && Boolean(getToken());
 /** Calls f when this device signs in or out (also from another tab). Returns the function that stops listening. */
@@ -31,17 +32,49 @@ export async function accountFetch(path, { method = 'GET', body } = {}) {
       referrerPolicy: 'no-referrer',
     });
     let data = null; try { data = await res.json(); } catch {}
-    if (res.status === 401 && token && token === getToken()) setToken('');
+    // Only a refused session signs this device out — not a wrong code or a link meant for another device.
+    if (res.status === 401 && data?.error === 'unauthorized' && token && token === getToken()) setToken('');
     return { ok: res.ok, status: res.status, data };
   } catch { return { ok: false, status: 0, data: null }; }
 }
 
-export const requestLink = (email) => accountFetch('/login', { method: 'POST', body: { email } });
-/** Exchanges the token from the e-mailed link for a session on this device. */
+/** `next`: a page on this site to come back to after the link is opened (checked with safeNext). */
+export const requestLink = (email, next) => accountFetch('/login', { method: 'POST', body: { email, ...(safeNext(next) ? { next: safeNext(next) } : {}) } });
+/**
+ * Exchanges the token from the e-mailed link for a session on this device. Resolves to the API's answer:
+ * { ok, status, data }; data.status === 'email_added' when the link added an address to the signed-in account.
+ */
 export async function openLink(token) {
   const r = await accountFetch('/session', { method: 'POST', body: { token } });
   if (r.ok && r.data?.token) setToken(r.data.token);
-  return r.ok;
+  return r;
+}
+/** Which ways of signing in this server offers: { email, whatsapp } (one request per page). */
+let methodsPromise = null;
+export function signInMethods() {
+  if (!apiEnabled) return Promise.resolve({ email: false, whatsapp: false });
+  methodsPromise ??= accountFetch('/methods').then((r) => (r.ok && r.data ? { email: Boolean(r.data.email), whatsapp: Boolean(r.data.whatsapp) } : { email: true, whatsapp: false }));
+  return methodsPromise;
+}
+/** Asks for a WhatsApp code: '/whatsapp/start' to sign in, '/phone/start' to add the number to this account. */
+export const requestCode = (phone, path = '/whatsapp/start') => accountFetch(path, { method: 'POST', body: { phone } });
+/** Checks the code. Signing in ('/whatsapp/verify'): the session is kept on this device. */
+export async function verifyCode(phone, code, path = '/whatsapp/verify') {
+  const r = await accountFetch(path, { method: 'POST', body: { phone, code } });
+  if (r.ok && r.data?.token) setToken(r.data.token);
+  return r;
+}
+/**
+ * A page of this site to return to after signing in, or '' when `v` is anything else: one leading slash, never
+ * "//" or a backslash (another host), no scheme, no spaces or control characters.
+ */
+export function safeNext(v) {
+  if (typeof v !== 'string' || v.length > 300 || !/^\/(?!\/)[^\s\\]*$/.test(v)) return '';
+  try {
+    const base = typeof location !== 'undefined' ? location.origin : 'https://aipolicy.ai';
+    const u = new URL(v, base);
+    return u.origin === base ? u.pathname + u.search + u.hash : '';
+  } catch { return ''; }
 }
 export async function signOut() { await accountFetch('/logout', { method: 'POST' }); setToken(''); }
 export async function deleteAccount() { const r = await accountFetch('/me', { method: 'DELETE' }); if (r.ok) setToken(''); return r.ok; }

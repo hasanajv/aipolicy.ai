@@ -2,31 +2,67 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PGlite } from '@electric-sql/pglite';
+import { afterAll } from 'vitest';
 import type { Db } from '../src/db.js';
+import { pgDb } from '../src/db.js';
+import { openPglite, wrapPglite } from '../src/db-pglite.js';
 import { migrate } from '../src/migrate.js';
 import { loadConfig } from '../src/config.js';
 import { createApp, type Deps } from '../src/app.js';
 import type { Mail } from '../src/mailer.js';
+import { DOWNLOADS } from '../src/account/downloads.js';
 
 // Nothing a test stores may land in the real api/storage: every test process gets its own storage folder, unless the
 // test file (or the caller) has already chosen one.
 if (!process.env.HUB_STORAGE_DIR) process.env.HUB_STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'aipolicy-test-storage-'));
 
-function pgliteDb(pg: PGlite): Db {
-  const db: Db = {
-    query: async (sql, params) => ({ rows: (await pg.query(sql, params as unknown[])).rows as never[] }),
-    exec: async (sql) => { await pg.exec(sql); },
-    transaction: async (fn) => fn(db),
-    close: async () => { await pg.close(); },
-  };
-  return db;
+// Two engines (docs/TESTING.md):
+//   * default: an in-memory PGlite per setup() call, with real transactions and the pg_trgm/unaccent extensions;
+//   * `npm run test:pg`: real PostgreSQL. scripts/test-pg.mjs starts a throw-away server and sets TEST_PG_URL (an
+//     administrative connection) and TEST_PG_TEMPLATE (a database already migrated). Every setup() call then gets its
+//     own database copied from the template, dropped when the test file ends.
+const PG_URL = process.env.TEST_PG_URL;
+const PG_TEMPLATE = process.env.TEST_PG_TEMPLATE;
+export const testEngine: 'pglite' | 'postgres' = PG_URL ? 'postgres' : 'pglite';
+const opened: { db: Db; name?: string }[] = [];
+afterAll(async () => {
+  const all = opened.splice(0);
+  for (const o of all) await o.db.close().catch(() => {});
+  if (PG_URL && all.some((o) => o.name)) {
+    const admin = pgDb(PG_URL);
+    for (const o of all) if (o.name) await admin.query(`DROP DATABASE IF EXISTS "${o.name}"`).catch(() => {});
+    await admin.close();
+  }
+});
+
+/** A fresh, migrated database for one test context. `pg` keeps the query/exec shape tests use for direct reads. */
+async function freshDb(): Promise<{ db: Db; pg: Pick<Db, 'query' | 'exec'> }> {
+  if (!PG_URL) {
+    // Not kept in `opened`: an unreferenced PGlite instance is garbage-collected with its memory, as before; holding
+    // every instance of a large test file until the end of the file exhausts memory.
+    const db = wrapPglite(await openPglite());
+    await migrate(db);
+    return { db, pg: db };
+  }
+  const name = `aip_t_${crypto.randomBytes(6).toString('hex')}`;
+  const admin = pgDb(PG_URL);
+  try {
+    // Copying from a template fails while another copy is being made from it; retry briefly.
+    for (let i = 0; ; i++) {
+      try { await admin.query(PG_TEMPLATE ? `CREATE DATABASE "${name}" TEMPLATE "${PG_TEMPLATE}"` : `CREATE DATABASE "${name}"`); break; }
+      catch (e) { if (i > 40 || !/being accessed by other users/.test((e as Error).message)) throw e; await new Promise((r) => setTimeout(r, 100 + Math.random() * 200)); }
+    }
+  } finally { await admin.close(); }
+  const u = new URL(PG_URL);
+  u.pathname = `/${name}`;
+  const db = pgDb(u.toString());
+  opened.push({ db, name });
+  await migrate(db);
+  return { db, pg: db };
 }
 
 export async function setup(overrides: Record<string, string> = {}, extra: Partial<Deps> = {}) {
-  const pg = new PGlite();
-  const db = pgliteDb(pg);
-  await migrate(db);
+  const { db, pg } = await freshDb();
   const cfg = loadConfig({
     NODE_ENV: 'test',
     DATABASE_URL: 'pglite://memory',
@@ -38,13 +74,35 @@ export async function setup(overrides: Record<string, string> = {}, extra: Parti
   });
   const sent: Mail[] = [];
   const app = createApp({ cfg, db, mail: async (m) => { sent.push(m); }, captcha: async () => true, ...extra });
-  const call = (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) =>
+  const request = (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) =>
     app.request(path, {
       method,
       headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...headers },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-  return { pg, db, cfg, app, call, sent };
+  // Bulk data downloads need a reader account (src/account/downloads.ts). So that the many tests about the CONTENT of
+  // an export need not sign in first, call() sends a reader session with requests to those paths, and to those only
+  // (the reader is created on first use, through the real sign-in flow). callAnon() never adds anything: the tests of
+  // the gate itself use it.
+  let session: Promise<string> | null = null;
+  const readerSession = () => (session ??= (async () => {
+    const before = sent.length;
+    await request('POST', '/v1/account/login', { email: 'test-downloads@example.org' });
+    const token = /token=([A-Za-z0-9_-]+)/.exec(sent[before]!.text)![1]!;
+    sent.splice(before, 1);   // tests that count e-mails do not see this one
+    return (await (await request('POST', '/v1/account/session', { token })).json() as { token: string }).token;
+  })());
+  const call = async (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) => {
+    const gated = !!DOWNLOADS[path.split('?')[0]!] && !Object.keys(headers).some((h) => h.toLowerCase() === 'authorization') && !/[?&]ticket=/.test(path);
+    return request(method, path, body, gated ? { authorization: `Bearer ${await readerSession()}`, ...headers } : headers);
+  };
+  return { pg, db, cfg, app, call, callAnon: request, readerSession, sent };
+}
+
+/** A two-minute download ticket address for `path` (a bulk download with its query), issued to the test reader. */
+export async function ticketFor(ctx: { callAnon: (m: string, p: string, b?: unknown, h?: Record<string, string>) => Response | Promise<Response>; readerSession: () => Promise<string> }, path: string): Promise<string> {
+  const res = await ctx.callAnon('POST', '/v1/account/download-ticket', { path }, { authorization: `Bearer ${await ctx.readerSession()}` });
+  return (await res.json() as { url: string }).url;
 }
 
 export const validReport = () => ({
@@ -66,3 +124,14 @@ export const validReport = () => ({
   story: 'I applied for 40 roles and was rejected within minutes every time.',
   consentResearch: true,
 });
+
+/** A signed-in staff caller for /admin/api (the session row is written directly; sign-in itself is tested in admin.test.ts). */
+export async function staffCaller(ctx: { db: Db; cfg: ReturnType<typeof loadConfig>; app: ReturnType<typeof createApp> }, role: 'admin' | 'analyst' | 'editor' | 'advisor', name = `Test ${role}`) {
+  const id = (await ctx.db.query<{ id: string }>(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,$3,'x',false) RETURNING id`,
+    [`${role}-${crypto.randomBytes(4).toString('hex')}@staff.test`, name, role])).rows[0]!.id;
+  const token = crypto.randomBytes(24).toString('base64url');
+  const { hmac } = await import('../src/crypto.js');
+  await ctx.db.query(`INSERT INTO staff_sessions (token_hash, user_id, stage, expires_at) VALUES ($1,$2,'full', now() + interval '1 hour')`, [hmac(ctx.cfg.hashSecret, `staff-session|${token}`), id]);
+  return (method: string, path: string, body?: unknown) => ctx.app.request('/admin/api' + path, {
+    method, headers: { 'content-type': 'application/json', 'x-admin-request': '1', cookie: `aip_admin=${token}` }, body: body === undefined ? undefined : JSON.stringify(body) });
+}

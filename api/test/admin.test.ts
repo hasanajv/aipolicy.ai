@@ -142,7 +142,7 @@ describe('admin: sign-in and security', () => {
     expect((await call('GET', '/news/sources')).status).toBe(200);
     expect((await call('GET', '/subscribers')).status).toBe(200);
     const me = await (await call('GET', '/auth/me')).json() as { areas: string[] };
-    expect(me.areas).toEqual(['dashboard', 'audience', 'hub', 'news', 'enquiries', 'newsletter']);
+    expect(me.areas).toEqual(['dashboard', 'audience', 'hub', 'news', 'enquiries', 'newsletter', 'datasets', 'sources']);
   });
 });
 

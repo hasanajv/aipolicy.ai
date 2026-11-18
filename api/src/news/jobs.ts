@@ -88,7 +88,7 @@ export async function newsWrite(db: Db, ai: Ai | null, job: Job & { story_id?: s
 
 /** Bring the Intelligence Hub's verified, significant developments in as candidates. Not every database update is
  *  news: only developments of the highest significance (3 of 3) with an official source, once each. */
-export async function hubCandidates(db: Db) {
+async function hubCandidates(db: Db) {
   await db.query(`INSERT INTO news_sources (id, name, homepage, kind, category, tier, purpose, active, language, grade, editorial_relevance)
     VALUES ('aipolicy-intelligence-hub', 'AIPolicy Intelligence Hub', 'https://aipolicy.ai/intelligence-hub/', 'page', 'hub', 1, 'news', false, 'en', 'A', 5) ON CONFLICT (id) DO NOTHING`);
   const devs = (await db.query<any>(`SELECT d.id, d.headline, d.summary, d.source_url, d.published_at, d.country FROM intel_developments d

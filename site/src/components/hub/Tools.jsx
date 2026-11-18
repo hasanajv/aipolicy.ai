@@ -1,8 +1,9 @@
 // Research tools: report builder (/reports, printable + Word), Ask Intelligence Hub (in build) and the methodology page.
 import { useState } from 'preact/hooks';
-import { T, HUB, useApi, useMeta, post, apiUrl, fmtDate, recordHref, countryHref, fill, apiEnabled } from './lib.js';
+import { T, useApi, useMeta, post, apiUrl, fmtDate, recordHref, countryHref, fill, apiEnabled } from './lib.js';
 import { State, Ext, VerifyBadge, ImplBadge, StatusBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
+import DownloadLink from '../account/DownloadLink.jsx';
 
 const C = T.common;
 
@@ -52,7 +53,7 @@ function Reports() {
           <button class="hb-btn" type="submit" disabled={!!busy || !apiEnabled}>{busy === 'json' ? R.building : R.build}</button>
         </div>
         {err && <p class="hb-note" role="alert" style="margin-top:12px">{err}</p>}
-        <p class="hb-small" style="margin:14px 0 0"><strong>{R.export}:</strong> <a href={apiUrl(`/export.csv${exportQs}`)}>{R.csv}</a> · <a href={apiUrl(`/export.json${exportQs}`)}>{R.json}</a> <span class="hb-muted">— {R.exportNote}</span></p>
+        <p class="hb-small" style="margin:14px 0 0"><strong>{R.export}:</strong> <DownloadLink href={apiUrl(`/export.csv${exportQs}`)}>{R.csv}</DownloadLink> · <DownloadLink href={apiUrl(`/export.json${exportQs}`)}>{R.json}</DownloadLink> <span class="hb-muted">— {R.exportNote}</span></p>
       </form>
       {rep && <article class="hb-card hb-report" aria-labelledby="rep-title">
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end" data-no-print>
@@ -176,4 +177,3 @@ function Methodology() {
 
 const VIEWS = { reports: Reports, ask: Ask, methodology: Methodology };
 export default function Tools({ view }) { const V = VIEWS[view]; return V ? <V /> : null; }
-export { HUB };

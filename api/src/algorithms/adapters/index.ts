@@ -10,4 +10,3 @@ import { usNyc, usCt, usNyState, usSf, esCatalonia } from './open-data.js';
 
 export const ADAPTERS: Record<string, Adapter> = { usFederal, nlAlgoritmeregister, euPstw, caQuebec, caGcRegister, ukAtrs, usNyc, usCt, usNyState, usSf, esCatalonia, caOntario };
 export const automaticSourceIds = () => Object.values(ADAPTERS).flatMap((a) => a.sources);
-export const adapterFor = (sourceId: string) => Object.values(ADAPTERS).find((a) => a.sources.includes(sourceId)) ?? null;

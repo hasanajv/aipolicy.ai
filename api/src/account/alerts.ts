@@ -13,6 +13,10 @@ import { decrypt, hmac } from '../crypto.js';
 export const readerEmailAad = (userId: string) => `reader|${userId}|email`;
 export const readerEmail = (cfg: Config, userId: string, enc: unknown) =>
   decrypt(cfg.reportKeys, Buffer.from(enc as Uint8Array), readerEmailAad(userId));
+/** The same for the mobile number of an account that signs in by WhatsApp. */
+export const readerPhoneAad = (userId: string) => `reader|${userId}|phone`;
+export const readerPhone = (cfg: Config, userId: string, enc: unknown) =>
+  decrypt(cfg.reportKeys, Buffer.from(enc as Uint8Array), readerPhoneAad(userId));
 
 /** Token for the "stop these e-mails" link: derived (not stored), valid for this account only. */
 export const alertsOffToken = (hashSecret: Buffer, userId: string) => `${userId}.${hmac(hashSecret, `reader-alerts-off|${userId}`)}`;
@@ -21,7 +25,7 @@ interface Item { title: string; url: string }
 const MAX_PER_SECTION = 15;
 
 /** Published items newer than `since` for the followed countries and topics. */
-export async function alertItems(db: Db, cfg: Config, countries: string[], topics: string[], since: Date | string, until: Date | string) {
+async function alertItems(db: Db, cfg: Config, countries: string[], topics: string[], since: Date | string, until: Date | string) {
   const base = cfg.publicSiteUrl.replace(/\/$/, '');
   const args = [countries, topics, since, until, MAX_PER_SECTION];
   const news = (await db.query<{ slug: string; headline: string }>(
@@ -59,12 +63,13 @@ export async function sendReaderAlerts(db: Db, mail: Mailer, cfg: Config, limit 
   // Housekeeping for sign-in: links and sessions that have expired are of no further use.
   await db.query(`DELETE FROM reader_login_tokens WHERE expires_at < now() - interval '1 day'`);
   await db.query(`DELETE FROM reader_sessions WHERE expires_at < now()`);
+  await db.query(`DELETE FROM reader_phone_codes WHERE expires_at < now() - interval '1 day'`);
 
   const base = cfg.publicSiteUrl.replace(/\/$/, '');
   const now = (await db.query<{ now: string }>('SELECT now() AS now')).rows[0]!.now;
   const due = (await db.query<{ id: string; email_enc: unknown; alert_frequency: string; alert_checked_at: string }>(
     `SELECT u.id, u.email_enc, u.alert_frequency, u.alert_checked_at FROM reader_users u
-      WHERE u.deleted_at IS NULL AND u.alert_frequency <> 'off'
+      WHERE u.deleted_at IS NULL AND u.alert_frequency <> 'off' AND u.email_enc IS NOT NULL   -- an account opened by WhatsApp alone has no address to write to
         AND u.alert_checked_at <= now() - CASE u.alert_frequency WHEN 'daily' THEN interval '1 day' ELSE interval '7 days' END
         AND EXISTS (SELECT 1 FROM reader_follows f WHERE f.user_id = u.id)
       ORDER BY u.alert_checked_at LIMIT $1`, [limit])).rows;

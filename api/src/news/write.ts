@@ -23,7 +23,7 @@ import { saveVersion, slugFor } from './publish.js';
 import { gatherImages } from './images.js';
 
 const CLAIM_TYPES = ['fact', 'official_statement', 'allegation', 'expert_opinion', 'prediction', 'interpretation'] as const;
-export const articleSchema = (categories: string[], tags: string[]) => z.object({
+const articleSchema = (categories: string[], tags: string[]) => z.object({
   decision: z.enum(['write', 'hold']),
   hold_reason: z.string().max(400).nullable(),
   headline: z.string().max(140),
@@ -39,7 +39,7 @@ export const articleSchema = (categories: string[], tags: string[]) => z.object(
   related_records: z.array(z.string()).max(4),
   image_alt: z.string().max(200),
 });
-export type ArticleOut = z.infer<ReturnType<typeof articleSchema>>;
+type ArticleOut = z.infer<ReturnType<typeof articleSchema>>;
 
 /** Rules the output must follow. Kept in code, after the editable editorial prompt, so an edit cannot break the format. */
 const CONTRACT = `
@@ -59,7 +59,7 @@ const INJECTION = /(ignore (all |any )?(previous|prior|above) (instructions|prom
 const OFFICIAL = new Set(['government', 'regulator', 'parliament', 'court', 'multilateral', 'standards', 'hub']);
 
 /** The paragraphs of an article most relevant to the story, up to `max` characters. */
-export function relevantExcerpt(text: string, headline: string, max: number) {
+function relevantExcerpt(text: string, headline: string, max: number) {
   const key = tokens(headline);
   const paras = text.split(/\n{1,}|(?<=[.!?])\s{2,}/).map((p) => p.trim()).filter((p) => p.length > 40 && !INJECTION.test(p));
   const scored = paras.map((p, i) => { const t = tokens(p); let hit = 0; for (const w of t) if (key.has(w)) hit++; return { p, i, s: hit * 2 + (/\d/.test(p) ? 1 : 0) + (i < 3 ? 2 : 0) }; });
@@ -69,7 +69,7 @@ export function relevantExcerpt(text: string, headline: string, max: number) {
   return pick.sort((a, b) => a.i - b.i).map((x) => x.p).join('\n');
 }
 
-export async function hubContext(db: Db, countries: string[], headline: string) {
+async function hubContext(db: Db, countries: string[], headline: string) {
   const words = [...tokens(headline)].filter((w) => w.length > 3).slice(0, 8);
   if (!words.length) return [];
   const rows = (await db.query<any>(`SELECT r.id, r.title, r.kind, r.subtype, r.status, r.country, c.name AS country_name, c.slug AS country_slug,
@@ -79,7 +79,7 @@ export async function hubContext(db: Db, countries: string[], headline: string) 
   return rows.filter((r) => r.hits >= 1).map(({ hits: _h, ...r }) => r);
 }
 
-export async function evidenceFor(db: Db, storyId: string, s: NewsSettings, fetcher: Fetcher) {
+async function evidenceFor(db: Db, storyId: string, s: NewsSettings, fetcher: Fetcher) {
   const items = await storyItems(db, storyId);
   // One item per publisher, official first, then by credibility tier; at most five.
   const seen = new Set<string>();
@@ -185,7 +185,7 @@ export async function writeStory(db: Db, ai: Ai, storyId: string, fetcher: Fetch
 }
 
 /** Why a person must approve this one (empty = eligible for automatic publication if it is switched on). */
-export function reviewReasons(story: any, a: ArticleOut, checks: Check[], ev: Evidence[]) {
+function reviewReasons(story: any, a: ArticleOut, checks: Check[], ev: Evidence[]) {
   const r = new Set<string>();
   for (const x of story.sensitivity ?? []) r.add(`sensitive_${x}`);
   if (a.category === 'policy' && (story.sensitivity ?? []).includes('legal')) r.add('legal_development');

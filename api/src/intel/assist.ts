@@ -108,7 +108,7 @@ export async function generateBriefing(db: Db, ai: Ai, scope: 'country' | 'globa
 }
 
 // ---------------------------------------------------------------- research reports (from database records only; no AI)
-export interface ReportRequest { title?: string; countries?: string[]; groups?: string[]; sectors?: string[]; from?: string; to?: string; kinds?: string[] }
+interface ReportRequest { title?: string; countries?: string[]; groups?: string[]; sectors?: string[]; from?: string; to?: string; kinds?: string[] }
 export async function buildReport(db: Db, req: ReportRequest) {
   const codes = new Set(req.countries ?? []);
   for (const g of req.groups ?? []) for (const c of (await db.query<{ country: string }>('SELECT country FROM intel_group_members WHERE group_code = $1', [g])).rows) codes.add(c.country);
@@ -188,8 +188,3 @@ export async function reportDocx(rep: Awaited<ReturnType<typeof buildReport>>): 
   return Buffer.from(await Packer.toBuffer(new Document({ creator: 'aipolicy Intelligence Hub', title: rep.title, sections: [{ children }] })));
 }
 
-export function recordsCsv(rows: any[]) {
-  const cols = ['id', 'country', 'kind', 'subtype', 'title', 'original_title', 'status', 'ai_relation', 'binding', 'announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'official_url', 'sectors', 'themes', 'confidence', 'verification', 'last_verified_at', 'sources'];
-  const esc = (v: unknown) => { const s = v == null ? '' : Array.isArray(v) ? v.join('; ') : v instanceof Date ? v.toISOString() : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : /^[=+\-@]/.test(s) ? `'${s}` : s; };
-  return '﻿' + [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\r\n');
-}

@@ -18,6 +18,8 @@
     "codebook": "node scripts/codebook.mjs",
     "news:ingest": "tsx src/news/ingest.ts",
     "admin:create": "tsx src/admin/create-admin.ts",
+    "admin:role": "tsx src/admin/set-role.ts",
+    "admin:rekey-totp": "tsx src/admin/rekey-totp.ts",
     "worker": "tsx src/worker.ts",
     "job": "tsx src/worker.ts",
     "news:import": "tsx src/news/import-edition.ts",
@@ -37,7 +39,12 @@
     "register:refresh": "tsx src/algorithms/refresh.ts",
     "incidents:build-snapshot": "tsx src/incidents/build-snapshot.ts",
     "incidents:import-snapshot": "tsx src/incidents/import.ts",
-    "incidents:monthly": "tsx src/incidents/monthly.ts"
+    "incidents:monthly": "tsx src/incidents/monthly.ts",
+    "test:pg": "node scripts/test-pg.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "sources:sync": "tsx src/jobs/sources-sync.ts",
+    "entities:sync": "tsx src/jobs/entities-sync.ts",
+    "evidence:sync": "tsx src/jobs/evidence-sync.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

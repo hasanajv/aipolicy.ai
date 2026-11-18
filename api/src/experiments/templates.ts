@@ -9,7 +9,7 @@ const THANKS = 'Thank you. Your answers help show how people really feel about a
 const o = (pairs: [string, string][]) => pairs.map(([code, label]) => ({ code, label }));
 const AGREE = { min: 1, max: 5, minLabel: 'Strongly disagree', maxLabel: 'Strongly agree' };
 
-export interface Template {
+interface Template {
   key: string; name: string; format: Design['format']; blurb: string;
   fields: { summary: string; question: string; hypotheses: string; analysis_plan: string; target_n: number; minutes: number; consent_text: string; thanks_text: string; design: Design;
     // Optional extras of a fully prepared study (see data/studies/*.json)

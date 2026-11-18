@@ -117,12 +117,7 @@ export const ARRAY_FIELDS = ['other_countries', 'harm_types', 'affected_groups',
 export const NUMBER_FIELDS = ['lat', 'lon', 'sanction_amount'] as const;
 /** Kept for the reviewers; never returned by the public API. */
 export const INTERNAL_FIELDS = ['collector_confidence', 'review_note'] as const;
-export const CASE_FIELDS: string[] = [...TEXT_FIELDS, ...ARRAY_FIELDS, ...NUMBER_FIELDS, 'related', ...INTERNAL_FIELDS];
 export const REQUIRED_FIELDS = ['title', 'summary', 'what_the_system_did', 'country', 'date_start', 'date_key', 'sector', 'system_type', 'ai_involved', 'deployer', 'deployer_type', 'legal_status', 'status_as_of', 'evidence_grade'] as const;
-export const SOURCE_FIELDS = ['url', 'title', 'publisher', 'type', 'date', 'language', 'retrieved_at', 'http_status', 'supports', 'quote'] as const;
-export const ENUM_OF: Record<string, EnumMap> = { sector: SECTORS, system_type: SYSTEM_TYPES, ai_involved: AI_INVOLVED, deployer_type: DEPLOYER_TYPES, legal_status: LEGAL_STATUSES, evidence_grade: EVIDENCE_GRADES,
-  collector_confidence: CONFIDENCE };
-export const ARRAY_ENUM_OF: Record<string, EnumMap> = { harm_types: HARM_TYPES, protected_grounds: PROTECTED_GROUNDS };
 export const FIELD_LABELS: Record<string, string> = {
   id: 'Case ID', key: 'Key', title: 'Title', case_name: 'Formal case name', summary: 'Summary', what_the_system_did: 'What the system did', country: 'Country code', country_name: 'Country', other_countries: 'Other countries',
   place: 'Place', lat: 'Latitude', lon: 'Longitude', date_start: 'Start (harm or deployment began)', date_key: 'Date of the key ruling, decision or report', sector: 'Sector', system_name: 'System name', system_type: 'Type of system',
@@ -158,7 +153,7 @@ export const CODEBOOK: [string, string][] = [
 ];
 
 // ---------------------------------------------------------------- /methodology (owner approval needed)
-export const CONTACT_ADDRESS = 'info@aipolicy.ai';
+const CONTACT_ADDRESS = 'info@aipolicy.ai';
 export const METHODOLOGY = {
   what_it_is: 'The AI Incident Map is a sourced record of documented cases in which an automated or AI system harmed people, or is alleged in legal proceedings to have done so. It is being built by aipolicy, a Swiss-based research project, as part of its Bias Registry. One entry is one case: one system, one organisation, one course of events.',
   what_it_is_not: [
@@ -205,7 +200,7 @@ export const METHODOLOGY = {
 };
 
 // ---------------------------------------------------------------- monthly intake: feeds and keywords
-export interface FeedSeed { id: string; name: string; publisher: string; url: string; kind: 'rss' | 'html'; country: string | null; language: string; enabled: boolean; disabled_reason?: string }
+interface FeedSeed { id: string; name: string; publisher: string; url: string; kind: 'rss' | 'html'; country: string | null; language: string; enabled: boolean; disabled_reason?: string }
 /** Regulator and court press feeds. `enabled` records what answered from the build environment on 17 November 2026. */
 export const FEED_SEEDS: FeedSeed[] = [
   { id: 'us-cfpb-newsroom', name: 'CFPB newsroom', publisher: 'Consumer Financial Protection Bureau (United States)', url: 'https://www.consumerfinance.gov/about-us/newsroom/feed/', kind: 'rss', country: 'US', language: 'en', enabled: true },

@@ -21,7 +21,7 @@ export interface Translation {
 export type Translations = Partial<Record<Lang, Translation>>;
 export interface StudyTexts { language?: string; title: string; summary: string; eligibility?: string; duration_text?: string; consent_text: string; thanks_text: string; design: unknown; translations?: Translations | null }
 
-export interface TextItem { key: string; group: string; what: string; source: string }
+interface TextItem { key: string; group: string; what: string; source: string }
 
 /** Every respondent-facing text of a study, with a stable key. Empty texts are left out (nothing to translate). */
 export function textItems(s: StudyTexts): TextItem[] {
@@ -74,7 +74,7 @@ function inboxTexts(q: Question): [string, string, string | undefined][] {
   return out;
 }
 
-export interface LanguageStatus { code: Lang; name: string; source: boolean; complete: boolean; total: number; translated: number; missing: string[]; stale: string[]; review: string; reviewed: boolean; reviewed_by: string | null; reviewed_at: string | null; offer: boolean; offered: boolean }
+interface LanguageStatus { code: Lang; name: string; source: boolean; complete: boolean; total: number; translated: number; missing: string[]; stale: string[]; review: string; reviewed: boolean; reviewed_by: string | null; reviewed_at: string | null; offer: boolean; offered: boolean }
 
 /** Per language: is it complete, reviewed, switched on — and therefore offered to respondents? The source language always is. */
 export function languageStatus(s: StudyTexts): LanguageStatus[] {

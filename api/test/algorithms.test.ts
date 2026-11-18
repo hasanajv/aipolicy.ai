@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it, expect, beforeAll } from 'vitest';
 import ExcelJS from 'exceljs';
-import { setup } from './helpers.js';
+import { setup, ticketFor } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { buildSnapshot } from '../src/algorithms/build-snapshot.js';
 import { importSnapshot, readSnapshot, coverageResult } from '../src/algorithms/import.js';
@@ -353,6 +353,14 @@ describe('algorithm register: public API', () => {
   });
 
   it('exports: CSV with the formula guard and the same filters; the Excel workbook', async () => {
+    // Both files need a reader account: nothing without one, the same file with a download ticket.
+    for (const p of ['/v1/algorithms/export.csv?country=NL', '/v1/algorithms/dataset']) {
+      const anon = await ctx.callAnon('GET', p);
+      expect(anon.status).toBe(401);
+      expect(await anon.json()).toEqual({ error: 'sign_in_required' });
+      expect((await ctx.callAnon('GET', await ticketFor(ctx, p))).status).toBe(200);
+    }
+    expect((await ctx.callAnon('GET', '/v1/algorithms/systems')).status).toBe(200);   // reading stays public
     const csv = await ctx.get('/export.csv?country=NL');
     expect(csv.status).toBe(200);
     expect(csv.res.headers.get('content-type')).toContain('text/csv');

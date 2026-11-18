@@ -8,7 +8,7 @@ import type { Db } from '../db.js';
 import { designSchema } from './design.js';
 import { LANGS, UNREVIEWED, isLang, languageStatus, textItems } from './i18n.js';
 
-export const checklistItem = z.object({ id: z.string().regex(/^[a-z0-9_]{1,30}$/), text: z.string().trim().min(5).max(600) }).strict();
+const checklistItem = z.object({ id: z.string().regex(/^[a-z0-9_]{1,30}$/), text: z.string().trim().min(5).max(600) }).strict();
 
 export const studyFileSchema = z.object({
   _note: z.string().optional(),
@@ -40,12 +40,20 @@ export const studyFileSchema = z.object({
   }
   if (new Set(s.launch_checklist.map((i) => i.id)).size !== s.launch_checklist.length) ctx.addIssue({ code: 'custom', message: 'checklist ids must be unique', path: ['launch_checklist'] });
 });
-export type StudyFile = z.infer<typeof studyFileSchema>;
 
-export type ImportResult = { status: 'created'; id: string; slug: string; title: string; languages: { code: string; complete: boolean; missing: number }[] } | { status: 'exists'; id: string; slug: string; title: string; studyStatus: string };
+type Languages = { code: string; complete: boolean; missing: number }[];
+type ImportResult = { status: 'created' | 'updated'; id: string; slug: string; title: string; languages: Languages }
+  | { status: 'exists'; id: string; slug: string; title: string; studyStatus: string }
+  | { status: 'refused'; id: string; slug: string; title: string; studyStatus: string; responses: number; reason: string };
 
-/** Creates the study in `file` (a path, or an already-parsed object) as a draft. Idempotent by slug. */
-export async function importStudy(db: Db, file: string | unknown, { by }: { by: string }): Promise<ImportResult> {
+/**
+ * Creates the study in `file` (a path, or an already-parsed object) as a draft. Idempotent by slug: an existing study
+ * is left as it is, unless `updateDraft` is set. Then the existing study is REPLACED by the file, but only while it is
+ * still a draft with no responses at all (pilot or real); anything else is refused and nothing is changed. The
+ * replacement covers every field the file holds (texts, design, translations, launch checklist reset to not done);
+ * edits made in the admin panel to that draft are lost, which the history records.
+ */
+export async function importStudy(db: Db, file: string | unknown, { by, updateDraft = false }: { by: string; updateDraft?: boolean }): Promise<ImportResult> {
   const raw = typeof file === 'string' ? JSON.parse(fs.readFileSync(file, 'utf8')) : file;
   const parsed = studyFileSchema.safeParse(raw);
   if (!parsed.success) throw new Error('The study file is not valid: ' + parsed.error.issues.slice(0, 8).map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
@@ -55,10 +63,24 @@ export async function importStudy(db: Db, file: string | unknown, { by }: { by: 
     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16::jsonb,$17::jsonb,$18,$19::jsonb,'draft') ON CONFLICT (slug) DO NOTHING RETURNING id`,
     [s.slug, s.title, s.scientific_title, s.language, s.summary, s.eligibility, s.duration_text, s.minutes, s.target_n, s.jurisdictions, s.question, s.hypotheses, s.analysis_plan,
       s.consent_text, s.thanks_text, JSON.stringify(s.launch_checklist.map((i) => ({ ...i, done: false, by: null, at: null }))), JSON.stringify(s.design), by, JSON.stringify(s.translations)]);
+  const languages = () => languageStatus(s as never).map((l) => ({ code: l.code, complete: l.complete, missing: l.missing.length }));
   if (!rows[0]) {
     const e = (await db.query<{ id: string; title: string; status: string }>('SELECT id, title, status FROM experiments WHERE slug = $1', [s.slug])).rows[0]!;
-    return { status: 'exists', id: e.id, slug: s.slug, title: e.title, studyStatus: e.status };
+    if (!updateDraft) return { status: 'exists', id: e.id, slug: s.slug, title: e.title, studyStatus: e.status };
+    const responses = (await db.query<{ n: number }>('SELECT count(*)::int AS n FROM experiment_responses WHERE experiment_id = $1', [e.id])).rows[0]!.n;
+    const refuse = (reason: string) => ({ status: 'refused' as const, id: e.id, slug: s.slug, title: e.title, studyStatus: e.status, responses, reason });
+    if (e.status !== 'draft') return refuse(`it is no longer a draft (status ${e.status}); a study that has been submitted, approved or launched is never replaced`);
+    if (responses) return refuse(`it already has ${responses} response(s)`);
+    // The same conditions again inside the UPDATE, so a study that changed in the meantime is not replaced.
+    const done = await db.query(`UPDATE experiments SET title = $2, scientific_title = $3, language = $4, summary = $5, eligibility = $6, duration_text = $7, minutes = $8, target_n = $9, jurisdictions = $10,
+        question = $11, hypotheses = $12, analysis_plan = $13, consent_text = $14, thanks_text = $15, launch_checklist = $16::jsonb, design = $17::jsonb, translations = $18::jsonb, updated_at = now()
+      WHERE id = $1 AND status = 'draft' AND NOT EXISTS (SELECT 1 FROM experiment_responses r WHERE r.experiment_id = $1) RETURNING id`,
+      [e.id, s.title, s.scientific_title, s.language, s.summary, s.eligibility, s.duration_text, s.minutes, s.target_n, s.jurisdictions, s.question, s.hypotheses, s.analysis_plan,
+        s.consent_text, s.thanks_text, JSON.stringify(s.launch_checklist.map((i) => ({ ...i, done: false, by: null, at: null }))), JSON.stringify(s.design), JSON.stringify(s.translations)]);
+    if (!done.rows.length) return refuse('it changed while it was being replaced; nothing was changed');
+    await db.query('INSERT INTO experiment_events (experiment_id, actor, action, note) VALUES ($1,$2,$3,$4)', [e.id, by, 'note', 'Draft replaced from the study file (npm run lab:import-study -- --update-draft). Earlier edits to this draft were replaced.']);
+    return { status: 'updated', id: e.id, slug: s.slug, title: s.title, languages: languages() };
   }
   await db.query('INSERT INTO experiment_events (experiment_id, actor, action, note) VALUES ($1,$2,$3,$4)', [rows[0].id, by, 'created', 'Imported from a study file as a draft (protocol version 1). Not launched.']);
-  return { status: 'created', id: rows[0].id, slug: s.slug, title: s.title, languages: languageStatus(s as never).map((l) => ({ code: l.code, complete: l.complete, missing: l.missing.length })) };
+  return { status: 'created', id: rows[0].id, slug: s.slug, title: s.title, languages: languages() };
 }

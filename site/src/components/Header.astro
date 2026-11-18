@@ -6,6 +6,8 @@
  */
 import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
+import app from '../content/app.json';
+import { isApp } from '../lib/app-mode.js';
 
 interface Props {
   /** id of the active main-nav item (home | services | alignment | about | contact) */
@@ -17,12 +19,30 @@ interface Props {
 }
 const { active, variant = 'default', hideCta = false } = Astro.props;
 const isHome = variant === 'home';
+// App only: a back button on every page that is not the first page of a tab (the app shows no browser back button).
+// It goes one step back in the app's own history; opened directly (a shared link, a fresh start), it goes to the page
+// one level up.
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const TAB_ROOTS = ['/', '/registry/', '/intelligence-hub/', '/app/news/', '/app/more/'];
+const upOf = (p: string) =>
+  p.startsWith('/registry/incident-map/') ? (p === '/registry/incident-map/' ? '/registry/' : '/registry/incident-map/')
+  : p === '/report-bias/status/' ? '/report-bias/'
+  : p.startsWith('/registry/') || p.startsWith('/report-bias/') ? '/registry/'
+  : p.startsWith('/intelligence-hub/algorithm-register/') ? (p === '/intelligence-hub/algorithm-register/' ? '/intelligence-hub/' : '/intelligence-hub/algorithm-register/')
+  : p.startsWith('/intelligence-hub/') ? (p === '/intelligence-hub/law-and-standards/' ? '/intelligence-hub/' : '/intelligence-hub/law-and-standards/')
+  : p.startsWith('/experiments/') ? '/app/experiments/'
+  : p.startsWith('/news/') || p.startsWith('/newsroom/') || p === '/newsletter/' || p === '/app/experiments/' ? '/app/news/'
+  : p.startsWith('/newsletter/') ? '/newsletter/'
+  : p.startsWith('/research/') && p !== '/research/' ? '/research/'
+  : '/app/more/';
+const backHref = isApp && !TAB_ROOTS.includes(path) ? upOf(path) : null;
 const linkBase = 'text-decoration:none; color:#161A22; font-size:15px;';
 const activeStyle = 'font-weight:600; border-bottom:2px solid #B23B2E; padding-bottom:2px;';
 const inactiveStyle = 'font-weight:500;';
 ---
 <header class="site-header" data-variant={variant} style={`position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px);${isHome ? '' : ' border-bottom:1px solid #DCD6C8;'}`}>
   <div class="site-header__bar" style={`max-width:1440px; margin:0 auto; padding:${isHome ? '22px 32px 16px' : '16px 32px'}; display:flex; align-items:center; justify-content:space-between; gap:24px;`}>
+    {backHref && <a href={backHref} class="app-back" data-back aria-label={app.back}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"></path></svg></a>}
     <div class="site-header__logo"><Logo size={isHome ? 52 : 40} /></div>
 
     <nav class="site-nav" aria-label="Main" style={`display:flex; align-items:center; gap:18px; flex-wrap:nowrap;${isHome ? ' margin-left:auto;' : ''}`}>
@@ -140,6 +160,31 @@ const inactiveStyle = 'font-weight:500;';
 </style>
 
 <script>
+  // App back button. Every app page notes how deep it is in this session's history (0 = the page the app opened on).
+  // Deeper than 0, the button goes one step back, like a phone's back button; on the first page, or if going back does
+  // nothing, its own link (the page one level up) is followed.
+  if (document.documentElement.classList.contains('is-app')) {
+    const KEY = 'aipolicy_nav_depth';
+    let depth = 0;
+    try {
+      const own = history.state && typeof history.state.appDepth === 'number' ? history.state.appDepth : null;
+      const last = sessionStorage.getItem(KEY);
+      depth = own ?? (last === null ? 0 : Number(last) + 1);
+      if (own === null) history.replaceState({ ...(history.state || {}), appDepth: depth }, '');
+      sessionStorage.setItem(KEY, String(depth));
+    } catch {}
+    addEventListener('pageshow', (e) => { if (e.persisted) { try { sessionStorage.setItem(KEY, String(depth)); } catch {} } });
+    const back = document.querySelector<HTMLAnchorElement>('.app-back');
+    back?.addEventListener('click', (e) => {
+      if (depth < 1 || history.length < 2) return;                 // nothing behind this page: follow the link
+      e.preventDefault();
+      const t = setTimeout(() => { location.href = back.href; }, 600);
+      const stop = () => clearTimeout(t);
+      addEventListener('pagehide', stop, { once: true }); addEventListener('popstate', stop, { once: true }); addEventListener('hashchange', stop, { once: true });
+      history.back();
+    });
+  }
+
   const siteHeader = document.querySelector<HTMLElement>('.site-header');
   const onScroll = () => siteHeader?.toggleAttribute('data-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });

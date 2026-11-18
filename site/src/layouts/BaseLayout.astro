@@ -72,6 +72,40 @@ const appStoreId = isApp ? '' : iosAppId();
   </head>
   <body>
     <script is:inline>
+      // Running text is set justified (both edges straight) everywhere. Only real paragraphs are touched: text that is
+      // left-aligned and long enough to wrap. Centred text, headings, labels, buttons, tables and code keep their own
+      // alignment. Hyphenation follows the language of the text so that justified lines do not open wide gaps.
+      (function () {
+        var SEL = 'p, li, dd, blockquote';
+        var SKIP = 'nav, button, label, table, pre, code, summary, figcaption, [data-no-justify], .hb-nav, .hp, input, textarea, select';
+        function mark(root) {
+          var list = root.querySelectorAll ? root.querySelectorAll(SEL) : [];
+          for (var i = 0; i < list.length; i++) {
+            var el = list[i];
+            if (el.__tj) continue; el.__tj = 1;
+            if ((el.textContent || '').trim().length < 90) continue;
+            if (el.closest(SKIP)) continue;
+            if (el.querySelector('p, ul, ol, table, div')) continue;      // a container, not a paragraph
+            var a = getComputedStyle(el).textAlign;
+            if (a !== 'start' && a !== 'left') continue;
+            // A long unbreakable piece inside the paragraph (a link or tag that may not wrap) would force the line
+            // before it to be stretched with wide gaps: such paragraphs stay left-aligned.
+            var kids = el.querySelectorAll('a, span, strong, em, b, code'), solid = false;
+            for (var k = 0; k < kids.length && !solid; k++) {
+              var cs = getComputedStyle(kids[k]);
+              if ((cs.whiteSpace === 'nowrap' || cs.display === 'inline-block' || cs.display === 'inline-flex') && (kids[k].textContent || '').trim().length > 14) solid = true;
+            }
+            if (!solid) el.classList.add('tj');
+          }
+        }
+        function run() { mark(document.body); }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+        var pending = false;
+        new MutationObserver(function () { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; run(); }); })
+          .observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+    <script is:inline>
       // Every page opens at its beginning. A link to another page must never leave the reader at the old scroll
       // position (this happens when the site is shown inside a frame that is as tall as the page, where the outer
       // window keeps its place). Not applied when going back or forward, on reload, or when the address names a
@@ -152,10 +186,10 @@ const appStoreId = isApp ? '' : iosAppId();
       }
     </script>
     <script>
-      // Cookie notice (strictly-necessary only; optional analytics off by default).
-      const KEY = 'aipolicy_cookie_consent';
-      let stored: string | null = null;
-      try { stored = localStorage.getItem(KEY); } catch {}
+      // Cookie notice (strictly-necessary only; optional analytics off by default). The stored choice is read and
+      // written through lib/consent.js, which any future optional script must ask first (QA F14).
+      import { consentChoice, storeConsent } from '../lib/consent.js';
+      const stored = consentChoice();
       if (!stored && !document.documentElement.classList.contains('is-app') && !document.querySelector('.aipolicy-cookie-banner')) {
         const bar = document.createElement('div');
         bar.className = 'aipolicy-cookie-banner';
@@ -164,8 +198,23 @@ const appStoreId = isApp ? '' : iosAppId();
         bar.setAttribute('style', 'position:fixed;left:0;right:0;bottom:0;z-index:999;background:#161A22;color:#F6F3EC;padding:18px 24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-family:Sora,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,0.25);');
         bar.innerHTML = '<div style="font-size:13.5px;line-height:1.5;max-width:640px;">We use only strictly necessary cookies to run this site. Optional analytics are off by default. <a href="/privacy/" style="color:#E8785A;">Learn more</a></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="aipolicy-cookie-reject" style="font-family:Sora,sans-serif;font-size:13px;font-weight:700;padding:10px 18px;background:transparent;border:1px solid #4A4F5C;color:#F6F3EC;cursor:pointer;">Reject optional</button><button type="button" class="aipolicy-cookie-accept" style="font-family:Sora,sans-serif;font-size:13px;font-weight:700;padding:10px 18px;background:#B23B2E;border:none;color:#F6F3EC;cursor:pointer;">Accept all</button></div>';
         document.body.appendChild(bar);
+        // While the notice is shown, the page gets room below its last control, and scrolling a field into view (the
+        // keyboard, a link to it) stops above the notice, so the notice never covers a form field or a button (QA F7).
+        // The notice itself looks as before.
+        const body = document.body, root = document.documentElement;
+        const before = body.style.paddingBottom, beforeScroll = root.style.scrollPaddingBottom;
+        const base = parseFloat(getComputedStyle(body).paddingBottom) || 0;
+        const fit = () => { body.style.paddingBottom = `${base + bar.offsetHeight}px`; root.style.scrollPaddingBottom = `${bar.offsetHeight}px`; };
+        fit();
+        const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;
+        ro?.observe(bar);
+        window.addEventListener('resize', fit);
         const dismiss = (value: string) => {
-          try { localStorage.setItem(KEY, value); } catch {}
+          storeConsent(value);
+          ro?.disconnect();
+          window.removeEventListener('resize', fit);
+          body.style.paddingBottom = before;
+          root.style.scrollPaddingBottom = beforeScroll;
           bar.remove();
         };
         bar.querySelector('.aipolicy-cookie-accept')!.addEventListener('click', () => dismiss('accepted'));

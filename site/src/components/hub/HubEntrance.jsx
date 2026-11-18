@@ -1,9 +1,14 @@
 // The Intelligence Hub's front door (/intelligence-hub/ and the app's Hub tab): two large panels, one per database,
 // each a single link, and the note that the Hub is a living database. The two databases are never mixed: each panel
 // reads its own figures from its own API (/v1/intel/stats and /v1/algorithms/dashboard) when the page opens.
+// In the app build (`app`) a third panel follows the two: the AI Incident Map, the Bias Registry's database (figures from
+// /v1/incidents/dashboard), marked "Part of the Bias Registry", so that all three databases open from the AI Hub tab.
+// The website's entrance keeps its two panels and reads nothing from the Incident Map.
 import { useEffect, useState } from 'preact/hooks';
 import { useApi, num } from './lib.js';
 import { U, ROOT, AR, useAr, longDate } from './register/lib.jsx';
+import { T as IMT, IM, useIm, useImMeta, useShapes, project, groupsOf, groupLabel, Mark } from '../incident/lib.jsx';
+import APP from '../../content/app.json';
 
 const E = U.entrance, V = E.living;
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
@@ -50,12 +55,59 @@ function Panel({ id, t, href, figures, state, Visual }) {
     </article>
   );
 }
+/** App only: the AI Incident Map, as a third panel in the same frame, so that all three databases open from the AI Hub
+ *  tab. It is the Bias Registry's database, not one of the Hub's two, so it sits in its own group under the two and a
+ *  small line above its name says so. Wording is the Incident Map's own panel strings (content/incident-map.json); the
+ *  figures are read live from /v1/incidents/dashboard, the motif shows one marker per placed case (/v1/incidents/map),
+ *  in the map's own marker shapes. */
+function IncidentMotif() {
+  const shapes = useShapes(), map = useIm('/map');
+  const pts = (map.data?.points ?? []).filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon));
+  return (
+    <span class="he-visual he-visual--incident" aria-hidden="true">
+      {shapes && <svg viewBox="40 30 880 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <path class="he-im-land" d={shapes.shapes.map((x) => x.d).join('')} />
+        {pts.map((p) => { const [x, y] = project(p.lon, p.lat), g = p.status_group;
+          return g === 'established' ? <circle class="he-im-pt is-est" cx={x} cy={y} r="7" />
+            : g === 'alleged_or_pending' ? <path class="he-im-pt is-all" d={`M${x} ${y - 8.5}L${x + 8.5} ${y}L${x} ${y + 8.5}L${x - 8.5} ${y}Z`} />
+            : g === 'reported' ? <path class="he-im-pt is-rep" d={`M${x} ${y - 8}L${x + 8} ${y + 6}L${x - 8} ${y + 6}Z`} />
+            : <rect class="he-im-pt is-other" x={x - 6} y={y - 6} width="12" height="12" />; })}
+      </svg>}
+    </span>
+  );
+}
+function IncidentPanelApp({ s }) {
+  const meta = useImMeta(), O = IMT.outside.panel, t = s.data?.totals, state = stateOf(s);
+  return (
+    <div class="he-panels he-panels--extra" role="group" aria-label={APP.hub.incident.partOf}>
+      <article class="he-panel he-panel--incident" data-panel="incident-map" aria-labelledby="he-incident-name">
+        <p class="he-top"><span class="he-tag" aria-hidden="true">{O.tag}</span><span class="he-kicker">{O.kicker}</span></p>
+        <p class="he-partof">{APP.hub.incident.partOf}</p>
+        <IncidentMotif />
+        <h2 class="he-name" id="he-incident-name"><a class="he-link" href={`${IM}/`} aria-describedby="he-incident-text">{O.name}</a></h2>
+        <p class="he-text" id="he-incident-text">{O.text}</p>
+        <p class="he-foot">{O.foot}</p>
+        <dl class="he-figs" data-figures={state} aria-label={O.figuresLabel}>
+          {[[O.figures.cases, t?.cases], [O.figures.countries, t?.countries]].map(([label, value]) => (
+            <div class="he-fig"><dt class="he-fig__l">{label}</dt><dd class="he-fig__n" data-value={value ?? ''}>{value != null ? num(value) : <span class="he-fig__dash" aria-hidden="true">–</span>}</dd></div>
+          ))}
+        </dl>
+        <ul class="he-groups" data-groups={state} aria-label={O.groupsLabel}>
+          {groupsOf(meta).map((g) => <li data-group={g} data-value={t?.[g] ?? ''}><Mark g={g} size={12} /><span>{groupLabel(meta, g)}</span><b>{t?.[g] != null ? num(t[g]) : <span class="he-fig__dash" aria-hidden="true">–</span>}</b></li>)}
+        </ul>
+        {state !== 'ok' && <p class="he-figs__state" role="status">{state === 'loading' ? O.figuresLoading : state === 'offline' ? O.figuresOffline : O.figuresError}</p>}
+        <p class="he-open" aria-hidden="true">{O.open} <span>→</span></p>
+      </article>
+    </div>
+  );
+}
 const stateOf = (s) => (s.data ? 'ok' : s.error === 'offline' ? 'offline' : s.error ? 'error' : 'loading');
 
 export default function HubEntrance({ app = false }) {
   const law = useApi('/stats'), lawDash = useApi('/dashboard'), reg = useAr('/dashboard');
   const I = law.data?.indicators, R = reg.data?.totals;
   const sch = lawDash.data?.schedule;
+  const inc = useIm(app ? '/dashboard' : null);
   const F = E.law.figures, G = E.register.figures;
   return (
     <div class={app ? 'he he--app' : 'he'}>
@@ -65,6 +117,7 @@ export default function HubEntrance({ app = false }) {
         <Panel id="register" t={E.register} href={`${AR}/`} state={stateOf(reg)} Visual={GridMotif}
           figures={[[G.systems, R?.systems], [G.countries, R?.countries], [G.official, R?.official_entries], [G.sources, R?.sources]]} />
       </div>
+      {app && <IncidentPanelApp s={inc} />}
 
       <section class="he-living" aria-labelledby="he-living" data-living>
         <div class="he-living__text">

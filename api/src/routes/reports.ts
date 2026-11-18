@@ -7,7 +7,7 @@ import { toBuffer } from '../db.js';
 const s = (max: number) => z.string().trim().max(max);
 const labels = z.array(s(80)).max(20).default([]);
 
-export const reportSchema = z.object({
+const reportSchema = z.object({
   sector: s(120).min(1),
   decisionOutcome: s(200).min(1),
   country: s(80).min(1),

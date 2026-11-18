@@ -26,10 +26,10 @@ const nstr = (n: number) => z.string().max(n).nullable();
 const date = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/).nullable();
 const YN = z.enum(['yes', 'no', 'unknown']);
 const REL_TYPES = ['amends', 'implements', 'replaces', 'supersedes', 'refers_to', 'implements_agreement', 'updates', 'consultation_for', 'enforces', 'interprets', 'related'] as const;
-export const FACT_FIELDS = ['status', 'binding', 'announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on', 'institution',
+const FACT_FIELDS = ['status', 'binding', 'announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on', 'institution',
   'scope', 'regulated_entities', 'technologies', 'risk_classification', 'main_obligations', 'transparency', 'human_oversight', 'data_governance', 'accountability', 'rights_implications', 'penalties',
   'objectives', 'budget', 'responsibilities', 'speaker', 'position_type', 'main_positions', 'original_title'] as const;
-export const DATE_FIELDS = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on'] as const;
+const DATE_FIELDS = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on'] as const;
 const FLAG_FIELDS = { risk_based: 'risk_classification', transparency: 'transparency', human_oversight: 'human_oversight', data_governance: 'data_governance', accountability: 'accountability', rights: 'rights_implications', penalties: 'penalties', public_sector: 'scope', sandbox: 'main_obligations' } as const;
 
 const evidence = z.array(z.object({ field: z.string().max(40), quote: z.string().max(600) })).max(40);
@@ -52,7 +52,7 @@ const recordSchema = z.object({
   development: z.object({ category: z.string().max(40), headline: z.string().max(200), event_on: date, significance: z.number().int().min(1).max(3), summary: z.string().max(500) }).nullable(),
   evidence,
 });
-export const extractionSchema = z.object({
+const extractionSchema = z.object({
   relevant: z.boolean(), relevance: z.number().min(0).max(1),
   ai_relation: z.enum(['ai_specific', 'ai_provisions', 'indirect', 'none']),
   relevance_tags: z.array(z.enum(['ai', 'automated_decisions', 'algorithmic_governance', 'machine_learning', 'generative_ai', 'ai_safety', 'ai_ethics', 'data_governance', 'digital_regulation'])).max(9),
@@ -62,11 +62,11 @@ export const extractionSchema = z.object({
   records: z.array(recordSchema).max(3),
   institutions: z.array(z.object({ name: z.string().max(200), original_name: nstr(200), type: z.string().max(40), mandate: nstr(1200), established_on: date, supervisory_powers: YN, enforcement_powers: YN, evidence })).max(5),
 });
-export type Extraction = z.infer<typeof extractionSchema>;
-export type ExtractedRecord = Extraction['records'][number];
+type Extraction = z.infer<typeof extractionSchema>;
+type ExtractedRecord = Extraction['records'][number];
 
 // ---------------------------------------------------------------- checks (pure; unit-tested)
-export interface Checked {
+interface Checked {
   fields: Record<string, unknown>; extras: { milestones: any[]; provisions: any[]; relationships: any[]; development: any | null; institution: any | null };
   evidence: { field: string; quote: string; quote_found: boolean }[]; dropped: { field: string; why: string }[]; unknownNumbers: string[];
 }
@@ -174,7 +174,7 @@ export function titleSimilarity(a: string, b: string): number {
 // Identifiers like "2024/1689", "S.B. 1047", "No. 12-2023" are strong signals that two titles name the same instrument.
 const ids = (s: string) => new Set([...s.matchAll(/\b(\d{4}\/\d{1,5}|\d{1,5}\/\d{4}|[A-Z]{1,3}\.?\s?[A-Z]?\.?\s?\d{2,5})\b/g)].map((m) => m[1]!.replace(/[\s.]/g, '')));
 
-export async function matchRecord(db: Db, country: string | null, r: { kind: string; title: string; original_title?: string | null; match_id?: string | null }, docUrl: string, knownIds: Set<string>) {
+async function matchRecord(db: Db, country: string | null, r: { kind: string; title: string; original_title?: string | null; match_id?: string | null }, docUrl: string, knownIds: Set<string>) {
   if (r.match_id && knownIds.has(r.match_id)) return { id: r.match_id, how: 'model' };
   const byUrl = (await db.query<{ id: string }>(`SELECT id FROM intel_records WHERE official_url = $1 AND deleted_at IS NULL AND merged_into IS NULL AND state <> 'rejected' LIMIT 1`, [docUrl])).rows[0];
   if (byUrl) return { id: byUrl.id, how: 'official_url' };
@@ -194,7 +194,7 @@ export async function matchRecord(db: Db, country: string | null, r: { kind: str
 const RECORD_COLS = ['kind', 'subtype', 'title', 'original_title', 'status', 'ai_relation', 'binding', ...DATE_FIELDS, 'scope', 'regulated_entities', 'technologies', 'risk_classification', 'main_obligations',
   'transparency', 'human_oversight', 'data_governance', 'accountability', 'rights_implications', 'penalties', 'f_risk_based', 'f_transparency', 'f_human_oversight', 'f_data_governance', 'f_accountability',
   'f_rights', 'f_penalties', 'f_public_sector', 'f_sandbox', 'objectives', 'budget', 'responsibilities', 'speaker', 'position_type', 'main_positions', 'summary', 'summary_detail', 'key_provisions', 'implications', 'sectors', 'themes'] as const;
-export const ANALYSIS_FIELDS = new Set(['summary', 'summary_detail', 'key_provisions', 'implications']);
+const ANALYSIS_FIELDS = new Set(['summary', 'summary_detail', 'key_provisions', 'implications']);
 /** For an update: only factual fields whose new value differs (analysis fields are not overwritten on an existing record). */
 export function diffFields(current: Record<string, any>, proposed: Record<string, unknown>) {
   const changed: Record<string, unknown> = {}, previous: Record<string, unknown> = {};

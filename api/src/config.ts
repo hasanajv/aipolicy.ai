@@ -8,9 +8,18 @@ export interface Config {
   publicApiUrl: string;           // this API's public address, for one-click unsubscribe headers
   reportKeys: Map<number, Buffer>; // AES-256-GCM keys by version; highest = current
   hashSecret: Buffer;             // HMAC key for e-mail hashes, rate-limit keys, tokens
+  /** STAFF_TOTP_KEYS (M1.3): AES-256-GCM keys for staff two-step secrets, kept apart from the report keys. Unset: the
+   *  report keys are still used (the state before M1.3); set: new secrets use it and old ones are re-encrypted. */
+  staffTotpKeys?: Map<number, Buffer>;
+  /** Two-step sign-in is mandatory for every staff account (owner decision, 18 Nov 2026). Only the test suite may
+   *  switch it off (STAFF_TWO_STEP_REQUIRED=0 is ignored outside NODE_ENV=test), so older tests keep signing in
+   *  with a password alone; the tests of the gate itself switch it on. */
+  staffTwoStepRequired: boolean;
   trustProxy: boolean;            // read client IP from X-Forwarded-For (only behind a trusted proxy)
   captcha: { provider: 'none' | 'turnstile'; secret?: string };
   mail: { smtpUrl?: string; from: string; contactInbox: string };
+  // WhatsApp sign-in for reader accounts (account/whatsapp.ts). `meta` is set only when all three values are present.
+  whatsapp: { meta?: { accessToken: string; phoneNumberId: string; templateName: string; templateLang: string; apiVersion: string }; devCodes: boolean };
   consentVersion: string;         // version of the consent text shown on the report form
   reportRetentionMonths: number;
   registryPublicMin: number;      // public Registry statistics appear only once this many reports may be published
@@ -40,19 +49,30 @@ function req(name: string, env: NodeJS.ProcessEnv): string {
   return v;
 }
 
-function parseKeys(raw: string): Map<number, Buffer> {
+function parseKeys(raw: string, name = 'REPORT_ENCRYPTION_KEYS'): Map<number, Buffer> {
   const keys = new Map<number, Buffer>();
   for (const part of raw.split(',').map((s) => s.trim()).filter(Boolean)) {
     const [v, b64] = part.split(':');
     const key = Buffer.from(b64 ?? '', 'base64');
     const version = Number(v);
-    if (!Number.isInteger(version) || version < 1 || version > 255) throw new Error('REPORT_ENCRYPTION_KEYS: bad version');
-    if (key.length !== 32) throw new Error('REPORT_ENCRYPTION_KEYS: each key must be 32 bytes (base64)');
+    if (!Number.isInteger(version) || version < 1 || version > 255) throw new Error(`${name}: bad version`);
+    if (key.length !== 32) throw new Error(`${name}: each key must be 32 bytes (base64)`);
     keys.set(version, key);
   }
-  if (!keys.size) throw new Error('REPORT_ENCRYPTION_KEYS is empty');
+  if (!keys.size) throw new Error(`${name} is empty`);
   return keys;
 }
+
+/** STAFF_TOTP_KEYS: same format as REPORT_ENCRYPTION_KEYS; must not reuse a report key (the point is separation). */
+function parseStaffTotpKeys(raw: string | undefined, reportKeys: Map<number, Buffer>): Map<number, Buffer> | undefined {
+  if (!raw || !raw.trim()) return undefined;
+  const keys = parseKeys(raw, 'STAFF_TOTP_KEYS');
+  for (const k of keys.values()) for (const r of reportKeys.values()) if (k.equals(r)) throw new Error('STAFF_TOTP_KEYS must not reuse a key from REPORT_ENCRYPTION_KEYS');
+  return keys;
+}
+
+/** AI_START_PAUSED: unset, empty or anything else means paused; only "0" or "false" means not paused. */
+export const aiStartPaused = (v: string | undefined) => !/^(0|false)$/i.test((v ?? '').trim());
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const mode = (env.NODE_ENV === 'production' ? 'production' : env.NODE_ENV === 'test' ? 'test' : 'development') as Config['env'];
@@ -60,6 +80,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   if (hashSecret.length < 32) throw new Error('HASH_SECRET must be at least 32 bytes (base64)');
   const provider = (env.CAPTCHA_PROVIDER ?? 'none') as 'none' | 'turnstile';
   if (provider === 'turnstile' && !env.TURNSTILE_SECRET) throw new Error('TURNSTILE_SECRET is required when CAPTCHA_PROVIDER=turnstile');
+  // The website renders no Turnstile widget yet (milestone M2.11): with CAPTCHA_PROVIDER=turnstile every public form
+  // would be refused for want of a token. The API therefore refuses to start unless the site key the site is built with
+  // is configured here too, as a deliberate sign that the widget is in place.
+  if (provider === 'turnstile' && !(env.TURNSTILE_SITE_KEY || env.PUBLIC_TURNSTILE_SITE_KEY))
+    throw new Error('CAPTCHA_PROVIDER=turnstile also needs TURNSTILE_SITE_KEY (the site key the website is built with as PUBLIC_TURNSTILE_SITE_KEY). The website does not render the Turnstile widget yet (milestone M2.11): enabling it now would refuse every report, contact and study submission. Keep CAPTCHA_PROVIDER=none until then.');
+  const reportKeys = parseKeys(req('REPORT_ENCRYPTION_KEYS', env));
+  const staffTotpKeys = parseStaffTotpKeys(env.STAFF_TOTP_KEYS, reportKeys);
+  if (mode === 'production' && !staffTotpKeys) console.warn('[config] WARNING: STAFF_TOTP_KEYS is not set — staff two-step secrets are still encrypted with the report keys (docs/LAUNCH-CHECKLIST.md, "Staff sign-in keys").');
   if (mode === 'production' && provider === 'none') {
     console.warn('[config] WARNING: no captcha configured in production — public endpoints rely on rate limits only.');
   }
@@ -70,11 +98,19 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     siteOrigins: (env.SITE_ORIGINS ?? 'http://localhost:4321').split(',').map((s) => s.trim()),
     publicSiteUrl: env.PUBLIC_SITE_URL ?? 'http://localhost:4321',
     publicApiUrl: (env.PUBLIC_API_URL ?? 'http://localhost:8787').replace(/\/$/, ''),
-    reportKeys: parseKeys(req('REPORT_ENCRYPTION_KEYS', env)),
+    reportKeys,
     hashSecret,
+    staffTotpKeys,
+    staffTwoStepRequired: mode !== 'test' || !/^(0|false)$/i.test((env.STAFF_TWO_STEP_REQUIRED ?? '0').trim()),
     trustProxy: env.TRUST_PROXY === '1',
     captcha: { provider, secret: env.TURNSTILE_SECRET },
     mail: { smtpUrl: env.SMTP_URL, from: env.MAIL_FROM ?? 'aipolicy <no-reply@mail.aipolicy.ai>', contactInbox: env.CONTACT_INBOX ?? 'info@aipolicy.ai' },
+    whatsapp: {
+      meta: env.WHATSAPP_ACCESS_TOKEN && env.WHATSAPP_PHONE_NUMBER_ID && env.WHATSAPP_TEMPLATE_NAME
+        ? { accessToken: env.WHATSAPP_ACCESS_TOKEN, phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID, templateName: env.WHATSAPP_TEMPLATE_NAME, templateLang: env.WHATSAPP_TEMPLATE_LANG || 'en', apiVersion: env.WHATSAPP_API_VERSION || 'v21.0' }
+        : undefined,
+      devCodes: env.WHATSAPP_DEV_CODES === '1',
+    },
     consentVersion: env.CONSENT_VERSION ?? 'draft-1',
     reportRetentionMonths: Number(env.REPORT_RETENTION_MONTHS ?? 24),
     registryPublicMin: Number(env.REGISTRY_PUBLIC_MIN ?? 50),
@@ -82,7 +118,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     adminUiDir: env.ADMIN_UI_DIR || undefined,
     ai: {
       enabled: env.AI_ENABLED !== '0',
-      startPaused: env.AI_START_PAUSED === '1',
+      // Paused unless explicitly switched on: only "0" or "false" starts a NEW server with AI on (QA F3). The value only
+      // matters at the first start: it is then stored (ai/control.ts ensureAiControl) and the admin panel decides.
+      startPaused: aiStartPaused(env.AI_START_PAUSED),
       order: (env.AI_PROVIDER_ORDER ?? 'openai,anthropic').split(',').map((s) => s.trim()).filter((s): s is 'openai' | 'anthropic' => s === 'openai' || s === 'anthropic'),
       // A key without OPENAI_MODEL used to leave the provider "not configured", so nothing was ever drafted and the only
       // sign was a notice in the admin panel. With a key, the documented default model applies (see .env.example).

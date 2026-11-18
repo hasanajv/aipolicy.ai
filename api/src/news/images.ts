@@ -108,7 +108,7 @@ export async function searchOpenverse(db: Db, storyId: string, query: string, fe
   return { added };
 }
 
-export interface PublicImage { src: string; width: number; height: number; widths: number[]; alt: string; credit: string; licence: string | null; licenceUrl: string | null; sourceUrl: string | null; kind: string }
+interface PublicImage { src: string; width: number; height: number; widths: number[]; alt: string; credit: string; licence: string | null; licenceUrl: string | null; sourceUrl: string | null; kind: string }
 /** The approved image of a story, for the public site; null when there is none (the site shows a designed cover). */
 export async function publicImageOf(db: Db, assetId: number | null): Promise<PublicImage | null> {
   if (!assetId) return null;

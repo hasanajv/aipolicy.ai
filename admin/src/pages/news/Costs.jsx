@@ -48,10 +48,10 @@ export default function Costs({ me }) {
 
 function Prices({ prices, note, admin, onSaved }) {
   const [rows, setRows] = useState(null);
-  const cur = rows ?? Object.entries(prices).map(([model, p]) => ({ model, input: p.input, cached: p.cached ?? '', output: p.output }));
+  const cur = rows ?? Object.entries(prices).map(([model, p]) => ({ model, input: p.input, cached: p.cached ?? '', output: p.output, per_image: p.per_image }));   // per_image (images without token counts) is kept as it is
   const set = (i, k, v) => setRows(cur.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
   const save = async () => {
-    const body = Object.fromEntries(cur.filter((r) => r.model.trim()).map((r) => [r.model.trim(), { input: Number(r.input), output: Number(r.output), ...(r.cached !== '' ? { cached: Number(r.cached) } : {}) }]));
+    const body = Object.fromEntries(cur.filter((r) => r.model.trim()).map((r) => [r.model.trim(), { input: Number(r.input), output: Number(r.output), ...(r.cached !== '' ? { cached: Number(r.cached) } : {}), ...(r.per_image != null ? { per_image: Number(r.per_image) } : {}) }]));
     const r = await api('PUT', '/news/prices', body);
     if (!r.ok) return toast(msg(r), 'bad');
     toast('Prices saved; new calls are costed with them'); setRows(null); onSaved();
