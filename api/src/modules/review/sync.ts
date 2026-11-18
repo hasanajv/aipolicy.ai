@@ -11,7 +11,8 @@
 //   law_review          law_review_worklist not yet reviewed (M2.6)          Law & Standards   hub         C (an editor's review)
 //   hub_source          intel_source_suggestions pending                  Law & Standards   hub         C (trusting a source)
 //   incident_case       im_cases candidate / in review (held = high)      Incident Map      reports     C (new incidents)
-//   incident_candidate  im_candidates new (monthly intake)                Incident Map      reports     B
+//   incident_review_due im_cases published, past their next review (M2.1) Incident Map    reports     A (a reminder)
+//   incident_candidate  im_candidates new (monthly intake, manual sources) Incident Map     reports     B
 //   entity_duplicate    ent_match_candidates open / deferred              Entities          sources     B (organisation matching)
 //   registry_reports    reports received / screening / triage — ONE COUNT-ONLY TASK; no content, reference or date copied   reports  C
 //   advisory_approval   engagements at the approval stage                 Advisory          advisory    C
@@ -63,8 +64,19 @@ export const QUEUES: QueueDef[] = [
       'open', c.state || CASE WHEN c.hold_reason IS NOT NULL THEN ' (held)' ELSE '' END, NULL::text, '#/incident-map/case/' || c.id, coalesce(c.imported_at, c.created_at), false
       FROM im_cases c WHERE c.state IN ('candidate','in_review')`,
     native: `SELECT count(*)::int AS n FROM im_cases WHERE state IN ('candidate','in_review')` },
+  // M2.1: published cases past their next periodic review (interval per status group, settings; incidents/review.ts).
+  { queue: 'incident_review_due', label: 'Incident Map cases due for their periodic review', dataset: 'incident-map', area: 'reports', legacy_table: 'im_cases:review',
+    select: `SELECT c.id, 'im_cases', c.id, 'editorial_review', c.title, 1, 'A', 5, 'normal',
+      array_remove(ARRAY['Next review was due ' || to_char(c.next_review_at, 'YYYY-MM-DD'), CASE WHEN c.dead_primary_source THEN 'First source no longer opens' END,
+        CASE WHEN c.last_checked_at IS NULL THEN 'Sources never link-checked' END], NULL),
+      CASE WHEN c.reviewer IS NOT NULL THEN 'assigned' ELSE 'open' END, 'published (review due)', c.reviewer, '#/incident-map/case/' || c.id, c.next_review_at, false
+      FROM im_cases c WHERE c.review_overdue AND c.state = 'published'`,
+    native: `SELECT count(*)::int AS n FROM im_cases WHERE review_overdue AND state = 'published'` },
   { queue: 'incident_candidate', label: 'Incident Map intake candidates', dataset: 'incident-map', area: 'reports', legacy_table: 'im_candidates',
-    select: `SELECT k.id::text, NULL::text, NULL::text, 'candidate', coalesce(k.title, k.url), 1, 'B', 7, 'normal', coalesce(k.matched_keywords, '{}'), 'open', k.state, NULL::text,
+    select: `SELECT k.id::text, NULL::text, NULL::text, 'candidate', coalesce(k.title, k.url), 1, 'B',
+      CASE WHEN k.origin = 'manual' THEN 5 ELSE 7 END, CASE WHEN jsonb_array_length(k.possible_duplicates) > 0 THEN 'high' ELSE 'normal' END,
+      coalesce(k.matched_keywords, '{}') || CASE WHEN jsonb_array_length(k.possible_duplicates) > 0 THEN ARRAY['Possible duplicate of an existing case or candidate'] ELSE '{}'::text[] END
+        || CASE WHEN k.origin = 'manual' THEN ARRAY['Submitted by hand' || coalesce(' (' || k.submitted_by || ')', '')] ELSE '{}'::text[] END, 'open', k.state, NULL::text,
       '#/incident-map/candidates', k.fetched_at, false FROM im_candidates k WHERE k.state = 'new'`,
     native: `SELECT count(*)::int AS n FROM im_candidates WHERE state = 'new'` },
   { queue: 'entity_duplicate', label: 'Entity duplicate review', dataset: 'entities', area: 'sources', legacy_table: 'ent_match_candidates',
@@ -103,6 +115,12 @@ export const QUEUES: QueueDef[] = [
       'open', e.status, NULL::text, '#/newsletter/' || e.id, e.updated_at, false FROM newsletter_editions e WHERE e.status IN ('awaiting_approval','blocked')`,
     native: `SELECT count(*)::int AS n FROM newsletter_editions WHERE status IN ('awaiting_approval','blocked')` },
 ];
+
+/** Further queues (one per observatory, M3.0) are registered by modules/observatory/registry.ts when it is defined. */
+export function registerQueue(q: QueueDef) {
+  const i = QUEUES.findIndex((x) => x.queue === q.queue);
+  if (i >= 0) QUEUES[i] = q; else QUEUES.push(q);
+}
 
 const COLS = ['legacy_id', 'subject_type', 'subject_id', 'kind', 'title', 'item_count', 'automation_class', 'priority', 'risk', 'reasons', 'state', 'native_state', 'assignee', 'link', 'opened_at', 'admin_only'] as const;
 

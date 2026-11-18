@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
 import { syncReview } from '../modules/review/sync.js';
+import '../modules/datasets/index.js';   // the observatories (M3.0) register their record types
 
 export const runReviewSync = (db: Db, by = 'review-sync') => syncReview(db, by);
 

@@ -367,3 +367,64 @@ Runs (18 November 2026):
   benchmark and documentation ranges are refused, on every redirect; a host name that cannot be resolved is refused
   (it used to be let through). Limit that remains: the address is checked before the request, not pinned for it, so a
   DNS answer that changes between the check and the request is not caught (DNS rebinding).
+
+### On the shared job queue (M4.6, 18 November 2026; migration 071)
+
+The schedule, the run record (`im_runs`), "Run monthly check now", the lock, the four steps and their rules are
+unchanged (the existing tests pass unchanged). Inside a run:
+
+- **One job per feed** (`incident_feed`, queue `incidents`): reads the feed through the shared client, stores it through
+  the document store (copy only where the licence permits), records an attempt in `src_attempts`, updates the feed's
+  health and writes **candidates only** (`im_candidates`) — never a case, never published.
+- **One job per host for the link check** (`incident_links`, concurrency key `host:<name>`): opens that host's source
+  addresses and stages the verdicts (`im_run_items`). The run writes the link results only after every host was tried;
+  the network circuit breaker adds up the hosts of all the run's jobs (intake and links), and a run that trips it writes
+  nothing (no statuses, no flags, no history). 5xx, 401/403/429, robots.txt and network-level failures remain "could not
+  be judged", never "broken".
+- Idempotency key per feed or host, period and run (`incident-feed:<period>:<feed>:run-<id>.<retries>`); a 5xx or a
+  network failure is tried once more at once, anything else goes to the dead letter. A run taken up after a crash does
+  not read a feed twice. A dead-letter retry after the run has finished queues a new check. The run page
+  (`GET /admin/api/incidents/runs/:id`) lists the run's jobs.
+
+### Record-keeping and periodic review (M2.1, 18 November 2026; migration 072)
+
+Internal fields on every case (never in the public API, pages, CSV/Excel or record versions): `reviewer` (a member of
+staff with access to the Incident Map), `last_reviewed_at` / `last_reviewed_by`, `next_review_at`, `last_checked_at`
+(latest link check of its sources) and `review_overdue`.
+
+- **Next review** = (last review, else first publication, else creation) + the interval of the status group, settings
+  `incidents.settings.reviewMonths`, editable by administrators on *Feeds and settings → Periodic review*: alleged or
+  pending **6** months, established **12**, reported **12**, not upheld **24** (a case without a group: "reported").
+- Recomputed on every worker tick of `incidents-monthly` (only changed rows are written), in the monthly status step,
+  after "Check links now" and when the intervals change. A published case past its date is **overdue**: a "Periodic
+  review due" line in its audit trail, a review task (`rev_tasks` queue `incident_review_due`, class A, assigned to the
+  reviewer when there is one), an "outdated" issue in the data quality report (detail "periodic review overdue since …";
+  counted in `review_overdue`), the overview's "Periodic review due" and the case list filter `review=overdue`.
+- **Mark reviewed** (`POST /admin/api/incidents/cases/:id/reviewed`, optional note) records the review in the audit trail
+  and moves the date on; `PUT /cases/:id/reviewer` assigns the reviewer; `GET /reviewers` lists who may be assigned.
+  Nothing public changes.
+- **First link check on the live server.** The 492 sources have never been link-checked (the sandbox has no public
+  DNS). The check is proved against real local HTTP servers through the pinned client (`test/incidents-queue.test.ts`:
+  200 opens, 404 broken, 503 and 403 not judged, robots.txt 403 closed, HEAD refused then GET, connection refused not
+  written, all hosts unreachable → nothing written). On the server it runs with the first monthly check (or "Run monthly
+  check now"); expect roughly 1.5 s per address on the same host plus the answer time, so the 492 addresses take tens of
+  minutes. Afterwards the cases' `last_checked_at` is filled and the data quality report's "never checked" count falls.
+
+### Discovery de-duplicated, and sources submitted by hand (M2.3, 18 November 2026; migration 073)
+
+- **Exact duplicates are not taken in** (no candidate): the same address as a source of a case or another candidate, as
+  written or normalised (`aip_url_key`: case of scheme and host, fragment, trailing slash — the document store's
+  `url_key`), or the same stored document. The intake counts them as "already known".
+- **Possible duplicates are flagged** (`im_candidates.possible_duplicates`): the same normalised title as a case or an
+  open candidate (trigram similarity ≥ 0.72 where `pg_trgm` exists), or the deployer of a case — its name, or a name or
+  alias of the canonical entity the case mentions as deployer — named in the candidate's text within the date window
+  (settings `duplicateWindowDays`, default 180 days) of the case's dates. Nothing is merged. Starting a case from a
+  flagged candidate asks the reviewer to confirm it is a different matter (`confirm_not_duplicate`, recorded in the
+  case's audit trail); an address that has become a source of a case meanwhile is refused.
+- **Submit a source** (admin only, area "reports"; no public form): *Candidates → Submit a source*. An address
+  (`POST /admin/api/incidents/candidates/submit`) is read once through the shared client and stored as a document —
+  metadata and checksum only unless the submitter confirms the site's terms permit a copy; a document
+  (`POST /candidates/upload`, PDF/Word/OpenDocument/HTML/text/image, 10 MB) is kept as a restricted internal copy under
+  `upload:sha256:<checksum>`. Either becomes a candidate (`origin = 'manual'`, with the document, submitter and note),
+  checked for duplicates and listed in the review queue (`incident_candidate`). A case started from an uploaded document
+  has no source until an editor adds a public one.

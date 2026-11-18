@@ -1,0 +1,9 @@
+---
+// AI Enforcement & Litigation Tracker — one action (?id=EN-…). DRAFT: unlisted, noindex, not in the sitemap.
+import Shell from '../../components/observatory/EnforcementShell.astro';
+import RecordPage from '../../components/observatory/EnforcementRecord.jsx';
+import T from '../../content/enforcement.json';
+---
+<Shell title={T.record.title} lede={T.record.lede}>
+  <RecordPage client:load />
+</Shell>

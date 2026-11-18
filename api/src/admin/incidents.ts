@@ -22,6 +22,10 @@ import { publicHttpUrl } from '../news/web.js';
 import { ISO_DATE, httpUrl, publicId, slugOf } from '../incidents/validate.js';
 import { INCIDENTS_JOB, RUN_COLS, queueRun, shapeRun, checkCaseLinks, type RunRow } from '../incidents/monthly.js';
 import { publicCase } from '../routes/incidents.js';
+import { AREAS } from './auth.js';
+import { markReviewed, setReviewer, refreshReviewSchedule } from '../incidents/review.js';
+import { submitCandidate, SubmitError, UPLOAD_TYPES } from '../incidents/submit.js';
+import { findDuplicates } from '../incidents/dedup.js';
 
 const ID = /^IM-[0-9A-F]{4,12}$/;
 const PAGE = 30;
@@ -69,6 +73,7 @@ export function incidentsAdmin(deps: Deps) {
     const list = checklist(cse);
     return { ...cse, country_name: countryName(cse.country), created_at: iso(cse.created_at), updated_at: iso(cse.updated_at), published_at: iso(cse.published_at), first_published_at: iso(cse.first_published_at),
       public_updated_at: iso(cse.public_updated_at), edited_at: iso(cse.edited_at), imported_at: iso(cse.imported_at),
+      last_reviewed_at: iso(cse.last_reviewed_at), next_review_at: iso(cse.next_review_at), last_checked_at: iso(cse.last_checked_at),
       sources: cse.sources.map((s: any) => ({ ...s, retrieved_at: iso(s.retrieved_at), last_checked: iso(s.last_checked), reachable: reachable(s) })),
       checklist: list, checklist_open: list.filter((x) => !x.ok).length,
       history: history.map((h) => ({ ...h, at: iso(h.at), fields: (h.fields ?? []).map((f: FieldDiff) => ({ ...f, label: FIELD_LABELS[f.field] ?? f.field })) })),
@@ -91,7 +96,9 @@ export function incidentsAdmin(deps: Deps) {
         (SELECT count(*)::int FROM im_candidates WHERE state = 'new') AS candidates,
         (SELECT count(*)::int FROM im_cases WHERE import_pending IS NOT NULL AND state = 'published') AS import_pending,
         (SELECT count(*)::int FROM im_cases WHERE hold_reason IS NOT NULL AND state <> 'published') AS held,
-        (SELECT count(*)::int FROM im_cases WHERE state = 'in_review') AS in_review`)).rows[0];
+        (SELECT count(*)::int FROM im_cases WHERE state = 'in_review') AS in_review,
+        (SELECT count(*)::int FROM im_cases WHERE review_overdue AND state = 'published') AS review_overdue,
+        (SELECT count(*)::int FROM im_candidates WHERE state = 'new' AND jsonb_array_length(possible_duplicates) > 0) AS candidates_possible_duplicates`)).rows[0];
     const runs = (await db.query<RunRow>(`SELECT ${RUN_COLS} FROM im_runs ORDER BY id DESC LIMIT 12`)).rows;
     const open = runs.find((r) => r.status === 'queued' || r.status === 'running'), last = runs.find((r) => !['queued', 'running'].includes(r.status));
     const worker = (await db.query<any>(`SELECT max(started_at) AS at, max(started_at) FILTER (WHERE ok) AS ok_at FROM job_runs WHERE job = $1`, [INCIDENTS_JOB])).rows[0];
@@ -104,6 +111,7 @@ export function incidentsAdmin(deps: Deps) {
         by_status_group: STATUS_GROUPS.map((g) => ({ code: g.code, label: g.label, n: groups.find((x) => x.code === g.code)?.n ?? 0, published: groups.find((x) => x.code === g.code)?.published ?? 0 })) },
       attention: att, import: imp,
       schedule: { enabled: settings.enabled, day: settings.day, hour_utc: settings.hour, next_scheduled: iso(nextScheduled(new Date(), settings)), status_review_months: own.statusReviewMonths,
+        review_months: own.reviewMonths, duplicate_window_days: own.duplicateWindowDays,
         note: 'Same day and hour as the Intelligence Hub monthly run (its schedule settings). The check is run by the worker service; no AI is used and nothing is published by it.' },
       worker: { last_tick: iso(worker?.at), last_ok_tick: iso(worker?.ok_at), job_paused: paused },
       current: open ? shapeRun(open, true) : null, last_run: last ? shapeRun(last, true) : null, runs: runs.map((r) => { const { log: _l, feeds: _f, ...rest } = shapeRun(r); return rest; }),
@@ -121,7 +129,11 @@ export function incidentsAdmin(deps: Deps) {
   app.get('/runs/:id', async (c) => {
     if (!/^\d{1,12}$/.test(c.req.param('id'))) return c.json({ error: 'not_found' }, 404);
     const r = (await db.query<RunRow>(`SELECT ${RUN_COLS} FROM im_runs WHERE id = $1`, [Number(c.req.param('id'))])).rows[0];
-    return r ? c.json(shapeRun(r, true)) : c.json({ error: 'not_found' }, 404);
+    if (!r) return c.json({ error: 'not_found' }, 404);
+    // M4.6: the run's queue jobs (one per feed, one per host of the link check).
+    const jobs = (await db.query<any>(`SELECT i.kind, i.item, i.status, i.error, i.attempts, j.id::int AS job_id, j.status AS job_status, j.dead_at IS NOT NULL AS dead, j.last_error_class
+      FROM im_run_items i LEFT JOIN intel_jobs j ON j.id = i.job_id WHERE i.run_id = $1 ORDER BY i.run_key DESC, i.kind, i.position`, [r.id])).rows;
+    return c.json({ ...shapeRun(r, true), jobs });
   });
 
   // ---------------------------------------------------------------- cases: list
@@ -140,6 +152,8 @@ export function incidentsAdmin(deps: Deps) {
     if (q.sector && SECTORS[q.sector]) where.push(`c.sector = ${p(q.sector)}`);
     if (q.attention === '1') where.push(ATTENTION);
     if (q.held === '1') where.push('c.hold_reason IS NOT NULL');
+    if (q.review === 'overdue') where.push(`c.review_overdue AND c.state = 'published'`);
+    if (q.reviewer?.trim()) where.push(`c.reviewer = ${p(q.reviewer.trim().slice(0, 120))}`);
     const text = q.q?.trim().slice(0, 120);
     if (text) { const like = p(likeOf(text)); where.push(`(aip_fold(c.title) ILIKE aip_fold(${like}) OR aip_fold(c.deployer) ILIKE aip_fold(${like}) OR aip_fold(c.case_name) ILIKE aip_fold(${like}) OR c.key ILIKE ${like} OR c.id = upper(${p(text)}))`); }
     const page = Math.max(1, Math.min(10_000, Number(q.page) || 1));
@@ -147,13 +161,14 @@ export function incidentsAdmin(deps: Deps) {
       state: 'c.state, lower(c.title)' };
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM im_cases c WHERE ${where.join(' AND ')}`, params)).rows[0]!.n;
     const rows = (await db.query<any>(`SELECT c.id, c.key, c.title, c.country, c.deployer, c.sector, c.date_key, c.legal_status, c.status_group, c.status_as_of, c.evidence_grade, c.collector_confidence, c.state, c.collector, c.review_note, c.hold_reason,
-        c.status_review_due, c.dead_primary_source, c.import_pending IS NOT NULL AS import_pending, c.published_at, c.published_by, c.updated_at, c.edited_at, c.edited_by, c.subject_position IS NOT NULL AS has_position,
+        c.status_review_due, c.dead_primary_source, c.import_pending IS NOT NULL AS import_pending, c.reviewer, c.next_review_at, c.review_overdue, c.last_checked_at, c.published_at, c.published_by, c.updated_at, c.edited_at, c.edited_by, c.subject_position IS NOT NULL AS has_position,
         (SELECT count(*)::int FROM im_sources s WHERE s.case_id = c.id) AS sources, (SELECT count(*)::int FROM im_sources s WHERE s.case_id = c.id AND s.ok = false) AS broken_sources
       FROM im_cases c WHERE ${where.join(' AND ')} ORDER BY ${sorts[q.sort ?? ''] ?? `(c.state = 'in_review') DESC, c.country, lower(c.title)`}, c.id LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, params)).rows;
     const states = (await db.query<{ state: string; n: number }>(`SELECT state, count(*)::int AS n FROM im_cases GROUP BY 1`)).rows;
     const countries = (await db.query<{ code: string; n: number }>(`SELECT country AS code, count(*)::int AS n FROM im_cases GROUP BY 1 ORDER BY 1`)).rows;
     const attention = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM im_cases c WHERE ${ATTENTION}`)).rows[0]!.n;
     return c.json({ total, page, pageSize: PAGE, items: rows.map((r) => ({ ...r, country_name: countryName(r.country), published_at: iso(r.published_at), updated_at: iso(r.updated_at), edited_at: iso(r.edited_at),
+        next_review_at: iso(r.next_review_at), last_checked_at: iso(r.last_checked_at),
         review_note: r.review_note ? String(r.review_note).slice(0, 240) : null,
         labels: { legal_status: labelOf(LEGAL_STATUSES, r.legal_status), status_group: STATUS_GROUPS.find((g) => g.code === r.status_group)?.label ?? null, sector: labelOf(SECTORS, r.sector) } })),
       can: { publish_anyway: isAdmin(c), bulk_unpublish: isAdmin(c) },
@@ -163,12 +178,19 @@ export function incidentsAdmin(deps: Deps) {
   // ---------------------------------------------------------------- cases: create
   app.post('/cases', async (c) => {
     const b = z.object({ title: z.string().trim().min(3).max(300), country: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/), key: z.string().trim().regex(/^[a-z0-9][a-z0-9-]{2,119}$/).optional(),
-      candidate_id: z.number().int().positive().optional() }).strict().safeParse(await body(c));
+      candidate_id: z.number().int().positive().optional(), confirm_not_duplicate: z.boolean().optional() }).strict().safeParse(await body(c));
     if (!b.success) return c.json({ error: 'invalid', fields: b.error.issues.map((i) => i.path.join('.')) }, 400);
     const s = c.get('staff');
     const cand = b.data.candidate_id ? (await db.query<any>(`SELECT * FROM im_candidates WHERE id = $1`, [b.data.candidate_id])).rows[0] : null;
     if (b.data.candidate_id && !cand) return c.json({ error: 'not_found' }, 404);
     if (cand?.state === 'promoted' && cand.promoted_case_id) return c.json({ error: 'already_promoted', id: cand.promoted_case_id }, 409);
+    // M2.3: duplicate ingestion never creates a second case. An address that is a source of a case by now is refused;
+    // a candidate listed as a possible duplicate needs the reviewer's confirmation that it is a different matter.
+    if (cand) {
+      const now = await findDuplicates(db, { url: /^https?:/i.test(cand.url) ? cand.url : null, documentId: cand.document_id ?? null }, { excludeCandidate: cand.id });
+      if (now.exact?.case_id) return c.json({ error: 'duplicate', message: now.exact.detail, match: now.exact }, 409);
+      if ((cand.possible_duplicates ?? []).length && !b.data.confirm_not_duplicate) return c.json({ error: 'possible_duplicate', matches: cand.possible_duplicates }, 409);
+    }
     let key = b.data.key ?? `${b.data.country.toLowerCase()}-${slugOf(b.data.title)}`.slice(0, 110);
     for (let n = 2; (await db.query(`SELECT 1 FROM im_cases WHERE key = $1`, [key])).rows.length; n++) {
       if (b.data.key) return c.json({ error: 'key_taken' }, 409);
@@ -180,8 +202,13 @@ export function incidentsAdmin(deps: Deps) {
       // A case made by hand starts as a candidate: it has to be filled in and sent to review before it can be published.
       await tx.query(`INSERT INTO im_cases (id, key, title, country, state, created_by, edited_at, edited_by, status_source_url) VALUES ($1,$2,$3,$4,'candidate',$5,now(),$5,$6)`,
         [id, key, b.data.title, b.data.country, s.name, cand?.url ?? null]);
-      await addHistory(tx, id, s.name, 'created', [], cand ? `Started from a candidate of the monthly intake: ${cand.url}` : 'Started from scratch in the admin panel.');
-      if (cand) {
+      await addHistory(tx, id, s.name, 'created', [], cand ? (cand.origin === 'manual' ? `Started from a source submitted by hand (${cand.submitted_by ?? 'staff'}): ${cand.url}${cand.document_id ? ` (stored document ${cand.document_id})` : ''}`
+        : `Started from a candidate of the monthly intake: ${cand.url}`) : 'Started from scratch in the admin panel.');
+      if (cand && (cand.possible_duplicates ?? []).length) await addHistory(tx, id, s.name, 'note', [], `Confirmed as a different matter from the possible duplicates: ${(cand.possible_duplicates as any[]).map((d) => d.case_id ?? `candidate ${d.candidate_id}`).join(', ')}.`);
+      if (cand && !/^https?:/i.test(cand.url)) {   // an uploaded document has no public address: the editor adds the public source
+        await tx.query(`UPDATE im_cases SET status_source_url = NULL WHERE id = $1`, [id]);
+        await tx.query(`UPDATE im_candidates SET state = 'promoted', promoted_case_id = $2, decided_by = $3, decided_at = now() WHERE id = $1`, [cand.id, id, s.name]);
+      } else if (cand) {
         await replaceSources(tx, id, [{ url: cand.url, title: cand.title, publisher: cand.publisher, type: null, date: cand.published_at ? new Date(cand.published_at).toISOString().slice(0, 10) : null, language: null, supports: null, quote: null,
           retrieved_at: iso(cand.fetched_at), http_status: 200 }]);
         await tx.query(`UPDATE im_candidates SET state = 'promoted', promoted_case_id = $2, decided_by = $3, decided_at = now() WHERE id = $1`, [cand.id, id, s.name]);
@@ -474,10 +501,13 @@ export function incidentsAdmin(deps: Deps) {
     const state = ['new', 'dismissed', 'promoted'].includes(q.state ?? '') ? q.state! : 'new';
     const where = ['k.state = $1'], params: unknown[] = [state];
     if (q.feed && /^[a-z0-9-]{2,60}$/.test(q.feed)) { params.push(q.feed); where.push(`k.feed_id = $${params.length}`); }
+    if (q.origin === 'manual' || q.origin === 'feed') { params.push(q.origin); where.push(`k.origin = $${params.length}`); }
+    if (q.duplicates === '1') where.push(`jsonb_array_length(k.possible_duplicates) > 0`);
     if (q.q?.trim()) { params.push(likeOf(q.q.trim().slice(0, 120))); where.push(`(k.title ILIKE $${params.length} OR k.url ILIKE $${params.length} OR k.publisher ILIKE $${params.length})`); }
     const page = Math.max(1, Math.min(10_000, Number(q.page) || 1));
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM im_candidates k WHERE ${where.join(' AND ')}`, params)).rows[0]!.n;
-    const rows = (await db.query<any>(`SELECT k.id::int AS id, k.title, k.url, k.summary, k.publisher, k.feed_id, f.name AS feed_name, f.country, k.matched_keywords, k.published_at, k.fetched_at, k.state, k.promoted_case_id, k.decided_by, k.decided_at
+    const rows = (await db.query<any>(`SELECT k.id::int AS id, k.title, k.url, k.summary, k.publisher, k.feed_id, f.name AS feed_name, f.country, k.matched_keywords, k.published_at, k.fetched_at, k.state, k.promoted_case_id, k.decided_by, k.decided_at,
+        k.origin, k.document_id, k.possible_duplicates, k.submitted_by, k.note
       FROM im_candidates k LEFT JOIN im_feeds f ON f.id = k.feed_id WHERE ${where.join(' AND ')} ORDER BY coalesce(k.published_at, k.fetched_at) DESC, k.id DESC LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, params)).rows;
     const counts = (await db.query<{ state: string; n: number }>(`SELECT state, count(*)::int AS n FROM im_candidates GROUP BY 1`)).rows;
     const feeds = (await db.query<any>(`SELECT f.id, f.name, count(k.id)::int AS n FROM im_feeds f JOIN im_candidates k ON k.feed_id = f.id AND k.state = $1 GROUP BY f.id, f.name ORDER BY 3 DESC`, [state])).rows;
@@ -493,6 +523,62 @@ export function incidentsAdmin(deps: Deps) {
       : `UPDATE im_candidates SET state = 'new', decided_by = $2, decided_at = now() WHERE id = ANY($1::bigint[]) AND state = 'dismissed' RETURNING id`, [b.data.ids, s.name])).rows;
     if (rows.length) await audit(deps, s, `${b.data.action === 'dismiss' ? 'dismissed' : 'restored'} ${rows.length} candidates of the AI Incident Map intake`);
     return c.json({ ok: true, changed: rows.length });
+  });
+
+  // ---------------------------------------------------------------- manual sources (M2.3; admin panel only)
+  const submitFail = (c: any, e: unknown) => {
+    if (e instanceof SubmitError) return c.json({ error: e.code, message: e.message, ...e.extra }, e.status);
+    throw e;
+  };
+  app.post('/candidates/submit', async (c) => {
+    const b = z.object({ url: z.string().trim().min(8).max(2000), title: str(400), publisher: str(300), note: str(2000), published: isoDate, keep_copy: z.boolean().optional() }).strict().safeParse(await body(c));
+    if (!b.success) return c.json({ error: 'invalid', message: 'A public web address is needed.' }, 400);
+    const s = c.get('staff');
+    try {
+      const r = await submitCandidate(db, { actor: s.name, url: b.data.url, title: b.data.title, publisher: b.data.publisher, note: b.data.note, published: b.data.published, keepCopy: b.data.keep_copy, fetcher: deps.newsFetcher });
+      await audit(deps, s, 'submitted a source to the AI Incident Map intake', String(r.id), { url: r.url, storage: r.storage, possible_duplicates: r.possible_duplicates.length });
+      return c.json(r, 201);
+    } catch (e) { return submitFail(c, e); }
+  });
+  app.post('/candidates/upload', async (c) => {
+    const mime = (c.req.header('content-type') ?? '').split(';')[0]!.trim().toLowerCase();
+    if (!UPLOAD_TYPES[mime]) return c.json({ error: 'unsupported_type', allowed: Object.keys(UPLOAD_TYPES) }, 415);
+    const data = new Uint8Array(await c.req.arrayBuffer());
+    const q = c.req.query();
+    const clip = (v: string | undefined, n: number) => (v ? v.normalize('NFKC').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n) || null : null);
+    const published = q.published && ISO_DATE.test(q.published) ? q.published : null;
+    const s = c.get('staff');
+    try {
+      const r = await submitCandidate(db, { actor: s.name, file: { data, mime, name: clip(q.name, 200) }, title: clip(q.title, 400) ?? clip(q.name, 200), publisher: clip(q.publisher, 300), note: clip(q.note, 2000), published });
+      await audit(deps, s, 'uploaded a document to the AI Incident Map intake', String(r.id), { bytes: data.length, type: mime, possible_duplicates: r.possible_duplicates.length });
+      return c.json(r, 201);
+    } catch (e) { return submitFail(c, e); }
+  });
+
+  // ---------------------------------------------------------------- periodic review (M2.1)
+  app.get('/reviewers', async (c) => {
+    const rows = (await db.query<any>(`SELECT id::text AS id, name, role FROM staff_users WHERE active AND role = ANY($1::text[]) ORDER BY name`, [[...AREAS.reports]])).rows;
+    return c.json({ items: rows });
+  });
+  app.put('/cases/:id/reviewer', async (c) => {
+    const cur = await exists(c.req.param('id'));
+    if (!cur) return c.json({ error: 'not_found' }, 404);
+    const b = z.object({ reviewer_id: z.string().uuid().nullable() }).strict().safeParse(await body(c));
+    if (!b.success) return c.json({ error: 'invalid' }, 400);
+    const who = b.data.reviewer_id ? (await db.query<any>(`SELECT name FROM staff_users WHERE id = $1 AND active AND role = ANY($2::text[])`, [b.data.reviewer_id, [...AREAS.reports]])).rows[0] : null;
+    if (b.data.reviewer_id && !who) return c.json({ error: 'invalid', message: 'The reviewer must be an active member of staff with access to the Incident Map.' }, 400);
+    const changed = await setReviewer(db, cur.id, who?.name ?? null, c.get('staff').name);
+    if (changed) await audit(deps, c.get('staff'), 'assigned the reviewer of a case of the AI Incident Map', cur.id, { reviewer: who?.name ?? null });
+    return c.json({ ok: true, reviewer: who?.name ?? null });
+  });
+  app.post('/cases/:id/reviewed', async (c) => {
+    const cur = await exists(c.req.param('id'));
+    if (!cur) return c.json({ error: 'not_found' }, 404);
+    const b = z.object({ note: str(1500) }).strict().safeParse((await body(c)) ?? {});
+    if (!b.success) return c.json({ error: 'invalid' }, 400);
+    const r = await markReviewed(db, cur.id, c.get('staff').name, b.data.note ?? null);
+    await audit(deps, c.get('staff'), 'marked a case of the AI Incident Map reviewed', cur.id);
+    return c.json({ ok: true, ...r, last_reviewed_at: iso(r.last_reviewed_at), next_review_at: iso(r.next_review_at) });
   });
 
   // ---------------------------------------------------------------- feeds and settings
@@ -536,10 +622,17 @@ export function incidentsAdmin(deps: Deps) {
     return c.json({ ok: true });
   });
   app.put('/settings', async (c) => {
-    const b = z.object({ keywords: z.array(z.string().trim().min(2).max(80)).min(1).max(400).optional(), statusReviewMonths: z.number().int().min(1).max(60).optional() }).strict().safeParse(await body(c));
+    const months = z.number().int().min(1).max(120).optional();
+    const b = z.object({ keywords: z.array(z.string().trim().min(2).max(80)).min(1).max(400).optional(), statusReviewMonths: z.number().int().min(1).max(60).optional(),
+      reviewMonths: z.object({ established: months, alleged_or_pending: months, reported: months, not_upheld: months }).strict().optional(),
+      duplicateWindowDays: z.number().int().min(1).max(3650).optional() }).strict().safeParse(await body(c));
     if (!b.success) return c.json({ error: 'invalid' }, 400);
-    const settings = await setIncidentSettings(db, b.data, c.get('staff').name);
-    await audit(deps, c.get('staff'), 'changed the settings of the AI Incident Map monthly check', null, { keywords: settings.keywords.length, statusReviewMonths: settings.statusReviewMonths });
+    // The review intervals decide when a case is due for review: admins only (an analyst may change keywords and the status flag).
+    if ((b.data.reviewMonths || b.data.duplicateWindowDays) && !['admin', 'super_admin'].includes(c.get('staff').role)) return c.json({ error: 'not_allowed', message: 'Review intervals are changed by an administrator.' }, 403);
+    const { reviewMonths, ...rest } = b.data;
+    const settings = await setIncidentSettings(db, { ...rest, ...(reviewMonths ? { reviewMonths: Object.fromEntries(Object.entries(reviewMonths).filter(([, v]) => v != null)) } : {}) }, c.get('staff').name);
+    if (reviewMonths) await refreshReviewSchedule(db);
+    await audit(deps, c.get('staff'), 'changed the settings of the AI Incident Map monthly check', null, { keywords: settings.keywords.length, statusReviewMonths: settings.statusReviewMonths, reviewMonths: settings.reviewMonths, duplicateWindowDays: settings.duplicateWindowDays });
     return c.json({ ok: true, settings });
   });
 
@@ -549,4 +642,5 @@ export function incidentsAdmin(deps: Deps) {
 export const INCIDENT_ADMIN_ROUTES: [string, string][] = [['GET', ''], ['GET', '/meta'], ['POST', '/run'], ['GET', '/runs/1'], ['GET', '/cases'], ['POST', '/cases'], ['GET', '/cases/IM-000000'], ['GET', '/cases/IM-000000/preview'],
   ['PUT', '/cases/IM-000000'], ['POST', '/cases/IM-000000/status'], ['POST', '/cases/IM-000000/check-links'], ['POST', '/cases/IM-000000/corrections'], ['DELETE', '/cases/IM-000000/corrections/1'], ['POST', '/cases/IM-000000/notes'], ['POST', '/cases/IM-000000/publish'],
   ['POST', '/cases/IM-000000/unpublish'], ['POST', '/cases/IM-000000/reject'], ['POST', '/cases/IM-000000/reopen'], ['POST', '/cases/IM-000000/to-candidate'], ['POST', '/cases/bulk'], ['POST', '/cases/IM-000000/import-pending'],
-  ['POST', '/cases/IM-000000/flags'], ['DELETE', '/cases/IM-000000'], ['GET', '/candidates'], ['POST', '/candidates/decide'], ['GET', '/feeds'], ['POST', '/feeds'], ['PUT', '/feeds/x'], ['DELETE', '/feeds/x'], ['PUT', '/settings']];
+  ['POST', '/cases/IM-000000/flags'], ['DELETE', '/cases/IM-000000'], ['GET', '/candidates'], ['POST', '/candidates/decide'], ['GET', '/feeds'], ['POST', '/feeds'], ['PUT', '/feeds/x'], ['DELETE', '/feeds/x'], ['PUT', '/settings'],
+  ['POST', '/candidates/submit'], ['POST', '/candidates/upload'], ['GET', '/reviewers'], ['PUT', '/cases/IM-000000/reviewer'], ['POST', '/cases/IM-000000/reviewed']];

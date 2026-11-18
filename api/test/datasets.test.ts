@@ -6,7 +6,9 @@ import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
 
 const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register'];
-const PLANNED = ['impact-assessments', 'procurement', 'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'];
+const PLANNED = ['impact-assessments', 'procurement', 'evaluations', 'accountability', 'governance-implementation', 'standards-implementation'];
+// M3.1 (migration 067): the Enforcement & Litigation Tracker is in development but NOT listed publicly until the owner approves its wording.
+const UNLISTED = ['enforcement'];
 const siteJson = (p: string) => JSON.parse(fs.readFileSync(new URL(`../../site/src/content/${p}`, import.meta.url), 'utf8'));
 
 describe('GET /v1/datasets', () => {
@@ -31,7 +33,7 @@ describe('GET /v1/datasets', () => {
       expect(d).not.toHaveProperty('updated_by');
       expect(d).not.toHaveProperty('position');
     }
-    for (const id of [...PLANNED, 'news', 'weekly']) expect((await ctx.call('GET', `/v1/datasets/${id}`)).status).toBe(404);
+    for (const id of [...PLANNED, ...UNLISTED, 'news', 'weekly']) expect((await ctx.call('GET', `/v1/datasets/${id}`)).status).toBe(404);
     expect((await ctx.call('GET', '/v1/datasets/no-such')).status).toBe(404);
     expect((await ctx.call('GET', '/v1/datasets/%27%3B')).status).toBe(404);
   });
@@ -39,7 +41,7 @@ describe('GET /v1/datasets', () => {
   it('the database refuses to make a planned observatory public', async () => {
     const ctx = await setup();
     await expect(ctx.db.query(`UPDATE ds_datasets SET public = true WHERE id = 'procurement'`)).rejects.toThrow();
-    expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 7 });
+    expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 6 });
   });
 
   it('reads record counts live from the datasets\' own tables, with their public filter', async () => {
@@ -153,6 +155,9 @@ describe('admin: dataset registry (read-only)', () => {
       expect(d.public).toBe(false);
       expect(d.records).toBeNull();
     }
+    const enf = items.find((x) => x.id === 'enforcement');
+    expect(enf).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });
+    expect(enf.records).toEqual({ records: 0, countries: 0 });   // published records only
     expect(items.filter((x) => x.public).map((x) => x.id)).toEqual(PUBLIC);
     const advisor = await staffCaller(ctx, 'advisor');
     expect((await advisor('GET', '/datasets')).status).toBe(403);

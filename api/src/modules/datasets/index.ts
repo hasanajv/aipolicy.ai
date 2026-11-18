@@ -1,0 +1,7 @@
+// Every observatory built on the shared scaffold (M3.0; docs/OBSERVATORY-SCAFFOLD.md). Importing this file defines
+// them, which wires each into the shared layers (record versions, review list). The API, the admin routes, the worker
+// and the sync jobs import it once. New observatories: one folder under modules/datasets/ and one line here.
+import { ENFORCEMENT } from './enforcement/definition.js';
+import './enforcement/collect.js';
+
+export const OBSERVATORY_DEFS = [ENFORCEMENT];

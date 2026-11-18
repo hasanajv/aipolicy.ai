@@ -52,6 +52,7 @@ import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx'
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
 import Review from './pages/core/Review.jsx';
 import Quality from './pages/core/Quality.jsx';
+import ObservatoryArea from './pages/observatory/index.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
 
 // Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
@@ -66,7 +67,7 @@ function useRoute() {
 const NAV = [
   { group: null, items: ['home', 'review', 'audience'] },
   { group: 'Publishing', items: ['news', 'newsletter'] },
-  { group: 'Evidence', items: ['reports', 'research', 'hub', 'sources'] },
+  { group: 'Evidence', items: ['reports', 'research', 'hub', 'observatories', 'sources'] },
   { group: 'Organisation', items: ['advisory', 'enquiries', 'settings'] },
 ];
 const navItem = (key) => key === 'home' ? { key, href: '#/', icon: 'home', label: 'Home', areas: ['dashboard'] }
@@ -306,6 +307,7 @@ function App() {
   else if (top === 'entity-review') page = can('sources') ? <EntityReview /> : <NotAllowed />;
   else if (top === 'evidence') page = !can('sources') ? <NotAllowed /> : id ? <EvidenceDocument key={id} id={decodeURIComponent(id)} /> : <Evidence />;
   else if (top === 'review') page = <Review />;
+  else if (top === 'observatory') { const [, , slug, sub, item] = route.split('/'); page = can('observatories') ? <ObservatoryArea key={`${slug}/${sub}/${item}`} slug={slug} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;

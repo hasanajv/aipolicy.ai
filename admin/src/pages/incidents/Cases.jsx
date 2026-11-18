@@ -9,7 +9,7 @@ import { STATE, GROUP, GRADE, Pill, IM_ERRORS, positionRequired } from './common
 const STATES = [['', 'All states'], ['in_review', 'In review'], ['candidate', 'Candidates'], ['published', 'Published'], ['unpublished', 'Unpublished'], ['rejected', 'Rejected']];
 export default function Cases({ me }) {
   const hq = hashQuery();
-  const [f, setF] = useState({ state: hq.get('state') ?? 'in_review', country: hq.get('country') ?? '', status_group: hq.get('status_group') ?? '', grade: hq.get('grade') ?? '', attention: hq.get('attention') === '1', held: hq.get('held') === '1',
+  const [f, setF] = useState({ state: hq.get('state') ?? 'in_review', country: hq.get('country') ?? '', status_group: hq.get('status_group') ?? '', grade: hq.get('grade') ?? '', attention: hq.get('attention') === '1', held: hq.get('held') === '1', review: hq.get('review') === 'overdue',
     q: hq.get('q') ?? '' });
   const [page, setPage] = useState(Math.max(1, Number(hq.get('page')) || 1));
   const [sel, setSel] = useState([]);
@@ -20,7 +20,7 @@ export default function Cases({ me }) {
   const [fresh, setFresh] = useState(hq.get('new') === '1' ? { title: '', country: '' } : null);
   const dq = useDebounced(f.q);
   const qs = new URLSearchParams({ page: String(page) });
-  if (f.attention) qs.set('attention', '1'); else if (f.state) qs.set('state', f.state);
+  if (f.attention) qs.set('attention', '1'); else if (f.review) qs.set('review', 'overdue'); else if (f.state) qs.set('state', f.state);
   for (const k of ['country', 'status_group', 'grade']) if (f[k]) qs.set(k, f[k]);
   if (f.held) qs.set('held', '1');
   if (dq) qs.set('q', dq);
@@ -29,7 +29,7 @@ export default function Cases({ me }) {
   // The filters live in the address (#/incident-map/cases?state=…&country=…): replaced in place, so no history entry per keystroke and no reload of the page.
   useEffect(() => {
     const u = new URLSearchParams();
-    if (f.attention) u.set('attention', '1'); else u.set('state', f.state);
+    if (f.attention) u.set('attention', '1'); else if (f.review) u.set('review', 'overdue'); else u.set('state', f.state);
     for (const k of ['country', 'status_group', 'grade', 'q']) if (f[k]) u.set(k, f[k]);
     if (f.held) u.set('held', '1');
     if (page > 1) u.set('page', String(page));
@@ -81,6 +81,7 @@ export default function Cases({ me }) {
         <select class="select" aria-label="Status group" value={f.status_group} onChange={(e) => set({ status_group: e.currentTarget.value })}><option value="">Any legal status</option><option value="established">Established</option><option value="alleged_or_pending">Alleged or pending</option><option value="reported">Reported</option><option value="not_upheld">Not upheld</option></select>
         <select class="select" aria-label="Evidence grade" value={f.grade} onChange={(e) => set({ grade: e.currentTarget.value })}><option value="">Any grade</option><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option></select>
         <label class="check" style="align-items:center"><input type="checkbox" checked={f.held} onChange={(e) => set({ held: e.currentTarget.checked })} /><span>Held{d ? ` (${d.counts.held ?? 0})` : ''}</span></label>
+        <label class="check" style="align-items:center"><input type="checkbox" checked={f.review} onChange={(e) => set({ review: e.currentTarget.checked, attention: false })} /><span>Periodic review due</span></label>
         <label class="check" style="align-items:center"><input type="checkbox" checked={f.attention} onChange={(e) => set({ attention: e.currentTarget.checked })} /><span>Needs attention{d ? ` (${d.counts.attention})` : ''}</span></label>
         <Search value={f.q} onInput={(v) => set({ q: v })} placeholder="Search title, organisation or id" />
       </div>

@@ -5,7 +5,7 @@ import { Icon } from './ui.jsx';
 export const SECTIONS = {
   review: {
     label: 'Review', icon: 'check', count: null, href: '#/review',
-    about: 'Everything waiting for a person, from every review queue you have access to: Law & Standards proposals, records awaiting their primary-source review and suggested sources, Incident Map cases and intake candidates, possible duplicate entities, Bias Registry reports awaiting triage (a count only), Advisory and Research Lab approvals, news drafts and Weekly editions. Each task opens its own screen, where the decision is taken as before.',
+    about: 'Everything waiting for a person, from every review queue you have access to: Law & Standards proposals, records awaiting their primary-source review and suggested sources, Incident Map cases and intake candidates, observatory records (Enforcement & Litigation candidates), possible duplicate entities, Bias Registry reports awaiting triage (a count only), Advisory and Research Lab approvals, news drafts and Weekly editions. Each task opens its own screen, where the decision is taken as before.',
     tabs: [], match: ['review'],
   },
   audience: {
@@ -50,6 +50,12 @@ export const SECTIONS = {
       { href: '#/hub/countries', label: 'Countries', area: 'hub' }, { href: '#/hub/external', label: 'OECD index', area: 'hub' }, { href: '#/hub/directory', label: 'Institutions & more', area: 'hub' }, { href: '#/hub/briefings', label: 'AI briefings', area: 'hub' },
       { href: '#/hub/ai', label: 'AI & costs', area: 'hub' }, { href: '#/hub/analytics', label: 'Analytics', area: 'hub' }, { href: '#/hub/audit', label: 'Audit trail', area: 'hub' }],
     match: ['hub'],
+  },
+  observatories: {
+    label: 'Observatories', icon: 'shield', count: null, href: '#/observatory',
+    about: 'The new datasets, each built on one shared scaffold: the AI Regulatory Enforcement & Litigation Tracker first. Candidates come from our own data (Incident Map cases that are legal actions) and from the official sources linked to each observatory; a person completes each record from its official sources, sends it to review and publishes it. An investigation is never a finding of wrongdoing. The public pages exist but are not linked until their wording is approved.',
+    tabs: [{ href: '#/observatory', label: 'All observatories', area: 'observatories' }, { href: '#/observatory/enforcement', label: 'Enforcement & Litigation', area: 'observatories' }, { href: '#/observatory/enforcement/sources', label: 'Enforcement sources', area: 'observatories' }],
+    match: ['observatory'],
   },
   sources: {
     label: 'Sources & datasets', icon: 'list', count: null, href: '#/sources',

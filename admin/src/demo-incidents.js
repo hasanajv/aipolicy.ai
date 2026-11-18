@@ -45,6 +45,13 @@ const cases = CASES.map((c, i) => {
 const flagged = cases.find((c) => c.state === 'published' && c.sources.length > 2);
 if (flagged) { const s = flagged.sources.at(-1); s.ok = false; s.http_status = 404; s.check_note = 'Sample: HTTP 404 in the demo'; flagged.history.unshift(hist('monthly check', 'flag', ago(24 * 2), 'Sample: one source link did not open at the monthly check.')); }
 
+// Sample periodic-review fields (M2.1): next review from the status group's interval; one sample case is overdue.
+const REVIEW_MONTHS = { alleged_or_pending: 6, established: 12, reported: 12, not_upheld: 24 };
+const reviewDue = (c, months = settings.reviewMonths) => { const base = new Date(c.last_reviewed_at ?? c.first_published_at ?? c.created_at); base.setUTCMonth(base.getUTCMonth() + (months[groupOf(c.legal_status)] ?? months.reported)); return base.toISOString(); };
+const refreshReview = () => { for (const c of cases) { c.next_review_at = reviewDue(c); c.review_overdue = c.state === 'published' && c.next_review_at < new Date().toISOString(); c.last_checked_at = c.sources.map((s) => s.last_checked).filter(Boolean).sort().at(-1) ?? null; } };
+for (const c of cases) Object.assign(c, { reviewer: null, last_reviewed_at: null, last_reviewed_by: null });
+const overdueSample = cases.find((c) => c.state === 'published');
+if (overdueSample) { overdueSample.last_reviewed_at = ago(24 * 400); overdueSample.last_reviewed_by = 'Valon Hasanaj'; }
 let candidates = [
   ['Sample: regulator fines a company over automated credit decisions', 'Sample regulator (press feed)', ['automated decision', 'scoring'], 30],
   ['Sample: court press release on the use of facial recognition by a police force', 'Sample court (press feed)', ['facial recognition'], 52],
@@ -52,10 +59,12 @@ let candidates = [
   ['Sample: annual report mentions artificial intelligence', 'Sample authority (news feed)', ['artificial intelligence'], 110],
   ['Sample: guidance on profiling published', 'Sample regulator (press feed)', ['profiling'], 160],
 ].map(([title, publisher, kw, h], i) => ({ id: i + 1, title, url: `https://example.org/sample-press/${i + 1}`, summary: 'Sample text. In the real panel this is the feed item’s own summary.', publisher, feed_id: 'sample-feed', feed_name: 'Sample feed', country: null,
-  matched_keywords: kw, published_at: ago(h), fetched_at: ago(24 * 2), state: 'new', promoted_case_id: null, decided_by: null, decided_at: null }));
+  matched_keywords: kw, published_at: ago(h), fetched_at: ago(24 * 2), state: 'new', promoted_case_id: null, decided_by: null, decided_at: null, origin: 'feed', document_id: null,
+  possible_duplicates: i === 2 && cases[0] ? [{ kind: 'title', case_id: cases[0].id, detail: 'Sample: similar title to an existing case' }] : [], submitted_by: null, note: null }));
 let feeds = META.feeds.map((f, i) => ({ ...f, disabled_reason: f.disabled_reason ?? null, position: i, last_fetched_at: f.enabled ? ago(24 * 2) : null, last_status: f.enabled ? 'ok' : null, last_error: null, last_items: f.enabled ? 10 + i * 3 : null,
   last_matches: f.enabled ? i % 3 : null, candidates: 0, waiting: 0, created_at: ago(24 * 9) }));
-let settings = { keywords: [...META.keywords], statusReviewMonths: 6 };
+let settings = { keywords: [...META.keywords], statusReviewMonths: 6, reviewMonths: { ...REVIEW_MONTHS }, duplicateWindowDays: 180 };
+refreshReview();
 const feedRows = () => feeds.filter((f) => f.enabled).map((f) => ({ feed_id: f.id, name: f.name, status: 'ok', items: f.last_items ?? 0, matched: f.last_matches ?? 0, new_candidates: 0, already_known: f.last_matches ?? 0 }));
 let runs = [{ id: 1, period: new Date().toISOString().slice(0, 7), trigger: 'scheduled', status: 'completed', requested_by: 'scheduler', requested_at: ago(24 * 2 + 0.2), started_at: ago(24 * 2 + 0.1), finished_at: ago(24 * 2),
   stats: { feeds: 15, feeds_ok: 15, feeds_failed: 0, items_read: 1383, items_matched: 16, candidates_new: 5, candidates_waiting: 5, links_checked: 24, links_ok: 22, links_broken: 1, links_unknown: 1, cases_dead_primary_source: 0, status_review_due: 0,
@@ -115,7 +124,8 @@ export function incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log }
     const recent = cases.flatMap((c) => c.history.filter((h) => !['imported', 'import_update'].includes(h.action)).map((h) => ({ at: h.at, actor: h.actor, action: h.action, note: h.note, id: c.id, title: c.title }))).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 10);
     return ok({ counts: { total: cases.length, by_state: META.enums.state.map((s) => ({ code: s.code, label: s.label, n: count(s.code) })),
         by_status_group: META.status_groups.map((g) => ({ code: g.code, label: g.label, n: cases.filter((c) => c.state !== 'rejected' && groupOf(c.legal_status) === g.code).length, published: cases.filter((c) => c.state === 'published' && groupOf(c.legal_status) === g.code).length })) },
-      attention: { status_review_due: cases.filter((c) => c.status_review_due).length, broken_links: cases.filter((c) => c.state === 'published' && c.sources.some((s) => s.ok === false)).length, dead_primary_source: cases.filter((c) => c.dead_primary_source).length,
+      attention: { review_overdue: cases.filter((c) => c.review_overdue).length, candidates_possible_duplicates: candidates.filter((k) => k.state === 'new' && k.possible_duplicates.length).length,
+        status_review_due: cases.filter((c) => c.status_review_due).length, broken_links: cases.filter((c) => c.state === 'published' && c.sources.some((s) => s.ok === false)).length, dead_primary_source: cases.filter((c) => c.dead_primary_source).length,
         candidates: candidates.filter((k) => k.state === 'new').length, import_pending: 0, held: cases.filter((c) => c.hold_reason && c.state !== 'published').length, in_review: count('in_review') },
       import: { snapshot: '2026-11', cases: cases.length }, schedule: { enabled: true, day: 1, hour_utc: 0, next_scheduled: nextRun(), status_review_months: settings.statusReviewMonths, note: 'Sample.' },
       worker: { last_tick: ago(0.01), last_ok_tick: ago(0.01), job_paused: false }, current: open, last_run: last, runs: runs.map(({ log: _l, feeds: _f, ...r }) => r), recent, files: [], can: { publish: true, publish_anyway: admin, save_anyway: admin, bulk_unpublish: admin, delete: admin } });
@@ -130,7 +140,7 @@ export function incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log }
   if (s1 === 'runs') { const r = runs.find((x) => String(x.id) === s2); return r ? ok(r) : bad(404, 'not_found'); }
 
   if (s1 === 'cases' && !s2 && method === 'GET') {
-    let list = cases.filter((c) => (q.attention === '1' ? attention(c) : !q.state || c.state === q.state) && (!q.held || c.hold_reason) && (!q.country || c.country === q.country) && (!q.status_group || groupOf(c.legal_status) === q.status_group) && (!q.grade || c.evidence_grade === q.grade)
+    let list = cases.filter((c) => (q.attention === '1' ? attention(c) : q.review === 'overdue' ? c.review_overdue : !q.state || c.state === q.state) && (!q.held || c.hold_reason) && (!q.country || c.country === q.country) && (!q.status_group || groupOf(c.legal_status) === q.status_group) && (!q.grade || c.evidence_grade === q.grade)
       && (!q.q || `${c.title} ${c.deployer} ${c.id} ${c.key}`.toLowerCase().includes(q.q.toLowerCase())));
     list = list.sort((a, b) => (b.state === 'in_review') - (a.state === 'in_review') || a.country.localeCompare(b.country) || a.title.localeCompare(b.title));
     const page = Math.max(1, Number(q.page) || 1);
@@ -142,6 +152,7 @@ export function incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log }
   if (s1 === 'cases' && !s2 && method === 'POST') {
     if (!body?.title || !/^[A-Za-z]{2}$/.test(body?.country ?? '')) return bad(400, 'invalid');
     const cand = body.candidate_id ? candidates.find((k) => k.id === body.candidate_id) : null;
+    if (cand?.possible_duplicates?.length && !body.confirm_not_duplicate) return bad(409, 'possible_duplicate', { matches: cand.possible_duplicates });
     const id = 'IM-' + Math.floor(Math.random() * 0xffffff).toString(16).toUpperCase().padStart(6, '0');
     const c = { id, key: `${body.country.toLowerCase()}-${body.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 80)}`, collector: null, title: body.title, case_name: null, summary: '', what_the_system_did: '', country: body.country.toUpperCase(), other_countries: [],
       place: null, lat: null, lon: null, date_start: null, date_key: null, sector: null, system_name: null, system_type: null, ai_involved: null, deployer: '', deployer_type: null, developer: null, harm_types: [], affected_groups: [], protected_grounds: [],
@@ -155,6 +166,22 @@ export function incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log }
     if (cand) Object.assign(cand, { state: 'promoted', promoted_case_id: id, decided_by: who, decided_at: ago(0) });
     log('started a case in the AI Incident Map', id);
     return ok({ id }, 201);
+  }
+  if (s1 === 'reviewers') return ok({ items: [{ id: '00000000-0000-4000-8000-000000000001', name: who, role: me.role }, { id: '00000000-0000-4000-8000-000000000002', name: 'Demo analyst A', role: 'analyst' }] });
+  if (s1 === 'cases' && s3 === 'reviewer' && method === 'PUT') {
+    const c = cases.find((x) => x.id === s2);
+    if (!c) return bad(404, 'not_found');
+    const name = body?.reviewer_id === '00000000-0000-4000-8000-000000000002' ? 'Demo analyst A' : body?.reviewer_id ? who : null;
+    if (c.reviewer !== name) c.history.unshift(hist(who, 'reviewer', ago(0), name ? `Reviewer: ${name}` : 'Reviewer removed.'));
+    c.reviewer = name; log('assigned the reviewer of a case of the AI Incident Map', c.id); return ok({ ok: true, reviewer: name });
+  }
+  if (s1 === 'cases' && s3 === 'reviewed' && method === 'POST') {
+    const c = cases.find((x) => x.id === s2);
+    if (!c) return bad(404, 'not_found');
+    Object.assign(c, { last_reviewed_at: ago(0), last_reviewed_by: who }); refreshReview();
+    c.history.unshift(hist(who, 'reviewed', ago(0), body?.note ? `Periodic review: ${body.note}` : 'Periodic review done.'));
+    log('marked a case of the AI Incident Map reviewed', c.id);
+    return ok({ ok: true, reviewer: c.reviewer, last_reviewed_at: c.last_reviewed_at, last_reviewed_by: who, next_review_at: c.next_review_at, review_overdue: c.review_overdue });
   }
   if (s1 === 'cases' && s2 === 'bulk' && method === 'POST') {
     // As on the server: unpublishing several cases at once is for an admin only and asks for a reason.
@@ -272,9 +299,19 @@ export function incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log }
     return bad(404, 'not_found');
   }
 
+  if (s1 === 'candidates' && (s2 === 'submit' || s2 === 'upload') && method === 'POST') {
+    // Demo: nothing is fetched or stored; the candidate is a sample row on an example.org address.
+    if (s2 === 'submit' && !/^https?:\/\//.test(body?.url ?? '')) return bad(400, 'invalid', { message: 'A public http(s) address is needed.' });
+    const url = s2 === 'submit' ? body.url.trim() : `upload:sha256:demo-${Date.now()}`;
+    if (candidates.some((k) => k.url === url) || cases.some((c) => c.sources.some((x) => x.url === url))) return bad(409, 'duplicate', { message: 'Sample: already known' });
+    const k = { id: candidates.length + 1, title: (body?.title || q.title || q.name || url).slice(0, 400), url, summary: null, publisher: body?.publisher || q.publisher || null, feed_id: null, feed_name: null, country: null, matched_keywords: [],
+      published_at: null, fetched_at: ago(0), state: 'new', promoted_case_id: null, decided_by: null, decided_at: null, origin: 'manual', document_id: null, possible_duplicates: [], submitted_by: who, note: body?.note || q.note || null };
+    candidates.unshift(k); log(s2 === 'submit' ? 'submitted a source to the AI Incident Map intake' : 'uploaded a document to the AI Incident Map intake', String(k.id));
+    return ok({ id: k.id, url, title: k.title, document_id: null, storage: s2 === 'upload' || body?.keep_copy ? 'raw_stored' : 'metadata_only', matched_keywords: [], possible_duplicates: [] }, 201);
+  }
   if (s1 === 'candidates' && !s2) {
     const state = ['new', 'dismissed', 'promoted'].includes(q.state) ? q.state : 'new';
-    const list = candidates.filter((k) => k.state === state && (!q.q || `${k.title} ${k.publisher} ${k.url}`.toLowerCase().includes(q.q.toLowerCase())));
+    const list = candidates.filter((k) => k.state === state && (!q.origin || k.origin === q.origin) && (!q.q || `${k.title} ${k.publisher} ${k.url}`.toLowerCase().includes(q.q.toLowerCase())));
     return ok({ total: list.length, page: 1, pageSize: 30, state, items: list, counts: Object.fromEntries(['new', 'dismissed', 'promoted'].map((s) => [s, candidates.filter((k) => k.state === s).length])), feeds: [] });
   }
   if (s1 === 'candidates' && s2 === 'decide' && method === 'POST') {
@@ -298,7 +335,9 @@ export function incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log }
     Object.assign(f, body); if (f.enabled) f.disabled_reason = null; else f.disabled_reason = f.disabled_reason ?? `Switched off by ${who}.`;
     return ok({ ok: true });
   }
-  if (s1 === 'settings' && method === 'PUT') { settings = { ...settings, ...body }; log('changed the settings of the AI Incident Map monthly check'); return ok({ ok: true, settings }); }
+  if (s1 === 'settings' && method === 'PUT') {
+    if ((body?.reviewMonths || body?.duplicateWindowDays) && !['admin', 'super_admin'].includes(me.role)) return bad(403, 'not_allowed', { message: 'Review intervals are changed by an administrator.' });
+    settings = { ...settings, ...body, reviewMonths: { ...settings.reviewMonths, ...(body?.reviewMonths ?? {}) } }; refreshReview(); log('changed the settings of the AI Incident Map monthly check'); return ok({ ok: true, settings }); }
   return bad(404, 'not_found');
 }
 /** The server's rule for a published case: which checklist items would this edit open, and may this person save anyway? */

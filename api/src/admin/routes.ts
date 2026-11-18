@@ -31,6 +31,7 @@ import { recordInfoAdmin, reviewAdmin, qualityAdmin } from './records.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
 import { securityAdmin } from './security.js';
+import { observatoryAdmin } from './observatory.js';
 
 /** Moving a report to one of these needs a written reason (methodology: every dismissal is recorded with a reason). */
 const PAGE = 25;
@@ -164,6 +165,9 @@ export function adminApi(deps: Deps) {
   app.use('/sources/*', requireArea('sources'));
   app.route('/sources', sourcesAdmin(deps));   // /engagements (advisory) and /firewall (registry & research)
   // M1.12 unified review tasks (read view): every staff member, each seeing only the tasks of their own areas
+  app.use('/observatories', requireArea('observatories'));
+  app.use('/observatories/*', requireArea('observatories'));
+  app.route('/observatories', observatoryAdmin(deps));   // M3.0 observatory workspaces (Enforcement & Litigation, …)
   app.use('/review', requireArea('dashboard'));
   app.use('/review/*', requireArea('dashboard'));
   app.route('/review', reviewAdmin(deps));

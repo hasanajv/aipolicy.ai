@@ -208,3 +208,18 @@ failures and 5xx are retried with the queue's backoff, everything else is record
 last status/error, consecutive failures, reliability). Legacy-backed sources keep their collectors' schedules; their
 health is mirrored from their collector by `sources-sync`. "Collect now" (admin, source page) queues one collection of
 any collectable source through its connector.
+
+**Since M4.5/M4.6 (18 Nov 2026):** the monthly Register refresh and the Incident Map intake and link check run as
+per-source queue jobs (`register_source`, `incident_feed`, `incident_links`), and every try of a Register source or
+an intake feed is an attempt in `src_attempts` (with its job) against the source's registry entry, which is created
+from `algo_sources` / `im_feeds` when the hourly sync has not seen it yet. Their downloads are stored through the
+document store under the same licence rule (`docs/ALGORITHM-REGISTER.md`, `docs/INCIDENT-MAP.md`).
+
+## Observatory subscriptions (M3.0/M3.2, 18 Nov 2026)
+
+An observatory links the registered sources it uses in `obs_dataset_sources` (role, whether its own job collects the
+source, keyword rules); `sources-sync` keeps the observatory's id in `src_sources.datasets`. Code-defined sources
+(`code-sources.ts`) may now carry a generic-connector configuration (`config`) and a licence. The Enforcement &
+Litigation Tracker added 12 sources (one collected by configuration: the GOV.UK search API for CMA cases; CourtListener
+recorded as "needs free account — owner creates"; commercial legal databases as "not collected: paid access") and
+linked 27 existing ones — see `ENFORCEMENT.md` §3.

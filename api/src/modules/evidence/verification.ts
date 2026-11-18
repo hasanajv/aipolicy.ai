@@ -242,8 +242,8 @@ export async function syncVerification(outer: Db, by = 'verification-sync'): Pro
       await flush();
     }
     await db.exec(`CREATE INDEX ev_ver_new_idx ON ev_ver_new (subject_type, subject_id, dimension); ANALYZE ev_ver_new`);
-    stats.rows_superseded = (await db.query(`UPDATE ev_verification v SET current = false, superseded_at = now() WHERE v.current
-      AND NOT EXISTS (SELECT 1 FROM ev_ver_new n WHERE n.subject_type = v.subject_type AND n.subject_id = v.subject_id AND n.dimension = v.dimension AND n.value_hash = v.value_hash) RETURNING v.id`)).rows.length;
+    stats.rows_superseded = (await db.query(`UPDATE ev_verification v SET current = false, superseded_at = now() WHERE v.current AND v.subject_type = ANY($1::text[])
+      AND NOT EXISTS (SELECT 1 FROM ev_ver_new n WHERE n.subject_type = v.subject_type AND n.subject_id = v.subject_id AND n.dimension = v.dimension AND n.value_hash = v.value_hash) RETURNING v.id`, [SUBJECTS])).rows.length;
     stats.rows_created = (await db.query(`INSERT INTO ev_verification (subject_type, subject_id, dimension, value, basis, detail, native, method, assessed_by, value_hash)
       SELECT n.subject_type, n.subject_id, n.dimension, n.value, n.basis, n.detail, n.native, 'program', $1, n.value_hash FROM ev_ver_new n
       WHERE NOT EXISTS (SELECT 1 FROM ev_verification v WHERE v.current AND v.subject_type = n.subject_type AND v.subject_id = n.subject_id AND v.dimension = n.dimension) RETURNING id`, [by])).rows.length;
@@ -272,7 +272,7 @@ export async function syncVerification(outer: Db, by = 'verification-sync'): Pro
         OR (v.subject_type = 'im_cases' AND EXISTS (SELECT 1 FROM im_cases r WHERE r.id = v.subject_id AND (r.published_by ILIKE 'import%' OR r.published_by ILIKE 'snapshot%'))))`));
     push('no bill shown as supported', 0, await one(db, `SELECT count(*)::int AS n FROM ev_verification v JOIN intel_records r ON r.id::text = v.subject_id WHERE v.current AND v.subject_type = 'intel_records'
       AND v.dimension = 'claim_support' AND v.value = 'supported' AND r.subtype = 'bill'`));
-    push('current rows of records that are not published', 0, await one(db, `SELECT count(*)::int AS n FROM ev_verification v WHERE v.current AND NOT EXISTS (SELECT 1 FROM ev_ver_new n WHERE n.subject_type = v.subject_type AND n.subject_id = v.subject_id AND n.dimension = v.dimension)`));
+    push('current rows of records that are not published', 0, await one(db, `SELECT count(*)::int AS n FROM ev_verification v WHERE v.current AND v.subject_type = ANY($1::text[]) AND NOT EXISTS (SELECT 1 FROM ev_ver_new n WHERE n.subject_type = v.subject_type AND n.subject_id = v.subject_id AND n.dimension = v.dimension)`, [SUBJECTS]));
     await db.exec(`DROP TABLE IF EXISTS ev_ver_new`);
     if (rec.some((r) => !r.ok)) throw new VerificationReconciliationError(rec);
     return { stats, reconciliation: rec, totals: await verificationTotals(db) };

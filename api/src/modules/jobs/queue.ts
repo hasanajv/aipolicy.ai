@@ -103,15 +103,19 @@ export async function reclaimExpired(db: Db): Promise<number> {
 }
 
 /** Claim the next due job of the given types (highest priority first), or null. */
-export async function claimNext(db: Db, types: readonly string[]): Promise<ClaimedJob | null> {
+/**
+ * Claim the next due job of the given types (highest priority first), or null. `payload`: only jobs whose payload
+ * contains these keys and values (jsonb @>) — a run that works its own jobs (M4.5/M4.6) claims only those.
+ */
+export async function claimNext(db: Db, types: readonly string[], o: { payload?: Record<string, unknown> | null } = {}): Promise<ClaimedJob | null> {
   if (!types.length) return null;
   await reclaimExpired(db);
   return db.transaction(async (tx) => {
     const cands = (await tx.query<{ id: number; concurrency_key: string | null }>(`SELECT j.id::int AS id, j.concurrency_key FROM intel_jobs j JOIN job_types t ON t.type = j.type
-      WHERE j.status = 'queued' AND j.run_after <= now() AND t.enabled AND j.type = ANY($1::text[])
+      WHERE j.status = 'queued' AND j.run_after <= now() AND t.enabled AND j.type = ANY($1::text[]) AND ($2::jsonb IS NULL OR j.payload @> $2::jsonb)
         AND (j.concurrency_key IS NULL OR (SELECT count(*) FROM intel_jobs r WHERE r.status = 'running' AND r.concurrency_key = j.concurrency_key)
           < coalesce((SELECT c.max_running FROM job_concurrency c WHERE c.key = j.concurrency_key), 1))
-      ORDER BY j.priority, j.run_after, j.id LIMIT 20 FOR UPDATE OF j SKIP LOCKED`, [types])).rows;
+      ORDER BY j.priority, j.run_after, j.id LIMIT 20 FOR UPDATE OF j SKIP LOCKED`, [types, o.payload ? JSON.stringify(o.payload) : null])).rows;
     const full = new Set<string>();
     for (const c of cands) {
       if (c.concurrency_key) {
@@ -152,11 +156,12 @@ export async function finishJob(db: Db, job: Pick<ClaimedJob, 'id' | 'claim_toke
  * Records a failure: retried with backoff while attempts remain and the error is not permanent; otherwise the job goes
  * to the dead letter (status failed, dead_at) with the error and its class. Returns null when the lease was lost.
  */
-export async function failJob(db: Db, job: Pick<ClaimedJob, 'id' | 'claim_token' | 'attempts' | 'max_attempts'>, error: unknown, o: { stats?: Record<string, unknown>; permanent?: boolean } = {}): Promise<'retry' | 'dead' | null> {
+export async function failJob(db: Db, job: Pick<ClaimedJob, 'id' | 'claim_token' | 'attempts' | 'max_attempts'>, error: unknown,
+  o: { stats?: Record<string, unknown>; permanent?: boolean; /** a job type's own retry delay (a run that waits for its jobs retries at once: 0) */ backoffMinutes?: number } = {}): Promise<'retry' | 'dead' | null> {
   const msg = String((error as Error)?.message ?? error).slice(0, 1000);
   const permanent = o.permanent ?? !!(error as { permanent?: boolean })?.permanent;
   const retry = !permanent && job.attempts < job.max_attempts;
-  const backoffMin = Math.min(240, 5 * 4 ** Math.max(0, job.attempts - 1));
+  const backoffMin = o.backoffMinutes ?? Math.min(240, 5 * 4 ** Math.max(0, job.attempts - 1));
   const r = await db.query(`UPDATE intel_jobs SET status = $2, locked_until = NULL, claim_token = NULL, error = $3, last_error_class = $6, stats = $4::jsonb,
       run_after = CASE WHEN $2 = 'queued' THEN now() + make_interval(mins => $5) ELSE run_after END,
       finished_at = CASE WHEN $2 = 'failed' THEN now() ELSE NULL END, dead_at = CASE WHEN $2 = 'failed' THEN now() ELSE NULL END

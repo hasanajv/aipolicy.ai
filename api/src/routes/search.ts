@@ -155,7 +155,7 @@ export function searchRoutes(deps: Deps) {
     const hiddenResearch = results.flatMap((r) => r.hidden);
     const countryFacet = !groups.some((g) => g.count) && !country ? [] : (await db.query<any>(`SELECT x.code, c.name, count(*)::int AS n FROM search_documents d
         CROSS JOIN LATERAL unnest(d.countries) AS x(code) LEFT JOIN countries c ON c.code = x.code
-        WHERE ${fuzzy ? FUZZY : HIT} AND ${TYPED} AND NOT (d.doc_type = 'research' AND d.doc_id = ANY($6::text[]))
+        WHERE ${fuzzy ? FUZZY : HIT} AND ${TYPED} AND d.doc_type IN (${SEARCH_TYPES.map((t) => `'${t}'`).join(',')}) AND NOT (d.doc_type = 'research' AND d.doc_id = ANY($6::text[]))
           ${type ? `AND d.doc_type = '${type}'` : ''} ${dataset ? `AND d.dataset = '${dataset}'` : ''}
         GROUP BY 1, 2 ORDER BY 3 DESC, 1 LIMIT 30`, [...params, hiddenResearch])).rows;
     c.header('Cache-Control', 'public, max-age=60');

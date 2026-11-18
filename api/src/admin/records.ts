@@ -23,6 +23,7 @@ import { runReviewSync } from '../jobs/review-sync.js';
 import { runQualityReport } from '../jobs/quality-report.js';
 import { runVerificationSync } from '../jobs/verification-sync.js';
 import { runVersionsSync } from '../jobs/versions-sync.js';
+import { OBSERVATORY_DEFS } from '../modules/datasets/index.js';
 
 const ID: Record<DatasetSubject, RegExp> = {
   intel_records: /^[0-9a-f-]{36}$/, intel_institutions: /^[0-9a-f-]{36}$/, im_cases: /^IM-[0-9A-F]{6,8}$/, algo_systems: /^AR-[0-9A-F]{10}$/,
@@ -76,11 +77,14 @@ export function qualityAdmin(deps: Deps) {
     const a = viewer(c).areas;
     return (Object.keys(AREA_OF) as DatasetSubject[]).filter((t) => a.includes(AREA_OF[t]));
   };
+  /** Observatories (M3.0) whose area the person opens. */
+  const obsTypes = (c: any) => OBSERVATORY_DEFS.filter((d) => viewer(c).areas.includes(d.area));
   app.get('/', async (c) => {
     const types = visibleTypes(c);
     const run = await latestQuality(db);
     const stats = run?.stats ?? {};
-    const datasets = types.map((t) => ({ subject_type: t, label: SUBJECT_LABEL[t], ...(stats[t] ?? {}) }));
+    const datasets: any[] = [...types.map((t) => ({ subject_type: t, label: SUBJECT_LABEL[t], ...(stats[t] ?? {}) })),
+      ...obsTypes(c).map((d) => ({ subject_type: d.recordType, label: `${d.label} (${d.plural})`, ...(stats[d.recordType] ?? {}) }))];
     const licences = stats.licences ? {
       datasets_without_licence: (stats.licences.datasets_without_licence as string[]).filter((d) => datasets.some((x: any) => x.dataset === d)),
       register_sources_without_licence: types.includes('algo_systems') ? stats.licences.register_sources_without_licence : null,
@@ -90,11 +94,11 @@ export function qualityAdmin(deps: Deps) {
   });
   app.get('/issues', async (c) => {
     const types = visibleTypes(c);
-    const subject_types = [...types, ...(types.includes('algo_systems') ? ['algo_sources'] : []), ...(types.length ? ['ds_datasets'] : [])];
+    const subject_types = [...types, ...obsTypes(c).map((d) => d.recordType), ...(types.includes('algo_systems') ? ['algo_sources'] : []), ...(types.length || obsTypes(c).length ? ['ds_datasets'] : [])];
     const q = c.req.query();
     const r = await listIssues(db, { subject_types, dataset: q.dataset, check: q.check, field: q.field, severity: q.severity, page: q.page });
     // A dataset-level licence row is only shown for datasets the person may see.
-    const allowed = new Set(types.map((t) => ({ intel_records: 'law-and-standards', intel_institutions: 'law-and-standards', im_cases: 'incident-map', algo_systems: 'algorithm-register' })[t]));
+    const allowed = new Set([...types.map((t) => ({ intel_records: 'law-and-standards', intel_institutions: 'law-and-standards', im_cases: 'incident-map', algo_systems: 'algorithm-register' })[t]), ...obsTypes(c).map((d) => d.dataset)]);
     return c.json({ ...r, items: r.items.filter((i: any) => i.subject_type !== 'ds_datasets' || allowed.has(i.dataset)) });
   });
   app.post('/run', async (c) => {

@@ -5,7 +5,7 @@
 // that changes a case writes a line to im_history with who did it; every change the public can see on a published
 // case writes a line to im_changes.
 import type { Db } from '../db.js';
-import { TEXT_FIELDS, ARRAY_FIELDS, NUMBER_FIELDS, REQUIRED_FIELDS, FIELD_LABELS, LEGAL_STATUSES, FEED_SEEDS, DEFAULT_SETTINGS, statusGroupOf, positionRequired, labelOf, type IncidentSettings } from './constants.js';
+import { TEXT_FIELDS, ARRAY_FIELDS, NUMBER_FIELDS, REQUIRED_FIELDS, FIELD_LABELS, LEGAL_STATUSES, FEED_SEEDS, DEFAULT_SETTINGS, DEFAULT_REVIEW_MONTHS, statusGroupOf, positionRequired, labelOf, type IncidentSettings, type ReviewMonths } from './constants.js';
 import { words, type CaseEvent, type CaseSource } from './validate.js';
 import { recordVersion } from '../modules/publishing/versions.js';
 
@@ -213,12 +213,17 @@ export async function moveCase(db: Db, id: string, to: 'unpublished' | 'rejected
 export async function incidentSettings(db: Db): Promise<IncidentSettings> {
   const v = (await db.query<{ value: any }>(`SELECT value FROM settings WHERE key = 'incidents.settings'`)).rows[0]?.value ?? {};
   const kw = Array.isArray(v.keywords) ? v.keywords.filter((k: unknown) => typeof k === 'string' && k.trim()).map((k: string) => k.trim().slice(0, 80)).slice(0, 400) : null;
+  const months = (x: unknown, d: number) => (Number.isInteger(x) && (x as number) >= 1 && (x as number) <= 120 ? (x as number) : d);
+  const rm = v.reviewMonths && typeof v.reviewMonths === 'object' ? v.reviewMonths : {};
   return { keywords: kw?.length ? kw : DEFAULT_SETTINGS.keywords, statusReviewMonths: Number.isInteger(v.statusReviewMonths) && v.statusReviewMonths >= 1 && v.statusReviewMonths <= 60 ? v.statusReviewMonths : DEFAULT_SETTINGS.statusReviewMonths,
-    linkGapMs: DEFAULT_SETTINGS.linkGapMs };
+    linkGapMs: DEFAULT_SETTINGS.linkGapMs,
+    reviewMonths: Object.fromEntries(Object.entries(DEFAULT_REVIEW_MONTHS).map(([k, d]) => [k, months(rm[k], d)])) as ReviewMonths,
+    duplicateWindowDays: Number.isInteger(v.duplicateWindowDays) && v.duplicateWindowDays >= 1 && v.duplicateWindowDays <= 3650 ? v.duplicateWindowDays : DEFAULT_SETTINGS.duplicateWindowDays };
 }
-export async function setIncidentSettings(db: Db, patch: Partial<Pick<IncidentSettings, 'keywords' | 'statusReviewMonths'>>, by: string) {
+export async function setIncidentSettings(db: Db, patch: Partial<Pick<IncidentSettings, 'keywords' | 'statusReviewMonths' | 'duplicateWindowDays'>> & { reviewMonths?: Partial<ReviewMonths> }, by: string) {
   const cur = await incidentSettings(db);
-  const next = { keywords: patch.keywords ?? cur.keywords, statusReviewMonths: patch.statusReviewMonths ?? cur.statusReviewMonths };
+  const next = { keywords: patch.keywords ?? cur.keywords, statusReviewMonths: patch.statusReviewMonths ?? cur.statusReviewMonths,
+    reviewMonths: { ...cur.reviewMonths, ...(patch.reviewMonths ?? {}) }, duplicateWindowDays: patch.duplicateWindowDays ?? cur.duplicateWindowDays };
   await db.query(`INSERT INTO settings (key, value, updated_by, updated_at) VALUES ('incidents.settings', $1::jsonb, $2, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()`, [JSON.stringify(next), by]);
   return incidentSettings(db);
 }

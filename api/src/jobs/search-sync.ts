@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
 import { syncSearch } from '../modules/search/sync.js';
+import '../modules/datasets/index.js';   // the observatories (M3.0) register their record types
 
 export const runSearchSync = (db: Db, by = 'search-sync') => syncSearch(db, by);
 

@@ -56,7 +56,12 @@ export function algorithmsAdmin(deps: Deps) {
   app.get('/runs/:id', async (c) => {
     if (!/^\d{1,12}$/.test(c.req.param('id'))) return c.json({ error: 'not_found' }, 404);
     const r = (await db.query<RunRow>(`SELECT ${RUN} FROM algo_runs WHERE id = $1`, [Number(c.req.param('id'))])).rows[0];
-    return r ? c.json(shape(r, true)) : c.json({ error: 'not_found' }, 404);
+    if (!r) return c.json({ error: 'not_found' }, 404);
+    // M4.5: the run's per-source queue jobs (one download each), as the automation centre shows them.
+    const jobs = (await db.query<any>(`SELECT f.adapter, f.source_ids, f.status AS download, f.error, f.attempts, f.fetched_at, jsonb_array_length(f.documents)::int AS documents,
+        j.id::int AS job_id, j.status AS job_status, j.attempts AS job_attempts, j.dead_at IS NOT NULL AS dead, j.last_error_class
+      FROM algo_refresh_fetches f LEFT JOIN intel_jobs j ON j.id = f.job_id WHERE f.run_id = $1 ORDER BY f.run_key DESC, f.position`, [r.id])).rows;
+    return c.json({ ...shape(r, true), jobs: jobs.map((j) => ({ ...j, fetched_at: j.fetched_at ? new Date(j.fetched_at).toISOString() : null })) });
   });
 
   // "Run refresh now": queued for the worker, never run here.

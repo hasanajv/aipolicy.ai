@@ -21,7 +21,7 @@ import type { Db } from '../db.js';
 import type { Ai } from '../ai/llm.js';
 import type { Fetcher } from '../news/ingest.js';
 import { parseFeed, canonicalUrl, stripHtml } from '../news/ingest.js';
-import { publicHttpUrl, createHttpClient, userAgentFor, HttpError } from '../core/http.js';
+import { publicHttpUrl, createHttpClient, userAgentFor, HttpError, type HttpResult } from '../core/http.js';
 import { links as pageLinks } from '../intel/fetch.js';
 import { storageRoot } from '../intel/archive.js';
 import { readAiControl } from '../ai/control.js';
@@ -30,6 +30,10 @@ import { withJobLock } from '../job-lock.js';
 import { NetworkTracker, networkFailure, networkNote, type NetworkKind } from '../net-health.js';
 import { PUBLISHED, incidentSettings, ensureFeeds, addHistory, iso } from './store.js';
 import { buildWorkbook, exportRows, workbookName } from './workbook.js';
+import { runOwnJobs } from '../modules/jobs/registry.js';
+import { jobLog } from '../modules/jobs/queue.js';
+import { refreshReviewSchedule } from './review.js';
+import { INCIDENT_FEED, INCIDENT_FEED_TYPE, INCIDENT_LINKS, INCIDENT_LINKS_TYPE, runKeyOf, type IncidentJobDeps } from './monthly-jobs.js';
 
 export const INCIDENTS_JOB = 'incidents-monthly';
 /** Length of the job lock in minutes. A run that takes longer keeps it alive (job-lock.ts heartbeat). */
@@ -45,7 +49,7 @@ export interface FeedResult { feed_id: string; name: string; status: 'ok' | 'fai
 export interface RunResult {
   run_id: number | null; dry_run: boolean; status: 'completed' | 'partial' | 'failed'; started_at: string; finished_at: string;
   totals: { feeds: number; feeds_ok: number; feeds_failed: number; items_read: number; items_matched: number; candidates_new: number; candidates_waiting: number; links_checked: number; links_ok: number; links_broken: number; links_unknown: number;
-    cases_dead_primary_source: number; status_review_due: number; published_cases: number; files: number; ai: string };
+    cases_dead_primary_source: number; status_review_due: number; published_cases: number; files: number; ai: string; review_overdue?: number };
   feeds: FeedResult[]; candidates: { title: string; url: string; publisher: string | null; matched_keywords: string[] }[]; broken: { case_id: string; url: string; note: string; primary: boolean }[];
   log: { at: string; level: 'info' | 'warn' | 'error'; message: string }[];
   /** Set when the run stopped because it could not reach a large share of the hosts (net-health.ts): "network: …". */
@@ -69,10 +73,15 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
     network,
     /** GET a page or feed as text. Throws with a plain reason. */
     async text(url: string, accept = '*/*', maxBytes = 6 * 1024 * 1024): Promise<{ body: string; contentType: string }> {
+      const r = await this.get(url, accept, maxBytes);
+      return { body: r.body.toString('utf8'), contentType: r.contentType ?? '' };
+    },
+    /** The same GET with the full result (HTTP metadata, for the document store). Throws with a plain reason. */
+    async get(url: string, accept = '*/*', maxBytes = 6 * 1024 * 1024): Promise<HttpResult> {
       try {
         const r = await client.request(url, { accept, maxBytes, timeoutMs: 45_000 });
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return { body: r.body.toString('utf8'), contentType: r.contentType ?? '' };
+        if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status });
+        return r;
       } catch (e) {
         if (!(e instanceof HttpError)) throw e;
         if (e.kind === 'refused' && !e.cause) throw new Error('not a public http(s) address');
@@ -199,6 +208,34 @@ async function intake(db: Db, client: ReturnType<typeof politeClient>, deps: Inc
   return { results, fresh };
 }
 
+/**
+ * The intake on the shared queue (M4.6): one job per enabled feed (monthly-jobs.ts INCIDENT_FEED), worked by this run;
+ * the feeds' results are read back in the feeds' order. Each job's network observations join the run's circuit breaker.
+ */
+async function intakeQueued(db: Db, client: ReturnType<typeof politeClient>, deps: IncidentDeps, o: { runKey: string; runId: number | null; period: string }, note: (l: 'info' | 'warn' | 'error', m: string) => void) {
+  const feeds = (await db.query<any>(`SELECT * FROM im_feeds WHERE enabled ORDER BY position, id`)).rows;
+  const items: { id: number; feed: any }[] = [];
+  for (const [position, f] of feeds.entries()) {
+    const id = (await db.query<{ id: number }>(`INSERT INTO im_run_items (run_key, run_id, period, kind, item, position) VALUES ($1,$2,$3,'feed',$4,$5)
+      ON CONFLICT (run_key, kind, item) DO UPDATE SET position = EXCLUDED.position RETURNING id::int AS id`, [o.runKey, o.runId, o.period, f.id, position])).rows[0]!.id;
+    const job = await INCIDENT_FEED.enqueue(db, { item_id: id, run_key: o.runKey }, { idempotencyKey: `incident-feed:${o.period}:${f.id}:${o.runKey}`, sourceRegistryId: f.registry_id ?? null, requestedBy: 'incident map monthly check' });
+    if (job.id) await db.query(`UPDATE im_run_items SET job_id = coalesce(job_id, $2) WHERE id = $1`, [id, job.id]);
+    items.push({ id, feed: f });
+  }
+  await runOwnJobs(db, deps satisfies IncidentJobDeps, [INCIDENT_FEED_TYPE], { run_key: o.runKey });
+  const results: FeedResult[] = [], fresh: RunResult['candidates'] = [];
+  for (const { id, feed } of items) {
+    const it = (await db.query<any>(`SELECT status, result, network, error FROM im_run_items WHERE id = $1`, [id])).rows[0];
+    client.network.absorb(it.network);
+    const r: FeedResult = it.result?.feed ?? { feed_id: feed.id, name: feed.name, status: 'failed', error: it.error ?? 'the feed was not read (its job is still waiting)', items: 0, matched: 0, new_candidates: 0, already_known: 0 };
+    results.push(r);
+    fresh.push(...(it.result?.candidates ?? []));
+    if (r.status === 'ok') note('info', `feed ${r.feed_id}: ${r.items} items read, ${r.matched} match the keywords, ${r.new_candidates} new candidates`);
+    else note('error', `feed ${r.feed_id}: ${r.error}`);
+  }
+  return { results, fresh };
+}
+
 // ---------------------------------------------------------------- (b) link health
 /**
  * Which sources the monthly check opens: every source of a PUBLISHED case, and, for cases that are not public yet
@@ -210,7 +247,7 @@ const writeCheck = (db: Db, sourceId: number, at: Date, res: { ok: boolean | nul
   db.query(`UPDATE im_sources SET last_checked = $2, http_status = coalesce($3, http_status), ok = $4, check_note = $5 WHERE id = $1`, [sourceId, at.toISOString(), res.status, res.ok, res.note]);
 const DEAD_FIRST = `coalesce((SELECT s.ok = false FROM im_sources s WHERE s.case_id = c.id ORDER BY s.position LIMIT 1), false)`;
 
-async function linkHealth(db: Db, client: ReturnType<typeof politeClient>, deps: IncidentDeps, o: { dryRun: boolean }, note: (l: 'info' | 'warn' | 'error', m: string) => void) {
+async function linkHealth(db: Db, client: ReturnType<typeof politeClient>, deps: IncidentDeps, o: { dryRun: boolean; queue?: { runKey: string; runId: number | null; period: string } }, note: (l: 'info' | 'warn' | 'error', m: string) => void) {
   const rows = (await db.query<any>(`SELECT s.id::int AS id, s.case_id, s.position, s.url, s.ok, c.state FROM im_sources s JOIN im_cases c ON c.id = s.case_id WHERE ${LINK_SCOPE} ORDER BY s.url, s.case_id`)).rows;
   const byUrl = new Map<string, any[]>();
   for (const r of rows) byUrl.set(r.url, [...(byUrl.get(r.url) ?? []), r]);
@@ -221,8 +258,9 @@ async function linkHealth(db: Db, client: ReturnType<typeof politeClient>, deps:
   // First every address is opened; only then is anything written. A run that could not reach a large share of the
   // hosts is a network outage (DNS down, no route): it writes nothing at all and keeps the previous statuses (QA F2).
   const results: { url: string; res: Awaited<ReturnType<typeof client.check>> }[] = [];
+  const verdicts = o.queue ? await linksQueued(db, client, deps, urls, o.queue) : null;
   for (const url of urls) {
-    const res = await client.check(url);
+    const res = verdicts ? verdicts.get(url) ?? { ok: null, status: null, note: 'not checked in this run (its job did not finish)' } : await client.check(url);
     results.push({ url, res });
     if (res.ok === true) ok++; else if (res.ok === false) broken++; else unknown++;
     if (res.network) unreachable++;
@@ -255,6 +293,32 @@ async function linkHealth(db: Db, client: ReturnType<typeof politeClient>, deps:
 }
 
 /**
+ * The link check on the shared queue (M4.6): one job per host (monthly-jobs.ts INCIDENT_LINKS), worked by this run.
+ * The jobs only open the addresses; the verdicts come back here, so the run still writes nothing before it has seen
+ * every host (and nothing at all when the network circuit breaker trips).
+ */
+async function linksQueued(db: Db, client: ReturnType<typeof politeClient>, deps: IncidentDeps, urls: string[], o: { runKey: string; runId: number | null; period: string }) {
+  const byHost = new Map<string, string[]>();
+  for (const u of urls) { let h = ''; try { h = new URL(u).host.toLowerCase(); } catch { /* checked as "not a public address" */ } byHost.set(h, [...(byHost.get(h) ?? []), u]); }
+  const items: number[] = [];
+  for (const [position, [host, list]] of [...byHost.entries()].entries()) {
+    const id = (await db.query<{ id: number }>(`INSERT INTO im_run_items (run_key, run_id, period, kind, item, position, input) VALUES ($1,$2,$3,'links',$4,$5,$6::jsonb)
+      ON CONFLICT (run_key, kind, item) DO UPDATE SET position = EXCLUDED.position RETURNING id::int AS id`, [o.runKey, o.runId, o.period, host || '(no host)', position, JSON.stringify({ urls: list })])).rows[0]!.id;
+    const job = await INCIDENT_LINKS.enqueue(db, { item_id: id, run_key: o.runKey }, { idempotencyKey: `incident-links:${o.period}:${host || '-'}:${o.runKey}`, concurrencyKey: host ? `host:${host}` : null, requestedBy: 'incident map monthly check' });
+    if (job.id) await db.query(`UPDATE im_run_items SET job_id = coalesce(job_id, $2) WHERE id = $1`, [id, job.id]);
+    items.push(id);
+  }
+  await runOwnJobs(db, deps satisfies IncidentJobDeps, [INCIDENT_LINKS_TYPE], { run_key: o.runKey });
+  const verdicts = new Map<string, Awaited<ReturnType<typeof client.check>>>();
+  for (const id of items) {
+    const it = (await db.query<any>(`SELECT result, network FROM im_run_items WHERE id = $1`, [id])).rows[0];
+    client.network.absorb(it.network);
+    for (const [u, v] of Object.entries(it.result ?? {})) verdicts.set(u, v as Awaited<ReturnType<typeof client.check>>);
+  }
+  return verdicts;
+}
+
+/**
  * "Check links now" on one case (admin panel): opens every source of the case once, politely and with the same
  * safety rules as the monthly check (public addresses only, robots.txt, one attempt each, a time budget), and records
  * the result. It changes nothing else about the case. Sources not reached within the budget stay as they were.
@@ -271,6 +335,7 @@ export async function checkCaseLinks(db: Db, caseId: string, deps: IncidentDeps 
     results.push({ url: s.url, ...res, checked: true });
   }
   await db.query(`UPDATE im_cases c SET dead_primary_source = ${DEAD_FIRST} WHERE c.id = $1`, [caseId]);
+  await refreshReviewSchedule(db, { caseId, history: false });   // its "last checked" date (M2.1)
   const n = (v: boolean | null) => results.filter((r) => r.checked && r.ok === v).length;
   await addHistory(db, caseId, by, 'link_check', [], `Links checked by hand: ${n(true)} open, ${n(false)} do not open, ${n(null)} could not be judged${results.some((r) => !r.checked) ? `, ${results.filter((r) => !r.checked).length} not reached` : ''}.`);
   return { checked: results.filter((r) => r.checked).length, ok: n(true), broken: n(false), unknown: n(null), results };
@@ -342,20 +407,28 @@ export async function runMonthly(db: Db, deps: IncidentDeps = {}, o: { dryRun?: 
     if (networkError) { note('warn', `${name}: not run, because the run could not reach the network`); return; }
     try { await fn(); } catch (e) { failedSteps++; note('error', `${name}: ${(e as Error).message}`); }
   };
+  // Since M4.6 the reading is done by queue jobs of this run (monthly-jobs.ts); a dry run writes nothing and reads in place.
+  const queue = dryRun ? null : { runKey: await runKeyOf(db, o.runId), runId: o.runId ?? null, period: periodOf(started) };
   await step('intake', async () => {
-    const r = await intake(db, client, deps, { dryRun, runId: o.runId ?? null }, note);
+    const r = queue ? await intakeQueued(db, client, deps, queue, note) : await intake(db, client, deps, { dryRun, runId: o.runId ?? null }, note);
     feeds = r.results; candidates = r.fresh;
     t.feeds = feeds.length; t.feeds_ok = feeds.filter((f) => f.status === 'ok').length; t.feeds_failed = t.feeds - t.feeds_ok;
     t.items_read = feeds.reduce((n, f) => n + f.items, 0); t.items_matched = feeds.reduce((n, f) => n + f.matched, 0); t.candidates_new = candidates.length;
   });
   await step('links', async () => {
-    const r = await linkHealth(db, client, deps, { dryRun }, note);
+    const r = await linkHealth(db, client, deps, { dryRun, queue: queue ?? undefined }, note);
     t.links_checked = r.checked; t.links_ok = r.ok; t.links_broken = r.broken; t.links_unknown = r.unknown; t.cases_dead_primary_source = r.dead; broken = r.brokenList;
     if (r.networkError) networkError = r.networkError;
   });
   await step('status', async () => {
     t.status_review_due = await flagStatusReviews(db, started, settings.statusReviewMonths, dryRun);
     note('info', `status: ${t.status_review_due} alleged or pending cases have a legal status older than ${settings.statusReviewMonths} months`);
+    // M2.1: the periodic review dates of every case (and the last link check), and the published cases now overdue.
+    if (!dryRun) {
+      const rv = await refreshReviewSchedule(db, { now: started });
+      t.review_overdue = rv.overdue;
+      note('info', `review: ${rv.overdue} published cases are past their next review date${rv.newly_overdue ? ` (${rv.newly_overdue} new)` : ''}`);
+    }
   });
   t.ai = await aiHook(db, deps);
   t.published_cases = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM im_cases c WHERE ${PUBLISHED}`)).rows[0]!.n;
@@ -428,6 +501,19 @@ export function incidentsDue(now: Date, s: MonthlySettings): string | null {
   return t ? periodOf(t) : null;
 }
 const dayOf = (d: Date) => d.toISOString().slice(0, 10);
+/**
+ * A feed or link job retried from the dead letter (automation centre) after its run has finished has no run to report
+ * to: a new check is queued instead (like "Run now"), and the retried job is closed with a note.
+ */
+export async function adoptRetried(db: Db): Promise<number | null> {
+  const jobs = (await db.query<{ id: number }>(`SELECT j.id::int AS id FROM intel_jobs j JOIN im_run_items i ON i.id = (j.payload->>'item_id')::bigint LEFT JOIN im_runs r ON r.id = i.run_id
+    WHERE j.type = ANY($1::text[]) AND j.status = 'queued' AND (r.id IS NULL OR r.status NOT IN ('queued','running'))`, [[INCIDENT_FEED_TYPE, INCIDENT_LINKS_TYPE]])).rows;
+  if (!jobs.length) return null;
+  const q = await queueRun(db, { by: 'dead-letter retry (automation centre)', trigger: 'manual' });
+  await db.query(`UPDATE intel_jobs SET status = 'cancelled', finished_at = now(), locked_until = NULL, claim_token = NULL WHERE id = ANY($1::bigint[]) AND status = 'queued'`, [jobs.map((j) => j.id)]);
+  for (const j of jobs) await jobLog(db, j.id, 'info', `Retried after its run had finished: carried out by check run ${q.run.id}`);
+  return q.run.id;
+}
 /** The worker job (every minute, under its own lock): queue this month's check once, then carry out whatever is waiting. */
 export async function incidentsJob(db: Db, deps: IncidentDeps = {}, o: { force?: boolean } = {}) {
   const now = nowOf(deps);
@@ -437,6 +523,9 @@ export async function incidentsJob(db: Db, deps: IncidentDeps = {}, o: { force?:
     finished_at = CASE WHEN coalesce((stats->>'attempts')::int, 0) >= 3 THEN now() ELSE finished_at END,
     error = CASE WHEN coalesce((stats->>'attempts')::int, 0) >= 3 THEN 'interrupted three times' ELSE error END
     WHERE status = 'running' AND (started_at IS NULL OR started_at < now() - make_interval(mins => $1))`, [INCIDENTS_LOCK_MINUTES]);
+  await adoptRetried(db);
+  // M2.1: keep every case's next review date and "overdue" flag current (only changed rows are written).
+  await refreshReviewSchedule(db, { now }).catch((e) => console.error('[incidents] review schedule:', (e as Error).message));
   let queued: number | null = null, retried: number | null = null;
   const period = o.force ? periodOf(now) : incidentsDue(now, await monthlySettings(db));
   if (period) {

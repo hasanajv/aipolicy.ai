@@ -28,6 +28,8 @@ import { healthHandler } from './health.js';
 import { searchRoutes } from './routes/search.js';
 import { datasetRoutes } from './routes/datasets.js';
 import { sourceRoutes } from './routes/sources.js';
+import { observatoryRoutes } from './routes/observatory.js';
+import { OBSERVATORY_DEFS } from './modules/datasets/index.js';
 import { adminApi } from './admin/routes.js';
 import { adminUi } from './admin/static.js';
 import type { Fetcher } from './news/ingest.js';
@@ -81,7 +83,8 @@ export function createApp(deps: Deps) {
   // One exception to the small-body rule: ethics-approval documents of a study (M7.1, admin/lab-gates.ts), up to 10 MB.
   const adminBody = bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
   const ethicsUpload = bodyLimit({ maxSize: 10 * 1024 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
-  app.use('/admin/api/*', (c, next) => (c.req.method === 'POST' && /^\/admin\/api\/experiments\/[0-9a-f-]{36}\/ethics\/\d+\/documents$/i.test(c.req.path) ? ethicsUpload : adminBody)(c, next));
+  // M2.3: a document uploaded to the Incident Map intake (admin/incidents.ts /candidates/upload), up to 10 MB as well.
+  app.use('/admin/api/*', (c, next) => (c.req.method === 'POST' && (/^\/admin\/api\/experiments\/[0-9a-f-]{36}\/ethics\/\d+\/documents$/i.test(c.req.path) || c.req.path === '/admin/api/incidents/candidates/upload') ? ethicsUpload : adminBody)(c, next));
   app.route('/admin/api', adminApi(deps));
   if (deps.cfg.adminUiDir) app.route('/admin', adminUi(deps.cfg.adminUiDir));
 
@@ -107,6 +110,8 @@ export function createApp(deps: Deps) {
   app.route('/v1/search', searchRoutes(deps));
   app.route('/v1/datasets', datasetRoutes(deps));     // dataset metadata (M1.4)
   app.route('/v1/sources', sourceRoutes(deps));       // central source registry, public fields only (M1.5)
+  // Observatories on the shared scaffold (M3.0): published records only; 404 while a dataset is planned.
+  for (const d of OBSERVATORY_DEFS) app.route(d.apiPath, observatoryRoutes(deps, d));
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {

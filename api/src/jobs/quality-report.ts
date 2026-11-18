@@ -10,6 +10,8 @@ import type { RecordSpec, Vocab } from '../modules/quality/validate.js';
 import { KINDS, SUBTYPES, INSTITUTION_TYPES, statusesFor, type Kind } from '../intel/taxonomy.js';
 import { SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, LEGAL_STATUSES, EVIDENCE_GRADES } from '../incidents/constants.js';
 import { ENUMS as REGISTER_ENUMS } from '../algorithms/merge.js';
+import '../modules/datasets/index.js';
+import { observatoryQuality } from '../modules/observatory/quality.js';
 
 /** The dataset's field rules with its controlled vocabularies added (a vocabulary for a field without a rule adds one). */
 function withVocab(base: RecordSpec, vocab: Record<string, Vocab>): RecordSpec {
@@ -37,7 +39,7 @@ export const QUALITY_SPECS: QualitySpecs = {
   },
 };
 
-export const runQualityReport = (db: Db, by = 'quality-report') => runQuality(db, QUALITY_SPECS, by);
+export const runQualityReport = (db: Db, by = 'quality-report') => runQuality(db, QUALITY_SPECS, by, new Date(), observatoryQuality());
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const { openDb } = await import('../open-db.js');

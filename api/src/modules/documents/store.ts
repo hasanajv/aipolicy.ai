@@ -72,6 +72,12 @@ export interface StoreInput {
   url: string; retrieval: Retrieval; connector: string; retrievedBy: string;
   source?: (StorageSource & { id: string; name?: string | null; institution?: string | null }) | null;
   attemptId?: number | null; title?: string | null; tabular?: TabularOptions; root?: string;
+  /** A person's decision for this one document instead of the source's licence rule (M2.3: a document uploaded by a
+   *  member of staff, or a submitted address whose terms the submitter confirmed), with the reason kept on the version. */
+  policy?: { policy: StoragePolicy; basis: string };
+  /** New documents only: 'restricted' for material a person uploaded (not a public source copy). */
+  storageClass?: 'public_source' | 'restricted';
+  collectionMethod?: 'connector' | 'manual';
 }
 export interface StoreResult {
   documentId: string; versionId: number | null; versionNo: number | null; created: boolean; changed: boolean; notModified: boolean;
@@ -84,14 +90,14 @@ export interface StoreResult {
  */
 export async function storeDocument(db: Db, i: StoreInput): Promise<StoreResult> {
   const r = i.retrieval;
-  const { policy, basis } = storagePolicy(i.source);
+  const { policy, basis } = i.policy ?? storagePolicy(i.source);
   const root = i.root ?? storageRoot();
   const doc = (await db.query<{ id: string; current_checksum: string | null; content_versions: number; inserted: boolean }>(
-    `INSERT INTO doc_documents (url, url_key, title, publisher, licence, source_id, collection_method, retrieval_state, first_seen_at)
-     VALUES (split_part(btrim($1), '#', 1), aip_url_key($1), $2, $3, $4, $5, 'connector', 'retrieved', $6)
+    `INSERT INTO doc_documents (url, url_key, title, publisher, licence, source_id, collection_method, retrieval_state, first_seen_at, storage_class)
+     VALUES (split_part(btrim($1), '#', 1), aip_url_key($1), $2, $3, $4, $5, $7, 'retrieved', $6, $8)
      ON CONFLICT (url_key) DO UPDATE SET source_id = coalesce(doc_documents.source_id, EXCLUDED.source_id), licence = coalesce(doc_documents.licence, EXCLUDED.licence)
      RETURNING id::text, current_checksum, content_versions, (xmax = 0) AS inserted`,
-    [i.url, i.title ?? null, i.source?.institution ?? i.source?.name ?? null, i.source?.licence ?? null, i.source?.id ?? null, r.retrievedAt.toISOString()])).rows[0]!;
+    [i.url, i.title ?? null, i.source?.institution ?? i.source?.name ?? null, i.source?.licence ?? null, i.source?.id ?? null, r.retrievedAt.toISOString(), i.collectionMethod ?? 'connector', i.storageClass ?? 'public_source'])).rows[0]!;
   const base = { documentId: doc.id, created: !!doc.inserted, policy, basis };
   const touch = () => db.query(`UPDATE doc_documents SET last_retrieved_at = $2, updated_at = now() WHERE id = $1`, [doc.id, r.retrievedAt.toISOString()]);
   if (r.notModified || r.status === 304) {

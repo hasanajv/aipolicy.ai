@@ -1,0 +1,53 @@
+{
+  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.4 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "common": {
+    "titleSuffix": "AI Enforcement & Litigation Tracker — aipolicy",
+    "name": "AI Enforcement & Litigation Tracker",
+    "inDevelopment": "In development",
+    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
+    "devNote": "The tracker is in development. It lists only actions that a person has checked against their official sources and published. It is not a complete list.",
+    "methodologyLink": "How the tracker is built",
+    "notAFinding": "Not decided. An investigation or a complaint is not a finding of wrongdoing.",
+    "settledNote": "Settled. A settlement is not a finding of wrongdoing.",
+    "offline": "The tracker could not be loaded. Please try again later.",
+    "empty": "No action has been published yet. Records appear here once a person has checked them against their official sources."
+  },
+  "explorer": {
+    "pageTitle": "AI Enforcement & Litigation Tracker — aipolicy",
+    "title": "AI Enforcement & Litigation Tracker",
+    "lede": "Investigations, complaints, decisions, sanctions and appeals by courts, regulators and data protection authorities concerning AI systems — each with its official source and its procedural status.",
+    "description": "Regulatory enforcement and court cases concerning AI systems, with official sources and procedural status. In development.",
+    "searchLabel": "Search the tracker",
+    "searchPlaceholder": "Authority, organisation, system or law",
+    "filters": { "status": "Procedural status", "finding": "Finding", "type": "Type of action", "country": "Country", "all": "All" },
+    "columns": { "action": "Action", "status": "Status", "authority": "Authority or court", "country": "Country", "date": "Date" },
+    "count": "{n} published actions",
+    "download": "Download (CSV, Excel) — free reader account",
+    "standingNote": "Every action shows how far it has got. An investigation, a complaint or a preliminary finding is not a decision; a settlement is not a finding of wrongdoing; an overturned decision no longer stands."
+  },
+  "record": {
+    "title": "Enforcement action",
+    "lede": "One action, with its procedural status, its official sources and its history.",
+    "fields": {
+      "authority": "Authority or court", "respondent": "Respondent", "system": "AI system", "framework": "Legal framework", "alleged": "Alleged violation", "opened": "Opened", "decided": "Decided",
+      "status": "Procedural status", "statusAsOf": "Status as of", "finding": "Finding", "outcome": "Outcome", "sanction": "Sanction or measure", "remedy": "Remedy", "appeal": "Appeal", "final": "Final status",
+      "decision": "Official decision", "reference": "Case or decision number", "position": "Position of the respondent"
+    },
+    "sources": "Sources", "official": "Official source", "steps": "Procedural steps", "related": "Related records", "changes": "Changes to this record",
+    "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
+  },
+  "methodology": {
+    "pageTitle": "Methodology — AI Enforcement & Litigation Tracker — aipolicy",
+    "title": "How the tracker is built",
+    "lede": "What one record is, where the records come from, how they are checked, and what the statuses mean.",
+    "sections": [
+      { "h": "What it is", "p": "A record of formal legal actions concerning AI systems: investigations, complaints and lawsuits, preliminary findings, decisions and judgments, appeals, settlements and closures, by courts, tribunals, regulators, data protection authorities, equality bodies, and competition and consumer authorities. One record is one action against one respondent." },
+      { "h": "An investigation is never a finding", "p": "Each record has two separate fields. The procedural status says how far the matter has got. The finding says what a deciding body found. Where no body has decided — an investigation, a complaint, a settlement, a closure without a finding, or a decision that was overturned — the finding is “No finding”." },
+      { "h": "Where the records come from", "p": "From the official publications of authorities and courts: decisions, judgments, filings, registers and press releases, read through their free public pages and feeds. Some records start from cases on the AI Incident Map that are legal actions; the two are linked, not merged. Paid databases are not used." },
+      { "h": "How a record is checked", "p": "Every record is checked by a person against its official sources before it is published. Nothing is published automatically. While a matter is not final, the record gives the respondent's position, or says that no public statement was found." },
+      { "h": "Sanctions", "p": "An amount is shown as a sanction only where an authority or a court decided it, or a settlement was paid. A proposed or annulled amount is told in the outcome text." },
+      { "h": "What it is not", "p": "It is not a complete list: it contains the actions we could trace to official sources we opened and read. A country with more records is not necessarily a country with more enforcement; it may publish more of its decisions." },
+      { "h": "Licence and citation", "p": "aipolicy's own work in the tracker (summaries, classifications, structure and codebook) is available under CC BY 4.0. Decisions, judgments and other official texts remain their authors'." }
+    ]
+  }
+}

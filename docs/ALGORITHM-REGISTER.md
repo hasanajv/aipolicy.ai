@@ -211,6 +211,39 @@ flagged, not removed. The build was compared row by row with the Python merge: 9
 - **By hand.** `npm run register:refresh -- --dry-run` (compare only), `-- --source <id>[,<id>]`, `-- --examples` (show sample
   differences). On the server: `docker compose -f deploy/docker-compose.yml exec worker node dist/worker.js register-monthly`.
 
+### On the shared job queue (M4.5, 18 November 2026; migration 070)
+
+The schedule, the run record (`algo_runs`), "Run refresh now", the job lock and every rule above are unchanged; the
+existing refresh tests (`algorithms.test.ts`, `audit-register.test.ts`) pass unchanged. What changed is how the
+downloads are made:
+
+- **One queue job per source.** A run enqueues one `register_source` job per adapter (the US federal inventory's two
+  sources share one download, so one job) in the shared queue (`intel_jobs`, queue `register`, dataset
+  `algorithm-register`), with the idempotency key `register:<period>:<sources>:run-<id>.<retries>`. The run works its
+  own jobs (`runBy: 'owner'`: the shared `queue` worker job never takes them) and waits for them.
+- **Retries and dead letter per source.** A server error (5xx) or a network failure is tried once more at once; any other
+  failure (robots.txt, a refusal, a parse error) is not. After the last attempt the job is in the dead letter with its
+  error and error class; the source fails in the run and **keeps last month's rows**, as before. "Retry" on such a job in
+  the automation centre after its run has finished queues a new refresh of that source (run `requested_by` "dead-letter
+  retry (automation centre)"; the retried job is closed with a note).
+- **Attempts and documents.** Every try is a row in `src_attempts` (with its job) against the source's registry entry
+  (created from `algo_sources` if the hourly sync has not seen it yet). Every downloaded file is recorded through the
+  document store (`doc_documents`/`doc_versions`, HTTP metadata and checksum; a new version only when the checksum
+  changes): a copy is kept only where the source's licence permits (an open licence such as CC0, CC BY, Licence
+  Ouverte, OGL), otherwise metadata and checksum only. The run's own archive under
+  `algorithm-register/<snapshot>/raw/` is kept exactly as before.
+- **Staged, then written.** A job never writes the register: what it downloaded is staged (`algo_refresh_fetches`,
+  `algo_refresh_files`) and the run writes the register only once every download is in — the network circuit breaker
+  (a run that cannot reach a large share of the hosts writes nothing) now adds up the hosts of all the jobs of the run.
+  The half-rows guard, the "found again" guard, re-keying, hidden carry-forward, "a failed source keeps its rows" and
+  "a snapshot only when a source was refreshed" run on the staged rows unchanged. Staged copies are deleted once the
+  run has written and archived them.
+- **Taken up again.** A run taken up after a crash finds its jobs by their keys: a download already staged is not
+  downloaded again, and a source already written by the earlier attempt is reported, not written twice, into the same
+  snapshot. A scheduled run retried the next day (after it failed) gets a new key and downloads afresh.
+- **Admin.** The run page (`GET /admin/api/intel/register/runs/:id`) lists the run's per-source jobs; the automation
+  centre lists the type `register_source` with its runs, retries and dead letter.
+
 ### Sources refreshed automatically (13 sources, 8,408 of 9,821 rows)
 
 Each adapter was run against the live source on 17 November 2026 (dry run against the imported baseline). All rows came back

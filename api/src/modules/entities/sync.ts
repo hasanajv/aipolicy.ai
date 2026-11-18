@@ -20,6 +20,8 @@ import type { Db } from '../../db.js';
 import { extensions } from '../../core/extensions.js';
 import { GROUP, newEntityId, notAName, seededStatus, splitBody, splitNames, trailingAbbreviation, type AliasKind, type EntityType } from './vocab.js';
 
+/** The record types whose mentions this sync derives from their own fields. */
+const SYNC_SUBJECTS = ['algo_systems', 'intel_records', 'im_cases'];
 const require = createRequire(import.meta.url);
 const iso: { isValid(c: string): boolean; alpha2ToAlpha3(c: string): string | undefined; alpha2ToNumeric(c: string): string | undefined } = require('i18n-iso-countries');
 
@@ -185,7 +187,8 @@ export async function syncEntities(outer: Db, actor = 'entities-sync'): Promise<
 
     // ================================================================ mention bookkeeping
     const existing = new Map<string, { id: number; name: string; entity_id: string | null; match: string; gone: boolean }>();
-    for (const m of (await db.query<any>(`SELECT id, subject_type, subject_id, field, ordinal, name, entity_id, match, gone_at FROM ent_mentions`)).rows) {
+    // Only the mentions this sync derives (the observatories keep their own mentions, written by their record functions).
+    for (const m of (await db.query<any>(`SELECT id, subject_type, subject_id, field, ordinal, name, entity_id, match, gone_at FROM ent_mentions WHERE subject_type = ANY($1::text[])`, [SYNC_SUBJECTS])).rows) {
       existing.set(`${m.subject_type}|${m.subject_id}|${m.field}|${m.ordinal}`, { id: Number(m.id), name: m.name, entity_id: m.entity_id, match: m.match, gone: !!m.gone_at });
     }
     const seenMentions = new Set<string>();
@@ -403,7 +406,7 @@ export async function syncEntities(outer: Db, actor = 'entities-sync'): Promise<
     push('countries → entities', countries.length, await one(`SELECT count(*)::int AS n FROM ent_identifiers i JOIN countries c ON c.code = i.value JOIN ent_entities e ON e.id = i.entity_id WHERE i.scheme = 'aipolicy:country'`));
     push('intel_institutions → entities', insts.length, await one(`SELECT count(*)::int AS n FROM ent_entities WHERE dataset_ref LIKE 'institutions:%' AND substr(dataset_ref, 14) IN (SELECT id::text FROM intel_institutions)`));
     push('intel_records (legal) → entities', laws.length, await one(`SELECT count(*)::int AS n FROM ent_entities e JOIN intel_records r ON 'legal:' || r.id::text = e.dataset_ref WHERE r.kind = 'legal' AND r.deleted_at IS NULL AND r.merged_into IS NULL`));
-    const live2 = (await db.query<{ k: string; n: number }>(`SELECT subject_type || '.' || field AS k, count(*)::int AS n FROM ent_mentions WHERE gone_at IS NULL GROUP BY 1`)).rows;
+    const live2 = (await db.query<{ k: string; n: number }>(`SELECT subject_type || '.' || field AS k, count(*)::int AS n FROM ent_mentions WHERE gone_at IS NULL AND subject_type = ANY($1::text[]) GROUP BY 1`, [SYNC_SUBJECTS])).rows;
     for (const k of new Set([...Object.keys(expected), ...live2.map((r) => r.k)])) push(`mentions ${k}`, expected[k] ?? 0, live2.find((r) => r.k === k)?.n ?? 0);
     push('mentions without entity are ambiguous or not a name', 0, await one(`SELECT count(*)::int AS n FROM ent_mentions WHERE entity_id IS NULL AND match NOT IN ('ambiguous','not_a_name') AND gone_at IS NULL`));
     push('every entity not merged has exactly one preferred name', 0, await one(`SELECT count(*)::int AS n FROM ent_entities e WHERE e.status <> 'merged' AND (SELECT count(*) FROM ent_aliases a WHERE a.entity_id = e.id AND a.kind = 'name') <> 1`));

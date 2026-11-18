@@ -41,6 +41,7 @@
 //   review-sync   every 10 min   mirror every review queue into rev_tasks, reconcile the counts (M1.12)
 //   quality-report daily 03:40  data quality report of the four public datasets (M1.14). All four: no network, no AI
 //   search-sync   daily 03:00  public search index (M2.12): entity names after entities-sync, drift; reconcile (jobs/search-sync.ts)
+//   enforcement-collect  daily 05:10  Enforcement & Litigation Tracker: queue its linked sources (candidates only; M3.3)
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
 // (AI & automation). Nothing is ever published or sent without a person's approval.
@@ -79,6 +80,8 @@ import { runReviewSync } from './jobs/review-sync.js';
 import { runQualityReport } from './jobs/quality-report.js';
 import { runSearchSync } from './jobs/search-sync.js';
 import { scheduleDueCollections } from './jobs/collect.js';
+import { scheduleTrackerCollection } from './modules/datasets/enforcement/index.js';
+import './modules/datasets/index.js';
 import { anchorChain, saveVerification } from './modules/audit/chain.js';
 import { storageRoot } from './intel/archive.js';
 import { z } from 'zod';
@@ -245,6 +248,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Source registry: queue the sources added in the registry whose collection is due (generic connectors)', schedule: 'Every 30 minutes (each source at its own frequency; free public sources only; no AI)', due: every(30), minutes: 5,
     run: ({ db }) => scheduleDueCollections(db),
   },
+  'enforcement-collect': {
+    label: 'Enforcement & Litigation Tracker: queue the collection of its linked sources (candidates in review only)', schedule: 'Daily, 05:10 UTC (free public sources only; no AI; nothing is published)', due: dailyAt(5, 10), minutes: 5,
+    run: ({ db }) => scheduleTrackerCollection(db),
+  },
   queue: {
     label: 'Shared job queue: run queued jobs (Run now, registered job types)', schedule: 'Every minute (works the queue for up to 4 minutes; several workers may run it at once)', due: every(1), minutes: 5,
     run: (d) => runRegisteredQueue(d.db, d, { minutes: 4 }),
@@ -287,6 +294,7 @@ export const JOB_META: Record<string, Meta> = {
   'audit-anchor': { area: 'automation', dataset: null }, queue: { area: 'automation', dataset: null }, retention: { area: 'automation', dataset: null },
   'verification-sync': { area: 'datasets', dataset: null }, 'versions-sync': { area: 'datasets', dataset: null }, 'review-sync': { area: 'dashboard', dataset: null }, 'quality-report': { area: 'datasets', dataset: null },
   'search-sync': { area: 'datasets', dataset: null }, 'collect-sources': { area: 'sources', dataset: null },
+  'enforcement-collect': { area: 'observatories', dataset: 'enforcement' },
 };
 
 /** "Run now" from the automation centre: the job is queued and the worker runs it (never in the web request). */

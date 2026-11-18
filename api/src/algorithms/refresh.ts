@@ -22,6 +22,7 @@
 //
 // The worker runs it on the Hub's monthly schedule (settings "intel.monthly"; worker.ts job "register-monthly"); the
 // admin panel can queue a run. One failing source never fails the run; the register's run never touches the Hub's.
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
@@ -37,6 +38,9 @@ import type { Adapter, RawFile } from './adapters/types.js';
 import { ensureWorkbook, storeRegisterFile } from './workbook.js';
 import { NetworkTracker } from '../net-health.js';
 import { recordVersion } from '../modules/publishing/versions.js';
+import { runOwnJobs } from '../modules/jobs/registry.js';
+import { jobLog } from '../modules/jobs/queue.js';
+import { REGISTER_SOURCE, REGISTER_SOURCE_TYPE, stagedOutput, type RegisterJobDeps } from './refresh-jobs.js';
 
 export const REGISTER_JOB = 'register-monthly';
 /** A source that returns fewer than this share of the rows the register holds for it is treated as broken, not as a mass withdrawal. */
@@ -184,16 +188,56 @@ export async function runRefresh(db: Db, deps: RefreshDeps = {}, o: { sources?: 
 
   // Every download first, then the writes. A run that could not reach a large share of the hosts it tried is a network
   // outage (DNS down, no route): it writes nothing at all, not even "failed" on the sources (QA F2).
+  // Since M4.5 each download is a job of the shared queue (refresh-jobs.ts): the run enqueues one per adapter, works
+  // them itself and reads back what each staged. A dry run writes nothing, so it downloads in place as before.
   const network = new NetworkTracker();
-  const fetched: { adapter: Adapter; ids: string[]; counts: Map<string, number>; out?: Awaited<ReturnType<Adapter['run']>>; error?: string }[] = [];
-  for (const adapter of todo) {
-    const ids = adapter.sources.filter((s) => known.has(s) && (!wanted || wanted.has(s)));
+  type Fetched = { adapter: Adapter; ids: string[]; counts: Map<string, number>; out?: Awaited<ReturnType<Adapter['run']>>; error?: string; fetchId?: number; applied?: SourceResult[] };
+  const fetched: Fetched[] = [];
+  const countsOf = async (ids: string[]) => {
     const counts = new Map<string, number>();
     for (const id of ids) counts.set(id, (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems WHERE source_id = $1 AND withdrawn_at IS NULL`, [id])).rows[0]!.n);
-    try {
-      const ctx = createContext({ fetcher: deps.fetcher, now: nowOf(deps), gapMs: deps.gapMs, network, log: (m) => note('info', `${adapter.name}: ${m}`) });
-      fetched.push({ adapter, ids, counts, out: await adapter.run(ctx) });
-    } catch (e) { fetched.push({ adapter, ids, counts, error: (e as Error).message }); }
+    return counts;
+  };
+  const keyOf = (a: Adapter) => Object.entries(adapters).find(([, x]) => x === a)![0];
+  if (dry) {
+    for (const adapter of todo) {
+      const ids = adapter.sources.filter((s) => known.has(s) && (!wanted || wanted.has(s)));
+      const counts = await countsOf(ids);
+      try {
+        const ctx = createContext({ fetcher: deps.fetcher, now: nowOf(deps), gapMs: deps.gapMs, network, log: (m) => note('info', `${adapter.name}: ${m}`) });
+        fetched.push({ adapter, ids, counts, out: await adapter.run(ctx) });
+      } catch (e) { fetched.push({ adapter, ids, counts, error: (e as Error).message }); }
+    }
+  } else {
+    // The run's key: its id and how often a failed scheduled run was tried again (a retry the next day downloads
+    // afresh; a run taken up again after a crash finds what its earlier attempt downloaded). A refresh started outside
+    // a run (command line, tests) gets a key of its own.
+    const runRow = o.runId ? (await db.query<{ snapshot: string | null; retries: number }>(`SELECT snapshot, coalesce((stats->>'retries')::int, 0) AS retries FROM algo_runs WHERE id = $1`, [o.runId])).rows[0] : undefined;
+    const runKey = o.runId ? `run-${o.runId}.${runRow?.retries ?? 0}` : `adhoc-${crypto.randomUUID()}`;
+    if (runRow?.snapshot) snapshot = runRow.snapshot;   // taken up again after it had recorded its snapshot: the same snapshot
+    const period = periodOf(started);
+    const cache: NonNullable<RegisterJobDeps['cache']> = new Map();
+    const staged: { adapter: Adapter; ids: string[]; fetchId: number }[] = [];
+    for (const [position, adapter] of todo.entries()) {
+      const ids = adapter.sources.filter((s) => known.has(s) && (!wanted || wanted.has(s)));
+      const fetchId = (await db.query<{ id: number }>(`INSERT INTO algo_refresh_fetches (run_key, run_id, period, adapter, source_ids, position) VALUES ($1,$2,$3,$4,$5,$6)
+        ON CONFLICT (run_key, adapter) DO UPDATE SET position = EXCLUDED.position RETURNING id::int AS id`, [runKey, o.runId ?? null, period, keyOf(adapter), ids, position])).rows[0]!.id;
+      const regId = (await db.query<{ registry_id: string | null }>(`SELECT registry_id FROM algo_sources WHERE id = $1`, [ids[0]])).rows[0]?.registry_id ?? null;
+      const job = await REGISTER_SOURCE.enqueue(db, { fetch_id: fetchId, run_key: runKey, sources: ids }, { idempotencyKey: `register:${period}:${ids.join('+')}:${runKey}`, sourceRegistryId: regId, requestedBy: o.by ?? 'refresh' });
+      if (job.id) await db.query(`UPDATE algo_refresh_fetches SET job_id = $2 WHERE id = $1 AND job_id IS NULL`, [fetchId, job.id]);
+      staged.push({ adapter, ids, fetchId });
+    }
+    await runOwnJobs(db, { ...deps, cache } satisfies RegisterJobDeps, [REGISTER_SOURCE_TYPE], { run_key: runKey });
+    for (const { adapter, ids, fetchId } of staged) {
+      const f = (await db.query<any>(`SELECT status, error, network, results FROM algo_refresh_fetches WHERE id = $1`, [fetchId])).rows[0];
+      network.absorb(f.network);
+      if (f.status === 'applied' && Array.isArray(f.results)) { fetched.push({ adapter, ids, counts: new Map(), fetchId, applied: f.results }); continue; }
+      const counts = await countsOf(ids);
+      const got = f.status === 'fetched' ? await stagedOutput(db, fetchId, cache) : null;
+      if (got) for (const m of got.logs) note('info', `${adapter.name}: ${m}`);
+      if (got) fetched.push({ adapter, ids, counts, out: got.out, fetchId });
+      else fetched.push({ adapter, ids, counts, fetchId, error: f.status === 'failed' ? f.error ?? 'download failed' : 'the download did not finish (its job is still waiting)' });
+    }
   }
   if (network.tripped()) {
     const message = network.message();
@@ -201,9 +245,15 @@ export async function runRefresh(db: Db, deps: RefreshDeps = {}, o: { sources?: 
     return { run_id: o.runId ?? null, snapshot: null, dry_run: dry, status: 'failed', started_at: started.toISOString(), finished_at: new Date().toISOString(),
       totals: { sources: 0, ok: 0, failed: 0, rows: 0, new: 0, changed: 0, withdrawn: 0, restored: 0, carried_forward: 0 }, sources: [], log, network_error: message };
   }
-  for (const { adapter, ids, counts, out, error } of fetched) {
+  const markApplied = async (fetchId: number | undefined, ids: string[]) => {
+    if (dry || !fetchId) return;
+    await db.query(`UPDATE algo_refresh_fetches SET status = 'applied', applied_at = now(), results = $2::jsonb WHERE id = $1`, [fetchId, JSON.stringify(results.filter((r) => ids.includes(r.source_id)))]);
+  };
+  for (const { adapter, ids, counts, out, error, fetchId, applied } of fetched) {
+    if (applied) { results.push(...applied); note('info', `${ids.join(', ')}: already refreshed by an earlier attempt of this run`); continue; }
     if (!out) {
       for (const id of ids) await failSource(id, error ?? 'download failed', counts.get(id)!);
+      await markApplied(fetchId, ids);
       continue;
     }
     raws.push({ sourceIds: ids, files: out.raw });
@@ -254,6 +304,7 @@ export async function runRefresh(db: Db, deps: RefreshDeps = {}, o: { sources?: 
           [id, at, snap, d.rows, out.entriesInSource?.[id] ?? null, JSON.stringify({ rows: res.rows, new: res.new, changed: res.changed, withdrawn: res.withdrawn, restored: res.restored })]);
       });
     }
+    await markApplied(fetchId, ids);
   }
 
   const ok = results.filter((r) => r.status === 'ok'), failed = results.filter((r) => r.status === 'failed');
@@ -275,6 +326,13 @@ export async function runRefresh(db: Db, deps: RefreshDeps = {}, o: { sources?: 
     const totalRows = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems WHERE withdrawn_at IS NULL`)).rows[0]!.n;
     await db.query(`UPDATE algo_snapshots SET stats = $2::jsonb, data_as_of = $3 WHERE id = $1`, [snapshot, JSON.stringify({ rows: totalRows, new: sum('new'), changed: sum('changed'), withdrawn: sum('withdrawn'),
       restored: sum('restored'), sources_refreshed: ok.length, sources_failed: failed.length, sources_carried_forward: carried, status }), nowOf(deps).toISOString()]);
+  }
+  // Written (or refused by a guard) and archived: the staged copies of this run's downloads are no longer needed (the
+  // document store keeps its own copy where the licence permits). Downloads not applied (a network outage) are kept.
+  const staged = fetched.map((f) => f.fetchId).filter((x): x is number => !!x);
+  if (staged.length) {
+    await db.query(`DELETE FROM algo_refresh_files f USING algo_refresh_fetches x WHERE x.id = f.fetch_id AND x.id = ANY($1::bigint[]) AND x.status = 'applied'`, [staged]);
+    await db.query(`UPDATE algo_refresh_fetches SET output = NULL WHERE id = ANY($1::bigint[]) AND status = 'applied'`, [staged]);
   }
   const result: RefreshResult = { run_id: o.runId ?? null, snapshot, dry_run: !!o.dryRun, status, started_at: started.toISOString(), finished_at: new Date().toISOString(),
     totals: { sources: results.length, ok: ok.length, failed: failed.length, rows: sum('rows'), new: sum('new'), changed: sum('changed'), withdrawn: sum('withdrawn'), restored: sum('restored'), carried_forward: carried },
@@ -330,6 +388,23 @@ export async function executeNextRun(db: Db, deps: RefreshDeps = {}): Promise<Ru
 }
 
 /**
+ * A per-source job retried from the dead letter (automation centre) after its run has finished has no run to report
+ * to: it becomes a new refresh of those sources ("Run refresh now" for them), queued like one asked for in the admin
+ * panel, and the retried job is closed with a note. Nothing happens while a run is open (it is picked up later).
+ */
+export async function adoptRetried(db: Db): Promise<number | null> {
+  const jobs = (await db.query<{ id: number; sources: string[] }>(`SELECT j.id::int AS id, f.source_ids AS sources FROM intel_jobs j
+      JOIN algo_refresh_fetches f ON f.id = (j.payload->>'fetch_id')::bigint LEFT JOIN algo_runs r ON r.id = f.run_id
+    WHERE j.type = $1 AND j.status = 'queued' AND (r.id IS NULL OR r.status NOT IN ('queued','running'))`, [REGISTER_SOURCE_TYPE])).rows;
+  if (!jobs.length || (await db.query(`SELECT 1 FROM algo_runs WHERE status IN ('queued','running')`)).rows.length) return null;
+  const sources = [...new Set(jobs.flatMap((j) => j.sources))];
+  const q = await queueRefresh(db, { by: 'dead-letter retry (automation centre)', trigger: 'manual', sources });
+  await db.query(`UPDATE intel_jobs SET status = 'cancelled', finished_at = now(), locked_until = NULL, claim_token = NULL WHERE id = ANY($1::bigint[]) AND status = 'queued'`, [jobs.map((j) => j.id)]);
+  for (const j of jobs) await jobLog(db, j.id, 'info', `Retried after its run had finished: queued as refresh run ${q.run.id} of ${j.sources.join(', ')}`);
+  return q.run.id;
+}
+
+/**
  * Is the register's monthly refresh due at `now`? The Hub's own trigger moment and catch-up window (settings
  * "intel.monthly"). Returns the period of the trigger (its month), so a window that crosses a month end is one run.
  */
@@ -353,6 +428,7 @@ export async function registerJob(db: Db, deps: RefreshDeps = {}, o: { force?: b
     error = CASE WHEN coalesce((stats->>'attempts')::int, 0) >= 3 THEN 'interrupted three times' ELSE error END
     WHERE status = 'running' AND (started_at IS NULL OR started_at < now() - make_interval(mins => $1))`, [REGISTER_LOCK_MINUTES]);
   let queued: number | null = null, retried: number | null = null;
+  await adoptRetried(db);
   const period = o.force ? periodOf(now) : registerDue(now, await monthlySettings(db));
   if (period) {
     const q = await queueRefresh(db, o.force ? { by: 'manual (command line)', trigger: 'command_line', now } : { by: 'scheduler', trigger: 'scheduled', now, period });

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
 import { syncVersions } from '../modules/publishing/versions.js';
+import '../modules/datasets/index.js';   // the observatories (M3.0) register their record types
 
 export const runVersionsSync = (db: Db, by = 'versions-sync') => syncVersions(db, by);
 

@@ -28,6 +28,13 @@ export interface JobDef<S extends z.ZodTypeAny, D = unknown> {
   /** Admin area whose roles may see the type in the automation centre (auth.ts AREAS); default 'automation'. */
   area?: string;
   payload: S; leaseMinutes?: number; maxAttempts?: number; priority?: number;
+  /**
+   * 'owner': the job belongs to a run that enqueues and works its own jobs (the monthly Register refresh, the Incident
+   * Map check: M4.5/M4.6); the shared "queue" worker job leaves it alone. Default 'queue'.
+   */
+  runBy?: 'queue' | 'owner';
+  /** Minutes before a failed attempt is tried again (default: the queue's backoff, 5, 20, 80 … minutes). */
+  retryBackoffMinutes?: number;
   idempotencyKey?: (p: z.infer<S>) => string | null;
   concurrencyKey?: (p: z.infer<S>) => string | null;
   run: (ctx: JobContext<D>, payload: z.infer<S>) => Promise<Record<string, unknown> | void>;
@@ -82,7 +89,7 @@ export async function runClaimed<D>(db: Db, deps: D, job: ClaimedJob): Promise<{
     return { ok: true, stats };
   } catch (e) {
     await hb.stop();
-    const outcome = await failJob(db, job, e);
+    const outcome = await failJob(db, job, e, { backoffMinutes: def?.retryBackoffMinutes });
     return { ok: false, error: (e as Error).message, outcome };
   }
 }
@@ -90,7 +97,7 @@ export async function runClaimed<D>(db: Db, deps: D, job: ClaimedJob): Promise<{
 /** Work the registered job types for up to `minutes` (or `maxJobs`). One failing job never stops the others. */
 export async function runRegisteredQueue<D>(db: Db, deps: D, o: { minutes?: number; maxJobs?: number; types?: string[] } = {}) {
   await ensureRegisteredTypes(db);
-  const types = o.types ?? [...REGISTRY.keys()];
+  const types = o.types ?? [...REGISTRY.values()].filter((d) => d.runBy !== 'owner').map((d) => d.type);
   const until = Date.now() + (o.minutes ?? 4) * 60_000;
   const done: Record<string, number> = {}, failed: Record<string, number> = {};
   let n = 0;
@@ -103,4 +110,21 @@ export async function runRegisteredQueue<D>(db: Db, deps: D, o: { minutes?: numb
     bucket[job.type] = (bucket[job.type] ?? 0) + 1;
   }
   return { jobs: n, done, failed };
+}
+
+/**
+ * A run that owns its jobs (M4.5/M4.6) works them itself, one after the other, until none of them is due: only jobs of
+ * `types` whose payload contains `payload` (the run's key) are claimed. A retried attempt (retryBackoffMinutes 0) is
+ * claimed again at once; a job in the dead letter stays there. Returns the jobs it ran.
+ */
+export async function runOwnJobs<D>(db: Db, deps: D, types: string[], payload: Record<string, unknown>, o: { maxJobs?: number } = {}) {
+  await ensureRegisteredTypes(db);
+  const ran: { id: number; type: string; ok: boolean; outcome?: 'retry' | 'dead' | null }[] = [];
+  while (ran.length < (o.maxJobs ?? 5000)) {
+    const job = await claimNext(db, types, { payload });
+    if (!job) break;
+    const r = await runClaimed(db, deps, job);
+    ran.push({ id: job.id, type: job.type, ok: r.ok, outcome: r.outcome });
+  }
+  return ran;
 }

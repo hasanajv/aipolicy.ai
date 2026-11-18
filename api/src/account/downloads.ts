@@ -19,6 +19,7 @@ import type { Context, MiddlewareHandler } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { hmac } from '../crypto.js';
 import { hit } from '../ratelimit.js';
+import { OBSERVATORY_DEFS } from '../modules/datasets/index.js';
 
 export type Reader = { id: string; email_enc: unknown | null; phone_enc: unknown | null; alert_frequency: string; created_at: string; tokenHash: string };
 
@@ -42,7 +43,7 @@ export async function findReader(deps: Pick<Deps, 'db' | 'cfg'>, authorization: 
 
 // ------------------------------------------------------------------ the gated files
 type Format = 'csv' | 'json' | 'xlsx';
-type Download = { database: 'intel' | 'algorithms' | 'incidents'; format: Format | ((q: URLSearchParams) => Format) };
+type Download = { database: 'intel' | 'algorithms' | 'incidents' | 'enforcement'; format: Format | ((q: URLSearchParams) => Format) };
 /** Every bulk download of the public API. A path that is not listed here is not gated and cannot get a ticket. */
 export const DOWNLOADS: Record<string, Download> = {
   '/v1/intel/export.csv': { database: 'intel', format: 'csv' },
@@ -52,6 +53,8 @@ export const DOWNLOADS: Record<string, Download> = {
   '/v1/algorithms/dataset': { database: 'algorithms', format: 'xlsx' },
   '/v1/incidents/export.csv': { database: 'incidents', format: 'csv' },
   '/v1/incidents/dataset': { database: 'incidents', format: 'xlsx' },
+  // Observatories on the shared scaffold (M3.0): reader_downloads.database is the dataset id (migration 066).
+  ...Object.fromEntries(OBSERVATORY_DEFS.flatMap((d) => [[`${d.apiPath}/export.csv`, { database: d.dataset as 'enforcement', format: 'csv' as const }], [`${d.apiPath}/export.xlsx`, { database: d.dataset as 'enforcement', format: 'xlsx' as const }]])),
 };
 
 export const TICKET_SECONDS = 120;

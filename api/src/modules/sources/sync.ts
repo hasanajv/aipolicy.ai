@@ -132,11 +132,12 @@ function fromCode(s: CodeSource, members: number): Mirror {
     legacy_table: 'code', legacy_id: s.id, origin: 'code',
     name: s.name, country: s.country ?? null, jurisdiction: s.country ?? null, institution: null,
     website: s.website, api_url: s.api_url ?? null, feed_url: s.feed_url ?? null, data_url: s.data_url ?? null, languages: s.languages ?? [], datasets: s.datasets,
-    connector: s.connector, connector_config: { defined_in: s.ref, ...(s.family ? { family: { ...s.family, members } } : {}) },
+    connector: s.connector, connector_config: { ...(s.config ?? {}), defined_in: s.ref, ...(s.family ? { family: { ...s.family, members } } : {}) },
     collection: s.collection, enabled: s.enabled, frequency_hours: s.frequency_hours ?? null, update_frequency_stated: null, priority: 5,
     last_attempt_at: null, last_success_at: null, last_status: null, last_error: null, attempts_total: 0, failures_total: 0, native_labels: {},
     derived: { category: s.category, official: s.official, authority_tier: s.tier, authority_basis: s.basis, access: s.access, access_note: s.access_note ?? null, trusted: true, terms_note: s.terms_note ?? null },
     added_by: 'code',
+    ...(s.licence !== undefined ? { licence: s.licence } : {}),
   };
 }
 
@@ -164,9 +165,12 @@ async function upsert(db: Db, m: Mirror, stats: SyncStats, prefix: string): Prom
   // Registry-only fields: derived while nobody has set them; a person's values win afterwards.
   const access = managed ? cur.access : d.access;
   const enabled = m.enabled && collectable(access);
+  // Observatories (M3.0) subscribe to registered sources in obs_dataset_sources: their dataset ids are added here, so
+  // a source keeps listing every dataset it feeds although its collector's table knows only its own.
+  const subscribed: string[] = cur ? (await db.query<{ d: string[] }>(`SELECT coalesce(array_agg(dataset ORDER BY dataset), '{}') AS d FROM obs_dataset_sources WHERE source_id = $1`, [cur.id])).rows[0]!.d : [];
   const next: Record<string, unknown> = {
     name: m.name, country: m.country, jurisdiction: m.jurisdiction, institution: m.institution,
-    website: m.website, api_url: m.api_url, feed_url: m.feed_url, data_url: m.data_url, languages: m.languages, datasets: m.datasets,
+    website: m.website, api_url: m.api_url, feed_url: m.feed_url, data_url: m.data_url, languages: m.languages, datasets: [...new Set([...m.datasets, ...subscribed])],
     connector: m.connector, connector_config: m.connector_config, collection: m.collection, enabled,
     frequency_hours: m.frequency_hours, update_frequency_stated: m.update_frequency_stated, priority: m.priority,
     licence: m.licence !== undefined ? m.licence : cur?.licence ?? null,
@@ -278,4 +282,20 @@ export async function syncRegistry(outer: Db): Promise<SyncResult> {
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM src_sources`)).rows[0]!.n;
     return { stats, reconciliation, family_members, total };
   });
+}
+
+/**
+ * The registry row of one row of a connector table, created from that row when the hourly sync has not seen it yet
+ * (a source added minutes ago, or a test database). Used by the per-source queue jobs of the Register refresh and the
+ * Incident Map check (M4.5/M4.6) to record their attempts against the registry. Null when the legacy row is missing.
+ */
+export async function ensureLegacySource(db: Db, table: 'algo_sources' | 'im_feeds', legacyId: string): Promise<string | null> {
+  const cur = (await db.query<{ id: string }>(`SELECT id FROM src_sources WHERE legacy_table = $1 AND legacy_id = $2`, [table, legacyId])).rows[0];
+  if (cur) return cur.id;
+  const row = (await db.query<any>(`SELECT * FROM ${table === 'algo_sources' ? 'algo_sources' : 'im_feeds'} WHERE id = $1`, [legacyId])).rows[0];
+  if (!row) return null;
+  const stats: SyncStats = { created: 0, updated: 0, unchanged: 0, missing: 0, switched_off_by_access: 0 };
+  const id = await upsert(db, table === 'algo_sources' ? fromRegister(row) : fromIncidentFeed(row), stats, table === 'algo_sources' ? 'register' : 'im');
+  await db.query(`UPDATE ${table} SET registry_id = $2 WHERE id = $1 AND registry_id IS DISTINCT FROM $2`, [legacyId, id]);
+  return id;
 }

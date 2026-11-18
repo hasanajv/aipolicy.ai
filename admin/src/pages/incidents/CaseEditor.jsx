@@ -20,7 +20,7 @@ const formOf = (c) => ({ ...Object.fromEntries(TEXT.map((f) => [f, c[f] ?? '']))
 const words = (s) => (s ?? '').trim().split(/\s+/).filter(Boolean).length;
 const nul = (v) => (v === '' || v == null ? null : v);
 const REQUIRED_TEXT = ['title', 'country', 'summary', 'what_the_system_did', 'deployer'];
-const ACTION = { imported: 'Imported', created: 'Started', edited: 'Edited', published: 'Published', published_anyway: 'Published anyway', unpublished: 'Unpublished', rejected: 'Rejected', reopened: 'Reopened',
+const ACTION = { reviewed: 'Periodic review', reviewer: 'Reviewer assigned', imported: 'Imported', created: 'Started', edited: 'Edited', published: 'Published', published_anyway: 'Published anyway', unpublished: 'Unpublished', rejected: 'Rejected', reopened: 'Reopened',
   status_changed: 'Legal status changed', status_confirmed: 'Legal status confirmed', corrected: 'Correction added', correction_removed: 'Correction removed', note: 'Note', import_update: 'Snapshot of the researchers', flag: 'Monthly check',
   edited_anyway: 'Edited (checklist items now open)', link_check: 'Links checked', import_withdrawn: 'Back in review (snapshot of the researchers)' };
 const show = (v) => (v == null || v === '' ? '(empty)' : Array.isArray(v) ? (v.length ? v.join('; ') : '(empty)') : typeof v === 'object' ? JSON.stringify(v) : String(v));
@@ -257,6 +257,8 @@ export default function CaseEditor({ id, me }) {
               <div style="font-size:13.5px"><div>{x.text}</div>{(!x.ok || x.warn) && x.hint && <div class="muted" style="font-size:12.5px">{x.hint}</div>}</div></div>)}
               <p class="muted" style="margin:4px 0 0; font-size:12.5px">Computed by the server from the saved case. Open items are warnings: an admin can publish anyway, and that is recorded. Items marked “i” are notes and block nothing.{published ? ' While the case is published, a change that would open an item is not saved (an admin can save anyway).' : ''}</p></div></section>
 
+          <ReviewPanel c={c} onDone={reload} />
+
           <section class="card"><div class="card__head"><h2>Corrections</h2><Button size="sm" onClick={() => setDlg({ kind: 'correction', note: '' })}><Icon name="plus" size={14} />Add</Button></div>
             <div class="card__pad stack" style="gap:10px">{c.corrections.length === 0 ? <p class="muted" style="margin:0; font-size:13px">A correction is a dated public note on the case page that says what was changed. None yet.</p>
               : c.corrections.map((x) => <div style="font-size:13.5px"><strong>{x.date}</strong> · {x.note}<div class="muted" style="font-size:12px">by {x.created_by}{c.can.publish_anyway && <> · <button type="button" class="linkbtn" style="font-size:12px" onClick={() => setDlg({ kind: 'remove-correction', id: x.id, date: x.date, note: x.note })}>Remove correction</button></>}</div></div>)}</div></section>
@@ -375,4 +377,35 @@ function PublicPreview({ p, state }) {
     <div><strong>Sources</strong><ol style="margin:6px 0 0; padding-left:20px">{p.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a> <span class="muted">· {[s.publisher, s.type_label, s.date].filter(Boolean).join(' · ')}{s.establishes_status ? ' · establishes the legal status' : ''}</span></li>)}</ol></div>
     {p.corrections.length > 0 && <div><strong>Corrections</strong><ul style="margin:6px 0 0; padding-left:18px">{p.corrections.map((x) => <li>{x.date}: {x.note}</li>)}</ul></div>}
   </div>;
+}
+
+/** Periodic review (M2.1): who reviews the case, when it was last reviewed and when it is next due. Internal only. */
+function ReviewPanel({ c, onDone }) {
+  const { data: people } = useLoad('/incidents/reviewers');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const current = people?.items.find((p) => p.name === c.reviewer);
+  const call = async (method, path, body, msg) => {
+    setBusy(true);
+    const r = await api(method, `/incidents/cases/${c.id}${path}`, body);
+    setBusy(false);
+    if (!r.ok) return toast(r.data?.message || errText(r), 'bad');
+    toast(msg); setNote(''); onDone();
+  };
+  return (
+    <section class="card"><div class="card__head"><h2>Periodic review</h2>{c.review_overdue ? <span class="pill pill--work">Review due</span> : <span class="pill pill--off">never public</span>}</div>
+      <div class="card__pad stack" style="gap:12px">
+        <dl class="dl" style="margin:0">
+          <div><dt>Next review</dt><dd>{c.next_review_at ? fmtDate(c.next_review_at) : <span class="muted">set by the worker</span>}<div class="muted" style="font-size:12px">Interval by status group: Feeds and settings → Periodic review.</div></dd></div>
+          <div><dt>Last reviewed</dt><dd>{c.last_reviewed_at ? `${fmtDate(c.last_reviewed_at)} by ${c.last_reviewed_by}` : <span class="muted">not yet</span>}</dd></div>
+          <div><dt>Last link check</dt><dd>{c.last_checked_at ? fmtDateTime(c.last_checked_at) : <span class="muted">never</span>}</dd></div>
+        </dl>
+        <Field label="Reviewer"><select class="select" disabled={busy || !people} value={current?.id ?? ''} onChange={(e) => call('PUT', '/reviewer', { reviewer_id: e.currentTarget.value || null }, 'Reviewer saved')}>
+          <option value="">No one assigned</option>{(people?.items ?? []).map((p) => <option value={p.id}>{p.name}</option>)}
+          {c.reviewer && !current && <option value="" disabled>{c.reviewer} (no longer has access)</option>}</select></Field>
+        <Field label="Note (optional)" hint="What you checked: sources, docket, the organisation's position."><textarea class="textarea" style="min-height:60px" maxLength={1500} value={note} onInput={(e) => setNote(e.currentTarget.value)} /></Field>
+        <div><Button size="sm" variant={c.review_overdue ? 'primary' : 'secondary'} loading={busy} onClick={() => call('POST', '/reviewed', { note: note.trim() || null }, 'Marked reviewed')}>Mark reviewed</Button></div>
+        <p class="muted" style="margin:0; font-size:12.5px">Marking the case reviewed changes nothing on the public page. It records the review in the audit trail and moves the next review date on.</p>
+      </div></section>
+  );
 }

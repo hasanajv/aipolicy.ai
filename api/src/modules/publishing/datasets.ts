@@ -72,9 +72,18 @@ export async function datasetRows(db: Db, opts: { publicOnly: boolean }): Promis
   return (await db.query<DatasetRow>(`SELECT * FROM ds_datasets ${opts.publicOnly ? 'WHERE public' : ''} ORDER BY position, id`)).rows;
 }
 
-export async function liveFacts(db: Db, d: Pick<DatasetRow, 'id' | 'status'>, o: CountOptions): Promise<LiveFacts> {
+/** Observatories built on the shared scaffold (M3.0): published records in obs_records, read live. */
+async function observatoryFacts(db: Db, id: string): Promise<LiveFacts> {
+  const x = (await db.query<any>(`SELECT count(*)::int AS records, count(DISTINCT country)::int AS countries,
+      max(greatest(published_at, coalesce(public_updated_at, published_at))) AS last_change FROM obs_records WHERE dataset = $1 AND state = 'published'`, [id])).rows[0];
+  return { counts: { records: x.records, countries: x.countries }, version: null, data_as_of: iso(x.last_change) };
+}
+
+export async function liveFacts(db: Db, d: Pick<DatasetRow, 'id' | 'status'> & { kind?: string }, o: CountOptions): Promise<LiveFacts> {
+  if (d.status === 'planned') return { counts: null, version: null, data_as_of: null };
   const counter = COUNTERS[d.id];
-  if (d.status === 'planned' || !counter) return { counts: null, version: null, data_as_of: null };
+  if (!counter && d.kind === 'observatory') return observatoryFacts(db, d.id);
+  if (!counter) return { counts: null, version: null, data_as_of: null };
   return counter(db, o);
 }
 

@@ -15,11 +15,12 @@ import { entitiesDemo } from './demo-entities.js';
 import { recordsDemo } from './demo-records.js';
 import { lawReviewDemo } from './demo-law-review.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
+import { observatoryDemo } from './demo-observatory.js';
 
 const AREAS = {
   dashboard: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'], audience: ['super_admin', 'admin', 'editor'], reports: ['super_admin', 'admin', 'analyst'], experiments: ['super_admin', 'admin', 'analyst'], research: ['super_admin', 'admin', 'analyst'], firewall: ['super_admin', 'admin', 'analyst'],
   hub: ['super_admin', 'admin', 'editor'], news: ['super_admin', 'admin', 'editor'], advisory: ['super_admin', 'admin', 'advisor'],
-  enquiries: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'], newsletter: ['super_admin', 'admin', 'editor'], datasets: ['super_admin', 'admin', 'analyst', 'editor'], sources: ['super_admin', 'admin', 'analyst', 'editor'],
+  enquiries: ['super_admin', 'admin', 'analyst', 'editor', 'advisor'], newsletter: ['super_admin', 'admin', 'editor'], datasets: ['super_admin', 'admin', 'analyst', 'editor'], observatories: ['super_admin', 'admin', 'analyst', 'editor'], sources: ['super_admin', 'admin', 'analyst', 'editor'],
   team: ['super_admin', 'admin'], automation: ['super_admin', 'admin'], jobs: ['super_admin', 'admin', 'analyst', 'editor'], activity: ['super_admin', 'admin'], security: ['super_admin'],
 };
 const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
@@ -274,6 +275,8 @@ export async function request(method, path, body, { file = false, text = false, 
     }
     return bad(404, 'not_found');
   }
+  const obs = observatoryDemo({ method, seg, q, body, me, can, ok, bad, log });   // observatories (sample records only)
+  if (obs) return obs;
   const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
   if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });

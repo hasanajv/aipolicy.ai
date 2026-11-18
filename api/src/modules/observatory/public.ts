@@ -1,0 +1,176 @@
+// The public side of an observatory (M3.0): what the public API may read, built from the definition.
+//
+// THE PUBLICATION RULE: every statement here reads records through the alias `o` with `o.state = 'published'` (PUB,
+// part of every WHERE clause). A candidate, a record in review, a rejected or unpublished one does not exist for the
+// public: not in a list, a count, a facet, an export, and not by its id. Internal columns (notes, review note, origin,
+// who created it, editor-only fields) are never selected into a public shape: publicRecord lists what is returned.
+// Related records are shown only when the link is confirmed by a person AND the related record is itself public.
+import ExcelJS from 'exceljs';
+import type { Db } from '../../db.js';
+import { isPublicField, specificFields } from './registry.js';
+import type { FieldDef, ObservatoryDef, VocabMap } from './types.js';
+
+export const PUB = `o.state = 'published'`;
+const names = new Intl.DisplayNames(['en'], { type: 'region' });
+export const countryName = (c: string | null | undefined) => (!c ? null : c === 'EU' ? 'European Union' : c === 'INT' ? 'International' : (() => { try { return names.of(c) ?? c; } catch { return c; } })());
+const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
+const likeOf = (q: string) => `%${q.replace(/[%_\\]/g, (m) => '\\' + m)}%`;
+export const labelOf = (m: VocabMap | undefined, v: unknown) => (v == null ? null : m?.[String(v)]?.label ?? String(v));
+export const vocabList = (m: VocabMap) => Object.entries(m).map(([code, e]) => ({ code, label: e.label, definition: e.definition ?? null }));
+/** A text cell that cannot be read as a formula by a spreadsheet (CSV and Excel). */
+export const safeCell = (v: unknown) => { if (v == null) return ''; const s = String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' '); return /^\s*[=+\-@]/.test(s) && !/^\s*[+-]?[\d.,]+\s*$/.test(s) ? `'${s}` : s; };
+
+export const publicFields = (d: ObservatoryDef) => d.fields.filter(isPublicField);
+const filterFields = (d: ObservatoryDef) => publicFields(d).filter((f) => f.filter && f.kind === 'enum');
+const facetFields = (d: ObservatoryDef) => publicFields(d).filter((f) => f.facet && f.kind === 'enum');
+const col = (f: FieldDef) => (f.table === 'common' ? `o."${f.name}"` : `x."${f.name}"`);
+
+type Query = Record<string, string | undefined>;
+const listOf = (s: string | undefined, re: RegExp, max = 30) => (s ? [...new Set(s.split(',').map((x) => x.trim()).filter((x) => re.test(x)))].slice(0, max) : []);
+
+/** Unknown filter values are an error, not silently ignored (a typo must not look like "no filter"). */
+export function invalidQuery(d: ObservatoryDef, q: Query): string | null {
+  for (const f of filterFields(d)) for (const v of (q[f.name] ?? '').split(',').map((x) => x.trim()).filter(Boolean)) if (!(v in f.vocab!)) return f.name;
+  for (const k of ['year_from', 'year_to']) if (q[k] && !/^\d{4}$/.test(q[k]!)) return k;
+  if (q.country && !q.country.split(',').every((x) => /^[A-Za-z]{2,3}$/.test(x.trim()))) return 'country';
+  if (q.sort && !sortsOf(d)[q.sort.replace(/^-/, '')]) return 'sort';
+  return null;
+}
+export function sortsOf(d: ObservatoryDef): Record<string, string> {
+  return { date: 'o.date_key', title: 'lower(o.title)', country: 'o.country', published: 'o.first_published_at', ...(d.sorts ?? {}) };
+}
+export function buildWhere(d: ObservatoryDef, q: Query, skip?: string) {
+  const where = [PUB, `o.dataset = '${d.dataset}'`], params: unknown[] = [];
+  const p = (v: unknown) => { params.push(v); return `$${params.length}`; };
+  const text = q.q?.trim().slice(0, 120);
+  if (text && text.length >= 2) {
+    const like = p(likeOf(text));
+    where.push(`(aip_fold(o.title) ILIKE aip_fold(${like}) OR aip_fold(o.summary) ILIKE aip_fold(${like}) OR aip_fold(o.search_text) ILIKE aip_fold(${like}) OR o.id = upper(${p(text)}))`);
+  }
+  const countries = listOf(q.country?.toUpperCase(), /^[A-Z]{2,3}$/);
+  if (countries.length && skip !== 'country') where.push(`(o.country = ANY(${p(countries)}::text[]) OR o.other_countries && $${params.length}::text[])`);
+  for (const f of filterFields(d)) {
+    const vals = listOf(q[f.name], /^[a-z_]{2,60}$/).filter((v) => v in f.vocab!);
+    if (vals.length && skip !== f.name) where.push(`${col(f)} = ANY(${p(vals)}::text[])`);
+  }
+  if (q.year_from && /^\d{4}$/.test(q.year_from)) where.push(`o.year >= ${p(Number(q.year_from))}`);
+  if (q.year_to && /^\d{4}$/.test(q.year_to)) where.push(`o.year <= ${p(Number(q.year_to))}`);
+  return { where: where.join(' AND '), params };
+}
+const FROM = (d: ObservatoryDef) => `obs_records o JOIN ${d.recordType} x ON x.id = o.id`;
+
+/** The short public shape of a record in a list. */
+export function listItem(d: ObservatoryDef, r: any) {
+  const out: Record<string, unknown> = { id: r.id, title: r.title, country: r.country, country_name: countryName(r.country), date: r.date_key, year: r.year, summary: r.summary };
+  for (const f of publicFields(d).filter((x) => x.table === 'specific' && (x.kind === 'enum' || x.filter || x.name.endsWith('_name') || x.kind === 'number' || x.kind === 'currency' || x.kind === 'date'))) {
+    out[f.name] = f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : r[f.name] ?? null;
+    if (f.kind === 'enum') out[`${f.name}_label`] = labelOf(f.vocab, r[f.name]);
+  }
+  out.published_at = iso(r.first_published_at);
+  return out;
+}
+
+export async function listPublic(db: Db, d: ObservatoryDef, q: Query) {
+  const pageSize = Math.min(100, Math.max(1, Number(q.pageSize) || 25));
+  const b = buildWhere(d, q);
+  const total = Number((await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${FROM(d)} WHERE ${b.where}`, b.params)).rows[0]!.n);
+  const page = Math.min(Math.max(1, Number(q.page) || 1), Math.max(1, Math.ceil(total / pageSize)));
+  const sortKey = (q.sort ?? '-date').replace(/^-/, ''), desc = (q.sort ?? '-date').startsWith('-');
+  const order = `${sortsOf(d)[sortKey] ?? 'o.date_key'} ${desc ? 'DESC' : 'ASC'} NULLS LAST, o.id`;
+  const rows = (await db.query<any>(`SELECT o.*, x.* FROM ${FROM(d)} WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, b.params)).rows;
+  // Facets: each counted without its own filter, so a reader sees what the other values would give.
+  const facets: Record<string, { code: string; label: string; n: number }[]> = {};
+  for (const f of facetFields(d)) {
+    const fb = buildWhere(d, q, f.name);
+    const counts = (await db.query<any>(`SELECT ${col(f)} AS code, count(*)::int AS n FROM ${FROM(d)} WHERE ${fb.where} AND ${col(f)} IS NOT NULL GROUP BY 1`, fb.params)).rows;
+    facets[f.name] = Object.keys(f.vocab!).map((code) => ({ code, label: f.vocab![code]!.label, n: counts.find((c) => c.code === code)?.n ?? 0 }));
+  }
+  const cb = buildWhere(d, q, 'country');
+  facets.country = (await db.query<any>(`SELECT o.country AS code, count(*)::int AS n FROM ${FROM(d)} WHERE ${cb.where} AND o.country IS NOT NULL GROUP BY 1 ORDER BY 2 DESC, 1`, cb.params)).rows
+    .map((r) => ({ code: r.code, label: countryName(r.code) ?? r.code, n: r.n }));
+  facets.year = (await db.query<any>(`SELECT o.year::text AS code, count(*)::int AS n FROM ${FROM(d)} WHERE ${b.where} AND o.year IS NOT NULL GROUP BY 1 ORDER BY 1`, b.params)).rows.map((r) => ({ ...r, label: r.code }));
+  return { total, page, pageSize, pages: Math.ceil(total / pageSize), items: rows.map((r) => listItem(d, r)), facets };
+}
+
+/** One record exactly as the public gets it; null unless it is published (`preview`: the admin's "preview as public" only). */
+export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: { preview?: boolean } = {}) {
+  const id = rawId.toUpperCase();
+  if (!new RegExp(`^${d.prefix}-[0-9A-F]{8,12}$`).test(id)) return null;
+  const r = (await db.query<any>(`SELECT o.*, x.* FROM ${FROM(d)} WHERE o.id = $1 AND o.dataset = $2 AND (${PUB} OR $3::boolean)`, [id, d.dataset, !!o.preview])).rows[0];
+  if (!r) return null;
+  const sources = (await db.query<any>(`SELECT url, title, publisher, source_type, role, date, language, quote, supports, ok, last_checked FROM obs_sources WHERE record_id = $1 ORDER BY position, id`, [id])).rows;
+  const events = (await db.query<any>(`SELECT date, event_type, description, source_index FROM obs_events WHERE record_id = $1 ORDER BY position, id`, [id])).rows;
+  const related = (await db.query<any>(`SELECT l.target_type, l.target_id, l.relation,
+      CASE l.target_type WHEN 'im_cases' THEN (SELECT c.title FROM im_cases c WHERE c.id = l.target_id AND c.state = 'published')
+        WHEN 'intel_records' THEN (SELECT x.title FROM intel_records x WHERE x.id::text = l.target_id AND x.state = 'published' AND x.deleted_at IS NULL)
+        WHEN 'obs_records' THEN (SELECT x.title FROM obs_records x WHERE x.id = l.target_id AND x.state = 'published') END AS title
+    FROM obs_links l WHERE l.record_id = $1 AND l.state = 'confirmed' ORDER BY l.id`, [id])).rows.filter((x) => x.title);
+  const changes = (await db.query<any>(`SELECT change, date, note FROM obs_changes WHERE record_id = $1 ORDER BY id DESC`, [id])).rows;
+  const fields: Record<string, unknown> = {}, labels: Record<string, unknown> = {}, definitions: Record<string, unknown> = {};
+  for (const f of publicFields(d).filter((x) => x.table === 'specific')) {
+    if (f.kind === 'entity') continue;   // entity ids are internal until the entity layer is public (Phase 5); the names are public fields
+    fields[f.name] = f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : r[f.name] ?? (f.kind === 'list' || f.kind === 'countries' ? [] : null);
+    if (f.kind === 'enum') { labels[f.name] = labelOf(f.vocab, r[f.name]); definitions[f.name] = r[f.name] ? f.vocab?.[r[f.name]]?.definition ?? null : null; }
+  }
+  const page = (t: string, i: string) => (t === 'im_cases' ? `/registry/incident-map/case/?id=${i}` : t === 'intel_records' ? `/intelligence-hub/record/?id=${i}` : null);
+  return {
+    id: r.id, dataset: d.dataset, title: r.title, summary: r.summary, country: r.country, country_name: countryName(r.country),
+    other_countries: (r.other_countries ?? []).map((c: string) => ({ code: c, name: countryName(c) })), jurisdiction: r.jurisdiction, date: r.date_key, year: r.year,
+    ...fields, labels, definitions,
+    sources: sources.map((s, i) => ({ index: i, url: s.url, title: s.title, publisher: s.publisher, type: s.source_type, type_label: labelOf(d.sourceTypes, s.source_type), role: s.role, date: s.date,
+      language: s.language, quote: s.quote, supports: s.supports, link_ok: s.ok, last_checked: iso(s.last_checked), official: d.officialSourceTypes.includes(s.source_type) })),
+    events: events.map((e) => ({ date: e.date, type: e.event_type, type_label: labelOf(d.eventTypes, e.event_type), description: e.description, source: e.source_index })),
+    related: related.map((x) => ({ type: x.target_type, id: x.target_id, relation: x.relation, title: x.title, url: page(x.target_type, x.target_id) })),
+    published_at: iso(r.first_published_at), updated_at: iso(r.public_updated_at ?? r.published_at), last_checked: iso(r.last_checked_at),
+    changes: changes.map((c) => ({ change: c.change, date: iso(c.date), note: c.note })),
+    record_version: r.record_version,
+  };
+}
+
+/** Field labels and vocabularies for /meta and the codebook. */
+export function metaOf(d: ObservatoryDef) {
+  return {
+    dataset: d.dataset, label: d.label, plural: d.plural, id_prefix: `${d.prefix}-`,
+    fields: [{ name: 'id', label: 'Identifier', kind: 'text' }, ...publicFields(d).filter((f) => f.kind !== 'entity').map((f) => ({ name: f.name, label: f.label, kind: f.kind, help: f.help ?? null, filter: !!f.filter, facet: !!f.facet }))],
+    enums: Object.fromEntries(publicFields(d).filter((f) => f.vocab).map((f) => [f.name, vocabList(f.vocab!)])),
+    source_types: vocabList(d.sourceTypes), event_types: d.eventTypes ? vocabList(d.eventTypes) : [],
+    official_source_types: d.officialSourceTypes, sorts: Object.keys(sortsOf(d)),
+  };
+}
+
+// ------------------------------------------------------------------ exports (behind the reader-account gate in app.ts)
+export const exportFields = (d: ObservatoryDef) => publicFields(d).filter((f) => f.kind !== 'entity' && f.export !== false);
+export async function exportRows(db: Db, d: ObservatoryDef, where: string, params: unknown[], recordUrl: (id: string) => string | null = () => null) {
+  if (!where.includes(PUB)) throw new Error('exportRows: the published condition is missing');
+  const rows = (await db.query<any>(`SELECT o.*, x.*, (SELECT count(*)::int FROM obs_sources s WHERE s.record_id = o.id) AS sources_count,
+      (SELECT s.url FROM obs_sources s WHERE s.record_id = o.id AND s.source_type = ANY($${params.length + 1}::text[]) ORDER BY s.position LIMIT 1) AS official_source_url
+    FROM ${FROM(d)} WHERE ${where} ORDER BY o.country, o.date_key, o.id`, [...params, d.officialSourceTypes])).rows;
+  const fields = exportFields(d).filter((f) => f.table === 'specific');
+  const head = ['id', 'title', 'summary', 'country', 'date', ...fields.map((f) => f.name), 'sources_count', 'official_source_url', 'published_at', 'updated_at', 'url'];
+  const labels = ['Identifier', 'Title', 'Summary', 'Country', 'Date', ...fields.map((f) => f.label), 'Number of sources', 'Official source', 'Published', 'Last updated', 'Record page'];
+  const data = rows.map((r) => [r.id, r.title, r.summary, r.country, r.date_key, ...fields.map((f) => (f.kind === 'enum' ? labelOf(f.vocab, r[f.name]) : Array.isArray(r[f.name]) ? r[f.name].join('; ') : f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : r[f.name] ?? null)),
+    r.sources_count, r.official_source_url, iso(r.first_published_at)?.slice(0, 10) ?? null, iso(r.public_updated_at ?? r.published_at)?.slice(0, 10) ?? null, recordUrl(r.id)]);
+  return { head, labels, data };
+}
+export function csvOf(t: { labels: string[]; data: unknown[][] }) {
+  const c = (v: unknown) => { const x = safeCell(v); return /[",\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
+  return '﻿' + [t.labels.map(c).join(','), ...t.data.map((r) => r.map(c).join(','))].join('\r\n') + '\r\n';
+}
+export async function workbookOf(d: ObservatoryDef, t: { labels: string[]; data: unknown[][] }, about: string[]): Promise<Buffer> {
+  const wb = new ExcelJS.Workbook();
+  wb.creator = `aipolicy: ${d.plural}`;
+  const rm = wb.addWorksheet('Read me');
+  rm.getColumn(1).width = 120;
+  for (const line of about) rm.addRow([safeCell(line)]).alignment = { wrapText: true, vertical: 'top' };
+  const ws = wb.addWorksheet('Records', { views: [{ state: 'frozen', ySplit: 1 }] });
+  ws.columns = t.labels.map((h) => ({ header: h, width: Math.max(12, Math.min(60, h.length + 6)) }));
+  ws.getRow(1).font = { bold: true };
+  for (const r of t.data) ws.addRow(r.map((v) => (typeof v === 'number' ? v : safeCell(v))));
+  if (t.data.length) ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: t.labels.length } };
+  const cb = wb.addWorksheet('Codebook');
+  cb.columns = [{ header: 'Field', width: 30 }, { header: 'Code', width: 28 }, { header: 'Label', width: 40 }, { header: 'Definition', width: 100 }];
+  for (const f of publicFields(d).filter((x) => x.vocab)) for (const [code, e] of Object.entries(f.vocab!)) cb.addRow([f.label, code, e.label, safeCell(e.definition ?? '')]);
+  for (const [code, e] of Object.entries(d.sourceTypes)) cb.addRow(['Source type', code, e.label, safeCell(e.definition ?? '')]);
+  return Buffer.from(await wb.xlsx.writeBuffer());
+}
+export { specificFields };

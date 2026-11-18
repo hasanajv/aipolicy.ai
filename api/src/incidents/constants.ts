@@ -245,8 +245,11 @@ export const DEFAULT_KEYWORDS = [
   // Swedish
   'algoritm', 'artificiell intelligens', 'ansiktsigenkänning', 'biometri', 'automatiserat beslut',
 ];
-export interface IncidentSettings { keywords: string[]; statusReviewMonths: number; linkGapMs: number }
-export const DEFAULT_SETTINGS: IncidentSettings = { keywords: DEFAULT_KEYWORDS, statusReviewMonths: 6, linkGapMs: 1500 };
+/** Months between two periodic reviews of a case, per status group (M2.1; settings "incidents.settings".reviewMonths). */
+export type ReviewMonths = Record<StatusGroupCode, number>;
+export const DEFAULT_REVIEW_MONTHS: ReviewMonths = { alleged_or_pending: 6, established: 12, reported: 12, not_upheld: 24 };
+export interface IncidentSettings { keywords: string[]; statusReviewMonths: number; linkGapMs: number; reviewMonths: ReviewMonths; duplicateWindowDays: number }
+export const DEFAULT_SETTINGS: IncidentSettings = { keywords: DEFAULT_KEYWORDS, statusReviewMonths: 6, linkGapMs: 1500, reviewMonths: DEFAULT_REVIEW_MONTHS, duplicateWindowDays: 180 };
 
 /** Enums, labels and field names for the admin panel (also written into the snapshot as demo-meta.json for the panel's demo build). */
 export function adminMeta(editable: string[] = []) {

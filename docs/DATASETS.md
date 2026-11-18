@@ -64,3 +64,10 @@ every entry); quotations and official texts remain their authors'; OECD descript
   *Sources & datasets → Datasets* (read-only).
 
 Code: `src/modules/publishing/datasets.ts`, `src/routes/datasets.ts`, `src/admin/datasets.ts`.
+
+## Enforcement & Litigation Tracker (18 Nov 2026, migration 067)
+
+`enforcement` moved from `planned` to `in_development`, still `public = false` (not listed by `/v1/datasets` until the
+owner approves its pages). Licence CC BY 4.0 (owner decision of 18 Nov 2026) and a citation template are set; record
+counts are read live from `obs_records` (published only) for every observatory on the scaffold
+(`docs/OBSERVATORY-SCAFFOLD.md`). Setting the status back to `planned` makes every `/v1/enforcement` route answer 404.

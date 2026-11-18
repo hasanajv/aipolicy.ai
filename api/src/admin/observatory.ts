@@ -1,0 +1,174 @@
+// Admin API of the observatories built on the shared scaffold (M3.0), mounted at /admin/api/observatories behind the
+// area "observatories" (admins, analysts, editors; advisors have no access — the Advisory firewall).
+//
+//   GET  /                                 the observatories with counts by state
+//   GET  /:slug/meta                       fields, vocabularies, source types, the linked sources, the rules
+//   GET  /:slug/records                    list with filters (state, q, country, origin, enum fields), counts
+//   POST /:slug/records                    create a candidate (a person)
+//   GET  /:slug/records/:id                the record with sources, events, claims, links, mentions, checklist,
+//                                          verification dimensions, history and versions
+//   PUT  /:slug/records/:id                edit (fields, sources, events, claims, links)
+//   POST /:slug/records/:id/submit         candidate → in review
+//   POST /:slug/records/:id/publish        approve and publish (in review only; no open blocking item; warnings acknowledged)
+//   POST /:slug/records/:id/unpublish      with a reason (public list of changes: withdrawn)
+//   POST /:slug/records/:id/reject         with a reason
+//   POST /:slug/records/:id/reopen         rejected or unpublished → in review
+//   GET  /:slug/records/:id/preview        the record exactly as the public would get it
+//   GET  /:slug/records/:id/versions/:v    one stored version
+//   GET  /:slug/entities?q=&type=          entity search for the entity fields
+//   POST /:slug/prepare                    admins: link sources and create the first candidates from our own data
+//   POST /:slug/collect                    admins: queue the collection of the linked sources (worker; candidates only)
+// Every change writes the record's own trail (obs_history) and the panel's activity log.
+import { Hono } from 'hono';
+import type { Deps } from '../app.js';
+import { audit, isAdminRole, type AdminEnv } from './auth.js';
+import { OBSERVATORY_DEFS } from '../modules/datasets/index.js';
+import { observatoryBySlug } from '../modules/observatory/registry.js';
+import { ObservatoryError, checklist, createRecord, historyOf, idPattern, listRecords, loadRecord, mentionsOf, moveRecord, publishRecord, submitRecord, updateRecord, verificationOf, type Actor } from '../modules/observatory/store.js';
+import { metaOf, publicRecord } from '../modules/observatory/public.js';
+import { recordHistory, versionSnapshot } from '../modules/publishing/versions.js';
+import { listEntities } from '../modules/entities/store.js';
+import { prepareTracker, scheduleTrackerCollection } from '../modules/datasets/enforcement/index.js';
+
+const PREPARE: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => prepareTracker(deps.db) };
+const COLLECT: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => scheduleTrackerCollection(deps.db) };
+/** Constraint violations of the observatory tables, in words (the database is the last guard of the rules). */
+const CONSTRAINTS: Record<string, string> = {
+  enf_no_finding_without_decision: 'An investigation is never a finding of wrongdoing: this finding does not agree with the procedural status.',
+  enf_sanction_only_when_decided: 'An amount can be recorded as a sanction only for a decision, a decision under appeal or a settlement. Write a proposed or annulled amount in the outcome.',
+  enf_amount_has_currency: 'An amount needs its currency.',
+  obs_published_by_a_person: 'Only a person can publish a record.',
+};
+
+export function observatoryAdmin(deps: Deps) {
+  const { db } = deps;
+  const app = new Hono<AdminEnv>();
+  const actor = (c: any): Actor => { const s = c.get('staff'); return { name: s.name, kind: 'person', staffId: s.id, admin: isAdminRole(s.role) }; };
+  const body = async (c: any) => c.req.json().catch(() => null);
+  const fail = (c: any, e: unknown) => {
+    if (e instanceof ObservatoryError) return c.json({ error: e.code, ...e.extra }, e.status as 400);
+    const pg = e as { code?: string; constraint?: string; message?: string };
+    if (pg.code === '23514') {
+      const name = pg.constraint ?? Object.keys(CONSTRAINTS).find((k) => pg.message?.includes(k)) ?? '';
+      return c.json({ error: 'invalid', message: CONSTRAINTS[name] ?? 'A value breaks a rule of the dataset.', constraint: name || null }, 400);
+    }
+    throw e;
+  };
+  const defOf = (c: any) => observatoryBySlug(c.req.param('slug'));
+
+  app.get('/', async (c) => {
+    const counts = (await db.query<any>(`SELECT dataset, state, count(*)::int AS n FROM obs_records GROUP BY 1, 2`)).rows;
+    const ds = (await db.query<any>(`SELECT id, name, status, public FROM ds_datasets WHERE id = ANY($1::text[])`, [OBSERVATORY_DEFS.map((d) => d.dataset)])).rows;
+    return c.json({ items: OBSERVATORY_DEFS.map((d) => ({ dataset: d.dataset, slug: d.slug, label: d.label, plural: d.plural, prefix: d.prefix, api: d.apiPath,
+      name: ds.find((x) => x.id === d.dataset)?.name ?? d.plural, status: ds.find((x) => x.id === d.dataset)?.status ?? null, listed_publicly: ds.find((x) => x.id === d.dataset)?.public ?? false,
+      counts: Object.fromEntries(counts.filter((x) => x.dataset === d.dataset).map((x) => [x.state, x.n])) })) });
+  });
+
+  app.get('/:slug/meta', async (c) => {
+    const d = defOf(c);
+    if (!d) return c.json({ error: 'not_found' }, 404);
+    const sources = (await db.query<any>(`SELECT l.source_id, l.role, l.collect, l.keywords, l.note, s.name, s.country, s.category, s.connector, s.collection, s.access, s.access_note, s.enabled, s.last_success_at,
+        (SELECT max(a.started_at) FROM src_attempts a WHERE a.source_id = s.id) AS last_attempt_at
+      FROM obs_dataset_sources l JOIN src_sources s ON s.id = l.source_id WHERE l.dataset = $1 ORDER BY l.collect DESC, s.country NULLS FIRST, s.name`, [d.dataset])).rows;
+    return c.json({ ...metaOf(d), slug: d.slug, all_fields: d.fields.map((f) => ({ name: f.name, label: f.label, kind: f.kind, table: f.table, public: f.public !== false, required: f.required === true ? true : typeof f.required === 'function' ? 'conditional' : false,
+        help: f.help ?? null, entity: f.entity ?? null, vocab: f.vocab ? Object.entries(f.vocab).map(([code, e]) => ({ code, ...e })) : null, filter: !!f.filter })),
+      rules: d.methodology.rules, wording: d.methodology.wording, sources,
+      can: { prepare: isAdminRole(c.get('staff').role) && !!PREPARE[d.dataset], collect: isAdminRole(c.get('staff').role) && !!COLLECT[d.dataset] } });
+  });
+
+  app.get('/:slug/records', async (c) => {
+    const d = defOf(c);
+    if (!d) return c.json({ error: 'not_found' }, 404);
+    return c.json(await listRecords(db, d, c.req.query()));
+  });
+  app.post('/:slug/records', async (c) => {
+    const d = defOf(c);
+    if (!d) return c.json({ error: 'not_found' }, 404);
+    const b = await body(c);
+    if (!b || typeof b.fields !== 'object') return c.json({ error: 'invalid' }, 400);
+    try {
+      const r = await createRecord(db, d, { fields: b.fields, sources: Array.isArray(b.sources) ? b.sources : [], events: Array.isArray(b.events) ? b.events : [], claims: Array.isArray(b.claims) ? b.claims : [], origin: 'manual' }, actor(c));
+      await audit(deps, c.get('staff'), `created a candidate (${d.plural})`, r.id);
+      return c.json(r, 201);
+    } catch (e) { return fail(c, e); }
+  });
+
+  const full = async (d: NonNullable<ReturnType<typeof observatoryBySlug>>, id: string) => {
+    const r = await loadRecord(db, d, id);
+    if (!r) return null;
+    const items = checklist(d, r);
+    return { ...r, checklist: items, checklist_blocking: items.filter((x) => !x.ok && !x.warn).length, checklist_warnings: items.filter((x) => !x.ok && x.warn).length,
+      verification: await verificationOf(db, d, id), mentions: await mentionsOf(db, d, id), trail: await historyOf(db, id), versions: await recordHistory(db, d.recordType, id),
+      changes: (await db.query<any>(`SELECT change, date, note, created_by FROM obs_changes WHERE record_id = $1 ORDER BY id DESC`, [id])).rows };
+  };
+  app.get('/:slug/records/:id', async (c) => {
+    const d = defOf(c), id = c.req.param('id').toUpperCase();
+    if (!d || !idPattern(d).test(id)) return c.json({ error: 'not_found' }, 404);
+    const r = await full(d, id);
+    return r ? c.json(r) : c.json({ error: 'not_found' }, 404);
+  });
+  app.put('/:slug/records/:id', async (c) => {
+    const d = defOf(c), id = c.req.param('id').toUpperCase();
+    if (!d || !idPattern(d).test(id)) return c.json({ error: 'not_found' }, 404);
+    const b = await body(c);
+    if (!b) return c.json({ error: 'invalid' }, 400);
+    try {
+      await updateRecord(db, d, id, { fields: b.fields ?? {}, sources: Array.isArray(b.sources) ? b.sources : undefined, events: Array.isArray(b.events) ? b.events : undefined,
+        claims: Array.isArray(b.claims) ? b.claims : undefined, links: Array.isArray(b.links) ? b.links : undefined }, actor(c), { note: b.note ?? null });
+      await audit(deps, c.get('staff'), `edited a record (${d.plural})`, id);
+      return c.json(await full(d, id));
+    } catch (e) { return fail(c, e); }
+  });
+  const move = (path: string, run: (d: any, id: string, a: Actor, b: any) => Promise<unknown>, what: string) => app.post(`/:slug/records/:id/${path}`, async (c) => {
+    const d = defOf(c), id = c.req.param('id').toUpperCase();
+    if (!d || !idPattern(d).test(id)) return c.json({ error: 'not_found' }, 404);
+    const b = (await body(c)) ?? {};
+    try {
+      const r = await run(d, id, actor(c), b);
+      await audit(deps, c.get('staff'), `${what} (${d.plural})`, id, b.reason ? { reason: String(b.reason).slice(0, 300) } : undefined);
+      return c.json(r);
+    } catch (e) { return fail(c, e); }
+  });
+  move('submit', (d, id, a, b) => submitRecord(db, d, id, a, b.note), 'sent a record to review');
+  move('publish', (d, id, a, b) => publishRecord(db, d, id, a, { acknowledge: b.acknowledge === true, note: b.note }), 'approved and published a record');
+  move('unpublish', (d, id, a, b) => moveRecord(db, d, id, 'unpublished', a, b.reason), 'unpublished a record');
+  move('reject', (d, id, a, b) => moveRecord(db, d, id, 'rejected', a, b.reason), 'rejected a record');
+  move('reopen', (d, id, a, b) => moveRecord(db, d, id, 'in_review', a, b.reason), 'reopened a record');
+
+  app.get('/:slug/records/:id/preview', async (c) => {
+    const d = defOf(c);
+    if (!d) return c.json({ error: 'not_found' }, 404);
+    const r = await publicRecord(db, d, c.req.param('id'), { preview: true });
+    return r ? c.json({ ...r, preview: true }) : c.json({ error: 'not_found' }, 404);
+  });
+  app.get('/:slug/records/:id/versions/:v', async (c) => {
+    const d = defOf(c), id = c.req.param('id').toUpperCase(), v = Number(c.req.param('v'));
+    if (!d || !idPattern(d).test(id) || !Number.isInteger(v) || v < 1) return c.json({ error: 'not_found' }, 404);
+    const r = await versionSnapshot(db, d.recordType, id, v);
+    return r ? c.json(r) : c.json({ error: 'not_found' }, 404);
+  });
+  app.get('/:slug/entities', async (c) => {
+    const d = defOf(c);
+    if (!d) return c.json({ error: 'not_found' }, 404);
+    const q = c.req.query();
+    return c.json(await listEntities(db, { q: q.q, type: q.type, country: q.country, page: q.page }));
+  });
+
+  app.post('/:slug/prepare', async (c) => {
+    const d = defOf(c);
+    if (!d || !PREPARE[d.dataset]) return c.json({ error: 'not_found' }, 404);
+    if (!isAdminRole(c.get('staff').role)) return c.json({ error: 'not_allowed' }, 403);
+    const r = await PREPARE[d.dataset]!(deps);
+    await audit(deps, c.get('staff'), `linked the sources and created the first candidates (${d.plural})`, d.dataset);
+    return c.json(r);
+  });
+  app.post('/:slug/collect', async (c) => {
+    const d = defOf(c);
+    if (!d || !COLLECT[d.dataset]) return c.json({ error: 'not_found' }, 404);
+    if (!isAdminRole(c.get('staff').role)) return c.json({ error: 'not_allowed' }, 403);
+    const r = await COLLECT[d.dataset]!(deps);
+    await audit(deps, c.get('staff'), `queued the collection of the sources (${d.plural})`, d.dataset);
+    return c.json(r, 202);
+  });
+  return app;
+}

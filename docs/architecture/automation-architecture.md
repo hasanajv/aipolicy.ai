@@ -226,6 +226,31 @@ What was built differs from the sketch above in these points:
 - **Admin**: source page "Collect now", connector settings (JSON) and "Copies of retrieved documents"; registry sources
   of a configurable method can be switched on; *Evidence → Raw document storage* (storage report, manual submission).
 
+### As built (M4.5 and M4.6, 18 November 2026)
+
+- **Migrations 070 and 071** (no plan number had been given; 070–074 were reserved). The Register refresh and the
+  Incident Map check keep their **run envelopes** (`algo_runs` / `im_runs`, worker jobs `register-monthly` and
+  `incidents-monthly`, their locks, schedules from `intel.monthly`, the admin "run now" buttons): the owner sees the
+  same schedule and controls. Inside a run the work is queue jobs of the shared queue:
+  `register_source` (one per adapter = per source), `incident_feed` (one per enabled feed) and `incident_links` (one per
+  host). Each has an idempotency key per source/feed/host, period and run (`…:run-<id>.<retries>`), the queue's lease
+  heartbeat, retries (a 5xx or network failure once more, at once: `retryBackoffMinutes: 0`) and dead letter.
+- **Owner-run job types.** New `defineJob` options: `runBy: 'owner'` (the shared `queue` worker job leaves the type
+  alone; the run works its own jobs with `runOwnJobs`, which claims only jobs whose payload carries the run's key —
+  `claimNext(…, { payload })`) and `retryBackoffMinutes`. A dead-letter retry of such a job after its run has finished
+  queues a new run (`adoptRetried` in each module), so the automation centre's "Retry" keeps working.
+- **Staging keeps the guards exact.** Jobs stage what they fetched (`algo_refresh_fetches`/`algo_refresh_files`,
+  `im_run_items`) with their part of the network circuit breaker (`NetworkTracker.snapshot()`/`absorb()`); the run joins
+  them and only then writes, so "an outage writes nothing", the half-rows and match guards, re-keying, hidden
+  carry-forward, "a failed source keeps its rows" and "a snapshot only when a source succeeded" are unchanged. A run
+  taken up after a crash reuses staged downloads and does not write an applied source twice.
+- **Attempts and documents.** Every try writes `src_attempts` (`modules/sources/attempts.ts`; the registry row is created
+  from the legacy table when the hourly sync has not seen it yet, `ensureLegacySource`). Register files and intake feeds
+  go through `storeDocument` (copy only where the licence permits). The link check stores no documents (HEAD/short GET).
+- The Register adapters and the intake feed parser are the same code the M4.3 connectors wrap; the jobs call them with
+  the runs' own clients (purposes `register` and `incidents`, robots rules and messages unchanged), not through
+  `collectSource`, so no behaviour changed. Dry runs (`--dry-run`) still read in place and write nothing (no jobs).
+
 ## 4. Sources for the datasets (free and public only)
 
 The rule of §0 applies to every row. "Owner creates free account" marks sources that need a free registration or a

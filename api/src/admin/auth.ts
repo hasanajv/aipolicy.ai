@@ -71,6 +71,9 @@ export const AREAS = {
   // Evidence core (Phase 1): dataset metadata and the central source registry. Advisors have no access (firewall).
   // Editing a source is further limited to the roles of the datasets it feeds (modules/sources/permissions.ts).
   datasets: ['super_admin', 'admin', 'analyst', 'editor'],
+  // Observatories on the shared scaffold (M3.0: Enforcement & Litigation, then the others). Research staff; advisors have no
+  // access (the records name organisations Research examines: the Advisory firewall). Prepare and collect: admins, checked inside.
+  observatories: ['super_admin', 'admin', 'analyst', 'editor'],
   sources: ['super_admin', 'admin', 'analyst', 'editor'],
   team: ['super_admin', 'admin'],
   automation: ['super_admin', 'admin'],

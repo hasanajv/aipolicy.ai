@@ -39,6 +39,7 @@ const INVENTORY: [RegExp, Guard][] = [
   [/^\/entities(\/|$)/, 'sources'],                     // M1.7 canonical entities (evidence-core area)
   [/^\/evidence(\/|$)/, 'sources'],                     // M1.8 documents, passages and claims (evidence-core area)
   [/^\/review(\/|$)/, 'dashboard'],                    // M1.12 unified review tasks: any staff member; tasks filtered by the person's areas
+  [/^\/observatories(\/|$)/, 'observatories'],        // M3.0 observatory workspaces (prepare/collect: admins, checked inside)
 ];
 const ROLES: Role[] = ['super_admin', 'admin', 'analyst', 'editor', 'advisor'];
 const UUID = '00000000-0000-4000-8000-000000000000';

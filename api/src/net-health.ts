@@ -57,6 +57,14 @@ export class NetworkTracker {
   private failed = new Map<string, NetworkKind>();
   reachedUrl(url: string) { const h = hostOf(url); this.reached.add(h); this.failed.delete(h); }
   failedUrl(url: string, kind: NetworkKind) { const h = hostOf(url); if (!this.reached.has(h)) this.failed.set(h, kind); }
+  /** What this tracker saw, as plain data: a run whose requests are made by separate queue jobs (M4.5/M4.6) stores
+   *  each job's part and joins them before it judges the run (absorb), so the breaker sees the whole run. */
+  snapshot(): { reached: string[]; failed: Record<string, NetworkKind> } { return { reached: [...this.reached], failed: Object.fromEntries(this.failed) }; }
+  absorb(s: { reached?: string[]; failed?: Record<string, NetworkKind> } | null | undefined) {
+    for (const h of s?.reached ?? []) { this.reached.add(h); this.failed.delete(h); }
+    for (const [h, k] of Object.entries(s?.failed ?? {})) if (!this.reached.has(h)) this.failed.set(h, k);
+    return this;
+  }
   summary() {
     const hosts = this.reached.size + this.failed.size, failed = this.failed.size;
     return { hosts, reached: this.reached.size, failed, share: hosts ? failed / hosts : 0 };

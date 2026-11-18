@@ -15,7 +15,8 @@ async function signIn(ctx: Ctx, email: string) {
   return { token, id, auth: { authorization: `Bearer ${token}` } };
 }
 const GATED = ['/v1/intel/export.csv', '/v1/intel/export.json', '/v1/intel/dataset/download', '/v1/intel/dataset/download?format=csv',
-  '/v1/algorithms/export.csv', '/v1/algorithms/dataset', '/v1/incidents/export.csv', '/v1/incidents/dataset'];
+  '/v1/algorithms/export.csv', '/v1/algorithms/dataset', '/v1/incidents/export.csv', '/v1/incidents/dataset',
+  '/v1/enforcement/export.csv', '/v1/enforcement/export.xlsx'];   // M3.0 observatories
 
 describe('bulk downloads need a reader account', () => {
   it('gives nothing without a session: CSV, JSON and Excel of all three databases', async () => {

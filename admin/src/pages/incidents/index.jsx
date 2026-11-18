@@ -14,7 +14,7 @@ export default function IncidentArea({ sub, item, me }) {
   if (sub === 'case' && item) return <CaseEditor key={item} id={item} me={me} />;
   if (sub === 'cases') return <Cases me={me} />;
   if (sub === 'candidates') return <Candidates />;
-  if (sub === 'feeds') return <Feeds />;
+  if (sub === 'feeds') return <Feeds me={me} />;
   return <Overview />;
 }
 
@@ -57,6 +57,8 @@ function Overview() {
         <div class="table-wrap"><table class="t"><tbody>
           <tr class="click" onClick={() => { location.hash = '#/incident-map/cases?state=in_review'; }}><td><strong>Cases waiting for review</strong><div class="muted" style="font-size:12.5px">Check each against its sources, then publish or reject.</div></td><td class="num"><Count n={a.in_review} /></td></tr>
           <tr class="click" onClick={() => { location.hash = '#/incident-map/cases?attention=1'; }}><td><strong>Status review due</strong><div class="muted" style="font-size:12.5px">Alleged or pending cases whose legal status is older than {s.status_review_months} months: has the appeal been decided, the case closed?</div></td><td class="num"><Count n={a.status_review_due} /></td></tr>
+          {a.review_overdue > 0 && <tr class="click" onClick={() => { location.hash = '#/incident-map/cases?review=overdue'; }}><td><strong>Periodic review due</strong><div class="muted" style="font-size:12.5px">Published cases past their next review date (interval by status group). Check the sources and status, then mark the case reviewed.</div></td><td class="num"><Count n={a.review_overdue} /></td></tr>}
+          {a.candidates_possible_duplicates > 0 && <tr class="click" onClick={() => { location.hash = '#/incident-map/candidates'; }}><td><strong>Candidates that may duplicate a case</strong><div class="muted" style="font-size:12.5px">Same title, or the same organisation within the date window. Confirm or dismiss before starting a case.</div></td><td class="num"><Count n={a.candidates_possible_duplicates} /></td></tr>}
           <tr class="click" onClick={() => { location.hash = '#/incident-map/cases?attention=1'; }}><td><strong>Published cases with a broken source link</strong><div class="muted" style="font-size:12.5px">{a.dead_primary_source ? `${a.dead_primary_source} of them have lost their first (strongest) source.` : 'Found by the monthly link check.'}</div></td><td class="num"><Count n={a.broken_links} /></td></tr>
           <tr class="click" onClick={() => { location.hash = '#/incident-map/candidates'; }}><td><strong>Candidates from official feeds</strong><div class="muted" style="font-size:12.5px">Items that matched the keyword rules. Dismiss them, or start a case.</div></td><td class="num"><Count n={a.candidates} /></td></tr>
           {a.held > 0 && <tr class="click" onClick={() => { location.hash = '#/incident-map/cases?state=&held=1'; }}><td><strong>Held for an editorial decision</strong><div class="muted" style="font-size:12.5px">Cases on the hold list (for example: the organisation prevailed, a contested context, a sensitive subject). They stay unpublished until you decide.</div></td><td class="num"><Count n={a.held} /></td></tr>}
@@ -119,8 +121,20 @@ function Candidates() {
   const [start, setStart] = useState(null);
   const [dismissAll, setDismissAll] = useState(null);   // the ids about to be dismissed together, while the confirmation is open
   const [busy, setBusy] = useState(false);
+  const [submit, setSubmit] = useState(null);   // the manual-source dialog (M2.3)
   const dq = useDebounced(q);
   const { data: d, loading, reload } = useLoad(`/incidents/candidates?state=${state}&page=${page}${dq ? `&q=${encodeURIComponent(dq)}` : ''}`);
+  const send = async () => {
+    setBusy(true);
+    const meta = { title: submit.title.trim() || null, publisher: submit.publisher.trim() || null, note: submit.note.trim() || null };
+    const r = submit.mode === 'file'
+      ? await api('POST', `/incidents/candidates/upload?${new URLSearchParams(Object.entries({ ...meta, name: submit.file?.name }).filter(([, v]) => v)).toString()}`, undefined, { upload: submit.file })
+      : await api('POST', '/incidents/candidates/submit', { url: submit.url.trim(), ...meta, keep_copy: submit.keep });
+    setBusy(false);
+    if (!r.ok) return toast(r.data?.error === 'duplicate' ? `Already known: ${r.data.message}.` : r.data?.message || errText(r), 'bad');
+    toast(r.data.possible_duplicates?.length ? 'Added to the candidates, marked as a possible duplicate.' : 'Added to the candidates.');
+    setSubmit(null); setState('new'); reload();
+  };
   const decide = async (ids, action) => {
     const r = await api('POST', '/incidents/candidates/decide', { ids, action });
     if (!r.ok) return toast(errText(r), 'bad');
@@ -129,15 +143,17 @@ function Candidates() {
   };
   const promote = async () => {
     setBusy(true);
-    const r = await api('POST', '/incidents/cases', { title: start.title.trim(), country: start.country.trim().toUpperCase(), candidate_id: start.id });
+    const r = await api('POST', '/incidents/cases', { title: start.title.trim(), country: start.country.trim().toUpperCase(), candidate_id: start.id, ...(start.confirm ? { confirm_not_duplicate: true } : {}) });
     setBusy(false);
-    if (!r.ok) return toast(r.data?.error === 'already_promoted' ? 'A case was already started from this candidate.' : IM_ERRORS[r.data?.error] ?? errText(r), 'bad');
+    if (!r.ok && r.data?.error === 'possible_duplicate') return setStart({ ...start, dups: r.data.matches, needConfirm: true });
+    if (!r.ok) return toast(r.data?.error === 'duplicate' ? `Not started: ${r.data.message}.` : r.data?.error === 'already_promoted' ? 'A case was already started from this candidate.' : IM_ERRORS[r.data?.error] ?? errText(r), 'bad');
     location.hash = `#/incident-map/case/${r.data.id}`;
   };
   const c = d?.counts ?? {};
   return (
     <div class="stack">
-      <PageHeader title="Candidates" sub="Items from official feeds that matched the keyword rules in the monthly check. A candidate is never public. Dismiss it, or start a case from it: the item becomes the first source of the new case." />
+      <PageHeader title="Candidates" sub="Items from official feeds that matched the keyword rules in the monthly check, and sources submitted by hand. A candidate is never public. Dismiss it, or start a case from it: the item becomes the first source of the new case."
+        actions={<Button variant="primary" onClick={() => setSubmit({ mode: 'url', url: '', file: null, title: '', publisher: '', note: '', keep: false })}><Icon name="plus" size={15} />Submit a source</Button>} />
       <IncidentNav value="candidates" counts={{ candidates: c.new || undefined }} />
       <div class="toolbar">
         <div class="seg" role="group" aria-label="Which candidates">{[['new', `Waiting (${num(c.new ?? 0)})`], ['dismissed', `Dismissed (${num(c.dismissed ?? 0)})`], ['promoted', `Became a case (${num(c.promoted ?? 0)})`]].map(([k, label]) =>
@@ -151,10 +167,12 @@ function Candidates() {
             <tbody>{d.items.map((i) => <tr>
               <td style="max-width:560px; min-width:240px"><a href={i.url} target="_blank" rel="noopener noreferrer"><strong>{i.title}</strong> <Icon name="ext" size={13} /></a>
                 <div class="muted" style="font-size:12.5px">{i.publisher}{i.country ? ` · ${i.country}` : ''}{i.feed_name ? ` · feed: ${i.feed_name}` : ''}</div>
-                {i.summary && <div class="muted" style="font-size:12.5px; margin-top:2px">{i.summary.slice(0, 220)}</div>}</td>
+                {i.summary && <div class="muted" style="font-size:12.5px; margin-top:2px">{i.summary.slice(0, 220)}</div>}
+                {i.origin === 'manual' && <div style="font-size:12.5px; margin-top:4px"><span class="pill pill--info">Submitted by hand</span> <span class="muted">{i.submitted_by}{i.note ? ` · ${i.note.slice(0, 160)}` : ''}</span></div>}
+                {i.possible_duplicates?.length > 0 && <div style="font-size:12.5px; margin-top:4px"><span class="pill pill--work">Possible duplicate</span> {i.possible_duplicates.map((m) => m.case_id ? <a class="ref" href={`#/incident-map/case/${m.case_id}`} title={m.detail} style="margin-left:6px">{m.case_id}</a> : <span class="muted" style="margin-left:6px" title={m.detail}>candidate {m.candidate_id}</span>)}</div>}</td>
               <td><div class="chips">{i.matched_keywords.map((k) => <span class="pill pill--info">{k}</span>)}</div></td>
               <td style="white-space:nowrap">{i.published_at ? fmtDate(i.published_at) : <span class="muted">no date</span>}<div class="muted" style="font-size:12px">found {ago(i.fetched_at)}</div></td>
-              <td style="white-space:nowrap; text-align:right">{state === 'new' ? <div class="row" style="justify-content:flex-end"><Button size="sm" onClick={() => decide([i.id], 'dismiss')}>Dismiss</Button><Button size="sm" variant="primary" onClick={() => setStart({ id: i.id, title: i.title.slice(0, 90), country: i.country ?? '' })}>Start a case</Button></div>
+              <td style="white-space:nowrap; text-align:right">{state === 'new' ? <div class="row" style="justify-content:flex-end"><Button size="sm" onClick={() => decide([i.id], 'dismiss')}>Dismiss</Button><Button size="sm" variant="primary" onClick={() => setStart({ id: i.id, title: i.title.slice(0, 90), country: i.country ?? '', dups: i.possible_duplicates ?? [], needConfirm: (i.possible_duplicates ?? []).length > 0, confirm: false })}>Start a case</Button></div>
                 : state === 'dismissed' ? <><div class="muted" style="font-size:12px">by {i.decided_by}</div><Button size="sm" onClick={() => decide([i.id], 'restore')}>Restore</Button></>
                 : <a class="ref" href={`#/incident-map/case/${i.promoted_case_id}`}>{i.promoted_case_id}</a>}</td>
             </tr>)}</tbody></table></div>}
@@ -165,11 +183,28 @@ function Candidates() {
         <p style="margin:0">The {dismissAll?.length ?? 0} candidates shown on this page move to “Dismissed”. Nothing is deleted and nothing was public: each can be restored from there, and none of them is offered again by a later monthly check.</p>
       </Dialog>
       <Dialog open={!!start} title="Start a case from this candidate" onClose={() => setStart(null)}
-        footer={<><Button variant="ghost" onClick={() => setStart(null)}>Cancel</Button><Button variant="primary" loading={busy} disabled={!start?.title.trim() || !/^[A-Za-z]{2}$/.test(start?.country.trim() ?? '')} onClick={promote}>Start the case</Button></>}>
+        footer={<><Button variant="ghost" onClick={() => setStart(null)}>Cancel</Button><Button variant="primary" loading={busy} disabled={!start?.title.trim() || !/^[A-Za-z]{2}$/.test(start?.country.trim() ?? '') || (start?.needConfirm && !start?.confirm)} onClick={promote}>Start the case</Button></>}>
         {start && <div class="stack" style="gap:12px">
           <p style="margin:0">A new case is created as a <strong>candidate</strong> (not public) with this item as its first source. You then fill in the fields, send it to review and publish it.</p>
           <Field label="Working title" hint="Neutral and descriptive, 90 characters at most. You can change it later."><input class="input" maxLength={300} value={start.title} onInput={(e) => setStart({ ...start, title: e.currentTarget.value })} /></Field>
           <Field label="Country (two-letter code)" hint="Where the harm occurred, for example NL, US, GB."><input class="input" style="max-width:120px; text-transform:uppercase" maxLength={2} value={start.country} onInput={(e) => setStart({ ...start, country: e.currentTarget.value })} /></Field>
+          {start.needConfirm && <div class="notice notice--warn"><Icon name="alert" size={18} /><span><strong>Possibly the same matter as:</strong> {start.dups.map((m) => m.detail).join('; ')}. Open those first. If it is a later development of an existing case, add it there as a source or timeline step instead.
+            <label class="row" style="margin-top:8px; gap:8px"><input type="checkbox" checked={!!start.confirm} onChange={(e) => setStart({ ...start, confirm: e.currentTarget.checked })} />I checked: this is a different matter.</label></span></div>}
+        </div>}
+      </Dialog>
+      <Dialog open={!!submit} title="Submit a source" onClose={() => setSubmit(null)}
+        footer={<><Button variant="ghost" onClick={() => setSubmit(null)}>Cancel</Button><Button variant="primary" loading={busy} disabled={submit?.mode === 'file' ? !submit?.file : !/^https?:\/\//.test(submit?.url.trim() ?? '')} onClick={send}>Add to the candidates</Button></>}>
+        {submit && <div class="stack" style="gap:12px">
+          <p style="margin:0" class="muted">The source is stored and becomes a candidate in this list. It is checked against the existing cases and candidates first. Nothing is published.</p>
+          <div class="seg" role="group" aria-label="Kind of source">{[['url', 'A web address'], ['file', 'A document']].map(([k, label]) =>
+            <button type="button" class={`btn btn--sm ${submit.mode === k ? 'btn--primary' : 'btn--secondary'}`} aria-pressed={submit.mode === k} onClick={() => setSubmit({ ...submit, mode: k })}>{label}</button>)}</div>
+          {submit.mode === 'url' ? <>
+            <Field label="Address" hint="A public page or document, starting with https://. It is read once, respecting robots.txt."><input class="input" type="url" value={submit.url} onInput={(e) => setSubmit({ ...submit, url: e.currentTarget.value })} /></Field>
+            <label class="row" style="gap:8px; font-size:13.5px"><input type="checkbox" checked={submit.keep} onChange={(e) => setSubmit({ ...submit, keep: e.currentTarget.checked })} />The site's terms permit keeping a copy (otherwise only its details and checksum are kept)</label>
+          </> : <Field label="Document" hint="PDF, Word, OpenDocument, HTML, text or an image, up to 10 MB. It is kept internally, not published."><input class="input" type="file" accept=".pdf,.doc,.docx,.odt,.html,.htm,.txt,.eml,.png,.jpg,.jpeg" onChange={(e) => setSubmit({ ...submit, file: e.currentTarget.files?.[0] ?? null })} /></Field>}
+          <Field label="Title (optional)" hint="Taken from the document when left empty."><input class="input" maxLength={400} value={submit.title} onInput={(e) => setSubmit({ ...submit, title: e.currentTarget.value })} /></Field>
+          <Field label="Publisher (optional)"><input class="input" maxLength={300} value={submit.publisher} onInput={(e) => setSubmit({ ...submit, publisher: e.currentTarget.value })} /></Field>
+          <Field label="Note for the reviewer (optional)"><textarea class="textarea" style="min-height:60px" maxLength={2000} value={submit.note} onInput={(e) => setSubmit({ ...submit, note: e.currentTarget.value })} /></Field>
         </div>}
       </Dialog>
     </div>
@@ -177,8 +212,10 @@ function Candidates() {
 }
 
 // ---------------------------------------------------------------- feeds and settings
-function Feeds() {
+function Feeds({ me }) {
   const { data: d, loading, reload } = useLoad('/incidents/feeds');
+  const [rm, setRm] = useState(null);
+  const canIntervals = ['admin', 'super_admin'].includes(me?.role);
   const [add, setAdd] = useState(null);
   const [kw, setKw] = useState(null);
   const [months, setMonths] = useState(null);
@@ -227,6 +264,14 @@ function Feeds() {
             <Field label="Flag a pending status after (months)"><input class="input" type="number" min={1} max={60} style="max-width:120px" value={months ?? d.settings.statusReviewMonths} onInput={(e) => setMonths(e.currentTarget.value)} /></Field>
             <div><Button variant="primary" loading={busy} disabled={months == null || Number(months) === d.settings.statusReviewMonths || !(Number(months) >= 1 && Number(months) <= 60)} onClick={async () => { if (await call('PUT', '/incidents/settings', { statusReviewMonths: Number(months) }, 'Saved')) setMonths(null); }}>Save</Button></div>
             <p class="muted" style="margin:0; font-size:13px">The day and hour of the monthly check are the shared schedule of the three databases: <a href="#/databases">Settings → Databases: updates</a>.</p>
+          </div></section>
+        <section class="card"><div class="card__head"><h2>Periodic review</h2>{!canIntervals && <span class="muted" style="font-size:13px">changed by an administrator</span>}</div>
+          <div class="card__pad stack" style="gap:12px">
+            <p class="muted" style="margin:0; font-size:13px">Every published case is due for a new look this many months after its last review (or its first publication). Cases past their date appear in All reviews and in the data quality report. Internal only.</p>
+            {[['alleged_or_pending', 'Alleged or pending'], ['established', 'Established'], ['reported', 'Reported'], ['not_upheld', 'Not upheld']].map(([k, label]) =>
+              <Field label={`${label} (months)`}><input class="input" type="number" min={1} max={120} style="max-width:120px" disabled={!canIntervals} value={rm?.[k] ?? d.settings.reviewMonths?.[k]} onInput={(e) => setRm({ ...(rm ?? d.settings.reviewMonths), [k]: e.currentTarget.value })} /></Field>)}
+            {canIntervals && <div><Button variant="primary" loading={busy} disabled={!rm || Object.values(rm).some((v) => !(Number(v) >= 1 && Number(v) <= 120))} onClick={async () => {
+              if (await call('PUT', '/incidents/settings', { reviewMonths: Object.fromEntries(Object.entries(rm).map(([k, v]) => [k, Number(v)])) }, 'Review intervals saved')) setRm(null); }}>Save</Button></div>}
           </div></section>
       </div>
 

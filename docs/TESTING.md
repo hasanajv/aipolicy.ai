@@ -81,7 +81,28 @@ pagination, XLSX by sheet, search endpoint, HTML listing, PDF index with a PDF b
 storage by licence (copy vs metadata and checksum only), versions by checksum, the scheduler, the admin routes, text
 extraction and language detection. Raw files go to a temporary `HUB_STORAGE_DIR`.
 
+## Register refresh and Incident Map check on the queue (M4.5, M4.6, M2.1, M2.3)
+
+`test/register-queue.test.ts`: one job per source with its key, attempts, documents by licence (copy for CC0, metadata
+only when unknown), staging cleared, the shared queue leaves owner-run jobs alone, a 503 retried once then the dead
+letter, a refusal not retried, a resumed run reusing its staged download and not writing twice, and the circuit
+breaker adding up the hosts of several jobs. `test/incidents-queue.test.ts`: per-feed and per-host jobs, retries, dead
+letter and adoption of a retried job, resume without re-reading, the review schedule by status group (settings, review
+tasks, data quality, mark reviewed, nothing public), discovery duplicates, manual submission and upload, and the link
+check against **real local HTTP servers** on 127.0.0.1 through the pinned client (`setAddressRule` + a stub resolver for
+`*.live.test` names): 200/404/503/403, robots.txt 403, HEAD refused then GET, a refused connection, and every host
+unreachable (nothing written). The existing Register and Incident Map test files run unchanged.
+
 ## Known limits
 
 - The suite does not run in CI yet (no CI is configured in the repository); the scripts are ready for it.
 - End-to-end browser tests are not in the repository.
+
+## Observatories (M3.0, M3.1–M3.4; 18 Nov 2026)
+
+`test/enforcement.test.ts` proves the observatory scaffold through the Enforcement & Litigation Tracker: an
+investigation is never a finding (normalisation, checklist, database constraints), the publication rule (system actor
+refused, candidate refused, database refuses a published row without a person, blocking items, acknowledged warnings),
+the admin workflow and public API end to end (advisor 403, reader gate on CSV/Excel, search index published-only,
+`/v1/search` unchanged, unpublish), the rollback switch, candidates from Incident Map legal actions and collection
+through the connector interface with a fake fetcher. The admin route inventory has a row for `/observatories`.
