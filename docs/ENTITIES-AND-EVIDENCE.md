@@ -230,7 +230,56 @@ Reconciliation: every check passed (902/902 evidence rows, 492/492 sources, 1,03
   `authority_entity_id`, …) and `src_sources.publisher_entity` values: filled when each dataset switches (M2.x).
 * Review items live in `ent_match_candidates`; since M1.12 they are also mirrored into the unified review list (`rev_tasks`, `docs/REVIEW-TASKS.md`); decisions stay on the Duplicate review page.
 * Record-level verification dimensions are derived since M1.9 (`docs/VERIFICATION-DIMENSIONS.md`); their public wording is M1.10; the sealed Registry table is not built.
-* `intel_source_checks.sha256` / `algo_files` are linked to documents through `doc_versions`; moving raw downloads to
-  content-addressed storage (`storage_path`) comes with the connector framework (M4.x).
+* `intel_source_checks.sha256` / `algo_files` are linked to documents through `doc_versions`. Since M4.4 documents
+  retrieved through a connector are stored content-addressed (§9); the existing collectors' own downloads (Hub crawler
+  `intel_documents`, verification evidence texts, Register `algo_files`) keep their storage until they run as
+  connectors (M4.5/M4.6).
 * Documents are linked to a registry source only where the dataset states it (Register); matching other documents to
   sources by host is left to M4.
+
+## 9. Raw document storage, text and language (M4.4, migration 057, 18 Nov 2026)
+
+Every document a connector retrieves (`src/modules/connectors`, `docs/SOURCE-REGISTRY.md` §9) and every address a
+person submits by hand is recorded by `src/modules/documents/store.ts`:
+
+* **Document and version.** `doc_documents` (collection method `connector`, or `manual` for a submission; source,
+  licence) and one `doc_versions` row per **content version**: a new version (`version_no` 1, 2, …) only when the
+  SHA-256 of the body changes. An unchanged body, or a `304 Not Modified` answer to a conditional request, only moves
+  `doc_documents.last_retrieved_at`. Content that changes back to an earlier version is recorded as current again
+  (its version row is reused). Each version keeps: the address asked for and the final address, retrieval time, HTTP
+  status and headers (content type, length, ETag, Last-Modified, Content-Language, disposition, cache headers),
+  checksum, size, type, the storage decision and why, the extraction method and status, rows read (tabular files),
+  title, language with method and confidence, connector and collection attempt (`src_attempts`).
+* **Copies only where the licence permits.** `storagePolicy()` reads the registry: `raw_storage = 'metadata_only'` →
+  never; `'permitted'` → yes (a person recorded the terms that allow it in `terms_note`); otherwise terms that forbid
+  copies → no; an open licence in `licence` (CC BY/CC0, public domain, Open Government Licence, Licence Ouverte/Etalab,
+  ODbL/ODC-BY/PDDL, Datenlizenz Deutschland, IODL, NLOD, US government work) or terms stating free reuse → yes;
+  **anything else, including unknown → metadata and checksum only** (no copy, no text file; language and row count
+  are still recorded). A submission without a registered source is metadata only.
+* **Content-addressed.** A permitted copy is written once to `HUB_STORAGE_DIR/raw/<first two hex>/<sha256>` (temporary
+  name, then rename) and listed in `doc_raw_files`; the same bytes from any document or source are one file. The
+  extracted text goes to `text/<sha256>.txt`. `readRaw()` checks a file against its name.
+* **Conditional requests.** A connector sends `If-None-Match`/`If-Modified-Since` only when a copy of the latest version
+  is stored, so a 304 can be read from that copy (items of an unchanged feed are still listed).
+* **Text extraction** (`extract.ts`), no new dependency: HTML — the Hub's extractor (`core/html.ts` `pageText`, the
+  declared character set honoured); PDF — `unpdf` (pdf.js), then poppler's `pdftotext` when installed, `needs_ocr` for
+  pages without a text layer (OCR is not configured); CSV — the Register's parser (`core/tabular.ts`, delimiter
+  sniffed); XLSX — `exceljs`; JSON — `JSON.parse`; XML/RSS/Atom — `fast-xml-parser`. Text capped at 400,000
+  characters, rows at 200,000.
+* **Language detection** (`language.ts`), no AI and no service: **`franc` 6.2.0** (MIT; trigram profiles of 163
+  languages with at least one million speakers, scripts such as Greek, Hebrew, Chinese, Japanese, Korean by Unicode
+  range). Chosen because the platform's own `guessLanguage()` (intel/taxonomy.ts) knows ten Latin-script languages
+  from five function words each — fine for a headline, too narrow for documents from 100+ jurisdictions — and
+  `franc-min` (82 languages) lacks Danish, Finnish, Estonian, Slovak and Slovenian. The result is ISO 639-1 where a
+  code exists. Irish, Maltese, Icelandic, Luxembourgish and Basque are not in franc: for them, for text under 40
+  characters (10 for Chinese/Japanese/Korean), and when franc's two best candidates are within 0.05 of each other,
+  the language the document declares (`<html lang>`, `xml:lang`, Content-Language) is used, else none. The method
+  and the margin (`language_confidence`) are stored, so close neighbours (Bosnian/Croatian/Serbian, Malay/Indonesian,
+  Norwegian/Danish) can be reviewed.
+* **Retention: no time limit** (owner decision, DECISIONS.md item 4). Nothing deletes stored copies; deletion on
+  request remains a manual, logged operation.
+* **Storage report** (*Sources & datasets → Evidence → Raw document storage*, `GET /admin/api/evidence/storage`):
+  stored copies (files, bytes, by type), connector versions with a copy vs metadata only, extracted texts, documents and
+  bytes per source, languages detected, and disk use per storage sub-folder (`raw/`, `text/`, `evidence/`, `archive/`,
+  …; a walk capped at 200,000 files per folder, shown as "at least" beyond that). The same panel takes a manual
+  submission (`POST /admin/api/evidence/submit`: one public address, read once through the shared client).

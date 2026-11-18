@@ -244,6 +244,12 @@ function evidenceDemo({ method, seg, q, can, ok, bad, log }) {
     quote_found: count(all.filter((c) => c.quote).map((c) => ({ q: c.quote_found == null ? 'not checked' : String(c.quote_found) })), 'q'),
     documents_by_collection: count(docs, 'collection_method'), documents_by_retrieval: count(docs, 'retrieval_state'), passages_located: [],
     vocab: { methods: METHODS, collection: COLLECTION, retrieval_state: RETRIEVAL_STATE, dimensions: DIMENSIONS } });
+  if (seg[1] === 'storage' && method === 'GET') return ok({ root_configured: true, retention: 'No time limit (owner decision, 18 November 2026): stored source documents are never deleted automatically.',
+    raw: { files: 2, bytes: '183422', first: ago(72), last: ago(3) }, raw_by_type: [{ k: 'text/csv', n: 1, bytes: '135211' }, { k: 'text/html', n: 1, bytes: '48211' }],
+    versions: { raw_stored: 2, metadata_only: 1, connector: 3, all_versions: Object.values(versions).flat().length + 3, texts: 2 },
+    by_source: [{ k: 'demo-sample-register', name: 'Sample national algorithm register (demo)', documents: 1, versions: 2, bytes: '135211', metadata_only: 0 }, { k: 'demo-sample-dpa-news', name: 'Sample data-protection authority news (demo)', documents: 2, versions: 2, bytes: '48211', metadata_only: 1 }],
+    by_language: [{ k: 'en', n: 2 }, { k: 'de', n: 1 }], disk: [{ dir: 'raw', files: 2, bytes: 183422, complete: true }, { dir: 'text', files: 2, bytes: 20311, complete: true }, { dir: 'evidence', files: 1, bytes: 9120, complete: true }] });
+  if (seg[1] === 'submit' && method === 'POST') { log('submitted a document by hand'); return ok({ document_id: docs[0].id, version_id: 1, version_no: 1, changed: true, storage: 'metadata_only', storage_basis: 'no registered source: licence unknown', language: 'en', sha256: 'sample', http_status: 200 }); }
   if (seg[1] === 'sync' && method === 'POST') { log('synchronised documents, passages and claims'); return ok({ stats: { claims_created: {}, claims_superseded: 0 } }); }
   if (seg[1] === 'documents' && !seg[2]) {
     const qq = (q.q ?? '').toLowerCase();

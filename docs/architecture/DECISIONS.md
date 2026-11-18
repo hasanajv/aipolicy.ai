@@ -47,3 +47,8 @@ starting a milestone. Newest first.
   it was assessed against" (Changelog v1.12.4).
 - **E-mail (owner).** Later; the owner will open info@aipolicy.ai. Sending mail (sign-in links, newsletter,
   confirmations) needs an SMTP or e-mail-sending service tied to that mailbox; until then mail is logged, not sent.
+- **Data licence (owner "yes, as you think is best", 18 Nov).** aipolicy's own work — incident summaries and
+  classifications, our coding and derived fields, database structure, codebooks — under **CC BY 4.0** (reuse with
+  credit to aipolicy). Third-party content inside the data keeps its source's terms: Register entries keep each
+  register's licence (shown per source); quotations and official texts remain the property of their authors; OECD
+  descriptions stay internal. Implemented in dataset metadata, methodology pages, downloads and API (M8.5 part).

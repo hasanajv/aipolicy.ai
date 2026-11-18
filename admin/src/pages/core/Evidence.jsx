@@ -48,6 +48,7 @@ export default function Evidence() {
           <p class="muted" style="margin:8px 0 0; font-size:13px">Last sync {s.last_sync ? ago(s.last_sync) : 'never'}. Each value comes from what the existing table records, by a fixed rule; "not recorded" means the row says nothing about it.</p>
         </section>
       </>}
+      <StoragePanel onSubmitted={reload} />
       <div class="toolbar" style="margin:0">
         <Search value={f.q} onInput={(x) => set({ q: x })} placeholder="Address, title or publisher" />
         <Select label="Collected as" value={f.collection} onChange={(x) => set({ collection: x })} options={v?.collection ?? {}} />
@@ -63,6 +64,37 @@ export default function Evidence() {
           <Pager page={docs.page} total={docs.total} pageSize={docs.pageSize} onPage={(p) => setF({ ...f, page: p })} /></>}
       </div>
     </div>
+  );
+}
+
+const bytes = (n) => { const x = Number(n ?? 0); return x >= 1e9 ? `${(x / 1e9).toFixed(1)} GB` : x >= 1e6 ? `${(x / 1e6).toFixed(1)} MB` : x >= 1e3 ? `${(x / 1e3).toFixed(0)} kB` : `${x} bytes`; };
+
+/** M4.4: what the raw document storage holds, and the manual submission of one address. */
+function StoragePanel({ onSubmitted }) {
+  const [open, setOpen] = useState(false);
+  const { data: r, loading } = useLoad(open ? '/evidence/storage' : null);
+  const [url, setUrl] = useState('');
+  const [busy, setBusy] = useState(false);
+  const submit = async () => { setBusy(true); const x = await api('POST', '/evidence/submit', { url: url.trim() }); setBusy(false);
+    if (!x.ok) return toast(x.data?.message ?? errText(x), 'bad');
+    toast(x.data.changed ? `Stored as version ${x.data.version_no} (${x.data.storage === 'raw_stored' ? 'copy kept' : 'metadata and checksum only'})` : 'Unchanged since the last retrieval'); setUrl(''); onSubmitted?.(); };
+  return (
+    <section class="card"><div class="card__head"><h2>Raw document storage</h2><Button size="sm" variant="ghost" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Show storage report'}</Button></div>
+      {open && <div class="card__pad">{loading && !r ? <Loading /> : r && <>
+        <dl class="kv">
+          <div><dt>Stored copies (content-addressed)</dt><dd>{num(r.raw.files)} files · {bytes(r.raw.bytes)}</dd></div>
+          <div><dt>Connector retrievals</dt><dd>{num(r.versions.connector)} versions: {num(r.versions.raw_stored)} with a copy, {num(r.versions.metadata_only)} metadata and checksum only (licence unknown or not permitting copies) · {num(r.versions.texts)} extracted texts</dd></div>
+          <div><dt>By type</dt><dd>{r.raw_by_type.map((x) => `${x.k} ${num(x.n)} (${bytes(x.bytes)})`).join(' · ') || '—'}</dd></div>
+          <div><dt>Languages detected</dt><dd>{r.by_language.map((x) => `${x.k} ${num(x.n)}`).join(' · ') || '—'}</dd></div>
+          <div><dt>On disk, by folder</dt><dd>{r.disk.map((x) => `${x.dir}/ ${num(x.files)} files, ${bytes(x.bytes)}${x.complete ? '' : ' (at least)'}`).join(' · ') || '—'}</dd></div>
+          <div><dt>Retention</dt><dd>{r.retention}</dd></div>
+        </dl>
+        {r.by_source.length > 0 && <div class="table-wrap" tabIndex={0} role="region" aria-label="Storage by source"><table class="t t--mini"><thead><tr><th>Source</th><th>Documents</th><th>Versions</th><th>Metadata only</th><th>Stored</th></tr></thead>
+          <tbody>{r.by_source.map((x) => <tr><td>{x.k ? <a href={`#/sources/${enc(x.k)}`}>{x.name ?? x.k}</a> : <span class="muted">no registered source</span>}</td><td>{num(x.documents)}</td><td>{num(x.versions)}</td><td>{num(x.metadata_only)}</td><td>{bytes(x.bytes)}</td></tr>)}</tbody></table></div>}
+        <div class="row" style="gap:8px; margin-top:12px"><input class="input" style="flex:1" type="url" placeholder="Submit one public address by hand (read once, robots.txt honoured)" value={url} onInput={(e) => setUrl(e.currentTarget.value)} />
+          <Button loading={busy} disabled={!url.trim()} onClick={submit}>Retrieve and store</Button></div>
+      </>}</div>}
+    </section>
   );
 }
 
@@ -90,11 +122,11 @@ export function DocumentDetail({ id }) {
         </dl></section>
       <section class="card"><div class="card__head"><h2>Retrievals</h2><span class="muted">{data.versions.length}</span></div>
         {!data.versions.length ? <p class="card__pad muted" style="margin:0">Cited, but no retrieval is recorded.</p> :
-          <div class="table-wrap" tabIndex={0} role="region" aria-label="Retrievals"><table class="t t--mini"><thead><tr><th>When</th><th>By</th><th>HTTP</th><th>Content</th><th>Checksum (SHA-256)</th><th>Stored text</th></tr></thead>
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="Retrievals"><table class="t t--mini"><thead><tr><th>When</th><th>By</th><th>HTTP</th><th>Content</th><th>Checksum (SHA-256)</th><th>Stored</th></tr></thead>
             <tbody>{data.versions.map((x) => <tr><td>{x.retrieved_at ? fmtDateTime(x.retrieved_at) : '—'}</td><td style="font-size:12.5px">{x.retrieved_by}{x.source_updated ? <div class="muted">source updated {x.source_updated}</div> : ''}</td>
               <td>{x.http_status ?? '—'}{x.access && x.access !== 'ok' ? <div class="err-text" style="font-size:12px">{x.access}</div> : ''}</td>
               <td style="font-size:12.5px">{x.mime ?? '—'}{x.bytes != null ? ` · ${num(x.bytes)} bytes` : ''}{x.content_retrieved === false ? ' · not retrieved' : ''}</td>
-              <td><code style="font-size:11px">{x.checksum_sha256 ? `${x.checksum_sha256.slice(0, 16)}…` : '—'}</code></td><td style="font-size:12px">{x.text_path ? `${num(x.text_chars)} characters` : '—'}</td></tr>)}</tbody></table></div>}</section>
+              <td><code style="font-size:11px">{x.checksum_sha256 ? `${x.checksum_sha256.slice(0, 16)}…` : '—'}</code></td><td style="font-size:12px">{x.version_no ? <div>version {x.version_no}{x.language ? ` · ${x.language}` : ''}</div> : ''}{x.storage_policy === 'metadata_only' ? <div class="muted" title={x.storage_basis ?? ''}>metadata and checksum only</div> : x.storage_path ? <div>copy kept</div> : ''}{x.text_path ? `${num(x.text_chars)} characters of text` : x.storage_policy ? '' : '—'}</td></tr>)}</tbody></table></div>}</section>
       <section class="card"><div class="card__head"><h2>Quotations</h2><span class="muted">{data.passages.length}</span></div>
         {!data.passages.length ? <p class="card__pad muted" style="margin:0">No quotation from this document is recorded.</p> : <ul class="activity">{data.passages.map((p) => <li style="flex-direction:column; gap:4px">
           <span>“{p.text}”</span>

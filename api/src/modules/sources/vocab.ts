@@ -21,9 +21,15 @@ export type Category = keyof typeof CATEGORIES;
 export const OFFICIAL_CATEGORIES: Category[] = ['government', 'regulator', 'parliament', 'court', 'gazette', 'register', 'procurement_portal'];
 
 export const CONNECTORS = {
-  rss: 'RSS or Atom feed', api_json: 'JSON API', api_xml: 'XML API', csv: 'CSV file', xlsx: 'Excel file', html_listing: 'Web page listing',
-  sitemap: 'Sitemap', pdf_index: 'Index of PDF documents', search_api: 'Search API', socrata: 'Socrata open-data API', ckan: 'CKAN open-data API',
-  gov_uk_search: 'GOV.UK search API', browser: 'Browser (pages that need one)', manual: 'Manual (no automatic collection)',
+  rss: 'RSS or Atom feed', api_json: 'JSON API', api_xml: 'XML API', csv: 'CSV file', xlsx: 'Excel file', json: 'JSON data file', xml: 'XML data file',
+  html_page: 'Web page', html_listing: 'Web page listing', sitemap: 'Sitemap', pdf: 'PDF document', pdf_index: 'Index of PDF documents', search_api: 'Search API',
+  socrata: 'Socrata open-data API', ckan: 'CKAN open-data API', gov_uk_search: 'GOV.UK search API', browser: 'Browser (pages that need one)', manual: 'Manual (no automatic collection)',
+} as const;
+/** Whether a copy of a source's documents may be kept (M4.4; modules/documents/store.ts storagePolicy). */
+export const RAW_STORAGE = {
+  auto: 'Decided by the licence and terms fields (unknown: metadata and checksum only)',
+  permitted: 'Copies permitted (the terms that allow it are recorded in the terms note)',
+  metadata_only: 'Never keep a copy: metadata and checksum only',
 } as const;
 export type Connector = keyof typeof CONNECTORS;
 

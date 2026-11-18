@@ -13,6 +13,8 @@ import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { ask, buildReport, reportDocx } from '../intel/assist.js';
 import { AiUnavailable } from '../ai/llm.js';
 import { readAiControl } from '../ai/control.js';
+import { publicReviewState } from '../intel/review.js';
+import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 
 const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
 const PAGE = 25;
@@ -211,6 +213,7 @@ export function intelRoutes(deps: Deps) {
   });
 
   app.get('/meta', async (c) => { cache(c, 3600); return c.json({
+    ...(await datasetTerms(db, 'law-and-standards')),
     kinds: KINDS, subtypes: SUBTYPES, statusDefinitions: Object.fromEntries(Object.entries(LEGAL_STATUSES).map(([k, v]) => [k, v.definition])), statuses: { legal: Object.fromEntries(Object.entries(LEGAL_STATUSES).map(([k, v]) => [k, v.label])), policy: POLICY_STATUSES, research: POLICY_STATUSES, consultation: CONSULTATION_STATUSES, enforcement: CASE_STATUSES, court: CASE_STATUSES, agreement: AGREEMENT_STATUSES, discussion: {} },
     sectors: SECTORS.map(([code, name]) => ({ code, name })), themes: THEMES.map(([code, name, description]) => ({ code, name, description })),
     groups: GROUPS.map((g) => ({ code: g.code, name: g.name, kind: g.kind })), compareRegions: COMPARE_REGIONS, developmentCategories: DEVELOPMENT_CATEGORIES, institutionTypes: INSTITUTION_TYPES,
@@ -218,7 +221,7 @@ export function intelRoutes(deps: Deps) {
     regions: (await db.query<{ region: string }>(`SELECT DISTINCT region FROM countries WHERE region IS NOT NULL AND region <> '' ORDER BY region`)).rows.map((x) => x.region), languages: Object.fromEntries(Object.entries(LANGUAGES).map(([k, v]) => [k, v.name])),
   }); });
 
-  app.get('/methodology', (c) => { cache(c, 3600); return c.json({ ...METHODOLOGY, legalStatuses: LEGAL_STATUSES, policyStatuses: POLICY_STATUSES, verificationOutcomes: VERIFICATION_OUTCOMES, notVerified: NOT_VERIFIED, implementationStates: IMPLEMENTATION_STATES, sourceTiers: SOURCE_TIERS, checkOutcomes: CHECK_OUTCOMES, statistics: STAT_DEFS, mapMetrics: MAP_METRICS, grades: GRADES, findings: FINDINGS, groups: GROUPS.map((g) => ({ code: g.code, name: g.name, kind: g.kind, definition: g.definition, members: g.members.length, sourceUrl: g.sourceUrl ?? null })) }); });
+  app.get('/methodology', async (c) => { cache(c, 3600); return c.json({ ...METHODOLOGY, ...(await datasetTerms(db, 'law-and-standards')), legalStatuses: LEGAL_STATUSES, policyStatuses: POLICY_STATUSES, verificationOutcomes: VERIFICATION_OUTCOMES, notVerified: NOT_VERIFIED, implementationStates: IMPLEMENTATION_STATES, sourceTiers: SOURCE_TIERS, checkOutcomes: CHECK_OUTCOMES, statistics: STAT_DEFS, mapMetrics: MAP_METRICS, grades: GRADES, findings: FINDINGS, groups: GROUPS.map((g) => ({ code: g.code, name: g.name, kind: g.kind, definition: g.definition, members: g.members.length, sourceUrl: g.sourceUrl ?? null })) }); });
 
   app.get('/overview', async (c) => {
     const o = await overview(db);
@@ -543,8 +546,12 @@ export function intelRoutes(deps: Deps) {
       LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE r.id = $1 AND r.deleted_at IS NULL`, [id])).rows[0];
     if (!r || (r.state !== 'published' && !r.merged_into)) return c.json({ error: 'not_found' }, 404);
     if (r.merged_into) return c.json({ merged_into: r.merged_into }, 301);
-    // Records bulk-published from a research snapshot were not reviewed one by one by an editor: the page says so.
-    r.published_from_snapshot = r.verification === 'human' && /^Snapshot /.test(String(r.verified_by ?? ''));
+    // Records bulk-published from a research snapshot were not reviewed one by one by an editor: the page says so, until
+    // an editor has reviewed this record against the primary source (M2.6, law_reviews); then the page shows the editor
+    // wording, and the date of that review (never the editor's name).
+    const editorReview = await publicReviewState(db, id);
+    r.published_from_snapshot = editorReview ? editorReview.bulk : r.verification === 'human' && /^Snapshot /.test(String(r.verified_by ?? ''));
+    r.editor_reviewed_on = editorReview?.reviewed_on ?? null;
     delete r.search; delete r.created_by; delete r.verified_by; // staff names stay internal
     const evidence = (await db.query<any>(`SELECT e.id, e.field, e.claim, e.quote, e.url, e.source_title, e.publisher, e.grade, e.published_on, e.retrieved_at, e.page, e.section, e.doc_hash, e.quote_found, e.human_verified, e.document_id
       FROM intel_evidence e WHERE e.record_id = $1 ORDER BY e.grade NULLS LAST, e.field, e.id`, [id])).rows.map((e) => ({ ...e, retrieved_at: iso(e.retrieved_at) }));
@@ -844,7 +851,12 @@ export function intelRoutes(deps: Deps) {
     const meta = { source: 'aipolicy Intelligence Hub', extracted_at: at, citation, methodology, licence_note: 'Records are facts with their sources; summaries marked analysis_origin = ai are machine-drafted. Methodology: /intelligence-hub/methodology/', filters, count: rows.length };
     c.header('Content-Disposition', `attachment; filename="aipolicy-intelligence-hub-${at.slice(0, 10)}.${fmt}"`);
     cache(c, 300);
-    if (fmt === 'json') return c.json({ meta, records: rows });
+    // Licence and recommended citation of the database (migration 065). The CSV carries the licence as a Link header
+    // (RFC 8288); its body is unchanged (the citation and methodology lines below the table were already there).
+    const terms = await datasetTerms(db, 'law-and-standards');
+    const link = licenceLink(terms.licence);
+    if (link) c.header('Link', link);
+    if (fmt === 'json') return c.json({ meta, licence: terms.licence, citation: terms.citation, records: rows });
     const cols = ['id', 'country', 'country_name', 'kind', 'subtype', 'title', 'original_title', 'status', 'ai_relation', 'binding', 'announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'official_url', 'sectors', 'themes',
       'implementation_state', 'verification_outcome', 'verification_label', 'verification_at', 'confidence', 'last_verified_at', 'sources'];
     const lines = [cols.join(','), ...rows.map((r) => cols.map((k) => csvCell(r[k])).join(',')), '', `${csvCell('Citation')},${csvCell(citation)}`, `${csvCell('Methodology')},${csvCell(methodology)}`];

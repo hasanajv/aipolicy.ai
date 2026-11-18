@@ -18,6 +18,7 @@ const INVENTORY: [RegExp, Guard][] = [
   [/^\/auth\//, 'session'],                             // own account (password, two-step, recovery codes, own sessions): any signed-in staff member
   [/^\/(dashboard|meta)$/, 'dashboard'],
   [/^\/experiments(\/|$)/, 'experiments'],
+  [/^\/intel\/law-review(\/|$)/, 'hub'],              // M2.6 primary-source review (editors, admins, super admins; reopen: admins, checked inside)
   [/^\/intel(\/|$)/, 'hub'],                            // Law & Standards, verification, monthly run, Algorithm Register
   [/^\/incidents(\/|$)/, 'reports'],                    // Incident Map: same people as Bias Reports
   [/^\/(reports|reports\.xlsx|inbox|assignees)(\/|$)/, 'reports'],

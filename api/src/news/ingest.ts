@@ -6,11 +6,9 @@
 // Items are kept only when they are about AI, tagged by jurisdiction and topic, and stored as headline + link +
 // date + short excerpt. Article text is fetched later, only for items that become story candidates (pipeline.ts).
 // Politeness: robots.txt, conditional requests, one request per host at a time, timeouts and size caps (web.ts).
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { XMLParser } from 'fast-xml-parser';
 import type { Db } from '../db.js';
 import { classify, isAiRelated } from './classify.js';
 import { politeGet, robotsAllowed, findFeeds, parseListing } from './web.js';

@@ -17,7 +17,7 @@ import { JOBS, runJob, tick } from '../src/worker.js';
 import { startMonthlyRun, tickMonthly, monthlyJob, getRun, scheduledPeriod, nextScheduled, previousPeriod, normaliseSettings, setMonthlySettings, pauseRun, resumeRun, cancelRun, retryFailed, recheckCountries, generateArchive,
   compareSnapshots, type MonthlyDeps, type VerifyStep } from '../src/intel/monthly.js';
 import { resolveStored, registerOriginals, storageRoot, sha256File, storeFile } from '../src/intel/archive.js';
-import { buildDataset, workbookBuffer, csvFiles, NOT_ASSESSED, NOT_VERIFIED, AWAITING } from '../src/intel/export-workbook.js';
+import { buildDataset, workbookBuffer, csvFiles, coverLines, NOT_ASSESSED, NOT_VERIFIED, AWAITING } from '../src/intel/export-workbook.js';
 
 // Every test file gets its own storage folder; nothing is written into api/storage.
 process.env.HUB_STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-monthly-test-'));
@@ -405,6 +405,11 @@ describe('workbook, archive and public dataset', () => {
     const cover = JSON.stringify(wbP.getWorksheet('Cover')!.getSheetValues());
     for (const s of ['t-1', '2026-12-01 00:00:00', 'Hub methodology 1.0', '1 of 1 records have a verification decision; 1 of 1 are verified', 'PUBLIC: published records only', 'How to cite', 'none (exported outside a monthly run)']) expect(cover).toContain(s);
     expect(JSON.stringify(wbI.getWorksheet('Cover')!.getSheetValues())).toContain('1 of 3 records have a verification decision');
+    // Licence (migration 065) and the citation of this file's own version and date; the day of access is left to the reader.
+    const coverRows = coverLines(pub);
+    expect(coverRows.find(([k]) => k === 'Licence')?.[1]).toBe('aipolicy\'s own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources. Creative Commons Attribution 4.0 International (CC-BY-4.0): https://creativecommons.org/licenses/by/4.0/');
+    expect(pub.citation).toBe(`aipolicy (2026). Global AI Law & Standards Database, version t-1, data as of 2026-12-01. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed [date of access]).`);
+    expect(cover).toContain(pub.citation);
     expect(wbP.getWorksheet('Source Registry')!.views[0]).toMatchObject({ state: 'frozen', ySplit: 1 });
     expect(wbP.getWorksheet('Source Registry')!.autoFilter).toBeTruthy();
     expect(pub.coverage).toMatchObject({ denominator: 1, assessed: 1, verified: 1, verified_primary: 1, not_yet_verified: 0 });
@@ -460,6 +465,9 @@ describe('workbook, archive and public dataset', () => {
     const meta = await (await ctx.call('GET', '/v1/intel/dataset')).json() as any;
     expect(meta).toMatchObject({ available: true, latest_run: { period: '2026-10', complete: true }, dataset_version: '2026-10-r1', counts: { published_records: 0 },
       verification_coverage: { denominator: 0, verified: 0, not_yet_verified: 0 }, download: { xlsx: '/v1/intel/dataset/download?period=2026-10&format=xlsx' } });
+    expect(meta.licence).toMatchObject({ id: 'CC-BY-4.0', url: 'https://creativecommons.org/licenses/by/4.0/' });
+    expect(meta.citation).toMatchObject({ version: '2026-10-r1' });
+    expect(meta.citation.text).toMatch(/^aipolicy \(\d{4}\)\. Global AI Law & Standards Database, version 2026-10-r1, data as of \d{4}-\d{2}-\d{2}\. A Swiss-based research project\. https:\/\/aipolicy\.ai\/intelligence-hub\/law-and-standards\/ \(accessed \d{4}-\d{2}-\d{2}\)\.$/);
     const files = (await ctx.db.query<any>(`SELECT * FROM intel_archives WHERE run_id = $1`, [id])).rows;
     const pubWb = files.find((f) => f.kind === 'workbook' && !f.internal), intWb = files.find((f) => f.kind === 'workbook' && f.internal);
     // The files need a reader account: nothing without one, the same file with a download ticket.

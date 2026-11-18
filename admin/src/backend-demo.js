@@ -13,6 +13,7 @@ import { seedLab, demoLab, AUDIENCE as LAB_AUDIENCE, installDemoPreview } from '
 import { sourcesDemo } from './demo-sources.js';
 import { entitiesDemo } from './demo-entities.js';
 import { recordsDemo } from './demo-records.js';
+import { lawReviewDemo } from './demo-law-review.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 
 const AREAS = {
@@ -273,6 +274,8 @@ export async function request(method, path, body, { file = false, text = false, 
     }
     return bad(404, 'not_found');
   }
+  const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
+  if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });
   if (jb) return jb;
   const rec = recordsDemo({ method, seg, q, can, ok, bad, log });   // record panels, Review, Data quality (sample data)

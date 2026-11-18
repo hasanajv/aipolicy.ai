@@ -5,7 +5,7 @@ import { Icon } from './ui.jsx';
 export const SECTIONS = {
   review: {
     label: 'Review', icon: 'check', count: null, href: '#/review',
-    about: 'Everything waiting for a person, from every review queue you have access to: Law & Standards proposals and suggested sources, Incident Map cases and intake candidates, possible duplicate entities, Bias Registry reports awaiting triage (a count only), Advisory and Research Lab approvals, news drafts and Weekly editions. Each task opens its own screen, where the decision is taken as before.',
+    about: 'Everything waiting for a person, from every review queue you have access to: Law & Standards proposals, records awaiting their primary-source review and suggested sources, Incident Map cases and intake candidates, possible duplicate entities, Bias Registry reports awaiting triage (a count only), Advisory and Research Lab approvals, news drafts and Weekly editions. Each task opens its own screen, where the decision is taken as before.',
     tabs: [], match: ['review'],
   },
   audience: {
@@ -43,7 +43,7 @@ export const SECTIONS = {
   hub: {
     label: 'Intelligence Hub', icon: 'globe', count: 'policy', href: '#/hub/overview',
     about: 'The global AI governance database. A crawler monitors official sources in every country (and the press for context); AI extracts structured records with a verbatim quote for every value; you verify them before they reach the website and the app. Every change is versioned and logged.',
-    tabs: [{ href: '#/hub/overview', label: 'Overview', area: 'hub' }, { href: '#/hub/verify', label: 'Verify', area: 'hub' }, { href: '#/hub/verification', label: 'Verification centre', area: 'hub' }, { href: '#/hub/records', label: 'Records', area: 'hub' },
+    tabs: [{ href: '#/hub/overview', label: 'Overview', area: 'hub' }, { href: '#/hub/verify', label: 'Verify', area: 'hub' }, { href: '#/hub/verification', label: 'Verification centre', area: 'hub' }, { href: '#/hub/law-review', label: 'Primary-source review', area: 'hub' }, { href: '#/hub/records', label: 'Records', area: 'hub' },
       { href: '#/hub/documents', label: 'Documents', area: 'hub' }, { href: '#/hub/crawler', label: 'Crawler', area: 'hub' },
       { href: '#/hub/monthly', label: 'Monthly run', area: 'hub' }, { href: '#/hub/register', label: 'Algorithm Register', area: 'hub' },
       { href: '#/hub/archive', label: 'Data & Verification Archive', area: 'hub' }, { href: '#/hub/sources', label: 'Sources', area: 'hub' },

@@ -8,6 +8,7 @@ import { State, VerifyBreakdown, VerifyLegend } from './ui.jsx';
 import WorldMap from './WorldMap.jsx';
 import Changes from './Changes.jsx';
 import DownloadLink from '../account/DownloadLink.jsx';
+import LicenceText, { citationParts } from '../LicenceText.jsx';
 
 const D = T.dash, L = T.landing;
 const SERIES = [['law', '#008C99'], ['draft', '#B23B2E'], ['policy', '#B8801F'], ['other', '#5A68B0']];   // validated categorical order (dataviz validator)
@@ -268,11 +269,12 @@ export default function HubDashboard({ app = false }) {
           <div>
             <h2 class="hd-h" id="hd-use">{D.useTitle}</h2>
             <p class="hd-note">{D.useNote}</p>
+            <p class="hd-note" data-licence><LicenceText text={D.licence} /></p>
             <p class="hd-use__a"><DownloadLink class="hd-btn" href={apiUrl('/export.csv')}>{D.download}</DownloadLink><a class="hd-btn hd-btn--line" href={`${HUB}/methodology/`}>{D.methodology}</a></p>
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>
-            <p class="hd-cite">{fill(D.citation, { date: d ? day(d.generated_at) : '' })}</p>
+            <p class="hd-cite">{fill(D.citation, { date: d ? day(d.generated_at) : '', ...citationParts(d?.generated_at, day) })}</p>
             <p class="hb-small hb-muted" style="margin:12px 0 0"><strong>{L.inBuildTitle}</strong> {L.inBuild}</p>
           </div>
         </div>

@@ -16,6 +16,7 @@ import path from 'node:path';
 import ExcelJS from 'exceljs';
 import type { Db } from '../db.js';
 import { ORIGINAL_DIR, ORIGINAL_VERSION } from './archive.js';
+import { datasetTerms, type Licence } from '../modules/publishing/datasets.js';
 import { KINDS, SUBTYPES, LEGAL_STATUSES, POLICY_STATUSES, CONSULTATION_STATUSES, CASE_STATUSES, AGREEMENT_STATUSES, INSTITUTION_TYPES, DEVELOPMENT_CATEGORIES, FINDINGS, DIMENSIONS, GRADES,
   CRAWL_METHODS, SECTORS, THEMES, statusesFor, type Kind } from './taxonomy.js';
 
@@ -35,6 +36,8 @@ export interface Coverage {
 export interface Dataset {
   scope: Scope; datasetVersion: string; extractedAt: Date; run: RunRef | null; methodologyVersion: string; sheets: SheetDef[];
   counts: Record<string, number>; coverage: Coverage; citation: string;
+  /** The data licence (ds_datasets, migration 065); null while none is set. */
+  licence: Licence | null;
   /** id → short content hash of every record, proposal and institution row: what "compare two monthly versions" compares. */
   snapshot: Record<string, string>;
 }
@@ -434,12 +437,15 @@ export async function buildDataset(db: Db, opts: { scope: Scope; run?: RunRef | 
   for (const i of instRows.filter((x) => x.row_type !== 'development')) snapshot[i.id] = hashOf([i.row_type, i.publication_state, i.country_code, i.name, i.type, i.status, i.date, i.mandate, i.url, i.verification_outcome]);
 
   const datasetVersion = opts.datasetVersion ?? `${run?.period ?? extractedAt.toISOString().slice(0, 7)}-export`;
+  // The file is archived and downloaded later, so the day of access is left for the reader to give.
+  const terms = await datasetTerms(db, 'law-and-standards', { facts: { version: datasetVersion, data_as_of: extractedAt.toISOString() }, now: extractedAt, accessed: null });
   return {
+    licence: terms.licence,
     scope: opts.scope, datasetVersion, extractedAt, run, methodologyVersion: METHODOLOGY_VERSION, sheets, coverage, snapshot,
     counts: { records: recordRows.length, published_records: recordRows.filter((r) => r.publication_state === 'published').length, awaiting_verification: recordRows.filter((r) => r.publication_state === AWAITING).length,
       strategies: strategies.length, legislation: legislation.length, drafts: drafts.length, institutions: institutionCount, developments: devs.length, implementation_rows: implRows.filter((r) => r.assessment === 'Assessed').length,
       sources: sourceRows.length, countries: countryRows.length, monthly_changes: changeRows.length, unverified: unverifiedRows.length },
-    citation: `aipolicy.ai Intelligence Hub. Global AI Policy and Regulation Database, dataset version ${datasetVersion}, extracted ${extractedAt.toISOString().slice(0, 10)}. https://aipolicy.ai/intelligence-hub/`,
+    citation: terms.citation?.text ?? `aipolicy.ai Intelligence Hub. Global AI Policy and Regulation Database, dataset version ${datasetVersion}, extracted ${extractedAt.toISOString().slice(0, 10)}. https://aipolicy.ai/intelligence-hub/`,
   };
 }
 
@@ -463,6 +469,7 @@ export function coverLines(d: Dataset): [string, string][] {
     ['Verification coverage', `${pct(c.assessed, c.denominator)} records have a verification decision; ${pct(c.verified, c.denominator)} are verified (${c.verified_primary} against a primary source, ${c.verified_multiple} against several sources); ${pct(c.partially_verified, c.denominator)} partially verified; ${pct(c.not_yet_verified, c.denominator)} ${NOT_VERIFIED}.`],
     ['How to read it', `The denominator is every record in this file. "${NOT_VERIFIED}" means no check has been made yet; it is not a negative result. Implementation is never given as a percentage: an instrument without implementation rows says "${NOT_ASSESSED}".`],
     ['Source', 'This workbook is an export of the Hub database: ids match the database, and the file is regenerated, never edited by hand.'],
+    ...(d.licence ? [['Licence', `${d.licence.scope ?? ''} ${d.licence.name} (${d.licence.id}): ${d.licence.url}`.trim()] as [string, string]] : []),
     ['How to cite', d.citation],
   ];
 }

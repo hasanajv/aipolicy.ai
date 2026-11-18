@@ -14,8 +14,30 @@ planned dataset public).
 
 No new public wording was written: every text comes verbatim from an existing public text (methodology endpoints,
 site content files), and `test/datasets.test.ts` checks that they still match. Where no public text exists yet, the
-field is empty: the **licence** of all four datasets and the **citation** of the Incident Map and the Register wait for
-the owner (migration-plan M8.5).
+field is empty.
+
+## Licence and citation (migration `065_dataset_licence.sql`, owner decision of 18 November 2026)
+
+aipolicy's own work in the three databases (summaries and classifications, coding and derived fields, the database
+structure, codebooks and data dictionaries) is licensed **CC BY 4.0**. Third-party content keeps its source's terms:
+Register entries keep each register's licence (`algo_sources.licence`, shown on the Register's Sources page and on
+every entry); quotations and official texts remain their authors'; OECD descriptions stay internal. The Bias Registry
+(aggregates only) has no licence recorded: it was not part of the decision.
+
+- `licence` (SPDX id `CC-BY-4.0`), `licence_name`, `licence_url`, `licence_scope` (the scope note is the wording the
+  owner approved for the public pages, without "Licence:"). 065 only fills empty fields and never overwrites an edit.
+- `citation` is a template filled live by `citationFor`: `{year}`, `{date}` (the dataset's own date of the data),
+  `{edition}` ("version <v>, data as of <date>", or "data as of <date>" for the Incident Map, which has no versions),
+  `{accessed}` (the day of the request; "[date of access]" in a stored file that is downloaded later). No DOI is given.
+  Example: `aipolicy (2026). AI Incident Map, data as of 2026-11-15. A Swiss-based research project.
+  https://aipolicy.ai/registry/incident-map/ (accessed 2026-11-18).` The citation is null while a dataset has no date.
+- Where it appears: `GET /v1/datasets` (`licence {id, name, url, scope}`, `citation {text, version, data_as_of,
+  accessed}`); `/v1/incidents/meta|methodology`, `/v1/algorithms/meta|methodology`, `/v1/intel/meta|methodology`,
+  `/v1/intel/dataset` (the citation of the latest public workbook); `/v1/intel/export.json` (top-level `licence` and
+  `citation`; `meta` unchanged); the "Read me" sheets of the Incident Map and Register workbooks and the Cover sheet of
+  the Hub workbook (rows "Licence" and "How to cite"). CSV bodies are unchanged: every CSV and workbook download carries
+  `Link: <https://creativecommons.org/licenses/by/4.0/>; rel="license"`.
+- Code: `licenceOf`, `citationOf`, `datasetTerms`, `licenceLink` in `src/modules/publishing/datasets.ts`.
 
 ## Rows
 
@@ -34,7 +56,8 @@ the owner (migration-plan M8.5).
 
 - `GET /v1/datasets` → `{ items, total }`; `GET /v1/datasets/:id` → one dataset; 404 for planned or internal ones.
   Fields: `id, number, name, short_name, kind, status, aggregate_only, description, coverage,
-  update {frequency, policy, next_update}, version, data_as_of, records, record_unit, counted_at, licence, citation,
+  update {frequency, policy, next_update}, version, data_as_of, records, record_unit, counted_at, licence {id, name, url,
+  scope} | null, citation {text, version, data_as_of, accessed} | null,
   limitations, methodology_url, page_url, api_url` (+ `records_withheld` for the Bias Registry below the threshold).
   `next_update` is the Intelligence Hub's monthly run (settings `intel.monthly`) for the three monthly databases.
 - Admin: `GET /admin/api/datasets` (area `datasets`: admin, analyst, editor) lists all 13 rows; page

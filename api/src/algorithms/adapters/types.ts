@@ -1,3 +1,4 @@
+import type { HttpResult } from '../../core/http.js';
 /** One downloaded file, kept exactly as retrieved (archived under the Hub storage volume). */
 export interface RawFile { name: string; url: string; data: Buffer; contentType?: string | null }
 export interface AdapterResult {
@@ -10,7 +11,7 @@ export interface AdapterResult {
 }
 export interface AdapterContext {
   /** Polite GET: identifying User-Agent, robots.txt honoured, a pause between requests to the same host. */
-  get(url: string, o?: { accept?: string; maxBytes?: number }): Promise<{ status: number; data: Buffer; contentType: string | null; url: string }>;
+  get(url: string, o?: { accept?: string; maxBytes?: number }): Promise<{ status: number; data: Buffer; contentType: string | null; url: string; /** the shared client's full result (HTTP metadata), when available */ result?: HttpResult }>;
   now: Date;
   log(message: string): void;
 }

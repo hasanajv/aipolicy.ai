@@ -32,6 +32,9 @@ import { evidenceSummary, getDocument, listClaims, listDocuments, passageContext
 import { COLLECTION, DIMENSIONS, METHODS, RETRIEVAL_STATE } from '../modules/evidence/vocab.js';
 import { runEntitiesSync } from '../jobs/entities-sync.js';
 import { runEvidenceSync } from '../jobs/evidence-sync.js';
+import { storageReport } from '../modules/documents/store.js';
+import { submitDocument, NotCollectableError } from '../modules/connectors/registry.js';
+import { HttpError, publicHttpUrl } from '../core/http.js';
 
 const fail = (c: any, e: unknown) => {
   if (e instanceof EntityError) return c.json({ error: e.code, message: e.message !== e.code ? e.message : undefined }, e.status);
@@ -148,6 +151,8 @@ export function entitiesAdmin(deps: Deps) {
   return app;
 }
 
+const submitSchema = z.object({ url: z.string().url().max(2000), source_id: z.string().max(200).nullable().optional() }).strict();
+
 export function evidenceAdmin(deps: Deps) {
   const { db } = deps;
   const app = new Hono<AdminEnv>();
@@ -161,6 +166,22 @@ export function evidenceAdmin(deps: Deps) {
   app.get('/passages/:id', async (c) => {
     const r = await passageContext(db, Number(c.req.param('id')) || 0);
     return r ? c.json(r) : c.json({ error: 'not_found' }, 404);
+  });
+  // M4.4: what the raw document storage holds (content-addressed copies, metadata-only versions, disk use per sub-root).
+  app.get('/storage', async (c) => c.json(await storageReport(db)));
+  // Manual submission (connector "manual"): one address read once through the shared client and stored as a document.
+  app.post('/submit', async (c) => {
+    const p = submitSchema.safeParse(await readJson(c));
+    if (!p.success || !publicHttpUrl(p.data.url)) return c.json({ error: 'invalid', message: 'A public http(s) address is needed.' }, 400);
+    try {
+      const r = await submitDocument(db, { url: p.data.url, sourceId: p.data.source_id ?? null, actor: c.get('staff').name, fetcher: deps.newsFetcher });
+      await audit(deps, c.get('staff'), 'submitted a document by hand', r.document_id, { url: p.data.url, changed: r.changed, storage: r.storage });
+      return c.json(r);
+    } catch (e) {
+      if (e instanceof NotCollectableError) return c.json({ error: 'not_collectable', message: e.message }, 400);
+      const status = (e as { status?: number }).status ?? (e instanceof HttpError ? e.status : null);
+      return c.json({ error: 'retrieval_failed', message: (e as Error).message.slice(0, 300), http_status: status ?? null }, 502);
+    }
   });
   app.post('/sync', async (c) => {
     const r = await runEvidenceSync(db, c.get('staff').name);

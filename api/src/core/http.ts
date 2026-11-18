@@ -222,12 +222,15 @@ export async function readPrefix(res: Response, max: number): Promise<Buffer> {
  */
 export async function safeFetch(url: string, fetcher: Fetcher, init: RequestInit = {}, beforeHop?: (u: URL) => Promise<void>): Promise<Response> {
   const f = realFetcher(fetcher);
-  let current = url;
+  let current = url, prevStatus: number | null = null;
   for (let hop = 0; hop <= 5; hop++) {
     const u = publicHttpUrl(current);
     const addrs = u ? await resolvePublic(u.hostname) : null;
     if (!u || !addrs) throw new Error('refused: not a public http(s) address');
-    if (hop > 0 && beforeHop) await beforeHop(u);
+    if (hop > 0 && beforeHop) {
+      try { await beforeHop(u); }
+      catch (e) { throw e instanceof HttpError ? new HttpError(e.message, e.kind, prevStatus, e.network) : e; }   // keeps the redirect's status
+    }
     const res = await f(u.toString(), { ...init, redirect: 'manual', dispatcher: pinnedAgent(u.hostname, addrs) } as RequestInit);
     const next = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
     if (!next) {
@@ -236,6 +239,7 @@ export async function safeFetch(url: string, fetcher: Fetcher, init: RequestInit
       return res;
     }
     try { await res.body?.cancel(); } catch { /* nothing to release */ }
+    prevStatus = res.status;
     current = new URL(next, u).toString();
   }
   throw new Error('too many redirects');
@@ -427,10 +431,17 @@ export function createHttpClient(o: HttpClientOptions): HttpClient {
     catch (e) { const k = e instanceof HttpError ? null : networkFailure(e); if (k) o.network?.failedUrl(url, k); throw e; }
   };
 
+  const pending = new Map<string, Promise<RobotsEntry>>();
   async function robotsEntry(u: URL): Promise<RobotsEntry> {
     const key = `${robotsAgent}|${u.protocol}//${u.host}`;
     const hit = cache.get(key);
     if (hit && Date.now() - hit.at < ttl) return hit;
+    // Several requests to a new host at once read its robots.txt once.
+    let p = pending.get(key);
+    if (!p) { p = readRobots(u, key).finally(() => pending.delete(key)); pending.set(key, p); }
+    return p;
+  }
+  async function readRobots(u: URL, key: string): Promise<RobotsEntry> {
     let e: RobotsEntry;
     try {
       const res = await withHost(u.host, gapOf(u.host), () => tracked(`${u.origin}/robots.txt`, { headers: { 'User-Agent': userAgent, Accept: 'text/plain' }, signal: AbortSignal.timeout(o.robotsTimeoutMs ?? 15_000) }));
@@ -468,7 +479,7 @@ export function createHttpClient(o: HttpClientOptions): HttpClient {
       const base = { url: u.toString(), finalUrl: res.url || u.toString(), status: res.status, ok: res.ok, notModified: res.status === 304, headers: res.headers,
         contentType: ct, mime: (ct ?? '').split(';')[0]!.trim().toLowerCase(), etag: res.headers.get('etag'), lastModified: res.headers.get('last-modified'),
         retrievedAt: new Date(), attempts: 1 };
-      let body = Buffer.alloc(0);
+      let body: Buffer = Buffer.alloc(0);
       if (r.method !== 'HEAD' && res.status !== 304 && (res.ok || r.bodyOnError)) {
         try { body = await readCapped(res, max); }
         catch (e) { throw (e as { code?: string }).code === 'TOO_LARGE' ? new HttpError(`larger than ${max} bytes at ${u.host}${u.pathname}`, 'too_large', res.status) : asHttpError(e); }

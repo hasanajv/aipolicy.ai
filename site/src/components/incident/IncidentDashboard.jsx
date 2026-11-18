@@ -11,6 +11,7 @@ import '../../styles/hub-records.css';
 import { T, IM, groupsOf, yearRow, groupFill, INK, TEAL, useIm, useImMeta, useAllCases, fill, num, pct, pctText, longDate, yearOf, imUrl, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, money, readQuery, writeQuery, orderYears, contactHref, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
 import IncidentMap from './IncidentMap.jsx';
 import DownloadLink from '../account/DownloadLink.jsx';
+import LicenceText, { citationParts } from '../LicenceText.jsx';
 
 const D = T.dash, F = D.filters, C = T.common;
 const EMPTY = { group: '', sector: '', harm: '', from: '', to: '' };
@@ -346,10 +347,11 @@ export default function IncidentDashboard({ app = false }) {
             <p class="hd-note">{D.use.note}</p>
             <p class="hd-use__a"><DownloadLink class="hd-btn" data-dataset href={imUrl('/dataset')}>{D.use.excel}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-csv href={imUrl('/export.csv')}>{D.use.csv}</DownloadLink><a class="hd-btn hd-btn--line" href={`${IM}/methodology/`}>{D.use.methodology}</a></p>
             <p class="hd-note im-use__corr">{D.use.correctionNote} <a href={contactHref()} data-correction>{D.use.correction} →</a></p>
+            <p class="hd-note" data-licence><LicenceText text={D.use.licence} /></p>
           </div>
           <div>
             <p class="hd-cite__l">{D.use.cite}</p>
-            <p class="hd-cite">{fill(D.use.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '' })}</p>
+            <p class="hd-cite">{fill(D.use.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '', ...citationParts(d?.data_as_of, longDate) })}</p>
             <p class="hb-small hb-muted" style="margin:12px 0 0">{D.read} {D.readNotUpheld}</p>
           </div>
         </div>

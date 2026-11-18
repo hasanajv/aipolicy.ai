@@ -169,6 +169,63 @@ Existing code folded in without breaking it:
 | Incident intake (`incidents/monthly.ts`, `im_feeds`) | `rss`/`html_listing` connectors + incident candidate step + link-check jobs | `im_candidates` remains the candidate table; review via `rev_tasks` mirror |
 | Verification fetcher (`intel/verify-fetch.ts`) | `verify` queue using core/http; `browser` connector only for anti-robot/empty answers, never to pass login/paywall/CAPTCHA | unchanged rules |
 
+### As built (M4.3 and M4.4, 18 November 2026)
+
+What was built differs from the sketch above in these points:
+
+- **One HTTP module, `src/core/http.ts`** (not `core/http/`), used by every collector. The older helpers are thin
+  wrappers over it and keep their exported names and return shapes, so no caller changed: `news/web.ts` (`politeGet`,
+  `robotsAllowed`, `safeFetch`, `publicHttpUrl`, `privateIp`, `parseRobots`… re-exported), `intel/fetch.ts`
+  (`fetchDoc`, `robotsCheck`), `intel/verify-fetch.ts` (`verifierFetcher`, robots through the browser), `algorithms/http.ts`
+  (`createContext`, plus `contextFromClient`), `incidents/monthly.ts` (`politeClient`: `text`, `check`), the admin
+  "Test connectivity" and the news image downloader (through `safeFetch`). Every existing test passed unchanged.
+  `net-health.ts` stays the outage classifier; the client reports every failure to a run's `NetworkTracker`.
+- **DNS pinning**: `safeFetch` resolves each step's host once (`resolvePublic`: every address must be public, IPv6/NAT64
+  rules unchanged, fail-closed), then connects through an undici `Agent` whose `connect.lookup` returns only the
+  validated addresses (`pinnedAgent`, cached per host and address set); Host header and TLS SNI keep the original
+  name. Node's global `fetch` is replaced by undici's own `fetch` (`realFetcher`) so the Agent and fetch are the same
+  library. Dependency: **`undici` 6.29.1** (MIT; the version bundled in Node 22.23, so behaviour is Node's own fetch).
+- **One robots rule**: 2xx → rules of our agent (else `*`), first 500 KiB; **401/403 → everything disallowed**; any other
+  status or no answer → nothing disallowed. robots.txt is read once per agent and origin (concurrent first requests
+  share one read). The Hub and the generic connectors also check every redirect target; the newsroom, Register and
+  Incident Map clients keep their earlier behaviour (no per-redirect robots check) — the only rule that differed
+  between them before, kept as it was to avoid a behaviour change (`robotsOnRedirect`). Crawl-delay is honoured where
+  the client asks for it (Register, connectors).
+- **Politeness shared by every client in the process**: per-host gap (each client's own gap applies; GDELT 5.5 s) and
+  per-host concurrency (default one request at a time; `job_concurrency` rows `host:<name>` raise it via
+  `loadHostLimits`); a source's `rate_limit_per_min` widens the gap for its collection. Retries (5xx, time-outs,
+  connection failures; never 4xx, 429, robots or a failed lookup) are opt-in: the migrated helpers keep 0 (as before),
+  connectors use 2. User-Agents per purpose from `HTTP_UA_<PURPOSE>` (defaults: the existing names).
+- **HTML, feed and CSV primitives moved to core** without changes (`core/html.ts`, `core/feed.ts`, `core/tabular.ts`,
+  `core/storage.ts`); the old modules re-export them. Seven frozen cross-dataset import edges were removed from the
+  boundaries baseline.
+- **Connector interface** `src/modules/connectors/types.ts` (families api, feed, dataset, html, pdf, search, manual;
+  `collect(src, ctx) → { documents, items, notes }`), registry and runner `registry.ts`, generic connectors
+  `generic.ts` (`rss`, `api_json`/`api_xml`, `csv`/`xlsx`/`json`/`xml`, `html_page`, `html_listing`, `sitemap`, `pdf`,
+  `pdf_index`, `search_api`, `manual`) with field mapping in `connector_config`. Dataset connectors implement the same
+  interface in their folders: `algorithms/connector.ts` (every Register adapter), `incidents/connector.ts` (intake
+  feeds with the keyword rules), `news/connector.ts` (newsroom sources via `previewSource`); `src/jobs/collect.ts`
+  composes them. The existing collectors' own runs (news cycles, monthly Register refresh and Incident Map check, Hub
+  crawler) are **not** moved: they use the shared client but keep their runners and schedules until M4.5/M4.6.
+  Running a legacy-backed source through its connector stores documents and reports items; it writes no dataset record.
+- **Free public sources only** is enforced in the runner (and in "Collect now" and manual submission): access other
+  than `public`/`free_registration`, collection `none` and manual sources are refused before any request.
+- **Queue**: job type `collect_source` (queue `collect`, class A; idempotency `collect:<source>:<hour>`, concurrency
+  `source:<id>`; network/5xx retried, other failures recorded on the source, not-collectable → dead letter) and worker
+  job `collect-sources` (every 30 minutes) for registry-managed sources. Every connector collection writes
+  `src_attempts`; registry-managed sources get their health fields updated.
+- **M4.4, migration `057_documents_storage.sql`** (not 061; the plan's number was taken): no new document table — the
+  M1.8 tables are extended (`doc_documents`: collection method `connector`, current checksum, last retrieved/changed,
+  content versions; `doc_versions`: version number, request URL, storage policy and basis, ETag/Last-Modified,
+  extraction status, language method/confidence, rows, connector, attempt) plus `doc_raw_files` and
+  `src_sources.raw_storage`. Raw copies under `raw/<2 hex>/<sha256>`, texts under `text/<sha256>.txt`; copies only where
+  the licence/terms permit, otherwise metadata and checksum only; a new version only when the checksum changes;
+  no retention limit. Storage sub-roots `published/`, `research/`, `confidential/` of the sketch were not created:
+  nothing writes there yet. Text extraction reuses the existing libraries (unpdf, pdftotext, exceljs,
+  fast-xml-parser); language detection uses **`franc` 6.2.0** (MIT), see `docs/ENTITIES-AND-EVIDENCE.md` §9.
+- **Admin**: source page "Collect now", connector settings (JSON) and "Copies of retrieved documents"; registry sources
+  of a configurable method can be switched on; *Evidence → Raw document storage* (storage report, manual submission).
+
 ## 4. Sources for the datasets (free and public only)
 
 The rule of §0 applies to every row. "Owner creates free account" marks sources that need a free registration or a

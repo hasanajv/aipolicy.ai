@@ -107,7 +107,8 @@ describe('data quality report', () => {
     expect(s.intel_records).toMatchObject({ records: 3, missing_required_by_field: { status: 1 }, outdated: 1, never_checked: 1, without_sources: 2 });
     expect(s.im_cases).toMatchObject({ records: 2, outdated: 1, not_published: 1, ready_for_publication: 0, invalid_by_field: { sector: 1, date_start: 1 }, missing_required_by_field: { summary: 1, harm_types: 1 } });
     expect(s.algo_systems).toMatchObject({ records: 1, outdated: 1, invalid_by_field: { jurisdiction: 1 } });
-    expect(s.licences).toEqual({ datasets_without_licence: ['algorithm-register', 'incident-map', 'law-and-standards'], register_sources_without_licence: 1 });
+    // Migration 065 records CC BY 4.0 for all three databases; the Register source without a licence is still flagged.
+    expect(s.licences).toEqual({ datasets_without_licence: [], register_sources_without_licence: 1 });
     const issues = (await db.query<any>(`SELECT subject_type, subject_id, check_id, field, severity FROM qa_issues ORDER BY subject_type, subject_id, check_id, field`)).rows;
     expect(issues.filter((i) => i.subject_type === 'im_cases' && i.subject_id === 'IM-BBBBBB').map((i) => [i.check_id, i.field, i.severity])).toEqual([
       ['invalid_date', 'date_start', 'error'], ['missing_required', 'harm_types', 'error'], ['missing_required', 'summary', 'error'], ['no_source', null, 'warning']]);

@@ -20,18 +20,11 @@ export interface ArchiveRow {
   dataset_version: string | null; records: number | null; coverage: Record<string, unknown>; internal: boolean; created_by: string; created_at: string;
 }
 
-const DEFAULT_ROOT = fileURLToPath(new URL('../../storage', import.meta.url));
 export const ORIGINAL_DIR = fileURLToPath(new URL('../../data/snapshot-2026-11/original', import.meta.url));
 export const ORIGINAL_VERSION = '2026-11 v1.0.0';
 
-/** The storage root (created on first use, with a .gitignore so nothing in it is ever committed). */
-export function storageRoot(env: NodeJS.ProcessEnv = process.env): string {
-  const root = path.resolve(env.HUB_STORAGE_DIR || DEFAULT_ROOT);
-  fs.mkdirSync(root, { recursive: true });
-  const ignore = path.join(root, '.gitignore');
-  if (!fs.existsSync(ignore)) { try { fs.writeFileSync(ignore, '*\n!.gitignore\n'); } catch { /* read-only mount: nothing to protect */ } }
-  return root;
-}
+export { storageRoot } from '../core/storage.js';
+import { storageRoot } from '../core/storage.js';
 
 /**
  * The absolute path of a stored file, or null when the relative path would leave the storage root (.., absolute

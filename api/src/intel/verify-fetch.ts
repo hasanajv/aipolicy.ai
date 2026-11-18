@@ -15,14 +15,15 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import type { Fetcher } from '../news/ingest.js';
-import { publicHttpUrl, safeFetch, parseRobots, robotsAllows } from '../news/web.js';
+import type { Fetcher } from '../core/http.js';
+import { publicHttpUrl, safeFetch, parseRobots, robotsAllows, realFetcher, userAgentFor } from '../core/http.js';
 import { networkFailure, networkNote, type NetworkKind } from '../net-health.js';
 import { fetchDoc, extract, robotsCheck, sha256, isPdf, pageText, domainOf, MAX_TEXT, type Fetched } from './fetch.js';
 
-const VERIFY_AGENT = 'aipolicy-research-verifier/1.0 (+https://aipolicy.ai/intelligence-hub/methodology/; source verification, low volume)';
-/** A fetcher that identifies itself as the research verifier (fetchDoc otherwise sends the crawler's name). */
-export const verifierFetcher = (inner: Fetcher = fetch): Fetcher => (url, init) => inner(url, { ...init, headers: { ...(init.headers as Record<string, string> | undefined), 'User-Agent': VERIFY_AGENT } });
+const VERIFY_AGENT = userAgentFor('verify');
+/** A fetcher that identifies itself as the research verifier (fetchDoc otherwise sends the crawler's name). The real
+ *  network (no inner fetcher, or Node's fetch) is the shared client's pinned one (core/http.ts). */
+export const verifierFetcher = (inner?: Fetcher): Fetcher => { const f = realFetcher(inner); return (url, init) => f(url, { ...init, headers: { ...(init.headers as Record<string, string> | undefined), 'User-Agent': VERIFY_AGENT } }); };
 
 export type Access = 'ok' | 'not_found' | 'blocked_robots' | 'blocked_access' | 'challenge' | 'timeout' | 'too_large' | 'refused' | 'error';
 export interface Retrieved {

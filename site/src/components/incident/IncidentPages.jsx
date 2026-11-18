@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../../styles/hub-records.css';
 import { T, groupsOf, yearRow, groupShort, useIm, useImMeta, orderYears, fill, num, longDate, yearOf, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, statusDefinition, gradeDefinition, readQuery, writeQuery, Mark, GradeBadge, ImState } from './lib.jsx';
 import { YearStrip } from './IncidentDashboard.jsx';
+import LicenceText from '../LicenceText.jsx';
 
 const C = T.common;
 
@@ -184,6 +185,7 @@ function MethodologyPage() {
             </section>
           );
         })}
+        <p class="hd-note" data-licence><LicenceText text={L.licence} /></p>
       </div>
     </div>
   );

@@ -74,12 +74,13 @@ export default function Sources() {
 
 const EMPTY = { name: '', country: '', jurisdiction: '', institution: '', category: 'government', official: '', authority_tier: '', website: '', feed_url: '', api_url: '', data_url: '', languages: '',
   datasets: ['law-and-standards'], connector: 'rss', access: 'public', access_note: '', licence: '', terms_note: '', robots_policy: '', rate_limit_per_min: '', auth_secret_name: '',
-  frequency_hours: '', priority: 5, trusted: true, owner: '', notes: '', reason: '' };
+  frequency_hours: '', priority: 5, trusted: true, owner: '', notes: '', reason: '', raw_storage: 'auto', connector_config: '' };
 
 /** Add (no `source`) or edit. On edit only the fields this source's origin allows are sent; the others are shown read-only. */
 function SourceForm({ source, meta, onClose, onSaved }) {
   const editable = new Set(source ? source.editable : Object.keys(EMPTY));
-  const init = source ? { ...EMPTY, ...Object.fromEntries(Object.entries(source).map(([k, v]) => [k, v ?? ''])), languages: (source.languages ?? []).join(', '), reason: '' } : EMPTY;
+  const init = source ? { ...EMPTY, ...Object.fromEntries(Object.entries(source).map(([k, v]) => [k, v ?? ''])), languages: (source.languages ?? []).join(', '), reason: '',
+    connector_config: source.connector_config && Object.keys(source.connector_config).length ? JSON.stringify(source.connector_config, null, 2) : '' } : EMPTY;
   const [v, setV] = useState(init);
   const [busy, setBusy] = useState(false);
   const [issues, setIssues] = useState([]);
@@ -87,6 +88,8 @@ function SourceForm({ source, meta, onClose, onSaved }) {
   const ro = (k) => !!source && !editable.has(k);
   const str = (x) => (typeof x === 'string' ? x.trim() : x);
   const save = async () => {
+    let config;
+    if (str(v.connector_config)) { try { config = JSON.parse(v.connector_config); } catch { return toast('Connector settings: not valid JSON', 'bad'); } }
     const all = {
       name: str(v.name), country: str(v.country).toUpperCase() || null, jurisdiction: str(v.jurisdiction) || null, institution: str(v.institution) || null, category: v.category,
       official: v.official === '' ? undefined : v.official === true || v.official === 'true', authority_tier: v.authority_tier === '' ? undefined : Number(v.authority_tier),
@@ -94,6 +97,7 @@ function SourceForm({ source, meta, onClose, onSaved }) {
       datasets: v.datasets, connector: v.connector, access: v.access, access_note: str(v.access_note) || null, licence: str(v.licence) || null, terms_note: str(v.terms_note) || null,
       robots_policy: str(v.robots_policy) || null, rate_limit_per_min: v.rate_limit_per_min === '' ? null : Number(v.rate_limit_per_min), auth_secret_name: str(v.auth_secret_name) || null,
       frequency_hours: v.frequency_hours === '' ? null : Number(v.frequency_hours), priority: Number(v.priority) || 5, trusted: !!v.trusted, owner: str(v.owner) || null, notes: str(v.notes) || null,
+      raw_storage: v.raw_storage || 'auto', connector_config: config,
     };
     const body = Object.fromEntries(Object.entries(all).filter(([k, x]) => x !== undefined && (!source || editable.has(k))));
     if (str(v.reason)) body.reason = str(v.reason);
@@ -101,7 +105,7 @@ function SourceForm({ source, meta, onClose, onSaved }) {
     const r = await api(source ? 'PUT' : 'POST', source ? `/sources/${encodeURIComponent(source.id)}` : '/sources', body);
     setBusy(false);
     if (!r.ok) { setIssues(r.data?.issues ?? (r.data?.message ? [r.data.message] : [])); return toast(r.data?.issues?.[0] ?? r.data?.message ?? errText(r), 'bad'); }
-    toast(source ? 'Source saved' : r.data.origin === 'registry' ? 'Source registered (no collector reads it yet)' : 'Source added — test it'); onSaved(source?.id ?? r.data.id);
+    toast(source ? 'Source saved' : r.data.origin === 'registry' ? (meta?.configurable_connectors?.includes(v.connector) ? 'Source registered: check its settings, then switch it on' : 'Source registered (no collector reads it yet)') : 'Source added — test it'); onSaved(source?.id ?? r.data.id);
   };
   const input = (k, props = {}) => <input class="input" value={v[k]} disabled={ro(k)} onInput={(e) => set({ [k]: e.currentTarget.value })} {...props} />;
   const text = (k, h = 60) => <textarea class="textarea" style={`min-height:${h}px`} value={v[k]} disabled={ro(k)} onInput={(e) => set({ [k]: e.currentTarget.value })} />;
@@ -112,7 +116,7 @@ function SourceForm({ source, meta, onClose, onSaved }) {
       footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" loading={busy} disabled={!str(v.name)} onClick={save}>{source ? 'Save' : 'Add source'}</Button></>}>
       {issues.length > 0 && <div class="notice notice--red" role="alert"><Icon name="alert" size={16} /><span>{issues.join(' · ')}</span></div>}
       {source && editable.size < Object.keys(EMPTY).length && <p class="muted" style="margin:0 0 10px; font-size:13px"><Icon name="info" size={14} /> Greyed fields belong to {ORIGIN[source.origin] ?? source.origin} and are changed there (or by its import).</p>}
-      {!source && <p class="muted" style="margin:0 0 10px; font-size:13px">A News or Law & Standards source read by feed, listing page, sitemap or PDF index, and an Incident Map feed, is collected straight away. Any other source is registered only: its terms, licence and access are recorded until a connector exists. Only free, public sources are collected; record a paid one as “Not collected: paid access”.</p>}
+      {!source && <p class="muted" style="margin:0 0 10px; font-size:13px">A News or Law & Standards source read by feed, listing page, sitemap or PDF index, and an Incident Map feed, is collected straight away. Any other source read by a feed, API, data file (CSV, Excel, JSON, XML), web page, PDF or search endpoint is collected by the generic connector of that method once you switch it on; its settings (address, field mapping) go in “Connector settings”. Only free, public sources are collected; record a paid one as “Not collected: paid access”.</p>}
       <Field label="Name">{input('name', { placeholder: 'e.g. Ministry of Digital Affairs: news' })}</Field>
       <div class="grid grid--2" style="gap:12px">
         <Field label="Datasets it feeds" hint={source ? 'Fixed by the collector.' : 'Only the datasets your role covers.'}>
@@ -134,12 +138,15 @@ function SourceForm({ source, meta, onClose, onSaved }) {
         <Field label="Languages" hint="ISO 639-1, comma-separated.">{input('languages')}</Field>
         <Field label="Read every (hours)">{input('frequency_hours', { type: 'number', min: 1 })}</Field>
       </div>
+      <Field label="Connector settings (JSON)" hint={'For sources collected by configuration, e.g. {"mapping": {"url": "link", "title": "name", "published": "date"}, "rowsPath": "results"}. See docs/SOURCE-REGISTRY.md.'}>
+        <textarea class="textarea" style="min-height:70px; font-family:var(--mono, monospace); font-size:12.5px" value={v.connector_config} disabled={ro('connector_config')} onInput={(e) => set({ connector_config: e.currentTarget.value })} /></Field>
       <h3 class="nr-h" style="margin-top:8px">Access, licence and terms</h3>
       <div class="grid grid--2" style="gap:12px">
         <Field label="Access">{sel('access', meta?.access ?? {})}</Field>
         <Field label="Licence">{input('licence')}</Field>
         <Field label="Access note" hint="Why it is not collected, or what the free registration involves.">{text('access_note')}</Field>
         <Field label="Terms of use (notes)">{text('terms_note')}</Field>
+        <Field label="Copies of retrieved documents" hint="Unknown licence and terms: only metadata and a checksum are kept.">{sel('raw_storage', meta?.raw_storage ?? { auto: 'Decided by the licence and terms' })}</Field>
         <Field label="robots.txt policy (notes)">{input('robots_policy')}</Field>
         <Field label="Rate limit (requests per minute)">{input('rate_limit_per_min', { type: 'number', min: 1 })}</Field>
         <Field label="Key name" hint="The NAME of a stored key (e.g. EXAMPLE_API_KEY), never the key itself.">{input('auth_secret_name')}</Field>
@@ -165,6 +172,8 @@ export function SourceDetail({ id }) {
   if (!data) return <><PageHeader back={{ href: '#/sources', label: 'All sources' }} title="Source not found" /><div class="card"><Empty title="Check the address, or go back to the list." /></div></>;
   const s = data.source;
   const collectable = s.access === 'public' || s.access === 'free_registration';
+  const collectNow = async () => { setBusy('collect'); const r = await api('POST', `/sources/${encodeURIComponent(id)}/collect`); setBusy(''); if (!r.ok) return toast(r.data?.message ?? errText(r), 'bad');
+    toast(r.data.queued ? `Collection queued (${r.data.connector.label}); the result appears under attempts` : 'A collection of this source was already queued this hour'); };
   const runTest = async () => { setBusy('test'); setTest(null); const r = await api('POST', `/sources/${encodeURIComponent(id)}/test`); setBusy(''); if (!r.ok) return toast(r.data?.message ?? errText(r), 'bad'); setTest(r.data); reload(); };
   const toggle = async () => {
     const reason = s.enabled ? prompt('Why is it switched off? (kept in the history)') : '';
@@ -179,7 +188,8 @@ export function SourceDetail({ id }) {
         sub={<>{s.legacy_missing_at ? 'Removed from its collector. ' : !s.enabled ? 'Switched off. ' : ''}<span class={`pill pill--${accessTone(s.access)}`}>{s.access_label}</span> {s.website && <Ext href={s.website} />}</>}
         actions={data.can_edit && <>
           {s.connector !== 'manual' && <Button loading={busy === 'test'} disabled={!collectable && ['not_collected_paid', 'not_collected_login', 'not_collected_robots', 'not_collected_terms'].includes(s.access)} onClick={runTest}><Icon name="eye" size={15} />Test connectivity</Button>}
-          {(s.origin === 'news_sources' || s.origin === 'im_feeds' || s.origin === 'algo_sources') && <Button loading={busy === 'toggle'} onClick={toggle}>{s.enabled ? 'Switch off' : 'Switch on'}</Button>}
+          {collectable && s.connector !== 'manual' && s.collection !== 'none' && <Button loading={busy === 'collect'} onClick={collectNow}><Icon name="refresh" size={15} />Collect now</Button>}
+          {(s.origin === 'news_sources' || s.origin === 'im_feeds' || s.origin === 'algo_sources' || (s.origin === 'registry' && (s.enabled || meta?.configurable_connectors?.includes(s.connector)))) && <Button loading={busy === 'toggle'} onClick={toggle}>{s.enabled ? 'Switch off' : 'Switch on'}</Button>}
           <Button variant="primary" onClick={() => setEditing(true)}><Icon name="edit" size={15} />Edit</Button></>} />
       {!data.can_edit && <div class="notice"><Icon name="lock" size={16} />You can read this source. Editing it is for the people who look after {s.datasets.map((d) => DATASET[d] ?? d).join(' and ')}.</div>}
       {test && <section class="card"><div class="card__head"><h2>Connectivity test</h2><span class={`pill pill--${test.ok ? 'ok' : 'bad'}`}>{test.ok ? 'Reachable' : 'Problem'}</span></div>
@@ -207,6 +217,8 @@ export function SourceDetail({ id }) {
             <div><dt>Reliability</dt><dd>{s.reliability == null ? '—' : `${Math.round(s.reliability * 100)}% of attempts succeeded`}</dd></div>
             {s.last_error && <div><dt>Last error</dt><dd class="err-text">{s.last_error}</dd></div>}
             <div><dt>Licence</dt><dd>{s.licence ?? '—'}</dd></div>
+            <div><dt>Copies of documents</dt><dd>{meta?.raw_storage?.[s.raw_storage ?? 'auto'] ?? s.raw_storage ?? 'auto'}</dd></div>
+            {s.origin === 'registry' && s.connector_config && Object.keys(s.connector_config).length > 0 && <div><dt>Connector settings</dt><dd><code style="white-space:pre-wrap; font-size:12px">{JSON.stringify(s.connector_config, null, 2)}</code></dd></div>}
             {s.access_note && <div><dt>Access note</dt><dd>{s.access_note}</dd></div>}
             {s.terms_note && <div><dt>Terms</dt><dd>{s.terms_note}</dd></div>}
             {s.robots_policy && <div><dt>robots.txt</dt><dd>{s.robots_policy}</dd></div>}

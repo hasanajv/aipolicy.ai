@@ -347,20 +347,36 @@ describe('incident map: public API', () => {
     expect(m.legal_statuses.groups[1].statuses.find((s: any) => s.code === 'settlement_no_admission').definition).toMatch(/not a finding of wrongdoing/);
     expect(m.right_of_reply.text).toMatch(/request a correction or to add its position/);
     expect(m.update.uses_ai).toBe(false);
+    // Licence (migration 065) and the recommended citation, in /methodology and /meta
+    expect(m.licence).toEqual({ id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/',
+      scope: 'aipolicy\'s own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.' });
+    const day = m.data_as_of.slice(0, 10), today = new Date().toISOString().slice(0, 10);
+    expect(m.citation).toEqual({ text: `aipolicy (${day.slice(0, 4)}). AI Incident Map, data as of ${day}. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed ${today}).`,
+      version: null, data_as_of: m.data_as_of, accessed: today });
+    const meta = (await get(ctx, '/meta')).body;
+    expect(meta.licence).toEqual(m.licence);
+    expect(meta.citation.text).toBe(m.citation.text);
     const res = await ctx.call('GET', '/v1/incidents/export.csv?status_group=established');
+    expect(res.headers.get('link')).toBe('<https://creativecommons.org/licenses/by/4.0/>; rel="license"');   // the licence travels as a header
     expect(res.headers.get('content-type')).toMatch(/text\/csv/);
     expect(res.headers.get('x-total-count')).toBe('2');
     const bytes = new Uint8Array(await res.clone().arrayBuffer());
     expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);      // UTF-8 with a byte-order mark, so Excel reads the accents
     const csv = await res.text();
     expect(csv).toContain(`'=Example Biometrics Inc`);                // a cell that starts with = cannot be read as a formula
-    expect(csv.split('\r\n')[0]).toContain('Case ID,Title,Formal case name,Country code,Country');
+    expect(csv.split('\r\n')[0]).toMatch(/^﻿?Case ID,Title,Formal case name,Country code,Country/);   // the body starts with the header row: no comment line
     expect(csv).toContain('Regulator decision');
     const wbRes = await ctx.call('GET', '/v1/incidents/dataset');
     expect(wbRes.headers.get('content-disposition')).toMatch(/aipolicy-ai-incident-map-\d{4}-\d{2}-\d{2}\.xlsx/);
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(await wbRes.arrayBuffer());
     expect(wb.worksheets.map((w) => w.name)).toEqual(['Read me', 'Cases', 'Sources', 'Timeline', 'Codebook']);
+    expect(wbRes.headers.get('link')).toBe('<https://creativecommons.org/licenses/by/4.0/>; rel="license"');
+    const readme = wb.getWorksheet('Read me')!.getColumn(1).values.map(String);
+    expect(readme).toContain('Licence');
+    expect(readme).toContain(`${m.licence.scope} Creative Commons Attribution 4.0 International (CC-BY-4.0): https://creativecommons.org/licenses/by/4.0/`);
+    expect(readme).toContain('How to cite');
+    expect(readme).toContain(m.citation.text);
     expect(wb.getWorksheet('Sources')!.rowCount).toBe(1 + 2 + 2 + 1);   // one row per source
     expect(wb.getWorksheet('Timeline')!.rowCount).toBe(1 + 2 + 1 + 2);
     const deployers = wb.getWorksheet('Cases')!.getColumn(16).values.map(String);
@@ -373,6 +389,7 @@ describe('incident map: public API', () => {
       const byTicket = await ctx.callAnon('GET', await ticketFor(ctx, p));
       expect(byTicket.status).toBe(200);
       expect(byTicket.headers.get('cache-control')).toBe('private, no-store');
+      expect(byTicket.headers.get('link')).toContain('rel="license"');
     }
     expect((await ctx.db.query<any>(`SELECT format, count(*)::int AS n FROM reader_downloads WHERE database = 'incidents' GROUP BY 1 ORDER BY 1`)).rows).toEqual([{ format: 'csv', n: 2 }, { format: 'xlsx', n: 2 }]);
     expect((await ctx.callAnon('GET', '/v1/incidents/cases')).status).toBe(200);   // reading stays public

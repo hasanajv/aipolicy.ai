@@ -69,9 +69,12 @@ Running it again changes nothing (tested).
 | on/off | the connector table (`active`, `enabled`, `refresh_enabled`) | written through; refused for sources nothing can collect |
 | category, official, authority tier, access and its note, licence (not Register), terms, robots policy, rate limit, key name, trusted, owner, notes | the registry | stored here; never overwritten by the sync (`managed_in_registry`) |
 
-Rows created in the registry for which no collector exists (a Register source, a source of a planned observatory, a
-manual or paid source) are `origin = 'registry'`: everything is editable, and they stay switched off until a connector
-exists (Phase 4).
+Rows created in the registry that no existing collector reads (a source of a planned observatory, a manual or paid
+source) are `origin = 'registry'`: everything is editable. Since M4.3 such a source is collected by the **generic
+connector of its method** (section 9) once a person switches it on; a method without a generic connector (socrata,
+ckan, gov_uk_search, browser) keeps it switched off (`collection = 'none'`). Registry-only since M4.3/M4.4:
+`connector_config` (the connector's settings and field mapping; editable for registry rows, mirrored from the
+collector's table for the others) and `raw_storage` (whether copies of its documents may be kept; all origins).
 
 ## 4. One authority scale
 
@@ -141,8 +144,67 @@ copy because the news and discovery jobs have never run there.
 
 ## 8. Not done yet
 
-- Collectors still read their own tables (Phase 4, M4.3–M4.6); `src_attempts` holds tests only.
+- The existing collectors (News/Hub crawler, Register refresh, Incident Map intake) still read their own tables and run
+  on their own schedules; they are moved onto the queue as per-source jobs in M4.5/M4.6. Since M4.3 every collection
+  through a connector (generic, or a dataset connector by "Collect now") writes its attempt to `src_attempts`; the
+  existing collectors' runs do not yet.
+- No generic connector yet for `socrata`, `ckan`, `gov_uk_search` (the Register adapters cover their sources) or
+  `browser`; keys for `free_registration` sources (`auth_secret_name`) cannot be configured until the configuration
+  centre (M6.7), so such sources are refused by the connectors.
 - `docs/NEWS-SOURCES.md` and `docs/POLICY-SOURCES.md` are still hand-maintained; generating them from the registry is a
   follow-up.
 - Discovered-source suggestions (`intel_source_suggestions`, news discovery) are unified in M4.10.
 - `publisher_entity` has its foreign key to `ent_entities` since migration 046 (M1.7, `docs/ENTITIES-AND-EVIDENCE.md`); the values are not filled yet (a person or a later matching step links each publisher).
+
+## 9. Collection methods and connectors (M4.3, 18 Nov 2026)
+
+`src_sources.connector` is the **collection method**. The connector registry (`src/modules/connectors/registry.ts`)
+picks the connector for a source: a dataset connector that claims the source wins; otherwise the generic connector
+of the method. Every connector reads through the one HTTP client (`src/core/http.ts`: SSRF guard with DNS pinning,
+fail-closed DNS, robots.txt with 401/403 = closed, per-host gap and concurrency, size limits, time-outs, retries for
+5xx/time-outs, conditional requests, User-Agent per purpose) and returns documents and items; the runner stores the
+documents (`docs/ENTITIES-AND-EVIDENCE.md` §9) and records the attempt.
+
+**Only free public sources (owner's rule, 18 Nov 2026).** The runner refuses, before any request, a source whose
+`access` is not `public` or `free_registration`, whose `collection` is `none`, or that is `manual`. robots.txt and the
+address rules cannot be switched off per source. A source that needs a key is refused until keys can be configured.
+
+| Method (`connector`) | Family | Connector | Reads | Settings in `connector_config` |
+|---|---|---|---|---|
+| `rss` | feed | generic-rss | `feed_url` (RSS 2.0, RSS 1.0, Atom) | `mapping` for undated/odd feeds, `fetch_items`, `max_items` |
+| `api_json`, `api_xml` | api | generic-api | `api_url` (+ `params`) | `rowsPath`, `mapping`, `pagination` {param, start, step, max_pages} |
+| `csv`, `xlsx`, `json`, `xml` | dataset | generic-dataset | `data_url` | `mapping`, `delimiter`, `headerRow`, `sheet`, `rowsPath`, `max_items` |
+| `html_page` | html | generic-html-page | `website` (one page) | `url` |
+| `html_listing` | html | generic-html-listing | `website` (links on the page) | `link_pattern`, `any_host`, `min_text` (default 25), `fetch_items` |
+| `sitemap` | html | generic-sitemap | `url`, else robots.txt `Sitemap:`, else `/sitemap.xml` | `link_pattern`, `fetch_items` |
+| `pdf` | pdf | generic-pdf | `data_url` (one PDF) | `url` |
+| `pdf_index` | pdf | generic-pdf-index | `website` (PDF links; fetched, at most 20) | `link_pattern`, `max_items` |
+| `search_api` | search | generic-search | `url` with `{query}` | `queries`, `rowsPath`, `mapping`, `format` (json/xml) |
+| `manual` | manual | manual | nothing automatically; a person submits an address (*Evidence → Raw document storage*) | — |
+| (Register sources with an adapter) | dataset | register-adapter | the adapter's official files (`algorithms/adapters/*`) | in code |
+| (Incident Map feeds, `im_feeds`) | feed | incident-feed | the feed or page, keyword rules of the intake | in `im_feeds` |
+| (News and Hub sources, `news_sources`) | feed | news-source | the newsroom reader (`previewSource`) | in `news_sources` |
+
+**Field mapping.** `mapping` maps item fields to paths in a row: `{"url": "link", "title": ["name.en", "name"],
+"published": "date", "key": "id", "buyer": "organisation.name"}`. `url`, `title`, `published`, `summary` and `key` are
+the item's own fields (relative URLs are resolved against the source address); any other name becomes a field of the
+item. A value is a dot path or a list of paths (the first non-empty one wins). Without a mapping the usual names are
+used and the row itself is kept. Example of a CSV source collected by configuration alone:
+
+```json
+{ "connector": "csv", "data_url": "https://data.example.gouv.fr/marches-ia.csv", "licence": "Licence Ouverte 2.0",
+  "connector_config": { "delimiter": ";", "mapping": { "key": "id", "title": "objet", "url": "lien", "published": "date_publication", "buyer": "acheteur" } } }
+```
+
+**Guards.** A tabular source (dataset or API) that returns fewer than half the rows of its last successful collection
+(and that had at least 10) is refused (`error_class = validation`; documents are still recorded as retrieved, nothing
+is used) — the Register's guard, generalised. A failure of one source never affects another: each is its own queue job.
+
+**Schedule.** The worker job `collect-sources` (every 30 minutes) queues `collect_source` jobs for registry-managed
+sources (`origin = 'registry'`) that are enabled, trusted, automatic, free public, without a key, of a configurable
+method and due (`next_run_at`, set to now + `frequency_hours`, default 24, after each attempt). One job per source and
+hour (idempotency key `collect:<id>:<hour>`), one running job per source (concurrency key `source:<id>`); network
+failures and 5xx are retried with the queue's backoff, everything else is recorded on the source (attempt, health:
+last status/error, consecutive failures, reliability). Legacy-backed sources keep their collectors' schedules; their
+health is mirrored from their collector by `sources-sync`. "Collect now" (admin, source page) queues one collection of
+any collectable source through its connector.

@@ -7,7 +7,7 @@ export const METHODS = {
   source_field: 'Copied from a field of the source', keyword_rule: 'Derived by a fixed rule (keyword rule or program comparison)', ai: 'AI-assisted extraction or assessment',
   human: 'Entered or assessed by a person', imported_snapshot: 'Imported from a research snapshot (the producing method is not recorded on the row)',
 } as const;
-export const COLLECTION = { register_dataset: 'Register dataset file or page', snapshot_citation: 'Cited by a research snapshot', verification_check: 'Retrieved by the verification engine', crawler: 'Retrieved by the crawler', manual: 'Added by hand' } as const;
+export const COLLECTION = { register_dataset: 'Register dataset file or page', snapshot_citation: 'Cited by a research snapshot', verification_check: 'Retrieved by the verification engine', crawler: 'Retrieved by the crawler', manual: 'Added by hand', connector: 'Retrieved by a connector (raw storage, M4.4)' } as const;
 export const RETRIEVAL_STATE = { retrieved: 'Retrieved at least once', retrieval_failed: 'Retrieval attempted, never succeeded', cited_not_retrieved: 'Cited, never retrieved by the platform' } as const;
 
 export const DIMENSIONS = {

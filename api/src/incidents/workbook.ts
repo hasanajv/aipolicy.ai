@@ -8,6 +8,7 @@ import { cell } from '../algorithms/workbook.js';
 import { CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS, METHODOLOGY, SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, EVIDENCE_GRADES, SOURCE_TYPES, STATUS_GROUPS, countryName, labelOf, sanctionCounts,
   type EnumMap } from './constants.js';
 import { PUBLISHED, dataAsOf } from './store.js';
+import { datasetTerms } from '../modules/publishing/datasets.js';
 
 const INK = 'FF161A22', RED = 'FFB23B2E';
 const day = (v: unknown) => (v ? new Date(v as string).toISOString().slice(0, 10) : null);
@@ -44,6 +45,8 @@ export async function buildWorkbook(db: Db, now = new Date()): Promise<{ data: B
   const timeline = (await db.query<any>(`SELECT c.id, c.title, t.date, t.event, src.url FROM im_timeline t JOIN im_cases c ON c.id = t.case_id LEFT JOIN im_sources src ON src.case_id = c.id AND src.position = t.source_index
     WHERE ${PUBLISHED} ORDER BY c.country, c.date_key, c.id, t.position`)).rows;
   const asOf = await dataAsOf(db);
+  // Built on request, so the day of access is the day the file is written.
+  const terms = await datasetTerms(db, 'incident-map', { facts: { version: null, data_as_of: asOf }, now });
 
   const wb = new ExcelJS.Workbook();
   wb.creator = 'aipolicy Bias Registry: AI Incident Map';
@@ -81,6 +84,14 @@ export async function buildWorkbook(db: Db, now = new Date()): Promise<{ data: B
   line('Corrections and right of reply', { bold: true });
   line(METHODOLOGY.corrections.text);
   line(METHODOLOGY.right_of_reply.text);
+  if (terms.licence) {
+    line('Licence', { bold: true });
+    line(`${terms.licence.scope ?? terms.licence.name} ${terms.licence.name} (${terms.licence.id}): ${terms.licence.url}`);
+  }
+  if (terms.citation) {
+    line('How to cite', { bold: true });
+    line(terms.citation.text);
+  }
   line('Sheets', { bold: true });
   line('Cases: one row per case. Sources: one row per source of a case. Timeline: the key steps of each case. Codebook: what each column means.');
 

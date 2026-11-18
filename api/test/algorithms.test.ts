@@ -349,6 +349,13 @@ describe('algorithm register: public API', () => {
     expect(m.kinds).toHaveLength(7);
     expect(m.derived_rules.map((r: any) => r.field)).toContain('technology');
     expect(m.update).toMatchObject({ uses_ai: false, sources: { listed: 4, ingested: 3, automatic: 1, manual: 2 } });
+    // Licence (migration 065): our own work CC BY 4.0, entries keep each register's licence; the citation names the snapshot.
+    expect(m.licence).toMatchObject({ id: 'CC-BY-4.0', url: 'https://creativecommons.org/licenses/by/4.0/',
+      scope: 'aipolicy\'s own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Entries copied from official registers keep each register\'s licence, listed under Sources.' });
+    const day = m.data_as_of.slice(0, 10);
+    expect(m.citation.text).toBe(`aipolicy (${day.slice(0, 4)}). Global Algorithm Register, version 2026-11, data as of ${day}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed ${new Date().toISOString().slice(0, 10)}).`);
+    expect(m.citation.version).toBe('2026-11');
+    expect((await ctx.get('/meta')).body.licence).toEqual(m.licence);
     expect(JSON.stringify(m)).not.toMatch(/institute/i);
   });
 
@@ -366,6 +373,7 @@ describe('algorithm register: public API', () => {
     expect(csv.res.headers.get('content-type')).toContain('text/csv');
     expect(csv.res.headers.get('content-disposition')).toContain('aipolicy-global-algorithm-register-2026-11.csv');
     expect(csv.res.headers.get('x-total-count')).toBe('4');
+    expect(csv.res.headers.get('link')).toBe('<https://creativecommons.org/licenses/by/4.0/>; rel="license"');
     const text = csv.body as string;
     const lines = parseCsv(text.replace(/^﻿/, ''));
     expect(lines).toHaveLength(5);
@@ -384,6 +392,12 @@ describe('algorithm register: public API', () => {
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(Buffer.from(await res.arrayBuffer()) as any);
     expect(wb.worksheets.map((w) => w.name)).toEqual(['Read me', 'Register', 'By country', 'By source', 'Sources', 'World landscape', 'Coverage', 'Codebook']);
+    expect(res.headers.get('link')).toBe('<https://creativecommons.org/licenses/by/4.0/>; rel="license"');
+    const readme: string[][] = [];
+    wb.getWorksheet('Read me')!.eachRow((r) => readme.push([String(r.getCell(1).value ?? ''), String(r.getCell(2).value ?? '')]));
+    expect(readme.find(([k]) => k === 'Licence')?.[1]).toMatch(/^aipolicy's own work in this database .* CC BY 4\.0 .*listed under Sources\. Creative Commons Attribution 4\.0 International \(CC-BY-4\.0\): https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/$/);
+    // a stored file is downloaded later: the day of access is left to the reader
+    expect(readme.find(([k]) => k === 'How to cite')?.[1]).toMatch(/^aipolicy \(\d{4}\)\. Global Algorithm Register, version 2026-11, data as of \d{4}-\d{2}-\d{2}\. A Swiss-based research project\. https:\/\/aipolicy\.ai\/intelligence-hub\/algorithm-register\/ \(accessed \[date of access\]\)\.$/);
     const reg = wb.getWorksheet('Register')!;
     expect(reg.rowCount).toBe(7);
     const col = (reg.getRow(1).values as string[]).indexOf('System name (as published)');

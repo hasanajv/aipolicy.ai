@@ -5,6 +5,7 @@ import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { fileResponse, type ArchiveRow } from '../intel/archive.js';
+import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
 const PERIOD = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -27,6 +28,8 @@ export function hubDatasetRoutes(deps: Deps) {
       FROM intel_records WHERE state = 'published' AND deleted_at IS NULL AND merged_into IS NULL`)).rows[0];
     c.header('Cache-Control', 'public, max-age=300');
     const cov = row?.coverage ?? {};
+    // Licence (migration 065) and the recommended citation of the latest public workbook (its own version and date).
+    const terms = await datasetTerms(db, 'law-and-standards', row ? { facts: { version: row.dataset_version ?? null, data_as_of: iso(row.created_at) } } : {});
     return c.json({
       available: !!row,
       latest_run: row ? { period: row.period, finished_at: iso(row.finished_at), complete: row.status === 'completed' } : null,
@@ -39,6 +42,8 @@ export function hubDatasetRoutes(deps: Deps) {
         note: 'Counts of published records. The denominator is every published record in the dataset; "not yet verified" means no check has been made, not a negative result.' } : null,
       // The database now (it may have moved on since the archived file was written).
       current: { published_records: live.records, with_a_verification_decision: live.assessed, verified: live.verified, partially_verified: live.partially_verified, jurisdictions_with_published_records: live.jurisdictions_with_records, denominator: live.records },
+      licence: terms.licence,
+      citation: terms.citation,
       download: row ? { xlsx: `/v1/intel/dataset/download?period=${row.period}&format=xlsx`, csv: `/v1/intel/dataset/download?period=${row.period}&format=csv`, csv_tables: TABLES, bytes: row.bytes, sha256: row.sha256 } : null,
     });
   });
@@ -58,6 +63,8 @@ export function hubDatasetRoutes(deps: Deps) {
     const res = a ? fileResponse(a) : null;
     if (!res) return c.json({ error: 'not_found' }, 404);
     res.headers.set('Cache-Control', 'public, max-age=300');
+    const link = licenceLink((await datasetTerms(db, 'law-and-standards', { facts: { version: null, data_as_of: null } })).licence);
+    if (link) res.headers.set('Link', link);
     return res;
   });
 

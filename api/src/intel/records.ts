@@ -217,6 +217,19 @@ export async function mergeRecords(db: Db, keep: string, drop: string, actor: st
   await writeVersion(db, keep, [{ field: 'merged', from: drop, to: keep }], { actor, reason: `Merged ${drop} into this record: ${reason}` });
 }
 
+/**
+ * The editor's individual review of a bulk-published record (M2.6, intel/review.ts): who stands behind the record
+ * (`verified_by`, internal) and its verification mode change; no field of the record changes. Versioned like every other
+ * change. The version's change list names only the review step, never the person (public history shows the reason).
+ */
+export async function setEditorReview(db: Db, id: string, o: { actor: string; verifiedBy: string; verification: 'human' | 'automatic' | null; reason: string; from: string; to: string }) {
+  const cur = await snapshot(db, id);
+  if (!cur) throw Object.assign(new Error('not found'), { code: 'not_found' });
+  await db.query(`UPDATE intel_records SET verified_by = $2, verification = $3, version = version + 1, updated_at = now() WHERE id = $1`, [id, o.verifiedBy, o.verification]);
+  await writeVersion(db, id, [{ field: 'verification', from: o.from, to: o.to }], { actor: o.actor, reason: o.reason, verification: o.verification });
+  return (await db.query<{ version: number }>(`SELECT version FROM intel_records WHERE id = $1`, [id])).rows[0]!.version;
+}
+
 export async function setRecordState(db: Db, id: string, state: 'published' | 'verified' | 'archived' | 'rejected' | 'awaiting_verification', actor: string, reason: string) {
   const cur = await snapshot(db, id);
   if (!cur) throw Object.assign(new Error('not found'), { code: 'not_found' });

@@ -8,6 +8,7 @@
 // Queues and their automation class (brief §18: A automatable, B AI-assisted and human-approved, C human decision):
 //   hub_proposal        intel_proposals pending / needs research          Law & Standards   hub         B (high risk: new legal instrument,
 //                       change of status or legal dates, sources disagree — the brief's mandatory human review)
+//   law_review          law_review_worklist not yet reviewed (M2.6)          Law & Standards   hub         C (an editor's review)
 //   hub_source          intel_source_suggestions pending                  Law & Standards   hub         C (trusting a source)
 //   incident_case       im_cases candidate / in review (held = high)      Incident Map      reports     C (new incidents)
 //   incident_candidate  im_candidates new (monthly intake)                Incident Map      reports     B
@@ -43,6 +44,14 @@ export const QUEUES: QueueDef[] = [
       '#/hub/verify/' || p.id AS link, p.created_at AS opened_at, false AS admin_only
       FROM intel_proposals p WHERE p.status IN ('pending','needs_research')`,
     native: `SELECT count(*)::int AS n FROM intel_proposals WHERE status IN ('pending','needs_research')` },
+  // M2.6: every bulk-published Law & Standards record until an editor has reviewed it against the primary source.
+  // Priority follows the brief's order (binding law in force 3, adopted not in force 4, drafts 5, strategies 6, rest 7).
+  { queue: 'law_review', label: 'Law & Standards primary-source review (bulk-published records)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'law_reviews',
+    select: `SELECT w.record_id::text, 'intel_records', w.record_id::text, 'editorial_review', w.title, 1, 'C', (w.priority_group + 2), 'normal',
+      ARRAY['Bulk-published, not individually reviewed', CASE w.priority_group WHEN 1 THEN 'Binding law in force' WHEN 2 THEN 'Adopted, not yet in force' WHEN 3 THEN 'Drafts and proposals' WHEN 4 THEN 'Strategies and policies' ELSE 'Other instruments' END],
+      'open', w.state, NULL::text, '#/hub/law-review/' || w.record_id, (SELECT lr.bulk_published_at FROM law_reviews lr WHERE lr.record_id = w.record_id), false
+      FROM law_review_worklist w WHERE w.state <> 'reviewed'`,
+    native: `SELECT count(*)::int AS n FROM law_review_worklist WHERE state <> 'reviewed'` },
   { queue: 'hub_source', label: 'Suggested sources (Law & Standards)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_source_suggestions',
     select: `SELECT s.id::text, NULL::text, NULL::text, 'source_trust', coalesce(s.name, s.domain), 1, 'C', 6, 'normal', ARRAY[s.reason, 'seen ' || s.seen || ' time(s)'], 'open', s.status, NULL::text,
       '#/hub/sources?tab=suggestions', s.created_at, false FROM intel_source_suggestions s WHERE s.status = 'pending'`,

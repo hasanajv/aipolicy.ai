@@ -17,6 +17,7 @@ import { KINDS, ENUMS, LEVELS, STATUSES, POLICY_AREAS, FUNCTIONS, TECHNOLOGIES, 
 import { guardFormula } from '../algorithms/merge.js';
 import { currentSnapshot } from '../algorithms/store.js';
 import { ensureWorkbook, exportRow, workbookName } from '../algorithms/workbook.js';
+import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 
 const PAGE = 25, PAGE_MAX = 100;
 const VISIBLE = 's.hidden_at IS NULL';
@@ -214,6 +215,8 @@ export function algorithmRoutes(deps: Deps) {
     const settings = await monthlySettings(db);
     return { snapshot: snap?.id ?? null, data_as_of: iso(snap?.data_as_of), next_update: iso(nextScheduled(new Date(), settings)), schedule: { day: settings.day, hour_utc: settings.hour, enabled: settings.enabled } };
   };
+  /** Licence (migration 065) and the recommended citation, filled from the current snapshot. */
+  const terms = (k: { snapshot: string | null; data_as_of: string | null }) => datasetTerms(db, 'algorithm-register', { facts: { version: k.snapshot, data_as_of: k.data_as_of } });
   const kindScope = (kind: string | undefined) => {
     const kinds = list(kind, CODE);
     return kinds.length ? { scope: `${LIVE} AND s.kind = ANY($1::text[])`, params: [kinds] as unknown[] } : { scope: LIVE, params: [] as unknown[] };
@@ -228,7 +231,7 @@ export function algorithmRoutes(deps: Deps) {
   app.get('/meta', async (c) => {
     const k = await clock();
     cache(c, 300);
-    return c.json({ ...k,
+    return c.json({ ...k, ...(await terms(k)),
       kinds: Object.entries(KINDS).map(([code, v]) => ({ code, label: v.label, definition: v.definition })),
       enums: Object.fromEntries(Object.entries({ ...ENUMS, kind: Object.fromEntries(Object.entries(KINDS).map(([code, v]) => [code, v.label])) })
         .map(([name, labels]) => [name, Object.entries(labels).map(([code, label]) => ({ code, label }))])),
@@ -422,7 +425,7 @@ export function algorithmRoutes(deps: Deps) {
     const s = (await db.query<any>(`SELECT count(*)::int AS listed, count(*) FILTER (WHERE ingested)::int AS ingested, count(*) FILTER (WHERE refresh_mode = 'automatic')::int AS automatic,
       count(*) FILTER (WHERE refresh_mode = 'manual')::int AS manual FROM algo_sources`)).rows[0];
     cache(c, 300);
-    return c.json({ ...k,
+    return c.json({ ...k, ...(await terms(k)),
       what_it_is: 'A database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories. One row is one system as described in one source entry.',
       caveat: 'The register shows what public bodies declare, not everything they use.',
       limits: LIMITS,
@@ -453,6 +456,9 @@ export function algorithmRoutes(deps: Deps) {
     c.header('Content-Disposition', `attachment; filename="aipolicy-global-algorithm-register-${snap?.id ?? 'export'}.csv"`);
     c.header('X-Content-Type-Options', 'nosniff');
     c.header('X-Total-Count', String(rows.length));
+    // The licence travels as a header (RFC 8288): the CSV body stays a plain table for parsers.
+    const link = licenceLink((await terms({ snapshot: snap?.id ?? null, data_as_of: iso(snap?.data_as_of) })).licence);
+    if (link) c.header('Link', link);
     cache(c);
     return c.body('﻿' + lines.join('\r\n') + '\r\n');
   });
@@ -465,6 +471,8 @@ export function algorithmRoutes(deps: Deps) {
     const res = fileResponse({ storage_path: f.storage_path, filename: workbookName(snap.id), sha256: f.sha256 });
     if (!res) return c.json({ error: 'not_found' }, 404);
     res.headers.set('Cache-Control', 'public, max-age=300');
+    const link = licenceLink((await terms({ snapshot: snap.id, data_as_of: iso(snap.data_as_of) })).licence);
+    if (link) res.headers.set('Link', link);
     return res;
   });
 

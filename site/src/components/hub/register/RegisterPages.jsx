@@ -5,6 +5,7 @@ import '../../../styles/hub-records.css';
 import { U, AR, useAr, useArMeta, safeUrl, fill, num, pct, pctText, longDate, readQuery, writeQuery, qs, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, kindList, isBlank, isUrl, hostOf, ArState } from './lib.jsx';
 import { patchQuery, useQuerySync } from '../lib.js';
 import { Bars } from './RegisterDashboard.jsx';
+import LicenceText from '../../LicenceText.jsx';
 
 const C = U.common;
 const list = (d) => (Array.isArray(d) ? d : d?.items ?? []);
@@ -312,7 +313,7 @@ function Methodology() {
         {M.sections.map((x) => (
           <section class="hd-panel" id={x.id} aria-labelledby={`${x.id}-h`}>
             <h2 class="hd-h" id={`${x.id}-h`}>{x.title}</h2>
-            <div class="hb-prose">{x.body.map((p) => <p>{p}</p>)}</div>
+            <div class="hb-prose">{x.body.map((p) => <p><LicenceText text={p} /></p>)}</div>
             {x.kinds && <Scroll label={M.kindsCaption}><table class="hd-grid ar-grid ar-grid--wrap" data-kinds style="margin-top:14px">
               <caption class="visually-hidden">{M.kindsCaption}</caption>
               <thead><tr><th scope="col">{M.kindCol}</th><th scope="col">{M.defCol}</th><th scope="col" class="n">{M.countCol}</th></tr></thead>

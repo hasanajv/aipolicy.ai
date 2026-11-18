@@ -230,8 +230,9 @@
     "excel": "Download the register (Excel)",
     "csv": "Download as CSV",
     "methodology": "Read the methodology",
+    "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Entries copied from official registers keep each register's licence, listed under Sources.",
     "cite": "Suggested citation",
-    "citation": "aipolicy Intelligence Hub, Global Algorithm Register, data as of {date}. aipolicy.ai/intelligence-hub/algorithm-register",
+    "citation": "aipolicy ({year}). Global Algorithm Register, data as of {date}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).",
     "yearEarlierOut": "{n} systems with a start year before {from} are not shown.",
     "keyOurs": "Teal bars: our classification, assigned by rule",
     "keySource": "Dark bars: as stated or mapped from the source",
@@ -656,7 +657,8 @@
         "body": [
           "Full records are taken only from sources whose licence or terms allow reuse, such as open government licences, Creative Commons licences or the public domain. The licence of each source is recorded in the source's own words on the Sources page and on every entry.",
           "Sources with unclear or restrictive terms are listed, with the reason, but their records are not copied. No login, paywall or access control is bypassed.",
-          "If you reuse the data, the licence and attribution wording of each source applies to its rows."
+          "If you reuse the data, the licence and attribution wording of each source applies to its rows.",
+          "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Entries copied from official registers keep each register's licence, listed under Sources."
         ]
       },
       {

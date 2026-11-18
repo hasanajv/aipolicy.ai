@@ -12,6 +12,7 @@ import { storageRoot, resolveStored } from '../intel/archive.js';
 import { CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS, KINDS, countryName, kindLabel } from './constants.js';
 import { guardFormula } from './merge.js';
 import { currentSnapshot, type Snapshot } from './store.js';
+import { datasetTerms } from '../modules/publishing/datasets.js';
 
 const INK = 'FF161A22', RED = 'FFB23B2E', TEAL = 'FF00707B';
 const ILLEGAL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g;
@@ -45,6 +46,8 @@ async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<
   const live = rows.filter((r) => !r.withdrawn_at);
   const N = live.length;
   const ingested = sources.filter((s) => s.ingested);
+  // The file is stored per snapshot and downloaded later, so the day of access is left for the reader to give.
+  const terms = await datasetTerms(db, 'algorithm-register', { facts: { version: snap.id, data_as_of: new Date(snap.data_as_of).toISOString() }, now, accessed: null });
 
   const wb = new ExcelJS.Workbook();
   wb.creator = 'aipolicy Intelligence Hub: Global Algorithm Register';
@@ -102,6 +105,9 @@ async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<
   para('Columns marked "derived" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a "basis" column: source_field (mapped from the source\'s own category), rule (keyword rule on the source text) or not_coded. They have not been checked row by row by a person.');
   para('The same system can appear twice when two official sources list it (for example a city register and a national one). Such rows are flagged in "Possibly the same system as", not removed.');
   para('A system that disappears from its source is kept and marked in "Withdrawn from the source" with the date; it is never deleted.');
+  if (terms.licence || terms.citation) h2('Licence and citation');
+  if (terms.licence) pair('Licence', `${terms.licence.scope ?? ''} ${terms.licence.name} (${terms.licence.id}): ${terms.licence.url}`.trim());
+  if (terms.citation) pair('How to cite', terms.citation.text);
 
   // ---------- Register
   const reg = sheet('Register', EXPORT_COLUMNS.map(([f]) => FIELD_LABELS[f] ?? f), rows.map((r) => { const x = exportRow(r); return EXPORT_COLUMNS.map(([f]) => x[f]); }), EXPORT_COLUMNS.map(([, w]) => w),

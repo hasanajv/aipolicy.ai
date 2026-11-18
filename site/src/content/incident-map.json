@@ -272,8 +272,9 @@
       "methodology": "Read the methodology",
       "correction": "Request a correction",
       "correctionNote": "If a case is wrong, out of date, or lacks your organisation's position, tell us. Corrections are recorded on the case page.",
+      "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.",
       "cite": "Suggested citation",
-      "citation": "aipolicy Bias Registry, AI Incident Map, data as of {date}. aipolicy.ai/registry/incident-map"
+      "citation": "aipolicy ({year}). AI Incident Map, data as of {date}. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed {accessed})."
     },
     "grade": {
       "title": "By evidence grade",
@@ -503,6 +504,7 @@
     "keyTitle": "Kinds of change"
   },
   "methodology": {
+    "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.",
     "title": "Methodology",
     "lede": "What the Incident Map includes, how cases are graded and worded, what each legal status means, and how to ask for a correction.",
     "toc": "On this page",

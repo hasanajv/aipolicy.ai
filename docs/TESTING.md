@@ -64,6 +64,23 @@ worker cannot finish the job); lease heartbeat; per-host limits; a paused type w
 puts one row in each run table and checks the view, the catalogue, the controls, the Home count and the roles.
 Heartbeat tests sleep a few hundred milliseconds; under heavy load re-run the file alone.
 
+## HTTP client, connectors and document storage (M4.3, M4.4)
+
+The machine running the tests cannot resolve public names, and no test uses the internet. `test/setup.ts` installs a
+stub resolver (`setHostResolver`: `*.private-test` → a private address, `*.nxdomain-test` → no such name, anything else
+→ a public address) and every collector test injects a fake fetcher. `test/http-client.test.ts` adds a **real local
+server** on 127.0.0.1 for DNS pinning: `setAddressRule()` (tests only) lets 127.0.0.1 count as public, and the stub
+resolver answers for names the system resolver cannot resolve (`pinned.test`), so a successful request proves that the
+connection went to the address validated before the request (one lookup, original `Host` header); a second, private
+answer (rebinding) is refused before any socket is opened. It also covers robots.txt (401/403 closed; 404/5xx/no
+answer open; redirect targets), per-host concurrency and gaps, retries (5xx and time-outs only), streamed size limits,
+conditional requests, network-failure classification and the User-Agent setting. `test/connectors.test.ts` covers the
+free-public-sources guard (paid, not-collected and manual sources refused before any request; dead letter through the
+queue), connector selection, each generic connector (CSV with mapping, RSS with 304 from the stored copy, JSON API with
+pagination, XLSX by sheet, search endpoint, HTML listing, PDF index with a PDF built in the test), the half-rows guard,
+storage by licence (copy vs metadata and checksum only), versions by checksum, the scheduler, the admin routes, text
+extraction and language detection. Raw files go to a temporary `HUB_STORAGE_DIR`.
+
 ## Known limits
 
 - The suite does not run in CI yet (no CI is configured in the repository); the scripts are ready for it.

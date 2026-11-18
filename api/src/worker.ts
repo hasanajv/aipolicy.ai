@@ -40,6 +40,7 @@
 //   versions-sync daily 03:20  record versions: version 1 of new records, unattributed changes, reconcile (M1.11)
 //   review-sync   every 10 min   mirror every review queue into rev_tasks, reconcile the counts (M1.12)
 //   quality-report daily 03:40  data quality report of the four public datasets (M1.14). All four: no network, no AI
+//   search-sync   daily 03:00  public search index (M2.12): entity names after entities-sync, drift; reconcile (jobs/search-sync.ts)
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
 // (AI & automation). Nothing is ever published or sent without a person's approval.
@@ -76,6 +77,8 @@ import { runVerificationSync } from './jobs/verification-sync.js';
 import { runVersionsSync } from './jobs/versions-sync.js';
 import { runReviewSync } from './jobs/review-sync.js';
 import { runQualityReport } from './jobs/quality-report.js';
+import { runSearchSync } from './jobs/search-sync.js';
+import { scheduleDueCollections } from './jobs/collect.js';
 import { anchorChain, saveVerification } from './modules/audit/chain.js';
 import { storageRoot } from './intel/archive.js';
 import { z } from 'zod';
@@ -221,6 +224,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Review tasks: mirror every review queue into the unified review list', schedule: 'Every 10 minutes (no network, no AI; decisions stay in each module)', due: every(10), minutes: 5,
     run: async ({ db }) => (await runReviewSync(db)).stats,
   },
+  'search-sync': {
+    label: 'Search index: keep the public search index in step (entity names, drift)', schedule: 'Daily, 03:00 UTC, after entities-sync (no network, no AI; public records only)', due: dailyAt(3, 0), minutes: 20,
+    run: async ({ db }) => (await runSearchSync(db)).stats,
+  },
   'quality-report': {
     label: 'Data quality report: missing fields, invalid values, outdated records, records without sources', schedule: 'Daily, 03:40 UTC (no network, no AI; nothing is corrected)', due: dailyAt(3, 40), minutes: 20,
     run: async ({ db }) => { const r = await runQualityReport(db); return { run_id: r.run_id, issues: r.stats.issues_listed }; },
@@ -233,6 +240,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
       if (!report.ok) throw new Error(`activity log chain broken at entry ${report.firstBreak?.seq ?? '?'} (${report.firstBreak?.reason}); anchor written to ${file}`);
       return { entries: report.count, seq: anchor.seq, hash: anchor.hash, file, anchorsChecked: report.anchorsChecked };
     },
+  },
+  'collect-sources': {
+    label: 'Source registry: queue the sources added in the registry whose collection is due (generic connectors)', schedule: 'Every 30 minutes (each source at its own frequency; free public sources only; no AI)', due: every(30), minutes: 5,
+    run: ({ db }) => scheduleDueCollections(db),
   },
   queue: {
     label: 'Shared job queue: run queued jobs (Run now, registered job types)', schedule: 'Every minute (works the queue for up to 4 minutes; several workers may run it at once)', due: every(1), minutes: 5,
@@ -275,6 +286,7 @@ export const JOB_META: Record<string, Meta> = {
   'sources-sync': { area: 'sources', dataset: null }, 'entities-sync': { area: 'sources', dataset: null }, 'evidence-sync': { area: 'sources', dataset: null },
   'audit-anchor': { area: 'automation', dataset: null }, queue: { area: 'automation', dataset: null }, retention: { area: 'automation', dataset: null },
   'verification-sync': { area: 'datasets', dataset: null }, 'versions-sync': { area: 'datasets', dataset: null }, 'review-sync': { area: 'dashboard', dataset: null }, 'quality-report': { area: 'datasets', dataset: null },
+  'search-sync': { area: 'datasets', dataset: null }, 'collect-sources': { area: 'sources', dataset: null },
 };
 
 /** "Run now" from the automation centre: the job is queued and the worker runs it (never in the web request). */

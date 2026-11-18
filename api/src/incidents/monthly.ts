@@ -21,7 +21,7 @@ import type { Db } from '../db.js';
 import type { Ai } from '../ai/llm.js';
 import type { Fetcher } from '../news/ingest.js';
 import { parseFeed, canonicalUrl, stripHtml } from '../news/ingest.js';
-import { publicHttpUrl, safeFetch, parseRobots, robotsAllows, readCapped } from '../news/web.js';
+import { publicHttpUrl, createHttpClient, userAgentFor, HttpError } from '../core/http.js';
 import { links as pageLinks } from '../intel/fetch.js';
 import { storageRoot } from '../intel/archive.js';
 import { readAiControl } from '../ai/control.js';
@@ -34,11 +34,9 @@ import { buildWorkbook, exportRows, workbookName } from './workbook.js';
 export const INCIDENTS_JOB = 'incidents-monthly';
 /** Length of the job lock in minutes. A run that takes longer keeps it alive (job-lock.ts heartbeat). */
 export const INCIDENTS_LOCK_MINUTES = 90;
-export const INCIDENTS_UA = 'aipolicy-research/1.0 (AI Incident Map: official feeds and link check; +https://aipolicy.ai)';
-const AGENT = 'aipolicy-research';
+export const INCIDENTS_UA = userAgentFor('incidents');
 /** Feed items older than this are not taken as candidates (some feeds carry their whole history). */
 export const INTAKE_DAYS = 120;
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export interface IncidentDeps { fetcher?: Fetcher; now?: () => Date; storageDir?: string; gapMs?: number; ai?: Ai | null; aiStartPaused?: boolean }
 export type Step = 'intake' | 'links' | 'status' | 'snapshot';
@@ -56,46 +54,33 @@ export interface RunResult {
 const nowOf = (d: IncidentDeps) => (d.now ?? (() => new Date()))();
 
 // ---------------------------------------------------------------- polite reading
-/** One reader per run: robots.txt per origin (agent "aipolicy-research", else "*"), a pause between requests to the same host. */
+/** One reader per run: robots.txt per origin (agent "aipolicy-research", else "*"), a pause between requests to the same
+ *  host. Since M4.3 a thin wrapper over the shared client (core/http.ts: SSRF guard with DNS pinning, robots.txt with
+ *  401/403 = nothing may be read, per-host gaps and concurrency, streamed size limits). */
 export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
-  const fetcher: Fetcher = o.fetcher ?? ((url, init) => fetch(url, init));
   const gap = o.gapMs ?? Number(process.env.INCIDENTS_HOST_GAP_MS ?? 1500);
-  const last = new Map<string, number>(), robots = new Map<string, { allow: boolean; path: string }[]>();
-  const pause = async (host: string) => { const wait = (last.get(host) ?? 0) + gap - Date.now(); if (wait > 0) await sleep(wait); last.set(host, Date.now()); };
-  const headers = (accept: string) => ({ 'User-Agent': INCIDENTS_UA, Accept: accept });
   // Which hosts this run reached and which it could not reach at all (DNS, connection, time-out): the circuit breaker.
   const network = new NetworkTracker();
-  const fetchTracked = async (url: string, init: RequestInit) => {
-    try { const res = await safeFetch(url, fetcher, init); network.reachedUrl(url); return res; }
-    catch (e) { const k = networkFailure(e); if (k) network.failedUrl(url, k); throw e; }
-  };
-  async function allowed(u: URL): Promise<boolean> {
-    let rules = robots.get(u.origin);
-    if (!rules) {
-      await pause(u.host);
-      try {
-        const res = await fetchTracked(`${u.origin}/robots.txt`, { headers: headers('text/plain'), signal: AbortSignal.timeout(15_000) });
-        // 401/403 on robots.txt itself: the site refuses robots, so nothing is read (the same rule as the register's downloads and the newsroom).
-        if (res.status === 401 || res.status === 403) rules = [{ allow: false, path: '/' }];
-        else rules = res.ok ? parseRobots((await readCapped(res, 500_000).catch(() => Buffer.alloc(0))).toString('utf8'), AGENT) : [];
-      } catch { rules = []; }   // no robots.txt to read: nothing is disallowed
-      robots.set(u.origin, rules);
-    }
-    return robotsAllows(rules, u.pathname + u.search);
-  }
+  const client = createHttpClient({ purpose: 'incidents', userAgent: INCIDENTS_UA, fetcher: o.fetcher, gapMs: gap, network, robotsOnRedirect: false });
+  const headers = (accept: string) => ({ Accept: accept });
+  const fetchTracked = (url: string, init: RequestInit) => client.raw(url, init);
+  const allowed = async (u: URL) => (await client.robots(u.toString())).allowed;
   return {
     network,
     /** GET a page or feed as text. Throws with a plain reason. */
     async text(url: string, accept = '*/*', maxBytes = 6 * 1024 * 1024): Promise<{ body: string; contentType: string }> {
-      const u = publicHttpUrl(url);
-      if (!u) throw new Error('not a public http(s) address');
-      if (!(await allowed(u))) throw new Error(`robots.txt of ${u.host} does not allow this address`);
-      await pause(u.host);
-      const res = await fetchTracked(u.toString(), { headers: headers(accept), signal: AbortSignal.timeout(45_000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      // Read as a stream and stop at the limit: a body without a Content-Length is never held in memory whole.
-      const buf = await readCapped(res, maxBytes).catch((e) => { throw (e as { code?: string }).code === 'TOO_LARGE' ? new Error(`larger than ${Math.round(maxBytes / 1024 / 1024)} MB`) : e; });
-      return { body: buf.toString('utf8'), contentType: res.headers.get('content-type') ?? '' };
+      try {
+        const r = await client.request(url, { accept, maxBytes, timeoutMs: 45_000 });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return { body: r.body.toString('utf8'), contentType: r.contentType ?? '' };
+      } catch (e) {
+        if (!(e instanceof HttpError)) throw e;
+        if (e.kind === 'refused' && !e.cause) throw new Error('not a public http(s) address');
+        if (e.kind === 'robots') throw new Error(`robots.txt of ${new URL(url).host} does not allow this address`);
+        // Read as a stream and stopped at the limit: a body without a Content-Length is never held in memory whole.
+        if (e.kind === 'too_large') throw new Error(`larger than ${Math.round(maxBytes / 1024 / 1024)} MB`);
+        throw e.cause ?? e;
+      }
     },
     /**
      * Does this address still open? HEAD first, GET when the server does not answer HEAD properly.
@@ -118,10 +103,8 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
         : { ok: false, status, note: `HTTP ${status}` });
       const once = async (): Promise<Verdict> => {
         try {
-          await pause(u.host);
           let res = await fetchTracked(u.toString(), { method: 'HEAD', headers: headers('*/*'), signal: AbortSignal.timeout(o.quick ? 8_000 : 25_000) });
           if (res.status >= 400) {   // many servers answer HEAD with 403, 404 or 405 although the page is there
-            await pause(u.host);
             res = await fetchTracked(u.toString(), { method: 'GET', headers: { ...headers('*/*'), Range: 'bytes=0-2047' }, signal: AbortSignal.timeout(o.quick ? 10_000 : 30_000) });
             try { await res.body?.cancel(); } catch { /* nothing to release */ }
           }

@@ -44,7 +44,7 @@ export async function getDocument(db: Db, id: string) {
   const d = (await db.query<any>(`SELECT d.*, s.name AS source_name FROM doc_documents d LEFT JOIN src_sources s ON s.id = d.source_id WHERE d.id = $1`, [id])).rows[0];
   if (!d) return null;
   const versions = (await db.query<any>(`SELECT id::int AS id, retrieved_at, retrieved_by, http_status, access, content_retrieved, final_url, http_headers, mime, bytes, checksum_sha256, storage_path, text_path, text_chars,
-      extraction_method, language, page_title, source_updated, origin_table, origin_id FROM doc_versions WHERE document_id = $1 ORDER BY retrieved_at DESC NULLS LAST, id DESC LIMIT 200`, [id])).rows;
+      extraction_method, language, page_title, source_updated, origin_table, origin_id, version_no, storage_policy, storage_basis, extraction_status, language_method, language_confidence, rows_extracted, connector FROM doc_versions WHERE document_id = $1 ORDER BY retrieved_at DESC NULLS LAST, id DESC LIMIT 200`, [id])).rows;
   const passages = (await db.query<any>(`SELECT id::int AS id, version_id::int AS version_id, page, section, char_start, char_end, text, language, located_by, origin_table, origin_id, origin_part
     FROM doc_passages WHERE document_id = $1 ORDER BY id LIMIT 300`, [id])).rows;
   const claims = (await db.query<any>(`SELECT id::int AS id, subject_type, subject_id, field, claim_text, value, quote, page, section, location, method, method_note, source_accessibility, source_authority, retrieval,

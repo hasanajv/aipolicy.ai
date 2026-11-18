@@ -5,7 +5,7 @@
 const CATEGORIES = { government: 'Government or ministry', regulator: 'Regulator or supervisory authority', parliament: 'Parliament', court: 'Court or tribunal', gazette: 'Official journal or gazette',
   register: 'Official register or inventory', procurement_portal: 'Procurement portal', standards_body: 'Standards body', igo: 'Intergovernmental organisation', research: 'Research institution or academic',
   civil_society: 'Civil society organisation', media: 'News media', specialist: 'Specialist publication', wire: 'News agency', company: 'Company', search_index: 'Search index', internal: 'aipolicy (internal)', other: 'Other' };
-const CONNECTORS = { rss: 'RSS or Atom feed', api_json: 'JSON API', api_xml: 'XML API', csv: 'CSV file', xlsx: 'Excel file', html_listing: 'Web page listing', sitemap: 'Sitemap', pdf_index: 'Index of PDF documents',
+const CONNECTORS = { rss: 'RSS or Atom feed', api_json: 'JSON API', api_xml: 'XML API', csv: 'CSV file', xlsx: 'Excel file', json: 'JSON data file', xml: 'XML data file', html_page: 'Web page', pdf: 'PDF document', html_listing: 'Web page listing', sitemap: 'Sitemap', pdf_index: 'Index of PDF documents',
   search_api: 'Search API', socrata: 'Socrata open-data API', ckan: 'CKAN open-data API', gov_uk_search: 'GOV.UK search API', browser: 'Browser (pages that need one)', manual: 'Manual (no automatic collection)' };
 const ACCESS = { public: 'Public', free_registration: 'Public, free registration or free key (created by the owner)', not_collected_paid: 'Not collected: paid access',
   not_collected_terms: 'Not collected: licence or terms of use', not_collected_robots: 'Not collected: refused automated access (robots.txt or access denied)', not_collected_login: 'Not collected: requires a login',
@@ -68,7 +68,9 @@ const DS = [
   coverage: null, update: { frequency, policy: null, next_update: frequency === 'monthly' ? new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1)).toISOString() : null },
   version: id === 'algorithm-register' ? '2026-11' : null, data_as_of: records ? ago(24 * 3) : null, records, record_unit: null, counted_at: new Date().toISOString(),
   ...(id === 'bias-registry' ? { records_withheld: { reason: 'below_publication_threshold', threshold: 50 } } : {}),
-  licence: null, citation: null, limitations: status === 'planned' ? ['Sample rule for the demo build.'] : ['Sample limitation for the demo build (sample figures, not live data).'],
+  licence: ['incident-map', 'law-and-standards', 'algorithm-register'].includes(id) ? { id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/', scope: 'Sample scope note for the demo build.' } : null,
+  citation: ['incident-map', 'law-and-standards', 'algorithm-register'].includes(id) ? { text: `aipolicy (2026). ${name}, data as of 2026-11-15. A Swiss-based research project. (sample citation for the demo build)`, version: null, data_as_of: null, accessed: null } : null,
+  limitations: status === 'planned' ? ['Sample rule for the demo build.'] : ['Sample limitation for the demo build (sample figures, not live data).'],
   methodology_url, page_url: null, api_url: null, version_source: null, updated_at: ago(24), updated_by: 'migration' }));
 
 const canEdit = (me, can, datasets) => me.role === 'admin' || (datasets.length > 0 && datasets.every((d) => AREA_OF[d] && can(AREA_OF[d])));
@@ -100,6 +102,8 @@ export function sourcesDemo({ method, p, seg, q, body, me, can, ok, bad, log }) 
         paid: sources.filter((s) => s.access === 'not_collected_paid').length, untrusted: sources.filter((s) => !s.trusted).length, missing: 0, failing: sources.filter((s) => s.enabled && s.last_error).length, last_sync: ago(0.5) } });
   }
   if (id === 'meta') return ok({ categories: CATEGORIES, connectors: CONNECTORS, access: ACCESS, tiers: TIERS, collection: COLLECTION, datasets: DATASETS, scale_mapping: [],
+    raw_storage: { auto: 'Decided by the licence and terms fields (unknown: metadata and checksum only)', permitted: 'Copies permitted (the terms that allow it are recorded in the terms note)', metadata_only: 'Never keep a copy: metadata and checksum only' },
+    configurable_connectors: ['rss', 'api_json', 'api_xml', 'csv', 'xlsx', 'json', 'xml', 'html_page', 'html_listing', 'pdf', 'pdf_index', 'sitemap', 'search_api'],
     can_add: DATASETS.filter((d) => canEdit(me, can, [d])) });
   if (id === 'sync' && method === 'POST') { log('synchronised the source registry'); return ok({ stats: { created: 0, updated: 0, unchanged: sources.length, missing: 0, switched_off_by_access: 0 }, total: sources.length }); }
   if (!id && method === 'POST') {
@@ -135,6 +139,12 @@ export function sourcesDemo({ method, p, seg, q, body, me, can, ok, bad, log }) 
     (changes[s.id] ??= []).unshift({ id: Date.now(), at: new Date().toISOString(), actor: me.name, action: s.enabled ? 'enabled' : 'disabled', changes: { enabled: [!s.enabled, s.enabled] }, note: body?.reason ?? null });
     log(s.enabled ? 'switched on a source in the source registry' : 'switched off a source in the source registry', s.id);
     return ok({ ok: true, changed: true });
+  }
+  if (seg[2] === 'collect' && method === 'POST') {
+    if (!['public', 'free_registration'].includes(s.access)) return bad(400, 'not_collectable', { message: 'Not collected: only free public sources are collected.' });
+    (attempts[s.id] ??= []).unshift({ id: Date.now(), kind: 'collection', started_at: new Date().toISOString(), ok: true, http_status: 200, ms: 640, actor: me.name });
+    log('queued a collection of a source', s.id);
+    return ok({ queued: true, job_id: Date.now(), status: 'queued', connector: { id: 'generic-rss', label: 'Sample connector (the demo build fetches nothing)', family: 'feed' } });
   }
   if (seg[2] === 'test' && method === 'POST') {
     if (['not_collected_paid', 'not_collected_login', 'not_collected_robots', 'not_collected_terms'].includes(s.access)) return bad(400, 'not_collectable', { message: 'This source may not be fetched automatically; the test is not run.' });

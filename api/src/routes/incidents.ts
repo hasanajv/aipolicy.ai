@@ -17,6 +17,7 @@ import { SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECT
 import { PUBLISHED, dataAsOf, iso, shapeRow } from '../incidents/store.js';
 import { ISO_DATE } from '../incidents/validate.js';
 import { buildWorkbook, exportRows, workbookName } from '../incidents/workbook.js';
+import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 
 const PUB = PUBLISHED;
 const PAGE = 25, PAGE_MAX = 100;
@@ -123,6 +124,8 @@ export function incidentRoutes(deps: Deps) {
     const settings = await monthlySettings(db);
     return { data_as_of: await dataAsOf(db), next_update: iso(nextScheduled(new Date(), settings)), schedule: { day: settings.day, hour_utc: settings.hour, enabled: settings.enabled } };
   };
+  /** Licence (migration 065) and the recommended citation, filled from the date of the data. */
+  const terms = (asOf: string | null) => datasetTerms(db, 'incident-map', { facts: { version: null, data_as_of: asOf } });
   const group = async (col: string, scope = PUB, params: unknown[] = []) => (await db.query<{ code: string; n: number }>(`SELECT ${col} AS code, count(*)::int AS n FROM im_cases c WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows;
   const unnested = async (col: string, scope = PUB, params: unknown[] = []) => (await db.query<{ code: string; n: number }>(`SELECT x AS code, count(*)::int AS n FROM im_cases c, unnest(${col}) AS x WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows;
   const countryRows = async () => (await db.query<any>(`SELECT c.country AS code, count(*)::int AS n, ${GROUP_COUNTS}
@@ -131,7 +134,8 @@ export function incidentRoutes(deps: Deps) {
   // ---------------------------------------------------------------- meta
   app.get('/meta', async (c) => {
     cache(c, 300);
-    return c.json({ ...(await clock()),
+    const k = await clock();
+    return c.json({ ...k, ...(await terms(k.data_as_of)),
       enums: Object.fromEntries(Object.entries(PUBLIC_ENUMS).map(([name, m]) => [name, enumList(m)])),
       status_groups: STATUS_GROUPS.map((g) => ({ code: g.code, label: g.label, definition: g.definition, statuses: g.statuses })),
       fields: FIELD_LABELS, sorts: ['relevance', ...Object.keys(SORTS)], page_size: { default: PAGE, max: PAGE_MAX },
@@ -263,7 +267,8 @@ export function incidentRoutes(deps: Deps) {
   // ---------------------------------------------------------------- methodology
   app.get('/methodology', async (c) => {
     cache(c, 300);
-    return c.json({ ...(await clock()), ...METHODOLOGY,
+    const k = await clock();
+    return c.json({ ...k, ...METHODOLOGY, ...(await terms(k.data_as_of)),
       evidence_grades: { ...METHODOLOGY.evidence_grades, items: enumList(EVIDENCE_GRADES) },
       legal_statuses: { ...METHODOLOGY.legal_statuses, groups: STATUS_GROUPS.map((g) => ({ code: g.code, label: g.label, definition: g.definition, statuses: g.statuses.map((s) => ({ code: s, label: LEGAL_STATUSES[s]!.label, definition: LEGAL_STATUSES[s]!.definition })) })) },
       enums: Object.fromEntries(Object.entries(PUBLIC_ENUMS).map(([name, m]) => [name, enumList(m)])),
@@ -284,6 +289,9 @@ export function incidentRoutes(deps: Deps) {
     c.header('Content-Disposition', `attachment; filename="aipolicy-ai-incident-map-${new Date().toISOString().slice(0, 10)}.csv"`);
     c.header('X-Content-Type-Options', 'nosniff');
     c.header('X-Total-Count', String(rows.length));
+    // The licence travels as a header (RFC 8288): the CSV body stays a plain table for parsers.
+    const link = licenceLink((await terms(null)).licence);
+    if (link) c.header('Link', link);
     cache(c);
     return c.body('﻿' + lines.join('\r\n') + '\r\n');
   });
@@ -296,6 +304,8 @@ export function incidentRoutes(deps: Deps) {
     c.header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     c.header('Content-Disposition', `attachment; filename="${workbookName()}"`);
     c.header('X-Content-Type-Options', 'nosniff');
+    const link = licenceLink((await terms(null)).licence);
+    if (link) c.header('Link', link);
     cache(c);
     return c.body(new Uint8Array(wb.data));
   });

@@ -98,6 +98,39 @@ describe('GET /v1/datasets', () => {
     expect(siteJson('registry-pulse.json').method).toBe('Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown.');
   });
 
+  it('licence and citation of the three databases (migration 065); the Bias Registry has none recorded', async () => {
+    const ctx = await setup();
+    const all = (await (await ctx.call('GET', '/v1/datasets')).json() as any).items as any[];
+    const by = Object.fromEntries(all.map((d) => [d.id, d]));
+    const own = 'aipolicy\'s own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy.';
+    for (const id of ['incident-map', 'law-and-standards', 'algorithm-register']) {
+      expect(by[id].licence).toMatchObject({ id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/' });
+      expect(by[id].licence.scope.startsWith(own)).toBe(true);
+    }
+    expect(by['algorithm-register'].licence.scope).toBe(`${own} Entries copied from official registers keep each register's licence, listed under Sources.`);
+    expect(by['incident-map'].licence.scope).toBe(`${own} Texts and data from other sources keep their own terms; see Sources.`);
+    expect(by['bias-registry'].licence).toBeNull();
+    // Nothing published yet: no date of the data, so no citation (never a made-up edition).
+    expect(by['incident-map'].citation).toBeNull();
+    await ctx.db.query(`INSERT INTO im_cases (id, key, title, country, state, published_at) VALUES ('IM-AAAAAA','k1','A case','NL','published', '2026-11-10T08:00:00Z')`);
+    const im = (await (await ctx.call('GET', '/v1/datasets/incident-map')).json() as any).citation;
+    const today = new Date().toISOString().slice(0, 10);
+    expect(im).toEqual({ text: `aipolicy (2026). AI Incident Map, data as of 2026-11-10. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed ${today}).`,
+      version: null, data_as_of: '2026-11-10T08:00:00.000Z', accessed: today });
+    // An edit made in the admin after 042 is never overwritten by 065 (it only fills empty fields): checked on the SQL.
+    const sql = fs.readFileSync(new URL('../migrations/065_dataset_licence.sql', import.meta.url), 'utf8');
+    expect(sql).toMatch(/AND licence IS NULL/);
+    expect(sql).not.toMatch(/doi\.org/i);   // no DOI is registered, none is given
+  });
+
+  it('fills the 065 citation templates: {edition}, {year}, {accessed}', () => {
+    const t = 'aipolicy ({year}). X, {edition}. (accessed {accessed}).';
+    const today = new Date('2026-11-18T12:00:00Z');
+    expect(citationFor(t, { version: null, data_as_of: null }, today)).toBeNull();
+    expect(citationFor(t, { version: null, data_as_of: '2025-12-31T23:00:00Z' }, today)).toBe('aipolicy (2025). X, data as of 2025-12-31. (accessed 2026-11-18).');
+    expect(citationFor(t, { version: '2026-11-r2', data_as_of: '2026-11-01T00:00:00Z' }, today, null)).toBe('aipolicy (2026). X, version 2026-11-r2, data as of 2026-11-01. (accessed [date of access]).');
+  });
+
   it('fills a citation only when its version is known', () => {
     const t = 'X, dataset version {version}, extracted {date}.';
     expect(citationFor(t, { counts: null, version: null, data_as_of: null })).toBeNull();

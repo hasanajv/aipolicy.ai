@@ -17,7 +17,7 @@ import type { Db } from '../../db.js';
 export interface DatasetRow {
   id: string; number: number | null; name: string; short_name: string | null; kind: string; status: string; public: boolean; aggregate_only: boolean;
   description: string | null; coverage: string | null; update_frequency: string | null; update_policy: string | null; version_source: string | null;
-  licence: string | null; citation: string | null; limitations: string[]; methodology_url: string | null; page_url: string | null; api_url: string | null;
+  licence: string | null; licence_name?: string | null; licence_url?: string | null; licence_scope?: string | null; citation: string | null; limitations: string[]; methodology_url: string | null; page_url: string | null; api_url: string | null;
   record_unit: string | null; position: number; updated_at: Date | string; updated_by: string;
 }
 export interface LiveFacts { counts: Record<string, number | null> | null; version: string | null; data_as_of: string | null; note?: string }
@@ -78,11 +78,51 @@ export async function liveFacts(db: Db, d: Pick<DatasetRow, 'id' | 'status'>, o:
   return counter(db, o);
 }
 
-/** Fills a citation template ({version}, {date}); null when no template exists or the version is not known yet. */
-export function citationFor(template: string | null, facts: LiveFacts, today = new Date()): string | null {
+/**
+ * Fills a citation template; null when no template exists or the data it needs is not known yet.
+ *   {version}  the dataset version (042 templates; the citation is null while there is none)
+ *   {edition}  "version <v>, data as of <date>", or "data as of <date>" for a dataset without versions (065 templates;
+ *              null while the dataset has neither a version nor a date of the data)
+ *   {date}     the date of the data (YYYY-MM-DD), else today; {year} its year
+ *   {accessed} the day of access: `accessed` (default today); null writes "[date of access]" for a stored file that
+ *              is downloaded later
+ */
+export function citationFor(template: string | null, facts: Pick<LiveFacts, 'version' | 'data_as_of'>, today = new Date(), accessed: Date | null = today): string | null {
   if (!template) return null;
   if (template.includes('{version}') && !facts.version) return null;
-  return template.replace('{version}', facts.version ?? '').replace('{date}', (facts.data_as_of ?? today.toISOString()).slice(0, 10));
+  if (template.includes('{edition}') && !facts.version && !facts.data_as_of) return null;
+  const date = (facts.data_as_of ?? today.toISOString()).slice(0, 10);
+  const edition = [facts.version ? `version ${facts.version}` : null, facts.data_as_of ? `data as of ${facts.data_as_of.slice(0, 10)}` : null].filter(Boolean).join(', ');
+  return template.replaceAll('{version}', facts.version ?? '').replaceAll('{edition}', edition).replaceAll('{year}', date.slice(0, 4)).replaceAll('{date}', date)
+    .replaceAll('{accessed}', accessed ? accessed.toISOString().slice(0, 10) : '[date of access]');
+}
+
+/** The licence of a dataset as published: SPDX identifier, name, URL and what it covers; null while none is set. */
+export function licenceOf(d: Pick<DatasetRow, 'licence' | 'licence_name' | 'licence_url' | 'licence_scope'>) {
+  return d.licence ? { id: d.licence, name: d.licence_name ?? null, url: d.licence_url ?? null, scope: d.licence_scope ?? null } : null;
+}
+export type Licence = NonNullable<ReturnType<typeof licenceOf>>;
+
+/** The recommended citation as an object: the text plus the version and data date it was filled from. */
+export function citationOf(template: string | null, facts: Pick<LiveFacts, 'version' | 'data_as_of'>, today = new Date(), accessed: Date | null = today) {
+  const text = citationFor(template, facts, today, accessed);
+  return text ? { text, version: facts.version ?? null, data_as_of: facts.data_as_of ?? null, accessed: accessed ? accessed.toISOString().slice(0, 10) : null } : null;
+}
+export type Citation = NonNullable<ReturnType<typeof citationOf>>;
+
+/** HTTP Link header for a licence (RFC 8288, rel="license"), so a CSV download carries its licence without a change to its body. */
+export const licenceLink = (l: Licence | null) => (l?.url ? `<${l.url}>; rel="license"` : null);
+
+/**
+ * Licence and recommended citation of one dataset, for the dataset's own routes and files. `facts` gives the version
+ * and data date of a particular file (a stored workbook); by default they are read live, as for /v1/datasets.
+ */
+export async function datasetTerms(db: Db, id: string, o: { facts?: Pick<LiveFacts, 'version' | 'data_as_of'>; accessed?: Date | null; now?: Date } = {}) {
+  const d = (await db.query<DatasetRow>(`SELECT * FROM ds_datasets WHERE id = $1`, [id])).rows[0];
+  if (!d) return { licence: null, citation: null };
+  const facts = o.facts ?? await liveFacts(db, d, { registryPublicMin: Number.MAX_SAFE_INTEGER, registryCellMin: Number.MAX_SAFE_INTEGER });
+  const now = o.now ?? new Date();
+  return { licence: licenceOf(d), citation: citationOf(d.citation, facts, now, o.accessed === undefined ? now : o.accessed) };
 }
 
 /** The public shape of one dataset. Internal columns (position, updated_by) are not part of it. */
@@ -94,7 +134,7 @@ export function publicDataset(d: DatasetRow, facts: LiveFacts, o: CountOptions, 
     version: facts.version, data_as_of: facts.data_as_of,
     records: facts.counts, record_unit: d.record_unit, counted_at: new Date().toISOString(),
     ...(facts.note?.startsWith('below_publication_threshold') ? { records_withheld: { reason: 'below_publication_threshold', threshold: o.registryPublicMin } } : {}),
-    licence: d.licence, citation: citationFor(d.citation, facts),
+    licence: licenceOf(d), citation: citationOf(d.citation, facts),
     limitations: (d.limitations ?? []).map((t) => t.replace('{k}', String(o.registryCellMin))),
     methodology_url: d.methodology_url, page_url: d.page_url, api_url: d.api_url,
   };

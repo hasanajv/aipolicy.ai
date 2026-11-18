@@ -17,7 +17,9 @@ import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
 import { AREAS, audit, type AdminEnv } from './auth.js';
 import { politeGet, robotsAllowed, publicHttpUrl } from '../news/web.js';
-import { ACCESS, CATEGORIES, COLLECTION, CONNECTORS, SOURCE_DATASETS, TIERS, collectable } from '../modules/sources/vocab.js';
+import { ACCESS, CATEGORIES, COLLECTION, CONNECTORS, RAW_STORAGE, SOURCE_DATASETS, TIERS, collectable } from '../modules/sources/vocab.js';
+import { COLLECT_SOURCE } from '../jobs/collect.js';
+import { configurableMethods, connectorFor, loadSource, refusal } from '../modules/connectors/registry.js';
 import { SourceError, canEdit, createSchema, createSource, editSchema, editSource, getSource, listSources, recordAttempt, setEnabled, type ListQuery } from '../modules/sources/registry.js';
 import { runSourcesSync } from '../jobs/sources-sync.js';
 
@@ -47,6 +49,7 @@ export function sourcesAdmin(deps: Deps) {
 
   app.get('/meta', (c) => c.json({
     categories: CATEGORIES, connectors: CONNECTORS, access: ACCESS, tiers: TIERS, collection: COLLECTION, datasets: SOURCE_DATASETS, scale_mapping: SCALE_MAPPING,
+    raw_storage: RAW_STORAGE, configurable_connectors: configurableMethods(),
     can_add: SOURCE_DATASETS.filter((d) => canEdit(c.get('staff').role, [d], areas)),
   }));
 
@@ -90,6 +93,21 @@ export function sourcesAdmin(deps: Deps) {
       if (r.changed) await audit(deps, c.get('staff'), b.data.enabled ? 'switched on a source in the source registry' : 'switched off a source in the source registry', c.req.param('id'), b.data.reason ? { reason: b.data.reason } : undefined);
       return c.json({ ok: true, ...r });
     } catch (e) { return fail(c, e); }
+  });
+
+  // "Collect now" (M4.3): queues one collection through the source's connector (never run in the web request). The
+  // connector stores what it retrieved as documents (M4.4); it writes no dataset record. Free public sources only.
+  app.post('/:id/collect', async (c) => {
+    const s = await loadSource(db, c.req.param('id'));
+    if (!s) return c.json({ error: 'not_found' }, 404);
+    if (!canEdit(c.get('staff').role, s.datasets, areas)) return c.json({ error: 'not_allowed' }, 403);
+    const why = refusal(s);
+    if (why) return c.json({ error: 'not_collectable', message: why }, 400);
+    const con = connectorFor(s);
+    if (!con) return c.json({ error: 'no_connector', message: `No connector collects "${s.connector}" sources.` }, 400);
+    const job = await COLLECT_SOURCE.enqueue(db, { source_id: s.id, actor: c.get('staff').name }, { requestedBy: c.get('staff').name, sourceRegistryId: s.id });
+    await audit(deps, c.get('staff'), 'queued a collection of a source', s.id, { job: job.id, connector: con.id });
+    return c.json({ queued: job.created, job_id: job.id, status: job.status, connector: { id: con.id, label: con.label, family: con.family } });
   });
 
   // One polite request (robots.txt first) to the source's main address, through the SSRF-safe helper: public

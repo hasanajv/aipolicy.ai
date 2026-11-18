@@ -7,6 +7,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { U, AR, useAr, useArMeta, fill, num, pct, pct1, pctText, longDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, isBlank, readQuery, writeQuery, ArState } from './lib.jsx';
 import RegisterMap from './RegisterMap.jsx';
 import DownloadLink from '../../account/DownloadLink.jsx';
+import LicenceText, { citationParts } from '../../LicenceText.jsx';
 
 const D = U.dash;
 const TEAL = '#008C99', INK = '#161A22';
@@ -286,11 +287,12 @@ export default function RegisterDashboard({ app = false }) {
           <div>
             <h2 class="hd-h" id="ar-use">{D.useTitle}</h2>
             <p class="hd-note">{D.useNote}</p>
+            <p class="hd-note" data-licence><LicenceText text={D.licence} /></p>
             <p class="hd-use__a"><DownloadLink class="hd-btn" data-dataset href={arUrl('/dataset')}>{D.excel}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-csv href={arUrl(`/export.csv${kind ? `?kind=${kind}` : ''}`)}>{D.csv}</DownloadLink><a class="hd-btn hd-btn--line" href={`${AR}/methodology/`}>{D.methodology}</a></p>
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>
-            <p class="hd-cite">{fill(D.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '' })}</p>
+            <p class="hd-cite">{fill(D.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '', ...citationParts(d?.data_as_of, longDate) })}</p>
             <p class="hb-small hb-muted" style="margin:12px 0 0">{D.caveat}</p>
           </div>
         </div>

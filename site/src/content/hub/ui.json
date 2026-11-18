@@ -826,6 +826,7 @@
     ]
   },
   "methodology": {
+    "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.",
     "title": "Methodology",
     "lede": "How the Intelligence Hub is designed to find, verify, classify and count. The Hub is in development: this page describes the method as built, and says where a part has not yet run.",
     "toc": "On this page",
@@ -1162,8 +1163,9 @@
     "useNote": "The published records can be downloaded with a free account, and cited. Each row carries its sources and its verification label.",
     "download": "Download all records (CSV)",
     "methodology": "Read the methodology",
+    "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.",
     "cite": "Suggested citation",
-    "citation": "aipolicy Intelligence Hub, Global AI Law & Standards Database, data as of {date}. aipolicy.ai/intelligence-hub/law-and-standards"
+    "citation": "aipolicy ({year}). Global AI Law & Standards Database, data as of {date}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed})."
   },
   "changes": {
     "title": "What changed in the last update",

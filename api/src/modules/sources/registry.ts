@@ -8,7 +8,9 @@
 import { z } from 'zod';
 import type { Db } from '../../db.js';
 import { httpUrl } from '../../core/url.js';
-import { ACCESS, CATEGORIES, CONNECTORS, SOURCE_DATASETS, collectable, accessLabel, sameValue as same, OFFICIAL_CATEGORIES, type Category } from './vocab.js';
+import { ACCESS, CATEGORIES, CONNECTORS, RAW_STORAGE, SOURCE_DATASETS, collectable, accessLabel, sameValue as same, OFFICIAL_CATEGORIES, type Category } from './vocab.js';
+import { GENERIC_CONFIG } from '../connectors/generic.js';
+import { configurableMethods } from '../connectors/registry.js';
 
 export class SourceError extends Error {
   constructor(public readonly code: string, public readonly status: 400 | 403 | 404 | 409 = 400, message?: string) { super(message ?? code); }
@@ -51,6 +53,9 @@ export const editSchema = z.object({
   languages: z.array(z.string().trim().toLowerCase().regex(/^[a-z]{2,3}$/)).max(20).optional(),
   datasets: z.array(z.enum(SOURCE_DATASETS)).min(1).max(12).optional(),
   connector: enumOf(CONNECTORS).optional(),
+  /** Settings of the generic connector, incl. the field mapping of tabular data (modules/connectors/generic.ts). */
+  connector_config: GENERIC_CONFIG.optional(),
+  raw_storage: enumOf(RAW_STORAGE).optional(),
   access: enumOf(ACCESS).optional(),
   access_note: text(2000),
   licence: text(500),
@@ -76,14 +81,14 @@ export const createSchema = editSchema.extend({
 export type SourceCreate = z.infer<typeof createSchema>;
 
 /** Fields only the registry holds (a person setting one makes the row managed_in_registry). */
-const REGISTRY_ONLY = ['category', 'official', 'authority_tier', 'access', 'access_note', 'licence', 'terms_note', 'robots_policy', 'rate_limit_per_min', 'auth_secret_name', 'trusted', 'owner', 'notes'] as const;
+const REGISTRY_ONLY = ['category', 'official', 'authority_tier', 'access', 'access_note', 'licence', 'terms_note', 'raw_storage', 'robots_policy', 'rate_limit_per_min', 'auth_secret_name', 'trusted', 'owner', 'notes'] as const;
 /** Fields each connector table owns and an edit writes through to it. Everything else of that origin is read-only here. */
 const WRITE_THROUGH: Record<string, readonly string[]> = {
   news_sources: ['name', 'website', 'feed_url', 'country', 'jurisdiction', 'institution', 'languages', 'frequency_hours', 'priority'],
   im_feeds: ['name', 'feed_url', 'country', 'institution', 'languages'],
   algo_sources: [],
   code: [],
-  registry: ['name', 'country', 'jurisdiction', 'institution', 'website', 'api_url', 'feed_url', 'data_url', 'languages', 'datasets', 'connector', 'frequency_hours', 'priority'],
+  registry: ['name', 'country', 'jurisdiction', 'institution', 'website', 'api_url', 'feed_url', 'data_url', 'languages', 'datasets', 'connector', 'connector_config', 'frequency_hours', 'priority'],
 };
 /** Fields a connector table owns but the registry may not change (shown read-only in the admin). */
 export function editableFields(origin: string): string[] {
@@ -262,6 +267,13 @@ export async function editSource(outer: Db, id: string, edit: SourceEdit, actor:
     const access = (next.access ?? cur.access) as string;
     if (!collectable(access) && cur.enabled) { next.enabled = false; changes.enabled = [true, false]; }
     if (Object.keys(next).some((k) => (REGISTRY_ONLY as readonly string[]).includes(k))) next.managed_in_registry = true;
+    // A registry-managed source is collected by its generic connector (M4.3) when its method has one.
+    if (cur.origin === 'registry' && 'connector' in next) {
+      const collection = next.connector === 'manual' ? 'manual' : configurableMethods().includes(next.connector as string) ? 'automatic' : 'none';
+      if (collection !== cur.collection) { next.collection = collection; changes.collection = [cur.collection, collection]; }
+      if (collection !== 'automatic' && cur.enabled) { next.enabled = false; changes.enabled = [true, false]; }
+    }
+    if ('connector_config' in next) next.connector_config = JSON.stringify(next.connector_config);
     if (cur.legacy_table && cur.legacy_table !== 'code' && !cur.legacy_missing_at) {
       const through = Object.fromEntries(Object.entries(next).filter(([k]) => WRITE_THROUGH[cur.legacy_table]!.includes(k) || k === 'enabled'));
       if ('enabled' in through && cur.legacy_table === 'im_feeds' && !through.enabled) through.disabled_reason = `Source registry: ${accessLabel(access)}.`;
@@ -283,7 +295,9 @@ export async function setEnabled(outer: Db, id: string, enabled: boolean, actor:
     if (cur.enabled === enabled) return { changed: false };
     if (enabled && !collectable(cur.access)) throw new SourceError('not_collectable', 400, `${accessLabel(cur.access)}: this source may not be collected.`);
     if (enabled && cur.legacy_missing_at) throw new SourceError('legacy_missing', 400);
-    if (enabled && (cur.origin === 'registry' || cur.origin === 'code')) throw new SourceError('no_collector', 400, 'No collector reads this source yet (connectors for registry-only sources arrive in Phase 4).');
+    if (enabled && cur.origin === 'code') throw new SourceError('no_collector', 400, 'Defined in code; its collector runs on its own schedule.');
+    // Registry-managed sources are collected by the generic connector of their method (M4.3), on the queue.
+    if (enabled && cur.origin === 'registry' && (!configurableMethods().includes(cur.connector) || cur.collection !== 'automatic')) throw new SourceError('no_collector', 400, `No generic connector collects "${cur.connector}" sources by configuration; choose another method or register it by hand.`);
     if (cur.origin === 'code') throw new SourceError('read_only_fields', 400, 'Defined in code.');
     if (cur.legacy_table && !cur.legacy_missing_at) await writeThrough(db, cur.legacy_table, cur.legacy_id, { enabled, actor: actor.name, disabled_reason: reason ?? undefined });
     await db.query(`UPDATE src_sources SET enabled = $2, updated_at = now() WHERE id = $1`, [id, enabled]);
@@ -336,12 +350,15 @@ export async function createSource(outer: Db, d: SourceCreate, actor: { name: st
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,true,$34,$35)`,
       [id, d.name, d.country ?? null, d.jurisdiction ?? d.country ?? null, d.institution ?? null, d.category, d.official ?? OFFICIAL_CATEGORIES.includes(d.category), tier,
         d.authority_tier ? 'manual' : `category:${d.category}`, d.website ?? null, d.api_url ?? null, d.feed_url ?? null, d.data_url ?? null, d.languages ?? [], d.datasets,
-        d.connector, newsTarget || imTarget ? 'automatic' : d.connector === 'manual' ? 'manual' : 'none', access,
+        d.connector, newsTarget || imTarget || (collectable(access) && configurableMethods().includes(d.connector)) ? 'automatic' : d.connector === 'manual' ? 'manual' : 'none', access,
         d.access_note ?? (access === 'not_collected_paid' ? 'not collected: paid access' : null), d.licence ?? null, d.terms_note ?? null, d.robots_policy ?? null,
         d.rate_limit_per_min ?? null, d.auth_secret_name ?? null, d.frequency_hours ?? null, d.priority ?? 5, enabled, d.trusted ?? true, d.owner ?? null, d.notes ?? null,
         origin, origin === 'registry' ? null : origin, legacy, actor.name, legacy ? new Date().toISOString() : null]);
     if (legacy) await db.query(`UPDATE ${origin} SET registry_id = $1 WHERE id = $1`, [id]);
-    await changeRow(db, id, actor.name, 'created', {}, d.reason ?? (origin === 'registry' ? 'registered; no collector reads it yet' : `created with its ${origin} row`));
+    if (d.connector_config || d.raw_storage) await db.query(`UPDATE src_sources SET connector_config = coalesce($2::jsonb, connector_config), raw_storage = coalesce($3, raw_storage) WHERE id = $1`,
+      [id, d.connector_config ? JSON.stringify(d.connector_config) : null, d.raw_storage ?? null]);
+    const generic = origin === 'registry' && collectable(access) && configurableMethods().includes(d.connector);
+    await changeRow(db, id, actor.name, 'created', {}, d.reason ?? (origin === 'registry' ? (generic ? 'registered; collected by its generic connector once switched on' : 'registered; no collector reads it yet') : `created with its ${origin} row`));
     return { id, origin, enabled };
   });
 }

@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "version": "v1.12.5",
+      "date": "2026-11-18",
+      "tag": "data · licence",
+      "title": "Data licence: aipolicy's own work in the three databases is under CC BY 4.0",
+      "desc": "The Global AI Law & Standards Database, the Global Algorithm Register and the AI Incident Map did not state a licence for aipolicy's own work in them. That work (summaries, classifications, coding and derived fields, the database structure, codebooks and data dictionaries) is now available under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): it may be reused with credit to aipolicy. Texts and data from other sources keep their own terms.",
+      "bullets": [
+        "Each database's methodology page and \"Use the data\" box now carry the line: \"Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.\"",
+        "Global Algorithm Register: entries copied from official registers keep each register's licence, listed under Sources.",
+        "Quotations and official texts remain the property of their authors.",
+        "The suggested citations now read, for example: \"aipolicy (2026). AI Incident Map, data as of [date]. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed [date]).\"",
+        "The licence and the citation are also given in the Excel downloads, in the JSON export and in the public API (dataset metadata)."
+      ]
+    },
+    {
       "version": "v1.12.4",
       "date": "2026-11-18",
       "tag": "advisory · methodology",

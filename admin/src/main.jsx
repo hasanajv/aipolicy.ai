@@ -44,6 +44,7 @@ import External from './pages/intel/External.jsx';
 import Monthly from './pages/intel/Monthly.jsx';
 import Register from './pages/intel/Register.jsx';
 import Archive from './pages/intel/Archive.jsx';
+import LawReview, { LawReviewDetail } from './pages/intel/LawReview.jsx';
 import AllSources, { SourceDetail as RegistrySourceDetail } from './pages/core/Sources.jsx';
 import Datasets from './pages/core/Datasets.jsx';
 import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
@@ -322,6 +323,7 @@ function HubPage({ sub, item, me }) {
   switch (sub) {
     case 'verify': return k ? <ProposalDetail key={k} id={k} /> : <Verify />;
     case 'verification': return k ? <VerificationDetail key={k} id={k} /> : <Verification />;
+    case 'law-review': return k ? <LawReviewDetail key={k} id={k} /> : <LawReview />;
     case 'records': return k ? <RecordDetail key={k} id={k} /> : <Records />;
     case 'documents': return k ? <DocumentDetail key={k} id={k} /> : <Documents />;
     case 'crawler': return <Crawler me={me} />;

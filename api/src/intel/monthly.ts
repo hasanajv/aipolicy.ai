@@ -388,7 +388,7 @@ export function monthlyReport(run: MonthlyRun, internal: Dataset, pub: Dataset):
     `- Awaiting review now: ${s.awaiting_review ?? 0}; published records now: ${s.published_records ?? 0}`,
     `- Queue jobs of this run that failed: ${s.failed_jobs ?? 0}`,
     `- AI use during the run window: ${s.ai?.calls ?? 0} call(s), ${s.ai?.failed ?? 0} failed, ${s.ai?.input_tokens ?? 0} input and ${s.ai?.output_tokens ?? 0} output tokens, recorded cost USD ${(s.ai?.cost_usd ?? 0).toFixed(4)}${s.ai?.unpriced_calls ? ` (${s.ai.unpriced_calls} call(s) of models without a configured price are not in this sum)` : ''}`, '',
-    '## This file', ...coverLines(internal).filter(([k]) => ['Dataset version', 'Extracted (UTC)', 'Methodology version', 'How to cite'].includes(k)).map(([k, v]) => `- ${k}: ${v}`), '',
+    '## This file', ...coverLines(internal).filter(([k]) => ['Dataset version', 'Extracted (UTC)', 'Methodology version', 'Licence', 'How to cite'].includes(k)).map(([k, v]) => `- ${k}: ${v}`), '',
   ].join('\n');
 }
 

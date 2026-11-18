@@ -100,12 +100,17 @@ export function deriveLaw(r: any, a: ClaimAgg = EMPTY, subject: 'intel_records' 
   out.push({ dimension: 'completeness', value: c.value, basis: 'required and optional fields of the dataset (shared validation library)', detail: { missing_required: c.required, missing_optional: c.optional } });
   // human review
   const by = r.verified_by ?? null, verification = subject === 'intel_records' ? r.verification ?? null : null;
-  const reviewNative = { verified_by_kind: by == null ? null : isBulkActor(by) ? 'bulk publication' : isAutomaticActor(by) ? 'automatic' : 'person', ...(subject === 'intel_records' ? { verification } : {}) };
-  let review: string, reviewBasis: string;
-  if (by && isBulkActor(by)) { review = 'bulk_published_no_individual_review'; reviewBasis = 'published from a research snapshot in bulk ("Snapshot … publication"): not individually reviewed'; }
+  const reviewNative: Record<string, unknown> = { verified_by_kind: by == null ? null : isBulkActor(by) ? 'bulk publication' : isAutomaticActor(by) ? 'automatic' : 'person', ...(subject === 'intel_records' ? { verification } : {}) };
+  let review: string, reviewBasis: string, reviewDetail: Record<string, unknown> | undefined;
+  const editorReviewed = subject === 'intel_records' && r.editor_review_state === 'reviewed' && r.editor_reviewed_at;
+  // M2.6: a bulk-published record an editor has reviewed one by one (law_reviews). The date is shown; the name is not.
+  if (editorReviewed) { review = 'individually_reviewed'; const on = dateOf(r.editor_reviewed_at); reviewBasis = `reviewed one by one against the primary source by an editor (primary-source review) on ${on}`; reviewDetail = { reviewed_on: on }; Object.assign(reviewNative, { editor_review: 'reviewed' }); }
+  // A bulk-published record stays "bulk-published" until that review, even when a later approved correction named a person.
+  else if (subject === 'intel_records' && r.bulk_published_by) { review = 'bulk_published_no_individual_review'; reviewBasis = 'published from a research snapshot in bulk ("Snapshot … publication"): not individually reviewed'; }
+  else if (by && isBulkActor(by)) { review = 'bulk_published_no_individual_review'; reviewBasis = 'published from a research snapshot in bulk ("Snapshot … publication"): not individually reviewed'; }
   else if (subject === 'intel_records' ? verification === 'human' && by && !isAutomaticActor(by) : by && !isAutomaticActor(by)) { review = 'individually_reviewed'; reviewBasis = 'verified by a named person'; }
   else { review = 'not_reviewed'; reviewBasis = subject === 'intel_records' && verification === 'automatic' ? 'approved by the automatic rules' : 'no individual review recorded'; }
-  out.push({ dimension: 'human_review', value: review, basis: reviewBasis, native: reviewNative });
+  out.push({ dimension: 'human_review', value: review, basis: reviewBasis, ...(reviewDetail ? { detail: reviewDetail } : {}), native: reviewNative });
   // classification confidence
   const ai = subject === 'intel_records' ? ['ai', 'mixed'].includes(r.analysis_origin) || r.origin === 'pipeline' : isBulkActor(by);
   out.push(review === 'individually_reviewed' ? { dimension: 'classification_confidence', value: 'human_confirmed', basis: 'classified record reviewed by a named person' }
@@ -178,7 +183,8 @@ export const PUBLISHED_SQL: Record<DatasetSubject, string> = {
 };
 const LATEST_VERIFICATION = (col: string) => `LEFT JOIN LATERAL (SELECT v.confidence_existence, v.confidence_status FROM intel_record_verifications v WHERE v.${col} = r.id ORDER BY v.created_at DESC, v.id DESC LIMIT 1) v ON true`;
 const LOAD: Record<DatasetSubject, string> = {
-  intel_records: `SELECT ${lawCols}, v.confidence_existence, v.confidence_status FROM intel_records r ${LATEST_VERIFICATION('record_id')} WHERE ${PUBLISHED_SQL.intel_records}`,
+  intel_records: `SELECT ${lawCols}, v.confidence_existence, v.confidence_status, lr.state AS editor_review_state, lr.reviewed_at AS editor_reviewed_at, lr.bulk_published_by
+    FROM intel_records r ${LATEST_VERIFICATION('record_id')} LEFT JOIN law_reviews lr ON lr.record_id = r.id WHERE ${PUBLISHED_SQL.intel_records}`,
   intel_institutions: `SELECT r.id::text AS id, r.name, r.type, r.country, r.website, r.mandate, r.established_on, r.original_name, r.verified_by, r.verification_outcome, r.verification_at, v.confidence_existence, v.confidence_status
     FROM intel_institutions r ${LATEST_VERIFICATION('institution_id')} WHERE ${PUBLISHED_SQL.intel_institutions}`,
   im_cases: `SELECT r.* FROM im_cases r WHERE ${PUBLISHED_SQL.im_cases}`,
@@ -252,11 +258,16 @@ export async function syncVerification(outer: Db, by = 'verification-sync'): Pro
       push(`${t}: published records without all dimensions`, 0, await one(db, `SELECT count(*)::int AS n FROM (SELECT r.id::text FROM ${t} r WHERE ${PUBLISHED_SQL[t]}) p(id)
         WHERE (SELECT count(*) FROM ev_verification v WHERE v.current AND v.subject_type = '${t}' AND v.subject_id = p.id) <> ${RECORD_DIMENSIONS.length}`));
     }
-    push('intel_records: snapshot-published records shown as bulk-published', await one(db, `SELECT count(*)::int AS n FROM intel_records r WHERE ${PUBLISHED_SQL.intel_records} AND r.verified_by ILIKE 'snapshot%'`),
+    // Bulk-published = a snapshot actor, or a law_reviews row (M2.6) not yet reviewed by an editor.
+    const BULK = `(r.verified_by ILIKE 'snapshot%' OR EXISTS (SELECT 1 FROM law_reviews lr WHERE lr.record_id = r.id)) AND NOT EXISTS (SELECT 1 FROM law_reviews lr WHERE lr.record_id = r.id AND lr.state = 'reviewed')`;
+    push('intel_records: snapshot-published records shown as bulk-published', await one(db, `SELECT count(*)::int AS n FROM intel_records r WHERE ${PUBLISHED_SQL.intel_records} AND ${BULK}`),
       await one(db, `SELECT count(*)::int AS n FROM ev_verification v JOIN intel_records r ON r.id::text = v.subject_id WHERE v.current AND v.subject_type = 'intel_records' AND v.dimension = 'human_review'
-        AND v.value = 'bulk_published_no_individual_review' AND r.verified_by ILIKE 'snapshot%'`));
+        AND v.value = 'bulk_published_no_individual_review' AND ${BULK}`));
+    push('intel_records: records reviewed by an editor (M2.6) shown as individually reviewed', await one(db, `SELECT count(*)::int AS n FROM intel_records r JOIN law_reviews lr ON lr.record_id = r.id AND lr.state = 'reviewed' WHERE ${PUBLISHED_SQL.intel_records}`),
+      await one(db, `SELECT count(*)::int AS n FROM ev_verification v JOIN law_reviews lr ON lr.record_id::text = v.subject_id AND lr.state = 'reviewed' WHERE v.current AND v.subject_type = 'intel_records' AND v.dimension = 'human_review' AND v.value = 'individually_reviewed'`));
     push('no bulk publication or import shown as an individual review', 0, await one(db, `SELECT count(*)::int AS n FROM ev_verification v WHERE v.current AND v.dimension = 'human_review' AND v.value = 'individually_reviewed' AND (
-        (v.subject_type = 'intel_records' AND EXISTS (SELECT 1 FROM intel_records r WHERE r.id::text = v.subject_id AND (r.verified_by ILIKE 'snapshot%' OR r.verified_by ILIKE 'import%' OR r.verified_by ILIKE '%publication')))
+        (v.subject_type = 'intel_records' AND EXISTS (SELECT 1 FROM intel_records r WHERE r.id::text = v.subject_id AND NOT EXISTS (SELECT 1 FROM law_reviews lr WHERE lr.record_id = r.id AND lr.state = 'reviewed')
+          AND (r.verified_by ILIKE 'snapshot%' OR r.verified_by ILIKE 'import%' OR r.verified_by ILIKE '%publication' OR EXISTS (SELECT 1 FROM law_reviews lr WHERE lr.record_id = r.id))))
         OR (v.subject_type = 'intel_institutions' AND EXISTS (SELECT 1 FROM intel_institutions r WHERE r.id::text = v.subject_id AND (r.verified_by ILIKE 'snapshot%' OR r.verified_by ILIKE 'import%' OR r.verified_by ILIKE '%publication')))
         OR (v.subject_type = 'im_cases' AND EXISTS (SELECT 1 FROM im_cases r WHERE r.id = v.subject_id AND (r.published_by ILIKE 'import%' OR r.published_by ILIKE 'snapshot%'))))`));
     push('no bill shown as supported', 0, await one(db, `SELECT count(*)::int AS n FROM ev_verification v JOIN intel_records r ON r.id::text = v.subject_id WHERE v.current AND v.subject_type = 'intel_records'
@@ -266,6 +277,29 @@ export async function syncVerification(outer: Db, by = 'verification-sync'): Pro
     if (rec.some((r) => !r.ok)) throw new VerificationReconciliationError(rec);
     return { stats, reconciliation: rec, totals: await verificationTotals(db) };
   });
+}
+/**
+ * Recompute the dimensions of ONE record now (after an editor's action, M2.6), with the same rules and the same
+ * supersede-on-change behaviour as the nightly run. A record that is not published loses its current rows.
+ */
+export async function refreshRecordVerification(db: Db, t: DatasetSubject, id: string) {
+  const row = (await db.query<any>(`SELECT * FROM (${LOAD[t]}) x WHERE x.id::text = $1`, [id])).rows[0];
+  const agg = (await db.query<any>(`SELECT * FROM (${AGG[t]}) a WHERE a.subject_id = $1`, [id])).rows[0];
+  const dims = row ? deriveFor(t, row, agg ? { n: agg.n, access: agg.access ?? [], retrieval: agg.retrieval ?? [], tiers: agg.tiers ?? [], support: agg.support ?? [], types: agg.types ?? [], evidence_tiers: agg.evidence_tiers ?? [] } : undefined) : [];
+  let created = 0;
+  const keep = new Set<string>();
+  for (const d of dims) {
+    const h = hashOf(d);
+    keep.add(d.dimension);
+    const cur = (await db.query<{ id: number; value_hash: string }>(`SELECT id, value_hash FROM ev_verification WHERE current AND subject_type = $1 AND subject_id = $2 AND dimension = $3`, [t, id, d.dimension])).rows[0];
+    if (cur?.value_hash === h) continue;
+    if (cur) await db.query(`UPDATE ev_verification SET current = false, superseded_at = now() WHERE id = $1`, [cur.id]);
+    await db.query(`INSERT INTO ev_verification (subject_type, subject_id, dimension, value, basis, detail, native, method, assessed_by, value_hash) VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7::jsonb,'program',$8,$9)`,
+      [t, id, d.dimension, d.value, d.basis, JSON.stringify(d.detail ?? {}), JSON.stringify(d.native ?? {}), 'record refresh', h]);
+    created++;
+  }
+  await db.query(`UPDATE ev_verification SET current = false, superseded_at = now() WHERE current AND subject_type = $1 AND subject_id = $2 AND NOT (dimension = ANY($3::text[]))`, [t, id, [...keep]]);
+  return { created };
 }
 const one = async (db: Db, sql: string, p: unknown[] = []) => Number((await db.query<{ n: number }>(sql, p)).rows[0]!.n);
 

@@ -4,6 +4,7 @@ import { T, useApi, useMeta, post, apiUrl, fmtDate, recordHref, countryHref, fil
 import { State, Ext, VerifyBadge, ImplBadge, StatusBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 import DownloadLink from '../account/DownloadLink.jsx';
+import LicenceText from '../LicenceText.jsx';
 
 const C = T.common;
 
@@ -170,7 +171,8 @@ function Methodology() {
         <details class="hb-legendbox" id="findings"><summary>{M.findings}</summary><dl class="hb-kv" style="margin-top:10px">{Object.values(d.findings).map((v) => <><dt>{v.label}</dt><dd>{v.definition}</dd></>)}</dl></details>
         <details class="hb-legendbox" id="regions"><summary>{M.regions}</summary><dl class="hb-kv" style="margin-top:10px">{d.groups.map((g) => <><dt>{g.name} <span class="hb-small hb-muted">({fill(M.members, { n: g.members })})</span></dt><dd>{g.definition}{g.sourceUrl && <> <Ext href={g.sourceUrl}>{C.source}</Ext></>}</dd></>)}</dl></details>
       </section>}</State>
-      <section class="hb-section" id="limits"><h2 class="hb-h2">{M.limits}</h2><ul class="hb-plain" style="max-width:820px">{M.limitsList.map((x) => <li>{x}</li>)}</ul></section>
+      <section class="hb-section" id="limits"><h2 class="hb-h2">{M.limits}</h2><ul class="hb-plain" style="max-width:820px">{M.limitsList.map((x) => <li>{x}</li>)}</ul>
+        <p class="hb-note" style="margin-top:14px" data-licence><LicenceText text={M.licence} /></p></section>
     </>
   );
 }

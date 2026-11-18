@@ -36,8 +36,8 @@ function Card({ d }) {
         <div><dt>Version · data as of</dt><dd>{d.version ?? '—'} · {d.data_as_of ? d.data_as_of.slice(0, 10) : '—'}</dd></div>
         <div><dt>Updates</dt><dd>{d.update.frequency ?? '—'}{d.update.next_update ? ` · next ${d.update.next_update.slice(0, 10)}` : ''}</dd></div>
         {d.coverage && <div><dt>Coverage</dt><dd>{d.coverage}</dd></div>}
-        <div><dt>Licence</dt><dd>{d.licence ?? <span class="muted">not decided yet (owner)</span>}</dd></div>
-        <div><dt>Citation</dt><dd>{d.citation ?? <span class="muted">none yet</span>}</dd></div>
+        <div><dt>Licence</dt><dd>{d.licence ? <>{d.licence.url ? <a href={d.licence.url} target="_blank" rel="noopener license">{d.licence.name ?? d.licence.id}</a> : (d.licence.name ?? d.licence.id)} <code>{d.licence.id}</code>{d.licence.scope && <div class="muted" style="font-size:12px">{d.licence.scope}</div>}</> : <span class="muted">none recorded</span>}</dd></div>
+        <div><dt>Citation</dt><dd>{d.citation?.text ?? <span class="muted">none yet</span>}</dd></div>
         <div><dt>Methodology</dt><dd>{d.methodology_url ?? '—'}</dd></div>
         <div><dt>Version comes from</dt><dd><code>{d.version_source ?? '—'}</code></dd></div>
       </dl>
