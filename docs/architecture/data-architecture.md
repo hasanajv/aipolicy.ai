@@ -95,6 +95,25 @@ Seeding: `CTRY` from `countries` (199); `JUR` from distinct `algo_systems.jurisd
 reviewer confirms a cluster, see §8.4). Every seeded entity starts `status='candidate'` unless it comes from an already
 published, person-reviewed record.
 
+**Implemented (18 Nov 2026, M1.7, migration `046_entities.sql`; module doc `docs/ENTITIES-AND-EVIDENCE.md`).**
+Differences from the sketch above, all deliberate: type `INST` is an institution whose public-authority status is not coded
+(Law & Standards institutions of type other, standards body, research institution, international organisation) and
+`ORG` an organisation whose legal form is not established; the dataset-record types (`INCIDENT`, `ENFORCEMENT`, …) are
+left until those datasets link entities. `status` gains `rejected` (not an entity); new columns `confidence`
+(high/medium/low), `origin`, `managed_by_person` (a person's edit is never overwritten by the sync), `notes`,
+`synced_at`; `name_fold` is over `name` only (other names are matched through `ent_aliases`). `country` has no foreign key
+(validated in the admin). `ent_aliases.kind` gains `name` (exactly one per entity) and `spelling`, records its `source`,
+and has a generated `alias_loose` for review proposals. `ent_identifiers` records `source`; `verified` is set only for
+identifiers a person entered. New tables: **`ent_mentions`** (which record names which entity, in which role, matched how
+— the deployer/developer/public-body roles live here until typed relationships, M5.1), **`ent_merges`** (reversible merge
+history), **`ent_changes`** (entity history). `ent_match_candidates` adds the decision note and a check `left_id <
+right_id`. Seeding differs: `JUR` from `algo_systems.subnational_unit` (per country) plus EU/INT; Register public bodies
+written "Agency — unit" give an `AUTH` and a `DEPT`; Register developers only where `developer_type` is external or
+mixed; `LAW`/`STD` from the 160 legal records. Automatic joining only for folded-equal names in one scope (type group +
+country; organisations have no country of their own); everything else becomes a review item. The 149 institutions and
+160 legal records are candidates (bulk-published, not individually reviewed). Backfill is the idempotent job
+`entities-sync`.
+
 ## 3. Source registry (brief §6)
 
 One table of record for all sources. Connector-specific configuration stays in the existing tables, linked by id.
@@ -209,6 +228,24 @@ Migration: `intel_evidence` (902 rows) → `ev_claims` with `method='imported_sn
 `quote` (86) and `supports`; `intel_source_checks.claims` jsonb → claims with `support` from the check verdict. The
 old tables remain the write path for their modules until the module switches; a nightly reconciliation job compares
 counts per subject.
+
+**Implemented (18 Nov 2026, M1.8, migration `047_evidence.sql`; module doc `docs/ENTITIES-AND-EVIDENCE.md`).**
+Differences from §4–§5, all deliberate: `intel_documents` is **not** altered; new tables `doc_documents` (one row per
+address without `#fragment`, matched by the SQL function `aip_url_key()`, with registry source, licence, collection
+method, storage class, retrieval state) and **`doc_versions`** (each recorded retrieval, copied from the row that recorded
+it: verification checks, incident sources, Register snapshots, crawler documents and versions) are filled by the sync;
+`doc_passages` references a version rather than a content hash and records how the passage was located
+(`located_by`). `ev_claims.method` is `source_field | keyword_rule | ai | human | imported_snapshot` (the last for snapshot
+rows whose producing method is not recorded on the row). The claim-level verification dimensions of §6.1 are **columns
+of `ev_claims`** (`source_accessibility`, `source_authority`, `retrieval`, `claim_support` + `claim_support_method`,
+`quote_found` + `quote_found_basis`, `classification_confidence`, `human_review`), with the rule in `verification_basis`
+and the existing labels verbatim in `native`; NULL means "not recorded". New column `value_in_text` keeps the
+verification engine's deterministic `text_match` (the claimed value found in the text), which is not a quotation check.
+Origin row, content hash, `superseded_at`/`superseded_by` and `legacy_missing_at` give the history. Claims come from
+`intel_evidence` (902), `intel_source_checks` (one per check and per checked field), `im_sources` (492) and the Register
+(one per entry and per coded field); `intel_evidence.retrieved_at` is the time the row was written, not a retrieval, and
+is kept only in `native`. Record-level `ev_verification` (and the sealed `registry_verification`) remain M1.9. Backfill
+is the idempotent job `evidence-sync`.
 
 ## 6. Verification dimensions (brief §7), and the mapping of existing vocabularies
 

@@ -403,6 +403,8 @@ export function authRoutes(deps: Deps) {
     // The code that switches two-step sign-in on is used up like any other: it cannot be replayed at the next sign-in.
     await db.query('UPDATE staff_users SET totp_enabled = true, totp_enabled_at = now(), totp_last_step = $2, failed_codes = 0 WHERE id = $1', [s.id, step]);
     const recoveryCodes = await newRecoveryCodes(db, cfg, s.id);
+    // This session has now proved the second factor too.
+    await db.query(`UPDATE staff_sessions SET signed_in_with = 'code' WHERE token_hash = $1`, [sessionHashOf(c)]);
     // Sessions opened elsewhere with the password alone would otherwise gain full access now: end them.
     const ended = await revokeSessions(db, s.id, sessionHashOf(c));
     await audit(deps, s, 'turned on two-step sign-in', null, { recoveryCodes: RECOVERY_CODES, sessionsEnded: ended });

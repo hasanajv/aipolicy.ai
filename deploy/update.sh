@@ -5,6 +5,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 # The repository is private: GitHub asks for your user name and the access token again (the token is the password).
 git -C .. pull --ff-only
+# M1.3: staff two-step secrets get their own key. An older deploy/.env has none: add one once (copy deploy/.env to
+# the password manager again afterwards). Existing secrets move to it at each person's next sign-in.
+if [ -f .env ] && ! grep -q '^STAFF_TOTP_KEYS=.\+' .env; then
+  sed -i '/^STAFF_TOTP_KEYS=/d' .env
+  echo "STAFF_TOTP_KEYS=1:$(openssl rand -base64 32 | tr -d '\n')" >> .env
+  echo "! Added STAFF_TOTP_KEYS to deploy/.env. Copy deploy/.env to your password manager again."
+fi
 # If the API does not become healthy, "up" fails; the lines further down then show the API's own messages.
 docker compose -f docker-compose.yml up -d --build || true
 docker image prune -f >/dev/null || true

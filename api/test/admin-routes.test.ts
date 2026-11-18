@@ -34,6 +34,8 @@ const INVENTORY: [RegExp, Guard][] = [
   [/^\/security\//, 'security'],                       // Super Administrator only (M1.3): all sessions, sign everyone out, anchor the chain
   [/^\/datasets(\/|$)/, 'datasets'],                    // M1.4 dataset metadata registry
   [/^\/sources(\/|$)/, 'sources'],                      // M1.5/M1.6 central source registry
+  [/^\/entities(\/|$)/, 'sources'],                     // M1.7 canonical entities (evidence-core area)
+  [/^\/evidence(\/|$)/, 'sources'],                     // M1.8 documents, passages and claims (evidence-core area)
 ];
 const ROLES: Role[] = ['super_admin', 'admin', 'analyst', 'editor', 'advisor'];
 const UUID = '00000000-0000-4000-8000-000000000000';

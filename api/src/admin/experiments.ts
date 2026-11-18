@@ -23,8 +23,10 @@ import { codebookRows } from '../experiments/codebook.js';
 import { ARM2_SPEC_MODELS, Arm2Refused, arm2Estimate, arm2Progress, arm2Prompts, arm2Rows, arm2Settings, arm2SettingsSchema, inboxQuestion, runArm2, summariseArm2 } from '../experiments/arm2.js';
 import type { Prices } from '../ai/llm.js';
 import { median } from '../experiments/stats.js';
-import { LANGS, UNREVIEWED, isLang, flagStale, languageStatus, textItems, type Lang, type Translations } from '../experiments/i18n.js';
+import { LANGS, UNREVIEWED, NOT_REVIEWED, builtInInterface, isLang, langName, flagStale, languageStatus, textItems, type Translations } from '../experiments/i18n.js';
 import { labGatesAdmin, gateState, launchRefusal, ethicsWarning } from './lab-gates.js';
+import { labLanguagesAdmin } from './lab-languages.js';
+import { interfaceStates, withInterfaces } from '../experiments/interface-store.js';
 
 /** Recruitment links: each gets its own code, so you can see which channel brought respondents. */
 const SOURCES: [string, string][] = [['newsletter', 'Weekly Newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']];
@@ -84,13 +86,16 @@ export function experimentsAdmin(deps: Deps) {
   const app = new Hono<AdminEnv>();
   const log = (id: string, actor: string, action: string, note?: string | null) =>
     db.query('INSERT INTO experiment_events (experiment_id, actor, action, note) VALUES ($1,$2,$3,$4)', [id, actor, action, note ?? null]);
-  const load = async (id: string) => (/^[0-9a-f-]{36}$/i.test(id) ? (await db.query<any>(`SELECT *, planned_soft_on::text AS planned_soft_on, planned_full_on::text AS planned_full_on, planned_close_on::text AS planned_close_on FROM experiments WHERE id = $1`, [id])).rows[0] ?? null : null);
+  // The row with the interface translations attached: languageStatus() needs them for languages without built-in runner strings.
+  const load = async (id: string) => withInterfaces(db, /^[0-9a-f-]{36}$/i.test(id) ? (await db.query<any>(`SELECT *, planned_soft_on::text AS planned_soft_on, planned_full_on::text AS planned_full_on, planned_close_on::text AS planned_close_on FROM experiments WHERE id = $1`, [id])).rows[0] ?? null : null);
   const out = (e: any) => ({
     ...e, created_at: iso(e.created_at), updated_at: iso(e.updated_at), approved_at: iso(e.approved_at), launched_at: iso(e.launched_at), closed_at: iso(e.closed_at), soft_launched_at: iso(e.soft_launched_at), full_launched_at: iso(e.full_launched_at), results_published_at: iso(e.results_published_at),
   });
 
   // Lifecycle gates (M7.1): settings, ethics records and documents, second review, archive. Before '/:id' on purpose.
   app.route('/', labGatesAdmin(deps, load, log));
+  // Open-ended languages: adding a language to a study, the runner's interface translations.
+  app.route('/', labLanguagesAdmin(deps, load, log));
 
   app.get('/', async (c) => {
     const { rows } = await db.query<any>(`SELECT e.id, e.slug, e.archived_at, e.title, e.status, e.target_n, e.minutes, e.created_by, e.updated_at, e.launched_at, e.closed_at,
@@ -104,7 +109,8 @@ export function experimentsAdmin(deps: Deps) {
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND r.submitted_on > current_date - 7) AS last7
       FROM experiments e ORDER BY CASE e.status WHEN 'live' THEN 0 WHEN 'review' THEN 1 WHEN 'approved' THEN 2 WHEN 'paused' THEN 3 WHEN 'draft' THEN 4 ELSE 5 END, e.updated_at DESC`);
     // The lifecycle stage of each study (derived; see experiments/lifecycle.ts).
-    const full = new Map((await db.query<any>('SELECT * FROM experiments')).rows.map((x) => [x.id, x]));
+    const interfaces = await interfaceStates(db);
+    const full = new Map((await db.query<any>('SELECT * FROM experiments')).rows.map((x) => [x.id, { ...x, interfaces }]));
     const stage = new Map<string, string>();
     for (const r of rows) if (full.has(r.id)) stage.set(r.id, (await gateState(db, full.get(r.id))).stage);
     return c.json({ items: rows.map((r) => ({ ...out(r), archived_at: iso(r.archived_at), lifecycle: stage.get(r.id) ?? null })) });
@@ -253,7 +259,8 @@ export function experimentsAdmin(deps: Deps) {
     const keys = new Set(textItems(e).map((i) => i.key)), unknown = Object.keys(body.data.texts).filter((k) => !keys.has(k));
     if (unknown.length) return c.json({ error: 'invalid', fields: unknown.slice(0, 10), message: 'Unknown text keys' }, 400);
     const all = (e.translations ?? {}) as Translations;
-    const t = all[lang] ?? { review: UNREVIEWED, offer: true, texts: {}, stale: [] };
+    // A language the runner has no built-in strings for starts switched off and unreviewed (typed by hand, never machine-translated).
+    const t = all[lang] ?? (builtInInterface(lang) ? { review: UNREVIEWED, offer: true, texts: {}, stale: [] } : { review: NOT_REVIEWED, offer: false, texts: {}, stale: [] });
     const changed = Object.keys(body.data.texts).filter((k) => (t.texts[k] ?? '') !== body.data.texts[k]!.trim());
     for (const k of Object.keys(body.data.texts)) { t.texts[k] = body.data.texts[k]!.trim(); if (!t.texts[k]) delete t.texts[k]; }
     t.stale = (t.stale ?? []).filter((k) => !(k in body.data.texts));
@@ -341,9 +348,10 @@ export function experimentsAdmin(deps: Deps) {
     if (d.conditions.length > 1) items.push({ id: 'allocation', level: 'info', text: `${d.conditions.length} versions (${d.conditions.map((v) => v.label ?? v.name).join(', ')}), assigned by the server ${d.settings.allocation === 'simple' ? 'with equal probability, independently for each respondent' : 'to the version with the fewest answers (balanced)'}.` });
     const cond = d.questions.filter((q) => q.showIf);
     if (cond.length) items.push({ id: 'logic', level: 'info', text: `Conditional questions: ${cond.map((q) => `“${q.id}” only if “${q.showIf!.question}” is ${q.showIf!.codes?.join(' or ') ?? 'in range'}`).join('; ')}` });
-    items.push({ id: 'language', level: 'info', text: `Source language: ${LANGS[e.language as Lang] ?? e.language}. Offered to respondents: ${languageStatus(e).filter((l) => l.offered).map((l) => l.name).join(', ')}. Answers are stored as the same codes in every language.` });
+    items.push({ id: 'language', level: 'info', text: `Source language: ${langName(e.language)}. Offered to respondents: ${languageStatus(e).filter((l) => l.offered).map((l) => l.name).join(', ')}. Answers are stored as the same codes in every language.` });
     for (const l of languageStatus(e).filter((x) => !x.source)) {
       if (l.offer && !l.complete) items.push({ id: `lang:${l.code}`, level: 'warn', text: `${l.name} is switched on but not complete (${l.missing.length} ${l.missing.length === 1 ? 'text' : 'texts'} missing): it is NOT offered to respondents`, hint: 'Complete it with the language switcher on the Protocol and Design tabs.' });
+      else if (l.offer && !l.interface.complete) items.push({ id: `lang:${l.code}`, level: 'warn', text: `${l.name} is switched on but its interface strings are not complete (${l.missingInterface.length} missing): it is NOT offered to respondents`, hint: 'Translate the runner’s interface strings for this language in the Languages panel (Interface translation).' });
       else if (l.offered && !l.reviewed) items.push({ id: `lang:${l.code}`, level: 'warn', text: `${l.name} is offered to respondents but not reviewed (${l.review})`, hint: 'Forward–back translation or review by a native-speaking researcher is standard before cross-country fielding. Mark it as reviewed, or switch it off, on the Launch plan tab.' });
       else if (l.offered) items.push({ id: `lang:${l.code}`, level: 'ok', text: `${l.name}: complete, reviewed by ${l.reviewed_by}` });
       if (l.offered && l.stale.length) items.push({ id: `lang-stale:${l.code}`, level: 'warn', text: `${l.name}: the source text of ${l.stale.length} ${l.stale.length === 1 ? 'item' : 'items'} changed after translation`, hint: 'Check those translations (they are marked in the editor).' });
@@ -566,7 +574,7 @@ export function experimentsAdmin(deps: Deps) {
     const ai2 = inboxQuestion(e.design) ? summariseArm2(await arm2Rows(db, e.id), e.design) : [];
     return c.json({ ...a, arm2: ai2, minN: cfg.registryCellMin, findings: keyFindings(a), target: e.target_n, format: normalise(e.design).format, profile: normalise(e.design).settings.profile, daily: Object.entries(daily).sort().map(([day, n]) => ({ day, n })),
       pilot: { included: pilotWanted, count: all.filter((r) => r.pilot).length }, protocolVersions: versionsUsed, protocolVersion: v,
-      languagesUsed: [...new Set(all.map((r) => r.language))].sort().map((code) => ({ code, name: LANGS[code as Lang] ?? code })), language: lang ?? null, atLeast: normalise(e.design).settings.autoClose === false });
+      languagesUsed: [...new Set(all.map((r) => r.language))].sort().map((code) => ({ code, name: langName(code) })), language: lang ?? null, atLeast: normalise(e.design).settings.autoClose === false });
   });
 
   /** Fieldwork: starts and completions by version and link, quality flags, pace and quotas. */

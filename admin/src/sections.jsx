@@ -48,9 +48,10 @@ export const SECTIONS = {
   },
   sources: {
     label: 'Sources & datasets', icon: 'list', count: null, href: '#/sources',
-    about: 'One list of every source the platform reads or has registered, across all datasets: who publishes it, how it is read, whether it may be collected (free, public sources only; paid ones are recorded as “not collected: paid access”), its licence and terms, its health and its history. Each collector keeps its own settings; an edit here is written through to them. Datasets shows the metadata the public API publishes for each dataset.',
-    tabs: [{ href: '#/sources', label: 'All sources', area: 'sources' }, { href: '#/datasets', label: 'Datasets', area: 'datasets' }],
-    match: ['sources', 'datasets'],
+    about: 'One list of every source the platform reads or has registered, across all datasets: who publishes it, how it is read, whether it may be collected (free, public sources only; paid ones are recorded as “not collected: paid access”), its licence and terms, its health and its history. Each collector keeps its own settings; an edit here is written through to them. Datasets shows the metadata the public API publishes for each dataset. Entities gives one identity to each country, authority, organisation, law and standard named in the datasets (possible duplicates wait for a person in Duplicate review); Evidence shows the documents, quotations and claims behind the records, with each check kept separate.',
+    tabs: [{ href: '#/sources', label: 'All sources', area: 'sources' }, { href: '#/datasets', label: 'Datasets', area: 'datasets' },
+      { href: '#/entities', label: 'Entities', area: 'sources' }, { href: '#/entity-review', label: 'Duplicate review', area: 'sources' }, { href: '#/evidence', label: 'Evidence', area: 'sources' }],
+    match: ['sources', 'datasets', 'entities', 'entity-review', 'evidence'],
   },
   advisory: {
     label: 'Advisory', icon: 'briefcase', count: 'holds', href: '#/engagements',

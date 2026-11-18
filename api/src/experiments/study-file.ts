@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { z } from 'zod';
 import type { Db } from '../db.js';
 import { designSchema } from './design.js';
-import { LANGS, UNREVIEWED, isLang, languageStatus, textItems } from './i18n.js';
+import { UNREVIEWED, isLang, languageStatus, textItems } from './i18n.js';
 
 const checklistItem = z.object({ id: z.string().regex(/^[a-z0-9_]{1,30}$/), text: z.string().trim().min(5).max(600) }).strict();
 
@@ -34,7 +34,7 @@ export const studyFileSchema = z.object({
 }).strict().superRefine((s, ctx) => {
   const keys = new Set(textItems(s as never).map((i) => i.key));
   for (const [lang, t] of Object.entries(s.translations)) {
-    if (!isLang(lang) || lang === s.language) { ctx.addIssue({ code: 'custom', message: `"${lang}" is not a language the runner supports (${Object.keys(LANGS).join(', ')}) or is the source language`, path: ['translations', lang] }); continue; }
+    if (!isLang(lang) || lang === s.language) { ctx.addIssue({ code: 'custom', message: `"${lang}" is not an ISO 639-1 language code or is the source language`, path: ['translations', lang] }); continue; }
     const unknown = Object.keys(t.texts).filter((k) => !keys.has(k));
     if (unknown.length) ctx.addIssue({ code: 'custom', message: `translation keys that match no text of the study: ${unknown.slice(0, 8).join(', ')}`, path: ['translations', lang] });
   }

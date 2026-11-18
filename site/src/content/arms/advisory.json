@@ -73,7 +73,7 @@
     },
     {
       "n": "05",
-      "title": "Certify",
+      "title": "Report",
       "desc": "Issue a signed report mapped to EU AI Act, ISO/IEC 42001 and NIST AI RMF.",
       "detail": "The engagement concludes with a signed audit report explicitly mapped to the clauses of the EU AI Act, ISO/IEC 42001 and NIST AI RMF that it satisfies — a document designed to be presented directly to regulators, boards or courts."
     }
@@ -84,12 +84,6 @@
       "tag": "In development",
       "desc": "Public summaries of completed independent audits will be listed here as they are released.",
       "detail": "Each summary will include the sector audited, the fairness metrics applied, and a high-level account of findings and remediation — enough for peers and regulators to gauge our methodology without exposing confidential client detail."
-    },
-    {
-      "title": "Certifications (in development)",
-      "tag": "In development",
-      "desc": "A practitioner certification programme is in development. Details and enrolment will be published here once it launches.",
-      "detail": "The programme will train internal auditors, compliance officers and consultants to run aipolicy-standard bias audits independently, with a credential recognised by the institutions we already work with."
     },
     {
       "title": "Workshop programme",

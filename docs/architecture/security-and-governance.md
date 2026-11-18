@@ -3,8 +3,11 @@
 ## In plain words (for the owner)
 
 The platform already protects the most sensitive material well: bias reports are encrypted inside the application,
-no IP addresses are stored, reporters are anonymous, and staff sign-in uses strong password hashing and optional
-two-step codes. What the brief asks for on top is mainly **more precise roles** (seven instead of four), **two-step
+no IP addresses are stored, reporters are anonymous, and staff sign-in uses strong password hashing and, since
+18 November 2026 (M1.3), **mandatory** two-step codes with one-time recovery codes, a session list with "sign out", and
+a Super Administrator role. The activity log is now **tamper-evident** (M1.13): every entry is chained to the one before,
+the database refuses edits and deletions, and a nightly anchor of the latest fingerprint goes to the archive storage.
+What the brief asks for on top is mainly **more precise roles** (seven instead of four), **two-step
 sign-in for every staff account**, the ability to **see and end sessions**, an **activity log that cannot be quietly
 edited**, a **safe place in the admin for keys** (AI, e-mail, WhatsApp, free data-portal keys) and written **retention
 and separation rules** for each kind of data.
@@ -16,12 +19,19 @@ the platform complies is a legal assessment. The list in §9 is what a lawyer sh
 
 ## 1. Roles: brief §14.7 vs today
 
-Today (`api/src/admin/auth.ts`, `AREAS`): admin, analyst, editor, advisor; enforced server-side per area by
-`requireArea`, plus admin-only checks inside modules.
+Today (`api/src/admin/auth.ts`, `AREAS`): **super_admin** (M1.3), admin, analyst, editor, advisor; enforced
+server-side per area by `requireArea` (on the stored role), plus admin-only checks inside modules. A super admin's
+`staff.role` is `'admin'` (so every existing admin-only check applies unchanged) and `staff.accountRole` is
+`'super_admin'`. What only a Super Administrator can do (the system owner's powers in the brief, nothing more): grant
+or remove the role; change, deactivate, reset the password or two-step sign-in of, or sign out another super admin;
+the `security` area (every live staff session, "sign everyone else out", anchor the activity log by hand). The first
+super admin is made on the server (`npm run admin:role -- <e-mail> super_admin`, or `admin:create … --role
+super_admin`, which `deploy/setup.sh` uses for the owner's account). Write-only secrets (`config:secrets`) arrive with
+M6.7; the remaining roles and the table-driven matrix with M6.6.
 
 | Brief role | Closest today | Gap |
 |---|---|---|
-| Super Administrator | admin | no separation between system owner and day-to-day admin (team, automation, secrets, audit) |
+| Super Administrator | **super_admin (M1.3)** | done for team/roles, sessions, audit anchoring; secrets with M6.7 |
 | Administrator | admin | same role does everything, including reading the audit log |
 | Research Analyst | analyst | today analyst also handles Bias Reports and Incident Map; fine, but needs per-dataset scoping |
 | Editor | editor | editor reaches Law DB, Register, News, Weekly, Audience |
@@ -66,9 +76,9 @@ fails the test).
 |---|---|---|
 | Password hashing | Argon2id, ≥12 chars | keep |
 | Lockout and rate limit | 5 failures → 15 min; per-client limit | keep; add alert to super admins after repeated lockouts |
-| 2FA | TOTP optional (`auth.ts:151`) | **mandatory** for all staff: after first password change the account can reach only `/auth/*` until TOTP is enabled (same mechanism as `must_change_password`); recovery codes (10, hashed); WebAuthn later (optional) |
-| TOTP secret encryption | `REPORT_ENCRYPTION_KEYS` | own key `STAFF_TOTP_KEY` (re-encryption migration) |
-| Sessions | 12 h / 2 h idle, HMAC token, password change revokes own other sessions | session list per user (created, last seen, user agent family, no IP), "sign out everywhere", admin revoke, revoke all on role change or deactivation |
+| 2FA | **done (M1.3): mandatory** for all staff. Without an enrolled authenticator a session reaches only `/auth/*` (`requireStaff`, error `two_step_required`), after the temporary password is changed; no disable route while mandatory; an admin reset signs the person out and forces enrolment again. Enabling ends every other session of the person (a password-only session elsewhere must not become a full one). 10 recovery codes, shown once, stored as HMAC(`HASH_SECRET`), single use (marked used in the same statement that finds them), regenerated with the password; wrong ones count towards the 5-try lock | WebAuthn later (optional). Known limit: whoever knows a not-yet-enrolled account's password can enrol first; new accounts get a temporary password handed over in person, and existing accounts should enrol promptly |
+| TOTP secret encryption | **done (M1.3):** `STAFF_TOTP_KEYS` (versioned, must differ from the report keys); `staff_users.totp_key` says which key set encrypted each secret; old `report` secrets re-encrypted at the next sign-in or by `npm run admin:rekey-totp` (also for rotation). Unset: report keys as before, warning in production | — |
+| Sessions | **done (M1.3):** 12 h / 2 h idle, HMAC token; session list per person (device summary such as "Firefox on Linux", started, last active, how signed in; no IP, no full user-agent string); end one / all others; admin "sign out everywhere" for a team member; super admin "sign everyone else out"; all sessions end on password reset, role change, deactivation and two-step reset; password change ends all other sessions. Ending a session deletes its row: the next request is refused | alerts on repeated lockouts (later) |
 | CSRF | custom header + same-origin Origin | keep |
 | Reader accounts | link/code sign-in, token in `localStorage`, 60 days | add "sign out everywhere", shorter idle expiry option, inactive-account deletion (owner decision) |
 | Registry claim codes | Argon2id, constant-time miss | keep |
@@ -76,40 +86,52 @@ fails the test).
 
 ## 3. Tamper-evident audit log
 
-Today: `admin_audit` (actor, action, target, detail, at); the application only inserts, but any database role with
-write rights can update or delete rows, and nothing would show it.
+**Implemented (M1.13, migration `045_audit_chain.sql`, `api/src/modules/audit/chain.ts`).** The existing `admin_audit`
+table itself is chained (no second table, no union view):
 
-Target `aud_log`:
-
-```sql
-CREATE TABLE aud_log (
-  seq        bigint PRIMARY KEY,                  -- gapless, assigned under an advisory lock
-  at         timestamptz NOT NULL DEFAULT now(),
-  actor_id   uuid, actor_name text NOT NULL, actor_role text, session_ref text,   -- session token hash prefix, not the token
-  category   text NOT NULL,   -- auth, access, edit, approval, rejection, download, permission, config, automation, ai_internal, conflict
-  action     text NOT NULL, target_type text, target_id text, detail jsonb,      -- never decrypted report text
-  prev_hash  bytea NOT NULL,
-  hash       bytea NOT NULL                       -- HMAC-SHA256(AUDIT_CHAIN_KEY, seq|at|actor|category|action|target|detail|prev_hash)
-);
-REVOKE UPDATE, DELETE, TRUNCATE ON aud_log FROM PUBLIC;
--- trigger: BEFORE UPDATE OR DELETE → RAISE EXCEPTION
-```
-
-- The application role has INSERT and SELECT only (a separate migration role owns the table). On Supabase the API
-  connects as a role that cannot alter the trigger.
-- A daily job verifies the chain and writes the head hash to `job_runs.stats`; the head hash is also e-mailed weekly
-  to the super administrator (an external anchor), so a rewrite of the whole chain is detectable.
-- Events (brief §14.8): sign-ins and failures, record access of confidential records (opening a case already logged),
-  edits, approvals, rejections, downloads (admin and reader downloads), permission/config/automation changes, AI
-  operations on internal data, conflict decisions.
-- `admin_audit` is kept read-only; a view `audit_all` unions both for the Activity page. Retention: audit log kept
-  for at least 6 years (owner/legal decision, §9).
+- `seq` (gapless 1, 2, 3 …), `prev_hash`, `entry_hash = sha256(prev_hash || '|' || canonical JSON)`, where the
+  canonical JSON is PostgreSQL's `jsonb` text of `{v, seq, actor {id, name}, action, object, time (UTC, µs), details}`
+  (`aip_audit_canonical`, `aip_audit_hash`). A BEFORE INSERT trigger writes them for **every** writer (API, worker,
+  command-line tools), whatever the writer passes; `audit_chain_head` (one row) holds the latest seq and hash, and its
+  row lock orders concurrent writers (tested with 25 parallel writers on both engines).
+- **Append-only:** BEFORE UPDATE/DELETE (row) and BEFORE TRUNCATE (statement) triggers raise for every role; deleting
+  the head is refused too; `REVOKE UPDATE, DELETE, TRUNCATE … FROM PUBLIC`. The panel has no edit or delete route. The
+  old foreign key `actor_id → staff_users ON DELETE SET NULL` was dropped (it would have rewritten entries when an
+  account is deleted); the id stays as a plain value.
+- **Back-fill:** the migration chained the existing rows in insertion (`id`) order before creating the triggers
+  (`aip_audit_backfill()`, idempotent; it continues after the current head).
+- **Verification:** `verifyChain` recomputes every hash in seq order and reports the **first** broken link: an
+  altered entry, a broken link, a gap, an entry outside the chain, a head that does not match the last entry, or an
+  anchor that no longer matches. Admin: Settings → Activity log → "Verify the chain now" (`POST /activity/chain/verify`,
+  logged); the status card shows the last check and the last anchor.
+- **Anchoring:** worker job `audit-anchor` (daily 01:50 UTC) verifies the chain against the database **and every
+  earlier anchor**, then writes `{at, seq, hash, count, verified}` to `HUB_STORAGE_DIR/audit-anchors/<date>.json` and
+  `anchors.jsonl` (the archive storage); a broken chain fails the run (visible in AI & automation). Super admins can
+  anchor by hand (`POST /security/anchor`).
+- **What it cannot stop, stated plainly:** the database owner or a superuser (on Supabase also the platform) can
+  disable the triggers, rewrite rows and recompute every later hash and the head; the database alone then cannot
+  tell. The anchors reveal it, **provided copies are kept off the server** (the monthly off-server copy of the Hub
+  files; `docs/LAUNCH-CHECKLIST.md`). On Supabase the API connects as the role that owns the tables (it runs the
+  migrations), so it could technically drop the trigger; splitting a migration role from a runtime role with only
+  INSERT/SELECT is a later hardening step. A keyed HMAC (`AUDIT_CHAIN_KEY`) was considered and not used: the trigger
+  computes the hash inside the database, where a key would be visible to the same people it should guard against.
+- **Events recorded** (brief §14.8): sign-ins, **failed sign-ins** (wrong password, wrong code, wrong recovery code,
+  locked account; unknown addresses without the typed address), sign-outs, session ends, recovery-code use and
+  regeneration, two-step changes; record access in confidential areas (opening a report, a respondent's answers, an
+  engagement); edits, approvals and rejections across the modules; downloads (reports, research exports, experiment
+  data, subscriber list, archive files); permission changes (team, roles, super admin, resets), configuration changes
+  (AI limits, prompts, schedules, settings) and automation changes (pause/resume/run jobs, database updates);
+  conflict decisions (firewall holds, independence decisions). AI calls themselves are logged per call in `ai_runs`
+  (provider, model, task, tokens, cost); the person who starts an AI operation on internal data is in the activity
+  log. Reader downloads on the public site are counted without identifying the reader (`reader_downloads`), not in
+  the staff log.
+- **Retention:** no time limit (owner decision, 18 Nov 2026). Nobody can delete entries.
 
 ## 4. Secrets
 
 | Kind | Where today | Target |
 |---|---|---|
-| Bootstrap (`DATABASE_URL`, `HASH_SECRET`, `REPORT_ENCRYPTION_KEYS`) | `deploy/.env` (root-only) | stay in env; add `SETTINGS_ENCRYPTION_KEY`, `AUDIT_CHAIN_KEY`, `STAFF_TOTP_KEY`, `READER_CONTACT_KEY`; document key rotation |
+| Bootstrap (`DATABASE_URL`, `HASH_SECRET`, `REPORT_ENCRYPTION_KEYS`, `STAFF_TOTP_KEYS` since M1.3) | `deploy/.env` (root-only; `setup.sh` generates `STAFF_TOTP_KEYS`, `update.sh` adds it to an older `.env`) | stay in env; add `SETTINGS_ENCRYPTION_KEY`, `READER_CONTACT_KEY`; rotation documented for `STAFF_TOTP_KEYS` in `api/.env.example` |
 | AI keys, SMTP URL, WhatsApp token, VAPID private key, Turnstile secret, free data-portal keys | env | encrypted `cfg_secrets` (AES-256-GCM, versioned key), write-only in admin, shown as "set · last 4 · set by · date"; env overrides; never logged, never returned |
 | Stray script `api/tok.mts` | in the repository folder | delete (it computes valid unsubscribe tokens with the real `HASH_SECRET`) |
 
@@ -145,7 +167,7 @@ routes; a test suite "nothing restricted leaks" (§7); storage sub-roots with se
 | Job runs | 90 days | keep; `intel_jobs` succeeded rows: add 90-day cleanup (none today) |
 | Raw documents / evidence texts | no rule (storage grows) | keep while referenced by a claim; unreferenced raw files 12 months |
 | Reader accounts | until deletion; no inactivity rule | owner decision (e.g. 24 months inactive) |
-| Audit log | no rule | ≥ 6 years (legal) |
+| Audit log | no rule; append-only and hash-chained since M1.13 | **no time limit** (owner decision, 18 Nov 2026) |
 | Backups | 30 days DB, 7 days Hub files, same server | off-site copy, encrypted; restore test quarterly |
 
 ## 7. Privacy-by-design controls
@@ -175,7 +197,7 @@ newsletters never include confidential records (exists for Weekly); no protected
 | Asset | Threat | Current controls | Added controls |
 |---|---|---|---|
 | Registry reports | DB leak; insider browsing | app-level encryption, role restriction, case-open audit | tamper-evident log, per-case access reasons for bulk access, alerts on unusual volume |
-| Staff accounts | phishing, credential stuffing | Argon2id, lockout, optional TOTP | mandatory 2FA, session revoke, alerts |
+| Staff accounts | phishing, credential stuffing | Argon2id, lockout, **mandatory TOTP + recovery codes, session list and revoke (M1.3)** | alerts on repeated lockouts; WebAuthn |
 | Public data integrity | AI hallucination, poisoned sources, prompt injection | quotes verified in code, model has no tools, passages as data, injection flagged (`intel-verify.md`), review before publish | verification dimensions, change review, source trust step |
 | Crawler | SSRF, DNS rebinding, resource exhaustion | public-address check per redirect, streaming caps, timeouts | DNS pinning, per-queue concurrency |
 | Publication rules | accidental mass publication | preview flags refused in production; bulk unpublish admin-only with dry run | permission per publish action, audit chain |
@@ -191,7 +213,8 @@ newsletters never include confidential records (exists for Weekly); no protected
 2. Incident Map: naming organisations and, in court cases, natural persons; right-of-reply text; corrections policy;
    defamation risk for "alleged/pending" and "reported" statuses.
 3. Reader accounts privacy text (`docs/ACCOUNT-PRIVACY-NOTE.md`, seven open points) and app-store privacy forms.
-4. Retention periods in §6 (contact enquiries, audit log, inactive accounts, raw documents).
+4. Retention periods in §6 (the owner chose no time limit for the audit log, contact enquiries, inactive accounts and
+   raw documents on 18 Nov 2026; deletion on request and the Registry's own rules still apply).
 5. Reuse terms of OECD.AI and STIP descriptions (currently internal only) and of each new source (TED, national
    portals, court portals) — licences recorded per source.
 6. Copyright: standards (metadata only), news article text (30-day cache for drafting), publisher images (licence

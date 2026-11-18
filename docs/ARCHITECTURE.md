@@ -63,7 +63,7 @@ flowchart TB
   HUB --> BR
 ```
 
-The firewall register sits between Research and Advisory: an organisation whose systems Research examines cannot become an Advisory client without a director's documented decision. Advisors never see why an engagement is held.
+The firewall register sits between Research and Advisory: an organisation whose systems Research examines cannot become an Advisory client without a director's documented decision. Advisors never see why an engagement is held. Engagement lifecycle, conflict check and approvals: `docs/ADVISORY.md`.
 
 ## 3. Collecting: the source register
 

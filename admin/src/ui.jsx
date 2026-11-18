@@ -98,7 +98,7 @@ export const ENG_STAGE = { enquiry: 'Enquiry', screening: 'Screening', conflict_
 export const ENG_LIFECYCLE = ['enquiry', 'screening', 'conflict_check', 'scoping', 'proposal', 'approval', 'engagement', 'delivery', 'report', 'closed'];
 export const PATH = ['received', 'screening', 'triage', 'in_review', 'verifying', 'published'];
 export const ROLE = {
-  super_admin: { label: 'Super Administrator', help: 'Everything an admin can do, plus the system owner’s security tools: granting this role, other super admins’ accounts, signing everyone out, anchoring the activity log.' },
+  super_admin: { label: 'Super Administrator', short: 'Super admin', help: 'Everything an admin can do, plus the system owner’s security tools: granting this role, other super admins’ accounts, signing everyone out, anchoring the activity log.' },
   admin: { label: 'Admin', help: 'Everything, including the team and the activity log.' },
   analyst: { label: 'Analyst', help: 'Bias Registry and Research: reports, messages, experiments, research data, the firewall register, general enquiries.' },
   editor: { label: 'Editor', help: 'Intelligence Hub: the policy monitor, the Hub library and AI Policy News; the newsletter; general enquiries.' },

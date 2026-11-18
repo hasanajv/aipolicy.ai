@@ -63,6 +63,7 @@ PUBLIC_SITE_URL=https://$SITE
 SITE_ORIGINS=https://$SITE,https://www.$SITE,https://localhost,capacitor://localhost
 HASH_SECRET=$(secret_b64)
 REPORT_ENCRYPTION_KEYS=1:$(secret_b64)
+STAFF_TOTP_KEYS=1:$(secret_b64)
 RESEARCH_EXPORT_TOKEN=$(openssl rand -hex 32)
 MAIL_WEBHOOK_SECRET=$(openssl rand -hex 32)
 CAPTCHA_PROVIDER=none
@@ -139,13 +140,15 @@ say "6/6  Your admin account"
 if [ "$REUSE" != "y" ] || [ "$(ask "Create (or reset) an admin account now? (y/n)" n)" = "y" ]; then
   EMAIL=$(ask "Your e-mail address")
   NAME=$(ask "Your name")
-  docker compose -f "$DEPLOY_DIR/docker-compose.yml" exec -T api node dist/admin/create-admin.js "$EMAIL" "$NAME"
+  # The owner's account is the Super Administrator (owner decision, 18 Nov 2026).
+  docker compose -f "$DEPLOY_DIR/docker-compose.yml" exec -T api node dist/admin/create-admin.js "$EMAIL" "$NAME" --role super_admin
 fi
 
 say "Done."
 echo "  Admin panel:  https://$API_DOMAIN/admin${ADMIN_DOMAIN:+   (or https://$ADMIN_DOMAIN)}"
 echo "  Health check: https://$API_DOMAIN/v1/health"
-echo "  Sign in with the temporary password above, choose your own, then turn on two-step login under My account."
+echo "  Sign in with the temporary password above, choose your own, then set up two-step sign-in with an authenticator app (required)."
+echo "  Save the ten recovery codes it shows in your password manager."
 echo "  Next, once: load the Intelligence Hub data and the two studies with: bash deploy/first-data.sh"
 [ -z "${OPENAI_API_KEY:-}" ] && warn "No OpenAI key yet: news collection runs, writing waits. Add it to deploy/.env, then run: bash deploy/update.sh"
 [ -n "${OPENAI_API_KEY:-}" ] && [ -z "$(val OPENAI_MODEL)" ] && warn "OPENAI_MODEL is not set in deploy/.env: the AI stays off until it is (for example OPENAI_MODEL=gpt-6-luna), then run: bash deploy/update.sh"

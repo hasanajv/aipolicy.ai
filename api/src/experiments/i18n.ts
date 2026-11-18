@@ -4,12 +4,25 @@
 // Kept free of server-only imports so the admin demo can use it too.
 import { normalise, PROFILE } from './profile.js';
 import type { Design, Question } from './design.js';
+import { ISO_639_1, isIsoLanguage, textDirection } from './languages.js';
+import { RUNNER_INTERFACE } from './runner-interface.js';
 
-/** Languages the respondent runner has its own interface strings for; each name is written in its own language. */
-export const LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', sv: 'Svenska', et: 'Eesti' } as const;
-export type Lang = keyof typeof LANGS;
-export const isLang = (x: unknown): x is Lang => typeof x === 'string' && x in LANGS;
+/** Languages the respondent runner has its own interface strings for (site/src/content/experiment-runner*.json); each
+ *  name is written in its own language. Any other ISO 639-1 language can be added to a study: its interface strings are
+ *  then an "interface translation" kept in the database (lab_interface_translations, migration 052). */
+export const RUNNER_LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', sv: 'Svenska', et: 'Eesti' } as const;
+/** Every language a study can be translated into: ISO 639-1, name in its own language (the six above unchanged). */
+export const LANGS: Readonly<Record<string, string>> = ISO_639_1;
+export type Lang = string;
+export const isLang = (x: unknown): x is Lang => isIsoLanguage(x);
+export const langName = (code: string) => LANGS[code] ?? code;
+/** Whether the runner has the language's interface strings built in (no interface translation needed). */
+export const builtInInterface = (code: string) => RUNNER_INTERFACE.builtIn.includes(code);
 export const UNREVIEWED = 'machine-translated, not yet reviewed by a native-speaking researcher';
+/** For a language added in the admin and translated by hand (nothing is translated automatically). */
+export const NOT_REVIEWED = 'not yet reviewed by a native-speaking researcher';
+/** The state of one language's interface translation (database); built-in languages have none. */
+export interface InterfaceState { missing: string[]; review: string; reviewed: boolean; reviewed_by: string | null; reviewed_at: string | null }
 
 export interface Translation {
   review: string;                      // UNREVIEWED, or "reviewed"
@@ -19,7 +32,9 @@ export interface Translation {
   texts: Record<string, string>;       // key → translated text
 }
 export type Translations = Partial<Record<Lang, Translation>>;
-export interface StudyTexts { language?: string; title: string; summary: string; eligibility?: string; duration_text?: string; consent_text: string; thanks_text: string; design: unknown; translations?: Translations | null }
+export interface StudyTexts { language?: string; title: string; summary: string; eligibility?: string; duration_text?: string; consent_text: string; thanks_text: string; design: unknown; translations?: Translations | null;
+  /** Interface translations of languages without built-in runner strings (attached by the server; absent = none exist). */
+  interfaces?: Record<string, InterfaceState> | null }
 
 interface TextItem { key: string; group: string; what: string; source: string }
 
@@ -74,19 +89,30 @@ function inboxTexts(q: Question): [string, string, string | undefined][] {
   return out;
 }
 
-interface LanguageStatus { code: Lang; name: string; source: boolean; complete: boolean; total: number; translated: number; missing: string[]; stale: string[]; review: string; reviewed: boolean; reviewed_by: string | null; reviewed_at: string | null; offer: boolean; offered: boolean }
+interface LanguageStatus { code: Lang; name: string; dir: 'ltr' | 'rtl'; source: boolean; complete: boolean; total: number; translated: number; missing: string[]; stale: string[]; review: string; reviewed: boolean; reviewed_by: string | null; reviewed_at: string | null; offer: boolean; offered: boolean;
+  /** The runner's own words in this language: built in, or an interface translation that must be complete before the language is offered. */
+  interface: { builtIn: boolean; complete: boolean; missing: string[]; review: string | null; reviewed: boolean }; missingInterface: string[] }
 
 /** Per language: is it complete, reviewed, switched on — and therefore offered to respondents? The source language always is. */
 export function languageStatus(s: StudyTexts): LanguageStatus[] {
   const src = (isLang(s.language) ? s.language : 'en') as Lang, items = textItems(s), tr = s.translations ?? {};
-  const out: LanguageStatus[] = [{ code: src, name: LANGS[src], source: true, complete: true, total: items.length, translated: items.length, missing: [], stale: [], review: 'source language', reviewed: true, reviewed_by: null, reviewed_at: null, offer: true, offered: true }];
-  for (const code of Object.keys(LANGS) as Lang[]) {
+  const iface = (code: string): LanguageStatus['interface'] => {
+    if (builtInInterface(code)) return { builtIn: true, complete: true, missing: [], review: null, reviewed: true };
+    const x = s.interfaces?.[code];
+    return x ? { builtIn: false, complete: !x.missing.length, missing: x.missing, review: x.review, reviewed: x.reviewed } : { builtIn: false, complete: false, missing: [...RUNNER_INTERFACE.required], review: null, reviewed: false };
+  };
+  const srcUi = iface(src);
+  const out: LanguageStatus[] = [{ code: src, name: langName(src), dir: textDirection(src), source: true, complete: true, total: items.length, translated: items.length, missing: [], stale: [], review: 'source language', reviewed: true, reviewed_by: null, reviewed_at: null, offer: true, offered: true, interface: srcUi, missingInterface: srcUi.missing }];
+  // The six built-in languages first, in their usual order; then any other language the study has, alphabetically.
+  const codes = [...Object.keys(RUNNER_LANGS), ...Object.keys(tr).filter((k) => !(k in RUNNER_LANGS) && isLang(k)).sort()];
+  for (const code of codes) {
     const t = tr[code];
     if (code === src || !t) continue;
     const missing = items.filter((i) => !(t.texts?.[i.key] ?? '').trim()).map((i) => i.key);
     const keys = new Set(items.map((i) => i.key)), stale = (t.stale ?? []).filter((k) => keys.has(k));
-    const complete = missing.length === 0, reviewed = t.review === 'reviewed';
-    out.push({ code, name: LANGS[code], source: false, complete, total: items.length, translated: items.length - missing.length, missing, stale, review: t.review || UNREVIEWED, reviewed, reviewed_by: t.reviewed_by ?? null, reviewed_at: t.reviewed_at ?? null, offer: t.offer !== false, offered: complete && t.offer !== false });
+    const complete = missing.length === 0, reviewed = t.review === 'reviewed', ui = iface(code);
+    out.push({ code, name: langName(code), dir: textDirection(code), source: false, complete, total: items.length, translated: items.length - missing.length, missing, stale, review: t.review || UNREVIEWED, reviewed, reviewed_by: t.reviewed_by ?? null, reviewed_at: t.reviewed_at ?? null,
+      offer: t.offer !== false, offered: complete && ui.complete && t.offer !== false, interface: ui, missingInterface: ui.missing });
   }
   return out;
 }

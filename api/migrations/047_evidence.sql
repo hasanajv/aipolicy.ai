@@ -121,6 +121,8 @@ CREATE TABLE IF NOT EXISTS ev_claims (
   claim_support_method  text CHECK (claim_support_method IN ('program','ai_assisted','human')),
   quote_found           boolean,                        -- the quotation appears in the retrieved text (program check); NULL = not checked
   quote_found_basis     text,                           -- legacy column it was copied from, or program:evidence_text
+  value_in_text         boolean,                        -- the claimed value (title, name or date) was identified in the retrieved text by the
+                                                        -- verification engine's deterministic check (intel_source_checks.claims[].text_match); NULL = not checked
   classification_confidence text CHECK (classification_confidence IN ('stated_by_source','extracted','keyword_rule','ai_suggested','human_confirmed','not_coded')),
   human_review          text CHECK (human_review IN ('individually_reviewed','bulk_published_no_individual_review','not_reviewed','rejected')),
   verification_basis    jsonb NOT NULL DEFAULT '{}',    -- {dimension: rule and source field}

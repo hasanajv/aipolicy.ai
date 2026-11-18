@@ -11,7 +11,7 @@ import { STUDY } from '../src/experiments/studies/module-2-conjoint.js';
 import { TEMPLATES } from '../src/experiments/templates.js';
 import { amce, analyse, type ChoiceObs } from '../src/experiments/stats.js';
 import { funnelScreens } from '../src/experiments/funnel.js';
-import { LANGS, UNREVIEWED, languageStatus, localise, textItems } from '../src/experiments/i18n.js';
+import { RUNNER_LANGS, UNREVIEWED, languageStatus, localise, textItems } from '../src/experiments/i18n.js';
 
 const FILE = path.resolve(import.meta.dirname, '../data/studies/module-2-conjoint.json');
 const SOURCE = fs.readFileSync(path.resolve(import.meta.dirname, '../data/studies/module-2-conjoint.source.txt'), 'utf8');
@@ -496,7 +496,7 @@ describe('Module 2: one questionnaire in six languages', () => {
     await P.a('POST', `/experiments/${P.id}/launch`, { mode: 'full' });
     const first = await P.start();
     expect(first.s.language).toBe('en');
-    expect(first.s.languages).toEqual(Object.entries(LANGS).map(([code, name]) => ({ code, name })));
+    expect(first.s.languages).toEqual(Object.entries(RUNNER_LANGS).map(([code, name]) => ({ code, name, dir: 'ltr' })));   // the six built-in languages; `dir` since the open-ended languages
     expect(Object.keys(first.s.i18n)).toEqual(['de', 'fr', 'it', 'sv', 'et']);
     const ids = (qs: any[]) => qs.map((q) => [q.id, q.type, q.options?.map((o: any) => o.code), q.statements?.map((o: any) => o.code), q.tasks?.length]);
     for (const l of langs) {

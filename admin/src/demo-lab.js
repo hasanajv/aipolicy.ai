@@ -1,7 +1,9 @@
 // Demo backend for the Experiments Lab, in the browser. It starts with one prepared, un-launched study and no
 // responses. Anything analysed uses the same statistics code as the real API (api/src/experiments/stats.ts).
 import { TEMPLATES } from '../../api/src/experiments/templates.ts';
-import { demoGates, demoGateSettings, gateStateOf, lifecycleSummary, refusalOf, warningOf } from './demo-lab-gates.js';
+import { demoGates, demoGateSettings, gateStateOf, lifecycleSummary, refusalOf, warningOf, demoInterface, demoInterfaces, interfaceStatesDemo, nestedUi } from './demo-lab-gates.js';
+import { ISO_639_1, textDirection } from '../../api/src/experiments/languages.ts';
+import { RUNNER_INTERFACE } from '../../api/src/experiments/runner-interface.ts';
 import { analyse, keyFindings } from '../../api/src/experiments/stats.ts';
 import { normalise, PROFILE } from '../../api/src/experiments/profile.ts';
 import { funnelScreens } from '../../api/src/experiments/funnel.ts';
@@ -97,8 +99,9 @@ export function installDemoPreview(experiments) {
         return { slug: e.slug, title: e.title, summary: e.summary, minutes: e.minutes, durationText: e.duration_text || null, eligibility: e.eligibility || null, consent: vv.consent || e.consent_text, thanks: e.thanks_text, gates: d.settings.gates !== false, ineligible: d.settings.ineligible ?? null,
           format: d.format, intro: vv.intro, preregistered: !!e.prereg_hash, consentChoice: d.settings.consent ?? null, markOptional: d.settings.markOptional !== false, showResults: d.settings.showResults !== false,
           questions: questionsFor(d, v.id).map((q) => present(q, seed, (a) => a, v.id)) }; };
-      const src = e0.language || 'en', others = languageStatus(e0).map((l) => l.code).filter((c) => c !== src);
-      return { status: 200, body: { ...one(e0), language: src, languages: [src, ...others].map((code) => ({ code, name: LANGS[code] })), ...(others.length ? { i18n: Object.fromEntries(others.map((l) => [l, one(localise(e0, l))])) } : {}),
+      const src = e0.language || 'en', others = languageStatus({ ...e0, interfaces: interfaceStatesDemo() }).map((l) => l.code).filter((c) => c !== src);
+      const ui = Object.fromEntries([src, ...others].filter((c) => !RUNNER_INTERFACE.builtIn.includes(c) && demoInterfaces[c]).map((c) => [c, nestedUi(demoInterfaces[c].texts)]));
+      return { status: 200, body: { ...one(e0), language: src, languages: [src, ...others].map((code) => ({ code, name: LANGS[code] ?? code, dir: textDirection(code) })), ...(others.length ? { i18n: Object.fromEntries(others.map((l) => [l, one(localise(e0, l))])) } : {}), ...(Object.keys(ui).length ? { ui } : {}),
         preview: true, status: e0.status, versions: d0.conditions.map((x) => ({ id: x.id, name: x.name })), token: `demo.${v.id}.${seed}` } };
     },
     responses(key, body) {
@@ -139,6 +142,8 @@ export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, e
     return ok({ id: e.id }, 201);
   }
   if (p === '/experiments/settings/gates') return demoGateSettings({ method, body, ok, bad, me, log });
+  { const iface = demoInterface({ method, seg, body, ok, bad, me, log }); if (iface) return iface; }
+  for (const x of experiments) x.interfaces = interfaceStatesDemo();   // what languageStatus() reads for added languages
   const e = experiments.find((x) => x.id === seg[1]);
   if (!e) return bad(404, 'not_found');
   const d = normalise(e.design);
@@ -242,9 +247,9 @@ export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, e
       return ok({ items, checklist: list(), ownerOpen: openItems().length, advisory: admin, blocking: items.filter((i) => i.level === 'todo').length, readyToLaunch: e.status === 'approved' && (admin || !openItems().length) });
     }
     case 'translations': {
-      const lang = seg[3]; if (!LANGS[lang] || lang === e.language) return bad(404, 'not_found');
+      const lang = seg[3]; if (!ISO_639_1[lang] || lang === e.language) return bad(404, 'not_found');
       if (method === 'GET') { const t = tr()[lang], stale = new Set(t?.stale ?? []); return ok({ language: lang, name: LANGS[lang], status: languageStatus(e).find((l) => l.code === lang) ?? null, items: textItems(e).map((i) => ({ ...i, text: t?.texts?.[i.key] ?? '', stale: stale.has(i.key) })) }); }
-      const t = (tr()[lang] ??= { review: UNREVIEWED, offer: true, texts: {}, stale: [] });
+      const t = (tr()[lang] ??= RUNNER_INTERFACE.builtIn.includes(lang) ? { review: UNREVIEWED, offer: true, texts: {}, stale: [] } : { review: 'not yet reviewed by a native-speaking researcher', offer: false, texts: {}, stale: [] });
       const changed = Object.keys(body.texts).filter((k) => (t.texts[k] ?? '') !== body.texts[k].trim());
       for (const k of Object.keys(body.texts)) { t.texts[k] = body.texts[k].trim(); if (!t.texts[k]) delete t.texts[k]; }
       t.stale = (t.stale ?? []).filter((k) => !(k in body.texts));
@@ -253,6 +258,15 @@ export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, e
       return ok({ ok: true, changed, status: languageStatus(e).find((l) => l.code === lang) });
     }
     case 'languages': {
+      if (!seg[3] && method === 'POST') {
+        const c = String(body?.code ?? '').trim().toLowerCase();
+        if (!ISO_639_1[c]) return bad(400, 'invalid', { fields: ['code'], message: 'Not an ISO 639-1 language code (two letters, e.g. "es", "ar").' });
+        if (c === e.language) return bad(400, 'invalid', { fields: ['code'], message: 'That is the study’s source language.' });
+        if (tr()[c]) return bad(409, 'exists');
+        tr()[c] = { review: 'not yet reviewed by a native-speaking researcher', offer: false, texts: {}, stale: [] };
+        event('language', `${ISO_639_1[c]} (${c}) added; not offered until every text${RUNNER_INTERFACE.builtIn.includes(c) ? '' : ' and the interface strings'} are translated and it is switched on`);
+        log('added a study language', `${e.title} · ${ISO_639_1[c]}`); return ok({ ok: true, languages: languageStatus(e) }, 201);
+      }
       const lang = seg[3], t = tr()[lang]; if (!t) return bad(404, 'not_found');
       if (body.offer !== undefined && body.offer !== (t.offer !== false)) { t.offer = body.offer; event('language', `${LANGS[lang]}: ${t.offer ? 'offered to respondents' : 'no longer offered to respondents'}`); }
       if (body.reviewed !== undefined) { if (body.reviewed && !languageStatus(e).find((l) => l.code === lang)?.complete) return bad(409, 'incomplete');

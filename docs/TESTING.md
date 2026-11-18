@@ -47,6 +47,14 @@ folded `LIKE` (`aip_fold`) otherwise. Nothing in Phase 1 requires either extensi
   or admin code (they may read legacy tables in SQL).
 - **Rollback** (`test/foundation.test.ts`): failed transactions leave nothing behind, on both engines.
 
+## Two-step sign-in in tests (M1.3)
+
+Two-step sign-in is mandatory for every staff account in development and production; `STAFF_TWO_STEP_REQUIRED` is
+read **only** with `NODE_ENV=test`, where it defaults to off so that older tests can still sign in with a password
+alone. The tests of the gate itself (`test/staff-security.test.ts`, the last test of `test/admin-routes.test.ts`) pass
+`setup({ STAFF_TWO_STEP_REQUIRED: '1' })`. A test that runs the app with `NODE_ENV: 'production'` must enrol an
+authenticator first (see the `staff` helper in `test/weekly.test.ts`).
+
 ## Known limits
 
 - The suite does not run in CI yet (no CI is configured in the repository); the scripts are ready for it.

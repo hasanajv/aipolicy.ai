@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Button, Dialog, Field, Icon, ROLE, ago, initials, toast, errText, copy } from '../ui.jsx';
+import { SessionTable } from './TwoStep.jsx';
 
 function OneTimePassword({ value, who, onClose }) {
   return (
@@ -7,13 +8,71 @@ function OneTimePassword({ value, who, onClose }) {
       <p style="margin:0">Give this to <strong>{who}</strong> in person or by phone — not in the same e-mail as the address of this panel. It’s shown only once.</p>
       <div class="secret">{value}</div>
       <Button onClick={() => copy(value)}><Icon name="copy" size={16} />Copy</Button>
-      <p class="muted" style="margin:0; font-size:13px">They’ll be asked to choose their own password the first time they sign in.</p>
+      <p class="muted" style="margin:0; font-size:13px">They’ll be asked to choose their own password the first time they sign in, and then to set up two-step sign-in with an authenticator app.</p>
     </Dialog>
+  );
+}
+
+/** One person's live sessions, with "sign out everywhere" (effective on their next request). */
+function MemberSessions({ user, onClose, onChanged }) {
+  const { data, loading, reload } = useLoad(user ? `/team/${user.id}/sessions` : null);
+  const [busy, setBusy] = useState(false);
+  const revoke = async () => {
+    setBusy(true);
+    const r = await api('POST', `/team/${user.id}/sessions/revoke`);
+    setBusy(false);
+    if (!r.ok) return toast(errText(r), 'bad');
+    toast(`${user.name}: signed out of ${r.data.ended} session${r.data.ended === 1 ? '' : 's'}`); reload(); onChanged();
+  };
+  return (
+    <Dialog open={!!user} onClose={onClose} wide title={user ? `Sessions of ${user.name}` : ''}
+      footer={<><Button variant="ghost" onClick={onClose}>Close</Button><Button variant="red" loading={busy} disabled={!data?.items?.length} onClick={revoke}>Sign out everywhere</Button></>}>
+      <p class="muted" style="margin:0 0 10px; font-size:13px">Browser and system only; no address or location is kept.</p>
+      {loading && !data ? <Loading rows={2} /> : <SessionTable items={data?.items || []} />}
+    </Dialog>
+  );
+}
+
+/** Super Administrator: every live staff session, and signing everyone else out at once. */
+function AllSessions() {
+  const { data, loading, reload } = useLoad('/security/sessions');
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const run = async () => {
+    setBusy(true);
+    const r = await api('POST', '/security/sessions/revoke-all');
+    setBusy(false); setConfirm(false);
+    if (!r.ok) return toast(errText(r), 'bad');
+    toast(`Signed out ${r.data.ended} session${r.data.ended === 1 ? '' : 's'}`); reload();
+  };
+  return (
+    <section class="card" style="margin-top:18px">
+      <div class="card__head"><h2>All staff sessions <span class="pill pill--info" style="margin-left:6px">Super Administrator</span></h2>
+        <Button size="sm" variant="danger" disabled={!(data?.items || []).some((s) => !s.current)} onClick={() => setConfirm(true)}>Sign everyone else out</Button></div>
+      <div class="card__pad">
+        {loading && !data ? <Loading rows={2} /> : !data.items.length ? <p class="muted" style="margin:0">No active sessions.</p> : (
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="All sessions — scroll sideways for more">
+            <table class="t">
+              <thead><tr><th>Person</th><th>Device</th><th>Signed in</th><th>Last active</th></tr></thead>
+              <tbody>{data.items.map((s) => <tr><td><strong>{s.name}</strong>{s.current && <span class="pill pill--ok" style="margin-left:6px">You, here</span>}{s.waitingForCode && <span class="pill pill--work" style="margin-left:6px">Waiting for code</span>}<div class="muted" style="font-size:12.5px">{ROLE[s.role]?.label}</div></td>
+                <td>{s.device}</td><td class="muted">{ago(s.createdAt)}</td><td class="muted">{ago(s.lastSeenAt)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      <Dialog open={confirm} onClose={() => setConfirm(false)} title="Sign everyone else out?"
+        footer={<><Button variant="ghost" onClick={() => setConfirm(false)}>Cancel</Button><Button variant="red" loading={busy} onClick={run}>Sign everyone out</Button></>}>
+        <p style="margin:0">Every staff session except this one ends now. Use this if you suspect a password or a device has been compromised. Everyone signs in again with password and code.</p>
+      </Dialog>
+    </section>
   );
 }
 
 export default function Team({ me }) {
   const { data, loading, reload } = useLoad('/team');
+  const [sessionsOf, setSessionsOf] = useState(null);
+  const superAdmin = !!me.superAdmin;
+  const roles = Object.entries(ROLE).filter(([k]) => superAdmin || k !== 'super_admin');
   const [adding, setAdding] = useState(false);
   const [f, setF] = useState({ name: '', email: '', role: 'analyst' });
   const [err, setErr] = useState('');
@@ -45,7 +104,7 @@ export default function Team({ me }) {
       const r = await api('POST', `/team/${user.id}/reset-two-step`);
       setBusy(''); setConfirm(null);
       if (!r.ok) return toast(errText(r), 'bad');
-      toast('Two-step sign-in reset. They can set it up again from My account.');
+      toast('Two-step sign-in reset. They were signed out and set it up again at their next sign-in.');
     } else {
       setBusy(''); setConfirm(null);
       await update(user, { active: action === 'reactivate' }, action === 'reactivate' ? 'Access restored' : 'Access removed and signed out everywhere');
@@ -54,8 +113,8 @@ export default function Team({ me }) {
   };
   const TEXT = {
     password: ['Reset password?', 'They’ll be signed out everywhere and get a new temporary password from you.', 'Reset password'],
-    'two-step': ['Reset two-step sign-in?', 'Use this when someone has lost their phone. They’ll sign in with their password only until they set it up again.', 'Reset'],
-    deactivate: ['Remove access?', 'They’re signed out straight away and can’t sign in. Their name stays in the history. You can restore access later.', 'Remove access'],
+    'two-step': ['Reset two-step sign-in?', 'Use this when someone has lost their phone and their recovery codes. They’re signed out everywhere, their recovery codes stop working, and they set up a new authenticator at their next sign-in (it is required for every account).', 'Reset'],
+    deactivate: ['Remove access?', 'They’re signed out everywhere straight away and can’t sign in. Their name stays in the history. You can restore access later.', 'Remove access'],
     reactivate: ['Restore access?', 'They can sign in again with their existing password.', 'Restore access'],
   };
 
@@ -64,33 +123,37 @@ export default function Team({ me }) {
       <PageHeader title="Team" sub="Who can sign in to this panel, and what each person can do."
         actions={<Button variant="primary" onClick={() => { setAdding(true); setErr(''); }}><Icon name="plus" size={16} />Add a person</Button>} />
       <div class="grid grid--4" style="margin-bottom:18px">
-        {Object.entries(ROLE).map(([k, v]) => <div class="card card__pad"><strong>{v.label}</strong><div class="muted" style="font-size:13px">{v.help}</div></div>)}
+        {roles.map(([k, v]) => <div class="card card__pad"><strong>{v.label}</strong><div class="muted" style="font-size:13px">{v.help}</div></div>)}
       </div>
       <div class="card">
         {loading && !data ? <Loading /> : (
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Table — scroll sideways for more">
             <table class="t">
-              <thead><tr><th>Person</th><th>Role</th><th>Two-step sign-in</th><th>Last sign-in</th><th><span class="sr">Actions</span></th></tr></thead>
+              <thead><tr><th>Person</th><th>Role</th><th>Two-step sign-in</th><th>Last sign-in</th><th>Sessions</th><th><span class="sr">Actions</span></th></tr></thead>
               <tbody>
-                {data.items.map((u) => (
+                {data.items.map((u) => { const locked = u.role === 'super_admin' && !superAdmin; return (
                   <tr class={u.active ? '' : 'is-off'}>
                     <td><div class="row" style="flex-wrap:nowrap"><span class="avatar" style="background:var(--ink-2)" aria-hidden="true">{initials(u.name)}</span><div><strong>{u.name}</strong>{u.id === me.id && <span class="muted"> (you)</span>}<div class="muted" style="font-size:12.5px">{u.email}</div></div></div></td>
                     <td>
-                      <select class="select" style="width:auto; min-height:34px; padding-top:4px; padding-bottom:4px" aria-label={`Role of ${u.name}`} value={u.role} disabled={!u.active || u.id === me.id}
-                        onChange={(e) => update(u, { role: e.currentTarget.value }, 'Role changed')}>
-                        {Object.entries(ROLE).map(([k, v]) => <option value={k}>{v.label}</option>)}
+                      <select class="select" style="width:auto; min-height:34px; padding-top:4px; padding-bottom:4px" aria-label={`Role of ${u.name}`} value={u.role} disabled={!u.active || u.id === me.id || locked}
+                        onChange={(e) => update(u, { role: e.currentTarget.value }, 'Role changed. They were signed out and get the new rights at their next sign-in.')}>
+                        {(locked ? Object.entries(ROLE) : roles).map(([k, v]) => <option value={k}>{v.label}</option>)}
                       </select>
                     </td>
-                    <td>{!u.active ? <span class="pill pill--off">No access</span> : u.must_change_password ? <span class="pill pill--work">Hasn’t signed in yet</span> : u.totp_enabled ? <span class="pill pill--ok">On</span> : <span class="pill pill--new">Off</span>}{u.locked && <span class="pill pill--new" style="margin-left:6px">Locked</span>}</td>
+                    <td>{!u.active ? <span class="pill pill--off">No access</span> : u.must_change_password ? <span class="pill pill--work">Hasn’t signed in yet</span> : u.totp_enabled ? <span class="pill pill--ok">On</span> : <span class="pill pill--new" title="Required: they set it up at their next sign-in">Not set up yet</span>}{u.locked && <span class="pill pill--new" style="margin-left:6px">Locked</span>}</td>
                     <td class="muted">{ago(u.last_login_at)}</td>
+                    <td>{u.active && !locked && u.id !== me.id ? <button type="button" class="linkbtn" onClick={() => setSessionsOf(u)}>{u.sessions ? `${u.sessions} active` : 'None'}</button>
+                      : <span class="muted">{u.id === me.id ? <a href="#/account">My account</a> : u.sessions ? `${u.sessions} active` : '—'}</span>}</td>
                     <td style="text-align:right; white-space:nowrap">
+                      {locked ? <span class="muted" style="font-size:12.5px">Managed by a Super Administrator</span> : <>
                       {u.active && <Button size="sm" variant="ghost" onClick={() => setConfirm({ user: u, action: 'password' })}>Reset password</Button>}
                       {u.active && u.totp_enabled && <Button size="sm" variant="ghost" onClick={() => setConfirm({ user: u, action: 'two-step' })}>Reset two-step</Button>}
                       {u.id !== me.id && (u.active ? <Button size="sm" variant="danger" onClick={() => setConfirm({ user: u, action: 'deactivate' })}>Remove access</Button>
                         : <Button size="sm" onClick={() => setConfirm({ user: u, action: 'reactivate' })}>Restore access</Button>)}
+                      </>}
                     </td>
                   </tr>
-                ))}
+                ); })}
               </tbody>
             </table>
           </div>
@@ -103,7 +166,7 @@ export default function Team({ me }) {
         <Field label="Work e-mail" hint="They sign in with this address."><input class="input" type="email" value={f.email} onInput={(e) => setF({ ...f, email: e.currentTarget.value })} /></Field>
         <fieldset style="border:0; padding:0; margin:0" class="stack">
           <legend style="font-size:13px; font-weight:600; margin-bottom:8px">Role</legend>
-          {Object.entries(ROLE).map(([k, v]) => <label class="radio-card"><input type="radio" name="role" checked={f.role === k} onChange={() => setF({ ...f, role: k })} /><div><strong>{v.label}</strong><span>{v.help}</span></div></label>)}
+          {roles.map(([k, v]) => <label class="radio-card"><input type="radio" name="role" checked={f.role === k} onChange={() => setF({ ...f, role: k })} /><div><strong>{v.label}</strong><span>{v.help}</span></div></label>)}
         </fieldset>
         {err && <div class="notice notice--red"><Icon name="alert" size={18} />{err}</div>}
       </Dialog>
@@ -114,6 +177,8 @@ export default function Team({ me }) {
       </Dialog>
 
       <OneTimePassword value={secret?.value} who={secret?.who} onClose={() => setSecret(null)} />
+      <MemberSessions user={sessionsOf} onClose={() => setSessionsOf(null)} onChanged={reload} />
+      {superAdmin && me.areas.includes('security') && <AllSessions />}
     </div>
   );
 }

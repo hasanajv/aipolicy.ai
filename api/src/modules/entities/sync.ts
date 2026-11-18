@@ -53,6 +53,8 @@ export class EntityReconciliationError extends Error {
   constructor(public readonly reconciliation: EntityReconciliation[]) { super(`entity reconciliation failed: ${reconciliation.filter((r) => !r.ok).map((r) => r.check).join(', ')}`); }
 }
 
+/** JSON with sorted keys (jsonb does not keep key order). */
+const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
 const chunk = <T>(a: T[], n = 500) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 
 export async function syncEntities(outer: Db, actor = 'entities-sync'): Promise<EntitySyncResult> {
@@ -140,7 +142,7 @@ export async function syncEntities(outer: Db, actor = 'entities-sync'): Promise<
       const changes: Record<string, [unknown, unknown]> = {};
       if (cur.name !== next.name) changes.name = [cur.name, next.name];
       if ((cur.country ?? null) !== next.country) changes.country = [cur.country, next.country];
-      if (JSON.stringify(cur.attributes) !== JSON.stringify(next.attributes)) changes.attributes = [cur.attributes, next.attributes];
+      if (stable(cur.attributes) !== stable(next.attributes)) changes.attributes = [cur.attributes, next.attributes];
       if (next.status && cur.status !== next.status && cur.status !== 'merged' && cur.status !== 'rejected') changes.status = [cur.status, next.status];
       if (!Object.keys(changes).length) return;
       await db.query(`UPDATE ent_entities SET name = $2, country = $3, attributes = $4::jsonb, status = $5, updated_at = now(), synced_at = now() WHERE id = $1`,
@@ -198,6 +200,7 @@ export async function syncEntities(outer: Db, actor = 'entities-sync'): Promise<
       if (cur && (cur.match === 'person' || (cur.name === m.name && !cur.gone))) { stats.mentions_unchanged++; return; }
       const r = resolve();
       if (cur) {
+        await flush();   // the entity it now points at may have just been created
         await db.query(`UPDATE ent_mentions SET entity_id = $2, raw_value = $3, name = $4, match = $5, confidence = $6, signals = $7::jsonb, country_scope = $8, gone_at = NULL, updated_at = now() WHERE id = $1`,
           [cur.id, r.entity_id, m.raw_value, m.name, r.match, r.confidence, JSON.stringify(r.signals ?? {}), m.country_scope]);
         stats.mentions_updated++;
@@ -357,6 +360,7 @@ export async function syncEntities(outer: Db, actor = 'entities-sync'): Promise<
     }
 
     // ================================================================ 6. duplicate-review items (never merged automatically)
+    await db.exec(`ANALYZE ent_entities; ANALYZE ent_aliases`);   // fresh statistics after bulk inserts: the trigram join then uses its index
     const LIVE = `status IN ('candidate','active','historical')`;
     const SCOPE = `(GREATEST(ea.type, eb.type) IN ('ORG','CO') OR LEAST(ea.type, eb.type) IN ('ORG','CO') OR ea.country IS NOT DISTINCT FROM eb.country)
       AND NOT (ea.type IN ('CTRY','JUR') OR eb.type IN ('CTRY','JUR'))
@@ -378,14 +382,18 @@ export async function syncEntities(outer: Db, actor = 'entities-sync'): Promise<
       FROM ent_aliases a JOIN ent_aliases b ON b.alias_loose = a.alias_loose AND b.entity_id > a.entity_id AND b.alias_fold <> a.alias_fold
       JOIN ent_entities ea ON ea.id = a.entity_id AND ea.${LIVE} JOIN ent_entities eb ON eb.id = b.entity_id AND eb.${LIVE}
       WHERE length(a.alias_loose) >= 3 AND ${SCOPE}`);
-    // (c) trigram similarity of the names (public bodies per country, organisations and companies), pg_trgm only
+    // (c) trigram similarity of the names (pg_trgm only): public bodies within a country, organisations and companies among
+    // themselves. Pairs whose folded names differ in length by more than half are skipped before similarity() is computed
+    // (they cannot reach the threshold except through punctuation); the pair loop is bucketed by scope, not index-driven,
+    // because the trigram index is slower than a scoped hash join for whole-table self-matching.
     if (ext.pg_trgm) {
-      await db.query(`SELECT set_config('pg_trgm.similarity_threshold', $1, true)`, [String(TRGM_THRESHOLD)]);
-      await insertPairs(`SELECT ea.id AS l, eb.id AS r, similarity(ea.name_fold, eb.name_fold)::real AS score,
+      const near = `CASE WHEN abs(length(ea.name_fold) - length(eb.name_fold)) * 2 <= greatest(length(ea.name_fold), length(eb.name_fold)) THEN similarity(ea.name_fold, eb.name_fold) >= ${TRGM_THRESHOLD} ELSE false END`;
+      const pairSql = (join: string, types: string) => `SELECT ea.id AS l, eb.id AS r, similarity(ea.name_fold, eb.name_fold)::real AS score,
           jsonb_build_object('method','name_trgm','left',ea.name,'right',eb.name,'similarity', round(similarity(ea.name_fold, eb.name_fold)::numeric, 3),'same_country', ea.country IS NOT DISTINCT FROM eb.country) AS signals
-        FROM ent_entities ea JOIN ent_entities eb ON eb.id > ea.id AND eb.name_fold % ea.name_fold AND eb.name_fold <> ea.name_fold
-        WHERE ea.${LIVE} AND eb.${LIVE} AND ea.type IN ('AUTH','INST','ORG','CO') AND eb.type IN ('AUTH','INST','ORG','CO')
-          AND ((ea.type IN ('ORG','CO') AND eb.type IN ('ORG','CO')) OR (ea.type IN ('AUTH','INST') AND eb.type IN ('AUTH','INST') AND ea.country IS NOT DISTINCT FROM eb.country))`);
+        FROM ent_entities ea JOIN ent_entities eb ON eb.id > ea.id ${join}
+        WHERE ea.${LIVE} AND eb.${LIVE} AND ea.type IN (${types}) AND eb.type IN (${types}) AND eb.name_fold <> ea.name_fold AND ${near}`;
+      await insertPairs(pairSql(`AND eb.country = ea.country`, `'AUTH','INST'`));
+      await insertPairs(pairSql('', `'ORG','CO'`));
     }
 
     // ================================================================ 7. reconciliation
@@ -398,7 +406,7 @@ export async function syncEntities(outer: Db, actor = 'entities-sync'): Promise<
     const live2 = (await db.query<{ k: string; n: number }>(`SELECT subject_type || '.' || field AS k, count(*)::int AS n FROM ent_mentions WHERE gone_at IS NULL GROUP BY 1`)).rows;
     for (const k of new Set([...Object.keys(expected), ...live2.map((r) => r.k)])) push(`mentions ${k}`, expected[k] ?? 0, live2.find((r) => r.k === k)?.n ?? 0);
     push('mentions without entity are ambiguous or not a name', 0, await one(`SELECT count(*)::int AS n FROM ent_mentions WHERE entity_id IS NULL AND match NOT IN ('ambiguous','not_a_name') AND gone_at IS NULL`));
-    push('every entity has exactly one preferred name', 0, await one(`SELECT count(*)::int AS n FROM ent_entities e WHERE (SELECT count(*) FROM ent_aliases a WHERE a.entity_id = e.id AND a.kind = 'name') <> 1`));
+    push('every entity not merged has exactly one preferred name', 0, await one(`SELECT count(*)::int AS n FROM ent_entities e WHERE e.status <> 'merged' AND (SELECT count(*) FROM ent_aliases a WHERE a.entity_id = e.id AND a.kind = 'name') <> 1`));
     if (rec.some((r) => !r.ok)) throw new EntityReconciliationError(rec);
 
     const byType = Object.fromEntries((await db.query<any>(`SELECT type, count(*)::int AS n FROM ent_entities GROUP BY 1 ORDER BY 1`)).rows.map((r) => [r.type, r.n]));

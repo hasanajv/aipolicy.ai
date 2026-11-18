@@ -66,7 +66,7 @@ const ORIGINS: Record<string, { select: string; parts?: string }> = {
       CASE WHEN ${BULK_ACTOR_SQL('e.verified_by')} THEN 'imported_snapshot' WHEN d.ai_model IS NOT NULL THEN 'ai' ELSE 'imported_snapshot' END AS method,
       CASE WHEN ${BULK_ACTOR_SQL('e.verified_by')} THEN e.verified_by WHEN d.ai_model IS NOT NULL THEN 'extracted from a crawled document with ' || d.ai_model ELSE 'producing method not recorded on the row' END AS method_note,
       NULL::text AS source_accessibility, ${caseSql('e.grade', GRADE_TIER)} AS source_authority, NULL::text AS retrieval,
-      'not_assessed' AS claim_support, NULL::text AS claim_support_method, e.quote_found, CASE WHEN e.quote_found IS NOT NULL THEN 'intel_evidence.quote_found' END AS quote_found_basis,
+      'not_assessed' AS claim_support, NULL::text AS claim_support_method, e.quote_found, CASE WHEN e.quote_found IS NOT NULL THEN 'intel_evidence.quote_found' END AS quote_found_basis, NULL::boolean AS value_in_text,
       NULL::text AS classification_confidence,
       CASE WHEN NOT e.human_verified THEN 'not_reviewed' WHEN e.verified_by IS NULL OR ${BULK_ACTOR_SQL('e.verified_by')} THEN 'bulk_published_no_individual_review' ELSE 'individually_reviewed' END AS human_review,
       jsonb_build_object('source_authority','intel_evidence.grade (A→1, B→2, C/D→3, E→4)','claim_support','no assessment recorded on the row',
@@ -84,7 +84,7 @@ const ORIGINS: Record<string, { select: string; parts?: string }> = {
       CASE WHEN s.last_checked IS NULL THEN 'not_attempted' WHEN s.ok THEN 'retrieved' WHEN s.http_status IN (404, 410) THEN 'broken' WHEN s.http_status IN (401, 403, 429) THEN 'blocked' ELSE 'error' END AS source_accessibility,
       NULL::text AS source_authority,
       CASE WHEN s.retrieved_at IS NOT NULL THEN 'retrieved_not_assessed' ELSE 'not_retrieved' END AS retrieval,
-      'not_assessed' AS claim_support, NULL::text AS claim_support_method, NULL::boolean AS quote_found, NULL::text AS quote_found_basis, NULL::text AS classification_confidence,
+      'not_assessed' AS claim_support, NULL::text AS claim_support_method, NULL::boolean AS quote_found, NULL::text AS quote_found_basis, NULL::boolean AS value_in_text, NULL::text AS classification_confidence,
       CASE WHEN c.published_by IS NULL OR c.state <> 'published' THEN 'not_reviewed' WHEN ${BULK_ACTOR_SQL('c.published_by')} THEN 'bulk_published_no_individual_review' ELSE 'individually_reviewed' END AS human_review,
       jsonb_build_object('source_accessibility','im_sources.last_checked/ok (the platform''s own link check; not yet run = not attempted)',
         'retrieval','im_sources.retrieved_at and http_status as recorded by the snapshot builder', 'claim_support','no assessment recorded on the row',
@@ -99,7 +99,7 @@ const ORIGINS: Record<string, { select: string; parts?: string }> = {
   'intel_source_checks:record': { select: `SELECT ${checkSubject('k')} AS subject_type, ${checkSubjectId('k')} AS subject_id, 'record' AS field, k.outcome_reason AS claim_text,
       jsonb_build_object('outcome', k.outcome, 'source_role', k.source_role) AS value, k.url, NULL::text AS quote, NULL::int AS page, NULL::text AS section, NULL::text AS location,
       ${checkMethod('k')} AS method, ${checkNote('k')} AS method_note, ${checkAccess('k')} AS source_accessibility, ${caseSql('k.source_tier::text', TIER)} AS source_authority, ${checkRetrieval('k')} AS retrieval,
-      ${caseSql('k.outcome', CHECK_OUTCOME)} AS claim_support, ${checkSupportMethod('k')} AS claim_support_method, NULL::boolean AS quote_found, NULL::text AS quote_found_basis,
+      ${caseSql('k.outcome', CHECK_OUTCOME)} AS claim_support, ${checkSupportMethod('k')} AS claim_support_method, NULL::boolean AS quote_found, NULL::text AS quote_found_basis, NULL::boolean AS value_in_text,
       NULL::text AS classification_confidence, ${checkReview('k')} AS human_review,
       ${checkBasis} || jsonb_build_object('claim_support','intel_source_checks.outcome') AS verification_basis,
       jsonb_build_object('outcome', k.outcome, 'access', k.access, 'http_status', k.http_status, 'source_tier', k.source_tier, 'source_role', k.source_role, 'method', k.method, 'process', k.process, 'ai_model', k.ai_model, 'run_id', k.run_id, 'proposal_id', k.proposal_id) AS native,
@@ -113,10 +113,10 @@ const ORIGINS: Record<string, { select: string; parts?: string }> = {
       CASE WHEN x.c ? 'discarded' THEN NULL ELSE nullif(btrim(x.c->>'quote'), '') END AS quote, NULL::int AS page, NULL::text AS section, NULL::text AS location,
       ${checkMethod('k')} AS method, ${checkNote('k')} AS method_note, ${checkAccess('k')} AS source_accessibility, ${caseSql('k.source_tier::text', TIER)} AS source_authority, ${checkRetrieval('k')} AS retrieval,
       ${caseSql(`x.c->>'verdict'`, CLAIM_VERDICT, `'not_assessed'`)} AS claim_support, ${checkSupportMethod('k')} AS claim_support_method,
-      CASE WHEN x.c ? 'discarded' THEN NULL WHEN jsonb_typeof(x.c->'text_match') = 'boolean' THEN (x.c->>'text_match')::boolean END AS quote_found,
-      CASE WHEN NOT x.c ? 'discarded' AND jsonb_typeof(x.c->'text_match') = 'boolean' THEN 'intel_source_checks.claims[].text_match' END AS quote_found_basis,
+      NULL::boolean AS quote_found, NULL::text AS quote_found_basis,
+      CASE WHEN jsonb_typeof(x.c->'text_match') = 'boolean' THEN (x.c->>'text_match')::boolean END AS value_in_text,
       NULL::text AS classification_confidence, ${checkReview('k')} AS human_review,
-      ${checkBasis} || jsonb_build_object('claim_support','intel_source_checks.claims[].verdict') AS verification_basis,
+      ${checkBasis} || jsonb_build_object('claim_support','intel_source_checks.claims[].verdict','value_in_text','intel_source_checks.claims[].text_match (deterministic: the claimed title/date identified in the text)') AS verification_basis,
       x.c || jsonb_build_object('check_outcome', k.outcome) AS native,
       k.checked_at AS recorded_at, k.id::text AS origin_id, x.n::text AS origin_part,
       md5(jsonb_build_array(x.c, k.url, k.record_id, k.institution_id, k.proposal_id, k.access, k.source_tier, k.process, k.ai_model)::text) AS origin_hash,
@@ -129,7 +129,7 @@ const ORIGINS: Record<string, { select: string; parts?: string }> = {
       nullif(substring(a.entry_url from '#(.*)$'), '') AS location,
       'source_field' AS method, 'Register snapshot of ' || a.source_id AS method_note,
       'retrieved' AS source_accessibility, ${caseSql('r.authority_tier::text', TIER)} AS source_authority, 'retrieved_and_read' AS retrieval,
-      'not_assessed' AS claim_support, NULL::text AS claim_support_method, NULL::boolean AS quote_found, NULL::text AS quote_found_basis, 'stated_by_source' AS classification_confidence,
+      'not_assessed' AS claim_support, NULL::text AS claim_support_method, NULL::boolean AS quote_found, NULL::text AS quote_found_basis, NULL::boolean AS value_in_text, 'stated_by_source' AS classification_confidence,
       'not_reviewed' AS human_review,
       jsonb_build_object('source_accessibility','algo_systems.retrieved_at: the source dataset was retrieved and this entry read from it','retrieval','the same',
         'source_authority','src_sources.authority_tier of the Register source','classification_confidence','the entry is the source''s own record','human_review','Register entries are not reviewed one by one') AS verification_basis,
@@ -144,7 +144,7 @@ const ORIGINS: Record<string, { select: string; parts?: string }> = {
       a.entry_url AS url, NULL::text AS quote, NULL::int AS page, NULL::text AS section, nullif(substring(a.entry_url from '#(.*)$'), '') AS location,
       ${caseSql('f.basis', Object.fromEntries(Object.entries(REGISTER_BASIS).map(([k, v]) => [k, v.method])))} AS method, 'algo_systems.' || f.field || '_basis = ' || f.basis AS method_note,
       'retrieved' AS source_accessibility, ${caseSql('r.authority_tier::text', TIER)} AS source_authority, 'retrieved_and_read' AS retrieval,
-      'not_assessed' AS claim_support, NULL::text AS claim_support_method, NULL::boolean AS quote_found, NULL::text AS quote_found_basis,
+      'not_assessed' AS claim_support, NULL::text AS claim_support_method, NULL::boolean AS quote_found, NULL::text AS quote_found_basis, NULL::boolean AS value_in_text,
       ${caseSql('f.basis', Object.fromEntries(Object.entries(REGISTER_BASIS).map(([k, v]) => [k, v.confidence])))} AS classification_confidence, 'not_reviewed' AS human_review,
       jsonb_build_object('classification_confidence','algo_systems.' || f.field || '_basis','source_authority','src_sources.authority_tier of the Register source') AS verification_basis,
       jsonb_build_object('basis', f.basis) AS native,
@@ -160,7 +160,7 @@ const originFilter = (o: string) => (o === 'intel_source_checks:record' ? `origi
   : o === 'algo_systems:record' ? `origin_part = 'record'` : o === 'algo_systems:coded' ? `origin_part <> 'record'` : 'true');
 
 const CLAIM_COLS = ['subject_type', 'subject_id', 'field', 'claim_text', 'value', 'url', 'quote', 'page', 'section', 'location', 'method', 'method_note', 'source_accessibility', 'source_authority',
-  'retrieval', 'claim_support', 'claim_support_method', 'quote_found', 'quote_found_basis', 'classification_confidence', 'human_review', 'verification_basis', 'native', 'recorded_at',
+  'retrieval', 'claim_support', 'claim_support_method', 'quote_found', 'quote_found_basis', 'value_in_text', 'classification_confidence', 'human_review', 'verification_basis', 'native', 'recorded_at',
   'origin_part', 'origin_hash'];
 
 export async function syncEvidence(outer: Db, actor = 'evidence-sync', o: { storageRoot?: string } = {}): Promise<EvidenceSyncResult> {
@@ -232,11 +232,13 @@ export async function syncEvidence(outer: Db, actor = 'evidence-sync', o: { stor
       if (at) stats.passages_located++;
     }
 
+    await db.exec(`ANALYZE doc_documents; ANALYZE doc_versions; ANALYZE doc_passages; ANALYZE ev_claims`);
     // ---------------------------------------------------------------- 4. claims per origin (supersede on change, keep on disappearance)
     for (const [origin, def] of Object.entries(ORIGINS)) {
       const t = originTable(origin), f = originFilter(origin);
       await db.exec(`DROP TABLE IF EXISTS ev_sync_src`);
       await db.query(`CREATE TEMP TABLE ev_sync_src AS ${def.select}`);
+      await db.exec(`CREATE INDEX ev_sync_src_idx ON ev_sync_src (origin_id, origin_part); ANALYZE ev_sync_src`);
       stats.claims_superseded += await n(`UPDATE ev_claims c SET superseded_at = now() FROM ev_sync_src s
         WHERE c.origin_table = '${t}' AND c.origin_id = s.origin_id AND c.origin_part = s.origin_part AND c.superseded_at IS NULL AND c.origin_hash <> s.origin_hash RETURNING c.id`);
       stats.claims_missing += await n(`UPDATE ev_claims c SET legacy_missing_at = now() WHERE c.origin_table = '${t}' AND ${f} AND c.superseded_at IS NULL AND c.legacy_missing_at IS NULL

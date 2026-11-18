@@ -1,6 +1,6 @@
 # Research (Arm 2): the Experiments Lab
 
-How studies are designed, approved, fielded, analysed and published. Last updated 17 Nov 2026 (Lab v2.3: inbox task, per-version consent, screening gates, simple allocation, server timing, embargo, AI-only benchmark; v2.2: languages, “at least” targets, Publish, admin freedom; v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
+How studies are designed, approved, fielded, analysed and published. Last updated 18 Nov 2026 (M7.1: lifecycle stages, ethics-approval records and documents, configurable gates; any ISO 639-1 language with interface translations — section 2. Lab v2.3: inbox task, per-version consent, screening gates, simple allocation, server timing, embargo, AI-only benchmark; v2.2: languages, “at least” targets, Publish, admin freedom; v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
 
 ## 1. Formats
 
@@ -83,6 +83,61 @@ Owner's guide to the prepared study: `docs/STUDY-MODULE-3.md`. Tests: `api/test/
 draft → **preview link** (try it; answers checked, never saved) → send for review → **a second person approves**
 (the protocol is fingerprinted with SHA-256 and locked) → launch (**soft** or **full**) → live ⇄ paused → closed (by hand
 or automatically at the target) → **publish results** (optional).
+
+### Lifecycle stages, ethics approval and the gates (M7.1, 18 Nov 2026)
+
+The brief's lifecycle **DRAFT → PROTOCOL REVIEW → ETHICS APPROVAL → TRANSLATION REVIEW → PILOT → SECOND REVIEW → FULL
+LAUNCH → FIELDWORK → ANALYSIS → PUBLICATION → ARCHIVE** is derived from the existing `status` + `phase` and the gate
+records (`api/src/experiments/lifecycle.ts`; migration `051_lab_lifecycle_ethics.sql`). Every existing state and rule
+is unchanged. Mapping: draft → DRAFT · review → PROTOCOL REVIEW · approved → ETHICS APPROVAL / TRANSLATION REVIEW / PILOT
+(the first that is still open) · live|paused + soft → PILOT, or FULL LAUNCH once the second review is recorded ·
+live|paused + full → FIELDWORK · closed → ANALYSIS · closed + results published → PUBLICATION · archived → ARCHIVE.
+A step passed without its record (e.g. launched with no ethics record while the gate was off) is shown as such.
+
+- **Ethics approval record** (`experiment_ethics`), per study and protocol version: approving body (free text — the
+  owner decides later who approves; the demo says "(to be decided)"), decision (*approved*, *approved with conditions*
+  — conditions required, *not approved*, *exempt* — reason required), date, reference number, conditions, note,
+  recorded by, and the **protocol fingerprint** it covers. The latest record for the current fingerprint counts, so an
+  amendment needs a new decision. `POST /:id/ethics`.
+- **Documents** (`experiment_ethics_documents`): PDF, Word, OpenDocument, PNG, JPEG or text, up to 10 MB (the only admin
+  route above the 64 KB body limit), stored in the database with SHA-256, readable only in the Research area (admins,
+  analysts); every download is in the activity log. `POST /:id/ethics/:eid/documents?name=` (raw body with the file's
+  type), `GET /:id/ethics/:eid/documents/:did`.
+- **Gates** (`settings` key `lab.gates`, admin page: Launch plan → *Lifecycle and approvals*; `GET|PUT
+  /settings/gates`, admins only to change): `ethicsRequired`, `translationReviewRequired`, `secondReviewRequired`, all
+  **OFF** by default (owner decision). On: a soft or full launch is refused (`409 ethics_approval_required`) without an
+  approved/exempt record for the current fingerprint; with offered languages not reviewed (`translation_review_required`);
+  the full launch after a pilot without the second review (`second_review_required`). A switched-on gate is never
+  overridden, admins included. Off: the launch dialog and the pre-launch checks show "No ethics approval is recorded for
+  protocol version N…" as a warning.
+- **Translation review** per language (reviewed by, date) is the existing mark on the Languages panel; informational
+  unless its gate is on.
+- **Second review** after the pilot (`POST /:id/second-review {decision, note}`), by someone other than the person who
+  started the pilot (an admin may, noted). **Archive** (`POST /:id/archive|unarchive`, admins, closed studies): a label;
+  public pages and results are unchanged. Protocol review = the existing four-eyes approval, now also a gate record.
+- `GET /:id/lifecycle` returns the stage, the steps, the records and what a launch would be refused for.
+- The two prepared studies are untouched: same files, designs, wording and translations; they import and run as before
+  (`test/study.test.ts`, `test/study3.test.ts`; `test/lab-gates.test.ts` runs the gates on Module 2 as imported).
+
+### Any language (open-ended translations, 18 Nov 2026)
+
+A study can be translated into **any ISO 639-1 language** (static list with each language's own name:
+`api/src/experiments/languages.ts`; no outside service). Add it on the Languages panel (*Add a language*; `POST
+/:id/languages {code}`): it starts empty, unreviewed and switched off. Right-to-left languages (ar, he, fa, ur) are laid
+out with `dir="rtl"` in the runner and the editors.
+
+- The six languages with built-in runner strings (en, de, fr, it, sv, et; `site/src/content/experiment-runner*.json`)
+  stay exactly as they are. For any other language the runner's own words are an **interface translation**
+  (`lab_interface_translations`, migration 052), shared by all studies, edited in the admin (*Edit interface strings*;
+  `GET|PUT /interface/:lang`, `POST /interface/:lang/review`), with the same review state (not reviewed / reviewed by,
+  date; an edit after review withdraws it). They are served with the study (`ui` in `/start`) and merged over English
+  per key.
+- **Required strings**: those every built-in translation covers (90 of 142; `api/src/experiments/runner-interface.ts`,
+  generated from the site files by `npm run lab:sync-interface` — a test fails if it is out of date). A language is
+  offered only when its study texts **and** its required interface strings are complete and its switch is on; the
+  panel and the pre-launch checks say what is missing.
+- Nothing is translated automatically (AI is off). Answers stay keyed to codes; each response records its language;
+  exports, codebook and analysis are identical across languages (`test/lab-languages.test.ts`).
 
 ### Languages (one questionnaire, several languages)
 

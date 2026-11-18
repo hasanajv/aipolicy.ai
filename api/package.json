@@ -34,6 +34,7 @@
     "lab:sync-study": "node scripts/sync-study.mjs",
     "lab:translations-doc": "node scripts/study-translations-doc.mjs",
     "lab:arm2": "tsx src/experiments/arm2-cli.ts",
+    "lab:sync-interface": "node scripts/sync-runner-interface.mjs",
     "register:build-snapshot": "tsx src/algorithms/build-snapshot.ts",
     "register:import-snapshot": "tsx src/algorithms/import.ts",
     "register:refresh": "tsx src/algorithms/refresh.ts",

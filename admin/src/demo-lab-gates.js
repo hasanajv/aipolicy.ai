@@ -93,3 +93,41 @@ export function demoGates({ method, seg, q, body, upload, ok, bad, log, me, e })
   }
   return null;
 }
+
+// ---------------------------------------------------------------- open-ended languages (demo)
+// Interface translations of the runner for languages without built-in strings: in memory, like everything in the demo.
+import { RUNNER_INTERFACE } from '../../api/src/experiments/runner-interface.ts';
+import { ISO_639_1, textDirection } from '../../api/src/experiments/languages.ts';
+const NOT_REVIEWED = 'not yet reviewed by a native-speaking researcher';
+export const demoInterfaces = {};   // lang → { texts, review, reviewed_by, reviewed_at, updated_by, updated_at }
+const missingOf = (texts) => RUNNER_INTERFACE.required.filter((k) => !(texts[k] ?? '').trim());
+export const interfaceStatesDemo = () => Object.fromEntries(Object.entries(demoInterfaces).map(([l, r]) => [l, { missing: missingOf(r.texts), review: r.review, reviewed: r.review === 'reviewed', reviewed_by: r.reviewed_by, reviewed_at: r.reviewed_at }]));
+export const nestedUi = (texts) => { const out = {}; for (const [k, v] of Object.entries(texts)) { if (!v.trim()) continue; const p = k.split('.'); let o = out; for (const x of p.slice(0, -1)) o = (o[x] ??= {}); o[p.at(-1)] = v; } return out; };
+
+/** /experiments/interface[/:lang[/review]]; null when the path is something else. */
+export function demoInterface({ method, seg, body, ok, bad, me, log }) {
+  if (seg[1] !== 'interface') return null;
+  const view = (lang) => { const r = demoInterfaces[lang]; return r && { lang, name: ISO_639_1[lang], dir: textDirection(lang), missing: missingOf(r.texts), review: r.review, reviewed: r.review === 'reviewed', reviewed_by: r.reviewed_by, reviewed_at: r.reviewed_at,
+    translated: Object.keys(RUNNER_INTERFACE.en).filter((k) => (r.texts[k] ?? '').trim()).length, total: Object.keys(RUNNER_INTERFACE.en).length, required: RUNNER_INTERFACE.required.length }; };
+  if (!seg[2]) return ok({ builtIn: RUNNER_INTERFACE.builtIn, required: RUNNER_INTERFACE.required.length, total: Object.keys(RUNNER_INTERFACE.en).length, items: Object.keys(demoInterfaces).sort().map(view) });
+  const lang = seg[2];
+  if (!ISO_639_1[lang]) return bad(404, 'not_found');
+  if (RUNNER_INTERFACE.builtIn.includes(lang)) return bad(409, 'built_in');
+  if (seg[3] === 'review') {
+    const r = demoInterfaces[lang]; if (!r) return bad(404, 'not_found');
+    if (body?.reviewed && missingOf(r.texts).length) return bad(409, 'incomplete');
+    Object.assign(r, body?.reviewed ? { review: 'reviewed', reviewed_by: me.name, reviewed_at: new Date().toISOString() } : { review: NOT_REVIEWED, reviewed_by: null, reviewed_at: null });
+    log(body?.reviewed ? 'marked a study interface translation as reviewed' : 'withdrew the review of a study interface translation', ISO_639_1[lang]); return ok({ ok: true, state: view(lang) });
+  }
+  if (method === 'GET') { const r = demoInterfaces[lang], req = new Set(RUNNER_INTERFACE.required);
+    return ok({ lang, name: ISO_639_1[lang], dir: textDirection(lang), state: r ? view(lang) : null, items: Object.entries(RUNNER_INTERFACE.en).map(([key, english]) => ({ key, english, text: r?.texts[key] ?? '', required: req.has(key) })) }); }
+  const r = (demoInterfaces[lang] ??= { texts: {}, review: NOT_REVIEWED, reviewed_by: null, reviewed_at: null });
+  const texts = body?.texts ?? {}, unknown = Object.keys(texts).filter((k) => !(k in RUNNER_INTERFACE.en));
+  if (unknown.length) return bad(400, 'invalid', { fields: unknown });
+  const changed = Object.keys(texts).filter((k) => (r.texts[k] ?? '') !== texts[k].trim());
+  for (const [k, v] of Object.entries(texts)) { if (v.trim()) r.texts[k] = v.trim(); else delete r.texts[k]; }
+  if (changed.length && r.review === 'reviewed') Object.assign(r, { review: `edited after review by ${r.reviewed_by}; not re-reviewed`, reviewed_by: null, reviewed_at: null });
+  r.updated_by = me.name; r.updated_at = new Date().toISOString();
+  if (changed.length) log('edited a study interface translation', ISO_639_1[lang]);
+  return ok({ ok: true, changed, state: view(lang) });
+}

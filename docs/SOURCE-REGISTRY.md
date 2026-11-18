@@ -145,4 +145,4 @@ copy because the news and discovery jobs have never run there.
 - `docs/NEWS-SOURCES.md` and `docs/POLICY-SOURCES.md` are still hand-maintained; generating them from the registry is a
   follow-up.
 - Discovered-source suggestions (`intel_source_suggestions`, news discovery) are unified in M4.10.
-- `publisher_entity` waits for canonical entities (M1.7).
+- `publisher_entity` has its foreign key to `ent_entities` since migration 046 (M1.7, `docs/ENTITIES-AND-EVIDENCE.md`); the values are not filled yet (a person or a later matching step links each publisher).

@@ -70,8 +70,12 @@ The tables are created by the server itself the first time it starts. There is n
 - [ ] **3.5 You:** open **https://api.aipolicy.ai/v1/health**. It should show `{"ok":true}`.
 - [ ] **3.6 You:** open **https://api.aipolicy.ai/admin**.
   - Sign in with the temporary password, then choose your own.
-  - Under **My account**, turn on two-step login with an authenticator app.
-- [ ] **3.7 You: save the server's secrets.** Run `cat deploy/.env` on the server and copy the whole text into your password manager. It holds the keys that encrypt the bias reports. If the server is lost and you do not have this text, the reports in every backup are unreadable for good.
+  - The panel then asks you to set up **two-step sign-in** (required for every staff account; it cannot be skipped):
+    scan the code with an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, 1Password or
+    Authy), type the 6-digit code, and **save the ten recovery codes** it shows in your password manager. Each one
+    signs you in once if you lose your phone; they are shown only this once.
+  - Your account is the **Super Administrator** (setup creates it with that role). Check it under My account.
+- [ ] **3.7 You: save the server's secrets.** Run `cat deploy/.env` on the server and copy the whole text into your password manager. It holds the keys that encrypt the bias reports and the staff two-step secrets (`STAFF_TOTP_KEYS`). If the server is lost and you do not have this text, the reports in every backup are unreadable for good, and every staff member has to set up two-step sign-in again.
 
 ## Phase 4: first data (15 minutes, together) — first real test
 
@@ -212,6 +216,7 @@ All of this is done by the server's "worker". Admin → Settings → **AI & auto
 | Intelligence Hub monthly update | the 1st of each month | review what it proposes | Admin → Intelligence Hub → Monthly run |
 | Hub sources are re-read | every Sunday | review proposed changes | Admin → Intelligence Hub |
 | Old data is deleted on schedule | every night | nothing | Admin → Settings → AI & automation |
+| Activity log chain is checked and anchored | every night, 01:50 UTC | nothing; if it says "broken", tell the engineer | Admin → Settings → Activity log |
 | Backup of the database and the Hub files | every night | copy them off the server once a month | see "Backups" below |
 | HTTPS certificates | renewed automatically | nothing | — |
 
@@ -220,6 +225,42 @@ What does **not** happen by itself:
 - **Website or app design changes:** ask the engineer, check the result, say "push". The website updates in about 5 minutes; installed apps pick the change up the next time they are opened and closed.
 - **Server updates:** `bash deploy/update.sh` on the server, when the engineer says there is something new. It asks for the GitHub token again.
 - **Studies:** nothing launches, closes or publishes results without you.
+
+## Staff sign-in and the activity log (M1.3, M1.13)
+
+**If the server was set up before 18 November 2026** (otherwise setup has done all of this):
+
+1. **Promote your account to Super Administrator.** On the server:
+   `docker compose -f deploy/docker-compose.yml exec -T api node dist/admin/set-role.js you@example.org super_admin`
+   (locally: `cd api && npm run admin:role -- you@example.org super_admin`). It signs your account out; sign in again.
+   Only a Super Administrator can give this role to someone else, from Team & access.
+2. **Add the key for two-step secrets.** `bash deploy/update.sh` adds `STAFF_TOTP_KEYS` to `deploy/.env` by itself if it
+   is missing. Then copy `deploy/.env` to your password manager again (step 3.7). Optional, to move every existing
+   secret at once instead of at each person's next sign-in:
+   `docker compose -f deploy/docker-compose.yml exec -T api node dist/admin/rekey-totp.js`.
+   Keep `REPORT_ENCRYPTION_KEYS` exactly as it is: it still encrypts the reports.
+3. **Enrol your phone.** At your next sign-in the panel asks you to set up two-step sign-in, if you have not already.
+   Everyone else on the team is asked the same at their next sign-in. Save the recovery codes.
+
+**Lost phone.** Sign in with a recovery code ("Lost your phone? Use a recovery code"), then make new codes under My
+account. No recovery code left: another admin uses **Reset two-step** on Team & access (you set it up again at the next
+sign-in). If you are the only Super Administrator and have neither, on the server:
+`docker compose -f deploy/docker-compose.yml exec -T api node dist/admin/create-admin.js you@example.org "Your Name" --role super_admin --reset-two-step`
+(a new temporary password, two-step sign-in set up again).
+
+**Sessions.** My account lists where you are signed in (browser and system only; no address is kept) and signs other
+devices out. Admins can sign a team member out everywhere; a Super Administrator can sign everyone out at once
+(Team & access, "All staff sessions"). A password change, a role change, a password or two-step reset and removing
+access all sign that person out at once.
+
+**Activity log.** Entries cannot be edited or deleted, by anyone in the panel, and the database refuses it too. Each
+entry is chained to the one before by a fingerprint (hash); Settings → Activity log → **Verify the chain now** shows
+whether the chain is intact and, if not, the first broken entry. Every night at 01:50 UTC the worker checks the chain
+and writes its latest fingerprint to the archive storage (`audit-anchors/` in the Hub files). **Honest limit:** someone
+with full control of the database (the database owner or a superuser, e.g. Supabase's own admin) could switch the
+protection off and rewrite the log consistently; the anchors are what reveal that, **if copies of them are kept off
+the server**. The monthly off-server copy of the Hub files (see "Backups") carries them: keep those copies. The log is
+kept without a time limit (your decision, 18 Nov 2026).
 
 ## Backups, and how to get data back
 

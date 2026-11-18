@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "version": "v1.12.4",
+      "date": "2026-11-18",
+      "tag": "advisory · methodology",
+      "title": "Advisory: the certification step was removed",
+      "desc": "The Advisory page listed \"Certify\" as the fifth step of the audit method and mentioned a certification programme in development. aipolicy does not certify systems (Methodology: \"We do not certify systems.\"), so the certification step and the mention were removed.",
+      "bullets": [
+        "Advisory, audit method: step 05 \"Certify\" now reads \"Report\". Its description is unchanged: the engagement ends with a signed audit report.",
+        "Advisory: the item \"Certifications (in development)\", which described a practitioner certification programme, was removed."
+      ]
+    },
+    {
       "version": "v1.12.3",
       "date": "2026-11-18",
       "tag": "privacy",

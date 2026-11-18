@@ -48,7 +48,7 @@ export async function getDocument(db: Db, id: string) {
   const passages = (await db.query<any>(`SELECT id::int AS id, version_id::int AS version_id, page, section, char_start, char_end, text, language, located_by, origin_table, origin_id, origin_part
     FROM doc_passages WHERE document_id = $1 ORDER BY id LIMIT 300`, [id])).rows;
   const claims = (await db.query<any>(`SELECT id::int AS id, subject_type, subject_id, field, claim_text, value, quote, page, section, location, method, method_note, source_accessibility, source_authority, retrieval,
-      claim_support, claim_support_method, quote_found, quote_found_basis, classification_confidence, human_review, passage_id::int AS passage_id, origin_table, origin_id, origin_part, legacy_missing_at
+      claim_support, claim_support_method, quote_found, quote_found_basis, value_in_text, classification_confidence, human_review, passage_id::int AS passage_id, origin_table, origin_id, origin_part, legacy_missing_at
     FROM ev_claims WHERE document_id = $1 AND superseded_at IS NULL ORDER BY subject_type, subject_id, field LIMIT 300`, [id])).rows;
   return { document: { ...d, first_seen_at: iso(d.first_seen_at), created_at: iso(d.created_at), updated_at: iso(d.updated_at), synced_at: iso(d.synced_at) },
     versions: versions.map((v) => ({ ...v, retrieved_at: iso(v.retrieved_at) })), passages, claims: claims.map((c) => ({ ...c, legacy_missing_at: iso(c.legacy_missing_at) })) };
@@ -77,7 +77,7 @@ export async function listClaims(db: Db, q: { subject_type?: string; subject_id?
   const page = Math.max(1, Number(q.page) || 1);
   const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ev_claims c ${w}`, params)).rows[0]!.n;
   const items = (await db.query<any>(`SELECT c.id::int AS id, c.subject_type, c.subject_id, c.field, c.claim_text, c.value, c.url, c.quote, c.page, c.location, c.method, c.method_note, c.source_accessibility,
-      c.source_authority, c.retrieval, c.claim_support, c.claim_support_method, c.quote_found, c.quote_found_basis, c.classification_confidence, c.human_review, c.verification_basis, c.native,
+      c.source_authority, c.retrieval, c.claim_support, c.claim_support_method, c.quote_found, c.quote_found_basis, c.value_in_text, c.classification_confidence, c.human_review, c.verification_basis, c.native,
       c.document_id, c.passage_id::int AS passage_id, c.origin_table, c.origin_id, c.origin_part, c.superseded_at, c.superseded_by::int AS superseded_by, c.legacy_missing_at, c.recorded_at
     FROM ev_claims c ${w} ORDER BY c.subject_type, c.subject_id, c.field, c.id LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, params)).rows;
   return { items: items.map((c) => ({ ...c, superseded_at: iso(c.superseded_at), legacy_missing_at: iso(c.legacy_missing_at), recorded_at: iso(c.recorded_at) })), total, page, pageSize: PAGE };

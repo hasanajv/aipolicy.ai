@@ -24,7 +24,9 @@ import { hmac } from '../crypto.js';
 import { checkAnswers, durationBucket, isSpeeder, normalise, present, questionsFor, type Design } from '../experiments/design.js';
 import { analyse, othersAnswered } from '../experiments/stats.js';
 import { isScreen } from '../experiments/funnel.js';
-import { LANGS, isLang, languageStatus, localise, offeredLanguages, type Lang } from '../experiments/i18n.js';
+import { builtInInterface, isLang, langName, languageStatus, localise, offeredLanguages, type Lang } from '../experiments/i18n.js';
+import { textDirection } from '../experiments/languages.js';
+import { interfaceStates, uiFor, withInterfaces } from '../experiments/interface-store.js';
 
 const TOKEN_HOURS = 3;
 // Limits per network address and hour. Colleagues in one office share an address (and studies are sent to offices), so
@@ -42,17 +44,19 @@ export function experimentRoutes(deps: Deps) {
   // The assigned version travels in the token as an opaque code, not as its id (QA F19; experiments/token.ts).
   const armOf = (e: any, seed: string, code: string) => armFromCode(cfg.hashSecret, e.id, seed, code, normalise(e.design).conditions.map((x) => x.id));
   const tokenFor = (e: any, version: string, seed: string, src: string) => { const payload = `${e.id}.${armCode(cfg.hashSecret, e.id, seed, version)}.${Date.now()}.${seed}.${src}`; return `${payload}.${sign(payload)}`; };
-  const bySlug = async (slug: string, statuses: string[]) => (/^[a-z0-9-]{1,60}$/.test(slug)
+  // With the interface translations attached: a language without built-in runner strings is offered only when they are complete.
+  const bySlug = async (slug: string, statuses: string[]) => withInterfaces(db, /^[a-z0-9-]{1,60}$/.test(slug)
     ? (await db.query<any>(`SELECT * FROM experiments WHERE slug = $1 AND status = ANY($2::text[])`, [slug, statuses])).rows[0] ?? null : null);
-  const byPreview = async (key: string) => (/^[A-Za-z0-9_-]{20,64}$/.test(key)
+  const byPreview = async (key: string) => withInterfaces(db, /^[A-Za-z0-9_-]{20,64}$/.test(key)
     ? (await db.query<any>(`SELECT * FROM experiments WHERE preview_key = $1 AND status <> 'closed'`, [key])).rows[0] ?? null : null);
 
   app.get('/', async (c) => {
     const CARD = `e.slug, e.title, e.summary, e.minutes, e.duration_text, e.eligibility, e.jurisdictions, e.design->>'format' AS format, e.planned_close_on::text AS closes_on,
       e.language, e.consent_text, e.thanks_text, e.design, e.translations`;
     // Only what a card needs leaves the server: never the design, the consent text or the translations. `languages` lists what a respondent can choose.
+    const interfaces = await interfaceStates(db);
     const card = ({ design, translations, consent_text, thanks_text, language, ...x }: any) => ({ ...x, format: x.format ?? 'survey',
-      target_at_least: design?.settings?.autoClose === false, languages: offeredLanguages({ ...x, design, translations, consent_text, thanks_text, language }) });
+      target_at_least: design?.settings?.autoClose === false, languages: offeredLanguages({ ...x, design, translations, consent_text, thanks_text, language, interfaces }) });
     const live = (await db.query<any>(`SELECT ${CARD}, e.target_n,
         (SELECT count(*)::int FROM experiment_responses r WHERE r.experiment_id = e.id AND NOT r.pilot) AS responses
       FROM experiments e WHERE e.status = 'live' AND coalesce(e.phase, 'full') = 'full' ORDER BY coalesce(e.full_launched_at, e.launched_at) DESC`)).rows;
@@ -97,11 +101,14 @@ export function experimentRoutes(deps: Deps) {
   const seededShuffle = (seed: string) => { let n = 0; return <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = crypto.createHash('sha256').update(`${seed}|shuffle|${n++}`).digest().readUInt32LE(0) % (i + 1); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; }; };
 
   /** What the respondent's screen needs: the study in its source language, plus the same screens in every other offered language. */
-  function screen(e: any, v: { id: string; intro: string }, seed: string, langs: Lang[] = offeredLanguages(e)) {
+  async function screen(e: any, v: { id: string; intro: string }, seed: string, langs: Lang[] = offeredLanguages(e)) {
     const src = (isLang(e.language) ? e.language : 'en') as Lang;
     const one = (lang: Lang) => screen1(lang === src ? e : localise(e, lang), v.id, seed);
     const others = langs.filter((l) => l !== src);
-    return { ...one(src), language: src, languages: [src, ...others].map((code) => ({ code, name: LANGS[code] })), ...(others.length ? { i18n: Object.fromEntries(others.map((l) => [l, one(l)])) } : {}) };
+    // The runner's own words for languages it has no built-in strings for (it falls back to English per missing key).
+    const ui = await uiFor(db, [src, ...others].filter((l) => !builtInInterface(l)));
+    return { ...one(src), language: src, languages: [src, ...others].map((code) => ({ code, name: langName(code), dir: textDirection(code) })), ...(others.length ? { i18n: Object.fromEntries(others.map((l) => [l, one(l)])) } : {}),
+      ...(Object.keys(ui).length ? { ui } : {}) };
   }
   function screen1(e: any, vid: string, seed: string) {
     const d = normalise(e.design), v = d.conditions.find((x) => x.id === vid)!;
@@ -140,7 +147,7 @@ export function experimentRoutes(deps: Deps) {
     if (crypto.randomInt(50) === 0) await db.query(`DELETE FROM experiment_steps WHERE shown_at < now() - interval '1 day'`);   // timing rows of people who never finished
     const seed = crypto.randomBytes(9).toString('base64url');
     // The recruitment link travels in the signed token; the version only as an opaque code.
-    return c.json({ ...screen(e, v, seed), token: tokenFor(e, v.id, seed, src) });
+    return c.json({ ...(await screen(e, v, seed)), token: tokenFor(e, v.id, seed, src) });
   });
 
   app.post('/preview/:key/start', async (c) => {
@@ -153,7 +160,7 @@ export function experimentRoutes(deps: Deps) {
     const seed = crypto.randomBytes(9).toString('base64url');
     // A preview shows every language that has a translation, complete or not, so it can be checked before it is offered.
     const all = languageStatus(e).map((l) => l.code);
-    return c.json({ ...screen(e, v, seed, all), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: tokenFor(e, v.id, seed, 'preview') });
+    return c.json({ ...(await screen(e, v, seed, all)), preview: true, status: e.status, versions: d.conditions.map((x) => ({ id: x.id, name: x.name })), token: tokenFor(e, v.id, seed, 'preview') });
   });
 
   const submitSchema = z.object({

@@ -24,6 +24,7 @@ import { automationAdmin } from './automation.js';
 import { audienceAdmin } from './audience.js';
 import { datasetsAdmin } from './datasets.js';
 import { sourcesAdmin } from './sources.js';
+import { entitiesAdmin, evidenceAdmin } from './entities.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
 import { securityAdmin } from './security.js';
@@ -145,6 +146,13 @@ export function adminApi(deps: Deps) {
   app.use('/sources', requireArea('sources'));
   app.use('/sources/*', requireArea('sources'));
   app.route('/sources', sourcesAdmin(deps));   // /engagements (advisory) and /firewall (registry & research)
+  // M1.7/M1.8 canonical entities and documents/claims: the same evidence-core area as the source registry (advisors excluded)
+  app.use('/entities', requireArea('sources'));
+  app.use('/entities/*', requireArea('sources'));
+  app.route('/entities', entitiesAdmin(deps));
+  app.use('/evidence', requireArea('sources'));
+  app.use('/evidence/*', requireArea('sources'));
+  app.route('/evidence', evidenceAdmin(deps));
 
   // ---------------------------------------------------------------- reports (Registry): see registry.ts
   app.route('/', registryAdmin(deps));

@@ -46,6 +46,8 @@ import Register from './pages/intel/Register.jsx';
 import Archive from './pages/intel/Archive.jsx';
 import AllSources, { SourceDetail as RegistrySourceDetail } from './pages/core/Sources.jsx';
 import Datasets from './pages/core/Datasets.jsx';
+import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
+import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
 
 // Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
@@ -135,7 +137,7 @@ function Shell({ me, onSignOut, children, route }) {
           </nav>
           <div class="side__foot">
             <span class="avatar" aria-hidden="true">{initials(me.name)}</span>
-            <a class="side__who" href="#/account" style="padding:0; display:block; text-decoration:none"><strong>{me.name}</strong><span>{ROLE[me.accountRole ?? me.role]?.label} · My account</span></a>
+            <a class="side__who" href="#/account" style="padding:0; display:block; text-decoration:none"><strong>{me.name}</strong><span>{ROLE[me.accountRole ?? me.role]?.short ?? ROLE[me.accountRole ?? me.role]?.label} · My account</span></a>
             <button type="button" onClick={onSignOut} aria-label="Sign out" title="Sign out"><Icon name="out" size={19} /></button>
           </div>
         </aside>
@@ -295,9 +297,12 @@ function App() {
   else if (top === 'firewall') page = can('firewall') ? <Firewall /> : <NotAllowed />;
   else if (top === 'sources') page = !can('sources') ? <NotAllowed /> : id ? <RegistrySourceDetail key={id} id={decodeURIComponent(id)} /> : <AllSources />;
   else if (top === 'datasets') page = can('datasets') ? <Datasets /> : <NotAllowed />;
+  else if (top === 'entities') page = !can('sources') ? <NotAllowed /> : id ? <EntityDetail key={id} id={decodeURIComponent(id)} /> : <Entities />;
+  else if (top === 'entity-review') page = can('sources') ? <EntityReview /> : <NotAllowed />;
+  else if (top === 'evidence') page = !can('sources') ? <NotAllowed /> : id ? <EvidenceDocument key={id} id={decodeURIComponent(id)} /> : <Evidence />;
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
-  else if (top === 'activity') page = can('activity') ? <Activity /> : <NotAllowed />;
+  else if (top === 'activity') page = can('activity') ? <Activity me={me} /> : <NotAllowed />;
   else if (top === 'account') page = <Account me={me} onChange={setMe} />;
   else page = <div class="card card__pad"><h1 style="font-size:20px">Page not found</h1><p><a href="#/">Back to Home</a></p></div>;
 
