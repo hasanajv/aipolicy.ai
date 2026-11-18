@@ -55,7 +55,8 @@
     "search:sync": "tsx src/jobs/search-sync.ts",
     "changes:detect": "tsx src/jobs/change-detect.ts",
     "sources:discover": "tsx src/jobs/source-discovery.ts",
-    "coverage:compute": "tsx src/jobs/coverage.ts"
+    "coverage:compute": "tsx src/jobs/coverage.ts",
+    "dedup:run": "tsx src/jobs/dedup.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

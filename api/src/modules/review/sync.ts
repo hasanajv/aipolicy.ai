@@ -14,6 +14,7 @@
 //   incident_review_due im_cases published, past their next review (M2.1) Incident Map    reports     A (a reminder)
 //   incident_candidate  im_candidates new (monthly intake, manual sources) Incident Map     reports     B
 //   entity_duplicate    ent_match_candidates open / deferred              Entities          sources     B (organisation matching)
+//   record_duplicate    dd_candidates open / deferred (M4.9)              per row           per row     B (possible duplicate records)
 //   registry_reports    reports received / screening / triage — ONE COUNT-ONLY TASK; no content, reference or date copied   reports  C
 //   advisory_approval   engagements at the approval stage                 Advisory          advisory    C
 //   advisory_independence engagements whose independence check is held — administrators only   advisory  C
@@ -93,9 +94,21 @@ export const QUEUES: QueueDef[] = [
   { queue: 'entity_duplicate', label: 'Entity duplicate review', dataset: 'entities', area: 'sources', legacy_table: 'ent_match_candidates',
     select: `SELECT m.id::text, 'ent_entities', m.left_id, 'duplicate', coalesce(l.name, m.left_id) || ' / ' || coalesce(r.name, m.right_id), 1, 'B',
       CASE WHEN m.score >= 0.95 THEN 4 ELSE 6 END, 'normal', ARRAY(SELECT jsonb_object_keys(CASE WHEN jsonb_typeof(m.signals) = 'object' THEN m.signals ELSE '{}'::jsonb END)),
-      CASE WHEN m.state = 'deferred' THEN 'deferred' ELSE 'open' END, m.state, NULL::text, '#/entity-review', m.created_at, false
+      CASE WHEN m.state = 'deferred' THEN 'deferred' ELSE 'open' END, m.state, NULL::text, '#/duplicates/ent-' || m.id, m.created_at, false
       FROM ent_match_candidates m LEFT JOIN ent_entities l ON l.id = m.left_id LEFT JOIN ent_entities r ON r.id = m.right_id WHERE m.state IN ('open','deferred')`,
     native: `SELECT count(*)::int AS n FROM ent_match_candidates WHERE state IN ('open','deferred')` },
+  // M4.9 the deduplication engine: possible duplicate records of every dataset (one task per pair; side-by-side comparison
+  // and the decision in the Duplicates page). The dataset and the admin area are per row.
+  { queue: 'record_duplicate', label: 'Possible duplicate records (deduplication engine)', dataset: 'records', area: 'sources', legacy_table: 'dd_candidates', perRow: true,
+    select: `SELECT c.id::text, c.subject_type, c.left_id, 'duplicate',
+      coalesce(CASE c.subject_type WHEN 'intel_records' THEN (SELECT x.title FROM intel_records x WHERE x.id::text = c.left_id) WHEN 'im_cases' THEN (SELECT x.title FROM im_cases x WHERE x.id = c.left_id)
+        WHEN 'algo_systems' THEN (SELECT coalesce(x.name_original, x.name_en) FROM algo_systems x WHERE x.id = c.left_id) ELSE (SELECT x.title FROM obs_records x WHERE x.id = c.left_id) END, c.left_id) || ' / ' || c.right_id,
+      1, 'B', CASE c.band WHEN 'high' THEN 4 WHEN 'medium' THEN 5 ELSE 6 END, 'normal',
+      ARRAY(SELECT x->>'label' FROM jsonb_array_elements(c.reasons) x WHERE (x->>'weight')::float > 0 ORDER BY (x->>'weight')::float DESC LIMIT 4),
+      CASE WHEN c.state = 'deferred' THEN 'deferred' ELSE 'open' END, c.state, NULL::text, '#/duplicates/rec-' || c.id, c.first_seen_at, false, c.dataset,
+      CASE WHEN c.dataset IN ('law-and-standards','algorithm-register') THEN 'hub' WHEN c.dataset = 'incident-map' THEN 'incidents' ELSE 'observatories' END
+      FROM dd_candidates c WHERE c.state IN ('open','deferred')`,
+    native: `SELECT count(*)::int AS n FROM dd_candidates WHERE state IN ('open','deferred')` },
   // Count and link only: the number of reports waiting, nothing about any report.
   { queue: 'registry_reports', label: 'Bias Registry reports awaiting triage', dataset: 'bias-registry', area: 'reports', legacy_table: 'reports',
     select: `SELECT 'awaiting_triage', NULL::text, NULL::text, 'triage', 'Bias Registry reports awaiting triage', n, 'C', 2, 'high', '{}'::text[], 'open', 'received/screening/triage', NULL::text,

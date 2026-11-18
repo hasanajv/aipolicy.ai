@@ -26,13 +26,13 @@ type Metric = 'records_collected' | 'candidates' | 'extracted' | 'published' | '
 /** Which record metrics exist for a dataset (others stay NULL = not applicable). */
 export const APPLICABLE: Record<string, Metric[] | 'observatory'> = {
   'incident-map': ['records_collected', 'candidates', 'extracted', 'published', 'awaiting_review', 'rejected', 'unresolved_duplicates', 'verified_human', 'primary_source_records'],
-  'law-and-standards': ['records_collected', 'candidates', 'extracted', 'published', 'awaiting_review', 'rejected', 'verified_human', 'primary_source_records'],
+  'law-and-standards': ['records_collected', 'candidates', 'extracted', 'published', 'awaiting_review', 'rejected', 'unresolved_duplicates', 'verified_human', 'primary_source_records'],
   'algorithm-register': ['records_collected', 'extracted', 'published', 'rejected', 'unresolved_duplicates', 'verified_human', 'primary_source_records'],
   'bias-registry': ['records_collected', 'extracted', 'awaiting_review', 'rejected'],
 };
 const applicable = (d: string): Metric[] => {
   const a = APPLICABLE[d];
-  return Array.isArray(a) ? a : ['records_collected', 'candidates', 'extracted', 'published', 'awaiting_review', 'rejected', 'verified_human', 'primary_source_records'];
+  return Array.isArray(a) ? a : ['records_collected', 'candidates', 'extracted', 'published', 'awaiting_review', 'rejected', 'unresolved_duplicates', 'verified_human', 'primary_source_records'];
 };
 const hasValid = (d: string) => d !== 'bias-registry';
 
@@ -68,6 +68,13 @@ async function jurisdictions(db: Db, runId: number) {
 // ------------------------------------------------------------------ record queries per dataset
 
 /**
+ * "Unresolved duplicates" (M4.9): a record that is part of at least one open or deferred pair of the deduplication engine
+ * (dd_candidates). Counted per record, so a record in two pairs counts once.
+ */
+const DUP = (type: string, id: string) => `(EXISTS (SELECT 1 FROM dd_candidates d WHERE d.subject_type = '${type}' AND d.state IN ('open','deferred') AND d.left_id = ${id})
+  OR EXISTS (SELECT 1 FROM dd_candidates d WHERE d.subject_type = '${type}' AND d.state IN ('open','deferred') AND d.right_id = ${id}))`;
+
+/**
  * Per dataset: the records with their jurisdiction (country; sub-national key where the data has one) and their state
  * flags. One SELECT per dataset, every row one record (or candidate) with: j, sub (sub-national key or NULL), sid (the
  * record id for the verification and quality joins, NULL for candidates), and 0/1 flags.
@@ -75,7 +82,7 @@ async function jurisdictions(db: Db, runId: number) {
 const RECORDS: Record<string, { sql: string; types: string[] } | null> = {
   'incident-map': { types: ['im_cases'], sql: `
     SELECT ${jOf('c.country')} AS j, NULL::text AS sub, c.id AS sid, 1 AS collected, (c.state = 'candidate')::int AS candidate, 1 AS extracted,
-      (c.state = 'published')::int AS published, (c.state IN ('candidate','in_review'))::int AS awaiting, (c.state = 'rejected')::int AS rejected, 0 AS dup, NULL::timestamptz AS collected_at
+      (c.state = 'published')::int AS published, (c.state IN ('candidate','in_review'))::int AS awaiting, (c.state = 'rejected')::int AS rejected, (${DUP('im_cases', 'c.id')})::int AS dup, NULL::timestamptz AS collected_at
     FROM im_cases c
     UNION ALL
     SELECT ${jOf('f.country')}, NULL, NULL, 1, (k.state = 'new')::int, 0, 0, (k.state = 'new')::int, (k.state = 'dismissed')::int,
@@ -85,7 +92,7 @@ const RECORDS: Record<string, { sql: string; types: string[] } | null> = {
     SELECT ${jOf('r.country')} AS j, NULL::text AS sub, r.id::text AS sid, 1 AS collected, (r.state IN ('discovered','retrieved','processing','classified'))::int AS candidate,
       (r.state NOT IN ('discovered','retrieved','processing','classified'))::int AS extracted, (r.state = 'published')::int AS published,
       (r.state = 'awaiting_verification' OR EXISTS (SELECT 1 FROM law_reviews lr WHERE lr.record_id = r.id AND lr.state <> 'reviewed' AND r.state = 'published'))::int AS awaiting,
-      (r.state = 'rejected')::int AS rejected, 0 AS dup, NULL::timestamptz AS collected_at
+      (r.state = 'rejected')::int AS rejected, (${DUP('intel_records', 'r.id::text')})::int AS dup, NULL::timestamptz AS collected_at
     FROM intel_records r WHERE r.deleted_at IS NULL AND r.merged_into IS NULL
     UNION ALL
     SELECT ${jOf('p.country')}, NULL, NULL, (p.action = 'create')::int, (p.action = 'create' AND p.status IN ('pending','needs_research'))::int, 0, 0,
@@ -96,7 +103,9 @@ const RECORDS: Record<string, { sql: string; types: string[] } | null> = {
   'algorithm-register': { types: ['algo_systems'], sql: `
     SELECT ${jOf('a.jurisdiction')} AS j, CASE WHEN a.subnational_unit IS NOT NULL AND btrim(a.subnational_unit) <> '' THEN a.jurisdiction || ':' || a.subnational_unit END AS sub,
       a.id AS sid, 1 AS collected, 0 AS candidate, (a.withdrawn_at IS NULL)::int AS extracted, (a.withdrawn_at IS NULL AND a.hidden_at IS NULL)::int AS published, 0 AS awaiting,
-      (a.hidden_at IS NOT NULL)::int AS rejected, (a.possible_duplicate_of IS NOT NULL AND a.hidden_at IS NULL AND a.withdrawn_at IS NULL)::int AS dup, a.retrieved_at AS collected_at
+      (a.hidden_at IS NOT NULL)::int AS rejected, (a.hidden_at IS NULL AND a.withdrawn_at IS NULL AND (${DUP('algo_systems', 'a.id')}
+        OR (a.possible_duplicate_of IS NOT NULL AND NOT EXISTS (SELECT 1 FROM dd_candidates d WHERE d.subject_type = 'algo_systems' AND d.state IN ('same','different','related')
+          AND d.left_id = LEAST(a.id, a.possible_duplicate_of) AND d.right_id = GREATEST(a.id, a.possible_duplicate_of)))))::int AS dup, a.retrieved_at AS collected_at
     FROM algo_systems a` },
   // Counts only; nothing of a report beyond its status, country and whether it was coded.
   'bias-registry': { types: [], sql: `
@@ -108,7 +117,7 @@ const RECORDS: Record<string, { sql: string; types: string[] } | null> = {
 const observatorySql = (dataset: string) => `
   SELECT ${jOf('o.country')} AS j, CASE WHEN o.jurisdiction ~ '${SUB_ISO}' THEN o.jurisdiction END AS sub, o.id AS sid, 1 AS collected, (o.state = 'candidate')::int AS candidate,
     (o.state <> 'candidate')::int AS extracted, (o.state = 'published')::int AS published, (o.state IN ('candidate','in_review'))::int AS awaiting,
-    (o.state = 'rejected')::int AS rejected, 0 AS dup, NULL::timestamptz AS collected_at
+    (o.state = 'rejected')::int AS rejected, (${DUP('obs_records', 'o.id')})::int AS dup, NULL::timestamptz AS collected_at
   FROM obs_records o WHERE o.dataset = '${dataset.replace(/'/g, "''")}' AND o.state <> 'archived'`;
 
 // ------------------------------------------------------------------ the run

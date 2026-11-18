@@ -43,6 +43,8 @@
 //   source-discovery daily 04:35  unified source discovery (M4.10): legacy suggestion streams, addresses in official
 //                                documents, robots/feeds/publication pages of official sites, free CKAN/Socrata catalogues →
 //                                suggestions for a person (never registered, enabled or trusted automatically). No AI
+//   dedup         daily 04:40     deduplication engine (M4.9): queues "dedup_run" on the shared queue — duplicate pairs with explained
+//                                scores in every dataset and among the canonical entities, for review (nothing merged). No network, no AI
 //   coverage      daily 04:50     coverage matrix and per-dataset population report from the real tables (M4.11). No network, no AI
 //   search-sync   daily 03:00  public search index (M2.12): entity names after entities-sync, drift; reconcile (jobs/search-sync.ts)
 //   change-detect daily 03:25  change detection (M4.8): new document versions → diff → affected records → suggestions/proposals for review
@@ -87,6 +89,7 @@ import { runReviewSync } from './jobs/review-sync.js';
 import { runQualityReport } from './jobs/quality-report.js';
 import { runSourceDiscovery } from './jobs/source-discovery.js';
 import { runCoverage } from './jobs/coverage.js';
+import { scheduleDedup } from './jobs/dedup.js';
 import { runSearchSync } from './jobs/search-sync.js';
 import { scheduleDueCollections } from './jobs/collect.js';
 import { runChangeDetection, runLawMonitor } from './jobs/change-detect.js';
@@ -246,6 +249,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Source discovery: suggest new sources for review (deterministic rules; nothing is trusted automatically)', schedule: 'Daily, 04:35 UTC (robots.txt, feeds and publication pages of official sites; free open-data catalogues weekly; no AI)', due: dailyAt(4, 35), minutes: 30,
     run: ({ db, fetcher }) => runSourceDiscovery(db, { fetcher: fetcher ?? null }),
   },
+  dedup: {
+    label: 'Deduplication engine: queue the daily run (duplicate pairs with explained scores in every dataset and among the entities; a person decides)', schedule: 'Daily, 04:40 UTC, before the coverage matrix (runs on the shared queue; no network, no AI; nothing is merged)', due: dailyAt(4, 40), minutes: 5,
+    run: ({ db }) => scheduleDedup(db),
+  },
   coverage: {
     label: 'Coverage matrix and population report: sources, records and verification per jurisdiction and dataset', schedule: 'Daily, 04:50 UTC, after the data quality report (no network, no AI)', due: dailyAt(4, 50), minutes: 20,
     run: async ({ db }) => { const r = await runCoverage(db); return { run_id: r.run_id, cells: r.cells, ms: r.ms }; },
@@ -324,7 +331,7 @@ export const JOB_META: Record<string, Meta> = {
   invite: { area: 'experiments', dataset: null }, 'reader-alerts': { area: 'automation', dataset: null }, pulse: { area: 'reports', dataset: 'bias-registry' },
   'sources-sync': { area: 'sources', dataset: null }, 'entities-sync': { area: 'sources', dataset: null }, 'evidence-sync': { area: 'sources', dataset: null },
   'audit-anchor': { area: 'automation', dataset: null }, queue: { area: 'automation', dataset: null }, retention: { area: 'automation', dataset: null },
-  'verification-sync': { area: 'datasets', dataset: null }, 'versions-sync': { area: 'datasets', dataset: null }, 'review-sync': { area: 'dashboard', dataset: null }, 'quality-report': { area: 'datasets', dataset: null }, 'source-discovery': { area: 'sources', dataset: null }, coverage: { area: 'coverage', dataset: null },
+  'verification-sync': { area: 'datasets', dataset: null }, 'versions-sync': { area: 'datasets', dataset: null }, 'review-sync': { area: 'dashboard', dataset: null }, 'quality-report': { area: 'datasets', dataset: null }, 'source-discovery': { area: 'sources', dataset: null }, coverage: { area: 'coverage', dataset: null }, dedup: { area: 'sources', dataset: null },
   'search-sync': { area: 'datasets', dataset: null }, 'collect-sources': { area: 'sources', dataset: null },
   'enforcement-collect': { area: 'observatories', dataset: 'enforcement' },
   'change-detect': { area: 'sources', dataset: null }, 'law-monitor': { area: 'hub', dataset: 'law-and-standards' },

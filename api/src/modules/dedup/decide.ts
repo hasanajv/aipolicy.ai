@@ -239,7 +239,7 @@ export async function decidePair(db: Db, key: string, b: Decision, actor: Actor,
         const dropRow = await rowOf(db, 'ent_entities', drop);
         const r = await decideReview(db, p.id, { decision: 'merge', keep: b.keep, reason: b.reason, confirm: true }, actor);
         const takeName = b.fields?.name && (b.fields.name === 'left' ? p.left_id : p.right_id) === drop;
-        if (takeName && dropRow) await editEntity(db, b.keep, { name: dropRow.name, reason: `Name of the merged entity ${drop} kept: ${b.reason}` }, actor);
+        if (takeName && dropRow) await editEntity(db, b.keep!, { name: dropRow.name, reason: `Name of the merged entity ${drop} kept: ${b.reason}` }, actor);
         await logDecision(db, p, b, { kept: b.keep, merged: drop, fields: b.fields, applied: { ...(r as object), name_taken: !!takeName } }, actor);
         return { state: 'same', kept: b.keep, merged: drop, ...(r as object) };
       }
@@ -287,7 +287,7 @@ export async function decidePair(db: Db, key: string, b: Decision, actor: Actor,
   if (b.keep !== p.left_id && b.keep !== p.right_id) throw new DedupError('invalid', 400, 'Say which of the two records is kept.');
   const keepSide = b.keep === p.left_id ? 'left' : 'right';
   const dropId = keepSide === 'left' ? p.right_id : p.left_id;
-  const keep = await rowOf(db, p.subject_type, b.keep), drop = await rowOf(db, p.subject_type, dropId);
+  const keep = await rowOf(db, p.subject_type, b.keep!), drop = await rowOf(db, p.subject_type, dropId);
   if (!keep || !drop) throw new DedupError('record_gone', 409, 'One of the two records no longer exists.');
   if (s.mode === 'link_only') {
     // Algorithm Register: each entry is what its source publishes; nothing is changed or hidden. The pair is one system.

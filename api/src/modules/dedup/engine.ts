@@ -62,7 +62,7 @@ export function scorePair(a: Prepared, b: Prepared, keyCount: (k: string) => num
   if (sameEnt.length) add('same_entity', 'Names the same organisation (canonical entity, all its names and aliases)', 0.15, { entities: sameEnt.slice(0, 3) });
   else if (a.okey && b.okey) {
     if (a.okey === b.okey) add('same_org_name', 'Same organisation name (legal form, word order and function words ignored)', 0.12, { left: a.org, right: b.org });
-    else if (Math.max(trigramSim(a.okey, b.okey), tokenJaccard(a.okey, b.okey)) < 0.3) add('different_org', 'Different organisations', -0.15, { left: a.org, right: b.org });
+    else if (Math.max(trigramSim(a.okey, b.okey), tokenJaccard(a.okey, b.okey)) < 0.3) add('different_org', 'Different organisations', -0.25, { left: a.org, right: b.org });
   }
   // Jurisdiction
   if (a.jurisdiction && b.jurisdiction) {

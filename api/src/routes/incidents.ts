@@ -233,7 +233,12 @@ export function incidentRoutes(deps: Deps) {
 
   app.get('/cases/:id', async (c) => {
     const item = await publicCase(db, c.req.param('id'));
-    if (!item) return c.json({ error: 'not_found' }, 404);
+    if (!item) {
+      // A case merged into another (M4.9 duplicate review) answers with the case kept, when that one is public.
+      const m = (await db.query<{ to: string }>(`SELECT k.id AS to FROM im_cases d JOIN im_cases k ON k.id = d.merged_into WHERE d.id = $1 AND k.state = 'published'`, [c.req.param('id')])).rows[0];
+      if (m) return c.json({ merged_into: m.to }, 301);
+      return c.json({ error: 'not_found' }, 404);
+    }
     fresh(c);
     return c.json(item);
   });
