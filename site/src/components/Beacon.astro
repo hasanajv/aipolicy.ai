@@ -1,10 +1,13 @@
 ---
 // Counts one page view for the admin panel's Audience page. No cookies, nothing stored on the device,
-// no identifier sent. Only when the site is connected to the API (PUBLIC_API_BASE).
+// no identifier sent. Only when the site is connected to the API (PUBLIC_API_BASE), and never after the visitor chose
+// "Don't count my visits" in the notice.
 ---
 <script>
   import { API_BASE, apiEnabled } from '../lib/api.js';
-  if (apiEnabled) {
+  import { consentChoice } from '../lib/consent.js';
+  // A visitor who chose "Don't count my visits" in the notice is not counted.
+  if (apiEnabled && consentChoice() !== 'rejected') {
     const body = JSON.stringify({ path: location.pathname + (location.pathname.startsWith('/account') ? '' : location.search) /* never send a sign-in link's one-time token */, ref: document.referrer || undefined, app: document.documentElement.classList.contains('is-app') });
     const url = `${API_BASE}/v1/collect`;
     try {

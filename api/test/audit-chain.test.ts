@@ -168,7 +168,6 @@ describe('M1.13 back-fill', () => {
 describe('M1.13 anchoring job and admin endpoints', () => {
   it('the daily job anchors to the archive storage, and fails when the chain is broken', async () => {
     const root = tmp();
-    process.env.HUB_STORAGE_DIR_BEFORE = process.env.HUB_STORAGE_DIR ?? '';
     const prev = process.env.HUB_STORAGE_DIR;
     process.env.HUB_STORAGE_DIR = root;
     try {
@@ -183,7 +182,7 @@ describe('M1.13 anchoring job and admin endpoints', () => {
       expect(bad.ok).toBe(false);
       expect(bad.error).toMatch(/chain broken at entry 1 \(entry_altered\)/);
       expect((await ctx.db.query<any>(`SELECT ok FROM job_runs WHERE job = 'audit-anchor' ORDER BY id`)).rows.map((x) => x.ok)).toEqual([true, false]);
-    } finally { if (prev === undefined) delete process.env.HUB_STORAGE_DIR; else process.env.HUB_STORAGE_DIR = prev; delete process.env.HUB_STORAGE_DIR_BEFORE; }
+    } finally { if (prev === undefined) delete process.env.HUB_STORAGE_DIR; else process.env.HUB_STORAGE_DIR = prev; }
   });
 
   it('admins see the chain status and verify it on demand; only super admins anchor by hand', async () => {

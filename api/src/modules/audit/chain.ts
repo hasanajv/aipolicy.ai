@@ -54,7 +54,7 @@ export async function verifyChain(db: Db, o: { anchors?: Anchor[] } = {}): Promi
     const { rows } = await db.query<{ id: string; seq: string; prev_hash: string | null; entry_hash: string | null; computed: string | null }>(
       `SELECT id::text, seq::text, prev_hash, entry_hash,
               aip_audit_hash(coalesce(prev_hash, ''), aip_audit_canonical(seq, actor_id, actor_name, action, target, detail, at)) AS computed
-         FROM admin_audit WHERE seq > $1 ORDER BY seq LIMIT ${BATCH}`, [lastSeq]);
+         FROM admin_audit WHERE admin_audit.seq > $1 ORDER BY admin_audit.seq LIMIT ${BATCH}`, [lastSeq]);
     for (const r of rows) {
       const seq = Number(r.seq), id = Number(r.id);
       count++;

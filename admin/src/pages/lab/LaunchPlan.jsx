@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'preact/hooks';
 import { api, useLoad, Loading, Button, Field, Icon, toast, errText, fmtDate } from '../../ui.jsx';
 import { LanguagesPanel } from './Languages.jsx';
+import { LifecyclePanel } from './Lifecycle.jsx';
 
 const STAGES = [['draft', 'Draft'], ['review', 'In review'], ['approved', 'Approved'], ['soft', 'Soft launch (pilot)'], ['full', 'Published (full launch)'], ['closed', 'Closed']];
 const stageOf = (e) => (e.status === 'closed' ? 'closed' : ['live', 'paused'].includes(e.status) ? (e.phase === 'soft' ? 'soft' : 'full') : e.status);
@@ -138,10 +139,11 @@ export function LaunchPlan({ e, me, reload, saved, onEditLanguage }) {
             {checks.checklist.length > 0 && <fieldset class="lp-owner"><legend>{checks.advisory ? 'Only you can confirm these — recommended before any launch (as admin you can publish anyway)' : 'Only you can confirm these — all must be ticked before any launch'}</legend>
               {checks.checklist.map((it) => <label class={`check lp-owner__item${it.done ? ' is-done' : ''}`}><input type="checkbox" checked={it.done} disabled={busy === it.id || closed} onChange={(x) => tick(it.id, x.currentTarget.checked)} /><span>{it.text}{it.done && <small>Confirmed by {it.by} on {fmtDate(it.at)}</small>}</span></label>)}
             </fieldset>}
-            <p class="muted" style="font-size:12.5px; margin:0">The platform checks the design and the process. Ethics approval, data protection and permissions are your responsibility; ticking a box records your name and the date in the study’s History.</p>
+            <p class="muted" style="font-size:12.5px; margin:0">The platform checks the design and the process. Ethics approval, data protection and permissions are your responsibility; ticking a box records your name and the date in the study’s History. The ethics decision itself (body, date, reference, documents) is recorded under “Lifecycle and approvals” below.</p>
           </div>}
         </section>
       </div>
+      <LifecyclePanel e={e} me={me} reload={() => { recheck(); reload(); }} />
       <LanguagesPanel e={e} me={me} reload={() => { recheck(); reload(); }} onEdit={onEditLanguage} />
     </div>
   );

@@ -1,6 +1,7 @@
 // Demo backend for the Experiments Lab, in the browser. It starts with one prepared, un-launched study and no
 // responses. Anything analysed uses the same statistics code as the real API (api/src/experiments/stats.ts).
 import { TEMPLATES } from '../../api/src/experiments/templates.ts';
+import { demoGates, demoGateSettings, gateStateOf, lifecycleSummary, refusalOf, warningOf } from './demo-lab-gates.js';
 import { analyse, keyFindings } from '../../api/src/experiments/stats.ts';
 import { normalise, PROFILE } from '../../api/src/experiments/profile.ts';
 import { funnelScreens } from '../../api/src/experiments/funnel.ts';
@@ -111,7 +112,7 @@ export function installDemoPreview(experiments) {
 }
 
 export const AUDIENCE = 2318;
-export async function demoLab({ method, p, seg, q, body, ok, bad, log, experiments, me, uuid, can, workbook, csv }) {
+export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, experiments, me, uuid, can, workbook, csv }) {
   if (seg[0] !== 'experiments') return null;
   if (!can('experiments')) return bad(403, 'not_allowed');
   const site = 'https://aipolicy.ai';
@@ -122,7 +123,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     const order = ['live', 'paused', 'review', 'approved', 'draft', 'closed'];
     return ok({ items: experiments.slice().sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)).map((e) => ({ id: e.id, slug: e.slug, title: e.title, status: e.status, target_n: e.target_n, minutes: e.minutes, created_by: e.created_by,
       updated_at: e.updated_at, launched_at: e.launched_at, closed_at: e.closed_at, planned_soft_on: e.planned_soft_on ?? null, planned_full_on: e.planned_full_on ?? null, planned_close_on: e.planned_close_on ?? null, announce_upcoming: !!e.announce_upcoming, at_least: normalise(e.design).settings.autoClose === false, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1, format: normalise(e.design).format, results_public: e.results_public, questions: e.design.questions.length, versions: e.design.conditions.length,
-      responses: e.responses.filter((r) => !r.pilot).length, pilot: e.responses.filter((r) => r.pilot).length, flagged: e.responses.filter((r) => r.quality.length && !r.pilot).length, starts: starts(e), last7: week(e) })) });
+      responses: e.responses.filter((r) => !r.pilot).length, pilot: e.responses.filter((r) => r.pilot).length, flagged: e.responses.filter((r) => r.quality.length && !r.pilot).length, starts: starts(e), last7: week(e), archived_at: e.archived_at ?? null, lifecycle: gateStateOf(e).stage })) });
   }
   if (p === '/experiments' && method === 'POST') {
     const t = TEMPLATES.find((x) => x.key === body.template), f = t?.fields;
@@ -137,6 +138,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     experiments.unshift(e); log('created an experiment', e.title);
     return ok({ id: e.id }, 201);
   }
+  if (p === '/experiments/settings/gates') return demoGateSettings({ method, body, ok, bad, me, log });
   const e = experiments.find((x) => x.id === seg[1]);
   if (!e) return bad(404, 'not_found');
   const d = normalise(e.design);
@@ -156,7 +158,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     const miss = [!e.summary && 'A public description for respondents', !e.question && 'The research question', !e.hypotheses && 'Hypotheses', !e.analysis_plan && 'The analysis plan', !e.consent_text && 'Consent text', !d.questions.length && 'At least one question'].filter(Boolean);
     return ok({ ...e, responses: undefined, starts: undefined, translations: undefined, missing: miss, responsesByVersion: byV, fingerprintOk: e.prereg_hash ? true : null, phase: e.phase ?? 'full', protocol_version: e.protocol_version ?? 1,
       amendments: e.amendments ?? [], invitation: e.invitation ?? null, inviteAudience: AUDIENCE, pilotResponses: e.responses.filter((r) => r.pilot).length, languages: languageStatus(e), atLeast: d.settings.autoClose === false,
-      publicUrl: `${site}/experiments/?s=${e.slug}`, researchUrl: `${site}/research/#experiments`, launch_checklist: e.launch_checklist ?? [] });
+      publicUrl: `${site}/experiments/?s=${e.slug}`, researchUrl: `${site}/research/#experiments`, launch_checklist: e.launch_checklist ?? [], ethics: undefined, gateRecords: undefined, lifecycle: lifecycleSummary(e) });
   }
   // An admin has full freedom at every status: a normal Save. After approval it is recorded as an amendment (new protocol version).
   if (method === 'PUT' && !seg[2]) {
@@ -183,6 +185,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
   // The checklist blocks a launch for everyone except an admin who confirms "anyway".
   const gate = () => { if (!openItems().length) return null; if (!admin || !body?.anyway) return bad(409, 'checklist_open', { open: openItems().map((x) => x.text), canOverride: admin }); e.events.unshift({ actor: me.name, action: 'note', note: `Launched with ${openItems().length} unconfirmed checklist items`, at: new Date().toISOString() }); return null; };
   const tr = () => (e.translations ??= {});
+  { const g2 = demoGates({ method, seg, q, body, upload, ok, bad, log, me, e }); if (g2) return g2; }
   switch (seg[2]) {
     case 'plan': {
       if (e.status === 'closed' && !admin) return bad(409, 'wrong_status');
@@ -231,6 +234,11 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
       const approved = ['approved', 'live', 'paused', 'closed'].includes(e.status);
       add('approval', approved, approved ? `Approved by ${e.approved_by} (a second person); the protocol is locked` : e.status === 'review' ? 'Waiting for a second person to approve it' : 'Not yet sent for review', 'Send it for review; a second person approves and the protocol is locked.');
       if (e.prereg_hash) add('fingerprint', true, 'The protocol matches its fingerprint');
+      { const st = gateStateOf(e);
+        if (st.ethicsOk) items.push({ id: 'ethics', level: 'ok', text: `Ethics: ${st.currentEthics.decision.replace(/_/g, ' ')} by ${st.currentEthics.approving_body} for protocol version ${st.protocolVersion}` });
+        else items.push({ id: 'ethics', level: st.settings.ethicsRequired ? 'todo' : 'warn', text: warningOf(st), hint: 'Record the decision under “Lifecycle and approvals” on this tab (approving body, decision, date, reference, documents).' });
+        if (st.settings.translationReviewRequired) for (const i of items) if (i.id.startsWith('lang:') && i.level === 'warn' && /not reviewed/.test(i.text)) i.level = 'todo';
+        if (['live', 'paused'].includes(e.status) && e.phase === 'soft') add('second_review', st.secondReview, st.secondReview ? 'Second review after the pilot recorded' : 'Second review after the pilot not recorded yet', 'Recommended before the full launch: a second person looks at the pilot answers.', st.settings.secondReviewRequired ? 'todo' : 'warn'); }
       return ok({ items, checklist: list(), ownerOpen: openItems().length, advisory: admin, blocking: items.filter((i) => i.level === 'todo').length, readyToLaunch: e.status === 'approved' && (admin || !openItems().length) });
     }
     case 'translations': {
@@ -295,6 +303,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     case 'launch': {
       if (e.status === 'paused') { e.status = 'live'; event('launch', 'Resumed'); return ok({ ok: true }); }
       if (e.status !== 'approved') return bad(409, 'wrong_status');
+      { const r = refusalOf(gateStateOf(e), body?.mode === 'soft' ? 'soft' : 'full'); if (r) return bad(409, r.error, r); }
       { const g = gate(); if (g) return g; }
       simulate(e, body?.mode === 'soft' ? 6 : 48, body?.mode === 'soft');
       if (body?.mode === 'soft') { Object.assign(e, { status: 'live', phase: 'soft', launched_at: now(), soft_launched_at: now() }); event('launch', 'Soft launch (pilot): reachable only by its link; not listed or announced. Pilot answers are kept apart.'); log('soft-launched an experiment', e.title); }
@@ -304,6 +313,7 @@ export async function demoLab({ method, p, seg, q, body, ok, bad, log, experimen
     case 'go-full': {
       if (e.status !== 'live' || e.phase !== 'soft') return bad(409, 'wrong_status');
       if (e.amendments?.at(-1)?.amended_by === me.name && !admin) return bad(403, 'second_person_required');
+      { const r = refusalOf(gateStateOf(e), 'go-full'); if (r) return bad(409, r.error, r); }
       { const g = gate(); if (g) return g; }
       if (body?.pilot === 'discard') { const n = e.responses.filter((r) => r.pilot).length; e.responses = e.responses.filter((r) => !r.pilot); event('pilot-discarded', `${n} pilot answers deleted before the full launch`); }
       goFull(body?.announce ?? { email: false, banner: false, news: false }); log('moved an experiment from soft to full launch', e.title);

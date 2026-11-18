@@ -66,6 +66,7 @@ export default function ExperimentDetail({ id, me }) {
     const r = await api('POST', `/experiments/${e.id}/${action}`, body);
     setBusy('');
     if (!r.ok) { if (r.data?.missing) { setMissing(r.data.missing); setTab('protocol'); } if (r.data?.error === 'checklist_open') { setDialog(null); setTab('plan'); }
+      if (['ethics_approval_required', 'translation_review_required', 'second_review_required'].includes(r.data?.error)) { setDialog(null); setTab('plan'); toast(`Not launched. ${r.data.message ?? errText(r)}`, 'bad'); return false; }
       toast(r.data?.error === 'checklist_open' ? `Not launched. Confirm the ${r.data.open.length} open ${r.data.open.length === 1 ? 'item' : 'items'} under “Only you can confirm these” first.` : r.data?.error === 'second_person_required' ? (action === 'approve' ? 'You sent this study for review, so someone else must approve it (four-eyes).' : 'You changed the plan during the pilot, so someone else must start the full launch (four-eyes).') : errText(r), 'bad'); return false; }
     setMissing([]); setDialog(null); setNote('');
     if (action === 'go-full' || (action === 'launch' && body?.mode === 'full')) setJustPublished(true);
@@ -169,7 +170,7 @@ export default function ExperimentDetail({ id, me }) {
       {current === 'respondents' && <Respondents e={e} />}
       {current === 'results' && <Results e={e} me={me} />}
 
-      {current === 'history' && <section class="card"><ul class="activity">{e.events.map((x) => <li style="flex-direction:column; gap:2px"><span><strong>{x.actor}</strong> · {({ created: 'created it', submit: 'sent it for review', return: 'requested changes', approve: 'approved it (protocol locked)', launch: 'launched it', 'go-full': 'published it', reopen: 'reopened it', note: 'note', translation: 'edited a translation', language: 'changed a language', amend: 'changed the protocol', plan: 'changed the plan', checklist: 'updated the launch checklist', 'pilot-discarded': 'discarded the pilot answers', invite: 'sent study invitations', pause: 'paused it', close: 'closed it', 'preview-link': 'changed the preview link', 'publish-results': 'published the results', 'unpublish-results': 'took the results offline' })[x.action] || x.action}</span>{x.note && <span class="muted" style="white-space:pre-wrap">“{x.note}”</span>}<time class="muted" style="margin:0; font-size:12px">{ago(x.at)}</time></li>)}</ul></section>}
+      {current === 'history' && <section class="card"><ul class="activity">{e.events.map((x) => <li style="flex-direction:column; gap:2px"><span><strong>{x.actor}</strong> · {({ created: 'created it', submit: 'sent it for review', return: 'requested changes', approve: 'approved it (protocol locked)', launch: 'launched it', 'go-full': 'published it', reopen: 'reopened it', note: 'note', translation: 'edited a translation', language: 'changed a language', amend: 'changed the protocol', plan: 'changed the plan', checklist: 'updated the launch checklist', 'pilot-discarded': 'discarded the pilot answers', invite: 'sent study invitations', pause: 'paused it', close: 'closed it', 'preview-link': 'changed the preview link', 'publish-results': 'published the results', 'unpublish-results': 'took the results offline', ethics: 'ethics', 'second-review': 'second review', archive: 'archived it', unarchive: 'took it out of the archive' })[x.action] || x.action}</span>{x.note && <span class="muted" style="white-space:pre-wrap">“{x.note}”</span>}<time class="muted" style="margin:0; font-size:12px">{ago(x.at)}</time></li>)}</ul></section>}
 
       {!amending && !locked && dirty && <div style="position:sticky; bottom:16px; z-index:20" class="card card__pad row"><Icon name="info" size={18} /><span>You have unsaved changes.{afterApproval && ' Saving records them as a new protocol version.'}
         {afterApproval && totalResponses > 0 && JSON.stringify(draft.design.questions) !== JSON.stringify(e.design.questions) && <><br /><strong>This changes what respondents see.</strong> Answers collected before and after are marked with different protocol versions so they can be analysed separately.</>}</span><span class="spacer" /><Button variant="ghost" onClick={() => { setDirty(false); reload(); }}>Discard</Button><Button variant="primary" loading={busy === 'save'} onClick={save}>Save changes</Button></div>}
@@ -184,6 +185,7 @@ export default function ExperimentDetail({ id, me }) {
             {{ approve: 'Approve and lock', return: 'Return to draft', launch: launch.mode === 'soft' ? (admin && openChecks ? 'Start the soft launch anyway' : 'Start the soft launch now') : admin && openChecks ? 'Publish anyway' : 'Publish now', 'go-full': admin && openChecks ? 'Publish anyway' : 'Publish now', amend: 'Save new version', close: 'Close study', delete: 'Delete' }[dialog.action]}</Button></>}>
         {dialog && <>{dialog.text && <p style="margin:0">{dialog.text}</p>}
           {dialog.launch && openChecks > 0 && <div class={`notice ${admin ? 'notice--warn' : 'notice--red'}`} role="alert" style="margin:0"><Icon name="alert" size={18} /><span><strong>{openChecks} of the {e.launch_checklist.length} confirmations {openChecks === 1 ? 'is' : 'are'} not ticked</strong> (ethics approval, data protection, permissions — see Launch plan). {admin ? 'As admin you can go ahead anyway; this is recorded in the History.' : 'They must all be ticked before a launch.'}</span></div>}
+          {dialog.launch && <LaunchGateNotice e={e} goFull={dialog.action === 'go-full'} mode={launch.mode} />}
           {dialog.launch && e.approved_by && e.approved_by === e.submitted_by && <p class="muted" style="margin:0; font-size:13px">Recommended: have a second person review before publishing.</p>}
           {dialog.launch && <LaunchOptions value={launch} onChange={setLaunch} goFull={dialog.action === 'go-full'} audience={e.inviteAudience} pilotN={e.pilotResponses} alreadyInvited={!!e.invitation} e={e} />}
           {dialog.action === 'amend' && <Field label="Reason for the change (public)" hint="Shown on the public pre-registration, e.g. “The pilot showed the instruction for question 3 was unclear; it was reworded.”"><textarea class="textarea" value={reason} maxLength={2000} onInput={(x) => setReason(x.currentTarget.value)} /></Field>}
@@ -191,6 +193,16 @@ export default function ExperimentDetail({ id, me }) {
       </Dialog>
     </div>
   );
+}
+
+/** The lifecycle gates in the launch dialog: a refusal when a switched-on gate is not met, else a clear warning when no ethics approval is recorded. */
+function LaunchGateNotice({ e, goFull, mode }) {
+  const L = e.lifecycle;
+  if (!L) return null;
+  const refusal = goFull ? L.refusals?.goFull : mode === 'soft' ? L.refusals?.soft : L.refusals?.full;
+  if (refusal) return <div class="notice notice--red" role="alert" style="margin:0"><Icon name="lock" size={18} /><span><strong>This launch will be refused.</strong> {refusal.message} (Research Lab gate setting; see Lifecycle and approvals on the Launch plan tab.)</span></div>;
+  if (L.warning) return <div class="notice notice--warn" role="alert" style="margin:0"><Icon name="alert" size={18} /><span><strong>{L.warning}</strong> Record the decision under Lifecycle and approvals on the Launch plan tab.</span></div>;
+  return <p class="muted" style="margin:0; font-size:13px">Ethics: {L.currentEthics?.decision?.replace(/_/g, ' ')} by {L.currentEthics?.approving_body} for this protocol version.</p>;
 }
 
 /** Launch choices: a soft launch (pilot) first, or a full launch with the announcements chosen here. */

@@ -2,6 +2,9 @@
 // studies from ready-made templates or from scratch in any format.
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, ExpPill, ago, fmtDate, toast, errText } from '../ui.jsx';
+
+/** Lifecycle stages shown on a card (M7.1) where they add to the status: the waiting steps before launch, and after closing. */
+const LIFE = { ethics_approval: 'Ethics approval', translation_review: 'Translation review', second_review: 'Second review', full_launch: 'Ready for full launch', analysis: 'Analysis', publication: 'Publication', archive: 'Archived' };
 import { FORMATS, FormatBadge, pct } from './lab/common.jsx';
 
 const GROUPS = [['live', 'Live now'], ['paused', 'Paused'], ['review', 'Waiting for review'], ['approved', 'Approved, not launched'], ['draft', 'Drafts'], ['closed', 'Closed']];
@@ -84,7 +87,7 @@ export default function Experiments() {
                 const done = pct(e.responses, e.target_n), completion = e.starts ? pct(e.responses, e.starts) : null;
                 return (
                   <a class="card card__pad stack lab-card" href={`#/experiments/${e.id}`}>
-                    <div class="row" style="justify-content:space-between; flex-wrap:nowrap; align-items:flex-start; gap:10px"><strong style="font-size:16px">{e.title}</strong><span class="row" style="gap:6px; flex-wrap:nowrap">{e.status === 'live' && e.phase === 'soft' && <span class="tag">Pilot</span>}<ExpPill s={e.status} /></span></div>
+                    <div class="row" style="justify-content:space-between; flex-wrap:nowrap; align-items:flex-start; gap:10px"><strong style="font-size:16px">{e.title}</strong><span class="row" style="gap:6px; flex-wrap:nowrap">{e.status === 'live' && e.phase === 'soft' && <span class="tag">Pilot</span>}{e.lifecycle && LIFE[e.lifecycle] && <span class="tag" title="Lifecycle stage">{LIFE[e.lifecycle]}</span>}<ExpPill s={e.status} /></span></div>
                     <div class="row" style="gap:8px"><FormatBadge f={e.format} />{e.results_public && <span class="tag">Results published</span>}<span class="muted" style="font-size:12.5px">{e.versions > 1 ? `${e.versions} versions · ` : ''}{e.questions} question{e.questions === 1 ? '' : 's'} · ~{e.minutes} min · updated {ago(e.updated_at)}</span></div>
                     {e.status !== 'closed' && (e.planned_soft_on || e.planned_full_on || e.announce_upcoming || ['approved'].includes(e.status)) && <div class="muted" style="font-size:12.5px">
                       {e.status === 'approved' && <strong style="color:var(--ink)">Ready — not launched. </strong>}

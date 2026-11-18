@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "version": "v1.12.3",
+      "date": "2026-11-18",
+      "tag": "privacy",
+      "title": "Privacy notice: visit counting described accurately, with a way to opt out",
+      "desc": "The notice and the privacy page said the site uses only strictly necessary cookies and that optional analytics were off by default, and mentioned a \"Cookie preferences\" link that did not exist. In fact the site sets no tracking cookies and counts visits anonymously on its own server. The texts now say so, and visitors can switch the counting off.",
+      "bullets": [
+        "Privacy notice: \"This site sets no tracking cookies. We count visits anonymously on our own server, without storing anything on your device or identifying you.\" Buttons: \"Don't count my visits\" and \"OK\".",
+        "Choosing \"Don't count my visits\" stops the visit counter on that device.",
+        "Privacy page, section 8, rewritten to describe what is stored in the browser and how visits are counted, with a \"change my choice\" button.",
+        "Experiment pages: the page header now appears in the study's language (German, French, Italian, Swedish, Estonian drafts, pending review by native speakers)."
+      ]
+    },
+    {
       "version": "v1.12.2",
       "date": "2026-11-18",
       "tag": "intelligence hub",

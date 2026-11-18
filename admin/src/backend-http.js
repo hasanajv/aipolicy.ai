@@ -1,12 +1,13 @@
 // Talks to the aipolicy API. The session lives in an HttpOnly cookie; every write carries X-Admin-Request.
 export const DEMO = false;
 
-export async function request(method, path, body, { file = false, text = false } = {}) {
+export async function request(method, path, body, { file = false, text = false, upload = null } = {}) {
+  // `upload`: a File sent as the raw body with its own type (ethics documents of a study; the API caps them at 10 MB).
   const res = await fetch('/admin/api' + path, {
     method,
     credentials: 'same-origin',
-    headers: { 'X-Admin-Request': '1', ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    headers: { 'X-Admin-Request': '1', ...(upload ? { 'Content-Type': upload.type || 'application/octet-stream' } : body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
+    body: upload ? upload : body !== undefined ? JSON.stringify(body) : undefined,
   });
   if (file && res.ok) {
     const name = /filename="([^"]+)"/.exec(res.headers.get('content-disposition') || '')?.[1] || 'download.csv';

@@ -677,6 +677,8 @@ kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--rule)
 .lp-steps li span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--paper-2); font-size: 11.5px; font-weight: 800; color: var(--muted); }
 .lp-steps li.is-done { color: var(--ink); } .lp-steps li.is-done span { background: var(--ink); color: var(--paper); }
 .lp-steps li.is-now { color: var(--ink); font-weight: 700; border-color: var(--ink); } .lp-steps li.is-now span { background: var(--red-dark); color: #fff; }
+.lp-steps li.is-missing { color: var(--ink); border-style: dashed; border-color: #B07A00; } .lp-steps li.is-missing span { background: var(--warn-tint); color: #5A3B00; }
+.lp-steps li.is-skipped { opacity: .6; text-decoration: line-through; }
 .lp-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
 .lp-check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; line-height: 1.45; }
 .lp-check small, .lp-owner__item small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }

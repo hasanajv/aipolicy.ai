@@ -1,0 +1,95 @@
+// Demo backend for the Research Lab lifecycle gates (M7.1): the same answers as api/src/admin/lab-gates.ts, in the
+// browser, from sample data. The ethics approver is not decided yet, so every sample record names "(to be decided)".
+import { labLifecycle, currentEthics, ethicsClears, unreviewedLanguages, secondReviewDone, parseGates } from '../../api/src/experiments/lifecycle.ts';
+import { languageStatus } from '../../api/src/experiments/i18n.ts';
+
+export const labGates = parseGates({});
+const DOC_TYPES = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'text/plain': 'txt', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/msword': 'doc', 'application/vnd.oasis.opendocument.text': 'odt' };
+const LABEL = { approved: 'approved', approved_with_conditions: 'approved with conditions', not_approved: 'not approved', exempt: 'exempt' };
+let docSeq = 1, recSeq = 1;
+
+/** The demo's stand-in for the protocol fingerprint: changes whenever the protocol version or approval changes. */
+export const fingerprintOf = (e) => `${e.prereg_hash ?? 'draft'}:v${e.protocol_version ?? 1}`;
+
+export function gateStateOf(e) {
+  const fp = fingerprintOf(e), ethics = e.ethics ??= [], gates = e.gateRecords ??= [];
+  const current = currentEthics(ethics, fp);
+  const unreviewed = unreviewedLanguages(languageStatus(e));
+  const soft = ['live', 'paused'].includes(e.status) && e.phase === 'soft';
+  const secondReview = soft ? secondReviewDone(gates, fp, e.soft_launched_at) : gates.some((g) => g.gate === 'second_review' && g.decision === 'approved');
+  const life = labLifecycle({ status: e.status, phase: e.phase ?? 'full', results_public: !!e.results_public, archived_at: e.archived_at ?? null, full_launched_at: e.full_launched_at ?? (e.phase !== 'soft' ? e.launched_at : null), soft_launched_at: e.soft_launched_at ?? null,
+    ethicsOk: ethicsClears(current), translationsOk: !unreviewed.length, secondReview });
+  return { fingerprint: fp, protocolVersion: e.protocol_version ?? 1, settings: { ...labGates }, ...life, ethics: ethics.map((r) => ({ ...r, current: r.protocol_fingerprint === fp })),
+    currentEthics: current, ethicsOk: ethicsClears(current), unreviewedLanguages: unreviewed.map((l) => l.code), secondReview, gates };
+}
+export function refusalOf(st, kind) {
+  if (st.settings.ethicsRequired && !st.ethicsOk) return { error: 'ethics_approval_required', message: `No approved ethics record for protocol version ${st.protocolVersion} (its current fingerprint). Record the ethics decision first.` };
+  if (st.settings.translationReviewRequired && st.unreviewedLanguages.length) return { error: 'translation_review_required', message: `Offered languages not reviewed: ${st.unreviewedLanguages.join(', ')}.`, languages: st.unreviewedLanguages };
+  if (kind === 'go-full' && st.settings.secondReviewRequired && !st.secondReview) return { error: 'second_review_required', message: 'The second review after the pilot is not recorded for the current protocol.' };
+  return null;
+}
+export const warningOf = (st) => (st.ethicsOk ? null : `No ethics approval is recorded for protocol version ${st.protocolVersion}.${st.settings.ethicsRequired ? ' The ethics gate is on: launching is refused until one is recorded.' : ' The ethics gate is switched off, so launching is not blocked — the owner decides who approves studies.'}`);
+export const lifecycleSummary = (e) => { const st = gateStateOf(e);
+  return { stage: st.stage, steps: st.steps, settings: st.settings, ethicsOk: st.ethicsOk, currentEthics: st.currentEthics, secondReview: st.secondReview, unreviewedLanguages: st.unreviewedLanguages, warning: warningOf(st),
+    refusals: { soft: refusalOf(st, 'soft'), full: refusalOf(st, 'full'), goFull: refusalOf(st, 'go-full') } }; };
+
+/** Settings switches: /experiments/settings/gates. */
+export function demoGateSettings({ method, body, ok, bad, me, log }) {
+  if (method === 'GET') return ok({ ...labGates });
+  if (me.role !== 'admin') return bad(403, 'not_allowed');
+  for (const k of ['ethicsRequired', 'translationReviewRequired', 'secondReviewRequired']) if (typeof body?.[k] === 'boolean') labGates[k] = body[k];
+  log('changed the Research Lab gate settings'); return ok({ ...labGates });
+}
+
+/** /experiments/:id/{lifecycle, ethics…, second-review, archive, unarchive}; null when the path is not one of these. */
+export function demoGates({ method, seg, q, body, upload, ok, bad, log, me, e }) {
+  const now = () => new Date().toISOString();
+  const event = (action, note) => e.events.unshift({ actor: me.name, action, note, at: now() });
+  const admin = me.role === 'admin';
+  if (seg[2] === 'lifecycle') { const st = gateStateOf(e); return ok({ ...st, warning: warningOf(st), refusals: { soft: refusalOf(st, 'soft'), full: refusalOf(st, 'full'), goFull: refusalOf(st, 'go-full') } }); }
+  if (seg[2] === 'ethics' && !seg[3] && method === 'POST') {
+    const b = body ?? {};
+    if (!b.approving_body || b.approving_body.trim().length < 2 || !LABEL[b.decision]) return bad(400, 'invalid', { fields: ['approving_body', 'decision'] });
+    if (b.decision === 'exempt' && !b.exempt_reason?.trim()) return bad(400, 'invalid', { fields: ['exempt_reason'], message: 'An exemption needs its reason.' });
+    if (b.decision === 'approved_with_conditions' && !b.conditions?.trim()) return bad(400, 'invalid', { fields: ['conditions'], message: 'List the conditions.' });
+    const r = { id: recSeq++, protocol_version: e.protocol_version ?? 1, protocol_fingerprint: fingerprintOf(e), approving_body: b.approving_body.trim(), decision: b.decision, exempt_reason: b.decision === 'exempt' ? b.exempt_reason : null,
+      decided_on: b.decided_on || null, reference: b.reference || null, conditions: b.conditions || null, note: b.note || null, recorded_by: me.name, recorded_at: now(), documents: [] };
+    (e.ethics ??= []).unshift(r);
+    event('ethics', `Ethics decision recorded for protocol version ${r.protocol_version}: ${LABEL[r.decision]} (${r.approving_body}${r.reference ? `, ref. ${r.reference}` : ''})`);
+    log('recorded an ethics decision for an experiment', e.title); return ok({ id: r.id }, 201);
+  }
+  if (seg[2] === 'ethics' && seg[4] === 'documents') {
+    const r = (e.ethics ?? []).find((x) => String(x.id) === seg[3]);
+    if (!r) return bad(404, 'not_found');
+    if (method === 'POST') {
+      if (!upload) return bad(400, 'empty');
+      if (!DOC_TYPES[upload.type]) return bad(415, 'unsupported_type');
+      if (upload.size > 10 * 1024 * 1024) return bad(413, 'payload_too_large');
+      const filename = String(q.name || upload.name || 'document').replace(/[^\p{L}\p{N} ._()-]+/gu, '_').replace(/\.[a-z0-9]{1,5}$/i, '').slice(0, 120) + '.' + DOC_TYPES[upload.type];
+      const d = { id: docSeq++, ethics_id: r.id, filename, mime: upload.type, bytes: upload.size, sha256: '(computed on the real system)', uploaded_by: me.name, uploaded_at: now(), blob: upload };
+      r.documents.push(d); event('ethics', `Ethics document added: ${filename}`); log('added an ethics document to an experiment', e.title);
+      return ok({ id: d.id, filename, bytes: d.bytes }, 201);
+    }
+    const d = r.documents.find((x) => String(x.id) === seg[5]);
+    if (!d) return bad(404, 'not_found');
+    log('downloaded an ethics document', `${e.title} · ${d.filename}`);
+    return { ok: true, status: 200, blob: d.blob, name: d.filename };
+  }
+  if (seg[2] === 'second-review') {
+    if (!(['live', 'paused'].includes(e.status) && e.phase === 'soft')) return bad(409, 'wrong_status');
+    if (!body?.note || body.note.trim().length < 5) return bad(400, 'reason_required');
+    const starter = e.events.find((x) => x.action === 'launch' && /^Soft launch/.test(x.note || ''))?.actor;
+    if (starter === me.name && !admin) return bad(403, 'second_person_required');
+    (e.gateRecords ??= []).unshift({ gate: 'second_review', decision: body.decision, note: body.note, protocol_version: e.protocol_version ?? 1, protocol_fingerprint: fingerprintOf(e), recorded_by: me.name, recorded_at: now() });
+    event('second-review', `${body.decision === 'approved' ? 'Second review after the pilot: ready for the full launch' : 'Second review after the pilot: changes requested'} — ${body.note}`);
+    log('recorded the second review of an experiment', e.title); return ok({ ok: true });
+  }
+  if (seg[2] === 'archive' || seg[2] === 'unarchive') {
+    if (!admin) return bad(403, 'not_allowed');
+    if (e.status !== 'closed' || (seg[2] === 'archive') === !!e.archived_at) return bad(409, 'wrong_status');
+    e.archived_at = seg[2] === 'archive' ? now() : null;
+    (e.gateRecords ??= []).unshift({ gate: seg[2], decision: 'recorded', note: body?.note || null, protocol_version: e.protocol_version ?? 1, protocol_fingerprint: fingerprintOf(e), recorded_by: me.name, recorded_at: now() });
+    event(seg[2], body?.note || null); log(seg[2] === 'archive' ? 'archived an experiment' : 'took an experiment out of the archive', e.title); return ok({ ok: true });
+  }
+  return null;
+}

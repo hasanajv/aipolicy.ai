@@ -199,7 +199,7 @@ const csv = (rows) => new Blob([rows.map((r) => r.join(',')).join('\r\n') + '\r\
 const wait = (ms = 140) => new Promise((r) => setTimeout(r, ms));
 let signedIn = false, pendingCode = false;
 
-export async function request(method, path, body, { file = false, text = false } = {}) {
+export async function request(method, path, body, { file = false, text = false, upload = null } = {}) {
   await wait();
   const [p, qs] = path.split('?');
   const q = Object.fromEntries(new URLSearchParams(qs || ''));
@@ -265,7 +265,7 @@ export async function request(method, path, body, { file = false, text = false }
   if (wk) return wk;
   const hub = hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged });
   if (hub) return hub;
-  const lab = await demoLab({ method, p, seg, q, body, ok, bad, log, experiments, me, uuid, can, workbook, csv });
+  const lab = await demoLab({ method, p, seg, q, body, upload, ok, bad, log, experiments, me, uuid, can, workbook, csv });
   if (lab) return lab;
   const reg = await demoRegistry({ method, p, seg, q, body, ok, bad, log, reports, team, me, nameOf, can, paged, workbook });
   if (reg) return reg;

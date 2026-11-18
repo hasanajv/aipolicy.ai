@@ -35,3 +35,9 @@ starting a milestone. Newest first.
 - The same "yes" approved the two small fixes: AIPolicy News saved-articles text (accounts now exist) and the
   /registry/delete link on the privacy and data-request pages.
 - That "yes" did **not** switch AI on. AI needs an explicit "switch AI on" from the owner.
+- **Visit counting and the notice (owner: "do what makes most sense").** Visits keep being counted anonymously on our
+  own server (no cookies, nothing on the device), but a visitor can opt out with "Don't count my visits"; the privacy
+  page section 8 now describes exactly what is stored and counted, with a "change my choice" button. Changelog
+  v1.12.3. Legal review of the privacy page is still recommended before launch.
+- **Experiment page header translations (same decision).** Drafted for de, fr, it, sv, et; marked as awaiting review
+  by a native speaker.

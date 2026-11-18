@@ -2,8 +2,8 @@
 //
 // Facts (18 Nov 2026): the site sets no cookies of its own for visitors and loads no optional script (no analytics,
 // no advertising, no third-party embed); the only things the browser keeps are in localStorage (this choice, the
-// reader's sign-in on this device, remembered filters). Both buttons of the notice therefore store a choice that
-// nothing reads yet. Any optional script added later MUST ask optionalAllowed() first and load nothing when it says
+// reader's sign-in on this device, remembered filters). "Don't count my visits" (stored as 'rejected') switches off the
+// anonymous visit counter (components/Beacon.astro). Any optional script added later MUST ask optionalAllowed() first and load nothing when it says
 // false: "Reject optional" (or no choice yet) means no optional script at all.
 export const CONSENT_KEY = 'aipolicy_cookie_consent';
 
