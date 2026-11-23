@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { guard, readJson, type Deps, type Env } from '../app.js';
 import { hmac, randomToken } from '../crypto.js';
+import { log } from '../core/log.js';
 
 const subscribeSchema = z.object({
   email: z.email().max(254),
@@ -52,7 +53,7 @@ export function subscriptionRoutes(deps: Deps) {
       } catch (e) {
         // A mail outage must not turn into a different answer for this address (or a 500), and the provider's error
         // text can contain the address: log the kind of error only. The person can sign up again; it sends a new link.
-        console.error(`[subscriptions] confirmation mail failed: ${(e as Error).name}`);
+        log('error', 'confirmation mail not sent', { component: 'subscriptions', error: (e as Error).name });
       }
     }
     return c.json({ status: 'pending_confirmation' }, 202);

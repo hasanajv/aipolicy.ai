@@ -313,14 +313,15 @@ describe('WhatsApp Business Cloud API adapter', () => {
   });
   it('maps Meta errors without logging the number, the code or the token', async () => {
     const logged: string[] = [];
-    const orig = console.error; console.error = (...a: unknown[]) => { logged.push(a.join(' ')); };
+    const orig = process.stderr.write.bind(process.stderr);   // structured JSON lines on stderr (core/log.ts)
+    (process.stderr as any).write = (chunk: unknown) => { logged.push(String(chunk)); return true; };
     try {
       const answer = (status: number, body: unknown) => metaSender(meta, (async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch);
       await expect(answer(400, { error: { message: `(#131026) Message undeliverable to 41791234567`, type: 'OAuthException', code: 131026 } })(PHONE, '482913')).rejects.toMatchObject({ kind: 'recipient', code: 131026 });
       await expect(answer(401, { error: { message: 'Error validating access token TEST-TOKEN', code: 190 } })(PHONE, '482913')).rejects.toMatchObject({ kind: 'unavailable', code: 190 });
       await expect(answer(500, 'oops')(PHONE, '482913')).rejects.toMatchObject({ kind: 'unavailable' });
       await expect(metaSender(meta, (async () => { throw new Error('network'); }) as unknown as typeof fetch)(PHONE, '482913')).rejects.toMatchObject({ kind: 'unavailable' });
-    } finally { console.error = orig; }
+    } finally { (process.stderr as any).write = orig; }
     expect(logged.length).toBeGreaterThan(0);
     expect(logged.join('\n')).not.toMatch(/41791234567|482913|TEST-TOKEN/);
   });

@@ -87,7 +87,8 @@ The AI-only benchmark of the inbox study costs AI money and is started deliberat
 | Reset an admin password | `docker compose -f deploy/docker-compose.yml exec api node dist/admin/create-admin.js you@example.org "Your Name"` |
 | Run one automation job now | `docker compose -f deploy/docker-compose.yml exec worker node dist/worker.js <job>` (names: `api/README.md`) |
 
-Settings that `setup.sh` writes to `deploy/.env`: the database address, the domains, the allowed website and app origins, four generated secrets, `CAPTCHA_PROVIDER=none`, the e-mail sender, the AI keys and `OPENAI_MODEL`. Everything else has a default in the code; `api/.env.example` lists every setting with an explanation. Add a line to `deploy/.env` to change one.
+Settings that `setup.sh` writes to `deploy/.env`: the database addresses (`MIGRATION_DATABASE_URL`, the owner you pasted, used
+only for migrations and backups; `DATABASE_URL`, the runtime role `aipolicy_app` the server connects as), the domains, the allowed website and app origins, four generated secrets, `CAPTCHA_PROVIDER=none`, the e-mail sender, the AI keys and `OPENAI_MODEL`. Everything else has a default in the code; `api/.env.example` lists every setting with an explanation. Add a line to `deploy/.env` to change one.
 
 ## What runs by itself (the `worker` container)
 
@@ -123,6 +124,17 @@ Once a month the Hub goes through every jurisdiction (sources, records, verifica
 - **Database connection:** always encrypted. The server checks Supabase's certificate (bundled in `api/certs/`, valid until 2031), so it cannot be tricked into talking to a fake database.
 - **Supabase's public "Data API":** on every start the server switches on row-level security for every table and removes all rights from Supabase's `anon` and `authenticated` roles. Nobody can read or change aipolicy data through Supabase's web API, even with Supabase's public key.
 - **Server firewall:** only SSH and HTTPS are open. The API is reachable only through HTTPS (Caddy, with automatic certificates).
+- **Two database users:** the server, the worker and every command connect as `aipolicy_app`, which may read and write
+  rows but cannot create, change or drop a table, a trigger or a function, cannot switch the activity log's protection off
+  and cannot change or delete activity-log rows. Only migrations (applied automatically at start) and the nightly backup use
+  the owner (`MIGRATION_DATABASE_URL`). `setup.sh` creates the role; `update.sh` moves an older server over once (and keeps
+  the previous `deploy/.env` as `deploy/.env.before-runtime-role`; if the role cannot be set up it puts the old file back).
+  Check it at any time: `docker compose -f deploy/docker-compose.yml run --rm --no-deps -T api node dist/db-roles-cli.js check`
+  (only `ok` / `FAIL` lines). Details: `docs/OPERATIONS.md` §5.4.
+- **Request limits:** per visitor (forms, sign-in, search, lists, downloads), across all visitors together
+  (`RATE_LIMIT_GLOBAL_RPS` 200 per second, `RATE_LIMIT_GLOBAL_BURST` 400, `RATE_LIMIT_GLOBAL_CONCURRENCY` 32 at once; the
+  admin panel its own `RATE_LIMIT_ADMIN_RPS` 30 / `_BURST` 120; `/v1/health` and `/v1/ready` never limited), and at the
+  edge in Caddy (below). Over a limit the answer is 429 "try again in a second".
 - **Secrets:** all live in `deploy/.env`, readable only by root and never committed to GitHub. **Copy that file to a password manager once**: without `REPORT_ENCRYPTION_KEYS` the bias reports in any backup cannot be read, by anyone.
 
 ## Backups and restoring
@@ -136,19 +148,58 @@ In addition Supabase keeps its own daily backups on the Pro plan.
 
 - **See that it ran:** `docker compose -f deploy/docker-compose.yml logs backup --tail=5` shows "backup written" and "hub files copied"; `docker compose -f deploy/docker-compose.yml exec backup ls -lh /backups` lists the files.
 - **Run one now** (do this on the first day):
-  `docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_dump --no-owner --no-privileges -n public -Fc -f /backups/aipolicy-manual.dump "$DATABASE_URL" && ls -lh /backups'`
+  `docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_dump --no-owner --no-privileges -n public -Fc -f /backups/aipolicy-manual.dump "${MIGRATION_DATABASE_URL:-$DATABASE_URL}" && ls -lh /backups'`
   If it stops with "server version mismatch", Supabase runs a newer PostgreSQL than the backup container: change `image: postgres:17` in `deploy/docker-compose.yml` to that version and run `bash deploy/update.sh`.
 - **Copy them off the server.** A backup on the same server does not survive losing the server:
   `docker cp aipolicy-backup-1:/backups ./aipolicy-backups` puts them in a folder you can download with `scp`, or sync to object storage.
 - **Restore the database** (stop the server first, so nothing writes during the restore):
   ```bash
   docker compose -f deploy/docker-compose.yml stop api worker
-  docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_restore --clean --if-exists --no-owner --no-privileges -d "$DATABASE_URL" /backups/aipolicy-YYYY-MM-DD.dump'
+  docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_restore --clean --if-exists --no-owner --no-privileges -d "${MIGRATION_DATABASE_URL:-$DATABASE_URL}" /backups/aipolicy-YYYY-MM-DD.dump'
+  docker compose -f deploy/docker-compose.yml run --rm --no-deps -T api node dist/db-roles-cli.js setup   # the runtime role's rights again (a restore recreates the tables)
   docker compose -f deploy/docker-compose.yml start api worker
   ```
 - **Restore the Hub files:**
   `docker run --rm -v aipolicy_hub_storage:/data -v aipolicy_backups:/backups:ro alpine sh -c 'tar xzf /backups/hub-storage-YYYY-MM-DD.tar.gz -C /data'`
 - **Never tested on a real server:** neither the nightly backup nor a restore has run against Supabase yet. Run a backup by hand on day one, and rehearse a restore into a second (free) Supabase project before relying on it.
+
+## Limits at the edge (Caddy)
+
+`setup.sh` writes these into `deploy/Caddyfile` (stock Caddy, no plugin): a request must send its headers within 10 s and
+its body within 60 s (slow-sending clients cannot hold connections open), headers may be at most 16 KB, a body at most
+11 MB (the largest upload, an ethics document, is 10 MB; the API itself refuses anything else above 64 KB), idle
+connections close after 2 minutes. After changing the Caddyfile: `docker compose -f deploy/docker-compose.yml restart caddy`.
+
+**Optional: a request rate per visitor address in Caddy.** Stock Caddy has no rate limiter; it needs the
+`caddy-ratelimit` module (github.com/mholt/caddy-ratelimit) built in. The API already limits per visitor and globally, so
+this is a second fence for a flood that should not even reach the API. To use it:
+
+1. `deploy/caddy.Dockerfile`:
+   ```dockerfile
+   FROM caddy:2.8-builder AS build
+   RUN xcaddy build --with github.com/mholt/caddy-ratelimit
+   FROM caddy:2.8
+   COPY --from=build /usr/bin/caddy /usr/bin/caddy
+   ```
+   (pin the module to a tagged release or commit you have checked: `--with github.com/mholt/caddy-ratelimit@<version>`).
+2. In `deploy/docker-compose.yml`, service `caddy`: replace `image: caddy:2.8` with `build: { context: ., dockerfile: caddy.Dockerfile }`.
+3. In `deploy/Caddyfile`, add `order rate_limit before reverse_proxy` inside the global `{ … }` block, and inside the
+   `(aipolicy_api)` block, before `reverse_proxy`:
+   ```
+   rate_limit {
+     zone per_visitor {
+       key    {remote_host}
+       events 600
+       window 1m
+     }
+   }
+   ```
+   600 requests a minute per address is ten a second, well above what one person's browser or the app sends (a page
+   fires a handful of requests) and below what a script hammering one address would. The API's own per-visitor
+   limits stay as they are.
+4. `bash deploy/update.sh` (it rebuilds the images). Check: `docker compose -f deploy/docker-compose.yml logs caddy --tail=20`.
+
+Not switched on by default: it adds a build step and a third-party module to the server, which the owner should decide.
 
 ## First-day checks (things that could not be tested before a real server existed)
 

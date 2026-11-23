@@ -25,6 +25,7 @@ export const ORIGINAL_VERSION = '2026-11 v1.0.0';
 
 export { storageRoot } from '../core/storage.js';
 import { storageRoot } from '../core/storage.js';
+import { log, redact } from '../core/log.js';
 
 /**
  * The absolute path of a stored file, or null when the relative path would leave the storage root (.., absolute
@@ -97,7 +98,7 @@ export async function registerOriginals(db: Db, by = 'system', dir = ORIGINAL_DI
     await storeFile(db, { relDir: 'archive/original', filename: o.file, data, kind: o.kind, title: o.title, internal: true, by, period: '2026-11', datasetVersion: ORIGINAL_VERSION }, root);
     out.registered++;
   }
-  if (out.missing.length) console.warn(`[hub archive] original artefacts not found in ${dir}: ${out.missing.join(', ')} (not registered)`);
+  if (out.missing.length) log('warn', 'hub archive: original artefacts not found (not registered)', { component: 'hub-archive', missing: out.missing.length, files: redact(out.missing.join(', '), 200) });
   return out;
 }
 

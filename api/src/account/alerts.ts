@@ -8,6 +8,7 @@ import type { Db } from '../db.js';
 import type { Config } from '../config.js';
 import type { Mailer } from '../mailer.js';
 import { decrypt, hmac } from '../crypto.js';
+import { log } from '../core/log.js';
 
 /** Binds the encrypted address to its account, so it cannot be copied into another row. */
 export const readerEmailAad = (userId: string) => `reader|${userId}|email`;
@@ -97,7 +98,7 @@ export async function sendReaderAlerts(db: Db, mail: Mailer, cfg: Config, limit 
         });
       } catch (e) {
         failed++;   // tried again at the next run; the address is never logged
-        console.error(`[reader-alerts] send failed: ${(e as Error).name}`);
+        log('error', 'reader alert not sent', { component: 'reader-alerts', error: (e as Error).name });
         continue;
       }
       await db.query('INSERT INTO reader_alert_log (user_id, items) VALUES ($1, $2)', [u.id, items]);

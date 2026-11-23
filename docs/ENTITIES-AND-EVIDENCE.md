@@ -224,9 +224,12 @@ Reconciliation: every check passed (902/902 evidence rows, 492/492 sources, 1,03
 ## 8. Not done yet
 
 * No public API or public page reads these tables (Phase 5: profiles, relationship explorer). Relationships with
-  evidence (`rel_relationships`, USES / PROVIDES …) come with M5.1; the deployer/developer roles are mention roles until
-  then. Co-mention is not a relationship.
-* Canonical AI systems (`SYS`) over Register entries: M2.8. Typed links from dataset rows (`entity_id`,
+  evidence (`rel_relationships`, USES / PROVIDES …) exist since M5.1 (23 Nov 2026, docs/INTELLIGENCE.md §9): the Register's
+  `public_body` and `developer` mentions are turned into PROPOSED relationships (entity USES / PROVIDES entry) whose evidence
+  points at the entry's record claim (`ev_claims`) and document (`doc_documents`); a person confirms each. Co-mention is not a
+  relationship. `rel_evidence` references `doc_documents`, `doc_passages` and `ev_claims`.
+* Canonical AI systems over Register entries: built as `algo_canonical_systems` (M2.8, docs/DEDUPLICATION.md §8, admin only);
+  `ent_entities` type `SYS` is still not seeded. Typed links from dataset rows (`entity_id`,
   `authority_entity_id`, …) and `src_sources.publisher_entity` values: filled when each dataset switches (M2.x).
 * Review items live in `ent_match_candidates`; since M1.12 they are also mirrored into the unified review list (`rev_tasks`, `docs/REVIEW-TASKS.md`); decisions stay on the Duplicate review page.
 * Record-level verification dimensions are derived since M1.9 (`docs/VERIFICATION-DIMENSIONS.md`); their public wording is M1.10; the sealed Registry table is not built.

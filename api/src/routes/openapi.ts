@@ -1,0 +1,344 @@
+// M8.4 — the OpenAPI 3.1 description of the public API, served at GET /v1/openapi.json (docs/API.md §2).
+//
+// It cannot drift from the code:
+//   * test/openapi.test.ts reads the composed application's route table and fails when a /v1 or /v2 route is neither
+//     described here nor listed in NOT_DESCRIBED (with its reason), when a described operation has no route, when a bulk
+//     download (account/downloads.ts DOWNLOADS) is described without the reader-account requirement, or the reverse;
+//   * the observatories, their filters (enum vocabularies from each definition.ts), sorts and downloads are GENERATED from
+//     OBSERVATORY_DEFS; the Incident Map and Register filters from the routes' own filter tables; the search parameters
+//     from the route's own zod schema; the data dictionaries from DICTIONARY_DATASETS.
+// Response bodies are described in detail for the API's own infrastructure (errors, datasets, dictionaries, snapshots);
+// the other answers are described as JSON objects with the fields named in each summary (a full schema per endpoint is
+// deferred, docs/API.md §9).
+//
+// WORDING: summaries and descriptions are technical documentation drafted from the code; `info.x-wording` says "draft"
+// until the owner approves the public API documentation (site/src/content/api-docs.json holds the page's wording).
+import { z } from 'zod';
+import { OBSERVATORY_DEFS } from '../modules/datasets/index.js';
+import { publicFields, sortsOf } from '../modules/observatory/public.js';
+import type { ObservatoryDef } from '../modules/observatory/types.js';
+import { DOWNLOADS } from '../account/downloads.js';
+import { DICTIONARY_DATASETS } from './dictionary.js';
+import { ENUM_FILTERS as IM_FILTERS, SORTS as IM_SORTS } from './incidents.js';
+import { ENUM_CODES as AL_CODES, SORTS as AL_SORTS } from './algorithms.js';
+import { querySchema as SEARCH_QUERY } from './search.js';
+import { API_KEY_HEADER } from '../modules/api/keys.js';
+import { deprecationOf } from '../modules/api/deprecations.js';
+
+export const OPENAPI_VERSION = '3.1.0';
+/** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
+export const API_DESCRIPTION_VERSION = '1.0.0';
+
+type Method = 'get' | 'post' | 'put' | 'delete';
+type Schema = Record<string, unknown>;
+interface Param { name: string; in?: 'query' | 'header'; description?: string; schema?: Schema; required?: boolean }
+interface Op {
+  method: Method; path: string; tag: string; summary: string; description?: string;
+  query?: Param[];
+  /** A file or a non-JSON answer: its media type (the bulk downloads add the reader requirement themselves). */
+  produces?: string;
+  body?: Schema;
+  /** A response schema reference (components.schemas) for 200. */
+  returns?: string;
+  /** Not cached publicly / changes data: documented as such. */
+  notes?: string;
+}
+
+const int = (min = 1, max?: number): Schema => ({ type: 'integer', minimum: min, ...(max ? { maximum: max } : {}) });
+const codes = (vals: string[], list = true): Schema => (list ? { type: 'string', description: `One code, or several separated by commas: ${vals.join(', ')}.`, pattern: `^(${vals.join('|')})(,(${vals.join('|')}))*$` } : { type: 'string', enum: vals });
+const q = (name: string, description: string, schema: Schema = { type: 'string' }): Param => ({ name, description, schema });
+const PAGE = q('page', 'Page number, from 1.', int(1));
+const PAGE_SIZE = (max: number) => q('pageSize', `Items per page (at most ${max}).`, int(1, max));
+const COUNTRY_LIST = q('country', 'ISO 3166-1 alpha-2 code, or several separated by commas.', { type: 'string', pattern: '^[A-Za-z]{2,3}(,[A-Za-z]{2,3})*$' });
+const TEXT = q('q', 'Text search (at least 2 characters; accents and capitals are ignored).', { type: 'string', minLength: 2, maxLength: 120 });
+const YEARS = [q('year_from', 'Only records of this year or later.', { type: 'string', pattern: '^\\d{4}$' }), q('year_to', 'Only records of this year or earlier.', { type: 'string', pattern: '^\\d{4}$' })];
+const FACETS = q('facets', '`0` leaves the facet counts out (faster).', { type: 'string', enum: ['0', '1'] });
+
+// ------------------------------------------------------------------ generated: observatories on the shared scaffold
+function observatoryOps(d: ObservatoryDef): Op[] {
+  const tag = d.label;
+  const filters = publicFields(d).filter((f) => f.filter && f.kind === 'enum').map((f) => q(f.name, `${f.label}.`, codes(Object.keys(f.vocab!))));
+  const sorts = Object.keys(sortsOf(d));
+  const listQ = [TEXT, COUNTRY_LIST, ...filters, ...YEARS, q('sort', 'Sort key; a leading "-" sorts in descending order (default -date).', { type: 'string', enum: sorts.flatMap((s) => [s, `-${s}`]) }), PAGE, PAGE_SIZE(100)];
+  const exportQ = listQ.filter((p) => !['sort', 'page', 'pageSize'].includes(p.name));
+  const b = d.apiPath;
+  return [
+    { method: 'get', path: `${b}/meta`, tag, summary: 'Fields, vocabularies with definitions, source types, sorts, live counts, date of the data, wording status.' },
+    { method: 'get', path: `${b}/records`, tag, summary: 'Published records: filters, facets and pagination.', query: listQ, description: 'An unknown filter value is answered with 400 `{error: "invalid", field}`, never with an empty list.' },
+    { method: 'get', path: `${b}/records/{id}`, tag, summary: `One published record by its permanent identifier (${d.prefix}-…), with sources, events, confirmed links and licence of each source.` },
+    { method: 'get', path: `${b}/methodology`, tag, summary: 'Rules, limitations, update policy, licence, citation and codebook.' },
+    { method: 'get', path: `${b}/changes`, tag, summary: 'The public list of changes of published records (50 per page).', query: [PAGE] },
+    { method: 'get', path: `${b}/export.csv`, tag, summary: 'The published records as CSV (filters as /records); two licence columns per record.', query: exportQ, produces: 'text/csv' },
+    { method: 'get', path: `${b}/export.json`, tag, summary: 'The published records as JSON, with licence and citation.', query: exportQ, produces: 'application/json' },
+    { method: 'get', path: `${b}/export.xlsx`, tag, summary: 'The published records as Excel, with a Read me and a Codebook sheet.', query: exportQ, produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+  ];
+}
+
+// ------------------------------------------------------------------ generated: Incident Map and Register filters
+const imFilters = Object.entries(IM_FILTERS).map(([name, f]) => q(name, `Filter (${f.col.replace(/^c\./, '')}).`, codes(Object.keys(f.labels))));
+const imList = [TEXT, COUNTRY_LIST, ...imFilters, q('grade', 'Evidence grade A, B or C (several separated by commas).', { type: 'string', pattern: '^[ABCabc](,[ABCabc])*$' }), ...YEARS];
+const alFilters = Object.entries(AL_CODES).map(([name, m]) => q(name, `Filter (${name}).`, codes(Object.keys(m))));
+const alList = [TEXT, COUNTRY_LIST, ...alFilters, q('source', 'Source register id(s), separated by commas.', { type: 'string' }), q('body', 'Exact public body (accents and capitals ignored).'),
+  q('language', 'Language code(s) of the entry.', { type: 'string', pattern: '^[A-Za-z]{2}(,[A-Za-z]{2})*$' }), ...YEARS,
+  q('withdrawn', 'Entries no longer listed by their source: excluded (default), included, or only those.', { type: 'string', enum: ['exclude', 'include', 'only'] })];
+const DIR = q('dir', 'Sort direction.', { type: 'string', enum: ['asc', 'desc'] });
+
+// ------------------------------------------------------------------ generated: search parameters from the route's schema
+function searchParams(): Param[] {
+  const js = z.toJSONSchema(SEARCH_QUERY, { io: 'input', unrepresentable: 'any' }) as { properties?: Record<string, Schema>; required?: string[] };
+  return Object.entries(js.properties ?? {}).map(([name, schema]) => ({ name, schema, required: (js.required ?? []).includes(name) }));
+}
+
+const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('region', 'Region name.'), q('kind', 'Record class(es), separated by commas.'), q('subtype', 'Record type code(s).'),
+  q('status', 'Status code(s).'), q('sector', 'Sector code.'), q('theme', 'Theme code.'), q('lang', 'Original language (ISO 639-1/2).'), q('grade', 'Best evidence grade at least (A–E).', { type: 'string', pattern: '^[A-E]$' }),
+  q('ai', 'Relation to AI.', { type: 'string', enum: ['ai_specific', 'ai_provisions', 'indirect'] }), q('verification', 'Verification kind.', { type: 'string', enum: ['human', 'automatic'] }),
+  q('outcome', 'Verification outcome(s), or the groups "verified", "unresolved", "not_verified".'), q('implementation', 'Implementation state.'), q('institution', 'Responsible institution (UUID).', { type: 'string', format: 'uuid' }),
+  q('year_published', 'Year of official publication.', { type: 'string', pattern: '^\\d{4}$' }), q('year_adopted', 'Year of adoption.', { type: 'string', pattern: '^\\d{4}$' }), q('year_in_force', 'Year of entry into force.', { type: 'string', pattern: '^\\d{4}$' }),
+  q('in_force_on_or_before', 'In force on or before this day (recorded in-force date and status).', { type: 'string', format: 'date' }), q('since', 'Recorded date on or after.', { type: 'string', format: 'date' }), q('until', 'Recorded date on or before.', { type: 'string', format: 'date' })];
+
+// ------------------------------------------------------------------ the operations
+export function operations(): Op[] {
+  const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
+    al: 'Algorithm Register', gov: 'AI Governance Implementation Observatory', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', hub: 'Intelligence Hub documents', news: 'AIPolicy News',
+    weekly: 'AIPolicy Weekly', acc: 'Reader account (downloads)', ops: 'Operations' };
+  return [
+    // the API itself, datasets, dictionaries, snapshots
+    { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
+    { method: 'get', path: '/v1/datasets', tag: T.meta, summary: 'Every publicly listed dataset with live counts, update policy, version, licence, citation, limitations and links.', returns: 'DatasetList' },
+    { method: 'get', path: '/v1/datasets/{id}', tag: T.meta, summary: 'One listed dataset (404 for planned or internal ones).', returns: 'Dataset' },
+    { method: 'get', path: '/v1/datasets/{id}/snapshots', tag: T.meta, summary: 'Versioned snapshot metadata of a dataset: version, date, record counts, data date, dictionary version, SHA-256 checksum.', returns: 'SnapshotList' },
+    { method: 'get', path: '/v1/datasets/{id}/snapshots/{version}', tag: T.meta, summary: 'The snapshot manifest, byte for byte as hashed (its SHA-256 is the snapshot checksum).', returns: 'SnapshotManifest' },
+    ...DICTIONARY_DATASETS.map((d): Op => ({ method: 'get', path: `${d.api}/dictionary.json`, tag: T.meta, summary: `Data dictionary of the dataset \`${d.dataset}\`: tables, fields, types, definitions and values, from the dataset's own definitions.`, returns: 'Dictionary' })),
+    // coverage, sources, search
+    { method: 'get', path: '/v1/coverage', tag: T.cov, summary: 'Public coverage view: published counts and primary-source coverage per jurisdiction and dataset.' },
+    { method: 'get', path: '/v1/sources', tag: T.cov, summary: 'The central source registry, public fields only (sources of listed datasets).', query: [TEXT, q('dataset', 'Dataset id.'), COUNTRY_LIST, q('category', 'Source category.'), q('access', 'Access kind.'), PAGE] },
+    { method: 'get', path: '/v1/sources/{id}', tag: T.cov, summary: 'One source: publisher, licence and terms, datasets it feeds.' },
+    { method: 'get', path: '/v1/search', tag: T.search, summary: 'Search across the published records of every listed dataset (exact, partial, near spelling), grouped by type.', query: searchParams() },
+    { method: 'get', path: '/v1/search/suggest', tag: T.search, summary: 'Suggestions while typing.', query: [q('q', 'The text typed so far.', { type: 'string', maxLength: 120 })] },
+    // intelligence layer
+    { method: 'get', path: '/v1/intelligence/meta', tag: T.intel, summary: 'Method notes; per database whether and how it is counted (provenance rules).' },
+    { method: 'get', path: '/v1/intelligence/countries', tag: T.intel, summary: 'The jurisdictions in scope by name, with the databases that hold published records for each.' },
+    { method: 'get', path: '/v1/intelligence/countries/{code}', tag: T.intel, summary: 'Profile of a jurisdiction: per database published records, latest update, primary-source coverage, governance observations, missing coverage.' },
+    { method: 'get', path: '/v1/intelligence/compare', tag: T.intel, summary: 'Two to six jurisdictions or sectors side by side (columns by name; never a score or a total).',
+      query: [q('jurisdictions', 'Two to six codes, separated by commas.'), q('sectors', 'Two to six sector codes, separated by commas.'), q('jurisdiction', 'With sectors: limit to one jurisdiction.')] },
+    { method: 'get', path: '/v1/intelligence/sectors', tag: T.intel, summary: 'Sectors by name, published records per database, the table of correspondences.' },
+    { method: 'get', path: '/v1/intelligence/sectors/{code}', tag: T.intel, summary: 'One sector: published records and latest records per database; jurisdictions with records.', query: [q('jurisdiction', 'Limit to one jurisdiction.')] },
+    { method: 'get', path: '/v1/intelligence/trends', tag: T.intel, summary: 'Published records per year and database (a change in coverage is not a change in prevalence).', query: [q('dataset', 'Dataset id.'), q('jurisdiction', 'Jurisdiction code.'), q('sector', 'Sector code.')] },
+    { method: 'get', path: '/v1/intelligence/organisations', tag: T.intel, summary: 'Organisations named by published records, by name.', query: [TEXT, q('type', 'Kind of organisation.'), COUNTRY_LIST, q('role', 'Role in the records.'), q('dataset', 'Dataset id.'), PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/intelligence/organisations/{id}', tag: T.intel, summary: 'One organisation: names used, records per database with roles, confirmed links (404 `merged` with `moved_to`).' },
+    { method: 'get', path: '/v1/intelligence/related/{type}/{id}', tag: T.intel, summary: 'Confirmed cross-database links of one public record (both directions).', description: '`type` is one of im_cases, intel_records, algo_systems, obs_records.' },
+    // Incident Map
+    { method: 'get', path: '/v1/incidents/meta', tag: T.im, summary: 'Vocabularies, status groups, field labels, counts and date of the data.' },
+    { method: 'get', path: '/v1/incidents/dashboard', tag: T.im, summary: 'Figures of the map page (published cases only).' },
+    { method: 'get', path: '/v1/incidents/map', tag: T.im, summary: 'Published cases with coordinates or country, for the map.' },
+    { method: 'get', path: '/v1/incidents/timeline', tag: T.im, summary: 'Cases by date of the key ruling, decision or report.', query: [q('n', 'Number of cases.', int(1)), q('events', '`1` adds the dated events.'), q('from', 'From (year or date).'), q('to', 'To (year or date).')] },
+    { method: 'get', path: '/v1/incidents/cases', tag: T.im, summary: 'Published cases: filters, facets, sorting and pagination.', query: [...imList, q('sort', 'Sort key (default: relevance with a text search, else date).', { type: 'string', enum: ['relevance', ...Object.keys(IM_SORTS)] }), DIR, FACETS, PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/incidents/cases/{id}', tag: T.im, summary: 'One published case (IM-…) with its sources and timeline.' },
+    { method: 'get', path: '/v1/incidents/changes', tag: T.im, summary: 'Changes of published cases (added, updated, corrected, withdrawn).', query: [PAGE, q('type', 'Kind of change.'), q('month', 'Month (YYYY-MM).'), q('baseline', '`1` includes the initial publication.')] },
+    { method: 'get', path: '/v1/incidents/methodology', tag: T.im, summary: 'Inclusion rules, wording rules, limitations, licence, citation and codebook.' },
+    { method: 'get', path: '/v1/incidents/export.csv', tag: T.im, summary: 'Published cases as CSV (filters as /cases).', query: imList, produces: 'text/csv' },
+    { method: 'get', path: '/v1/incidents/dataset', tag: T.im, summary: 'The Incident Map workbook (Excel: Read me, Cases, Sources, Codebook).', produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    // Law & Standards (Intelligence Hub)
+    { method: 'get', path: '/v1/intel/meta', tag: T.law, summary: 'Vocabularies (classes, types, statuses, sectors, themes), counts, licence and citation.' },
+    { method: 'get', path: '/v1/intel/methodology', tag: T.law, summary: 'Methodology, evidence grades, verification outcomes, licence and citation.' },
+    { method: 'get', path: '/v1/intel/overview', tag: T.law, summary: 'Overview figures of the published records.' },
+    { method: 'get', path: '/v1/intel/highlights', tag: T.law, summary: 'Recent published records and developments.' },
+    { method: 'get', path: '/v1/intel/stats', tag: T.law, summary: 'Counts of published records by class, status and jurisdiction.' },
+    { method: 'get', path: '/v1/intel/dashboard', tag: T.law, summary: 'Figures of the Law & Standards page.' },
+    { method: 'get', path: '/v1/intel/map-metrics', tag: T.law, summary: 'Per-jurisdiction figures for the map.' },
+    { method: 'get', path: '/v1/intel/countries', tag: T.law, summary: 'Jurisdictions with published records.' },
+    { method: 'get', path: '/v1/intel/countries/{slug}', tag: T.law, summary: 'Profile of one jurisdiction: records, institutions, developments.' },
+    { method: 'get', path: '/v1/intel/countries/{slug}/at', tag: T.law, summary: 'The jurisdiction\'s instruments as recorded on a given date.', query: [q('date', 'The day (YYYY-MM-DD).', { type: 'string', format: 'date' })] },
+    { method: 'get', path: '/v1/intel/records', tag: T.law, summary: 'Published records: filters, sorting and pagination.', query: [...intelRecordQ, q('sort', 'Sort key.'), PAGE, PAGE_SIZE(50)] },
+    { method: 'get', path: '/v1/intel/records/{id}', tag: T.law, summary: 'One published record (UUID) with evidence, verification and implementation.' },
+    { method: 'get', path: '/v1/intel/records/{id}/timeline', tag: T.law, summary: 'The legal timeline of a record (versions and dated events).' },
+    { method: 'get', path: '/v1/intel/records/{id}/diff', tag: T.law, summary: 'Differences between two stored versions of a record\'s official text.', query: [q('document', 'Document id.'), q('from', 'Earlier version.'), q('to', 'Later version.')] },
+    { method: 'get', path: '/v1/intel/institutions', tag: T.law, summary: 'Published institutions (regulators, authorities, bodies).', query: [COUNTRY_LIST, q('type', 'Institution type.'), TEXT, q('region', 'Region name.')] },
+    { method: 'get', path: '/v1/intel/institutions/{id}', tag: T.law, summary: 'One published institution with the records it issued.' },
+    { method: 'get', path: '/v1/intel/institutions/{id}/timeline', tag: T.law, summary: 'The timeline of an institution.' },
+    { method: 'get', path: '/v1/intel/developments', tag: T.law, summary: 'Dated developments.', query: [COUNTRY_LIST, q('group', 'Country group.'), q('region', 'Region.'), q('category', 'Category.'), q('sector', 'Sector.'), q('institution', 'Institution (UUID).'), q('since', 'From (date).'), q('until', 'To (date).'), TEXT, q('verified', '`1`: verified only.'), q('limit', 'Number of items.', int(1)), PAGE] },
+    { method: 'get', path: '/v1/intel/calendar', tag: T.law, summary: 'Dates ahead and behind (entry into force, applicability, deadlines).', query: [q('from', 'From (date).'), q('to', 'To (date).'), COUNTRY_LIST] },
+    { method: 'get', path: '/v1/intel/implementation', tag: T.law, summary: 'Milestones, implementation updates and targets of instruments.', query: [COUNTRY_LIST] },
+    { method: 'get', path: '/v1/intel/international', tag: T.law, summary: 'International and supranational instruments.' },
+    { method: 'get', path: '/v1/intel/sectors', tag: T.law, summary: 'Published records per sector.' },
+    { method: 'get', path: '/v1/intel/sectors/{code}', tag: T.law, summary: 'Published records of one sector.' },
+    { method: 'get', path: '/v1/intel/compare', tag: T.law, summary: 'Jurisdictions or groups side by side.', query: [q('countries', 'Codes separated by commas.'), q('groups', 'Group codes separated by commas.')] },
+    { method: 'get', path: '/v1/intel/changes', tag: T.law, summary: 'Recent changes of published records.' },
+    { method: 'get', path: '/v1/intel/convergence', tag: T.law, summary: 'Shared instruments and frameworks across jurisdictions (counts only).' },
+    { method: 'get', path: '/v1/intel/trends', tag: T.law, summary: 'Published records per year.' },
+    { method: 'get', path: '/v1/intel/graph', tag: T.law, summary: 'Records, institutions and their recorded relations as a graph.', query: [COUNTRY_LIST] },
+    { method: 'get', path: '/v1/intel/search', tag: T.law, summary: 'Search in published records and institutions.', query: [TEXT, q('length', 'Number of results.', int(1)), COUNTRY_LIST, q('kind', 'Record class.'), q('sector', 'Sector code.')] },
+    { method: 'post', path: '/v1/intel/reports', tag: T.law, summary: 'A filtered report of published records (JSON or Word).', produces: 'application/json',
+      body: { type: 'object', additionalProperties: false, properties: { title: { type: 'string', maxLength: 200 }, countries: { type: 'array', items: { type: 'string' }, maxItems: 60 }, groups: { type: 'array', items: { type: 'string' }, maxItems: 8 },
+        sectors: { type: 'array', items: { type: 'string' }, maxItems: 8 }, kinds: { type: 'array', items: { type: 'string' }, maxItems: 8 }, from: { type: 'string', maxLength: 10 }, to: { type: 'string', maxLength: 10 }, format: { type: 'string', enum: ['json', 'docx'] } } } },
+    { method: 'get', path: '/v1/intel/export.csv', tag: T.law, summary: 'Published records as CSV (filters as /records), with citation and methodology lines below the table.', query: intelRecordQ, produces: 'text/csv' },
+    { method: 'get', path: '/v1/intel/export.json', tag: T.law, summary: 'Published records as JSON with licence and citation (filters as /records).', query: intelRecordQ, produces: 'application/json' },
+    { method: 'get', path: '/v1/intel/briefings', tag: T.law, summary: 'The latest published briefing (global or one country).', query: [q('country', 'Country code.')] },
+    { method: 'get', path: '/v1/intel/dataset', tag: T.law, summary: 'The latest public monthly dataset: version, date, files, citation.' },
+    { method: 'get', path: '/v1/intel/dataset/download', tag: T.law, summary: 'Download the public monthly dataset (Excel workbook, or one table as CSV).', query: [q('format', 'xlsx (default) or csv.', { type: 'string', enum: ['xlsx', 'csv'] }), q('table', 'With csv: the table.'), q('period', 'A published period (YYYY-MM); default the latest.')], produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    // Algorithm Register
+    { method: 'get', path: '/v1/algorithms/meta', tag: T.al, summary: 'Vocabularies, field labels, counts, version and date of the data.' },
+    { method: 'get', path: '/v1/algorithms/dashboard', tag: T.al, summary: 'Figures of the Register page.', query: [q('kind', 'Kind of record.')] },
+    { method: 'get', path: '/v1/algorithms/map', tag: T.al, summary: 'Entries per jurisdiction for the map.', query: [q('kind', 'Kind of record.')] },
+    { method: 'get', path: '/v1/algorithms/systems', tag: T.al, summary: 'Register entries: filters, facets, sorting and pagination.', query: [...alList, q('sort', 'Sort key.', { type: 'string', enum: ['relevance', ...Object.keys(AL_SORTS)] }), DIR, FACETS, PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/algorithms/systems/{id}', tag: T.al, summary: 'One Register entry with its source fields and provenance.' },
+    { method: 'get', path: '/v1/algorithms/countries', tag: T.al, summary: 'Jurisdictions with entries.' },
+    { method: 'get', path: '/v1/algorithms/countries/{code}', tag: T.al, summary: 'Entries and sources of one jurisdiction.' },
+    { method: 'get', path: '/v1/algorithms/sources', tag: T.al, summary: 'The source registers with their licences.' },
+    { method: 'get', path: '/v1/algorithms/sources/{id}', tag: T.al, summary: 'One source register.' },
+    { method: 'get', path: '/v1/algorithms/landscape', tag: T.al, summary: 'Entries by policy area, function and technology (counts).' },
+    { method: 'get', path: '/v1/algorithms/coverage', tag: T.al, summary: 'Which jurisdictions have a source register, and what each holds.' },
+    { method: 'get', path: '/v1/algorithms/changes', tag: T.al, summary: 'Changes between monthly snapshots.', query: [q('type', 'Kind of change.'), COUNTRY_LIST, q('snapshot', 'Snapshot id.'), PAGE] },
+    { method: 'get', path: '/v1/algorithms/methodology', tag: T.al, summary: 'Data specification, codebook, limitations, licence and citation.' },
+    { method: 'get', path: '/v1/algorithms/export.csv', tag: T.al, summary: 'Register entries as CSV (filters as /systems).', query: alList, produces: 'text/csv' },
+    { method: 'get', path: '/v1/algorithms/dataset', tag: T.al, summary: 'The Register workbook (Excel).', produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    // observatories (generated)
+    ...OBSERVATORY_DEFS.flatMap(observatoryOps),
+    // Governance Implementation
+    { method: 'get', path: '/v1/governance-implementation/meta', tag: T.gov, summary: 'Dimensions, layers, value statuses, counts, licence and citation (never a score).' },
+    { method: 'get', path: '/v1/governance-implementation/indicators', tag: T.gov, summary: 'The codebook (draft and approved indicators, each labelled; no values).', query: [q('dimension', 'Dimension id.'), q('layer', 'Layer.'), q('status', 'draft or approved.')] },
+    { method: 'get', path: '/v1/governance-implementation/indicators/{id}', tag: T.gov, summary: 'One indicator, its versions and decisions, and its public observations.' },
+    { method: 'get', path: '/v1/governance-implementation/jurisdictions', tag: T.gov, summary: 'Jurisdictions with public observations, by name.' },
+    { method: 'get', path: '/v1/governance-implementation/jurisdictions/{code}', tag: T.gov, summary: 'Public observations of one jurisdiction for the approved indicators (or "not collected").' },
+    ...(['codebook', 'observations'] as const).flatMap((t) => ([['csv', 'text/csv'], ['json', 'application/json'], ['xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']] as const).map(([f, mt]): Op => (
+      { method: 'get', path: `/v1/governance-implementation/${t}.${f}`, tag: T.gov, summary: t === 'codebook' ? `The codebook as ${f.toUpperCase()}.` : `The public observations as ${f.toUpperCase()} (two licence columns).`, produces: mt }))),
+    // Bias Registry (aggregates only)
+    { method: 'get', path: '/v1/registry/stats', tag: T.reg, summary: 'Aggregate statistics of the reports that qualify for publication (withheld below the public threshold). Never a report.' },
+    { method: 'get', path: '/v1/registry/pulse', tag: T.reg, summary: 'The monthly pulse of the Registry (aggregates only).' },
+    // Research Library and instrument
+    { method: 'get', path: '/v1/research/meta', tag: T.lib, summary: 'Vocabularies of the Research Library.' },
+    { method: 'get', path: '/v1/research/outputs', tag: T.lib, summary: 'Published research outputs.', query: [q('kind', 'Kind of output.'), q('topic', 'Topic.'), COUNTRY_LIST, q('year', 'Year.'), q('institution', 'Institution.'), TEXT, q('limit', 'Items per page.', int(1)), PAGE] },
+    { method: 'get', path: '/v1/research/outputs/{slug}', tag: T.lib, summary: 'One research output.' },
+    { method: 'get', path: '/v1/research/codebook', tag: T.lib, summary: 'The Bias Registry instrument: questions, option codes, value labels and export columns.' },
+    // Intelligence Hub documents
+    { method: 'get', path: '/v1/hub/documents', tag: T.hub, summary: 'Published Hub documents.', query: [q('jurisdiction', 'Jurisdiction.'), q('type', 'Document type.'), q('stage', 'Stage.'), TEXT, PAGE] },
+    { method: 'get', path: '/v1/hub/countries', tag: T.hub, summary: 'Jurisdictions with Hub documents.' },
+    { method: 'get', path: '/v1/hub/countries/{code}', tag: T.hub, summary: 'Hub documents of one jurisdiction.' },
+    { method: 'get', path: '/v1/hub/stats', tag: T.hub, summary: 'Counts of Hub documents.' },
+    // News and Weekly (published editions only)
+    { method: 'get', path: '/v1/news/front', tag: T.news, summary: 'The News front page (published articles only).' },
+    { method: 'get', path: '/v1/news', tag: T.news, summary: 'Published articles: filters and pagination.', query: [q('category', 'Category.'), q('tag', 'Tag.'), q('region', 'Region.'), COUNTRY_LIST, q('jurisdiction', 'Jurisdiction.'), q('from', 'From (date).'), q('to', 'To (date).'), TEXT, q('before', 'Cursor: published before.'), q('sort', 'date or relevance.', { type: 'string', enum: ['date', 'relevance'] }), q('limit', 'Items per page.', int(1)), PAGE] },
+    { method: 'get', path: '/v1/news/article/{slug}', tag: T.news, summary: 'One published article with sources and corrections.' },
+    { method: 'get', path: '/v1/news/all', tag: T.news, summary: 'Every published article (short form).' },
+    { method: 'get', path: '/v1/news/meta', tag: T.news, summary: 'Categories, tags, regions and countries with published articles.' },
+    { method: 'get', path: '/v1/news/briefing', tag: T.news, summary: 'The Daily Briefing of a day.', query: [q('day', 'The day (YYYY-MM-DD).', { type: 'string', format: 'date' })] },
+    { method: 'get', path: '/v1/news/briefings', tag: T.news, summary: 'Recent Daily Briefings.' },
+    { method: 'get', path: '/v1/news/sitemap.xml', tag: T.news, summary: 'News sitemap (last 48 hours).', produces: 'application/xml' },
+    { method: 'get', path: '/v1/news/feed.xml', tag: T.news, summary: 'RSS feed of published articles.', query: [q('category', 'Category.')], produces: 'application/rss+xml' },
+    { method: 'get', path: '/v1/news/images/{sha}/{file}', tag: T.news, summary: 'An approved article image (AVIF, WebP or JPEG).', produces: 'image/*' },
+    { method: 'get', path: '/v1/news/{id}', tag: T.news, summary: 'One published article by id.' },
+    { method: 'get', path: '/v1/newsletter/editions', tag: T.weekly, summary: 'Published editions of AIPolicy Weekly.' },
+    { method: 'get', path: '/v1/newsletter/editions/{file}', tag: T.weekly, summary: 'One published edition (web edition).', produces: 'text/html' },
+    // reader account: what a client needs for the bulk downloads
+    { method: 'post', path: '/v1/account/login', tag: T.acc, summary: 'Ask for a sign-in link by e-mail (free reader account; needed for bulk downloads).', body: { type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' }, captchaToken: { type: 'string' } } } },
+    { method: 'post', path: '/v1/account/session', tag: T.acc, summary: 'Exchange the token of the sign-in link for a session token (sent as `Authorization: Bearer …`).', body: { type: 'object', required: ['token'], properties: { token: { type: 'string' } } } },
+    { method: 'post', path: '/v1/account/download-ticket', tag: T.acc, summary: 'A two-minute ticket address for one bulk download (for a plain link that cannot send a header).', body: { type: 'object', required: ['path'], properties: { path: { type: 'string', description: 'The download path with its query.' } } }, notes: 'reader' },
+    // operations
+    { method: 'get', path: '/v1/health', tag: T.ops, summary: 'Liveness, including the database (for the Docker health check).' },
+    { method: 'get', path: '/v1/ready', tag: T.ops, summary: 'Readiness: database, migrations current, worker heartbeat — each "ok" or "fail"; 200 or 503 (for an uptime monitor).' },
+  ];
+}
+
+/** Routes of /v1 and /v2 that are deliberately NOT part of the open research API, with the reason (checked by the test). */
+export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
+  { route: /^(POST|DELETE) \/v1\/reports(\/|$)|^POST \/v2\/reports$/, reason: 'Bias Registry intake: confidential reports from the site\'s form, never data of the API.' },
+  { route: /^POST \/v1\/(subscriptions|contact)(\/|$)/, reason: 'Site forms (subscriptions, contact).' },
+  { route: /^POST \/v1\/collect$/, reason: 'The site\'s own cookie-free page-view counter.' },
+  { route: /^(GET|POST) \/v1\/experiments(\/|$)/, reason: 'Research Lab study participation (consent flows of the site and the app).' },
+  { route: /^(GET|POST|PUT|DELETE) \/v1\/account\/(?!login$|session$|download-ticket$)/, reason: 'The reader\'s own account (personal data, saved items, alerts): the site\'s and the app\'s, not the data API.' },
+  { route: /^(GET|POST) \/v1\/newsletter\/(preferences|mail-events)$/, reason: 'Subscriber preferences (by a personal token) and the mail provider\'s event hook.' },
+  { route: /^(GET|POST) \/v1\/news\/push\//, reason: 'Browser push sign-up of the site and the app.' },
+  { route: /^POST \/v1\/intel\/ask$/, reason: '"Ask aipolicy" is in build and AI is switched off.' },
+  { route: /^GET \/v1\/research\/export\.csv$/, reason: 'Registry research export: only with a token issued by staff (k-anonymous, per purpose); not open.' },
+];
+
+export const toHonoPathPattern = (p: string) => p.replace(/\{([A-Za-z_]+)\}/g, ':$1');
+
+function errorResponses(): Record<string, unknown> {
+  return {
+    400: { $ref: '#/components/responses/Invalid' }, 401: { $ref: '#/components/responses/Unauthorized' }, 404: { $ref: '#/components/responses/NotFound' },
+    429: { $ref: '#/components/responses/RateLimited' }, 500: { $ref: '#/components/responses/ServerError' },
+  };
+}
+
+/** The full OpenAPI document. `serverUrl` is the public address of the API (the request's origin). */
+export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<string, unknown> {
+  const paths: Record<string, Record<string, unknown>> = {};
+  const seen = new Set<string>();
+  for (const op of operations()) {
+    const id = `${op.method} ${op.path}`;
+    if (seen.has(id)) throw new Error(`openapi: duplicate operation ${id}`);
+    seen.add(id);
+    const hono = toHonoPathPattern(op.path);
+    const download = op.method === 'get' && !!DOWNLOADS[op.path];
+    const pathParams = [...op.path.matchAll(/\{([A-Za-z_]+)\}/g)].map((m) => ({ name: m[1], in: 'path', required: true, schema: { type: 'string' } }));
+    const query = (op.query ?? []).map((p) => ({ name: p.name, in: p.in ?? 'query', required: !!p.required, ...(p.description ? { description: p.description } : {}), schema: p.schema ?? { type: 'string' } }));
+    const media = op.produces ?? 'application/json';
+    const ok = op.returns ? { content: { 'application/json': { schema: { $ref: `#/components/schemas/${op.returns}` } } } }
+      : { content: { [media]: { schema: media.startsWith('application/json') ? { type: 'object' } : { type: 'string', ...(/xlsx|sheet|image/.test(media) ? { contentMediaType: media, contentEncoding: 'binary' } : {}) } } } };
+    const operationId = `${op.method}_${hono.replace(/^\/v[12]\//, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/_+$/, '')}`;
+    const dep = deprecationOf(op.method.toUpperCase(), hono);
+    (paths[op.path] ??= {})[op.method] = {
+      operationId, tags: [op.tag], summary: op.summary, ...(op.description ? { description: op.description } : {}),
+      ...(dep ? { deprecated: true, 'x-deprecation': { announced: dep.announced, sunset: dep.sunset, replacement: dep.replacement ?? null, note: dep.note } } : {}),
+      parameters: [...pathParams, ...query],
+      ...(op.body ? { requestBody: { required: true, content: { 'application/json': { schema: op.body } } } } : {}),
+      responses: { 200: { description: 'OK', ...ok }, ...errorResponses() },
+      security: download || op.notes === 'reader' ? [{ readerSession: [] }, ...(download ? [{ downloadTicket: [] }] : [])] : [{}, { apiKey: [] }],
+      ...(download ? { 'x-bulk-download': true } : {}),
+    };
+  }
+  const tags = [...new Set(operations().map((o) => o.tag))].map((name) => ({ name }));
+  return {
+    openapi: OPENAPI_VERSION,
+    info: {
+      title: 'aipolicy public API', version: API_DESCRIPTION_VERSION, 'x-wording': 'draft',
+      description: 'Read-only access to the published records of the aipolicy datasets and observatories (in development). Anonymous access needs no key. Bulk downloads need a free reader account. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
+      license: { name: 'CC BY 4.0 for aipolicy\'s own work; third-party content keeps its source\'s terms (see each dataset\'s licence)', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    },
+    jsonSchemaDialect: 'https://spec.openapis.org/oas/3.1/dialect/base',
+    servers: [{ url: serverUrl }],
+    tags,
+    paths,
+    components: {
+      securitySchemes: {
+        apiKey: { type: 'apiKey', in: 'header', name: API_KEY_HEADER, description: 'Optional. Issued by aipolicy for high-volume or restricted use; per-key rate limits. An unknown, revoked or expired key is refused (401 invalid_api_key).' },
+        readerSession: { type: 'http', scheme: 'bearer', description: 'Session token of a free reader account (POST /v1/account/login, then /v1/account/session).' },
+        downloadTicket: { type: 'apiKey', in: 'query', name: 'ticket', description: 'A two-minute ticket for exactly one download address (POST /v1/account/download-ticket).' },
+      },
+      responses: {
+        Invalid: { description: 'Invalid request (e.g. an unknown filter value: `{error: "invalid", field}`).', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+        Unauthorized: { description: 'A bulk download without a reader session or ticket (`sign_in_required`), or an invalid API key (`invalid_api_key`).', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+        NotFound: { description: 'Not found, not published, or the dataset is not listed.', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+        RateLimited: { description: 'Too many requests (per client, or per API key).', headers: { 'Retry-After': { schema: { type: 'integer' } } }, content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+        ServerError: { description: 'Server error.', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+      },
+      schemas: {
+        Error: { type: 'object', required: ['error'], properties: { error: { type: 'string' }, field: { type: 'string' }, limit: { type: 'string' } } },
+        Licence: { type: ['object', 'null'], properties: { id: { type: 'string' }, name: { type: ['string', 'null'] }, url: { type: ['string', 'null'] }, scope: { type: ['string', 'null'] } } },
+        Citation: { type: ['object', 'null'], properties: { text: { type: 'string' }, version: { type: ['string', 'null'] }, data_as_of: { type: ['string', 'null'] }, accessed: { type: 'string' } } },
+        Dataset: { type: 'object', required: ['id', 'name', 'status'], properties: {
+          id: { type: 'string', description: 'Stable identifier of the dataset.' }, number: { type: ['integer', 'null'] }, name: { type: 'string' }, short_name: { type: ['string', 'null'] }, kind: { type: 'string' },
+          status: { type: 'string' }, aggregate_only: { type: 'boolean' }, description: { type: ['string', 'null'] }, coverage: { type: ['string', 'null'] },
+          update: { type: 'object', properties: { frequency: { type: ['string', 'null'] }, policy: { type: ['string', 'null'] }, next_update: { type: ['string', 'null'] } } },
+          version: { type: ['string', 'null'] }, data_as_of: { type: ['string', 'null'] }, records: { type: ['object', 'null'], additionalProperties: { type: ['integer', 'null'] } }, record_unit: { type: ['string', 'null'] },
+          counted_at: { type: 'string' }, licence: { $ref: '#/components/schemas/Licence' }, citation: { $ref: '#/components/schemas/Citation' }, limitations: { type: 'array', items: { type: 'string' } },
+          methodology_url: { type: ['string', 'null'] }, page_url: { type: ['string', 'null'] }, api_url: { type: ['string', 'null'] } } },
+        DatasetList: { type: 'object', required: ['items', 'total'], properties: { items: { type: 'array', items: { $ref: '#/components/schemas/Dataset' } }, total: { type: 'integer' } } },
+        DictionaryField: { type: 'object', required: ['name', 'label', 'type', 'description'], properties: { name: { type: 'string' }, label: { type: 'string' }, type: { type: 'string', enum: ['string', 'integer', 'number', 'boolean', 'array'] },
+          format: { type: 'string', description: 'uri, date, date-time, partial-date (YYYY, YYYY-MM or YYYY-MM-DD), list (values separated by "; " in CSV), country-code, currency-code.' },
+          description: { type: ['string', 'null'], description: 'The definition from the dataset\'s own codebook or definition; null where none exists.' },
+          values: { type: 'array', items: { type: 'object', properties: { code: { type: 'string' }, label: { type: 'string' }, definition: { type: ['string', 'null'] } } } } } },
+        Dictionary: { type: 'object', required: ['dataset', 'dictionary_version', 'tables'], properties: { dataset: { type: 'string' }, name: { type: 'string' }, dictionary_version: { type: 'string' }, licence: { $ref: '#/components/schemas/Licence' },
+          tables: { type: 'array', items: { type: 'object', properties: { name: { type: 'string' }, label: { type: 'string' }, downloads: { type: 'array', items: { type: 'string' } }, fields: { type: 'array', items: { $ref: '#/components/schemas/DictionaryField' } } } } } } },
+        Snapshot: { type: 'object', required: ['version', 'created_at', 'checksum'], properties: { version: { type: 'string', description: 'Stable: the UTC day, with ".2", ".3" … for a later snapshot the same day.' }, created_at: { type: 'string', format: 'date-time' },
+          data_as_of: { type: ['string', 'null'] }, row_counts: { type: 'object', additionalProperties: { type: ['integer', 'null'] } }, dictionary_version: { type: ['string', 'null'] },
+          checksum: { type: 'string', pattern: '^sha256:[0-9a-f]{64}$' }, files: { type: 'array', items: { type: 'object', properties: { name: { type: 'string' }, bytes: { type: 'integer' }, sha256: { type: 'string' }, format: { type: 'string' } } } }, manifest_url: { type: 'string' } } },
+        SnapshotList: { type: 'object', required: ['dataset', 'items'], properties: { dataset: { type: 'string' }, items: { type: 'array', items: { $ref: '#/components/schemas/Snapshot' } } } },
+        SnapshotManifest: { type: 'object', properties: { dataset: { type: 'string' }, name: { type: 'string' }, version: { type: 'string' }, created_at: { type: 'string' }, counts: { type: 'object' }, data_as_of: { type: ['string', 'null'] },
+          dictionary_version: { type: ['string', 'null'] }, licence: { type: ['string', 'null'] }, record_unit: { type: ['string', 'null'] },
+          records: { type: ['array', 'null'], description: 'Every published record: [identifier, time of its latest public change], sorted by identifier. null for an aggregate-only dataset.', items: { type: 'array', prefixItems: [{ type: 'string' }, { type: ['string', 'null'] }] } } } },
+      },
+    },
+  };
+}

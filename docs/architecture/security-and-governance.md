@@ -98,9 +98,11 @@ table itself is chained (no second table, no union view):
 - **What it cannot stop, stated plainly:** the database owner or a superuser (on Supabase also the platform) can
   disable the triggers, rewrite rows and recompute every later hash and the head; the database alone then cannot
   tell. The anchors reveal it, **provided copies are kept off the server** (the monthly off-server copy of the Hub
-  files; `docs/LAUNCH-CHECKLIST.md`). On Supabase the API connects as the role that owns the tables (it runs the
-  migrations), so it could technically drop the trigger; splitting a migration role from a runtime role with only
-  INSERT/SELECT is a later hardening step. A keyed HMAC (`AUDIT_CHAIN_KEY`) was considered and not used: the trigger
+  files; `docs/LAUNCH-CHECKLIST.md`). **Since the follow-up of 23 Nov 2026 the API and the worker no longer connect as
+  the owner:** migrations run through `MIGRATION_DATABASE_URL` (the owner), the application as the runtime role
+  `aipolicy_app`, which has only `SELECT, INSERT` on `admin_audit` (and the other append-only tables), owns nothing and
+  therefore cannot drop or disable the trigger, update or delete entries, or truncate the table (`api/src/db-roles.ts`;
+  `docs/OPERATIONS.md` §5.6). The owner and the platform still can; the anchors remain the check against them. A keyed HMAC (`AUDIT_CHAIN_KEY`) was considered and not used: the trigger
   computes the hash inside the database, where a key would be visible to the same people it should guard against.
 - **Events recorded** (brief §14.8): sign-ins, **failed sign-ins** (wrong password, wrong code, wrong recovery code,
   locked account; unknown addresses without the typed address), sign-outs, session ends, recovery-code use and
@@ -118,11 +120,12 @@ table itself is chained (no second table, no union view):
 
 | Kind | Where today | Target |
 |---|---|---|
-| Bootstrap (`DATABASE_URL`, `HASH_SECRET`, `REPORT_ENCRYPTION_KEYS`, `STAFF_TOTP_KEYS` since M1.3, `CONFIG_SECRETS_KEY` since M6.7) | `deploy/.env` (root-only; `setup.sh` generates `STAFF_TOTP_KEYS` and `CONFIG_SECRETS_KEY`, `update.sh` adds them to an older `.env`) | stay in env; add `READER_CONTACT_KEY`; rotation documented in `api/.env.example` |
+| Bootstrap (`DATABASE_URL` — the runtime role —, `MIGRATION_DATABASE_URL` — the owner, since the follow-up of 23 Nov 2026 —, `HASH_SECRET`, `REPORT_ENCRYPTION_KEYS`, `STAFF_TOTP_KEYS` since M1.3, `CONFIG_SECRETS_KEY` since M6.7) | `deploy/.env` (root-only; `setup.sh` generates `STAFF_TOTP_KEYS` and `CONFIG_SECRETS_KEY`, `update.sh` adds them to an older `.env`) | stay in env; add `READER_CONTACT_KEY`; rotation documented in `api/.env.example` |
 | AI keys, SMTP URL, WhatsApp token, VAPID private key, Turnstile secret, free data-portal keys, research export token | env (authoritative); **since M6.7 optionally `cfg_secrets`** | done (M6.7, migration 091): AES-256-GCM with `CONFIG_SECRETS_KEY` (versioned, must differ from the report and two-step keys; AAD binds each ciphertext to its name); write-only in the admin, shown as "set / not set · set by · date · key version · environment override" (no last characters); Super Administrators only; every set/clear/re-encryption in `cfg_history` (no values) and `admin_audit`; writes refused without the key; rotation by "Re-encrypt with the current key" or `npm run config:rekey-secrets`; env wins over a stored value. Open: no consumer reads a stored secret yet (each switches to `resolveSecret()` separately; AI stays paused) |
 | Stray script `api/tok.mts` | **gone** (checked 23 Nov 2026, M8.9: the file no longer exists and nothing references it) | — |
 | Secret scanning | **done (M8.9):** `npm run check:secrets` (`api/scripts/check-secrets.mjs`) on every CI run and in the suite; 1,630 files clean on 23 Nov 2026 | — |
-| Key rotation | **drill done (M8.9, 23 Nov 2026, on a copy):** STAFF_TOTP_KEYS and CONFIG_SECRETS_KEY rotate fully (add version, run the rekey command, remove the old version); REPORT_ENCRYPTION_KEYS can add a version but has no re-encryption command, so old versions stay (`docs/OPERATIONS.md` §6) | report-key re-encryption command |
+| Key rotation | **drill done (M8.9, 23 Nov 2026, on a copy):** STAFF_TOTP_KEYS and CONFIG_SECRETS_KEY rotate fully (add version, run the rekey command, remove the old version); **REPORT_ENCRYPTION_KEYS too since the follow-up of 23 Nov 2026**: `npm run registry:rekey-reports` (`--dry-run`, run, `--verify`) re-encrypts every column sealed with the report keys — the six report text fields, messages, coding summaries, event texts, reader e-mail addresses and phone numbers, pending sign-in links, legacy two-step secrets — idempotent, resumable, safe next to the running app; drilled on a copy (`docs/OPERATIONS.md` §6.1) | — |
+| Database users | **since the follow-up of 23 Nov 2026:** owner (`MIGRATION_DATABASE_URL`) for migrations and backups only; runtime role `aipolicy_app` (`DATABASE_URL`) for the API, worker and commands — rows only, no DDL, append-only tables insert-only; created by `deploy/setup.sh`, an older server moved by `deploy/update.sh` (`docs/OPERATIONS.md` §5.6) | first run on Supabase |
 
 Never in the repository, never in chat (standing rule). Backups contain ciphertexts only; keys are kept separately
 (owner's password manager, `docs/LAUNCH-CHECKLIST.md` step 3.7).
@@ -190,8 +193,9 @@ newsletters never include confidential records (exists for Weekly); no protected
 | Public data integrity | AI hallucination, poisoned sources, prompt injection | quotes verified in code, model has no tools, passages as data, injection flagged (`intel-verify.md`), review before publish | verification dimensions, change review, source trust step |
 | Crawler | SSRF, DNS rebinding, resource exhaustion | public-address check per redirect, streaming caps, timeouts | DNS pinning, per-queue concurrency |
 | Publication rules | accidental mass publication | preview flags refused in production; bulk unpublish admin-only with dry run | permission per publish action, audit chain |
-| Secrets | leakage in repo/logs | env; write-only `cfg_secrets` (M6.7, never returned); logs without bodies; **M8.3/M8.9:** structured logs with route patterns only and redaction, secret scanning in CI, `api/tok.mts` gone, rotation drill | report-key re-encryption command |
-| Availability | single server; costly queries | Caddy, Docker restart, nightly backup; **M8.3** `/v1/ready` for an external monitor, log rotation; **M8.10** indexes (a Register search no longer holds the database for ~19 s), load test 77.5 req/s | off-site backups, restore test, uptime monitor account (owner), staging, Register sort key, global rate limit |
+| Secrets | leakage in repo/logs | env; write-only `cfg_secrets` (M6.7, never returned); logs without bodies; **M8.3/M8.9:** structured logs with route patterns only and redaction, secret scanning in CI, `api/tok.mts` gone, rotation drill; **follow-up:** report-key re-encryption command (all three key sets rotate fully), background and job messages as redacted JSON lines | — |
+| Database privileges | a compromised server process altering the schema or the activity log | **follow-up 23 Nov 2026:** separate runtime role without DDL; append-only tables insert-only for it | owner credentials only in `deploy/.env` (root-only) and the backup container |
+| Availability | single server; costly queries; floods | Caddy, Docker restart, nightly backup; **M8.3** `/v1/ready` for an external monitor, log rotation; **M8.10** indexes (a Register search no longer holds the database for ~19 s), load test 77.5 req/s; **follow-up:** Register stored sort keys (migration 180; first page 572 → 135 ms, load test 148 req/s), global request budget across all clients (200/s, burst 400, 32 in progress; admin budget apart; health/ready exempt), Caddy timeouts and size limits | off-site backups, restore test, uptime monitor account (owner), staging, per-address rate in Caddy (plugin, owner decision), minimum length for 2-letter Register searches (owner decision) |
 | Supply chain | vulnerable dependencies | lockfiles; **M8.9:** `npm audit --omit=dev --audit-level=high` in CI for api, admin and site; `sharp` 0.35.5 (fixed the only advisory) | scheduled audit between pushes (Dependabot or a weekly CI run) |
 | Firewall | conflict of interest | name match with aliases, hold, admin decision with reason | entity-based conflict check (same entity across Registry, Incident Map, Research, Advisory), documented approvals in audit chain |
 
@@ -201,7 +205,9 @@ Threat-model check against brief §17, headers review, dependency audit, secret 
 `docs/OPERATIONS.md` §5–§6. New findings: (1) availability — before migration 165 a single Register search could hold
 the database for about 19 seconds (fixed); a 2-letter Register search is still costly (rate-limited per client);
 (2) API data answers had no Content-Security-Policy or Permissions-Policy (added: deny-all CSP where a response sets
-none); (3) report keys cannot be re-encrypted, so a rotated report key's old version must be kept.
+none); (3) report keys cannot be re-encrypted, so a rotated report key's old version must be kept — **fixed in the
+follow-up of the same evening** (`registry:rekey-reports`), together with the global request budget, the separate
+runtime database role and structured logs in jobs (`docs/OPERATIONS.md` §2, §5.5, §5.6, §6.1, §7.5).
 
 ## 9. Items for legal review (owner)
 

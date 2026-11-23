@@ -29,6 +29,7 @@ import { withJobLock } from '../job-lock.js';
 import { enqueue, enqueueCountry } from './queue.js';
 import { buildDataset, workbookBuffer, csvFiles, coverLines, type Dataset, type RunRef } from './export-workbook.js';
 import { storeFile, registerOriginals, storageRoot, type ArchiveRow } from './archive.js';
+import { log, redact } from '../core/log.js';
 
 export const MONTHLY_JOB = 'hub-monthly';
 export const MONTHLY_ENGINE = 'monthly-run 1.0';
@@ -125,9 +126,9 @@ export async function verificationEngine(): Promise<VerifyStep | null> {
           return { id: typeof r === 'string' ? r : r?.id ?? null, status: String(r?.status ?? 'completed') };
         };
       }
-    } catch (e) { console.warn(`[hub monthly] the verification engine could not be loaded: ${(e as Error).message}`); }
+    } catch (e) { log('warn', 'hub monthly: the verification engine could not be loaded', { component: 'hub-monthly', error: (e as Error).name, detail: redact((e as Error).message, 200) }); }
   }
-  if (!engine) console.warn('[hub monthly] verification engine (src/intel/verify.ts: createRun + runVerification, or startVerification) is not available: records are not rechecked against their sources; official pages are re-read with the existing recheck job instead');
+  if (!engine) log('warn', 'hub monthly: verification engine not available; records are not rechecked against their sources, official pages are re-read by the recheck job instead', { component: 'hub-monthly' });
   return engine;
 }
 export const resetVerificationEngine = () => { engine = undefined; };
@@ -452,7 +453,7 @@ async function finalise(db: Db, deps: MonthlyDeps, run: MonthlyRun, now: Date) {
     const msg = `the archive could not be written: ${(e as Error).message}`.slice(0, 400);
     if (status === 'completed') status = 'partial';
     await db.query(`UPDATE intel_verification_runs SET status = $2, error = coalesce(error || '; ', '') || $3, stats = jsonb_set(stats, '{failures,archive}', to_jsonb($3::text)) WHERE id = $1`, [run.id, status, msg]);
-    console.error(`[hub monthly] ${run.period}: ${msg}`);
+    log('error', 'hub monthly: archive step failed', { component: 'hub-monthly', period: run.period, detail: redact(msg, 200) });
   }
   return status;
 }

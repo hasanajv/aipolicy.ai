@@ -4,6 +4,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
 import { routePath } from 'hono/route';
 import { log, redact, requestId, requestLogging } from './core/log.js';
+import { globalLimiter } from './core/global-limit.js';
 import type { Config } from './config.js';
 import type { Db } from './db.js';
 import type { Mailer } from './mailer.js';
@@ -34,6 +35,9 @@ import { coverageRoutes } from './routes/coverage.js';
 import { observatoryRoutes } from './routes/observatory.js';
 import { governanceRoutes } from './routes/governance.js';
 import { intelligenceRoutes } from './routes/intelligence.js';
+import { publicApiRoutes } from './routes/public-api.js';
+import { apiKeys, usage } from './modules/api/middleware.js';
+import { UsageRecorder } from './modules/api/usage.js';
 import { OBSERVATORY_DEFS } from './modules/datasets/index.js';
 import { adminApi } from './admin/routes.js';
 import { adminUi } from './admin/static.js';
@@ -43,10 +47,13 @@ import type { WhatsAppSender } from './account/whatsapp.js';
 
 export interface Deps { cfg: Config; db: Db; mail: Mailer; captcha: CaptchaVerifier; newsFetcher?: Fetcher; ai?: Ai | null;
   /** WhatsApp code sender for reader sign-in. Left out: made from the configuration (null = not switched on). */
-  whatsapp?: WhatsAppSender | null }
-export type Env = { Variables: { clientKey: string; requestId: string } };
+  whatsapp?: WhatsAppSender | null;
+  /** M8.4 API usage counter (modules/api/usage.ts); made by createApp when left out. */
+  usage?: UsageRecorder }
+export type Env = { Variables: { clientKey: string; requestId: string; apiKeyId?: string } };
 
 export function createApp(deps: Deps) {
+  deps = { ...deps, usage: deps.usage ?? new UsageRecorder(deps.db) };
   const app = new Hono<Env>();
 
   // M8.3 structured request log (core/log.ts): request id, method, route PATTERN, status, duration. Never the address
@@ -85,6 +92,9 @@ export function createApp(deps: Deps) {
     await next();
   });
   app.use('*', async (c, next) => { await next(); if (!c.res.headers.get('Cache-Control')) c.header('Cache-Control', 'no-store'); });
+  // Global request budget across all clients (core/global-limit.ts): a flood from many addresses is answered 429 before
+  // it reaches the database. Health and readiness are exempt; the admin panel has its own budget.
+  if (deps.cfg.globalLimit) app.use('*', globalLimiter(deps.cfg.globalLimit).middleware);
   // Client key for rate limiting: the visitor's IP (from the proxy when TRUST_PROXY=1). Only ever used inside an HMAC.
   const clientKey = (c: Context) => {
     const fwd = deps.cfg.trustProxy ? c.req.header('x-forwarded-for')?.split(',')[0]?.trim() : undefined;
@@ -101,6 +111,9 @@ export function createApp(deps: Deps) {
     app.use(prefix, bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) }));
 
     app.use(prefix, async (c, next) => { c.set('clientKey', clientKey(c)); await next(); });
+    // M8.4 (docs/API.md §4–§5): usage counted per route pattern and key (no address); optional API keys.
+    app.use(prefix, usage(deps.usage!));
+    app.use(prefix, apiKeys(deps));
   }
 
   // Admin panel: same-origin only (no CORS), small bodies, the same hashed client key for rate limits.
@@ -119,6 +132,7 @@ export function createApp(deps: Deps) {
 
   app.get('/v1/health', healthHandler(deps.db));   // checks the database too (QA F15)
   app.get('/v1/ready', readyHandler(deps.db));     // M8.3: database, migrations and worker heartbeat (for an uptime monitor)
+  app.route('/v1', publicApiRoutes(deps));          // M8.4/M8.5: /v1/openapi.json, dataset snapshots, data dictionaries
   app.route('/v1/reports', reportRoutes(deps));
   app.route('/v1/subscriptions', subscriptionRoutes(deps));
   app.route('/v1/contact', contactRoutes(deps));

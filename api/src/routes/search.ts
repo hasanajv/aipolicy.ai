@@ -42,7 +42,7 @@ interface SearchResult {
   match?: Match;
 }
 
-const querySchema = z.object({
+export const querySchema = z.object({
   q: z.string().trim().min(2).max(120),
   type: z.enum(SEARCH_TYPES).optional(),
   dataset: z.enum(SEARCH_DATASETS as [string, ...string[]]).optional(),

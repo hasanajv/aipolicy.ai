@@ -49,6 +49,7 @@ import Archive from './pages/intel/Archive.jsx';
 import LawReview, { LawReviewDetail } from './pages/intel/LawReview.jsx';
 import AllSources, { SourceDetail as RegistrySourceDetail } from './pages/core/Sources.jsx';
 import Datasets from './pages/core/Datasets.jsx';
+import ApiAccess from './pages/core/ApiAccess.jsx';
 import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
 import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
@@ -58,6 +59,7 @@ import Changes from './pages/core/Changes.jsx';
 import Quality from './pages/core/Quality.jsx';
 import Coverage from './pages/core/Coverage.jsx';
 import Duplicates from './pages/core/Duplicates.jsx';
+import Relationships, { RegisterSystems } from './pages/core/Relationships.jsx';
 import Suggestions, { SuggestionDetail } from './pages/core/Suggestions.jsx';
 import Workspaces from './pages/core/Workspaces.jsx';
 import SourceHealth from './pages/core/SourceHealth.jsx';
@@ -316,6 +318,8 @@ function App() {
   else if (top === 'datasets') page = can('datasets') ? <Datasets /> : <NotAllowed />;
   else if (top === 'entities') page = !can('sources') ? <NotAllowed /> : id ? <EntityDetail key={id} id={decodeURIComponent(id)} /> : <Entities />;
   else if (top === 'entity-review') page = can('sources') ? <EntityReview /> : <NotAllowed />;
+  else if (top === 'relationships') page = can('sources') ? <Relationships key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // M5.1
+  else if (top === 'register-systems') page = can('hub') ? <RegisterSystems key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // M2.8
   else if (top === 'duplicates') page = can('sources') ? <Duplicates key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;
   else if (top === 'evidence') page = !can('sources') ? <NotAllowed /> : id ? <EvidenceDocument key={id} id={decodeURIComponent(id)} /> : <Evidence />;
   else if (top === 'review') page = <Review me={me} />;
@@ -332,6 +336,7 @@ function App() {
   else if (top === 'research-outputs') page = can('experiments') ? <ResearchOutputs me={me} /> : <NotAllowed />;   // M7.3 (moved from the Weekly area)
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
   else if (top === 'config') page = can('config') ? <Config me={me} /> : <NotAllowed />;
+  else if (top === 'api-access') page = can('config') ? <ApiAccess me={me} /> : <NotAllowed />;   // M8.4
   else if (top === 'system-health') page = can('health') ? <Health /> : <NotAllowed />;
   else if (top === 'activity') page = can('activity') ? <Activity me={me} /> : <NotAllowed />;
   else if (top === 'account') page = <Account me={me} onChange={setMe} />;

@@ -35,7 +35,7 @@ const CODE = /^[a-z_]{2,40}$/;
 const ENUM_FILTERS: Record<string, string> = { kind: 's.kind', level: 's.level', status: 's.status', policy_area: 's.policy_area', function: 's.function', technology: 's.technology', role: 's.automation_level',
   personal_data: 's.personal_data', impact_assessment: 's.impact_assessment' };
 /** The codes each enum filter accepts (those of /meta). Any other value is answered with 400, never with an empty list. */
-const ENUM_CODES: Record<string, Record<string, unknown>> = { kind: KINDS, level: LEVELS, status: STATUSES, policy_area: POLICY_AREAS, function: FUNCTIONS, technology: TECHNOLOGIES, role: AUTOMATION_LEVELS,
+export const ENUM_CODES: Record<string, Record<string, unknown>> = { kind: KINDS, level: LEVELS, status: STATUSES, policy_area: POLICY_AREAS, function: FUNCTIONS, technology: TECHNOLOGIES, role: AUTOMATION_LEVELS,
   personal_data: YES_NO, impact_assessment: YES_NO };
 const FACETS: Record<string, { col: string; labels?: Record<string, string> }> = {
   country: { col: 's.jurisdiction' }, kind: { col: 's.kind' }, level: { col: 's.level', labels: LEVELS }, status: { col: 's.status', labels: STATUSES }, policy_area: { col: 's.policy_area', labels: POLICY_AREAS },
@@ -47,17 +47,17 @@ const COUNTRY_ORDER = '/*country-by-name*/';
 /**
  * A text as it is sorted: leading punctuation, quotes, brackets, dashes and spaces are ignored (a name that starts with
  * `"`, `(` or `-` is filed under its first letter or digit, not before A), and so are capitals and accents (aip_fold).
+ * Stored with each entry (generated columns name_sort / body_sort, migration 180), so a list no longer folds every name.
  */
-const sortKey = (col: string) => `aip_fold(regexp_replace(coalesce(${col}, ''), '^[[:punct:][:space:]„“”‘’‚«»‹›–—‐‑‒―¿¡·•…]+', ''))`;
-const NAME_KEY = sortKey('s.name_original');
+const NAME_KEY = 's.name_sort';
 /** Official register entries first, then the other kinds in the order of /meta `kinds` (the codes are constants of this code base). */
 const KIND_ORDER = `array_position(ARRAY[${Object.keys(KINDS).map((k) => `'${k}'`).join(',')}]::text[], s.kind)`;
 /** Sort key → ORDER BY expression (the direction is added from a fixed pair). `official` is completed in the route: kind, then country name, then name. */
-const SORTS: Record<string, string> = {
+export const SORTS: Record<string, string> = {
   official: KIND_ORDER,
   // Sorting follows what the reader sees: the country NAME (COUNTRY_ORDER, below), the source NAME, and "In use since" as a date
   // (start_sort, migration 037: the leading year or ISO date; anything else is NULL and comes last in both directions).
-  name: NAME_KEY, public_body: sortKey('s.public_body'), country: COUNTRY_ORDER, status: 's.status', start_date: 's.start_sort', kind: 's.kind', source: 'lower(src.name)', level: 's.level',
+  name: NAME_KEY, public_body: 's.body_sort', country: COUNTRY_ORDER, status: 's.status', start_date: 's.start_sort', kind: 's.kind', source: 'lower(src.name)', level: 's.level',
   policy_area: 's.policy_area', function: 's.function', technology: 's.technology', updated: 's.source_updated', retrieved: 's.retrieved_at',
 };
 

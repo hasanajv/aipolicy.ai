@@ -1,4 +1,6 @@
 // All configuration comes from environment variables. Secrets are never committed (see .env.example).
+import { globalLimitConfig, type GlobalLimitConfig } from './core/global-limit.js';
+import { log } from './core/log.js';
 export interface Config {
   env: 'development' | 'test' | 'production';
   port: number;
@@ -37,6 +39,8 @@ export interface Config {
   registryCellMin: number;        // any public count below this is shown as "fewer than N"
   researchExportToken?: string;   // enables GET /v1/research/export.csv (32+ chars); unset = disabled
   adminUiDir?: string;            // folder with the built admin panel (admin/dist); served at /admin when set
+  /** Global request budget across all clients (core/global-limit.ts; RATE_LIMIT_GLOBAL_* / RATE_LIMIT_ADMIN_*). */
+  globalLimit: GlobalLimitConfig;
   ai: AiConfig;
 }
 
@@ -107,9 +111,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const reportKeys = parseKeys(req('REPORT_ENCRYPTION_KEYS', env));
   const staffTotpKeys = parseStaffTotpKeys(env.STAFF_TOTP_KEYS, reportKeys);
   const configSecretsKeys = parseConfigSecretsKeys(env.CONFIG_SECRETS_KEY, [reportKeys, ...(staffTotpKeys ? [staffTotpKeys] : [])]);
-  if (mode === 'production' && !staffTotpKeys) console.warn('[config] WARNING: STAFF_TOTP_KEYS is not set — staff two-step secrets are still encrypted with the report keys (docs/LAUNCH-CHECKLIST.md, "Staff sign-in keys").');
+  if (mode === 'production' && !staffTotpKeys) log('warn', 'STAFF_TOTP_KEYS is not set: staff two-step secrets are still encrypted with the report keys (docs/LAUNCH-CHECKLIST.md, "Staff sign-in keys")', { component: 'config' });
   if (mode === 'production' && provider === 'none') {
-    console.warn('[config] WARNING: no captcha configured in production — public endpoints rely on rate limits only.');
+    log('warn', 'no captcha configured in production: public endpoints rely on rate limits only', { component: 'config' });
   }
   return {
     env: mode,
@@ -139,6 +143,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     registryPublicMin: Number(env.REGISTRY_PUBLIC_MIN ?? 50),
     registryCellMin: Number(env.REGISTRY_CELL_MIN ?? 10),
     adminUiDir: env.ADMIN_UI_DIR || undefined,
+    globalLimit: globalLimitConfig(env, mode),
     ai: {
       enabled: env.AI_ENABLED !== '0',
       // Paused unless explicitly switched on: only "0" or "false" starts a NEW server with AI on (QA F3). The value only

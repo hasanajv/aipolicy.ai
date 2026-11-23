@@ -14,6 +14,8 @@ warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
 die()  { printf '\n\033[31m✗ %s\033[0m\n' "$*"; exit 1; }
 ask()  { local q="$1" def="${2:-}" a; if [ -n "$def" ]; then read -r -p "  $q [$def]: " a; echo "${a:-$def}"; else read -r -p "  $q: " a; echo "$a"; fi; }
 secret_b64() { openssl rand -base64 32 | tr -d '\n'; }
+COMPOSE="docker compose -f $DEPLOY_DIR/docker-compose.yml"
+. "$DEPLOY_DIR/runtime-role.sh"
 
 [ "$(id -u)" = 0 ] || die "Please run as root (log in as root, or use: sudo bash deploy/setup.sh)."
 
@@ -49,13 +51,18 @@ if [ "$REUSE" != "y" ]; then
   echo
   read -r -s -p "  OpenAI API key (for news writing; input hidden; leave empty to add later): " OPENAI; echo
   MAIL_FROM_DEFAULT="aipolicy <no-reply@mail.$SITE>"
+  # Two database roles (docs/OPERATIONS.md §5.4): the connection string you pasted (the owner) is used only for
+  # migrations and backups; the server connects as "aipolicy_app", which can read and write rows but cannot change tables.
+  APP_DB=$(runtime_url "$DB" aipolicy_app "$(openssl rand -hex 32)")
   umask 077
   cat > "$ENV_FILE" <<EOF
 # Written by deploy/setup.sh on $(date -u +%Y-%m-%d). Keep this file private: it holds the server's secrets.
 NODE_ENV=production
 PORT=8787
 TRUST_PROXY=1
-DATABASE_URL='$DB'
+MIGRATION_DATABASE_URL='$DB'
+DATABASE_URL='$APP_DB'
+DATABASE_APP_ROLE=aipolicy_app
 API_DOMAIN=$API
 ADMIN_DOMAIN=$ADMIN_DOMAIN
 PUBLIC_API_URL=https://$API
@@ -90,6 +97,7 @@ EOF
   ok "Settings written to deploy/.env (private, with freshly generated secrets)"
 else
   ok "Keeping the existing settings"
+  if convert_env_to_runtime_role; then ok "The server will connect as the database role aipolicy_app (migrations and backups stay with the owner); previous settings kept in deploy/.env.before-runtime-role"; CONVERTED=y; fi
 fi
 # Read settings as plain text (never executed: passwords may contain & $ < > and similar).
 val() { grep -m1 "^$1=" "$ENV_FILE" | cut -d= -f2- | sed -e "s/^'//" -e "s/'$//"; }
@@ -99,14 +107,32 @@ OPENAI_API_KEY=$(val OPENAI_API_KEY); SMTP_URL=$(val SMTP_URL)
 say "3/6  HTTPS and firewall"
 {
   echo "# Written by deploy/setup.sh. Caddy fetches and renews the HTTPS certificates by itself."
+  echo "# Limits at the edge (docs/OPERATIONS.md §5.5): slow or oversized requests are cut off before they reach the API;"
+  echo "# the API itself limits requests per client and across all clients (RATE_LIMIT_GLOBAL_* in deploy/.env)."
+  echo "{"
+  echo "  servers {"
+  echo "    timeouts {"
+  echo "      read_header 10s"
+  echo "      read_body 60s"
+  echo "      idle 2m"
+  echo "    }"
+  echo "    max_header_size 16KB"
+  echo "  }"
+  echo "}"
+  echo "(aipolicy_api) {"
+  echo "  request_body {"
+  echo "    max_size 11MB"
+  echo "  }"
+  echo "  reverse_proxy api:8787"
+  echo "}"
   echo "$API_DOMAIN {"
   echo "  encode gzip"
-  echo "  reverse_proxy api:8787"
+  echo "  import aipolicy_api"
   echo "}"
   if [ -n "${ADMIN_DOMAIN:-}" ]; then
     echo "$ADMIN_DOMAIN {"
     echo "  redir / /admin/ 302"
-    echo "  reverse_proxy api:8787"
+    echo "  import aipolicy_api"
     echo "}"
   fi
 } > "$DEPLOY_DIR/Caddyfile"
@@ -125,7 +151,18 @@ done
 
 say "4/6  Building and starting (the first time takes about 5 minutes)"
 # "up" itself fails when the API never becomes healthy (the worker waits for it): show the API's own lines, not Docker's.
-if ! docker compose -f "$DEPLOY_DIR/docker-compose.yml" up -d --build; then
+docker compose -f "$DEPLOY_DIR/docker-compose.yml" build || die "The server could not be built. The lines above show why."
+# As the owner: create the runtime role aipolicy_app (or reset its password), apply the migrations with its grants and
+# check it can read but not change tables. Prints only ok / FAIL lines.
+if ! setup_runtime_role; then
+  if [ "${CONVERTED:-}" = y ]; then
+    mv "$ENV_FILE.before-runtime-role" "$ENV_FILE"
+    warn "The separate database role could not be set up (lines above). Kept the single database user as before; nothing else changed."
+  else
+    die "The database role could not be set up. The lines above show why (often: a wrong database password in the connection string). Correct deploy/.env, then run: bash deploy/setup.sh"
+  fi
+fi
+if ! docker compose -f "$DEPLOY_DIR/docker-compose.yml" up -d; then
   docker compose -f "$DEPLOY_DIR/docker-compose.yml" logs --tail=30 api || true
   die "The server did not start. The lines above show why (often: a wrong database password in the connection string). Correct deploy/.env (or run this setup again and answer n to 'Keep them?'), then run: bash deploy/setup.sh"
 fi

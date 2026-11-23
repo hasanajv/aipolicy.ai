@@ -6,6 +6,7 @@
 import { createRequire } from 'node:module';
 import type { Db } from '../db.js';
 import type { Edition } from './generate.js';
+import { log, redact } from '../core/log.js';
 
 const C = { navy: '#14213D', ink: '#1B2233', body: '#33394A', muted: '#5F6575', rule: '#D9D4C9', soft: '#F4F1EB', paper: '#FFFFFF', accent: '#B23B2E', teal: '#2F5D62' };
 const SERIF = `Georgia, 'Times New Roman', Times, serif`, SANS = `'Helvetica Neue', Helvetica, Arial, sans-serif`;
@@ -167,7 +168,7 @@ export async function printWith(chromium: { launch: (o: Record<string, unknown>)
     const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
     return { pdf, pages };
   } catch (e) {
-    console.warn(`[weekly] PDF not rendered: ${(e as Error).message.split('\n')[0]!.slice(0, 200)}`);
+    log('warn', 'weekly PDF not rendered', { component: 'weekly', error: (e as Error).name, detail: redact((e as Error).message.split('\n')[0], 200) });
     return null;
   } finally { await browser?.close().catch(() => {}); }
 }

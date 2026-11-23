@@ -4,13 +4,28 @@ import { fileURLToPath } from 'node:url';
 import type { Db } from './db.js';
 import { seedCountries } from './countries.js';
 import { seedIntel } from './intel/taxonomy.js';
+import { grantRuntimeRole, runtimeRoleFromEnv } from './db-roles.js';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
 
 // The API and the worker both migrate at start-up. One transaction holding a database-wide lock makes the second
 // wait until the first has finished (and then find nothing left to do); a failed migration leaves no half-applied state.
 const MIGRATION_LOCK = 774201;
-export async function migrate(db: Db): Promise<string[]> {
+/**
+ * Applies the pending migrations. With MIGRATION_DATABASE_URL set (a separate least-privilege runtime role, db-roles.ts),
+ * they run through THAT connection, as the owner of the tables, whatever connection `db` is (the API, the worker and
+ * every command-line tool keep calling migrate(db) with their runtime connection), and the runtime role's grants are
+ * brought up to date in the same transaction. Without it (one role; tests, PGlite, older servers) they run on `db`.
+ */
+export async function migrate(db: Db, env: NodeJS.ProcessEnv = process.env): Promise<string[]> {
+  const runtimeRole = runtimeRoleFromEnv(env);
+  if (!runtimeRole) return migrateOn(db, null);
+  const { openDb } = await import('./open-db.js');
+  const owner = await openDb(env.MIGRATION_DATABASE_URL!.trim());
+  try { return await migrateOn(owner, runtimeRole); } finally { await owner.close(); }
+}
+
+async function migrateOn(db: Db, runtimeRole: string | null): Promise<string[]> {
   const applied = await db.transaction(async (tx) => {
     await tx.query('SELECT pg_advisory_xact_lock($1)', [MIGRATION_LOCK]);
     await tx.exec('CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
@@ -25,6 +40,7 @@ export async function migrate(db: Db): Promise<string[]> {
     await seedCountries(tx); // reference data, idempotent
     await seedIntel(tx);
     await lockPublicApi(tx);
+    if (runtimeRole) await grantRuntimeRole(tx, runtimeRole);   // after lockPublicApi: its RLS switch needs the runtime role's policy
     return files;
   });
   return applied;
@@ -40,7 +56,8 @@ export async function pendingMigrations(db: Db): Promise<string[]> {
  * Supabase (and similar hosts) publish every table in the public schema through an automatic web API for their
  * built-in "anon" and "authenticated" roles. aipolicy never uses that API: all access goes through this server.
  * So on such databases every table gets row-level security with no policies, and those roles lose all rights
- * (now and for tables created later). The server's own database user owns the tables and is unaffected.
+ * (now and for tables created later). The owner of the tables is unaffected; a separate runtime role (db-roles.ts)
+ * gets its own policy right after.
  * Elsewhere (plain PostgreSQL, PGlite) the roles do not exist and nothing happens. Runs after every migration.
  */
 export async function lockPublicApi(db: Db): Promise<number> {

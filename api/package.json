@@ -21,6 +21,8 @@
     "admin:role": "tsx src/admin/set-role.ts",
     "admin:rekey-totp": "tsx src/admin/rekey-totp.ts",
     "config:rekey-secrets": "tsx src/admin/rekey-config-secrets.ts",
+    "registry:rekey-reports": "tsx src/registry/rekey-reports.ts",
+    "db:runtime-role": "tsx src/db-roles-cli.ts",
     "roles:sync-demo": "tsx scripts/sync-demo-roles.mts",
     "worker": "tsx src/worker.ts",
     "job": "tsx src/worker.ts",
@@ -58,7 +60,9 @@
     "changes:detect": "tsx src/jobs/change-detect.ts",
     "sources:discover": "tsx src/jobs/source-discovery.ts",
     "coverage:compute": "tsx src/jobs/coverage.ts",
-    "dedup:run": "tsx src/jobs/dedup.ts"
+    "dedup:run": "tsx src/jobs/dedup.ts",
+    "datasets:snapshot": "tsx src/jobs/dataset-snapshots.ts",
+    "relationships:run": "tsx src/jobs/relationships.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

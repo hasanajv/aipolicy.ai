@@ -200,11 +200,70 @@ The review list gained 14 `record_duplicate` tasks; the entity queue 57 (all rec
 
 * No AI or embedding similarity (AI is off; the reasons are designed so an AI-suggested reason can be added later as one
   more labelled line, never as a decision).
-* Algorithm Register canonical system records (M2.8) will be built on the `same_system` links; until then the Register's
-  own `possible_duplicate_of` flag is still recomputed by its refresh.
+* ~~Algorithm Register canonical system records (M2.8)~~: built 23 Nov 2026 on the `same_system` links (§8). The Register's
+  own `possible_duplicate_of` flag is still recomputed by its refresh (it is a signal, not a decision).
 * Observatory public pages do not yet answer a redirect for an archived merged record (the redirect is in
   `dd_redirects`; the observatory route belongs to the scaffold).
 * Law & Standards institutions are entities: duplicate institutions are reviewed as entity pairs; two institutions that
   are both dataset records still need the institutions' own merge first (M1.7 rule).
 * News (its own event clustering) and the Bias Registry (sealed reports) are outside the engine.
 * Undo of a record merge is a manual restore in the dataset (entity merges have a one-click undo).
+
+## 8. Canonical Register system records (M2.8, 23 Nov 2026)
+
+Migration `176_register_canonical_systems.sql`; code `api/src/modules/relationships/canonical.ts`; admin API
+`/admin/api/register-systems` (route capability `hub:view` / `hub:edit`); admin *Intelligence Hub → Canonical systems*. Tests in
+`api/test/relationships.test.ts`.
+
+### In plain words (for the owner)
+
+When a person decides in duplicate review that two Algorithm Register entries are the same system (or confirms a "same
+system" relationship in the Relationships list), the platform now groups them under **one canonical system record** with
+its own permanent identifier (`SYS-` and ten characters). Each entry stays **exactly as its official register publishes it**:
+the platform reads the entries and never changes or hides one. An open pair, a score or a rule never forms a system — only a
+person's decision does. The canonical records are visible in the admin panel only: showing them publicly ("the same system in
+other sources") needs wording you approve first.
+
+### 8.1 How systems are formed
+
+* **Input**: the confirmed SAME_SYSTEM links of the unified relationship layer (`rel_all`, docs/INTELLIGENCE.md §9): the
+  duplicate-review decisions (`dd_links.same_system`) and confirmed SAME_SYSTEM rows of `rel_relationships`.
+* **Groups**: the connected sets of entries (A = B and B = C → one system A, B, C).
+* **Stable id**: `SYS-` + the first 10 hex of sha256("algo-canonical|" + the smallest entry id) when a system is formed; never
+  changed or reused afterwards. Growth keeps the id. Two systems joined by a new link: the older keeps its id, the other
+  becomes `merged` with `merged_into` (its id keeps resolving: the admin API answers `{moved_to}`). A link reopened so that a
+  group splits: the system keeps the part holding its anchor entry (else the part holding most of its entries); the rest forms
+  a new system (or revives its own earlier, dissolved id). A system left without a group is `dissolved` (kept).
+* **When**: in the same transaction as the decision (duplicate review "same" on the Register, a SAME_SYSTEM decision in the
+  Relationships list), and every day in job `relationships` (idempotent: a second run changes nothing).
+* **History**: `algo_canonical_history` (append-only): formed, entry added/removed, merged into, absorbed, dissolved,
+  revived, with who.
+
+### 8.2 Tables
+
+| Table | What it holds |
+|---|---|
+| `algo_canonical_systems` | id, anchor entry, status (active, merged, dissolved), merged_into, times |
+| `algo_canonical_members` | entry → system (an entry belongs to at most one system) |
+| `algo_canonical_history` | every change, append-only |
+
+`algo_systems` gains nothing (no column, trigger or write): tested by a checksum of every entry before and after forming,
+growing, merging and splitting systems.
+
+### 8.3 Admin
+
+`GET /admin/api/register-systems` (filters status, name or id; counts per status), `GET /:id` (the entries side by side with
+their source fields as published, the confirmed links that join them with who, when and why, the history; a merged id →
+`{moved_to}`), `POST /sync` (administrators). The duplicate-review decision answers with `canonical_system`.
+
+### 8.4 On the preview copy
+
+`scratchpad/p51-pg`: no Register pair had been decided by a person (the copy holds no duplicate-review decision), so **0
+canonical systems** were formed — as it should be. The tests form, grow, merge and split systems from person decisions.
+
+### 8.5 Not done
+
+* Public system page and the "same system in other sources" block on Register entry pages (M2.8 [COPY]); a public endpoint
+  waits for that wording.
+* A canonical entity of type `SYS` in `ent_entities` for each system (so profiles can name it): deferred until the public
+  page exists.

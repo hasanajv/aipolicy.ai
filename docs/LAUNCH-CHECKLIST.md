@@ -67,6 +67,7 @@ The tables are created by the server itself the first time it starts. There is n
   - your e-mail address and name.
 
   It then builds the server, which takes 5 to 10 minutes the first time, and prints a **temporary admin password**. This build has never run on a real server: if it stops with an error, copy the last 30 lines to the engineer.
+  - Along the way it creates a second database user, `aipolicy_app`, which the server uses from then on (it can read and write entries but cannot change tables; your Supabase connection line is used only for database updates and backups). You should see a few `ok` lines after "Runtime role aipolicy_app: created". A `FAIL` line: copy it to the engineer. **First real test** (`docs/OPERATIONS.md` §5.6).
 - [ ] **3.5 You:** open **https://api.aipolicy.ai/v1/health**. It should show `{"ok":true}`. A minute later open **https://api.aipolicy.ai/v1/ready**: it should show `"status":"ready"` (database, migrations and the automation worker all `ok`; `docs/OPERATIONS.md` §3 says what a `fail` means).
 - [ ] **3.6 You:** open **https://api.aipolicy.ai/admin**.
   - Sign in with the temporary password, then choose your own.
@@ -75,7 +76,7 @@ The tables are created by the server itself the first time it starts. There is n
     Authy), type the 6-digit code, and **save the ten recovery codes** it shows in your password manager. Each one
     signs you in once if you lose your phone; they are shown only this once.
   - Your account is the **Super Administrator** (setup creates it with that role). Check it under My account.
-- [ ] **3.7 You: save the server's secrets.** Run `cat deploy/.env` on the server and copy the whole text into your password manager. It holds the keys that encrypt the bias reports and the staff two-step secrets (`STAFF_TOTP_KEYS`). If the server is lost and you do not have this text, the reports in every backup are unreadable for good, and every staff member has to set up two-step sign-in again.
+- [ ] **3.7 You: save the server's secrets.** Run `cat deploy/.env` on the server and copy the whole text into your password manager. It holds the keys that encrypt the bias reports and the staff two-step secrets (`STAFF_TOTP_KEYS`), and both database connection lines (`MIGRATION_DATABASE_URL`, the owner, and `DATABASE_URL`, the `aipolicy_app` user). Copy it again whenever `update.sh` says `deploy/.env` changed. If the server is lost and you do not have this text, the reports in every backup are unreadable for good, and every staff member has to set up two-step sign-in again.
 
 ## Phase 4: first data (15 minutes, together) — first real test
 
@@ -188,7 +189,9 @@ Meta charges for these messages; check current prices.
 - [ ] **9.4 You:** Google Search Console → add aipolicy.ai → submit `https://aipolicy.ai/sitemap-index.xml`.
 - [ ] **9.5 You:** on the 1st of the next month, open Admin → Intelligence Hub → **Monthly run** and check that the run started. **First real test** of the monthly update.
 - [ ] **9.6 You: uptime monitor (free account, any service you like).** Follow `docs/OPERATIONS.md` §4: one check of `https://api.aipolicy.ai/v1/ready` every 5 minutes (alert after 2 failures) and one of `https://aipolicy.ai/`, alerts to your e-mail. Write down here which service you chose: ________. No key or code change is needed.
-- [ ] **9.7 Engineer:** after any key change, follow the rehearsed procedure in `docs/OPERATIONS.md` §6 (copy the new `deploy/.env` to the password manager first; never remove an old report-key version).
+- [ ] **9.7 Engineer:** after any key change, follow the rehearsed procedure in `docs/OPERATIONS.md` §6 (copy the new `deploy/.env` to the password manager first). For the report key: add the new version, run `node dist/registry/rekey-reports.js` in the api container, and remove the old version only after `--verify` says "Older key versions in use: none" (§6.1).
+- [ ] **9.8 Engineer:** check the database user split once on the live server: `docker compose -f deploy/docker-compose.yml run --rm --no-deps -T api node dist/db-roles-cli.js check` shows only `ok` lines. **First real test.**
+- [ ] **9.9 Engineer:** the request limits are on by default (`docs/OPERATIONS.md` §5.5: 200 per second for all visitors together, 32 at once; the admin panel apart). If the uptime monitor or real visitors ever see "rate limited" without a flood, raise `RATE_LIMIT_GLOBAL_RPS` / `_CONCURRENCY` in `deploy/.env` and run `bash deploy/update.sh`. Optional: a per-address limit in Caddy (`deploy/README.md`, "Limits at the edge"; needs your go-ahead, it adds a plugin).
 
 ## Phase 10: the app in the stores (1–3 weeks, mostly waiting) — first real test
 

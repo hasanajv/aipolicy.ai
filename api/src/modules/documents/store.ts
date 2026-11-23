@@ -18,6 +18,8 @@ import { httpMetadata } from '../../core/http.js';
 import { extractDocument, type ExtractedDocument, type TabularOptions } from './extract.js';
 import { detectLanguage } from './language.js';
 import { onNewVersion } from '../changes/detect.js';
+import { log, redact } from '../../core/log.js';
+const hostOf = (u: string) => { try { return new URL(u).hostname; } catch { return undefined; } };
 
 export const sha256 = (b: Buffer | string) => crypto.createHash('sha256').update(b).digest('hex');
 
@@ -150,7 +152,7 @@ export async function storeDocument(db: Db, i: StoreInput): Promise<StoreResult>
   if (result.changed && result.versionId) {
     try {
       await onNewVersion(db, { documentId: doc.id, versionId: result.versionId, checksum: hash, previousChecksum, text: extraction.text, policy, detectedBy: `storeDocument (${i.retrievedBy})`, language: lang.language, root });
-    } catch (e) { console.warn(`[change detection] ${i.url}: ${(e as Error).message}`); }
+    } catch (e) { log('warn', 'change detection failed for a new document version', { component: 'change-detection', host: hostOf(i.url), error: (e as Error).name, detail: redact((e as Error).message, 200) }); }
   }
   return result;
 }

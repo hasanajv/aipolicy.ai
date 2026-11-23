@@ -32,6 +32,7 @@ import { suggestionsAdmin } from './suggestions.js';
 import { coverageAdmin } from './coverage.js';
 import { entitiesAdmin, evidenceAdmin } from './entities.js';
 import { dedupAdmin } from './dedup.js';
+import { relationshipsAdmin, registerSystemsAdmin } from './relationships.js';
 import { recordInfoAdmin, qualityAdmin } from './records.js';
 import { reviewAdmin } from './review.js';
 import { actionQueue, healthAdmin } from './control.js';
@@ -41,6 +42,8 @@ import { securityAdmin } from './security.js';
 import { observatoryAdmin } from './observatory.js';
 import { governanceAdmin } from './governance.js';
 import { configAdmin } from './config.js';
+import { apiAccessAdmin } from './api-access.js';
+import { snapshotsAdmin } from './snapshots.js';
 import { workspacesAdmin } from './workspaces.js';
 import { sourceHealthAdmin } from './source-health.js';
 import { adminSearchApi } from './admin-search.js';
@@ -184,6 +187,7 @@ export function adminApi(deps: Deps) {
   app.use('/datasets', requireArea('datasets'));
   app.use('/datasets/*', requireArea('datasets'));
   app.route('/datasets/quality', qualityAdmin(deps));   // M1.14 data quality report (datasets area; issues limited to the person's datasets)
+  app.route('/datasets/snapshots', snapshotsAdmin(deps));   // M8.5 versioned dataset snapshots (datasets area; taking one = datasets:edit)
   app.route('/datasets', datasetsAdmin(deps));
   app.use('/sources', requireArea('sources'));
   app.use('/sources/*', requireArea('sources'));
@@ -216,6 +220,13 @@ export function adminApi(deps: Deps) {
   app.use('/duplicates', requireArea('sources'));
   app.use('/duplicates/*', requireArea('sources'));
   app.route('/duplicates', dedupAdmin(deps));
+  // M5.1 typed relationships across every dataset (filtered to the person's areas inside) and M2.8 canonical Register systems
+  app.use('/relationships', requireArea('sources'));
+  app.use('/relationships/*', requireArea('sources'));
+  app.route('/relationships', relationshipsAdmin(deps));
+  app.use('/register-systems', requireArea('hub'));
+  app.use('/register-systems/*', requireArea('hub'));
+  app.route('/register-systems', registerSystemsAdmin(deps));
   // M4.8 change detection: the same evidence-core area; suggestions limited to the person's datasets (checked inside)
   app.use('/changes', requireArea('sources'));
   app.use('/changes/*', requireArea('sources'));
@@ -429,6 +440,9 @@ export function adminApi(deps: Deps) {
   app.use('/config', requireArea('config'));
   app.use('/config/*', requireArea('config'));
   app.route('/config', configAdmin(deps));   // M6.7 configuration centre: typed settings, write-only secrets
+  app.use('/api-access', requireArea('config'));
+  app.use('/api-access/*', requireArea('config'));
+  app.route('/api-access', apiAccessAdmin(deps));   // M8.4 public API: keys (issue, limits, revoke) and usage analytics (config area)
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   return app;

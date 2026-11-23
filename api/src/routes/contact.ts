@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { guard, readJson, type Deps, type Env } from '../app.js';
+import { log } from '../core/log.js';
 
 const contactSchema = z.object({
   name: z.string().trim().min(1).max(200),
@@ -36,7 +37,7 @@ export function contactRoutes(deps: Deps) {
       });
     } catch (e) {
       // The enquiry is already stored, so a mail outage does not lose it.
-      console.error(`[contact] notification failed: ${(e as Error).name}`);   // the provider's error text can quote addresses
+      log('error', 'contact notification not sent', { component: 'contact', error: (e as Error).name });   // the provider's error text can quote addresses
     }
     return c.json({ status: 'received' }, 201);
   });

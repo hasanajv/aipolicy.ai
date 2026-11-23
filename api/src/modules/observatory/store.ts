@@ -449,6 +449,31 @@ export async function proposeLink(outer: Db, d: ObservatoryDef, id: string, l: O
   });
 }
 
+/**
+ * A PERSON confirms or rejects a proposed link, or reopens a decided one (the relationship review list, M5.1). The record's
+ * trail and version follow, as for an edit. Refused for a system actor (and the database refuses a confirmation without
+ * a person, migration 075). Returns the link's state before and after, or null when there is no such link on the record.
+ */
+export async function decideLink(outer: Db, d: ObservatoryDef, id: string, linkId: number, decision: 'confirmed' | 'rejected' | 'reopened', actor: Actor, reason: string): Promise<{ from: string; to: string } | null> {
+  return outer.transaction((db) => decideLinkIn(db, d, id, linkId, decision, actor, reason));
+}
+/** decideLink inside the caller's transaction. */
+export async function decideLinkIn(db: Db, d: ObservatoryDef, id: string, linkId: number, decision: 'confirmed' | 'rejected' | 'reopened', actor: Actor, reason: string): Promise<{ from: string; to: string } | null> {
+  needPerson(actor);
+  {
+    const l = (await db.query<{ state: string; target_type: string; target_id: string; relation: string }>(`SELECT l.state, l.target_type, l.target_id, l.relation FROM obs_links l JOIN obs_records o ON o.id = l.record_id
+        WHERE l.id = $1 AND l.record_id = $2 AND o.dataset = $3 FOR UPDATE OF l`, [linkId, id, d.dataset])).rows[0];
+    if (!l) return null;
+    const to = decision === 'reopened' ? 'proposed' : decision;
+    if ((decision === 'reopened') === (l.state === 'proposed')) throw new ObservatoryError('wrong_state', 409, { message: decision === 'reopened' ? 'This link is still proposed.' : 'Only a proposed link can be confirmed or rejected.' });
+    await db.query(`UPDATE obs_links SET state = $2, confirmed_by = CASE WHEN $2 = 'confirmed' THEN $3 ELSE NULL END WHERE id = $1`, [linkId, to, actor.name]);
+    await addHistory(db, id, actor, `link_${decision}`, [{ field: 'links', from: `${l.target_type} ${l.target_id} (${l.relation}, ${l.state})`, to: `${l.target_type} ${l.target_id} (${l.relation}, ${to})` }], cleanText(reason)?.slice(0, 600) ?? null);
+    await recordVersion(db, d.recordType, id, { by: actor.name, reason: `link ${decision}`, origin: `observatory.link_${decision}` });
+    await db.query(`UPDATE obs_records SET record_version = coalesce((SELECT max(version) FROM rec_versions WHERE subject_type = $2 AND subject_id = $1), 0) WHERE id = $1`, [id, d.recordType]);
+    return { from: l.state, to };
+  }
+}
+
 // ------------------------------------------------------------------ editorial moves
 const needPerson = (a: Actor) => { if (a.kind !== 'person' || !a.staffId) throw new ObservatoryError('person_required', 403, { message: 'Only a signed-in person can do this.' }); };
 async function stateOf(db: Db, d: ObservatoryDef, id: string) {

@@ -20,6 +20,7 @@ import type { Deps, Env } from '../app.js';
 import { hmac } from '../crypto.js';
 import { hit } from '../ratelimit.js';
 import { OBSERVATORY_DEFS } from '../modules/datasets/index.js';
+import { log } from '../core/log.js';
 
 export type Reader = { id: string; email_enc: unknown | null; phone_enc: unknown | null; alert_frequency: string; created_at: string; tokenHash: string };
 
@@ -128,7 +129,7 @@ export function requireReader(deps: Deps): MiddlewareHandler<Env> {
       try {
         await db.query('INSERT INTO reader_downloads (user_id, database, format, filters) VALUES ($1, $2, $3, $4::jsonb)', [readerId, spec.database, format, JSON.stringify(filters)]);
       } catch (e) {
-        console.error(`[downloads] not recorded: ${(e as Error).name}`);   // the reader still gets the file
+        log('error', 'download not recorded', { component: 'downloads', error: (e as Error).name });   // the reader still gets the file
       }
     }
   };

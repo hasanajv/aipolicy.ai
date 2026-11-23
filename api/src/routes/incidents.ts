@@ -37,14 +37,14 @@ const SANCTION = `c.sanction_amount IS NOT NULL AND c.status_group IS DISTINCT F
 
 // ---------------------------------------------------------------- filters of /cases and /export.csv
 /** Request parameter → column and the codes it accepts. One code, or several separated by commas. */
-const ENUM_FILTERS: Record<string, { col: string; labels: EnumMap; array?: boolean }> = {
+export const ENUM_FILTERS: Record<string, { col: string; labels: EnumMap; array?: boolean }> = {
   sector: { col: 'c.sector', labels: SECTORS }, system_type: { col: 'c.system_type', labels: SYSTEM_TYPES }, harm: { col: 'c.harm_types', labels: HARM_TYPES, array: true },
   grounds: { col: 'c.protected_grounds', labels: PROTECTED_GROUNDS, array: true }, status: { col: 'c.legal_status', labels: LEGAL_STATUSES }, status_group: { col: 'c.status_group', labels: GROUP_LABELS },
   deployer_type: { col: 'c.deployer_type', labels: DEPLOYER_TYPES }, ai: { col: 'c.ai_involved', labels: AI_INVOLVED },
 };
 /** `country` sorts by the country NAME that is shown, not by its code: COUNTRY_ORDER is replaced by the position of the code in the list of codes ordered by name. */
 const COUNTRY_ORDER = '/*country-by-name*/';
-const SORTS: Record<string, string> = { date: 'c.date_key', start: 'c.date_start', title: 'lower(c.title)', country: COUNTRY_ORDER, sector: 'c.sector', status: 'c.legal_status', grade: 'c.evidence_grade', deployer: 'lower(c.deployer)',
+export const SORTS: Record<string, string> = { date: 'c.date_key', start: 'c.date_start', title: 'lower(c.title)', country: COUNTRY_ORDER, sector: 'c.sector', status: 'c.legal_status', grade: 'c.evidence_grade', deployer: 'lower(c.deployer)',
   published: 'c.first_published_at' };
 
 type Query = Record<string, string | undefined>;

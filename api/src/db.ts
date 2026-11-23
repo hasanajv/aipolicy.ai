@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import tls from 'node:tls';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { log, redact } from './core/log.js';
 
 export interface Db {
   query<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<{ rows: T[] }>;
@@ -32,7 +33,7 @@ export function poolOptions(connectionString: string, env: NodeJS.ProcessEnv = p
 export function pgDb(connectionString: string): Db {
   const pool = new pg.Pool(poolOptions(connectionString));
   // A dropped idle connection (e.g. a hosted database's pooler restarting) must not crash the process.
-  pool.on('error', (e) => console.error('[db] idle connection error:', e.message));
+  pool.on('error', (e) => log('error', 'idle database connection error', { component: 'db', error: e.name, code: typeof (e as { code?: unknown }).code === 'string' ? (e as { code?: string }).code : undefined, detail: redact(e.message, 200) }));
   const wrap = (client: pg.PoolClient | pg.Pool): Db => ({
     query: async (sql, params) => ({ rows: (await client.query(sql, params as unknown[])).rows }),
     exec: async (sql) => { await client.query(sql); },

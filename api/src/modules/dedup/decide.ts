@@ -22,6 +22,7 @@ import { decideReview, editEntity, EntityError } from '../entities/store.js';
 import { observatory } from '../observatory/registry.js';
 import { ObservatoryError, loadRecord as loadObs, moveRecord as moveObs, updateRecord as updateObs } from '../observatory/store.js';
 import type { Reason } from './engine.js';
+import { syncCanonicalSystems } from '../relationships/canonical.js';
 
 export class DedupError extends Error {
   constructor(public readonly code: string, public readonly status: 400 | 403 | 404 | 409 = 400, message?: string, public readonly extra: Record<string, unknown> = {}) { super(message ?? code); }
@@ -296,8 +297,11 @@ export async function decidePair(db: Db, key: string, b: Decision, actor: Actor,
         [p.subject_type, p.left_id, p.right_id, p.id, b.reason, actor.name]);
       await tx.query(`UPDATE dd_candidates SET state = 'same', kept_id = $2, decided_by = $3, decided_at = now(), decision_note = $4 WHERE id = $1`, [p.id, b.keep, actor.name, b.reason]);
       await logDecision(tx, p, b, { kept: b.keep, merged: null, applied: { link: 'same_system', entries_changed: 0 } }, actor);
+      // M2.8: the confirmed link groups the entries into a canonical system record (entries untouched), in the same unit.
+      await syncCanonicalSystems(tx, actor.name);
     });
-    return { state: 'same', kept: b.keep, merged: null, link: 'same_system' };
+    const sys = (await db.query<{ system_id: string }>(`SELECT system_id FROM algo_canonical_members WHERE entry_id = $1`, [p.left_id])).rows[0]?.system_id ?? null;
+    return { state: 'same', kept: b.keep, merged: null, link: 'same_system', canonical_system: sys };
   }
   const keepPub = s.pub(keep), dropPub = s.pub(drop);
   if (dropPub === 'published' && keepPub !== 'published') {

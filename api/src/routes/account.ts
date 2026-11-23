@@ -20,6 +20,7 @@ import { alertsOffToken, readerEmail, readerEmailAad, readerPhone, readerPhoneAa
 import { normalisePhone } from '../account/phone.js';
 import { resolveWhatsApp, WhatsAppError, type WhatsAppSender } from '../account/whatsapp.js';
 import { findReader, readerSessionHash, ticketUrl, TICKET_SECONDS, type Reader } from '../account/downloads.js';
+import { log } from '../core/log.js';
 
 const SAVED_KINDS = ['news', 'record', 'institution', 'research', 'edition'] as const;
 const FOLLOW_KINDS = ['country', 'topic'] as const;
@@ -97,7 +98,7 @@ export function accountRoutes(deps: Deps) {
             text: `Open this link to sign in to your free aipolicy account:\n${base}/account/?token=${token}${body.data.next ? `&next=${encodeURIComponent(body.data.next)}` : ''}\n\nThe link works once and expires in 15 minutes.\nIf you did not ask for it, ignore this e-mail: nothing happens and no account is created.`,
           });
         } catch (e) {
-          console.error(`[account] sign-in mail failed: ${(e as Error).name}`);   // never the address or the link
+          log('error', 'sign-in mail not sent', { component: 'account', error: (e as Error).name });   // never the address or the link
         }
       }
     }
@@ -168,7 +169,7 @@ export function accountRoutes(deps: Deps) {
         } catch (e) {
           await db.query('DELETE FROM reader_phone_codes WHERE phone_hash = $1 AND link_user_id IS NOT DISTINCT FROM $2', [ph, linkUser]);
           const kind = e instanceof WhatsAppError ? e.kind : 'unavailable';
-          console.error(`[account] WhatsApp code not sent: ${kind}`);   // never the number or the code
+          log('error', 'whatsapp code not sent', { component: 'account', kind });   // never the number or the code
           return kind === 'recipient' ? c.json({ error: 'not_whatsapp' }, 422) : c.json({ error: 'send_failed' }, 502);
         }
       }
@@ -287,7 +288,7 @@ export function accountRoutes(deps: Deps) {
           text: `Open this link to add this e-mail address to your free aipolicy account:\n${base}/account/?token=${token}\n\nOpen it on the device where you are signed in. The link works once and expires in 15 minutes.\nIf you did not ask for it, ignore this e-mail: nothing happens.`,
         });
       } catch (e) {
-        console.error(`[account] add-address mail failed: ${(e as Error).name}`);
+        log('error', 'add-address mail not sent', { component: 'account', error: (e as Error).name });
       }
     }
     return c.json({ status: 'link_sent' }, 202);

@@ -1,8 +1,10 @@
 # Operations: logs, readiness, uptime check, security review, key rotation, performance (M8.3, M8.9, M8.10)
 
-23 November 2026. Migration `165_performance_indexes.sql`. Code: `api/src/core/log.ts`, `api/src/health.ts`
-(`/v1/ready`), `api/src/app.ts` (request log, default headers), `api/scripts/check-secrets.mjs`,
-`api/scripts/load-test.mjs`; tests `api/test/operations.test.ts`.
+23 November 2026. Migrations `165_performance_indexes.sql`, `180_register_sort_keys.sql`. Code: `api/src/core/log.ts`,
+`api/src/health.ts` (`/v1/ready`), `api/src/app.ts` (request log, default headers), `api/src/core/global-limit.ts`
+(global request budget), `api/src/db-roles.ts` (runtime database role), `api/src/registry/rekey-reports.ts` (report-key
+re-encryption), `api/scripts/check-secrets.mjs`, `api/scripts/load-test.mjs`; `deploy/setup.sh`, `deploy/update.sh`,
+`deploy/runtime-role.sh`; tests `api/test/operations.test.ts`, `api/test/hardening.test.ts`.
 
 ## 1. In plain words (for the owner)
 
@@ -18,12 +20,20 @@
 - **Security review.** No password, key or token is stored in the project files (a scan now runs on every change);
   one outdated image library with known weaknesses was updated; the server now tells browsers never to run anything
   from its data answers; the stray script `api/tok.mts` no longer exists. The key-change procedure was rehearsed on a
-  copy of the database (section 6): it works for the two-step and configuration keys; the report key can be added but
-  its old version must be kept.
+  copy of the database (section 6): it works for all three key sets. Since the evening follow-up the report key too can
+  be changed completely: a new command re-encrypts every report, message, note, summary and reader address and phone
+  number, and a check says when the old key may be thrown away.
+- **Who may change what in the database.** The server no longer connects as the owner of the tables. It uses a second
+  database user that can read and write entries but cannot change or delete tables or switch off the protection of the
+  activity log. Only the automatic updates of the database structure and the nightly backup use the owner.
+- **Floods.** Besides the limits per visitor, the server now has one budget for all visitors together (200 requests a
+  second, at most 32 at the same time); over it, visitors get "try again in a second" instead of a server that slows
+  down for everyone. The health and readiness checks are never limited, and the admin panel has its own budget.
 - **Speed.** The Algorithm Register's search took about 19 seconds per search on a copy of the real data, and under
   load the whole server served under 2 requests a second. Six new database indexes bring that search to about 0.07 s
-  and the server to about 78 requests a second in the same test. The Register's first page without a search still
-  takes about 0.6 s (section 7.4).
+  and the server to about 78 requests a second in the same test. The Register's first page without a search took about
+  0.6 s; with stored sort keys (migration 180) it takes about 0.04 s for the list itself (section 7.5), and the server
+  handles about 150 requests a second in the same test.
 
 ---
 
@@ -58,9 +68,17 @@ every 15 s); failing ones are logged as `warn`. Other 5xx are `error`.
 **Switches:** `LOG_FORMAT=text` gives short readable lines (local development); `LOG_REQUESTS=0` turns request lines
 off. Under `NODE_ENV=test` request lines are off unless `LOG_REQUESTS=1`.
 
-**Worker:** the start line, a failed job and a failed tick are JSON lines too (`worker.ts`). Other `console.*` lines of
-individual jobs (about 140 in the code base, counts and progress) are unchanged plain text: they never contained
-personal data, and converting them is not needed for monitoring (deferred, §8).
+**Worker and background paths:** the start line, a failed job and a failed tick are JSON lines too (`worker.ts`). Since
+the follow-up of 23 November every message the running API or worker writes outside a request is a JSON line through
+`log()` with a `component` field (`automation`, `change-detection`, `hub-monthly`, `hub-archive`, `incidents-monthly`,
+`reader-alerts`, `downloads`, `whatsapp`, `account`, `subscriptions`, `contact`, `mail`, `weekly`, `db`, `config`), under
+the same rules: no address, number, code, token or e-mail text; free text (error messages) through `redact()`; a web
+address only as its host name. Examples: `{"level":"error","msg":"reader alert not sent","component":"reader-alerts","error":"Error"}`,
+`{"level":"warn","msg":"change detection failed for a new document version","component":"change-detection","host":"www.example.gov","error":"Error","detail":"…"}`.
+Left as plain text on purpose: the summaries the command-line tools print to the operator's terminal (`npm run …`,
+`node dist/….js`: import and refresh reports, counts, usage lines) and the two development-only helpers that print a
+sign-in link or WhatsApp code to the developer's console (`NODE_ENV=development` only, never in production). Tests:
+`hardening.test.ts` ("structured logs outside requests"), `review-fixes.test.ts`, `account-whatsapp.test.ts`.
 
 **Keeping and reading them:** `deploy/docker-compose.yml` now rotates each service's log (json-file, 5 × 20 MB).
 On the server: `docker compose -f deploy/docker-compose.yml logs --since 1h api | grep '"level":"error"'`, or for one
@@ -158,17 +176,102 @@ run code); Caddy announces `Server: Caddy` (harmless).
 | Input validation | zod schemas on every body; NUL refused; malformed ids → 400 | `app.ts`, route files |
 | Output encoding | JSON only from the API; HTML pages escape (Weekly renderer, Astro); now deny-all CSP on data answers | §5.3 |
 | CSRF | admin: custom header + same-origin Origin; reader: bearer token in header | security-and-governance.md §2 |
-| Rate limits | per client (keyed hash, no IP stored) on forms, sign-in, search (120/10 min), Register lists (240/10 min), exports | `ratelimit.ts`; gap: no global limit across clients (a distributed flood); Caddy has none |
+| Rate limits | per client (keyed hash, no IP stored) on forms, sign-in, search (120/10 min), Register lists (240/10 min), exports; **global budget across all clients** (follow-up 23 Nov 2026, §5.5); Caddy edge limits (timeouts, header and body size) | `ratelimit.ts`, `core/global-limit.ts`, `deploy/setup.sh` (Caddyfile); a per-address rate in Caddy needs a plugin (documented, off: `deploy/README.md`) |
 | Secure headers | §5.3 | — |
 | Secrets management | env (root-only `deploy/.env`), write-only `cfg_secrets`, secret scan in CI | §5.2; gap: per-person API keys for the research export (M8.4) |
 | TLS | Caddy automatic certificates, HSTS | — |
-| Encryption at rest | report fields, TOTP secrets, config secrets, reader e-mail (AES-256-GCM, app keys) | volume encryption depends on the host (open) |
+| Encryption at rest | report fields, TOTP secrets, config secrets, reader e-mail and phone (AES-256-GCM, app keys); every key set can be rotated completely (report keys since the follow-up, §6) | volume encryption depends on the host (open) |
 | Backup / recovery | nightly dump + Hub files; restore rehearsal not yet run | M8.1 (owner) |
 | Dependency scanning, vulnerability monitoring | `npm audit` in CI for api, admin, site | §5.1; gap: no scheduled audit between pushes (a weekly CI run, or Dependabot, can be switched on in GitHub settings) |
 | Audit logs | hash-chained, append-only, nightly anchor | security-and-governance.md §3 |
-| Least privilege | seven roles, minimal new roles; Supabase anon/authenticated roles stripped | gap: the API's database role owns the tables (could drop triggers); a separate runtime role is later hardening |
+| Least privilege | seven roles, minimal new roles; Supabase anon/authenticated roles stripped; **separate runtime database role** (follow-up 23 Nov 2026): migrations as the owner, the app as `aipolicy_app` with row rights only (no DDL, no TRUNCATE/TRIGGER, append-only tables insert-only) | `db-roles.ts`, `migrate.ts`, `deploy/setup.sh`, `deploy/update.sh`; §5.6 |
 | No credentials in code, no env exposure | scan clean; `/v1/ready` and errors expose no detail; error answers are `server_error` only; logs redact | §2, §5.2 |
-| Availability | — | new finding: before migration 165 one Register search could hold the database for ~19 s, so a handful of requests could exhaust it (fixed, §7); still costly: a 2-letter Register search (`q=da`) matches most entries and cannot use the trigram indexes (≈0.8 s per statement, 13 statements) — rate-limited per client; a minimum of 3 letters for the substring part is a candidate code change |
+| Availability | — | new finding: before migration 165 one Register search could hold the database for ~19 s, so a handful of requests could exhaust it (fixed, §7); still costly: a 2-letter Register search (`q=da`) matches most entries and cannot use the trigram indexes (≈0.8 s per statement, 13 statements) — rate-limited per client; a minimum of 3 letters for the substring part is a candidate code change (deferred to the owner: it changes site behaviour) |
+
+### 5.5 Global request budget and edge limits (follow-up, 23 November 2026)
+
+**In the API** (`api/src/core/global-limit.ts`, registered in `app.ts` after the security headers, so a refusal carries
+them): every request counts against one budget in the process's memory, whoever sends it; no database write per request.
+
+| Setting (`deploy/.env`) | Default | Meaning |
+|---|---|---|
+| `RATE_LIMIT_GLOBAL_RPS` | 200 | average requests per second, all public routes together (token bucket) |
+| `RATE_LIMIT_GLOBAL_BURST` | 400 | how many may arrive at once before the average applies |
+| `RATE_LIMIT_GLOBAL_CONCURRENCY` | 32 | requests in progress at the same time (the database pool has 5–10 connections; beyond that a request only waits) |
+| `RATE_LIMIT_ADMIN_RPS` / `_BURST` | 30 / 120 | the admin panel's own budget, so a public flood cannot lock staff out |
+
+`0` switches a limit off; a value that is not a number ≥ 0 stops the server at start. Over a limit: `429
+{"error":"rate_limited"}` with `Retry-After: 1`, the same answer the per-client limits give (no new wording on the site).
+**Never limited:** `/v1/health`, `/v1/ready`. Under `NODE_ENV=test` the defaults are off (set explicitly in the tests of
+the budget). The budget is per API process; behind several processes, divide the numbers.
+
+Measured on the PostgreSQL copy (§7.5, same machine, load average ≈ 8): 8 users for 60 s — 148–158 requests/s, no
+request refused by the global budget (the only 429s were the per-client search limit); 96 users for 20 s (a flood) —
+about 70 requests/s served, ≈ 39,000 refused at once, **0 errors**, and `/v1/health` answered 200 every second
+throughout.
+
+**In Caddy** (`deploy/setup.sh` writes the Caddyfile; stock Caddy 2.8, no plugin): headers within 10 s, body within
+60 s, headers at most 16 KB, body at most 11 MB (the largest legitimate upload is 10 MB), idle connections closed after
+2 minutes — slow or oversized requests are cut before they reach the API. A per-address request rate in Caddy needs the
+`caddy-ratelimit` module (a custom Caddy build); the steps and a suggested limit (600 per minute per address) are in
+`deploy/README.md`, "Limits at the edge"; not switched on (owner decision: an extra build step and third-party module).
+
+### 5.6 Separate runtime database role (follow-up, 23 November 2026)
+
+| Connection (`deploy/.env`) | Database user | Used for |
+|---|---|---|
+| `MIGRATION_DATABASE_URL` | the owner of the tables (Supabase: `postgres`) | migrations (applied at every start of the API and the worker, and by every command), the nightly backup and a restore |
+| `DATABASE_URL` | `aipolicy_app` (`DATABASE_APP_ROLE`) | everything else: the API, the worker, the commands |
+
+`migrate(db)` (`api/src/migrate.ts`) is still what every entry point calls; when `MIGRATION_DATABASE_URL` is set it
+applies the migrations through that connection, whatever connection it was given, and at the end of the same
+transaction brings the runtime role's grants up to date (`grantRuntimeRole`, `api/src/db-roles.ts`):
+
+- `SELECT, INSERT, UPDATE, DELETE` on every table the owner has in `public` (plus `MAINTAIN` on PostgreSQL 17, so the
+  jobs' `ANALYZE` works; on 15/16 an `ANALYZE` of a table it does not own is skipped with a warning, never an error);
+  `SELECT` on views; `USAGE, SELECT` on sequences; `EXECUTE` on functions; `USAGE` on the schema;
+- **insert and read only** on the append-only tables (`admin_audit`, `cfg_history`, `rev_decisions`,
+  `gov_indicator_approvals`, `rel_decisions`, `algo_canonical_history`, `ds_snapshots`) and **read only** on
+  `schema_migrations`; `SELECT, UPDATE` on `audit_chain_head` (the activity-log trigger moves it, with the inserting
+  user's rights);
+- nothing else: it owns nothing, so it cannot `CREATE`, `ALTER`, `DROP`, create an index or a function, switch a
+  trigger off, `TRUNCATE`, or grant; `CREATE` on the schema is revoked where an older PostgreSQL gave it to everyone;
+- on Supabase every table has row-level security with no policy (Supabase's own web API sees nothing); the runtime
+  role gets one policy per table, for itself only (`aip_runtime_access`), which also leaves `anon`/`authenticated` locked.
+
+Each run starts from `REVOKE ALL` per table, so a privilege granted by hand does not linger. Temporary tables (search and
+evidence syncs) and advisory locks work for any user. `node dist/db-roles-cli.js setup` (as the owner: create the role or reset
+its password from `DATABASE_URL`, migrate with grants, then connect as the role, read, and try a `CREATE TABLE`, which must
+fail) and `… check` (read-only: the checks below and the same connection test) print only `ok`/`FAIL` lines.
+
+**Server:** `deploy/setup.sh` writes both addresses (the runtime role's password is 64 random hex characters; on Supabase's
+pooler the user is `aipolicy_app.<project ref>`, as for `postgres`), builds, runs `db-roles-cli.js setup`, then starts. On an
+existing server `deploy/update.sh` moves `.env` over once (copy of the old file: `deploy/.env.before-runtime-role`); if the
+role cannot be set up it puts the old file back and the server keeps running as one user (nothing else changes). Copy
+the new `deploy/.env` to the password manager (LAUNCH-CHECKLIST 3.7). The backup container dumps and restores as the
+owner (`MIGRATION_DATABASE_URL`); after a restore run `db-roles-cli.js setup` again (the restore recreates the tables without
+grants; `deploy/README.md`).
+
+**Tests:** PGlite has a single user, so the suite runs without roles (one-role mode, as before). On PostgreSQL
+(`npm run test:pg`) `hardening.test.ts` creates a throw-away runtime role on its own copy of the template database,
+runs `migrate(<runtime connection>, { MIGRATION_DATABASE_URL: owner })` and checks: all `checkRuntimeRole` checks pass;
+`CREATE TABLE`, `DROP TABLE`, `CREATE INDEX`, `CREATE OR REPLACE FUNCTION`, `ALTER TABLE … DISABLE TRIGGER`, `TRUNCATE`,
+`UPDATE admin_audit`, `DELETE FROM schema_migrations` and `DELETE` on every append-only table are refused; the app as
+that role answers health, dataset and Register lists, accepts a report, serves the admin report list, writes to the
+activity log, runs the versions and search syncs (temporary tables, `ANALYZE`); a table created later is usable after
+the next grant run. The role is dropped at the end.
+
+**Drill on the PostgreSQL 16 copy with the real data** (`p8b`, 9,821 Register entries; owner `postgres`, runtime
+`aipolicy_app`): `db-roles-cli.js setup` — role created, migrations current, grants refreshed, all nine checks `ok`, 3 s;
+a later `migrate` (grants refresh at every start) 2 s; `DROP TABLE reports` as the runtime role: "must be owner of
+table reports". The API started as the runtime role (its only database connections were `aipolicy_app`) and served the
+load test — 8 users, 30 s: 132.7 requests/s, 0 errors, no error line in its log. The jobs `versions-sync`,
+`search-sync` (temporary table, `ANALYZE`), `review-sync`, `quality-report`, `coverage`, `entities-sync` (`ANALYZE`),
+`evidence-sync` and `verification-sync` (temporary tables) all finished as the runtime role with exit code 0 and no
+permission error.
+
+**Not yet on a real server** (first real test, LAUNCH-CHECKLIST 3.4): whether Supabase's pooler accepts the new user at
+once (it reads users through its own lookup; a minute's delay is possible — `update.sh` falls back if it fails).
 
 ## 6. Key rotation drill
 
@@ -195,20 +298,63 @@ in the password manager **before** restarting (LAUNCH-CHECKLIST 3.7).
   → `update.sh`. Nobody has to enrol again.
 - **CONFIG_SECRETS_KEY:** append `,2:<new>` → `update.sh` → Settings → Configuration → "Re-encrypt with the current key"
   (or `node dist/admin/rekey-config-secrets.js` in the api container) → remove `1:<old>` → `update.sh`.
-- **REPORT_ENCRYPTION_KEYS:** append `,2:<new>` → `update.sh`. New reports, messages and reader e-mail addresses use
-  version 2. **There is no re-encryption command for report keys**: version 1 must stay in the environment as long as
-  any value written with it exists (report narratives are redacted after 24 months, but reader e-mail addresses and
-  phone numbers have no end date). Check before ever removing a version (read-only):
-  `SELECT get_byte(story_enc, 0) AS key_version, count(*) FROM reports WHERE story_enc IS NOT NULL GROUP BY 1;` and the
-  same for every other column encrypted with these keys: `reports.{contact,link,notes,org,system}_enc`,
-  `report_messages.body_enc`, `report_coding.summary_enc`, `report_events.rationale_enc`,
-  `reader_users.{email,phone}_enc`, `reader_login_tokens.email_enc` (and `staff_users.totp_secret_enc` where
-  `totp_key = 'report'`). Rotating the report key
-  therefore limits what a *future* leak of the new key exposes; it does not retire the old key. A re-encryption
-  command is deferred (§8).
+- **REPORT_ENCRYPTION_KEYS** (re-encryption command since the follow-up, §6.1): append `,2:<new>` → `update.sh` (new
+  values use version 2 at once) → `docker compose -f deploy/docker-compose.yml exec api node dist/registry/rekey-reports.js
+  --dry-run` (read-only: values per column and key version, how many would be re-encrypted, any unreadable) → the same
+  without `--dry-run` (re-encrypts) → `… rekey-reports.js --verify` (read-only; it must say "Older key versions in use:
+  none" and "unreadable … 0") → remove `1:<old>` → `update.sh` → `--verify` once more. Locally: `npm run
+  registry:rekey-reports -- [--dry-run | --verify] [--batch N]`. The run can be repeated or interrupted at any time:
+  each batch (default 200 rows) is its own transaction and only values not yet under the newest version are touched.
+  Exit code 1 when a value cannot be decrypted with the configured keys (it is left as it is, never deleted).
 - **HASH_SECRET:** not rotatable without side effects (it keys e-mail lookups, rate-limit keys, session and unsubscribe
   tokens): rotating it signs everyone out and breaks existing unsubscribe links and reader e-mail lookups. Only on a
   suspected leak, with the engineer.
+
+### 6.1 Report-key re-encryption (`registry:rekey-reports`, follow-up of 23 November 2026)
+
+**Columns** (each value is `[version][iv][tag][ciphertext]`; the authenticated data binds it to its row and field, so the
+command decrypts with exactly the AAD the application uses):
+
+| Column | AAD | Written by |
+|---|---|---|
+| `reports.story_enc`, `notes_enc`, `org_enc`, `system_enc`, `link_enc`, `contact_enc` | `<ref>\|story` … `<ref>\|contact` | report forms v1 and v2 (`contact_enc` is no longer written; old values, if any, are covered) |
+| `report_messages.body_enc` | `<ref of its report>\|message` | reporter and analyst messages |
+| `report_coding.summary_enc` | `<ref>\|summary` | analyst coding |
+| `report_events.rationale_enc` | `<ref>\|event` | status reasons and internal notes |
+| `reader_users.email_enc`, `phone_enc` | `reader\|<user id>\|email`, `…\|phone` | reader accounts |
+| `reader_login_tokens.email_enc` | `reader-login\|<email hash>\|email` | sign-in links not yet opened |
+| `staff_users.totp_secret_enc` where `totp_key` is `report` or empty | `staff\|<user id>\|totp` | two-step secrets from before `STAFF_TOTP_KEYS`: moved to `STAFF_TOTP_KEYS` when set, else to the newest report key |
+
+Found by searching the code for every use of `cfg.reportKeys` and every `bytea` column of the migrations; the files,
+images, PDFs and configuration secrets (`cfg_secrets`, its own key) are not encrypted with the report keys.
+
+**Guarantees:** idempotent (a value under the newest version is skipped; a second run reports 0); resumable (batches in
+key order, one transaction each; an interrupted run keeps every finished batch); safe next to the running app (an update
+applies only while the stored value is still the one read, so a value the app rewrote meanwhile is kept); dry run and
+verification never write (not even a migration); output and the activity-log entry (`admin_audit`, actor "command
+line") hold counts only.
+
+**Drill (23 November 2026, evening)** on the database copy `scratchpad/p8b-pg` (from `p5a-pg`; full migrations to 180),
+with throw-away keys K1–K3 and the real command; data written and read through the application's own routes (report
+form, reporter messages and lookup, admin note, coding and reply, reader sign-in and `/v1/account/me`); the reader phone
+number and a legacy two-step secret written with the application's own functions (WhatsApp is not configured):
+
+| Step | `REPORT_ENCRYPTION_KEYS` | Result |
+|---|---|---|
+| 1 seed | `1:K1` | 3 reports with messages, note, coding, reply; 2 readers with phone; 1 two-step secret under the report key; 15 of 15 values read back through the app |
+| 2 add version 2, seed more | `1:K1,2:K2` | 2 more reports, 2 more readers, 1 more secret (version 2); 26 of 26 read back |
+| 3 `--dry-run` | same | 55 values in 11 columns, 32 to re-encrypt, 0 unreadable, "older versions still in use: 1"; fingerprint of all 12 columns identical before and after |
+| 4 interrupted run (batches of 2, stopped after the 3rd batch) | same | the finished batches stayed (all `story_enc` now version 2); 26 of 26 still read back |
+| 4b full run, `--batch 2` | same | 27 re-encrypted (the rest were done in step 4), 0 unreadable, "older versions in use: none"; 26 of 26 read back |
+| 4c second run | same | re-encrypted 0; fingerprint unchanged (idempotent) |
+| 4d `--verify` | same | 0 to re-encrypt, 0 unreadable, none in use |
+| 5 remove version 1 | `2:K2` | 26 of 26 read back; `--verify` clean |
+| 6 negative: unrelated key only | `3:K3` | `--verify`: 55 of 55 unreadable, exit code 1; the app cannot read them (as expected) |
+| 7 rotate again with a sign-in link pending | `2:K2,3:K3`, then `3:K3` | 55 re-encrypted to version 3 (the new link was already version 3); with `3:K3` alone 26 of 26 read back, `--verify` clean, and the pending sign-in link opens and the account's e-mail reads back |
+
+Covered additionally by `hardening.test.ts` on both engines: every column above counted (including a pending sign-in
+link re-encrypted), the app reads everything with the new key alone, a wrong key changes nothing, an interrupted run
+resumes, a value the app rewrote between runs is not overwritten, and legacy two-step secrets move to `STAFF_TOTP_KEYS`.
 
 When a key may have leaked: rotate as above, end all staff sessions (Settings → Security → "Sign everyone else out"),
 and record the event in the activity log.
@@ -269,28 +415,60 @@ user with its own made-up client address so per-client rate limits apply as on t
 Before the indexes, eight users searching the Register occupied every database connection and everything else
 waited; after, the remaining slow path is the Register's first page (§7.4).
 
-### 7.4 Remaining hot spots (not solvable by an index; deferred)
+### 7.4 Remaining hot spots
 
-- **Register first page and country lists** (`/v1/algorithms/systems`, ~620 ms on PostgreSQL alone, 1.45 s under load):
-  the default order sorts all 9,821 entries by `aip_fold(regexp_replace(name_original, …))`, which costs ~515 ms per
-  request; no index can serve it because the leading sort keys are positions in lists passed per request. Fix: a
-  stored sort key (a column kept out of record snapshots, exports and change detection, or a side table maintained by
-  trigger) and the route ordering by it — a code change in `routes/algorithms.ts` and `modules/publishing/versions.ts`;
-  expected ≈ 20 ms. Until then the per-client limit (240 per 10 min) applies.
+- **Register first page and country lists** — **fixed by migration 180** (§7.5).
 - **Register dashboard** (~90–170 ms, 12 aggregate scans of the table) and **admin Home** (~170–200 ms, many small
   queries) are acceptable; a short server-side cache would halve them.
 - **2-letter Register searches** (§5.4).
 - **Admin workspace "Algorithm Register"** (~160–230 ms): reads JSON snapshots of the 12 latest versions; acceptable.
 
+### 7.5 Register stored sort keys (migration 180, follow-up of 23 November 2026)
+
+`algo_systems.name_sort` and `body_sort` are **generated stored columns** holding exactly the expression the route
+used to compute for every row and request (leading punctuation and spaces removed, then `aip_fold`): PostgreSQL writes
+them on every insert and update, so no write path can forget them (the same mechanism as `search_fold` and `start_sort`
+of migration 037). Indexes `algo_systems_name_sort_idx (name_sort, id)` and `algo_systems_body_sort_idx (body_sort,
+name_sort, id)`. `routes/algorithms.ts`: two lines (the name key and the public-body sort read the columns; nothing else
+in the file changed). Kept out of record versions (`versions.ts` removes them from the snapshot, as `start_sort`), of
+the CSV/Excel exports (fixed column list) and of the public detail (named fields); change detection compares source
+fields only. If `aip_fold` is ever redefined, the columns must be recomputed (noted in the migration).
+
+**Same order, proven:** every id of the list in the API's order for ten orderings (default, default descending, name
+both ways, public body both ways, country, `country=NL`, withdrawn included by name, official descending; 9,821 or 1,803
+ids each) was dumped from the PostgreSQL copy before and after the migration: **identical** in all ten. The existing
+sort tests of `algorithms.test.ts` pass unchanged. `versions-sync` afterwards wrote **0** new Register versions.
+Applying the migration to 9,821 entries: a few seconds (whole `migrate` command 8.8 s including start-up).
+
+| `/v1/algorithms/systems…` (PostgreSQL 16 copy, in-process, median of 7) | before: request / list statement | after: request / list statement |
+|---|---|---|
+| first page (default order, with facets) | 572 ms / 515 ms | 135 ms / 22 ms |
+| first page without facets (`facets=0`) | 548 / 531 | 38 / 22 |
+| page 200 | 621 / 554 | 177 / 65 |
+| `country=NL` (1,803 entries) | 103 / 72 | 44 / 5.6 |
+| `sort=name` | 595 / 531 | 56 / 0.8 |
+| `sort=name&dir=desc` | 600 / 518 | 79 / 12 |
+| `sort=public_body` | 1,100 / 1,045 | 52 / 0.7 |
+
+PGlite (the same copy, before): first page 955 ms (list statement 884 ms), `sort=public_body` 1,767 ms. What remains of
+the first page is the eleven facet counts (≈ 100 ms; unchanged, and skipped with `facets=0`).
+
+**Under load** (`npm run load-test`, 8 users, 60 s, same PostgreSQL copy, `TRUST_PROXY=1`, load average ≈ 8): Register
+first page p50 **241 ms** (p95 339 ms; was 1,450 ms p50 in §7.3); whole server **148 requests/s** (was 77.5), p50 33 ms,
+p95 223 ms, p99 326 ms, 0 errors; the slowest path is now the Register dashboard (p50 270 ms). Raw results:
+`scratchpad/p8b-load-after.json`, `p8b-before-pg.json`, `p8b-after-pg.json`, `p8b-order-{before,after}.json`.
+
 ## 8. Deferred
 
 | Item | Why | Next step |
 |---|---|---|
-| Register stored sort key | code + snapshot exclusion, not an index | §7.4 |
-| Report-key re-encryption command | touches the sealed Registry module and reader accounts (several AAD formats) | a `registry:rekey-reports` command with a dry run and counts per version |
-| Minimum length for Register substring search | behaviour change | 3 letters for the ILIKE part (words still match from 2) |
-| Global (all-client) rate limit / Caddy limit | needs a decision on limits | Caddy `rate_limit` plugin or a server-wide budget |
+| ~~Register stored sort key~~ | **done** (migration 180, §7.5) | — |
+| ~~Report-key re-encryption command~~ | **done** (`registry:rekey-reports`, §6.1) | — |
+| Minimum length for Register substring search | **owner decision**: changes site behaviour (and possibly wording) | 3 letters for the ILIKE part (words still match from 2); until then rate-limited per client and covered by the global budget |
+| ~~Global (all-client) rate limit~~ | **done** in the API (§5.5); Caddy edge timeouts and sizes done | a per-address rate in Caddy needs the `caddy-ratelimit` plugin (owner decision; steps in `deploy/README.md`) |
 | Scheduled dependency audit between pushes | GitHub setting | weekly CI schedule or Dependabot alerts (owner's GitHub settings) |
-| Remaining plain-text `console.*` lines in jobs | not needed for monitoring | convert gradually to `log()` |
-| Separate runtime database role | Supabase role setup (owner) | security-and-governance.md §3 |
+| ~~Remaining plain-text `console.*` lines in jobs~~ | **done** for the running API and worker (§2); command-line summaries stay plain text on purpose | — |
+| ~~Separate runtime database role~~ | **done** in code and deploy scripts (§5.6) | first run on Supabase (LAUNCH-CHECKLIST 3.4) |
+| Register dashboard and admin Home caching | acceptable today (§7.4) | a short server-side cache |
+| Running the whole PostgreSQL suite as the runtime role | the targeted test covers the app's paths; many tests do DDL on their own connection | an optional `TEST_PG_RUNTIME_ROLE=1` harness mode |
 | Uptime monitor account | owner's free account | §4 |

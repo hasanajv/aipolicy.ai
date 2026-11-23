@@ -10,6 +10,7 @@ import type { Deps } from '../app.js';
 import type { AdminEnv } from './auth.js';
 import { audit } from './auth.js';
 import { fileResponse, resolveStored, verifyStored, registerOriginals, type ArchiveRow } from '../intel/archive.js';
+import { log, redact } from '../core/log.js';
 import { MONTHLY_JOB, monthlySettings, setMonthlySettings, nextScheduled, previousPeriod, startMonthlyRun, getRun, pauseRun, resumeRun, cancelRun, retryFailed, recheckCountries, generateArchive, compareSnapshots,
   withMonthlyLock, type MonthlyRun } from '../intel/monthly.js';
 
@@ -137,7 +138,7 @@ export function intelMonthlyAdmin(deps: Deps) {
   // ---------------------------------------------------------------- archive
   app.get('/archive', async (c) => {
     // The original artefacts are registered on first use (idempotent), so the page is complete before the first run.
-    if (!(await db.query(`SELECT 1 FROM intel_archives WHERE kind = 'original_dataset' LIMIT 1`)).rows.length) await registerOriginals(db, 'system').catch((e) => console.error('[hub archive]', (e as Error).message));
+    if (!(await db.query(`SELECT 1 FROM intel_archives WHERE kind = 'original_dataset' LIMIT 1`)).rows.length) await registerOriginals(db, 'system').catch((e) => log('error', 'hub archive: original artefacts not registered', { component: 'hub-archive', error: (e as Error).name, detail: redact((e as Error).message, 200) }));
     const kind = c.req.query('kind'), period = c.req.query('period');
     const where: string[] = [], p: unknown[] = [];
     if (kind && /^[a-z_]{3,30}$/.test(kind)) { p.push(kind); where.push(`a.kind = $${p.length}`); }

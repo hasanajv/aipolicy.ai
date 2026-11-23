@@ -65,8 +65,9 @@ describe('configuration', () => {
 describe('newsletter sign-up when the mail service is down', () => {
   it('answers the same as always and never logs the address', async () => {
     const logged: string[] = [];
-    const orig = console.error;
-    console.error = (...a: unknown[]) => { logged.push(a.join(' ')); };
+    // M8.3 follow-up: failures are structured JSON lines on stderr (core/log.ts), not console.error.
+    const orig = process.stderr.write.bind(process.stderr);
+    (process.stderr as any).write = (chunk: unknown) => { const l = String(chunk); if (l.startsWith('{')) logged.push(l); return true; };
     try {
       const ctx = await setup({}, { mail: async (m) => { throw new Error(`550 mailbox <${m.to}> rejected`); } });
       const res = await ctx.call('POST', '/v1/subscriptions', { email: 'private.person@example.com' });
@@ -75,7 +76,7 @@ describe('newsletter sign-up when the mail service is down', () => {
       expect((await ctx.pg.query<any>(`SELECT status FROM subscriptions`)).rows).toEqual([{ status: 'pending' }]);
       const contact = await ctx.call('POST', '/v1/contact', { name: 'Private Person', email: 'private.person@example.com', message: 'hello' });
       expect(contact.status).toBe(201);
-    } finally { console.error = orig; }
+    } finally { (process.stderr as any).write = orig; }
     expect(logged.length).toBe(2);
     expect(logged.join('\n')).not.toMatch(/private\.person|example\.com/);
   });

@@ -17,10 +17,12 @@ import { recordsDemo } from './demo-records.js';
 import { lawReviewDemo } from './demo-law-review.js';
 import { changesDemo } from './demo-changes.js';
 import { duplicatesDemo } from './demo-duplicates.js';
+import { relationshipsDemo } from './demo-relationships.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
 import { governanceDemo } from './demo-governance.js';
 import { coverageDemo } from './demo-coverage.js';
+import { apiDemo } from './demo-api.js';
 import { AREAS, ROLE_CAPABILITIES, MATRIX } from './demo-roles.js';
 import { configDemo } from './demo-config.js';
 import { controlDemo } from './demo-control.js';
@@ -249,6 +251,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (p === '/roles') { if (!can('team')) return bad(403, 'not_allowed'); return ok({ ...MATRIX, canAssign: me.accountRole === 'super_admin' }); }
   const cfgOut = configDemo({ method, p, seg, body, me, can, ok, bad, log });
   if (cfgOut) return cfgOut;
+  const apiOut = apiDemo({ method, p, seg, body, me, can, ok, bad, log });   // M8.4 public API keys and usage, M8.5 snapshots (sample data)
+  if (apiOut) return apiOut;
   const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)
   if (ctlOut) return ctlOut;
   const wsOut = workspacesDemo({ method, seg, q, body, can, caps: ROLE_CAPABILITIES[me.accountRole] ?? [], ok, bad, log });   // M6.3–M6.5 (sample data)
@@ -298,6 +302,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (chg) return chg;
   const dup = duplicatesDemo({ method, seg, q, body, me, can, ok, bad, log });   // duplicate review (sample data)
   if (dup) return dup;
+  const rel = relationshipsDemo({ method, seg, q, body, me, can, ok, bad, log });   // relationships and canonical Register systems (sample data)
+  if (rel) return rel;
   const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
   if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });

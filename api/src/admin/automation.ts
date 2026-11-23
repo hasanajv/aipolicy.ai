@@ -16,6 +16,7 @@ import { REGISTER_JOB, queueRefresh } from '../algorithms/refresh.js';
 import { currentSnapshot } from '../algorithms/store.js';
 import { INCIDENTS_JOB, queueRun as queueIncidents } from '../incidents/monthly.js';
 import { dataAsOf as incidentsAsOf } from '../incidents/store.js';
+import { log, redact } from '../core/log.js';
 
 const promptDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../prompts');
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
@@ -88,7 +89,7 @@ export function automationAdmin(deps: Deps) {
     await audit(deps, c.get('staff'), 'started an automated job by hand', JOBS[job]!.label);
     const p = runJob({ db, cfg: deps.cfg, ai: deps.ai ?? null, mail: deps.mail, fetcher: deps.newsFetcher }, job);
     if (c.req.query('wait') === '1') return c.json({ result: await p });
-    p.catch((e) => console.error(`[automation] ${job}:`, (e as Error).message));
+    p.catch((e) => log('error', 'job failed', { component: 'automation', job, error: (e as Error).name, detail: redact((e as Error).message, 200) }));
     return c.json({ started: true }, 202);
   });
 

@@ -1,0 +1,184 @@
+# Public API — description, versioning, keys, usage, dictionaries, snapshots
+
+Milestone M8.4 (and the parts of M8.5 that need no public wording) of `docs/architecture/migration-plan.md`; brief §16
+("Public API and open research infrastructure"). Built 23 Nov 2026. Migrations `170_api_keys_usage.sql` and
+`171_dataset_snapshots.sql` (172–174 unused).
+
+## In plain words (for the owner)
+
+- The whole public API is now **described in one standard document** (OpenAPI 3.1) at `/v1/openapi.json`: 177
+  operations — every dataset and observatory, the intelligence layer, coverage, sources, search, downloads, the new
+  data dictionaries and snapshots, and `/v1/health` and `/v1/ready`. A test reads the server's own list of routes and
+  fails if a public route is missing from the description, or described but gone. So it cannot fall out of date.
+- **Nothing changes for anonymous users.** Reading needs no account and no key, as before; bulk downloads still need a
+  free reader account.
+- **API keys (optional)** for partners who need more: an administrator issues a key in *Settings → Public API*, with a
+  ceiling of requests per minute and a multiplier of the normal limits. The key is shown once; only a fingerprint (hash)
+  is stored. Keys can have an expiry and are revoked with one click (permanently). Every issue, change and revocation is
+  in the activity log.
+- **Usage analytics** in the same screen: requests per endpoint and per day, per key, with errors and rate-limited
+  requests. **No IP address is stored** (nor a hash of one, the browser, the reader account or what was searched) —
+  consistent with the privacy page.
+- **Data dictionaries**: each listed dataset now has a machine-readable dictionary (`…/dictionary.json`): every field,
+  its type, its definition and its allowed values — all taken from the definitions and codebooks that already exist. No
+  new wording.
+- **Snapshots**: a snapshot records exactly which published records a dataset held at a moment, with counts, the date of
+  the data and a checksum anyone can verify. Taken from *Sources & datasets → Datasets* (or `npm run datasets:snapshot`).
+  They are permanent.
+- **For your approval:** the human-readable API page `/api-docs/` is built but **unlisted** (noindex, out of the sitemap,
+  linked from nowhere), with a draft banner; all its wording is in `site/src/content/api-docs.json`. It also proposes the
+  versioning policy below (six months' notice before removing anything) and the way to ask for a key (e-mail to
+  info@aipolicy.ai) — both need your yes.
+
+## 1. Where it lives
+
+| Part | Files |
+|---|---|
+| OpenAPI description | `api/src/routes/openapi.ts` (`operations()`, `NOT_DESCRIBED`, `buildOpenApi()`), served by `api/src/routes/public-api.ts` |
+| Data dictionaries | `api/src/routes/dictionary.ts` (`DICTIONARY_DATASETS`, `dictionaryTables`, `dictionaryVersion`) |
+| Snapshots | `api/src/modules/api/snapshots.ts`; admin `api/src/admin/snapshots.ts`; CLI `api/src/jobs/dataset-snapshots.ts` |
+| API keys, usage | `api/src/modules/api/{keys,usage,middleware,deprecations}.ts`; `api/src/ratelimit.ts` (`setLimitFactor`); admin `api/src/admin/api-access.ts` |
+| Wiring | `api/src/app.ts` (two middlewares on `/v1/*`, `/v2/*`; `/v1` infrastructure routes before the dataset routes); `admin/routes.ts`; `ROUTE_CAPABILITIES` row `/api-access` (config area) |
+| Admin screens | `admin/src/pages/core/ApiAccess.jsx` (Settings → Public API), snapshots section in `admin/src/pages/core/Datasets.jsx`; demo `admin/src/demo-api.js` |
+| Public page (DRAFT, unlisted) | `site/src/pages/api-docs/index.astro`, wording `site/src/content/api-docs.json`; sitemap exclusion in `site/astro.config.mjs` |
+| Tests | `api/test/openapi.test.ts` (11 tests) |
+
+Small additive exports so the description is generated rather than copied: `ENUM_FILTERS`/`SORTS`
+(`routes/incidents.ts`), `ENUM_CODES`/`SORTS` (`routes/algorithms.ts`), `querySchema` (`routes/search.ts`),
+`RECORD_COLS`/`INSTITUTION_COLS`/`Column` (`intel/export-workbook.ts`). No behaviour changed.
+
+## 2. The OpenAPI description (`GET /v1/openapi.json`)
+
+- OpenAPI **3.1.0**, JSON Schema 2020-12 dialect; `info.version` is the version of the description (§3);
+  `info.x-wording: "draft"` until the owner approves the API documentation's wording.
+- **Generated where the code has the facts:** the six record observatories (8 operations each) and their filters from
+  `OBSERVATORY_DEFS` (enum vocabularies of each `definition.ts`, sorts from `sortsOf`); Incident Map and Register filters
+  and sorts from the routes' own tables; `/v1/search` parameters from its zod schema (`z.toJSONSchema`); one dictionary
+  operation per `DICTIONARY_DATASETS` entry; bulk downloads from `DOWNLOADS` (security `readerSession` or
+  `downloadTicket`, `x-bulk-download: true`). Everything else is described by hand in `operations()`.
+- **Security schemes:** `apiKey` (header `X-API-Key`, optional on every non-download operation: `security: [{}, {apiKey: []}]`),
+  `readerSession` (bearer token of a reader account), `downloadTicket` (query `ticket`).
+- **Errors:** one `Error` schema (`{error, field?, limit?}`) and the shared responses 400, 401, 404, 429 (with
+  `Retry-After` for a key's ceiling), 500.
+- **Response schemas** are detailed for the API's own infrastructure (`Dataset`, `DatasetList`, `Dictionary`,
+  `Snapshot`, `SnapshotList`, `SnapshotManifest`); other answers are `type: object` with their fields named in the summary
+  (§9).
+- **Not described (with the reason, `NOT_DESCRIBED`):** Bias Registry intake (`/v1/reports*`, `/v2/reports`), site forms
+  (subscriptions, contact), the page-view counter (`/v1/collect`), Research Lab participation (`/v1/experiments/*`), the
+  reader's own account except sign-in and download tickets, Weekly subscriber preferences and the mail-event hook, web
+  push, "Ask aipolicy" (`POST /v1/intel/ask`, in build, AI off), and the token-only Registry research export.
+- `/v1/ready` (operations engineer, M8.3) is **described only**; its code is unchanged.
+
+**The drift test** (`test/openapi.test.ts`, "describes every public route"): reads `app.routes` of the composed app;
+every `/v1` and `/v2` route must be described or match `NOT_DESCRIBED`; every described operation must exist; no route may
+be both; every `NOT_DESCRIBED` row must still match a route. Further tests: downloads ⇔ reader requirement; operation
+ids unique; path parameters declared exactly; every `$ref` resolves; every observatory enum filter is a parameter;
+every described GET without parameters answers on an empty database without 404/5xx. **Adding a public route therefore
+means adding it to `operations()` (or to `NOT_DESCRIBED` with a reason) and a changelog line below.**
+
+## 3. Versioning policy
+
+1. **Major version in the path.** Everything is under `/v1`. Within `/v1` changes are **additive only**: new endpoints,
+   new optional parameters, new fields in answers, new values in open lists (vocabularies grow). Clients must ignore
+   fields they do not know.
+2. **Breaking changes** (removing or renaming an endpoint, parameter or field; changing a field's type or meaning;
+   making a parameter required) happen only in a new major version (`/v2/…` for the data API), with `/v1` kept running in
+   parallel until its sunset.
+3. **Stable identifiers.** Dataset ids (`incident-map`, `enforcement`, …), record ids (`IM-…`, `EN-…`, Register ids,
+   Law & Standards UUIDs, `GI-…` indicators), vocabulary codes and snapshot versions never change meaning and are never
+   reused. A corrected record keeps its id; a withdrawn or unpublished record answers 404; a merged organisation answers
+   404 `merged` with `moved_to`.
+4. **Deprecation.** A deprecated operation is entered in `api/src/modules/api/deprecations.ts` and in the changelog
+   below. From then on the description marks it `deprecated: true` (with `x-deprecation`: announced, sunset,
+   replacement) and every answer carries `Deprecation: @<time>` (RFC 9745), `Sunset: <date>` (RFC 8594) and, when there
+   is one, `Link: <…>; rel="successor-version"`. At least **six months** pass between announcement and sunset (the test
+   refuses a shorter notice); the operation is removed only after its sunset.
+5. **Description version** (`info.version`, `API_DESCRIPTION_VERSION` in `routes/openapi.ts`): semantic — minor for
+   additions, patch for corrections of the description, major with a new API version. The test checks that the current
+   version appears in the changelog below.
+6. **Dataset versions** are separate from the API version: each dataset's version and date of the data are in
+   `/v1/datasets`, its dictionary has a `dictionary_version` (hash of its content), and snapshots have their own versions (§6).
+
+### Changelog of the public API
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.0 | 2026-11-23 | First OpenAPI description of `/v1` (M8.4): 177 paths, 177 operations. New: `/v1/openapi.json`; `/v1/datasets/{id}/snapshots`, `/v1/datasets/{id}/snapshots/{version}`; `<dataset API>/dictionary.json` for ten datasets; optional `X-API-Key` header (401 `invalid_api_key`, 429 `rate_limited` with `limit: "api_key"`). Nothing removed or changed. |
+
+## 4. API keys
+
+- **Format:** `aip_` + 43 URL-safe characters (256 random bits). Stored: SHA-256 of `aipolicy-api-key|<key>` and the
+  12-character prefix (`aip_` + 8). The value is returned once by `POST /admin/api/api-access/keys` and appears nowhere
+  else — not in the list, the activity log (prefix only) or the request log.
+- **On a request** (`modules/api/middleware.ts`, on `/v1/*` and `/v2/*` after the client key is set):
+  no header → unchanged; unknown, revoked or expired key → **401 `invalid_api_key`** (same answer for all three; never a
+  silent fall-back to anonymous); otherwise the key's ceiling `requests_per_minute` over the whole API (429
+  `{error: "rate_limited", limit: "api_key"}`, `Retry-After: 60`), then every route's own limit is counted **per key**
+  instead of per address and multiplied by `route_limit_multiplier` (`ratelimit.ts` `setLimitFactor`). A forwarded
+  address of the form `apikey:…` is replaced, so nobody can pose as a key. `last_used_at` is written at most once a minute.
+- **Bulk downloads still need a reader account**; a key does not replace it (that would be an owner decision).
+- **Database rules (170):** a key is never deleted (revoked only, so usage stays attributable), its hash, prefix and issue
+  date never change, a revoked key stays revoked, a revocation names the person.
+- **Admin** (`/admin/api/api-access`, area config = Administrators and the Super Administrator; others 403):
+  `GET /keys`, `POST /keys` `{name, holder?, purpose?, requests_per_minute? (1–100000, default 600),
+  route_limit_multiplier? (1–100, default 10), expires_at?}`, `PUT /keys/:id/limits`, `POST /keys/:id/revoke {reason?}`,
+  `GET /usage?days=&key=`, `GET /overview`. Activity-log actions `api_key.issue`, `api_key.limits`, `api_key.revoke`.
+- CORS is unchanged (`X-API-Key` is not an allowed browser header): keys are for server-to-server use.
+
+## 5. Usage analytics
+
+`api_usage_daily`: one row per UTC day, method, **route pattern** (e.g. `/v1/enforcement/records/:id`, or `(no route)`)
+and key (NULL = anonymous), with `requests`, `client_errors` (4xx except 429), `rate_limited` (429) and `server_errors`
+(5xx). Nothing else: **no IP address or hash of one, user agent, reader account, referrer, query or path value** (tested
+on the table's columns and content). `/v1/health` and `/v1/ready` are not counted. Requests are added up in memory and
+written at most every 30 s (or at 500 distinct rows) in one statement; the admin screens flush first. With several API
+processes, each flushes its own counts. Admin report: totals, per day, per endpoint (with days used), per key, per
+endpoint and day.
+
+## 6. Data dictionaries and snapshots (M8.5, machine-readable parts)
+
+**Dictionaries** — `GET <api>/dictionary.json` for `incident-map` (`/v1/incidents`), `law-and-standards` (`/v1/intel`),
+`algorithm-register` (`/v1/algorithms`), the six record observatories and `governance-implementation`; 404 while the
+dataset is not listed. Answer: `{dataset, name, dictionary_version, licence, methodology_url, tables: [{name, label,
+downloads, fields: [{name, label, type, format?, description, values?}]}]}`. Sources (nothing new written):
+observatories — exactly the export's columns (`exportRows` with no rows), `help` and vocabularies of `definition.ts`;
+Incident Map and Register — `EXPORT_COLUMNS`, `FIELD_LABELS`, `CODEBOOK` meanings (matched by label) and the /meta
+vocabularies; Law & Standards — the public workbook's column definitions (records and institutions); Governance —
+the codebook and observations export columns, value statuses. A column with no existing definition has
+`description: null`. The Bias Registry (aggregates only) has no dictionary.
+
+**Snapshots** — `ds_snapshots` (042) + `manifest`, `data_as_of`, `dictionary_version` (171). The manifest is canonical
+JSON: `{dataset, name, version, created_at, counts, data_as_of, dictionary_version, licence, record_unit, records}`,
+`records` = `[[id, latest public change], …]` sorted byte-wise (identical on both engines), chosen with the intelligence
+adapters' public rules (Governance: `gov_public_observations`; Bias Registry: `records: null`, counts under its
+threshold). `checksum = sha256:<hex of the exact manifest bytes>`; `GET /v1/datasets/{id}/snapshots/{version}` returns
+those bytes (`X-Checksum-SHA256`, cached immutable). Versions: the UTC day, `.2`, `.3`… later the same day; a snapshot
+with nothing changed returns the latest. Rows can never be updated or deleted (trigger). Taken by a person in the admin
+(datasets:edit; activity log `dataset.snapshot`) or `npm run datasets:snapshot [-- <ids>]`. Not scheduled yet (§9).
+
+## 7. Draft wording for approval
+
+All in `site/src/content/api-docs.json` (page `/api-docs/`, unlisted, draft banner): title, lede, five sections
+(getting started, datasets/dictionaries/snapshots, versioning and stable identifiers — including the six-month
+deprecation notice —, rate limits and API keys — including "write to info@aipolicy.ai" —, licence and citation), the
+endpoint-list labels. The list of endpoints itself is read live from `/v1/openapi.json`. The OpenAPI summaries are
+technical texts drafted from the code (`info.x-wording: "draft"`). After approval: set `_status`, remove the draft
+banner, decide where to link the page (footer, Coverage, Methodology), add it to the sitemap, Changelog entry; consider
+whether the privacy page should mention API keys (an administrator records a name and optionally an organisation and
+purpose per key; no e-mail address is stored by the API).
+
+## 8. Results
+
+`test/openapi.test.ts` 11 tests on both engines; see `docs/architecture/implementation-status.md` for the full-suite
+totals of 23 Nov 2026.
+
+## 9. Deferred
+
+- Full response schemas for every endpoint (today: infrastructure answers in detail, others `type: object` + summary).
+- A check that every query parameter a route reads is described (today: generated for observatories, Incident Map,
+  Register and search; hand-written elsewhere).
+- Scheduled snapshots (a monthly worker job) and downloadable snapshot **content** (the full records of a version, behind
+  the reader gate) — the manifest lists ids and change times only.
+- Key scopes for restricted endpoints (e.g. downloads without a reader account) — needs an owner decision; none exists.
+- Usage retention (rows are counts only; no deletion job yet) and per-key usage alerts.
+- Listing and linking the `/api-docs/` page (owner wording).

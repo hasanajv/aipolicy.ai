@@ -26,7 +26,7 @@ indicator is approved yet and no cross-database link is confirmed yet. The pages
 |---|---|
 | Module (shared, SQL only, no AI) | `api/src/modules/intelligence/` — `notes.ts` (method notes, link names; DRAFT), `datasets.ts` (one adapter per database: public filter, jurisdiction, dates, year, sector, record page, provenance), `sectors.ts` (table of correspondences), `countries.ts` (country profiles, list, comparison of jurisdictions), `sector-profiles.ts`, `trends.ts`, `organisations.ts`, `related.ts` (confirmed links), `index.ts` (`API_WORDING`) |
 | Public API | `api/src/routes/intelligence.ts`, mounted at `/v1/intelligence` in `app.ts` |
-| Observatory record pages | `modules/observatory/public.ts`: the record's `related` list now comes from `related.ts` (confirmed links, **both directions**, both ends public); additive fields `direction`, `relation_label`, `dataset` |
+| Observatory record pages | `modules/observatory/public.ts`: the record's `related` list now comes from `related.ts` (confirmed links, **both directions**, both ends public); additive fields `direction`, `relation_label`, `dataset`. Since M5.1 `related.ts` reads the unified relationship layer (`rel_all`, §9) |
 | Bias Registry rule | `modules/coverage/public.ts` `biasRegistryCounts` exported (unchanged rule) |
 | Pages (DRAFT, unlisted) | `site/src/pages/intelligence-hub/profiles/{index,country,organisations,organisation,sectors,sector,compare,trends}.astro`; components `site/src/components/hub/profiles/*` (`ProfilesShell.astro`, `lib.jsx`, one component per page, `RelatedRecords.jsx`, `RelatedFromQuery.jsx`) |
 | Record pages | `RelatedFromQuery` added to the Incident Map case, Law & Standards record and Register entry pages; it renders **nothing** until `related.showOnListedPages` is set to `true` in the content file (after approval) and a link is confirmed |
@@ -117,11 +117,121 @@ the draft banner, decide whether to link the pages (e.g. from the Coverage page 
 
 ## 8. Deferred
 
-- Typed relationships with their own evidence (`rel_relationships`, M5.1) for every dataset: today only observatory links
-  (`obs_links`) are cross-database; Law & Standards relationships and dedup links are within one database.
-- An admin screen to confirm proposed links in bulk (links are confirmed in each observatory's record editor today).
+- ~~Typed relationships with their own evidence (`rel_relationships`, M5.1)~~ and ~~an admin screen to confirm proposed links in bulk~~: built 23 Nov 2026, §9.
 - Organisation list performance on large data: a materialised view of published mentions (a migration 155+) if needed.
 - Region, supplier, legal-status, evidence-status and technology comparisons (brief §9); research exports (CSV/Excel) of
   profiles and series; OpenAPI description (Phase 8).
 - Sub-national profiles; Bias Registry time series (needs the Registry's own rule for periods).
 - Public listing of the pages and the record-page section — waits for the owner's approval of the wording.
+
+## 9. Typed relationships across every dataset (M5.1, 23 Nov 2026)
+
+Migration `175_relationships.sql`; code `api/src/modules/relationships/` (`store.ts` review and decisions, `rules.ts` proposal
+rules, `canonical.ts` M2.8), `api/src/admin/relationships.ts`, `api/src/jobs/relationships.ts`; admin *Sources & datasets →
+Relationships* (`admin/src/pages/core/Relationships.jsx`, demo `admin/src/demo-relationships.js`). Tests
+`api/test/relationships.test.ts` (7 tests). No AI; no public copy change.
+
+### In plain words (for the owner)
+
+Every link between two records — an enforcement action and the incident it concerns, an assessment and the Register system
+it assesses, a research output and an evaluation, a law and the law it amends, two Register entries of one system, and the
+new "this municipality uses this system" / "this company provides this system" links read from the official registers — is
+now in **one list**, with the same vocabulary, its evidence and who decided it. A rule can only **propose**; only a person
+**confirms** or **rejects**, always with a reason, and the database itself refuses a confirmation without a signed-in
+person. Only confirmed links between public records can ever appear on a public page, and today nothing new is shown
+publicly (the public related-records list reads the same confirmed observatory links as before).
+
+### 9.1 Tables and the unified view
+
+| Object | What it holds |
+|---|---|
+| `rel_types` | the vocabulary: the brief's 13 types (USES, PROVIDES, PUBLISHED, ASSOCIATED_WITH, ADDRESSED_BY, REGULATES, APPLIES_TO, HAS_ASSESSMENT, HAS_EVALUATION, AWARDED, INVESTIGATES, RELATES_TO, APPLIES_IN) and the specific types the datasets already use (APPLIES, ASSESSES, EVALUATES, CONCERNS_STANDARD, REFERENCED_IN_LAW, HAS_LEGAL_BASIS, the Law & Standards types AMENDS … INTERPRETS, institution roles ISSUED, RESPONSIBLE_FOR, SUPERVISES, ENFORCES, CONSULTED_ON, research DISCUSSES, CITES, REPLICATES, USES_DATA) each with the brief type it belongs to (`family`, `family_reverse` when the brief's phrase reads the other way: ASSESSES → the system HAS_ASSESSMENT); SAME_SYSTEM is an identity link (family NULL). Symmetric types are stored with the smaller end first. A **table**, so a new type is one INSERT and no shared CHECK list has to be rebuilt |
+| `rel_end_types` | the record tables a relationship can join: `im_cases`, `intel_records`, `intel_institutions`, `algo_systems`, `obs_records`, `research_outputs`, `ent_entities` |
+| `rel_native_types` | each existing link table's own value → the vocabulary (kept verbatim as `native_relation`) |
+| `rel_relationships` | relationships made in this layer: relation, ends, `directed`, `basis` (`rule` with `rule` + `rules_version`, or `person`), `risk` (`low` only for a rule), `status` proposed / confirmed / rejected, proposer and time, **decided_by + decided_by_staff + decided_at + decision_reason** (constraint `rel_decided_by_a_person`: a decided row needs a staff account and a reason), `gone_at` (a rule's proposal whose source no longer states it: kept, out of the list) |
+| `rel_evidence` | per relationship: document (`doc_documents`), passage (`doc_passages`), claim (`ev_claims`), address, quotation, location, what it shows |
+| `rel_decisions` | every decision taken through the layer, for any origin, **append-only** (UPDATE/DELETE/TRUNCATE refused), with the batch id and a snapshot (ends, relation, basis, evidence) |
+| `rel_all` (view) | `rel_relationships` + `obs_links` + `dd_links` + `research_output_links` + `intel_relationships` + `intel_record_institutions`: key (`rel:`, `obs:`, `dd:`, `rol:`, `ilr:`, `iri:`), origin and origin id, relation, native relation, ends, basis and the origin's own basis, risk, status, proposer, decider, time, reason, the evidence document, `decidable_here` |
+
+**Why a view and not a copy.** The existing tables are written and read by their own screens, public pages and tests
+(observatory record editor and seeds, duplicate review, research outputs, the Law & Standards editor and public API). The
+view reads them live, so nothing drifts and no row or value is lost: each row keeps its origin, its id and its native value
+(tested: one row in the view per row of each table). Status of origins without a proposed/confirmed state, by fixed rules,
+never upgraded: `dd_links` confirmed (a row exists only after a person's decision); `intel_relationships` confirmed only when
+`published` and created by a staff account's name, else proposed; `intel_record_institutions` confirmed only when the record
+was verified by a staff account's name (the snapshot publication is not a review), else proposed. Who/when/why of an
+observatory link decided through this layer come from `rel_decisions` (obs_links itself records only `confirmed_by`).
+
+**Risk.** `low` = an observatory link with basis `seed_origin` (the record was created from that entry or case) and the two
+register rules below; everything else (shared document, shared entity and name, a person's proposal, research and Law
+links) is `standard` and decided one by one.
+
+### 9.2 Proposal rules (rules version 1, `rules.ts`)
+
+| Rule | Proposes | Evidence |
+|---|---|---|
+| `register_public_body` | (entity) **USES** (Register entry) — the entry names the body as its public body (M1.7 mention, role `public_body`) | the entry's record claim (`ev_claims` field `record`: the register's document and address) and the field verbatim |
+| `register_developer` | (entity) **PROVIDES** (Register entry) — the entry names an external developer (role `developer`) | the same |
+
+Withdrawn entries and merged or rejected entities propose nothing. Co-mention is never a relationship. A second run creates
+nothing; a proposal whose mention disappeared is marked gone (and comes back when the source states it again); a decided
+relationship is never touched (tested).
+
+### 9.3 Review and decisions
+
+Admin API `/admin/api/relationships` (route capability `sources:view` / `sources:edit`; a person sees a relationship only when
+both records are in areas their role opens — Incident Map: incidents; Law & Standards and Register: hub; observatories;
+research outputs: experiments; entities: sources — and decides only with the edit right of both areas; advisors have no
+access): `GET /` (filters status, origin, relation, basis, risk, record type, id; default open proposals), `GET /summary`,
+`GET /:key` (both records side by side with their key facts and public state, the relationship's evidence, each side's own
+sources — the shared document first — and the decisions), `POST /:key/decide` `{decision: confirm|reject|reopen, reason}`,
+`POST /batch` `{keys, decision, reason}`, `POST /` (a person proposes, evidence required), `POST /rules/run`
+(administrators).
+
+A decision is carried out on the origin's own table, as its own screen would: observatory links through the scaffold's
+`decideLink` (state, `confirmed_by`, the record's trail `link_confirmed`/`link_rejected`/`link_reopened` and a new record
+version); research output links (`decided_by`, `decided_at`, `decision_note`); layer relationships. Duplicate-review links and
+the Law & Standards links are listed with "decided in …" and refused here (409). Every decision: `rel_decisions` and the
+activity log. A SAME_SYSTEM decision updates the canonical Register systems in the same transaction (M2.8).
+
+**Batches**: only open, low-risk, rule-based proposals the person can decide; at most `publication.batch_max_low_risk`
+(configuration centre, default 25); one reason for all; **all or nothing** (one refused key → nothing decided, the refusals
+listed).
+
+Job `relationships` (daily 04:45 UTC, after the deduplication engine; `npm run relationships:run`): the rules, then the
+canonical systems.
+
+### 9.4 Public reading
+
+`related.ts` reads `rel_all`: confirmed rows of origin `obs_links` (as before) and of the layer itself, both ends public,
+only relation types that have a public name in `notes.ts` / `intelligence.json` (no new public text), the layer's own rows only
+between two databases. All existing intelligence and observatory tests pass unchanged.
+
+### 9.5 Results on a copy of the preview database (23 Nov 2026)
+
+`scratchpad/p51-pg` (copy of `p5a-pg`, migrations 175–176 applied, the job run twice; deleted afterwards). Rules: first run
+~35 s on PGlite, second ~16 s with nothing new.
+
+| Origin | Relation | Basis / risk | Proposed | Confirmed | Rejected |
+|---|---|---|---:|---:|---:|
+| rel_relationships | USES (register public body) | rule / low | 9,818 | 0 | 0 |
+| rel_relationships | PROVIDES (register developer) | rule / low | 3,131 | 0 | 0 |
+| obs_links | ASSESSES | rule / low (seed origin) 273; standard 34 | 307 | 0 | 0 |
+| obs_links | RELATES_TO | rule / standard | 182 | 0 | 0 |
+| obs_links | HAS_LEGAL_BASIS | rule / low 11; standard 11 | 22 | 0 | 0 |
+| obs_links | EVALUATES | rule / low 16; standard 1 | 17 | 0 | 0 |
+| dd_links, research_output_links, intel_relationships, intel_record_institutions | — | — | 0 | 0 | 0 |
+
+13,477 relationships in the layer, all proposed (528 observatory links + 12,949 rule proposals, each with one evidence row
+pointing at the entry's record claim and document). Nothing confirmed, so nothing new can appear publicly.
+
+### 9.6 Deferred
+
+- AI-suggested relationships (class B) once AI is switched on — as labelled proposals only.
+- More deterministic rules: procurement AWARDED (procuring body → supplier), Incident Map deployer USES, Law & Standards
+  institutions REGULATES; APPLIES_IN from jurisdictions.
+- Mirroring the open proposals into the unified review list (`rev_tasks`) as one queue per dataset; today the Relationships
+  page is the one list.
+- Deciding Law & Standards relationships and institution roles here (they stay in the record editor, which publishes them).
+- Public relationship explorer and system page (M5.2 [COPY]).
+- Rules run time on large data (a set-based "gone" check is ~16 s on PGlite for 13k proposals).

@@ -26,7 +26,7 @@ export const AWAITING = 'awaiting verification';
 export const NOT_VERIFIED = 'not yet verified';
 export const NOT_ASSESSED = 'Not assessed';
 
-interface Column { key: string; header: string; desc: string; width?: number; link?: boolean; internal?: boolean }
+export interface Column { key: string; header: string; desc: string; width?: number; link?: boolean; internal?: boolean }
 export interface SheetDef { name: string; about: string; columns: Column[]; rows: Record<string, unknown>[] }
 export interface RunRef { id: string; period: string | null; label?: string; started_at: string | Date | null; finished_at: string | Date | null }
 export interface Coverage {
@@ -57,7 +57,7 @@ const statusLabel = (kind: string, status: string | null) => (status ? (statuses
 const hashOf = (o: unknown) => crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 16);
 
 // ---------------------------------------------------------------- column definitions (also the data dictionary)
-const RECORD_COLS: Column[] = [
+export const RECORD_COLS: Column[] = [
   { key: 'id', header: 'id', width: 38, desc: 'Database id (UUID). For a published or internal record: intel_records.id. For a proposal awaiting verification: intel_proposals.id.' },
   { key: 'row_type', header: 'row_type', width: 12, desc: '"record" = a row of the Hub database; "proposal" = a candidate awaiting verification (internal workbook only).' },
   { key: 'publication_state', header: 'publication_state', width: 24, desc: `"published" = verified and public. Anything else is not public; candidates are flagged "${AWAITING}".` },
@@ -95,7 +95,7 @@ const RECORD_COLS: Column[] = [
   { key: 'review_reasons', header: 'review_reasons', width: 60, internal: true, desc: 'Why a person must review the candidate (internal).' },
   { key: 'reviewer_notes', header: 'reviewer_notes', width: 40, internal: true, desc: 'Reviewer notes and decision notes (internal).' },
 ];
-const INSTITUTION_COLS: Column[] = [
+export const INSTITUTION_COLS: Column[] = [
   { key: 'id', header: 'id', width: 38, desc: 'Database id: intel_institutions.id, intel_developments.id, or intel_proposals.id for a candidate.' },
   { key: 'row_type', header: 'row_type', width: 14, desc: '"institution", "development", or "proposal" (a candidate institution awaiting verification; internal only).' },
   { key: 'publication_state', header: 'publication_state', width: 24, desc: `"published" or, in the internal workbook, the internal state; candidates are flagged "${AWAITING}".` },

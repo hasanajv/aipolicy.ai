@@ -62,7 +62,8 @@ services:
         while true; do
           if [ "$$(date -u +%H%M)" = "0130" ]; then
             f=/backups/aipolicy-$$(date -u +%Y-%m-%d).dump
-            if pg_dump --no-owner --no-privileges -n public -Fc -f "$$f.tmp" "$$DATABASE_URL"; then mv "$$f.tmp" "$$f" && echo "backup written: $$f"; else rm -f "$$f.tmp"; echo "backup FAILED"; fi
+            # As the owner (MIGRATION_DATABASE_URL) when the server runs as a separate role: the owner reads every row.
+            if pg_dump --no-owner --no-privileges -n public -Fc -f "$$f.tmp" "$${MIGRATION_DATABASE_URL:-$$DATABASE_URL}"; then mv "$$f.tmp" "$$f" && echo "backup written: $$f"; else rm -f "$$f.tmp"; echo "backup FAILED"; fi
             find /backups -maxdepth 1 -name 'aipolicy-*.dump' -mtime +30 -delete
             h=/backups/hub-storage-$$(date -u +%Y-%m-%d).tar.gz
             if tar czf "$$h.tmp" -C /hub .; then mv "$$h.tmp" "$$h" && echo "hub files copied: $$h"; else echo "hub files copy FAILED"; fi

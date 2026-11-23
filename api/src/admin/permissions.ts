@@ -134,11 +134,14 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/security\//, rw('security')],                    // Super Administrator only
   [/^\/config\/secrets(\/|$)/, { read: 'config:view', write: 'config:secrets' }],   // M6.7 write-only secrets
   [/^\/config(\/|$)/, rw('config')],                    // M6.7 typed settings (restricted ones: config:restricted, checked in the route)
+  [/^\/api-access(\/|$)/, rw('config')],                // M8.4 public API keys and usage analytics: administrators
   [/^\/datasets(\/|$)/, rw('datasets')],
   [/^\/sources(\/|$)/, rw('sources')],                  // incl. M4.10 suggested sources (decisions: administrators, checked in the route)
   [/^\/coverage(\/|$)/, rw('coverage')],               // M4.11 coverage matrix and population report: administrators only
   [/^\/entities(\/|$)/, rw('sources')],
   [/^\/duplicates(\/|$)/, rw('sources')],                // M4.9 duplicate review: pairs limited to the person's datasets; deciding needs that dataset's edit right
+  [/^\/relationships(\/|$)/, rw('sources')],            // M5.1 relationship review list: limited to records of the person's areas; deciding needs the edit right of both areas; batches low-risk only
+  [/^\/register-systems(\/|$)/, rw('hub')],              // M2.8 canonical Register systems (admin only; recomputing now: administrators)
   [/^\/evidence(\/|$)/, rw('sources')],
   [/^\/changes(\/|$)/, rw('sources')],                  // M4.8 change detection: suggestions limited to the person's datasets inside; run now: administrators
   [/^\/observatories(\/|$)/, rw('observatories')],

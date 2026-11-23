@@ -24,6 +24,7 @@
 import type { Config } from '../config.js';
 import type { Db } from '../db.js';
 import { getSetting, resolveSecret } from '../modules/config/store.js';
+import { log } from '../core/log.js';
 
 /** `recipient`: the number cannot receive WhatsApp messages. `unavailable`: anything else (configuration, Meta, network). */
 export class WhatsAppError extends Error {
@@ -55,7 +56,7 @@ export function metaSender(cfg: NonNullable<Config['whatsapp']['meta']>, fetcher
     const err = (await res.json().catch(() => null) as { error?: { code?: number } } | null)?.error;
     const code_ = typeof err?.code === 'number' ? err.code : undefined;
     // Only Meta's numeric code is kept: its message can repeat the number.
-    console.error(`[whatsapp] send refused: HTTP ${res.status}${code_ ? `, Meta error ${code_}` : ''}`);
+    log('error', 'whatsapp send refused', { component: 'whatsapp', status: res.status, meta_code: code_ });
     throw new WhatsAppError(code_ !== undefined && RECIPIENT_ERRORS.has(code_) ? 'recipient' : 'unavailable', code_);
   };
 }

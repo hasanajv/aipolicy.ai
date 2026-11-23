@@ -25,6 +25,11 @@ npm run check:boundaries # module-boundary lint (also run inside the suite)
   afterwards. Run as root, the server runs as the `postgres` user. With `TEST_PG_URL` set (a role that may create
   databases), that server is used instead and only the databases the run created are dropped. Nothing else is
   touched. Checked here with PostgreSQL 16.15; production uses 17 (Supabase).
+- **Database roles (23 Nov 2026).** Both engines run the suite in one-role mode (`MIGRATION_DATABASE_URL` unset): the
+  test connection owns the tables, as before. PGlite has a single user and ignores roles. On PostgreSQL,
+  `test/hardening.test.ts` creates a throw-away runtime role (`aip_rt_<random>`, dropped at the end) on its own database
+  copy and checks the least-privilege setup of `src/db-roles.ts` (DDL refused, app paths and jobs working as that role;
+  `docs/OPERATIONS.md` §5.6). The global request budget is off under `NODE_ENV=test` unless a test sets it.
 
 ## Extensions and their fallback
 
@@ -250,3 +255,6 @@ the alert test, as the worker does at start.
 - `test/coverage.test.ts` ("public coverage view"): published aggregates only, public datasets only, nothing internal,
   the Bias Registry under its public rule (threshold, small counts withheld, consent).
 
+## Public API description, keys, usage, dictionaries, snapshots (M8.4/M8.5; 23 Nov 2026)
+
+`test/openapi.test.ts` (11 tests; `docs/API.md`): the route inventory — every `/v1`/`/v2` route of the composed app is described in `routes/openapi.ts` or listed in `NOT_DESCRIBED` with a reason, every described operation exists, no stale exclusion; bulk downloads ⇔ reader requirement; a well-formed 3.1 document (unique operation ids, declared path parameters, resolvable `$ref`s, observatory enum filters as parameters); the description version in the API changelog, deprecation headers and the six-month notice; every described GET without parameters answers on an empty database; API keys (anonymous unchanged, wrong/revoked/expired → 401, hash only, per-key ceiling 429, route limits per key × multiplier, a forwarded `apikey:` address cannot pose as a key, never deleted, administrators only, activity log without the value); usage per route pattern and key with no address, query or value; dictionaries from the definitions (observatory columns = export columns, vocabularies, codebook meanings, 404 when unlisted); snapshots (checksum = SHA-256 of the served bytes, stable versions, no new version without a change, aggregate-only manifest, frozen rows). **Adding a public route fails this file until it is described** (or excluded with a reason).

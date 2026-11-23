@@ -34,6 +34,7 @@ import { runOwnJobs } from '../modules/jobs/registry.js';
 import { jobLog } from '../modules/jobs/queue.js';
 import { refreshReviewSchedule } from './review.js';
 import { INCIDENT_FEED, INCIDENT_FEED_TYPE, INCIDENT_LINKS, INCIDENT_LINKS_TYPE, runKeyOf, type IncidentJobDeps } from './monthly-jobs.js';
+import { log, redact } from '../core/log.js';
 
 export const INCIDENTS_JOB = 'incidents-monthly';
 /** Length of the job lock in minutes. A run that takes longer keeps it alive (job-lock.ts heartbeat). */
@@ -525,7 +526,7 @@ export async function incidentsJob(db: Db, deps: IncidentDeps = {}, o: { force?:
     WHERE status = 'running' AND (started_at IS NULL OR started_at < now() - make_interval(mins => $1))`, [INCIDENTS_LOCK_MINUTES]);
   await adoptRetried(db);
   // M2.1: keep every case's next review date and "overdue" flag current (only changed rows are written).
-  await refreshReviewSchedule(db, { now }).catch((e) => console.error('[incidents] review schedule:', (e as Error).message));
+  await refreshReviewSchedule(db, { now }).catch((e) => log('error', 'incident review schedule not refreshed', { component: 'incidents-monthly', error: (e as Error).name, detail: redact((e as Error).message, 200) }));
   let queued: number | null = null, retried: number | null = null;
   const period = o.force ? periodOf(now) : incidentsDue(now, await monthlySettings(db));
   if (period) {

@@ -1,0 +1,58 @@
+{
+  "_status": "DRAFT — awaiting the owner's approval (all wording of the public API documentation page /api-docs/, in one file). The page is unlisted: noindex, out of the sitemap, linked from no page or menu. Rules: CLAUDE.md (pre-launch tense: the datasets are in development; no claim of coverage beyond what is published; peer review only as intent).",
+  "pageTitle": "Public API — aipolicy",
+  "metaDescription": "Draft documentation of the aipolicy public API: datasets, versioning, data dictionaries, snapshots, rate limits and API keys.",
+  "eyebrow": "Open data · in development",
+  "title": "Public API",
+  "draftBanner": "Draft page, not yet published. The wording below awaits approval.",
+  "lede": "The aipolicy datasets and observatories are in development. Their published records can be read through a read-only API, described in OpenAPI 3.1. Only records a person has checked and published are served.",
+  "sections": [
+    {
+      "id": "start",
+      "heading": "Getting started",
+      "paragraphs": [
+        "The description of every public endpoint is at /v1/openapi.json. It can be opened in any OpenAPI viewer or used to generate a client.",
+        "Reading needs no account and no key. Bulk downloads (CSV, JSON and Excel files) need a free reader account, as on the website."
+      ]
+    },
+    {
+      "id": "datasets",
+      "heading": "Datasets, dictionaries and snapshots",
+      "paragraphs": [
+        "/v1/datasets lists every dataset with its update policy, version, licence, recommended citation and limitations.",
+        "Each dataset has a machine-readable data dictionary at its own address ending in /dictionary.json: every field with its type, its definition from the dataset's codebook and its allowed values.",
+        "A snapshot records which published records a dataset held at one moment, with its counts and the date of the data. Its manifest can be downloaded and checked against its SHA-256 checksum (/v1/datasets/{id}/snapshots)."
+      ]
+    },
+    {
+      "id": "versioning",
+      "heading": "Versioning and stable identifiers",
+      "paragraphs": [
+        "All endpoints are under /v1. Within /v1, changes only add: new endpoints, new optional parameters, new fields. A field or endpoint is not removed or changed in meaning without a new major version.",
+        "Record identifiers are permanent: a record keeps its identifier when it is corrected, and a withdrawn record answers 404 rather than being reused.",
+        "A deprecated endpoint is announced in the changelog and marked in the description at least six months before it is removed, and answers with a Deprecation and a Sunset header in that period."
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Rate limits and API keys",
+      "paragraphs": [
+        "Every endpoint has a rate limit per client. A request over the limit is answered with 429.",
+        "For research or other high-volume use, aipolicy can issue an API key. It is sent in the X-API-Key header and gives the key its own, higher limits. Write to info@aipolicy.ai with the name of the organisation or project and its purpose.",
+        "Usage of the API is counted per day and endpoint, without IP addresses."
+      ]
+    },
+    {
+      "id": "licence",
+      "heading": "Licence and citation",
+      "paragraphs": [
+        "aipolicy's own work in the datasets is available under CC BY 4.0 (reuse with credit to aipolicy). Third-party content keeps its source's terms, shown per dataset and per record.",
+        "Please cite each dataset as its citation field in /v1/datasets states."
+      ]
+    }
+  ],
+  "endpointsHeading": "Endpoints",
+  "endpointsLoading": "Loading the list of endpoints…",
+  "endpointsUnavailable": "The list of endpoints could not be loaded. The description is at /v1/openapi.json.",
+  "openApiLink": "Open the OpenAPI description"
+}

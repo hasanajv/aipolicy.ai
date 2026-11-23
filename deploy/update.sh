@@ -18,8 +18,20 @@ if [ -f .env ] && ! grep -q '^CONFIG_SECRETS_KEY=.\+' .env; then
   echo "CONFIG_SECRETS_KEY=1:$(openssl rand -base64 32 | tr -d '\n')" >> .env
   echo "! Added CONFIG_SECRETS_KEY to deploy/.env. Copy deploy/.env to your password manager again."
 fi
+# Separate database roles (docs/OPERATIONS.md §5.4): an older deploy/.env has the owner as DATABASE_URL. It moves to
+# MIGRATION_DATABASE_URL (migrations and backups only) and the server connects as aipolicy_app from now on. If setting
+# the role up fails, the previous deploy/.env comes back and the server keeps running as before.
+ENV_FILE="$(pwd)/.env"; COMPOSE="docker compose -f docker-compose.yml"
+. ./runtime-role.sh
+CONVERTED=n
+if [ -f .env ] && convert_env_to_runtime_role; then CONVERTED=y; echo "! deploy/.env now has a separate database role (aipolicy_app). Copy deploy/.env to your password manager again."; fi
+docker compose -f docker-compose.yml build || true
+if ! setup_runtime_role; then
+  if [ "$CONVERTED" = y ]; then mv .env.before-runtime-role .env; echo "! The separate database role could not be set up (lines above): kept the single database user. Nothing else changed.";
+  else echo "! The database role check failed (lines above). The server starts anyway; see docs/OPERATIONS.md §5.4."; fi
+fi
 # If the API does not become healthy, "up" fails; the lines further down then show the API's own messages.
-docker compose -f docker-compose.yml up -d --build || true
+docker compose -f docker-compose.yml up -d || true
 docker image prune -f >/dev/null || true
 for _ in $(seq 1 60); do
   if docker compose -f docker-compose.yml exec -T api node -e "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null; then
