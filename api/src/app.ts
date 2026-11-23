@@ -30,6 +30,7 @@ import { datasetRoutes } from './routes/datasets.js';
 import { sourceRoutes } from './routes/sources.js';
 import { coverageRoutes } from './routes/coverage.js';
 import { observatoryRoutes } from './routes/observatory.js';
+import { governanceRoutes } from './routes/governance.js';
 import { OBSERVATORY_DEFS } from './modules/datasets/index.js';
 import { adminApi } from './admin/routes.js';
 import { adminUi } from './admin/static.js';
@@ -114,6 +115,8 @@ export function createApp(deps: Deps) {
   app.route('/v1/coverage', coverageRoutes(deps));     // public coverage view: published counts and primary-source coverage only
   // Observatories on the shared scaffold (M3.0): published records only; 404 while a dataset is planned.
   for (const d of OBSERVATORY_DEFS) app.route(d.apiPath, observatoryRoutes(deps, d));
+  // M3.25–M3.27 AI Governance Implementation Observatory: an indicator framework (not on the record scaffold); 404 unless in development.
+  app.route('/v1/governance-implementation', governanceRoutes(deps));
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {

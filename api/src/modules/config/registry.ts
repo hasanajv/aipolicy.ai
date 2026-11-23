@@ -54,6 +54,10 @@ export const SETTINGS: SettingDef[] = [
     help: 'How many days a review task of priority 6 to 9 may wait before it is shown as overdue.', usedBy: 'The review workspace and Home (M6.1, M6.2): overdue tasks.' },
   { key: 'languages.translation_review_required', group: 'Languages and translation', label: 'Translations wait for a native speaker', type: 'boolean', default: true, editBy: 'super_admin',
     help: 'Machine or AI translations are marked as awaiting review until a native speaker has checked them.', usedBy: 'Recorded policy (owner decision, 18 Nov 2026); the Lab and site translations already follow it by hand.' },
+  // M3.25 AI Governance Implementation Observatory: the gate of the (disabled) scoring framework. No code computes a score.
+  { key: 'governance.scoring_enabled', group: 'Publication rules', label: 'Governance indicators: scoring framework', type: 'boolean', default: false, editBy: 'super_admin',
+    help: 'Off: no composite score, index or ranking of the Governance Implementation indicators exists. Scoring would also need a methodology approved by a researcher, and no computation is implemented; the public pages show each indicator on its own.',
+    usedBy: 'Governance Implementation admin and API (modules/datasets/governance-implementation/store.ts scoringStatus): reported only; switching it on computes nothing.' },
   // WhatsApp sign-in for reader accounts (owner decision 18 Nov 2026, night, item 3: ready, switched off; docs/WHATSAPP-SETUP.md).
   { key: 'signin.whatsapp_enabled', group: 'Reader sign-in', label: 'WhatsApp sign-in', type: 'boolean', default: false, editBy: 'super_admin', envVar: 'WHATSAPP_ENABLED',
     help: 'Offers “Continue with WhatsApp” on the sign-in page. It works only when the three WhatsApp values below and the WhatsApp access token (Secrets) are filled in; until then the site keeps offering e-mail only.',

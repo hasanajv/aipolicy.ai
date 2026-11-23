@@ -386,3 +386,26 @@ sources; 22 linked in all.
   `int-iso-catalogue` (`not_collected_robots`: challenge page, HTTP 403, for robots.txt and the open-data page); the three
   paid standards texts registered in M1.5 (`int-iso-standards-texts`, `int-iec-standards-texts`,
   `eu-cen-cenelec-standards-texts`, `not_collected_paid`) are linked to the tracker unchanged.
+
+## AI Accountability & Remedy Observatory (M3.22, 23 Nov 2026)
+
+Defined in `src/modules/sources/code-sources.ts` (section "AI Accountability & Remedy Observatory"), linked in
+`src/modules/datasets/accountability/sources.ts`; details in `docs/ACCOUNTABILITY-REMEDY.md` §3. Free public sources only.
+Each new address and licence checked with one request through the session proxy on 23 Nov 2026. 8 new code sources; 17
+linked in all.
+
+- **Read by the observatory's legal-text step (1):** `eu-publications-cellar-legal-texts` — the Publications Office of the
+  EU serves the official text of an act by CELEX number (`/resource/celex/<n>` → 303 → XHTML 200); EU reuse (Decision
+  2011/833/EU). One request per act, only when an administrator runs "prepare"; a 202 or empty answer is a refusal. EUR-Lex
+  itself answered automated requests with an empty challenge (HTTP 202), so its ELI addresses are cited, not read.
+- **Official complaint and help pages, read through the institution seed (5 registered + 6 new):** `uk-ico` (OGL v3.0),
+  `fr-cnil` (texts CC BY-ND 4.0 FR), `it-garante` (no licence stated), `de-bfdi` (© BfDI), `ke-odpc` (all rights reserved);
+  new: `nl-ap-complaints` (copyright, own use permitted), `eu-ombudsman-complaints` (script-rendered page),
+  `gb-phso-complaints` (all rights reserved), `nl-nationale-ombudsman-complaints` (no licence stated),
+  `fr-defenseur-des-droits` (public information freely reusable), `nl-college-rechten-mens` (reuse permitted unless
+  stated). Pages without an open licence are linked and cited; only their title is quoted.
+- **Registered, read by a person (3):** `ca-opc` (no answer through the proxy), `ie-dpc` (complaint page not found),
+  `edps` (HTTP 403).
+- **Not collected (1 new + 1 linked):** `int-coe-treaty-office` (`not_collected_robots`: the treaty page and text answered
+  HTTP 403); `int-commercial-legal-databases` (`not_collected_paid`, registered by the Enforcement tracker) linked.
+

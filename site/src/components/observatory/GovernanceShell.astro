@@ -1,0 +1,31 @@
+---
+// Page frame of the AI Governance Implementation Observatory (/governance-implementation/…). DRAFT pages (migration-plan
+// M3.27 [COPY]): always noindex, never linked from the navigation, the Explore menu or the Hub, and left out of the sitemap
+// (astro.config.mjs) until the owner approves the wording in content/governance-implementation.json. Every page carries the
+// standing note: a framework of indicators approved by researchers, each shown on its own — not a ranking, no overall
+// score. Drawn with the Hub's classes (hub.css). No colour scale anywhere: values are words and numbers with their sources.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/governance-implementation.json';
+import '../../styles/hub.css';
+
+interface Props { title: string; lede?: string; pageTitle?: string; description?: string }
+const { title, lede, pageTitle, description } = Astro.props;
+const C = T.common;
+---
+<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} noindex>
+  <div class="hb">
+    <header class="hb-head hb-head--sub" data-database="governance-implementation">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb"><a href="/governance-implementation/">{C.name}</a><span class="hb-dev">{C.inDevelopment}</span></p>
+        <h1 class="hb-title">{title}</h1>
+        {lede && <p class="hb-lede">{lede}</p>}
+        <p class="hb-devnote" style="margin-top:12px" role="note">{C.draftBanner}</p>
+        <p class="hb-devnote" style="margin-top:8px" role="note" data-standing-note>{C.standingNote}</p>
+      </div>
+    </header>
+    <div class="hb-wrap hb-body">
+      <slot />
+      <p class="hb-devnote" data-no-print>{C.devNote} {C.missingNote} <a href="/governance-implementation/codebook/">{C.codebookLink}</a></p>
+    </div>
+  </div>
+</BaseLayout>

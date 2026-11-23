@@ -38,6 +38,7 @@ import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
 import { securityAdmin } from './security.js';
 import { observatoryAdmin } from './observatory.js';
+import { governanceAdmin } from './governance.js';
 import { configAdmin } from './config.js';
 import { enforceRouteCapabilities, can, matrix, ROLES, UNPRIVILEGED_ROLE } from './permissions.js';
 
@@ -187,6 +188,7 @@ export function adminApi(deps: Deps) {
   app.use('/observatories', requireArea('observatories'));
   app.use('/observatories/*', requireArea('observatories'));
   app.route('/observatories', observatoryAdmin(deps));   // M3.0 observatory workspaces (Enforcement & Litigation, …)
+  app.route('/governance', governanceAdmin(deps));   // M3.25 Governance Implementation (guards: permission table — approval for researchers, the rest observatories)
   app.use('/system-health', requireArea('health'));
   app.use('/system-health/*', requireArea('health'));
   app.route('/system-health', healthAdmin(deps));   // M6.8 system health (administrators)

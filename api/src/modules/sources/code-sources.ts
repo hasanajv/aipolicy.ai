@@ -329,7 +329,8 @@ CODE_SOURCES.push(
 // ------------------------------------------------------------------ AI Accountability & Remedy Observatory (M3.22)
 // Free public sources only (owner's rule, 18 Nov 2026): official legal texts and the official complaint and help pages of
 // institutions. The data protection authorities already registered (uk-ico, fr-cnil, it-garante, de-bfdi, ke-odpc, ca-opc,
-// ie-dpc, edps) are linked in modules/datasets/accountability/sources.ts. Addresses and licences checked with one request
+// ie-dpc, edps) and the paid legal databases row of the Enforcement tracker (int-commercial-legal-databases) are linked in
+// modules/datasets/accountability/sources.ts. Addresses and licences checked with one request
 // each on 23 Nov 2026 through the session proxy.
 const ACC = { datasets: ['accountability'], official: true, tier: 1 as const, ref: 'modules/datasets/accountability/sources.ts' };
 CODE_SOURCES.push(
@@ -361,9 +362,6 @@ CODE_SOURCES.push(
   { ...ACC, id: 'int-coe-treaty-office', name: 'Council of Europe Treaty Office: Framework Convention on Artificial Intelligence (CETS No. 225)', category: 'igo', tier: 2, basis: 'code:igo',
     website: 'https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=225', connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
     access_note: 'not collected automatically: the treaty page and the text answered HTTP 403 to automated requests (23 Nov 2026). A person may read the convention (remedies, procedural safeguards).', enabled: false, country: 'INT', languages: ['en', 'fr'] },
-  { id: 'int-commercial-legal-databases', name: 'Commercial legal databases and remedy guides (subscription)', category: 'company', official: false, tier: 4, basis: 'code:company',
-    website: null, datasets: ['accountability'], connector: 'manual', collection: 'none', access: 'not_collected_paid',
-    access_note: 'not collected: paid access. Subscription legal databases are never bought or used; only official free texts and pages are read.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
 );
 
 export const FAMILIES = CODE_SOURCES.filter((s) => s.family);

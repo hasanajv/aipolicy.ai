@@ -42,9 +42,9 @@ describe('unified review tasks', () => {
     const r = await syncReview(ctx.db, 'test');
     expect(r.reconciliation.filter((x) => !x.ok)).toEqual([]);
     expect(Object.fromEntries(Object.entries(r.stats).map(([k, v]) => [k, v.open]))).toEqual({
-      hub_proposal: 2, law_review: 0, hub_source: 1, incident_case: 2, incident_review_due: 0, incident_candidate: 1, entity_duplicate: 1, registry_reports: 1, advisory_approval: 1, advisory_independence: 1, lab_approval: 1, news_draft: 1, weekly_edition: 1, observatory_enforcement: 0, observatory_procurement: 0, observatory_impact_assessments: 0, observatory_evaluations: 0, observatory_standards_implementation: 0, source_change: 0, source_suggestion: 0, record_duplicate: 0,
+      hub_proposal: 2, law_review: 0, hub_source: 1, incident_case: 2, incident_review_due: 0, incident_candidate: 1, entity_duplicate: 1, registry_reports: 1, advisory_approval: 1, advisory_independence: 1, lab_approval: 1, news_draft: 1, weekly_edition: 1, observatory_enforcement: 0, observatory_procurement: 0, observatory_impact_assessments: 0, observatory_evaluations: 0, observatory_standards_implementation: 0, observatory_accountability: 0, source_change: 0, source_suggestion: 0, record_duplicate: 0,
     });
-    expect(QUEUES.length).toBe(21);   // 13 native queues + source changes (M4.8) + suggested sources (M4.10) + duplicate records (M4.9) + one per observatory (M3.0: Enforcement, M3.5: Procurement, M3.9: Impact Assessments, M3.13: Evaluations, M3.17: Standards Implementation)
+    expect(QUEUES.length).toBe(22);   // 13 native queues + source changes (M4.8) + suggested sources (M4.10) + duplicate records (M4.9) + one per observatory (M3.0: Enforcement, M3.5: Procurement, M3.9: Impact Assessments, M3.13: Evaluations, M3.17: Standards Implementation, M3.21: Accountability)
     expect(JSON.stringify((await ctx.db.query(`SELECT * FROM intel_proposals ORDER BY id`)).rows) + JSON.stringify((await ctx.db.query(`SELECT * FROM im_cases ORDER BY id`)).rows)).toBe(native);
     const t = Object.fromEntries((await ctx.db.query<any>(`SELECT * FROM rev_tasks`)).rows.map((x) => [x.legacy_id, x]));
     expect(t[prop]).toMatchObject({ queue: 'hub_proposal', dataset: 'law-and-standards', area: 'hub', kind: 'new_record', automation_class: 'B', priority: 2, risk: 'high', link: `#/hub/verify/${prop}`, state: 'open' });

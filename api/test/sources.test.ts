@@ -255,7 +255,7 @@ describe('admin: source registry', () => {
     const meta = await (await editor('GET', '/sources/meta')).json() as any;
     expect(meta.dataset_status['evaluations']).toEqual({ kind: 'observatory', status: 'in_development', public: true });
     expect(meta.dataset_status['standards-implementation']).toEqual({ kind: 'observatory', status: 'in_development', public: true });
-    expect(meta.dataset_status['governance-implementation']).toMatchObject({ status: 'planned', public: false });
+    expect(meta.dataset_status['governance-implementation']).toMatchObject({ status: 'in_development', public: false });   // migration 145, not listed
     expect(meta.dataset_status['news']).toEqual({ kind: 'publication', status: 'in_development', public: false });
     await ctx.db.query(`UPDATE ds_datasets SET public = false WHERE id = 'standards-implementation'`);
     expect((await (await editor('GET', '/sources/meta')).json() as any).dataset_status['standards-implementation']).toEqual({ kind: 'observatory', status: 'in_development', public: false });

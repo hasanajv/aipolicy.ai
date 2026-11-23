@@ -31,7 +31,7 @@ export const ROLE_INFO: Record<Role, { label: string; brief: string; help: strin
   admin: { label: 'Administrator', brief: 'Administrator', help: 'Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings).' },
   analyst: { label: 'Research Analyst', brief: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab and research data, the independence register, sources and datasets, general enquiries.' },
   editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), AIPolicy News, AIPolicy Weekly and its subscribers, Audience, sources and datasets, general enquiries.' },
-  researcher: { label: 'Researcher', brief: 'Researcher', help: 'Research Lab studies and their data, and the independence register. No Bias Registry cases, no Advisory.' },
+  researcher: { label: 'Researcher', brief: 'Researcher', help: 'Research Lab studies and their data, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory.' },
   advisor: { label: 'Advisor', brief: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
   reviewer: { label: 'Read-only reviewer', brief: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, Weekly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries.' },
 };
@@ -56,6 +56,7 @@ export const SPECIAL = {
   'team:assign_roles': 'Assign or change a role (any role), incl. adding a person with a role other than Read-only reviewer',
   'config:restricted': 'Change restricted settings (retention, security notifications)',
   'config:secrets': 'Set, clear and rotate write-only secrets',
+  'observatories:approve_indicators': 'Approve or withdraw a Governance Implementation indicator (researchers): the decision is recorded with person, date and methodology reference',
 } as const;
 export type Capability = `${Area}:view` | `${Area}:edit` | keyof typeof SPECIAL;
 
@@ -73,11 +74,11 @@ const ADMIN: Capability[] = both('dashboard', 'audience', 'reports', 'incidents'
 
 /** THE permission table: role → capabilities. */
 export const ROLE_CAPABILITIES: Record<Role, readonly Capability[]> = {
-  super_admin: [...ADMIN, ...both('security'), 'team:assign_roles', 'config:restricted', 'config:secrets'],
+  super_admin: [...ADMIN, ...both('security'), 'team:assign_roles', 'config:restricted', 'config:secrets', 'observatories:approve_indicators'],
   admin: ADMIN,
   analyst: [...both('dashboard', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'enquiries', 'datasets', 'observatories', 'sources'), ...view('jobs')],
   editor: [...both('dashboard', 'audience', 'hub', 'news', 'enquiries', 'newsletter', 'subscribers', 'datasets', 'observatories', 'sources'), ...view('jobs')],
-  researcher: both('dashboard', 'experiments', 'firewall'),
+  researcher: [...both('dashboard', 'experiments', 'firewall'), 'observatories:approve_indicators'],   // M3.25: researchers approve Governance indicators
   advisor: both('dashboard', 'advisory', 'enquiries'),
   // Read-only: view only; the review list too (it is filtered to these areas). No write capability at all.
   reviewer: view('dashboard', 'incidents', 'hub', 'news', 'newsletter', 'datasets', 'observatories', 'sources', 'jobs'),
@@ -137,6 +138,9 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/evidence(\/|$)/, rw('sources')],
   [/^\/changes(\/|$)/, rw('sources')],                  // M4.8 change detection: suggestions limited to the person's datasets inside; run now: administrators
   [/^\/observatories(\/|$)/, rw('observatories')],
+  // M3.25–M3.27 AI Governance Implementation Observatory: the researchers' decisions, then the workspace
+  [/^\/governance\/approval(\/|$)/, { read: 'observatories:approve_indicators', write: 'observatories:approve_indicators' }],
+  [/^\/governance(\/|$)/, rw('observatories')],
 ];
 
 export const guardOf = (path: string): RouteGuard | undefined => ROUTE_CAPABILITIES.find(([re]) => re.test(path))?.[1];

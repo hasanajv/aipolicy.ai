@@ -1,0 +1,64 @@
+{
+  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.27 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves. The indicator texts themselves come from the codebook (API) and are drafts awaiting a researcher's approval.",
+  "common": {
+    "titleSuffix": "AI Governance Implementation Observatory — aipolicy",
+    "name": "AI Governance Implementation Observatory",
+    "inDevelopment": "In development",
+    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
+    "standingNote": "This observatory is a framework of indicators defined and approved by researchers. Each indicator is shown on its own, per jurisdiction. It is not a ranking, and it has no overall score or index.",
+    "devNote": "The observatory is in development. Values appear only for indicators a researcher has approved, and only once a person has checked them against their sources. Jurisdictions in scope are not all covered.",
+    "codebookLink": "The indicator codebook",
+    "offline": "The observatory could not be loaded. Please try again later.",
+    "draftIndicator": "Draft — awaiting a researcher's approval",
+    "approvedIndicator": "Approved by a researcher",
+    "missingNote": "A missing value is shown as its state — not collected, not applicable, or no evidence found — never as 0 or \"no\"."
+  },
+  "home": {
+    "pageTitle": "AI Governance Implementation Observatory — aipolicy",
+    "title": "AI Governance Implementation Observatory",
+    "lede": "How AI governance is put into practice — in law, in institutions and in what public bodies actually do — observed indicator by indicator, per jurisdiction, each value with its source.",
+    "description": "A researcher-controlled framework of indicators on AI governance (legislation, institutions, registers, impact assessments, procurement, oversight, complaints, enforcement, standards, participation, research), each observed per jurisdiction with its source. Not a ranking. In development.",
+    "layersTitle": "Three layers",
+    "dimensionsTitle": "Dimensions",
+    "jurisdictionsTitle": "Jurisdictions in scope",
+    "jurisdictionsNote": "Listed by name. A jurisdiction without an observation has nothing collected yet; this says nothing about the jurisdiction.",
+    "search": "Find a jurisdiction",
+    "hasObservations": "observations published",
+    "counts": "{approved} indicators approved · {draft} indicators awaiting a researcher's approval · {obs} observations published"
+  },
+  "codebook": {
+    "pageTitle": "Indicator codebook — AI Governance Implementation Observatory — aipolicy",
+    "title": "Indicator codebook",
+    "lede": "Every indicator with its concept, operational definition, unit, source, coding rules, evidence requirements, missing-data treatment, update frequency and limitations. Indicators are drafts until a researcher approves them.",
+    "filters": { "dimension": "Dimension", "layer": "Layer", "status": "Status", "all": "All" },
+    "fields": {
+      "concept": "Concept", "operational_definition": "Operational definition", "unit": "Unit", "values": "Values", "source": "Source", "coding_rules": "Coding rules",
+      "evidence_requirements": "Evidence requirements", "missing_data_treatment": "Missing data", "update_frequency": "Update frequency", "limitations": "Limitations",
+      "derived": "Proposed from the platform's published data by the rule", "version": "Version", "approval": "Approval", "layer": "Layer", "dimension": "Dimension"
+    },
+    "approvedOn": "Approved on {date} (version {version}), methodology reference: {ref}",
+    "viewValues": "Values per jurisdiction",
+    "count": "{n} indicators"
+  },
+  "indicator": {
+    "title": "Indicator",
+    "lede": "One indicator, its codebook entry and its values per jurisdiction, listed by name.",
+    "noValues": "No values are shown: this indicator is a draft awaiting a researcher's approval.",
+    "noObservations": "No observation has been published for this indicator yet.",
+    "columns": { "jurisdiction": "Jurisdiction", "period": "Period", "value": "Value", "source": "Source and evidence" },
+    "history": "Versions and decisions",
+    "decision": { "approved": "Approved by a researcher", "withdrawn": "Withdrawn by a researcher" }
+  },
+  "jurisdiction": {
+    "title": "Indicators for a jurisdiction",
+    "lede": "Each approved indicator on its own, with its value and source, or its missing-data state. There is no total and no comparison across indicators.",
+    "noApproved": "No indicator has been approved by a researcher yet, so no values are shown.",
+    "awaiting": "{n} indicators are drafts awaiting a researcher's approval and show no values.",
+    "derived": "Proposed from the platform's published data and confirmed by a person",
+    "coded": "Coded by a person",
+    "evidence": "Evidence",
+    "officialSource": "official source",
+    "searched": "Searched on {date}",
+    "asOf": "as of {date}"
+  }
+}

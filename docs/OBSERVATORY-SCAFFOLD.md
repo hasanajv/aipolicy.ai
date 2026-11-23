@@ -173,3 +173,14 @@ rollback switch, the seed from the Incident Map and the collection through the c
   checks a record against it.
 - A third dataset-guard trigger on `obs_records` (`std_never_says_complies`, `WHEN (NEW.dataset = 'standards-implementation')`).
 - Dedup: `adopting_body_entity_id`, `organisation_entity_id` join the observatory entity fields.
+
+## 13. Additions with the sixth observatory (M3.21, 23 Nov 2026)
+
+- `obs_links`: relation `HAS_LEGAL_BASIS` (a mechanism → the Law & Standards record of the law that provides it), added by
+  migration 140 with the same both-forms reading block as 135 (every value kept, stops if unreadable); `store.ts` `RELATIONS`.
+- A fourth dataset-guard trigger on `obs_records` (`acc_never_advises`, `WHEN (NEW.dataset = 'accountability')`).
+- Two separate "sides" of a record, each with its own source, enforced by a constraint (`acc_practice_separate_from_law`:
+  the practical source may never be the legal-basis source). "Stated" checks use `IS NOT DISTINCT FROM 'stated'`, so a NULL
+  status never lets a text through (the earlier observatories' `= 'stated'` relies on the source being NULL as well).
+- Dedup: `institution_entity_id` joins the observatory entity fields.
+

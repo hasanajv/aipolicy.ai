@@ -58,6 +58,12 @@ const COUNTERS: Record<string, Counter> = {
     return { counts: { reports_in_public_statistics: live ? n : null }, version: null, data_as_of: null,
       note: live ? undefined : `below_publication_threshold:${o.registryPublicMin}` };
   },
+  // M3.25 Governance Implementation: public observations only (confirmed, indicator approved), and the approved indicators.
+  'governance-implementation': async (db) => {
+    const r = (await db.query<any>(`SELECT count(*)::int AS observations, count(DISTINCT jurisdiction)::int AS jurisdictions, max(confirmed_at) AS last_change FROM gov_public_observations`)).rows[0];
+    const i = (await db.query<any>(`SELECT count(*)::int AS n FROM gov_indicators WHERE status = 'approved'`)).rows[0];
+    return { counts: { indicators_approved: i.n, observations: r.observations, jurisdictions: r.jurisdictions }, version: null, data_as_of: iso(r.last_change) };
+  },
   news: async (db) => {
     const r = (await db.query<any>(`SELECT count(*)::int AS n, max(published_at) AS at FROM news_stories WHERE status = 'published' AND slug IS NOT NULL`)).rows[0];
     return { counts: { articles: r.n }, version: null, data_as_of: iso(r.at) };

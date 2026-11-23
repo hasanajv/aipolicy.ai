@@ -1,0 +1,97 @@
+// Public API of the AI Governance Implementation Observatory, mounted at /v1/governance-implementation (read-only).
+//
+//   GET /meta                  what the observatory is, dimensions, layers, value states, counts, licence, citation, wording status
+//   GET /indicators            the codebook (draft and approved entries, each labelled; no values)
+//   GET /indicators/:id        one codebook entry, its versions and the researchers' decisions, and its public observations
+//   GET /jurisdictions         the jurisdictions in scope, by name (whether each has a public observation; nothing else)
+//   GET /jurisdictions/:code   per approved indicator: the public observation(s), or "not collected"
+//
+// THE RULES: values only from gov_public_observations (confirmed by a person, indicator approved, its approved version);
+// NO composite score, index, rank, total across indicators or order by value anywhere (test/governance-implementation.test.ts
+// walks every response). A dataset that is not 'in_development' answers 404 everywhere (the rollback).
+import { Hono } from 'hono';
+import type { Deps, Env } from '../app.js';
+import { datasetTerms } from '../modules/publishing/datasets.js';
+import { LAYERS, VALUE_STATUSES, DATASET_ID, publicIndicator, publicObservation, notCollected, indicatorRows, publicObservations } from '../modules/datasets/governance-implementation/index.js';
+
+export function governanceRoutes(deps: Deps) {
+  const { db } = deps;
+  const app = new Hono<Env>();
+  app.use('*', async (c, next) => {
+    const ds = (await db.query<{ status: string }>(`SELECT status FROM ds_datasets WHERE id = $1`, [DATASET_ID])).rows[0];
+    if (!ds || ds.status !== 'in_development') return c.json({ error: 'not_found' }, 404);
+    await next();
+    if (c.res.status === 200) c.header('Cache-Control', 'public, max-age=60');
+  });
+
+  app.get('/meta', async (c) => {
+    const ds = (await db.query<any>(`SELECT name, description, coverage, licence_scope, limitations FROM ds_datasets WHERE id = $1`, [DATASET_ID])).rows[0];
+    const dims = (await db.query<any>(`SELECT id, label, definition FROM gov_dimensions ORDER BY position`)).rows;
+    const n = (await db.query<any>(`SELECT count(*) FILTER (WHERE status = 'approved')::int AS approved, count(*) FILTER (WHERE status = 'draft')::int AS draft FROM gov_indicators`)).rows[0];
+    const o = (await db.query<any>(`SELECT count(*)::int AS observations, count(DISTINCT jurisdiction)::int AS jurisdictions FROM gov_public_observations`)).rows[0];
+    return c.json({
+      dataset: DATASET_ID, name: ds.name, wording: 'draft',
+      what_it_is: 'A researcher-controlled framework of indicators, each observed on its own per jurisdiction and period, with its source and evidence. It is not a ranking.',
+      rules: [
+        'Each indicator is defined in the codebook (concept, operational definition, unit, source, coding rules, evidence requirements, missing-data treatment, update frequency, limitations) and is a draft until a researcher approves it.',
+        'Only approved indicators show values, and only values a person has confirmed, each with its source and evidence.',
+        'Missing data is shown as its state (not collected, not applicable, no evidence found), never as 0 or "no".',
+        'Values proposed from the platform\'s own published data are checked and confirmed by a person before they are shown.',
+        'There is no composite measure and no ordering of jurisdictions: each indicator is shown on its own, and jurisdictions are listed by name.',
+      ],
+      per_indicator_only: true,
+      dimensions: dims, layers: Object.entries(LAYERS).map(([id, l]) => ({ id, ...l })), value_states: Object.entries(VALUE_STATUSES).map(([id, s]) => ({ id, ...s })),
+      counts: { indicators_approved: n.approved, indicators_draft: n.draft, public_observations: o.observations, jurisdictions_with_public_observations: o.jurisdictions },
+      limitations: ds.limitations ?? [], licence_scope: ds.licence_scope, ...(await datasetTerms(db, DATASET_ID)),
+    });
+  });
+
+  app.get('/indicators', async (c) => {
+    const f = { dimension: c.req.query('dimension') || undefined, layer: c.req.query('layer') || undefined, status: c.req.query('status') || undefined };
+    if (f.layer && !(f.layer in LAYERS)) return c.json({ error: 'invalid', field: 'layer' }, 400);
+    if (f.status && !['draft', 'approved'].includes(f.status)) return c.json({ error: 'invalid', field: 'status' }, 400);
+    if (f.dimension && !/^[a-z_]{1,40}$/.test(f.dimension)) return c.json({ error: 'invalid', field: 'dimension' }, 400);
+    const rows = await indicatorRows(db, f);
+    return c.json({ items: rows.map(publicIndicator), total: rows.length });
+  });
+
+  app.get('/indicators/:id', async (c) => {
+    const id = c.req.param('id');
+    if (!/^GOV-[A-Z]{3}-[0-9]{2}$/.test(id)) return c.json({ error: 'not_found' }, 404);
+    const i = (await indicatorRows(db)).find((x) => x.id === id);
+    if (!i) return c.json({ error: 'not_found' }, 404);
+    const versions = (await db.query<any>(`SELECT version, saved_at, change_note FROM gov_indicator_versions WHERE indicator_id = $1 ORDER BY version DESC`, [id])).rows
+      .map((v) => ({ version: v.version, saved_on: new Date(v.saved_at).toISOString().slice(0, 10), change_note: v.change_note }));
+    const decisions = (await db.query<any>(`SELECT version, decision, decided_at, methodology_ref FROM gov_indicator_approvals WHERE indicator_id = $1 ORDER BY decided_at DESC, id DESC`, [id])).rows
+      .map((d) => ({ version: d.version, decision: d.decision, decided_on: new Date(d.decided_at).toISOString().slice(0, 10), methodology_ref: d.methodology_ref, by: 'a researcher' }));
+    const obs = i.status === 'approved' ? (await publicObservations(db, { indicator: id })).map((o) => publicObservation(o, i)) : [];
+    return c.json({ indicator: publicIndicator(i), versions, decisions, observations: obs,
+      note: i.status === 'approved' ? 'Values are shown per jurisdiction, listed by name. Jurisdictions without an observation are "not collected".' : 'This indicator is a draft awaiting a researcher\'s approval: no values are shown.' });
+  });
+
+  app.get('/jurisdictions', async (c) => {
+    const rows = (await db.query<any>(`SELECT c.code, c.name, c.kind, EXISTS (SELECT 1 FROM gov_public_observations o WHERE o.jurisdiction = c.code) AS has_public_observations
+      FROM countries c ORDER BY c.name, c.code`)).rows;
+    return c.json({ items: rows, total: rows.length, note: 'Jurisdictions in scope, listed by name. A jurisdiction without a public observation has nothing collected yet; this says nothing about the jurisdiction.' });
+  });
+
+  app.get('/jurisdictions/:code', async (c) => {
+    const code = c.req.param('code').toUpperCase();
+    if (!/^[A-Z]{2,3}$/.test(code)) return c.json({ error: 'not_found' }, 404);
+    const j = (await db.query<any>(`SELECT code, name, kind, region FROM countries WHERE code = $1`, [code])).rows[0];
+    if (!j) return c.json({ error: 'not_found' }, 404);
+    const all = await indicatorRows(db);
+    const approved = all.filter((i) => i.status === 'approved');
+    const obs = await publicObservations(db, { jurisdiction: code });
+    const dims = (await db.query<any>(`SELECT id, label FROM gov_dimensions ORDER BY position`)).rows;
+    const groups = dims.map((d) => ({ dimension: d.id, dimension_label: d.label,
+      indicators: approved.filter((i) => i.dimension === d.id).map((i) => {
+        const mine = obs.filter((o) => o.indicator_id === i.id);
+        return { indicator: publicIndicator(i), observations: mine.length ? mine.map((o) => publicObservation(o, i)) : [notCollected(i.id, code, j.name)] };
+      }) })).filter((g) => g.indicators.length);
+    return c.json({ jurisdiction: j, groups, indicators_awaiting_approval: all.length - approved.length,
+      note: 'Each indicator is shown on its own. There is no total, score or comparison across indicators or jurisdictions.' });
+  });
+
+  return app;
+}

@@ -53,7 +53,8 @@ export const ROLE_CAPABILITIES = {
     "security:edit",
     "team:assign_roles",
     "config:restricted",
-    "config:secrets"
+    "config:secrets",
+    "observatories:approve_indicators"
   ],
   "admin": [
     "dashboard:view",
@@ -155,7 +156,8 @@ export const ROLE_CAPABILITIES = {
     "experiments:view",
     "experiments:edit",
     "firewall:view",
-    "firewall:edit"
+    "firewall:edit",
+    "observatories:approve_indicators"
   ],
   "advisor": [
     "dashboard:view",
@@ -341,7 +343,7 @@ export const MATRIX = {
       "id": "researcher",
       "label": "Researcher",
       "brief": "Researcher",
-      "help": "Research Lab studies and their data, and the independence register. No Bias Registry cases, no Advisory."
+      "help": "Research Lab studies and their data, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory."
     },
     {
       "id": "advisor",
@@ -611,6 +613,11 @@ export const MATRIX = {
       "id": "config:secrets",
       "area": "config",
       "label": "Set, clear and rotate write-only secrets"
+    },
+    {
+      "id": "observatories:approve_indicators",
+      "area": "observatories",
+      "label": "Approve or withdraw a Governance Implementation indicator (researchers): the decision is recorded with person, date and methodology reference"
     }
   ],
   "grants": {
@@ -665,7 +672,8 @@ export const MATRIX = {
       "security:edit",
       "team:assign_roles",
       "config:restricted",
-      "config:secrets"
+      "config:secrets",
+      "observatories:approve_indicators"
     ],
     "admin": [
       "dashboard:view",
@@ -767,7 +775,8 @@ export const MATRIX = {
       "experiments:view",
       "experiments:edit",
       "firewall:view",
-      "firewall:edit"
+      "firewall:edit",
+      "observatories:approve_indicators"
     ],
     "advisor": [
       "dashboard:view",

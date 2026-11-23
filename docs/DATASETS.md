@@ -52,7 +52,8 @@ every entry); quotations and official texts remain their authors'; OECD descript
 | `impact-assessments` | 5 | in development | yes since migration 125 | published `obs_records` (records, countries) |
 | `evaluations` | 7 | in development | yes since migration 130 | published `obs_records` (records, countries) |
 | `standards-implementation` | 11 | in development (migration 135) | yes since migration 136 | published `obs_records` (records, countries) |
-| `accountability`, `governance-implementation` | 9–10 | planned (see their own sections) | never while planned | none |
+| `accountability` | 9 | in development (migration 140) | no (pages unlisted, DRAFT wording) | published `obs_records` (records, countries) |
+| `governance-implementation` | 10 | planned | never while planned | none |
 
 `ds_snapshots` (reproducible public snapshots) exists and is empty until M8.5.
 
@@ -175,3 +176,16 @@ still not listed. Behaviour for every listed dataset is unchanged (`src/modules/
 `test/sources.test.ts`). The admin's Sources screen now labels each dataset from its actual status (`/admin/api/sources/meta`
 `dataset_status`): "(planned)" only for a planned dataset, "(not listed publicly)" for an observatory in development that is
 not listed, no suffix otherwise.
+
+## AI Accountability & Remedy Observatory (23 Nov 2026, migration 140)
+
+`accountability` (dataset 9) moved from `planned` to `in_development`, still `public = false` (not listed by
+`/v1/datasets`; pages unlisted until the owner approves their DRAFT wording, `docs/ACCOUNTABILITY-REMEDY.md` §7). Licence
+CC BY 4.0 for aipolicy's own work (laws, official pages, guidance and reports keep their own terms), citation template,
+`record_unit = 'mechanism'`, `update_frequency = 'monthly'`, page `/accountability/`, methodology
+`/accountability/methodology/`, API `/v1/accountability` (CSV, Excel and JSON exports behind the reader-account gate). The
+internal description is still the "Planned (brief §4.9)…" text: it is replaced by the pages' approved text when the dataset
+is listed. Counts are read live from published `obs_records`. Rollback: status back to `planned` → every
+`/v1/accountability` route 404. One observatory (governance implementation) remains `planned`; the "a planned dataset may
+not be public" test now uses it.
+

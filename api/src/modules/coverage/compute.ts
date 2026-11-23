@@ -29,6 +29,8 @@ export const APPLICABLE: Record<string, Metric[] | 'observatory'> = {
   'law-and-standards': ['records_collected', 'candidates', 'extracted', 'published', 'awaiting_review', 'rejected', 'unresolved_duplicates', 'verified_human', 'primary_source_records'],
   'algorithm-register': ['records_collected', 'extracted', 'published', 'rejected', 'unresolved_duplicates', 'verified_human', 'primary_source_records'],
   'bias-registry': ['records_collected', 'extracted', 'awaiting_review', 'rejected'],
+  // M3.25 Governance Implementation: observations of indicators (proposals = candidates, confirmed = extracted, public = published)
+  'governance-implementation': ['records_collected', 'candidates', 'extracted', 'published', 'awaiting_review', 'rejected'],
 };
 const applicable = (d: string): Metric[] => {
   const a = APPLICABLE[d];
@@ -113,6 +115,13 @@ const RECORDS: Record<string, { sql: string; types: string[] } | null> = {
       (EXISTS (SELECT 1 FROM report_coding c WHERE c.report_id = r.id))::int AS extracted, 0 AS published,
       (r.status IN ('received','screening','triage','in_review','verifying'))::int AS awaiting, (r.status = 'rejected')::int AS rejected, 0 AS dup, NULL::timestamptz AS collected_at
     FROM reports r` },
+  // M3.25 Governance Implementation (migration 145): one row per observation (not withdrawn). Published = shown by the public
+  // view gov_public_observations (confirmed, indicator approved, its approved version). No verification dimensions.
+  'governance-implementation': { types: [], sql: `
+    SELECT ${jOf('o.jurisdiction')} AS j, NULL::text AS sub, NULL::text AS sid, 1 AS collected, (o.review_state = 'proposed')::int AS candidate, (o.review_state = 'confirmed')::int AS extracted,
+      (EXISTS (SELECT 1 FROM gov_public_observations p WHERE p.id = o.id))::int AS published, (o.review_state = 'proposed')::int AS awaiting, (o.review_state = 'rejected')::int AS rejected,
+      0 AS dup, NULL::timestamptz AS collected_at
+    FROM gov_observations o WHERE o.review_state <> 'withdrawn'` },
 };
 const observatorySql = (dataset: string) => `
   SELECT ${jOf('o.country')} AS j, CASE WHEN o.jurisdiction ~ '${SUB_ISO}' THEN o.jurisdiction END AS sub, o.id AS sid, 1 AS collected, (o.state = 'candidate')::int AS candidate,

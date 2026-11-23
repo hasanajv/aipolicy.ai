@@ -10,9 +10,11 @@ import { citationFor } from '../src/modules/publishing/datasets.js';
 // Evaluation & Audit Observatory and the Standards Implementation Tracker in the same way (ordered by position:
 // impact-assessments 110, procurement 120, evaluations 130, enforcement 140, standards-implementation 170).
 const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'evaluations', 'enforcement', 'standards-implementation'];
-const PLANNED = ['accountability', 'governance-implementation'];
-// In development but not listed publicly: none since migration 136 listed the Standards Implementation Tracker.
-const UNLISTED: string[] = [];
+// No observatory is planned any more (governance-implementation left 'planned' with migration 145).
+const PLANNED: string[] = [];
+// In development but not listed publicly: the Accountability & Remedy Observatory (migration 140; DRAFT pages, docs/ACCOUNTABILITY-REMEDY.md §7) and the
+// AI Governance Implementation Observatory (migration 145; DRAFT pages, docs/GOVERNANCE-IMPLEMENTATION.md).
+const UNLISTED: string[] = ['accountability', 'governance-implementation'];
 const siteJson = (p: string) => JSON.parse(fs.readFileSync(new URL(`../../site/src/content/${p}`, import.meta.url), 'utf8'));
 
 describe('GET /v1/datasets', () => {
@@ -44,8 +46,10 @@ describe('GET /v1/datasets', () => {
 
   it('the database refuses to make a planned observatory public', async () => {
     const ctx = await setup();
-    await expect(ctx.db.query(`UPDATE ds_datasets SET public = true WHERE id = 'accountability'`)).rejects.toThrow();
-    expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 2 });   // accountability, governance-implementation (standards-implementation: migration 135)
+    // No dataset is planned since migration 145 (standards-implementation: 135; accountability: 140; governance-implementation: 145): put one back to test the rule.
+    expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 0 });
+    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned' WHERE id = 'governance-implementation'`);
+    await expect(ctx.db.query(`UPDATE ds_datasets SET public = true WHERE id = 'governance-implementation'`)).rejects.toThrow();
   });
 
   it('reads record counts live from the datasets\' own tables, with their public filter', async () => {
@@ -173,6 +177,8 @@ describe('admin: dataset registry (read-only)', () => {
     expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 125, listed
     expect(items.find((x) => x.id === 'evaluations')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 130, listed
     expect(items.find((x) => x.id === 'standards-implementation')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 136, listed
+    expect(items.find((x) => x.id === 'accountability')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 140, not listed
+    expect(items.find((x) => x.id === 'governance-implementation')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 145, not listed
     expect(items.filter((x) => x.public).map((x) => x.id)).toEqual(PUBLIC);
     const advisor = await staffCaller(ctx, 'advisor');
     expect((await advisor('GET', '/datasets')).status).toBe(403);
