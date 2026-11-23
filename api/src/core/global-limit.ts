@@ -19,7 +19,14 @@
 // with real data after migrations 165 and 180): 200 per second, bursts of 400, 32 in progress (beyond that a request
 // only waits for one of the 5–10 database connections); admin 30 per second, bursts of 120. 0 switches a limit off. Under NODE_ENV=test the limits are off unless set explicitly (the suite makes thousands of calls a second).
 // The budget is per process: with several API processes behind one proxy, divide the numbers.
-export interface GlobalLimitConfig { rps: number; burst: number; concurrency: number; adminRps: number; adminBurst: number }
+//
+// API keys (M8.4, modules/api/middleware.ts): a request that carries an X-API-Key header does not draw on the anonymous
+// budget. Once the key is validated (apiKeys(), after this middleware) it draws on a separate ceiling shared by all keys
+// (RATE_LIMIT_KEYED_RPS / _BURST, default 200 / 400), on top of the key's own requests-per-minute ceiling and its
+// route-limit multiplier, which are unchanged. Anonymous traffic is limited exactly as without keys. The concurrency
+// cap counts every public request, keyed or not, so requests with made-up keys (each costs one indexed lookup and is
+// answered 401) cannot pile up either.
+export interface GlobalLimitConfig { rps: number; burst: number; concurrency: number; adminRps: number; adminBurst: number; keyedRps: number; keyedBurst: number }
 
 const num = (v: string | undefined, def: number) => {
   if (v === undefined || v.trim() === '') return def;
@@ -36,6 +43,8 @@ export function globalLimitConfig(env: NodeJS.ProcessEnv = process.env, mode: 'd
     concurrency: num(env.RATE_LIMIT_GLOBAL_CONCURRENCY, off ? 0 : 32),
     adminRps: num(env.RATE_LIMIT_ADMIN_RPS, off ? 0 : 30),
     adminBurst: num(env.RATE_LIMIT_ADMIN_BURST, off ? 0 : 120),
+    keyedRps: num(env.RATE_LIMIT_KEYED_RPS, off ? 0 : 200),
+    keyedBurst: num(env.RATE_LIMIT_KEYED_BURST, off ? 0 : 400),
   };
 }
 
@@ -59,22 +68,31 @@ export function tokenBucket(rps: number, burst: number, now: () => number = () =
 export const EXEMPT_PATHS = new Set(['/v1/health', '/v1/ready']);
 
 /** Hono-style middleware factory (kept free of Hono types so core stays dependency-light). */
+export const API_KEY_HEADER_LC = 'x-api-key';
 export function globalLimiter(cfg: GlobalLimitConfig, now?: () => number) {
-  const pub = tokenBucket(cfg.rps, cfg.burst, now), adm = tokenBucket(cfg.adminRps, cfg.adminBurst, now);
+  const pub = tokenBucket(cfg.rps, cfg.burst, now), adm = tokenBucket(cfg.adminRps, cfg.adminBurst, now), keyed = tokenBucket(cfg.keyedRps ?? 0, cfg.keyedBurst ?? 0, now);
   let inFlight = 0;
   const stats = { limited: 0 };
   const refuse = () => {
     stats.limited++;
     return new Response(JSON.stringify({ error: 'rate_limited' }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': '1', 'Cache-Control': 'no-store' } });
   };
-  const middleware = async (c: { req: { path: string }; res: Response }, next: () => Promise<void>): Promise<Response | void> => {
+  type C = { req: { path: string; header?: (name: string) => string | undefined }; res: Response; get?: (k: 'apiKeyId') => string | undefined };
+  /** First, before anything touches the database: exemptions, admin budget, concurrency cap, anonymous budget. */
+  const middleware = async (c: C, next: () => Promise<void>): Promise<Response | void> => {
     const p = c.req.path;
     if (EXEMPT_PATHS.has(p)) return next();
     if (p === '/admin' || p.startsWith('/admin/')) { if (!adm.take()) return refuse(); return next(); }
     if (cfg.concurrency > 0 && inFlight >= cfg.concurrency) return refuse();
-    if (!pub.take()) return refuse();
+    const withKey = c.req.header?.(API_KEY_HEADER_LC) !== undefined;
+    if (!withKey && !pub.take()) return refuse();
     inFlight++;
     try { await next(); } finally { inFlight--; }
   };
-  return { middleware, stats, inFlight: () => inFlight };
+  /** After apiKeys(): a validated key draws on the keyed ceiling. Without a key: nothing (already counted above). */
+  const keyedMiddleware = async (c: C, next: () => Promise<void>): Promise<Response | void> => {
+    if (c.get?.('apiKeyId') && !keyed.take()) return refuse();
+    return next();
+  };
+  return { middleware, keyedMiddleware, stats, inFlight: () => inFlight };
 }

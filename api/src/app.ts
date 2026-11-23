@@ -94,7 +94,9 @@ export function createApp(deps: Deps) {
   app.use('*', async (c, next) => { await next(); if (!c.res.headers.get('Cache-Control')) c.header('Cache-Control', 'no-store'); });
   // Global request budget across all clients (core/global-limit.ts): a flood from many addresses is answered 429 before
   // it reaches the database. Health and readiness are exempt; the admin panel has its own budget.
-  if (deps.cfg.globalLimit) app.use('*', globalLimiter(deps.cfg.globalLimit).middleware);
+  // Requests with an API key draw on their own ceiling after the key is validated (keyedMiddleware, below).
+  const limiter = deps.cfg.globalLimit ? globalLimiter(deps.cfg.globalLimit) : null;
+  if (limiter) app.use('*', limiter.middleware);
   // Client key for rate limiting: the visitor's IP (from the proxy when TRUST_PROXY=1). Only ever used inside an HMAC.
   const clientKey = (c: Context) => {
     const fwd = deps.cfg.trustProxy ? c.req.header('x-forwarded-for')?.split(',')[0]?.trim() : undefined;
@@ -114,6 +116,7 @@ export function createApp(deps: Deps) {
     // M8.4 (docs/API.md §4–§5): usage counted per route pattern and key (no address); optional API keys.
     app.use(prefix, usage(deps.usage!));
     app.use(prefix, apiKeys(deps));
+    if (limiter) app.use(prefix, limiter.keyedMiddleware);   // global ceiling for all API-key traffic together
   }
 
   // Admin panel: same-origin only (no CORS), small bodies, the same hashed client key for rate limits.

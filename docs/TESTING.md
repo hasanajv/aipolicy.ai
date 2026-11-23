@@ -219,6 +219,8 @@ Excel exports in the activity log. `test/intel.test.ts` (country discovery) now 
 
 ## Deduplication engine (M4.9; 18 Nov 2026)
 
+`test/relationships.test.ts` (M5.1, M2.8): the unified view `rel_all` has one row per row of every link table with its native value; the brief's 13 types are in the vocabulary; a decision without a staff account is refused by the database and `rel_decisions` is append-only; the register rules propose with evidence, a second run creates nothing, a proposal whose mention is gone is marked gone and comes back, a decided one is untouched; the review list is limited to both records' areas, shows the shared document and each side's sources, decisions need a reason, an observatory link is decided on `obs_links` with trail and version and appears publicly only once confirmed; links decided elsewhere answer 409; a person's proposal needs evidence; batches: low-risk rule-based only, capped by `publication.batch_max_low_risk`, all or nothing; canonical systems form only from confirmed SAME_SYSTEM links, keep a stable id through growth, merge (the other id resolves) and split, never change an entry (checksum), are admin only (hub area) with an append-only history.
+
 `test/dedup.test.ts`: the normalisation (accents, special letters, Cyrillic and Greek, function words of several languages,
 legal forms, word order, acronyms, addresses, CELEX, dates); explained scores (conflicting identifiers, other kinds,
 other countries count against a pair); the engine on seeded records of Law & Standards, the Incident Map, the Register,

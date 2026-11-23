@@ -13,6 +13,7 @@ import { readerPhoneAad } from '../src/account/alerts.js';
 import { globalLimitConfig, globalLimiter, tokenBucket } from '../src/core/global-limit.js';
 import { roleOfUrl, runtimeRoleFromEnv, grantRuntimeRole, checkRuntimeRole, ensureRuntimeRole, APPEND_ONLY_TABLES } from '../src/db-roles.js';
 import { migrate } from '../src/migrate.js';
+import { newApiKey } from '../src/modules/api/keys.js';
 import { createApp } from '../src/app.js';
 import { syncVersions } from '../src/modules/publishing/versions.js';
 import { syncSearch } from '../src/modules/search/sync.js';
@@ -180,8 +181,8 @@ describe('global request budget', () => {
   });
 
   it('defaults are on outside tests, off in tests, configurable, validated', () => {
-    expect(globalLimitConfig({}, 'production')).toEqual({ rps: 200, burst: 400, concurrency: 32, adminRps: 30, adminBurst: 120 });
-    expect(globalLimitConfig({}, 'test')).toEqual({ rps: 0, burst: 0, concurrency: 0, adminRps: 0, adminBurst: 0 });
+    expect(globalLimitConfig({}, 'production')).toEqual({ rps: 200, burst: 400, concurrency: 32, adminRps: 30, adminBurst: 120, keyedRps: 200, keyedBurst: 400 });
+    expect(globalLimitConfig({}, 'test')).toEqual({ rps: 0, burst: 0, concurrency: 0, adminRps: 0, adminBurst: 0, keyedRps: 0, keyedBurst: 0 });
     expect(globalLimitConfig({ RATE_LIMIT_GLOBAL_RPS: '50', RATE_LIMIT_GLOBAL_CONCURRENCY: '0' }, 'production')).toMatchObject({ rps: 50, concurrency: 0 });
     expect(() => globalLimitConfig({ RATE_LIMIT_GLOBAL_RPS: 'lots' })).toThrow();
     expect(() => globalLimitConfig({ RATE_LIMIT_ADMIN_BURST: '-1' })).toThrow();
@@ -207,8 +208,35 @@ describe('global request budget', () => {
     expect((await admin('GET', '/dashboard')).status).toBe(429);
   });
 
+  it('API keys: keyed traffic has its own ceiling, anonymous traffic is limited as before, per-key limits unchanged', async () => {
+    const ctx = await setup({ RATE_LIMIT_GLOBAL_RPS: '0.001', RATE_LIMIT_GLOBAL_BURST: '2', RATE_LIMIT_KEYED_RPS: '0.001', RATE_LIMIT_KEYED_BURST: '3', TRUST_PROXY: '1' });
+    const k = newApiKey();
+    await ctx.pg.query(`INSERT INTO api_keys (name, prefix, key_hash, requests_per_minute, created_by_name) VALUES ('test', $1, $2, 2, 'test')`, [k.prefix, k.hash]);
+    const anon = (ip: string) => ctx.app.request('/v1/datasets', { headers: { 'x-forwarded-for': ip } });
+    const keyed = () => ctx.app.request('/v1/datasets', { headers: { 'x-forwarded-for': '10.1.1.1', 'x-api-key': k.key } });
+    expect([(await anon('10.0.0.1')).status, (await anon('10.0.0.2')).status, (await anon('10.0.0.3')).status]).toEqual([200, 200, 429]);
+    // The anonymous budget is spent; a valid key still gets through on its own ceiling, up to its per-key minute limit (2).
+    const kr = [(await keyed()).status, (await keyed()).status];
+    expect(kr).toEqual([200, 200]);
+    const third = await keyed();
+    expect(third.status).toBe(429);
+    expect(await third.json()).toMatchObject({ error: 'rate_limited', limit: 'api_key' });   // the key's own ceiling (M8.4), unchanged
+    // A made-up key is refused by the key check, not let through by skipping the anonymous budget.
+    expect((await ctx.app.request('/v1/datasets', { headers: { 'x-api-key': `aip_${'A'.repeat(43)}` } })).status).toBe(401);
+  });
+
+  it('API keys: all keys together stop at the keyed ceiling', async () => {
+    const ctx = await setup({ RATE_LIMIT_KEYED_RPS: '0.001', RATE_LIMIT_KEYED_BURST: '2' });
+    const keys = [newApiKey(), newApiKey(), newApiKey()];
+    for (const k of keys) await ctx.pg.query(`INSERT INTO api_keys (name, prefix, key_hash, created_by_name) VALUES ('test', $1, $2, 'test')`, [k.prefix, k.hash]);
+    const st = [];
+    for (const k of keys) st.push((await ctx.app.request('/v1/datasets', { headers: { 'x-api-key': k.key } })).status);
+    expect(st).toEqual([200, 200, 429]);
+    expect((await ctx.app.request('/v1/datasets')).status).toBe(200);   // anonymous unaffected (its budget is off here)
+  });
+
   it('caps the requests in progress at the same time', async () => {
-    const lim = globalLimiter({ rps: 0, burst: 0, concurrency: 2, adminRps: 0, adminBurst: 0 });
+    const lim = globalLimiter({ rps: 0, burst: 0, concurrency: 2, adminRps: 0, adminBurst: 0, keyedRps: 0, keyedBurst: 0 });
     let release!: () => void;
     const gate = new Promise<void>((r) => { release = r; });
     const c = () => ({ req: { path: '/v1/datasets' }, res: new Response() });
