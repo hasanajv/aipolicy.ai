@@ -146,6 +146,21 @@ confirmed link without a person); the publication rule, public API, reader-gated
 Shared expectations updated: `datasets.test.ts` (procurement unlisted, five planned), `review-tasks.test.ts` (17 queues),
 `sources.test.ts` (five paid sources).
 
+## Standards Implementation Tracker (M3.17–M3.20; 23 Nov 2026)
+
+`test/standards-implementation.test.ts` (7 tests): the rules in the database (`std_*` constraints, the triggers
+`std_versions_separate` and `std_never_says_complies`, which leaves other observatories untouched) and the checklist ("complies"
+in our words, an adoption in our words without a claim, an unsourced body or official reference, the publishing body as
+adopter, a quotation from a standards store, keyword-rule warning, the standing note); the catalogue match rules, the
+register-entry and Official Journal rules as pure functions (version only where stated, addresses name nothing, laws are not
+standards, e-mail removed, act key from ELI and OJ L addresses); the two seeds (an act in the document store gives the
+referenced record with its official reference; register entries never get an adopter or a claim; idempotent) with review
+queue, versions, quality and search; two-signal links to the standard's and the law's Law & Standards records (one signal
+proposes nothing) and to the register entry, confirmed only by a person; the collection through the generic connector with a
+**saved real response** (`test/fixtures/standards/ec-ai-act-standardisation.html`, trimmed, CC BY 4.0, noted in the file):
+only the Official Journal link, the act not fetched, nothing but what the page states, one act never twice under two
+addresses; the publication rule, the 400 messages in words, public API, reader-gated export, unlisted dataset, rollback.
+
 ## AI Impact Assessment Registry (M3.9–M3.12; 18 Nov 2026)
 
 `test/impact-assessments.test.ts` (8 tests): the rules in the database (`ia_*` constraints and the trigger
