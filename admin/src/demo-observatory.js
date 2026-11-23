@@ -1,5 +1,5 @@
 // Demo backend for the observatories (M3.0) — the Enforcement & Litigation Tracker, the Procurement & Vendor Database, the
-// Impact Assessment Registry, the Evaluation Observatory and the Standards Implementation Tracker workspaces with SAMPLE records only.
+// Impact Assessment Registry, the Evaluation Observatory, the Standards Implementation Tracker and the Accountability & Remedy Observatory workspaces with SAMPLE records only.
 // Every name is generic ("Sample authority", "Sample company A"); no real organisation, person or enforcement case is
 // named, and every record says "(sample)". Nothing is saved; reloading resets it.
 const V = (o) => Object.entries(o).map(([code, label]) => ({ code, label: Array.isArray(label) ? label[0] : label, definition: Array.isArray(label) ? label[1] : undefined }));
@@ -254,6 +254,51 @@ const stCheck = (r) => {
     { id: 'notes', ok: true, text: `Shown publicly with the note: "A standard’s publication is not its adoption, and this record does not show that anyone complies with the standard."` },
   ];
 };
+const AM_TYPE = V({ administrative_complaint: ['Complaint to an authority', 'A complaint route to a supervisory authority such as a data protection authority.'], right_to_explanation: 'Right to an explanation', human_review: 'Human review or intervention',
+  ombuds_complaint: 'Complaint to an ombuds', judicial_remedy: 'Judicial remedy', other: 'Other mechanism' });
+const AM_PRACTICAL = V({ documented_procedure: ['Procedure documented by the institution', 'An official page describes how the mechanism is used. Not evidence that it works well.'], observed_in_use: ['Use documented by a source', 'A source with its period shows that the mechanism has been used.'],
+  reported_unavailable: 'Reported as not available in practice', not_assessed: ['Practical availability not assessed', 'A right in law is not evidence that it is available in practice.'] });
+const AM_LEGAL = V({ quoted: 'Quoted from the official text', named: 'Named by a source, not yet quoted', none_stated: 'No legal basis stated', not_checked: 'Not yet checked' });
+const AM_FIELDS = [
+  F('title', 'Title', 'text', 'common', { required: true }), F('summary', 'Summary', 'longtext', 'common', { required: true, help: 'In our own words: what the sources state. Never "you can/should …", never what a person is entitled to.' }), F('country', 'Country or jurisdiction', 'country', 'common', { required: true }),
+  F('mechanism_type', 'Kind of mechanism', 'enum', 'specific', { vocab: AM_TYPE, required: true, filter: true }), F('institution_name', 'Institution (as a source names it)', 'text', 'specific', { required: 'conditional' }),
+  F('legal_basis_status', 'Legal basis', 'enum', 'specific', { vocab: AM_LEGAL, required: true, filter: true, help: 'The formal side only; never evidence of practice.' }), F('legal_basis_text', 'Provision: text as published', 'longtext', 'specific', { required: 'conditional' }),
+  F('legal_basis_source', 'Legal basis: source (official text)', 'url', 'specific', { required: 'conditional' }),
+  F('practical_status', 'Practical availability', 'enum', 'specific', { vocab: AM_PRACTICAL, required: true, filter: true, help: 'Its own source, never the legal text.' }), F('practical_source', 'Practical availability: source', 'url', 'specific', { required: 'conditional' }),
+  F('use_text', 'Evidence of use: as the source states it', 'longtext', 'specific', { help: 'Only with its source and the period it covers.' }),
+];
+const AM_SOURCE_TYPES = V({ official_legal_text: 'Official text of a law or treaty', institution_page: 'Official page of the institution (complaint or guidance page)', annual_report: 'Annual report or statistics of the institution', other: 'Other' });
+const amrec = (id, o) => rec(id, { dataset: 'accountability', record_type: 'acc_mechanisms', origin: 'seed:institution-page', legal_basis_status: 'not_checked', practical_status: 'not_assessed', use_status: 'not_stated', ...o });
+const AM_RECORDS = [
+  amrec('AM-0000SA01', { title: 'Sample authority — Complaint to an authority (sample)', state: 'candidate', country: 'NL', mechanism_type: 'administrative_complaint', institution_name: 'Sample authority',
+    practical_status: 'documented_procedure', practical_source: 'https://authority.example.org/complaints',
+    review_note: 'Sample: candidate from the official complaint page of a sample authority. Record the legal basis from the official text; who may use the route, time limits and costs only as the page states them.',
+    sources: [{ url: 'https://authority.example.org/complaints', title: 'Complaints (sample)', publisher: 'Sample authority', source_type: 'institution_page', role: 'establishes_status', ok: true }],
+    links: [{ target_type: 'obs_records', target_id: 'EN-0000SA01', relation: 'RELATES_TO', basis: 'shared_entity_and_name', state: 'proposed', note: 'Proposed by rule (two signals): the same institution + a document on its website (sample).', target_title: 'Sample enforcement action (sample)', target_public: false }] }),
+  amrec('AM-0000SA02', { title: 'Sample Act, Article 7(1) — Right to an explanation (sample)', state: 'in_review', country: 'EU', origin: 'seed:legal-text', mechanism_type: 'right_to_explanation', legal_basis_status: 'quoted',
+    legal_basis_text: '1. A person subject to a decision taken with a sample system shall have the right to obtain an explanation (sample).', legal_basis_source: 'https://law.example.org/sample-act',
+    summary: 'Sample: Article 7(1) of the sample act provides a right to obtain an explanation of a decision taken with a sample system. Its practical availability has not been assessed.',
+    sources: [{ url: 'https://law.example.org/sample-act', title: 'Sample act — official text (sample)', publisher: 'Sample gazette', source_type: 'official_legal_text', role: 'establishes_status', ok: true }],
+    links: [{ target_type: 'intel_records', target_id: 'SAMPLE-LAW-1', relation: 'HAS_LEGAL_BASIS', basis: 'shared_entity_and_name', state: 'proposed', note: 'Proposed by rule (two signals): the instrument number + the same official address (sample).', target_title: 'Sample law (sample)', target_public: false }] }),
+  amrec('AM-0000SA03', { title: 'Sample ombuds — Complaint to an ombuds (sample)', state: 'published', country: 'GB', origin: 'manual', created_by_kind: 'person', published_at: day(3), mechanism_type: 'ombuds_complaint', institution_name: 'Sample ombuds',
+    legal_basis_status: 'quoted', legal_basis_text: 'The ombuds may investigate a complaint about a public body (sample).', legal_basis_source: 'https://law.example.org/ombuds-act',
+    practical_status: 'observed_in_use', practical_source: 'https://ombuds.example.org/annual-report-2025', use_status: 'stated', use_text: 'In 2025 the sample ombuds received 2,000 complaints (sample).',
+    summary: 'Sample: the sample ombuds act provides a complaint route about public bodies; the ombuds’ annual report counts the complaints received in 2025.',
+    sources: [{ url: 'https://law.example.org/ombuds-act', title: 'Sample ombuds act (sample)', publisher: 'Sample gazette', source_type: 'official_legal_text', role: 'establishes_status', ok: true },
+      { url: 'https://ombuds.example.org/annual-report-2025', title: 'Annual report 2025 (sample)', publisher: 'Sample ombuds', source_type: 'annual_report', role: 'supporting', ok: true }] }),
+];
+const amCheck = (r) => {
+  const req = AM_FIELDS.filter((f) => f.required === true && (r[f.name] == null || r[f.name] === '')).map((f) => f.label);
+  const practiced = r.practical_status && r.practical_status !== 'not_assessed';
+  return [
+    { id: 'required', ok: !req.length, text: req.length ? `Required fields are empty: ${req.join(', ')}` : 'Every required field is filled in' },
+    { id: 'not_advice', ok: true, text: 'The title and summary describe the mechanism; they do not address the reader or advise' },
+    { id: 'legal_basis_checked', ok: r.legal_basis_status !== 'not_checked', text: r.legal_basis_status !== 'not_checked' ? 'The legal basis is recorded' : 'The legal basis has not been checked: quote the provision from the official text' },
+    { id: 'practice_source', ok: !practiced || (!!r.practical_source && r.practical_source !== r.legal_basis_source), text: !practiced ? 'Practical availability not assessed (never assumed from the law)' : 'The practical availability has its own source' },
+    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    { id: 'notes', ok: true, text: 'Shown publicly with the note: "A right in law is not evidence that it is available or effective in practice. This is not legal advice; for a specific situation, the official body concerned is the place to ask."' },
+  ];
+};
 const DATASETS = {
   enforcement: { records, fields: FIELDS, check, label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: 'AI Regulatory Enforcement & Litigation Tracker (sample data)', enums: { procedural_status: STATUS }, sourceTypes: SOURCE_TYPES, eventTypes: EVENT_TYPES, rules: RULES,
     official: ['official_decision', 'court_judgment', 'court_filing', 'authority_announcement', 'official_register', 'official_report'], prepareLabel: 'Link sources and create candidates from our data',
@@ -291,7 +336,14 @@ const DATASETS = {
     sources: [{ source_id: 'sample-commission-page', name: 'Sample commission page: links to official acts (sample)', category: 'government', country: 'EU', collect: true, connector: 'html_listing', access: 'public' },
       { source_id: 'sample-algorithm-register', name: 'Sample algorithm register (sample)', category: 'register', country: 'NL', collect: false, connector: 'manual', access: 'public', access_note: 'read through the Algorithm Register' },
       { source_id: 'sample-standards-store', name: 'Sample standards store: full texts (sample)', category: 'standards_body', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
-    origins: [{ origin: 'seed:algorithm-register', n: 1 }, { origin: 'seed:official-journal', n: 1 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, catalogue: { created: 0, total: 3 }, official_journal: { created: 0, existing: 1 }, algorithm_register: { created: 0, existing: 1 }, links: { standards: { proposed: 0 }, laws: { proposed: 0 }, register: { proposed: 0 } } } },
+    origins: [{ origin: 'seed:algorithm-register', n: 1 }, { origin: 'seed:official-journal', n: 1 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, catalogue: { created: 0, total: 3 }, official_journal: { created: 0, existing: 1 }, algorithm_register: { created: 0, existing: 1 }, links: { standards: { proposed: 0 }, laws: { proposed: 0 }, register: { proposed: 0 } } } },  accountability: { records: AM_RECORDS, fields: AM_FIELDS, check: amCheck, label: 'Mechanism', plural: 'Accountability & Remedy', prefix: 'AM', name: 'AI Accountability & Remedy Observatory (sample data)', enums: { mechanism_type: AM_TYPE, practical_status: AM_PRACTICAL },
+    sourceTypes: AM_SOURCE_TYPES, eventTypes: [],
+    rules: [{ id: 'law_not_practice', text: 'A right in law is not evidence that it is available or effective in practice: legal basis and practical availability each with its own source. Only as stated; use with its period; never legal advice.' }],
+    official: ['official_legal_text', 'institution_page', 'annual_report'], prepareLabel: 'Link sources, create candidates from official institution pages, the Law & Standards Database and official legal texts, and propose related records',
+    sources: [{ source_id: 'sample-official-texts', name: 'Sample publications office: official texts (sample)', category: 'gazette', country: 'EU', collect: true, connector: 'html_page', access: 'public' },
+      { source_id: 'sample-authority-pages', name: 'Sample authority: complaint page (sample)', category: 'regulator', country: 'NL', collect: false, connector: 'manual', access: 'public' },
+      { source_id: 'sample-legal-database', name: 'Sample legal database (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
+    origins: [{ origin: 'seed:institution-page', n: 1 }, { origin: 'seed:legal-text', n: 1 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, institution_pages: { created: 0, existing: 1 }, law_and_standards: { created: 0 }, legal_texts: { created: 0, existing: 1 }, links: { laws: { proposed: 0 }, enforcement: { proposed: 0 }, incidents: { proposed: 0 } } } },
 };
 const fullOf = (ds, r) => ({ ...full(r), checklist: ds.check(r) });
 
@@ -311,7 +363,7 @@ export function observatoryDemo({ method, seg, q, body, me, can, ok, bad, log })
   if (seg[2] === 'entities') return ok({ items: [{ id: 'E-AUTH-0000000001', name: 'Sample authority', type: 'AUTH', country: 'FR', status: 'candidate' }, { id: 'E-CO-0000000002', name: 'Sample company A', type: 'CO', country: null, status: 'candidate' }] });
   if (seg[2] !== 'records') return bad(404, 'not_found');
   if (!seg[3]) {
-    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : seg[1] === 'impact-assessments' ? iarec : seg[1] === 'evaluations' ? evrec : seg[1] === 'standards-implementation' ? strec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
+    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : seg[1] === 'impact-assessments' ? iarec : seg[1] === 'evaluations' ? evrec : seg[1] === 'standards-implementation' ? strec : seg[1] === 'accountability' ? amrec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
     let items = list.filter((r) => (q.state === 'open' ? ['candidate', 'in_review'].includes(r.state) : !q.state ? true : r.state === q.state));
     if (q.q) items = items.filter((r) => r.title.toLowerCase().includes(q.q.toLowerCase()));
     return ok({ total: items.length, page: 1, pageSize: 30, items: items.map((r) => ({ ...r, sources: r.sources.length })), counts: Object.entries(countsOf(list)).map(([state, n]) => ({ state, n })), origins: ds.origins });

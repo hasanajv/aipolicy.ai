@@ -56,13 +56,13 @@ const DS = [
   ['algorithm-register', 4, 'Global Algorithm Register', 'database', 'in_development', true, { systems: 9821, jurisdictions: 48, sources_listed: 77, sources_ingested: 36 }, 'monthly', '/intelligence-hub/algorithm-register/methodology/'],
   ['news', null, 'AI Policy News', 'publication', 'in_development', false, { articles: 0 }, 'daily', null],
   ['weekly', null, 'AIPolicy Weekly', 'publication', 'in_development', false, { editions: 0 }, 'weekly', null],
-  ['impact-assessments', 5, 'AI Impact Assessment Registry', 'observatory', 'planned', false, null, null, null],
-  ['procurement', 6, 'AI Procurement & Vendor Database', 'observatory', 'planned', false, null, null, null],
-  ['evaluations', 7, 'AI System Evaluation & Audit Observatory', 'observatory', 'planned', false, null, null, null],
-  ['enforcement', 8, 'AI Regulatory Enforcement & Litigation Tracker', 'observatory', 'planned', false, null, null, null],
+  ['impact-assessments', 5, 'AI Impact Assessment Registry', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
+  ['procurement', 6, 'AI Procurement & Vendor Database', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
+  ['evaluations', 7, 'AI System Evaluation & Audit Observatory', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
+  ['enforcement', 8, 'AI Regulatory Enforcement & Litigation Tracker', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
   ['accountability', 9, 'AI Accountability & Remedy Observatory', 'observatory', 'planned', false, null, null, null],
   ['governance-implementation', 10, 'AI Governance Implementation Observatory', 'observatory', 'planned', false, null, null, null],
-  ['standards-implementation', 11, 'Standards Implementation Tracker', 'observatory', 'planned', false, null, null, null],
+  ['standards-implementation', 11, 'Standards Implementation Tracker', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
 ].map(([id, number, name, kind, status, pub, records, frequency, methodology_url]) => ({ id, number, name, short_name: null, kind, status, public: pub, aggregate_only: id === 'bias-registry',
   description: status === 'planned' ? 'Planned observatory (brief §4). Not listed publicly; no counts.' : 'Sample description for the demo build. The real panel shows the dataset’s published description.',
   coverage: null, update: { frequency, policy: null, next_update: frequency === 'monthly' ? new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1)).toISOString() : null },
@@ -104,7 +104,7 @@ export function sourcesDemo({ method, p, seg, q, body, me, can, ok, bad, log }) 
   if (id === 'meta') return ok({ categories: CATEGORIES, connectors: CONNECTORS, access: ACCESS, tiers: TIERS, collection: COLLECTION, datasets: DATASETS, scale_mapping: [],
     raw_storage: { auto: 'Decided by the licence and terms fields (unknown: metadata and checksum only)', permitted: 'Copies permitted (the terms that allow it are recorded in the terms note)', metadata_only: 'Never keep a copy: metadata and checksum only' },
     configurable_connectors: ['rss', 'api_json', 'api_xml', 'csv', 'xlsx', 'json', 'xml', 'html_page', 'html_listing', 'pdf', 'pdf_index', 'sitemap', 'search_api'],
-    can_add: DATASETS.filter((d) => canEdit(me, can, [d])) });
+    can_add: DATASETS.filter((d) => canEdit(me, can, [d])), dataset_status: Object.fromEntries(DS.map((d) => [d.id, { kind: d.kind, status: d.status, public: d.public }])) });
   if (id === 'sync' && method === 'POST') { log('synchronised the source registry'); return ok({ stats: { created: 0, updated: 0, unchanged: sources.length, missing: 0, switched_off_by_access: 0 }, total: sources.length }); }
   if (!id && method === 'POST') {
     if (!body?.name || !body?.datasets?.length || !canEdit(me, can, body.datasets)) return bad(body?.name ? 403 : 400, body?.name ? 'not_allowed' : 'invalid');

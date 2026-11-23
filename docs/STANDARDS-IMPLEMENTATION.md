@@ -167,18 +167,41 @@ stops if it cannot read it):
 One signal proposes nothing; more than 20 targets of one kind for a record = ambiguous, nothing proposed. Public pages show
 only confirmed links to public records.
 
-## 7. Public explorer and API ([COPY], unlisted)
+## 7. Public explorer and API — listed since 23 Nov 2026 (migration 136)
 
 API `/v1/standards-implementation` (scaffold §6): list with filters and facets (kind of standard, AI-specific or general,
 version stated, text access, kind of evidence, what the source states, recognition in law, kind of body, sector, country,
-year), detail with labels and definitions, meta, methodology (`wording: "draft"`), changes, CSV / Excel / JSON behind the
-reader-account gate. Pages built and **unlisted** (no navigation link, `noindex`, excluded from the sitemap, not in
-`/v1/datasets`): `/standards-implementation/`, `/standards-implementation/record/?id=ST-…`,
-`/standards-implementation/methodology/`, with the shared "Use the data" block. Texts in
-`site/src/content/standards-implementation.json` (`_status: DRAFT`). To list them after approval: `ds_datasets.public =
-true` with the description from the approved text (as migrations 110, 125, 130 did), the Explore menu entry, remove
-`noindex` in `StandardsShell.astro` and the sitemap exclusion in `astro.config.mjs`, `methodology.wording = 'approved'`, a
-Changelog entry.
+year), detail with labels and definitions, meta, methodology (`wording: "approved"`), changes, CSV / Excel / JSON behind the
+reader-account gate.
+
+Listed under the owner's instruction of 18 Nov 2026, evening (`docs/architecture/DECISIONS.md`, "Procurement decisions",
+item 1: observatory databases listed on the website like the others, with downloads), exactly as the Evaluation & Audit
+Observatory was (`docs/EVALUATIONS.md` §7, migration 130); Changelog v1.13.5. The draft texts in
+`site/src/content/standards-implementation.json` are approved unchanged, apart from what listing needs: the draft banner
+(`common.draftBanner`) removed, the panel labels added (`panel`: tag "S" — A, B, M, E, P, I and V are taken —, "Database ·
+In development", "Records published", "Countries") and the shared record-page label "Licence of the source content"
+(`record.licence`). The download line and the "Use the data" labels were already the other databases'.
+
+- **Pages:** `/standards-implementation/` (explorer) and `/standards-implementation/methodology/` indexed and in the
+  sitemap; `/standards-implementation/record/?id=ST-…` stays `noindex` and out of the sitemap (`astro.config.mjs` excludes
+  `standards-implementation/record` only), like every record page. Hub breadcrumb ("Intelligence Hub / Standards
+  Implementation Tracker", `StandardsShell.astro` `section`). Empty state: "No record has been published yet. Records
+  appear here once a person has checked them against their sources."
+- **Intelligence Hub entrance** (website and app): panel "S" after the Evaluation panel (`HubEntrance.jsx`
+  `ObservatoryPanels`, same `Panel`, decorative ledger motif with its own pattern), "Records published" and "Countries" read
+  live from `/v1/standards-implementation/meta` (published records only). **Explore menu** (header, mobile menu;
+  `content/navigation.json` `exploreMenu`) and the app's More → Explore group (`content/app.json`, existing icon "layers")
+  list it after the AI System Evaluation & Audit Observatory.
+- **Downloads** ("Use the data", `components/observatory/UseData.jsx`): CSV, Excel and JSON of the published records with
+  the current filters, through `DownloadLink` (free reader account, ticket, `reader_downloads`); two licence columns per
+  record (aipolicy's work CC BY 4.0; the source content's own licence from the source registry). The record page now shows
+  each source's licence.
+- **API and dataset list:** migration 136 sets `ds_datasets.public = true` (listed by `/v1/datasets`, position 170: last,
+  after enforcement), replaces the internal "Planned (brief §4.11)…" description by `explorer.description` and sets the
+  coverage to `common.devNote` (both verbatim; `test/datasets.test.ts`); name and citation unchanged. Only a row still
+  carrying the earlier values is changed.
+- **Sources:** `/v1/sources` lists a source only for datasets with `public = true` (and the News / Weekly publications) since
+  23 Nov 2026 (`docs/SOURCE-REGISTRY.md` §6); the tracker's sources are listed because the tracker is now listed.
 
 ## 8. Status on a copy of the preview database (23 Nov 2026)
 
@@ -198,8 +221,10 @@ by several entries identifies none).
 
 ## 9. Rollback
 
-`UPDATE ds_datasets SET status = 'planned' WHERE id = 'standards-implementation'`: every public route answers 404; records
-stay internal. Dropping the triggers `std_never_says_complies` and `std_versions_separate` restores plain writes.
+`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'standards-implementation'` (a planned dataset may not
+be public): every public route answers 404; records stay internal. To unlist the pages as well, remove the Hub panel, the
+Explore entries (`content/navigation.json` `exploreMenu`, `content/app.json`) and exclude `standards-implementation` from
+the sitemap again. Dropping the triggers `std_never_says_complies` and `std_versions_separate` restores plain writes.
 
 ## 10. Deferred
 
@@ -210,4 +235,4 @@ RMF or ISO/IEC 42001 as a basis of a defence) — the Law & Standards texts on t
 them with the official text; ETSI deliverables in the catalogue (references and versions read by a person); public registers
 of certificates and accreditations (none free and machine-readable checked yet); a "same standard, other versions" view
 (each record keeps its own version); links to other observatories (impact assessments and evaluations that name a standard)
-— two-signal rules to be written; listing the pages (owner).
+— two-signal rules to be written.

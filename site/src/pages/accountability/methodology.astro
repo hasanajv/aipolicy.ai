@@ -1,0 +1,10 @@
+---
+// AI Accountability & Remedy Observatory — methodology. DRAFT: unlisted, noindex, not in the sitemap. Static text from
+// content/accountability.json; the vocabularies and their definitions are served by /v1/accountability/methodology.
+import Shell from '../../components/observatory/AccountabilityShell.astro';
+import T from '../../content/accountability.json';
+const M = T.methodology;
+---
+<Shell title={M.title} lede={M.lede} pageTitle={M.pageTitle}>
+  {M.sections.map((s) => <section class="hb-card" style="margin-bottom:16px"><h2>{s.h}</h2><p>{s.p}</p></section>)}
+</Shell>

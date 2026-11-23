@@ -4,7 +4,7 @@
 // editors, Incident Map → analysts; admins everything. Every write is in the activity log.
 //
 //   GET  /                list, search, filters (dataset, country, category, access, origin, connector, enabled, tier, trusted, health)
-//   GET  /meta            vocabularies, the authority scale and its mapping from the existing scales
+//   GET  /meta            vocabularies, the authority scale and its mapping from the existing scales, each dataset's status
 //   GET  /:id             one source: fields, which ones are editable, history (registry changes, tests, collector events)
 //   POST /                add a source
 //   PUT  /:id             edit
@@ -47,10 +47,14 @@ export function sourcesAdmin(deps: Deps) {
     return c.json({ ...r, items: r.items.map((s: any) => ({ ...s, can_edit: canEdit(role, s.datasets, areas) })) });
   });
 
-  app.get('/meta', (c) => c.json({
+  app.get('/meta', async (c) => c.json({
     categories: CATEGORIES, connectors: CONNECTORS, access: ACCESS, tiers: TIERS, collection: COLLECTION, datasets: SOURCE_DATASETS, scale_mapping: SCALE_MAPPING,
     raw_storage: RAW_STORAGE, configurable_connectors: configurableMethods(),
     can_add: SOURCE_DATASETS.filter((d) => canEdit(c.get('staff').role, [d], areas)),
+    // Each dataset's actual status and listing, from the dataset registry, so that the Sources screen labels a dataset
+    // "planned" or "not listed publicly" as it really is (never a fixed label).
+    dataset_status: Object.fromEntries((await db.query<{ id: string; kind: string; status: string; public: boolean }>(`SELECT id, kind, status, public FROM ds_datasets`)).rows
+      .map((r) => [r.id, { kind: r.kind, status: r.status, public: r.public }])),
   }));
 
   app.post('/sync', async (c) => {

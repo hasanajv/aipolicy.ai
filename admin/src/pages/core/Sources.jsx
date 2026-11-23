@@ -1,14 +1,21 @@
 // Sources & datasets → All sources: the central source registry across every dataset (News, Law & Standards,
-// Algorithm Register, Incident Map and the planned observatories). Each dataset's collector still reads its own
+// Algorithm Register, Incident Map and the observatories, labelled by their actual status). Each dataset's collector still reads its own
 // settings table; an edit here is written through to it. Fields that a collector's table owns and that cannot be
 // changed here are shown read-only. Every change is in the history below and in the activity log.
 import { useEffect, useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pager, Field, Dialog, Search, useDebounced, toast, errText, ago, fmtDateTime } from '../../ui.jsx';
 import { Select, Ext, num, hashQuery } from '../intel/common.jsx';
 
-const DATASET = { news: 'AI Policy News', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'Incident Map', 'bias-registry': 'Bias Registry',
-  'impact-assessments': 'Impact Assessments (planned)', procurement: 'Procurement (planned)', evaluations: 'Evaluations (planned)', enforcement: 'Enforcement (planned)',
-  accountability: 'Accountability (planned)', 'governance-implementation': 'Governance Implementation (planned)', 'standards-implementation': 'Standards Implementation (planned)' };
+const DATASET_NAME = { news: 'AI Policy News', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'Incident Map', 'bias-registry': 'Bias Registry',
+  'impact-assessments': 'Impact Assessments', procurement: 'Procurement', evaluations: 'Evaluations', enforcement: 'Enforcement',
+  accountability: 'Accountability', 'governance-implementation': 'Governance Implementation', 'standards-implementation': 'Standards Implementation' };
+/** The dataset labels, with the dataset's actual status from the dataset registry (/sources/meta dataset_status):
+ *  "(planned)" for a planned dataset, "(not listed publicly)" for a database in development whose pages are not listed;
+ *  a listed dataset and a publication (News, Weekly) carry no suffix. Until the status has loaded, the plain name. */
+const datasetLabels = (meta) => Object.fromEntries(Object.entries(DATASET_NAME).map(([id, name]) => {
+  const st = meta?.dataset_status?.[id];
+  return [id, !st ? name : st.status === 'planned' ? `${name} (planned)` : !st.public && st.kind !== 'publication' ? `${name} (not listed publicly)` : name];
+}));
 const ORIGIN = { news_sources: 'News & Hub sources', algo_sources: 'Register sources', im_feeds: 'Incident Map feeds', code: 'Defined in code', registry: 'Registry only' };
 const HEALTH = { failing: 'Failing', never: 'Never succeeded', missing: 'Removed from its collector' };
 const accessTone = (a) => (a === 'public' || a === 'free_registration' ? 'ok' : a === 'not_collected_paid' ? 'bad' : 'off');
@@ -22,6 +29,7 @@ export default function Sources() {
   const qs = new URLSearchParams(Object.entries({ ...f, q }).filter(([, v]) => v !== '' && v !== 1)).toString();
   const { data, loading, reload } = useLoad(`/sources${qs ? `?${qs}` : ''}`);
   const { data: meta } = useLoad('/sources/meta');
+  const DATASET = datasetLabels(meta);
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
   const set = (p) => setF({ ...f, page: 1, ...p });
@@ -111,6 +119,7 @@ function SourceForm({ source, meta, onClose, onSaved }) {
   const text = (k, h = 60) => <textarea class="textarea" style={`min-height:${h}px`} value={v[k]} disabled={ro(k)} onInput={(e) => set({ [k]: e.currentTarget.value })} />;
   const sel = (k, options) => <select class="select" value={v[k]} disabled={ro(k)} onChange={(e) => set({ [k]: e.currentTarget.value })}>{Object.entries(options).map(([x, l]) => <option value={x}>{l}</option>)}</select>;
   const addable = meta?.can_add ?? [];
+  const DATASET = datasetLabels(meta);
   return (
     <Dialog open onClose={onClose} title={source ? `Edit ${source.name}` : 'Add a source'} wide
       footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" loading={busy} disabled={!str(v.name)} onClick={save}>{source ? 'Save' : 'Add source'}</Button></>}>
@@ -164,6 +173,7 @@ const ACTION = { created: 'Registered', edited: 'Edited', enabled: 'Switched on'
 export function SourceDetail({ id }) {
   const { data, loading, reload } = useLoad(`/sources/${encodeURIComponent(id)}`);
   const { data: meta } = useLoad('/sources/meta');
+  const DATASET = datasetLabels(meta);
   const [editing, setEditing] = useState(false);
   const [test, setTest] = useState(null);
   const [busy, setBusy] = useState('');

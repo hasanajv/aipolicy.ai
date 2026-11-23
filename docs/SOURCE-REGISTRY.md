@@ -112,10 +112,16 @@ person can correct the class.
 Public (`src/routes/sources.ts`): `GET /v1/sources?q=&dataset=&country=&category=&access=&page=` and
 `GET /v1/sources/:id`. Non-sensitive fields only (no notes, owner, terms or robots notes, rate limits, key names,
 connector settings, connector ids or error texts); discovered sources not yet trusted, internal sources and sources of
-planned observatories are not listed. `access=not_collected` lists everything registered but not collected.
+datasets that are not listed publicly are not listed. Since 23 Nov 2026 the rule is `ds_datasets.public = true` (plus the
+publications News and the Weekly, `kind = 'publication'`, whose sources were and stay public); before, only `planned`
+datasets were hidden, so a dataset in development but unlisted had its sources shown. A source feeding only unlisted
+datasets is hidden; a source shared with a listed dataset is shown with the unlisted dataset ids removed from `datasets`; a
+source tied to no dataset is not listed (unchanged). `access=not_collected` lists everything registered but not collected.
 
 Admin (`src/admin/sources.ts`, area `sources`: admin, analyst, editor; advisors have no access): list with search and
-filters (dataset, country, type, access, tier, origin, on/off, health), `GET /sources/meta`, `GET /sources/:id`
+filters (dataset, country, type, access, tier, origin, on/off, health), `GET /sources/meta` (vocabularies and, in
+`dataset_status`, each dataset's kind, status and listing, from which the screen derives its labels: "(planned)" only for a
+planned dataset, "(not listed publicly)" for an observatory in development not yet listed), `GET /sources/:id`
 (fields, which are editable, history, tests, the collector's own log, family members), `POST /sources`,
 `PUT /sources/:id`, `POST /sources/:id/enable`, `POST /sources/:id/test`, `POST /sources/sync`. Editing is limited
 server-side to the roles of the datasets a source feeds (News, Law & Standards, Register → editors; Incident Map →

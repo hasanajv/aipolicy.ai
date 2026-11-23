@@ -196,11 +196,37 @@ describe('GET /v1/sources (public, non-sensitive fields)', () => {
     for (const secret of ['internal note', 'Valon Hasanaj', 'terms internal', 'robots ok', 'REUTERS_KEY', 'connector_config', 'legacy_id', 'last_error', 'managed_in']) expect(text).not.toContain(secret);
     expect(Object.keys(r).sort()).toEqual(['access', 'access_label', 'api_url', 'authority_tier', 'category', 'collecting', 'connector', 'collection', 'country', 'data_url', 'datasets', 'feed_url',
       'id', 'institution', 'jurisdiction', 'languages', 'last_success_at', 'licence', 'name', 'official', 'update_every_hours', 'website'].sort());
-    // planned observatories' sources are not listed (their dataset is not public)
-    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned' WHERE id = 'standards-implementation'`);   // in development since migration 135: put back to planned to test the rule
-    expect((await (await ctx.call('GET', '/v1/sources/int-iso-standards-texts')).json() as any).error).toBe('not_found');
-    expect((await ctx.call('GET', '/v1/sources/reuters')).status).toBe(200);
     expect((await ctx.call('GET', '/v1/sources/no-such-source')).status).toBe(404);
+  });
+
+  it('lists sources only for datasets that are listed publicly (ds_datasets.public), not for one that is merely in development', async () => {
+    const { ctx } = await synced();
+    const one = async (id: string) => ctx.call('GET', `/v1/sources/${id}`);
+    // A listed dataset (Standards Implementation, migration 136): its sources are public, as before.
+    expect((await one('int-iso-standards-texts')).status).toBe(200);
+    expect(((await (await ctx.call('GET', '/v1/sources?dataset=standards-implementation')).json()) as any).items.map((s: any) => s.id)).toContain('int-iso-standards-texts');
+    // A source that feeds a listed and an unlisted dataset.
+    await ctx.db.query(`UPDATE src_sources SET datasets = datasets || ARRAY['standards-implementation'] WHERE id = 'reuters'`);
+    expect(((await (await one('reuters')).json()) as any).datasets).toContain('standards-implementation');
+    // In development but not listed (public = false): its sources are hidden and its id is removed from a shared source.
+    await ctx.db.query(`UPDATE ds_datasets SET public = false WHERE id = 'standards-implementation'`);
+    expect((await (await one('int-iso-standards-texts')).json() as any).error).toBe('not_found');
+    const list = (await (await ctx.call('GET', '/v1/sources?q=ISO')).json()) as any;
+    expect(list.items.map((s: any) => s.id)).not.toContain('int-iso-standards-texts');
+    expect(JSON.stringify(list)).not.toContain('standards-implementation');
+    const shared = (await (await one('reuters')).json()) as any;
+    expect(shared.datasets).toEqual(['news']);
+    expect(JSON.stringify(((await (await ctx.call('GET', '/v1/sources')).json()) as any).items)).not.toContain('standards-implementation');
+    // Planned (never public): hidden as well.
+    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned' WHERE id = 'standards-implementation'`);
+    expect((await one('int-iso-standards-texts')).status).toBe(404);
+    // News and the Weekly are publications, not listed datasets: their sources stay public, as before.
+    expect((await ctx.db.query<any>(`SELECT public FROM ds_datasets WHERE id = 'news'`)).rows[0]).toEqual({ public: false });
+    expect((await one('reuters')).status).toBe(200);
+    expect(((await (await ctx.call('GET', '/v1/sources?dataset=news&q=reuters')).json()) as any).items.map((s: any) => s.id)).toContain('reuters');
+    // A source tied to no dataset is not listed (unchanged).
+    await ctx.db.query(`UPDATE src_sources SET datasets = '{}' WHERE id = 'reuters'`);
+    expect((await one('reuters')).status).toBe(404);
   });
 
   it('shows a paid source as "Not collected: paid access" and lists it under access=not_collected', async () => {
@@ -223,6 +249,18 @@ describe('GET /v1/sources (public, non-sensitive fields)', () => {
 });
 
 describe('admin: source registry', () => {
+  it('meta gives each dataset its actual status, so the screen never labels an observatory in development "planned"', async () => {
+    const ctx = await setup();
+    const editor = await staffCaller(ctx, 'editor');
+    const meta = await (await editor('GET', '/sources/meta')).json() as any;
+    expect(meta.dataset_status['evaluations']).toEqual({ kind: 'observatory', status: 'in_development', public: true });
+    expect(meta.dataset_status['standards-implementation']).toEqual({ kind: 'observatory', status: 'in_development', public: true });
+    expect(meta.dataset_status['governance-implementation']).toMatchObject({ status: 'planned', public: false });
+    expect(meta.dataset_status['news']).toEqual({ kind: 'publication', status: 'in_development', public: false });
+    await ctx.db.query(`UPDATE ds_datasets SET public = false WHERE id = 'standards-implementation'`);
+    expect((await (await editor('GET', '/sources/meta')).json() as any).dataset_status['standards-implementation']).toEqual({ kind: 'observatory', status: 'in_development', public: false });
+  });
+
   it('lists, searches and filters; advisors have no access', async () => {
     const { ctx } = await synced();
     const editor = await staffCaller(ctx, 'editor');

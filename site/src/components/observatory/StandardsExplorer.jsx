@@ -1,4 +1,4 @@
-// Standards Implementation Tracker — explorer (DRAFT page, unlisted). Reads /v1/standards-implementation/records (published
+// Standards Implementation Tracker — explorer (listed, owner 18 Nov 2026, evening; migration 136). Reads /v1/standards-implementation/records (published
 // only): search, filters (kind of evidence, what the source states, recognition in law, AI-specific or general, country),
 // facets with counts, pagination. Every row names the version its source states ("version not stated by the source") and
 // the body that states it; the standing note says that a publication is not an adoption and that nothing is shown to comply.

@@ -1,4 +1,4 @@
-// Standards Implementation Tracker — one record (DRAFT page, unlisted). /standards-implementation/record/?id=ST-…, published
+// Standards Implementation Tracker — one record (listed, migration 136). /standards-implementation/record/?id=ST-…, published
 // only. The standard (reference as the source names it, version or "not stated", title, publishing body — free metadata
 // only, never its text), the evidence (kind, what the source states, the body that states it, the official reference for a
 // recognition in law, the source's own words quoted), the sources, related records (confirmed only), changes, corrections.
@@ -42,7 +42,7 @@ export default function StandardsRecord() {
         <Row k={F.sector} v={L.sector} /><Row k={F.statusAsOf} v={r.status_as_of} />
       </dl>
       <h3>{R.sources}</h3>
-      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}
+      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}{s.licence && <span data-licence>{` · ${R.licence}: ${s.licence}`}</span>}
         {s.quote && <blockquote>{s.quote}</blockquote>}</li>)}</ol>
       {r.events.length > 0 && <><h3>{R.steps}</h3><ul>{r.events.map((e) => <li>{e.date ?? '—'} · {e.type_label}: {e.description}</li>)}</ul></>}
       {r.related.length > 0 && <><h3>{R.related}</h3><ul>{r.related.map((x) => <li>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</li>)}</ul></>}

@@ -33,13 +33,15 @@ import { prepareProcurement, scheduleProcurementCollection } from '../modules/da
 import { prepareAssessments, scheduleAssessmentCollection } from '../modules/datasets/impact-assessments/index.js';
 import { prepareEvaluations, scheduleEvaluationCollection } from '../modules/datasets/evaluations/index.js';
 import { prepareStandards, scheduleStandardsCollection } from '../modules/datasets/standards-implementation/index.js';
+import { prepareAccountability } from '../modules/datasets/accountability/index.js';
 
 const PREPARE: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => prepareTracker(deps.db), procurement: (deps) => prepareProcurement(deps.db),
-  'impact-assessments': (deps) => prepareAssessments(deps.db), evaluations: (deps) => prepareEvaluations(deps.db), 'standards-implementation': (deps) => prepareStandards(deps.db) };
+  'impact-assessments': (deps) => prepareAssessments(deps.db), evaluations: (deps) => prepareEvaluations(deps.db), 'standards-implementation': (deps) => prepareStandards(deps.db), accountability: (deps) => prepareAccountability(deps.db) };
 const PREPARE_LABEL: Record<string, string> = { enforcement: 'Link sources and create candidates from our data', procurement: 'Link sources and propose related records',
   'impact-assessments': 'Link sources, create candidates from the Algorithm Register and propose related records',
   evaluations: 'Link sources, create candidates from the Algorithm Register and propose related records',
-  'standards-implementation': 'Link sources, write the catalogue of standard versions, create candidates from Official Journal acts and the Algorithm Register and propose related records' };
+  'standards-implementation': 'Link sources, write the catalogue of standard versions, create candidates from Official Journal acts and the Algorithm Register and propose related records',
+  accountability: 'Link sources, create candidates from official institution pages, the Law & Standards Database and official legal texts, and propose related records' };
 const COLLECT: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => scheduleTrackerCollection(deps.db), procurement: (deps) => scheduleProcurementCollection(deps.db, { all: true, cfg: deps.cfg }),
   'impact-assessments': (deps) => scheduleAssessmentCollection(deps.db, { all: true }), evaluations: (deps) => scheduleEvaluationCollection(deps.db, { all: true }), 'standards-implementation': (deps) => scheduleStandardsCollection(deps.db, { all: true }) };
 /** Constraint violations of the observatory tables, in words (the database is the last guard of the rules). */
@@ -82,6 +84,16 @@ const CONSTRAINTS: Record<string, string> = {
   std_quote_is_short: 'A quotation is a short passage of the evidence (at most 1500 characters) with its source — never the text of a standard.',
   std_date_has_its_source: 'A date needs the source that states it.',
   std_never_says_complies: 'Our own words never say that something complies with or conforms to a standard. Say who states what and quote the source.',
+  acc_institution_has_its_source: 'The institution is recorded only as a source names it, with that source; "kind of body only" has a kind and no name.',
+  acc_legal_basis_has_its_source: 'A legal basis is quoted (instrument, provision, text and the official text as its source), named by a source (instrument and source), recorded as none stated by a source, or not yet checked (no text).',
+  acc_formal_status_has_its_source: 'The status of the legal basis needs the source that states it.',
+  acc_practice_separate_from_law: 'A right in law is not evidence that it is available in practice: the practical availability needs its own source (never the legal text) and the date it was checked; "use documented" needs the evidence of use.',
+  acc_guidance_with_address: 'A documented procedure needs the address of the official page or guidance that documents it.',
+  acc_sectors_as_stated: 'Sectors are recorded only as a source states them, with that source.',
+  acc_stated_never_inferred: 'Each item (who may use it, procedure, time limits, costs, human review, appeal, remedies, languages, accessibility) is either stated — with its text as published and its source — or not stated (then without text). It is never inferred.',
+  acc_codes_only_when_stated: 'Remedy types and language codes are recorded only when the source states the remedies or the languages.',
+  acc_use_with_source_and_period: 'Evidence of use needs the source’s words, the source and the period it covers; a number needs what it counts.',
+  acc_never_advises: 'Never legal advice: our own words describe the mechanism as its sources state it; they never address the reader or say what a person is entitled to or should do. Quote the source and name the official body instead.',
   obs_links_confirmed_by_a_person: 'Only a person can confirm a link.',
 };
 

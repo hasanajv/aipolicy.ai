@@ -51,7 +51,7 @@ every entry); quotations and official texts remain their authors'; OECD descript
 | `procurement`, `enforcement` | 6, 8 | in development | yes since migration 110 | published `obs_records` (records, countries) |
 | `impact-assessments` | 5 | in development | yes since migration 125 | published `obs_records` (records, countries) |
 | `evaluations` | 7 | in development | yes since migration 130 | published `obs_records` (records, countries) |
-| `standards-implementation` | 11 | in development (migration 135) | not yet (unlisted until the owner approves its pages) | published `obs_records` (records, countries) |
+| `standards-implementation` | 11 | in development (migration 135) | yes since migration 136 | published `obs_records` (records, countries) |
 | `accountability`, `governance-implementation` | 9–10 | planned (see their own sections) | never while planned | none |
 
 `ds_snapshots` (reproducible public snapshots) exists and is empty until M8.5.
@@ -152,3 +152,26 @@ API `/v1/standards-implementation`. Counts are read live from published `obs_rec
 → every `/v1/standards-implementation` route 404. Two observatories (accountability, governance implementation) remain
 `planned`. Sources of a dataset in development are listed by `/v1/sources` (only those of `planned` datasets are hidden), so
 the tracker's sources, including the three paid standards texts recorded as "not collected: paid access", are now listed.
+(Superseded on 23 Nov 2026: `/v1/sources` now lists sources only for datasets with `public = true`; see the next section.)
+
+## Standards Implementation Tracker listed (23 Nov 2026, migration 136)
+
+The same owner's instruction (18 Nov 2026, evening), applied to `standards-implementation` exactly as migration 130 did for
+the Evaluation & Audit Observatory: `public = true` (status stays `in_development`), so `GET /v1/datasets` lists nine
+datasets (ordered by position: incident-map, bias-registry, law-and-standards, algorithm-register, impact-assessments,
+procurement, evaluations, enforcement, standards-implementation — position 170). The internal "Planned (brief §4.11)…"
+description is replaced by the page's approved text, verbatim (`explorer.description` → description, `common.devNote` →
+coverage; `test/datasets.test.ts`); name and citation (migration 135) were already the page's. Only a row still carrying the
+earlier values is changed. Exports carry the two licence columns. Rollback: `status = 'planned', public = false`. The Explore
+menu and the app's Explore group list it after the AI System Evaluation & Audit Observatory; `UNLISTED` in
+`test/datasets.test.ts` is now empty.
+
+**Sources of datasets that are not listed (23 Nov 2026).** `GET /v1/sources` used to hide only the sources of `planned`
+datasets, so a dataset in development but not yet listed (`public = false`) had its sources — and its id in each source's
+`datasets` — shown publicly. The rule is now `ds_datasets.public = true`, plus the publications News and the Weekly
+(`kind = 'publication'`, not planned; their sources were public and stay so). A source that feeds only unlisted datasets
+is hidden; a source shared with a listed dataset is shown with the unlisted ids removed; a source tied to no dataset is
+still not listed. Behaviour for every listed dataset is unchanged (`src/modules/sources/registry.ts` `publicSources`;
+`test/sources.test.ts`). The admin's Sources screen now labels each dataset from its actual status (`/admin/api/sources/meta`
+`dataset_status`): "(planned)" only for a planned dataset, "(not listed publicly)" for an observatory in development that is
+not listed, no suffix otherwise.

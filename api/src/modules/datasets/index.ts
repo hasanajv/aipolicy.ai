@@ -11,5 +11,6 @@ import { EVALUATIONS } from './evaluations/definition.js';
 import './evaluations/collect.js';
 import { STANDARDS_IMPLEMENTATION } from './standards-implementation/definition.js';
 import './standards-implementation/collect.js';
+import { ACCOUNTABILITY } from './accountability/definition.js';
 
-export const OBSERVATORY_DEFS = [ENFORCEMENT, PROCUREMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION];
+export const OBSERVATORY_DEFS = [ENFORCEMENT, PROCUREMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY];

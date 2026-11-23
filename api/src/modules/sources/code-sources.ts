@@ -326,4 +326,44 @@ CODE_SOURCES.push(
     terms_note: 'US government works are in the public domain (17 U.S.C. § 105); the API is free with a key.', enabled: false, ref: 'jobs/change-detect.ts (law_listing)', country: 'US', languages: ['en'] },
 );
 
+// ------------------------------------------------------------------ AI Accountability & Remedy Observatory (M3.22)
+// Free public sources only (owner's rule, 18 Nov 2026): official legal texts and the official complaint and help pages of
+// institutions. The data protection authorities already registered (uk-ico, fr-cnil, it-garante, de-bfdi, ke-odpc, ca-opc,
+// ie-dpc, edps) are linked in modules/datasets/accountability/sources.ts. Addresses and licences checked with one request
+// each on 23 Nov 2026 through the session proxy.
+const ACC = { datasets: ['accountability'], official: true, tier: 1 as const, ref: 'modules/datasets/accountability/sources.ts' };
+CODE_SOURCES.push(
+  { ...ACC, id: 'eu-publications-cellar-legal-texts', name: 'Publications Office of the EU (Cellar): official texts of EU acts by CELEX number (XHTML)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://publications.europa.eu/', api_url: 'https://publications.europa.eu/resource/celex/', connector: 'html_page', collection: 'manual', access: 'public', licence: 'EU-reuse-2011/833',
+    terms_note: 'Reuse of EU documents is free with acknowledgement (Commission Decision 2011/833/EU). The CELEX address answered 303 to the version of the act and its XHTML 200 (23 Nov 2026); EUR-Lex itself answered automated requests with an empty challenge (HTTP 202).',
+    access_note: 'Read by the observatory\'s legal-text step when an administrator runs "prepare": one request per act; only the provisions of a written list are quoted.', enabled: true, country: 'EU', languages: ['en'] },
+  { ...ACC, id: 'nl-ap-complaints', name: 'Autoriteit Persoonsgegevens (Netherlands): complaint page', category: 'regulator', basis: 'code:regulator',
+    website: 'https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'Copyright page (23 Nov 2026): the texts are protected by copyright; own use including copying is permitted on conditions. Linked and cited, no text copied.',
+    access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'NL', languages: ['nl', 'en'] },
+  { ...ACC, id: 'eu-ombudsman-complaints', name: 'European Ombudsman: make a complaint', category: 'government', basis: 'code:government',
+    website: 'https://www.ombudsman.europa.eu/en/make-a-complaint', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'The page is rendered by a script: the address answered 200 (23 Nov 2026) but its text cannot be read without a browser. Read by a person.', enabled: false, country: 'EU', languages: ['en'] },
+  { ...ACC, id: 'gb-phso-complaints', name: 'Parliamentary and Health Service Ombudsman (UK): making a complaint', category: 'government', basis: 'code:government',
+    website: 'https://www.ombudsman.org.uk/making-complaint', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: '"© 2026. All rights reserved" (page footer, 23 Nov 2026): linked and cited only.', access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'GB', languages: ['en'] },
+  { ...ACC, id: 'nl-nationale-ombudsman-complaints', name: 'Nationale ombudsman (Netherlands): complaint page', category: 'government', basis: 'code:government',
+    website: 'https://www.nationaleombudsman.nl/klacht-indienen/uw-klacht', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'No licence stated (the /copyright address answered 404, 23 Nov 2026): linked and cited only.', access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'NL', languages: ['nl'] },
+  { ...ACC, id: 'fr-defenseur-des-droits', name: 'Défenseur des droits (France): request help', category: 'government', basis: 'code:government',
+    website: 'https://www.defenseurdesdroits.fr/demander-de-laide-au-defenseur-des-droits-146', connector: 'manual', collection: 'manual', access: 'public', licence: 'FR-public-information',
+    terms_note: 'Legal notice (23 Nov 2026): the contents are public information freely reusable under the code des relations entre le public et l\'administration, except third-party rights and personal data.',
+    access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'FR', languages: ['fr'] },
+  { ...ACC, id: 'nl-college-rechten-mens', name: 'College voor de Rechten van de Mens (Netherlands): reporting form', category: 'government', basis: 'code:government',
+    website: 'https://klachtenformulier.mensenrechten.nl/meldformulier', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'Copyright page (23 Nov 2026): reuse of the site\'s content is permitted unless a part states a copyright restriction.',
+    access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'NL', languages: ['nl'] },
+  { ...ACC, id: 'int-coe-treaty-office', name: 'Council of Europe Treaty Office: Framework Convention on Artificial Intelligence (CETS No. 225)', category: 'igo', tier: 2, basis: 'code:igo',
+    website: 'https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=225', connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
+    access_note: 'not collected automatically: the treaty page and the text answered HTTP 403 to automated requests (23 Nov 2026). A person may read the convention (remedies, procedural safeguards).', enabled: false, country: 'INT', languages: ['en', 'fr'] },
+  { id: 'int-commercial-legal-databases', name: 'Commercial legal databases and remedy guides (subscription)', category: 'company', official: false, tier: 4, basis: 'code:company',
+    website: null, datasets: ['accountability'], connector: 'manual', collection: 'none', access: 'not_collected_paid',
+    access_note: 'not collected: paid access. Subscription legal databases are never bought or used; only official free texts and pages are read.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
+);
+
 export const FAMILIES = CODE_SOURCES.filter((s) => s.family);

@@ -16,7 +16,8 @@
 //   * Our own text never says that something "complies" or "conforms" (blocking item + database trigger).
 //   * No standard text is ever copied: only free public metadata and short passages of the evidence (laws, decisions,
 //     register entries) are recorded.
-// The texts that the public will read are DRAFTS until the owner approves them (methodology.wording = 'draft').
+// The public texts are approved by the owner's instruction of 18 Nov 2026, evening (DECISIONS.md, Procurement decisions,
+// item 1); listed by migration 136 (methodology.wording = 'approved').
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
 
@@ -241,7 +242,7 @@ export const STANDARDS_IMPLEMENTATION = defineObservatory({
   staleAfterDays: 365,
   sorts: { standard: 'lower(x.standard_reference)', body: 'lower(x.adopting_body_name)', type: 'x.evidence_type', status: 'x.adoption_status', effective: 'x.effective_on' },
   methodology: {
-    wording: 'draft',
+    wording: 'approved',   // owner's instruction of 18 Nov 2026, evening (DECISIONS.md, Procurement decisions, item 1); listed by migration 136
     rules: [
       { id: 'not_adoption', text: 'A standard’s publication is not its adoption. The tracker records evidence of what happened to a standard after its publication — a reference in law, an adoption by another standards body, official guidance, a use stated by a public body, a certification or a declaration stated by a named body. The body that publishes a standard is never shown as adopting it by publishing it.' },
       { id: 'named_body', text: 'An adoption, a use, a certification or a declaration of conformity is shown only with a source that names the body concerned, and with that source’s own words quoted. It is never inferred that an organisation complies with, or implements, a standard.' },

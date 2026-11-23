@@ -279,8 +279,8 @@ describe('collection from the Commission’s AI Act standardisation page (generi
   });
 });
 
-describe('the publication rule and the unlisted public API', () => {
-  it('a system cannot publish; a person publishes from review; the public API states the rules; unlisted; exports behind the reader gate; rollback', async () => {
+describe('the publication rule and the public API (listed by migration 136)', () => {
+  it('a system cannot publish; a person publishes from review; the public API states the rules; listed; exports behind the reader gate with two licences; rollback', async () => {
     const ctx = await setup();
     await upsertCatalogue(ctx.db);
     const r = await createRecord(ctx.db, STANDARDS_IMPLEMENTATION, { key: 'test:pub', fields: COMPLETE, sources: SOURCES }, SYSTEM);
@@ -309,18 +309,22 @@ describe('the publication rule and the unlisted public API', () => {
     expect(list.total).toBe(1);
     expect(list.facets.evidence_type.find((x: any) => x.code === 'public_sector_application').n).toBe(1);
     expect((await ctx.call('GET', '/v1/standards-implementation/records?adoption_status=complies')).status).toBe(400);
-    expect(((await (await ctx.call('GET', '/v1/standards-implementation/meta')).json()) as any).wording).toBe('draft');
+    expect(((await (await ctx.call('GET', '/v1/standards-implementation/meta')).json()) as any).wording).toBe('approved');   // owner's instruction of 18 Nov 2026, evening
     const m = JSON.stringify(await (await ctx.call('GET', '/v1/standards-implementation/methodology')).json());
     expect(m).toMatch(/publication is not its adoption/);
     expect(m).toMatch(/never reproduces the text of a standard/);
-    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).not.toContain('standards-implementation');
+    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).toContain('standards-implementation');
     expect((await ctx.callAnon('GET', '/v1/standards-implementation/export.csv')).status).toBe(401);
     expect(await (await ctx.call('GET', '/v1/standards-implementation/export.csv')).text()).toContain(r.id);
-    expect(await (await ctx.call('GET', '/v1/standards-implementation/export.json')).text()).toContain(r.id);
+    const json = await (await ctx.call('GET', '/v1/standards-implementation/export.json')).json() as any;   // licence and citation on top, two licences per record
+    expect(json.licence).toBeTruthy();
+    expect(JSON.stringify(json)).toContain(r.id);
+    expect(json.fields.map((f: any) => f.label)).toEqual(expect.arrayContaining(["Licence of aipolicy's work", 'Licence of the source content']));
+    expect(json.records[0]).toHaveProperty('source_licence');
     expect((await ctx.db.query(`SELECT 1 FROM reader_downloads WHERE database = 'standards-implementation'`)).rows.length).toBe(2);
     expect((await ctx.db.query(`SELECT doc_id FROM search_documents WHERE doc_type = 'standards-implementation'`)).rows).toEqual([{ doc_id: r.id }]);
     expect((await syncSearch(ctx.db)).reconciliation.every((x) => x.ok)).toBe(true);
-    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned' WHERE id = 'standards-implementation'`);
+    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'standards-implementation'`);   // a planned dataset may not be public
     expect((await ctx.call('GET', '/v1/standards-implementation/meta')).status).toBe(404);
   });
 });

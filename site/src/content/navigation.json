@@ -58,6 +58,7 @@
       { "label": "AI Procurement & Vendor Database", "href": "/procurement/", "dataset": "procurement" },
       { "label": "AI Impact Assessment Registry", "href": "/impact-assessments/", "dataset": "impact-assessments" },
       { "label": "AI System Evaluation & Audit Observatory", "href": "/evaluations/", "dataset": "evaluations" },
+      { "label": "Standards Implementation Tracker", "href": "/standards-implementation/", "dataset": "standards-implementation" },
       { "label": "Coverage by jurisdiction", "href": "/intelligence-hub/coverage/" }
     ]
   },

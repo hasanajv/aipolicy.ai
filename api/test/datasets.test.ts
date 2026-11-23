@@ -6,13 +6,13 @@ import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
 
 // Migration 110 (owner's instruction of 18 Nov 2026, evening): the Enforcement & Litigation Tracker and the Procurement & Vendor
-// Database are listed like the existing databases; migrations 125 and 130 list the Impact Assessment Registry and the
-// Evaluation & Audit Observatory in the same way (ordered by position: impact-assessments 110, procurement 120,
-// evaluations 130, enforcement 140).
-const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'evaluations', 'enforcement'];
+// Database are listed like the existing databases; migrations 125, 130 and 136 list the Impact Assessment Registry, the
+// Evaluation & Audit Observatory and the Standards Implementation Tracker in the same way (ordered by position:
+// impact-assessments 110, procurement 120, evaluations 130, enforcement 140, standards-implementation 170).
+const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'evaluations', 'enforcement', 'standards-implementation'];
 const PLANNED = ['accountability', 'governance-implementation'];
-// In development but not listed publicly: the Standards Implementation Tracker (migration 135) until the owner approves its pages.
-const UNLISTED: string[] = ['standards-implementation'];
+// In development but not listed publicly: none since migration 136 listed the Standards Implementation Tracker.
+const UNLISTED: string[] = [];
 const siteJson = (p: string) => JSON.parse(fs.readFileSync(new URL(`../../site/src/content/${p}`, import.meta.url), 'utf8'));
 
 describe('GET /v1/datasets', () => {
@@ -101,8 +101,8 @@ describe('GET /v1/datasets', () => {
     expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
     const services = siteJson('services.json');
     expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
-    // migrations 110, 125 and 130: the four observatories carry their approved page texts verbatim
-    for (const id of ['enforcement', 'procurement', 'impact-assessments', 'evaluations']) {
+    // migrations 110, 125, 130 and 136: the five observatories carry their approved page texts verbatim
+    for (const id of ['enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation']) {
       const t = siteJson(`${id}.json`);
       expect(by[id].name).toBe(t.common.name);
       expect(by[id].description).toBe(t.explorer.description);
@@ -172,7 +172,7 @@ describe('admin: dataset registry (read-only)', () => {
     expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
     expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 125, listed
     expect(items.find((x) => x.id === 'evaluations')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 130, listed
-    expect(items.find((x) => x.id === 'standards-implementation')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 135, unlisted
+    expect(items.find((x) => x.id === 'standards-implementation')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 136, listed
     expect(items.filter((x) => x.public).map((x) => x.id)).toEqual(PUBLIC);
     const advisor = await staffCaller(ctx, 'advisor');
     expect((await advisor('GET', '/datasets')).status).toBe(403);
