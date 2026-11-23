@@ -231,7 +231,7 @@ the words).
 
 | Scope | Shown to | Matching |
 |---|---|---|
-| Published (search index) | per result type: `hub:view` (Law & Standards records and institutions, countries, Register entries), `incidents:view`, `news:view`, `newsletter:view` (Weekly, research outputs), `observatories:view` (observatory records) | `search_documents` as `/v1/search`: word beginnings over folded text, aliases, ids; exact names first |
+| Published (search index) | per result type: `hub:view` (Law & Standards records and institutions, countries, Register entries), `incidents:view`, `news:view`, `newsletter:view` (Weekly), `experiments:view` (research outputs, since M7.3 on 23 Nov 2026), `observatories:view` (observatory records) | `search_documents` as `/v1/search`: word beginnings over folded text, aliases, ids; exact names first |
 | Records not public | `hub:view`, `incidents:view`, `observatories:view` per dataset | title (and original title / case name) anywhere, accents ignored; exact id |
 | Entities, Sources, Change suggestions, Documents | `sources:view` (change suggestions: only the datasets the role opens, as on Change detection) | name / alias, name / id / institution / address, document title / address / record id / field, title / address / publisher |
 | Review tasks | `dashboard:view`, limited to the person's areas; admin-only tasks to administrators | task title |

@@ -9,6 +9,7 @@ import ExcelJS from 'exceljs';
 import type { Db } from '../../db.js';
 import { isPublicField, specificFields } from './registry.js';
 import type { FieldDef, ObservatoryDef, VocabMap } from './types.js';
+import { relatedRecords } from '../intelligence/related.js';
 
 export const PUB = `o.state = 'published'`;
 const names = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -101,12 +102,9 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
   const sources = (await db.query<any>(`SELECT s.url, s.title, s.publisher, s.source_type, s.role, s.date, s.language, s.quote, s.supports, s.ok, s.last_checked, ${SOURCE_LICENCE_SQL} AS licence
     FROM obs_sources s LEFT JOIN src_sources src ON src.id = s.source_id WHERE s.record_id = $1 ORDER BY s.position, s.id`, [id])).rows;
   const events = (await db.query<any>(`SELECT date, event_type, description, source_index FROM obs_events WHERE record_id = $1 ORDER BY position, id`, [id])).rows;
-  const related = (await db.query<any>(`SELECT l.target_type, l.target_id, l.relation,
-      CASE l.target_type WHEN 'im_cases' THEN (SELECT c.title FROM im_cases c WHERE c.id = l.target_id AND c.state = 'published')
-        WHEN 'intel_records' THEN (SELECT x.title FROM intel_records x WHERE x.id::text = l.target_id AND x.state = 'published' AND x.deleted_at IS NULL)
-        WHEN 'algo_systems' THEN (SELECT coalesce(x.name_en, x.name_original) FROM algo_systems x WHERE x.id = l.target_id AND x.hidden_at IS NULL)
-        WHEN 'obs_records' THEN (SELECT x.title FROM obs_records x WHERE x.id = l.target_id AND x.state = 'published') END AS title
-    FROM obs_links l WHERE l.record_id = $1 AND l.state = 'confirmed' ORDER BY l.id`, [id])).rows.filter((x) => x.title);
+  // Confirmed links only, in both directions, to public records only (modules/intelligence/related.ts, Phase 5): a record
+  // shows the records it links to and the records of other observatories that link to it.
+  const related = (await relatedRecords(db, 'obs_records', id, { selfMustBePublic: !o.preview })).links;
   const changes = (await db.query<any>(`SELECT change, date, note FROM obs_changes WHERE record_id = $1 ORDER BY id DESC`, [id])).rows;
   const fields: Record<string, unknown> = {}, labels: Record<string, unknown> = {}, definitions: Record<string, unknown> = {};
   for (const f of publicFields(d).filter((x) => x.table === 'specific')) {
@@ -114,8 +112,6 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
     fields[f.name] = f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : r[f.name] ?? (f.kind === 'list' || f.kind === 'countries' ? [] : null);
     if (f.kind === 'enum') { labels[f.name] = labelOf(f.vocab, r[f.name]); definitions[f.name] = r[f.name] ? f.vocab?.[r[f.name]]?.definition ?? null : null; }
   }
-  const page = (t: string, i: string) => (t === 'im_cases' ? `/registry/incident-map/case/?id=${i}` : t === 'intel_records' ? `/intelligence-hub/record/?id=${i}`
-    : t === 'algo_systems' ? `/intelligence-hub/algorithm-register/system/?id=${encodeURIComponent(i)}` : null);
   return {
     id: r.id, dataset: d.dataset, title: r.title, summary: r.summary, country: r.country, country_name: countryName(r.country),
     other_countries: (r.other_countries ?? []).map((c: string) => ({ code: c, name: countryName(c) })), jurisdiction: r.jurisdiction, date: r.date_key, year: r.year,
@@ -123,7 +119,7 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
     sources: sources.map((s, i) => ({ index: i, url: s.url, title: s.title, publisher: s.publisher, type: s.source_type, type_label: labelOf(d.sourceTypes, s.source_type), role: s.role, date: s.date,
       language: s.language, quote: s.quote, supports: s.supports, licence: s.licence, link_ok: s.ok, last_checked: iso(s.last_checked), official: d.officialSourceTypes.includes(s.source_type) })),
     events: events.map((e) => ({ date: e.date, type: e.event_type, type_label: labelOf(d.eventTypes, e.event_type), description: e.description, source: e.source_index })),
-    related: related.map((x) => ({ type: x.target_type, id: x.target_id, relation: x.relation, title: x.title, url: page(x.target_type, x.target_id) })),
+    related: related.map((x) => ({ type: x.record.type, id: x.record.id, relation: x.relation, direction: x.direction, relation_label: x.relation_label, dataset: x.record.dataset, title: x.record.title, url: x.record.url })),
     published_at: iso(r.first_published_at), updated_at: iso(r.public_updated_at ?? r.published_at), last_checked: iso(r.last_checked_at),
     changes: changes.map((c) => ({ change: c.change, date: iso(c.date), note: c.note })),
     record_version: r.record_version,

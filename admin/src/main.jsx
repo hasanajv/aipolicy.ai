@@ -22,6 +22,7 @@ import ExperimentDetail from './pages/ExperimentDetail.jsx';
 import Engagements, { EngagementDetail } from './pages/Engagements.jsx';
 import Firewall from './pages/Firewall.jsx';
 import Research from './pages/Research.jsx';
+import ResearchOutputs from './pages/lab/ResearchOutputs.jsx';
 import Team from './pages/Team.jsx';
 import Config from './pages/Config.jsx';
 import Activity from './pages/Activity.jsx';
@@ -328,6 +329,7 @@ function App() {
   else if (top === 'source-health') page = can('sources') ? <SourceHealth /> : <NotAllowed />;   // M6.4
   else if (top === 'search') page = <SearchPage />;   // M6.5 (every role; parts filtered by the API)
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
+  else if (top === 'research-outputs') page = can('experiments') ? <ResearchOutputs me={me} /> : <NotAllowed />;   // M7.3 (moved from the Weekly area)
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
   else if (top === 'config') page = can('config') ? <Config me={me} /> : <NotAllowed />;
   else if (top === 'system-health') page = can('health') ? <Health /> : <NotAllowed />;

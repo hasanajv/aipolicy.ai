@@ -28,7 +28,7 @@ export const SECTIONS = {
   newsletter: {
     label: 'AIPolicy Weekly', icon: 'send', count: 'briefings', href: '#/newsletter',
     about: 'The weekly briefing for subscribers. Each week the platform collects what AIPolicy News, the Intelligence Hub, Research and the Bias Registry made public, removes anything internal or confidential before any AI sees it, ranks and deduplicates, writes a 3–5 page draft, checks it, and waits for an admin to approve one exact version. Nothing is sent without that approval.',
-    tabs: [['', 'Dashboard'], ['subscribers', 'Subscribers'], ['research', 'Research outputs'], ['settings', 'Settings and prompts'], ['deliverability', 'Deliverability']]
+    tabs: [['', 'Dashboard'], ['subscribers', 'Subscribers'], ['settings', 'Settings and prompts'], ['deliverability', 'Deliverability']]
       .map(([k, label]) => ({ href: `#/newsletter/${k || 'dashboard'}`, label, area: k === 'subscribers' ? 'subscribers' : 'newsletter' })),
     match: ['newsletter', 'briefings'],
   },
@@ -41,9 +41,9 @@ export const SECTIONS = {
   },
   research: {
     label: 'Research', icon: 'flask', count: 'toApprove', href: '#/experiments',
-    about: 'The Experiments Lab: studies the public takes part in on the website and in the app — surveys, A/B experiments, choice games, card games and quick polls. Design from a template, try it with a private preview link, have a second person approve the pre-registered plan, launch with recruitment links, watch fieldwork and data quality, analyse with confidence intervals and tests, export, and publish results. Plus anonymised data exports for research partners.',
-    tabs: [{ href: '#/experiments', label: 'Experiments', area: 'experiments' }, { href: '#/research', label: 'Research data export', area: 'research' }],
-    match: ['experiments', 'research'],
+    about: 'The Experiments Lab: studies the public takes part in on the website and in the app — surveys, A/B experiments, choice games, card games and quick polls. Design from a template, try it with a private preview link, have a second person approve the pre-registered plan, launch with recruitment links, watch fieldwork and data quality, analyse with confidence intervals and tests, export (administrators also with R, Stata and SPSS syntax and a replication package), and publish results. Research outputs: publications, papers, datasets and events, their classification, the public Research library, and links to Evaluation observatory records confirmed by a person. Plus anonymised data exports for research partners.',
+    tabs: [{ href: '#/experiments', label: 'Experiments', area: 'experiments' }, { href: '#/research-outputs', label: 'Research outputs', area: 'experiments' }, { href: '#/research', label: 'Research data export', area: 'research' }],
+    match: ['experiments', 'research', 'research-outputs'],
   },
   hub: {
     label: 'Intelligence Hub', icon: 'globe', count: 'policy', href: '#/hub/overview',

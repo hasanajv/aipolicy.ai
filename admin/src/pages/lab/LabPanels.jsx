@@ -220,6 +220,35 @@ function QuestionResult({ q, multi, minN }) {
   );
 }
 
+/** M7.2 Research exports (administrators): numerically coded CSV with R, Stata and SPSS syntax (variable and value labels), the
+ *  codebook, and the replication package (ZIP: data, syntax, codebook, README, protocol and its version). Every download is in
+ *  the activity log and the study's history. Pilot answers and free text typed by respondents are left out unless ticked. */
+function ResearchExports({ e }) {
+  const [pilot, setPilot] = useState(false);
+  const [free, setFree] = useState(false);
+  const [busy, setBusy] = useState('');
+  const qs = new URLSearchParams({ ...(pilot ? { pilot: '1' } : {}), ...(free ? { free_text: '1' } : {}) }).toString();
+  const { data } = useLoad(`/experiments/${e.id}/research-export${qs ? `?${qs}` : ''}`);
+  const get = async (path, key) => { setBusy(key); const res = await api('GET', `/experiments/${e.id}/${path}${qs ? `?${qs}` : ''}`, undefined, { file: true }); setBusy(''); if (!res.ok) return toast(errText(res), 'bad'); saveBlob(res); };
+  const files = data?.files ?? [];
+  return (
+    <section class="card card__pad stack" style="gap:10px" aria-labelledby="rx-h">
+      <div class="row" style="justify-content:space-between; gap:10px; flex-wrap:wrap"><h2 id="rx-h" style="font-size:15px; margin:0">Research exports and replication package</h2><span class="pill">Administrators</span></div>
+      <p class="muted" style="margin:0; font-size:13px">Numerically coded data with syntax for R, Stata and SPSS (variable and value labels), a codebook, and one ZIP with the data, the syntax, the codebook, a README and the protocol (version {data?.protocol_version ?? e.protocol_version ?? 1}{data?.fingerprint ? `, fingerprint ${data.fingerprint.slice(0, 12)}…` : ', not locked'}). Codes are random, dates are months, rows are shuffled. Every download is recorded in the activity log.</p>
+      <div class="row" style="gap:16px; flex-wrap:wrap">
+        <label class="check"><input type="checkbox" checked={pilot} onChange={(x) => setPilot(x.currentTarget.checked)} />Include pilot answers{data?.pilot_rows ? ` (${data.pilot_rows})` : ''}</label>
+        <label class="check"><input type="checkbox" checked={free} onChange={(x) => setFree(x.currentTarget.checked)} />Include free text typed by respondents <span class="muted">(may contain personal data)</span></label>
+      </div>
+      {files.length > 0 && <p class="muted" style="margin:0; font-size:12.5px">{files.map((f) => `${f.file}: ${f.rows} rows, ${f.variables} variables`).join(' · ')}</p>}
+      <div class="row" style="gap:8px; flex-wrap:wrap">
+        <Button variant="primary" loading={busy === 'zip'} onClick={() => get('replication.zip', 'zip')}><Icon name="download" size={15} />Replication package (ZIP)</Button>
+        {files.map((f) => <Button loading={busy === f.file} onClick={() => get(`research-export/${f.file}`, f.file)}><Icon name="download" size={15} />{f.file}</Button>)}
+        {[['load.R', 'R syntax'], ['load.do', 'Stata syntax'], ['load.sps', 'SPSS syntax'], ['codebook.csv', 'Codebook']].map(([f, l]) => <Button loading={busy === f} onClick={() => get(`research-export/${f}`, f)}><Icon name="download" size={15} />{l}</Button>)}
+      </div>
+    </section>
+  );
+}
+
 export function Results({ e, me }) {
   const [clean, setClean] = useState(false);
   const [by, setBy] = useState('');
@@ -249,6 +278,7 @@ export function Results({ e, me }) {
           {e.design.questions.some((q) => q.type === 'inbox') && <Button loading={xl === 'vignettes'} title="One row per respondent and case, with the written reasons (free text: may contain personal data)" onClick={() => dl('vignettes')}><Icon name="download" size={15} />CSV: case decisions</Button>}
           <Button loading={xl === 'codebook'} onClick={() => dl('codebook')}><Icon name="download" size={15} />Codebook</Button></div>
       </div>
+      {me?.role === 'admin' && <ResearchExports e={e} />}
       {!r.total ? <div class="card"><Empty icon="chart" title="No responses yet" text="Results appear here as soon as the first person completes the study." /></div> : <>
         {r.findings?.length > 0 && <section class="card card__pad stack" style="gap:10px"><div class="row" style="justify-content:space-between"><h2 style="font-size:15px; margin:0">Key findings</h2><span class="muted" style="font-size:12.5px">Worked out automatically from the numbers below — check before quoting</span></div>
           <ul class="findings">{r.findings.map((f) => <li class={f.strong ? 'is-strong' : ''}><span class="muted" style="font-size:12px; display:block">{f.question}</span>{f.text}</li>)}</ul></section>}

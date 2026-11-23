@@ -244,7 +244,10 @@ limitations (`definition.ts`).
   sources the observatory's records cite, only the EU Publications Office (EU reuse) and the Défenseur des droits (French
   public information) carry an open licence in the registry; the others (incl. the ICO, whose page states OGL v3.0 —
   `sources.ts`) have no licence recorded in the registry and are therefore treated as restricted until a person records it
-  there. Tested in `test/accountability.test.ts` ("short quotations at entry").
+  there. Tested in `test/accountability.test.ts` ("short quotations at entry"). **Update 23 Nov 2026 (later):** the checked licences are now recorded in
+  the registry by the sources sync (`docs/SOURCE-REGISTRY.md` §11, migration 160): the ICO is OGL v3.0 there, so 3 of the 13
+  cited sources are open; CNIL, BfDI, ODPC, AP, PHSO and the College carry their (restricted) statements, Garante and the
+  Nationale ombudsman stay without a licence.
 - **API and dataset list:** migration 141 sets `ds_datasets.public = true` (listed by `/v1/datasets`, position 150: after
   enforcement, before standards-implementation), replaces the internal "Planned (brief §4.9)…" description by
   `explorer.description` and sets the coverage to `common.devNote` (both verbatim; `test/datasets.test.ts`); name and

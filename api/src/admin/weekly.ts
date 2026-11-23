@@ -12,7 +12,7 @@ import { editionSchema, saveVersion, textOf, SECTION_IDS } from '../weekly/gener
 import { renderContext, renderEmail, renderWeb, renderText } from '../weekly/render.js';
 import { weeklySettings, setWeeklySetting, WEEKLY_DEFAULTS, type WeeklySettings } from '../weekly/settings.js';
 import { noMailService, NO_MAIL_MESSAGE } from '../weekly/run.js';
-import { CLASSES, scan } from '../weekly/confidential.js';
+import { CLASSES } from '../weekly/confidential.js';
 import { getPrompt, promptHistory, savePrompt, activatePrompt } from '../ai/prompts.js';
 
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
@@ -214,90 +214,8 @@ export function weeklyAdmin(deps: Deps) {
     return c.json({ ok: true });
   });
 
-  // ---------------------------------------------------------------- research outputs (classification by staff)
-  const roSchema = z.object({ kind: z.enum(['publication', 'working_paper', 'preprint', 'report', 'dataset', 'project_update', 'finding', 'event', 'partnership', 'resource', 'methodology', 'debate']),
-    title: z.string().trim().min(3).max(300), authors: z.string().max(400).nullable().optional(), institution: z.string().max(200).nullable().optional(), published_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
-    topic: z.string().max(80).nullable().optional(), summary: z.string().max(2000).nullable().optional(), key_findings: z.string().max(1500).nullable().optional(), url: z.string().url().max(500).nullable().optional(),
-    peer_review: z.enum(['peer_reviewed', 'submitted', 'preprint', 'working_paper', 'not_peer_reviewed', 'not_applicable']).optional(), status: z.enum(['planned', 'in_progress', 'published', 'completed', 'cancelled']).optional(),
-    classification: z.enum(['public', 'public_with_approval', 'internal', 'confidential', 'restricted']).optional(),
-    // Research library (migration 027): what the public page shows besides the fields above.
-    abstract: z.string().max(6000).nullable().optional(), doi: z.string().trim().regex(/^10\.\d{4,9}\/\S+$/).max(200).nullable().optional(), publisher: z.string().max(200).nullable().optional(),
-    countries: z.array(z.string().regex(/^[A-Z]{2}$/)).max(40).optional(), topics: z.array(z.string().trim().toLowerCase().min(2).max(60)).max(12).optional(),
-    related_record_ids: z.array(z.string().uuid()).max(20).optional(), ai_summary: z.boolean().optional(), updated_note: z.string().max(1000).nullable().optional() }).strict();
-  /** On the website? The same rule as the public API (LIBRARY in routes/research.ts). */
-  const roLive = (r: any) => !!r.published_at && !!r.slug && r.classification === 'public' && ['published', 'completed'].includes(r.status);
-  const roScan = (r: any) => scan([r.title, r.abstract, r.summary, r.key_findings, r.updated_note].filter(Boolean).join(' '));
-  /** Linked Hub records must exist (a mistyped id would silently show nothing). */
-  const unknownRecords = async (ids?: string[]) => {
-    if (!ids?.length) return [];
-    const found = new Set((await db.query<{ id: string }>(`SELECT id FROM intel_records WHERE id = ANY($1::uuid[])`, [ids])).rows.map((r) => r.id));
-    return ids.filter((i) => !found.has(i.toLowerCase()));
-  };
-  const noRecord = (c: any, ids: string[]) => c.json({ error: 'unknown_record', message: `No Intelligence Hub record has this id: ${ids.join(', ')}` }, 400);
-  app.get('/research-outputs', async (c) => c.json({ items: (await db.query<any>(`SELECT * FROM research_outputs ORDER BY coalesce(published_on, created_at::date) DESC LIMIT 200`)).rows.map((r) => ({ ...r, published_on: day(r.published_on), created_at: iso(r.created_at), updated_at: iso(r.updated_at), classified_at: iso(r.classified_at),
-    published_at: iso(r.published_at), reviewed_at: iso(r.reviewed_at), live: roLive(r), scan: roScan(r) })) }));
-  app.post('/research-outputs', async (c) => {
-    const b = roSchema.safeParse(await readJson(c));
-    if (!b.success) return c.json({ error: 'invalid', fields: b.error.issues.map((i) => i.path.join('.')) }, 400);
-    const d = b.data;
-    const missing = await unknownRecords(d.related_record_ids);
-    if (missing.length) return noRecord(c, missing);
-    const r = await db.query<{ id: string }>(`INSERT INTO research_outputs (kind, title, authors, institution, published_on, topic, summary, key_findings, url, peer_review, status, classification, classified_by, classified_at, created_by,
-        abstract, doi, publisher, countries, topics, related_record_ids, ai_summary, updated_note)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19::text[],$20::text[],$21::uuid[],$22,$23) RETURNING id`,
-      [d.kind, d.title, d.authors ?? null, d.institution ?? null, d.published_on ?? null, d.topic ?? null, d.summary ?? null, d.key_findings ?? null, d.url ?? null, d.peer_review ?? 'not_applicable', d.status ?? 'planned',
-        d.classification ?? 'internal', d.classification ? by(c) : null, d.classification ? new Date() : null, by(c),
-        d.abstract ?? null, d.doi ?? null, d.publisher ?? null, d.countries ?? [], d.topics ?? [], d.related_record_ids ?? [], d.ai_summary ?? false, d.updated_note ?? null]);
-    await audit(deps, c.get('staff'), 'added a research output', d.title.slice(0, 120), { classification: d.classification ?? 'internal' });
-    return c.json({ id: r.rows[0]!.id }, 201);
-  });
-  app.put('/research-outputs/:id', async (c) => {
-    const b = roSchema.partial().safeParse(await readJson(c));
-    if (!b.success || !uuid.test(c.req.param('id'))) return c.json({ error: 'invalid' }, 400);
-    const d: any = { ...b.data };
-    if (d.classification) { if (['public', 'public_with_approval'].includes(d.classification) && !admin(c)) return c.json({ error: 'forbidden', message: 'Only admins classify a record as public.' }, 403); d.classified_by = by(c); d.classified_at = new Date(); }
-    const missing = await unknownRecords(d.related_record_ids);
-    if (missing.length) return noRecord(c, missing);
-    const cols = Object.keys(d);
-    if (!cols.length) return c.json({ ok: true });
-    const cast: Record<string, string> = { countries: '::text[]', topics: '::text[]', related_record_ids: '::uuid[]' };
-    const r = await db.query(`UPDATE research_outputs SET ${cols.map((k, i) => `${k} = $${i + 2}${cast[k] ?? ''}`).join(', ')}, updated_at = now() WHERE id = $1 RETURNING id`, [c.req.param('id'), ...cols.map((k) => d[k])]);
-    if (!r.rows.length) return c.json({ error: 'not_found' }, 404);
-    await audit(deps, c.get('staff'), 'edited a research output', c.req.param('id'), { fields: cols, classification: d.classification ?? null });
-    return c.json({ ok: true });
-  });
-  // Research library: an admin puts a Public, published/completed output on the website, or takes it off again.
-  // Publishing is the editorial review: it records who reviewed the entry (never shown publicly) and when.
-  const roSlug = async (title: string, id: string) => {
-    const base = title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80).replace(/-$/, '') || 'output';
-    for (let i = 0; ; i++) {
-      const slug = i ? `${base}-${i + 1}` : base;
-      if (!(await db.query(`SELECT 1 FROM research_outputs WHERE slug = $1 AND id <> $2`, [slug, id])).rows.length) return slug;
-    }
-  };
-  app.post('/research-outputs/:id/publish', async (c) => {
-    if (!admin(c)) return c.json({ error: 'forbidden', message: 'Only admins publish to the Research library.' }, 403);
-    if (!uuid.test(c.req.param('id'))) return c.json({ error: 'invalid' }, 400);
-    const r = (await db.query<any>(`SELECT * FROM research_outputs WHERE id = $1`, [c.req.param('id')])).rows[0];
-    if (!r) return c.json({ error: 'not_found' }, 404);
-    if (r.classification !== 'public') return c.json({ error: 'not_public', message: 'Only an output classified Public can be shown on the website.' }, 409);
-    if (!['published', 'completed'].includes(r.status)) return c.json({ error: 'not_ready', message: 'Set the status to Published or Completed first.' }, 409);
-    const found = roScan(r);
-    if (found.length) return c.json({ error: 'scan', message: `The text contains personal or internal details (${found.join(', ')}). Fix the text first.` }, 409);
-    const slug = r.slug ?? await roSlug(r.title, r.id);
-    await db.query(`UPDATE research_outputs SET slug = $2, published_at = coalesce(published_at, now()), reviewed_by = $3, reviewed_at = now(), updated_at = now() WHERE id = $1`, [r.id, slug, by(c)]);
-    await audit(deps, c.get('staff'), 'published a research output to the library', r.id, { slug });
-    return c.json({ ok: true, slug, path: `/research/output/?slug=${slug}` });
-  });
-  app.post('/research-outputs/:id/unpublish', async (c) => {
-    if (!admin(c)) return c.json({ error: 'forbidden', message: 'Only admins remove an output from the Research library.' }, 403);
-    if (!uuid.test(c.req.param('id'))) return c.json({ error: 'invalid' }, 400);
-    // The slug is kept, so the address stays the same if the output is published again.
-    const r = await db.query<{ slug: string | null }>(`UPDATE research_outputs SET published_at = NULL, updated_at = now() WHERE id = $1 RETURNING slug`, [c.req.param('id')]);
-    if (!r.rows.length) return c.json({ error: 'not_found' }, 404);
-    await audit(deps, c.get('staff'), 'removed a research output from the library', c.req.param('id'), { slug: r.rows[0]!.slug });
-    return c.json({ ok: true });
-  });
+  // Research outputs moved to the Research area on 23 Nov 2026 (M7.3): /admin/api/research-outputs (admin/research-outputs.ts).
+  // The Weekly still draws on the outputs classified for it (weekly/collect.ts).
 
   // ---------------------------------------------------------------- subscribers: groups; deliverability
   app.put('/subscribers/:id/segments', async (c) => {

@@ -16,6 +16,8 @@ export interface CodeSource {
   country?: string | null; languages?: string[]; frequency_hours?: number | null;
   /** Generic-connector settings (connector_config), for sources collected by configuration. */
   config?: Record<string, unknown>; licence?: string | null;
+  /** The date the licence statement was read on the publisher's site (src_sources.licence_checked_on); see LICENCE_CHECKED_ON. */
+  licence_checked_on?: string | null;
 }
 
 export const OECD_AI_API_URL = 'https://api.oecd.ai/policy-initiatives/public';
@@ -233,7 +235,7 @@ CODE_SOURCES.push(
     terms_note: 'rekenkamer.nl: "Tenzij anders vermeld is op de inhoud van deze website de Creative Commons zero verklaring (CC0) van toepassing" (copyright page, 18 Nov 2026); credit requested.',
     access_note: 'Read by a person: audit reports and the list of algorithms audited; no machine-readable listing.', enabled: false, country: 'NL', languages: ['nl', 'en'] },
   { ...EV, id: 'sg-aiverify-foundation', name: 'AI Verify Foundation (Singapore): testing programmes and published testing reports', category: 'other', official: false, tier: 3, basis: 'code:other',
-    website: 'https://aiverifyfoundation.sg/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    website: 'https://aiverifyfoundation.sg/', connector: 'manual', collection: 'manual', access: 'public', licence: '© AI Verify Foundation (no open licence stated)',
     terms_note: '"© 2026 AI Verify Foundation"; no open licence stated (home page, 18 Nov 2026): linked and cited only.',
     access_note: 'Read by a person: reports of its testing programmes (testers and developers are named in each report; independence only as stated).', enabled: false, country: 'SG', languages: ['en'] },
   { ...EV, id: 'us-gao-reports', name: 'US Government Accountability Office: reports (RSS)', category: 'government', basis: 'code:government',
@@ -269,7 +271,7 @@ CODE_SOURCES.push(
     config: { url: 'https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation', any_host: true, min_text: 0, max_items: 50,
       link_pattern: '^https://eur-lex\\.europa\\.eu/(eli/(dec_impl|dec|reg_impl)/\\d{4}/\\d+|legal-content/[A-Z]{2}/TXT/((PDF|HTML)/?)?\\?uri=OJ(:|%3A)L_\\d{9})' } },
   { ...STD, id: 'eu-oj-harmonised-standards-ai', name: 'EU Official Journal (EUR-Lex): Commission implementing decisions on harmonised standards for AI', category: 'gazette', basis: 'code:gazette',
-    website: 'https://eur-lex.europa.eu/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    website: 'https://eur-lex.europa.eu/', connector: 'manual', collection: 'manual', access: 'public', licence: 'EU-reuse-2011/833',
     terms_note: 'EUR-Lex reuse is free with acknowledgement (Commission Decision 2011/833/EU).',
     access_note: 'EUR-Lex answered an automated request with an empty challenge response (HTTP 202) on 23 Nov 2026. Acts are read through the documents already retrieved for Law & Standards records (the seed) and by a person; the Cellar SPARQL endpoint answered (no result yet for the 2026 act) and the EUR-Lex web service needs the free account the owner creates (eu-eurlex-webservice).',
     enabled: false, country: 'EU', languages: ['en'] },
@@ -285,7 +287,7 @@ CODE_SOURCES.push(
     access_note: 'not collected automatically: iso.org answered a challenge page (HTTP 403) to automated requests for robots.txt and the open-data page (23 Nov 2026). A person may read the free catalogue entries; standards texts are sold (int-iso-standards-texts).',
     enabled: false, country: 'INT' },
   { ...STD, id: 'int-etsi-sai', name: 'ETSI Technical Committee Securing AI (SAI): published deliverables', category: 'standards_body', tier: 2, basis: 'code:standards_body',
-    website: 'https://www.etsi.org/committee/sai', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    website: 'https://www.etsi.org/committee/sai', connector: 'manual', collection: 'manual', access: 'public', licence: 'deliverables free to download; reproduction needs an ETSI copyright licence',
     terms_note: 'robots.txt allows the committee pages (23 Nov 2026). ETSI deliverables can be downloaded free of charge; reproduction needs an ETSI copyright licence: metadata only, no text copied.',
     access_note: 'Read by a person: references and versions of published deliverables (EN, TS, TR). A published deliverable is not an adoption.', enabled: false, country: 'INT', languages: ['en'] },
   { ...STD, id: 'int-ieee-sa-standards', name: 'IEEE Standards Association: standard pages (metadata)', category: 'standards_body', tier: 2, basis: 'code:standards_body',
@@ -339,14 +341,14 @@ CODE_SOURCES.push(
     terms_note: 'Reuse of EU documents is free with acknowledgement (Commission Decision 2011/833/EU). The CELEX address answered 303 to the version of the act and its XHTML 200 (23 Nov 2026); EUR-Lex itself answered automated requests with an empty challenge (HTTP 202).',
     access_note: 'Read by the observatory\'s legal-text step when an administrator runs "prepare": one request per act; only the provisions of a written list are quoted.', enabled: true, country: 'EU', languages: ['en'] },
   { ...ACC, id: 'nl-ap-complaints', name: 'Autoriteit Persoonsgegevens (Netherlands): complaint page', category: 'regulator', basis: 'code:regulator',
-    website: 'https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    website: 'https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap', connector: 'manual', collection: 'manual', access: 'public', licence: 'copyright AP; own use including copying permitted on conditions (copyright page)',
     terms_note: 'Copyright page (23 Nov 2026): the texts are protected by copyright; own use including copying is permitted on conditions. Linked and cited, no text copied.',
     access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'NL', languages: ['nl', 'en'] },
   { ...ACC, id: 'eu-ombudsman-complaints', name: 'European Ombudsman: make a complaint', category: 'government', basis: 'code:government',
     website: 'https://www.ombudsman.europa.eu/en/make-a-complaint', connector: 'manual', collection: 'manual', access: 'public', licence: null,
     access_note: 'The page is rendered by a script: the address answered 200 (23 Nov 2026) but its text cannot be read without a browser. Read by a person.', enabled: false, country: 'EU', languages: ['en'] },
   { ...ACC, id: 'gb-phso-complaints', name: 'Parliamentary and Health Service Ombudsman (UK): making a complaint', category: 'government', basis: 'code:government',
-    website: 'https://www.ombudsman.org.uk/making-complaint', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    website: 'https://www.ombudsman.org.uk/making-complaint', connector: 'manual', collection: 'manual', access: 'public', licence: 'all rights reserved',
     terms_note: '"© 2026. All rights reserved" (page footer, 23 Nov 2026): linked and cited only.', access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'GB', languages: ['en'] },
   { ...ACC, id: 'nl-nationale-ombudsman-complaints', name: 'Nationale ombudsman (Netherlands): complaint page', category: 'government', basis: 'code:government',
     website: 'https://www.nationaleombudsman.nl/klacht-indienen/uw-klacht', connector: 'manual', collection: 'manual', access: 'public', licence: null,
@@ -356,12 +358,36 @@ CODE_SOURCES.push(
     terms_note: 'Legal notice (23 Nov 2026): the contents are public information freely reusable under the code des relations entre le public et l\'administration, except third-party rights and personal data.',
     access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'FR', languages: ['fr'] },
   { ...ACC, id: 'nl-college-rechten-mens', name: 'College voor de Rechten van de Mens (Netherlands): reporting form', category: 'government', basis: 'code:government',
-    website: 'https://klachtenformulier.mensenrechten.nl/meldformulier', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    website: 'https://klachtenformulier.mensenrechten.nl/meldformulier', connector: 'manual', collection: 'manual', access: 'public', licence: 'reuse permitted unless stated otherwise (copyright page)',
     terms_note: 'Copyright page (23 Nov 2026): reuse of the site\'s content is permitted unless a part states a copyright restriction.',
     access_note: 'Read by a person; the page answered 200 (23 Nov 2026).', enabled: false, country: 'NL', languages: ['nl'] },
   { ...ACC, id: 'int-coe-treaty-office', name: 'Council of Europe Treaty Office: Framework Convention on Artificial Intelligence (CETS No. 225)', category: 'igo', tier: 2, basis: 'code:igo',
     website: 'https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=225', connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
     access_note: 'not collected automatically: the treaty page and the text answered HTTP 403 to automated requests (23 Nov 2026). A person may read the convention (remedies, procedural safeguards).', enabled: false, country: 'INT', languages: ['en', 'fr'] },
 );
+
+// ------------------------------------------------------------------ when the licences above were checked
+// The date each section (and its doc) records for the one request that read the publisher's licence statement. A source
+// listed here with `licence: null` was checked and states no licence (it stays restricted for quotations); a source not
+// listed has no recorded check (the OECD indexes, the GDELT families, the law-monitor feeds, pages that could not be
+// read). The sync writes the date to src_sources.licence_checked_on (docs/SOURCE-REGISTRY.md §11).
+const LICENCE_CHECKED_ON: Record<string, string[]> = {
+  // docs/ENFORCEMENT.md §3, docs/PROCUREMENT.md §3, docs/IMPACT-ASSESSMENTS.md §3, docs/EVALUATIONS.md §3 (18 Nov 2026)
+  '2026-11-18': ['gb-cma-cases-api',
+    'eu-ted-search-api', 'eu-ted-bulk-packages', 'gb-contracts-finder-ocds', 'gb-find-a-tender-ocds', 'us-usaspending-awards-api', 'us-sam-opportunities-api',
+    'ca-qc-seao-ocds', 'bg-ppa-ocds', 'br-compras-gov-ocds', 'cl-chilecompra-ocds', 'de-bmi-beschaffungsamt-ocds', 'nl-tenderned-ocds', 'pe-oece-ocds', 'za-treasury-etenders-ocds',
+    'gb-sct-public-contracts-ocds', 'zm-zppa-ocds', 'ec-sercop-ocds', 'gt-minfin-ocds', 'hn-oncae-ocds', 'gr-diavgeia-ocds', 'do-dgcp-ocds', 'ug-ppda-ocds', 'au-austender-ocds',
+    'rw-rppa-ocds', 'ua-prozorro-ocds', 'ke-ppra-ocds', 'hr-narodne-novine-ocds',
+    'ca-open-government-aia-ckan', 'nl-rijksoverheid-dpia', 'us-dhs-privacy-impact-assessments',
+    'gb-aisi-evaluations', 'us-nist-caissi-evaluations', 'us-nist-frte', 'uk-ico-audits', 'nl-rekenkamer-algoritmes', 'sg-aiverify-foundation', 'us-gao-reports', 'int-arxiv-api', 'int-openalex-api'],
+  // docs/STANDARDS-IMPLEMENTATION.md §3, docs/ACCOUNTABILITY-REMEDY.md §3 (23 Nov 2026)
+  '2026-11-23': ['eu-ec-ai-act-standardisation', 'eu-oj-harmonised-standards-ai', 'eu-cen-cenelec-ai-topic', 'int-etsi-sai', 'us-nist-ai-rmf',
+    'eu-publications-cellar-legal-texts', 'nl-ap-complaints', 'gb-phso-complaints', 'nl-nationale-ombudsman-complaints', 'fr-defenseur-des-droits', 'nl-college-rechten-mens'],
+};
+for (const [on, ids] of Object.entries(LICENCE_CHECKED_ON)) for (const id of ids) {
+  const s = CODE_SOURCES.find((x) => x.id === id);
+  if (!s) throw new Error(`LICENCE_CHECKED_ON: unknown code source ${id}`);
+  s.licence_checked_on = on;
+}
 
 export const FAMILIES = CODE_SOURCES.filter((s) => s.family);

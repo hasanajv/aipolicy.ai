@@ -409,3 +409,56 @@ linked in all.
 - **Not collected (1 new + 1 linked):** `int-coe-treaty-office` (`not_collected_robots`: the treaty page and text answered
   HTTP 403); `int-commercial-legal-databases` (`not_collected_paid`, registered by the Enforcement tracker) linked.
 
+
+## 11. Checked licences recorded in the registry (23 Nov 2026; migration 160)
+
+Until now an engineer's licence check lived in the code (`code-sources.ts` `licence`, `terms_note`), in an observatory
+module's notes (`modules/datasets/accountability/sources.ts` `INSTITUTION_PAGES`) and in the observatory docs; for sources
+registered from a connector table (e.g. `uk-ico`, a newsroom row) it never reached `src_sources.licence` — the field the
+short-quotation limit reads (`modules/observatory/licence.ts` `isOpenReuseLicence`, SQL `aip_open_reuse_licence`;
+`ACCOUNTABILITY-REMEDY.md` §7). The existing `sources-sync` now records them; nothing is written by hand in a database copy.
+
+- **Columns (migration `160_source_licence_checks.sql`):** `licence_checked_on` (the date the publisher's licence statement
+  was read; NULL = no check recorded) and `licence_basis` (`code: code-sources.ts`, `code: checked-licences.ts`, `person`,
+  or NULL for a legacy value). Shown in the source detail (`GET /admin/api/sources/:id`).
+- **Code sources:** `code-sources.ts` `LICENCE_CHECKED_ON` gives each section's check date (18 Nov 2026: Enforcement,
+  Procurement, Impact Assessments, Evaluations; 23 Nov 2026: Standards, Accountability); 51 of the 85 code sources carry a
+  date (38 of them with an open licence; 6 checked with no licence stated). The sync writes the licence and the date with
+  `licence_basis = 'code: code-sources.ts'`.
+- **Sources registered from connector tables:** `modules/sources/checked-licences.ts` (5 rows, word for word as
+  `INSTITUTION_PAGES` records them; a test keeps both equal). Sync step 2b (`applyCheckedLicences`) writes licence, date and
+  basis only where the registry has no licence yet or still holds this list's earlier value; a history line
+  `licence_checked` per change.
+- **A person's value wins:** a licence edited in the registry sets `licence_basis = 'person'` and the date; the sync never
+  overwrites it — now also for code sources (before, the sync reset a code source's licence to the code value).
+- **Never invented:** only what a module or doc states was checked. A page whose check found no licence keeps an empty
+  licence (with its check date); a source nobody checked (OECD indexes, GDELT families, `eu-ombudsman-complaints`, the
+  catalogues refused by robots.txt, the law-monitor feeds) gets nothing.
+
+| Source | Before (registry) | Now (registry) | Checked | Recorded in | Quotation limit |
+|---|---|---|---|---|---|
+| `uk-ico` | — | OGL-UK-3.0 | 23 Nov 2026 | accountability `INSTITUTION_PAGES`, ACCOUNTABILITY-REMEDY §3 | **restricted → open** |
+| `eu-oj-harmonised-standards-ai` | — | EU-reuse-2011/833 | 23 Nov 2026 | STANDARDS-IMPLEMENTATION §3 (licence column) | **restricted → open** |
+| `fr-cnil` | — | CC-BY-ND-4.0-FR (texts) | 23 Nov 2026 | accountability `INSTITUTION_PAGES` | restricted (no-derivatives) |
+| `de-bfdi` | — | © BfDI (not stated) | 23 Nov 2026 | idem | restricted |
+| `ke-odpc` | — | all rights reserved | 23 Nov 2026 | idem | restricted |
+| `it-garante` | — | — (no licence stated; date recorded) | 23 Nov 2026 | idem | restricted |
+| `nl-ap-complaints` | — | copyright AP; own use including copying permitted on conditions (copyright page) | 23 Nov 2026 | code-sources terms note, `INSTITUTION_PAGES` | restricted |
+| `gb-phso-complaints` | — | all rights reserved | 23 Nov 2026 | idem | restricted |
+| `nl-college-rechten-mens` | — | reuse permitted unless stated otherwise (copyright page) | 23 Nov 2026 | idem | restricted (not a named open licence) |
+| `int-etsi-sai` | — | deliverables free to download; reproduction needs an ETSI copyright licence | 23 Nov 2026 | STANDARDS-IMPLEMENTATION §3 | restricted |
+| `sg-aiverify-foundation` | — | © AI Verify Foundation (no open licence stated) | 18 Nov 2026 | EVALUATIONS §3 | restricted |
+| 39 code sources whose licence was already in the code (OGL, CC0, CC BY, EU reuse, US public domain, NIST public information, OCDS publishers' licences …) | as before | unchanged | 18 or 23 Nov 2026 | their section | unchanged |
+| `ua-prozorro-ocds`, `ke-ppra-ocds`, `hr-narodne-novine-ocds`, `gb-aisi-evaluations`, `eu-cen-cenelec-ai-topic`, `nl-nationale-ombudsman-complaints` | — | — (no licence stated; date recorded) | 18 or 23 Nov 2026 | their section | restricted (unchanged) |
+
+**Effect on the quotation limit: 2 restricted → open flips** (`uk-ico`, `eu-oj-harmonised-standards-ai`); no open → restricted
+flip. Of the 13 registry sources the Accountability observatory's records cite (§7 of its doc), 3 are now openly licensed
+(the EU Publications Office, the Défenseur des droits and, new, the ICO): a text citing the ICO complaint page is no longer
+limited to 300 characters. `eu-oj-harmonised-standards-ai` feeds the Standards tracker, which has no quotation limit; its
+exports' "Licence of the source content" column now shows the licence instead of "the source's own terms".
+
+**Stated in code but not recorded as checked (left unchanged, for a person to confirm in the registry):** `eu-cellar-sparql`,
+`eu-eurlex-rss`, `eu-eurlex-webservice` (terms note "EUR-Lex reuse is free (Commission Decision 2011/833/EU)"),
+`us-congress-api` (US public domain), `us-courtlistener-api` ("free to reuse"), `gb-legislation-ukpga-feed` and
+`gb-legislation-uksi-feed` (OGL in the code, no check date recorded: the licence is kept, no date is invented). Algorithm
+Register licences stay owned by `algo_sources`. Tests: `test/research-exports.test.ts` ("licences checked by an engineer").

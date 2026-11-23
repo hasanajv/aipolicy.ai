@@ -2,6 +2,8 @@ import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
+import { routePath } from 'hono/route';
+import { log, redact, requestId, requestLogging } from './core/log.js';
 import type { Config } from './config.js';
 import type { Db } from './db.js';
 import type { Mailer } from './mailer.js';
@@ -24,13 +26,14 @@ import { algorithmRoutes } from './routes/algorithms.js';
 import { incidentRoutes } from './routes/incidents.js';
 import { accountRoutes } from './routes/account.js';
 import { DOWNLOADS, requireReader } from './account/downloads.js';
-import { healthHandler } from './health.js';
+import { healthHandler, readyHandler } from './health.js';
 import { searchRoutes } from './routes/search.js';
 import { datasetRoutes } from './routes/datasets.js';
 import { sourceRoutes } from './routes/sources.js';
 import { coverageRoutes } from './routes/coverage.js';
 import { observatoryRoutes } from './routes/observatory.js';
 import { governanceRoutes } from './routes/governance.js';
+import { intelligenceRoutes } from './routes/intelligence.js';
 import { OBSERVATORY_DEFS } from './modules/datasets/index.js';
 import { adminApi } from './admin/routes.js';
 import { adminUi } from './admin/static.js';
@@ -41,15 +44,39 @@ import type { WhatsAppSender } from './account/whatsapp.js';
 export interface Deps { cfg: Config; db: Db; mail: Mailer; captcha: CaptchaVerifier; newsFetcher?: Fetcher; ai?: Ai | null;
   /** WhatsApp code sender for reader sign-in. Left out: made from the configuration (null = not switched on). */
   whatsapp?: WhatsAppSender | null }
-export type Env = { Variables: { clientKey: string } };
+export type Env = { Variables: { clientKey: string; requestId: string } };
 
 export function createApp(deps: Deps) {
   const app = new Hono<Env>();
+
+  // M8.3 structured request log (core/log.ts): request id, method, route PATTERN, status, duration. Never the address
+  // as sent, its query, headers or bodies. The id is returned as X-Request-Id so a reader's report can be matched to
+  // the server's line without anything personal. Health and readiness polls are logged only when they fail.
+  app.use('*', async (c, next) => {
+    const id = requestId(c.req.header('x-request-id'));
+    c.set('requestId', id);
+    const t0 = performance.now();
+    await next();
+    try { c.res.headers.set('X-Request-Id', id); } catch { /* a response with immutable headers */ }
+    const route = routePath(c, -1);
+    if (!requestLogging() || ((route === '/v1/health' || route === '/v1/ready') && c.res.status < 400)) return;
+    log(c.res.status >= 500 ? (route === '/v1/health' || route === '/v1/ready' ? 'warn' : 'error') : 'info', 'request', { request_id: id, method: c.req.method, route, status: c.res.status, duration_ms: Math.round(performance.now() - t0) });
+  });
 
   // News photos are also shown inside the phone app, whose pages come from another site (https://localhost or
   // capacitor://localhost): allow them to be embedded cross-site. Registered first, so it runs after secureHeaders.
   app.use('/v1/news/images/*', async (c, next) => { await next(); c.res.headers.set('Cross-Origin-Resource-Policy', 'cross-origin'); });
   app.use('*', secureHeaders({ crossOriginResourcePolicy: 'same-site' }));
+  // M8.9 headers review: API answers are data, never pages to render. A response that sets no Content-Security-Policy
+  // of its own (the admin panel, the Weekly's web edition and image routes do) gets one that allows nothing, so an
+  // answer opened in a browser cannot run or load anything; and no response may use the browser's powerful features.
+  app.use('*', async (c, next) => {
+    await next();
+    try {
+      if (!c.res.headers.has('Content-Security-Policy')) c.res.headers.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+      if (!c.res.headers.has('Permissions-Policy')) c.res.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+    } catch { /* a response with immutable headers */ }
+  });
   // A NUL character cannot be stored or compared by PostgreSQL (it answers with an error). In an address or a query it
   // is never a legitimate value: answer 400 here, once, instead of a 500 from whichever route meets it.
   app.use('*', async (c, next) => {
@@ -91,6 +118,7 @@ export function createApp(deps: Deps) {
   if (deps.cfg.adminUiDir) app.route('/admin', adminUi(deps.cfg.adminUiDir));
 
   app.get('/v1/health', healthHandler(deps.db));   // checks the database too (QA F15)
+  app.get('/v1/ready', readyHandler(deps.db));     // M8.3: database, migrations and worker heartbeat (for an uptime monitor)
   app.route('/v1/reports', reportRoutes(deps));
   app.route('/v1/subscriptions', subscriptionRoutes(deps));
   app.route('/v1/contact', contactRoutes(deps));
@@ -117,6 +145,7 @@ export function createApp(deps: Deps) {
   for (const d of OBSERVATORY_DEFS) app.route(d.apiPath, observatoryRoutes(deps, d));
   // M3.25–M3.27 AI Governance Implementation Observatory: an indicator framework (not on the record scaffold); 404 unless in development.
   app.route('/v1/governance-implementation', governanceRoutes(deps));
+  app.route('/v1/intelligence', intelligenceRoutes(deps));   // Phase 5 intelligence layer: profiles, comparisons, time series, confirmed links (draft wording)
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {
@@ -127,8 +156,9 @@ export function createApp(deps: Deps) {
     // 22021: a text value PostgreSQL cannot hold (a NUL character sent inside a JSON body). The caller's mistake as well.
     if (pgCode === '22021') return c.json({ error: 'invalid' }, 400);
     if (pgCode === '23503') return c.json({ error: 'not_found' }, 404);
-    // Log the error class only — never request bodies, which may contain testimony.
-    console.error(`[api] ${c.req.method} ${new URL(c.req.url).pathname}: ${err.name}: ${err.message}`);
+    // Log the error class only — never request bodies, which may contain testimony, nor the address as sent (it may
+    // carry a token); the message is redacted (core/log.ts) because database errors quote the offending value.
+    log('error', 'unhandled error', { request_id: c.get('requestId'), method: c.req.method, route: routePath(c, -1), error: err.name, code: typeof pgCode === 'string' ? pgCode : undefined, detail: redact(err.message, 200) });
     return c.json({ error: 'server_error' }, 500);
   });
   return app;

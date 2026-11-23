@@ -1,6 +1,7 @@
 ---
 import HubShell from '../../components/hub/HubShell.astro';
 import RecordPage from '../../components/hub/RecordPage.jsx';
+import RelatedFromQuery from '../../components/hub/profiles/RelatedFromQuery.jsx';   // Phase 5: confirmed cross-database links (hidden until its wording is approved)
 import T from '../../content/hub/ui.json';
 // The record's id is in the query string, so its kind is not known when the page is built: `section` stays empty here
 // and RecordPage marks "Laws & regulations" or "Strategies & policies" in the Hub menu once the record has loaded.
@@ -8,5 +9,6 @@ import T from '../../content/hub/ui.json';
 <HubShell title={T.record.title2} lede={undefined} section="" noindex>
   <div class="rp-root">
     <RecordPage client:load />
+    <RelatedFromQuery client:load type="intel_records" />
   </div>
 </HubShell>

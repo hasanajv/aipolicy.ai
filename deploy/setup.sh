@@ -149,6 +149,7 @@ fi
 say "Done."
 echo "  Admin panel:  https://$API_DOMAIN/admin${ADMIN_DOMAIN:+   (or https://$ADMIN_DOMAIN)}"
 echo "  Health check: https://$API_DOMAIN/v1/health"
+echo "  Readiness:    https://$API_DOMAIN/v1/ready   (database, migrations, worker; for an uptime monitor: docs/OPERATIONS.md)"
 echo "  Sign in with the temporary password above, choose your own, then set up two-step sign-in with an authenticator app (required)."
 echo "  Save the ten recovery codes it shows in your password manager."
 echo "  Next, once: load the Intelligence Hub data and the two studies with: bash deploy/first-data.sh"

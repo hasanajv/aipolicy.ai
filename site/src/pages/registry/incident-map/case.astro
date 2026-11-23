@@ -2,8 +2,10 @@
 // AI Incident Map — one case (?id=IM-…). The title and the page title are set from the case once it has loaded.
 import IncidentShell from '../../../components/incident/IncidentShell.astro';
 import CasePage from '../../../components/incident/CasePage.jsx';
+import RelatedFromQuery from '../../../components/hub/profiles/RelatedFromQuery.jsx';   // Phase 5: confirmed cross-database links (hidden until its wording is approved)
 import T from '../../../content/incident-map.json';
 ---
 <IncidentShell title={T.case.title} lede={T.case.lede} section="cases" noindex>
   <CasePage client:load />
+  <RelatedFromQuery client:load type="im_cases" />
 </IncidentShell>

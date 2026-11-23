@@ -1,0 +1,70 @@
+---
+// Page frame of the intelligence pages (Phase 5: profiles, comparisons, time series; /intelligence-hub/profiles/…).
+// DRAFT and UNLISTED until the owner approves the wording in content/hub/intelligence.json: every page is noindex, left
+// out of the sitemap (astro.config.mjs) and linked from no page or menu outside this section. Same frame and classes as
+// the public coverage page (Hub compact header, breadcrumb, hd-panel): no new colours.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TL from '../../../content/hub/ui.json';
+import X from '../../../content/hub/intelligence.json';
+import '../../../styles/hub.css';
+import '../../../styles/hub-register.css';
+import '../../../styles/hub-records.css';
+import '../../../styles/hub-country.css';
+
+interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section: string }
+const { title, lede, pageTitle, description, section } = Astro.props;
+const C = X.common;
+const ROOT = '/intelligence-hub/profiles';
+---
+<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="services" noindex={true}>
+  <div class="hb" data-draft-page>
+    <header class="hb-head hb-head--sub" data-database="profiles">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb">
+          <a href="/intelligence-hub/">{TL.common.eyebrow}</a>
+          <span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.crumb}</span> : <a href={`${ROOT}/`}>{C.crumb}</a>}
+          <span class="hb-dev">{C.inDevelopment}</span>
+        </p>
+        <h1 class="hb-title" data-pf-title>{title}</h1>
+        {lede && <p class="hb-lede pf-lede" data-pf-lede>{lede}</p>}
+      </div>
+      <nav class="hb-nav" aria-label={C.crumb}>
+        <div class="hb-wrap hb-nav__row">
+          <ul class="hb-nav__list pf-nav">
+            {C.nav.map(([id, label]) => <li><a href={id ? `${ROOT}/${id}/` : `${ROOT}/`} aria-current={id === section ? 'page' : undefined}>{label}</a></li>)}
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <div class="hb-wrap hb-body">
+      <p class="hd-panel pf-draft" role="note" data-draft-banner><span class="hb-dev">{C.inDevelopment}</span> {C.draftBanner}</p>
+      <slot />
+    </div>
+  </div>
+</BaseLayout>
+<style is:global>
+  /* Layout only, with the Hub's existing colours. */
+  .hb .hb-head--sub .hb-lede.pf-lede { white-space: normal; overflow: visible; text-overflow: clip; display: block; -webkit-line-clamp: unset; max-height: none; }
+  .pf-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; }
+  .pf-draft { margin: 0 0 16px; font-size: 14px; }
+  .pf-prov > summary { cursor: pointer; }
+  .cv-how { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #3A3F4B; }
+  .cv-how li + li { margin-top: 6px; }
+  .pf-table td, .pf-table thead th { white-space: normal; }
+  .pf-table td.n, .pf-table thead th.n { text-align: right; }
+  .pf-table td.n { white-space: normal; }
+  .pf-table td.n .pf-sub { font-family: inherit; }
+  .pf-sub { display: block; font-size: 12.5px; color: #4A4F5C; margin-top: 2px; }
+  .pf-list { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+  .pf-bars { display: flex; align-items: flex-end; gap: 2px; height: 48px; margin: 6px 0 2px; color: #161A22; }
+  .pf-bars span { flex: 1 1 0; min-width: 2px; background: currentColor; opacity: .55; }
+  .pf-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin: 10px 0 14px; }
+  @media (max-width: 700px) {
+    .pf-table td { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .pf-table td.n { text-align: left !important; }
+    .pf-table thead { display: none; }
+    .pf-table tr { display: block; padding: 8px 0; border-bottom: 1px solid #E8E2D5; }
+    .pf-table th, .pf-table td { border-bottom: 0; padding: 2px 0; }
+    .pf-table td[data-th]::before { content: attr(data-th); font: 700 11px/1.3 'Sora', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #4A4F5C; }
+  }
+</style>

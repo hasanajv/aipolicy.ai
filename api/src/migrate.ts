@@ -30,6 +30,12 @@ export async function migrate(db: Db): Promise<string[]> {
   return applied;
 }
 
+/** M8.3 (/v1/ready): migration files in the folder that the database has not applied yet (names only, never shown publicly). */
+export async function pendingMigrations(db: Db): Promise<string[]> {
+  const done = new Set((await db.query<{ version: string }>('SELECT version FROM schema_migrations')).rows.map((r) => r.version));
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.sql') && !done.has(f)).sort();
+}
+
 /**
  * Supabase (and similar hosts) publish every table in the public schema through an automatic web API for their
  * built-in "anon" and "authenticated" roles. aipolicy never uses that API: all access goes through this server.

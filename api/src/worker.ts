@@ -111,6 +111,7 @@ import { defineJob, runRegisteredQueue, registeredJobs, ensureRegisteredTypes } 
 import { syncCatalog, type CatalogEntry } from './modules/jobs/automation.js';
 import { monthlySettings, nextScheduled } from './intel/monthly.js';
 import { weeklySettings } from './weekly/settings.js';
+import { log, redact } from './core/log.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
   /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
@@ -456,7 +457,7 @@ export async function tick(d: WorkerDeps, now = new Date()) {
   for (const [name, def] of Object.entries(JOBS)) {
     if (paused.has(name) || !def.due(now, last.get(name) ?? null)) continue;
     started.push(name);
-    void runJob(d, name).catch((e) => console.error(`[worker] ${name}:`, (e as Error).message));
+    void runJob(d, name).catch((e) => log('error', 'job failed', { job: name, error: (e as Error).name, detail: redact((e as Error).message, 200) }));
   }
   return started;
 }
@@ -480,8 +481,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     await db.close(); process.exit(1);
   }
   if (process.argv[2]) { console.log(JSON.stringify(await runJob({ ...deps, manual: true }, process.argv[2]), null, 1)); await db.close(); process.exit(0); }   // npm run job -- news
-  console.log(`aipolicy worker started; AI providers: ${deps.ai!.status().providers.filter((p) => p.configured).map((p) => p.name).join(', ') || 'none (drafting waits)'}`);
-  const loop = async () => { try { await tick(deps); } catch (e) { console.error('[worker] tick:', (e as Error).message); } };
+  log('info', 'worker started', { ai_providers: deps.ai!.status().providers.filter((p) => p.configured).map((p) => p.name).join(',') || 'none' });
+  const loop = async () => { try { await tick(deps); } catch (e) { log('error', 'worker tick failed', { error: (e as Error).name, detail: redact((e as Error).message, 200) }); } };
   await loop();
   setInterval(loop, 60_000);
 }

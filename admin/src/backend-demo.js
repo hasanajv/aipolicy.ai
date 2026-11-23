@@ -7,6 +7,7 @@ import { hubDemo, hubDash, hubPending, demoDatabases } from './demo-hub.js';
 import { incidentsDemo, incidentsSummary } from './demo-incidents.js';
 import { newsDemo } from './demo-news.js';
 import { weeklyDemo } from './demo-weekly.js';
+import { researchOutputsDemo } from './demo-research-outputs.js';
 import { demoV3, workbook } from './demo-v3.js';
 import { seedRegistry, demoRegistry } from './demo-registry.js';
 import { seedLab, demoLab, AUDIENCE as LAB_AUDIENCE, installDemoPreview } from './demo-lab.js';
@@ -313,6 +314,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (im) return im;
   const nw = newsDemo({ method, p, seg, q, body, me, can, ok, bad, log });
   if (nw) return nw;
+  const ro = researchOutputsDemo({ method, seg, q, body, me, can, ok, bad, log });   // M7.3 research outputs (sample data)
+  if (ro) return ro;
   const wk = weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, subscribers });
   if (wk) return wk;
   const hub = hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged });

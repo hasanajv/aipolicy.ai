@@ -27,6 +27,7 @@ import { LANGS, UNREVIEWED, NOT_REVIEWED, builtInInterface, isLang, langName, fl
 import { labGatesAdmin, gateState, launchRefusal, ethicsWarning } from './lab-gates.js';
 import { labLanguagesAdmin } from './lab-languages.js';
 import { interfaceStates, withInterfaces } from '../experiments/interface-store.js';
+import { EXPORT_FILES, dataFiles, packageFiles, replicationZip, sha256Hex, type PackageInput } from '../experiments/research-export.js';
 
 /** Recruitment links: each gets its own code, so you can see which channel brought respondents. */
 const SOURCES: [string, string][] = [['newsletter', 'Weekly Newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']];
@@ -960,6 +961,68 @@ export function experimentsAdmin(deps: Deps) {
     const cols = ['variable', 'q', 'name', 'type', 'prompt', 'code', 'label'];
     const lines = codebookRows(normalise(e.design), languageStatus(e).filter((l) => l.offered).map((l) => l.code)).map((r) => cols.map((k) => csvCell((r as Record<string, unknown>)[k])).join(','));
     return c.body([cols.join(','), ...lines].join('\r\n') + '\r\n', 200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-experiment-${e.slug}-codebook.csv"` });
+  });
+
+  // ------------------------------------------------------------ M7.2 research exports and replication package (admins only)
+  // Numerically coded CSV files with R, Stata and SPSS syntax (variable and value labels), a codebook and one ZIP with data,
+  // syntax, codebook, README and the protocol version (experiments/research-export.ts). Administrators only: the package is
+  // made to leave the platform. Pilot answers (?pilot=1) and free text typed by respondents (?free_text=1) are left out unless
+  // asked for. Every download is in the activity log (file, rows, options, protocol version, SHA-256) and the study's history.
+  const exportInput = async (e: any, q: (k: string) => string | undefined): Promise<PackageInput> => {
+    const gs = await gateState(db, e);
+    const amendments = (await db.query<any>(`SELECT version, at::date::text AS date, reason, changed FROM experiment_amendments WHERE experiment_id = $1 ORDER BY version, id`, [e.id])).rows;
+    return {
+      protocol: { slug: e.slug, title: e.title, scientific_title: e.scientific_title || null, status: e.status, protocol_version: e.protocol_version, fingerprint: e.prereg_hash ?? null, current_fingerprint: gs.fingerprint,
+        question: e.question, hypotheses: e.hypotheses, analysis_plan: e.analysis_plan, target_n: e.target_n, minutes: e.minutes, consent_text: e.consent_text, design: e.design,
+        amendments: amendments.map((a) => ({ version: a.version, date: a.date, reason: a.reason, changed: a.changed ?? [] })),
+        ethics: gs.currentEthics ? { decision: gs.currentEthics.decision, decided_on: gs.currentEthics.decided_on ?? null, protocol_version: e.protocol_version } : null },
+      design: normalise(e.design), rows: (await respRows(e.id)).sort(() => Math.random() - 0.5),
+      options: { pilot: q('pilot') === '1', freeText: q('free_text') === '1' }, generatedAt: new Date(),
+    };
+  };
+  const exportGuard = async (c: any) => {
+    if (c.get('staff').role !== 'admin') return { refused: c.json({ error: 'not_allowed', message: 'Research exports and replication packages are for administrators.' }, 403) };
+    const e = await load(c.req.param('id'));
+    if (!e) return { refused: c.json({ error: 'not_found' }, 404) };
+    return { e };
+  };
+  const recordExport = async (c: any, e: any, file: string, input: PackageInput, sha256: string, rows: number) => {
+    const o = input.options;
+    await audit(deps, c.get('staff'), `downloaded a research export (${file})`, e.title, { file, rows, pilot: !!o.pilot, free_text: !!o.freeText, protocol_version: e.protocol_version, sha256 });
+    await log(e.id, c.get('staff').name, 'export', `Research export ${file}: ${rows} rows; pilot ${o.pilot ? 'included' : 'left out'}; free text ${o.freeText ? 'included' : 'left out'}; protocol version ${e.protocol_version}; SHA-256 ${sha256.slice(0, 16)}…`);
+  };
+  /** What the package would hold (file names, rows, variables), for the export panel. Nothing is downloaded or logged. */
+  app.get('/:id/research-export', async (c) => {
+    const g = await exportGuard(c);
+    if (g.refused) return g.refused;
+    const input = await exportInput(g.e, (k) => c.req.query(k));
+    return c.json({ options: input.options, protocol_version: g.e.protocol_version, fingerprint: g.e.prereg_hash ?? null,
+      files: dataFiles(input.design, input.rows, input.options).map((f) => ({ file: f.file, title: f.title, rows: f.rows.length, variables: f.vars.length })),
+      pilot_rows: input.rows.filter((r) => r.pilot).length, single: EXPORT_FILES });
+  });
+  /** One file of the package on its own. */
+  app.get('/:id/research-export/:file', async (c) => {
+    const g = await exportGuard(c);
+    if (g.refused) return g.refused;
+    const name = c.req.param('file');
+    if (!(EXPORT_FILES as readonly string[]).includes(name)) return c.json({ error: 'not_found' }, 404);
+    const input = await exportInput(g.e, (k) => c.req.query(k));
+    const f = (await packageFiles(input)).find((x) => x.name === name);
+    if (!f) return c.json({ error: 'not_found', message: 'This study has no data of that kind.' }, 404);
+    const rows = dataFiles(input.design, input.rows, input.options).find((x) => x.file === name)?.rows.length ?? 0;
+    await recordExport(c, g.e, name, input, await sha256Hex(f.text), rows);
+    const type = name.endsWith('.csv') ? 'text/csv' : name.endsWith('.json') ? 'application/json' : 'text/plain';
+    return c.body(f.text, 200, { 'Content-Type': `${type}; charset=utf-8`, 'Content-Disposition': `attachment; filename="aipolicy-experiment-${g.e.slug}-${name}"` });
+  });
+  /** The replication package: data + syntax + codebook + README + protocol (with its version and fingerprint) in one ZIP. */
+  app.get('/:id/replication.zip', async (c) => {
+    const g = await exportGuard(c);
+    if (g.refused) return g.refused;
+    const input = await exportInput(g.e, (k) => c.req.query(k));
+    if (!input.rows.some((r) => input.options.pilot || !r.pilot)) return c.json({ error: 'no_respondents', message: input.rows.length ? 'Only pilot answers exist: include them to build a package.' : 'There are no responses yet.' }, 409);
+    const { zip, folder } = await replicationZip(input);
+    await recordExport(c, g.e, 'replication.zip', input, await sha256Hex(zip), dataFiles(input.design, input.rows, input.options)[0]!.rows.length);
+    return c.body(zip as unknown as ArrayBuffer, 200, { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${folder}.zip"` });
   });
 
   return app;

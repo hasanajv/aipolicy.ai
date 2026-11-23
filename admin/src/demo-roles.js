@@ -331,19 +331,19 @@ export const MATRIX = {
       "id": "analyst",
       "label": "Research Analyst",
       "brief": "Research Analyst",
-      "help": "Bias Registry cases and the Incident Map, Research Lab and research data, the independence register, sources and datasets, general enquiries."
+      "help": "Bias Registry cases and the Incident Map, Research Lab, research outputs and research data, the independence register, sources and datasets, general enquiries."
     },
     {
       "id": "editor",
       "label": "Editor",
       "brief": "Editor",
-      "help": "Law & Standards (Intelligence Hub), AIPolicy News, AIPolicy Weekly and its subscribers, Audience, sources and datasets, general enquiries."
+      "help": "Law & Standards (Intelligence Hub), AIPolicy News, AIPolicy Weekly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries."
     },
     {
       "id": "researcher",
       "label": "Researcher",
       "brief": "Researcher",
-      "help": "Research Lab studies and their data, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory."
+      "help": "Research Lab studies and their data, research outputs, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory."
     },
     {
       "id": "advisor",
@@ -402,12 +402,12 @@ export const MATRIX = {
     {
       "id": "experiments:view",
       "area": "experiments",
-      "label": "Research Lab: view"
+      "label": "Research Lab and research outputs: view"
     },
     {
       "id": "experiments:edit",
       "area": "experiments",
-      "label": "Research Lab: change"
+      "label": "Research Lab and research outputs: change"
     },
     {
       "id": "research:view",

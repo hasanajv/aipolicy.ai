@@ -15,6 +15,7 @@
 import type { Db } from '../../db.js';
 import { originOf } from '../../core/url.js';
 import { CODE_SOURCES, FAMILIES, type CodeSource } from './code-sources.js';
+import { CHECKED_LICENCES, CHECKED_BASIS } from './checked-licences.js';
 import { sameValue as same, categoryOfNews, tierOfNewsSource, ofRegisterKind, categoryOfIncidentFeed, accessOfNotIngested, collectable, OFFICIAL_CATEGORIES,
   type Category, type Connector } from './vocab.js';
 
@@ -25,6 +26,8 @@ interface Mirror {
   website: string | null; api_url: string | null; feed_url: string | null; data_url: string | null;
   languages: string[]; datasets: string[]; connector: Connector; connector_config: Record<string, unknown>; collection: 'automatic' | 'manual' | 'none';
   enabled: boolean; frequency_hours: number | null; update_frequency_stated: string | null; priority: number; licence?: string | null;
+  /** Code sources only: when the licence was checked (see code-sources.ts LICENCE_CHECKED_ON). */
+  licence_checked_on?: string | null;
   last_attempt_at: unknown; last_success_at: unknown; last_status: string | null; last_error: string | null;
   attempts_total: number; failures_total: number; native_labels: Record<string, unknown>;
   derived: { category: Category; official: boolean; authority_tier: number; authority_basis: string; access: string; access_note: string | null; trusted: boolean; terms_note?: string | null };
@@ -137,7 +140,7 @@ function fromCode(s: CodeSource, members: number): Mirror {
     last_attempt_at: null, last_success_at: null, last_status: null, last_error: null, attempts_total: 0, failures_total: 0, native_labels: {},
     derived: { category: s.category, official: s.official, authority_tier: s.tier, authority_basis: s.basis, access: s.access, access_note: s.access_note ?? null, trusted: true, terms_note: s.terms_note ?? null },
     added_by: 'code',
-    ...(s.licence !== undefined ? { licence: s.licence } : {}),
+    ...(s.licence !== undefined ? { licence: s.licence, licence_checked_on: s.licence_checked_on ?? null } : {}),
   };
 }
 
@@ -146,6 +149,7 @@ function fromCode(s: CodeSource, members: number): Mirror {
 /** Fields compared for the history (health counters change on every crawl and are not history). */
 const HISTORY_FIELDS = ['name', 'country', 'jurisdiction', 'institution', 'website', 'api_url', 'feed_url', 'data_url', 'languages', 'datasets', 'connector', 'collection', 'enabled',
   'frequency_hours', 'priority', 'licence', 'category', 'official', 'authority_tier', 'access', 'access_note', 'native_labels'] as const;
+const CODE_BASIS = 'code: code-sources.ts';
 
 async function freeId(db: Db, wanted: string, prefix: string): Promise<string> {
   const taken = async (id: string) => (await db.query('SELECT 1 FROM src_sources WHERE id = $1', [id])).rows.length > 0;
@@ -157,8 +161,33 @@ async function freeId(db: Db, wanted: string, prefix: string): Promise<string> {
 
 export interface SyncStats { created: number; updated: number; unchanged: number; missing: number; switched_off_by_access: number }
 
+/**
+ * Records the licences of checked-licences.ts in the registry: only where the registry has no licence yet or still holds
+ * the value this list wrote before (licence_basis = CHECKED_BASIS); never over a person's value or a value from elsewhere.
+ * A history line per change. Returns the number of rows changed. Idempotent.
+ */
+export async function applyCheckedLicences(db: Db): Promise<number> {
+  let n = 0;
+  for (const c of CHECKED_LICENCES) {
+    const cur = (await db.query<any>(`SELECT id, licence, licence_basis, licence_checked_on::text AS lco FROM src_sources WHERE id = $1`, [c.id])).rows[0];
+    if (!cur) continue;
+    const ours = cur.licence_basis === CHECKED_BASIS;
+    if (!ours && (cur.licence != null || cur.licence_basis === 'person')) continue;   // a person's or another origin's licence wins
+    const changes: Record<string, [unknown, unknown]> = {};
+    if ((cur.licence ?? null) !== c.licence) changes.licence = [cur.licence ?? null, c.licence];
+    if ((cur.lco ?? null) !== c.checked_on) changes.licence_checked_on = [cur.lco ?? null, c.checked_on];
+    if (cur.licence_basis !== CHECKED_BASIS) changes.licence_basis = [cur.licence_basis ?? null, CHECKED_BASIS];
+    if (!Object.keys(changes).length) continue;
+    await db.query(`UPDATE src_sources SET licence = $2, licence_checked_on = $3::date, licence_basis = $4, updated_at = now() WHERE id = $1`, [c.id, c.licence, c.checked_on, CHECKED_BASIS]);
+    await db.query(`INSERT INTO src_changes (source_id, actor, action, changes, note) VALUES ($1,'sync','licence_checked',$2::jsonb,$3)`,
+      [c.id, JSON.stringify(changes), `licence checked on ${c.checked_on}: ${c.licence ?? 'no licence stated'} (${c.ref})`]);
+    n++;
+  }
+  return n;
+}
+
 async function upsert(db: Db, m: Mirror, stats: SyncStats, prefix: string): Promise<string> {
-  const cur = (await db.query<any>(m.legacy_table === 'code' ? `SELECT * FROM src_sources WHERE id = $1 AND legacy_table = 'code'` : `SELECT * FROM src_sources WHERE legacy_table = $1 AND legacy_id = $2`,
+  const cur = (await db.query<any>(m.legacy_table === 'code' ? `SELECT *, licence_checked_on::text AS lco FROM src_sources WHERE id = $1 AND legacy_table = 'code'` : `SELECT *, licence_checked_on::text AS lco FROM src_sources WHERE legacy_table = $1 AND legacy_id = $2`,
     m.legacy_table === 'code' ? [m.legacy_id] : [m.legacy_table, m.legacy_id])).rows[0];
   const managed = !!cur?.managed_in_registry;
   const d = m.derived;
@@ -167,13 +196,19 @@ async function upsert(db: Db, m: Mirror, stats: SyncStats, prefix: string): Prom
   const enabled = m.enabled && collectable(access);
   // Observatories (M3.0) subscribe to registered sources in obs_dataset_sources: their dataset ids are added here, so
   // a source keeps listing every dataset it feeds although its collector's table knows only its own.
+  // The licence: a code source's licence (and its check date) comes from the code, unless a person set it in the registry
+  // (licence_basis 'person'), which the sync never overwrites; other origins keep the registry's value (Register: its snapshot).
+  const personLicence = cur?.licence_basis === 'person';
+  const fromCodeLicence = m.licence !== undefined && !personLicence && m.legacy_table === 'code';
+  const licence = personLicence ? cur.licence : m.licence !== undefined ? m.licence : cur?.licence ?? null;
   const subscribed: string[] = cur ? (await db.query<{ d: string[] }>(`SELECT coalesce(array_agg(dataset ORDER BY dataset), '{}') AS d FROM obs_dataset_sources WHERE source_id = $1`, [cur.id])).rows[0]!.d : [];
   const next: Record<string, unknown> = {
     name: m.name, country: m.country, jurisdiction: m.jurisdiction, institution: m.institution,
     website: m.website, api_url: m.api_url, feed_url: m.feed_url, data_url: m.data_url, languages: m.languages, datasets: [...new Set([...m.datasets, ...subscribed])],
     connector: m.connector, connector_config: m.connector_config, collection: m.collection, enabled,
     frequency_hours: m.frequency_hours, update_frequency_stated: m.update_frequency_stated, priority: m.priority,
-    licence: m.licence !== undefined ? m.licence : cur?.licence ?? null,
+    licence,
+    ...(fromCodeLicence ? { licence_checked_on: m.licence_checked_on ?? null, licence_basis: CODE_BASIS } : {}),
     category: managed ? cur.category : d.category, official: managed ? cur.official : d.official,
     authority_tier: managed ? cur.authority_tier : d.authority_tier, authority_basis: managed ? cur.authority_basis : d.authority_basis,
     access, access_note: managed ? cur.access_note : d.access_note, native_labels: m.native_labels,
@@ -185,22 +220,24 @@ async function upsert(db: Db, m: Mirror, stats: SyncStats, prefix: string): Prom
     const id = m.legacy_table === 'code' ? m.legacy_id : await freeId(db, m.legacy_id, prefix);
     await db.query(`INSERT INTO src_sources (id, name, country, jurisdiction, institution, category, official, authority_tier, authority_basis, native_labels, website, api_url, feed_url, data_url,
         languages, datasets, connector, connector_config, collection, access, access_note, licence, terms_note, frequency_hours, update_frequency_stated, priority, enabled, trusted,
-        last_attempt_at, last_success_at, last_status, last_error, attempts_total, failures_total, reliability, origin, legacy_table, legacy_id, added_by, synced_at)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14,$15,$16,$17,$18::jsonb,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39, now())`,
+        last_attempt_at, last_success_at, last_status, last_error, attempts_total, failures_total, reliability, origin, legacy_table, legacy_id, added_by, licence_checked_on, licence_basis, synced_at)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14,$15,$16,$17,$18::jsonb,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39,$40::date,$41, now())`,
       [id, next.name, next.country, next.jurisdiction, next.institution, next.category, next.official, next.authority_tier, next.authority_basis, JSON.stringify(next.native_labels),
         next.website, next.api_url, next.feed_url, next.data_url, next.languages, next.datasets, next.connector, JSON.stringify(next.connector_config), next.collection,
         next.access, next.access_note, next.licence, d.terms_note ?? null, next.frequency_hours, next.update_frequency_stated, next.priority, next.enabled, d.trusted,
         next.last_attempt_at, next.last_success_at, next.last_status, next.last_error, next.attempts_total, next.failures_total, next.reliability,
-        m.origin, m.legacy_table, m.legacy_id, m.added_by]);
+        m.origin, m.legacy_table, m.legacy_id, m.added_by, next.licence_checked_on ?? null, next.licence_basis ?? null]);
     await db.query(`INSERT INTO src_changes (source_id, actor, action, note) VALUES ($1,'sync','created',$2)`, [id, `registered from ${m.legacy_table === 'code' ? 'code' : m.legacy_table} ${m.legacy_id}`]);
     stats.created++;
     return id;
   }
   const changes: Record<string, [unknown, unknown]> = {};
   for (const f of HISTORY_FIELDS) if (!same(cur[f], next[f])) changes[f] = [cur[f] ?? null, next[f] ?? null];
+  if ('licence_checked_on' in next && (cur.lco ?? null) !== next.licence_checked_on) changes.licence_checked_on = [cur.lco ?? null, next.licence_checked_on ?? null];
+  if ('licence_basis' in next && (cur.licence_basis ?? null) !== next.licence_basis) changes.licence_basis = [cur.licence_basis ?? null, next.licence_basis ?? null];
   const reappeared = !!cur.legacy_missing_at;
   const sets = Object.keys(next);
-  await db.query(`UPDATE src_sources SET ${sets.map((k, i) => `${k} = $${i + 2}${k === 'native_labels' || k === 'connector_config' ? '::jsonb' : ''}`).join(', ')},
+  await db.query(`UPDATE src_sources SET ${sets.map((k, i) => `${k} = $${i + 2}${k === 'native_labels' || k === 'connector_config' ? '::jsonb' : k === 'licence_checked_on' ? '::date' : ''}`).join(', ')},
       legacy_missing_at = NULL, synced_at = now()${Object.keys(changes).length ? ', updated_at = now()' : ''} WHERE id = $1`,
     [cur.id, ...sets.map((k) => (k === 'native_labels' || k === 'connector_config' ? JSON.stringify(next[k]) : next[k]))]);
   if (Object.keys(changes).length || reappeared) {
@@ -214,7 +251,7 @@ async function upsert(db: Db, m: Mirror, stats: SyncStats, prefix: string): Prom
 // ------------------------------------------------------------------ the run
 
 export interface Reconciliation { table: string; legacy_rows: number; linked_rows: number; registry_rows: number; ok: boolean }
-export interface SyncResult { stats: SyncStats; reconciliation: Reconciliation[]; family_members: Record<string, number>; total: number }
+export interface SyncResult { stats: SyncStats; reconciliation: Reconciliation[]; family_members: Record<string, number>; total: number; /** rows whose licence check (checked-licences.ts) was recorded in this run */ licences_recorded: number }
 
 /** Thrown when the counts do not reconcile; the transaction is rolled back. */
 export class ReconciliationError extends Error {
@@ -252,6 +289,8 @@ export async function syncRegistry(outer: Db): Promise<SyncResult> {
       const regId = await upsert(db, fromIncidentFeed(r), stats, 'im');
       if (r.registry_id !== regId) await db.query(`UPDATE im_feeds SET registry_id = $2 WHERE id = $1`, [r.id, regId]);
     }
+    // 2b. Licences checked by an engineer for sources registered from a connector table (checked-licences.ts).
+    const licences_recorded = await applyCheckedLicences(db);
     // 3. Legacy rows that disappeared: keep the registry row, switch it off, say so once.
     for (const g of (await db.query<any>(`SELECT id, legacy_table, legacy_id FROM src_sources WHERE legacy_table IN ('news_sources','algo_sources','im_feeds') AND legacy_missing_at IS NULL`)).rows) {
       if (seen[g.legacy_table]!.has(g.legacy_id)) continue;
@@ -280,7 +319,7 @@ export async function syncRegistry(outer: Db): Promise<SyncResult> {
     }
     if (reconciliation.some((r) => !r.ok)) throw new ReconciliationError(reconciliation);
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM src_sources`)).rows[0]!.n;
-    return { stats, reconciliation, family_members, total };
+    return { stats, reconciliation, family_members, total, licences_recorded };
   });
 }
 

@@ -8,6 +8,7 @@ import { analyse, keyFindings } from '../../api/src/experiments/stats.ts';
 import { normalise, PROFILE } from '../../api/src/experiments/profile.ts';
 import { funnelScreens } from '../../api/src/experiments/funnel.ts';
 import { codebookRows } from '../../api/src/experiments/codebook.ts';
+import { EXPORT_FILES, dataFiles, packageFiles, replicationZip } from '../../api/src/experiments/research-export.ts';
 import { STUDY } from '../../api/src/experiments/studies/module-2-conjoint.ts';
 import { LANGS, UNREVIEWED, flagStale, languageStatus, localise, offeredLanguages, textItems } from '../../api/src/experiments/i18n.ts';
 const trCopy = (t) => JSON.parse(JSON.stringify(t ?? {}));
@@ -309,6 +310,29 @@ export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, e
       const rows = e.responses.flatMap((r) => games.flatMap((g) => (r.answers[g.id] ?? []).flatMap((t, i) => ['a', 'b'].map((side) => [r.code, r.condition, r.pilot ? 1 : 0, r.protocol_version ?? 1, r.language ?? 'en', g.id, i + 1, side.toUpperCase(), g.profileLabels?.[side] ?? '', t.choice === side ? 1 : 0, t.ms ?? '', (t.order ?? []).join(' '), ...attrs.map((a) => t[side][a] ?? ''), ...attrs.map((a) => (t.order ?? []).indexOf(a) + 1), 1]))));
       log('downloaded experiment choice tasks', e.title);
       return { ok: true, status: 200, blob: csv([cols, ...rows]), name: `aipolicy-experiment-${e.slug}-tasks-demo.csv` };
+    }
+    // M7.2 research exports (administrators only): the same generator as the API, on the simulated responses.
+    case 'research-export':
+    case 'replication.zip': {
+      if (!admin) return bad(403, 'not_allowed', { message: 'Research exports and replication packages are for administrators.' });
+      const input = { protocol: { slug: e.slug, title: e.title, scientific_title: e.scientific_title || null, status: e.status, protocol_version: e.protocol_version ?? 1, fingerprint: e.prereg_hash ?? null, current_fingerprint: e.prereg_hash ?? 'demo',
+          question: e.question, hypotheses: e.hypotheses, analysis_plan: e.analysis_plan, target_n: e.target_n, minutes: e.minutes, consent_text: e.consent_text, design: e.design, amendments: [], ethics: null },
+        design: d, rows: e.responses.map((r) => ({ condition: r.condition, answers: r.answers, meta: r.meta ?? {}, quality: r.quality ?? [], source: r.source ?? null, code: r.code ?? null, pilot: !!r.pilot, protocol_version: r.protocol_version ?? 1, language: r.language ?? 'en', submitted_on: r.submitted_on ?? r.day }))
+          .sort(() => Math.random() - 0.5),
+        options: { pilot: q.pilot === '1', freeText: q.free_text === '1' }, generatedAt: new Date(),
+        note: 'DEMO SAMPLE: the responses in this package are simulated by the admin demo. They are not real data.' };
+      if (seg[2] === 'replication.zip') {
+        if (!input.rows.some((r) => input.options.pilot || !r.pilot)) return bad(409, 'no_respondents', { message: input.rows.length ? 'Only pilot answers exist: include them to build a package.' : 'There are no responses yet. In the demo, launch the study to simulate some.' });
+        const { zip, folder } = await replicationZip(input);
+        log('downloaded a research export (replication.zip)', e.title);
+        return { ok: true, status: 200, blob: new Blob([zip], { type: 'application/zip' }), name: `${folder}-demo.zip` };
+      }
+      if (!seg[3]) return ok({ options: input.options, protocol_version: e.protocol_version ?? 1, fingerprint: e.prereg_hash ?? null, files: dataFiles(d, input.rows, input.options).map((f) => ({ file: f.file, title: f.title, rows: f.rows.length, variables: f.vars.length })),
+        pilot_rows: input.rows.filter((r) => r.pilot).length, single: EXPORT_FILES });
+      const f = (await packageFiles(input)).find((x) => x.name === seg[3]);
+      if (!f) return bad(404, 'not_found', { message: 'This study has no data of that kind.' });
+      log(`downloaded a research export (${seg[3]})`, e.title);
+      return { ok: true, status: 200, blob: new Blob([f.text], { type: 'text/plain' }), name: `aipolicy-experiment-${e.slug}-${seg[3]}` };
     }
     case 'codebook.csv': {
       const cols = ['variable', 'q', 'name', 'type', 'prompt', 'code', 'label'];

@@ -175,7 +175,7 @@ const EV_FIELDS = [
 ];
 const EV_SOURCE_TYPES = V({ evaluation_report: 'Evaluation, test or audit report', official_register: 'Official register or open-data record', developer_publication: 'Publication of the developer (self-report)', other: 'Other' });
 const evrec = (id, o) => rec(id, { dataset: 'evaluations', record_type: 'evo_evaluations', origin: 'seed:algorithm-register', independence: 'not_stated', report_availability: 'not_stated', ...o });
-const EV_RECORDS = [
+export const EV_RECORDS = [
   evrec('EV-0000SA01', { title: 'Sample agency — peer review of a triage model (sample)', state: 'candidate', country: 'CA', evaluation_type: 'peer_review', system_name: 'Sample triage model', report_availability: 'published', report_url: 'https://agency.example.org/peer-review.pdf',
     review_note: 'Sample: candidate from a sample register entry that links a peer review. Who reviewed, independence, version and test dates are not yet recorded: read them in the report.',
     sources: [{ url: 'https://register.example.org/entries/7', title: 'Register entry (sample)', publisher: 'Sample register', source_type: 'official_register', role: 'establishes_status', ok: null }, { url: 'https://agency.example.org/peer-review.pdf', title: 'Peer review (sample)', source_type: 'evaluation_report', role: 'supporting', ok: null }],

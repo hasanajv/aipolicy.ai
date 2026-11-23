@@ -1,6 +1,6 @@
 # Research (Arm 2): the Experiments Lab
 
-How studies are designed, approved, fielded, analysed and published. Last updated 18 Nov 2026 (M7.1: lifecycle stages, ethics-approval records and documents, configurable gates; any ISO 639-1 language with interface translations — section 2. Lab v2.3: inbox task, per-version consent, screening gates, simple allocation, server timing, embargo, AI-only benchmark; v2.2: languages, “at least” targets, Publish, admin freedom; v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
+How studies are designed, approved, fielded, analysed and published. Last updated 23 Nov 2026 (M7.2 research exports and replication package — section 4a; M7.3 research outputs in the Research area with links to Evaluation records — section 7. Earlier, 18 Nov 2026: M7.1: lifecycle stages, ethics-approval records and documents, configurable gates; any ISO 639-1 language with interface translations — section 2. Lab v2.3: inbox task, per-version consent, screening gates, simple allocation, server timing, embargo, AI-only benchmark; v2.2: languages, “at least” targets, Publish, admin freedom; v2.1: study files, explicit consent choice, launch plan and checklist, upcoming studies, drop-off, AMCE, task-level export). The prepared Module 2 study: `docs/STUDY-MODULE-2.md`.
 
 ## 1. Formats
 
@@ -292,6 +292,39 @@ Break down by any core-profile question; *leave out flagged responses*, *include
 labels, long-format sheets for choice games and card decks, summary with CIs, codebook, change log) and CSV for SPSS / R /
 Stata (multi-choice as 0/1, rankings and grids as one column each, quality flags, `pilot`, `protocol_version`), a task-level CSV for choice games (`tasks.csv`: one row per profile per task) and the codebook as CSV.
 
+## 4a. Research exports and the replication package (M7.2, 23 Nov 2026)
+
+Administrators only (`staff.role === 'admin'`: Administrator, Super Administrator); analysts and researchers keep the
+existing exports above. Generated text, no binary dependency: `api/src/experiments/research-export.ts` (data files, syntax,
+codebook, README) and `api/src/core/zip.ts` (a stored ZIP writer); the admin demo uses the same code.
+
+| File | What it holds |
+| --- | --- |
+| `respondents.csv` | one row per respondent: the columns of `responses.csv`, **numerically coded** (categorical answers 1…n in the design's order, multi-choice 0/1, flags 0/1, `version` 1…n), names valid in R, Stata (≤ 32 characters) and SPSS |
+| `choice_tasks.csv` | choice games: one row per profile per task (as `tasks.csv`), feature levels coded 1…n |
+| `cases.csv` | inbox task: one row per respondent and case (as `vignettes.csv`, respondents only), coded |
+| `codebook.csv` | per variable and value: file, name, the name in the other exports, type, label, value, value label, original code, question and its text |
+| `load.R` | base R: reads each CSV with fixed column types, variable labels (`attr(, "label")`), factors where every value is labelled, `attr(, "labels")` for scale ends |
+| `load.do` | Stata 14+: `import delimited` with `stringcols`/`numericcols`, `label variable`, `label define`/`label values`, `save` .dta (labels in compound quotes, `$` and backquotes escaped) |
+| `load.sps` | SPSS: `GET DATA` with formats, `VARIABLE LABELS`, `VALUE LABELS`, `SAVE OUTFILE` .sav |
+| `README.txt` | study, status, protocol version and fingerprint (and whether amended since), ethics decision for the current version, generated date, contents, what the data are, anonymity, consent note, how to load |
+| `protocol.json` | the protocol (question, hypotheses, analysis plan, target, minutes, consent text, full design), version, pre-registered and current fingerprint, amendments (version, date, reason, what changed — no names) |
+| `SHA256SUMS.txt` | the SHA-256 of every other file |
+
+- **Routes** (`/admin/api/experiments`, capability `experiments:*`, then administrators only inside — 403 for others):
+  `GET /:id/research-export` (what the package would hold; logs nothing), `GET /:id/research-export/:file` (one of the files
+  above), `GET /:id/replication.zip` (all of them in one folder `aipolicy-<slug>-replication-v<version>-<date>`; 409 without
+  respondents). Options `?pilot=1` (include pilot answers, marked) and `?free_text=1` (include free text typed by respondents).
+- **Confidentiality and consent:** the same rules as the other exports (random respondent codes, months only, time in bands,
+  rows shuffled; people who did not agree left no data) plus, by default, **no pilot answers and no free text** (short and long
+  answers, the inbox task's written reasons), no AI-only benchmark rows, no staff names, no ethics documents, no preview links.
+  The README tells the reader to share the package only as the consent text (in `protocol.json`) and the ethics approval allow.
+- **Recorded:** every download (single file or package) in the activity log — action "downloaded a research export (<file>)",
+  detail: file, rows, pilot, free text, protocol version, SHA-256 of what was sent — and in the study's history (`export`).
+- **Admin:** study → Results → *Research exports and replication package* (administrators): two options and the buttons.
+- Not included yet: long-format files for card decks and best–worst sets (still in the Excel export); labels in languages
+  other than the source language. Tests: `api/test/research-exports.test.ts`.
+
 ## 5. Public pages (website and app)
 
 | Page | Shows |
@@ -321,3 +354,27 @@ Subscribers: `POST /v1/subscriptions/study-invites {token}` switches off study i
 Tests: `api/test/lab.test.ts` (every format including the mixed study, quality flags, quotas, auto-close, preview, protocol,
 publishing, statistics, soft launch → amendment → full launch with four-eyes, pilot data, announcements, invitations)
 `api/test/arms.test.ts` (lifecycle, four-eyes approval) and `api/test/study.test.ts` (the Module 2 study file, import, randomisation, logic, refusal, plan/upcoming, checklist, drop-off, exports, AMCE).
+
+## 7. Research outputs in the Research area (M7.3, 23 Nov 2026)
+
+Research outputs (publications, working papers, datasets, events …; `research_outputs`, migrations 022/027) moved from the
+AIPolicy Weekly area to **Research → Research outputs** (admin `#/research-outputs`; the old `#/newsletter/research` opens it).
+API `/admin/api/research-outputs` (`admin/research-outputs.ts`; route row `^/research-outputs` → `experiments:view` /
+`experiments:edit`): **administrators, Research Analysts and Researchers**; editors no longer (the Weekly still draws on the
+outputs classified for it, `weekly/collect.ts`, unchanged). The old `/admin/api/newsletter/research-outputs` routes are
+gone. Unchanged rules: everything starts Internal; only administrators classify Public / Public with approval (now also when
+creating an output), publish to and remove from the public Research library; the scan blocks personal or internal details.
+The universal admin search shows research outputs to holders of `experiments:view` and links to the new page.
+
+**Links to Evaluation observatory records** (migration 161, `research_output_links`): an output can be linked to records of the
+AI System Evaluation & Audit Observatory (`obs_records.dataset = 'evaluations'`, enforced by a trigger) with a relation
+(discusses, cites, evaluates the same system, replicates or re-tests it, uses its data).
+
+- **Proposed** by a person (`POST /:id/links {record_id, relation, note}`, records found with `GET /evaluation-records?q=`)
+  or by the **fixed rule** (`POST /:id/links/suggest`: an evaluation record that cites the output's own address — host without
+  www, no fragment or trailing slash — or its DOI among its sources; no AI; rejected and archived records are never proposed).
+- **Confirmed or rejected by a person** (`POST /:id/links/:lid/confirm|reject`, a reason is required to reject), recorded with
+  name and date; `reopen` puts a decision back to proposed. Every step is in the activity log.
+- Internal only: no public page, API or export shows the links (no public copy change). Showing confirmed links on the record
+  and library pages is a later step that needs approved wording.
+- Tests: `api/test/research-exports.test.ts` ("research outputs in the Research area"), `api/test/research-library.test.ts`.

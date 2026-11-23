@@ -1,0 +1,12 @@
+---
+// DRAFT, unlisted (Phase 5 intelligence layer; docs/INTELLIGENCE.md): noindex, out of the sitemap, not linked from any page
+// or menu outside /intelligence-hub/profiles/. Wording: content/hub/intelligence.json, awaiting the owner's approval.
+import ProfilesShell from '../../../components/hub/profiles/ProfilesShell.astro';
+import Page from '../../../components/hub/profiles/JurisdictionProfile.jsx';
+import X from '../../../content/hub/intelligence.json';
+const T: any = X.country;
+const title = T.title ?? T.titleFallback;
+---
+<ProfilesShell title={title} lede={T.title ? T.lede : T.description} pageTitle={T.title ? T.pageTitle : undefined} description={T.description} section="country">
+  <Page client:load />
+</ProfilesShell>

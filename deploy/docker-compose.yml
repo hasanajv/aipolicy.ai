@@ -3,10 +3,16 @@
 # Set up with: bash deploy/setup.sh     Update with: bash deploy/update.sh
 # Settings live in deploy/.env (written by setup.sh, never committed).
 name: aipolicy
+# M8.3: the API and worker write one JSON line per request / event (docs/OPERATIONS.md §2). Docker keeps them with
+# rotation, so the logs cannot fill the disk: at most 5 files of 20 MB per service (`docker compose logs api`).
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "5" }
 services:
   api:
     build: { context: .., dockerfile: api/Dockerfile }
     restart: unless-stopped
+    logging: *logging
     env_file: .env
     environment: { HUB_STORAGE_DIR: /app/storage }
     volumes: [hub_storage:/app/storage]   # Intelligence Hub files: monthly archive, verification evidence (same volume as the worker)
@@ -21,6 +27,7 @@ services:
   worker:   # news, Intelligence Hub crawler, AI drafting, Weekly Newsletter (nothing publishes without approval)
     build: { context: .., dockerfile: api/Dockerfile }
     restart: unless-stopped
+    logging: *logging
     command: ["node", "dist/worker.js"]
     env_file: .env
     environment: { HUB_STORAGE_DIR: /app/storage }
@@ -30,6 +37,7 @@ services:
   caddy:    # HTTPS for the API domain (and the optional admin domain); certificates renew by themselves
     image: caddy:2.8
     restart: unless-stopped
+    logging: *logging
     ports: ["80:80", "443:443", "443:443/udp"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
@@ -40,6 +48,7 @@ services:
             # and the Intelligence Hub files (kept 7 days). Copy both off the server as well: deploy/README.md, Backups.
     image: postgres:17
     restart: unless-stopped
+    logging: *logging
     env_file: .env
     volumes:
       - backups:/backups

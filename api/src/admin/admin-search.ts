@@ -51,13 +51,13 @@ export type ScopeId = keyof typeof SCOPES;
 
 /** Capability needed for each type of the public index. */
 const TYPE_CAP: Record<string, Capability> = { record: 'hub:view', institution: 'hub:view', country: 'hub:view', algorithm: 'hub:view', incident: 'incidents:view',
-  news: 'news:view', newsletter: 'newsletter:view', research: 'newsletter:view', ...Object.fromEntries(OBSERVATORY_DEFS.map((d) => [d.dataset, `${d.area}:view` as Capability])) };
+  news: 'news:view', newsletter: 'newsletter:view', research: 'experiments:view', ...Object.fromEntries(OBSERVATORY_DEFS.map((d) => [d.dataset, `${d.area}:view` as Capability])) };
 const TYPE_LABEL: Record<string, string> = { record: 'Law & Standards record', institution: 'Institution', country: 'Country', algorithm: 'Algorithm Register entry', incident: 'Incident Map case',
   news: 'News article', newsletter: 'Weekly edition', research: 'Research output', ...Object.fromEntries(OBSERVATORY_DEFS.map((d) => [d.dataset, d.label])) };
 const SLUG = new Map(OBSERVATORY_DEFS.map((d) => [d.dataset, d.slug]));
 /** Where the admin opens a published document. */
 const adminLink = (t: string, id: string) => ({ record: `#/hub/records/${id}`, institution: '#/hub/directory', country: `#/hub/countries?c=${id}`, algorithm: '#/hub/register',
-  incident: `#/incident-map/case/${id}`, news: `#/aipolicy-news/articles/${id}`, newsletter: '#/newsletter', research: '#/newsletter/research' } as Record<string, string>)[t]
+  incident: `#/incident-map/case/${id}`, news: `#/aipolicy-news/articles/${id}`, newsletter: '#/newsletter', research: '#/research-outputs' } as Record<string, string>)[t]
   ?? (SLUG.has(t) ? `#/observatory/${SLUG.get(t)}/record/${id}` : '#/');
 
 export interface Hit { scope: ScopeId; type: string; type_label: string; id: string; title: string; detail: string | null; state: string | null; dataset: string | null; link: string; date: string | null }

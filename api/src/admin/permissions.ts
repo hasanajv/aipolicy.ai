@@ -29,9 +29,9 @@ export const ROLES: readonly Role[] = ['super_admin', 'admin', 'analyst', 'edito
 export const ROLE_INFO: Record<Role, { label: string; brief: string; help: string }> = {
   super_admin: { label: 'Super Administrator', brief: 'Super Administrator', help: 'Everything an Administrator can do, plus the system owner’s tools: assigning roles, write-only secrets, restricted settings, other Super Administrators’ accounts, every staff session, anchoring the activity log.' },
   admin: { label: 'Administrator', brief: 'Administrator', help: 'Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings).' },
-  analyst: { label: 'Research Analyst', brief: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab and research data, the independence register, sources and datasets, general enquiries.' },
-  editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), AIPolicy News, AIPolicy Weekly and its subscribers, Audience, sources and datasets, general enquiries.' },
-  researcher: { label: 'Researcher', brief: 'Researcher', help: 'Research Lab studies and their data, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory.' },
+  analyst: { label: 'Research Analyst', brief: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab, research outputs and research data, the independence register, sources and datasets, general enquiries.' },
+  editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), AIPolicy News, AIPolicy Weekly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
+  researcher: { label: 'Researcher', brief: 'Researcher', help: 'Research Lab studies and their data, research outputs, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory.' },
   advisor: { label: 'Advisor', brief: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
   reviewer: { label: 'Read-only reviewer', brief: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, Weekly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries.' },
 };
@@ -43,7 +43,7 @@ export type Area = (typeof AREA_KEYS)[number];
 
 export const AREA_LABEL: Record<Area, string> = {
   dashboard: 'Home and the review list', audience: 'Audience', reports: 'Bias Registry cases (decrypted text, messages, coding)', incidents: 'AI Incident Map',
-  experiments: 'Research Lab', research: 'Registry research exports (k-anonymous)', firewall: 'Independence register (firewall)', hub: 'Law & Standards, Algorithm Register (Intelligence Hub)',
+  experiments: 'Research Lab and research outputs', research: 'Registry research exports (k-anonymous)', firewall: 'Independence register (firewall)', hub: 'Law & Standards, Algorithm Register (Intelligence Hub)',
   news: 'AIPolicy News', advisory: 'Advisory engagements', enquiries: 'Contact enquiries', newsletter: 'AIPolicy Weekly editions', subscribers: 'Weekly subscribers (e-mail addresses)',
   datasets: 'Dataset metadata and data quality', observatories: 'Observatories (Enforcement & Litigation, …)', sources: 'Source registry, entities, evidence',
   coverage: 'Coverage matrix and population report (M4.11)',
@@ -113,6 +113,7 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/search(\/|$)/, rw('dashboard')],                  // M6.5 universal admin search: scopes filtered by capability inside; saving a search = dashboard:edit
   [/^\/review(\/|$)/, rw('dashboard')],                 // M1.12 review list, M6.2 decisions: filtered to the person's areas inside; decide/assign/defer/sync = edit, then the dataset's own route decides
   [/^\/experiments(\/|$)/, rw('experiments')],
+  [/^\/research-outputs(\/|$)/, rw('experiments')],   // M7.3 research outputs and their links to Evaluation records (moved from the Weekly area)
   [/^\/intel(\/|$)/, rw('hub')],                        // Law & Standards, verification, law review, monthly run, Algorithm Register
   [/^\/incidents(\/|$)/, rw('incidents')],              // AI Incident Map
   [/^\/assignees$/, { read: 'reports:view', write: 'reports:edit' }],

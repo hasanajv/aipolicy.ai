@@ -22,6 +22,7 @@ import { incidentsAdmin } from './incidents.js';
 import { advisoryAdmin } from './advisory.js';
 import { newsAdmin } from './news.js';
 import { weeklyAdmin } from './weekly.js';
+import { researchOutputsAdmin } from './research-outputs.js';
 import { automationAdmin } from './automation.js';
 import { jobsAdmin, jobsAttention } from './jobs.js';
 import { audienceAdmin } from './audience.js';
@@ -149,6 +150,10 @@ export function adminApi(deps: Deps) {
   app.use('/experiments/*', requireArea('experiments'));
   app.use('/experiments', requireArea('experiments'));
   app.route('/experiments', experimentsAdmin(deps));
+  // M7.3 research outputs (moved from the Weekly area): the Research Lab's people (experiments area: admins, analysts, researchers).
+  app.use('/research-outputs/*', requireArea('experiments'));
+  app.use('/research-outputs', requireArea('experiments'));
+  app.route('/research-outputs', researchOutputsAdmin(deps));
   app.use('/intel/*', requireArea('hub'));
   app.route('/intel/monthly', intelMonthlyAdmin(deps));   // monthly run and archive (same hub guard as above)
   app.route('/intel/register', algorithmsAdmin(deps));   // the Hub's second database, the Global Algorithm Register (same hub guard)

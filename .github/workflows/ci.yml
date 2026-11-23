@@ -1,5 +1,7 @@
 # Checks every push and pull request: the API compiles and its tests pass (against an in-memory Postgres),
 # the admin panel builds, and the website and app build (which also fails if internal/ material reaches them).
+# M8.9: no credential in the repository (secret scan of the tracked files) and no known high or critical
+# vulnerability in the production dependencies of the API, the admin panel and the website (npm audit).
 name: CI
 on:
   push:
@@ -12,6 +14,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node api/scripts/check-secrets.mjs
+
   api:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -22,6 +33,7 @@ jobs:
         with: { node-version: 22, cache: npm, cache-dependency-path: api/package-lock.json }
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run check:boundaries
       - run: npm test
       - run: npm audit --omit=dev --audit-level=high
 
@@ -34,6 +46,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: admin/package-lock.json }
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
       - run: npm run build:demo
 
@@ -46,5 +59,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: site/package-lock.json }
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
       - run: npm run build:app

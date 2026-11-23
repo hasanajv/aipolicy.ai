@@ -152,8 +152,10 @@ export async function listSources(db: Db, q: ListQuery) {
 }
 
 export async function getSource(db: Db, id: string) {
-  const r = (await db.query<any>(`SELECT * FROM src_sources WHERE id = $1`, [id])).rows[0];
+  const r = (await db.query<any>(`SELECT *, licence_checked_on::text AS licence_checked_on_text FROM src_sources WHERE id = $1`, [id])).rows[0];
   if (!r) return null;
+  r.licence_checked_on = r.licence_checked_on_text ?? null;
+  delete r.licence_checked_on_text;
   const changes = (await db.query<any>(`SELECT id, at, actor, action, changes, note FROM src_changes WHERE source_id = $1 ORDER BY at DESC, id DESC LIMIT 100`, [id])).rows.map((c) => ({ ...c, at: iso(c.at) }));
   const attempts = (await db.query<any>(`SELECT id, kind, started_at, finished_at, ok, url, http_status, error_class, message, content_type, bytes, ms, actor FROM src_attempts WHERE source_id = $1 ORDER BY started_at DESC, id DESC LIMIT 30`, [id]))
     .rows.map((a) => ({ ...a, started_at: iso(a.started_at), finished_at: iso(a.finished_at) }));
@@ -266,6 +268,8 @@ export async function editSource(outer: Db, id: string, edit: SourceEdit, actor:
     if (!Object.keys(changes).length) return {};
     const next: Record<string, unknown> = Object.fromEntries(Object.entries(changes).map(([k, [, v]]) => [k, v]));
     if ('authority_tier' in next) next.authority_basis = 'manual';
+    // A licence set by a person is theirs: the sync never overwrites it (licence_basis 'person'; docs/SOURCE-REGISTRY.md §11).
+    if ('licence' in next) { next.licence_basis = 'person'; next.licence_checked_on = new Date().toISOString().slice(0, 10); }
     // The data-access rule: a source that may not be collected is switched off, here and in its connector table.
     const access = (next.access ?? cur.access) as string;
     if (!collectable(access) && cur.enabled) { next.enabled = false; changes.enabled = [true, false]; }
@@ -349,14 +353,15 @@ export async function createSource(outer: Db, d: SourceCreate, actor: { name: st
     }
     await db.query(`INSERT INTO src_sources (id, name, country, jurisdiction, institution, category, official, authority_tier, authority_basis, website, api_url, feed_url, data_url, languages, datasets,
         connector, collection, access, access_note, licence, terms_note, robots_policy, rate_limit_per_min, auth_secret_name, frequency_hours, priority, enabled, trusted, owner, notes,
-        origin, legacy_table, legacy_id, managed_in_registry, added_by, synced_at)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,true,$34,$35)`,
+        origin, legacy_table, legacy_id, managed_in_registry, added_by, synced_at, licence_basis, licence_checked_on)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,true,$34,$35,$36,$37::date)`,
       [id, d.name, d.country ?? null, d.jurisdiction ?? d.country ?? null, d.institution ?? null, d.category, d.official ?? OFFICIAL_CATEGORIES.includes(d.category), tier,
         d.authority_tier ? 'manual' : `category:${d.category}`, d.website ?? null, d.api_url ?? null, d.feed_url ?? null, d.data_url ?? null, d.languages ?? [], d.datasets,
         d.connector, newsTarget || imTarget || (collectable(access) && configurableMethods().includes(d.connector)) ? 'automatic' : d.connector === 'manual' ? 'manual' : 'none', access,
         d.access_note ?? (access === 'not_collected_paid' ? 'not collected: paid access' : null), d.licence ?? null, d.terms_note ?? null, d.robots_policy ?? null,
         d.rate_limit_per_min ?? null, d.auth_secret_name ?? null, d.frequency_hours ?? null, d.priority ?? 5, enabled, d.trusted ?? true, d.owner ?? null, d.notes ?? null,
-        origin, origin === 'registry' ? null : origin, legacy, actor.name, legacy ? new Date().toISOString() : null]);
+        origin, origin === 'registry' ? null : origin, legacy, actor.name, legacy ? new Date().toISOString() : null,
+        d.licence ? 'person' : null, d.licence ? new Date().toISOString().slice(0, 10) : null]);
     if (legacy) await db.query(`UPDATE ${origin} SET registry_id = $1 WHERE id = $1`, [id]);
     if (d.connector_config || d.raw_storage) await db.query(`UPDATE src_sources SET connector_config = coalesce($2::jsonb, connector_config), raw_storage = coalesce($3, raw_storage) WHERE id = $1`,
       [id, d.connector_config ? JSON.stringify(d.connector_config) : null, d.raw_storage ?? null]);

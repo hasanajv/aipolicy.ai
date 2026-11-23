@@ -74,7 +74,7 @@ route × role sweep and `requirePermission` are as planned.)
 | Audience | ✓ | ✓ | — | ✓ | — | — | — |
 | Bias Registry cases | ✓ | ✓ | ✓ | — | — | — | — |
 | AI Incident Map | ✓ | ✓ | ✓ | — | — | — | view |
-| Research Lab | ✓ | ✓ | ✓ | — | ✓ | — | — |
+| Research Lab and research outputs (M7.3; research exports and replication packages: administrators) | ✓ | ✓ | ✓ | — | ✓ | — | — |
 | Registry research exports | ✓ | ✓ | ✓ | — | — | — | — |
 | Independence register | ✓ | ✓ | ✓ | — | ✓ | — | — |
 | Law & Standards, Algorithm Register | ✓ | ✓ | — | ✓ | — | — | view |

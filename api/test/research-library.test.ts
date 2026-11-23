@@ -7,7 +7,7 @@ const W = { 'x-admin-request': '1' };
 
 async function staff(ctx: any, role: string) {
   const email = `${role}@x.org`;
-  await ctx.db.query(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,$3,$4,false)`, [email, role === 'admin' ? 'Ada Admin' : 'Eddie Editor', role, await hashSecret('correct horse battery')]);
+  await ctx.db.query(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,$3,$4,false)`, [email, role === 'admin' ? 'Ada Admin' : role === 'researcher' ? 'Rae Researcher' : 'Eddie Editor', role, await hashSecret('correct horse battery')]);
   const res = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email, password: 'correct horse battery' }) });
   const cookie = (res.headers.get('set-cookie') ?? '').split(';')[0]!;
   return (method: string, path: string, body?: unknown) => ctx.app.request('/admin/api' + path, { method, headers: { 'content-type': 'application/json', cookie, ...W }, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -120,36 +120,41 @@ describe('Research library: public API', () => {
 });
 
 describe('Research library: admin publish flow', () => {
-  it('lets an editor fill the fields but only an admin publish; publishing sets the slug and published_at', async () => {
+  it('lets a researcher fill the fields but only an admin publish; publishing sets the slug and published_at', async () => {
     const ctx = await setup();
     const { rec } = await seed(ctx);
-    const editor = await staff(ctx, 'editor'), admin = await staff(ctx, 'admin');
-    const created = await editor('POST', '/newsletter/research-outputs', { kind: 'report', title: 'Fairness in Lending: a First Look!', status: 'published', peer_review: 'not_peer_reviewed', abstract: 'An abstract.', doi: '10.5555/abc.42',
+    // M7.3 (23 Nov 2026): research outputs moved from the Weekly area to Research. Editors no longer manage them; the old
+    // Weekly address is gone. The researcher below takes the place the editor had.
+    const eddie = await staff(ctx, 'editor'), editor = await staff(ctx, 'researcher'), admin = await staff(ctx, 'admin');
+    expect((await eddie('GET', '/research-outputs')).status).toBe(403);
+    expect((await eddie('POST', '/research-outputs', { kind: 'report', title: 'Not allowed here' })).status).toBe(403);
+    expect((await admin('GET', '/newsletter/research-outputs')).status).toBe(404);
+    const created = await editor('POST', '/research-outputs', { kind: 'report', title: 'Fairness in Lending: a First Look!', status: 'published', peer_review: 'not_peer_reviewed', abstract: 'An abstract.', doi: '10.5555/abc.42',
       publisher: 'Example Press', countries: ['DE'], topics: ['Lending', 'credit'], related_record_ids: [rec], ai_summary: true, summary: 'Drafted summary.', updated_note: null });
     expect(created.status).toBe(201);
     const { id } = await created.json() as any;
-    expect((await editor('PUT', `/newsletter/research-outputs/${id}`, { doi: 'not-a-doi' })).status).toBe(400);
-    expect((await editor('PUT', `/newsletter/research-outputs/${id}`, { related_record_ids: ['00000000-0000-4000-8000-000000000000'] })).status).toBe(400);
-    expect((await editor('PUT', `/newsletter/research-outputs/${id}`, { updated_note: 'Corrected a figure.', countries: ['DE', 'AT'] })).status).toBe(200);
+    expect((await editor('PUT', `/research-outputs/${id}`, { doi: 'not-a-doi' })).status).toBe(400);
+    expect((await editor('PUT', `/research-outputs/${id}`, { related_record_ids: ['00000000-0000-4000-8000-000000000000'] })).status).toBe(400);
+    expect((await editor('PUT', `/research-outputs/${id}`, { updated_note: 'Corrected a figure.', countries: ['DE', 'AT'] })).status).toBe(200);
 
     // Not signed in, and not an admin.
-    expect((await ctx.app.request(`/admin/api/newsletter/research-outputs/${id}/publish`, { method: 'POST', headers: { 'content-type': 'application/json', ...W } })).status).toBe(401);
-    expect((await editor('POST', `/newsletter/research-outputs/${id}/publish`)).status).toBe(403);
-    expect((await editor('POST', `/newsletter/research-outputs/${id}/unpublish`)).status).toBe(403);
+    expect((await ctx.app.request(`/admin/api/research-outputs/${id}/publish`, { method: 'POST', headers: { 'content-type': 'application/json', ...W } })).status).toBe(401);
+    expect((await editor('POST', `/research-outputs/${id}/publish`)).status).toBe(403);
+    expect((await editor('POST', `/research-outputs/${id}/unpublish`)).status).toBe(403);
     // Still Internal: even an admin cannot publish it.
-    const refused = await admin('POST', `/newsletter/research-outputs/${id}/publish`);
+    const refused = await admin('POST', `/research-outputs/${id}/publish`);
     expect(refused.status).toBe(409);
     expect((await refused.json() as any).error).toBe('not_public');
-    expect((await editor('PUT', `/newsletter/research-outputs/${id}`, { classification: 'public' })).status).toBe(403);
-    expect((await admin('PUT', `/newsletter/research-outputs/${id}`, { classification: 'public', status: 'in_progress' })).status).toBe(200);
-    expect((await (await admin('POST', `/newsletter/research-outputs/${id}/publish`)).json() as any).error).toBe('not_ready');
-    await admin('PUT', `/newsletter/research-outputs/${id}`, { status: 'published', summary: 'Write to jane.doe@example.org for the data.' });
-    expect((await (await admin('POST', `/newsletter/research-outputs/${id}/publish`)).json() as any).error).toBe('scan');
-    await admin('PUT', `/newsletter/research-outputs/${id}`, { summary: 'Drafted summary.' });
+    expect((await editor('PUT', `/research-outputs/${id}`, { classification: 'public' })).status).toBe(403);
+    expect((await admin('PUT', `/research-outputs/${id}`, { classification: 'public', status: 'in_progress' })).status).toBe(200);
+    expect((await (await admin('POST', `/research-outputs/${id}/publish`)).json() as any).error).toBe('not_ready');
+    await admin('PUT', `/research-outputs/${id}`, { status: 'published', summary: 'Write to jane.doe@example.org for the data.' });
+    expect((await (await admin('POST', `/research-outputs/${id}/publish`)).json() as any).error).toBe('scan');
+    await admin('PUT', `/research-outputs/${id}`, { summary: 'Drafted summary.' });
     expect((await ctx.call('GET', '/v1/research/outputs?topic=lending')).status).toBe(200);
     expect(((await (await ctx.call('GET', '/v1/research/outputs?topic=lending')).json()) as any).total).toBe(0);
 
-    const ok = await admin('POST', `/newsletter/research-outputs/${id}/publish`);
+    const ok = await admin('POST', `/research-outputs/${id}/publish`);
     expect(ok.status).toBe(200);
     expect(await ok.json()).toMatchObject({ slug: 'fairness-in-lending-a-first-look', path: '/research/output/?slug=fairness-in-lending-a-first-look' });
     const row = (await ctx.db.query<any>(`SELECT slug, published_at, reviewed_by, reviewed_at, topics, countries FROM research_outputs WHERE id = $1`, [id])).rows[0];
@@ -159,19 +164,19 @@ describe('Research library: admin publish flow', () => {
     expect(pub.output).toMatchObject({ doi: '10.5555/abc.42', publisher: 'Example Press', summaryIsAiAssisted: true, correctionNote: 'Corrected a figure.' });
     expect(pub.relatedRecords.map((r: any) => r.id)).toEqual([rec]);
     expect(JSON.stringify(pub)).not.toContain('Ada Admin');
-    const listed = ((await (await admin('GET', '/newsletter/research-outputs')).json()) as any).items.find((i: any) => i.id === id);
+    const listed = ((await (await admin('GET', '/research-outputs')).json()) as any).items.find((i: any) => i.id === id);
     expect(listed).toMatchObject({ live: true, slug: 'fairness-in-lending-a-first-look' });
 
     // A second output with the same title gets its own slug.
-    const twin = await (await admin('POST', '/newsletter/research-outputs', { kind: 'report', title: 'Fairness in lending: a first look', status: 'completed', classification: 'public' })).json() as any;
-    expect((await (await admin('POST', `/newsletter/research-outputs/${twin.id}/publish`)).json() as any).slug).toBe('fairness-in-lending-a-first-look-2');
+    const twin = await (await admin('POST', '/research-outputs', { kind: 'report', title: 'Fairness in lending: a first look', status: 'completed', classification: 'public' })).json() as any;
+    expect((await (await admin('POST', `/research-outputs/${twin.id}/publish`)).json() as any).slug).toBe('fairness-in-lending-a-first-look-2');
 
     // Reclassifying hides it at once; unpublishing keeps the slug for a later return.
-    await admin('PUT', `/newsletter/research-outputs/${id}`, { classification: 'internal' });
+    await admin('PUT', `/research-outputs/${id}`, { classification: 'internal' });
     expect((await ctx.call('GET', '/v1/research/outputs/fairness-in-lending-a-first-look')).status).toBe(404);
-    await admin('PUT', `/newsletter/research-outputs/${id}`, { classification: 'public' });
+    await admin('PUT', `/research-outputs/${id}`, { classification: 'public' });
     expect((await ctx.call('GET', '/v1/research/outputs/fairness-in-lending-a-first-look')).status).toBe(200);
-    expect((await admin('POST', `/newsletter/research-outputs/${id}/unpublish`)).status).toBe(200);
+    expect((await admin('POST', `/research-outputs/${id}/unpublish`)).status).toBe(200);
     expect((await ctx.call('GET', '/v1/research/outputs/fairness-in-lending-a-first-look')).status).toBe(404);
     expect((await ctx.db.query<any>(`SELECT slug, published_at FROM research_outputs WHERE id = $1`, [id])).rows[0]).toEqual({ slug: 'fairness-in-lending-a-first-look', published_at: null });
 
