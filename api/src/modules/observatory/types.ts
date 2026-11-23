@@ -41,6 +41,10 @@ export interface FieldDef {
   entity?: { role: string; types: string[]; nameField: string };
   /** In the CSV and Excel export (default: when public). */
   export?: boolean;
+  /** A text quoted from a third-party source whose terms may not allow reproduction (e.g. CC BY-ND, "all rights
+   *  reserved"): CSV, Excel and JSON exports carry at most this many characters of it — a short quotation, cut at a word
+   *  and marked "…" — and the field's own source address is exported beside it. Unset: exported in full. */
+  exportQuote?: number;
 }
 
 export interface CheckItem { id: string; ok: boolean; text: string; hint?: string; warn?: boolean; blocking?: boolean }

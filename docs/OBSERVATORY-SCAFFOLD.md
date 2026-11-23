@@ -110,6 +110,10 @@ entity ids never returned), `GET /methodology` (rules, limitations, licence, cit
 `Link: rel="license"` header) — both behind the reader-account gate (`account/downloads.ts`, downloads logged in
 `reader_downloads` with the dataset id). A dataset whose `ds_datasets.status` is not `in_development` answers 404 on
 every route (the rollback of every M3.x milestone).
+A field marked `exportQuote: <n>` (a text quoted from a third-party source whose terms may not allow reproduction) is
+exported (CSV, Excel, JSON) only as a short quotation of at most n characters, cut at a word and marked "…"
+(`shortQuote`); its own source address is exported beside it. Used by the Accountability & Remedy Observatory (300, since
+23 Nov 2026); unset everywhere else (exported in full).
 
 ## 7. Shared layers, extended additively
 

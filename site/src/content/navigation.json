@@ -59,6 +59,7 @@
       { "label": "AI Impact Assessment Registry", "href": "/impact-assessments/", "dataset": "impact-assessments" },
       { "label": "AI System Evaluation & Audit Observatory", "href": "/evaluations/", "dataset": "evaluations" },
       { "label": "Standards Implementation Tracker", "href": "/standards-implementation/", "dataset": "standards-implementation" },
+      { "label": "AI Accountability & Remedy Observatory", "href": "/accountability/", "dataset": "accountability" },
       { "label": "Coverage by jurisdiction", "href": "/intelligence-hub/coverage/" }
     ]
   },

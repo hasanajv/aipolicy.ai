@@ -1,10 +1,10 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.24 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the Standards Implementation Tracker, the AI System Evaluation & Audit Observatory, the AI Impact Assessment Registry, the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, indexed; migration 141). Changelog v1.13.6. The texts are the drafts unchanged; only the draft banner was removed and the panel labels and the shared label of the source licence on record pages added. The standing note (not legal advice) stays on every page.",
+  "panel": { "tag": "R", "kicker": "Database · In development", "figures": { "records": "Records published", "countries": "Countries" } },
   "common": {
     "titleSuffix": "AI Accountability & Remedy Observatory — aipolicy",
     "name": "AI Accountability & Remedy Observatory",
     "inDevelopment": "In development",
-    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
     "devNote": "The observatory is in development. It lists only records that a person has checked against their sources and published. It is not a complete list.",
     "methodologyLink": "How the observatory is built",
     "standingNote": "This observatory describes mechanisms as their sources state them. It is not legal advice and does not say what anyone is entitled to or should do. A right in law is not evidence that it is available or effective in practice. For a specific situation, the official body named on the record is the place to ask.",
@@ -44,7 +44,7 @@
     "practiceHead": "Practical availability",
     "contentsHead": "As the sources state it",
     "contents": { "eligibility": "Who may use it", "procedure": "Procedure", "time_limits": "Time limits", "costs": "Costs", "human_review": "Human review", "appeal": "Appeal rights", "remedies": "Remedies and possible outcomes", "languages": "Languages", "accessibility": "Accessibility" },
-    "sources": "Sources", "official": "Primary source", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
+    "sources": "Sources", "official": "Primary source", "licence": "Licence of the source content", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
     "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
   },
   "methodology": {

@@ -1,4 +1,4 @@
-# AI Accountability & Remedy Observatory (dataset 9; M3.21–M3.24)
+# AI Accountability & Remedy Observatory (dataset 9; M3.21–M3.24; listed, migration 141)
 
 ## In plain words (for the owner)
 
@@ -31,7 +31,8 @@ Five rules are built into the code, the screens and the database:
   Enforcement records and to Incident Map cases.
 
 **Nothing is public without a person.** Every candidate is checked, completed and published by a person. AI is off and not
-used: candidates are selected by written rules. The pages are built but **unlisted with DRAFT wording** (§7).
+used: candidates are selected by written rules. The pages are **listed since 23 Nov 2026** (migration 141, §7), with the
+wording approved by the owner's instruction of 18 Nov 2026, evening.
 
 ## 1. Record structure (brief §4.9)
 
@@ -161,36 +162,75 @@ Proposed only, never confirmed automatically, stored on the mechanism:
 One signal proposes nothing; more than 20 targets of one kind = ambiguous, nothing proposed. A link is never evidence that
 the mechanism was used in that case. Public pages show only confirmed links to public records.
 
-## 7. Public explorer and API — unlisted, DRAFT wording
+## 7. Public explorer and API — listed since 23 Nov 2026 (migration 141)
 
 API `/v1/accountability` (scaffold §6): list with filters and facets (kind, institution and its kind, legal basis, formal
 status, practical availability, sectors, time limits / costs / languages / accessibility stated, evidence of use, country,
-year), detail with labels and definitions, meta, methodology (`wording: "draft"`), changes, CSV / Excel / JSON behind the
-reader-account gate. `ds_datasets.public = false`: not listed by `/v1/datasets`.
+year), detail with labels and definitions, meta, methodology (`wording: "approved"`), changes, CSV / Excel / JSON behind the
+reader-account gate.
 
-Pages `/accountability/`, `/accountability/methodology/`, `/accountability/record/?id=AM-…`: `noindex`, excluded from the
-sitemap (`astro.config.mjs`, `accountability`), no link from the navigation, the Explore menu or the Hub. Each page carries
-the draft banner and the standing note. **Draft wording for the owner's approval** (`site/src/content/accountability.json`):
+Listed under the owner's instruction of 18 Nov 2026, evening (`docs/architecture/DECISIONS.md`, "Procurement decisions",
+item 1: observatory databases listed on the website like the others, with downloads), exactly as the Standards
+Implementation Tracker was (`docs/STANDARDS-IMPLEMENTATION.md` §7, migration 136); Changelog v1.13.6. The draft texts in
+`site/src/content/accountability.json` are approved unchanged, apart from what listing needs: the draft banner
+(`common.draftBanner`) removed, the panel labels added (`panel`: tag "R" — A, B, M, E, P, I, V and S are taken —,
+"Database · In development", "Records published", "Countries") and the shared record-page label "Licence of the source
+content" (`record.licence`). The download line and the "Use the data" labels were already the other databases'. The
+**standing note** ("This observatory describes mechanisms as their sources state them. It is not legal advice …") stays in
+the header of every page (explorer, methodology, record), directly under the lede, and again under the explorer's table.
 
-- name "AI Accountability & Remedy Observatory"; lede "Ways to obtain an explanation, a human review, to complain, appeal or
-  seek a remedy when AI or automated systems are used — per country and institution, with the legal basis and the
-  practical availability each shown with its own source.";
-- description (for `/v1/datasets` when listed) "Rights to explanation and human review, complaint routes to data protection
-  authorities, ombuds and equality bodies, appeals, judicial remedies and transparency obligations, each with its legal
-  basis and its practical availability as the sources state them. In development.";
-- **standing note** "This observatory describes mechanisms as their sources state them. It is not legal advice and does
-  not say what anyone is entitled to or should do. A right in law is not evidence that it is available or effective in
-  practice. For a specific situation, the official body named on the record is the place to ask.";
-- explorer note, record note "A right in law is not evidence that it is available or effective in practice. The legal
-  basis and the practical availability are shown separately, each with its own source.";
-- empty state "No mechanism has been published yet. Records appear here once a person has checked them against their
-  sources."; dev note; the ten methodology sections (What it is; A right in law is not a remedy in practice; Only what the
-  sources state; Evidence of use with its period; Not legal advice; Related records; Where the records come from; How a
-  record is checked; What it is not; Licence and citation); the API's seven methodology rules and three limitations
-  (`definition.ts`).
+The approved texts (verbatim): name "AI Accountability & Remedy Observatory"; lede "Ways to obtain an explanation, a human
+review, to complain, appeal or seek a remedy when AI or automated systems are used — per country and institution, with the
+legal basis and the practical availability each shown with its own source."; description (`/v1/datasets`) "Rights to
+explanation and human review, complaint routes to data protection authorities, ombuds and equality bodies, appeals, judicial
+remedies and transparency obligations, each with its legal basis and its practical availability as the sources state them.
+In development."; standing note "This observatory describes mechanisms as their sources state them. It is not legal advice
+and does not say what anyone is entitled to or should do. A right in law is not evidence that it is available or effective
+in practice. For a specific situation, the official body named on the record is the place to ask."; record note "A right in
+law is not evidence that it is available or effective in practice. The legal basis and the practical availability are shown
+separately, each with its own source."; empty state "No mechanism has been published yet. Records appear here once a person
+has checked them against their sources."; the ten methodology sections; the API's seven methodology rules and three
+limitations (`definition.ts`).
 
-Listing (when the owner approves): a migration in 141–144 setting `public = true` and the description/coverage verbatim,
-`wording: 'approved'`, Hub panel, Explore entry, sitemap, Changelog entry — as migration 130 did for Evaluations.
+- **Pages:** `/accountability/` (explorer) and `/accountability/methodology/` indexed and in the sitemap;
+  `/accountability/record/?id=AM-…` stays `noindex` and out of the sitemap (`astro.config.mjs` excludes
+  `accountability/record` only), like every record page. Hub breadcrumb ("Intelligence Hub / AI Accountability & Remedy
+  Observatory", `AccountabilityShell.astro` `section`).
+- **Intelligence Hub entrance** (website and app): panel "R" after the Standards panel (`HubEntrance.jsx`
+  `ObservatoryPanels`, same `Panel`, decorative ledger motif with its own pattern), "Records published" and "Countries" read
+  live from `/v1/accountability/meta` (published records only). **Explore menu** (header, mobile menu;
+  `content/navigation.json` `exploreMenu`) and the app's More → Explore group (`content/app.json`, existing icon "chat")
+  list it after the Standards Implementation Tracker.
+- **Downloads** ("Use the data", `components/observatory/UseData.jsx`): CSV, Excel and JSON of the published records with
+  the current filters, through `DownloadLink` (free reader account, ticket, `reader_downloads`); two licence columns per
+  record (aipolicy's work CC BY 4.0; the source content's own licence from the source registry — "the source's own terms"
+  where the registry records no licence, "licence not stated by the publisher" where it says so). The record page now shows
+  each source's licence.
+- **What the exports carry (licence check, 23 Nov 2026).** Several institution pages are not openly licensed: CNIL texts
+  CC BY-ND 4.0 FR; ODPC Kenya and PHSO "all rights reserved"; BfDI ©; Autoriteit Persoonsgegevens copyright with own-use
+  conditions; Garante and Nationale ombudsman no licence stated (§3). The records store, besides our own words (title,
+  summary, classifications, codes, dates, numbers, names of institutions and laws) and source addresses: the legal-basis
+  text (`legal_basis_text`, quoted from the official text of a law, which must be its source — on the copy the 11 AI Act and
+  GDPR provisions from the Publications Office, EU reuse, 215–1,338 characters), the practical availability as the source
+  states it (`practical_text`; on the copy only "Official page titled “…”." — the page title, 39–122 characters), the nine
+  content texts and the evidence-of-use text (`*_text`, `use_text`; empty on the copy, entered by a person later, up to
+  4,000 / 2,000 characters), and per source a quotation (`obs_sources.quote`; on the copy 11, the EU provisions, up to 1,000
+  characters). Exports therefore: carry our own fields and the legal-basis text in full; carry `practical_text`, the nine
+  content texts and `use_text` only as a **short quotation of at most 300 characters** (`EXPORT_QUOTE`; cut at a word and
+  marked "…", scaffold option `FieldDef.exportQuote`, `modules/observatory/public.ts` `shortQuote`), each with its own
+  source address column (`practical_source`, `<item>_source`, `use_source`) and the record page address; never carry the
+  sources' quotations, titles or the internal fields (`selection_basis`, review note). Tested in
+  `test/accountability.test.ts` (CSV, JSON and Excel). The record page shows the stated texts in full, as quotations next to
+  their source and its licence; a person entering a text from a non-open page keeps it to the passage needed (open point
+  for the owner: a length limit at entry as well).
+- **API and dataset list:** migration 141 sets `ds_datasets.public = true` (listed by `/v1/datasets`, position 150: after
+  enforcement, before standards-implementation), replaces the internal "Planned (brief §4.9)…" description by
+  `explorer.description` and sets the coverage to `common.devNote` (both verbatim; `test/datasets.test.ts`); name and
+  citation unchanged. Only a row still carrying the earlier values is changed. The limitation of migration 042 ("A right in
+  law is not necessarily accessible in practice: formal rights, documented procedures and observed implementation are
+  distinguished.") is unchanged and is now public with the dataset, as 136 left the tracker's.
+- **Sources:** `/v1/sources` lists a source only for datasets with `public = true` (`docs/SOURCE-REGISTRY.md` §6); the
+  observatory's 17 linked sources are listed from now on.
 
 ## 8. Status on a copy of the preview database (23 Nov 2026)
 
@@ -214,8 +254,10 @@ sources-sync 16 created (8 of them this observatory's, 8 the Standards tracker's
 
 ## 9. Rollback
 
-`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'accountability'`: every public route answers 404;
-records stay internal. Dropping the trigger `acc_never_advises` restores plain writes to `obs_records`.
+`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'accountability'` (a planned dataset may not be
+public): every public route answers 404; records stay internal. To unlist the pages as well, remove the Hub panel, the
+Explore entries (`content/navigation.json` `exploreMenu`, `content/app.json`) and exclude `accountability` from the sitemap
+again. Dropping the trigger `acc_never_advises` restores plain writes to `obs_records`.
 
 ## 10. Deferred
 
@@ -225,5 +267,5 @@ equality bodies of other EU states from Equinet's members list; national ombuds 
 Europe Framework Convention (Art. 14–15) and the Law Enforcement Directive (Art. 11) — the first refused automated access,
 the second is not yet in the written list; national implementing laws for GDPR Art. 22 (exceptions); per-sector
 mechanisms (e.g. credit, employment) once a person has read the laws; watching the complaint pages for changes with the
-change-detection engine (M4.8); public profiles per country (Phase 5); listing the pages (owner's approval of the DRAFT
-wording, §7).
+change-detection engine (M4.8); public profiles per country (Phase 5); a length limit for texts quoted from non-open
+pages at entry (exports already carry them only as short quotations, §7).

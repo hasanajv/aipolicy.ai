@@ -1,4 +1,4 @@
-// AI Accountability & Remedy Observatory — one record (DRAFT page, unlisted). /accountability/record/?id=AM-…, published only.
+// AI Accountability & Remedy Observatory — one record (listed, migration 141; the page itself noindex). /accountability/record/?id=AM-…, published only.
 // The mechanism and its institution; the LEGAL BASIS (the formal right: instrument, provision, its text quoted, status) and
 // the PRACTICAL AVAILABILITY (a procedure documented by the institution, or evidence of use with its period) in two separate
 // sections, each with its own source; the items as the sources state them (or "not stated"); sources, related records
@@ -50,7 +50,7 @@ export default function AccountabilityRecord() {
         {KEYS.map((k) => <div><dt>{R.contents[k]}</dt><dd>{r[`${k}_status`] === 'stated' ? <><blockquote>{r[`${k}_text`]}</blockquote><Link u={r[`${k}_source`]} /></> : C.notStated}</dd></div>)}
       </dl>
       <h3>{R.sources}</h3>
-      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}
+      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}{s.licence && <span data-licence>{` · ${R.licence}: ${s.licence}`}</span>}
         {s.quote && <blockquote>{s.quote}</blockquote>}</li>)}</ol>
       {r.events.length > 0 && <><h3>{R.steps}</h3><ul>{r.events.map((e) => <li>{e.date ?? '—'} · {e.type_label}: {e.description}</li>)}</ul></>}
       {r.related.length > 0 && <><h3>{R.related}</h3><ul>{r.related.map((x) => <li>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</li>)}</ul></>}

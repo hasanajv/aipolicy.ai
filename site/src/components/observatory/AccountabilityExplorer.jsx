@@ -1,4 +1,4 @@
-// AI Accountability & Remedy Observatory — explorer (DRAFT page, unlisted). Reads /v1/accountability/records (published only):
+// AI Accountability & Remedy Observatory — explorer (listed, owner 18 Nov 2026, evening; migration 141). Reads /v1/accountability/records (published only):
 // search, filters (kind of mechanism, kind of institution, legal basis, practical availability, country), facets with counts,
 // pagination. Every row shows the legal basis and the practical availability as two separate columns; the standing note says
 // that this is not legal advice and that a right in law is not evidence of practice.

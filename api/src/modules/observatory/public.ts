@@ -146,6 +146,15 @@ export const exportFields = (d: ObservatoryDef) => publicFields(d).filter((f) =>
 /** The licence of a source's content as the registry records it (owner decision of 18 Nov 2026: third-party content
  *  keeps its source's terms; a publisher that states none is shown as such, never as open). SQL over `src` (src_sources). */
 export const SOURCE_LICENCE_SQL = `coalesce(src.licence, CASE WHEN src.terms_note ILIKE 'Licence not stated by the publisher%' OR src.terms_note ILIKE 'No licence stated%' THEN 'licence not stated by the publisher' END, 'the source''s own terms')`;
+/** A short quotation of a third-party text for exports (FieldDef.exportQuote): at most `max` characters, cut at the last
+ *  word boundary and marked with "…"; shorter texts unchanged. */
+export function shortQuote(v: unknown, max: number): string | null {
+  if (v == null || v === '') return null;
+  const s = String(v).replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 2), at = cut.search(/\s\S*$/);
+  return `${(at > max / 2 ? cut.slice(0, at) : cut).replace(/[\s,;:.–—-]+$/, '')} …`;
+}
 export async function exportRows(db: Db, d: ObservatoryDef, where: string, params: unknown[], recordUrl: (id: string) => string | null = () => null, ownLicence: string | null = null) {
   if (!where.includes(PUB)) throw new Error('exportRows: the published condition is missing');
   const rows = (await db.query<any>(`SELECT o.*, x.*, (SELECT count(*)::int FROM obs_sources s WHERE s.record_id = o.id) AS sources_count,
@@ -156,7 +165,7 @@ export async function exportRows(db: Db, d: ObservatoryDef, where: string, param
   // Per record, two licences: aipolicy's own work (CC BY 4.0) and the content of its sources (their own terms).
   const head = ['id', 'title', 'summary', 'country', 'date', ...fields.map((f) => f.name), 'sources_count', 'official_source_url', 'licence', 'source_licence', 'published_at', 'updated_at', 'url'];
   const labels = ['Identifier', 'Title', 'Summary', 'Country', 'Date', ...fields.map((f) => f.label), 'Number of sources', 'Official source', 'Licence of aipolicy\'s work', 'Licence of the source content', 'Published', 'Last updated', 'Record page'];
-  const data = rows.map((r) => [r.id, r.title, r.summary, r.country, r.date_key, ...fields.map((f) => (f.kind === 'enum' ? labelOf(f.vocab, r[f.name]) : Array.isArray(r[f.name]) ? r[f.name].join('; ') : f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : r[f.name] ?? null)),
+  const data = rows.map((r) => [r.id, r.title, r.summary, r.country, r.date_key, ...fields.map((f) => (f.kind === 'enum' ? labelOf(f.vocab, r[f.name]) : Array.isArray(r[f.name]) ? r[f.name].join('; ') : f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : f.exportQuote ? shortQuote(r[f.name], f.exportQuote) : r[f.name] ?? null)),
     r.sources_count, r.official_source_url, ownLicence, r.source_licence ?? null, iso(r.first_published_at)?.slice(0, 10) ?? null, iso(r.public_updated_at ?? r.published_at)?.slice(0, 10) ?? null, recordUrl(r.id)]);
   return { head, labels, data };
 }

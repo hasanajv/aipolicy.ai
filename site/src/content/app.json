@@ -107,6 +107,11 @@
             "layers"
           ],
           [
+            "AI Accountability & Remedy Observatory",
+            "/accountability/",
+            "chat"
+          ],
+          [
             "Coverage by jurisdiction",
             "/intelligence-hub/coverage/",
             "table"

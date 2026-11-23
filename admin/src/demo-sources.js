@@ -60,7 +60,7 @@ const DS = [
   ['procurement', 6, 'AI Procurement & Vendor Database', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
   ['evaluations', 7, 'AI System Evaluation & Audit Observatory', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
   ['enforcement', 8, 'AI Regulatory Enforcement & Litigation Tracker', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
-  ['accountability', 9, 'AI Accountability & Remedy Observatory', 'observatory', 'planned', false, null, null, null],
+  ['accountability', 9, 'AI Accountability & Remedy Observatory', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
   ['governance-implementation', 10, 'AI Governance Implementation Observatory', 'observatory', 'planned', false, null, null, null],
   ['standards-implementation', 11, 'Standards Implementation Tracker', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
 ].map(([id, number, name, kind, status, pub, records, frequency, methodology_url]) => ({ id, number, name, short_name: null, kind, status, public: pub, aggregate_only: id === 'bias-registry',

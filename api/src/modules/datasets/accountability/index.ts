@@ -6,7 +6,7 @@ import { seedFromInstitutionPages, seedFromLawRecords } from './seed.js';
 import { seedFromLegalTexts } from './legal-text.js';
 import { proposeAllLinks } from './links.js';
 
-export { ACCOUNTABILITY, TYPE, PRACTICAL, LEGAL_BASIS, CONTENTS, ADVICE, EFFECT_WORDS, standingNote } from './definition.js';
+export { ACCOUNTABILITY, TYPE, PRACTICAL, LEGAL_BASIS, CONTENTS, ADVICE, EFFECT_WORDS, standingNote, EXPORT_QUOTE } from './definition.js';
 export { ACCOUNTABILITY_SOURCES, INSTITUTION_PAGES, LEGAL_PROVISIONS, cellarUrl, linkAccountabilitySources } from './sources.js';
 export { seedFromInstitutionPages, seedFromLawRecords, kindsNamed, LAW_RULES } from './seed.js';
 export { seedFromLegalTexts, parseArticles, provisionText, CELLAR_SOURCE } from './legal-text.js';

@@ -161,6 +161,24 @@ proposes nothing) and to the register entry, confirmed only by a person; the col
 only the Official Journal link, the act not fetched, nothing but what the page states, one act never twice under two
 addresses; the publication rule, the 400 messages in words, public API, reader-gated export, unlisted dataset, rollback.
 
+## AI Governance Implementation Observatory (M3.25–M3.27; 23 Nov 2026)
+
+`test/governance-implementation.test.ts` (8 tests): the draft codebook (41 indicators, every field, all 14 dimensions and three
+layers, idempotent seed, versions); the database rules (composite indicators refused — score, index, rank, composite —, a
+value without source or evidence, a value or 0 in a missing-data state, "no evidence found" without the search, "not
+applicable" without the reason, confirmation without a person, a derivation stating absence, a value not of the indicator's
+type, approval without a person; no `gov_*` table or column for scores); the researcher's approval (methodology reference
+required, version checked, approved entry frozen, a change makes a new draft version and detaches the derivation, decisions
+append-only, incomplete entries refused); the derivation from published data only (unpublished and not-AI-specific records
+ignored, registers listed but not held ignored, hidden entries not counted, never "no", idempotent, withdrawn when the data
+changes); the public rule (proposals, drafts and changed versions never public; not-collected default; missing states with
+null values; no staff names); **no aggregate**: every key of every public response, with confirmed values, an approved
+methodology and the gate on, holds no score/rank/index/composite/aggregate key, jurisdictions are listed by name, and the
+responses do not change when scoring is "enabled"; rollback 404; the admin workflow and permissions (editors work, only
+researchers and the Super Administrator decide, admins and editors 403 on approval, advisors 403, messages in words,
+activity log). Shared expectations updated: `datasets.test.ts` (no planned dataset; governance unlisted; the planned-not-public
+check puts it back to planned), `sources.test.ts` (status in development).
+
 ## AI Impact Assessment Registry (M3.9–M3.12; 18 Nov 2026)
 
 `test/impact-assessments.test.ts` (8 tests): the rules in the database (`ia_*` constraints and the trigger

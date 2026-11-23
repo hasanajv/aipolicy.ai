@@ -3,7 +3,8 @@
 // practical availability separate, each with its own source; the practical source is never the legal text); eligibility,
 // time limits, costs, outcomes only as stated; evidence of use only with its source and period; never legal advice (our own
 // words never address the reader or say what a person is entitled to or should do) — in code and in the database (migration
-// 140). Nothing is public without a person; the pages are unlisted (DRAFT wording). Candidates come from official institution
+// 140). Nothing is public without a person; the pages are listed with approved wording (migration 141); downloads carry texts quoted
+// from third-party pages only as short quotations. Candidates come from official institution
 // pages, the Law & Standards Database and official legal texts by written rules (no AI). No network: the legal texts are
 // trimmed real copies of the official texts (EU reuse, Decision 2011/833/EU) served by a fake fetcher.
 import fs from 'node:fs';
@@ -12,7 +13,7 @@ import { setup, staffCaller } from './helpers.js';
 import type { Db } from '../src/db.js';
 import {
   ACCOUNTABILITY, prepareAccountability, parseArticles, provisionText, kindsNamed, instrumentOfUrl, instrumentsNamed, bareName, namesIn, linkAccountabilitySources,
-  INSTITUTION_PAGES, LEGAL_PROVISIONS, cellarUrl, proposeAllLinks, standingNote,
+  INSTITUTION_PAGES, LEGAL_PROVISIONS, cellarUrl, proposeAllLinks, standingNote, EXPORT_QUOTE,
 } from '../src/modules/datasets/accountability/index.js';
 import { EVALUATIONS } from '../src/modules/datasets/evaluations/index.js';
 import { ENFORCEMENT } from '../src/modules/datasets/enforcement/index.js';
@@ -268,10 +269,13 @@ describe('written rules (no AI): the official legal text, the Law & Standards su
   });
 });
 
-describe('the publication rule and the public API (unlisted, DRAFT wording)', () => {
-  it('a system cannot publish; a person publishes from review; the public API states the rules; not listed; exports behind the reader gate; rollback', async () => {
+describe('the publication rule and the public API (listed by migration 141)', () => {
+  it('a system cannot publish; a person publishes from review; the public API states the rules; listed; exports behind the reader gate with two licences and short quotations; rollback', async () => {
     const ctx = await setup();
-    const r = await createRecord(ctx.db, ACCOUNTABILITY, { key: 'test:pub', fields: COMPLETE, sources: SOURCES }, SYSTEM);
+    // A long passage quoted from the institution's page (whose terms may be CC BY-ND or "all rights reserved") and a long provision of the law.
+    const PAGE_TEXT = `The authority decides within 13 weeks (sample). ${'The page goes on to describe each step of the procedure in its own words (sample). '.repeat(8)}`.trim();
+    const LAW_TEXT = `A data subject may lodge a complaint with the authority (sample). ${'The provision continues with its conditions (sample). '.repeat(8)}`.trim();
+    const r = await createRecord(ctx.db, ACCOUNTABILITY, { key: 'test:pub', fields: { ...COMPLETE, time_limits_text: PAGE_TEXT, legal_basis_text: LAW_TEXT }, sources: SOURCES }, SYSTEM);
     await expect(publishRecord(ctx.db, ACCOUNTABILITY, r.id, SYSTEM)).rejects.toMatchObject({ code: 'person_required' });
     await expect(ctx.db.query(`UPDATE obs_records SET state = 'published', published_at = now() WHERE id = $1`, [r.id])).rejects.toThrow(/obs_published_by_a_person/);
     const analyst = await staffCaller(ctx, 'analyst');
@@ -297,14 +301,34 @@ describe('the publication rule and the public API (unlisted, DRAFT wording)', ()
     expect(list.total).toBe(1);
     expect(list.facets.mechanism_type.find((x: any) => x.code === 'administrative_complaint').n).toBe(1);
     expect((await ctx.call('GET', '/v1/accountability/records?practical_status=works')).status).toBe(400);
-    expect(((await (await ctx.call('GET', '/v1/accountability/meta')).json()) as any).wording).toBe('draft');
+    expect(((await (await ctx.call('GET', '/v1/accountability/meta')).json()) as any).wording).toBe('approved');   // owner's instruction of 18 Nov 2026, evening
     const m = JSON.stringify(await (await ctx.call('GET', '/v1/accountability/methodology')).json());
     expect(m).toMatch(/is not evidence that it is available or effective in practice/);
     expect(m).toMatch(/it is not legal advice/);
-    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).not.toContain('accountability');   // unlisted
+    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).toContain('accountability');   // listed (migration 141)
     expect((await ctx.callAnon('GET', '/v1/accountability/export.csv')).status).toBe(401);
-    expect(await (await ctx.call('GET', '/v1/accountability/export.csv')).text()).toContain(r.id);
-    expect((await ctx.db.query(`SELECT 1 FROM reader_downloads WHERE database = 'accountability'`)).rows.length).toBe(1);
+    const csv = await (await ctx.call('GET', '/v1/accountability/export.csv')).text();
+    expect(csv).toContain(r.id);
+    expect(csv).not.toContain(PAGE_TEXT);   // never the page's text beyond a short quotation
+    const json = await (await ctx.call('GET', '/v1/accountability/export.json')).json() as any;   // licence and citation on top, two licences per record
+    expect(json.licence).toBeTruthy();
+    expect(json.fields.map((f: any) => f.label)).toEqual(expect.arrayContaining(["Licence of aipolicy's work", 'Licence of the source content']));
+    const row = json.records.find((x: any) => x.id === r.id);
+    expect(row).toHaveProperty('source_licence');
+    expect(row.time_limits_text.length).toBeLessThanOrEqual(EXPORT_QUOTE);   // a short quotation …
+    expect(row.time_limits_text.endsWith(' …')).toBe(true);
+    expect(PAGE_TEXT.startsWith(row.time_limits_text.slice(0, -2))).toBe(true);   // … of the source's own words, cut at a word
+    expect(row.time_limits_source).toBe(PAGE);   // with the address of its source
+    expect(row.practical_text).toBe(COMPLETE.practical_text);   // a short text is exported unchanged
+    expect(row.use_text).toBe(COMPLETE.use_text);
+    expect(row.legal_basis_text).toBe(LAW_TEXT);   // the provision of the law, quoted from the official text, in full
+    expect(row.summary).toBe(COMPLETE.summary);   // our own words, in full
+    expect(row).not.toHaveProperty('selection_basis');
+    expect(row).not.toHaveProperty('review_note');
+    const xlsx = await ctx.call('GET', '/v1/accountability/export.xlsx');
+    expect(xlsx.status).toBe(200);
+    expect(Buffer.from(await xlsx.arrayBuffer()).includes(Buffer.from(PAGE_TEXT.slice(0, 400)))).toBe(false);
+    expect((await ctx.db.query(`SELECT 1 FROM reader_downloads WHERE database = 'accountability'`)).rows.length).toBe(3);
     expect((await ctx.db.query(`SELECT doc_id FROM search_documents WHERE doc_type = 'accountability'`)).rows).toEqual([{ doc_id: r.id }]);
     expect((await syncSearch(ctx.db)).reconciliation.every((x) => x.ok)).toBe(true);
     await ctx.db.query(`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'accountability'`);   // the rollback switch

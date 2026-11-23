@@ -52,8 +52,8 @@ every entry); quotations and official texts remain their authors'; OECD descript
 | `impact-assessments` | 5 | in development | yes since migration 125 | published `obs_records` (records, countries) |
 | `evaluations` | 7 | in development | yes since migration 130 | published `obs_records` (records, countries) |
 | `standards-implementation` | 11 | in development (migration 135) | yes since migration 136 | published `obs_records` (records, countries) |
-| `accountability` | 9 | in development (migration 140) | no (pages unlisted, DRAFT wording) | published `obs_records` (records, countries) |
-| `governance-implementation` | 10 | planned | never while planned | none |
+| `accountability` | 9 | in development (migration 140) | yes since migration 141 | published `obs_records` (records, countries) |
+| `governance-implementation` | 10 | in development (migration 145) | no (pages unlisted, DRAFT wording) | `gov_public_observations` (observations confirmed by a person for approved indicators, jurisdictions) and approved indicators; never a score |
 
 `ds_snapshots` (reproducible public snapshots) exists and is empty until M8.5.
 
@@ -188,4 +188,35 @@ internal description is still the "Planned (brief §4.9)…" text: it is replace
 is listed. Counts are read live from published `obs_records`. Rollback: status back to `planned` → every
 `/v1/accountability` route 404. One observatory (governance implementation) remains `planned`; the "a planned dataset may
 not be public" test now uses it.
+
+## AI Accountability & Remedy Observatory listed (23 Nov 2026, migration 141)
+
+The same owner's instruction (18 Nov 2026, evening), applied to `accountability` exactly as migration 136 did for the
+Standards Implementation Tracker: `public = true` (status stays `in_development`), so `GET /v1/datasets` lists ten datasets
+(ordered by position: incident-map, bias-registry, law-and-standards, algorithm-register, impact-assessments, procurement,
+evaluations, enforcement, accountability — position 150 —, standards-implementation). The internal "Planned (brief §4.9)…"
+description is replaced by the page's approved text, verbatim (`explorer.description` → description, `common.devNote` →
+coverage; `test/datasets.test.ts`); name and citation (migration 140) were already the page's. Only a row still carrying the
+earlier values is changed. Exports carry the two licence columns; texts quoted from institution pages, guidance and reports
+(`practical_text`, the nine content texts, `use_text`) are exported only as short quotations of at most 300 characters with
+their source address (scaffold option `FieldDef.exportQuote`; `docs/ACCOUNTABILITY-REMEDY.md` §7). Rollback:
+`status = 'planned', public = false`. The Explore menu and the app's Explore group list it after the Standards
+Implementation Tracker; `UNLISTED` in `test/datasets.test.ts` now holds only `governance-implementation`. Its 17 linked
+sources are now listed by `/v1/sources`.
+
+## AI Governance Implementation Observatory (23 Nov 2026, migration 145)
+
+`governance-implementation` (dataset 10) moved from `planned` to `in_development`, still `public = false` (not listed by
+`/v1/datasets`; pages unlisted until the owner approves their DRAFT wording, `docs/GOVERNANCE-IMPLEMENTATION.md` §7).
+It is not a record observatory on the shared scaffold: its unit is an **observation** of one indicator for one jurisdiction
+and period (`record_unit = 'observation'`), defined by a researcher-controlled codebook (`gov_indicators`). Licence CC BY 4.0
+for aipolicy's own work (the codebook and the coding; laws, official pages and reports cited as evidence keep their own
+terms), citation template, `update_frequency = 'irregular'`, page `/governance-implementation/`, methodology
+`/governance-implementation/codebook/`, API `/v1/governance-implementation` (JSON only; no bulk downloads yet). Counts
+(`liveFacts`, `publishing/datasets.ts`): approved indicators, public observations, jurisdictions with a public observation —
+read live from the view `gov_public_observations`. **No composite score, index or ranking** is counted, stored or returned.
+The coverage matrix (`modules/coverage/compute.ts`) counts its observations per jurisdiction (proposals = candidates,
+confirmed = extracted, public = published). Rollback: status back to `planned` → every `/v1/governance-implementation`
+route 404 and the public view returns nothing. No observatory remains `planned`; the "a planned dataset may not be public"
+test now puts this one back to `planned` first.
 

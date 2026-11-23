@@ -54,8 +54,10 @@ effective role `'admin'`) changed meaning.
 - `AREAS` in `admin/auth.ts` is **derived** (roles holding `<area>:view`); the existing per-area guards
   (`requireArea`), the menu and modules that read it keep working as a second line.
 
-Capabilities are `<area>:view` and `<area>:edit` for each area, plus three special ones: `team:assign_roles`,
-`config:restricted`, `config:secrets`.
+Capabilities are `<area>:view` and `<area>:edit` for each area, plus four special ones: `team:assign_roles`,
+`config:restricted`, `config:secrets` and (since M3.25, 23 Nov 2026) `observatories:approve_indicators` — the approval of
+Governance Implementation indicators, held by the Researcher and the Super Administrator (`docs/GOVERNANCE-IMPLEMENTATION.md` §5).
+The configuration centre gained `governance.scoring_enabled` (Super Administrator, default off; it computes nothing).
 
 Why a table in code and not in the database: the rights are reviewed and tested with the code, and nobody can grant a
 role more rights with a database write that bypasses the activity log. Who holds which role is data

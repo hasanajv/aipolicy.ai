@@ -6,15 +6,16 @@ import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
 
 // Migration 110 (owner's instruction of 18 Nov 2026, evening): the Enforcement & Litigation Tracker and the Procurement & Vendor
-// Database are listed like the existing databases; migrations 125, 130 and 136 list the Impact Assessment Registry, the
-// Evaluation & Audit Observatory and the Standards Implementation Tracker in the same way (ordered by position:
-// impact-assessments 110, procurement 120, evaluations 130, enforcement 140, standards-implementation 170).
-const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'evaluations', 'enforcement', 'standards-implementation'];
+// Database are listed like the existing databases; migrations 125, 130, 136 and 141 list the Impact Assessment Registry, the
+// Evaluation & Audit Observatory, the Standards Implementation Tracker and the Accountability & Remedy Observatory in the same
+// way (ordered by position: impact-assessments 110, procurement 120, evaluations 130, enforcement 140, accountability 150,
+// standards-implementation 170).
+const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'evaluations', 'enforcement', 'accountability', 'standards-implementation'];
 // No observatory is planned any more (governance-implementation left 'planned' with migration 145).
 const PLANNED: string[] = [];
-// In development but not listed publicly: the Accountability & Remedy Observatory (migration 140; DRAFT pages, docs/ACCOUNTABILITY-REMEDY.md §7) and the
-// AI Governance Implementation Observatory (migration 145; DRAFT pages, docs/GOVERNANCE-IMPLEMENTATION.md).
-const UNLISTED: string[] = ['accountability', 'governance-implementation'];
+// In development but not listed publicly: the AI Governance Implementation Observatory (migration 145; DRAFT pages,
+// docs/GOVERNANCE-IMPLEMENTATION.md). The Accountability & Remedy Observatory is listed since migration 141.
+const UNLISTED: string[] = ['governance-implementation'];
 const siteJson = (p: string) => JSON.parse(fs.readFileSync(new URL(`../../site/src/content/${p}`, import.meta.url), 'utf8'));
 
 describe('GET /v1/datasets', () => {
@@ -105,8 +106,8 @@ describe('GET /v1/datasets', () => {
     expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
     const services = siteJson('services.json');
     expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
-    // migrations 110, 125, 130 and 136: the five observatories carry their approved page texts verbatim
-    for (const id of ['enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation']) {
+    // migrations 110, 125, 130, 136 and 141: the six observatories carry their approved page texts verbatim
+    for (const id of ['enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability']) {
       const t = siteJson(`${id}.json`);
       expect(by[id].name).toBe(t.common.name);
       expect(by[id].description).toBe(t.explorer.description);
@@ -177,7 +178,7 @@ describe('admin: dataset registry (read-only)', () => {
     expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 125, listed
     expect(items.find((x) => x.id === 'evaluations')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 130, listed
     expect(items.find((x) => x.id === 'standards-implementation')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 136, listed
-    expect(items.find((x) => x.id === 'accountability')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 140, not listed
+    expect(items.find((x) => x.id === 'accountability')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 141, listed
     expect(items.find((x) => x.id === 'governance-implementation')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 145, not listed
     expect(items.filter((x) => x.public).map((x) => x.id)).toEqual(PUBLIC);
     const advisor = await staffCaller(ctx, 'advisor');
