@@ -263,7 +263,9 @@ refused, waiting for the api.data.gov key with no value in the answer, test atte
 filters); search scopes per role (records, sources, tasks limited to areas and admin-only, accents, exact id, the
 published index, nothing for areas the role lacks), saved searches (own only, replace by name, run by id with
 `last_used_at`, 404 for another person, reviewer may not save, rights applied at run time, activity log). The route
-inventory covers the new routes for all seven roles.
+inventory covers the new routes for all seven roles. Full runs on 23 Nov 2026: PGlite 71 files / 682 passed; PostgreSQL 16
+71 files, 681 passed, 1 skipped; `tsc --noEmit --noUnusedLocals` and `check:boundaries` clean; admin builds (normal and demo,
+the demo clearly sample data) clean and ASCII-only, no horizontal overflow at 390 px.
 
 Deferred:
 - Workspace actions beyond links (bulk edit, archive, restore, trigger updates from the workspace page): they stay in
