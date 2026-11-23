@@ -1,5 +1,5 @@
 // Demo backend for the observatories (M3.0) — the Enforcement & Litigation Tracker, the Procurement & Vendor Database, the
-// Impact Assessment Registry and the Evaluation Observatory workspaces with SAMPLE records only.
+// Impact Assessment Registry, the Evaluation Observatory and the Standards Implementation Tracker workspaces with SAMPLE records only.
 // Every name is generic ("Sample authority", "Sample company A"); no real organisation, person or enforcement case is
 // named, and every record says "(sample)". Nothing is saved; reloading resets it.
 const V = (o) => Object.entries(o).map(([code, label]) => ({ code, label: Array.isArray(label) ? label[0] : label, definition: Array.isArray(label) ? label[1] : undefined }));
@@ -207,6 +207,53 @@ const evCheck = (r) => {
     { id: 'notes', ok: true, text: `Shown publicly with the notes: "This result applies only to the version, configuration and date tested. It does not show that the system is safe, fair or compliant."${self ? ' "Self-reported by the developer."' : r.independence === 'not_stated' ? ' "Independence not stated."' : ''}` },
   ];
 };
+const ST_TYPE = V({ legal_recognition: ['Recognition in law', 'A law or an official act references the standard.'], national_adoption: 'Adoption by another standards body', public_sector_application: ['Use stated by a public body', 'A public body states, for example in its algorithm register entry, that a standard is used for a system.'],
+  certification_stated: 'Certification stated', other: 'Other evidence', not_stated: 'Kind not stated' });
+const ST_STATUS = V({ stated_referenced: ['Referenced in law (as the official act states)', 'Shown only with the official reference.'], stated_adopted: 'Adopted (as the adopting body states)', stated_applied: ['Use stated by the body', 'The body states that it uses or applies the standard. The tracker does not check how, or whether the system meets it.'],
+  stated_planned: ['Planned (as the body states)', 'A plan is not an adoption.'], not_determined: ['No claim recorded yet', 'A person has not yet recorded what the source states.'] });
+const ST_VERSION = V({ stated: ['Stated by the source', 'The record concerns that version only.'], not_stated: ['Not stated by the source', 'The record is linked to no edition.'] });
+const ST_FIELDS = [
+  F('title', 'Title', 'text', 'common', { required: true }), F('summary', 'Summary', 'longtext', 'common', { required: true, help: 'In our own words: who states what about which version. Never "X complies with / conforms to / implements the standard".' }), F('country', 'Country (of the body or law)', 'country', 'common', { required: true }),
+  F('standard_reference', 'Standard (as the source names it)', 'text', 'specific', { required: true }), F('standard_body', 'Body that publishes the standard', 'text', 'specific', { required: true }),
+  F('version_status', 'Version: stated?', 'enum', 'specific', { vocab: ST_VERSION, required: true, filter: true, help: 'Versions are separate. Stated only when the source names it.' }), F('standard_version', 'Version (as stated)', 'text', 'specific', { required: 'conditional' }),
+  F('evidence_type', 'Kind of evidence', 'enum', 'specific', { vocab: ST_TYPE, required: true, filter: true }),
+  F('adoption_status', 'What the source states', 'enum', 'specific', { vocab: ST_STATUS, required: true, filter: true, help: 'Only what a source states, with the body it names. A publication is not an adoption.' }),
+  F('official_reference', 'Official reference (the act)', 'longtext', 'specific', { required: 'conditional' }),
+  F('adopting_body_name', 'Body that adopts, references, applies or certifies (as the source names it)', 'text', 'specific', { required: 'conditional', help: 'Only as a source names it. Never assumed.' }), F('adopter_source', 'That body: source', 'url', 'specific', { required: 'conditional' }),
+  F('evidence_text', 'The source’s own words', 'longtext', 'specific', { required: 'conditional', help: 'A short passage of the evidence, verbatim. Never the text of a standard.' }),
+];
+const ST_SOURCE_TYPES = V({ official_journal: 'Official journal or gazette (an official act)', official_register: 'Official register or open-data record', standards_body_publication: 'Free public page of a standards body', other: 'Other' });
+const strec = (id, o) => rec(id, { dataset: 'standards-implementation', record_type: 'std_adoptions', origin: 'seed:algorithm-register', adoption_status: 'not_determined', text_access: 'not_stated', ...o });
+const ST_RECORDS = [
+  strec('ST-0000SA01', { title: 'Sample municipality — Sample Standard 2.0 named in the algorithm register entry for a sample reader (sample)', state: 'candidate', country: 'NL', standard_reference: 'Sample Standard 2.0', standard_body: 'Sample standards body',
+    version_status: 'stated', standard_version: '2.0', evidence_type: 'public_sector_application', evidence_text: 'The reader follows Sample Standard 2.0 (sample).',
+    review_note: 'Sample: candidate from a sample register entry that names a standard. Who states what is not yet recorded: read the entry. Never write that the body or the system complies.',
+    sources: [{ url: 'https://register.example.org/entries/12', title: 'Register entry (sample)', publisher: 'Sample register', source_type: 'official_register', role: 'establishes_status', ok: null }],
+    links: [{ target_type: 'algo_systems', target_id: 'SAMPLE-SYS-4', relation: 'RELATES_TO', basis: 'seed_origin', state: 'proposed', note: 'Two signals: the register entry itself names this standard and the same public body (sample).', target_title: 'Sample register entry (sample)', target_public: false }] }),
+  strec('ST-0000SA02', { title: 'Sample official journal — reference of the sample harmonised standard EN 00000:2026 published (sample decision)', state: 'in_review', country: 'EU', origin: 'seed:official-journal', standard_reference: 'EN 00000:2026 (sample)', standard_body: 'Sample European standards bodies',
+    version_status: 'stated', standard_version: '2026', evidence_type: 'legal_recognition', adoption_status: 'stated_referenced', official_reference: 'Sample implementing decision 2026/1 (sample)', adopting_body_name: 'Sample commission', adopter_source: 'https://journal.example.org/act/2026-1',
+    evidence_text: 'The reference of the sample harmonised standard is hereby published (sample).',
+    summary: 'Sample: the sample decision publishes the reference of a sample harmonised standard, version 2026. The decision publishes a reference; it does not show that any product complies.',
+    sources: [{ url: 'https://journal.example.org/act/2026-1', title: 'Sample decision (sample)', publisher: 'Sample official journal', source_type: 'official_journal', role: 'establishes_status', ok: true }],
+    links: [{ target_type: 'intel_records', target_id: 'SAMPLE-LAW-1', relation: 'REFERENCED_IN_LAW', basis: 'shared_entity_and_name', state: 'proposed', note: 'Proposed by rule (two signals): the instrument number named by the official reference is in the title + its official address identifies the same instrument (sample).', target_title: 'Sample law (sample)', target_public: false }] }),
+  strec('ST-0000SA03', { title: 'Sample agency — use of Sample Framework 1.0 stated in its inventory (sample)', state: 'published', country: 'US', origin: 'manual', created_by_kind: 'person', published_at: day(4), standard_reference: 'Sample Framework 1.0', standard_body: 'Sample institute',
+    version_status: 'stated', standard_version: '1.0', evidence_type: 'public_sector_application', adoption_status: 'stated_applied', adopting_body_name: 'Sample agency', adopter_source: 'https://inventory.example.org/7', evidence_text: 'The tool documentation follows Sample Framework 1.0 (sample).',
+    summary: 'Sample: the sample agency states in its inventory that the documentation of a sample tool follows version 1.0 of a sample framework. The tracker does not check the tool.',
+    sources: [{ url: 'https://inventory.example.org/7', title: 'Inventory entry (sample)', publisher: 'Sample agency', source_type: 'official_register', role: 'establishes_status', ok: true }] }),
+];
+const stCheck = (r) => {
+  const req = ST_FIELDS.filter((f) => f.required === true && (r[f.name] == null || r[f.name] === '')).map((f) => f.label);
+  const claim = r.adoption_status && r.adoption_status !== 'not_determined';
+  return [
+    { id: 'required', ok: !req.length, text: req.length ? `Required fields are empty: ${req.join(', ')}` : 'Every required field is filled in' },
+    { id: 'never_complies', ok: true, text: 'The title and summary do not say that anything complies with or conforms to a standard' },
+    { id: 'claim_recorded', ok: !!claim, text: claim ? 'What the source states is recorded, with the body it names' : 'No claim recorded yet: record what the source states, with the body it names, or reject the candidate' },
+    { id: 'adopter_source', ok: !r.adopting_body_name || !!r.adopter_source, text: !r.adopting_body_name ? 'No adopting body recorded (never assumed)' : r.adopter_source ? 'The body has the source that names it' : 'The adopting body needs a source' },
+    { id: 'official_reference', ok: r.adoption_status !== 'stated_referenced' || !!r.official_reference, text: r.adoption_status === 'stated_referenced' ? 'The recognition in law has its official reference' : 'No recognition in law recorded' },
+    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    { id: 'notes', ok: true, text: `Shown publicly with the note: "A standard’s publication is not its adoption, and this record does not show that anyone complies with the standard."` },
+  ];
+};
 const DATASETS = {
   enforcement: { records, fields: FIELDS, check, label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: 'AI Regulatory Enforcement & Litigation Tracker (sample data)', enums: { procedural_status: STATUS }, sourceTypes: SOURCE_TYPES, eventTypes: EVENT_TYPES, rules: RULES,
     official: ['official_decision', 'court_judgment', 'court_filing', 'authority_announcement', 'official_register', 'official_report'], prepareLabel: 'Link sources and create candidates from our data',
@@ -237,6 +284,14 @@ const DATASETS = {
       { source_id: 'sample-algorithm-register', name: 'Sample algorithm register (sample)', category: 'register', country: 'CA', collect: false, connector: 'manual', access: 'public', access_note: 'read through the Algorithm Register' },
       { source_id: 'sample-paid-benchmark-service', name: 'Sample benchmark subscription (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
     origins: [{ origin: 'seed:algorithm-register', n: 1 }, { origin: 'collector:sample-institute-sitemap', n: 1 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, algorithm_register: { created: 0, existing: 1 }, links: { register: { proposed: 0 }, impact_assessments: { proposed: 0 }, procurement: { proposed: 0 } } } },
+  'standards-implementation': { records: ST_RECORDS, fields: ST_FIELDS, check: stCheck, label: 'Implementation record', plural: 'Standards Implementation', prefix: 'ST', name: 'Standards Implementation Tracker (sample data)', enums: { evidence_type: ST_TYPE, adoption_status: ST_STATUS },
+    sourceTypes: ST_SOURCE_TYPES, eventTypes: [],
+    rules: [{ id: 'not_adoption', text: 'A standard’s publication is not its adoption. Claims only with the body a source names; recognition in law only with the official reference; versions separate; never "complies".' }],
+    official: ['official_journal', 'official_register', 'standards_body_publication'], prepareLabel: 'Link sources, write the catalogue of standard versions, create candidates from Official Journal acts and the Algorithm Register and propose related records',
+    sources: [{ source_id: 'sample-commission-page', name: 'Sample commission page: links to official acts (sample)', category: 'government', country: 'EU', collect: true, connector: 'html_listing', access: 'public' },
+      { source_id: 'sample-algorithm-register', name: 'Sample algorithm register (sample)', category: 'register', country: 'NL', collect: false, connector: 'manual', access: 'public', access_note: 'read through the Algorithm Register' },
+      { source_id: 'sample-standards-store', name: 'Sample standards store: full texts (sample)', category: 'standards_body', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
+    origins: [{ origin: 'seed:algorithm-register', n: 1 }, { origin: 'seed:official-journal', n: 1 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, catalogue: { created: 0, total: 3 }, official_journal: { created: 0, existing: 1 }, algorithm_register: { created: 0, existing: 1 }, links: { standards: { proposed: 0 }, laws: { proposed: 0 }, register: { proposed: 0 } } } },
 };
 const fullOf = (ds, r) => ({ ...full(r), checklist: ds.check(r) });
 
@@ -256,7 +311,7 @@ export function observatoryDemo({ method, seg, q, body, me, can, ok, bad, log })
   if (seg[2] === 'entities') return ok({ items: [{ id: 'E-AUTH-0000000001', name: 'Sample authority', type: 'AUTH', country: 'FR', status: 'candidate' }, { id: 'E-CO-0000000002', name: 'Sample company A', type: 'CO', country: null, status: 'candidate' }] });
   if (seg[2] !== 'records') return bad(404, 'not_found');
   if (!seg[3]) {
-    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : seg[1] === 'impact-assessments' ? iarec : seg[1] === 'evaluations' ? evrec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
+    if (method === 'POST') { const id = `${ds.prefix}-0000SA${String(list.length + 1).padStart(2, '0')}`; list.unshift((seg[1] === 'procurement' ? prec : seg[1] === 'impact-assessments' ? iarec : seg[1] === 'evaluations' ? evrec : seg[1] === 'standards-implementation' ? strec : rec)(id, { ...body.fields, sources: body.sources ?? [], state: 'candidate', origin: 'manual', created_by_kind: 'person' })); log('created a candidate (sample)', id); return ok({ id, created: true }, 201); }
     let items = list.filter((r) => (q.state === 'open' ? ['candidate', 'in_review'].includes(r.state) : !q.state ? true : r.state === q.state));
     if (q.q) items = items.filter((r) => r.title.toLowerCase().includes(q.q.toLowerCase()));
     return ok({ total: items.length, page: 1, pageSize: 30, items: items.map((r) => ({ ...r, sources: r.sources.length })), counts: Object.entries(countsOf(list)).map(([state, n]) => ({ state, n })), origins: ds.origins });

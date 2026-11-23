@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "version": "v1.13.4",
+      "date": "2026-11-23",
+      "tag": "databases · evaluations · navigation",
+      "title": "The AI System Evaluation & Audit Observatory is now listed",
+      "desc": "The AI System Evaluation & Audit Observatory, in development, is now listed on the website and in the app like the other databases. Its pages were built earlier but kept unlisted while their wording awaited approval; the owner's instruction of 18 November 2026 on the observatory databases approved it. Records still appear only after a person has checked them against their sources and published them; none has been published yet, and the page says so.",
+      "bullets": [
+        "Intelligence Hub: a fourth panel, next to those of the AI Enforcement & Litigation Tracker, the AI Procurement & Vendor Database and the AI Impact Assessment Registry, opens the AI System Evaluation & Audit Observatory (/evaluations/). Its figures are read from the observatory when the page opens and count published records only.",
+        "Its explorer and methodology pages no longer carry the \"Draft page\" banner, show the Intelligence Hub breadcrumb and can be found by search engines; its record pages stay out of search engines, like every record page. The wording is otherwise unchanged.",
+        "Downloads: CSV, Excel and JSON of the published records, free with a reader account, as for the other databases. Each row carries two licences: aipolicy's own work under CC BY 4.0, and the licence of the source content as its publisher states it. Each record page now shows the licence of each source.",
+        "Explore menu (site header and mobile menu) and the app's Explore group in More: the AI System Evaluation & Audit Observatory is added after the AI Impact Assessment Registry; the observatory's panel also appears on the app's AI Hub tab.",
+        "The public dataset list of the API now includes the observatory."
+      ]
+    },
+    {
       "version": "v1.13.3",
       "date": "2026-11-18",
       "tag": "databases · impact assessments · navigation",

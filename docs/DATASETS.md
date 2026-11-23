@@ -50,7 +50,8 @@ every entry); quotations and official texts remain their authors'; OECD descript
 | `news`, `weekly` | — | in development | no (publications; admin only) | published articles; distributed editions |
 | `procurement`, `enforcement` | 6, 8 | in development | yes since migration 110 | published `obs_records` (records, countries) |
 | `impact-assessments` | 5 | in development | yes since migration 125 | published `obs_records` (records, countries) |
-| `evaluations`, `accountability`, `governance-implementation`, `standards-implementation` | 7, 9–11 | planned (see their own sections) | never while planned | none |
+| `evaluations` | 7 | in development | yes since migration 130 | published `obs_records` (records, countries) |
+| `accountability`, `governance-implementation`, `standards-implementation` | 9–11 | planned (see their own sections) | never while planned | none |
 
 `ds_snapshots` (reproducible public snapshots) exists and is empty until M8.5.
 
@@ -127,3 +128,15 @@ already the page's. Only a row still carrying the earlier values is changed. Exp
 Rollback: `status = 'planned', public = false`. The Explore menu (`site/src/content/navigation.json` `exploreMenu`) names
 each listed dataset by its `ds_datasets.name` and `page_url`; `test/datasets.test.ts` ("Explore menu (M8.6)") refuses an
 entry for a dataset that `/v1/datasets` does not list. `evaluations` (migration 120) stays unlisted.
+
+## AI System Evaluation & Audit Observatory listed (23 Nov 2026, migration 130)
+
+The same owner's instruction (18 Nov 2026, evening), applied to `evaluations` exactly as migration 125 did for the Impact
+Assessment Registry: `public = true` (status stays `in_development`), so `GET /v1/datasets` lists eight datasets (ordered
+by position: incident-map, bias-registry, law-and-standards, algorithm-register, impact-assessments, procurement,
+evaluations, enforcement). The internal "Planned (brief §4.7)…" description is replaced by the page's approved text,
+verbatim (`explorer.description` → description, `common.devNote` → coverage; `test/datasets.test.ts`); name and citation
+were already the page's. Only a row still carrying the earlier values is changed. Exports carry the two licence columns.
+Rollback: `status = 'planned', public = false`. The Explore menu and the app's Explore group list it after the AI Impact
+Assessment Registry; no observatory is in development and unlisted any more (`UNLISTED` in `test/datasets.test.ts` is
+empty).

@@ -1,9 +1,9 @@
 ---
-// AI System Evaluation & Audit Observatory — one evaluation (?id=EV-…). DRAFT: unlisted, noindex, not in the sitemap.
+// AI System Evaluation & Audit Observatory — one evaluation (?id=EV-…). noindex and not in the sitemap (its address carries the id), like every record page.
 import Shell from '../../components/observatory/EvaluationShell.astro';
 import RecordPage from '../../components/observatory/EvaluationRecord.jsx';
 import T from '../../content/evaluations.json';
 ---
-<Shell title={T.record.title} lede={T.record.lede}>
+<Shell title={T.record.title} lede={T.record.lede} section="record" noindex>
   <RecordPage client:load />
 </Shell>

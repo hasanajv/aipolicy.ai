@@ -150,17 +150,38 @@ Proposed only, never confirmed automatically, stored on the evaluation:
 One signal proposes nothing; more than 20 targets of one kind for a record = ambiguous, nothing proposed. Public pages show
 only confirmed links to public records.
 
-## 7. Public explorer and API ([COPY], unlisted)
+## 7. Public explorer and API — listed since 23 Nov 2026 (migration 130)
 
 API `/v1/evaluations` (scaffold §6): list with filters and facets (kind, category, kind of system, version / configuration
 / test period stated, evaluator kind, independence, availability, groups, uncertainty, sector, country, year), detail with
-labels and definitions, meta, methodology (`wording: "draft"`), changes, CSV / Excel / JSON behind the reader-account gate.
-Pages built and **unlisted** (no navigation link, `noindex`, excluded from the sitemap, not in `/v1/datasets`):
-`/evaluations/`, `/evaluations/record/?id=EV-…`, `/evaluations/methodology/`, with the shared "Use the data" block (CSV,
-Excel, JSON). Texts in `site/src/content/evaluations.json` (`_status: DRAFT`). To list them after approval (together with
-Impact Assessments, by the navigation work): `ds_datasets.public = true` and the description from the approved text (as
-migration 110 did), the Explore menu entry, remove `noindex` in `EvaluationShell.astro` and the sitemap exclusion in
-`astro.config.mjs`, `methodology.wording = 'approved'`, a Changelog entry.
+labels and definitions, meta, methodology (`wording: "approved"`), changes, CSV / Excel / JSON behind the reader-account
+gate.
+
+Listed under the owner's instruction of 18 Nov 2026, evening (`docs/architecture/DECISIONS.md`, "Procurement decisions",
+item 1: observatory databases listed on the website like the others, with downloads), exactly as the Impact Assessment
+Registry was (`docs/IMPACT-ASSESSMENTS.md` §7, migration 125); Changelog v1.13.4. The draft texts in
+`site/src/content/evaluations.json` are approved unchanged, apart from what listing needs: the draft banner
+(`common.draftBanner`) removed, the panel labels added (`panel`: tag "V" — "E" is the Enforcement panel's —, "Database ·
+In development", "Records published", "Countries") and the shared record-page label "Licence of the source content"
+(`record.licence`). The download line and the "Use the data" labels were already the other databases'.
+
+- **Pages:** `/evaluations/` (explorer) and `/evaluations/methodology/` indexed and in the sitemap;
+  `/evaluations/record/?id=EV-…` stays `noindex` and out of the sitemap (`astro.config.mjs` excludes `evaluations/record`
+  only), like every record page. Hub breadcrumb ("Intelligence Hub / AI System Evaluation & Audit Observatory",
+  `EvaluationShell.astro` `section`). Empty state: "No evaluation has been published yet. Records appear here once a
+  person has checked them against their sources."
+- **Intelligence Hub entrance** (website and app): panel "V" after the Impact Assessment panel (`HubEntrance.jsx`
+  `ObservatoryPanels`, same `Panel`), "Records published" and "Countries" read live from `/v1/evaluations/meta`
+  (published records only). **Explore menu** (header, mobile menu; `content/navigation.json` `exploreMenu`) and the app's
+  More → Explore group (`content/app.json`, existing icon "ruler") list it after the AI Impact Assessment Registry.
+- **Downloads** ("Use the data", `components/observatory/UseData.jsx`): CSV, Excel and JSON of the published records with
+  the current filters, through `DownloadLink` (free reader account, ticket, `reader_downloads`); two licence columns per
+  record (aipolicy's work CC BY 4.0; the source content's own licence from the source registry). The record page now shows
+  each source's licence.
+- **API and dataset list:** migration 130 sets `ds_datasets.public = true` (listed by `/v1/datasets`, position 130:
+  after procurement, before enforcement), replaces the internal "Planned (brief §4.7)…" description by
+  `explorer.description` and sets the coverage to `common.devNote` (both verbatim; `test/datasets.test.ts`); name and
+  citation unchanged. Only a row still carrying the earlier values is changed.
 
 ## 8. Status on a copy of the preview database (18 Nov 2026)
 
@@ -174,8 +195,9 @@ run on the server; **0 published**.
 
 ## 9. Rollback
 
-`UPDATE ds_datasets SET status = 'planned' WHERE id = 'evaluations'`: every public route answers 404; records stay
-internal. Dropping the trigger `evo_never_certifies` restores plain writes to `obs_records`.
+`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'evaluations'` (a planned dataset may not be public):
+every public route answers 404; records stay internal. To unlist the pages as well, remove the Hub panel, the Explore
+entries (`content/navigation.json` `exploreMenu`, `content/app.json`) and add `evaluations` back to the sitemap exclusion. Dropping the trigger `evo_never_certifies` restores plain writes to `obs_records`.
 
 ## 10. Deferred
 
@@ -185,4 +207,4 @@ keeps its own scope; never merged into one score); the US federal inventory's st
 "independent review" statements (134 entries) as candidates — owner to decide; GAO reports (robots refusal) and the ICO
 audit listing (script-loaded) read by a person; OpenAlex once the owner creates the free key; research papers (arXiv) by a
 person only; a NIST FRTE record per published report; deduplication of the same evaluation published by two institutes
-(e.g. a joint UK–US assessment on both sites) by the dedup engine (two candidates today); listing the pages (owner).
+(e.g. a joint UK–US assessment on both sites) by the dedup engine (two candidates today).

@@ -197,6 +197,7 @@ describe('GET /v1/sources (public, non-sensitive fields)', () => {
     expect(Object.keys(r).sort()).toEqual(['access', 'access_label', 'api_url', 'authority_tier', 'category', 'collecting', 'connector', 'collection', 'country', 'data_url', 'datasets', 'feed_url',
       'id', 'institution', 'jurisdiction', 'languages', 'last_success_at', 'licence', 'name', 'official', 'update_every_hours', 'website'].sort());
     // planned observatories' sources are not listed (their dataset is not public)
+    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned' WHERE id = 'standards-implementation'`);   // in development since migration 135: put back to planned to test the rule
     expect((await (await ctx.call('GET', '/v1/sources/int-iso-standards-texts')).json() as any).error).toBe('not_found');
     expect((await ctx.call('GET', '/v1/sources/reuters')).status).toBe(200);
     expect((await ctx.call('GET', '/v1/sources/no-such-source')).status).toBe(404);

@@ -1,0 +1,9 @@
+---
+// Standards Implementation Tracker — explorer. DRAFT (migration-plan M3.20 [COPY]): unlisted, noindex, not in the sitemap.
+import Shell from '../../components/observatory/StandardsShell.astro';
+import Explorer from '../../components/observatory/StandardsExplorer.jsx';
+import T from '../../content/standards-implementation.json';
+---
+<Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
+  <Explorer client:load />
+</Shell>

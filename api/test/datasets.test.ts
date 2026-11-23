@@ -6,12 +6,13 @@ import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
 
 // Migration 110 (owner's instruction of 18 Nov 2026, evening): the Enforcement & Litigation Tracker and the Procurement & Vendor
-// Database are listed like the existing databases; migration 125 lists the Impact Assessment Registry in the same way
-// (ordered by position: impact-assessments 110, procurement 120, enforcement 140).
-const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'enforcement'];
-const PLANNED = ['accountability', 'governance-implementation', 'standards-implementation'];
-// In development but not listed publicly: the Evaluation Observatory (migration 120) until the owner approves its pages.
-const UNLISTED: string[] = ['evaluations'];
+// Database are listed like the existing databases; migrations 125 and 130 list the Impact Assessment Registry and the
+// Evaluation & Audit Observatory in the same way (ordered by position: impact-assessments 110, procurement 120,
+// evaluations 130, enforcement 140).
+const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'evaluations', 'enforcement'];
+const PLANNED = ['accountability', 'governance-implementation'];
+// In development but not listed publicly: the Standards Implementation Tracker (migration 135) until the owner approves its pages.
+const UNLISTED: string[] = ['standards-implementation'];
 const siteJson = (p: string) => JSON.parse(fs.readFileSync(new URL(`../../site/src/content/${p}`, import.meta.url), 'utf8'));
 
 describe('GET /v1/datasets', () => {
@@ -44,7 +45,7 @@ describe('GET /v1/datasets', () => {
   it('the database refuses to make a planned observatory public', async () => {
     const ctx = await setup();
     await expect(ctx.db.query(`UPDATE ds_datasets SET public = true WHERE id = 'accountability'`)).rejects.toThrow();
-    expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 3 });
+    expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ds_datasets WHERE status = 'planned'`)).rows[0]).toEqual({ n: 2 });   // accountability, governance-implementation (standards-implementation: migration 135)
   });
 
   it('reads record counts live from the datasets\' own tables, with their public filter', async () => {
@@ -100,8 +101,8 @@ describe('GET /v1/datasets', () => {
     expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
     const services = siteJson('services.json');
     expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
-    // migrations 110 and 125: the three observatories carry their approved page texts verbatim
-    for (const id of ['enforcement', 'procurement', 'impact-assessments']) {
+    // migrations 110, 125 and 130: the four observatories carry their approved page texts verbatim
+    for (const id of ['enforcement', 'procurement', 'impact-assessments', 'evaluations']) {
       const t = siteJson(`${id}.json`);
       expect(by[id].name).toBe(t.common.name);
       expect(by[id].description).toBe(t.explorer.description);
@@ -170,7 +171,8 @@ describe('admin: dataset registry (read-only)', () => {
     expect(enf.records).toEqual({ records: 0, countries: 0 });   // published records only
     expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
     expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 125, listed
-    expect(items.find((x) => x.id === 'evaluations')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 120, unlisted
+    expect(items.find((x) => x.id === 'evaluations')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 130, listed
+    expect(items.find((x) => x.id === 'standards-implementation')).toMatchObject({ status: 'in_development', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 135, unlisted
     expect(items.filter((x) => x.public).map((x) => x.id)).toEqual(PUBLIC);
     const advisor = await staffCaller(ctx, 'advisor');
     expect((await advisor('GET', '/datasets')).status).toBe(403);

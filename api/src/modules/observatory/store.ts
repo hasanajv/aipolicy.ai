@@ -205,7 +205,7 @@ async function writeEvents(db: Db, d: ObservatoryDef, id: string, list: ObsEvent
       [id, position++, date, e.event_type, desc.slice(0, 2000), Number.isInteger(e.source_index) ? e.source_index : null]);
   }
 }
-const RELATIONS = ['RELATES_TO', 'ADDRESSED_BY', 'INVESTIGATES', 'APPLIES', 'HAS_ASSESSMENT', 'ASSESSES', 'EVALUATES'];   // ASSESSES: migration 105; EVALUATES: migration 120
+const RELATIONS = ['RELATES_TO', 'ADDRESSED_BY', 'INVESTIGATES', 'APPLIES', 'HAS_ASSESSMENT', 'ASSESSES', 'EVALUATES', 'CONCERNS_STANDARD', 'REFERENCED_IN_LAW'];   // ASSESSES: migration 105; EVALUATES: migration 120; CONCERNS_STANDARD, REFERENCED_IN_LAW: migration 135
 const BASES = ['shared_source_document', 'seed_origin', 'person', 'shared_entity_and_name'];
 async function writeLinks(db: Db, id: string, list: ObsLink[], actor: Actor) {
   const keep: number[] = [];

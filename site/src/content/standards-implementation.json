@@ -1,0 +1,66 @@
+{
+  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.20 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "common": {
+    "titleSuffix": "Standards Implementation Tracker — aipolicy",
+    "name": "Standards Implementation Tracker",
+    "inDevelopment": "In development",
+    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
+    "devNote": "The tracker is in development. It lists only records that a person has checked against their sources and published. It is not a complete list.",
+    "methodologyLink": "How the tracker is built",
+    "standingNote": "A standard’s publication is not its adoption. Each record shows what a named body or an official act states, with its source. It does not show that anyone complies with a standard.",
+    "versionNote": "Versions are separate: a record concerns the version its source names.",
+    "notStatedVersion": "Version not stated by the source",
+    "noTextNote": "The text of the standard is not reproduced here. Only its reference, version, title and publishing body are shown.",
+    "recognitionNote": "Shown with the official reference. What follows from it in law is decided by the law and the courts.",
+    "offline": "The tracker could not be loaded. Please try again later.",
+    "empty": "No record has been published yet. Records appear here once a person has checked them against their sources."
+  },
+  "explorer": {
+    "pageTitle": "Standards Implementation Tracker — aipolicy",
+    "title": "Standards Implementation Tracker",
+    "lede": "What happens to AI standards after they are published: references in law and in the EU Official Journal, adoptions by other standards bodies, official guidance, and uses, certifications or declarations that named bodies state — each with its source.",
+    "description": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version, each with the official reference or the body that states it. In development.",
+    "searchLabel": "Search the tracker",
+    "searchPlaceholder": "Standard, body or law",
+    "filters": { "type": "Kind of evidence", "status": "What the source states", "recognition": "Recognition in law", "scope": "AI-specific or general", "kind": "Kind of standard", "country": "Country", "all": "All" },
+    "columns": { "record": "Record", "standard": "Standard", "version": "Version", "type": "Kind of evidence", "status": "What the source states", "body": "Stated by", "country": "Country" },
+    "count": "{n} published records",
+    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "useTitle": "Use the data",
+    "formats": { "csv": "Download as CSV", "xlsx": "Download as Excel", "json": "Download as JSON" },
+    "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the licence of the source content, as its publisher states it.",
+    "standingNote": "Every record names the standard and the version its source states, the kind of evidence and the body or official act that states it. A standard’s publication is not its adoption, and a statement of use is not a finding that anything meets the standard."
+  },
+  "record": {
+    "title": "Implementation record",
+    "lede": "One piece of evidence about a standard version: what a named body or an official act states, with its source.",
+    "fields": {
+      "standard": "Standard (as the source names it)", "standardTitle": "Title of the standard", "standardBody": "Published by", "kind": "Kind of standard", "scope": "AI-specific or general",
+      "version": "Version", "standardPublished": "Standard published on", "textAccess": "Access to the standard’s text",
+      "type": "Kind of evidence", "status": "What the source states", "recognition": "Recognition in law", "officialReference": "Official reference",
+      "body": "Stated by", "bodyKind": "Kind of body", "words": "The source’s own words", "certification": "Certification (as stated)", "certificate": "Certificate reference",
+      "organisation": "Organisation concerned", "system": "System concerned", "date": "Date (as stated)", "sector": "Sector", "statusAsOf": "Status as of"
+    },
+    "standardHead": "The standard",
+    "evidenceHead": "The evidence",
+    "sources": "Sources", "official": "Primary source", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
+    "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
+  },
+  "methodology": {
+    "pageTitle": "Methodology — Standards Implementation Tracker — aipolicy",
+    "title": "How the tracker is built",
+    "lede": "What one record is, where the records come from, how they are checked, and what a reference, an adoption or a statement of use means here.",
+    "sections": [
+      { "h": "What it is", "p": "A record of evidence about what happens to standards relevant to AI after their publication: a harmonised-standard reference published in the EU Official Journal, a reference in a law or regulation, an adoption by another standards body, official guidance, a public body stating that it uses a standard for a system, and certifications or declarations of conformity that named bodies state. One record is one piece of evidence about one version of one standard. It complements the Global AI Law & Standards Database, which describes the standards themselves." },
+      { "h": "A standard’s publication is not its adoption", "p": "Publishing a standard does not mean that anyone uses it. The tracker records only evidence of what happened after publication, and the body that publishes a standard is never shown as adopting it by publishing it." },
+      { "h": "Only what a named body or an official act states", "p": "An adoption, a use, a certification or a declaration of conformity is shown only with a source that names the body concerned, and with that source’s own words quoted. It is never inferred that an organisation complies with, or implements, a standard. A statement of use is the body’s own statement; the tracker does not check how a standard is applied." },
+      { "h": "Recognition in law, with the official reference", "p": "A harmonised or referenced status in law is shown only with the official reference: the act, its address and the source that shows it. What follows from it in law is decided by the law and the courts. Links to the Law & Standards record of that law are proposed by written rules that need two signals and are shown only after a person confirms them." },
+      { "h": "Versions are separate", "p": "Each edition of a standard is a separate version. A record concerns the version its source names; where the source names none, the record says so and is not linked to any one edition." },
+      { "h": "No standard text", "p": "Standards are often sold by their publishers. The tracker records only free public metadata — reference, version, title, publishing body and date — and short passages of the evidence (laws, official acts, register entries). It never reproduces the text of a standard." },
+      { "h": "Where the records come from", "p": "From free public sources only: official acts in the EU Official Journal, the European Commission’s page on AI Act standardisation, algorithm registers whose entries name a standard (for example in the Netherlands, Spain, the United Kingdom and the United States), and, read by a person, free public pages of standards bodies and public bodies. Candidates are selected by written rules, without AI. Paid databases and paid standards texts are not used." },
+      { "h": "How a record is checked", "p": "Every candidate is checked by a person against its sources, completed and published. Nothing is published automatically." },
+      { "h": "What it is not", "p": "It is not a complete list of standards adoptions: most uses of standards are not published, and certificates are often not public. A country or body with more records is not necessarily one that uses standards more. The tracker does not check certificates, audit implementations or assess whether anything meets a standard." },
+      { "h": "Licence and citation", "p": "aipolicy's own work in the tracker (summaries, classifications, structure and codebook) is available under CC BY 4.0. Standards remain their publishers' and are never reproduced; laws, official acts and register entries keep their own terms." }
+    ]
+  }
+}

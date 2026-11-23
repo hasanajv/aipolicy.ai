@@ -253,6 +253,51 @@ CODE_SOURCES.push(
     access_note: 'not collected: paid access. Subscription evaluation and audit databases are never bought or used; only free public publications are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
 );
 
+// ------------------------------------------------------------------ Standards Implementation Tracker (M3.18)
+// Free public sources only (owner's rule, 18 Nov 2026); standards texts are sold and stay "not collected: paid access"
+// (the three rows above). Only free public metadata and official acts are used. One source is collected by the tracker's
+// own job through a GENERIC connector (configuration only; modules/datasets/standards-implementation/collect.ts); the
+// algorithm registers whose entries name a standard are already registered and are linked in that module's sources.ts.
+// Addresses, robots rules and licences checked with one request each on 23 Nov 2026 through the session proxy.
+const STD = { datasets: ['standards-implementation'], official: true, tier: 1 as const, ref: 'modules/datasets/standards-implementation/sources.ts' };
+CODE_SOURCES.push(
+  { ...STD, id: 'eu-ec-ai-act-standardisation', name: 'European Commission: Standardisation of the AI Act (links to the Official Journal acts on harmonised standards)', category: 'government', basis: 'code:government',
+    website: 'https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation', connector: 'html_listing', collection: 'automatic', access: 'public', licence: 'CC-BY-4.0',
+    terms_note: 'Commission legal notice (23 Nov 2026): "content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence". robots.txt allows /en/policies/.',
+    access_note: 'Only links to Official Journal acts (EUR-Lex ELI or OJ L addresses) are read (link pattern); each becomes a candidate for a person to check against the act.',
+    enabled: true, country: 'EU', languages: ['en'], frequency_hours: 24 * 30,
+    config: { url: 'https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation', any_host: true, min_text: 0, max_items: 50,
+      link_pattern: '^https://eur-lex\\.europa\\.eu/(eli/(dec_impl|dec|reg_impl)/\\d{4}/\\d+|legal-content/[A-Z]{2}/TXT/((PDF|HTML)/?)?\\?uri=OJ(:|%3A)L_\\d{9})' } },
+  { ...STD, id: 'eu-oj-harmonised-standards-ai', name: 'EU Official Journal (EUR-Lex): Commission implementing decisions on harmonised standards for AI', category: 'gazette', basis: 'code:gazette',
+    website: 'https://eur-lex.europa.eu/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'EUR-Lex reuse is free with acknowledgement (Commission Decision 2011/833/EU).',
+    access_note: 'EUR-Lex answered an automated request with an empty challenge response (HTTP 202) on 23 Nov 2026. Acts are read through the documents already retrieved for Law & Standards records (the seed) and by a person; the Cellar SPARQL endpoint answered (no result yet for the 2026 act) and the EUR-Lex web service needs the free account the owner creates (eu-eurlex-webservice).',
+    enabled: false, country: 'EU', languages: ['en'] },
+  { ...STD, id: 'eu-cen-cenelec-ai-topic', name: 'CEN and CENELEC: Artificial Intelligence (JTC 21) topic page', category: 'standards_body', tier: 2, basis: 'code:standards_body',
+    website: 'https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/artificial-intelligence/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'No licence stated (the legal-notice address answered "Page not found", 23 Nov 2026): linked and cited only, no text copied.',
+    access_note: 'Read by a person: the work of JTC 21 and the standards under development. A standard under development is not an adopted one.', enabled: false, country: 'EU', languages: ['en'] },
+  { ...STD, id: 'eu-cen-cenelec-catalogue', name: 'CEN and CENELEC: standards search (catalogue)', category: 'standards_body', tier: 2, basis: 'code:standards_body',
+    website: 'https://standards.cencenelec.eu/', connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
+    access_note: 'not collected automatically: robots.txt says "Disallow: /" for every agent (23 Nov 2026). A person may look up a reference.', enabled: false, country: 'EU' },
+  { ...STD, id: 'int-iso-catalogue', name: 'ISO: online catalogue and ISO Open Data (metadata of ISO standards)', category: 'standards_body', tier: 2, basis: 'code:standards_body',
+    website: 'https://www.iso.org/open-data.html', connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
+    access_note: 'not collected automatically: iso.org answered a challenge page (HTTP 403) to automated requests for robots.txt and the open-data page (23 Nov 2026). A person may read the free catalogue entries; standards texts are sold (int-iso-standards-texts).',
+    enabled: false, country: 'INT' },
+  { ...STD, id: 'int-etsi-sai', name: 'ETSI Technical Committee Securing AI (SAI): published deliverables', category: 'standards_body', tier: 2, basis: 'code:standards_body',
+    website: 'https://www.etsi.org/committee/sai', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'robots.txt allows the committee pages (23 Nov 2026). ETSI deliverables can be downloaded free of charge; reproduction needs an ETSI copyright licence: metadata only, no text copied.',
+    access_note: 'Read by a person: references and versions of published deliverables (EN, TS, TR). A published deliverable is not an adoption.', enabled: false, country: 'INT', languages: ['en'] },
+  { ...STD, id: 'int-ieee-sa-standards', name: 'IEEE Standards Association: standard pages (metadata)', category: 'standards_body', tier: 2, basis: 'code:standards_body',
+    website: 'https://standards.ieee.org/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'robots.txt allows standard pages for general agents (23 Nov 2026). Metadata only (status, dates, access); some standards are free through the IEEE GET Program.',
+    access_note: 'Read by a person: status and dates of IEEE AI-related standards.', enabled: false, country: 'INT', languages: ['en'] },
+  { ...STD, id: 'us-nist-ai-rmf', name: 'NIST AI Risk Management Framework (AI RMF) pages', category: 'government', basis: 'code:government',
+    website: 'https://www.nist.gov/itl/ai-risk-management-framework', connector: 'manual', collection: 'manual', access: 'public', licence: 'US-Gov-public-information',
+    terms_note: 'NIST public information (copyrights-disclaimers page); the page answered 200 on 23 Nov 2026.',
+    access_note: 'Read by a person: versions and profiles of the framework. Statements by public bodies that they use it are recorded from those bodies\' own sources.', enabled: false, country: 'US', languages: ['en'] },
+);
+
 // ------------------------------------------------------------------ Law & Standards change monitoring (M2.7)
 // Free official legislative sources read by the law monitor (jobs/change-detect.ts law_listing) for amendments, repeals,
 // drafts, consultations, guidance and entry-into-force dates (fixed rules, no AI). The Hub's own gazette and parliament

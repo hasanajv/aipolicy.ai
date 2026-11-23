@@ -1,10 +1,14 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.16 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves.",
+  "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the AI Impact Assessment Registry, the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, indexed; migration 130). Changelog v1.13.4. The texts are the drafts unchanged; only the draft banner was removed and the panel labels and the shared label of the source licence on record pages added.",
+  "panel": {
+    "tag": "V",
+    "kicker": "Database · In development",
+    "figures": { "records": "Records published", "countries": "Countries" }
+  },
   "common": {
     "titleSuffix": "AI System Evaluation & Audit Observatory — aipolicy",
     "name": "AI System Evaluation & Audit Observatory",
     "inDevelopment": "In development",
-    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
     "devNote": "The observatory is in development. It lists only evaluations that a person has checked against their sources and published. It is not a complete list.",
     "methodologyLink": "How the observatory is built",
     "scopeNote": "An evaluation result applies only to the version, configuration and date tested. It does not show that a system is safe, fair or compliant.",
@@ -45,7 +49,7 @@
     "contentNames": { "methodology": "Methodology", "benchmark": "Benchmark or test set", "sample": "Sample", "population": "Population", "task": "Task", "groups": "Groups and fairness dimensions",
       "results": "Results", "findings": "Main findings", "limitations": "Limitations", "uncertainty": "Statistical uncertainty", "replication": "Replication" },
     "notStated": "Not stated in the reports consulted. This does not mean the evaluator did not consider it.",
-    "sources": "Sources", "official": "Primary source", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
+    "sources": "Sources", "official": "Primary source", "licence": "Licence of the source content", "steps": "Steps", "related": "Related records", "changes": "Changes to this record",
     "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
   },
   "methodology": {

@@ -97,6 +97,11 @@
             "clipboard"
           ],
           [
+            "AI System Evaluation & Audit Observatory",
+            "/evaluations/",
+            "ruler"
+          ],
+          [
             "Coverage by jurisdiction",
             "/intelligence-hub/coverage/",
             "table"

@@ -1,4 +1,4 @@
-// AI System Evaluation & Audit Observatory — explorer (DRAFT page, unlisted). Reads /v1/evaluations/records (published
+// AI System Evaluation & Audit Observatory — explorer (listed, owner 18 Nov 2026, evening; migration 130). Reads /v1/evaluations/records (published
 // only): search, filters (kind, category, kind of evaluator, independence, country), facets with counts, pagination. Every
 // row shows the evaluator's independence in words ("self-reported by the developer", "independence not stated") and the
 // test period; results are never shown side by side (incompatible metrics are never compared).

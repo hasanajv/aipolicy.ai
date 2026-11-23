@@ -18,7 +18,8 @@
 //     or compared across reports: incompatible metrics are never compared.
 //   * Links to Algorithm Register entries, procurement records and impact assessments are proposed (two signals) and
 //     confirmed by a person.
-// The texts that the public will read are DRAFTS until the owner approves them (methodology.wording = 'draft').
+// The public texts are approved by the owner's instruction of 18 Nov 2026, evening (DECISIONS.md, Procurement decisions,
+// item 1); listed by migration 130 (methodology.wording = 'approved').
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
 
@@ -275,7 +276,7 @@ export const EVALUATIONS = defineObservatory({
   staleAfterDays: 365,
   sorts: { published: 'x.published_on', tested: 'x.tested_to', evaluator: 'lower(x.evaluator_name)', system: 'lower(x.system_name)', type: 'x.evaluation_type', category: 'x.category' },
   methodology: {
-    wording: 'draft',
+    wording: 'approved',   // owner's instruction of 18 Nov 2026, evening (DECISIONS.md, Procurement decisions, item 1); listed by migration 130
     rules: [
       { id: 'scope', text: 'An evaluation result applies only to the version, configuration and date tested. Every record states the version, the configuration and the test period as the report states them, or says that the report does not state them. A result is never carried over to another version, another configuration or a later date.' },
       { id: 'not_inferred', text: 'A pass or fail, a score or a rating is shown only as the report states it, verbatim, with the report as its source. It is never computed from the results or inferred from other facts.' },

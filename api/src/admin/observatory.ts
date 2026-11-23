@@ -32,14 +32,16 @@ import { prepareTracker, scheduleTrackerCollection } from '../modules/datasets/e
 import { prepareProcurement, scheduleProcurementCollection } from '../modules/datasets/procurement/index.js';
 import { prepareAssessments, scheduleAssessmentCollection } from '../modules/datasets/impact-assessments/index.js';
 import { prepareEvaluations, scheduleEvaluationCollection } from '../modules/datasets/evaluations/index.js';
+import { prepareStandards, scheduleStandardsCollection } from '../modules/datasets/standards-implementation/index.js';
 
 const PREPARE: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => prepareTracker(deps.db), procurement: (deps) => prepareProcurement(deps.db),
-  'impact-assessments': (deps) => prepareAssessments(deps.db), evaluations: (deps) => prepareEvaluations(deps.db) };
+  'impact-assessments': (deps) => prepareAssessments(deps.db), evaluations: (deps) => prepareEvaluations(deps.db), 'standards-implementation': (deps) => prepareStandards(deps.db) };
 const PREPARE_LABEL: Record<string, string> = { enforcement: 'Link sources and create candidates from our data', procurement: 'Link sources and propose related records',
   'impact-assessments': 'Link sources, create candidates from the Algorithm Register and propose related records',
-  evaluations: 'Link sources, create candidates from the Algorithm Register and propose related records' };
+  evaluations: 'Link sources, create candidates from the Algorithm Register and propose related records',
+  'standards-implementation': 'Link sources, write the catalogue of standard versions, create candidates from Official Journal acts and the Algorithm Register and propose related records' };
 const COLLECT: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => scheduleTrackerCollection(deps.db), procurement: (deps) => scheduleProcurementCollection(deps.db, { all: true, cfg: deps.cfg }),
-  'impact-assessments': (deps) => scheduleAssessmentCollection(deps.db, { all: true }), evaluations: (deps) => scheduleEvaluationCollection(deps.db, { all: true }) };
+  'impact-assessments': (deps) => scheduleAssessmentCollection(deps.db, { all: true }), evaluations: (deps) => scheduleEvaluationCollection(deps.db, { all: true }), 'standards-implementation': (deps) => scheduleStandardsCollection(deps.db, { all: true }) };
 /** Constraint violations of the observatory tables, in words (the database is the last guard of the rules). */
 const CONSTRAINTS: Record<string, string> = {
   enf_no_finding_without_decision: 'An investigation is never a finding of wrongdoing: this finding does not agree with the procedural status.',
@@ -70,6 +72,16 @@ const CONSTRAINTS: Record<string, string> = {
   evo_report_with_address: 'A published report or summary needs its address, and an address is recorded only for a published report or summary.',
   evo_contents_never_inferred: 'Each content item is either stated — with its text as published and its source — or not stated (then without text). It is never inferred.',
   evo_never_certifies: 'An evaluation result applies only to the version, configuration and date tested; our own words never say that a system is safe, secure, compliant, lawful or fair. Quote the report’s own finding instead.',
+  std_publication_is_not_adoption: 'A standard’s publication is not its adoption: a claim needs its kind of evidence, and the body that publishes a standard does not adopt or apply it by publishing it.',
+  std_claim_names_its_adopter: 'An adoption, reference, use, certification or declaration is recorded only with the body a source names, that source, and the source’s own words quoted.',
+  std_adopter_has_its_source: 'The adopting body needs the source that names it; it is never assumed.',
+  std_recognition_with_official_reference: 'A harmonised or referenced status in law needs the official reference: the act, its address and the source that shows it.',
+  std_version_stated_with_source: 'Versions are separate: a stated version needs its source; "not stated" has no version; a catalogue entry is linked only with the version stated.',
+  std_versions_separate: 'Versions are separate: the catalogue entry linked is another version than the one the record states.',
+  std_certification_with_certifier: 'A certification is recorded only with the certifying body and the source that states it.',
+  std_quote_is_short: 'A quotation is a short passage of the evidence (at most 1500 characters) with its source — never the text of a standard.',
+  std_date_has_its_source: 'A date needs the source that states it.',
+  std_never_says_complies: 'Our own words never say that something complies with or conforms to a standard. Say who states what and quote the source.',
   obs_links_confirmed_by_a_person: 'Only a person can confirm a link.',
 };
 

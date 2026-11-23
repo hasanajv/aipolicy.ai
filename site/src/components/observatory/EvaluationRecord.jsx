@@ -1,4 +1,4 @@
-// AI System Evaluation & Audit Observatory — one record (DRAFT page, unlisted). /evaluations/record/?id=EV-…, published
+// AI System Evaluation & Audit Observatory — one record (listed, migration 130; the page itself is noindex). /evaluations/record/?id=EV-…, published
 // only. What was tested (system, version, configuration, test period — each as the report states it, or "not stated"),
 // who evaluated and whether a source says they are independent (self-reports labelled), the report, a pass/fail, score
 // or rating only as stated, what the report states (quoted, or "not stated"), the sources, related records (confirmed
@@ -48,7 +48,7 @@ export default function EvaluationRecord() {
       <dl class="hb-kv">{CONTENTS.map((c) => <div><dt>{R.contentNames[c]}</dt><dd>{r[`${c}_status`] === 'stated'
         ? <><blockquote>{r[`${c}_text`]}</blockquote><Link u={r[`${c}_source`]} /></> : R.notStated}</dd></div>)}</dl>
       <h3>{R.sources}</h3>
-      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}
+      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}{s.licence && <span data-licence>{` · ${R.licence}: ${s.licence}`}</span>}
         {s.quote && <blockquote>{s.quote}</blockquote>}</li>)}</ol>
       {r.events.length > 0 && <><h3>{R.steps}</h3><ul>{r.events.map((e) => <li>{e.date ?? '—'} · {e.type_label}: {e.description}</li>)}</ul></>}
       {r.related.length > 0 && <><h3>{R.related}</h3><ul>{r.related.map((x) => <li>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</li>)}</ul></>}

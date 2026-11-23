@@ -4,8 +4,9 @@
 // In the app build (`app`) a third panel follows the two: the AI Incident Map, the Bias Registry's database (figures from
 // /v1/incidents/dashboard), marked "Part of the Bias Registry", so that all three databases open from the AI Hub tab.
 // The website's entrance keeps its two panels and reads nothing from the Incident Map.
-// On both, a further group follows: the AI Enforcement & Litigation Tracker, the AI Procurement & Vendor Database and the
-// AI Impact Assessment Registry (ObservatoryPanels; owner's instruction of 18 Nov 2026, evening), same panel, figures
+// On both, a further group follows: the AI Enforcement & Litigation Tracker, the AI Procurement & Vendor Database, the
+// AI Impact Assessment Registry and the AI System Evaluation & Audit Observatory (ObservatoryPanels; owner's instruction
+// of 18 Nov 2026, evening), same panel, figures
 // from their own /meta.
 import { useEffect, useState } from 'preact/hooks';
 import { useApi, num } from './lib.js';
@@ -16,6 +17,7 @@ import CV from '../../content/hub/coverage.json';   // the one link to the publi
 import ENF from '../../content/enforcement.json';
 import PROC from '../../content/procurement.json';
 import IAR from '../../content/impact-assessments.json';
+import EVO from '../../content/evaluations.json';
 import { useApi as useObs } from '../observatory/lib.js';
 
 const E = U.entrance, V = E.living;
@@ -111,17 +113,19 @@ function IncidentPanelApp({ s }) {
 }
 const stateOf = (s) => (s.data ? 'ok' : s.error === 'offline' ? 'offline' : s.error ? 'error' : 'loading');
 
-/** The AI Enforcement & Litigation Tracker, the AI Procurement & Vendor Database and the AI Impact Assessment Registry
- *  (owner's instruction of 18 Nov 2026, evening; the registry listed in the same way, Changelog v1.13.3): more panels in the same frame and design, in their own group under the Hub's two databases, on the
+/** The AI Enforcement & Litigation Tracker, the AI Procurement & Vendor Database, the AI Impact Assessment Registry and
+ *  the AI System Evaluation & Audit Observatory (owner's instruction of 18 Nov 2026, evening; the registry listed in the
+ *  same way, Changelog v1.13.3, the observatory Changelog v1.13.4): more panels in the same frame and design, in their own group under the Hub's two databases, on the
  *  website and in the app. Wording from their own content files (name, explorer lede, the devNote's last sentence);
- *  figures read live from each one's /meta (/v1/enforcement, /v1/procurement, /v1/impact-assessments; published records only, so 0 until a person
+ *  figures read live from each one's /meta (/v1/enforcement, /v1/procurement, /v1/impact-assessments, /v1/evaluations; published records only, so 0 until a person
  *  publishes one). The motif is the decorative ledger of the Register's panel, with its own pattern; it carries no data. */
 const EnfMotif = () => <GridMotif cells="1011101101110111010110111011011101011101101110110101110110111011010111011011" />;
 const ProcMotif = () => <GridMotif cells="0111011011101011101101101110110111010111011011101101110101110110111011010111" />;
 const IaMotif = () => <GridMotif cells="1101101110101101110110111010110111011011101101011101101110110101110111011010" />;
-const OBS = [{ id: 'enforcement', T: ENF, Visual: EnfMotif }, { id: 'procurement', T: PROC, Visual: ProcMotif }, { id: 'impact-assessments', T: IAR, Visual: IaMotif }];
+const EvMotif = () => <GridMotif cells="1011011101101011011101011011101101011011101110101101101110101101110110110101" />;
+const OBS = [{ id: 'enforcement', T: ENF, Visual: EnfMotif }, { id: 'procurement', T: PROC, Visual: ProcMotif }, { id: 'impact-assessments', T: IAR, Visual: IaMotif }, { id: 'evaluations', T: EVO, Visual: EvMotif }];
 function ObservatoryPanels() {
-  const meta = { enforcement: useObs('/v1/enforcement/meta'), procurement: useObs('/v1/procurement/meta'), 'impact-assessments': useObs('/v1/impact-assessments/meta') };
+  const meta = { enforcement: useObs('/v1/enforcement/meta'), procurement: useObs('/v1/procurement/meta'), 'impact-assessments': useObs('/v1/impact-assessments/meta'), evaluations: useObs('/v1/evaluations/meta') };
   return (
     <div class="he-panels he-panels--extra he-panels--observatories" role="group" aria-label={E.observatoriesLabel}>
       {OBS.map(({ id, T, Visual }) => {
