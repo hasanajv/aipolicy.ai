@@ -112,7 +112,8 @@ a recheck (repeal proposal). Both engines.
 
 ## Known limits
 
-- The suite does not run in CI yet (no CI is configured in the repository); the scripts are ready for it.
+- CI (`.github/workflows/ci.yml`) runs typecheck, `check:boundaries`, the PGlite suite, `npm audit --omit=dev --audit-level=high` for api, admin and site, and the secret scan (`npm run check:secrets`, M8.9). The PostgreSQL run (`npm run test:pg`) is not in CI.
+- Operations (M8.3/M8.9/M8.10, `test/operations.test.ts`): `/v1/ready` (not ready before the worker ticks, stale worker, pending migration, nothing internal in the answer), structured request logs (route pattern only; no e-mail address, token or search words; redacted error messages), default CSP/Permissions-Policy headers, the migration-165 indexes usable by the queries as the code writes them, and the secret scanner. Load test: `npm run load-test -- --base <local API>` against a local copy (`docs/OPERATIONS.md` §7.3); not part of the suite.
 - End-to-end browser tests are not in the repository.
 
 ## Observatories (M3.0, M3.1–M3.4; 18 Nov 2026)

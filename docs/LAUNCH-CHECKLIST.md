@@ -67,7 +67,7 @@ The tables are created by the server itself the first time it starts. There is n
   - your e-mail address and name.
 
   It then builds the server, which takes 5 to 10 minutes the first time, and prints a **temporary admin password**. This build has never run on a real server: if it stops with an error, copy the last 30 lines to the engineer.
-- [ ] **3.5 You:** open **https://api.aipolicy.ai/v1/health**. It should show `{"ok":true}`.
+- [ ] **3.5 You:** open **https://api.aipolicy.ai/v1/health**. It should show `{"ok":true}`. A minute later open **https://api.aipolicy.ai/v1/ready**: it should show `"status":"ready"` (database, migrations and the automation worker all `ok`; `docs/OPERATIONS.md` §3 says what a `fail` means).
 - [ ] **3.6 You:** open **https://api.aipolicy.ai/admin**.
   - Sign in with the temporary password, then choose your own.
   - The panel then asks you to set up **two-step sign-in** (required for every staff account; it cannot be skipped):
@@ -187,6 +187,8 @@ Meta charges for these messages; check current prices.
 - [ ] **9.3 Together:** Admin → AIPolicy Weekly → open an edition's PDF. **First real test** of the PDF maker on the server.
 - [ ] **9.4 You:** Google Search Console → add aipolicy.ai → submit `https://aipolicy.ai/sitemap-index.xml`.
 - [ ] **9.5 You:** on the 1st of the next month, open Admin → Intelligence Hub → **Monthly run** and check that the run started. **First real test** of the monthly update.
+- [ ] **9.6 You: uptime monitor (free account, any service you like).** Follow `docs/OPERATIONS.md` §4: one check of `https://api.aipolicy.ai/v1/ready` every 5 minutes (alert after 2 failures) and one of `https://aipolicy.ai/`, alerts to your e-mail. Write down here which service you chose: ________. No key or code change is needed.
+- [ ] **9.7 Engineer:** after any key change, follow the rehearsed procedure in `docs/OPERATIONS.md` §6 (copy the new `deploy/.env` to the password manager first; never remove an old report-key version).
 
 ## Phase 10: the app in the stores (1–3 weeks, mostly waiting) — first real test
 
@@ -221,6 +223,8 @@ All of this is done by the server's "worker". Admin → Settings → **AI & auto
 | Activity log chain is checked and anchored | every night, 01:50 UTC | nothing; if it says "broken", tell the engineer | Admin → Settings → Activity log |
 | Backup of the database and the Hub files | every night | copy them off the server once a month | see "Backups" below |
 | HTTPS certificates | renewed automatically | nothing | — |
+| Server logs (one line per request, nothing personal) | always; Docker keeps about 100 MB per service and deletes older lines | nothing; the engineer reads them when something fails (`docs/OPERATIONS.md` §2) | `docker compose -f deploy/docker-compose.yml logs api` |
+| Availability check | every 5 minutes, by the uptime service you chose (step 9.6) | read its e-mail when it says "down" | the uptime service |
 
 What does **not** happen by itself:
 
