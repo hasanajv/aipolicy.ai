@@ -199,6 +199,13 @@ them): every request counts against one budget in the process's memory, whoever 
 | `RATE_LIMIT_GLOBAL_BURST` | 400 | how many may arrive at once before the average applies |
 | `RATE_LIMIT_GLOBAL_CONCURRENCY` | 32 | requests in progress at the same time (the database pool has 5–10 connections; beyond that a request only waits) |
 | `RATE_LIMIT_ADMIN_RPS` / `_BURST` | 30 / 120 | the admin panel's own budget, so a public flood cannot lock staff out |
+| `RATE_LIMIT_KEYED_RPS` / `_BURST` | 200 / 400 | one ceiling for all requests with a valid API key together (M8.4) |
+
+**With API keys (M8.4).** A request carrying `X-API-Key` does not draw on the anonymous budget; once `apiKeys()` has
+validated the key it draws on the keyed ceiling, on top of the key's own requests-per-minute ceiling and its route-limit
+multiplier (both unchanged, `modules/api/middleware.ts`, `ratelimit.ts`). Anonymous traffic is limited exactly as
+without keys. A made-up key costs one indexed lookup and is answered 401; the concurrency cap counts every public
+request, keyed or not, so such requests cannot pile up either. Tests: `hardening.test.ts` ("API keys: …").
 
 `0` switches a limit off; a value that is not a number ≥ 0 stops the server at start. Over a limit: `429
 {"error":"rate_limited"}` with `Retry-After: 1`, the same answer the per-client limits give (no new wording on the site).

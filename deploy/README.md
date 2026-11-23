@@ -133,7 +133,8 @@ Once a month the Hub goes through every jurisdiction (sources, records, verifica
   (only `ok` / `FAIL` lines). Details: `docs/OPERATIONS.md` §5.4.
 - **Request limits:** per visitor (forms, sign-in, search, lists, downloads), across all visitors together
   (`RATE_LIMIT_GLOBAL_RPS` 200 per second, `RATE_LIMIT_GLOBAL_BURST` 400, `RATE_LIMIT_GLOBAL_CONCURRENCY` 32 at once; the
-  admin panel its own `RATE_LIMIT_ADMIN_RPS` 30 / `_BURST` 120; `/v1/health` and `/v1/ready` never limited), and at the
+  admin panel its own `RATE_LIMIT_ADMIN_RPS` 30 / `_BURST` 120; requests with an API key their own `RATE_LIMIT_KEYED_RPS`
+  200 / `_BURST` 400 besides each key's limit; `/v1/health` and `/v1/ready` never limited), and at the
   edge in Caddy (below). Over a limit the answer is 429 "try again in a second".
 - **Secrets:** all live in `deploy/.env`, readable only by root and never committed to GitHub. **Copy that file to a password manager once**: without `REPORT_ENCRYPTION_KEYS` the bias reports in any backup cannot be read, by anyone.
 
