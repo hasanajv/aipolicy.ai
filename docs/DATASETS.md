@@ -51,7 +51,8 @@ every entry); quotations and official texts remain their authors'; OECD descript
 | `procurement`, `enforcement` | 6, 8 | in development | yes since migration 110 | published `obs_records` (records, countries) |
 | `impact-assessments` | 5 | in development | yes since migration 125 | published `obs_records` (records, countries) |
 | `evaluations` | 7 | in development | yes since migration 130 | published `obs_records` (records, countries) |
-| `accountability`, `governance-implementation`, `standards-implementation` | 9–11 | planned (see their own sections) | never while planned | none |
+| `standards-implementation` | 11 | in development (migration 135) | not yet (unlisted until the owner approves its pages) | published `obs_records` (records, countries) |
+| `accountability`, `governance-implementation` | 9–10 | planned (see their own sections) | never while planned | none |
 
 `ds_snapshots` (reproducible public snapshots) exists and is empty until M8.5.
 
@@ -138,5 +139,16 @@ evaluations, enforcement). The internal "Planned (brief §4.7)…" description i
 verbatim (`explorer.description` → description, `common.devNote` → coverage; `test/datasets.test.ts`); name and citation
 were already the page's. Only a row still carrying the earlier values is changed. Exports carry the two licence columns.
 Rollback: `status = 'planned', public = false`. The Explore menu and the app's Explore group list it after the AI Impact
-Assessment Registry; no observatory is in development and unlisted any more (`UNLISTED` in `test/datasets.test.ts` is
-empty).
+Assessment Registry (`evaluations` left `UNLISTED` in `test/datasets.test.ts`).
+
+## Standards Implementation Tracker (23 Nov 2026, migration 135)
+
+`standards-implementation` (dataset 11) moved from `planned` to `in_development`, still `public = false` (not listed by
+`/v1/datasets`; pages unlisted until the owner approves their wording and the listing, `docs/STANDARDS-IMPLEMENTATION.md`
+§7). Licence CC BY 4.0 for aipolicy's own work (standards remain their publishers' and are never reproduced; laws, official
+acts and register entries keep their own terms), citation template, `record_unit = 'piece of implementation evidence'`,
+`update_frequency = 'monthly'`, page `/standards-implementation/`, methodology `/standards-implementation/methodology/`,
+API `/v1/standards-implementation`. Counts are read live from published `obs_records`. Rollback: status back to `planned`
+→ every `/v1/standards-implementation` route 404. Two observatories (accountability, governance implementation) remain
+`planned`. Sources of a dataset in development are listed by `/v1/sources` (only those of `planned` datasets are hidden), so
+the tracker's sources, including the three paid standards texts recorded as "not collected: paid access", are now listed.

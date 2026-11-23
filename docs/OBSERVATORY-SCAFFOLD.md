@@ -162,3 +162,14 @@ rollback switch, the seed from the Incident Map and the collection through the c
   `www.`, so a `link_pattern` should accept `(www\.)?`.
 - Dedup: `system_entity_id`, `deployer_entity_id`, `evaluator_entity_id` join the observatory entity fields.
 
+## 12. Additions with the fifth observatory (M3.17, 23 Nov 2026)
+
+- `obs_links`: relations `CONCERNS_STANDARD` (a record → the Law & Standards record of the standard itself) and
+  `REFERENCED_IN_LAW` (a record → the Law & Standards record of the law an official act references), added by migration
+  135, which reads every shared list (record versions, verification dimensions, reader downloads, search document types,
+  relations) in both stored forms, keeps every value and stops if a list cannot be read; `store.ts` `RELATIONS`.
+- A dataset may keep a reference table beside its record table: `std_standards`, one row per standard version (free
+  metadata only), referenced by `std_adoptions.standard_id`; a trigger on the dataset's own table (`std_versions_separate`)
+  checks a record against it.
+- A third dataset-guard trigger on `obs_records` (`std_never_says_complies`, `WHEN (NEW.dataset = 'standards-implementation')`).
+- Dedup: `adopting_body_entity_id`, `organisation_entity_id` join the observatory entity fields.

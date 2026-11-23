@@ -352,3 +352,31 @@ earlier list is counted there (`hub_source`) until decided, so nothing is listed
 **On the preview copy** (`scratchpad/p4d-pg`): the offline steps found nothing to suggest (no Hub suggestions, no crawled
 or connector documents with stored text on the copy); the network steps cannot run in the sandbox. On the live server the
 first runs probe the 157 registered official sites without a feed, 40 per run.
+
+## Standards Implementation Tracker (M3.18, 23 Nov 2026)
+
+Defined in `src/modules/sources/code-sources.ts` (section "Standards Implementation Tracker"), linked in
+`src/modules/datasets/standards-implementation/sources.ts`; details in `docs/STANDARDS-IMPLEMENTATION.md` §3. Free public
+sources only: official acts and free public metadata; the standards texts themselves stay "not collected: paid access".
+Each new address, robots rule and licence checked with one request through the session proxy on 23 Nov 2026. 8 new code
+sources; 22 linked in all.
+
+- **Collected automatically (1), by a GENERIC connector (configuration only):** `eu-ec-ai-act-standardisation` — the
+  Commission's "Standardisation of the AI Act" page (`html_listing`, `any_host`, link pattern = EUR-Lex ELI or OJ L
+  addresses; CC BY 4.0 per the Commission legal notice; robots.txt allows `/en/policies/`). Monthly, by `standards-collect`.
+  Note: the shared link parser removes a trailing slash from paths (`…/TXT/PDF?uri=OJ%3AL_…`), so the pattern accepts
+  `PDF/?` and an encoded colon.
+- **Official acts, read through the seed and by a person (1 new + 2 linked):** `eu-oj-harmonised-standards-ai` (EUR-Lex
+  answered an automated request with an empty challenge response, HTTP 202; acts are read from the documents already
+  retrieved for Law & Standards records), `eu-eurlex-rss`, `eu-eurlex-webservice` (free account, owner).
+- **Read through the Algorithm Register (9, already registered):** `nl-algoritmeregister`, `uk-atrs`,
+  `us-federal-ai-inventory-2025`, `us-sf-ai-use-inventory`, `gb-sct-ai-register`, `es-pv-catalogo-algoritmos`,
+  `fi-helsinki-ai-register`, `au-nsw-ombudsman-adm-compendium` (secondary: an ombudsman's compendium), `eu-jrc-pstw`
+  (secondary: a research compilation) — entries whose own text names a catalogue standard feed the seed.
+- **Registered, read by a person (4):** `eu-cen-cenelec-ai-topic` (no licence stated: link only), `int-etsi-sai`
+  (deliverables free to download, reproduction needs an ETSI licence: metadata only), `int-ieee-sa-standards` (metadata
+  only), `us-nist-ai-rmf` (NIST public information).
+- **Not collected (2 new + 3 linked):** `eu-cen-cenelec-catalogue` (`not_collected_robots`: robots.txt `Disallow: /`),
+  `int-iso-catalogue` (`not_collected_robots`: challenge page, HTTP 403, for robots.txt and the open-data page); the three
+  paid standards texts registered in M1.5 (`int-iso-standards-texts`, `int-iec-standards-texts`,
+  `eu-cen-cenelec-standards-texts`, `not_collected_paid`) are linked to the tracker unchanged.
