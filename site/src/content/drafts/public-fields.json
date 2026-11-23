@@ -1,0 +1,116 @@
+{
+  "_status": "DRAFT — awaiting the owner's approval. Every public label of the backend parts built on 23 Nov 2026 (M1.10, M2.2, M2.5, M2.10, M5.7), in one file. Nothing here is shown: each block has \"approved\": false, the site components render nothing until it is true, AND the matching publication switch in Settings → Configuration (Super Administrators) is off, so the public API does not return the fields either. Rules: CLAUDE.md (pre-launch tense; no claim beyond what is published; corrections are public — approving and showing these needs a dated Changelog entry).",
+  "verificationDimensions": {
+    "_milestone": "M1.10 — Law & Standards record pages and Incident Map case pages: the separate verification dimensions, in addition to today's single label. API field verification_dimensions (codes only); switch publication.public_verification_dimensions.",
+    "approved": false,
+    "heading": "How this record was checked",
+    "intro": "Each line is checked on its own. There is no overall score.",
+    "dimensions": {
+      "source_accessibility": "Could the source be opened?",
+      "source_authority": "What kind of source is it?",
+      "retrieval": "Did we retrieve and read it?",
+      "claim_support": "Does the source support the record?",
+      "completeness": "Are the required fields filled in?",
+      "classification_confidence": "How were the categories assigned?",
+      "human_review": "Has a person reviewed this record?",
+      "current_status": "Is the status confirmed as current?"
+    },
+    "values": {
+      "retrieved": "Yes, the source opened",
+      "blocked": "No: the site refused automated access",
+      "broken": "No: the address no longer works",
+      "error": "No: the site did not answer",
+      "not_attempted": "Not tried yet",
+      "not_collected_paid": "Not collected: paid access",
+      "tier1_official_primary": "Official primary source",
+      "tier2_igo": "Intergovernmental or standards body",
+      "tier3_reputable_secondary": "Reputable secondary source",
+      "tier4_other": "Other source",
+      "retrieved_and_read": "Retrieved and read",
+      "retrieved_not_readable": "Retrieved, but no readable text",
+      "retrieved_not_assessed": "Retrieved, not yet assessed",
+      "not_retrieved": "Not retrieved",
+      "supported": "Supported",
+      "partly_supported": "Partly supported",
+      "not_stated": "Not stated in the source",
+      "contradicted": "Contradicted by the source",
+      "not_assessed": "Not assessed",
+      "complete": "Complete",
+      "missing_required": "A required field is missing",
+      "missing_optional": "Some optional fields are missing",
+      "stated_by_source": "Stated by the source",
+      "extracted": "Extracted from a structured source field",
+      "keyword_rule": "Assigned by a written keyword rule",
+      "ai_suggested": "Suggested by AI, not stated by the source",
+      "human_confirmed": "Confirmed by a person",
+      "not_coded": "Not assigned",
+      "individually_reviewed": "Reviewed individually by an editor",
+      "bulk_published_no_individual_review": "Published from the November 2026 research snapshot; not yet reviewed individually",
+      "not_reviewed": "Not reviewed",
+      "rejected": "Rejected",
+      "possibly_outdated": "Possibly outdated",
+      "superseded": "Superseded",
+      "not_confirmed": "Checked; current status not confirmed",
+      "not_checked": "Not checked",
+      "not_recorded": "Not recorded",
+      "confirmed_current_at": "Confirmed current on {date}",
+      "stated_as_of": "As stated by the source on {date} (not re-confirmed)"
+    }
+  },
+  "legalStatusBrief": {
+    "_milestone": "M2.5 — the brief's legal status, derived next to the native status. API field legal_status_brief {code, basis, awaiting_review}; switch publication.legal_status_brief_public.",
+    "approved": false,
+    "label": "Legal status (summary)",
+    "values": {
+      "in_force": "In force",
+      "adopted_not_in_force": "Adopted, not yet in force",
+      "draft_proposal": "Draft or proposal",
+      "repealed": "Repealed",
+      "superseded": "Superseded",
+      "expired": "Expired",
+      "withdrawn": "Withdrawn",
+      "guidance": "Guidance (not binding)",
+      "standard": "Standard",
+      "strategy_policy": "Strategy or policy"
+    },
+    "basis": {
+      "rule": "Derived from the recorded status by a written rule",
+      "person": "Mapped by an editor",
+      "review_note": "Mapped by an editor in the primary-source review"
+    },
+    "awaitingReview": "The recorded status is ambiguous; an editor has not mapped it yet."
+  },
+  "incidentBriefFields": {
+    "_milestone": "M2.2 — Incident Map case page and methodology. API object brief; CSV/Excel columns at the end; switch publication.incident_brief_fields_public.",
+    "approved": false,
+    "fields": {
+      "region": "Region",
+      "city": "City",
+      "investigation_date": "Investigation opened",
+      "proceeding": "Proceeding",
+      "subject_position_date": "Date of the organisation's position",
+      "authority": "Court, regulator or inquiry",
+      "authority_role": { "court": "Court", "regulator": "Regulator", "inquiry": "Official inquiry", "ombudsman": "Ombudsman", "other": "Other body" }
+    },
+    "methodology": "Region and city are recorded as the sources state them. The investigation date is when a court, regulator or inquiry opened the matter, as precisely as the source gives it. The proceeding is named as the court or regulator names it. The date of the organisation's position is the date of the statement quoted under \"Position of the organisation\"."
+  },
+  "registerProvenance": {
+    "_milestone": "M2.10 — Algorithm Register provenance values of the derived codes (internal view algo_coding_provenance; no public route yet).",
+    "approved": false,
+    "values": {
+      "source_field": "From the source's own category",
+      "rule": "Keyword rule on the source text",
+      "not_coded": "Not coded",
+      "extracted": "Extracted from a structured source field",
+      "ai_suggested": "Suggested by AI, not stated by the source",
+      "human_confirmed": "Confirmed by a person"
+    }
+  },
+  "searchFacets": {
+    "_milestone": "M5.7 — /search/ facets across datasets (API facets.year and facets.type; synonyms_applied when an approved synonym widened the query).",
+    "approved": false,
+    "year": "Year",
+    "type": "Kind of record",
+    "synonyms": "Also searched for: {terms}"
+  }
+}

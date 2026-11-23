@@ -44,6 +44,23 @@ numbers, account or identity numbers, IP addresses, internal links, confidential
 minimal fields reach the model (title, short summary, country, dates, type, status, public links). The finished
 edition is scanned again.
 
+### 3a. Every public database, and the public gate (M7.7, 23 Nov 2026)
+
+* **New module `datasets`** (migration 187; cite prefix `D`): records newly published in the period in the Incident Map
+  and the six record observatories (each by its own public rule; Law & Standards records stay in `hub`), approved
+  Governance indicators, Algorithm Register entries grouped per register jurisdiction (never one item per entry), and
+  correction notes published in the period about records still public (section "platform" when no AI scores them).
+  Only datasets listed publicly. Classification public; the scan and minimisation apply as for every record.
+* **The public gate** (`weekly/public-gate.ts`): after collection (before selection), at approval and again right before
+  any send or test send, every candidate is checked against its own dataset's public rule (`stillPublic`). A record that
+  stopped being public is excluded; if it was in the selection, **approval is refused** (`no_longer_public`) and an
+  approved edition is **held back** (status blocked, with the reason) instead of being sent. Unknown reference kinds fail
+  closed. The **Bias Registry** contributes only a live published aggregate (`registry:pulse:<id>`); any other Registry
+  reference is refused. The last result is kept on the edition (`newsletter_editions.public_gate`).
+* Labels proposed for the new sections are in `site/src/content/corrections.json` (`weekly`, DRAFT). On a copy of the
+  preview database, an edition for 1–23 Nov 2026 collected 90 dataset items (60 Incident Map cases, 30 Register groups) next
+  to 732 Hub items; the gate checked 818 eligible candidates and removed none.
+
 ## 4. Selection
 
 One call to an economical model scores eligible records on global significance, policy and regulatory importance,

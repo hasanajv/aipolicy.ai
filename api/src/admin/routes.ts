@@ -24,6 +24,10 @@ import { newsAdmin } from './news.js';
 import { weeklyAdmin } from './weekly.js';
 import { researchOutputsAdmin } from './research-outputs.js';
 import { automationAdmin } from './automation.js';
+import { aiTasksAdmin } from './ai-tasks.js';
+import { legalStatusAdmin } from './legal-status.js';
+import { registerCodingAdmin } from './register-coding.js';
+import { searchSynonymsAdmin } from './search-synonyms.js';
 import { jobsAdmin, jobsAttention } from './jobs.js';
 import { audienceAdmin } from './audience.js';
 import { datasetsAdmin } from './datasets.js';
@@ -47,6 +51,8 @@ import { snapshotsAdmin } from './snapshots.js';
 import { workspacesAdmin } from './workspaces.js';
 import { sourceHealthAdmin } from './source-health.js';
 import { adminSearchApi } from './admin-search.js';
+import { correctionsAdmin } from './corrections.js';
+import { newsDatasetUpdatesAdmin } from './news-dataset-updates.js';
 import { enforceRouteCapabilities, can, matrix, ROLES, UNPRIVILEGED_ROLE } from './permissions.js';
 
 /** Moving a report to one of these needs a written reason (methodology: every dismissal is recorded with a reason). */
@@ -159,8 +165,10 @@ export function adminApi(deps: Deps) {
   app.route('/research-outputs', researchOutputsAdmin(deps));
   app.use('/intel/*', requireArea('hub'));
   app.route('/intel/monthly', intelMonthlyAdmin(deps));   // monthly run and archive (same hub guard as above)
+  app.route('/intel/register-coding', registerCodingAdmin(deps));   // M2.10 provenance of the Register's codes, a person's confirmations (same hub guard; internal)
   app.route('/intel/register', algorithmsAdmin(deps));   // the Hub's second database, the Global Algorithm Register (same hub guard)
   app.route('/intel/verification', intelVerifyAdmin(deps));   // the Verification centre (intel-verify.ts); same area as the rest of the Hub
+  app.route('/intel/legal-status', legalStatusAdmin(deps));   // M2.5 derived brief legal status; ambiguous records mapped by a person (same hub guard)
   app.route('/intel/law-review', lawReviewAdmin(deps));   // M2.6 primary-source review by editors (same hub guard; reopen: admins)
   app.route('/intel/timeline', lawTimelineAdmin(deps));   // M2.7 legal timeline of a record or institution (same hub guard)
   app.route('/intel/record-info', recordInfoAdmin(deps, ['intel_records', 'intel_institutions', 'algo_systems']));   // M1.9/M1.11 record panels (same hub guard)
@@ -173,6 +181,7 @@ export function adminApi(deps: Deps) {
   app.route('/', advisoryAdmin(deps));
   app.use('/automation/*', requireArea('automation'));
   app.use('/automation', requireArea('automation'));
+  app.route('/automation/ai', aiTasksAdmin(deps));   // M4.7 AI task registry and AI operations (same automation guard)
   app.route('/automation', automationAdmin(deps));
   app.use('/jobs', requireArea('jobs'));
   app.use('/jobs/*', requireArea('jobs'));
@@ -180,6 +189,7 @@ export function adminApi(deps: Deps) {
   app.use('/audience', requireArea('audience'));
   app.route('/audience', audienceAdmin(deps));
   app.use('/news/*', requireArea('news'));
+  app.route('/news/dataset-updates', newsDatasetUpdatesAdmin(deps));   // M7.6 newly published records offered to the newsroom (news area)
   app.route('/news', newsAdmin(deps));
   app.use('/newsletter/*', requireArea('newsletter'));
   app.route('/newsletter', weeklyAdmin(deps));
@@ -188,6 +198,7 @@ export function adminApi(deps: Deps) {
   app.use('/datasets/*', requireArea('datasets'));
   app.route('/datasets/quality', qualityAdmin(deps));   // M1.14 data quality report (datasets area; issues limited to the person's datasets)
   app.route('/datasets/snapshots', snapshotsAdmin(deps));   // M8.5 versioned dataset snapshots (datasets area; taking one = datasets:edit)
+  app.route('/datasets/search-synonyms', searchSynonymsAdmin(deps));   // M5.7 synonyms of the public search (datasets area; only approved ones apply)
   app.route('/datasets', datasetsAdmin(deps));
   app.use('/sources', requireArea('sources'));
   app.use('/sources/*', requireArea('sources'));
@@ -209,6 +220,11 @@ export function adminApi(deps: Deps) {
   app.route('/workspaces', workspacesAdmin(deps));
   app.route('/source-health', sourceHealthAdmin(deps));
   app.route('/search', adminSearchApi(deps));
+  // M7.5 corrections and organisation responses: every role with Home; requests, entries and responses limited inside to
+  // the datasets of the person's areas (view to read, edit to decide)
+  app.use('/corrections', requireArea('dashboard'));
+  app.use('/corrections/*', requireArea('dashboard'));
+  app.route('/corrections', correctionsAdmin(deps));
   app.use('/review', requireArea('dashboard'));
   app.use('/review/*', requireArea('dashboard'));
   app.route('/review', reviewAdmin(deps, (path, init) => app.request(path, init)));   // M6.2 decisions go to each dataset's own route

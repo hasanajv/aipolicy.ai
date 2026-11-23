@@ -1,0 +1,54 @@
+---
+// DRAFT section (M7.5/M7.6): the dated public correction history of a record or an AIPolicy News article, and the
+// organisation responses published with consent. Reads GET /v1/corrections/records/{dataset}/{id} at view time; only what
+// a person published is ever returned. Wording: content/corrections.json (history.*). Used only by the unlisted draft
+// page /corrections/record/ until the owner approves it for record and article pages.
+import T from '../content/corrections.json';
+interface Props { dataset?: string; id?: string; fromQuery?: boolean; article?: boolean }
+const { dataset = '', id = '', fromQuery = false, article = false } = Astro.props;
+const RAW = import.meta.env.PUBLIC_API_BASE || '';
+const API = RAW === 'same-origin' ? '' : RAW.replace(/\/$/, '');
+const H = T.history;
+---
+<section class="corr-history" data-api={API} data-dataset={dataset} data-id={id} data-from-query={fromQuery ? '1' : ''} data-msgs={JSON.stringify(H)} style="margin:0 0 32px;">
+  <h2 style="font-family:'Sora', sans-serif; font-weight:700; font-size:22px; margin:0 0 10px;">{article ? H.articleSectionHeading : H.heading}</h2>
+  <p class="corr-title" style="font-size:16px; font-weight:600; margin:0 0 6px;"></p>
+  <p style="font-size:15px; line-height:1.6; color:#3A3F4B; margin:0 0 16px;">{H.lede}</p>
+  <ol class="corr-list" style="font-size:15.5px; line-height:1.65; color:#3A3F4B; padding-left:20px; margin:0 0 20px;"></ol>
+  <h3 style="font-family:'Sora', sans-serif; font-weight:700; font-size:18px; margin:0 0 8px;">{H.responsesHeading}</h3>
+  <div class="corr-responses" style="font-size:15.5px; line-height:1.65; color:#3A3F4B;"></div>
+  <p style="margin:18px 0 0;"><a class="corr-request" href="/corrections/">{H.requestLink}</a></p>
+</section>
+<script>
+  for (const box of document.querySelectorAll('.corr-history')) {
+    const M = JSON.parse(box.dataset.msgs || '{}');
+    let dataset = box.dataset.dataset, id = box.dataset.id;
+    if (box.dataset.fromQuery) { try { const q = new URLSearchParams(location.search); dataset = q.get('dataset') || ''; id = q.get('id') || ''; } catch {} }
+    const list = box.querySelector('.corr-list'), resp = box.querySelector('.corr-responses'), title = box.querySelector('.corr-title');
+    const p = (t) => { const e = document.createElement('p'); e.textContent = t; return e; };
+    box.querySelector('.corr-request').href = `/corrections/?dataset=${encodeURIComponent(dataset)}&id=${encodeURIComponent(id)}`;
+    if (!/^[a-z-]{2,40}$/.test(dataset) || !id) { list.replaceWith(p(M.notFound)); continue; }
+    fetch(`${box.dataset.api}/v1/corrections/records/${encodeURIComponent(dataset)}/${encodeURIComponent(id)}`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then((r) => (r.ok ? r.json() : null)).then((d) => {
+        if (!d) { list.replaceWith(p(M.notFound)); resp.textContent = ''; return; }
+        title.textContent = d.record?.title || '';
+        if (!d.corrections.length) list.replaceWith(p(M.empty));
+        for (const c of d.corrections) {
+          const li = document.createElement('li');
+          li.append(Object.assign(document.createElement('strong'), { textContent: `${c.date} · ${M.kinds?.[c.kind] ?? c.kind}` }), document.createElement('br'), c.text);
+          if (c.fields?.length) li.append(document.createElement('br'), `${M.partsChanged}: ${c.fields.join(', ')}`);
+          if (c.withdrawn) li.append(document.createElement('br'), M.withdrawn.replace('{date}', c.withdrawn.on).replace('{note}', c.withdrawn.note));
+          list.append(li);
+        }
+        if (!d.responses.length) resp.append(p(M.responsesEmpty));
+        for (const r of d.responses) {
+          const b = document.createElement('blockquote'); b.style.cssText = 'margin:0 0 14px; padding-left:14px; border-left:3px solid #DCD6C8;';
+          b.append(Object.assign(document.createElement('strong'), { textContent: M.responseFrom.replace('{organisation}', r.organisation).replace('{date}', r.received_on) }), p(r.text));
+          if (r.edit_note) b.append(p(r.edit_note));
+          if (r.source_url && /^https?:\/\//.test(r.source_url)) { const a = document.createElement('a'); a.href = r.source_url; a.rel = 'noopener noreferrer nofollow'; a.textContent = M.responseSource; b.append(a); }
+          if (r.withdrawn) b.append(p(M.withdrawn.replace('{date}', r.withdrawn.on).replace('{note}', r.withdrawn.note)));
+          resp.append(b);
+        }
+      }).catch(() => { list.replaceWith(p(M.notFound)); });
+  }
+</script>

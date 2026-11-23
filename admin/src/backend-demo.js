@@ -8,6 +8,7 @@ import { incidentsDemo, incidentsSummary } from './demo-incidents.js';
 import { newsDemo } from './demo-news.js';
 import { weeklyDemo } from './demo-weekly.js';
 import { researchOutputsDemo } from './demo-research-outputs.js';
+import { correctionsDemo } from './demo-corrections.js';
 import { demoV3, workbook } from './demo-v3.js';
 import { seedRegistry, demoRegistry } from './demo-registry.js';
 import { seedLab, demoLab, AUDIENCE as LAB_AUDIENCE, installDemoPreview } from './demo-lab.js';
@@ -23,6 +24,7 @@ import { observatoryDemo } from './demo-observatory.js';
 import { governanceDemo } from './demo-governance.js';
 import { coverageDemo } from './demo-coverage.js';
 import { apiDemo } from './demo-api.js';
+import { backlogDemo } from './demo-backlog.js';
 import { AREAS, ROLE_CAPABILITIES, MATRIX } from './demo-roles.js';
 import { configDemo } from './demo-config.js';
 import { controlDemo } from './demo-control.js';
@@ -253,6 +255,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (cfgOut) return cfgOut;
   const apiOut = apiDemo({ method, p, seg, body, me, can, ok, bad, log });   // M8.4 public API keys and usage, M8.5 snapshots (sample data)
   if (apiOut) return apiOut;
+  const blOut = backlogDemo({ method, p, seg, body, me, can, ok, bad, log });   // M4.7 AI tasks, M2.5 legal status, M5.7 search synonyms (sample data)
+  if (blOut) return blOut;
   const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)
   if (ctlOut) return ctlOut;
   const wsOut = workspacesDemo({ method, seg, q, body, can, caps: ROLE_CAPABILITIES[me.accountRole] ?? [], ok, bad, log });   // M6.3–M6.5 (sample data)
@@ -318,6 +322,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (ents) return ents;
   const im = incidentsDemo({ method, p, seg, q, body, me, can, ok, bad, log });
   if (im) return im;
+  const cr = correctionsDemo({ method, seg, q, body, me, can, ok, bad, log });   // M7.5 corrections, M7.6 dataset updates (sample data)
+  if (cr) return cr;
   const nw = newsDemo({ method, p, seg, q, body, me, can, ok, bad, log });
   if (nw) return nw;
   const ro = researchOutputsDemo({ method, seg, q, body, me, can, ok, bad, log });   // M7.3 research outputs (sample data)

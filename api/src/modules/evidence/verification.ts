@@ -13,6 +13,7 @@
 import crypto from 'node:crypto';
 import type { Db } from '../../db.js';
 import { DIMENSIONS } from './vocab.js';
+import { getSetting } from '../config/store.js';
 import { FIELD_RULES, SUBJECTS, type DatasetSubject } from '../quality/fields.js';
 import { completeness, ISO_PARTIAL_DATE } from '../quality/validate.js';
 
@@ -325,4 +326,17 @@ export async function recordVerification(db: Db, subjectType: DatasetSubject, id
     superseded_values: earlier,
     note: rows.length ? null : 'Verification dimensions are derived for published records only (or the nightly derivation has not run since the record was published).',
   };
+}
+
+/**
+ * M1.10 public form of a published record's dimensions: the dimension and its value CODE only — never the internal
+ * basis, detail, native labels, method or who assessed it. Returned only when the configuration centre's
+ * `publication.public_verification_dimensions` is on (off by default: the value labels are a DRAFT awaiting the owner,
+ * site/src/content/drafts/public-fields.json). Null when the switch is off; [] when nothing is derived yet.
+ */
+export async function publicVerification(db: Db, subjectType: DatasetSubject, id: string): Promise<{ dimension: Dimension; value: string }[] | null> {
+  if (!(await getSetting<boolean>(db, 'publication.public_verification_dimensions'))) return null;
+  const rows = (await db.query<{ dimension: Dimension; value: string }>(`SELECT dimension, value FROM ev_verification WHERE current AND subject_type = $1 AND subject_id = $2`, [subjectType, id])).rows;
+  const by = new Map(rows.map((r) => [r.dimension, r.value]));
+  return RECORD_DIMENSIONS.filter((d) => by.has(d)).map((d) => ({ dimension: d, value: by.get(d)! }));
 }

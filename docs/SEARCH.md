@@ -86,7 +86,22 @@ in process (8 groups + facets), PostgreSQL 16 / PGlite:
 
 ## Not done yet
 
-* Synonyms table and saved searches (M5.7); result-group labels for new groups on `/search/` and any visible use of the
+* Saved searches for reader accounts (M5.7; synonyms and cross-dataset facets built 23 Nov 2026, §8); result-group labels for new groups on `/search/` and any visible use of the
   facets on the site need the owner's approval (**[COPY]**).
 * Accent folding treats "über" as "uber" (as before M2.12): German texts with "über" match "Uber".
 * Admin universal search over the index: built 23 Nov 2026 (M6.5, `docs/ADMIN-CONTROL-CENTRE.md` §9); the public `/v1/search` is unchanged.
+
+## 8. Search v2, backend parts (M5.7, 23 Nov 2026, migration 194)
+
+* **Synonyms** (`search_synonyms`, `modules/search/synonyms.ts`): a term and an expression it also stands for, folded
+  with the index's own folding. Only rows a person **approved** (Sources & datasets → Search synonyms, `datasets:edit`;
+  append-only history, activity log) are applied; the seven seed rows (GDPR, AI Act, AI, DSA, RGPD, DSGVO, LGPD) are
+  **proposed only**, so results are unchanged until someone approves one. A word or run of words equal to an approved
+  term also matches the expression as a phrase (`gdpr` → `gdpr:* | general:* <-> data:* <-> protection:* <->
+  regulation:*`). With no approved synonym the queries are exactly the old ones. A widened query skips the near-spelling
+  fallback (its terms are explicit) and the answer says `synonyms_applied`.
+* **Facets across datasets** (additive fields of `/v1/search`): `facets.year` (the document's own date, every dataset)
+  and `facets.type` (document type and dataset), over every matching published document with the type, dataset and
+  country filters. `/search/` does not show them: their labels are a DRAFT
+  (`site/src/content/drafts/public-fields.json` → `searchFacets`).
+* Not built: saved searches for reader accounts (needs reader-account wording, [COPY]).

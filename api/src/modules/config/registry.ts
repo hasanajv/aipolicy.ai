@@ -71,6 +71,17 @@ export const SETTINGS: SettingDef[] = [
   { key: 'signin.whatsapp_template_language', group: 'Reader sign-in', label: 'WhatsApp template language', type: 'text', default: 'en', editBy: 'super_admin', envVar: 'WHATSAPP_TEMPLATE_LANG',
     pattern: /^[a-z]{2,3}(_[A-Z]{2})?$/, maxLength: 6, placeholder: 'en',
     help: 'The language code of the template as Meta lists it (for example en, en_US, de).', usedBy: 'Reader sign-in (WhatsApp code sender). WHATSAPP_TEMPLATE_LANG in the server environment wins.' },
+  // Public display switches for fields whose public wording is still a DRAFT awaiting the owner (CLAUDE.md working rule).
+  // Off: the public API does not return the field and the site shows nothing. Labels: site/src/content/drafts/public-fields.json.
+  { key: 'publication.public_verification_dimensions', group: 'Publication rules', label: 'Public verification dimensions (M1.10, DRAFT wording)', type: 'boolean', default: false, editBy: 'super_admin',
+    help: 'Shows the separate verification dimensions on Law & Standards record pages and Incident Map case pages. Leave off until the owner has approved the labels of every value.',
+    usedBy: 'Public API /v1/intel/records/:id and /v1/incidents/cases/:id (field verification_dimensions: codes only, never the internal basis); the site components show it only when their draft file is approved.' },
+  { key: 'publication.legal_status_brief_public', group: 'Publication rules', label: 'Public brief legal status (M2.5, DRAFT wording)', type: 'boolean', default: false, editBy: 'super_admin',
+    help: 'Returns the derived brief legal status (in force; adopted, not in force; …) next to the native status. Ambiguous records waiting for a person are returned without a value. Leave off until the owner has approved the status labels.',
+    usedBy: 'Public API /v1/intel/records/:id (field legal_status_brief).' },
+  { key: 'publication.incident_brief_fields_public', group: 'Publication rules', label: 'Public Incident Map brief fields (M2.2, DRAFT wording)', type: 'boolean', default: false, editBy: 'super_admin',
+    help: 'Returns region/city, investigation date, proceeding, the date of the organisation’s position and the linked court or regulator on public case pages, and adds them as the last columns of the CSV/Excel downloads. Leave off until the owner has approved the field labels.',
+    usedBy: 'Public API /v1/incidents/cases/:id and the Incident Map CSV/Excel export (columns at the end).' },
 ];
 export const settingDef = (key: string) => SETTINGS.find((s) => s.key === key);
 

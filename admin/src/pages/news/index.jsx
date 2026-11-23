@@ -9,12 +9,14 @@ import Images from './Images.jsx';
 import Calendar from './Calendar.jsx';
 import Costs from './Costs.jsx';
 import NewsSettings from './Settings.jsx';
+import DatasetUpdates from './DatasetUpdates.jsx';
 
 export default function NewsArea({ sub, item, me }) {
   switch (sub) {
     case 'control': return <Control />;
     case 'sources': return <NewsSources />;
     case 'candidates': return <Candidates />;
+    case 'dataset-updates': return <DatasetUpdates />;   // M7.6
     case 'articles': return item ? <ArticleEditor key={item} id={item} /> : <Articles />;
     case 'prompts': return <Prompts />;
     case 'images': return <Images />;

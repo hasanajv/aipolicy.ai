@@ -145,3 +145,24 @@ routing, image licence, publication, public API, search, sitemap, corrections, v
 | Embeddings | 321 headlines, $0.0001 |
 
 Earlier runs found and led to fixes for: malformed model fields failing a whole batch (now validated per field, and over-long values trimmed at a word boundary), unpriced usage on failed calls (now recorded), listing-page items carrying the crawl time as their date (now dated from the page or filtered), and invented dates (blocked by the date check).
+
+## 11. Dataset updates and the article correction history (M7.6, 23 Nov 2026)
+
+* **Dataset updates as candidates** (`api/src/news/dataset-updates.ts`, migration 186, table `news_dataset_updates`): each
+  news cycle (and "Look now" in *AIPolicy News → Dataset updates*) records, by a fixed rule, every record that became public
+  in a listed database after the feature was switched on (`settings news.dataset_updates.since` = the migration time):
+  Incident Map cases, Law & Standards records, observatory records (each by its own public rule, from
+  `modules/intelligence/datasets.ts`), approved Governance indicators; the Algorithm Register as one candidate per register
+  jurisdiction and day. An editor **adds one to the stories** (a `discovered` story whose single source item is the record's
+  public page, source `aipolicy-datasets`, never crawled; Law & Standards records also get a `record` story link) or **sets
+  it aside with a reason**. Nothing is drafted (AI is off) and nothing is published: the story waits like every other
+  candidate and needs an editor's approval as always. A candidate whose record stopped being public is marked "no longer
+  public" and cannot be added. Admin API `/admin/api/news/dataset-updates` (news area). On a copy of the preview database:
+  0 candidates since the migration (correct: nothing newly published); with the date moved back to 1 Nov 2026 as a dry look,
+  550 records (366 Law & Standards, 184 Incident Map) and 48 Register groups (9,821 entries) — the watermark exists so that
+  the bulk imports are not offered as news.
+* **Public correction history per article**: every correction or update note on a published article is also a published
+  entry of `corr_entries` linked to the article version (`news/publish.ts`); earlier notes copied once by migration 186.
+  Public: `GET /v1/corrections/records/news/{slug}`. Page section DRAFT (`site/src/components/CorrectionsHistory.astro`,
+  shown only on the unlisted `/corrections/record/`); the article page itself is unchanged. See `docs/CORRECTIONS.md`.
+

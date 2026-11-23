@@ -9,7 +9,7 @@ import { tokens, similarity } from '../news/stages.js';
 import { minimal } from './confidential.js';
 import { weeklySettings, weeklyGate } from './settings.js';
 
-const MODULE_ORDER = ['hub', 'research', 'registry', 'news'];   // on a tie, the primary record before the article about it
+const MODULE_ORDER = ['hub', 'datasets', 'research', 'registry', 'news'];   // on a tie, the primary record before the article about it
 const WDIMS = ['global', 'policy', 'research', 'society', 'novelty', 'international', 'evidence'] as const;
 const dim = z.number().min(0).max(10);
 const scoreSchema = z.object({ scores: z.array(z.object({ id: z.string(), section: z.enum(['policy', 'research', 'society', 'watch', 'platform']), dims: z.object(Object.fromEntries(WDIMS.map((d) => [d, dim])) as Record<(typeof WDIMS)[number], typeof dim>),
@@ -44,7 +44,7 @@ export async function selectForEdition(db: Db, ai: Ai | null, editionId: string)
     gen = { model: r.model, usage: r.usage };
   }
   const W = s.weights, total = WDIMS.reduce((a, d) => a + (W[d] ?? 0), 0) || 1;
-  const fallbackSection = (p: any) => (p.dev_type === 'upcoming_milestone' ? 'watch' : p.module === 'research' ? 'research' : p.module === 'registry' ? 'platform' : ['society', 'safety'].includes(p.topic) ? 'society' : ['technology', 'research', 'business'].includes(p.topic) ? 'research' : 'policy');
+  const fallbackSection = (p: any) => (p.dev_type === 'upcoming_milestone' ? 'watch' : p.module === 'datasets' && ['correction', 'register_entries', 'governance_indicator'].includes(p.dev_type) ? 'platform' : p.module === 'research' ? 'research' : p.module === 'registry' ? 'platform' : ['society', 'safety'].includes(p.topic) ? 'society' : ['technology', 'research', 'business'].includes(p.topic) ? 'research' : 'policy');
   const rows = pool.map((p) => {
     const sc = scored.get(p.cite);
     const score = sc ? Math.round(WDIMS.reduce((a, d) => a + (sc.dims[d] ?? 0) * (W[d] ?? 0), 0) / total * 100) / 10 : null;

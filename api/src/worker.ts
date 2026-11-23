@@ -248,6 +248,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Record versions: version 1 of new records, changes made without a hook', schedule: 'Daily, 03:20 UTC (no network, no AI)', due: dailyAt(3, 20), minutes: 30,
     run: async ({ db }) => (await runVersionsSync(db)).stats,
   },
+  'legal-status-brief': {
+    label: 'Law & Standards: derive the brief legal status of every record (ambiguous published ones become review tasks)', schedule: 'Daily, 04:32 UTC (no network, no AI; native statuses unchanged)', due: dailyAt(4, 32), minutes: 5,
+    run: async ({ db }) => { const { syncStatusBriefs } = await import('./intel/status-brief.js'); const r = await syncStatusBriefs(db); return { records: r.records, created: r.created, updated: r.updated, ambiguous: r.ambiguous }; },
+  },
   'review-sync': {
     label: 'Review tasks: mirror every review queue into the unified review list', schedule: 'Every 10 minutes (no network, no AI; decisions stay in each module)', due: every(10), minutes: 5,
     run: async ({ db }) => (await runReviewSync(db)).stats,
@@ -363,7 +367,7 @@ export const JOB_META: Record<string, Meta> = {
   invite: { area: 'experiments', dataset: null }, 'reader-alerts': { area: 'automation', dataset: null }, pulse: { area: 'reports', dataset: 'bias-registry' },
   'sources-sync': { area: 'sources', dataset: null }, 'entities-sync': { area: 'sources', dataset: null }, 'evidence-sync': { area: 'sources', dataset: null },
   'audit-anchor': { area: 'automation', dataset: null }, queue: { area: 'automation', dataset: null }, retention: { area: 'automation', dataset: null },
-  'verification-sync': { area: 'datasets', dataset: null }, 'versions-sync': { area: 'datasets', dataset: null }, 'review-sync': { area: 'dashboard', dataset: null }, 'quality-report': { area: 'datasets', dataset: null }, 'source-discovery': { area: 'sources', dataset: null }, coverage: { area: 'coverage', dataset: null }, dedup: { area: 'sources', dataset: null }, relationships: { area: 'sources', dataset: null },
+  'verification-sync': { area: 'datasets', dataset: null }, 'versions-sync': { area: 'datasets', dataset: null }, 'review-sync': { area: 'dashboard', dataset: null }, 'legal-status-brief': { area: 'hub', dataset: 'law-and-standards' }, 'quality-report': { area: 'datasets', dataset: null }, 'source-discovery': { area: 'sources', dataset: null }, coverage: { area: 'coverage', dataset: null }, dedup: { area: 'sources', dataset: null }, relationships: { area: 'sources', dataset: null },
   'search-sync': { area: 'datasets', dataset: null }, 'collect-sources': { area: 'sources', dataset: null },
   'enforcement-collect': { area: 'observatories', dataset: 'enforcement' },
   'change-detect': { area: 'sources', dataset: null }, 'law-monitor': { area: 'hub', dataset: 'law-and-standards' },

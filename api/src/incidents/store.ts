@@ -18,6 +18,8 @@ export interface FieldDiff { field: string; from: unknown; to: unknown }
 const CASTS: Record<string, string> = {
   ...Object.fromEntries(TEXT_FIELDS.map((f) => [f, ''])), ...Object.fromEntries(ARRAY_FIELDS.map((f) => [f, '::text[]'])), ...Object.fromEntries(NUMBER_FIELDS.map((f) => [f, f === 'sanction_amount' ? '::numeric' : '::double precision'])),
   related: '::jsonb', collector_confidence: '', review_note: '', editor_notes: '', hold_reason: '', status_source_url: '', key: '',
+  // M2.2 brief fields (migration 191): edited like the rest; not yet public fields (their labels are a DRAFT; incidents/brief-fields.ts).
+  region: '', city: '', investigation_date: '', proceeding: '', subject_position_date: '', authority_entity_id: '', authority_role: '',
 };
 export const EDITABLE_FIELDS = Object.keys(CASTS);
 /** Fields the public can see: a change to one of these on a published case is a public update. */

@@ -42,6 +42,7 @@
     "register:build-snapshot": "tsx src/algorithms/build-snapshot.ts",
     "register:import-snapshot": "tsx src/algorithms/import.ts",
     "register:refresh": "tsx src/algorithms/refresh.ts",
+    "register:compare-adapter": "tsx src/algorithms/compare-adapter.ts",
     "incidents:build-snapshot": "tsx src/incidents/build-snapshot.ts",
     "incidents:import-snapshot": "tsx src/incidents/import.ts",
     "incidents:monthly": "tsx src/incidents/monthly.ts",

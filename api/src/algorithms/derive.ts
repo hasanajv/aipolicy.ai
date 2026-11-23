@@ -137,3 +137,12 @@ export function developerType(text: Text, hasExternalName?: boolean | null): str
   return 'not_stated';
 }
 
+
+/** shared/derive.py function_from_label(): the source's own task label, when it maps (basis source_field); else null. */
+export function functionFromLabel(label: Text): Coded | null {
+  for (const lab of labels(label)) {
+    const code = map(D.SRC_FUNCTION_MAP as Record<string, string | null>, lab);
+    if (code) return [code, 'source_field'];
+  }
+  return null;
+}

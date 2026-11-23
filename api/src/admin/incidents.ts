@@ -44,6 +44,10 @@ const fieldsSchema = z.object({
   sanction_amount: z.number().min(0).max(1e15).nullable().optional(), sanction_currency: str(8), subject_position: str(4000), evidence_grade: z.enum(['A', 'B', 'C']).nullable().optional(),
   related: z.array(z.object({ kind: z.string().refine((v) => v in RELATED_KINDS), note: str(600), url: z.string().trim().max(2000).nullable().optional() }).strict()).max(30).optional(),
   collector_confidence: codeOf(CONFIDENCE), review_note: str(4000), editor_notes: str(20000), hold_reason: str(1000), status_source_url: z.string().trim().max(2000).nullable().optional(),
+
+  // M2.2 brief fields (migration 191)
+  region: str(200), city: str(200), investigation_date: isoDate, proceeding: str(600), subject_position_date: isoDate,
+  authority_entity_id: z.string().trim().regex(/^E-[A-Z]+-[0-9A-Fa-f]{6,16}$/).nullable().optional(), authority_role: z.enum(['court', 'regulator', 'inquiry', 'ombudsman', 'other']).nullable().optional(),
 }).strict();
 const sourceSchema = z.object({ url: z.string().trim().max(2000), title: str(600), publisher: str(300), type: codeOf(SOURCE_TYPES), date: isoDate, language: str(12), supports: str(1200), quote: str(1200) }).strict();
 const eventSchema = z.object({ date: isoDate, event: z.string().trim().min(1).max(1200), source: z.number().int().min(0).max(200).nullable().optional() }).strict();
@@ -250,6 +254,12 @@ export function incidentsAdmin(deps: Deps) {
     // The key is the collector's stable slug: the import finds the case by it. Changing it would make the next import add the case a second time.
     if (patch.key !== undefined && patch.key !== cur.key) return c.json({ error: 'key_immutable', message: 'The key of a case cannot be changed after it is created: the import recognises the case by it.' }, 400);
     delete patch.key;
+    // M2.2: the court / regulator / inquiry body is a canonical entity with its role (both or neither).
+    if ('authority_entity_id' in patch || 'authority_role' in patch) {
+      const ent = 'authority_entity_id' in patch ? patch.authority_entity_id ?? null : cur.authority_entity_id ?? null, role = 'authority_role' in patch ? patch.authority_role ?? null : cur.authority_role ?? null;
+      if ((ent == null) !== (role == null)) return c.json({ error: 'invalid', fields: ['fields.authority_role'], message: 'The court, regulator or inquiry body needs its role (and a role needs the body).' }, 400);
+      if (ent && !(await db.query(`SELECT 1 FROM ent_entities WHERE id = $1`, [ent])).rows.length) return c.json({ error: 'invalid', fields: ['fields.authority_entity_id'], message: 'No such entity.' }, 400);
+    }
     for (const r of (patch.related as any[] | undefined) ?? []) { if (r.url) { r.url = httpUrl(r.url); if (!r.url) return c.json({ error: 'invalid', fields: ['fields.related'] }, 400); } r.note = r.note ?? null; r.url = r.url ?? null; }
     let sources: any[] | undefined;
     if (b.data.sources) {

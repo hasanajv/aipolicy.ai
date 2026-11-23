@@ -206,6 +206,20 @@ reads them.
 
 The configuration page shows the second half of this list read-only, with links in words to each screen.
 
+### Publication switches for DRAFT public fields (23 Nov 2026)
+
+Three boolean settings, **off by default**, Super Administrators only (`config:restricted`), group "Publication
+rules": `publication.public_verification_dimensions` (M1.10), `publication.legal_status_brief_public` (M2.5),
+`publication.incident_brief_fields_public` (M2.2). Off, the public API does not return the fields; the site components
+additionally need their block in `site/src/content/drafts/public-fields.json` approved. Switch on only after the owner
+has approved the labels (and with a Changelog entry).
+
+### Admin routes added 23 Nov 2026 (under existing route-table rows)
+
+`/automation/ai/*` (M4.7 AI tasks; row `/automation`: administrators), `/intel/legal-status/*` (M2.5) and
+`/intel/register-coding/*` (M2.10) (row `/intel`: hub), `/datasets/search-synonyms/*` (M5.7; row `/datasets`). No new
+area or capability; `npm run roles:sync-demo` re-run.
+
 ## 4. Tests
 
 - `test/roles-config.test.ts`: the matrix (seven roles, the old roles' areas unchanged, least privilege of the new

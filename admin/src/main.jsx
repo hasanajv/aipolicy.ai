@@ -50,10 +50,12 @@ import LawReview, { LawReviewDetail } from './pages/intel/LawReview.jsx';
 import AllSources, { SourceDetail as RegistrySourceDetail } from './pages/core/Sources.jsx';
 import Datasets from './pages/core/Datasets.jsx';
 import ApiAccess from './pages/core/ApiAccess.jsx';
+import { AiTasks, LegalStatus, SearchSynonyms } from './pages/core/Backlog23Nov.jsx';
 import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
 import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
 import Review from './pages/core/Review.jsx';
+import Corrections from './pages/core/Corrections.jsx';
 import Health from './pages/core/Health.jsx';
 import Changes from './pages/core/Changes.jsx';
 import Quality from './pages/core/Quality.jsx';
@@ -323,6 +325,7 @@ function App() {
   else if (top === 'duplicates') page = can('sources') ? <Duplicates key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;
   else if (top === 'evidence') page = !can('sources') ? <NotAllowed /> : id ? <EvidenceDocument key={id} id={decodeURIComponent(id)} /> : <Evidence />;
   else if (top === 'review') page = <Review me={me} />;
+  else if (top === 'corrections') page = <Corrections key={id ?? 'list'} id={id ?? null} />;   // M7.5 (each list limited to the person's datasets by the API)
   else if (top === 'changes') page = can('sources') ? <Changes key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;
   else if (top === 'observatory') { const [, , slug, sub, item] = route.split('/'); page = can('observatories') ? <ObservatoryArea key={`${slug}/${sub}/${item}`} slug={slug} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'governance') { const [, , sub, item] = route.split('/'); page = can('observatories') || (me.capabilities ?? []).includes('observatories:approve_indicators') ? <GovernanceArea key={`${sub}/${item}`} sub={sub} item={item} me={me} /> : <NotAllowed />; }
@@ -337,6 +340,8 @@ function App() {
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
   else if (top === 'config') page = can('config') ? <Config me={me} /> : <NotAllowed />;
   else if (top === 'api-access') page = can('config') ? <ApiAccess me={me} /> : <NotAllowed />;   // M8.4
+  else if (top === 'ai-tasks') page = can('automation') ? <AiTasks /> : <NotAllowed />;   // M4.7
+  else if (top === 'search-synonyms') page = can('datasets') ? <SearchSynonyms /> : <NotAllowed />;   // M5.7
   else if (top === 'system-health') page = can('health') ? <Health /> : <NotAllowed />;
   else if (top === 'activity') page = can('activity') ? <Activity me={me} /> : <NotAllowed />;
   else if (top === 'account') page = <Account me={me} onChange={setMe} />;
@@ -353,6 +358,7 @@ function HubPage({ sub, item, me }) {
     case 'verify': return k ? <ProposalDetail key={k} id={k} /> : <Verify />;
     case 'verification': return k ? <VerificationDetail key={k} id={k} /> : <Verification />;
     case 'law-review': return k ? <LawReviewDetail key={k} id={k} /> : <LawReview />;
+    case 'legal-status': return <LegalStatus />;   // M2.5
     case 'records': return k ? <RecordDetail key={k} id={k} /> : <Records />;
     case 'documents': return k ? <DocumentDetail key={k} id={k} /> : <Documents />;
     case 'crawler': return <Crawler me={me} />;

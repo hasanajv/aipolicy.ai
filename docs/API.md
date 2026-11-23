@@ -103,6 +103,8 @@ means adding it to `operations()` (or to `NOT_DESCRIBED` with a reason) and a ch
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2.0 | 2026-11-23 | Added, additive fields only, each off by default (configuration centre, Super Administrators; DRAFT wording awaiting the owner): `verification_dimensions` (codes only) on `/v1/intel/records/{id}` and `/v1/incidents/cases/{id}` (M1.10); `legal_status_brief` on `/v1/intel/records/{id}` (M2.5); `brief` on `/v1/incidents/cases/{id}` and eight CSV/Excel columns at the end of `/v1/incidents/export.csv` and the workbook (M2.2). Always on: `facets.year` and `facets.type` on `/v1/search`, and `synonyms_applied` when an approved synonym widened a query (M5.7; no synonym is approved yet). No new route; nothing removed or changed. If 1.2.0 collides with another entry of the same day, renumber this one. |
+| 1.1.0 | 2026-11-23 | Added (M7.5, draft wording): `/v1/corrections/meta`, `/v1/corrections/records/{dataset}/{id}`, `/v1/corrections/recent` — the public correction history and published organisation responses of public records. `POST /v1/corrections/requests` (the request form) is a site form and listed in `NOT_DESCRIBED`. Nothing removed or changed. |
 | 1.0.0 | 2026-11-23 | First OpenAPI description of `/v1` (M8.4): 177 paths, 177 operations. New: `/v1/openapi.json`; `/v1/datasets/{id}/snapshots`, `/v1/datasets/{id}/snapshots/{version}`; `<dataset API>/dictionary.json` for ten datasets; optional `X-API-Key` header (401 `invalid_api_key`, 429 `rate_limited` with `limit: "api_key"`). Nothing removed or changed. |
 
 ## 4. API keys

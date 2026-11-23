@@ -2,6 +2,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
+import { correctionsRetention } from '../modules/corrections/store.js';
 
 export async function runRetention(db: Db) {
   const q = async (sql: string) => (await db.query(sql)).rows.length;
@@ -20,6 +21,8 @@ export async function runRetention(db: Db) {
     idempotencyKeysDeleted: await q(`DELETE FROM idempotency_keys WHERE created_at < now() - interval '24 hours' RETURNING key_hash`),
     unconfirmedSubscriptionsDeleted: await q(`DELETE FROM subscriptions WHERE status = 'pending'
         AND created_at < now() - interval '7 days' RETURNING id`),
+    // M7.5 correction requests: contact details 90 days after a decision (36 months if never decided), spam emptied after 30 days.
+    ...(await correctionsRetention(db)),
     contactEnquiriesDeleted: await q(`DELETE FROM contact_enquiries WHERE created_at < now() - interval '36 months' RETURNING id`),
   };
 }

@@ -9,6 +9,7 @@ import { CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS, METHODOLOGY, SECTORS, SYSTEM_TY
   type EnumMap } from './constants.js';
 import { PUBLISHED, dataAsOf } from './store.js';
 import { datasetTerms } from '../modules/publishing/datasets.js';
+import { BRIEF_EXPORT_COLUMNS, briefExportValues, briefFieldsPublic } from './brief-fields.js';
 
 const INK = 'FF161A22', RED = 'FFB23B2E';
 const day = (v: unknown) => (v ? new Date(v as string).toISOString().slice(0, 10) : null);
@@ -34,7 +35,15 @@ export async function exportRows(db: Db, where = PUBLISHED, params: unknown[] = 
   if (!where.includes(PUBLISHED)) throw new Error('exportRows: the published condition is missing');
   const rows = (await db.query<any>(`SELECT c.*, (SELECT count(*)::int FROM im_sources s WHERE s.case_id = c.id) AS sources_count, (SELECT s.url FROM im_sources s WHERE s.case_id = c.id ORDER BY s.position LIMIT 1) AS first_source_url
     FROM im_cases c WHERE ${where} ORDER BY c.country, c.date_key, c.id`, params)).rows;
-  return rows.map(exportRow);
+  const out = rows.map(exportRow);
+  // M2.2: the brief fields, appended at the end, only while the publication switch is on (exportColumns below).
+  const extra = await briefExportValues(db, rows.map((r) => r.id));
+  if (extra) for (const o of out) Object.assign(o, extra.get(o.id as string) ?? {});
+  return out;
+}
+/** The export columns: the existing ones in their order, then the M2.2 brief fields when their switch is on. */
+export async function exportColumns(db: Db): Promise<string[]> {
+  return (await briefFieldsPublic(db)) ? [...EXPORT_COLUMNS, ...BRIEF_EXPORT_COLUMNS] : [...EXPORT_COLUMNS];
 }
 const COLUMN_LABEL = (f: string) => FIELD_LABELS[f] ?? ({ sources_count: 'Number of sources', first_source_url: 'First source' } as Record<string, string>)[f] ?? f;
 
@@ -95,8 +104,9 @@ export async function buildWorkbook(db: Db, now = new Date()): Promise<{ data: B
   line('Sheets', { bold: true });
   line('Cases: one row per case. Sources: one row per source of a case. Timeline: the key steps of each case. Codebook: what each column means.');
 
-  sheet('Cases', EXPORT_COLUMNS.map(COLUMN_LABEL), rows.map((r) => EXPORT_COLUMNS.map((f) => r[f])),
-    EXPORT_COLUMNS.map((f) => (['summary', 'what_the_system_did', 'outcome', 'subject_position'].includes(f) ? 60 : ['title', 'deployer', 'harm_types', 'status_source_url', 'first_source_url'].includes(f) ? 40 : f === 'id' ? 12 : 18)));
+  const cols = await exportColumns(db);
+  sheet('Cases', cols.map(COLUMN_LABEL), rows.map((r) => cols.map((f) => r[f])),
+    cols.map((f) => (['summary', 'what_the_system_did', 'outcome', 'subject_position'].includes(f) ? 60 : ['title', 'deployer', 'harm_types', 'status_source_url', 'first_source_url'].includes(f) ? 40 : f === 'id' ? 12 : 18)));
   sheet('Sources', ['Case ID', 'Case', 'Source no.', 'Establishes the legal status', 'Type', 'Publisher', 'Title', 'Date', 'Language', 'What it establishes', 'Quote', 'URL', 'Retrieved (UTC)', 'Link last checked (UTC)', 'Link opened at last check'],
     sources.map((s) => [s.id, s.title, s.position + 1, s.status_source ? 'yes' : null, labelOf(SOURCE_TYPES, s.type), s.publisher, s.source_title, s.date, s.language, s.supports, s.quote, s.url, s.retrieved_at, s.last_checked,
       s.ok == null ? null : s.ok ? 'yes' : 'no']), [12, 40, 8, 12, 18, 28, 44, 12, 8, 50, 40, 50, 20, 20, 12]);

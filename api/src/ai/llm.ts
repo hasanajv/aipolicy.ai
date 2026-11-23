@@ -12,6 +12,7 @@
 // the grounding checks of each pipeline. Keys come from the environment only.
 import crypto from 'node:crypto';
 import { readAiControl, aiSpentToday, aiSpentThisMonth } from './control.js';
+import { readAiTasks, taskFor, taskRefusal, type AiTask } from './tasks.js';
 import fs from 'node:fs';
 import { z } from 'zod';
 import Anthropic from '@anthropic-ai/sdk';
@@ -182,7 +183,9 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
   // Every AI call passes this gate first (json, raw, image, embed: the only ways this client reaches a provider, and no
   // other code in the API holds a provider SDK): the server switch, the owner's pause, the price of the model (a model
   // with no price is refused: its cost could not be counted), the daily and the monthly ceiling for all AI together.
-  const gate = async (models: (string | null | undefined)[] = []) => {
+  // M4.7: then the task's own row in the AI task registry (switched off, its daily/monthly/call limits), which can
+  // only refuse more, never allow more. Returns the task's row (model override, output-token cap) or null.
+  const gate = async (models: (string | null | undefined)[] = [], task?: string): Promise<AiTask | null> => {
     if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
     const control = await readAiControl(db, !!cfg.startPaused);
     if (control.paused) throw new AiUnavailable('AI is paused in the admin panel (Settings, AI & automation); no AI call was made');
@@ -190,11 +193,15 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
     for (const m of models) if (m && !priceOf(table, m)) throw unpriced(m);
     if (control.dailyUsd != null && (await aiSpentToday(db)) >= control.dailyUsd) throw new AiUnavailable(`The daily AI limit of $${control.dailyUsd} is reached; AI resumes tomorrow (UTC)`);
     if (control.monthlyUsd != null && (await aiSpentThisMonth(db)) >= control.monthlyUsd) throw new AiUnavailable(`The monthly AI limit of $${control.monthlyUsd} is reached; AI resumes next month (UTC)`);
+    const t = task ? taskFor(await readAiTasks(db), task) : null;
+    const refusal = await taskRefusal(db, t);
+    if (refusal) throw new AiUnavailable(refusal);
+    return t;
   };
   return {
     status: () => ({ enabled: cfg.enabled, providers: providers.map(({ name, model, configured }) => ({ name, model, configured })) }),
     embed: embedClient ? async (req) => {
-      await gate([cfg.openai.embedModel]);
+      await gate([cfg.openai.embedModel], req.task);
       const t0 = Date.now();
       try {
         const res = await embedClient.embeddings.create({ model: cfg.openai.embedModel!, input: req.texts, dimensions: 1536 });
@@ -206,7 +213,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       }
     } : undefined,
     image: imageClient ? async (req) => {
-      await gate([cfg.openai.imageModel]);
+      await gate([cfg.openai.imageModel], req.task);
       const t0 = Date.now();
       try {
         const res = await imageClient.images.generate({ model: cfg.openai.imageModel!, prompt: req.prompt, size: '1536x1024', quality: 'medium', output_format: 'webp', output_compression: 80, n: 1 });
@@ -224,7 +231,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       }
     } : undefined,
     async raw(req: RawRequest): Promise<RawResult> {
-      await gate(req.provider === 'fake' ? [] : [req.model]);
+      await gate(req.provider === 'fake' ? [] : [req.model], req.task);
       const t0 = Date.now(), version = 'raw';
       try {
         let out: { text: string; model: string; inTok: number; outTok: number; temperatureApplied: boolean };
@@ -251,8 +258,11 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
         throw e;
       }
     },
-    async json<T>(req: AiRequest<T>): Promise<AiResult<T>> {
-      await gate();
+    async json<T>(req0: AiRequest<T>): Promise<AiResult<T>> {
+      const t = await gate([], req0.task);
+      // The task registry's model (OpenAI) and output-token cap apply to this call; the model must have a price.
+      const req: AiRequest<T> = { ...req0, ...(t?.openai_model ? { model: t.openai_model } : {}),
+        ...(t?.max_output_tokens ? { maxTokens: Math.min(req0.maxTokens ?? t.max_output_tokens, t.max_output_tokens) } : {}) };
       const allowed = providers.filter((p) => p.configured && p.run && (!req.providers || req.providers.includes(p.name as 'openai' | 'anthropic')));
       if (!allowed.length) throw new AiUnavailable();
       // Only providers whose model has a price are tried; when none has one, the call is refused and nothing is called.

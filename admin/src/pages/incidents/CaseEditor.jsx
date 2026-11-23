@@ -10,7 +10,8 @@ import { STATE, GROUP, GRADE, Pill, IM_ERRORS } from './common.jsx';
 import RecordInfo from '../core/RecordInfo.jsx';
 
 const TEXT = ['title', 'case_name', 'summary', 'what_the_system_did', 'country', 'place', 'date_start', 'date_key', 'sector', 'system_name', 'system_type', 'ai_involved', 'deployer', 'deployer_type', 'developer', 'people_affected',
-  'status_as_of', 'outcome', 'sanction_currency', 'subject_position', 'evidence_grade', 'collector_confidence', 'review_note', 'editor_notes', 'hold_reason', 'status_source_url'];
+  'status_as_of', 'outcome', 'sanction_currency', 'subject_position', 'evidence_grade', 'collector_confidence', 'review_note', 'editor_notes', 'hold_reason', 'status_source_url',
+  'region', 'city', 'investigation_date', 'proceeding', 'subject_position_date', 'authority_entity_id', 'authority_role'];   // M2.2 brief fields
 const LISTS = ['other_countries', 'harm_types', 'affected_groups', 'protected_grounds'];
 const NUMS = ['lat', 'lon', 'sanction_amount'];
 const formOf = (c) => ({ ...Object.fromEntries(TEXT.map((f) => [f, c[f] ?? ''])), ...Object.fromEntries(LISTS.map((f) => [f, [...(c[f] ?? [])]])), ...Object.fromEntries(NUMS.map((f) => [f, c[f] ?? ''])),
@@ -196,7 +197,18 @@ export default function CaseEditor({ id, me }) {
             </div>
             <Field label={L.outcome} hint="Fines, compensation, system withdrawn, law changed: as sourced">{area('outcome', 70)}</Field>
             <Field label={L.subject_position} hint={group?.code === 'established' ? 'Not required for a matter that is decided or acknowledged, but shown if present.' : group?.code === 'not_upheld' ? 'Optional for a matter that was not upheld (the claim was rejected, no violation was found, or the decision was annulled). Shown if present.' : 'Required for a matter that is alleged, pending or reported. If none was found, write: No public statement found in the sources consulted'}>{area('subject_position', 70)}</Field>
+            <Field label="Date of the organisation's position" hint="When the organisation made the statement above (YYYY, YYYY-MM or YYYY-MM-DD, as the source states it)">{inp('subject_position_date', { placeholder: 'YYYY-MM-DD' })}</Field>
           </div></section>
+
+          <section class="card"><div class="card__head"><h2>Brief fields</h2><span class="muted" style="font-size:12.5px">Internal for now: not shown publicly until the owner approves their labels</span></div>
+            <div class="card__pad stack" style="gap:14px">
+              <div class="grid im-g2"><Field label="Region" hint="As the sources state it">{inp('region', { maxLength: 200 })}</Field>
+                <Field label="City" hint="As the sources state it">{inp('city', { maxLength: 200 })}</Field></div>
+              <div class="grid im-g2"><Field label="Investigation opened" hint="When an investigation or proceeding was opened (YYYY, YYYY-MM or YYYY-MM-DD)">{inp('investigation_date', { placeholder: 'YYYY-MM-DD' })}</Field>
+                <Field label="Proceeding" hint="As the court or regulator names it (file number, case name)">{inp('proceeding', { maxLength: 600 })}</Field></div>
+              <div class="grid im-g2"><Field label="Court, regulator or inquiry (entity id)" hint="A canonical entity id (E-…) from Sources & datasets → Entities">{inp('authority_entity_id', { placeholder: 'E-AUTH-…' })}</Field>
+                <Field label="Its role">{sel('authority_role', [{ code: 'court', label: 'Court' }, { code: 'regulator', label: 'Regulator' }, { code: 'inquiry', label: 'Inquiry' }, { code: 'ombudsman', label: 'Ombudsman' }, { code: 'other', label: 'Other' }])}</Field></div>
+            </div></section>
 
           <section class="card"><div class="card__head"><h2>Sources ({form.sources.length})</h2><div class="row"><Button size="sm" loading={busy} disabled={srcDirty || c.sources.length === 0} title={srcDirty ? 'Save your changes to the sources first' : 'Opens every source of this case once and records whether it opens'} onClick={checkLinks}><Icon name="refresh" size={14} />Check links now</Button><Button size="sm" onClick={() => set('sources', [...form.sources, { url: '', title: '', publisher: '', type: '', date: '', language: '', supports: '', quote: '' }])}><Icon name="plus" size={14} />Add a source</Button></div></div>
             <div class="card__pad stack" style="gap:14px">

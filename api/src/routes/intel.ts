@@ -14,6 +14,8 @@ import { ask, buildReport, reportDocx } from '../intel/assist.js';
 import { AiUnavailable } from '../ai/llm.js';
 import { readAiControl } from '../ai/control.js';
 import { publicReviewState } from '../intel/review.js';
+import { publicStatusBrief } from '../intel/status-brief.js';
+import { publicVerification } from '../modules/evidence/verification.js';
 import { publicLegalTimeline } from '../intel/change-monitor.js';
 import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 
@@ -553,6 +555,9 @@ export function intelRoutes(deps: Deps) {
     const editorReview = await publicReviewState(db, id);
     r.published_from_snapshot = editorReview ? editorReview.bulk : r.verification === 'human' && /^Snapshot /.test(String(r.verified_by ?? ''));
     r.editor_reviewed_on = editorReview?.reviewed_on ?? null;
+    // Behind the configuration centre's publication switches (both off: the public wording is a DRAFT, M1.10 / M2.5).
+    const dims = await publicVerification(db, 'intel_records', id);
+    const brief = (await publicStatusBrief(db, [id])).get(id);
     delete r.search; delete r.created_by; delete r.verified_by; // staff names stay internal
     const evidence = (await db.query<any>(`SELECT e.id, e.field, e.claim, e.quote, e.url, e.source_title, e.publisher, e.grade, e.published_on, e.retrieved_at, e.page, e.section, e.doc_hash, e.quote_found, e.human_verified, e.document_id
       FROM intel_evidence e WHERE e.record_id = $1 ORDER BY e.grade NULLS LAST, e.field, e.id`, [id])).rows.map((e) => ({ ...e, retrieved_at: iso(e.retrieved_at) }));
@@ -592,7 +597,8 @@ export function intelRoutes(deps: Deps) {
     const history = versions.map((v) => ({ version: Number(v.version), at: v.at as string | null, created: Number(v.version) === first, reason: (v.reason as string | null) ?? null,
       fields: Number(v.version) === first ? [] : (Array.isArray(v.changes) ? v.changes : []).map((x: any) => String(x?.field ?? '')).filter((f: string) => f && !HIDE.has(f)) }));
     cache(c, 120);
-    return c.json({ record: shape({ ...r, verification_outcome: verification.outcome, verification_at: verification.at, implementation_state: impl, published_at: iso(r.published_at), created_at: iso(r.created_at) }), verification, evidence, versions, history, relationships, provisions, targets, milestones, implementation, developments, documents, institutions });
+    return c.json({ record: shape({ ...r, verification_outcome: verification.outcome, verification_at: verification.at, implementation_state: impl, published_at: iso(r.published_at), created_at: iso(r.created_at) }), verification, evidence, versions, history, relationships, provisions, targets, milestones, implementation, developments, documents, institutions,
+      ...(dims ? { verification_dimensions: dims } : {}), ...(brief ? { legal_status_brief: brief } : {}) });
   });
 
   // "Changes over time" (owner decision 18 Nov 2026, night, item 8): the published, applied changes of one record or

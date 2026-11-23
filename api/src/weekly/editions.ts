@@ -12,6 +12,7 @@ import type { Mailer } from '../mailer.js';
 import type { Config } from '../config.js';
 import { unsubscribeToken } from '../routes/subscriptions.js';
 import { collectCandidates } from './collect.js';
+import { publicGate } from './public-gate.js';
 import { selectForEdition } from './select.js';
 import { generateEdition, type Edition } from './generate.js';
 import { renderContext, renderEmail, renderText, renderWeb, renderPdf } from './render.js';
@@ -50,6 +51,7 @@ export async function prepare(db: Db, ai: Ai | null, id: string, cfg: Config, by
   await db.query(`UPDATE newsletter_editions SET status = 'data_check', updated_at = now() WHERE id = $1`, [id]);
   const start = String(ed.period_start instanceof Date ? ymd(ed.period_start) : ed.period_start).slice(0, 10), end = String(ed.period_end instanceof Date ? ymd(ed.period_end) : ed.period_end).slice(0, 10);
   const collected = await collectCandidates(db, id, start, end, site);
+  await publicGate(db, id, 'collection');   // M7.7: every candidate still public in its own dataset, before selection
   const selection = await selectForEdition(db, ai, id);
   if (opts.generate === false) { await db.query(`UPDATE newsletter_editions SET status = 'draft' WHERE id = $1`, [id]); return { collected, selection }; }
   if (!ai) { await db.query(`UPDATE newsletter_editions SET status = 'failed', block_reason = 'No AI provider is configured: the selection is ready, but the edition was not written.' WHERE id = $1`, [id]); return { collected, selection, written: false }; }
@@ -83,6 +85,10 @@ export async function approve(db: Db, id: string, version: number, by: string) {
   if (!c.v.checks?.ok) throw Object.assign(new Error('blocking checks have failed'), { code: 'checks_failed' });
   const pending = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM newsletter_candidates WHERE edition_id = $1 AND included AND classification = 'public_with_approval' AND approved_by IS NULL`, [id])).rows[0]!.n;
   if (pending) throw Object.assign(new Error(`${pending} included record(s) still need approval for publication`), { code: 'records_pending' });
+  // M7.7: nothing the edition cites may have stopped being public since it was written.
+  const gate = await publicGate(db, id, 'approval');
+  const gone = gate.removed.filter((r) => r.included);
+  if (gone.length) throw Object.assign(new Error(`${gone.length} included record(s) are no longer public in their dataset: ${gone.map((g) => g.title).join('; ').slice(0, 300)}. Write the edition again without them.`), { code: 'no_longer_public' });
   await db.query(`UPDATE newsletter_editions SET status = 'approved', approved_version = $2, approved_hash = $3, approved_by = $4, approved_at = now(), updated_at = now() WHERE id = $1`, [id, version, c.v.content_hash, by]);
   return { approvedVersion: version, hash: c.v.content_hash };
 }
@@ -108,6 +114,7 @@ const recipientsSql = (segment: string) => `SELECT s.id, s.email FROM subscripti
 export async function sendEdition(db: Db, mail: Mailer, cfg: Config, id: string) {
   const c = (await current(db, id))!;
   if (!(await approvalHolds(db, id))) throw Object.assign(new Error('not approved, or changed after approval'), { code: 'not_approved' });
+  await holdIfNoLongerPublic(db, id);
   // One step: the approval must still cover exactly the version read above (c), and no other run may be sending it.
   // What is sent below is c.content, so an edit saved meanwhile can never go out unapproved.
   const lease = () => db.query(`UPDATE newsletter_editions SET status = 'sending', send_lease_until = now() + interval '10 minutes', updated_at = now()
@@ -145,9 +152,21 @@ export async function sendEdition(db: Db, mail: Mailer, cfg: Config, id: string)
   return { sent, failed, total: t.ok, retrying: t.bad };
 }
 
+/** M7.7: right before sending, the public gate again. An approved edition citing a record that stopped being public is
+ *  held back (blocked, with the reason) — the approval no longer covers what is true. */
+async function holdIfNoLongerPublic(db: Db, id: string) {
+  const gate = await publicGate(db, id, 'sending');
+  const gone = gate.removed.filter((r) => r.included);
+  if (!gone.length) return;
+  const reason = `Held back: ${gone.length} included record(s) are no longer public in their dataset (${gone.map((g) => g.title).join('; ')}). Write the edition again without them.`.slice(0, 500);
+  await db.query(`UPDATE newsletter_editions SET status = 'blocked', block_reason = $2, send_lease_until = NULL, updated_at = now() WHERE id = $1 AND status IN ('approved','scheduled','sending')`, [id, reason]);
+  throw Object.assign(new Error(reason), { code: 'no_longer_public' });
+}
+
 /** A test send to staff members (never to an outside address), after approval. */
 export async function testSend(db: Db, mail: Mailer, cfg: Config, id: string, staffIds: string[], by: string) {
   if (!(await approvalHolds(db, id))) throw Object.assign(new Error('test sends are for approved editions'), { code: 'not_approved' });
+  await holdIfNoLongerPublic(db, id);
   const c = (await current(db, id))!;
   const staff = (await db.query<{ id: string; email: string; name: string }>(`SELECT id, email, name FROM staff_users WHERE id = ANY($1::uuid[]) AND active`, [staffIds])).rows;
   const site = cfg.publicSiteUrl.replace(/\/$/, '');

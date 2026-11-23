@@ -318,3 +318,34 @@ Added 18 November 2026: the admin list of systems searches without regard to acc
 confirmation and says what happens to the source's entries; the result is confirmed by name. Tests of the audit
 findings: `api/test/audit-register.test.ts`. Migration `037_database_audit_fixes.sql` adds `algo_systems.search_fold`
 and `start_sort` (generated columns), the function `aip_fold` and the index `algo_runs_open_idx`.
+
+## New adapters, switched off (M2.9, 23 Nov 2026)
+
+`api/src/algorithms/adapters/pending.ts` ports the research collectors of ten carried-forward sources: the French
+inventories on data.gouv.fr (`frOdap`, `frLaRochelleVille`, `frLaRochelleCda`, `frIdf`, `frAntibes`, `frNantes`,
+`frParis`: the dataset API gives the current address of the named resource), the Swiss federal list of AI projects
+(`chBundKi`, CSV), the Basque catalogue (`esPvCatalogo`, XLSX) and Chile's Repositorio de Algoritmos Públicos
+(`clGoblab`, paged JSON API). They are **not in `ADAPTERS`**: the monthly refresh does not run them and their sources
+stay carried forward. `api/test/register-adapters.test.ts` runs each on the files the 2026-11 baseline was built from
+(`api/test/fixtures/register-adapters`, gzip, personal data removed where the adapter does not keep it) and requires
+equality with the baseline field by field: **486 of 486 entries equal** (ODAP 120, La Rochelle 6 + 4, Île-de-France 9,
+Antibes 14, Nantes 2, Paris 5, Switzerland 116, Basque 17, Chile 193). The Swiss reviewed project-lead values that
+contain a name are keyed by a hash, so no name is kept in the code.
+
+**Before switching one on**: on the real server, `npm run register:compare-adapter -- <key> [--examples]` downloads
+live (shared client, robots.txt, politeness) and diffs against the stored rows with the refresh's own pure diff; it
+writes nothing. When the differences are the source's own updates since 17 Nov 2026, move the adapter into `ADAPTERS`
+(and its source's `refresh_mode` follows through the sources sync). The build sandbox cannot resolve public names, so
+no live run was possible here. The Swiss `source_updated` is the date shown on the publisher's page when the collector
+ran (2026-09-10): check it on the live comparison.
+
+## Provenance values (M2.10, 23 Nov 2026, migration 193)
+
+The four basis columns accept six values (database CHECK, validated: source_field, rule, not_coded, extracted,
+ai_suggested, human_confirmed). A person confirms or corrects one coded field of one entry in
+`algo_coding_confirmations` (`/admin/api/intel/register-coding/:id/confirm`, hub:edit, note required, activity log);
+the entry itself is never edited and the monthly refresh is unchanged. View `algo_coding_provenance` gives the code and
+basis in force (`human_confirmed` while the entry's compared content is the one confirmed; otherwise the stored ones,
+the confirmation shown as stale). `ai_suggested` is reserved for AI suggestions kept apart in `ai_operations`
+(M4.7): **none is made — AI is off**, and a suggestion is never shown as a statement of the source. No public route
+reads the view yet: the provenance labels are a DRAFT (`site/src/content/drafts/public-fields.json`).

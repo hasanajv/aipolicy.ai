@@ -9,6 +9,7 @@
 //   hub_proposal        intel_proposals pending / needs research          Law & Standards   hub         B (high risk: new legal instrument,
 //                       change of status or legal dates, sources disagree — the brief's mandatory human review)
 //   law_review          law_review_worklist not yet reviewed (M2.6)          Law & Standards   hub         C (an editor's review)
+//   legal_status_brief  intel_legal_status_brief ambiguous, published (M2.5) Law & Standards hub        C (a person maps the status)
 //   hub_source          intel_source_suggestions pending                  Law & Standards   hub         C (trusting a source)
 //   incident_case       im_cases candidate / in review (held = high)      Incident Map      reports     C (new incidents)
 //   incident_review_due im_cases published, past their next review (M2.1) Incident Map    reports     A (a reminder)
@@ -56,6 +57,14 @@ export const QUEUES: QueueDef[] = [
       'open', w.state, NULL::text, '#/hub/law-review/' || w.record_id, (SELECT lr.bulk_published_at FROM law_reviews lr WHERE lr.record_id = w.record_id), false
       FROM law_review_worklist w WHERE w.state <> 'reviewed'`,
     native: `SELECT count(*)::int AS n FROM law_review_worklist WHERE state <> 'reviewed'` },
+  // M2.5: published Law & Standards records whose native status is ambiguous for the brief's legal-status vocabulary
+  // (derived in intel_status_briefs by the job legal-status-brief), until a person maps them (here or in the M2.6 note).
+  { queue: 'legal_status_brief', label: 'Law & Standards legal status to map (ambiguous native status)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_status_briefs',
+    select: `SELECT v.record_id::text, 'intel_records', v.record_id::text, 'editorial_review', r.title, 1, 'C', 6, 'normal',
+      CASE WHEN v.mapping_stale THEN ARRAY['The status changed since a person mapped it'] || v.reasons ELSE v.reasons END,
+      'open', coalesce(v.native_status, 'no status'), NULL::text, '#/hub/legal-status/' || v.record_id, v.derived_at, false
+      FROM intel_legal_status_brief v JOIN intel_records r ON r.id = v.record_id WHERE v.awaiting_person AND v.record_state = 'published'`,
+    native: `SELECT count(*)::int AS n FROM intel_legal_status_brief WHERE awaiting_person AND record_state = 'published'` },
   { queue: 'hub_source', label: 'Suggested sources (Law & Standards)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_source_suggestions',
     select: `SELECT s.id::text, NULL::text, NULL::text, 'source_trust', coalesce(s.name, s.domain), 1, 'C', 6, 'normal', ARRAY[s.reason, 'seen ' || s.seen || ' time(s)'], 'open', s.status, NULL::text,
       '#/hub/sources?tab=suggestions', s.created_at, false FROM intel_source_suggestions s WHERE s.status = 'pending'`,
@@ -154,6 +163,19 @@ export const QUEUES: QueueDef[] = [
             ELSE (SELECT o.title FROM obs_records o WHERE o.id = s.subject_id) END) AS title
         FROM chg_suggestions s WHERE s.state = 'open' AND s.material GROUP BY 1, s.subject_type, s.subject_id) g`,
     native: `SELECT count(DISTINCT coalesce('c' || change_id, 'e' || legal_event_id) || ':' || subject_type || ':' || subject_id)::int AS n FROM chg_suggestions WHERE state = 'open' AND material` },
+  // M7.5 correction requests and organisation responses about public records (docs/CORRECTIONS.md): decided in the
+  // Corrections screen, always with a reason. No contact details are copied into the task; dataset and area per row.
+  { queue: 'correction_request', label: 'Correction requests and organisation responses', dataset: 'corrections', area: 'observatories', legacy_table: 'corr_requests', perRow: true,   // queue-level area: the filter option only (every role that reviews any public dataset holds it); each row has its own area
+    select: `SELECT r.id, r.subject_type, r.subject_id, CASE WHEN r.kind = 'organisation_response' THEN 'organisation_response' ELSE 'correction' END,
+      CASE WHEN r.kind = 'organisation_response' THEN 'Response of ' || coalesce(r.organisation, 'an organisation') || ': ' ELSE 'Correction request: ' END || r.subject_title, 1, 'C',
+      CASE WHEN r.kind = 'organisation_response' THEN 3 WHEN r.source_url IS NOT NULL THEN 3 ELSE 4 END, CASE WHEN r.kind = 'organisation_response' OR r.dataset = 'incident-map' THEN 'high' ELSE 'normal' END,
+      array_remove(ARRAY[CASE WHEN r.kind = 'organisation_response' THEN CASE WHEN r.consent_publish THEN 'Consent to publish given' ELSE 'No consent to publish: cannot be published' END END,
+        CASE WHEN r.source_url IS NOT NULL THEN 'Cites a source' END, CASE WHEN r.origin = 'staff' THEN 'Recorded by ' || r.recorded_by END,
+        CASE WHEN r.status = 'needs_information' THEN 'Waiting for information' END], NULL),
+      CASE WHEN r.status = 'needs_information' THEN 'needs_evidence' WHEN r.assignee IS NOT NULL THEN 'assigned' ELSE 'open' END, r.status, r.assignee, '#/corrections/' || r.id, r.created_at, false, r.dataset,
+      CASE WHEN r.dataset IN ('law-and-standards','algorithm-register') THEN 'hub' WHEN r.dataset = 'incident-map' THEN 'incidents' WHEN r.dataset = 'news' THEN 'news' ELSE 'observatories' END
+      FROM corr_requests r WHERE r.status IN ('received','in_review','needs_information')`,
+    native: `SELECT count(*)::int AS n FROM corr_requests WHERE status IN ('received','in_review','needs_information')` },
 ];
 
 /** Further queues (one per observatory, M3.0) are registered by modules/observatory/registry.ts when it is defined. */

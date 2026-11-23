@@ -26,7 +26,7 @@
 import type { Db } from './db.js';
 
 /** Tables whose rows are never changed or deleted (each also has a refusing trigger): the runtime role gets SELECT, INSERT only. */
-export const APPEND_ONLY_TABLES = ['admin_audit', 'cfg_history', 'rev_decisions', 'gov_indicator_approvals', 'rel_decisions', 'algo_canonical_history', 'ds_snapshots'];
+export const APPEND_ONLY_TABLES = ['admin_audit', 'cfg_history', 'rev_decisions', 'gov_indicator_approvals', 'rel_decisions', 'algo_canonical_history', 'ds_snapshots', 'ai_task_history', 'search_synonym_history'];
 /** Tables the runtime role may only read. */
 export const READ_ONLY_TABLES = ['schema_migrations'];
 export const DEFAULT_APP_ROLE = 'aipolicy_app';

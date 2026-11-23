@@ -9,12 +9,19 @@
 //   Research          research outputs, by the classification staff gave them;              → as classified
 //                     studies open to the public; study results published in the period    → public
 //   Registry          the published, aggregated Registry figures (never individual reports) → public
+//   Databases (M7.7)  records newly published in the period in every other listed database:   → public
+//                     Incident Map cases, observatory records, approved Governance indicators;
+//                     Algorithm Register entries grouped per register jurisdiction; correction
+//                     notes published in the period (corr_public_history; records still public)
+// Every candidate then passes the public gate (public-gate.ts) before selection, at approval and before sending.
 import type { Db } from '../db.js';
+import { ADAPTERS, publicDatasets } from '../modules/intelligence/datasets.js';
+import { resolveSubject } from '../modules/corrections/subjects.js';
 import { regionOf } from '../news/stages.js';
 import { scan, eligibility, type Classification } from './confidential.js';
 
 interface Candidate {
-  ref: string; module: 'news' | 'hub' | 'research' | 'registry'; title: string; summary: string | null; country: string | null; region: string | null; topic: string | null; dev_type: string | null;
+  ref: string; module: 'news' | 'hub' | 'research' | 'registry' | 'datasets'; title: string; summary: string | null; country: string | null; region: string | null; topic: string | null; dev_type: string | null;
   status_label: string | null; event_date: string | null; published_date: string | null; url: string | null; internal_url: string | null; classification: Classification; verification: string | null; links: string[];
 }
 const d10 = (v: unknown) => (v == null ? null : new Date(v as string).toISOString().slice(0, 10));
@@ -60,6 +67,44 @@ async function gather(db: Db, start: string, end: string, site: string): Promise
     out.push({ ref: `study:${r.id}`, module: 'research', title: results ? `Results published: ${r.title}` : `Open study: ${r.title}`, summary: r.summary, country: null, region: null, topic: 'study', dev_type: results ? 'study_results' : 'open_study',
       status_label: r.status, event_date: null, published_date: d10(results ? r.results_published_at : r.launched_at), url: `${site}/experiments/${r.slug}/`, internal_url: `${site}/experiments/${r.slug}/`, classification: 'public', verification: 'pre-registered study', links: [] });
   }
+  // ---------------------------------------------------------------- Databases (M7.7): newly published records
+  // Law & Standards records come in above as 'hub'. Only listed databases; each by its own public rule (the intelligence
+  // adapters, the same rule as the database's public route). The Bias Registry has no adapter: aggregates only, below.
+  const listed = new Set((await publicDatasets(db)).map((d) => d.id));
+  for (const a of ADAPTERS) {
+    if (!listed.has(a.id) || a.id === 'law-and-standards') continue;
+    if (a.id === 'algorithm-register') {
+      for (const g of (await db.query<any>(`SELECT coalesce(${a.countryExpr}, 'none') AS country, count(*)::int AS n, min(r.created_at) AS first, max(r.created_at) AS last FROM ${a.from}
+          WHERE ${a.where} AND r.created_at >= $1::date AND r.created_at < $2::date + 1 GROUP BY 1 ORDER BY 2 DESC LIMIT 30`, range)).rows) {
+        out.push({ ref: `dataset:algorithm-register:group:${g.country}`, module: 'datasets', title: `${g.n} new ${g.n === 1 ? 'entry' : 'entries'} in the Algorithm Register${g.country !== 'none' ? ` (${g.country})` : ''}`,
+          summary: `Entries newly taken from the official algorithm register${g.country !== 'none' ? ` of ${g.country}` : ''} in the period, as the register publishes them.`, country: g.country !== 'none' ? g.country : null,
+          region: g.country !== 'none' ? regionOf(g.country) : null, topic: 'algorithm-register', dev_type: 'register_entries', status_label: 'listed from the official register', event_date: null, published_date: d10(g.last),
+          url: null, internal_url: `${site}/intelligence-hub/algorithm-register/`, classification: 'public', verification: 'official register entries (not verified individually by aipolicy)', links: [] });
+      }
+      continue;
+    }
+    for (const r of (await db.query<any>(`SELECT ${a.idExpr} AS id, ${a.titleExpr} AS title, ${a.countryExpr} AS country, ${a.publishedExpr} AS at, to_jsonb(r)->>'summary' AS summary FROM ${a.from}
+        WHERE ${a.where} AND ${a.publishedExpr} >= $1::date AND ${a.publishedExpr} < $2::date + 1 ORDER BY ${a.publishedExpr} LIMIT 60`, range)).rows) {
+      out.push({ ref: `dataset:${a.id}:${r.id}`, module: 'datasets', title: String(r.title ?? r.id), summary: r.summary || null, country: r.country, region: r.country ? regionOf(r.country) : null,
+        topic: a.id, dev_type: `${a.id}_record`, status_label: 'published after review', event_date: null, published_date: d10(r.at), url: null, internal_url: `${site}${a.page(String(r.id))}`,
+        classification: 'public', verification: 'checked against its sources and published by a person', links: [] });
+    }
+  }
+  if (listed.has('governance-implementation')) {
+    for (const r of (await db.query<any>(`SELECT id, name, operational_definition, approved_at FROM gov_indicators WHERE status = 'approved' AND approved_at >= $1::date AND approved_at < $2::date + 1`, range)).rows) {
+      out.push({ ref: `dataset:governance-implementation:${r.id}`, module: 'datasets', title: `Indicator approved: ${r.name}`, summary: r.operational_definition || null, country: null, region: null,
+        topic: 'governance-implementation', dev_type: 'governance_indicator', status_label: 'approved by a researcher', event_date: null, published_date: d10(r.approved_at), url: null,
+        internal_url: `${site}/governance-implementation/indicator/?id=${encodeURIComponent(r.id)}`, classification: 'public', verification: 'codebook entry approved by a researcher', links: [] });
+    }
+  }
+  // Correction notes published in the period, about records that are still public.
+  for (const e of (await db.query<any>(`SELECT entry_id, dataset, subject_type, subject_id, kind, date, text, published_at FROM corr_public_history WHERE state = 'published' AND date >= $1::date AND date <= $2::date ORDER BY date LIMIT 40`, range)).rows) {
+    const s = await resolveSubject(db, e.dataset, e.subject_id, e.subject_type);
+    if (!s) continue;
+    out.push({ ref: `correction:${e.entry_id}`, module: 'datasets', title: `${e.kind === 'update' ? 'Update' : e.kind === 'clarification' ? 'Clarification' : 'Correction'}: ${s.title}`, summary: e.text, country: s.country,
+      region: s.country ? regionOf(s.country) : null, topic: 'corrections', dev_type: 'correction', status_label: 'published correction note', event_date: null, published_date: d10(e.date), url: null,
+      internal_url: `${site}${s.page_url}`, classification: 'public', verification: 'written and published by a person', links: [] });
+  }
   // ---------------------------------------------------------------- Registry: published aggregate figures only
   const pulse = (await db.query<any>(`SELECT id, period_start, period_end, data FROM registry_pulse WHERE created_at >= $1::date AND created_at < $2::date + 1 ORDER BY created_at DESC LIMIT 1`, range)).rows[0];
   if (pulse && pulse.data?.live) {
@@ -77,7 +122,7 @@ export async function collectCandidates(db: Db, editionId: string, start: string
   const prevCite = new Map(before.map((r) => [r.ref, r.cite]));
   const cands = await gather(db, start, end, site);
   await db.query(`DELETE FROM newsletter_candidates WHERE edition_id = $1`, [editionId]);
-  const prefix: Record<string, string> = { news: 'N', hub: 'H', research: 'R', registry: 'G' };
+  const prefix: Record<string, string> = { news: 'N', hub: 'H', research: 'R', registry: 'G', datasets: 'D' };
   const counters: Record<string, number> = {};
   for (const r of before) { const m = /^([A-Z])(\d+)$/.exec(r.cite); if (m) { const mod = Object.keys(prefix).find((k) => prefix[k] === m[1]); if (mod) counters[mod] = Math.max(counters[mod] ?? 0, Number(m[2])); } }
   const stats = { total: 0, eligible: 0, excluded: 0, needsApproval: 0, blockedByScan: 0 };

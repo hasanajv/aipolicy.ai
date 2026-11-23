@@ -91,8 +91,22 @@ database.) Worklist 60 ms, review screen 22 ms, stored text 4 ms.
 
 ## Not done yet
 
-* The public status wording (M2.5) and the public display of the verification dimensions (M1.10) need the owner's
-  approval; the review notes are ready for them.
+* The public status wording (M2.5, derivation built §9) and the public display of the verification dimensions (M1.10,
+  backend and hidden components built) need the owner's approval of the DRAFT labels.
 * The 23 held proposals are decided in Verify as before; this screen covers the published bulk records.
 * No batch review: each record is reviewed on its own (brief §7: legal interpretations are not batch decisions).
 * Editor time (owner, migration plan **[OWNER]**).
+
+## 9. The brief's legal status, derived (M2.5, 23 Nov 2026, migration 190)
+
+`intel_status_briefs` holds, for every current Law & Standards record, the brief's status derived by
+`suggestBriefStatus()` (the rules above, tested per native value) with the native inputs it came from; **no native
+value is changed**. View `intel_legal_status_brief` gives the status in force and its basis: a person's mapping
+(`person`, valid only while the record's status, dates, bindingness and type are the ones it was made for — otherwise
+"mapping out of date" and the task reopens), the M2.6 review note (`review_note`), else the rule (`rule`). Ambiguous
+**published** records become review tasks (queue `legal_status_brief`, class C); a person maps them in Intelligence Hub →
+**Legal status** (`/admin/api/intel/legal-status`, hub:edit, note required, activity log). Job `legal-status-brief`
+(daily 04:32, also "Derive now"), idempotent, with a reconciliation (one row per current record).
+Public: `/v1/intel/records/:id` returns `legal_status_brief: {code, basis, awaiting_review}` only when the configuration
+centre's `publication.legal_status_brief_public` is on (off: the labels are a DRAFT,
+`site/src/content/drafts/public-fields.json`); an ambiguous record waiting for a person is returned without a code.

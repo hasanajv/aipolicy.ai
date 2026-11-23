@@ -19,10 +19,11 @@ import { writeStory } from './write.js';
 import { politeGet } from './web.js';
 import { parseApi, canonicalUrl, itemId } from './ingest.js';
 import { domainOf } from '../intel/fetch.js';
+import { refreshDatasetUpdates } from './dataset-updates.js';
 
 export const NEWS_JOBS = ['news_crawl', 'news_cycle', 'news_write', 'news_research', 'news_discover'] as const;
 const SRC_COLS = `id, kind, feed_url, query, jurisdiction, ai_only, etag, last_modified, homepage, newsroom_url, discover, purpose`;
-export const NEWS_SOURCE_WHERE = `purpose IN ('news','both') AND id NOT LIKE 'policy-search-%' AND id NOT LIKE 'web-%' AND id <> 'aipolicy-intelligence-hub' AND deleted_at IS NULL`;
+export const NEWS_SOURCE_WHERE = `purpose IN ('news','both') AND id NOT LIKE 'policy-search-%' AND id NOT LIKE 'web-%' AND id NOT IN ('aipolicy-intelligence-hub','aipolicy-datasets') AND deleted_at IS NULL`;
 
 export async function newsCrawl(db: Db, job: Job, fetcher: Fetcher) {
   const src = (await db.query<SourceRow & { name: string }>(`SELECT ${SRC_COLS}, name FROM news_sources WHERE id = $1`, [job.source_id])).rows[0];
@@ -56,6 +57,7 @@ export async function newsCycle(db: Db, ai: Ai | null, job: Job, fetcher: Fetche
   out.dates = await dateUndated(db, fetcher);
   out.normalise = await normaliseItems(db, s.thresholds.maxAgeHours, ai);
   out.hub = await hubCandidates(db);
+  out.datasets = await refreshDatasetUpdates(db);   // M7.6: newly published records offered to the editors (never drafted or published here)
   out.cluster = await clusterItems(db);
   out.duplicates = await markRepeats(db);
   out.prescore = await preScoreStories(db, s.thresholds.preScore);

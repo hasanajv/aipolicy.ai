@@ -6,6 +6,7 @@ import { T, HUB, useApi, useMeta, get, apiUrl, fmtDate, recordHref, countryHref,
 import { State, Ext, VerifyBadge, VerifyLegend } from './ui.jsx';
 import { L, statusGroup, fmtLong, firstDay, hostOf, Tick, ExtIcon } from './records-ui.jsx';
 import ChangesOverTime from './ChangesOverTime.jsx';
+import { VerificationDimensions, LegalStatusBrief } from '../drafts/DraftFields.jsx';
 
 const R = T.record, C = T.common, V = T.verify, P = L.record;
 const DATE_ROWS = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on'];
@@ -383,6 +384,8 @@ export default function RecordPage() {
                 : <p class="rp-quiet">{V.historyNone}</p>}
               <h3 class="rp-sub">{P.detail.approval}</h3>
               <p class="rp-text rp-text--s">{r.published_from_snapshot ? V.approvedSnapshot : r.verification ? V.approvedBy[r.verification] : V.approvedUnknown}{r.last_verified_at ? ` · ${fmtDate(r.last_verified_at)}` : ''}</p>
+              <VerificationDimensions dims={d.verification_dimensions} />{/* M1.10 draft: renders nothing until approved and switched on */}
+              <LegalStatusBrief brief={d.legal_status_brief} />{/* M2.5 draft: idem */}
               <VerifyLegend meta={meta} />
             </details>
           </section>

@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.0.0';
+export const API_DESCRIPTION_VERSION = '1.1.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -100,7 +100,7 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
     al: 'Algorithm Register', gov: 'AI Governance Implementation Observatory', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', hub: 'Intelligence Hub documents', news: 'AIPolicy News',
-    weekly: 'AIPolicy Weekly', acc: 'Reader account (downloads)', ops: 'Operations' };
+    weekly: 'AIPolicy Weekly', corr: 'Corrections and organisation responses (draft)', acc: 'Reader account (downloads)', ops: 'Operations' };
   return [
     // the API itself, datasets, dictionaries, snapshots
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
@@ -229,6 +229,10 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/news/{id}', tag: T.news, summary: 'One published article by id.' },
     { method: 'get', path: '/v1/newsletter/editions', tag: T.weekly, summary: 'Published editions of AIPolicy Weekly.' },
     { method: 'get', path: '/v1/newsletter/editions/{file}', tag: T.weekly, summary: 'One published edition (web edition).', produces: 'text/html' },
+    // M7.5 corrections and organisation responses (the request form itself is a site form: NOT_DESCRIBED)
+    { method: 'get', path: '/v1/corrections/meta', tag: T.corr, summary: 'What can be asked (correction, organisation response), about which datasets, the limits and the personal-data rules; wording is a draft.' },
+    { method: 'get', path: '/v1/corrections/records/{dataset}/{id}', tag: T.corr, summary: 'The public correction history of one public record (dated entries a person published, withdrawn ones with their note) and the organisation responses published with consent; 404 when the record is not public. For News, {id} is the article slug.' },
+    { method: 'get', path: '/v1/corrections/recent', tag: T.corr, summary: 'Published corrections across the datasets, newest first (records still public only).', query: [q('since', 'From (date).', { type: 'string', format: 'date' }), q('until', 'Until (date).', { type: 'string', format: 'date' }), q('dataset', 'Dataset id.'), q('limit', 'Items (1–200).', int(1))] },
     // reader account: what a client needs for the bulk downloads
     { method: 'post', path: '/v1/account/login', tag: T.acc, summary: 'Ask for a sign-in link by e-mail (free reader account; needed for bulk downloads).', body: { type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' }, captchaToken: { type: 'string' } } } },
     { method: 'post', path: '/v1/account/session', tag: T.acc, summary: 'Exchange the token of the sign-in link for a session token (sent as `Authorization: Bearer …`).', body: { type: 'object', required: ['token'], properties: { token: { type: 'string' } } } },
@@ -243,6 +247,7 @@ export function operations(): Op[] {
 export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
   { route: /^(POST|DELETE) \/v1\/reports(\/|$)|^POST \/v2\/reports$/, reason: 'Bias Registry intake: confidential reports from the site\'s form, never data of the API.' },
   { route: /^POST \/v1\/(subscriptions|contact)(\/|$)/, reason: 'Site forms (subscriptions, contact).' },
+  { route: /^POST \/v1\/corrections\/requests$/, reason: 'Site form (correction requests and organisation responses, M7.5): rate-limited, captcha-ready, personal data; the public history is described.' },
   { route: /^POST \/v1\/collect$/, reason: 'The site\'s own cookie-free page-view counter.' },
   { route: /^(GET|POST) \/v1\/experiments(\/|$)/, reason: 'Research Lab study participation (consent flows of the site and the app).' },
   { route: /^(GET|POST|PUT|DELETE) \/v1\/account\/(?!login$|session$|download-ticket$)/, reason: 'The reader\'s own account (personal data, saved items, alerts): the site\'s and the app\'s, not the data API.' },

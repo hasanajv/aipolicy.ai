@@ -15,6 +15,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { setDescription } from '../hub/lib.js';
 import '../../styles/hub-records.css';
+import { IncidentBrief, VerificationDimensions } from '../drafts/DraftFields.jsx';
 import { T, IM, useIm, useImMeta, fill, longDate, imUrl, caseHref, casesHref, flag, countryName, enumLabel, groupOf, groupLabel, bannerTone, statusDefinition, gradeDefinition, langName, hostOf, isUrl, safeUrl, contactHref, money, Mark, GradeBadge, ImState, Ext } from './lib.jsx';
 
 const P = T.case, C = T.common, BN = T.banner;
@@ -143,6 +144,8 @@ export default function CasePage() {
           <section class="hd-panel" aria-labelledby="im-facts">
             <h2 class="hd-h" id="im-facts">{P.factsTitle}</h2>
             <p class="hd-note">{P.factsNote}</p>
+            <IncidentBrief brief={r.brief} />{/* M2.2 draft: renders nothing until approved and switched on */}
+            <VerificationDimensions dims={r.verification_dimensions} />{/* M1.10 draft: idem */}
             <dl class="rp-kv" data-facts>
               <Row k={P.facts.where}>{flag(r.country) && <span aria-hidden="true">{flag(r.country)} </span>}{[r.place, cName].filter(Boolean).join(', ')}{others.length ? <span class="rp-links__m"> · {fill(P.alsoIn, { list: others.join(', ') })}</span> : null}</Row>
               <Row k={P.facts.when}>{when.length ? when.join(' · ') : null}</Row>

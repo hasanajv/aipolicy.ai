@@ -33,6 +33,7 @@ copied into the review list.
 | Research Lab approvals | `experiments` in review (four-eyes approval) | experiments | C | `#/experiments/<id>` |
 | News drafts | `news_stories` awaiting verification | news | B | `#/aipolicy-news/articles/<id>` |
 | Weekly editions | `newsletter_editions` awaiting approval or blocked | newsletter | B | `#/newsletter/<id>` |
+| Correction requests and organisation responses (M7.5) | `corr_requests` received / in review / waiting for information; dataset and area per row (hub, incidents, news, observatories); no contact details copied | per row | C | `#/corrections/<id>` |
 
 The Algorithm Register has no request queue for hiding entries (hiding is an immediate admin action with a reason), so
 there is nothing to mirror. Automation classes (brief §18): A fully automatable, B AI-assisted and approved by a

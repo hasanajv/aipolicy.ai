@@ -111,6 +111,7 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/workspaces(\/|$)/, rw('datasets')],               // M6.3 dataset workspaces (read-only); each dataset also needs its own area's view inside
   [/^\/source-health(\/|$)/, rw('sources')],             // M6.4 source health dashboard (read-only)
   [/^\/search(\/|$)/, rw('dashboard')],                  // M6.5 universal admin search: scopes filtered by capability inside; saving a search = dashboard:edit
+  [/^\/corrections(\/|$)/, rw('dashboard')],            // M7.5 corrections and organisation responses: limited inside to the datasets of the person's areas (view to read, the area's edit to decide)
   [/^\/review(\/|$)/, rw('dashboard')],                 // M1.12 review list, M6.2 decisions: filtered to the person's areas inside; decide/assign/defer/sync = edit, then the dataset's own route decides
   [/^\/experiments(\/|$)/, rw('experiments')],
   [/^\/research-outputs(\/|$)/, rw('experiments')],   // M7.3 research outputs and their links to Evaluation records (moved from the Weekly area)

@@ -13,10 +13,12 @@ import { hit } from '../ratelimit.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { guardFormula } from '../algorithms/merge.js';
 import { SECTORS, SYSTEM_TYPES, AI_INVOLVED, DEPLOYER_TYPES, HARM_TYPES, PROTECTED_GROUNDS, LEGAL_STATUSES, EVIDENCE_GRADES, SOURCE_TYPES, RELATED_KINDS, CHANGE_TYPES, STATUS_GROUPS, PUBLIC_ENUMS, OFFICIAL_SOURCE_TYPES,
-  EXPORT_COLUMNS, FIELD_LABELS, METHODOLOGY, CODEBOOK, countryName, enumList, labelOf, positionRequired, sanctionCounts, type EnumMap, type StatusGroupCode } from '../incidents/constants.js';
+  FIELD_LABELS, METHODOLOGY, CODEBOOK, countryName, enumList, labelOf, positionRequired, sanctionCounts, type EnumMap, type StatusGroupCode } from '../incidents/constants.js';
 import { PUBLISHED, dataAsOf, iso, shapeRow } from '../incidents/store.js';
 import { ISO_DATE } from '../incidents/validate.js';
-import { buildWorkbook, exportRows, workbookName } from '../incidents/workbook.js';
+import { buildWorkbook, exportColumns, exportRows, workbookName } from '../incidents/workbook.js';
+import { publicBrief } from '../incidents/brief-fields.js';
+import { publicVerification } from '../modules/evidence/verification.js';
 import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 
 const PUB = PUBLISHED;
@@ -288,8 +290,9 @@ export function incidentRoutes(deps: Deps) {
     if (!(await hit(db, deps.cfg.hashSecret, 'im-export', c.get('clientKey'), 30, 10))) return c.json({ error: 'rate_limited' }, 429);
     const b = build(q);
     const rows = await exportRows(db, b.where, b.params);
-    const lines = [EXPORT_COLUMNS.map((f) => csvCell(FIELD_LABELS[f] ?? ({ sources_count: 'Number of sources', first_source_url: 'First source' } as Record<string, string>)[f] ?? f)).join(',')];
-    for (const r of rows) lines.push(EXPORT_COLUMNS.map((f) => csvCell(r[f])).join(','));
+    const cols = await exportColumns(db);   // M2.2 brief fields at the end, only while their publication switch is on
+    const lines = [cols.map((f) => csvCell(FIELD_LABELS[f] ?? ({ sources_count: 'Number of sources', first_source_url: 'First source' } as Record<string, string>)[f] ?? f)).join(',')];
+    for (const r of rows) lines.push(cols.map((f) => csvCell(r[f])).join(','));
     c.header('Content-Type', 'text/csv; charset=utf-8');
     c.header('Content-Disposition', `attachment; filename="aipolicy-ai-incident-map-${new Date().toISOString().slice(0, 10)}.csv"`);
     c.header('X-Content-Type-Options', 'nosniff');
@@ -333,6 +336,8 @@ export async function publicCase(db: Db, rawId: string, o: { preview?: boolean }
     const corrections = (await db.query<any>(`SELECT to_char(date, 'YYYY-MM-DD') AS date, note FROM im_corrections WHERE case_id = $1 ORDER BY date DESC, id DESC`, [id])).rows;
     const history = (await db.query<any>(`SELECT change, baseline, date, note FROM im_changes WHERE case_id = $1 ORDER BY id DESC`, [id])).rows;
     const g = STATUS_GROUPS.find((x) => x.code === r.status_group);
+    // M2.2 / M1.10: added only when the configuration centre's publication switches are on (off: DRAFT wording).
+    const brief = await publicBrief(db, r), dims = await publicVerification(db, 'im_cases', id);
     return {
       id: r.id, title: r.title, case_name: r.case_name, summary: r.summary, what_the_system_did: r.what_the_system_did, country: r.country, country_name: countryName(r.country),
       other_countries: (r.other_countries ?? []).map((code: string) => ({ code, name: countryName(code) })), place: r.place, lat: r.lat, lon: r.lon, date_start: r.date_start, date_key: r.date_key, year: r.year,
@@ -351,5 +356,6 @@ export async function publicCase(db: Db, rawId: string, o: { preview?: boolean }
       published_at: iso(r.first_published_at), updated_at: iso(r.public_updated_at ?? r.published_at),
       corrections, history: history.map((h) => ({ date: iso(h.date), change: h.change, change_label: labelOf(CHANGE_TYPES, h.change), note: h.note, ...(h.baseline ? { baseline: true } : {}) })),
       right_of_reply: METHODOLOGY.right_of_reply,
+      ...(brief ? { brief } : {}), ...(dims ? { verification_dimensions: dims } : {}),
     };
 }

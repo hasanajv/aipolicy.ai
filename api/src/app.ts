@@ -13,6 +13,7 @@ import { hit } from './ratelimit.js';
 import { reportRoutes } from './routes/reports.js';
 import { subscriptionRoutes } from './routes/subscriptions.js';
 import { contactRoutes } from './routes/contact.js';
+import { correctionRoutes } from './routes/corrections.js';
 import { reportV2Routes } from './routes/reports-v2.js';
 import { researchRoutes } from './routes/research.js';
 import { registryRoutes } from './routes/registry.js';
@@ -139,6 +140,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/reports', reportRoutes(deps));
   app.route('/v1/subscriptions', subscriptionRoutes(deps));
   app.route('/v1/contact', contactRoutes(deps));
+  app.route('/v1/corrections', correctionRoutes(deps));   // M7.5 correction requests, organisation responses, public correction history
   app.route('/v2/reports', reportV2Routes(deps));
   app.route('/v1/research', researchRoutes(deps));
   app.route('/v1/registry', registryRoutes(deps));

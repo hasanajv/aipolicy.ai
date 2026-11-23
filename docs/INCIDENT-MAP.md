@@ -428,3 +428,17 @@ staff with access to the Incident Map), `last_reviewed_at` / `last_reviewed_by`,
   `upload:sha256:<checksum>`. Either becomes a candidate (`origin = 'manual'`, with the document, submitter and note),
   checked for duplicates and listed in the review queue (`incident_candidate`). A case started from an uploaded document
   has no source until an editor adds a public one.
+
+## Brief fields (M2.2, 23 Nov 2026, migration 191)
+
+New nullable case fields, edited in the case screen like every other field (history, record versions): `region`,
+`city`, `investigation_date` and `subject_position_date` (YYYY, YYYY-MM or YYYY-MM-DD), `proceeding` (as the court or
+regulator names it), and the court / regulator / inquiry body as a canonical entity (`authority_entity_id` →
+`ent_entities`, with `authority_role` court / regulator / inquiry / ombudsman / other; both or neither, checked in the
+route and by a database constraint). The organisation's response text is the existing `subject_position`; its date is
+`subject_position_date` (M7.5's consented, published responses are separate, `corr_responses`). Public only when the
+configuration centre's `publication.incident_brief_fields_public` is on (off: their labels are a DRAFT,
+`site/src/content/drafts/public-fields.json`): then the public case has an additive `brief` object and the CSV/Excel
+downloads get eight columns **at the end** (region, city, investigation_date, proceeding, subject_position_date,
+authority_name, authority_entity_id, authority_role); the existing columns keep their order. Tests:
+`api/test/brief-backlog.test.ts`.

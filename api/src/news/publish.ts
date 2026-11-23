@@ -53,7 +53,11 @@ export async function editStory(db: Db, id: string, patch: Partial<Record<Editab
   // Re-approval: text changed after approval means the approval no longer covers what would be published.
   if (['approved', 'scheduled'].includes(s.status) && cols.some((k) => ['headline', 'dek', 'body'].includes(k)))
     await db.query(`UPDATE news_stories SET status = 'awaiting_verification', approved_by = NULL, approved_at = NULL, scheduled_for = NULL WHERE id = $1`, [id]);
-  return saveVersion(db, id, 'editor', by, note?.text ?? `Edited: ${cols.join(', ')}`);
+  const v = await saveVersion(db, id, 'editor', by, note?.text ?? `Edited: ${cols.join(', ')}`);
+  // M7.6: the note also enters the article's public correction history (corr_entries), linked to this version.
+  if (s.status === 'published' && note?.text && note.text.trim().length >= 5) await db.query(`INSERT INTO corr_entries (dataset, subject_type, subject_id, kind, entry_date, summary, version, version_source, origin, state, created_by, published_by, published_at)
+    VALUES ('news', 'news_stories', $1, $2, current_date, $3, $4, CASE WHEN $4::int IS NULL THEN NULL ELSE 'news_story_versions' END, 'news.editStory', 'published', $5, $5, now())`, [id, note.kind === 'update' ? 'update' : 'correction', note.text.trim().slice(0, 1000), v, by]);
+  return v;
 }
 
 /** The next free publication slot (UTC) at or after `from`: one story per slot. */

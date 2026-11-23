@@ -78,6 +78,12 @@ Register entry dialog: versions newest first, each with its changes (from → to
 entries); publication states: published 10,520, in review 1 (one Incident Map case); 0 publication events; a second run
 writes nothing; every reconciliation check passed.
 
+## Public correction history (M7.5, 23 Nov 2026)
+
+A published correction entry (`corr_entries`, `docs/CORRECTIONS.md`) may point to the version of the record in which the
+change was made (`version_source = rec_versions`, checked to exist); News articles point to `news_story_versions`, Governance
+indicators to `gov_indicator_versions`. Versions themselves stay internal; the public history shows the entry's own text.
+
 ## Not done yet
 
 * New code should call the shared `publishing` helper; switching each dataset's own history table to read from

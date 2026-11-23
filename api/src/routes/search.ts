@@ -27,6 +27,7 @@ import { LEGAL_STATUSES, STATUS_GROUPS, countryName as caseCountry, labelOf as c
 import { countryName as registerCountry, kindLabel } from '../algorithms/constants.js';
 import { extensions } from '../core/extensions.js';
 import { SEARCH_TYPES, SEARCH_DATASETS, TYPE_DATASET, type SearchType } from '../modules/search/sync.js';
+import { approvedSynonyms, expandQuery } from '../modules/search/synonyms.js';
 
 type SourceKind = 'original_record' | 'ai_assisted_article' | 'newsletter' | 'research' | 'incident_case' | 'register_entry';
 type Match = 'exact' | 'word' | 'prefix' | 'fuzzy';
@@ -64,9 +65,16 @@ export const tsPrefix = (q: string) => words(q).map((w) => `${w}:*`).join(' & ')
 /** Whole-word query: every word must be a word of the document. */
 export const tsWhole = (q: string) => words(q).join(' & ') || null;
 /** Fold the query once, with the index's own folding (unaccent where available), so the group queries get constants. */
-async function foldedParams(db: Deps['db'], q: string, typed: string, country: string | null): Promise<(string | null)[]> {
-  const f = (await db.query<{ p: string | null; w: string | null; qf: string }>(`SELECT aip_search_fold($1::text) AS p, aip_search_fold($2::text) AS w,
-    btrim(regexp_replace(aip_search_fold($3::text), '\\s+', ' ', 'g')) AS qf`, [tsPrefix(q), tsWhole(q), typed])).rows[0]!;
+async function foldedParams(db: Deps['db'], q: string, typed: string, country: string | null, expanded?: string[]): Promise<(string | null)[]> {
+  const f = (await db.query<{ p: string | null; w: string | null; qf: string; ws: string[] }>(`SELECT aip_search_fold($1::text) AS p, aip_search_fold($2::text) AS w,
+    btrim(regexp_replace(aip_search_fold($3::text), '\\s+', ' ', 'g')) AS qf, ARRAY(SELECT aip_search_fold(x) FROM unnest($4::text[]) WITH ORDINALITY AS u(x, i) ORDER BY i) AS ws`,
+    [tsPrefix(q), tsWhole(q), typed, words(q)])).rows[0]!;
+  // M5.7: approved synonyms widen the query (none approved: the queries are exactly the plain ones).
+  const syn = expanded ? await approvedSynonyms(db) : null;
+  if (syn?.size && tsPrefix(q)) {
+    const x = expandQuery((f.ws ?? []).flatMap((w) => words(w)), syn);
+    if (x.expanded.length) { expanded!.push(...x.expanded); return [x.prefix, x.whole, country, typed, f.qf]; }
+  }
   return [tsPrefix(q) ? f.p : null, tsWhole(q) ? f.w : null, country, typed, f.qf];
 }
 const day = (v: unknown) => (v == null ? null : (v instanceof Date ? v.toISOString() : String(v)).slice(0, 10));
@@ -118,7 +126,8 @@ export function searchRoutes(deps: Deps) {
     if (!(await hit(db, deps.cfg.hashSecret, 'search', c.get('clientKey'), 120, 10))) return c.json({ error: 'rate_limited' }, 429);
     const { q, type, dataset, country, limit } = p.data;
     const typed = q.replace(/\s+/g, ' ').trim();
-    const params = await foldedParams(db, q, typed, country ?? null);
+    const expanded: string[] = [];
+    const params = await foldedParams(db, q, typed, country ?? null, expanded);
     const wanted = (t: SearchType) => (!type || type === t) && (!dataset || TYPE_DATASET[t] === dataset);
 
     const runGroup = async (t: SearchType, fuzzy: boolean) => {
@@ -142,7 +151,8 @@ export function searchRoutes(deps: Deps) {
     let results = await runAll(false);
     let fuzzy = false;
     // Nothing at all: try near spellings of names (never the inside of a word; pg_trgm only).
-    if (params[0] && typed.length >= 4 && results.every((r) => !r.group.count) && (await extensions(db)).pg_trgm) {
+    // (Not for a query widened by synonyms: its terms are explicit.)
+    if (params[0] && !expanded.length && typed.length >= 4 && results.every((r) => !r.group.count) && (await extensions(db)).pg_trgm) {
       const f = await runAll(true);
       if (f.some((r) => r.group.count)) { results = f; fuzzy = true; }
     }
@@ -158,6 +168,15 @@ export function searchRoutes(deps: Deps) {
         WHERE ${fuzzy ? FUZZY : HIT} AND ${TYPED} AND d.doc_type IN (${SEARCH_TYPES.map((t) => `'${t}'`).join(',')}) AND NOT (d.doc_type = 'research' AND d.doc_id = ANY($6::text[]))
           ${type ? `AND d.doc_type = '${type}'` : ''} ${dataset ? `AND d.dataset = '${dataset}'` : ''}
         GROUP BY 1, 2 ORDER BY 3 DESC, 1 LIMIT 30`, [...params, hiddenResearch])).rows;
+    // M5.7 cross-dataset facets (additions): by year (the document's own date) and by document type, over every
+    // matching published document of every dataset (the type, dataset and country filters apply as for the countries).
+    const facetWhere = `${fuzzy ? FUZZY : HIT} AND ${TYPED} AND ${COUNTRY} AND d.doc_type IN (${SEARCH_TYPES.map((t) => `'${t}'`).join(',')}) AND NOT (d.doc_type = 'research' AND d.doc_id = ANY($6::text[]))
+          ${type ? `AND d.doc_type = '${type}'` : ''} ${dataset ? `AND d.dataset = '${dataset}'` : ''}`;
+    const anyHit = groups.some((g) => g.count);
+    const yearFacet = !anyHit ? [] : (await db.query<any>(`SELECT substring(d.date from 1 for 4) AS y, count(*)::int AS n FROM search_documents d
+        WHERE ${facetWhere} AND d.date ~ '^[0-9]{4}' GROUP BY 1 ORDER BY 1 DESC LIMIT 40`, [...params, hiddenResearch])).rows;
+    const typeFacet = !anyHit ? [] : (await db.query<any>(`SELECT d.doc_type AS t, d.dataset AS ds, count(*)::int AS n FROM search_documents d
+        WHERE ${facetWhere} GROUP BY 1, 2 ORDER BY 3 DESC, 1`, [...params, hiddenResearch])).rows;
     c.header('Cache-Control', 'public, max-age=60');
     return c.json({
       q, type: type ?? null, dataset: dataset ?? null, country: country ?? null, total: groups.reduce((n, g) => n + g.count, 0), counts,
@@ -165,7 +184,10 @@ export function searchRoutes(deps: Deps) {
       facets: {
         dataset: Object.entries(byDataset).map(([id, n]) => ({ id, count: n })),
         country: countryFacet.map((r) => ({ code: r.code, name: r.name ?? r.code, count: r.n })),
+        year: yearFacet.map((r) => ({ year: Number(r.y), count: r.n })),
+        type: typeFacet.map((r) => ({ type: r.t, dataset: r.ds, count: r.n })),
       },
+      ...(expanded.length ? { synonyms_applied: expanded } : {}),
     });
   });
 

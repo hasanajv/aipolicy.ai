@@ -1,0 +1,86 @@
+{
+  "_status": "DRAFT — awaiting the owner's approval. All public wording of M7.5 (corrections and organisation responses), M7.6 (correction history of AIPolicy News articles) and M7.7 (Weekly section labels) in one file. The pages /corrections/ and /corrections/record/ are unlisted: noindex, out of the sitemap, linked from no page or menu, with a draft banner. The corrections policy itself is a proposal (docs/CORRECTIONS-POLICY-DRAFT.md) and is NOT stated on any page until the owner decides it. Rules: CLAUDE.md (pre-launch tense; rule 7, corrections are public; no claim beyond what aipolicy does today).",
+  "pageTitle": "Corrections and responses — aipolicy",
+  "metaDescription": "Draft page: ask for a correction of a published record, or send the response of an organisation named in a record.",
+  "eyebrow": "Corrections · draft",
+  "title": "Corrections and responses",
+  "draftBanner": "Draft page, not yet published. The wording below and the corrections policy await approval.",
+  "lede": "The aipolicy databases are in development. Each record is published under its database's own rules and sources, and mistakes can happen. If something in a published record is wrong, tell us. If your organisation is named in a record, you can send its response.",
+  "how": {
+    "heading": "What happens next",
+    "steps": [
+      "A person on the aipolicy team reads each request and checks it against the record's sources and any source you give.",
+      "The decision is recorded with its reason. If the record is corrected, the correction is dated and shown in the record's correction history.",
+      "An organisation's response is published next to the record only if the organisation agrees, and only after a person has reviewed it. We do not change its meaning; if we shorten it, we say so next to it."
+    ]
+  },
+  "form": {
+    "kindLabel": "What would you like to do?",
+    "kinds": { "correction": "Ask for a correction", "organisation_response": "Send my organisation's response" },
+    "datasetLabel": "Database",
+    "recordLabel": "Record id or address",
+    "recordHint": "The id shown on the record page (for example IM-3FA9C2), or the article's address for AIPolicy News.",
+    "partLabel": "Which part is wrong? (optional)",
+    "messageLabel": "What should be changed, and why?",
+    "messageHint": "Between 10 and 5,000 characters. Please do not include personal details of other people.",
+    "responseLabel": "Your organisation's response",
+    "sourceLabel": "A public source for the correction (optional)",
+    "organisationLabel": "Organisation",
+    "consentLabel": "My organisation agrees that this response may be published next to the record, with the organisation's name, after aipolicy has reviewed it.",
+    "contactHeading": "If you want an answer (optional)",
+    "nameLabel": "Name",
+    "emailLabel": "E-mail",
+    "roleLabel": "Your role (for example press office)",
+    "privacyNote": "Your name, e-mail and role are optional and used only to answer you. They are never published and are deleted 90 days after a decision on your request (36 months after we receive it if no decision was taken). Requests sent as spam are emptied after 30 days.",
+    "submit": "Send",
+    "sending": "Sending…",
+    "sent": "Thank you. We have received your request. Your reference is {ref}.",
+    "notFound": "We could not find a published record with this id in this database.",
+    "closed": "Requests cannot be received at the moment. Please write to info@aipolicy.ai.",
+    "rateLimited": "Too many requests from this connection. Please try again in an hour.",
+    "invalid": "Please check the fields: something is missing or too long.",
+    "offline": "The request could not be sent. Please check your connection.",
+    "error": "Something went wrong. Please write to info@aipolicy.ai."
+  },
+  "datasets": {
+    "incident-map": "AI Incident Map",
+    "law-and-standards": "Law & Standards",
+    "algorithm-register": "Global Algorithm Register",
+    "enforcement": "Enforcement & Litigation Tracker",
+    "procurement": "AI Procurement & Vendor Database",
+    "impact-assessments": "AI Impact Assessment Registry",
+    "evaluations": "AI System Evaluation & Audit Observatory",
+    "standards-implementation": "Standards Implementation Tracker",
+    "accountability": "AI Accountability & Remedy Observatory",
+    "governance-implementation": "AI Governance Implementation Observatory",
+    "news": "AIPolicy News"
+  },
+  "history": {
+    "pageTitle": "Correction history — aipolicy",
+    "heading": "Correction history",
+    "lede": "Corrections, clarifications and updates of this record, with their dates, as published by a person. A withdrawn entry stays listed with the reason.",
+    "empty": "No correction has been published for this record.",
+    "notFound": "This record is not public.",
+    "kinds": { "correction": "Correction", "clarification": "Clarification", "update": "Update" },
+    "partsChanged": "Parts changed",
+    "withdrawn": "Withdrawn on {date}: {note}",
+    "responsesHeading": "Responses of organisations named in this record",
+    "responsesEmpty": "No response has been published.",
+    "responseFrom": "Response of {organisation}, received {date}",
+    "responseSource": "The organisation's own statement",
+    "requestLink": "Ask for a correction or send a response",
+    "articleSectionHeading": "Corrections and updates to this article",
+    "articleSectionNote": "Draft section for article pages (M7.6), not yet shown on any article."
+  },
+  "weekly": {
+    "_note": "Labels the Weekly would use for the M7.7 items, once the owner approves (the edition text itself is written per edition and approved per version).",
+    "sectionDatabases": "New in the databases",
+    "sectionCorrections": "Corrections",
+    "registerGroup": "{n} new entries in the Algorithm Register ({country})"
+  },
+  "privacyProposal": {
+    "_note": "PROPOSED sentence for the privacy page (section 2, 'What we collect'), not applied: the privacy page changes only with the owner's approval and a Changelog entry.",
+    "label": "Corrections and responses",
+    "text": "if you ask for a correction or send an organisation's response, the record it concerns, your message, any source you give and, only if you choose to give them, your name, e-mail address and role. Contact details are used only to answer you, never published, and deleted 90 days after a decision (36 months after receipt if no decision is taken). An organisation's response is published only with its consent."
+  }
+}

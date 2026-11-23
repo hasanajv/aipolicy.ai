@@ -1,0 +1,98 @@
+---
+// DRAFT, unlisted (M7.5 corrections and organisation responses; docs/CORRECTIONS.md): noindex, out of the sitemap
+// (astro.config.mjs), linked from no page or menu. All wording is in content/corrections.json, awaiting the owner's
+// approval; the corrections policy itself is a proposal (docs/CORRECTIONS-POLICY-DRAFT.md) and is not stated here.
+// The form posts to POST /v1/corrections/requests. Cloudflare Turnstile is shown only when PUBLIC_TURNSTILE_SITE_KEY is
+// set at build time; without it the form works as the API's captcha setting allows (none until the owner configures it).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/corrections.json';
+const RAW = import.meta.env.PUBLIC_API_BASE || '';
+const API = RAW === 'same-origin' ? '' : RAW.replace(/\/$/, '');
+const TURNSTILE = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const F = T.form;
+const label = 'display:block; font-size:14px; font-weight:600; margin:18px 0 6px;';
+const input = 'width:100%; box-sizing:border-box; font:inherit; font-size:15px; padding:10px 12px; border:1px solid #C9C3B5; background:#fff;';
+---
+<BaseLayout title={T.pageTitle} description={T.metaDescription} noindex={true}>
+  <section data-draft-page style="max-width:760px; margin:0 auto; padding:72px 16px 100px;">
+    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">{T.eyebrow}</div>
+    <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(34px,5vw,52px); line-height:1.1; margin:0 0 20px;">{T.title}</h1>
+    <p role="note" data-draft-banner style="border:1px solid #DCD6C8; background:#EDE8DB; padding:12px 16px; font-size:14px; margin:0 0 24px;">{T.draftBanner}</p>
+    <p style="font-size:17px; line-height:1.7; color:#3A3F4B; margin:0 0 28px;">{T.lede}</p>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; font-size:22px; margin:0 0 12px;">{T.how.heading}</h2>
+    <ol style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0 0 32px; padding-left:22px;">{T.how.steps.map((s) => <li>{s}</li>)}</ol>
+    <form id="corr-form" data-api={API} data-msgs={JSON.stringify(F)} novalidate>
+      <fieldset style="border:0; padding:0; margin:0;">
+        <legend style={label}>{F.kindLabel}</legend>
+        {Object.entries(F.kinds).map(([k, l], i) => <label style="display:block; margin:6px 0;"><input type="radio" name="kind" value={k} checked={i === 0} /> {l}</label>)}
+      </fieldset>
+      <label style={label} for="cf-dataset">{F.datasetLabel}</label>
+      <select id="cf-dataset" name="dataset" style={input}>{Object.entries(T.datasets).map(([k, l]) => <option value={k}>{l}</option>)}</select>
+      <label style={label} for="cf-record">{F.recordLabel}</label>
+      <input id="cf-record" name="record_id" required maxlength="300" style={input} aria-describedby="cf-record-hint" />
+      <p id="cf-record-hint" style="font-size:13px; color:#5A5F6B; margin:4px 0 0;">{F.recordHint}</p>
+      <div data-for="organisation_response" hidden>
+        <label style={label} for="cf-org">{F.organisationLabel}</label>
+        <input id="cf-org" name="organisation" maxlength="200" style={input} />
+      </div>
+      <div data-for="correction">
+        <label style={label} for="cf-part">{F.partLabel}</label>
+        <input id="cf-part" name="part" maxlength="200" style={input} />
+      </div>
+      <label style={label} for="cf-message"><span data-for="correction">{F.messageLabel}</span><span data-for="organisation_response" hidden>{F.responseLabel}</span></label>
+      <textarea id="cf-message" name="message" required minlength="10" maxlength="5000" rows="7" style={input} aria-describedby="cf-message-hint"></textarea>
+      <p id="cf-message-hint" style="font-size:13px; color:#5A5F6B; margin:4px 0 0;">{F.messageHint}</p>
+      <label style={label} for="cf-source">{F.sourceLabel}</label>
+      <input id="cf-source" name="source_url" type="url" maxlength="1000" style={input} />
+      <div data-for="organisation_response" hidden>
+        <label style="display:block; margin:16px 0; font-size:15px;"><input type="checkbox" name="consent_publish" /> {F.consentLabel}</label>
+      </div>
+      <h2 style="font-family:'Sora', sans-serif; font-weight:700; font-size:18px; margin:28px 0 4px;">{F.contactHeading}</h2>
+      <label style={label} for="cf-name">{F.nameLabel}</label><input id="cf-name" name="name" maxlength="200" autocomplete="name" style={input} />
+      <label style={label} for="cf-email">{F.emailLabel}</label><input id="cf-email" name="email" type="email" maxlength="254" autocomplete="email" style={input} />
+      <label style={label} for="cf-role">{F.roleLabel}</label><input id="cf-role" name="role" maxlength="200" style={input} />
+      <p style="font-size:13.5px; line-height:1.6; color:#5A5F6B; margin:14px 0 0;">{F.privacyNote}</p>
+      <div style="position:absolute; left:-10000px;" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      {TURNSTILE && <div class="cf-turnstile" data-sitekey={TURNSTILE} style="margin-top:18px;"></div>}
+      <button type="submit" style="margin-top:22px; font:inherit; font-weight:600; padding:12px 22px; background:#0E1A2B; color:#fff; border:0; cursor:pointer;">{F.submit}</button>
+      <p id="corr-status" role="status" aria-live="polite" style="font-size:15px; margin:16px 0 0;"></p>
+    </form>
+  </section>
+  {TURNSTILE && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script>
+    const form = document.getElementById('corr-form');
+    if (form) {
+      const M = JSON.parse(form.dataset.msgs || '{}');
+      const status = document.getElementById('corr-status');
+      const show = () => {
+        const kind = form.querySelector('input[name="kind"]:checked')?.value;
+        form.querySelectorAll('[data-for]').forEach((el) => { el.hidden = el.dataset.for !== kind; });
+      };
+      form.querySelectorAll('input[name="kind"]').forEach((r) => r.addEventListener('change', show));
+      show();
+      // A link like /corrections/?dataset=incident-map&id=IM-3FA9C2 fills the record in.
+      try { const q = new URLSearchParams(location.search); if (q.get("dataset")) form.querySelector("#cf-dataset").value = q.get("dataset"); if (q.get('id')) form.querySelector('#cf-record').value = q.get('id'); } catch {}
+      const recordId = (dataset, v) => {
+        v = v.trim();
+        try { const u = new URL(v); const id = u.searchParams.get('id'); if (id) return id; if (dataset === 'news') return u.pathname.split('/').filter(Boolean).pop() || v; } catch {}
+        return v;
+      };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const kind = fd.get('kind');
+        const body = { kind, dataset: fd.get('dataset'), record_id: recordId(String(fd.get('dataset')), String(fd.get('record_id') || '')), message: String(fd.get('message') || '').trim() };
+        for (const k of ['part', 'source_url', 'name', 'email', 'role', 'website', ...(kind === 'organisation_response' ? ['organisation'] : [])]) { const v = String(fd.get(k) || '').trim(); if (v && !(k === 'part' && kind !== 'correction')) body[k] = v; }
+        if (kind === 'organisation_response') body.consent_publish = fd.get('consent_publish') === 'on';
+        const token = fd.get('cf-turnstile-response'); if (token) body.captchaToken = String(token);
+        status.textContent = M.sending;
+        try {
+          const res = await fetch(`${form.dataset.api}/v1/corrections/requests`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'omit', referrerPolicy: 'no-referrer' });
+          const d = await res.json().catch(() => ({}));
+          status.textContent = res.ok ? M.sent.replace('{ref}', d.reference || '—') : res.status === 404 ? M.notFound : res.status === 503 ? M.closed : res.status === 429 ? M.rateLimited : res.status === 400 ? M.invalid : M.error;
+          if (res.ok) form.reset(), show();
+        } catch { status.textContent = M.offline; }
+      });
+    }
+  </script>
+</BaseLayout>

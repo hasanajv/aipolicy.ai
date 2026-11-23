@@ -112,9 +112,19 @@ unchanged; every reconciliation check passed.
 
 ## Not done yet
 
-* Public display of the dimensions (M1.10, wording for the owner's approval).
+* Public display of the dimensions (M1.10): backend and hidden components built (below); wording for the owner's approval.
 * The sealed `registry_verification` table for the Bias Registry's internal report coding (report-level, confidential;
   not one of the four public datasets) is not built.
 * `next_review_at` / `last_checked_at` per Incident Map case come with M2.1; the link check has not run yet, so all
   cases are "not attempted".
 * Claims-level dimensions for News (grounding) are not derived.
+
+## Public display (M1.10, 23 Nov 2026): built, hidden
+
+`modules/evidence/verification.ts publicVerification()` returns a published record's dimensions as **codes only**
+(`{dimension, value}`; never the basis, detail, native labels, method or assessor) in `/v1/intel/records/:id` and
+`/v1/incidents/cases/:id` (`verification_dimensions`) — only when the configuration centre's
+`publication.public_verification_dimensions` is on (off by default). The site components
+(`site/src/components/drafts/DraftFields.jsx`, placed on the Law & Standards record page and the Incident Map case
+page) render nothing until the DRAFT labels in `site/src/content/drafts/public-fields.json` are approved
+(`approved: true`). Showing them needs the owner's approval of the labels and a Changelog entry (CLAUDE.md rule 7).
