@@ -1,7 +1,9 @@
-# Admin control centre: Home action queue, review workspace, system health (M6.1, M6.2, M6.8)
+# Admin control centre: Home action queue, review workspace, system health, dataset workspaces, source health, admin search (M6.1–M6.5, M6.8)
 
 Milestones M6.1, M6.2 and M6.8 of `docs/architecture/migration-plan.md` (brief §14.1, §14.5, §14.10). Built
-18 November 2026. Migrations `100_review_workspace.sql` and `101_system_health.sql`. Roles and the configuration
+18 November 2026. Migrations `100_review_workspace.sql` and `101_system_health.sql`. M6.3 dataset workspaces, M6.4 source
+health dashboard and M6.5 universal admin search with saved searches (brief §14.2, §14.3, §14.6): built 23 November 2026,
+migration `150_admin_saved_searches.sql` (sections 7–10 below). Roles and the configuration
 centre (M6.6, M6.7) are in `docs/ROLES-AND-CONFIG.md`; the review list itself (M1.12) in `docs/REVIEW-TASKS.md`.
 
 ## In plain words
@@ -145,5 +147,131 @@ routes for all seven roles.
   (M4.9, other engineers' module); escalation is covered by assignment for now.
 - Home: AI spend, pending corrections and organisation responses (M7.5), upcoming jobs.
 - Alerts by push notification or chat; alerts on e-mail delivery failures (no e-mail service chosen yet).
-- M6.3 dataset workspaces, M6.4 source health dashboard beyond the registry's own health view, M6.5 universal admin
-  search and saved searches: not built in this step.
+- M6.3, M6.4 and M6.5: built 23 November 2026, sections 7–10.
+
+## 7. Dataset workspaces (M6.3)
+
+**In plain words.** *Sources & datasets → Workspaces* lists every dataset you may open, and each has one page built the
+same way: how many records it holds in each publication state (and in its own vocabulary), what waits in its review
+queues (high risk, past the review time, deferred), how its sources are collected (registered, switched on, failing, last
+success, collection attempts and success rate in 30 days, the dataset's jobs), the findings of the latest data-quality
+run, unresolved possible duplicates, the summary of the latest coverage run with its known gaps, buttons to its queue,
+records, sources, source health, quality, duplicates, coverage, the public methodology page and its downloads, and the
+latest recorded changes. Every number is counted in the database when the page opens; where something never ran, the
+page says so. Nothing on the page changes anything: each action happens in the screen the button opens.
+
+Datasets: Law & Standards, the Algorithm Register, the Incident Map, and every observatory — Enforcement & Litigation,
+Procurement & Vendors, Impact Assessments, Evaluations, Standards Implementation, Accountability & Remedy and Governance
+Implementation. The Bias Registry (sealed), AIPolicy News and the Weekly have their own screens and no workspace.
+
+Routes (`admin/workspaces.ts`): `GET /admin/api/workspaces`, `GET /admin/api/workspaces/:id`. Capability `datasets:view`
+at the route; inside, each dataset also needs the view capability of its own area (Law & Standards and the Register:
+`hub`; the Incident Map: `incidents`; observatories and Governance: `observatories`) — a dataset outside the role is not
+listed and answers 404. The job list needs `jobs:view`, the coverage summary `coverage:view` (administrators); others see
+"administrators only" instead.
+
+| Part | Read from |
+|---|---|
+| Records by state | view `pub_states` (shared vocabulary draft / in review / published / unpublished / withdrawn / archived, and the dataset's own state); Governance: `gov_indicators.status`, `gov_observations.review_state`, `gov_public_observations` |
+| Review backlog | `rev_tasks` through `queueSummary` (the person's areas, admin-only tasks to administrators, SLA from the configuration centre) |
+| Collection | `src_sources` whose `datasets` contain the dataset; `src_attempts` (`kind = collection`, last 30 days); `automation_jobs` + `automation_runs` of the dataset |
+| Data quality | latest finished `qa_runs`, its `qa_issues` for the dataset by check and severity |
+| Duplicates | `dd_candidates` open or deferred, by band; Register entries carrying `possible_duplicate_of` |
+| Coverage | latest `cov_dataset_days` row of the dataset (the daily job `coverage`) |
+| Links | hash routes of the existing screens; `ds_datasets.methodology_url` / `page_url` on `PUBLIC_SITE_URL`; the dataset's public CSV / Excel downloads (reader account) and admin archives |
+| Recent activity | `rec_versions` (Law & Standards, Register, Incident Map), `obs_history` (observatories), `gov_indicator_versions`, `gov_indicator_approvals`, confirmed `gov_observations` (Governance) |
+
+## 8. Source health dashboard (M6.4)
+
+**In plain words.** *Sources & datasets → Source health* shows every registered source with one health state, its last
+attempt and last success, its collection attempts and success rate over the last 30 days, failures in a row, what is
+recorded about robots.txt, terms and licence, the network circuit breaker of the collector that reads it, the key it
+needs, and — in words — why it is not collected. Above the list, the same figures summed per dataset. Filters: dataset,
+health, access, "waiting for a key", text, sort (most urgent first, success rate, last attempt, name). Each row opens
+the source record.
+
+Route (`admin/source-health.ts`): `GET /admin/api/source-health`, capability `sources:view`. Read-only. Health state,
+first rule that applies:
+
+| State | Rule |
+|---|---|
+| Not collected | `access` is not `public` / `free_registration` (paid, terms, robots.txt, login, technical, scope); the reason is the access label and its note |
+| Waiting for a key or account | the source names a key (`connector_config.secret` or `auth_secret_name`) that is neither stored in the configuration centre nor set in the environment, or it is `free_registration` without a wired key (e.g. SAM.gov until the api.data.gov key is stored; CourtListener, Congress.gov, EUR-Lex web service, OpenAlex) |
+| Read by a person | `collection` is `manual` or `none` |
+| Switched off | not enabled |
+| Failing | consecutive failures, a last error or a last status error/failed (the registry's own "Failing" rule) |
+| No success yet | switched on, `last_success_at` empty |
+| Overdue | last success older than three times `frequency_hours` |
+| Healthy | everything else |
+
+Robots.txt: "refused" when the access is `not_collected_robots` or the last attempt failed with `error_class = robots`,
+"recorded" when the registry holds a robots note. Terms: "refused" for `not_collected_terms`, else recorded / not recorded.
+Circuit breaker: the run-level breaker of `net-health.ts` applies to the Register refresh (`algo_runs`), the Incident Map
+link check (`im_runs`) and the Law & Standards verification (`intel_verification_runs`); a source of those datasets shows
+"tripped" when the collector's latest run was stopped as a network outage, else "closed"; other collections run one queue
+job per source and their failures count on the source itself ("per source"). Keys: only the status from
+`secretStatus` (available or not) — never a value.
+
+## 9. Universal admin search and saved searches (M6.5)
+
+**In plain words.** *Search* (in the menu for everybody) is one box over the records of every dataset — published ones
+from the public search index, the others (drafts, candidates, in review, rejected, hidden, withdrawn) from each dataset's
+own table —, entities and their other names, sources, open review tasks, change suggestions, documents (title, address,
+publisher; never their text) and AIPolicy News articles in every state. You can limit it to some of these parts. Each
+part, and each dataset inside a part, appears only if your role may open it; Bias Registry reports, Advisory,
+enquiries, research data, internal notes and document texts are never searched. You can save a search under a name;
+saved searches are yours only, keep only the words and the parts chosen, and run again with the rights you have at that
+moment.
+
+Routes (`admin/admin-search.ts`): `GET /admin/api/search?q=&scopes=&dataset=&limit=&saved=`, `GET /search/saved`,
+`POST /search/saved` (`{name, q, scopes?, dataset?}`; same name replaces; at most 50 per person), `DELETE /search/saved/:id`
+(own only, else 404). Reading needs `dashboard:view`; saving and deleting `dashboard:edit`, so the read-only reviewer can
+search but not save (that role holds no write capability). Saving and deleting are in the activity log (the id only, not
+the words).
+
+| Scope | Shown to | Matching |
+|---|---|---|
+| Published (search index) | per result type: `hub:view` (Law & Standards records and institutions, countries, Register entries), `incidents:view`, `news:view`, `newsletter:view` (Weekly, research outputs), `observatories:view` (observatory records) | `search_documents` as `/v1/search`: word beginnings over folded text, aliases, ids; exact names first |
+| Records not public | `hub:view`, `incidents:view`, `observatories:view` per dataset | title (and original title / case name) anywhere, accents ignored; exact id |
+| Entities, Sources, Change suggestions, Documents | `sources:view` (change suggestions: only the datasets the role opens, as on Change detection) | name / alias, name / id / institution / address, document title / address / record id / field, title / address / publisher |
+| Review tasks | `dashboard:view`, limited to the person's areas; admin-only tasks to administrators | task title |
+| News | `news:view` | headline and standfirst |
+
+Accent folding: the query is folded once with `aip_fold`; a row's text is folded only when it contains a non-ASCII
+character (for ASCII text `lower()` gives the same result), which keeps the search under a second on PGlite. Saved
+searches: table `adm_saved_searches` (migration 150; `staff_id`, `name`, `query` jsonb, `created_at`, `last_used_at`;
+unique per person and name; deleted with the person's account).
+
+## 10. Results on a copy of the preview database, tests, deferred (23 Nov 2026)
+
+Copy `scratchpad/p6c-pg` (from `p3g-pg`; migrations 146 — another engineer's — and 150 applied in 1.2 s; the coverage job
+run once, 1.0 s, 2,662 cells), PGlite, the admin API called in process as a Super Administrator:
+
+| Request | Time | Figures |
+|---|---|---|
+| Workspaces list | 0.11 s | Incident Map 185 records (184 published), 1 task, 184 quality warnings; Law & Standards 366 (366 published), 389 tasks (13 high risk, 13 past review time), 2 errors; Register 9,821, 2 Register duplicate flags; Impact Assessments 273 candidates / 2,426 errors; Enforcement 133 / 729; Evaluations 16 / 304; Accountability 33 / 330; Procurement, Standards Implementation and Governance Implementation 0 records |
+| One workspace | 0.03–0.12 s | e.g. Enforcement: 39 sources (24 on, 1 not collected), 11 collection attempts in 30 days, 0 succeeded (the copy's machine has no DNS) |
+| Source health | 0.05 s | 13 healthy, 225 no success yet, 0 failing, 5 waiting for a key or account (SAM.gov: api.data.gov key not stored), 54 not collected, 73 read by a person, 4 off |
+| Search "uber" (all scopes) | 0.68 s | 39 published (incl. the Uber deactivation case; "über" folds to "uber", as on `/v1/search`), others in the remaining scopes |
+| Search "sao paulo" (records, tasks, documents) | 0.56 s | 2 Enforcement candidates "… São Paulo …" |
+
+Tests: `test/admin-workspaces.test.ts` (both engines): workspace lists per role (editor without the Incident Map, analyst
+without Law & Standards, researcher refused, reviewer allowed, a dataset outside the role 404), every figure from seeded
+rows (states, quality, open vs decided pairs, 30-day attempts and rate, coverage only for administrators, links and
+exports, Governance vocabulary); source health classification (failing, healthy, overdue, paid with its note, robots
+refused, waiting for the api.data.gov key with no value in the answer, test attempts not counted, per-dataset sums,
+filters); search scopes per role (records, sources, tasks limited to areas and admin-only, accents, exact id, the
+published index, nothing for areas the role lacks), saved searches (own only, replace by name, run by id with
+`last_used_at`, 404 for another person, reviewer may not save, rights applied at run time, activity log). The route
+inventory covers the new routes for all seven roles.
+
+Deferred:
+- Workspace actions beyond links (bulk edit, archive, restore, trigger updates from the workspace page): they stay in
+  each dataset's own screens. "Missing fields" and "outdated" are shown as the data-quality checks (`missing_required`,
+  `outdated`, `never_checked`), not as separate counters; "next update" is the dataset's stated frequency and its jobs.
+- Source health history charts (attempts per day) and alerts on a source's health are not added (failing sources already
+  reach Home and the system health alerts). The newsroom and Hub crawler still do not write `src_attempts`, so their
+  30-day rate stays empty; their reliability is shown from the registry.
+- Search: no synonyms table (M5.7); no search inside documents' text or internal notes (by design); research outputs
+  that are not public and Research Lab studies are not searched; a saved search cannot be shared with a colleague.
+- Per-staff saved filters of other pages (brief §22 "saved filters") are not modelled.

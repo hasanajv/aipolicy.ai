@@ -5,14 +5,22 @@
 //   GET /indicators/:id        one codebook entry, its versions and the researchers' decisions, and its public observations
 //   GET /jurisdictions         the jurisdictions in scope, by name (whether each has a public observation; nothing else)
 //   GET /jurisdictions/:code   per approved indicator: the public observation(s), or "not collected"
+//   GET /codebook.csv|.xlsx|.json       the codebook (every indicator with its status; drafts marked) — needs a free
+//                                        reader account (account/downloads.ts: requireReader, ticket, reader_downloads)
+//   GET /observations.csv|.xlsx|.json   the public (confirmed) observations only, one row each — needs a reader account
+//   (migration 146; owner's instruction of 18 Nov 2026, evening: listed like the other databases, with downloads)
 //
 // THE RULES: values only from gov_public_observations (confirmed by a person, indicator approved, its approved version);
 // NO composite score, index, rank, total across indicators or order by value anywhere (test/governance-implementation.test.ts
 // walks every response). A dataset that is not 'in_development' answers 404 everywhere (the rollback).
 import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
-import { datasetTerms } from '../modules/publishing/datasets.js';
-import { LAYERS, VALUE_STATUSES, DATASET_ID, publicIndicator, publicObservation, notCollected, indicatorRows, publicObservations } from '../modules/datasets/governance-implementation/index.js';
+import { hit } from '../ratelimit.js';
+import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import {
+  LAYERS, VALUE_STATUSES, DATASET_ID, publicIndicator, publicObservation, notCollected, indicatorRows, publicObservations,
+  codebookTable, observationsTable, govCsv, govJson, govWorkbook, type GovTable,
+} from '../modules/datasets/governance-implementation/index.js';
 
 export function governanceRoutes(deps: Deps) {
   const { db } = deps;
@@ -28,9 +36,10 @@ export function governanceRoutes(deps: Deps) {
     const ds = (await db.query<any>(`SELECT name, description, coverage, licence_scope, limitations FROM ds_datasets WHERE id = $1`, [DATASET_ID])).rows[0];
     const dims = (await db.query<any>(`SELECT id, label, definition FROM gov_dimensions ORDER BY position`)).rows;
     const n = (await db.query<any>(`SELECT count(*) FILTER (WHERE status = 'approved')::int AS approved, count(*) FILTER (WHERE status = 'draft')::int AS draft FROM gov_indicators`)).rows[0];
-    const o = (await db.query<any>(`SELECT count(*)::int AS observations, count(DISTINCT jurisdiction)::int AS jurisdictions FROM gov_public_observations`)).rows[0];
+    const o = (await db.query<any>(`SELECT count(*)::int AS observations, count(DISTINCT jurisdiction)::int AS jurisdictions,
+      count(DISTINCT jurisdiction) FILTER (WHERE value_status = 'value')::int AS with_values FROM gov_public_observations`)).rows[0];
     return c.json({
-      dataset: DATASET_ID, name: ds.name, wording: 'draft',
+      dataset: DATASET_ID, name: ds.name, wording: 'approved',
       what_it_is: 'A researcher-controlled framework of indicators, each observed on its own per jurisdiction and period, with its source and evidence. It is not a ranking.',
       rules: [
         'Each indicator is defined in the codebook (concept, operational definition, unit, source, coding rules, evidence requirements, missing-data treatment, update frequency, limitations) and is a draft until a researcher approves it.',
@@ -41,7 +50,9 @@ export function governanceRoutes(deps: Deps) {
       ],
       per_indicator_only: true,
       dimensions: dims, layers: Object.entries(LAYERS).map(([id, l]) => ({ id, ...l })), value_states: Object.entries(VALUE_STATUSES).map(([id, s]) => ({ id, ...s })),
-      counts: { indicators_approved: n.approved, indicators_draft: n.draft, public_observations: o.observations, jurisdictions_with_public_observations: o.jurisdictions },
+      counts: { indicators_approved: n.approved, indicators_draft: n.draft, public_observations: o.observations, jurisdictions_with_public_observations: o.jurisdictions, jurisdictions_with_confirmed_values: o.with_values },
+      downloads: { codebook: { csv: '/v1/governance-implementation/codebook.csv', xlsx: '/v1/governance-implementation/codebook.xlsx', json: '/v1/governance-implementation/codebook.json' },
+        observations: { csv: '/v1/governance-implementation/observations.csv', xlsx: '/v1/governance-implementation/observations.xlsx', json: '/v1/governance-implementation/observations.json' } },
       limitations: ds.limitations ?? [], licence_scope: ds.licence_scope, ...(await datasetTerms(db, DATASET_ID)),
     });
   });
@@ -92,6 +103,53 @@ export function governanceRoutes(deps: Deps) {
     return c.json({ jurisdiction: j, groups, indicators_awaiting_approval: all.length - approved.length,
       note: 'Each indicator is shown on its own. There is no total, score or comparison across indicators or jurisdictions.' });
   });
+
+  // ---------------------------------------------------------------- downloads (behind the reader-account gate in app.ts)
+  const TABLES = {
+    codebook: { build: codebookTable, sheet: 'Codebook', about: 'Every indicator of the codebook with its status. A draft is awaiting a researcher\'s approval and has no values.' },
+    observations: { build: observationsTable, sheet: 'Observations', about: 'Only observations a person has confirmed, of indicators a researcher has approved, coded under the approved version. One row per indicator, jurisdiction and period, listed by jurisdiction name. A missing-data state has no value.' },
+  } as const;
+  const exportOf = async (c: any, table: keyof typeof TABLES) => {
+    if (!(await hit(db, deps.cfg.hashSecret, `${DATASET_ID}-export`, c.get('clientKey'), 30, 10))) return { error: c.json({ error: 'rate_limited' }, 429) };
+    const ds = (await db.query<{ name: string }>(`SELECT name FROM ds_datasets WHERE id = $1`, [DATASET_ID])).rows[0]!;
+    const terms = await datasetTerms(db, DATASET_ID);
+    const own = terms.licence ? (terms.licence.id === 'CC-BY-4.0' ? 'CC BY 4.0' : terms.licence.name ?? terms.licence.id) : null;
+    const t: GovTable = await TABLES[table].build(db, own);
+    const link = licenceLink(terms.licence);
+    if (link) c.header('Link', link);
+    c.header('X-Content-Type-Options', 'nosniff');
+    c.header('X-Total-Count', String(t.data.length));
+    return { t, ds, terms };
+  };
+  const file = (table: string, ext: string) => `attachment; filename="aipolicy-ai-${DATASET_ID}-${table}-${new Date().toISOString().slice(0, 10)}.${ext}"`;
+  for (const table of Object.keys(TABLES) as (keyof typeof TABLES)[]) {
+    app.get(`/${table}.csv`, async (c) => {
+      const x = await exportOf(c, table);
+      if (x.error) return x.error;
+      c.header('Content-Type', 'text/csv; charset=utf-8');
+      c.header('Content-Disposition', file(table, 'csv'));
+      return c.body(govCsv(x.t!));
+    });
+    app.get(`/${table}.json`, async (c) => {
+      const x = await exportOf(c, table);
+      if (x.error) return x.error;
+      c.header('Content-Disposition', file(table, 'json'));
+      return c.json({ dataset: DATASET_ID, name: x.ds!.name, table, exported_at: new Date().toISOString(), total: x.t!.data.length, licence: x.terms!.licence, citation: x.terms!.citation,
+        note: TABLES[table].about, fields: x.t!.head.map((name, i) => ({ name, label: x.t!.labels[i] })), [table]: govJson(x.t!) });
+    });
+    app.get(`/${table}.xlsx`, async (c) => {
+      const x = await exportOf(c, table);
+      if (x.error) return x.error;
+      const about = [x.ds!.name, `Exported ${new Date().toISOString().slice(0, 10)}: ${TABLES[table].about}`,
+        'It is not a ranking, and it has no overall score or index: each indicator is shown on its own, per jurisdiction.',
+        ...(x.terms!.licence ? [`Licence: ${x.terms!.licence.name ?? x.terms!.licence.id}. ${x.terms!.licence.scope ?? ''}`] : []),
+        ...(x.terms!.citation ? [`Cite as: ${x.terms!.citation.text}`] : [])];
+      const buf = await govWorkbook(x.t!, TABLES[table].sheet, about);
+      c.header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      c.header('Content-Disposition', file(table, 'xlsx'));
+      return c.body(new Uint8Array(buf));
+    });
+  }
 
   return app;
 }

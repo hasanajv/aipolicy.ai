@@ -93,6 +93,7 @@ const CONSTRAINTS: Record<string, string> = {
   acc_stated_never_inferred: 'Each item (who may use it, procedure, time limits, costs, human review, appeal, remedies, languages, accessibility) is either stated — with its text as published and its source — or not stated (then without text). It is never inferred.',
   acc_codes_only_when_stated: 'Remedy types and language codes are recorded only when the source states the remedies or the languages.',
   acc_use_with_source_and_period: 'Evidence of use needs the source’s words, the source and the period it covers; a number needs what it counts.',
+  acc_short_quotation: "Shorten this quotation to 300 characters: the source's licence does not allow longer reuse.",
   acc_never_advises: 'Never legal advice: our own words describe the mechanism as its sources state it; they never address the reader or say what a person is entitled to or should do. Quote the source and name the official body instead.',
   obs_links_confirmed_by_a_person: 'Only a person can confirm a link.',
 };
@@ -128,7 +129,7 @@ export function observatoryAdmin(deps: Deps) {
         (SELECT max(a.started_at) FROM src_attempts a WHERE a.source_id = s.id) AS last_attempt_at
       FROM obs_dataset_sources l JOIN src_sources s ON s.id = l.source_id WHERE l.dataset = $1 ORDER BY l.collect DESC, s.country NULLS FIRST, s.name`, [d.dataset])).rows;
     return c.json({ ...metaOf(d), slug: d.slug, all_fields: d.fields.map((f) => ({ name: f.name, label: f.label, kind: f.kind, table: f.table, public: f.public !== false, required: f.required === true ? true : typeof f.required === 'function' ? 'conditional' : false,
-        help: f.help ?? null, entity: f.entity ?? null, vocab: f.vocab ? Object.entries(f.vocab).map(([code, e]) => ({ code, ...e })) : null, filter: !!f.filter })),
+        help: f.help ?? null, entity: f.entity ?? null, vocab: f.vocab ? Object.entries(f.vocab).map(([code, e]) => ({ code, ...e })) : null, filter: !!f.filter, max: f.max ?? null, quote_limit: f.quoteLimit ?? null })),
       rules: d.methodology.rules, wording: d.methodology.wording, sources,
       can: { prepare: isAdminRole(c.get('staff').role) && !!PREPARE[d.dataset], prepare_label: PREPARE_LABEL[d.dataset] ?? null, collect: isAdminRole(c.get('staff').role) && !!COLLECT[d.dataset] } });
   });

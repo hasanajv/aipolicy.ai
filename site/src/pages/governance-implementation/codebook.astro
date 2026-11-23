@@ -1,9 +1,9 @@
 ---
-// AI Governance Implementation Observatory — Codebook. DRAFT (migration-plan M3.27 [COPY]): unlisted, noindex, not in the sitemap.
+// AI Governance Implementation Observatory — Codebook. Listed (migration 146): indexed, in the sitemap.
 import Shell from '../../components/observatory/GovernanceShell.astro';
 import Page from '../../components/observatory/GovernanceCodebook.jsx';
 import T from '../../content/governance-implementation.json';
 ---
-<Shell title={T.codebook.title} lede={T.codebook.lede} pageTitle={T.codebook.pageTitle} description={T.codebook.description}>
+<Shell title={T.codebook.title} lede={T.codebook.lede} pageTitle={T.codebook.pageTitle} description={T.codebook.description} section="codebook">
   <Page client:load />
 </Shell>

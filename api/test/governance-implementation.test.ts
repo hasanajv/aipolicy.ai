@@ -10,7 +10,9 @@ import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import type { Db } from '../src/db.js';
+import ExcelJS from 'exceljs';
 import { hmac } from '../src/crypto.js';
+import { syncSearch } from '../src/modules/search/sync.js';
 import {
   CODEBOOK, LAYERS, seedCodebook, deriveProposals, decideIndicator, updateIndicator, recordObservation, decideObservation, scoringStatus, RULES, type Actor,
 } from '../src/modules/datasets/governance-implementation/index.js';
@@ -61,10 +63,10 @@ const keysOf = (v: unknown, out: string[] = []): string[] => {
 const AGGREGATE = /(score|rank|index|composite|aggregate|overall|weighted|league|percentile|position)/i;
 
 describe('governance implementation — codebook and database rules', () => {
-  it('the dataset is in development, not listed, and the draft codebook covers every dimension and layer with every field', async () => {
+  it('the dataset is in development, listed (migration 146), and the draft codebook covers every dimension and layer with every field', async () => {
     const ctx = await setup();
-    expect((await ctx.db.query(`SELECT status, public, licence FROM ds_datasets WHERE id = 'governance-implementation'`)).rows[0]).toEqual({ status: 'in_development', public: false, licence: 'CC-BY-4.0' });
-    expect((await (await ctx.call('GET', '/v1/datasets/governance-implementation')).status)).toBe(404);
+    expect((await ctx.db.query(`SELECT status, public, licence FROM ds_datasets WHERE id = 'governance-implementation'`)).rows[0]).toEqual({ status: 'in_development', public: true, licence: 'CC-BY-4.0' });
+    expect((await (await ctx.call('GET', '/v1/datasets/governance-implementation')).status)).toBe(200);
     const s = await seedCodebook(ctx.db);
     expect(s).toEqual({ created: CODEBOOK.length, kept: 0, total: CODEBOOK.length });
     expect(await seedCodebook(ctx.db)).toEqual({ created: 0, kept: CODEBOOK.length, total: CODEBOOK.length });   // never overwrites
@@ -236,6 +238,58 @@ describe('governance implementation — derivation, confirmation and the public 
       }
       return all;
     };
+    // The downloads (behind the reader gate): no aggregate in any key, column or sheet; observations by jurisdiction name.
+    const FILES = ['codebook', 'observations'].flatMap((t) => ['csv', 'json', 'xlsx'].map((f) => `/${t}.${f}`));
+    const files = async () => {
+      const all: Record<string, unknown> = {};
+      for (const f of FILES) {
+        expect((await ctx.callAnon('GET', `/v1/governance-implementation${f}`)).status, f).toBe(401);   // signed-in readers only
+        const r = await ctx.call('GET', `/v1/governance-implementation${f}`);
+        expect(r.status, f).toBe(200);
+        if (f.endsWith('.json')) {
+          const j = await r.json() as any;
+          expect(keysOf(j).filter((k) => AGGREGATE.test(k)), f).toEqual([]);
+          expect(j.fields.map((x: any) => `${x.name} ${x.label}`).filter((k: string) => AGGREGATE.test(k)), f).toEqual([]);
+          const { exported_at: _at, ...rest } = j;
+          all[f] = rest;
+        } else if (f.endsWith('.csv')) {
+          const text = await r.text();
+          expect(text.split('\r\n')[0]!.split(',').filter((k) => AGGREGATE.test(k)), f).toEqual([]);
+          all[f] = text;
+        } else {
+          const wb = new ExcelJS.Workbook();
+          await wb.xlsx.load(Buffer.from(await r.arrayBuffer()) as any);
+          expect(wb.worksheets.map((w) => w.name).filter((n) => AGGREGATE.test(n)), f).toEqual([]);
+          const sheet = wb.worksheets[1]!;
+          const header = (sheet.getRow(1).values as unknown[]).filter(Boolean).map(String);
+          expect(header.filter((k) => AGGREGATE.test(k)), f).toEqual([]);
+          all[f] = [];
+          sheet.eachRow((row, n) => { if (n > 1) (all[f] as unknown[]).push((row.values as unknown[]).slice(1)); });
+        }
+      }
+      return all;
+    };
+    const d1 = await files();
+    const cb = (d1['/codebook.json'] as any).codebook as any[];
+    expect(cb).toHaveLength(CODEBOOK.length);   // every indicator, with its status; drafts marked as drafts
+    expect(cb.filter((i) => i.status === 'approved').map((i) => i.id).sort()).toEqual(['GOV-LEG-01', 'GOV-LEG-02', 'GOV-LEG-03', 'GOV-REG-01', 'GOV-REG-02', 'GOV-REG-03']);
+    for (const i of cb.filter((x) => x.status === 'draft')) expect(i.status_label).toBe("Draft — awaiting a researcher's approval");
+    expect(cb[0].licence).toBe('CC BY 4.0');
+    const ob = (d1['/observations.json'] as any).observations as any[];
+    const pub = (await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM gov_public_observations`)).rows[0]!.n;
+    expect(pub).toBeGreaterThan(0);
+    expect(ob).toHaveLength(pub);   // one row per confirmed public observation: no total row, nothing else
+    expect(ob.map((o) => o.jurisdiction_name)).toEqual([...ob.map((o) => o.jurisdiction_name)].sort((a: string, b: string) => a < b ? -1 : a > b ? 1 : 0));   // by name, never by value
+    expect(new Set(ob.map((o) => o.indicator_id)).size).toBeGreaterThan(1);
+    for (const o of ob) {
+      expect(o.licence).toBe('CC BY 4.0');
+      expect(o).toHaveProperty('source_licence');
+      expect(['GOV-LEG-01', 'GOV-LEG-02', 'GOV-LEG-03', 'GOV-REG-01', 'GOV-REG-02', 'GOV-REG-03']).toContain(o.indicator_id);   // approved indicators only
+    }
+    expect((d1['/observations.xlsx'] as unknown[]).length).toBe(pub);
+    expect(String(d1['/observations.csv']).trim().split('\r\n')).toHaveLength(pub + 1);
+    expect((await ctx.db.query(`SELECT format, count(*)::int AS n FROM reader_downloads WHERE database = 'governance-implementation' GROUP BY 1 ORDER BY 1`)).rows)
+      .toEqual([{ format: 'csv', n: 2 }, { format: 'json', n: 2 }, { format: 'xlsx', n: 2 }]);
     const s1 = await snapshot();
     const jl = (s1['/jurisdictions'] as any).items;
     expect(jl.map((x: any) => x.name)).toEqual([...jl.map((x: any) => x.name)].sort((a: string, b: string) => a < b ? -1 : a > b ? 1 : 0));
@@ -250,6 +304,44 @@ describe('governance implementation — derivation, confirmation and the public 
     expect(await scoringStatus(ctx.db)).toMatchObject({ gate_enabled: true, approved_methodologies: 1, computation: 'none' });
     const s2 = await snapshot();
     expect(JSON.stringify(s2)).toBe(JSON.stringify(s1));   // nothing changes in public
+    expect(JSON.stringify(await files())).toBe(JSON.stringify(d1));   // nor in the downloads
+  });
+
+  it('is listed like the other databases (migration 146): approved wording, honest panel figures, indicators in the search index, rollback', async () => {
+    const ctx = await setup();
+    const meta = async () => (await (await ctx.call('GET', '/v1/governance-implementation/meta')).json()) as any;
+    let m = await meta();
+    expect(m.wording).toBe('approved');   // owner's instruction of 18 Nov 2026, evening
+    expect(m.counts).toEqual({ indicators_approved: 0, indicators_draft: 0, public_observations: 0, jurisdictions_with_public_observations: 0, jurisdictions_with_confirmed_values: 0 });
+    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).toContain('governance-implementation');
+    await seedCodebook(ctx.db);
+    await platformData(ctx.db);
+    await deriveProposals(ctx.db, 'test', NOW);
+    const analyst = await staff(ctx.db, 'analyst');
+    const researcher = await staff(ctx.db, 'researcher');
+    await decideIndicator(ctx.db, 'GOV-REG-03', { decision: 'approve', methodology_ref: 'Sample protocol (test)' }, researcher);
+    await recordObservation(ctx.db, { indicator_id: 'GOV-REG-03', jurisdiction: 'JP', period: '2026', value_status: 'no_evidence_found', search_note: 'Searched the sample portal (test).', searched_on: '2026-11-20' }, analyst);
+    m = await meta();
+    // "Jurisdictions with confirmed values" counts values only: a confirmed "no evidence found" is not a value
+    expect(m.counts).toMatchObject({ indicators_approved: 1, public_observations: 1, jurisdictions_with_public_observations: 1, jurisdictions_with_confirmed_values: 0 });
+    const nl = (await ctx.db.query<{ id: number }>(`SELECT id FROM gov_observations WHERE indicator_id = 'GOV-REG-03' AND jurisdiction = 'NL' AND review_state = 'proposed'`)).rows[0]!.id;
+    await decideObservation(ctx.db, nl, { decision: 'confirm' }, analyst);
+    expect((await meta()).counts).toMatchObject({ public_observations: 2, jurisdictions_with_confirmed_values: 1 });
+    // the codebook's indicators are in the search index (trigger), with their status; never a value
+    const docs = async () => (await ctx.db.query<any>(`SELECT doc_id, url_path, attrs->>'status' AS status, body FROM search_documents WHERE doc_type = 'governance-implementation' ORDER BY doc_id`)).rows;
+    let d = await docs();
+    expect(d).toHaveLength(CODEBOOK.length);
+    expect(d.find((x) => x.doc_id === 'GOV-REG-03')).toMatchObject({ status: 'approved', url_path: '/governance-implementation/indicator/?id=GOV-REG-03' });
+    expect(d.find((x) => x.doc_id === 'GOV-LEG-02')).toMatchObject({ status: 'draft' });
+    expect(JSON.stringify(d)).not.toMatch(/1662|Sample system|entries held: 2/);
+    expect((await syncSearch(ctx.db)).reconciliation.every((x) => x.ok)).toBe(true);
+    expect((await syncSearch(ctx.db)).stats).toMatchObject({ inserted: 0, updated: 0, deleted: 0 });   // a second run changes nothing
+    // rollback: 404 everywhere, the downloads too, and out of the index at the next search-sync
+    await ctx.db.query(`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'governance-implementation'`);
+    for (const p of ['/meta', '/codebook.csv', '/observations.json']) expect((await ctx.call('GET', `/v1/governance-implementation${p}`)).status, p).toBe(404);
+    await syncSearch(ctx.db);
+    d = await docs();
+    expect(d).toEqual([]);
   });
 
   it('answers 404 everywhere when the dataset is planned (rollback)', async () => {

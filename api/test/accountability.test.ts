@@ -19,6 +19,7 @@ import { EVALUATIONS } from '../src/modules/datasets/evaluations/index.js';
 import { ENFORCEMENT } from '../src/modules/datasets/enforcement/index.js';
 import { createRecord, publishRecord, updateRecord, checklist, loadRecord, type Actor } from '../src/modules/observatory/store.js';
 import type { FullRecord } from '../src/modules/observatory/types.js';
+import { isOpenReuseLicence } from '../src/modules/observatory/licence.js';
 import { syncRegistry } from '../src/modules/sources/sync.js';
 import { syncReview } from '../src/modules/review/sync.js';
 import { syncVersions } from '../src/modules/publishing/versions.js';
@@ -32,6 +33,10 @@ const NOW = new Date('2026-11-23T12:00:00Z');
 /** Data protection authorities registered from the newsroom and Incident Map sources of the preview database (not in an empty test database). */
 const LEGACY = ['uk-ico', 'fr-cnil', 'it-garante', 'de-bfdi', 'ke-odpc', 'ca-opc', 'ie-dpc', 'edps'];
 
+/** A registered source for a host, with its licence as the registry records it. */
+async function registerSource(db: Db, id: string, website: string, licence: string | null) {
+  await db.query(`INSERT INTO src_sources (id, name, website, category, authority_tier, authority_basis, origin, added_by, connector, licence) VALUES ($1, $1, $2, 'government', 1, 'manual', 'registry', 'test', 'html_page', $3)`, [id, website, licence]);
+}
 async function person(db: Db): Promise<Actor> {
   const id = (await db.query<{ id: string }>(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,'Test person','analyst','x',false) RETURNING id`,
     [`p-${Math.random().toString(16).slice(2)}@staff.test`])).rows[0]!.id;
@@ -275,6 +280,9 @@ describe('the publication rule and the public API (listed by migration 141)', ()
     // A long passage quoted from the institution's page (whose terms may be CC BY-ND or "all rights reserved") and a long provision of the law.
     const PAGE_TEXT = `The authority decides within 13 weeks (sample). ${'The page goes on to describe each step of the procedure in its own words (sample). '.repeat(8)}`.trim();
     const LAW_TEXT = `A data subject may lodge a complaint with the authority (sample). ${'The provision continues with its conditions (sample). '.repeat(8)}`.trim();
+    // The page is openly licensed in the source registry (CC BY), so the long text may be entered (migration 142); the
+    // exports still carry it only as a short quotation.
+    await registerSource(ctx.db, 'test-authority', 'https://authority.example.org/', 'CC-BY-4.0');
     const r = await createRecord(ctx.db, ACCOUNTABILITY, { key: 'test:pub', fields: { ...COMPLETE, time_limits_text: PAGE_TEXT, legal_basis_text: LAW_TEXT }, sources: SOURCES }, SYSTEM);
     await expect(publishRecord(ctx.db, ACCOUNTABILITY, r.id, SYSTEM)).rejects.toMatchObject({ code: 'person_required' });
     await expect(ctx.db.query(`UPDATE obs_records SET state = 'published', published_at = now() WHERE id = $1`, [r.id])).rejects.toThrow(/obs_published_by_a_person/);
@@ -333,5 +341,72 @@ describe('the publication rule and the public API (listed by migration 141)', ()
     expect((await syncSearch(ctx.db)).reconciliation.every((x) => x.ok)).toBe(true);
     await ctx.db.query(`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'accountability'`);   // the rollback switch
     expect((await ctx.call('GET', '/v1/accountability/meta')).status).toBe(404);
+  });
+});
+
+describe('short quotations at entry (decision of 23 Nov 2026, migration 142)', () => {
+  const LICENCES: [string | null, boolean][] = [
+    ['EU-reuse-2011/833', true], ['EU reuse: Commission Decision 2011/833/EU', true], ['OGL-UK-3.0', true], ['Open Government Licence – Canada (https://open.canada.ca/en/open-government-licence-canada)', true],
+    ['CC0-1.0', true], ['CC-BY-4.0', true], ['CC BY 4.0 (JRC Data Catalogue "Use conditions")', true], ['US government work, public domain (17 U.S.C. 105)', true],
+    ['No licence file in the repository. Work of the United States Government: not subject to copyright (17 U.S.C. § 105) – public domain.', true],
+    ['Licence Ouverte / Open Licence 2.0 (Etalab)', true], ['FR-public-information', true],
+    ['CC-BY-ND-4.0-FR (texts)', false], ['CC-BY-NC-SA-4.0', false], ['all rights reserved', false], ['© BfDI (not stated)', false], ['copyright AP; own use including copying permitted on conditions (copyright page)', false],
+    ['not stated', false], ['Not stated', false], ['not checked', false], ['unknown (site unreachable)', false], ['data.govt.nz and most agency sites: CC BY 4.0 (per-site; not verified for each agency)', false],
+    ['Site copyright page: reusable unless stated. No named licence (CC0 is NOT stated on the site).', false], ['ODbL-1.0', false], ['the source\'s own terms', false], ['', false], [null, false],
+  ];
+  it('open reuse licences are recognised by written rules, the same in code and in the database; anything else is restricted', async () => {
+    const ctx = await setup();
+    for (const [l, open] of LICENCES) {
+      expect(isOpenReuseLicence(l), String(l)).toBe(open);
+      expect((await ctx.db.query<{ o: boolean }>(`SELECT aip_open_reuse_licence($1) AS o`, [l])).rows[0]!.o, `SQL: ${l}`).toBe(open);
+    }
+  });
+
+  it('a text over 300 characters from a source that is not openly licensed is refused on save, blocks the checklist and is refused by the database; open sources are not limited; existing rows are kept', async () => {
+    const ctx = await setup();
+    const P = await person(ctx.db);
+    const LONG = `Complaints can be submitted with the online form (sample). ${'The page then describes the steps (sample). '.repeat(8)}`.trim();
+    const fields = { ...COMPLETE, practical_text: LONG };
+    // no registry source for the page: unknown counts as restricted
+    await expect(createRecord(ctx.db, ACCOUNTABILITY, { key: 'test:q1', fields, sources: SOURCES }, P)).rejects.toMatchObject({ code: 'invalid', extra: { field: 'practical_text', message: expect.stringContaining("Shorten this quotation to 300 characters: the source's licence does not allow longer reuse.") } });
+    expect((await ctx.db.query(`SELECT 1 FROM obs_records WHERE key = 'test:q1'`)).rows.length).toBe(0);
+    // exactly 300 characters is a short quotation
+    const r = await createRecord(ctx.db, ACCOUNTABILITY, { key: 'test:q2', fields: { ...COMPLETE, practical_text: LONG.slice(0, 300) }, sources: SOURCES }, P);
+    const analyst = await staffCaller(ctx, 'analyst');
+    const meta = await (await analyst('GET', '/observatories/accountability/meta')).json() as any;
+    expect(meta.all_fields.filter((f: any) => f.quote_limit).map((f: any) => f.name).sort()).toEqual(['accessibility_text', 'appeal_text', 'costs_text', 'eligibility_text', 'human_review_text', 'languages_text', 'practical_text', 'procedure_text', 'remedies_text', 'time_limits_text', 'use_text'].sort());
+    expect(meta.all_fields.find((f: any) => f.name === 'legal_basis_text').quote_limit).toBeNull();   // the official text of a law is not limited
+    const res = await analyst('PUT', `/observatories/accountability/records/${r.id}`, { fields: { use_text: `${COMPLETE.use_text} ${'x'.repeat(300)}` } });
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as any).message).toMatch(/Shorten this quotation to 300 characters: the source's licence does not allow longer reuse\./);
+    // a restricted licence in the registry (CC BY-ND) is still restricted
+    await registerSource(ctx.db, 'test-authority', 'https://authority.example.org/', 'CC-BY-ND-4.0');
+    await updateRecord(ctx.db, ACCOUNTABILITY, r.id, { fields: {}, sources: [] }, P);
+    await updateRecord(ctx.db, ACCOUNTABILITY, r.id, { fields: {}, sources: SOURCES }, P);   // the sources now resolve to the registry source
+    let cur = (await loadRecord(ctx.db, ACCOUNTABILITY, r.id))!;
+    expect(cur.sources.find((s) => s.url === PAGE)).toMatchObject({ source_id: 'test-authority', licence: 'CC-BY-ND-4.0', licence_open: false });
+    await expect(updateRecord(ctx.db, ACCOUNTABILITY, r.id, { fields: { practical_text: LONG } }, P)).rejects.toMatchObject({ code: 'invalid' });
+    // the database refuses it too (deferred: it sees the sources written later in the same transaction)
+    await expect(ctx.db.transaction(async (t) => { await t.query(`UPDATE acc_mechanisms SET practical_text = $2 WHERE id = $1`, [r.id, LONG]); })).rejects.toMatchObject({ code: '23514', constraint: 'acc_short_quotation' });
+    // an openly licensed source (OGL) is not limited
+    await ctx.db.query(`UPDATE src_sources SET licence = 'OGL-UK-3.0' WHERE id = 'test-authority'`);
+    await updateRecord(ctx.db, ACCOUNTABILITY, r.id, { fields: { practical_text: LONG } }, P);
+    cur = (await loadRecord(ctx.db, ACCOUNTABILITY, r.id))!;
+    expect(cur.practical_text).toBe(LONG);
+    expect(checklist(ACCOUNTABILITY, cur).find((x) => x.id === 'quote_practical_text')).toMatchObject({ ok: true, text: expect.stringMatching(/openly licensed source/) });
+    // the checklist: the same text from a restricted source blocks publication with the message
+    const item = checklist(ACCOUNTABILITY, { ...cur, sources: cur.sources.map((s) => ({ ...s, licence: 'all rights reserved', licence_open: false })) }).find((x) => x.id === 'quote_practical_text')!;
+    expect(item).toMatchObject({ ok: false, blocking: true });
+    expect(item.text).toContain("Shorten this quotation to 300 characters: the source's licence does not allow longer reuse.");
+    expect(item.hint).toContain('all rights reserved');
+    // a row that is already longer (entered before the rule; licence changed since) is kept: other edits still save, the
+    // database checks only a text or a source that changes
+    await ctx.db.query(`UPDATE src_sources SET licence = 'all rights reserved' WHERE id = 'test-authority'`);
+    await updateRecord(ctx.db, ACCOUNTABILITY, r.id, { fields: { guidance_language: 'en' } }, P);
+    await ctx.db.transaction(async (t) => { await t.query(`UPDATE acc_mechanisms SET guidance_language = 'nl', practical_text = practical_text WHERE id = $1`, [r.id]); });
+    expect((await loadRecord(ctx.db, ACCOUNTABILITY, r.id))!.practical_text).toBe(LONG);
+    await expect(updateRecord(ctx.db, ACCOUNTABILITY, r.id, { fields: { practical_text: `${LONG} (sample)` } }, P)).rejects.toMatchObject({ code: 'invalid' });
+    // texts quoted from the official text of a law (the legal basis) are never limited by this rule
+    await updateRecord(ctx.db, ACCOUNTABILITY, r.id, { fields: { legal_basis_text: 'y'.repeat(2000) } }, P);
   });
 });

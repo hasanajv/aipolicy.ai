@@ -53,7 +53,7 @@ every entry); quotations and official texts remain their authors'; OECD descript
 | `evaluations` | 7 | in development | yes since migration 130 | published `obs_records` (records, countries) |
 | `standards-implementation` | 11 | in development (migration 135) | yes since migration 136 | published `obs_records` (records, countries) |
 | `accountability` | 9 | in development (migration 140) | yes since migration 141 | published `obs_records` (records, countries) |
-| `governance-implementation` | 10 | in development (migration 145) | no (pages unlisted, DRAFT wording) | `gov_public_observations` (observations confirmed by a person for approved indicators, jurisdictions) and approved indicators; never a score |
+| `governance-implementation` | 10 | in development (migration 145) | yes since migration 146 | `gov_public_observations` (observations confirmed by a person for approved indicators, jurisdictions) and approved indicators; never a score |
 
 `ds_snapshots` (reproducible public snapshots) exists and is empty until M8.5.
 
@@ -220,3 +220,19 @@ confirmed = extracted, public = published). Rollback: status back to `planned` �
 route 404 and the public view returns nothing. No observatory remains `planned`; the "a planned dataset may not be public"
 test now puts this one back to `planned` first.
 
+## AI Governance Implementation Observatory listed (23 Nov 2026, migration 146)
+
+The owner's instruction of 18 Nov 2026, evening, applied to `governance-implementation` as migration 141 did for the
+Accountability & Remedy Observatory: `public = true` (status stays `in_development`), so `GET /v1/datasets` lists eleven
+datasets (ordered by position: incident-map, bias-registry, law-and-standards, algorithm-register, impact-assessments,
+procurement, evaluations, enforcement, accountability, governance-implementation — position 160 —,
+standards-implementation). The internal "Planned (brief §4.10)…" description is replaced by the home page's approved text,
+verbatim (`home.description` → description, `common.devNote` → coverage; `test/datasets.test.ts`); name and citation
+(migration 145) unchanged; only a row still carrying the earlier values is changed. Counts stay those of `liveFacts`
+(approved indicators, public observations, jurisdictions) — never a score. Bulk downloads now exist for this dataset:
+the codebook and the confirmed observations, each as CSV, Excel and JSON behind the reader-account gate
+(`reader_downloads.database` gains `governance-implementation`; observations carry the two licence columns, the codebook
+aipolicy's licence; `docs/GOVERNANCE-IMPLEMENTATION.md` §7). The codebook's indicators are in the search index
+(`search_documents.doc_type` gains `governance-implementation`). Rollback: `status = 'planned', public = false`. The Explore
+menu and the app's Explore group list it after the Accountability & Remedy Observatory; `UNLISTED` in
+`test/datasets.test.ts` is now empty.

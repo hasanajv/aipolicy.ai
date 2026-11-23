@@ -114,6 +114,11 @@ A field marked `exportQuote: <n>` (a text quoted from a third-party source whose
 exported (CSV, Excel, JSON) only as a short quotation of at most n characters, cut at a word and marked "…"
 (`shortQuote`); its own source address is exported beside it. Used by the Accountability & Remedy Observatory (300, since
 23 Nov 2026); unset everywhere else (exported in full).
+A field marked `quoteLimit: { max, source }` is limited at entry: when the source cited in its `source` field is not
+openly licensed in the source registry (`modules/observatory/licence.ts`; unknown counts as restricted), a text longer than
+`max` is refused on save (only when the text or its source changes), opens a blocking checklist item (`quote_<field>`) and
+gets a live character counter in the admin form (meta `quote_limit`). Used by the Accountability & Remedy Observatory (300;
+migration 142 adds the database trigger), unset everywhere else.
 
 ## 7. Shared layers, extended additively
 

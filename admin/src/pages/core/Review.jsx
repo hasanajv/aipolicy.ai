@@ -57,7 +57,7 @@ function ActDialog({ act, tasks, onClose, onDone }) {
 
 export default function Review() {
   const hq = hashQuery();
-  const [f, setF] = useState({ q: '', group: 'dataset', dataset: '', queue: hq.get('queue') ?? '', class: '', risk: '', age: '', reviewer: '', state: '', workspace: hq.get('workspace') ?? '', page: 1 });
+  const [f, setF] = useState({ q: '', group: 'dataset', dataset: hq.get('dataset') ?? '', queue: hq.get('queue') ?? '', class: '', risk: '', age: '', reviewer: '', state: '', workspace: hq.get('workspace') ?? '', page: 1 });
   const q = useDebounced(f.q);
   const qs = new URLSearchParams(Object.entries({ ...f, q }).filter(([, v]) => v !== '' && v !== 1)).toString();
   const { data: d, loading, reload } = useLoad(`/review${qs ? `?${qs}` : ''}`);

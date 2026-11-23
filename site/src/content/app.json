@@ -112,6 +112,11 @@
             "chat"
           ],
           [
+            "AI Governance Implementation Observatory",
+            "/governance-implementation/",
+            "target"
+          ],
+          [
             "Coverage by jurisdiction",
             "/intelligence-hub/coverage/",
             "table"

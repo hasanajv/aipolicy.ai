@@ -1,4 +1,4 @@
-// AI Governance Implementation Observatory — one jurisdiction (DRAFT page, unlisted; ?code=XX). Each APPROVED indicator on
+// AI Governance Implementation Observatory — one jurisdiction (listed, migration 146; noindex, record-like; ?code=XX). Each APPROVED indicator on
 // its own, grouped by dimension, with its value and source or its missing-data state ("not collected" by default). No
 // total, no score, no comparison across indicators or jurisdictions, no colour scale.
 import T from '../../content/governance-implementation.json';

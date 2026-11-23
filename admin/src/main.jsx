@@ -58,6 +58,9 @@ import Quality from './pages/core/Quality.jsx';
 import Coverage from './pages/core/Coverage.jsx';
 import Duplicates from './pages/core/Duplicates.jsx';
 import Suggestions, { SuggestionDetail } from './pages/core/Suggestions.jsx';
+import Workspaces from './pages/core/Workspaces.jsx';
+import SourceHealth from './pages/core/SourceHealth.jsx';
+import SearchPage from './pages/core/Search.jsx';
 import ObservatoryArea from './pages/observatory/index.jsx';
 import GovernanceArea from './pages/observatory/Governance.jsx';
 import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
@@ -72,13 +75,13 @@ function useRoute() {
 
 // The menu: one item per area of work (see sections.jsx). Each person sees the areas their role covers.
 const NAV = [
-  { group: null, items: ['home', 'review', 'audience'] },
+  { group: null, items: ['home', 'search', 'review', 'audience'] },
   { group: 'Publishing', items: ['news', 'newsletter'] },
   { group: 'Evidence', items: ['reports', 'research', 'hub', 'observatories', 'sources'] },
   { group: 'Organisation', items: ['advisory', 'enquiries', 'settings'] },
 ];
 const navItem = (key) => key === 'home' ? { key, href: '#/', icon: 'home', label: 'Home', areas: ['dashboard'] }
-  : { key, ...SECTIONS[key], areas: SECTIONS[key].tabs.length ? SECTIONS[key].tabs.map((t) => t.area) : [{ news: 'news', enquiries: 'enquiries', audience: 'audience', review: 'dashboard' }[key]] };
+  : { key, ...SECTIONS[key], areas: SECTIONS[key].tabs.length ? SECTIONS[key].tabs.map((t) => t.area) : [{ news: 'news', enquiries: 'enquiries', audience: 'audience', review: 'dashboard', search: 'dashboard' }[key]] };
 
 /** If one page fails, show a calm message for that page; the menu and the rest of the panel keep working. */
 class PageGuard extends Component {
@@ -321,6 +324,9 @@ function App() {
   else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;
   else if (top === 'source-suggestions') page = !can('sources') ? <NotAllowed /> : id ? <SuggestionDetail key={id} id={decodeURIComponent(id)} /> : <Suggestions />;
   else if (top === 'coverage') page = can('coverage') ? <Coverage /> : <NotAllowed />;
+  else if (top === 'workspaces') page = can('datasets') ? <Workspaces key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // M6.3
+  else if (top === 'source-health') page = can('sources') ? <SourceHealth /> : <NotAllowed />;   // M6.4
+  else if (top === 'search') page = <SearchPage />;   // M6.5 (every role; parts filtered by the API)
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
   else if (top === 'config') page = can('config') ? <Config me={me} /> : <NotAllowed />;

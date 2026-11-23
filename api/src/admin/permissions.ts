@@ -108,6 +108,9 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/(dashboard|meta)$/, rw('dashboard')],
   [/^\/dashboard\/actions$/, rw('dashboard')],          // M6.1 the prioritised action queue (each entry filtered by capability inside)
   [/^\/system-health(\/|$)/, rw('health')],             // M6.8 system health; running the checks now = health:edit
+  [/^\/workspaces(\/|$)/, rw('datasets')],               // M6.3 dataset workspaces (read-only); each dataset also needs its own area's view inside
+  [/^\/source-health(\/|$)/, rw('sources')],             // M6.4 source health dashboard (read-only)
+  [/^\/search(\/|$)/, rw('dashboard')],                  // M6.5 universal admin search: scopes filtered by capability inside; saving a search = dashboard:edit
   [/^\/review(\/|$)/, rw('dashboard')],                 // M1.12 review list, M6.2 decisions: filtered to the person's areas inside; decide/assign/defer/sync = edit, then the dataset's own route decides
   [/^\/experiments(\/|$)/, rw('experiments')],
   [/^\/intel(\/|$)/, rw('hub')],                        // Law & Standards, verification, law review, monthly run, Algorithm Register

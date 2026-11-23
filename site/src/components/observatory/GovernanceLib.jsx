@@ -1,4 +1,4 @@
-// Shared pieces of the AI Governance Implementation Observatory pages (DRAFT, unlisted). Values are shown as words and
+// Shared pieces of the AI Governance Implementation Observatory pages (listed, migration 146). Values are shown as words and
 // numbers with their sources — never as colours, bars or a scale — and a missing-data state as its label, never 0 or "no".
 import T from '../../content/governance-implementation.json';
 import { safeUrl, fill } from './lib.js';

@@ -16,6 +16,7 @@ import type { Db } from '../../db.js';
 import { recordVersion } from '../publishing/versions.js';
 import { cleanText, httpUrl, isBlank, isCalendarDate, isIsoCountry, isJurisdiction, partialDate, completeness, type RecordSpec } from '../quality/validate.js';
 import { INTERNAL_COMMON, commonFields, isPublicField, isRequired, specificFields } from './registry.js';
+import { SHORTEN_MESSAGE, isOpenReuseLicence, quoteItems, quoteViolations } from './licence.js';
 import type { CheckItem, FieldDef, FullRecord, ObsClaim, ObsEvent, ObsLink, ObsSource, ObservatoryDef } from './types.js';
 
 export interface Actor { name: string; kind: 'person' | 'system'; staffId?: string | null; admin?: boolean }
@@ -122,6 +123,11 @@ export async function loadRecord(db: Db, d: ObservatoryDef, id: string): Promise
   const claims = (await db.query<any>(`SELECT c.id::int AS id, c.field, c.claim_text AS statement, c.quote, c.page, c.section, c.claim_support, c.method, c.url, c.origin_table, c.origin_part
     FROM ev_claims c WHERE c.subject_type = $1 AND c.subject_id = $2 AND c.superseded_at IS NULL ORDER BY c.id`, [d.recordType, id])).rows;
   const sources = await sourcesOf(db, id);
+  if (sources.length) {
+    // the registry's licence of each source (read only; short quotations at entry, licence.ts)
+    const lic = new Map((await db.query<{ id: number; licence: string | null }>(`SELECT s.id::int AS id, src.licence FROM obs_sources s LEFT JOIN src_sources src ON src.id = s.source_id WHERE s.record_id = $1`, [id])).rows.map((x) => [x.id, x.licence]));
+    for (const s of sources) { s.licence = lic.get(s.id!) ?? null; s.licence_open = isOpenReuseLicence(s.licence); }
+  }
   const byUrl = new Map(sources.map((s, i) => [s.url, i]));
   return { ...r, created_at: iso(r.created_at), updated_at: iso(r.updated_at), approved_at: iso(r.approved_at), published_at: iso(r.published_at), first_published_at: iso(r.first_published_at),
     public_updated_at: iso(r.public_updated_at), reviewed_at: iso(r.reviewed_at), last_checked_at: iso(r.last_checked_at),
@@ -163,7 +169,14 @@ export function checklist(d: ObservatoryDef, r: FullRecord): CheckItem[] {
     { id: 'title', ok: !!r.title && r.title.length <= 140, warn: true, text: r.title.length > 140 ? `The title has ${r.title.length} characters (140 at most)` : 'The title fits' },
     { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name, and nothing is published automatically' },
   ];
-  return [...items, ...(d.checklist?.(r) ?? [])];
+  return [...items, ...quoteItems(d.fields, r), ...(d.checklist?.(r) ?? [])];
+}
+/** Short quotations at entry: a quoted field (FieldDef.quoteLimit) whose text, or whose source, changed in this write may
+ *  not be longer than its source's licence allows (licence.ts). `only` unset: every quoted field (a new record). */
+async function checkQuotations(db: Db, d: ObservatoryDef, id: string, only?: Set<string>) {
+  if (!d.fields.some((f) => f.quoteLimit) || (only && !only.size)) return;
+  const v = quoteViolations(d.fields, (await loadRecord(db, d, id))!, only)[0];
+  if (v) bad(v.f.name, `${v.f.label} (${v.n} characters): ${SHORTEN_MESSAGE(v.max)}`);
 }
 const openBlocking = (items: CheckItem[]) => items.filter((x) => !x.ok && !x.warn);
 const openWarnings = (items: CheckItem[]) => items.filter((x) => !x.ok && x.warn);
@@ -370,6 +383,7 @@ export async function createRecord(outer: Db, d: ObservatoryDef, input: RecordIn
     if (input.sources) await writeSources(db, d, id, input.sources, actor);
     if (input.events) await writeEvents(db, d, id, input.events);
     if (input.links) await writeLinks(db, id, input.links, actor);
+    await checkQuotations(db, d, id);
     const action = actor.kind === 'person' ? 'created' : input.origin?.startsWith('collector') ? 'collected' : 'seeded';
     await afterWrite(db, d, id, actor, action, [], input.origin_ref ? `from ${input.origin ?? 'system'} ${input.origin_ref}` : null, { claims: input.claims ?? [], seedMatch: input.seedMatch, methodNote: input.methodNote });
     return { id, created: true };
@@ -400,6 +414,8 @@ export async function updateRecord(outer: Db, d: ObservatoryDef, id: string, pat
     if (patch.sources) await writeSources(db, d, id, patch.sources, actor);
     if (patch.events) await writeEvents(db, d, id, patch.events);
     if (patch.links) await writeLinks(db, id, patch.links, actor);
+    const changed = new Set(diff.map((x) => x.field));
+    await checkQuotations(db, d, id, new Set(d.fields.filter((f) => f.quoteLimit && (changed.has(f.name) || changed.has(f.quoteLimit.source))).map((f) => f.name)));
     const fields = [...diff.map((x) => x.field), ...(srcChanged ? ['sources'] : []), ...(patch.events ? ['events'] : [])];
     if (fields.length) await db.query(`UPDATE obs_records SET edited_fields = (SELECT array_agg(DISTINCT f) FROM unnest(edited_fields || $2::text[]) f), updated_at = now() WHERE id = $1`, [id, fields]);
     const publicChange = diff.some((x) => { const f = d.fields.find((y) => y.name === x.field); return f && isPublicField(f); }) || srcChanged || !!patch.events;

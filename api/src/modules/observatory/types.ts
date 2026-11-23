@@ -45,6 +45,10 @@ export interface FieldDef {
    *  reserved"): CSV, Excel and JSON exports carry at most this many characters of it — a short quotation, cut at a word
    *  and marked "…" — and the field's own source address is exported beside it. Unset: exported in full. */
   exportQuote?: number;
+  /** A text quoted from the source named in the field `source` (a url field of the same record): when the licence of that
+   *  source in the source registry is not an open reuse licence (modules/observatory/licence.ts), the text may have at
+   *  most `max` characters — refused on save, a blocking checklist item, a live counter in the admin form. */
+  quoteLimit?: { max: number; source: string };
 }
 
 export interface CheckItem { id: string; ok: boolean; text: string; hint?: string; warn?: boolean; blocking?: boolean }
@@ -55,7 +59,9 @@ export interface FullRecord extends Record<string, any> {
   sources: ObsSource[]; events: ObsEvent[]; links: ObsLink[]; claims: ObsClaim[];
 }
 export interface ObsSource { id?: number; position?: number; url: string; title?: string | null; publisher?: string | null; source_type?: string | null; role?: string | null; date?: string | null;
-  language?: string | null; quote?: string | null; supports?: string | null; source_id?: string | null; document_id?: string | null; http_status?: number | null; ok?: boolean | null; last_checked?: string | null; origin?: string | null }
+  language?: string | null; quote?: string | null; supports?: string | null; source_id?: string | null; document_id?: string | null; http_status?: number | null; ok?: boolean | null; last_checked?: string | null; origin?: string | null;
+  /** Loaded with the record (read only): the registry's licence of the source and whether it is an open reuse licence. */
+  licence?: string | null; licence_open?: boolean }
 export interface ObsEvent { date?: string | null; event_type: string; description: string; source_index?: number | null }
 export interface ObsLink { id?: number; target_type: string; target_id: string; relation: string; basis: string; document_id?: string | null; state: string; note?: string | null }
 export interface ObsClaim { id?: number; field: string; statement?: string | null; quote?: string | null; source_index?: number | null; page?: number | null; section?: string | null; claim_support?: string | null; method?: string }

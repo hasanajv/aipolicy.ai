@@ -7,7 +7,8 @@
 // source differs (content hash), deletes rows that are no longer public, inserts missing ones, and reconciles per type:
 // documents = public rows of the source view, and no document outside it. A mismatch rolls the run back. A second run
 // changes nothing. Reads the dataset tables in SQL only (rule R4), through the view search_source, and the observatory
-// records (M3.0) through obs_search_rows (migration 066). The public /v1/search lists only SEARCH_TYPES; observatory
+// records (M3.0) through obs_search_rows (migration 066), and the Governance Implementation codebook's indicators
+// through gov_search_rows (migration 146). The public /v1/search lists only SEARCH_TYPES; observatory
 // documents are indexed for the admin and for later public groups (their result labels are a [COPY] decision).
 import type { Db } from '../../db.js';
 
@@ -36,7 +37,7 @@ const n = async (db: Db, sql: string, p: unknown[] = []) => Number((await db.que
 export async function syncSearch(outer: Db, _by = 'search-sync'): Promise<SearchSyncResult> {
   const t0 = Date.now();
   return outer.transaction(async (db) => {
-    await db.exec(`DROP TABLE IF EXISTS search_new; CREATE TEMP TABLE search_new AS SELECT ${COLS} FROM search_rows UNION ALL SELECT ${COLS} FROM obs_search_rows; CREATE INDEX ON search_new (doc_type, doc_id); ANALYZE search_new`);
+    await db.exec(`DROP TABLE IF EXISTS search_new; CREATE TEMP TABLE search_new AS SELECT ${COLS} FROM search_rows UNION ALL SELECT ${COLS} FROM obs_search_rows UNION ALL SELECT ${COLS} FROM gov_search_rows; CREATE INDEX ON search_new (doc_type, doc_id); ANALYZE search_new`);
     const deleted = (await db.query(`DELETE FROM search_documents d WHERE NOT EXISTS (SELECT 1 FROM search_new s WHERE s.doc_type = d.doc_type AND s.doc_id = d.doc_id) RETURNING d.doc_id`)).rows.length;
     const updated = (await db.query(`UPDATE search_documents d SET ${COLS.split(', ').slice(2).map((c) => `${c} = s.${c}`).join(', ')}, indexed_at = now()
       FROM search_new s WHERE s.doc_type = d.doc_type AND s.doc_id = d.doc_id AND s.content_hash IS DISTINCT FROM d.content_hash RETURNING d.doc_id`)).rows.length;

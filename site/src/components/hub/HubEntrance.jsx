@@ -6,8 +6,8 @@
 // The website's entrance keeps its two panels and reads nothing from the Incident Map.
 // On both, a further group follows: the AI Enforcement & Litigation Tracker, the AI Procurement & Vendor Database, the
 // AI Impact Assessment Registry, the AI System Evaluation & Audit Observatory, the Standards Implementation Tracker and
-// the AI Accountability & Remedy Observatory (ObservatoryPanels; owner's instruction of 18 Nov 2026, evening), same panel, figures
-// from their own /meta.
+// the AI Accountability & Remedy Observatory and the AI Governance Implementation Observatory (ObservatoryPanels; owner's
+// instruction of 18 Nov 2026, evening), same panel, figures from their own /meta.
 import { useEffect, useState } from 'preact/hooks';
 import { useApi, num } from './lib.js';
 import { U, ROOT, AR, useAr, longDate } from './register/lib.jsx';
@@ -20,6 +20,7 @@ import IAR from '../../content/impact-assessments.json';
 import EVO from '../../content/evaluations.json';
 import STD from '../../content/standards-implementation.json';
 import ACC from '../../content/accountability.json';
+import GOV from '../../content/governance-implementation.json';
 import { useApi as useObs } from '../observatory/lib.js';
 
 const E = U.entrance, V = E.living;
@@ -117,10 +118,11 @@ const stateOf = (s) => (s.data ? 'ok' : s.error === 'offline' ? 'offline' : s.er
 
 /** The AI Enforcement & Litigation Tracker, the AI Procurement & Vendor Database, the AI Impact Assessment Registry and
  *  the AI System Evaluation & Audit Observatory, the Standards Implementation Tracker and the AI Accountability & Remedy
- *  Observatory (owner's instruction of 18 Nov 2026, evening; the registry listed in the same way, Changelog v1.13.3, the
- *  observatory Changelog v1.13.4, the tracker v1.13.5, the Accountability observatory v1.13.6): more panels in the same frame and design, in their own group under the Hub's two databases, on the
+ *  Observatory and the AI Governance Implementation Observatory (owner's instruction of 18 Nov 2026, evening; the registry
+ *  listed in the same way, Changelog v1.13.3, the observatory Changelog v1.13.4, the tracker v1.13.5, the Accountability
+ *  observatory v1.13.6, the Governance Implementation observatory v1.13.7): more panels in the same frame and design, in their own group under the Hub's two databases, on the
  *  website and in the app. Wording from their own content files (name, explorer lede, the devNote's last sentence);
- *  figures read live from each one's /meta (/v1/enforcement, /v1/procurement, /v1/impact-assessments, /v1/evaluations, /v1/standards-implementation, /v1/accountability; published records only, so 0 until a person
+ *  figures read live from each one's /meta (/v1/enforcement, /v1/procurement, /v1/impact-assessments, /v1/evaluations, /v1/standards-implementation, /v1/accountability, /v1/governance-implementation; published records only, so 0 until a person
  *  publishes one). The motif is the decorative ledger of the Register's panel, with its own pattern; it carries no data. */
 const EnfMotif = () => <GridMotif cells="1011101101110111010110111011011101011101101110110101110110111011010111011011" />;
 const ProcMotif = () => <GridMotif cells="0111011011101011101101101110110111010111011011101101110101110110111011010111" />;
@@ -128,16 +130,24 @@ const IaMotif = () => <GridMotif cells="1101101110101101110110111010110111011011
 const EvMotif = () => <GridMotif cells="1011011101101011011101011011101101011011101110101101101110101101110110110101" />;
 const StMotif = () => <GridMotif cells="0110111011010111011101101011101101110101101110110101110111010110111011010111" />;
 const AcMotif = () => <GridMotif cells="1101011101101110101101110110101110111011010111011011101011011101101101011101" />;
-const OBS = [{ id: 'enforcement', T: ENF, Visual: EnfMotif }, { id: 'procurement', T: PROC, Visual: ProcMotif }, { id: 'impact-assessments', T: IAR, Visual: IaMotif }, { id: 'evaluations', T: EVO, Visual: EvMotif }, { id: 'standards-implementation', T: STD, Visual: StMotif }, { id: 'accountability', T: ACC, Visual: AcMotif }];
+const GvMotif = () => <GridMotif cells="0111010110111011011010111011101101011011101101110101101110110101110110111011" />;
+/** The record observatories: name, explorer lede, the devNote's last sentence; "Records published" and "Countries". */
+const recordPanel = (T, s) => ({ t: { tag: T.panel.tag, kicker: T.panel.kicker, name: T.common.name, text: T.explorer.lede, foot: T.common.devNote.split('. ').pop() },
+  figures: [[T.panel.figures.records, s.data?.records?.records], [T.panel.figures.countries, s.data?.records?.countries]] });
+/** The AI Governance Implementation Observatory (migration 146) is an indicator framework, not a list of records: its
+ *  figures are "Indicators approved" and "Jurisdictions with confirmed values" (counts of approved codebook entries and
+ *  of jurisdictions with at least one value a person has confirmed — never a score), and the panel's foot is the last
+ *  sentence of its standing note ("It is not a ranking, and it has no overall score or index."). */
+const governancePanel = (T, s) => ({ t: { tag: T.panel.tag, kicker: T.panel.kicker, name: T.common.name, text: T.home.lede, foot: T.common.standingNote.split('. ').pop() },
+  figures: [[T.panel.figures.indicators, s.data?.counts?.indicators_approved], [T.panel.figures.jurisdictions, s.data?.counts?.jurisdictions_with_confirmed_values]] });
+const OBS = [{ id: 'enforcement', T: ENF, Visual: EnfMotif }, { id: 'procurement', T: PROC, Visual: ProcMotif }, { id: 'impact-assessments', T: IAR, Visual: IaMotif }, { id: 'evaluations', T: EVO, Visual: EvMotif }, { id: 'standards-implementation', T: STD, Visual: StMotif }, { id: 'accountability', T: ACC, Visual: AcMotif }, { id: 'governance-implementation', T: GOV, Visual: GvMotif, shape: governancePanel }];
 function ObservatoryPanels() {
-  const meta = { enforcement: useObs('/v1/enforcement/meta'), procurement: useObs('/v1/procurement/meta'), 'impact-assessments': useObs('/v1/impact-assessments/meta'), evaluations: useObs('/v1/evaluations/meta'), 'standards-implementation': useObs('/v1/standards-implementation/meta'), accountability: useObs('/v1/accountability/meta') };
+  const meta = { enforcement: useObs('/v1/enforcement/meta'), procurement: useObs('/v1/procurement/meta'), 'impact-assessments': useObs('/v1/impact-assessments/meta'), evaluations: useObs('/v1/evaluations/meta'), 'standards-implementation': useObs('/v1/standards-implementation/meta'), accountability: useObs('/v1/accountability/meta'), 'governance-implementation': useObs('/v1/governance-implementation/meta') };
   return (
     <div class="he-panels he-panels--extra he-panels--observatories" role="group" aria-label={E.observatoriesLabel}>
-      {OBS.map(({ id, T, Visual }) => {
-        const s = meta[id], P = T.panel, c = s.data?.records;
-        const t = { tag: P.tag, kicker: P.kicker, name: T.common.name, text: T.explorer.lede, foot: T.common.devNote.split('. ').pop() };
-        return <Panel id={id} t={t} href={`/${id}/`} state={stateOf(s)} Visual={Visual}
-          figures={[[P.figures.records, c?.records], [P.figures.countries, c?.countries]]} />;
+      {OBS.map(({ id, T, Visual, shape = recordPanel }) => {
+        const s = meta[id], { t, figures } = shape(T, s);
+        return <Panel id={id} t={t} href={`/${id}/`} state={stateOf(s)} Visual={Visual} figures={figures} />;
       })}
     </div>
   );

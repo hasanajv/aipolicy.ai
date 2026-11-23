@@ -32,20 +32,22 @@ AI is off and not used. Only free public data (the platform's own published reco
 
 | Part | Files |
 |---|---|
-| Migration | `api/migrations/145_governance_implementation.sql` |
+| Migration | `api/migrations/145_governance_implementation.sql`; listing, downloads, search: `146_governance_implementation_listed.sql` |
 | Draft codebook (seed) | `api/src/modules/datasets/governance-implementation/codebook.ts` |
 | Codebook, approvals, observations, scoring status | `…/governance-implementation/store.ts` |
 | Derivation rules | `…/governance-implementation/derive.ts` |
 | Public shapes | `…/governance-implementation/public.ts`; route `api/src/routes/governance.ts` at `/v1/governance-implementation` |
+| Downloads | `…/governance-implementation/export.ts` (codebook and confirmed observations; CSV, Excel, JSON); gate rows in `api/src/account/downloads.ts` `DOWNLOADS` |
 | Admin API | `api/src/admin/governance.ts` at `/admin/api/governance`; rows in `ROUTE_CAPABILITIES` (`admin/permissions.ts`) |
 | Admin UI | `admin/src/pages/observatory/Governance.jsx` (`#/governance`, tab "Governance Implementation" in Observatories); demo `admin/src/demo-governance.js` |
-| Public pages (DRAFT) | `site/src/pages/governance-implementation/{index,codebook,indicator,jurisdiction}.astro`, `site/src/components/observatory/Governance*.{astro,jsx}`, wording `site/src/content/governance-implementation.json` |
+| Public pages (listed, migration 146) | `site/src/pages/governance-implementation/{index,codebook,indicator,jurisdiction}.astro`, `site/src/components/observatory/Governance*.{astro,jsx}`, wording `site/src/content/governance-implementation.json` |
 | Setting | `governance.scoring_enabled` (configuration centre, Publication rules; Super Administrator; default off) |
 | Tests | `api/test/governance-implementation.test.ts` |
 
 It is deliberately **not** on the record scaffold (`OBSERVATORY-SCAFFOLD.md`): its unit is an observation of a defined
-indicator, not a record about an organisation. It changes no shared constraint list (versions, verification, downloads,
-search types, link relations) and keeps its own version and decision tables.
+indicator, not a record about an organisation. Migration 145 changed no shared constraint list; migration 146 adds the dataset to two of them
+(`reader_downloads.database`, `search_documents.doc_type`). It keeps its own version and decision tables (no record
+versions, verification dimensions or link relations).
 
 ## 2. Tables (migration 145)
 
@@ -59,7 +61,7 @@ search types, link relations) and keeps its own version and decision tables.
 | `gov_scoring_methodologies` | methodology records (name, description, reference, indicators, status, approval) — **no scores** | `gov_methodology_approved_by_a_person` |
 | view `gov_public_observations` | **the only source of public values**: confirmed by a person, indicator approved, coded under its approved version, dataset in development | — |
 
-`ds_datasets`: `governance-implementation` → `in_development`, `public = false`, CC BY 4.0 (aipolicy's codebook and coding),
+`ds_datasets`: `governance-implementation` → `in_development`, `public = false` (`true` since migration 146, §7), CC BY 4.0 (aipolicy's codebook and coding),
 citation, `record_unit = 'observation'`, pages `/governance-implementation/` and `/governance-implementation/codebook/`.
 
 ## 3. The draft codebook (seeded 23 Nov 2026 from the brief's dimensions)
@@ -131,8 +133,10 @@ Hasanaj, Super Administrator).
 
 ## 6. Public API (`/v1/governance-implementation`, read-only)
 
-`GET /meta` (what it is, rules, dimensions, layers, value states, counts of approved/draft indicators and public
-observations, licence, citation, `wording: "draft"`, `per_indicator_only: true`); `GET /indicators` (the codebook, drafts
+`GET /meta` (what it is, rules, dimensions, layers, value states, counts of approved/draft indicators, public
+observations, jurisdictions with a public observation and jurisdictions with a confirmed **value** (`jurisdictions_with_confirmed_values`:
+a confirmed missing-data state is not a value), the download addresses, licence, citation, `wording: "approved"` since
+migration 146, `per_indicator_only: true`); `GET /indicators` (the codebook, drafts
 labelled "Draft — awaiting a researcher's approval"; filters dimension, layer, status); `GET /indicators/:id` (entry,
 versions, decisions — "by a researcher", no staff names — and, for an approved indicator, its public observations listed by
 jurisdiction **name**); `GET /jurisdictions` (jurisdictions in scope by name, with only "has public observations");
@@ -142,18 +146,56 @@ A missing-data state has `value_*: null` and its own label. 404 everywhere unles
 **Never**: a score, index, rank, total across indicators, weighting or an order of jurisdictions by value (test walks every
 key of every response, also with an approved methodology and the gate switched on — the responses are byte-identical).
 
-## 7. Public pages — DRAFT, unlisted
+## 7. Public pages and listing — listed since 23 Nov 2026 (migration 146)
 
-`/governance-implementation/` (layers, dimensions, counts, jurisdictions in scope by name), `/governance-implementation/codebook/`
-(every field of every indicator, filters), `/governance-implementation/indicator/?id=…` (entry and values per jurisdiction by
-name), `/governance-implementation/jurisdiction/?code=…` (each approved indicator on its own). All `noindex`, excluded from
-the sitemap (`astro.config.mjs`), linked from no other page, not in the navigation, Explore menu, Hub panels or app. No colour
-scale, bar or map: values are words and numbers with their sources. **Draft wording awaiting the owner** (all in
-`site/src/content/governance-implementation.json`): the standing note ("This observatory is a framework of indicators defined
-and approved by researchers. Each indicator is shown on its own, per jurisdiction. It is not a ranking, and it has no overall
-score or index."), the development note, the missing-data note, the draft banner, the home/codebook/indicator/jurisdiction
-titles and ledes, the home description, the counts line, the jurisdiction-list note, the labels of draft/approved indicators,
-and the empty states. The indicator texts are the codebook's own (drafts for the researchers).
+Listed under the owner's instruction of 18 Nov 2026, evening (`docs/architecture/DECISIONS.md`, "Procurement decisions",
+item 1: every observatory database listed on the website like the others, with CSV/Excel/JSON downloads for signed-in
+readers; it covers this observatory's draft wording), as the Accountability & Remedy Observatory was
+(`docs/ACCOUNTABILITY-REMEDY.md` §7, migration 141); Changelog v1.13.7. Listing approves no indicator and confirms no
+observation: all 41 indicators are still drafts awaiting a researcher, and no value is public.
+
+- **Wording.** The texts in `site/src/content/governance-implementation.json` are approved unchanged, apart from what
+  listing needs: the draft banner (`common.draftBanner`) removed; the panel labels added (`panel`: tag "G" — A, B, M, E, P,
+  I, V, S and R are taken —, "Database · In development", "Indicators approved", "Jurisdictions with confirmed values");
+  the "Use the data" labels added (`use`: "Use the data", "Download (CSV, Excel, JSON) — free reader account", the
+  codebook note, "Confirmed observations" and its note, the shared two-licence sentence, the three format labels). The
+  **standing note** ("This observatory is a framework of indicators defined and approved by researchers. Each indicator is
+  shown on its own, per jurisdiction. It is not a ranking, and it has no overall score or index.") stays in the header of
+  every page directly under the lede, and its last sentence is the foot of the Hub panel. The Hub header sentence "Two
+  open databases…" is unchanged (awaiting the owner).
+- **Pages.** `/governance-implementation/` (home) and `/governance-implementation/codebook/` (the methodology) indexed and
+  in the sitemap; `/governance-implementation/indicator/?id=…` and `/governance-implementation/jurisdiction/?code=…` are
+  record-like: `noindex` and out of the sitemap (`astro.config.mjs` excludes `governance-implementation/(indicator|jurisdiction)`).
+  Hub breadcrumb ("Intelligence Hub / AI Governance Implementation Observatory", `GovernanceShell.astro` `section`). No
+  colour scale, bar or map: values are words and numbers with their sources.
+- **Intelligence Hub entrance** (website and app): panel "G" after the Accountability panel (`HubEntrance.jsx`
+  `ObservatoryPanels`, same `Panel`, decorative ledger motif with its own pattern). Its figures are honest counts, never a
+  score: "Indicators approved" (`counts.indicators_approved`) and "Jurisdictions with confirmed values"
+  (`counts.jurisdictions_with_confirmed_values`), both 0 today. **Explore menu** (`content/navigation.json`) and the app's
+  More → Explore (`content/app.json`, existing icon "target") list it after the Accountability observatory.
+- **Downloads** (home page, "Use the data"; `DownloadLink`: free reader account, two-minute ticket, `reader_downloads` with
+  `database = 'governance-implementation'`): `/v1/governance-implementation/codebook.{csv,xlsx,json}` — every indicator of
+  the public codebook (withdrawn entries excluded) with status, status label ("Draft — awaiting a researcher's approval" /
+  "Approved by a researcher"), version, approval (version, date, methodology reference — never a staff name) and every
+  codebook field, plus "Licence of aipolicy's work" (CC BY 4.0: the codebook is aipolicy's own work);
+  `/v1/governance-implementation/observations.{csv,xlsx,json}` — **only** rows of `gov_public_observations` (confirmed by a
+  person, indicator approved, its approved version), one per indicator, jurisdiction and period, ordered by jurisdiction
+  **name**, indicator and period, with value or missing-data state, source, the evidence quotation as a short quotation of
+  at most 300 characters (`EXPORT_QUOTE`), the platform records it rests on, origin and confirmation date, and two licence
+  columns (aipolicy's work CC BY 4.0; the source content's licence from the source registry, matched by the source
+  address's host, else "the source's own terms"). The Excel files carry a "Read me" sheet (what the file holds, the
+  standing note, licence, citation) and a "Value states" sheet. **Never** a total, score, index, rank, weighting or order
+  by value: `test/governance-implementation.test.ts` walks every key, column and sheet name of all six files (also with an
+  approved methodology and the scoring gate on — the files are identical) and checks one row per public observation.
+- **Search.** The codebook's indicators (draft and approved, with their status; never withdrawn ones, never an
+  observation or a value) are indexed as `doc_type = 'governance-implementation'` from the view `gov_search_rows`
+  (migration 146; trigger on `gov_indicators`; `search-sync` reconciles them). As for every observatory, they are not yet
+  a group of the public `/v1/search` (`SEARCH_TYPES`; result labels are a [COPY] decision).
+- **API and dataset list:** migration 146 sets `public = true` (listed by `/v1/datasets`, position 160: after
+  accountability, before standards-implementation), replaces the internal "Planned (brief §4.10)…" description by
+  `home.description` and sets the coverage to `common.devNote` (verbatim; `test/datasets.test.ts`); name and citation
+  unchanged; only a row still carrying the earlier values is changed. `/v1/governance-implementation/meta` says
+  `wording: "approved"`.
 
 ## 8. Results on a copy of the preview database (23 Nov 2026)
 
@@ -165,18 +207,22 @@ the seven rules on other observatories proposed nothing (no published records th
 Coverage run: governance observations counted per jurisdiction (proposals as candidates, 0 published). Registers the
 Register lists but does not hold (for example AU, DE, NO, CO, MX) are not proposed; a person may code them.
 
+Listing run (`scratchpad/p3h-pg`, fresh copy of `p3g-pg`; migrations 146 and the parallel 150 applied): codebook 41
+created, 132 proposals, 0 public; 41 indicator documents in the search index, `search-sync` reconciliation passed with 0
+changes; `/v1/datasets` lists eleven datasets; the downloads answer 401 without a reader account.
+
 ## 9. Rollback
 
-`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'governance-implementation'`: every public route answers
-404 and `gov_public_observations` is empty. The tables stay; nothing else depends on them.
+`UPDATE ds_datasets SET status = 'planned', public = false WHERE id = 'governance-implementation'`: every public route (the
+downloads too) answers 404, `gov_public_observations` is empty and the next `search-sync` removes the indicators from the
+index. The tables stay; nothing else depends on them.
 
 ## 10. Deferred
 
-The researchers' approval of each indicator and of any methodology (owner/researchers, M3.25 [OWNER]); the owner's approval
-of the page wording and listing (M3.27 [COPY]); bulk downloads (CSV/Excel/JSON behind the reader gate — needs the shared
-`reader_downloads` list); a review-list queue for proposals (today they are in the workspace; a queue changes the shared
+The researchers' approval of each indicator and of any methodology (owner/researchers, M3.25 [OWNER]); a review-list queue for proposals (today they are in the workspace; a queue changes the shared
 queue count); a menu entry for researchers (they open `#/governance/approval` directly); a scheduled monthly derivation job
-(today: the admin buttons); search indexing of indicators; four-eyes rule (the person who edits a version may also approve
+(today: the admin buttons); four-eyes rule (the person who edits a version may also approve
 it if they are a researcher); sub-national observations (the `countries` list only); manual collection of the 28 non-derived
 indicators by researchers from official sources; any scoring computation — only after an approved methodology, the gate, and
-a separate reviewed change.
+a separate reviewed change; indicators as a group of the public `/v1/search` (result labels, [COPY]); a length limit at
+entry for evidence quotations from pages that are not openly licensed (exports already cut them to 300 characters).

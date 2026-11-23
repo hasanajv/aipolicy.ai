@@ -1,4 +1,4 @@
-// AI Governance Implementation Observatory — the indicator codebook (DRAFT page, unlisted). Every field of every indicator,
+// AI Governance Implementation Observatory — the indicator codebook (listed, migration 146; indexed). Every field of every indicator,
 // filtered by dimension, layer and status; each labelled draft (awaiting a researcher's approval) or approved.
 import { useState } from 'preact/hooks';
 import T from '../../content/governance-implementation.json';

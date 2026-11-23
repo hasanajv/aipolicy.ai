@@ -1,9 +1,9 @@
 ---
-// AI Governance Implementation Observatory — Indicator. DRAFT (migration-plan M3.27 [COPY]): unlisted, noindex, not in the sitemap.
+// AI Governance Implementation Observatory — Indicator. Listed (migration 146); record-like (?id=…): noindex, not in the sitemap.
 import Shell from '../../components/observatory/GovernanceShell.astro';
 import Page from '../../components/observatory/GovernanceIndicator.jsx';
 import T from '../../content/governance-implementation.json';
 ---
-<Shell title={T.indicator.title} lede={T.indicator.lede} pageTitle={T.indicator.pageTitle} description={T.indicator.description}>
+<Shell title={T.indicator.title} lede={T.indicator.lede} pageTitle={T.indicator.pageTitle} description={T.indicator.description} section="indicator" noindex>
   <Page client:load />
 </Shell>

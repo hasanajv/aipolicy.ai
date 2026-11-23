@@ -14,7 +14,8 @@
 //   * Links to Law & Standards records (legal basis), Enforcement records and Incident Map cases are proposed (two
 //     signals) and confirmed by a person.
 // The public texts are approved (owner's instruction of 18 Nov 2026, evening) and the pages listed (migration 141). Exports carry
-// texts quoted from institution pages and reports only as short quotations (EXPORT_QUOTE).
+// texts quoted from institution pages and reports only as short quotations (EXPORT_QUOTE); since 23 Nov 2026 those texts are
+// short quotations at entry as well unless their source is openly licensed (quoteLimit; migration 142).
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
 
@@ -114,14 +115,18 @@ export const EFFECT_WORDS = /\b(is|are|was|were|proved|proven|shown to be|works|
 /** Exports (CSV, Excel, JSON) carry texts quoted from institution pages, guidance and reports only as short quotations of at
  *  most this many characters, with the field's own source address beside them: several sources are CC BY-ND or "all rights
  *  reserved" (sources.ts), so a download never redistributes their text beyond a quotation. The legal-basis text (quoted
- *  from the official text of a law, whose source must be that official text) and our own words are exported in full. */
+ *  from the official text of a law, whose source must be that official text) and our own words are exported in full.
+ *  Since 23 Nov 2026 the same limit applies AT ENTRY (`quoteLimit`, modules/observatory/licence.ts; migration 142): the
+ *  practical-availability text, the nine content texts and the evidence-of-use text have at most this many characters
+ *  unless the source they cite is openly licensed in the source registry (EU reuse, OGL, CC0, CC BY, public domain …), so
+ *  the record pages follow the same rule as the downloads. */
 export const EXPORT_QUOTE = 300;
 const inSources = (r: FullRecord, url: unknown) => typeof url === 'string' && r.sources.some((s) => s.url === url);
 
 const contentFields = (): FieldDef[] => CONTENTS.flatMap((c) => [
   { name: `${c.key}_status`, label: c.label, kind: 'enum' as const, table: 'specific' as const, vocab: CONTENT, required: true, filter: ['time_limits', 'costs', 'languages', 'accessibility'].includes(c.key),
     facet: ['time_limits', 'costs', 'languages', 'accessibility'].includes(c.key), help: 'Stated by the source (quote it) or not stated in the sources consulted. Never inferred.' },
-  { name: `${c.key}_text`, label: `${c.label}: text as published`, kind: 'longtext' as const, table: 'specific' as const, max: 4000, exportQuote: EXPORT_QUOTE, required: (r: Record<string, any>) => r[`${c.key}_status`] === 'stated' },
+  { name: `${c.key}_text`, label: `${c.label}: text as published`, kind: 'longtext' as const, table: 'specific' as const, max: 4000, exportQuote: EXPORT_QUOTE, quoteLimit: { max: EXPORT_QUOTE, source: `${c.key}_source` }, required: (r: Record<string, any>) => r[`${c.key}_status`] === 'stated' },
   { name: `${c.key}_source`, label: `${c.label}: source`, kind: 'url' as const, table: 'specific' as const, required: (r: Record<string, any>) => r[`${c.key}_status`] === 'stated' },
 ]);
 const FIELDS: FieldDef[] = [
@@ -149,7 +154,7 @@ const FIELDS: FieldDef[] = [
   { name: 'formal_status_source', label: 'Status: source', kind: 'url', table: 'specific', required: (r) => !!r.formal_status && r.formal_status !== 'not_stated' },
   { name: 'practical_status', label: 'Practical availability', kind: 'enum', table: 'specific', vocab: PRACTICAL, required: true, filter: true, facet: true,
     help: 'Its own source, never the legal text: an official page that documents the procedure, or evidence of use with its period.' },
-  { name: 'practical_text', label: 'Practical availability: as the source states it', kind: 'longtext', table: 'specific', max: 3000, exportQuote: EXPORT_QUOTE },
+  { name: 'practical_text', label: 'Practical availability: as the source states it', kind: 'longtext', table: 'specific', max: 3000, exportQuote: EXPORT_QUOTE, quoteLimit: { max: EXPORT_QUOTE, source: 'practical_source' } },
   { name: 'practical_source', label: 'Practical availability: source', kind: 'url', table: 'specific', required: (r) => !!r.practical_status && r.practical_status !== 'not_assessed' },
   { name: 'practical_checked_on', label: 'Practical availability: checked on', kind: 'date', table: 'specific', required: (r) => !!r.practical_status && r.practical_status !== 'not_assessed' },
   { name: 'guidance_url', label: 'Official guidance or complaint page', kind: 'url', table: 'specific', required: (r) => r.practical_status === 'documented_procedure' },
@@ -161,7 +166,7 @@ const FIELDS: FieldDef[] = [
   { name: 'remedy_types', label: 'Remedy types (codes, only as stated)', kind: 'list', table: 'specific', help: `Codes: ${Object.keys(REMEDY_TYPES).join(', ')}. Only when "Remedies and possible outcomes" is stated.` },
   { name: 'language_codes', label: 'Languages (codes, only as stated)', kind: 'list', table: 'specific', help: 'ISO 639-1 codes, only when "Languages" is stated.' },
   { name: 'use_status', label: 'Evidence of use', kind: 'enum', table: 'specific', vocab: USE, required: true, filter: true, facet: true, help: 'Only with its source and the period it covers.' },
-  { name: 'use_text', label: 'Evidence of use: as the source states it', kind: 'longtext', table: 'specific', max: 2000, exportQuote: EXPORT_QUOTE, required: (r) => r.use_status === 'stated' },
+  { name: 'use_text', label: 'Evidence of use: as the source states it', kind: 'longtext', table: 'specific', max: 2000, exportQuote: EXPORT_QUOTE, quoteLimit: { max: EXPORT_QUOTE, source: 'use_source' }, required: (r) => r.use_status === 'stated' },
   { name: 'use_count', label: 'Number (as stated)', kind: 'number', table: 'specific' },
   { name: 'use_unit', label: 'What is counted (as stated)', kind: 'text', table: 'specific', max: 200, required: (r) => r.use_count != null },
   { name: 'use_period_from', label: 'Period from', kind: 'date', table: 'specific', required: (r) => r.use_status === 'stated' && !r.use_period_to },

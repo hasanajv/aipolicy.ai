@@ -1,4 +1,4 @@
-// AI Governance Implementation Observatory — one indicator (DRAFT page, unlisted; ?id=GOV-…). The codebook entry, its
+// AI Governance Implementation Observatory — one indicator (listed, migration 146; noindex, record-like; ?id=GOV-…). The codebook entry, its
 // versions and researcher decisions, and its values per jurisdiction listed BY NAME (no order by value, no colour scale).
 import T from '../../content/governance-implementation.json';
 import { useApi } from './lib.js';

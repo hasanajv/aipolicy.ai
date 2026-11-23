@@ -221,8 +221,30 @@ limitations (`definition.ts`).
   source address column (`practical_source`, `<item>_source`, `use_source`) and the record page address; never carry the
   sources' quotations, titles or the internal fields (`selection_basis`, review note). Tested in
   `test/accountability.test.ts` (CSV, JSON and Excel). The record page shows the stated texts in full, as quotations next to
-  their source and its licence; a person entering a text from a non-open page keeps it to the passage needed (open point
-  for the owner: a length limit at entry as well).
+  their source and its licence. Since 23 Nov 2026 the same limit applies at entry (next item), so a record page shows no
+  more of a non-open source than a download does.
+- **Short quotations at entry (decision of 23 Nov 2026, migration 142).** `practical_text`, the nine content texts and
+  `use_text` have at most **300 characters** when the source they cite (the address in `practical_source`, `<item>_source`,
+  `use_source`, among the record's sources) is not openly licensed in the **source registry** (`src_sources.licence`). Open
+  reuse licences are recognised by written rules (`modules/observatory/licence.ts` `isOpenReuseLicence`, the same rules as
+  the SQL function `aip_open_reuse_licence`): EU reuse (Decision 2011/833/EU), OGL (UK, Canada, Ontario …), CC0, CC BY,
+  public domain (incl. US government works, 17 U.S.C. 105), Licence Ouverte / Etalab, ODC-BY, PDDL, French public
+  information. Restricted: anything with ND, NC or SA terms, ODbL, "all rights reserved", ©/copyright, own use only, "not
+  stated", "not checked", "not verified", unknown — and a source the registry does not know or records no licence for. The
+  legal-basis text (official text of a law) is not limited. Enforced four ways: **save** refused (400, field and message
+  "Shorten this quotation to 300 characters: the source's licence does not allow longer reuse."; only for a text or
+  source address that changes, so an existing longer text does not block other edits); a **blocking checklist item** per
+  quoted field (`quote_<field>`, with the source's licence in the hint); the **database** (deferred constraint trigger
+  `acc_short_quotation` on `acc_mechanisms`: checks a text or source address written or changed after migration 142 against
+  the sources at commit; existing rows are not changed or refused); a **live character counter** under each of these fields
+  in the admin form ("n / 300 characters", the source's licence, the message when over). Generic scaffold option
+  `FieldDef.quoteLimit: { max, source }` (admin meta `quote_limit`); records load each source's registry licence
+  (`ObsSource.licence`, `licence_open`). On the preview copy (`scratchpad/p3i-pg`, copies of `p3f-pg` and `p3g-pg`): **no
+  existing row exceeds** (33 records; practical texts 39–122 characters, no content or use texts yet). Of the 13 registry
+  sources the observatory's records cite, only the EU Publications Office (EU reuse) and the Défenseur des droits (French
+  public information) carry an open licence in the registry; the others (incl. the ICO, whose page states OGL v3.0 —
+  `sources.ts`) have no licence recorded in the registry and are therefore treated as restricted until a person records it
+  there. Tested in `test/accountability.test.ts` ("short quotations at entry").
 - **API and dataset list:** migration 141 sets `ds_datasets.public = true` (listed by `/v1/datasets`, position 150: after
   enforcement, before standards-implementation), replaces the internal "Planned (brief §4.9)…" description by
   `explorer.description` and sets the coverage to `common.devNote` (both verbatim; `test/datasets.test.ts`); name and
@@ -267,5 +289,5 @@ equality bodies of other EU states from Equinet's members list; national ombuds 
 Europe Framework Convention (Art. 14–15) and the Law Enforcement Directive (Art. 11) — the first refused automated access,
 the second is not yet in the written list; national implementing laws for GDPR Art. 22 (exceptions); per-sector
 mechanisms (e.g. credit, employment) once a person has read the laws; watching the complaint pages for changes with the
-change-detection engine (M4.8); public profiles per country (Phase 5); a length limit for texts quoted from non-open
-pages at entry (exports already carry them only as short quotations, §7).
+change-detection engine (M4.8); public profiles per country (Phase 5); recording in the source registry the licences
+checked on 23 Nov 2026 for the institution pages (§3; until then they count as restricted, §7).

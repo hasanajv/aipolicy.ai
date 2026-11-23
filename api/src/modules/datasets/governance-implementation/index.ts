@@ -8,6 +8,7 @@ export * from './codebook.js';
 export * from './store.js';
 export * from './derive.js';
 export * from './public.js';
+export * from './export.js';
 
 export const DATASET_ID = 'governance-implementation';
 

@@ -43,7 +43,7 @@ export async function findReader(deps: Pick<Deps, 'db' | 'cfg'>, authorization: 
 
 // ------------------------------------------------------------------ the gated files
 type Format = 'csv' | 'json' | 'xlsx';
-type Download = { database: 'intel' | 'algorithms' | 'incidents' | 'enforcement'; format: Format | ((q: URLSearchParams) => Format) };
+type Download = { database: 'intel' | 'algorithms' | 'incidents' | 'enforcement' | 'governance-implementation'; format: Format | ((q: URLSearchParams) => Format) };
 /** Every bulk download of the public API. A path that is not listed here is not gated and cannot get a ticket. */
 export const DOWNLOADS: Record<string, Download> = {
   '/v1/intel/export.csv': { database: 'intel', format: 'csv' },
@@ -56,6 +56,10 @@ export const DOWNLOADS: Record<string, Download> = {
   // Observatories on the shared scaffold (M3.0): reader_downloads.database is the dataset id (migration 066).
   ...Object.fromEntries(OBSERVATORY_DEFS.flatMap((d) => [[`${d.apiPath}/export.csv`, { database: d.dataset as 'enforcement', format: 'csv' as const }], [`${d.apiPath}/export.xlsx`, { database: d.dataset as 'enforcement', format: 'xlsx' as const }],
     [`${d.apiPath}/export.json`, { database: d.dataset as 'enforcement', format: 'json' as const }]])),
+  // The AI Governance Implementation Observatory (not on the scaffold; migration 146): its codebook and its confirmed
+  // observations, each as CSV, Excel and JSON.
+  ...Object.fromEntries((['codebook', 'observations'] as const).flatMap((t) => (['csv', 'xlsx', 'json'] as const).map((f) =>
+    [`/v1/governance-implementation/${t}.${f}`, { database: 'governance-implementation' as const, format: f }]))),
 };
 
 export const TICKET_SECONDS = 120;

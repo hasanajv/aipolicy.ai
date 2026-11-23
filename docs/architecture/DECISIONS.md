@@ -3,6 +3,12 @@
 Decisions taken by the owner (Valon Hasanaj) on the programme in `BRIEF-2026-11-18.md`. Engineers read this before
 starting a milestone. Newest first.
 
+## 23 November 2026
+- **Quotation length on Accountability record pages (owner: "okay as u think best").** Text quoted from institution
+  pages, guidance and reports whose licence does not allow reuse (CC BY-ND, all rights reserved, ©, no licence
+  stated) is limited to a short quotation (≤ 300 characters) when a person enters it, so record pages follow the same
+  rule as the downloads. Official legal texts with an open reuse licence (e.g. EU texts) are not limited.
+
 ## 18 November 2026, night (answers to the pending-decisions list)
 1. **E-mail sending:** owner "ok" — the owner will set up info@aipolicy.ai and a sending service later; mail stays
    logged, not sent, until then.

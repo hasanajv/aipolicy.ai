@@ -89,4 +89,4 @@ in process (8 groups + facets), PostgreSQL 16 / PGlite:
 * Synonyms table and saved searches (M5.7); result-group labels for new groups on `/search/` and any visible use of the
   facets on the site need the owner's approval (**[COPY]**).
 * Accent folding treats "über" as "uber" (as before M2.12): German texts with "über" match "Uber".
-* Admin universal search over the index (M6.5).
+* Admin universal search over the index: built 23 Nov 2026 (M6.5, `docs/ADMIN-CONTROL-CENTRE.md` §9); the public `/v1/search` is unchanged.

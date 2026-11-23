@@ -75,10 +75,25 @@ export default function RecordEditor({ slug, id }) {
   const sourceTypes = meta.source_types, eventTypes = meta.event_types;
   const open = r?.checklist?.filter((x) => !x.ok) ?? [];
   const blocking = open.filter((x) => !x.warn), warnings = open.filter((x) => x.warn);
+  // Short quotations at entry (licence.ts on the server): a quoted text is limited to quote_limit.max characters unless the
+  // source it cites (the address in its source field, among the sources below) is openly licensed in the source registry.
+  // A source not yet saved has no registry licence yet and counts as not open until the record is saved.
+  const quoteCounter = (x, v) => {
+    const url = String(form.fields[x.quote_limit.source] ?? '').trim();
+    const src = url ? form.sources.find((s) => String(s.url).trim() === url) : null;
+    const open = src?.licence_open === true;
+    const n = [...String(v ?? '')].length, max = open ? x.max : x.quote_limit.max, over = max != null && n > max;
+    return <div class={over ? '' : 'muted'} style={`font-size:12.5px${over ? '; color:var(--red-dark); font-weight:600' : ''}`} aria-live="polite">
+      {max != null ? `${n} / ${max} characters` : `${n} characters`}
+      {open ? ` · the cited source is openly licensed (${src.licence})` : ` · short quotation: ${!url ? 'no source chosen yet' : !src ? 'the source is not among the sources below' : `licence of the source: ${src.licence || 'not recorded in the source registry'}`}`}
+      {over && !open && <div>Shorten this quotation to {x.quote_limit.max} characters: the source's licence does not allow longer reuse.</div>}
+    </div>;
+  };
   const input = (x) => {
     const v = form.fields[x.name];
     if (x.kind === 'entity') return <EntityPick slug={slug} field={x} value={v} onChange={(nv) => setF(x.name, nv)} />;
     if (x.kind === 'enum') return <select class="input" value={v} onChange={(e) => setF(x.name, e.currentTarget.value)}><option value="">— not set —</option>{x.vocab.map((o) => <option value={o.code} title={o.definition}>{o.label}</option>)}</select>;
+    if (x.kind === 'longtext' && x.quote_limit) return <div class="stack" style="gap:4px"><textarea class="input" rows={4} value={v} onInput={(e) => setF(x.name, e.currentTarget.value)} />{quoteCounter(x, v)}</div>;
     if (x.kind === 'longtext' || x.kind === 'list' || x.kind === 'countries') return <textarea class="input" rows={x.kind === 'longtext' ? 4 : 2} value={v} onInput={(e) => setF(x.name, e.currentTarget.value)} placeholder={x.kind !== 'longtext' ? 'One per line' : ''} />;
     return <input class="input" value={v} inputMode={x.kind === 'number' ? 'decimal' : undefined} placeholder={x.kind === 'date' ? 'YYYY, YYYY-MM or YYYY-MM-DD' : x.kind === 'currency' ? 'EUR, USD, GBP …' : ''} onInput={(e) => setF(x.name, e.currentTarget.value)} />;
   };

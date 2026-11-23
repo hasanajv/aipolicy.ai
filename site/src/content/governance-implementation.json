@@ -1,10 +1,17 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval of the wording (migration-plan M3.27 [COPY]). These pages are built but unlisted: no navigation link, noindex, not in the sitemap. Do not link them until the owner approves. The indicator texts themselves come from the codebook (API) and are drafts awaiting a researcher's approval.",
+  "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the AI Accountability & Remedy Observatory, the Standards Implementation Tracker, the AI System Evaluation & Audit Observatory, the AI Impact Assessment Registry, the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, home and codebook indexed; migration 146). Changelog v1.13.7. The texts are the drafts unchanged; only the draft banner was removed and the panel labels and the \"Use the data\" labels added. The standing note (not a ranking, no overall score or index) stays on every page and on the panel. The indicator texts themselves come from the codebook (API) and are drafts until a researcher approves them.",
+  "panel": {
+    "tag": "G",
+    "kicker": "Database · In development",
+    "figures": {
+      "indicators": "Indicators approved",
+      "jurisdictions": "Jurisdictions with confirmed values"
+    }
+  },
   "common": {
     "titleSuffix": "AI Governance Implementation Observatory — aipolicy",
     "name": "AI Governance Implementation Observatory",
     "inDevelopment": "In development",
-    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
     "standingNote": "This observatory is a framework of indicators defined and approved by researchers. Each indicator is shown on its own, per jurisdiction. It is not a ranking, and it has no overall score or index.",
     "devNote": "The observatory is in development. Values appear only for indicators a researcher has approved, and only once a person has checked them against their sources. Jurisdictions in scope are not all covered.",
     "codebookLink": "The indicator codebook",
@@ -30,11 +37,28 @@
     "pageTitle": "Indicator codebook — AI Governance Implementation Observatory — aipolicy",
     "title": "Indicator codebook",
     "lede": "Every indicator with its concept, operational definition, unit, source, coding rules, evidence requirements, missing-data treatment, update frequency and limitations. Indicators are drafts until a researcher approves them.",
-    "filters": { "dimension": "Dimension", "layer": "Layer", "status": "Status", "all": "All" },
+    "filters": {
+      "dimension": "Dimension",
+      "layer": "Layer",
+      "status": "Status",
+      "all": "All"
+    },
     "fields": {
-      "concept": "Concept", "operational_definition": "Operational definition", "unit": "Unit", "values": "Values", "source": "Source", "coding_rules": "Coding rules",
-      "evidence_requirements": "Evidence requirements", "missing_data_treatment": "Missing data", "update_frequency": "Update frequency", "limitations": "Limitations",
-      "derived": "Proposed from the platform's published data by the rule", "version": "Version", "approval": "Approval", "layer": "Layer", "dimension": "Dimension"
+      "concept": "Concept",
+      "operational_definition": "Operational definition",
+      "unit": "Unit",
+      "values": "Values",
+      "source": "Source",
+      "coding_rules": "Coding rules",
+      "evidence_requirements": "Evidence requirements",
+      "missing_data_treatment": "Missing data",
+      "update_frequency": "Update frequency",
+      "limitations": "Limitations",
+      "derived": "Proposed from the platform's published data by the rule",
+      "version": "Version",
+      "approval": "Approval",
+      "layer": "Layer",
+      "dimension": "Dimension"
     },
     "approvedOn": "Approved on {date} (version {version}), methodology reference: {ref}",
     "viewValues": "Values per jurisdiction",
@@ -45,9 +69,17 @@
     "lede": "One indicator, its codebook entry and its values per jurisdiction, listed by name.",
     "noValues": "No values are shown: this indicator is a draft awaiting a researcher's approval.",
     "noObservations": "No observation has been published for this indicator yet.",
-    "columns": { "jurisdiction": "Jurisdiction", "period": "Period", "value": "Value", "source": "Source and evidence" },
+    "columns": {
+      "jurisdiction": "Jurisdiction",
+      "period": "Period",
+      "value": "Value",
+      "source": "Source and evidence"
+    },
     "history": "Versions and decisions",
-    "decision": { "approved": "Approved by a researcher", "withdrawn": "Withdrawn by a researcher" }
+    "decision": {
+      "approved": "Approved by a researcher",
+      "withdrawn": "Withdrawn by a researcher"
+    }
   },
   "jurisdiction": {
     "title": "Indicators for a jurisdiction",
@@ -60,5 +92,18 @@
     "officialSource": "official source",
     "searched": "Searched on {date}",
     "asOf": "as of {date}"
+  },
+  "use": {
+    "useTitle": "Use the data",
+    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "codebookNote": "Every indicator with its status: drafts are marked as drafts awaiting a researcher's approval. The codebook is aipolicy's own work (CC BY 4.0).",
+    "observationsTitle": "Confirmed observations",
+    "observationsNote": "Only values a person has confirmed, for indicators a researcher has approved: one row per indicator, jurisdiction and period, with its source. There is no total, score or index.",
+    "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the licence of the source content, as its publisher states it.",
+    "formats": {
+      "csv": "Download as CSV",
+      "xlsx": "Download as Excel",
+      "json": "Download as JSON"
+    }
   }
 }

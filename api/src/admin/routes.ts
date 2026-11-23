@@ -40,6 +40,9 @@ import { securityAdmin } from './security.js';
 import { observatoryAdmin } from './observatory.js';
 import { governanceAdmin } from './governance.js';
 import { configAdmin } from './config.js';
+import { workspacesAdmin } from './workspaces.js';
+import { sourceHealthAdmin } from './source-health.js';
+import { adminSearchApi } from './admin-search.js';
 import { enforceRouteCapabilities, can, matrix, ROLES, UNPRIVILEGED_ROLE } from './permissions.js';
 
 /** Moving a report to one of these needs a written reason (methodology: every dismissal is recorded with a reason). */
@@ -192,6 +195,11 @@ export function adminApi(deps: Deps) {
   app.use('/system-health', requireArea('health'));
   app.use('/system-health/*', requireArea('health'));
   app.route('/system-health', healthAdmin(deps));   // M6.8 system health (administrators)
+  // M6.3 dataset workspaces (datasets area; each dataset also needs its own area inside), M6.4 source health (sources
+  // area), M6.5 universal admin search (every signed-in role; each scope filtered by capability inside).
+  app.route('/workspaces', workspacesAdmin(deps));
+  app.route('/source-health', sourceHealthAdmin(deps));
+  app.route('/search', adminSearchApi(deps));
   app.use('/review', requireArea('dashboard'));
   app.use('/review/*', requireArea('dashboard'));
   app.route('/review', reviewAdmin(deps, (path, init) => app.request(path, init)));   // M6.2 decisions go to each dataset's own route

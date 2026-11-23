@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "version": "v1.13.7",
+      "date": "2026-11-23",
+      "tag": "databases · governance implementation · navigation",
+      "title": "The AI Governance Implementation Observatory is now listed",
+      "desc": "The AI Governance Implementation Observatory, in development, is now listed on the website and in the app like the other databases. Its pages were built earlier but kept unlisted while their wording awaited approval; the owner's instruction of 18 November 2026 on the observatory databases approved it. It is a framework of indicators defined and approved by researchers, each shown on its own, per jurisdiction: it is not a ranking, and it has no overall score or index. No indicator has been approved by a researcher yet, so no values are shown, and the pages say so.",
+      "bullets": [
+        "Intelligence Hub: a seventh panel, after that of the AI Accountability & Remedy Observatory, opens the AI Governance Implementation Observatory (/governance-implementation/). Its figures are \"Indicators approved\" and \"Jurisdictions with confirmed values\", read from the observatory when the page opens; neither is a score.",
+        "Its home and codebook pages no longer carry the \"Draft page\" banner, show the Intelligence Hub breadcrumb and can be found by search engines; the pages of a single indicator or jurisdiction stay out of search engines, like every record page. The standing note that it is not a ranking and has no overall score or index stays on every page. The wording is otherwise unchanged.",
+        "Downloads: CSV, Excel and JSON of the indicator codebook (every indicator with its status; drafts are marked as drafts awaiting a researcher's approval) and of the confirmed observations only, free with a reader account, as for the other databases. Each observation carries two licences: aipolicy's own work under CC BY 4.0, and the licence of the source content as its publisher states it. The downloads contain no total, score or index.",
+        "Explore menu (site header and mobile menu) and the app's Explore group in More: the AI Governance Implementation Observatory is added after the AI Accountability & Remedy Observatory; its panel also appears on the app's AI Hub tab.",
+        "The public dataset list of the API now includes the observatory."
+      ]
+    },
+    {
       "version": "v1.13.6",
       "date": "2026-11-23",
       "tag": "databases · accountability · navigation",
