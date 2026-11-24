@@ -11,6 +11,32 @@ starting a milestone. Newest first.
   ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
   `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
 - AI stays off (no "switch AI on" given).
+- **Database placement and finishing package (owner, 24 Nov, after the current tasks):**
+  1. Remove the Explore menu. AI Bias arm: Bias Registry, AI Incident Map, AI System Evaluation & Audit Observatory,
+     AI Accountability & Remedy Observatory. Intelligence Hub: "Laws and enforcement" (Law & Standards, Enforcement &
+     Litigation, Standards Implementation) and "Public-sector AI" (Algorithm Register, Impact Assessments, Procurement,
+     Governance Implementation); coverage and profiles stay in the Hub. Research and Advisory hold no databases. App
+     tabs mirror this (AI Bias tab: 1–4; AI Hub tab: 5–11).
+  2. Bias Registry: public template ready; when reports arrive it automatically produces aggregate summaries only
+     (thresholds, consent rules unchanged; never individual reports).
+  3. All datasets clean, interactive, 100% accurate; fields (categories) with so many missing values that they make a
+     dataset look incomplete are removed from public views and downloads (kept internally). Lead's rule: a field is
+     shown only if filled for at least half of the published records, apart from identity fields and fields that apply
+     only to a defined subset (shown with that subset) — list every removed field in the docs and Changelog.
+  4. Downloads for registered (reader-account) users: Excel and R (data + labelled R load script; also CSV/JSON as now)
+     for every dataset.
+  5. App fully synchronised with the website.
+  6. A professional admin panel that manages every platform feature.
+  7. A monthly update system the owner starts on request ("Run monthly update" in admin): runs every collector, change
+     detection, deduplication, verification and coverage, and reports what is new for review; nothing is published
+     without a person.
+  8. Check that everything works end to end.
+  9. An integrated Research agent that helps a researcher make sense of the platform's datasets (owner, 24 Nov).
+     Lead's design within the standing rules: built as "Ask aipolicy" (brief §10; CLAUDE.md rule 4: always labelled
+     "in build", never sold as part of a subscription). Works now without AI as a guided research assistant over
+     published data only (pick datasets, build filters, compare, explain fields from the codebooks, cite records,
+     export); the AI answering mode (retrieval over published records with citations, states limits) is built and
+     stays off until the owner says "switch AI on".
 - **Final report (M8.11): postponed by the owner ("do not produce the final report… maybe at a much later stage").** Do not write it until the owner asks.
 - **Algorithm Register keyword-rule codes (owner, 24 Nov: "Hide until a person checks").** Role in decisions, policy
   area and function codes produced by our keyword rules are not shown publicly (site, API, downloads) unless the

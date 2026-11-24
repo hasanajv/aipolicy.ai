@@ -350,7 +350,7 @@ the confirmation shown as stale). `ai_suggested` is reserved for AI suggestions 
 (M4.7): **none is made — AI is off**, and a suggestion is never shown as a statement of the source. No public route
 reads the view yet: the provenance labels are a DRAFT (`site/src/content/drafts/public-fields.json`).
 
-## What is public of the coded fields (24 Nov 2026, migrations 205–207)
+## What is public of the coded fields (24 Nov 2026, migrations 205–208)
 
 Owner decision of 24 Nov 2026 ("Hide until a person checks"; `docs/architecture/DECISIONS.md`). **Policy area,
 function and role in decisions** are public (site, app, `/v1/algorithms/*`, CSV, Excel, `/v1/intelligence/sectors*`,
@@ -380,16 +380,32 @@ before. **Technology is unchanged.** Stored rows are never edited; the admin see
 - **Review list (admin):** Intelligence Hub → Algorithm Register → "Codes to check" (`GET
   /admin/api/intel/register-coding/review?field=automation_level|policy_area|function&q=&source=&page=`, hub:view):
   every withheld value with the source text, the rule's code, a stale earlier confirmation; "Check" confirms or
-  corrects it with a required internal note (`POST …/:id/confirm`, hub:edit).
+  corrects it with a required internal note (`POST …/:id/confirm`, hub:edit). Open **proposals** (below) come first,
+  each with `proposal: { code, label, quotation, note, proposed_by, proposed_at, source_text_changed }`; the dialog
+  starts on the proposed code; `proposed` counts the open proposals per field. **Only this route writes a
+  confirmation** (`confirmCoding`, recorded in the signed-in staff member's name and audit-logged); nothing automatic
+  does.
 - **The 21 corrections of the source audit**, as revised by the independent re-check of the same day
   (`reports/INDEPENDENT-RECHECK-HOME-REGISTER-2026-11-24.md`, Check 2: only what the register states; "Niet van
   toepassing" / "No procede" → `not_stated`; Apeldoorn Copilot → `human_decides_with_support`; Rotterdam noise →
   `not_stated`; Swiss ground robotics → `defence`; full quotations), are in
-  `api/data/algorithm-register/coding-confirmations-2026-11-24.json` and recorded through `confirmCoding` after every
-  snapshot import (`applyCodingConfirmations`): idempotent; an earlier confirmation by the audit itself is superseded;
-  a confirmation by anyone else is never overridden. **On the server:** run `npm run register:import-snapshot` once
-  (it changes no entry; it applies migrations 205–207, the landing-page corrections and the 21 confirmations).
-- **Counts on the audit copy** (9,821 live entries, after 205–207 and the 21 confirmations): policy area shown 7,895
+  `api/data/algorithm-register/coding-proposals-2026-11-24.json`. **They are proposals, not confirmations** (24 Nov
+  2026, migration 208): the audit and the re-check were automated research-integrity reviews (AI agents), not a
+  person, so "Confirmed by a person" would be untrue. After every snapshot import `applyCodingProposals`
+  (`src/algorithms/coding.ts`) stores them in `algo_coding_proposals` (proposed code, the register's quotation in
+  full, the note "Proposed by the 24 Nov 2026 source audit — confirm or correct", `proposed_by` naming the automated
+  review — never a person or staff user): idempotent; an open proposal with another code or quotation is closed as
+  `replaced`; a field a person has ever confirmed is not proposed again. **Publicly nothing changes**: the value
+  stays as its stored basis gives it (a keyword-rule value withheld, "not yet checked"). When a staff member confirms
+  or corrects the field in "Codes to check", the normal confirmation applies in their name and the proposal is
+  closed (`confirmed` / `corrected`, `confirmation_id`). Migration 208 moved the confirmations the audit had
+  written earlier (its two `confirmed_by` labels) into open proposals, deleted them from
+  `algo_coding_confirmations` and removed the stored workbook rows. **On the server:** run `npm run
+  register:import-snapshot` once (it changes no entry; it applies migrations 205–208, the landing-page corrections
+  and the 21 proposals).
+- **Counts on the audit copy** (9,821 live entries, after 205–207 and the 21 audit values then recorded as
+  confirmations — since migration 208 those 21 are proposals, so the "confirmed" figures below are 0 until staff
+  confirm them, and each of the 21 values returns to what its stored basis gives): policy area shown 7,895
   (6,487 from the source's category, 4 confirmed, plus 1,404 not coded), withheld 1,926; function shown 2,430 (533 +
   2 confirmed, plus 1,895 not coded), withheld 7,391; role in decisions shown 8,697 (120 from a source field, 15
   confirmed of which 5 "not stated", plus 8,562 not stated), withheld 1,124.
