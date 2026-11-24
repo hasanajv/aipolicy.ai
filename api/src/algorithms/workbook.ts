@@ -12,6 +12,7 @@ import { storageRoot, resolveStored } from '../intel/archive.js';
 import { CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS, KINDS, countryName, kindLabel } from './constants.js';
 import { guardFormula } from './merge.js';
 import { currentSnapshot, type Snapshot } from './store.js';
+import { PUBLIC_COLS, PUBLIC_JOIN, withPublicCoding } from './public-coding.js';
 import { datasetTerms } from '../modules/publishing/datasets.js';
 
 const INK = 'FF161A22', RED = 'FFB23B2E', TEAL = 'FF00707B';
@@ -29,8 +30,9 @@ const pct = (n: number, d: number) => (d ? Math.round((1000 * n) / d) / 10 : 0);
 const stated = (v: unknown) => !(v == null || v === '' || v === 'not_stated' || v === 'not_coded');
 const day = (v: unknown) => (v ? new Date(v as string).toISOString().slice(0, 10) : null);
 
-// Entries an admin has hidden from the public site are not exported.
-const REGISTER_SQL = `SELECT s.*, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE s.hidden_at IS NULL
+// Entries an admin has hidden from the public site are not exported. Policy area, function and role in decisions are the
+// public values (public-coding.ts: a keyword-rule code not yet checked by a person is empty, basis not_checked).
+const REGISTER_SQL = `SELECT s.*, ${PUBLIC_COLS}, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name FROM algo_systems s ${PUBLIC_JOIN} JOIN algo_sources src ON src.id = s.source_id WHERE s.hidden_at IS NULL
   ORDER BY s.jurisdiction, s.source_id, s.body_norm, lower(s.name_original), s.id`;
 /** One register row as exported (Register sheet and CSV): codes as stored, the kind as its label. */
 export function exportRow(r: any): Record<string, unknown> {
@@ -39,7 +41,7 @@ export function exportRow(r: any): Record<string, unknown> {
 }
 
 async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<{ data: Buffer; rows: number }> {
-  const rows = (await db.query<any>(REGISTER_SQL)).rows;
+  const rows = (await db.query<any>(REGISTER_SQL)).rows.map(withPublicCoding);
   const sources = (await db.query<any>(`SELECT * FROM algo_sources ORDER BY ingested DESC, jurisdiction, name`)).rows;
   const landscape = (await db.query<any>(`SELECT * FROM algo_landscape ORDER BY country, name`)).rows;
   const coverage = (await db.query<any>(`SELECT * FROM algo_coverage ORDER BY country, coalesce(unit, country)`)).rows;
@@ -101,8 +103,9 @@ async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<
   pair('Codebook', 'What each column means and how derived codes were assigned.');
   h2('What it is not (please read)');
   para('It is not a list of all algorithms governments use. It contains only what public bodies have chosen, or been required, to declare. A country with many rows is a country that publishes more, not necessarily one that uses more. Bodies exempt from declaring (for example defence and intelligence) are absent.');
-  para('Text in the "as published" columns is copied from the official source in its original language and has not been translated or edited. Empty cells mean the source does not state it; nothing was guessed.');
-  para('Columns marked "derived" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a "basis" column: source_field (mapped from the source\'s own category), rule (keyword rule on the source text) or not_coded. They have not been checked row by row by a person.');
+  para('Names and descriptions in the "as published" columns are taken from the official source\'s own fields, in their original language; nothing is translated. Where a source describes a system in several fields, they are joined into one description, usually each under a label naming the field; formatting such as HTML tags is removed; descriptions longer than about 4,000 characters are cut, and the cut is marked in the text or in the notes. Empty cells mean the source does not state it; nothing was guessed.');
+  para('Columns marked "derived" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a "basis" column: source_field (mapped from the source\'s own category), rule (keyword rule on the source text) or not_coded; human_confirmed where a person has confirmed the code. They have not been checked row by row by a person.');
+  para('Policy area, what it does and role in decisions are given only where the source states them or a person has confirmed them. A code from a keyword rule alone is not given until a person has checked it: the cell is empty and its basis reads not_checked.');
   para('The same system can appear twice when two official sources list it (for example a city register and a national one). Such rows are flagged in "Possibly the same system as", not removed.');
   para('A system that disappears from its source is kept and marked in "Withdrawn from the source" with the date; it is never deleted.');
   if (terms.licence || terms.citation) h2('Licence and citation');
@@ -186,7 +189,10 @@ export async function ensureWorkbook(db: Db, o: { root?: string; rebuild?: boole
   const root = o.root ?? storageRoot();
   if (!o.rebuild) {
     const f = (await db.query<StoredFile>(`SELECT id::text AS id, snapshot, kind, filename, storage_path, bytes::int AS bytes, sha256, created_at FROM algo_files WHERE kind = 'workbook' AND snapshot = $1 ORDER BY created_at DESC LIMIT 1`, [snap.id])).rows[0];
-    if (f && resolveStored(f.storage_path, root)) return f;
+    // A person's confirmation after the file was written changes what is public: the file is written again.
+    const confirmed = (await db.query<{ at: string | null }>(`SELECT max(greatest(confirmed_at, coalesce(superseded_at, confirmed_at))) AS at FROM algo_coding_confirmations`)).rows[0]?.at;
+    const fresh = !confirmed || !f || new Date(f.created_at).getTime() >= new Date(confirmed).getTime();
+    if (f && fresh && resolveStored(f.storage_path, root)) return f;
   }
   const { data } = await buildWorkbook(db, snap, o.now);
   return storeRegisterFile(db, { relDir: snap.id, filename: workbookName(snap.id), data, kind: 'workbook', snapshot: snap.id }, root);

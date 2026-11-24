@@ -6,6 +6,9 @@
 // but it is not part of the totals or of a list unless the request asks for it (withdrawn=include|only).
 // An entry an admin has HIDDEN (for example after a complaint) is left out of everything here: every statement reads
 // systems through VISIBLE (s.hidden_at IS NULL), and by its id it answers 404.
+// Policy area, function and role in decisions are read from the PUBLIC values (algo_public_coding, alias pc; owner,
+// 24 Nov 2026: a keyword-rule code is not shown until a person checks it): lists, filters, facets, sorting, figures,
+// one system, its history, the changes and the CSV/Excel downloads never carry a withheld keyword-rule value.
 import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import type { Db } from '../db.js';
@@ -17,11 +20,14 @@ import { KINDS, ENUMS, LEVELS, STATUSES, POLICY_AREAS, FUNCTIONS, TECHNOLOGIES, 
 import { guardFormula } from '../algorithms/merge.js';
 import { currentSnapshot } from '../algorithms/store.js';
 import { ensureWorkbook, exportRow, workbookName } from '../algorithms/workbook.js';
+import { NOT_CHECKED, PUBLIC_CHANGE_SQL, PUBLIC_COLS, PUBLIC_JOIN, WITHHELD_FIELDS, publicChangeFields, withPublicCoding } from '../algorithms/public-coding.js';
 import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 import { getSetting } from '../modules/config/store.js';
 
 const PAGE = 25, PAGE_MAX = 100;
 const VISIBLE = 's.hidden_at IS NULL';
+/** The systems with their public coded values (pc.policy_area, pc.function, pc.automation_level and their bases). */
+const SYS = `algo_systems s ${PUBLIC_JOIN}`;
 const LIVE = `s.withdrawn_at IS NULL AND ${VISIBLE}`;
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
 const pct = (n: number, d: number) => (d ? Math.round((1000 * n) / d) / 10 : 0);
@@ -33,14 +39,14 @@ const CODE = /^[a-z_]{2,40}$/;
 
 // ---------------------------------------------------------------- filters of /systems and /export.csv
 /** Request parameter → column. The enum filters take one code or several separated by commas. */
-const ENUM_FILTERS: Record<string, string> = { kind: 's.kind', level: 's.level', status: 's.status', policy_area: 's.policy_area', function: 's.function', technology: 's.technology', role: 's.automation_level',
+const ENUM_FILTERS: Record<string, string> = { kind: 's.kind', level: 's.level', status: 's.status', policy_area: 'pc.policy_area', function: 'pc.function', technology: 's.technology', role: 'pc.automation_level',
   personal_data: 's.personal_data', impact_assessment: 's.impact_assessment' };
 /** The codes each enum filter accepts (those of /meta). Any other value is answered with 400, never with an empty list. */
 export const ENUM_CODES: Record<string, Record<string, unknown>> = { kind: KINDS, level: LEVELS, status: STATUSES, policy_area: POLICY_AREAS, function: FUNCTIONS, technology: TECHNOLOGIES, role: AUTOMATION_LEVELS,
   personal_data: YES_NO, impact_assessment: YES_NO };
 const FACETS: Record<string, { col: string; labels?: Record<string, string> }> = {
-  country: { col: 's.jurisdiction' }, kind: { col: 's.kind' }, level: { col: 's.level', labels: LEVELS }, status: { col: 's.status', labels: STATUSES }, policy_area: { col: 's.policy_area', labels: POLICY_AREAS },
-  function: { col: 's.function', labels: FUNCTIONS }, technology: { col: 's.technology', labels: TECHNOLOGIES }, role: { col: 's.automation_level', labels: AUTOMATION_LEVELS },
+  country: { col: 's.jurisdiction' }, kind: { col: 's.kind' }, level: { col: 's.level', labels: LEVELS }, status: { col: 's.status', labels: STATUSES }, policy_area: { col: 'pc.policy_area', labels: POLICY_AREAS },
+  function: { col: 'pc.function', labels: FUNCTIONS }, technology: { col: 's.technology', labels: TECHNOLOGIES }, role: { col: 'pc.automation_level', labels: AUTOMATION_LEVELS },
   personal_data: { col: 's.personal_data', labels: YES_NO }, impact_assessment: { col: 's.impact_assessment', labels: YES_NO }, source: { col: 's.source_id' },
 };
 /** Replaced by the position of the country code in the list of codes ordered by country name. */
@@ -59,7 +65,7 @@ export const SORTS: Record<string, string> = {
   // Sorting follows what the reader sees: the country NAME (COUNTRY_ORDER, below), the source NAME, and "In use since" as a date
   // (start_sort, migration 037: the leading year or ISO date; anything else is NULL and comes last in both directions).
   name: NAME_KEY, public_body: 's.body_sort', country: COUNTRY_ORDER, status: 's.status', start_date: 's.start_sort', kind: 's.kind', source: 'lower(src.name)', level: 's.level',
-  policy_area: 's.policy_area', function: 's.function', technology: 's.technology', updated: 's.source_updated', retrieved: 's.retrieved_at',
+  policy_area: 'pc.policy_area', function: 'pc.function', technology: 's.technology', updated: 's.source_updated', retrieved: 's.retrieved_at',
 };
 
 /** Shortest query that is also matched inside words (owner decision B14, 24 Nov 2026). */
@@ -122,15 +128,19 @@ function invalid(q: Query): string | null {
 }
 
 // ---------------------------------------------------------------- shapes
-const LIST_COLS = `s.id, s.kind, s.jurisdiction, s.level, s.subnational_unit, s.public_body, s.name_original, s.name_en, s.status, s.start_date, s.policy_area, s.function, s.technology, s.automation_level,
-  s.source_id, src.name AS source_name, s.language, s.withdrawn_at`;
+const LIST_COLS = `s.id, s.kind, s.jurisdiction, s.level, s.subnational_unit, s.public_body, s.name_original, s.name_en, s.status, s.start_date, pc.policy_area, pc.policy_area_basis, pc.function, pc.function_basis,
+  s.technology, pc.automation_level, pc.automation_basis, s.source_id, src.name AS source_name, s.language, s.withdrawn_at`;
 const listItem = (r: any) => ({
   id: r.id, kind: r.kind, country: r.jurisdiction, country_name: countryName(r.jurisdiction), level: r.level, subnational_unit: r.subnational_unit, public_body: r.public_body, name: r.name_original, name_en: r.name_en,
   status: r.status, start_date: r.start_date, policy_area: r.policy_area, function: r.function, technology: r.technology, role: r.automation_level, source_id: r.source_id, source_name: r.source_name, language: r.language,
   withdrawn_at: iso(r.withdrawn_at),
+  // Added 24 Nov 2026: the public basis of the three fields that can be withheld (`not_checked`: a keyword-rule code not yet checked by a person; the code is then null).
+  policy_area_basis: r.policy_area_basis, function_basis: r.function_basis, role_basis: r.automation_basis,
   labels: { kind: kindLabel(r.kind), level: labelOf(LEVELS, r.level), status: labelOf(STATUSES, r.status), policy_area: labelOf(POLICY_AREAS, r.policy_area), function: labelOf(FUNCTIONS, r.function),
     technology: labelOf(TECHNOLOGIES, r.technology), role: labelOf(AUTOMATION_LEVELS, r.automation_level) },
 });
+/** The label of a withheld value in counts (code null). */
+const WITHHELD_LABEL = BASES[NOT_CHECKED]!;
 const coded = (labels: Record<string, string>, rows: { code: string; n: number }[]) => rows.map((r) => ({ code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n }));
 const sourceItem = (s: any) => ({
   id: s.id, name: s.name, owner: s.owner, country: s.jurisdiction, country_name: /^[A-Z]{2}$/.test(s.jurisdiction ?? '') ? countryName(s.jurisdiction) : s.jurisdiction, level: s.level, kind: s.kind, kind_label: kindLabel(s.kind),
@@ -145,28 +155,33 @@ const coverageItem = (r: any) => ({ country: /^[A-Z]{2}$/.test(r.country) ? coun
   legal_mandate: r.legal_mandate, entries: r.entries, notes: r.notes, ...(r.extra ?? {}) });
 const landscapeItem = (r: any) => ({ name: r.name, owner: r.owner, country: r.country, level: r.level, status: r.status, year_started: r.year_started, mandatory_or_voluntary: r.mandatory_or_voluntary,
   legal_or_policy_mandate: r.legal_or_policy_mandate, approx_entries: r.approx_entries, machine_readable: r.machine_readable, licence: r.licence, url: r.url, evidence_url: r.evidence_url, notes: r.notes });
+// A recorded change of policy area, function or role in decisions may hold a keyword-rule value: those fields are left out,
+// and a "changed" record with nothing else is not public (PUBLIC_CHANGE_SQL).
 const CHANGE_SQL = `SELECT ch.id AS change_id, ch.snapshot, ch.change, ch.fields, ch.created_at, s.id, s.name_original, s.public_body, s.jurisdiction, s.kind, s.source_id, src.name AS source_name
-  FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL JOIN algo_sources src ON src.id = s.source_id`;
+  FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL JOIN algo_sources src ON src.id = s.source_id WHERE ${PUBLIC_CHANGE_SQL}`;
 const changeItem = (r: any) => ({ id: r.id, name: r.name_original, public_body: r.public_body, country: r.jurisdiction, country_name: countryName(r.jurisdiction), kind: r.kind, change: r.change, snapshot: r.snapshot,
-  fields: (r.fields ?? []).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })), source_id: r.source_id, source_name: r.source_name, date: iso(r.created_at) });
+  fields: publicChangeFields(r.fields).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })), source_id: r.source_id, source_name: r.source_name, date: iso(r.created_at) });
 
 // ---------------------------------------------------------------- breakdowns shared by the dashboard, a country and a source
 /** `scope` is a WHERE fragment over alias s with its parameters. */
 async function breakdowns(db: Db, scope: string, params: unknown[]) {
   const thisYear = new Date().getUTCFullYear();
   const group = async (col: string) => (await db.query<{ code: string; n: number }>(`SELECT ${col} AS code, count(*)::int AS n FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows;
-  const derived = async (col: string, basis: string, labels: Record<string, string>) => (await db.query<any>(`SELECT ${col} AS code, count(*)::int AS n, count(*) FILTER (WHERE ${basis} = 'source_field')::int AS from_source,
-    count(*) FILTER (WHERE ${basis} = 'rule')::int AS by_rule FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows
-    .map((r) => ({ code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n, from_source: r.from_source, by_rule: r.by_rule }));
+  // Policy area, function and role: public values only (pc). A withheld keyword-rule value is one row with code null,
+  // label "not yet checked", counted apart (`withheld: true`); `by_rule` is then 0 and `by_person` counts confirmations.
+  const derived = async (col: string, basis: string, labels: Record<string, string>) => (await db.query<any>(`SELECT ${col} AS code, count(*)::int AS n, count(*) FILTER (WHERE ${basis} IN ('source_field','extracted'))::int AS from_source,
+    count(*) FILTER (WHERE ${basis} = 'rule')::int AS by_rule, count(*) FILTER (WHERE ${basis} = 'human_confirmed')::int AS by_person FROM ${SYS} WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows
+    .map((r) => (r.code == null ? { code: null, label: WITHHELD_LABEL, n: r.n, from_source: 0, by_rule: 0, by_person: 0, withheld: true }
+      : { code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n, from_source: r.from_source, by_rule: r.by_rule, by_person: r.by_person }));
   const years = (await db.query<{ year: number | null; n: number }>(`SELECT s.start_year AS year, count(*)::int AS n FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 1`, params)).rows;
   return {
     by_kind: (await group('s.kind')).map((r) => ({ code: r.code, label: kindLabel(r.code) ?? r.code, n: r.n })),
     by_level: coded(LEVELS, await group('s.level')),
     by_status: coded(STATUSES, await group('s.status')),
-    by_policy_area: await derived('s.policy_area', 's.policy_area_basis', POLICY_AREAS),
-    by_function: await derived('s.function', 's.function_basis', FUNCTIONS),
+    by_policy_area: await derived('pc.policy_area', 'pc.policy_area_basis', POLICY_AREAS),
+    by_function: await derived('pc.function', 'pc.function_basis', FUNCTIONS),
     by_technology: await derived('s.technology', 's.technology_basis', TECHNOLOGIES),
-    by_role: await derived('s.automation_level', 's.automation_basis', AUTOMATION_LEVELS),
+    by_role: await derived('pc.automation_level', 'pc.automation_basis', AUTOMATION_LEVELS),
     // A start date in the future (a planned system, or a typing error in the source) is kept in the data but not plotted:
     // by_year stops at the current year and `future` counts the rest.
     by_year: years.filter((y) => y.year != null && y.year <= thisYear).map((y) => ({ year: y.year!, n: y.n })),
@@ -193,8 +208,9 @@ const topBodies = async (db: Db, scope: string, params: unknown[], limit: number
 // the wording of the Excel deliverable's "What it is not" section.
 const LIMITS = [
   'It is not a list of all algorithms governments use. It contains only what public bodies have chosen, or been required, to declare. A country with many rows is a country that publishes more, not necessarily one that uses more. Bodies exempt from declaring (for example defence and intelligence) are absent.',
-  'Text in the "as published" fields is copied from the official source in its original language and has not been translated or edited. An empty field means the source does not state it; nothing was guessed.',
-  'Fields marked "derived" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a "basis": source_field (mapped from the source\'s own category), rule (keyword rule on the source text) or not_coded. They have not been checked row by row by a person.',
+  // Owner, 24 Nov 2026 ("make it exact"): what is done to the source's text, stated exactly (was "has not been translated or edited").
+  'Names and descriptions in the "as published" fields are taken from the official source\'s own fields, in their original language; nothing is translated. Where a source describes a system in several fields, they are joined into one description, usually each under a label naming the field; formatting such as HTML tags is removed; descriptions longer than about 4,000 characters are cut, and the cut is marked in the text or in the notes. An empty field means the source does not state it; nothing was guessed.',
+  'Fields marked "derived" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a "basis": source_field (mapped from the source\'s own category), rule (keyword rule on the source text) or not_coded. They have not been checked row by row by a person. Policy area, what it does and role in decisions are published only where the source states them (source_field) or a person has confirmed them (human_confirmed); a code from a keyword rule alone is not published until a person has checked it (the field is empty and its basis is not_checked).',
   'The same system can appear twice when two sources list it (for example a city register and a national one). Such rows are flagged as possibly the same system, not removed.',
   'Risk and impact labels are each source\'s own wording. Labels from different sources are not comparable.',
   'Sources without an automatic monthly download are carried forward as they were last retrieved; each source shows its retrieval date.',
@@ -299,17 +315,18 @@ export function algorithmRoutes(deps: Deps) {
     const official = async (d: string) => `${KIND_ORDER} ${d} NULLS LAST, ${await byCountryName()}, ${NAME_KEY}, s.id`;
     const order = sort === 'official' ? await official(dir) : sort ? `${SORTS[sort] === COUNTRY_ORDER ? await byCountryName() : SORTS[sort]} ${dir} NULLS LAST, ${NAME_KEY}, s.id`
       : b.ts ? `${rank} DESC, ${NAME_KEY}, s.id` : await official(dir);
-    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems s WHERE ${b.where}`, b.params)).rows[0]!.n;
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${SYS} WHERE ${b.where}`, b.params)).rows[0]!.n;
     // A page beyond the last one is answered with the last page (the totals stay right), never with an empty list at an impossible offset.
     const page = Math.min(Math.max(1, Number(q.page) || 1), Math.max(1, Math.ceil(total / pageSize)));
-    const items = (await db.query<any>(`SELECT ${LIST_COLS} FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, listParams)).rows;
+    const items = (await db.query<any>(`SELECT ${LIST_COLS} FROM ${SYS} JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, listParams)).rows;
     const facets: Record<string, { code: string; label: string; n: number }[]> = {};
     if (q.facets !== '0') {
       const names = new Map((await db.query<{ id: string; name: string }>(`SELECT id, name FROM algo_sources WHERE ingested`)).rows.map((r) => [r.id, r.name]));
       for (const [name, f] of Object.entries(FACETS)) {
         const fb = build(q, name);
-        const rows = (await db.query<{ code: string; n: number }>(`SELECT ${f.col} AS code, count(*)::int AS n FROM algo_systems s WHERE ${fb.where} GROUP BY 1 ORDER BY 2 DESC, 1`, fb.params)).rows;
-        facets[name] = rows.map((r) => ({ code: r.code, n: r.n, label: name === 'country' ? countryName(r.code) : name === 'kind' ? kindLabel(r.code) ?? r.code : name === 'source' ? names.get(r.code) ?? r.code : labelOf(f.labels!, r.code) ?? r.code }));
+        const rows = (await db.query<{ code: string; n: number }>(`SELECT ${f.col} AS code, count(*)::int AS n FROM ${SYS} WHERE ${fb.where} GROUP BY 1 ORDER BY 2 DESC, 1`, fb.params)).rows;
+        // A withheld keyword-rule value counts under code null ("not yet checked"); it cannot be chosen as a filter.
+        facets[name] = rows.map((r) => ({ code: r.code, n: r.n, label: r.code == null ? WITHHELD_LABEL : name === 'country' ? countryName(r.code) : name === 'kind' ? kindLabel(r.code) ?? r.code : name === 'source' ? names.get(r.code) ?? r.code : labelOf(f.labels!, r.code) ?? r.code }));
       }
     }
     cache(c);
@@ -319,16 +336,19 @@ export function algorithmRoutes(deps: Deps) {
   app.get('/systems/:id', async (c) => {
     const id = c.req.param('id').toUpperCase();
     if (!/^AR-[0-9A-F]{6,16}$/.test(id)) return c.json({ error: 'not_found' }, 404);
-    const r = (await db.query<any>(`SELECT s.*, src.name AS source_name, src.owner AS source_owner, src.licence AS source_licence, src.url AS source_url, src.refresh_mode, src.last_refreshed, src.last_refresh_status
-      FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE s.id = $1 AND ${VISIBLE}`, [id])).rows[0];
-    if (!r) return c.json({ error: 'not_found' }, 404);
+    const row = (await db.query<any>(`SELECT s.*, ${PUBLIC_COLS}, src.name AS source_name, src.owner AS source_owner, src.licence AS source_licence, src.url AS source_url, src.refresh_mode, src.last_refreshed, src.last_refresh_status
+      FROM ${SYS} JOIN algo_sources src ON src.id = s.source_id WHERE s.id = $1 AND ${VISIBLE}`, [id])).rows[0];
+    if (!row) return c.json({ error: 'not_found' }, 404);
+    const r = withPublicCoding(row);   // policy area, function, role in decisions: the public values (a keyword-rule code not yet checked → null, basis not_checked)
     const dups = (await db.query<any>(`SELECT s.id, s.name_original, s.public_body, s.kind, s.source_id, src.name AS source_name, s.withdrawn_at FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id
       WHERE (s.id = $2 OR s.possible_duplicate_of = $1) AND ${VISIBLE} ORDER BY s.id`, [id, r.possible_duplicate_of])).rows;
-    const history = (await db.query<any>(`SELECT ch.snapshot, ch.change, ch.fields, ch.created_at FROM algo_changes ch WHERE ch.system_id = $1 ORDER BY ch.id DESC`, [id])).rows;
+    const history = (await db.query<any>(`SELECT ch.snapshot, ch.change, ch.fields, ch.created_at FROM algo_changes ch WHERE ch.system_id = $1 AND ${PUBLIC_CHANGE_SQL} ORDER BY ch.id DESC`, [id])).rows;
     // M2.10, approved by the owner on 24 Nov 2026 (A5.1): the basis in force of each coded field (a current confirmation by a
     // person → human_confirmed). Field, code and basis only — never who confirmed it, when or the note. Behind the switch.
+    // Policy area, function and role in decisions come from the public values (withheld keyword-rule codes stay null, basis not_checked).
     const provenance = (await getSetting<boolean>(db, 'publication.register_provenance_public'))
       ? (await db.query<{ field: string; code: string | null; basis: string | null }>(`SELECT field, code, basis FROM algo_coding_provenance WHERE system_id = $1 ORDER BY field`, [id])).rows
+        .map((p) => { const w = WITHHELD_FIELDS.find(([f]) => f === p.field); return w ? { field: p.field, code: r[w[0]] ?? null, basis: r[w[1]] ?? null } : p; })
       : null;
     c.header('Cache-Control', 'no-cache');
     return c.json({
@@ -342,7 +362,7 @@ export function algorithmRoutes(deps: Deps) {
       source: { id: r.source_id, name: r.source_name, owner: r.source_owner, licence: r.source_licence, url: r.source_url, kind: r.kind, refresh_mode: r.refresh_mode, last_refreshed: iso(r.last_refreshed), last_refresh_status: r.last_refresh_status },
       possible_duplicates: dups.map((d) => ({ id: d.id, name: d.name_original, public_body: d.public_body, kind: d.kind, kind_label: kindLabel(d.kind), source_id: d.source_id, source_name: d.source_name, withdrawn_at: iso(d.withdrawn_at) })),
       first_seen: r.first_seen, last_seen: r.last_seen, withdrawn_at: iso(r.withdrawn_at),
-      history: history.map((h) => ({ snapshot: h.snapshot, change: h.change, date: iso(h.created_at), fields: (h.fields ?? []).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })) })),
+      history: history.map((h) => ({ snapshot: h.snapshot, change: h.change, date: iso(h.created_at), fields: publicChangeFields(h.fields).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })) })),
       ...(provenance ? { coding_provenance: provenance.map((p) => ({ field: p.field, code: p.code ?? null, basis: p.basis ?? 'not_coded' })) } : {}),
     });
   });
@@ -386,9 +406,10 @@ export function algorithmRoutes(deps: Deps) {
     const total = s.n ?? 0;
     const fill = total ? (await db.query<any>(`SELECT ${['description_original', 'start_date', 'developer', 'src_risk_label', 'human_oversight_original', 'legal_basis_original', 'src_category', 'name_en']
       .map((f) => `count(*) FILTER (WHERE s.${f} IS NOT NULL)::int AS ${f}`).join(', ')},
-      ${['status', 'impact_assessment', 'personal_data', 'technology', 'automation_level'].map((f) => `count(*) FILTER (WHERE s.${f} <> 'not_stated')::int AS ${f}`).join(', ')},
-      ${['policy_area', 'function'].map((f) => `count(*) FILTER (WHERE s.${f} <> 'not_coded')::int AS ${f}`).join(', ')} FROM algo_systems s WHERE ${scope}`, params)).rows[0] : {};
-    const changes = (await db.query<any>(`${CHANGE_SQL} WHERE ch.source_id = $1 ORDER BY ch.id DESC LIMIT 20`, [id])).rows.map(changeItem);
+      ${['status', 'impact_assessment', 'personal_data', 'technology'].map((f) => `count(*) FILTER (WHERE s.${f} <> 'not_stated')::int AS ${f}`).join(', ')},
+      count(*) FILTER (WHERE pc.automation_level <> 'not_stated')::int AS automation_level,
+      ${['policy_area', 'function'].map((f) => `count(*) FILTER (WHERE pc.${f} <> 'not_coded')::int AS ${f}`).join(', ')} FROM ${SYS} WHERE ${scope}`, params)).rows[0] : {};
+    const changes = (await db.query<any>(`${CHANGE_SQL} AND ch.source_id = $1 ORDER BY ch.id DESC LIMIT 20`, [id])).rows.map(changeItem);
     cache(c);
     return c.json({ ...sourceItem(s), extra: s.extra ?? {}, ...(total ? await breakdowns(db, scope, params) : {}),
       countries: total ? (await countryRows(scope, params)).map(({ code, name, n }) => ({ code, name, n })) : [],
@@ -424,10 +445,11 @@ export function algorithmRoutes(deps: Deps) {
     if (q.type) { params.push(q.type); where.push(`ch.change = $${params.length}`); }
     if (q.country) { params.push(q.country.toUpperCase()); where.push(`s.jurisdiction = $${params.length}`); }
     const snapshots = (await db.query<any>(`SELECT sn.id, sn.kind, sn.data_as_of, sn.imported_at, count(ch.id) FILTER (WHERE ch.change = 'new')::int AS new, count(ch.id) FILTER (WHERE ch.change = 'changed')::int AS changed,
-      count(ch.id) FILTER (WHERE ch.change = 'withdrawn')::int AS withdrawn FROM algo_snapshots sn LEFT JOIN algo_changes ch ON ch.snapshot = sn.id AND NOT EXISTS (SELECT 1 FROM algo_systems h WHERE h.id = ch.system_id AND h.hidden_at IS NOT NULL) GROUP BY sn.id ORDER BY sn.imported_at DESC, sn.id DESC`)).rows;
-    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL WHERE ${where.join(' AND ')}`, params)).rows[0]!.n;
+      count(ch.id) FILTER (WHERE ch.change = 'withdrawn')::int AS withdrawn FROM algo_snapshots sn LEFT JOIN algo_changes ch ON ch.snapshot = sn.id AND NOT EXISTS (SELECT 1 FROM algo_systems h WHERE h.id = ch.system_id AND h.hidden_at IS NOT NULL)
+        AND ${PUBLIC_CHANGE_SQL} GROUP BY sn.id ORDER BY sn.imported_at DESC, sn.id DESC`)).rows;
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL WHERE ${PUBLIC_CHANGE_SQL} AND ${where.join(' AND ')}`, params)).rows[0]!.n;
     const page = Math.min(Math.max(1, Number(q.page) || 1), Math.max(1, Math.ceil(total / pageSize)));
-    const items = (await db.query<any>(`${CHANGE_SQL} WHERE ${where.join(' AND ')} ORDER BY ch.id DESC LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, params)).rows;
+    const items = (await db.query<any>(`${CHANGE_SQL} AND ${where.join(' AND ')} ORDER BY ch.id DESC LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, params)).rows;
     cache(c);
     return c.json({ snapshots: snapshots.map((s) => ({ id: s.id, kind: s.kind, baseline: s.kind === 'baseline', data_as_of: iso(s.data_as_of), date: iso(s.imported_at), new: s.new, changed: s.changed, withdrawn: s.withdrawn })),
       total, page, pageSize, pages: Math.ceil(total / pageSize), items: items.map(changeItem),
@@ -463,7 +485,7 @@ export function algorithmRoutes(deps: Deps) {
     if (bad) return c.json({ error: 'invalid', field: bad }, 400);
     if (!(await hit(db, deps.cfg.hashSecret, 'algo-export', c.get('clientKey'), 30, 10))) return c.json({ error: 'rate_limited' }, 429);
     const b = build(q);
-    const rows = (await db.query<any>(`SELECT s.*, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY s.jurisdiction, s.source_id, s.body_norm, lower(s.name_original), s.id`, b.params)).rows;
+    const rows = (await db.query<any>(`SELECT s.*, ${PUBLIC_COLS}, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name FROM ${SYS} JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY s.jurisdiction, s.source_id, s.body_norm, lower(s.name_original), s.id`, b.params)).rows.map(withPublicCoding);
     const lines = [EXPORT_COLUMNS.map(([f]) => csvCell(FIELD_LABELS[f] ?? f)).join(',')];
     for (const r of rows) { const x = exportRow(r); lines.push(EXPORT_COLUMNS.map(([f]) => csvCell(x[f])).join(',')); }
     const snap = await currentSnapshot(db);

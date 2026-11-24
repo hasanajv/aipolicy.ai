@@ -11,6 +11,13 @@ starting a milestone. Newest first.
   ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
   `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
 - AI stays off (no "switch AI on" given).
+- **Algorithm Register keyword-rule codes (owner, 24 Nov: "Hide until a person checks").** Role in decisions, policy
+  area and function codes produced by our keyword rules are not shown publicly (site, API, downloads) unless the
+  register itself states the value or a person has confirmed it; they stay in the admin for review. Filters count only
+  shown values.
+- **Register methodology sentence (owner: "Yes, make it exact").** Replace "not translated, shortened or edited" with an
+  exact description of what we do (several source fields joined under our labels; very long texts cut at about 4,000
+  characters; no translation), with a dated Changelog entry.
 - **Home page named cases (owner, 24 Nov: "indeed fix it ... do not change the design just put cases that are
   relevant and 100% accurate").** Correct the 11 home-page case cards per
   reports/HOME-PAGE-CORRECTIONS-PROPOSAL-2026-11-24.md; any card whose current facts cannot be fully confirmed against

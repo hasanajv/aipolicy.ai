@@ -59,7 +59,10 @@ export const TECHNOLOGIES: Labels = {
 export const AUTOMATION_LEVELS: Labels = {
   fully_automated_decision: 'Fully automated', human_decides_with_support: 'A person decides, with support from the system', no_decision_about_individuals: 'No decision about individuals', not_stated: 'Not stated',
 };
-export const BASES: Labels = { source_field: 'Mapped from the source\'s own category', rule: 'Keyword rule on the source text', not_coded: 'Not coded' };
+export const BASES: Labels = { source_field: 'Mapped from the source\'s own category', rule: 'Keyword rule on the source text', not_coded: 'Not coded',
+  extracted: 'Extracted from a structured source field', human_confirmed: 'Confirmed by a person',
+  // Public basis of a withheld value (migration 205): policy area, function and role in decisions from a keyword rule are not shown until a person checks them.
+  not_checked: 'Keyword rule, not yet checked by a person: not shown' };
 export const CHANGE_TYPES: Labels = { new: 'New', changed: 'Changed', withdrawn: 'Withdrawn' };
 const REFRESH_MODES: Labels = { automatic: 'Downloaded again automatically each month', manual: 'Carried forward; updated by hand', none: 'Not in the register' };
 const AUTOMATION_FEASIBILITY: Labels = { high: 'Stable file or API', medium: 'Structured web pages', low: 'PDF or manual' };
@@ -118,6 +121,10 @@ export const EXPORT_COLUMNS: [string, number][] = [
   ['source_record_id', 18], ['entry_url', 46], ['source_updated', 14], ['retrieved_at', 18], ['possible_duplicate_of', 16], ['notes', 36], ['first_seen', 10], ['last_seen', 10], ['withdrawn_at', 14],
 ];
 
+/** What is done to the source's names and descriptions (methodology, codebook, Excel "Read me"; owner, 24 Nov 2026: "make it exact"). */
+export const DESCRIPTION_RULE = 'From the register\'s own fields, in the original language; nothing is translated. Where a register describes a system in several fields, they are joined into one description, usually each under a label naming the field. Formatting such as HTML tags is removed. Descriptions longer than about 4,000 characters are cut; the cut is marked in the text or in the notes.';
+/** Policy area, function and role in decisions from a keyword rule are withheld (owner, 24 Nov 2026; migration 205). */
+export const WITHHELD_RULE = 'A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.';
 /** The codebook, as in the Excel deliverable: column, meaning, kind (source / mapped / derived / provenance / ours). */
 export const CODEBOOK: [string, string, string][] = [
   ['Register ID', 'Our identifier for the row. It is derived from the source and the entry\'s id in that source, so it stays the same from one monthly snapshot to the next.', 'ours'],
@@ -126,14 +133,14 @@ export const CODEBOOK: [string, string, string][] = [
   ['Level of government', 'national, regional, local, supranational, other_public.', 'source'],
   ['Public body', 'The body that uses or owns the system, as the source writes it.', 'source'],
   ['Type of body', 'Filled only where it follows from a source field; otherwise empty.', 'derived'],
-  ['System name / Description', 'Copied from the source, original language, not edited. Descriptions over about 4,000 characters are cut and marked.', 'source'],
+  ['System name / Description', DESCRIPTION_RULE, 'source'],
   ['English name', 'Only where the source itself provides an English version.', 'source'],
   ['Status', 'in_use, in_development, pilot, decommissioned, planned, not_stated; mapped from the source wording shown next to it.', 'mapped'],
   ['In use since / Ended', 'As stated by the source.', 'source'],
-  ['Policy area (derived)', 'One of 19 areas. Basis source_field = mapped from the source\'s own category; rule = keyword rule on the text; not_coded = no rule fired.', 'derived'],
-  ['What it does (derived)', 'Function of the system, by keyword rule on the source text.', 'derived'],
+  ['Policy area (derived)', `One of 19 areas. Basis source_field = mapped from the source\'s own category; human_confirmed = confirmed by a person; not_coded = no rule fired. ${WITHHELD_RULE}`, 'derived'],
+  ['What it does (derived)', `Function of the system, from the source\'s own task label (source_field) or confirmed by a person (human_confirmed). ${WITHHELD_RULE}`, 'derived'],
   ['Technology (derived)', 'rule_based, machine_learning, generative_ai, computer_vision, natural_language_processing, robotic_process_automation, statistical_model, mixed, not_stated.', 'derived'],
-  ['Role in decisions', 'Only from explicit source statements: fully_automated_decision, human_decides_with_support, no_decision_about_individuals, not_stated.', 'derived'],
+  ['Role in decisions', `Only from explicit source statements: fully_automated_decision, human_decides_with_support, no_decision_about_individuals, not_stated. Shown where the source has a field for it (source_field) or a person has confirmed it (human_confirmed). ${WITHHELD_RULE}`, 'derived'],
   ['Risk / impact label', 'The source\'s own classification, verbatim (for example a Canadian impact level or a US "rights-impacting" flag). Labels from different sources are not comparable.', 'source'],
   ['Impact assessment / Personal data', 'yes or no only where the source has an explicit field; otherwise not_stated.', 'source'],
   ['Human oversight / Legal basis', 'The source\'s own text.', 'source'],
