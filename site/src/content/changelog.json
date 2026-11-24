@@ -1,6 +1,28 @@
 {
   "entries": [
     {
+      "version": "v1.14.8",
+      "date": "2026-11-24",
+      "tag": "home · corrections",
+      "title": "Home page case studies checked against their sources; three cases replaced",
+      "desc": "A source check of the eleven named case studies on the home page found statements that their cited sources do not support, statements that were out of date, and allegations written as facts. Every sentence of every card was checked again on 24 November 2026 against a source that could be opened that day. Eight cards are corrected; three are replaced by fully sourced cases from the AI Incident Map, because their current status could not be confirmed. Each card now states only what its cited sources say and gives pending and settled cases as allegations, with the position of the organisation concerned where it is known. Corrected on the owner's approval of 24 November 2026. The standing note above the cases is unchanged.",
+      "bullets": [
+        "Replaced: Meta AI-assisted layoff lawsuit. The outcome of the preliminary-injunction hearing of 24 August 2026 could not be confirmed on the docket or in a credible source, so the card's status could not be verified. New card: EEOC v. iTutorGroup, the US agency's suit alleging tutor-application software automatically rejected older applicants, settled in 2023 for $365,000.",
+        "Replaced: Workday hiring-algorithm case. A reported Workday motion of November 2026 to decertify the collective could not be confirmed on the docket or in an openable credible source, so the card's status could not be verified. New card: the 2018 decision of Finland's National Non-Discrimination and Equality Tribunal finding multiple discrimination in a credit company's statistical scoring (final).",
+        "Replaced: AMS Austria. The card said the data protection authority had halted the jobseeker algorithm; the courts annulled that ban, finally in September 2025, and the rulings themselves could not be opened. New card: the Dutch SyRI welfare-fraud risk-profiling system, struck down by The Hague District Court on 5 February 2020 (not appealed).",
+        "Dutch childcare benefits: \"roughly 26,000 families\" and \"children placed in care as a consequence\" were removed; neither is in the cited sources. The finding that nationality was used unlawfully and in a discriminatory way is now credited to the Dutch data protection authority, which fined the tax authority €2.75 million, not to parliament. The government's figure is added: over 44,000 people recognised as affected (September 2026).",
+        "SafeRent: the case was settled without any admission, so the claims are now given as allegations. The amount is corrected to \"up to $2.275M\", the plaintiff's name is removed and SafeRent's position is added.",
+        "UnitedHealth nH Predict: \"a reported 90% error rate\" is now given as the complaint's figure (over 90% of claim denials reversed on appeal). Added: the February 2025 ruling that dismissed most claims and let the contract claims proceed, the status (still in pre-trial discovery in November 2026) and UnitedHealth's position. \"Congressional inquiries\" was removed (no source).",
+        "UK DWP: \"benefits paused before bias was assessed\" and \"renewed parliamentary scrutiny\" were removed (not in the cited sources). \"Hurt first, fix later\" is now credited to campaigners, and DWP's July 2026 assessment and its position are added.",
+        "Detroit: \"despite an obvious alibi\" was removed (not in the cited sources). The settlement is now described correctly: it sets rules for evidence before an arrest warrant is sought, not before charges. The title no longer names the man; case names that name private individuals were also removed from the source lines.",
+        "Denmark: \"Amnesty International found … created systemic barriers\" is now \"Amnesty International reported … risk discriminating against\", Amnesty's own wording; the card says these are an NGO's findings and adds the authority's position.",
+        "Optum: \"roughly 200 million people per year\" was removed (the study says \"millions of patients\"). The New York regulators' letter and UnitedHealth's response are added.",
+        "COMPAS: the unsourced sentence about regulators was removed. Added: the developer's dispute of the analysis and the Wisconsin Supreme Court's 2016 ruling on the use of COMPAS at sentencing.",
+        "The sector counts under \"Priority sectors\" follow the new cards: Hiring & HR now has one case, Credit & Insurance one.",
+        "Source lines now name the documents the cards rest on. The evidence trail, with the supporting passage for each sentence, is kept in the internal report of 24 November 2026."
+      ]
+    },
+    {
       "version": "v1.14.7",
       "date": "2026-11-24",
       "tag": "databases · algorithm register · search",

@@ -1,92 +1,92 @@
 {
   "cases": [
     {
-      "place": "United States · 2026",
+      "place": "United States · 2022–2023",
       "year": "",
-      "title": "Meta AI-assisted layoff selection lawsuit",
-      "teaser": "Twenty-six current and former Meta employees allege the company used a \"constellation\" of internal AI systems that disproportionately selected workers with disabilities or on protected leave for its May 2026 layoffs.",
-      "detail": "Filed in federal court in Oakland, California, the complaint says the selection systems weighed productivity metrics, activity monitoring and AI token usage — scores that, by design, cannot be accumulated by an employee on protected medical or family leave or whose output is reduced by a disability. Plaintiffs allege violations of the ADA, FMLA and Pregnancy Discrimination Act, plus failure to bias-test the systems under recently adopted California and New York City rules. Reported as the first major challenge to AI-assisted reduction-in-force decisions. The allegations are untested: no court has ruled, and Meta disputes the claims.",
-      "source": "Does 1–26 v. Meta Platforms, Inc., N.D. Cal., filed 13 July 2026; Reuters, CBS News, Courthouse News"
+      "title": "EEOC v. iTutorGroup age-screening settlement",
+      "teaser": "The US EEOC alleged that iTutorGroup programmed its tutor application software to automatically reject women aged 55 or older and men aged 60 or older; the company agreed to pay $365,000 to settle.",
+      "detail": "According to the EEOC’s lawsuit, more than 200 qualified US-based applicants were rejected because of their age, in breach of the Age Discrimination in Employment Act. The 2023 decree settling the suit provides $365,000 for applicants who were automatically rejected, training, a new anti-discrimination policy and injunctions against discriminatory hiring and against requesting applicants’ birth dates, with EEOC monitoring for at least five years. The claims are the EEOC’s allegations, resolved by settlement.",
+      "source": "EEOC v. iTutorGroup, E.D.N.Y., No. 1:22-cv-02565; EEOC (Sept 2023)"
     },
     {
-      "place": "United States · 2025",
+      "place": "Finland · 2018",
       "year": "",
-      "title": "Mobley v. Workday hiring-algorithm bias case",
-      "teaser": "A federal court allowed a nationwide collective action to proceed against Workday, alleging its AI-powered applicant-screening tools disproportionately reject older job applicants.",
-      "detail": "Plaintiff Derek Mobley claims Workday’s algorithmic screening tools, used by thousands of employers, systematically filter out candidates over 40 — potentially affecting hundreds of millions of applications. In 2025 a federal judge conditionally certified a nationwide collective under the Age Discrimination in Employment Act, allowing similarly situated applicants to join the case.",
-      "source": "N.D. Cal., Mobley v. Workday, Inc.; court order (2025)"
+      "title": "Finnish credit-scoring discrimination ruling",
+      "teaser": "A Finnish tribunal found a credit company discriminated against a loan applicant by refusing credit on a statistical score based on factors including gender, first language, age and place of residence.",
+      "detail": "The applicant was refused credit for building supplies bought online in July 2015. The tribunal found the company used statistical data about other people and ignored the applicant’s own credit behaviour and creditworthiness, without an individual assessment, and that this was multiple discrimination. It prohibited the company from repeating the practice, enforced by a conditional fine of €100,000. The company had argued that it did not discriminate and that statistical assessment methods are accepted. The tribunal lists the decision as final.",
+      "source": "National Non-Discrimination and Equality Tribunal of Finland, decision of 2018 (reg. no. xx16/2017)"
     },
     {
-      "place": "United States · 2025",
+      "place": "United States · 2023–2026",
       "year": "",
       "title": "UnitedHealth \"nH Predict\" AI care-denial lawsuit",
-      "teaser": "Families of deceased Medicare Advantage patients allege UnitedHealth used an AI model with a reported 90% error rate to wrongfully cut off post-acute care.",
-      "detail": "The suit alleges UnitedHealth and NaviHealth used the nH Predict algorithm to override physicians’ recommendations and terminate rehabilitation and nursing-home coverage for elderly patients, knowing the tool’s predictions were frequently overturned on appeal. Litigation and regulatory scrutiny continued through 2025 amid broader congressional inquiries into AI use in coverage denials.",
-      "source": "Estate of Lokken v. UnitedHealth Group; STAT News investigation"
+      "teaser": "Families of deceased Medicare Advantage patients allege UnitedHealth used an algorithm to wrongfully cut off post-acute care; the complaint says over 90% of claim denials are reversed on appeal.",
+      "detail": "The suit alleges UnitedHealth and naviHealth used nH Predict in place of physicians to make coverage decisions on post-acute care, such as rehabilitation in nursing homes, knowing of its inaccuracies. In February 2025 the court dismissed most claims as preempted by the Medicare Act, letting the contract-based claims proceed; in November 2026 the case was still in pre-trial discovery. The allegations are unproven. UnitedHealth says the tool is used as a guide, not to make coverage determinations, and that the lawsuit has no merit.",
+      "source": "UnitedHealth nH Predict class action, D. Minn., No. 23-cv-3514; court orders (2025, 2026); STAT News (2023)"
     },
     {
-      "place": "United Kingdom · 2024",
+      "place": "United Kingdom · 2024–2026",
       "year": "",
       "title": "UK DWP universal-credit fraud detection",
-      "teaser": "An internal fairness analysis disclosed via FOI revealed the DWP’s machine-learning system showed \"statistically significant\" disparities by age, disability, marital status and nationality.",
-      "detail": "Critics labeled the approach \"hurt first, fix later\": claimants were investigated and benefits paused before bias was assessed. DWP’s own internal documentation acknowledged statistically significant disparities, prompting renewed parliamentary scrutiny.",
-      "source": "The Guardian; DWP internal fairness analysis (2024)"
+      "teaser": "An internal fairness analysis released under freedom-of-information law found a statistically significant outcome disparity by age, disability, marital status and nationality in the DWP’s machine-learning fraud model.",
+      "detail": "The model refers requests for universal-credit advances that it predicts as high risk for human review. Campaigners accused the government of a \"hurt first, fix later\" policy. In its July 2026 assessment DWP found non-UK nationals more likely to be referred, but equally likely to have the advance rejected after referral; it has retrained the model, which needs further testing before going live, and sees only minimal concerns about unfair treatment. DWP says a caseworker always makes the decision.",
+      "source": "The Guardian (6 Dec 2024); DWP effectiveness assessment of the UC advances model (9 July 2026)"
     },
     {
       "place": "United States · 2024",
       "year": "",
       "title": "SafeRent tenant-screening settlement",
-      "teaser": "A US tenant-screening AI agreed to pay over $2.2M after Black and Hispanic voucher holders were denied housing despite years of on-time rent payments.",
-      "detail": "Lead plaintiff Mary Louis, a Black voucher holder with 16 years of on-time rent, was rejected by SafeRent’s score. The algorithm overweighted credit scores and ignored the value of housing vouchers, disproportionately harming Black and Hispanic applicants. The settlement rolled back parts of the screening product.",
-      "source": "Louis v. SafeRent settlement (Nov 2024)"
+      "teaser": "A US tenant-screening company agreed to pay up to $2.275M to settle a class action alleging its score unfairly disadvantaged Black and Hispanic rental applicants who use housing vouchers.",
+      "detail": "The suit alleged the score relied too much on credit information and did not take into account the benefits of housing vouchers; the lead plaintiff had sent references showing 16 years of early or on-time rent. Under the settlement, given final approval in November 2024, SafeRent will for at least five years not issue approve or decline recommendations for voucher holders unless civil rights experts have validated the model for fairness. SafeRent denied wrongdoing and says its scores comply with all applicable laws.",
+      "source": "SafeRent class action, D. Mass., No. 1:22-cv-10800; settlement agreement and approval order (2024); AP (Nov 2024)"
     },
     {
       "place": "Denmark · 2024",
       "year": "",
       "title": "Denmark’s automated welfare system",
-      "teaser": "Amnesty International found Denmark’s welfare-fraud detection algorithms created systemic barriers for people with disabilities, low-income households, migrants and people in non-traditional family structures.",
-      "detail": "Udbetaling Danmark and ATP run a sprawling network of fraud-prediction models that flag claimants for invasive investigations. Amnesty concluded the system amounts to mass surveillance and risks violating the rights to social security, privacy and non-discrimination under EU law.",
+      "teaser": "Amnesty International reported that Denmark’s welfare-fraud detection algorithms risk discriminating against people with disabilities, low-income individuals, migrants, refugees and marginalised racial groups.",
+      "detail": "Udbetaling Danmark and ATP use a system of up to 60 algorithmic models to flag people for benefit-fraud investigations; Amnesty obtained partial access to four. It concluded the system fuels mass surveillance and functions as a social-scoring system that the EU AI Act should ban. These are an NGO’s findings, not a court’s or regulator’s. UDK says its data collection is legally grounded and rejects the social-scoring assessment.",
       "source": "Amnesty International, \"Coded Injustice\" (Nov 2024)"
     },
     {
-      "place": "United States · 2020",
+      "place": "United States · 2020–2024",
       "year": "",
-      "title": "Robert Williams wrongful arrest (Detroit)",
-      "teaser": "A Black man was wrongfully arrested in front of his family after Detroit police relied on a false facial-recognition match — one of the first publicly confirmed wrongful arrests caused by the technology.",
-      "detail": "Williams was held nearly 30 hours despite an obvious alibi. The case became a landmark for civil-liberties groups: Detroit later settled, agreed to restrict its use of facial recognition as the sole basis for arrest, and required corroborating evidence before charges.",
-      "source": "ACLU; New York Times (2020); Detroit settlement (2024)"
+      "title": "Detroit arrest after a facial-recognition match",
+      "teaser": "A Black man was arrested outside his home, in front of his family, after Detroit police relied on a facial-recognition match — the first publicly reported wrongful arrest from a false match, according to the ACLU.",
+      "detail": "He was detained for thirty hours; the charges were later dropped. Under a June 2024 settlement Detroit agreed to pay $300,000, and a facial-recognition lead, even combined with a line-up identification, may never be a sufficient basis for seeking an arrest warrant. Police must also train officers and audit all cases since 2017 in which the technology was used to obtain an arrest warrant; the federal court can enforce the agreement for four years. Detroit police said in 2024 that a match can only be used as a tip to further an investigation.",
+      "source": "ACLU case page and settlement summary (June 2024); AP (June 2024); Michigan Public (June 2024)"
     },
     {
-      "place": "Netherlands · 2019–2021",
+      "place": "Netherlands · 2020–2026",
       "year": "",
       "title": "Dutch childcare benefits scandal",
-      "teaser": "A tax-authority risk-scoring system wrongly accused tens of thousands of families — disproportionately of dual nationality — of welfare fraud, ultimately bringing down the Rutte III government.",
-      "detail": "Roughly 26,000 families were falsely flagged as fraudsters; many were forced to repay tens of thousands of euros and lost their homes, and parliamentary investigations found that hundreds of families were broken apart, with children placed in care as a consequence of wrongful fraud designations. The Dutch parliament concluded that the tax authority’s algorithmic risk model used nationality and dual-citizenship as risk indicators, in violation of anti-discrimination law.",
-      "source": "Dutch Parliamentary inquiry; Amnesty International (2021)"
+      "teaser": "A risk-selection system that used nationality was part of a scandal in which the Dutch tax authority falsely accused tens of thousands of parents of childcare-benefit fraud, bringing down the government in 2021.",
+      "detail": "A parliamentary inquiry concluded in December 2020 that fundamental principles of the rule of law had been violated. The data protection authority found the tax authority had processed applicants’ (dual) nationality unlawfully and in a discriminatory way, including as an indicator in a system that automatically marked applications as high-risk, and fined it €2.75 million in December 2021. By September 2026 the government had recognised over 44,000 people as affected.",
+      "source": "Dutch parliamentary inquiry (2020); Dutch Data Protection Authority (2021); Dutch government (2021, 2026); Amnesty International (2021)"
     },
     {
-      "place": "Austria · 2019–2020",
+      "place": "Netherlands · 2020",
       "year": "",
-      "title": "AMS Austria jobseeker algorithm",
-      "teaser": "Austria’s public employment service (AMS) scored jobseekers’ labour-market prospects, systematically downgrading women, carers and migrants — halted by the Austrian data protection authority.",
-      "detail": "The AMS Algorithm classified jobseekers into A/B/C groups that determined access to training budgets. Women, people with care responsibilities, migrants and people with disabilities received automatic deductions, channelling them into the lowest-support group. The Austrian DPA suspended the system in 2020.",
-      "source": "Algorithm Watch; Austrian DPA decision (2020)"
+      "title": "SyRI welfare-fraud risk profiling (Netherlands)",
+      "teaser": "A Dutch court struck down SyRI, a government system that linked personal data held by public bodies to flag people for possible benefit and tax fraud, because its use was insufficiently transparent and verifiable.",
+      "detail": "SyRI applied a risk model of predetermined indicators to linked data from public bodies to generate risk reports on possible benefit, tax or labour-law fraud. On 5 February 2020 The Hague District Court held that the legislation did not strike a fair balance under Article 8 of the European Convention on Human Rights, noting that use of the risk model carries the risk of discriminatory effects, and declared it to have no binding effect. The State decided not to appeal.",
+      "source": "The Hague District Court, ECLI:NL:RBDHA:2020:1878 (5 Feb 2020); PONT Zorg&Sociaal (2020)"
     },
     {
       "place": "United States · 2019",
       "year": "",
       "title": "Optum / UnitedHealth risk-scoring",
-      "teaser": "A Science study found a widely deployed healthcare risk-scoring tool systematically underscored equally sick Black patients, because it predicted future spending as a proxy for medical need.",
-      "detail": "Researchers led by Ziad Obermeyer showed that at any given risk score, Black patients were significantly sicker than white patients. Remedying the bias would raise the share of Black patients flagged for extra care from 17.7% to 46.5%. Similar tools were estimated to affect roughly 200 million people per year.",
-      "source": "Obermeyer et al., Science (2019)"
+      "teaser": "A Science study found that at a given risk score from a widely used healthcare algorithm, Black patients were considerably sicker than White patients, because it predicted costs rather than illness.",
+      "detail": "Researchers led by Ziad Obermeyer estimated that remedying the disparity would raise the share of Black patients receiving additional help from 17.7% to 46.5%. New York regulators identified the tool as Optum’s Impact Pro and asked UnitedHealth Group to show it was not racially discriminatory or stop using it; UnitedHealth said the model was highly predictive of cost, which is what it was designed to do.",
+      "source": "Obermeyer et al., Science (2019); New York DFS/DOH letter to UnitedHealth Group (Oct 2019)"
     },
     {
       "place": "United States · 2016",
       "year": "",
       "title": "COMPAS and criminal risk scoring",
-      "teaser": "A ProPublica investigation found the COMPAS recidivism algorithm — used in US pre-trial and sentencing decisions — was nearly twice as likely to falsely flag Black defendants as high-risk.",
-      "detail": "The findings sparked global debate over algorithmic fairness in criminal justice, influenced later research on disparate error rates, and became a reference case for regulators drafting rules on high-risk AI in public-sector decision-making.",
-      "source": "ProPublica, \"Machine Bias\" (2016)"
+      "teaser": "A ProPublica investigation found the COMPAS recidivism algorithm — used in US pre-trial and sentencing decisions — wrongly labelled Black defendants as future criminals at almost twice the rate of white defendants.",
+      "detail": "ProPublica analysed the risk scores of more than 7,000 people arrested in Broward County, Florida. The developer, Northpointe, disputed the analysis, saying the tool is equally fair to Black and white defendants. In 2016 the Wisconsin Supreme Court held that considering a COMPAS assessment at sentencing does not violate due process if used properly, with stated limitations and cautions.",
+      "source": "ProPublica, \"Machine Bias\" and technical response (2016); Wisconsin Supreme Court, 2016 WI 68"
     }
   ],
   "arms": [
@@ -313,8 +313,8 @@
     }
   ],
   "sectorCaseCounts": [
-    2,
-    0,
+    1,
+    1,
     2,
     2,
     0,

@@ -155,7 +155,10 @@ describe('M6.7 typed settings', () => {
     const list = await adm.call('GET', '/config');
     expect(list.status).toBe(200);
     expect(list.body.settings.map((s: any) => s.key)).toEqual(SETTINGS.map((s) => s.key));
-    expect(list.body.settings.every((s: any) => s.isDefault)).toBe(true);
+    // Every setting is at its default, except the four publication switches migration 200 wrote (owner approval 24 Nov 2026, A5.1).
+    const M200 = ['publication.public_verification_dimensions', 'publication.legal_status_brief_public', 'publication.incident_brief_fields_public', 'publication.register_provenance_public'];
+    expect(list.body.settings.filter((s: any) => !s.isDefault).map((s: any) => s.key).sort()).toEqual([...M200].sort());
+    expect(list.body.settings.filter((s: any) => M200.includes(s.key)).every((s: any) => s.value === true && s.updatedBy === 'migration 200')).toBe(true);
     expect(list.body.ai.paused).toBe(true);   // read-only; AI stays paused
     const batch = list.body.settings.find((s: any) => s.key === 'publication.batch_max_low_risk');
     expect(batch).toMatchObject({ value: 25, canEdit: true, editBy: 'admin' });

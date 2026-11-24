@@ -4,6 +4,7 @@
 // (M1.8); idempotence, supersede on change, rows dropped when a record is unpublished; reconciliation; the existing
 // tables and labels unchanged; the admin panel and its roles; no public route exposes the dimensions.
 import crypto from 'node:crypto';
+import { setSetting } from '../src/modules/config/store.js';
 import { describe, it, expect } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import { syncEvidence } from '../src/modules/evidence/sync.js';
@@ -179,9 +180,14 @@ describe('verification dimensions: the derivation job', () => {
     expect((await advisor('GET', `/incidents/record-info/im_cases/IM-AAAAAA`)).status).toBe(403);
     expect((await analyst('GET', `/incidents/record-info/im_cases/IM-AAAAAA`)).status).toBe(200);
     expect((await editor('GET', `/intel/record-info/im_cases/IM-AAAAAA`)).status).toBe(404);   // a type outside the hub area is not served there
-    // The public record page is unchanged: no dimension, no basis.
+    // The public record: since the owner's approval of 24 Nov 2026 (A5.1, switch on by migration 200) the dimensions are
+    // public as codes only — never the internal basis; with the switch off, none at all.
     const pub = await (await ctx.app.request(`/v1/intel/records/${law}`)).text();
-    expect(pub).not.toMatch(/source_accessibility|claim_support|bulk_published_no_individual_review|ev_verification/);
+    expect(pub).not.toMatch(/ev_verification|"basis"\s*:\s*\{/);
+    expect(JSON.parse(pub).verification_dimensions.every((d: any) => Object.keys(d).sort().join() === 'dimension,value')).toBe(true);
     expect(JSON.parse(pub).record.published_from_snapshot).toBe(true);
+    await setSetting(ctx.db, 'publication.public_verification_dimensions', false, { id: null, name: 'test' }, 'test');
+    const off = await (await ctx.app.request(`/v1/intel/records/${law}`)).text();
+    expect(off).not.toMatch(/source_accessibility|claim_support|bulk_published_no_individual_review|ev_verification/);
   });
 });
