@@ -13,7 +13,8 @@
 //      or one filter does not open another, and it dies with the account.
 //
 // Every download that is served is recorded in reader_downloads (migration 039): reader, database, format, filters,
-// time. No IP address. Tickets and tokens are never logged.
+// time. No IP address. Tickets and tokens are never logged. Formats: csv, json, xlsx and, since migration 215, r (the
+// "Download for R" ZIP: data, labelled base-R script, codebook, README, checksums; modules/publishing/r-package.ts).
 import crypto from 'node:crypto';
 import type { Context, MiddlewareHandler } from 'hono';
 import type { Deps, Env } from '../app.js';
@@ -43,24 +44,33 @@ export async function findReader(deps: Pick<Deps, 'db' | 'cfg'>, authorization: 
 }
 
 // ------------------------------------------------------------------ the gated files
-type Format = 'csv' | 'json' | 'xlsx';
-type Download = { database: 'intel' | 'algorithms' | 'incidents' | 'enforcement' | 'governance-implementation'; format: Format | ((q: URLSearchParams) => Format) };
+type Format = 'csv' | 'json' | 'xlsx' | 'r';
+type Download = { database: 'intel' | 'algorithms' | 'incidents' | 'enforcement' | 'governance-implementation' | 'bias-registry'; format: Format | ((q: URLSearchParams) => Format) };
 /** Every bulk download of the public API. A path that is not listed here is not gated and cannot get a ticket. */
 export const DOWNLOADS: Record<string, Download> = {
   '/v1/intel/export.csv': { database: 'intel', format: 'csv' },
   '/v1/intel/export.json': { database: 'intel', format: 'json' },
+  '/v1/intel/export.r.zip': { database: 'intel', format: 'r' },
+  '/v1/intel/institutions/export.json': { database: 'intel', format: 'json' },
   '/v1/intel/dataset/download': { database: 'intel', format: (q) => (q.get('format') === 'csv' ? 'csv' : 'xlsx') },
   '/v1/algorithms/export.csv': { database: 'algorithms', format: 'csv' },
+  '/v1/algorithms/export.json': { database: 'algorithms', format: 'json' },
+  '/v1/algorithms/export.r.zip': { database: 'algorithms', format: 'r' },
   '/v1/algorithms/dataset': { database: 'algorithms', format: 'xlsx' },
   '/v1/incidents/export.csv': { database: 'incidents', format: 'csv' },
+  '/v1/incidents/export.json': { database: 'incidents', format: 'json' },
+  '/v1/incidents/export.r.zip': { database: 'incidents', format: 'r' },
   '/v1/incidents/dataset': { database: 'incidents', format: 'xlsx' },
   // Observatories on the shared scaffold (M3.0): reader_downloads.database is the dataset id (migration 066).
-  ...Object.fromEntries(OBSERVATORY_DEFS.flatMap((d) => [[`${d.apiPath}/export.csv`, { database: d.dataset as 'enforcement', format: 'csv' as const }], [`${d.apiPath}/export.xlsx`, { database: d.dataset as 'enforcement', format: 'xlsx' as const }],
-    [`${d.apiPath}/export.json`, { database: d.dataset as 'enforcement', format: 'json' as const }]])),
+  ...Object.fromEntries(OBSERVATORY_DEFS.flatMap((d) => (['csv', 'xlsx', 'json', 'r.zip'] as const).map((f) =>
+    [`${d.apiPath}/export.${f}`, { database: d.dataset as 'enforcement', format: f === 'r.zip' ? 'r' as const : f }]))),
   // The AI Governance Implementation Observatory (not on the scaffold; migration 146): its codebook and its confirmed
-  // observations, each as CSV, Excel and JSON.
-  ...Object.fromEntries((['codebook', 'observations'] as const).flatMap((t) => (['csv', 'xlsx', 'json'] as const).map((f) =>
-    [`/v1/governance-implementation/${t}.${f}`, { database: 'governance-implementation' as const, format: f }]))),
+  // observations, each as CSV, Excel, JSON and R.
+  ...Object.fromEntries((['codebook', 'observations'] as const).flatMap((t) => (['csv', 'xlsx', 'json', 'r.zip'] as const).map((f) =>
+    [`/v1/governance-implementation/${t}.${f}`, { database: 'governance-implementation' as const, format: f === 'r.zip' ? 'r' as const : f }]))),
+  // The Bias Registry: only its published aggregate tables (the same figures as /v1/registry/stats, never a report),
+  // and only once the publication threshold is reached (migration 215).
+  ...Object.fromEntries((['csv', 'xlsx', 'json', 'r.zip'] as const).map((f) => [`/v1/registry/aggregates.${f}`, { database: 'bias-registry' as const, format: f === 'r.zip' ? 'r' as const : f }])),
 };
 
 export const TICKET_SECONDS = 120;

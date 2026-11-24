@@ -36,7 +36,8 @@ describe('M4.7 AI task registry', () => {
     clearAiTaskCache(); clearAiControlCache();
     const tasks = await readAiTasks(db, true);
     expect(tasks.length).toBeGreaterThanOrEqual(17);
-    for (const t of tasks) expect([t.enabled, t.openai_model, t.max_output_tokens, t.daily_usd, t.monthly_usd, t.max_calls_per_day]).toEqual([true, null, null, null, null, null]);
+    // ask_aipolicy (migration 221, "Ask aipolicy" AI answering mode) is the one task seeded switched off; no task has a limit.
+    for (const t of tasks) expect([t.enabled, t.openai_model, t.max_output_tokens, t.daily_usd, t.monthly_usd, t.max_calls_per_day], t.task).toEqual([t.task !== 'ask_aipolicy', null, null, null, null, null]);
     // prefix matching at a dot only
     expect(taskFor(tasks, 'intel.embed.records')?.task).toBe('intel.embed');
     expect(taskFor(tasks, 'intel.embedding')).toBeNull();

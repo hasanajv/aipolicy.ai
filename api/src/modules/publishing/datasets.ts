@@ -140,6 +140,11 @@ export async function datasetTerms(db: Db, id: string, o: { facts?: Pick<LiveFac
   return { licence: licenceOf(d), citation: citationOf(d.citation, facts, now, o.accessed === undefined ? now : o.accessed) };
 }
 
+/** The name of a dataset as ds_datasets gives it (its id when there is no row). */
+export async function datasetName(db: Db, id: string): Promise<string> {
+  return (await db.query<{ name: string }>(`SELECT name FROM ds_datasets WHERE id = $1`, [id])).rows[0]?.name ?? id;
+}
+
 /** The public shape of one dataset. Internal columns (position, updated_by) are not part of it. */
 export function publicDataset(d: DatasetRow, facts: LiveFacts, o: CountOptions, extra: { next_update?: string | null } = {}) {
   return {

@@ -72,7 +72,9 @@
   .arm-c-stats--slim > div > div > div:last-child { font-size: 12px !important; }
 }
 /* The hero button in the brand red (opt-in: <ArmPage ctaRed>). */
-.arm-cta--red { background: #B23B2E !important; color: #F6F3EC !important; transition: background .15s ease; }
+.arm-cta--red { background: #B23B2E !important; color: #F6F3EC !important; font-size: 17px !important; padding: 19px 34px !important; box-shadow: 0 10px 30px rgba(178,59,46,0.32); transition: background .15s ease, transform .15s ease; }
+.arm-cta--red::after { content: " →"; }
+.arm-cta--red:hover { transform: translateY(-1px); }
 .arm-cta--red:hover { background: #8F2E24 !important; }
 .arm-cta--red:focus-visible { outline: 3px solid #161A22; outline-offset: 3px; }
 

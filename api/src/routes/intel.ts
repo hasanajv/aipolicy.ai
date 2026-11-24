@@ -17,8 +17,12 @@ import { publicReviewState } from '../intel/review.js';
 import { publicStatusBrief } from '../intel/status-brief.js';
 import { publicVerification } from '../modules/evidence/verification.js';
 import { publicLegalTimeline } from '../intel/change-monitor.js';
-import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import { datasetName, datasetTerms, licenceLink, liveFacts } from '../modules/publishing/datasets.js';
+import { exportFilters, rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
+import { buildDataset } from '../intel/export-workbook.js';
+import { fieldsFor } from './dictionary.js';
 
+const jsonCell = (v: unknown) => (v == null ? null : Array.isArray(v) ? v : v instanceof Date ? v.toISOString() : v);
 const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
 const PAGE = 25;
 const SECTION_CAP = 12;   // records per section on a country profile; the explorer lists the rest, page by page
@@ -644,6 +648,67 @@ export function intelRoutes(deps: Deps) {
     const fields = [...new Set([...Object.keys(A), ...Object.keys(B)])].filter((k) => !skip.has(k) && JSON.stringify(A[k] ?? null) !== JSON.stringify(B[k] ?? null))
       .map((k) => ({ field: k, from: A[k] ?? null, to: B[k] ?? null, words: typeof A[k] === 'string' && typeof B[k] === 'string' && (A[k].length > 60 || B[k].length > 60) ? compact(diffWords(A[k], B[k]).map((p) => ({ t: p.added ? '+' : p.removed ? '-' : '=', v: p.value }))) : null }));
     return c.json({ type: 'record', versions: vs.map((v) => ({ version: v.version, reason: v.reason, at: iso(v.at) })), from, to, fields });
+  });
+
+  // ---------------------------------------------------------------- the public workbook's tables, live (owner, 24 Nov 2026)
+  // Records and "Institutional Developments" exactly as the public monthly workbook builds them (intel/export-workbook.ts,
+  // public scope: published rows only, internal columns left out), but from the database now, so that every format is
+  // available between monthly runs: institutions as JSON, and both tables for R. Filters: the record explorer's (as
+  // /export.csv) narrow the records; `country` also narrows the institutions and developments.
+  const workbookTables = async (q: Record<string, string>) => {
+    const data = await buildDataset(db, { scope: 'public' });
+    const sheet = (name: string) => data.sheets.find((x) => x.name === name)!;
+    const recs = sheet('Policy and Regulatory Records'), inst = sheet('Institutional Developments');
+    const filters = exportFilters(q);
+    let recordRows = recs.rows;
+    if (Object.keys(filters).length) {
+      const { where, params } = recordWhere(q);
+      const ids = new Set((await db.query<{ id: string }>(`SELECT r.id FROM intel_records r LEFT JOIN countries c ON c.code = r.country WHERE ${where}`, params)).rows.map((r) => r.id));
+      recordRows = recordRows.filter((r) => ids.has(r.id as string));
+    }
+    const cs = codes(q.country);
+    const instRows = cs.length ? inst.rows.filter((r) => cs.includes(String(r.country_code ?? ''))) : inst.rows;
+    return { filters, records: { columns: recs.columns, rows: recordRows }, institutions: { columns: inst.columns, rows: instRows } };
+  };
+  const intelFacts = () => liveFacts(db, { id: 'law-and-standards', status: 'in_development' }, { registryPublicMin: Number.MAX_SAFE_INTEGER, registryCellMin: Number.MAX_SAFE_INTEGER });
+  app.get('/institutions/export.json', async (c) => {
+    if (!(await hit(db, deps.cfg.hashSecret, 'intel-export', c.get('clientKey'), 30, 10))) return c.json({ error: 'rate_limited' }, 429);
+    const q = c.req.query() as Record<string, string>;
+    const cs = codes(q.country);
+    const t = await workbookTables(cs.length ? { country: cs.join(',') } : {});
+    const facts = await intelFacts();
+    const terms = await datasetTerms(db, 'law-and-standards', { facts });
+    const link = licenceLink(terms.licence);
+    if (link) c.header('Link', link);
+    c.header('X-Content-Type-Options', 'nosniff');
+    c.header('X-Total-Count', String(t.institutions.rows.length));
+    c.header('Content-Disposition', `attachment; filename="aipolicy-intelligence-hub-institutions-${new Date().toISOString().slice(0, 10)}.json"`);
+    const cols = t.institutions.columns;
+    return c.json({ dataset: 'law-and-standards', table: 'institutions', exported_at: new Date().toISOString(), version: facts.version, data_as_of: facts.data_as_of, filters: cs.length ? { country: cs.join(',') } : {},
+      total: t.institutions.rows.length, licence: terms.licence, citation: terms.citation, fields: cols.map((x) => ({ name: x.header, description: x.desc })),
+      institutions: t.institutions.rows.map((r) => Object.fromEntries(cols.map((x) => [x.header, jsonCell(r[x.key])]))) });
+  });
+  app.get('/export.r.zip', async (c) => {
+    if (!(await hit(db, deps.cfg.hashSecret, 'intel-export', c.get('clientKey'), 30, 10))) return c.json({ error: 'rate_limited' }, 429);
+    const q = c.req.query() as Record<string, string>;
+    const t = await workbookTables(q);
+    const facts = await intelFacts();
+    const terms = await datasetTerms(db, 'law-and-standards', { facts });
+    const link = licenceLink(terms.licence);
+    if (link) c.header('Link', link);
+    const table = (name: 'records' | 'institutions', file: string, title: string) => fieldsFor(db, 'law-and-standards', name, t[name].columns.map((x) => x.header))
+      .then((fields) => ({ file, title, fields, rows: t[name].rows.map((r) => t[name].columns.map((x) => r[x.key])) }));
+    const pkg = await rPackage({
+      dataset: 'law-and-standards', name: await datasetName(db, 'law-and-standards'), version: facts.version, dataAsOf: facts.data_as_of, generatedAt: new Date(),
+      tables: [await table('records', 'records.csv', 'Policy and Regulatory Records'), await table('institutions', 'institutions.csv', 'Institutional Developments')],
+      filters: t.filters, licence: terms.licence, citation: terms.citation,
+      sourceLicence: ['Official texts and other sources keep their own terms; each record links its official source (official_url), each', 'institution or development its own address (url).'],
+      notes: ['The two tables have the columns of the public monthly workbook (Policy and Regulatory Records; Institutional Developments),',
+        'built from the database at the moment of the download. The filters narrow the records; a country filter also narrows the institutions.',
+        'Each record carries its own verification outcome; "not yet verified" means no check has been made, not a negative result.'],
+      methodologyUrl: 'https://aipolicy.ai/intelligence-hub/methodology/',
+    });
+    return c.body(pkg.zip as unknown as ArrayBuffer, 200, zipResponseHeaders(pkg.filename, t.records.rows.length));
   });
 
   app.get('/institutions', async (c) => {

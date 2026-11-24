@@ -9,6 +9,8 @@
 //   GET /export.csv    the published records (filters as /records) — needs a free reader account (account/downloads.ts)
 //   GET /export.xlsx   the same as Excel, with a Read me and a Codebook sheet — needs a reader account
 //   GET /export.json   the same as JSON, with licence and citation — needs a reader account
+//   GET /export.r.zip  the same records for R: data CSV, labelled base-R load.R, codebook, README, checksums — needs a
+//                      reader account (modules/publishing/r-package.ts)
 //   Every export has two licence columns per record: aipolicy's work (CC BY 4.0) and the source content (its own terms).
 //
 // THE PUBLICATION RULE is enforced in modules/observatory/public.ts (PUB in every WHERE clause). A dataset that is still
@@ -19,6 +21,8 @@ import { hit } from '../ratelimit.js';
 import { datasetTerms, licenceLink, liveFacts, type DatasetRow } from '../modules/publishing/datasets.js';
 import { PUB, buildWhere, csvOf, exportRows, invalidQuery, listPublic, metaOf, publicRecord, vocabList, workbookOf, publicFields } from '../modules/observatory/public.js';
 import type { ObservatoryDef } from '../modules/observatory/types.js';
+import { exportFilters, rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
+import { fieldsFor } from './dictionary.js';
 
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
 
@@ -91,7 +95,7 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
     if (link) c.header('Link', link);
     c.header('X-Content-Type-Options', 'nosniff');
     c.header('X-Total-Count', String(t.data.length));
-    return { t, ds, terms };
+    return { t, ds, terms, facts, q };
   };
   app.get('/export.csv', async (c) => {
     const x = await exportOf(c);
@@ -118,6 +122,20 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
     c.header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     c.header('Content-Disposition', `attachment; filename="aipolicy-ai-${d.dataset}-${new Date().toISOString().slice(0, 10)}.xlsx"`);
     return c.body(new Uint8Array(buf));
+  });
+  // The same records for R (owner, 24 Nov 2026): the rows of export.csv, typed and labelled from the data dictionary.
+  app.get('/export.r.zip', async (c) => {
+    const x = await exportOf(c);
+    if (x.error) return x.error;
+    const t = x.t!;
+    const pkg = await rPackage({
+      dataset: d.dataset, name: x.ds!.name, version: x.facts!.version, dataAsOf: x.facts!.data_as_of, generatedAt: new Date(),
+      tables: [{ file: 'records.csv', title: d.plural, fields: await fieldsFor(db, d.dataset, 'records', t.head, t.labels), rows: t.data }],
+      filters: exportFilters(x.q!), licence: x.terms!.licence, citation: x.terms!.citation,
+      sourceLicence: ['Content from the sources (texts, documents, data) keeps its own terms: see the column licence (aipolicy\'s work) and the column', 'source_licence (the licence of the source content, as its publisher states it) of every row.'],
+      notes: d.methodology.rules.map((r) => r.text), methodologyUrl: x.ds!.methodology_url ? `https://aipolicy.ai${x.ds!.methodology_url}` : null,
+    });
+    return c.body(pkg.zip as unknown as ArrayBuffer, 200, zipResponseHeaders(pkg.filename, t.data.length));
   });
   return app;
 }

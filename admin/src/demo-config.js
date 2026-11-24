@@ -30,7 +30,8 @@ const SETTINGS = [
   { key: 'signin.whatsapp_template_name', group: 'Reader sign-in', label: 'WhatsApp message template name', type: 'text', default: '', editBy: 'super_admin', envVar: 'WHATSAPP_TEMPLATE_NAME', pattern: '^[a-z0-9_]{1,512}$', maxLength: 512, placeholder: 'e.g. aipolicy_sign_in_code',
     help: 'The name of the approved Authentication template that carries the code.', usedBy: 'Reader sign-in. Sample in the demo.' },
   { key: 'signin.whatsapp_template_language', group: 'Reader sign-in', label: 'WhatsApp template language', type: 'text', default: 'en', editBy: 'super_admin', envVar: 'WHATSAPP_TEMPLATE_LANG', pattern: '^[a-z]{2,3}(_[A-Z]{2})?$', maxLength: 6, placeholder: 'en',
-    help: 'The language code of the template as Meta lists it (for example en, en_US, de).', usedBy: 'Reader sign-in. Sample in the demo.' },
+    help: 'The language code of the template as Meta lists it (for example en, en_US, de).', usedBy: 'Reader sign-in. Sample in the demo.' },  { key: 'automation.collectors_only_via_monthly_update', group: 'Automation', label: 'Run collectors only through the monthly update', type: 'boolean', default: true, editBy: 'admin',
+    help: 'On (the owner\u2019s wish, 24 Nov 2026): the scheduled collectors of the eleven datasets do not start on their own; the sources are read when a person starts Settings → Monthly update. Maintenance that collects nothing keeps its schedule.', usedBy: 'The worker and the automation centre. Sample in the demo.' },
 ];
 const SECRETS = [
   ['openai_api_key', 'AI providers', 'OpenAI API key', 'OPENAI_API_KEY'], ['anthropic_api_key', 'AI providers', 'Anthropic API key', 'ANTHROPIC_API_KEY'],

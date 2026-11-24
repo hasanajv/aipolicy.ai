@@ -16,22 +16,12 @@
 import { normalise, PROFILE } from './profile.js';
 import type { Design, Question } from './design.js';
 import { zipStore } from '../core/zip.js';
+import { FileBuilder, csvCell, csvOf, clip, clipBytes, rLoadScript, sha256Hex, sha256Sums, type ValueLabel, type VarSpec, type Cell, type DataFile } from '../core/stat-files.js';
 
-export interface ValueLabel { value: number; label: string; code?: string }
-export interface VarSpec {
-  /** The name in this package's files (R, Stata and SPSS safe). */
-  name: string;
-  /** The name used in the other exports (responses.csv, tasks.csv, vignettes.csv, codebook.csv). */
-  original: string;
-  label: string;
-  type: 'numeric' | 'string';
-  values?: ValueLabel[];
-  /** true when the value labels list every possible value (R: a factor); false = labels for some values (scale ends). */
-  complete?: boolean;
-  question?: string; questionText?: string;
-}
-export type Cell = string | number | null;
-export interface DataFile { file: string; title: string; vars: VarSpec[]; rows: Cell[][] }
+// The writers are shared with the public datasets' "Download for R" packages (core/stat-files.ts).
+export { csvOf, sha256Hex };
+
+export type { ValueLabel, VarSpec, Cell, DataFile };
 export interface RespRow { condition: string; answers: Record<string, any>; meta: any; quality: string[] | null; source: string | null; code: string | null; pilot: boolean; protocol_version: number; language: string; submitted_on: string }
 export interface ExportOptions { pilot?: boolean; freeText?: boolean }
 
@@ -41,24 +31,6 @@ const coded = (opts: { code: string; label: string }[]): ValueLabel[] => opts.ma
 const valueOf = (vals: ValueLabel[] | undefined, code: unknown): Cell => (code == null || code === '' ? null : vals?.find((v) => v.code === code)?.value ?? null);
 const scaleLabels = (q: { scale?: { min: number; max: number; minLabel?: string; maxLabel?: string } }): ValueLabel[] =>
   q.scale ? [...(q.scale.minLabel ? [{ value: q.scale.min, label: q.scale.minLabel }] : []), ...(q.scale.maxLabel ? [{ value: q.scale.max, label: q.scale.maxLabel }] : [])] : [];
-
-/** Builds the variable list and the rows of one file, giving each variable a safe, unique name. */
-class FileBuilder {
-  vars: VarSpec[] = [];
-  private taken = new Set<string>();
-  constructor(public file: string, public title: string) {}
-  add(v: Omit<VarSpec, 'name'>): VarSpec {
-    let base = v.original.replace(/[^A-Za-z0-9_]/g, '_');
-    if (!/^[A-Za-z]/.test(base)) base = `v${base}`;
-    base = base.slice(0, 32);
-    let name = base;
-    for (let i = 2; this.taken.has(name.toLowerCase()); i++) name = `${base.slice(0, 32 - String(i).length - 1)}_${i}`;
-    this.taken.add(name.toLowerCase());
-    const spec = { ...v, name };
-    this.vars.push(spec);
-    return spec;
-  }
-}
 
 const versionVar = (d: Design) => coded(d.conditions.map((c) => ({ code: c.id, label: c.name })));
 const flags = (r: RespRow) => r.quality ?? [];
@@ -204,18 +176,6 @@ export function dataFiles(design: Design, rows: RespRow[], o: ExportOptions = {}
 
 // ------------------------------------------------------------------ writers
 
-const csvCell = (v: Cell, type: VarSpec['type']) => {
-  if (v == null || v === '') return '';
-  if (type === 'numeric') return String(v);
-  const s = String(v);
-  // The same guard as the other exports: a text that a spreadsheet would read as a formula is prefixed with '.
-  return /[",\n\r]|^[=+\-@\t]/.test(s) ? `"${(/^[=+\-@\t]/.test(s) ? "'" : '') + s.replace(/"/g, '""')}"` : s;
-};
-export const csvOf = (f: DataFile) => [f.vars.map((v) => v.name).join(','), ...f.rows.map((r) => r.map((c, i) => csvCell(c, f.vars[i]!.type)).join(','))].join('\r\n') + '\r\n';
-
-const clip = (s: string, n: number) => { const t = s.replace(/\s+/g, ' ').trim(); return [...t].length <= n ? t : `${[...t].slice(0, n - 1).join('')}…`; };
-const clipBytes = (s: string, n: number) => { let t = s.replace(/\s+/g, ' ').trim(); const e = new TextEncoder(); while (e.encode(t).length > n) t = [...t].slice(0, -2).join('') + '…'; return t; };
-const rStr = (s: string) => JSON.stringify(s);
 const stataStr = (s: string) => `\`"${s.replace(/\\/g, '\\\\').replace(/\$/g, '\\$').replace(/`/g, "'").replace(/"'/g, '" \'')}"'`;
 const spssStr = (s: string) => `'${s.replace(/'/g, "''")}'`;
 
@@ -230,20 +190,7 @@ const header = (m: PackageMeta, c: string) => [
 /** R: reads every CSV, attaches variable labels (attribute "label") and value labels (factors where every value is labelled,
  *  attribute "labels" otherwise, as haven does). Base R only. */
 export function rSyntax(files: DataFile[], m: PackageMeta): string {
-  const out = [...header(m, '#'), '', 'aipolicy <- list()'];
-  for (const f of files) {
-    const obj = f.file.replace(/\.csv$/, '');
-    out.push('', `# ${f.title}`, `d <- read.csv(${rStr(f.file)}, stringsAsFactors = FALSE, na.strings = "", fileEncoding = "UTF-8", check.names = FALSE,`,
-      `  colClasses = c(${f.vars.map((v) => `${rStr(v.name)} = ${rStr(v.type === 'numeric' ? 'numeric' : 'character')}`).join(', ')}))`);
-    for (const v of f.vars) {
-      if (v.values?.length && v.complete) out.push(`d[[${rStr(v.name)}]] <- factor(d[[${rStr(v.name)}]], levels = c(${v.values.map((x) => x.value).join(', ')}), labels = c(${v.values.map((x) => rStr(x.label)).join(', ')}))`);
-      else if (v.values?.length) out.push(`attr(d[[${rStr(v.name)}]], "labels") <- c(${v.values.map((x) => `${rStr(x.label)} = ${x.value}`).join(', ')})`);
-      out.push(`attr(d[[${rStr(v.name)}]], "label") <- ${rStr(v.label)}`);
-    }
-    out.push(`aipolicy[[${rStr(obj)}]] <- d`);
-  }
-  out.push('', 'rm(d)', '# The data frames are in aipolicy$respondents (and aipolicy$choice_tasks, aipolicy$cases where the study has them).', '');
-  return out.join('\n');
+  return rLoadScript(files, { header: header(m, '#'), footer: ['rm(d)', '# The data frames are in aipolicy$respondents (and aipolicy$choice_tasks, aipolicy$cases where the study has them).', ''] });
 }
 
 /** Stata (14 or later, UTF-8): imports each CSV with fixed column types, labels variables and values, saves a .dta. */
@@ -362,16 +309,8 @@ export async function packageFiles(p: PackageInput): Promise<PackageFile[]> {
     { name: 'load.do', text: stataSyntax(files, meta) },
     { name: 'load.sps', text: spssSyntax(files, meta) },
   ];
-  const sums: string[] = [];
-  for (const f of text) sums.push(`${await sha256Hex(f.text)}  ${f.name}`);
-  text.push({ name: 'SHA256SUMS.txt', text: sums.join('\n') + '\n' });
+  text.push({ name: 'SHA256SUMS.txt', text: await sha256Sums(text) });
   return text;
-}
-
-export async function sha256Hex(data: string | Uint8Array): Promise<string> {
-  const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
-  const h = await globalThis.crypto.subtle.digest('SHA-256', bytes as unknown as ArrayBuffer);
-  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 /** The ZIP of the package: every file inside one folder named after the study and the date. */

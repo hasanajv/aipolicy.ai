@@ -516,7 +516,7 @@ export async function adoptRetried(db: Db): Promise<number | null> {
   return q.run.id;
 }
 /** The worker job (every minute, under its own lock): queue this month's check once, then carry out whatever is waiting. */
-export async function incidentsJob(db: Db, deps: IncidentDeps = {}, o: { force?: boolean } = {}) {
+export async function incidentsJob(db: Db, deps: IncidentDeps = {}, o: { force?: boolean; /** false: queue no scheduled check (collectors only through the monthly update); requested checks are still carried out */ schedule?: boolean } = {}) {
   const now = nowOf(deps);
   // A run left "running" by a worker that stopped. Only a run that started longer ago than the job lock lasts is taken
   // up again (three times at most): a younger one may still be worked on by whoever held the lock before us.
@@ -528,7 +528,7 @@ export async function incidentsJob(db: Db, deps: IncidentDeps = {}, o: { force?:
   // M2.1: keep every case's next review date and "overdue" flag current (only changed rows are written).
   await refreshReviewSchedule(db, { now }).catch((e) => log('error', 'incident review schedule not refreshed', { component: 'incidents-monthly', error: (e as Error).name, detail: redact((e as Error).message, 200) }));
   let queued: number | null = null, retried: number | null = null;
-  const period = o.force ? periodOf(now) : incidentsDue(now, await monthlySettings(db));
+  const period = o.force ? periodOf(now) : o.schedule === false ? null : incidentsDue(now, await monthlySettings(db));
   if (period) {
     const q = await queueRun(db, o.force ? { by: 'manual (command line)', trigger: 'command_line', now } : { by: 'scheduler', trigger: 'scheduled', now, period });
     if (q.created) queued = q.run.id;

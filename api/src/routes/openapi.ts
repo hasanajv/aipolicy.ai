@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.4.0';
+export const API_DESCRIPTION_VERSION = '1.5.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -52,6 +52,7 @@ const PAGE_SIZE = (max: number) => q('pageSize', `Items per page (at most ${max}
 const COUNTRY_LIST = q('country', 'ISO 3166-1 alpha-2 code, or several separated by commas.', { type: 'string', pattern: '^[A-Za-z]{2,3}(,[A-Za-z]{2,3})*$' });
 const TEXT = q('q', 'Text search (at least 2 characters; accents and capitals are ignored).', { type: 'string', minLength: 2, maxLength: 120 });
 const YEARS = [q('year_from', 'Only records of this year or later.', { type: 'string', pattern: '^\\d{4}$' }), q('year_to', 'Only records of this year or earlier.', { type: 'string', pattern: '^\\d{4}$' })];
+const R_PACKAGE = 'A ZIP for R: the data as CSV (UTF-8), load.R (base R, no package: column types, factor and variable labels from the data dictionary), codebook.csv, README.txt (version, date, filters, licences, citation) and SHA256SUMS.txt.';
 const FACETS = q('facets', '`0` leaves the facet counts out (faster).', { type: 'string', enum: ['0', '1'] });
 
 // ------------------------------------------------------------------ generated: observatories on the shared scaffold
@@ -71,6 +72,7 @@ function observatoryOps(d: ObservatoryDef): Op[] {
     { method: 'get', path: `${b}/export.csv`, tag, summary: 'The published records as CSV (filters as /records); two licence columns per record.', query: exportQ, produces: 'text/csv' },
     { method: 'get', path: `${b}/export.json`, tag, summary: 'The published records as JSON, with licence and citation.', query: exportQ, produces: 'application/json' },
     { method: 'get', path: `${b}/export.xlsx`, tag, summary: 'The published records as Excel, with a Read me and a Codebook sheet.', query: exportQ, produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    { method: 'get', path: `${b}/export.r.zip`, tag, summary: 'The published records for R (filters as /records); two licence columns per record.', description: R_PACKAGE, query: exportQ, produces: 'application/zip' },
   ];
 }
 
@@ -137,6 +139,8 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/incidents/changes', tag: T.im, summary: 'Changes of published cases (added, updated, corrected, withdrawn).', query: [PAGE, q('type', 'Kind of change.'), q('month', 'Month (YYYY-MM).'), q('baseline', '`1` includes the initial publication.')] },
     { method: 'get', path: '/v1/incidents/methodology', tag: T.im, summary: 'Inclusion rules, wording rules, limitations, licence, citation and codebook.' },
     { method: 'get', path: '/v1/incidents/export.csv', tag: T.im, summary: 'Published cases as CSV (filters as /cases).', query: imList, produces: 'text/csv' },
+    { method: 'get', path: '/v1/incidents/export.json', tag: T.im, summary: 'Published cases as JSON with licence and citation (filters as /cases).', query: imList, produces: 'application/json' },
+    { method: 'get', path: '/v1/incidents/export.r.zip', tag: T.im, summary: 'Published cases for R (filters as /cases).', description: R_PACKAGE, query: imList, produces: 'application/zip' },
     { method: 'get', path: '/v1/incidents/dataset', tag: T.im, summary: 'The Incident Map workbook (Excel: Read me, Cases, Sources, Codebook).', produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
     // Law & Standards (Intelligence Hub)
     { method: 'get', path: '/v1/intel/meta', tag: T.law, summary: 'Vocabularies (classes, types, statuses, sectors, themes), counts, licence and citation.' },
@@ -173,6 +177,8 @@ export function operations(): Op[] {
         sectors: { type: 'array', items: { type: 'string' }, maxItems: 8 }, kinds: { type: 'array', items: { type: 'string' }, maxItems: 8 }, from: { type: 'string', maxLength: 10 }, to: { type: 'string', maxLength: 10 }, format: { type: 'string', enum: ['json', 'docx'] } } } },
     { method: 'get', path: '/v1/intel/export.csv', tag: T.law, summary: 'Published records as CSV (filters as /records), with citation and methodology lines below the table.', query: intelRecordQ, produces: 'text/csv' },
     { method: 'get', path: '/v1/intel/export.json', tag: T.law, summary: 'Published records as JSON with licence and citation (filters as /records).', query: intelRecordQ, produces: 'application/json' },
+    { method: 'get', path: '/v1/intel/export.r.zip', tag: T.law, summary: 'Published records and institutions/developments for R, with the public workbook\'s columns (filters as /records narrow the records; country also the institutions).', description: R_PACKAGE, query: intelRecordQ, produces: 'application/zip' },
+    { method: 'get', path: '/v1/intel/institutions/export.json', tag: T.law, summary: 'Published institutions and developments as JSON with licence and citation (the public workbook\'s columns).', query: [COUNTRY_LIST], produces: 'application/json' },
     { method: 'get', path: '/v1/intel/briefings', tag: T.law, summary: 'The latest published briefing (global or one country).', query: [q('country', 'Country code.')] },
     { method: 'get', path: '/v1/intel/dataset', tag: T.law, summary: 'The latest public monthly dataset: version, date, files, citation.' },
     { method: 'get', path: '/v1/intel/dataset/download', tag: T.law, summary: 'Download the public monthly dataset (Excel workbook, or one table as CSV).', query: [q('format', 'xlsx (default) or csv.', { type: 'string', enum: ['xlsx', 'csv'] }), q('table', 'With csv: the table.'), q('period', 'A published period (YYYY-MM); default the latest.')], produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
@@ -191,6 +197,8 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/algorithms/changes', tag: T.al, summary: 'Changes between monthly snapshots.', query: [q('type', 'Kind of change.'), COUNTRY_LIST, q('snapshot', 'Snapshot id.'), PAGE] },
     { method: 'get', path: '/v1/algorithms/methodology', tag: T.al, summary: 'Data specification, codebook, limitations, licence and citation.' },
     { method: 'get', path: '/v1/algorithms/export.csv', tag: T.al, summary: 'Register entries as CSV (filters as /systems).', query: alList, produces: 'text/csv' },
+    { method: 'get', path: '/v1/algorithms/export.json', tag: T.al, summary: 'Register entries as JSON with licence, citation and the licence of each source register (filters as /systems).', query: alList, produces: 'application/json' },
+    { method: 'get', path: '/v1/algorithms/export.r.zip', tag: T.al, summary: 'Register entries for R (filters as /systems); README lists the licence of each source register.', description: R_PACKAGE, query: alList, produces: 'application/zip' },
     { method: 'get', path: '/v1/algorithms/dataset', tag: T.al, summary: 'The Register workbook (Excel).', produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
     // observatories (generated)
     ...OBSERVATORY_DEFS.flatMap(observatoryOps),
@@ -200,11 +208,15 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/governance-implementation/indicators/{id}', tag: T.gov, summary: 'One indicator, its versions and decisions, and its public observations.' },
     { method: 'get', path: '/v1/governance-implementation/jurisdictions', tag: T.gov, summary: 'Jurisdictions with public observations, by name.' },
     { method: 'get', path: '/v1/governance-implementation/jurisdictions/{code}', tag: T.gov, summary: 'Public observations of one jurisdiction for the approved indicators (or "not collected").' },
-    ...(['codebook', 'observations'] as const).flatMap((t) => ([['csv', 'text/csv'], ['json', 'application/json'], ['xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']] as const).map(([f, mt]): Op => (
-      { method: 'get', path: `/v1/governance-implementation/${t}.${f}`, tag: T.gov, summary: t === 'codebook' ? `The codebook as ${f.toUpperCase()}.` : `The public observations as ${f.toUpperCase()} (two licence columns).`, produces: mt }))),
+    ...(['codebook', 'observations'] as const).flatMap((t) => ([['csv', 'text/csv', 'CSV'], ['json', 'application/json', 'JSON'], ['xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'XLSX'], ['r.zip', 'application/zip', 'a ZIP for R']] as const).map(([f, mt, name]): Op => (
+      { method: 'get', path: `/v1/governance-implementation/${t}.${f}`, tag: T.gov, summary: t === 'codebook' ? `The codebook as ${name}.` : `The public observations as ${name} (two licence columns).`, ...(f === 'r.zip' ? { description: R_PACKAGE } : {}), produces: mt }))),
     // Bias Registry (aggregates only)
     { method: 'get', path: '/v1/registry/stats', tag: T.reg, summary: 'Aggregate statistics of the reports that qualify for publication (withheld below the public threshold). Never a report.' },
     { method: 'get', path: '/v1/registry/pulse', tag: T.reg, summary: 'The monthly pulse of the Registry (aggregates only).' },
+    { method: 'get', path: '/v1/registry/aggregates.csv', tag: T.reg, summary: 'One published aggregate table as CSV (the figures of /stats; 404 `not_published` below the public threshold). Never a report.', query: [q('table', 'counts (default), monthly or rights.', { type: 'string', enum: ['counts', 'monthly', 'rights'] })], produces: 'text/csv' },
+    { method: 'get', path: '/v1/registry/aggregates.json', tag: T.reg, summary: 'The three published aggregate tables (counts, monthly, rights) as JSON with licence and citation; 404 `not_published` below the threshold.', produces: 'application/json' },
+    { method: 'get', path: '/v1/registry/aggregates.xlsx', tag: T.reg, summary: 'The three published aggregate tables as Excel (Read me and one sheet per table); 404 `not_published` below the threshold.', produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    { method: 'get', path: '/v1/registry/aggregates.r.zip', tag: T.reg, summary: 'The three published aggregate tables for R; 404 `not_published` below the threshold.', description: R_PACKAGE, produces: 'application/zip' },
     // Research Library and instrument
     { method: 'get', path: '/v1/research/meta', tag: T.lib, summary: 'Vocabularies of the Research Library.' },
     { method: 'get', path: '/v1/research/outputs', tag: T.lib, summary: 'Published research outputs.', query: [q('kind', 'Kind of output.'), q('topic', 'Topic.'), COUNTRY_LIST, q('year', 'Year.'), q('institution', 'Institution.'), TEXT, q('limit', 'Items per page.', int(1)), PAGE] },
@@ -254,6 +266,7 @@ export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
   { route: /^(GET|POST) \/v1\/newsletter\/(preferences|mail-events)$/, reason: 'Subscriber preferences (by a personal token) and the mail provider\'s event hook.' },
   { route: /^(GET|POST) \/v1\/news\/push\//, reason: 'Browser push sign-up of the site and the app.' },
   { route: /^POST \/v1\/intel\/ask$/, reason: '"Ask aipolicy" is in build and AI is switched off.' },
+  { route: /^(GET|POST|DELETE) \/v1\/research-assistant(\/|$)/, reason: '"Ask aipolicy" research assistant (in build): the site\'s guided research page, a reader\'s saved sessions and exports, and the AI answering mode (switched off). The data it reads is described under each database.' },
   { route: /^GET \/v1\/research\/export\.csv$/, reason: 'Registry research export: only with a token issued by staff (k-anonymous, per purpose); not open.' },
 ];
 

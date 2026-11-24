@@ -14,7 +14,7 @@ import { dictionaryTables, dictionaryVersion } from '../routes/dictionary.js';
 
 /** A snapshot of one dataset, with the current dictionary version (also used by the CLI). */
 export async function snapshotNow(deps: Pick<Deps, 'db' | 'cfg'>, dataset: string, by: string) {
-  const tables = await dictionaryTables(deps.db, dataset);
+  const tables = await dictionaryTables(deps.db, dataset, deps.cfg.registryCellMin);
   return takeSnapshot(deps.db, dataset, { by, dictionaryVersion: tables ? dictionaryVersion(tables) : null,
     counts: { registryPublicMin: deps.cfg.registryPublicMin, registryCellMin: deps.cfg.registryCellMin } });
 }

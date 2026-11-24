@@ -418,7 +418,7 @@ const dayOf = (d: Date) => d.toISOString().slice(0, 10);
  * The worker job (every minute, under its own lock): on the Hub's monthly day and hour queue this month's refresh
  * once, then carry out whatever is waiting (the scheduled run, or one asked for in the admin panel).
  */
-export async function registerJob(db: Db, deps: RefreshDeps = {}, o: { force?: boolean } = {}) {
+export async function registerJob(db: Db, deps: RefreshDeps = {}, o: { force?: boolean; /** false: queue no scheduled refresh (the worker, while collectors run only through the monthly update); requested refreshes are still carried out */ schedule?: boolean } = {}) {
   const now = nowOf(deps);
   if (!(await db.query(`SELECT 1 FROM algo_snapshots LIMIT 1`)).rows.length) return { skipped: 'the register has not been imported' };
   // A run left "running" by a worker that stopped. Only a run that started longer ago than the job lock lasts is taken
@@ -429,7 +429,7 @@ export async function registerJob(db: Db, deps: RefreshDeps = {}, o: { force?: b
     WHERE status = 'running' AND (started_at IS NULL OR started_at < now() - make_interval(mins => $1))`, [REGISTER_LOCK_MINUTES]);
   let queued: number | null = null, retried: number | null = null;
   await adoptRetried(db);
-  const period = o.force ? periodOf(now) : registerDue(now, await monthlySettings(db));
+  const period = o.force ? periodOf(now) : o.schedule === false ? null : registerDue(now, await monthlySettings(db));
   if (period) {
     const q = await queueRefresh(db, o.force ? { by: 'manual (command line)', trigger: 'command_line', now } : { by: 'scheduler', trigger: 'scheduled', now, period });
     if (q.created) queued = q.run.id;

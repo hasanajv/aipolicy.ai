@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "version": "v1.14.13",
+      "date": "2026-11-24",
+      "tag": "home",
+      "title": "Home page: new introduction, and the Report AI Bias button leads to the AI Bias page",
+      "desc": "The owner replaced the home page introduction and asked that the main button lead to the AI Bias page, where reporting is the most prominent action.",
+      "bullets": [
+        "Introduction, before: \"A Swiss-based research project investigating how automated systems treat people unfairly — and turning what we find into audits, evidence built for peer review and regulatory intelligence across the jurisdictions in scope.\"",
+        "Introduction, now: \"AIPolicy is a global platform for AI governance, alignment and research, bringing together comprehensive data, human expertise and advanced AI capabilities to explore regulation, algorithmic bias and emerging developments, while advancing a more transparent, fair and accountable AI future.\" The paragraph is justified.",
+        "The home page button \"Report AI Bias — 3 minutes\" now opens the AI Bias page (/registry/) instead of the report form; on that page the red \"Report AI bias — 3 minutes\" button is larger and carries an arrow, and it still opens the form."
+      ]
+    },
+    {
       "version": "v1.14.12",
       "date": "2026-11-24",
       "tag": "home · corrections",

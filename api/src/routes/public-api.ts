@@ -47,7 +47,7 @@ export function publicApiRoutes(deps: Deps) {
     app.get(`${d.api.replace(/^\/v1/, '')}/dictionary.json`, async (c) => {
       const ds = await snapshotDataset(db, d.dataset);
       if (!ds) return c.json({ error: 'not_found' }, 404);
-      const tables = (await dictionaryTables(db, d.dataset))!;
+      const tables = (await dictionaryTables(db, d.dataset, deps.cfg.registryCellMin))!;
       c.header('Cache-Control', 'public, max-age=3600');
       return c.json({ dataset: ds.id, name: ds.name, dictionary_version: dictionaryVersion(tables), licence: licenceOf(ds), methodology_url: ds.methodology_url, tables });
     });

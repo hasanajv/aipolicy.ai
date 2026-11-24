@@ -11,6 +11,7 @@ starting a milestone. Newest first.
   ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
   `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
 - AI stays off (no "switch AI on" given).
+- **Home introduction and Report button (owner, 24 Nov).** Hero intro replaced verbatim with the owner's text ("AIPolicy is a global platform for AI governance, alignment and research, …"), justified; the home "Report AI Bias — 3 minutes" button now opens the AI Bias page (/registry/), whose red report button is enlarged. Changelog v1.14.13. This supersedes "A Swiss-based research project" as the home-page self-description.
 - **Database placement and finishing package (owner, 24 Nov, after the current tasks):**
   1. Remove the Explore menu. AI Bias arm: Bias Registry, AI Incident Map, AI System Evaluation & Audit Observatory,
      AI Accountability & Remedy Observatory. Intelligence Hub: "Laws and enforcement" (Law & Standards, Enforcement &

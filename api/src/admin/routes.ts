@@ -25,6 +25,7 @@ import { weeklyAdmin } from './weekly.js';
 import { researchOutputsAdmin } from './research-outputs.js';
 import { automationAdmin } from './automation.js';
 import { aiTasksAdmin } from './ai-tasks.js';
+import { researchAssistantAdmin } from './research-assistant.js';
 import { legalStatusAdmin } from './legal-status.js';
 import { registerCodingAdmin } from './register-coding.js';
 import { searchSynonymsAdmin } from './search-synonyms.js';
@@ -182,6 +183,7 @@ export function adminApi(deps: Deps) {
   app.use('/automation/*', requireArea('automation'));
   app.use('/automation', requireArea('automation'));
   app.route('/automation/ai', aiTasksAdmin(deps));   // M4.7 AI task registry and AI operations (same automation guard)
+  app.route('/automation/research-assistant', researchAssistantAdmin(deps));   // "Ask aipolicy" (in build): usage counts and the page switch (same automation guard)
   app.route('/automation', automationAdmin(deps));
   app.use('/jobs', requireArea('jobs'));
   app.use('/jobs/*', requireArea('jobs'));

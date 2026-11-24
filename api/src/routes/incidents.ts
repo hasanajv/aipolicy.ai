@@ -19,7 +19,9 @@ import { ISO_DATE } from '../incidents/validate.js';
 import { buildWorkbook, exportColumns, exportRows, workbookName } from '../incidents/workbook.js';
 import { publicBrief } from '../incidents/brief-fields.js';
 import { publicVerification } from '../modules/evidence/verification.js';
-import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import { datasetName, datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import { exportFilters, rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
+import { fieldsFor } from './dictionary.js';
 
 const PUB = PUBLISHED;
 const PAGE = 25, PAGE_MAX = 100;
@@ -283,25 +285,57 @@ export function incidentRoutes(deps: Deps) {
   });
 
   // ---------------------------------------------------------------- downloads
-  app.get('/export.csv', async (c) => {
+  // The published cases of the current filters (as /cases): one builder for the CSV, the JSON and the R package.
+  const exportData = async (c: any) => {
     const q = c.req.query() as Query;
     const bad = invalid(q);
-    if (bad) return c.json({ error: 'invalid', field: bad }, 400);
-    if (!(await hit(db, deps.cfg.hashSecret, 'im-export', c.get('clientKey'), 30, 10))) return c.json({ error: 'rate_limited' }, 429);
+    if (bad) return { error: c.json({ error: 'invalid', field: bad }, 400) };
+    if (!(await hit(db, deps.cfg.hashSecret, 'im-export', c.get('clientKey'), 30, 10))) return { error: c.json({ error: 'rate_limited' }, 429) };
     const b = build(q);
     const rows = await exportRows(db, b.where, b.params);
     const cols = await exportColumns(db);   // M2.2 brief fields at the end, only while their publication switch is on
-    const lines = [cols.map((f) => csvCell(FIELD_LABELS[f] ?? ({ sources_count: 'Number of sources', first_source_url: 'First source' } as Record<string, string>)[f] ?? f)).join(',')];
-    for (const r of rows) lines.push(cols.map((f) => csvCell(r[f])).join(','));
-    c.header('Content-Type', 'text/csv; charset=utf-8');
-    c.header('Content-Disposition', `attachment; filename="aipolicy-ai-incident-map-${new Date().toISOString().slice(0, 10)}.csv"`);
+    const asOf = await dataAsOf(db);
+    const t = await terms(asOf);
     c.header('X-Content-Type-Options', 'nosniff');
     c.header('X-Total-Count', String(rows.length));
     // The licence travels as a header (RFC 8288): the CSV body stays a plain table for parsers.
-    const link = licenceLink((await terms(null)).licence);
+    const link = licenceLink(t.licence);
     if (link) c.header('Link', link);
     cache(c);
-    return c.body('﻿' + lines.join('\r\n') + '\r\n');
+    return { rows, cols, asOf, terms: t, q };
+  };
+  const columnLabel = (f: string) => FIELD_LABELS[f] ?? ({ sources_count: 'Number of sources', first_source_url: 'First source' } as Record<string, string>)[f] ?? f;
+  const day = () => new Date().toISOString().slice(0, 10);
+  app.get('/export.csv', async (c) => {
+    const x = await exportData(c);
+    if (x.error) return x.error;
+    const lines = [x.cols!.map((f) => csvCell(columnLabel(f))).join(',')];
+    for (const r of x.rows!) lines.push(x.cols!.map((f) => csvCell(r[f])).join(','));
+    c.header('Content-Type', 'text/csv; charset=utf-8');
+    c.header('Content-Disposition', `attachment; filename="aipolicy-ai-incident-map-${day()}.csv"`);
+    return c.body('\ufeff' + lines.join('\r\n') + '\r\n');
+  });
+  // The same cases as JSON (as the observatories' export.json): licence and citation at the top, one object per case.
+  app.get('/export.json', async (c) => {
+    const x = await exportData(c);
+    if (x.error) return x.error;
+    c.header('Content-Disposition', `attachment; filename="aipolicy-ai-incident-map-${day()}.json"`);
+    return c.json({ dataset: 'incident-map', exported_at: new Date().toISOString(), data_as_of: x.asOf, total: x.rows!.length, licence: x.terms!.licence, citation: x.terms!.citation,
+      fields: x.cols!.map((name) => ({ name, label: columnLabel(name) })), cases: x.rows!.map((r) => Object.fromEntries(x.cols!.map((f) => [f, r[f] ?? null]))) });
+  });
+  // The same cases for R (owner, 24 Nov 2026): data CSV, labelled base-R load.R, codebook, README, checksums.
+  app.get('/export.r.zip', async (c) => {
+    const x = await exportData(c);
+    if (x.error) return x.error;
+    const pkg = await rPackage({
+      dataset: 'incident-map', name: await datasetName(db, 'incident-map'), version: null, dataAsOf: x.asOf ?? null, generatedAt: new Date(),
+      tables: [{ file: 'cases.csv', title: 'Cases', fields: await fieldsFor(db, 'incident-map', 'cases', x.cols!, x.cols!.map(columnLabel)), rows: x.rows!.map((r) => x.cols!.map((f) => r[f])) }],
+      filters: exportFilters(x.q as Record<string, string>), licence: x.terms!.licence, citation: x.terms!.citation,
+      sourceLicence: ['Texts and data from other sources (court and regulator documents, reports, news articles) keep their own terms; see', 'each case\'s sources (first_source_url, status_source_url, and the case page).'],
+      notes: ['Please keep the legal status and its date (legal_status, status_group, status_as_of) with any case you reuse.'],
+      methodologyUrl: 'https://aipolicy.ai/registry/incident-map/methodology/',
+    });
+    return c.body(pkg.zip as unknown as ArrayBuffer, 200, zipResponseHeaders(pkg.filename, x.rows!.length));
   });
 
   app.get('/dataset', async (c) => {

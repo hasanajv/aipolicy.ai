@@ -499,11 +499,11 @@ export async function tickMonthly(db: Db, deps: MonthlyDeps): Promise<{ runs: { 
 }
 
 /** The scheduled job: start the run the schedule asks for (once), then advance whatever is running. */
-export async function monthlyJob(db: Db, deps: MonthlyDeps, o: { force?: boolean; by?: string } = {}) {
+export async function monthlyJob(db: Db, deps: MonthlyDeps, o: { force?: boolean; by?: string; /** false: start no scheduled run (collectors only through the monthly update); running runs are still advanced */ schedule?: boolean } = {}) {
   const now = nowOf(deps);
   const s = await monthlySettings(db);
   // By hand (npm run job -- hub-monthly): start the run for the previous month if it does not exist, whatever the schedule says.
-  const period = o.force ? previousPeriod(now) : scheduledPeriod(now, s);
+  const period = o.force ? previousPeriod(now) : o.schedule === false ? null : scheduledPeriod(now, s);
   let started: string | null = null;
   if (period && !(await runForPeriod(db, period))) {
     const r = await startMonthlyRun(db, deps, { period, by: o.by ?? (o.force ? 'manual (command line)' : 'scheduler') });

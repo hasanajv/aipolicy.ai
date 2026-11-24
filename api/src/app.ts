@@ -16,7 +16,7 @@ import { contactRoutes } from './routes/contact.js';
 import { correctionRoutes } from './routes/corrections.js';
 import { reportV2Routes } from './routes/reports-v2.js';
 import { researchRoutes } from './routes/research.js';
-import { registryRoutes } from './routes/registry.js';
+import { registryRoutes, registryDownloadRoutes } from './routes/registry.js';
 import { collectRoutes } from './routes/collect.js';
 import { newsRoutes } from './routes/news.js';
 import { newsletterRoutes } from './routes/newsletter.js';
@@ -36,6 +36,7 @@ import { coverageRoutes } from './routes/coverage.js';
 import { observatoryRoutes } from './routes/observatory.js';
 import { governanceRoutes } from './routes/governance.js';
 import { intelligenceRoutes } from './routes/intelligence.js';
+import { researchAssistantRoutes } from './routes/research-assistant.js';
 import { publicApiRoutes } from './routes/public-api.js';
 import { apiKeys, usage } from './modules/api/middleware.js';
 import { UsageRecorder } from './modules/api/usage.js';
@@ -152,6 +153,7 @@ export function createApp(deps: Deps) {
   // Bulk data files (CSV, JSON, Excel) need a free reader account; everything else below stays public.
   for (const path of Object.keys(DOWNLOADS)) app.use(path, requireReader(deps));
   app.route('/v1/intel/dataset', hubDatasetRoutes(deps));
+  app.route('/v1/registry', registryDownloadRoutes(deps));   // the Bias Registry's published aggregate tables as files
   app.route('/v1/intel', intelRoutes(deps));
   app.route('/v1/algorithms', algorithmRoutes(deps));   // the Hub's second database: the Global Algorithm Register
   app.route('/v1/incidents', incidentRoutes(deps));     // the Bias Registry's database: the AI Incident Map (published cases only)
@@ -165,6 +167,7 @@ export function createApp(deps: Deps) {
   // M3.25–M3.27 AI Governance Implementation Observatory: an indicator framework (not on the record scaffold); 404 unless in development.
   app.route('/v1/governance-implementation', governanceRoutes(deps));
   app.route('/v1/intelligence', intelligenceRoutes(deps));   // Phase 5 intelligence layer: profiles, comparisons, time series, confirmed links (draft wording)
+  app.route('/v1/research-assistant', researchAssistantRoutes(deps));   // "Ask aipolicy" (in build): guided research over published data; AI answering mode built, off
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {

@@ -1,4 +1,7 @@
 // GET /v1/registry/stats — the only public view of the Registry: totals and trends, never a single report.
+// GET /v1/registry/aggregates.csv|.xlsx|.json|.r.zip — the same published aggregate tables as files, for signed-in
+//     readers (account/downloads.ts; owner, 24 Nov 2026, finishing package item 4). Built from registryStats() and
+//     nothing else, so they hold exactly what /stats shows: 404 `not_published` until the threshold is reached.
 //
 // Rules (also shown on the admin "Public summary" page):
 //   * Only reports whose author agreed to publication of an aggregated summary are counted, and never reports
@@ -14,6 +17,9 @@ import type { Deps, Env } from '../app.js';
 import { byId } from '../instrument.js';
 import { answersOf, type Row } from './research.js';
 import { latestPulse } from '../registry/pulse.js';
+import ExcelJS from 'exceljs';
+import { datasetName, datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import { rPackage, zipResponseHeaders, type RField } from '../modules/publishing/r-package.js';
 
 const BREAKDOWNS = ['sector', 'decision_outcome', 'bias_basis', 'harm_types', 'system_type', 'severity'] as const;
 const RIGHTS = ['disclosure', 'explanation', 'human_review', 'challenge'] as const;
@@ -92,6 +98,113 @@ export function registryRoutes(deps: Deps) {
     c.header('Cache-Control', 'public, max-age=3600');
     const p = await latestPulse(deps.db);
     return c.json(p && (p as { live?: boolean }).live ? p : { live: false });
+  });
+  return app;
+}
+
+// ------------------------------------------------------------------ the published aggregate tables as files
+type Agg = Exclude<Awaited<ReturnType<typeof registryStats>>, { live: false }>;
+export interface AggregateTable { name: 'counts' | 'monthly' | 'rights'; label: string; fields: RField[]; rows: (string | number | null)[][] }
+const questionLabel = (id: string) => byId.get(id)?.label ?? id;
+
+/** The fields of the three aggregate tables (the Bias Registry's data dictionary; labels of the questions from the instrument). */
+export function aggregateFields(cellMin: number): Record<AggregateTable['name'], { label: string; fields: RField[] }> {
+  const suppressed = `Empty where fewer than ${cellMin}.`;
+  return {
+    counts: { label: 'Reports by answer', fields: [
+      { name: 'breakdown', label: 'Breakdown', type: 'string', description: 'The question the reports are counted by, or region.', values: [...BREAKDOWNS.map((id) => ({ code: id, label: questionLabel(id), definition: null })), { code: 'region', label: 'Region', definition: null }] },
+      { name: 'code', label: 'Answer code', type: 'string', description: null },
+      { name: 'label', label: 'Answer', type: 'string', description: null },
+      { name: 'reports', label: 'Reports', type: 'integer', description: `Reports that qualify for the public statistics with this answer. ${suppressed}` },
+    ] },
+    monthly: { label: 'Reports by month', fields: [
+      { name: 'month', label: 'Month', type: 'string', format: 'year-month', description: 'Month of submission (YYYY-MM), the last twelve months.' },
+      { name: 'reports', label: 'Reports', type: 'integer', description: `Reports that qualify for the public statistics submitted in the month. ${suppressed}` },
+    ] },
+    rights: { label: 'Rights questions: shares of answers', fields: [
+      { name: 'question', label: 'Question', type: 'string', description: null, values: RIGHTS.map((id) => ({ code: id, label: questionLabel(id), definition: null })) },
+      { name: 'answered', label: 'Answers', type: 'integer', description: `Answers to the question, "don't know" left out. ${suppressed}` },
+      { name: 'code', label: 'Answer code', type: 'string', description: null },
+      { name: 'label', label: 'Answer', type: 'string', description: null },
+      { name: 'percent', label: 'Share of answers (%)', type: 'integer', description: `Rounded to whole per cent. ${suppressed}` },
+    ] },
+  };
+}
+
+/** The rows of the three tables, from the published statistics (never from a report). */
+export function aggregateTables(st: Agg, cellMin: number): AggregateTable[] {
+  const F = aggregateFields(cellMin);
+  const counts = [...BREAKDOWNS.flatMap((id) => st.breakdowns[id].map((x) => [id, x.code, x.label, x.n])), ...st.regions.map((x) => ['region', x.label, x.label, x.n])];
+  const monthly = st.monthly.map((m) => [m.month, m.n]);
+  const rights = RIGHTS.flatMap((id) => { const r = st.rights[id]!; return r.options.map((o) => [id, r.answered, o.code, o.label, o.pct]); });
+  return [{ name: 'counts', ...F.counts, rows: counts }, { name: 'monthly', ...F.monthly, rows: monthly }, { name: 'rights', ...F.rights, rows: rights }];
+}
+
+const aggCsvCell = (v: unknown) => { const x = v == null ? '' : String(v); const g = /^[=+\-@\t]/.test(x) ? `'${x}` : x; return /[",\n\r]/.test(g) ? `"${g.replace(/"/g, '""')}"` : g; };
+
+export function registryDownloadRoutes(deps: Deps) {
+  const app = new Hono<Env>();
+  const DATASET = 'bias-registry';
+  const load = async (c: any) => {
+    const st = await registryStats(deps.db, deps.cfg);
+    if (!st.live) return { error: c.json({ error: 'not_published', threshold: deps.cfg.registryPublicMin }, 404) };
+    const terms = await datasetTerms(deps.db, DATASET, { facts: { version: null, data_as_of: st.asOf } });
+    const link = licenceLink(terms.licence);
+    if (link) c.header('Link', link);
+    c.header('X-Content-Type-Options', 'nosniff');
+    return { st: st as Agg, tables: aggregateTables(st as Agg, deps.cfg.registryCellMin), terms };
+  };
+  const file = (ext: string, table?: string) => `attachment; filename="aipolicy-bias-registry-aggregates${table ? `-${table}` : ''}-${new Date().toISOString().slice(0, 10)}.${ext}"`;
+  app.get('/aggregates.csv', async (c) => {
+    const table = c.req.query('table') ?? 'counts';
+    if (!['counts', 'monthly', 'rights'].includes(table)) return c.json({ error: 'invalid', field: 'table' }, 400);
+    const x = await load(c);
+    if (x.error) return x.error;
+    const t = x.tables!.find((y) => y.name === table)!;
+    c.header('Content-Type', 'text/csv; charset=utf-8');
+    c.header('Content-Disposition', file('csv', table));
+    return c.body('\ufeff' + [t.fields.map((f) => f.name).join(','), ...t.rows.map((r) => r.map(aggCsvCell).join(','))].join('\r\n') + '\r\n');
+  });
+  app.get('/aggregates.json', async (c) => {
+    const x = await load(c);
+    if (x.error) return x.error;
+    c.header('Content-Disposition', file('json'));
+    return c.json({ dataset: DATASET, aggregate_only: true, as_of: x.st!.asOf, threshold: x.st!.threshold, cell_min: x.st!.cellMin, total: x.st!.total, licence: x.terms!.licence, citation: x.terms!.citation,
+      tables: x.tables!.map((t) => ({ name: t.name, label: t.label, fields: t.fields.map((f) => ({ name: f.name, label: f.label })), rows: t.rows.map((r) => Object.fromEntries(t.fields.map((f, i) => [f.name, r[i] ?? null]))) })) });
+  });
+  app.get('/aggregates.xlsx', async (c) => {
+    const x = await load(c);
+    if (x.error) return x.error;
+    const wb = new ExcelJS.Workbook();
+    wb.creator = 'aipolicy Bias Registry: published aggregate tables';
+    const rm = wb.addWorksheet('Read me');
+    rm.getColumn(1).width = 120;
+    for (const line of [await datasetName(deps.db, DATASET), `Aggregate tables as of ${x.st!.asOf}: ${x.st!.total} reports qualify for the public statistics. Never a single report.`,
+      `Any count below ${x.st!.cellMin} is left empty; shares are given only for groups of at least ${x.st!.cellMin} answers.`,
+      ...(x.terms!.licence ? [`Licence: ${x.terms!.licence.name ?? x.terms!.licence.id}. ${x.terms!.licence.scope ?? ''}`] : []), ...(x.terms!.citation ? [`Cite as: ${x.terms!.citation.text}`] : [])]) rm.addRow([line]);
+    for (const t of x.tables!) {
+      const ws = wb.addWorksheet(t.label.slice(0, 31), { views: [{ state: 'frozen', ySplit: 1 }] });
+      ws.columns = t.fields.map((f) => ({ header: f.label, width: Math.max(12, Math.min(60, f.label.length + 6)) }));
+      ws.getRow(1).font = { bold: true };
+      for (const r of t.rows) ws.addRow(r.map((v) => (typeof v === 'string' && /^[=+\-@\t]/.test(v) ? `'${v}` : v)));
+    }
+    c.header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    c.header('Content-Disposition', file('xlsx'));
+    return c.body(new Uint8Array(Buffer.from(await wb.xlsx.writeBuffer())));
+  });
+  app.get('/aggregates.r.zip', async (c) => {
+    const x = await load(c);
+    if (x.error) return x.error;
+    const pkg = await rPackage({
+      dataset: DATASET, slug: 'bias-registry-aggregates', name: await datasetName(deps.db, DATASET), version: null, dataAsOf: x.st!.asOf, generatedAt: new Date(),
+      tables: x.tables!.map((t) => ({ file: `${t.name}.csv`, title: t.label, fields: t.fields, rows: t.rows })),
+      filters: {}, licence: x.terms!.licence, citation: x.terms!.citation, sourceLicence: [],
+      notes: [`Aggregate tables only: ${x.st!.total} reports qualify for the public statistics (consent to publication of an aggregated summary;`,
+        'not declined, merged as duplicates or coded "not credible"). Never a single report, a story or an organisation name.',
+        `Any count below ${x.st!.cellMin} is empty (NA in R); shares are given only for groups of at least ${x.st!.cellMin} answers.`],
+      methodologyUrl: null,
+    });
+    return c.body(pkg.zip as unknown as ArrayBuffer, 200, zipResponseHeaders(pkg.filename, x.st!.total));
   });
   return app;
 }

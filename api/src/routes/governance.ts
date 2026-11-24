@@ -8,6 +8,8 @@
 //   GET /codebook.csv|.xlsx|.json       the codebook (every indicator with its status; drafts marked) — needs a free
 //                                        reader account (account/downloads.ts: requireReader, ticket, reader_downloads)
 //   GET /observations.csv|.xlsx|.json   the public (confirmed) observations only, one row each — needs a reader account
+//   GET /codebook.r.zip, /observations.r.zip   each table for R (data CSV, labelled base-R load.R, codebook, README,
+//                                        checksums; modules/publishing/r-package.ts) — needs a reader account
 //   (migration 146; owner's instruction of 18 Nov 2026, evening: listed like the other databases, with downloads)
 //
 // THE RULES: values only from gov_public_observations (confirmed by a person, indicator approved, its approved version);
@@ -17,6 +19,8 @@ import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import { rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
+import { fieldsFor } from './dictionary.js';
 import {
   LAYERS, VALUE_STATUSES, DATASET_ID, publicIndicator, publicObservation, notCollected, indicatorRows, publicObservations,
   codebookTable, observationsTable, govCsv, govJson, govWorkbook, type GovTable,
@@ -148,6 +152,24 @@ export function governanceRoutes(deps: Deps) {
       c.header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       c.header('Content-Disposition', file(table, 'xlsx'));
       return c.body(new Uint8Array(buf));
+    });
+    // The same table for R (owner, 24 Nov 2026). The codebook table's data file is indicators.csv, so that it does not
+    // clash with the package's own codebook.csv.
+    app.get(`/${table}.r.zip`, async (c) => {
+      const x = await exportOf(c, table);
+      if (x.error) return x.error;
+      const t = x.t!;
+      const pkg = await rPackage({
+        dataset: DATASET_ID, slug: `${DATASET_ID}-${table}`, name: x.ds!.name, version: x.terms!.citation?.version ?? null, dataAsOf: x.terms!.citation?.data_as_of ?? null, generatedAt: new Date(),
+        tables: [{ file: table === 'codebook' ? 'indicators.csv' : 'observations.csv', title: TABLES[table].sheet, fields: await fieldsFor(db, DATASET_ID, table, t.head, t.labels), rows: t.data }],
+        filters: {}, licence: x.terms!.licence, citation: x.terms!.citation,
+        sourceLicence: table === 'observations'
+          ? ['Laws, official pages and reports cited as evidence keep their own terms: see the column source_licence of every row', '(the licence of the source content, as recorded in the source registry). Evidence is a short quotation only.']
+          : ['The codebook is aipolicy\'s own work (column licence).'],
+        notes: [TABLES[table].about, 'It is not a ranking, and it has no overall score or index: each indicator is shown on its own, per jurisdiction.'],
+        methodologyUrl: 'https://aipolicy.ai/governance-implementation/codebook/',
+      });
+      return c.body(pkg.zip as unknown as ArrayBuffer, 200, zipResponseHeaders(pkg.filename, t.data.length));
     });
   }
 

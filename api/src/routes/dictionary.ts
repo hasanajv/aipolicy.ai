@@ -25,6 +25,7 @@ import { ENUM_FILTERS as IM_FILTERS } from './incidents.js';
 import { ENUM_CODES as AL_CODES } from './algorithms.js';
 import { codebookTable, observationsTable } from '../modules/datasets/governance-implementation/export.js';
 import { VALUE_STATUSES } from '../modules/datasets/governance-implementation/codebook.js';
+import { aggregateFields } from './registry.js';
 
 export type JsonType = 'string' | 'integer' | 'number' | 'boolean' | 'array';
 export interface DictValue { code: string; label: string; definition: string | null }
@@ -32,13 +33,14 @@ export interface DictField { name: string; label: string; type: JsonType; format
 export interface DictTable { name: string; label: string; downloads: string[]; fields: DictField[] }
 export interface Dictionary { dataset: string; api: string; tables: DictTable[] }
 
-/** The datasets with a dictionary: ds_datasets id → public API root. The Bias Registry (aggregates only) has none. */
+/** The datasets with a dictionary: ds_datasets id → public API root. The Bias Registry: its published aggregate tables only. */
 export const DICTIONARY_DATASETS: { dataset: string; api: string }[] = [
   { dataset: 'incident-map', api: '/v1/incidents' },
   { dataset: 'law-and-standards', api: '/v1/intel' },
   { dataset: 'algorithm-register', api: '/v1/algorithms' },
   ...OBSERVATORY_DEFS.map((d) => ({ dataset: d.dataset, api: d.apiPath })),
   { dataset: 'governance-implementation', api: '/v1/governance-implementation' },
+  { dataset: 'bias-registry', api: '/v1/registry' },
 ];
 
 const DOWNLOAD_DB: Record<string, string> = { intel: 'law-and-standards', algorithms: 'algorithm-register', incidents: 'incident-map' };
@@ -115,8 +117,8 @@ const fromColumns = (cols: Column[]): DictField[] => cols.filter((c) => !c.inter
 }));
 function lawDictionary(): DictTable[] {
   return [
-    { name: 'records', label: 'Policy and Regulatory Records', downloads: downloadsOf('law-and-standards'), fields: fromColumns(RECORD_COLS) },
-    { name: 'institutions', label: 'Institutional Developments', downloads: downloadsOf('law-and-standards', (p) => p.endsWith('/dataset/download')), fields: fromColumns(INSTITUTION_COLS) },
+    { name: 'records', label: 'Policy and Regulatory Records', downloads: downloadsOf('law-and-standards', (p) => !p.includes('/institutions/')), fields: fromColumns(RECORD_COLS) },
+    { name: 'institutions', label: 'Institutional Developments', downloads: downloadsOf('law-and-standards', (p) => p.endsWith('/dataset/download') || p.includes('/institutions/') || p.endsWith('/export.r.zip')), fields: fromColumns(INSTITUTION_COLS) },
   ];
 }
 
@@ -135,16 +137,36 @@ async function governanceDictionary(db: Db): Promise<DictTable[]> {
   ];
 }
 
+// ------------------------------------------------------------------ Bias Registry (the published aggregate tables only)
+function registryDictionary(cellMin: number): DictTable[] {
+  const F = aggregateFields(cellMin);
+  return (Object.keys(F) as (keyof typeof F)[]).map((name) => ({ name, label: F[name].label, downloads: downloadsOf('bias-registry'),
+    fields: F[name].fields.map((f) => ({ name: f.name, label: f.label, type: f.type as JsonType, ...(f.format ? { format: f.format } : {}), description: f.description ?? null,
+      ...(f.values ? { values: f.values.map((v) => ({ code: v.code, label: v.label, definition: v.definition ?? null })) } : {}) })) }));
+}
+
 /** The tables of one dataset's dictionary (null: the dataset has none). */
-export async function dictionaryTables(db: Db, dataset: string): Promise<DictTable[] | null> {
+export async function dictionaryTables(db: Db, dataset: string, cellMin = 10): Promise<DictTable[] | null> {
   const obs = OBSERVATORY_DEFS.find((d) => d.dataset === dataset);
   if (obs) return observatoryDictionary(db, obs);
   if (dataset === 'incident-map') return incidentDictionary();
   if (dataset === 'algorithm-register') return registerDictionary();
   if (dataset === 'law-and-standards') return lawDictionary();
   if (dataset === 'governance-implementation') return governanceDictionary(db);
+  if (dataset === 'bias-registry') return registryDictionary(cellMin);
   return null;
 }
 
 /** sha256 of the canonical JSON of the tables, shortened: the version of a dictionary. */
 export const dictionaryVersion = (tables: DictTable[]) => `sha256:${crypto.createHash('sha256').update(JSON.stringify(tables)).digest('hex').slice(0, 16)}`;
+
+/**
+ * The dictionary's description of the columns of one download table, in the order of `head` (the export's own column
+ * names): what the "Download for R" packages type and label their columns from. A column the dictionary does not list
+ * (e.g. one behind a publication switch) is text, labelled with the export's own label.
+ */
+export async function fieldsFor(db: Db, dataset: string, table: string, head: string[], labels: string[] = []): Promise<DictField[]> {
+  const t = (await dictionaryTables(db, dataset))?.find((x) => x.name === table);
+  const byName = new Map((t?.fields ?? []).map((f) => [f.name, f]));
+  return head.map((name, i) => byName.get(name) ?? { name, label: labels[i] ?? name, type: 'string', description: null });
+}

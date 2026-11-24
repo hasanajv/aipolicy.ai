@@ -16,12 +16,14 @@ import { hit } from '../ratelimit.js';
 import { fileResponse } from '../intel/archive.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { KINDS, ENUMS, LEVELS, STATUSES, POLICY_AREAS, FUNCTIONS, TECHNOLOGIES, AUTOMATION_LEVELS, YES_NO, BODY_TYPES, DEVELOPER_TYPES, BASES, CHANGE_TYPES, CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS,
-  SPEC_FIELDS, countryName, kindLabel, labelOf, languageName } from '../algorithms/constants.js';
+  SPEC_FIELDS, DESCRIPTION_RULE, WITHHELD_RULE, countryName, kindLabel, labelOf, languageName } from '../algorithms/constants.js';
 import { guardFormula } from '../algorithms/merge.js';
 import { currentSnapshot } from '../algorithms/store.js';
 import { ensureWorkbook, exportRow, workbookName } from '../algorithms/workbook.js';
 import { NOT_CHECKED, PUBLIC_CHANGE_SQL, PUBLIC_COLS, PUBLIC_JOIN, WITHHELD_FIELDS, publicChangeFields, withPublicCoding } from '../algorithms/public-coding.js';
-import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import { datasetName, datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import { exportFilters, rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
+import { fieldsFor } from './dictionary.js';
 import { getSetting } from '../modules/config/store.js';
 
 const PAGE = 25, PAGE_MAX = 100;
@@ -479,25 +481,61 @@ export function algorithmRoutes(deps: Deps) {
   });
 
   // ---------------------------------------------------------------- downloads
-  app.get('/export.csv', async (c) => {
+  // The register entries of the current filters (as /systems), with the public coded values only (keyword-rule codes
+  // withheld, migration 205): one builder for the CSV, the JSON and the R package.
+  const exportData = async (c: any) => {
     const q = c.req.query() as Query;
     const bad = invalid(q);
-    if (bad) return c.json({ error: 'invalid', field: bad }, 400);
-    if (!(await hit(db, deps.cfg.hashSecret, 'algo-export', c.get('clientKey'), 30, 10))) return c.json({ error: 'rate_limited' }, 429);
+    if (bad) return { error: c.json({ error: 'invalid', field: bad }, 400) };
+    if (!(await hit(db, deps.cfg.hashSecret, 'algo-export', c.get('clientKey'), 30, 10))) return { error: c.json({ error: 'rate_limited' }, 429) };
     const b = build(q);
-    const rows = (await db.query<any>(`SELECT s.*, ${PUBLIC_COLS}, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name FROM ${SYS} JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY s.jurisdiction, s.source_id, s.body_norm, lower(s.name_original), s.id`, b.params)).rows.map(withPublicCoding);
-    const lines = [EXPORT_COLUMNS.map(([f]) => csvCell(FIELD_LABELS[f] ?? f)).join(',')];
-    for (const r of rows) { const x = exportRow(r); lines.push(EXPORT_COLUMNS.map(([f]) => csvCell(x[f])).join(',')); }
+    const raw = (await db.query<any>(`SELECT s.*, ${PUBLIC_COLS}, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name, src.licence AS source_licence_text FROM ${SYS} JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY s.jurisdiction, s.source_id, s.body_norm, lower(s.name_original), s.id`, b.params)).rows.map(withPublicCoding);
+    const rows = raw.map(exportRow);
+    // Each source's licence, as the Register's Sources page shows it (for the R package's README).
+    const licences = [...new Map(raw.map((r) => [r.source_id as string, `${r.source_name} (${r.source_id}): ${r.source_licence_text ?? 'licence not stated by the publisher'}`])).values()];
     const snap = await currentSnapshot(db);
-    c.header('Content-Type', 'text/csv; charset=utf-8');
-    c.header('Content-Disposition', `attachment; filename="aipolicy-global-algorithm-register-${snap?.id ?? 'export'}.csv"`);
+    const t = await terms({ snapshot: snap?.id ?? null, data_as_of: iso(snap?.data_as_of) });
     c.header('X-Content-Type-Options', 'nosniff');
     c.header('X-Total-Count', String(rows.length));
     // The licence travels as a header (RFC 8288): the CSV body stays a plain table for parsers.
-    const link = licenceLink((await terms({ snapshot: snap?.id ?? null, data_as_of: iso(snap?.data_as_of) })).licence);
+    const link = licenceLink(t.licence);
     if (link) c.header('Link', link);
     cache(c);
-    return c.body('﻿' + lines.join('\r\n') + '\r\n');
+    return { rows, licences, snap, terms: t, q };
+  };
+  const fileName = (snap: { id: string } | null, ext: string) => `aipolicy-global-algorithm-register-${snap?.id ?? 'export'}.${ext}`;
+  app.get('/export.csv', async (c) => {
+    const x = await exportData(c);
+    if (x.error) return x.error;
+    const lines = [EXPORT_COLUMNS.map(([f]) => csvCell(FIELD_LABELS[f] ?? f)).join(',')];
+    for (const r of x.rows!) lines.push(EXPORT_COLUMNS.map(([f]) => csvCell(r[f])).join(','));
+    c.header('Content-Type', 'text/csv; charset=utf-8');
+    c.header('Content-Disposition', `attachment; filename="${fileName(x.snap!, 'csv')}"`);
+    return c.body('\ufeff' + lines.join('\r\n') + '\r\n');
+  });
+  // The same entries as JSON (as the observatories' export.json): licence and citation at the top, one object per entry.
+  app.get('/export.json', async (c) => {
+    const x = await exportData(c);
+    if (x.error) return x.error;
+    c.header('Content-Disposition', `attachment; filename="${fileName(x.snap!, 'json')}"`);
+    return c.json({ dataset: 'algorithm-register', exported_at: new Date().toISOString(), snapshot: x.snap?.id ?? null, data_as_of: iso(x.snap?.data_as_of), total: x.rows!.length,
+      licence: x.terms!.licence, citation: x.terms!.citation, source_licences: x.licences, fields: EXPORT_COLUMNS.map(([name]) => ({ name, label: FIELD_LABELS[name] ?? name })),
+      systems: x.rows!.map((r) => Object.fromEntries(EXPORT_COLUMNS.map(([f]) => [f, r[f] ?? null]))) });
+  });
+  // The same entries for R (owner, 24 Nov 2026): data CSV, labelled base-R load.R, codebook, README, checksums.
+  app.get('/export.r.zip', async (c) => {
+    const x = await exportData(c);
+    if (x.error) return x.error;
+    const head = EXPORT_COLUMNS.map(([f]) => f);
+    const pkg = await rPackage({
+      dataset: 'algorithm-register', name: await datasetName(db, 'algorithm-register'), version: x.snap?.id ?? null, dataAsOf: iso(x.snap?.data_as_of), generatedAt: new Date(),
+      tables: [{ file: 'systems.csv', title: 'Register entries', fields: await fieldsFor(db, 'algorithm-register', 'systems', head, head.map((f) => FIELD_LABELS[f] ?? f)), rows: x.rows!.map((r) => head.map((f) => r[f])) }],
+      filters: exportFilters(x.q as Record<string, string>), licence: x.terms!.licence, citation: x.terms!.citation,
+      sourceLicence: ['Register entries keep the licence of their register (column source_id). The licences of the registers in this file:', ...x.licences!.map((l) => `  ${l}`)],
+      notes: [WITHHELD_RULE, DESCRIPTION_RULE],
+      methodologyUrl: 'https://aipolicy.ai/intelligence-hub/algorithm-register/methodology/',
+    });
+    return c.body(pkg.zip as unknown as ArrayBuffer, 200, zipResponseHeaders(pkg.filename, x.rows!.length));
   });
 
   app.get('/dataset', async (c) => {
