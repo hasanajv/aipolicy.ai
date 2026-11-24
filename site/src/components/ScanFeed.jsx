@@ -8,7 +8,7 @@ import '../styles/scan-feed.css';
 const E = home.page.engine;
 const POOLS = { bias: home.scanTicker, reg: home.regTicker };
 const BASE = { bias: 128940, reg: 41230 };
-const HITS = { bias: /FLAG/i, reg: /NEW/i };
+const HITS = { bias: /FLAG/i, reg: /IN FORCE/i };
 const MAX = 5;
 const clock = () => new Date().toTimeString().slice(0, 8);
 

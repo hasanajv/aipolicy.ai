@@ -205,39 +205,39 @@
   "regTicker": [
     {
       "time": "14:22:11",
-      "label": "EU AI Act — Art. 10 guidance",
-      "tag": "AMENDED",
-      "tagColor": "#C98A2E"
-    },
-    {
-      "time": "14:21:40",
-      "label": "US NIST AI RMF — profile update",
-      "tag": "NEW RULE",
-      "tagColor": "#E8785A"
-    },
-    {
-      "time": "14:20:58",
-      "label": "UK AI White Paper — position",
+      "label": "EU AI Act — applies in stages",
       "tag": "IN FORCE",
       "tagColor": "#4A9E6E"
     },
     {
+      "time": "14:21:40",
+      "label": "US NIST AI RMF 1.0 — Jan 2023",
+      "tag": "VOLUNTARY",
+      "tagColor": "#C98A2E"
+    },
+    {
+      "time": "14:20:58",
+      "label": "UK AI White Paper — Mar 2023",
+      "tag": "NOT LAW",
+      "tagColor": "#C98A2E"
+    },
+    {
       "time": "14:20:12",
-      "label": "Swiss nDSG — enforcement note",
+      "label": "Swiss nDSG — since 1 Sept 2023",
       "tag": "IN FORCE",
       "tagColor": "#4A9E6E"
     },
     {
       "time": "14:19:33",
-      "label": "Canada AIDA — committee review",
-      "tag": "AMENDED",
-      "tagColor": "#C98A2E"
+      "label": "Canada AIDA — Bill C-27",
+      "tag": "LAPSED",
+      "tagColor": "#E8785A"
     },
     {
       "time": "14:18:57",
       "label": "Singapore Model AI Governance",
-      "tag": "NEW RULE",
-      "tagColor": "#E8785A"
+      "tag": "VOLUNTARY",
+      "tagColor": "#C98A2E"
     }
   ],
   "scanTicker": [
@@ -360,7 +360,7 @@
       "biasScan": "Bias scan · preview",
       "regScan": "Regulatory scan · preview",
       "flagged": "flagged",
-      "newRules": "new rules",
+      "newRules": "in force",
       "scanned": "scanned",
       "disclaimer": "Illustrative preview — not live production data."
     },

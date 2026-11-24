@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "version": "v1.14.12",
+      "date": "2026-11-24",
+      "tag": "home · corrections",
+      "title": "Home page: the regulatory rows in the illustrative engine preview now show each instrument's real status",
+      "desc": "The engine preview in the home page hero (and on the app home screen) is an illustration and stays labelled \"Illustrative preview — not live production data\". Its regulatory rows name real instruments, and until now paired them with invented statuses. On 24 November 2026 each row was checked against the official source and now shows the instrument's actual status. The number of rows, the layout and the colours are unchanged. The bias-scan rows name no real system and are unchanged.",
+      "bullets": [
+        "EU AI Act: was \"Art. 10 guidance — AMENDED\"; now \"applies in stages — IN FORCE\". The Regulation entered into force on 1 August 2024 and its obligations apply in stages (European Commission, AI Act page).",
+        "US NIST AI RMF: was \"profile update — NEW RULE\"; now \"1.0 — Jan 2023 — VOLUNTARY\". The framework was released on 26 January 2023 and is intended for voluntary use; it is not a rule (NIST).",
+        "UK AI White Paper: was \"position — IN FORCE\"; now \"Mar 2023 — NOT LAW\". It is a government policy paper published on 29 March 2023, not law (GOV.UK).",
+        "Swiss nDSG (Federal Act on Data Protection): was \"enforcement note — IN FORCE\"; now \"since 1 Sept 2023 — IN FORCE\". The Act has been in force since 1 September 2023 (Fedlex, SR 235.1).",
+        "Canada AIDA: was \"committee review — AMENDED\"; now \"Bill C-27 — LAPSED\". Bill C-27, which contained the Artificial Intelligence and Data Act, did not get past committee stage in the House of Commons, received no Royal Assent and lapsed when the parliamentary session ended; it was not reinstated (Parliament of Canada, LEGISinfo).",
+        "Singapore Model AI Governance Framework: was \"NEW RULE\"; now \"VOLUNTARY\". The framework (second edition, January 2020) is voluntary guidance, not a rule (PDPC / IMDA).",
+        "The counter under the regulatory rows read \"new rules\"; it now reads \"in force\" and counts the rows shown as in force."
+      ]
+    },
+    {
       "version": "v1.14.11",
       "date": "2026-11-24",
       "tag": "home · corrections",
