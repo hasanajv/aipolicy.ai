@@ -1,10 +1,7 @@
 {
- "_about": "Coded-field corrections of the source audit of 24 November 2026 (reports/SOURCE-AUDIT-REGISTER-SOURCES-2026-11-24.md, section 7), as revised by the independent re-check of the same day (reports/INDEPENDENT-RECHECK-HOME-REGISTER-2026-11-24.md, Check 2): only what the register itself states is recorded; where the register calls the question not applicable or states no role in decisions, the value is not_stated. Each evidence note quotes the register in full. Applied through confirmCoding (api/src/algorithms/coding.ts applyCodingConfirmations) after every snapshot import; a confirmation made by anyone else is never overridden. The entries themselves are not edited.",
- "confirmed_by": "source audit and independent re-check 2026-11-24 (research-integrity engineers)",
- "replaces_confirmations_by": [
-  "source audit 2026-11-24 (research-integrity engineer)"
- ],
- "note_prefix": "Source audit 2026-11-24, re-checked: ",
+ "_about": "Coded-field corrections PROPOSED by the source audit of 24 November 2026 (reports/SOURCE-AUDIT-REGISTER-SOURCES-2026-11-24.md, section 7), as revised by the independent re-check of the same day (reports/INDEPENDENT-RECHECK-HOME-REGISTER-2026-11-24.md, Check 2): only what the register itself states is proposed; where the register calls the question not applicable or states no role in decisions, the value is not_stated. Each evidence note quotes the register in full. Both reviews were automated (AI agents), not a person: these are proposals, never confirmations. After every snapshot import they are stored as open proposals (api/src/algorithms/coding.ts applyCodingProposals, table algo_coding_proposals, migration 208); they are shown at the top of the admin's 'Codes to check' list and stay withheld publicly until a staff member confirms or corrects them there. A field a person has already decided is never proposed again. The entries themselves are not edited.",
+ "proposed_by": "source audit and independent re-check of 24 Nov 2026 (automated research-integrity reviews)",
+ "note": "Proposed by the 24 Nov 2026 source audit — confirm or correct",
  "items": [
   {
    "id": "AR-917E78F2A5",

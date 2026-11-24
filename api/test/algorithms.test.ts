@@ -17,7 +17,7 @@ import { parseCsv, csvRecords, pyList, normDate, cleanContactNA, cleanContactEU,
 import { mapCots, mapIndividual } from '../src/algorithms/adapters/us-federal.js';
 import * as derive from '../src/algorithms/derive.js';
 import { MONTHLY_DEFAULTS } from '../src/intel/monthly.js';
-import { applyCodingConfirmations, CODING_CONFIRMATIONS_FILE } from '../src/algorithms/coding.js';
+import { applyCodingProposals, CODING_PROPOSALS_FILE } from '../src/algorithms/coding.js';
 import { JOBS, runJob } from '../src/worker.js';
 
 process.env.HUB_STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'algo-register-test-'));
@@ -916,7 +916,7 @@ describe('algorithm register: keyword-rule codes are public only once a person c
     expect((await (await editor('GET', '/review?field=function')).json() as any).items.find((i: any) => i.id === ID.r3).stale_confirmation).toMatchObject({ code: 'eligibility_or_entitlement_decision', by: 'The editor' });
   });
 
-  it('a recorded change of a withheld field is not public; the confirmations of a file are applied once and never over a person', async () => {
+  it('a recorded change of a withheld field is not public; the audit corrections are proposals: never public, never a confirmation by a person, until staff confirm them', async () => {
     const ctx = await ready();
     const all = (await ctx.db.query<any>(`SELECT * FROM algo_systems WHERE source_id = 'xx-register'`)).rows;
     const rows = all.map(({ id, source_id: _s, ...r }) => ({ ...r, function: id === ID.r1 ? 'other' : r.function, status: id === ID.r3 ? 'in_use' : r.status }));
@@ -928,28 +928,58 @@ describe('algorithm register: keyword-rule codes are public only once a person c
     expect((await ctx.get(`/systems/${ID.r1}`)).body.history).toEqual([]);
     expect(JSON.stringify(changes)).not.toMatch(/"field":"function"/);
 
-    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'algo-conf-')), 'c.json');
-    fs.writeFileSync(file, JSON.stringify({ confirmed_by: 'source audit (test)', note_prefix: 'Audit: ', items: [
-      { id: ID.r1, field: 'automation_level', code: 'fully_automated_decision', evidence: 'the source says so' },
+    const NOTE = 'Proposed by the 24 Nov 2026 source audit — confirm or correct';
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'algo-prop-')), 'c.json');
+    fs.writeFileSync(file, JSON.stringify({ proposed_by: 'source audit (test, automated)', note: NOTE, items: [
+      { id: ID.r1, field: 'automation_level', code: 'fully_automated_decision', evidence: 'Register: "the source says so"' },
       { id: ID.r3, field: 'function', code: 'other', evidence: 'the source says so' },
       { id: 'AR-FFFFFFFFFF', field: 'function', code: 'other', evidence: 'no such entry' }] }));
     const editor = await staffOf(ctx, 'editor');
     expect((await editor('POST', `/${ID.r3}/confirm`, { field: 'function', code: 'eligibility_or_entitlement_decision', note: 'A person decided first.' })).status).toBe(200);
-    expect(await applyCodingConfirmations(ctx.db, file)).toEqual({ applied: 1, already: 0, kept_person: 1, missing: ['AR-FFFFFFFFFF'] });
-    expect(await applyCodingConfirmations(ctx.db, file)).toEqual({ applied: 0, already: 1, kept_person: 1, missing: ['AR-FFFFFFFFFF'] });
-    // a revised file of the same authors supersedes their earlier value (never a person's)
-    fs.writeFileSync(file, JSON.stringify({ confirmed_by: 'audit revised (test)', replaces_confirmations_by: ['source audit (test)'], note_prefix: 'Revised: ', items: [
+    const before = (await ctx.get(`/systems/${ID.r1}`)).body;
+    expect(await applyCodingProposals(ctx.db, file)).toEqual({ proposed: 1, already: 0, kept_person: 1, missing: ['AR-FFFFFFFFFF'] });
+    expect(await applyCodingProposals(ctx.db, file)).toEqual({ proposed: 0, already: 1, kept_person: 1, missing: ['AR-FFFFFFFFFF'] });
+    // nothing is confirmed and nothing public changes: no row in a person's confirmations, no "Confirmed by a person"
+    expect((await ctx.db.query(`SELECT 1 FROM algo_coding_confirmations WHERE system_id = $1`, [ID.r1])).rows).toEqual([]);
+    const after = (await ctx.get(`/systems/${ID.r1}`)).body;
+    expect([after.role, after.automation_basis]).toEqual([before.role, before.automation_basis]);
+    expect(after.automation_basis).not.toBe('human_confirmed');
+    expect((await ctx.get(`/systems/${ID.r3}`)).body.function).toBe('eligibility_or_entitlement_decision');   // the person's decision stands
+    // the admin's list: the proposal first, with its value, the register's quotation and the note
+    const list = await (await editor('GET', '/review?field=automation_level')).json() as any;
+    expect(list.proposed).toMatchObject({ automation_level: 1, function: 0 });
+    expect(list.items[0]).toMatchObject({ id: ID.r1, proposal: { code: 'fully_automated_decision', quotation: 'Register: "the source says so"', note: NOTE, proposed_by: 'source audit (test, automated)', source_text_changed: false } });
+    expect(list.items.slice(1).every((i: any) => i.proposal === null)).toBe(true);
+    // a revised file replaces the open proposal (never a person's decision)
+    fs.writeFileSync(file, JSON.stringify({ proposed_by: 'source audit (test, automated)', note: NOTE, items: [
       { id: ID.r1, field: 'automation_level', code: 'not_stated', evidence: 'the register calls it not applicable' },
       { id: ID.r3, field: 'function', code: 'other', evidence: 'x' }] }));
-    expect(await applyCodingConfirmations(ctx.db, file)).toEqual({ applied: 1, already: 0, kept_person: 1, missing: [] });
+    expect(await applyCodingProposals(ctx.db, file)).toEqual({ proposed: 1, already: 0, kept_person: 1, missing: [] });
+    expect((await ctx.db.query<any>(`SELECT code, closed_reason FROM algo_coding_proposals WHERE system_id = $1 ORDER BY id`, [ID.r1])).rows).toEqual([
+      { code: 'fully_automated_decision', closed_reason: 'replaced' }, { code: 'not_stated', closed_reason: null }]);
+    // a staff member confirms it: the normal confirmation, in their name, closes the proposal
+    const c = await (await editor('POST', `/${ID.r1}/confirm`, { field: 'automation_level', code: 'not_stated', note: 'Checked the register: not applicable.' })).json() as any;
+    expect(c.proposal).toEqual({ code: 'not_stated', outcome: 'confirmed' });
     expect((await ctx.get(`/systems/${ID.r1}`)).body).toMatchObject({ role: 'not_stated', automation_basis: 'human_confirmed' });
-    fs.writeFileSync(file, JSON.stringify({ confirmed_by: 'source audit (test)', note_prefix: 'Audit: ', items: [{ id: ID.r1, field: 'automation_level', code: 'fully_automated_decision', evidence: 'the source says so' }] }));
-    expect((await ctx.get(`/systems/${ID.r3}`)).body.function).toBe('eligibility_or_entitlement_decision');   // the person's decision stands
-    expect((await ctx.db.query<any>(`SELECT note, confirmed_by, superseded_at IS NULL AS current FROM algo_coding_confirmations WHERE system_id = $1 ORDER BY id`, [ID.r1])).rows).toEqual([
-      { note: 'Audit: the source says so', confirmed_by: 'source audit (test)', current: false }, { note: 'Revised: the register calls it not applicable', confirmed_by: 'audit revised (test)', current: true }]);
+    expect((await ctx.db.query<any>(`SELECT confirmed_by FROM algo_coding_confirmations WHERE system_id = $1`, [ID.r1])).rows).toEqual([{ confirmed_by: 'The editor' }]);
+    expect((await ctx.db.query<any>(`SELECT closed_reason, confirmation_id IS NOT NULL AS linked FROM algo_coding_proposals WHERE system_id = $1 AND closed_reason <> 'replaced'`, [ID.r1])).rows).toEqual([{ closed_reason: 'confirmed', linked: true }]);
+    expect(await applyCodingProposals(ctx.db, file)).toEqual({ proposed: 0, already: 0, kept_person: 2, missing: [] });
+    expect(((await (await editor('GET', '/review?field=automation_level')).json()) as any).items.some((i: any) => i.proposal)).toBe(false);
+    // migration 208: a confirmation written earlier by the audit becomes an open proposal and leaves the confirmations
+    const old = 'source audit and independent re-check 2026-11-24 (research-integrity engineers)';
+    const h = (await ctx.db.query<any>(`SELECT content_hash, algo_source_hash(algo_systems) AS sh FROM algo_systems WHERE id = $1`, [ID.r2])).rows[0];
+    await ctx.db.query(`INSERT INTO algo_coding_confirmations (system_id, field, code, note, content_hash, source_hash, confirmed_by) VALUES ($1, 'policy_area', 'defence', 'Source audit 2026-11-24, re-checked: Register: "quoted"', $2, $3, $4)`, [ID.r2, h.content_hash, h.sh, old]);
+    expect((await ctx.get(`/systems/${ID.r2}`)).body.policy_area_basis).toBe('human_confirmed');
+    await ctx.db.exec(fs.readFileSync(new URL('../migrations/208_register_coding_proposals.sql', import.meta.url), 'utf8'));
+    expect((await ctx.db.query(`SELECT 1 FROM algo_coding_confirmations WHERE confirmed_by = $1`, [old])).rows).toEqual([]);
+    expect((await ctx.db.query<any>(`SELECT code, evidence, note, closed_at FROM algo_coding_proposals WHERE system_id = $1`, [ID.r2])).rows).toEqual([{ code: 'defence', evidence: 'Register: "quoted"', note: NOTE, closed_at: null }]);
+    expect((await ctx.get(`/systems/${ID.r2}`)).body.policy_area_basis).not.toBe('human_confirmed');
     // the repository's file holds the 21 corrections of the source audit of 24 Nov 2026
-    const repo = JSON.parse(fs.readFileSync(CODING_CONFIRMATIONS_FILE, 'utf8'));
+    const repo = JSON.parse(fs.readFileSync(CODING_PROPOSALS_FILE, 'utf8'));
     expect(repo.items).toHaveLength(21);
+    expect(repo).not.toHaveProperty('confirmed_by');                     // automated reviews: proposals, never a person's confirmation
+    expect(repo.note).toBe(NOTE);
+    expect(repo.proposed_by).toMatch(/automated/);
     expect(repo.items.filter((i: any) => i.field === 'automation_level')).toHaveLength(15);
     // independent re-check of 24 Nov 2026: only what the register states; "not applicable" is not_stated, never "fully automated"
     const code = (id: string) => repo.items.find((i: any) => i.id === id).code;

@@ -11,6 +11,7 @@ starting a milestone. Newest first.
   ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
   `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
 - AI stays off (no "switch AI on" given).
+- **Final report (M8.11): postponed by the owner ("do not produce the final report… maybe at a much later stage").** Do not write it until the owner asks.
 - **Algorithm Register keyword-rule codes (owner, 24 Nov: "Hide until a person checks").** Role in decisions, policy
   area and function codes produced by our keyword rules are not shown publicly (site, API, downloads) unless the
   register itself states the value or a person has confirmed it; they stay in the admin for review. Filters count only

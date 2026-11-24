@@ -2,6 +2,9 @@
 // Mounted at /intel/register-coding (area hub, the route table's /intel row): reading = hub:view, confirming = hub:edit.
 // GET /review (24 Nov 2026): the keyword-rule codes of policy area, function and role in decisions that are not public
 // until a person checks them (owner: "Hide until a person checks"); confirming or correcting one makes it public.
+// Proposals of the automated source audit of 24 Nov 2026 (algo_coding_proposals, migration 208) head that list; they are
+// not public until a staff member confirms or corrects them here. This route is the only caller of confirmCoding: every
+// confirmation is an authenticated staff action, recorded in that staff member's name.
 import { Hono } from 'hono';
 import { z } from 'zod';
 import type { Deps } from '../app.js';
@@ -20,7 +23,7 @@ export function registerCodingAdmin(deps: Deps) {
     if (!b.success) return c.json({ error: 'invalid' }, 400);
     try {
       const r = await confirmCoding(db, c.req.param('id'), b.data.field, b.data.code, b.data.note, c.get('staff').name);
-      await audit(deps, c.get('staff'), 'confirmed a Register code', `${r.system_id} ${r.field}: ${r.previous.code} (${r.previous.basis}) → ${r.code} — ${b.data.note}`);
+      await audit(deps, c.get('staff'), 'confirmed a Register code', `${r.system_id} ${r.field}: ${r.previous.code} (${r.previous.basis}) → ${r.code}${r.proposal ? ` (audit proposal ${r.proposal.code}: ${r.proposal.outcome})` : ''} — ${b.data.note}`);
       return c.json(r);
     } catch (e: any) {
       if (e?.code && e?.status) return c.json({ error: e.code, message: e.message }, e.status);

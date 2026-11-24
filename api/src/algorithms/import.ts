@@ -7,8 +7,8 @@
 // left as they are, including rows a monthly refresh has updated since. --force overwrites the source fields of
 // existing rows with the snapshot's (for a snapshot that was rebuilt after a correction); it still writes no changes.
 // After the import: the recorded landing-page corrections (source-corrections.ts) are applied over the snapshot's
-// sources, and the coded-field corrections confirmed in the source audit of 24 Nov 2026 are recorded through
-// confirmCoding (coding.ts applyCodingConfirmations; once, never over a later decision of a person).
+// sources, and the coded-field corrections of the (automated) source audit of 24 Nov 2026 are stored as proposals for a
+// person to confirm or correct in the admin (coding.ts applyCodingProposals; never a confirmation, never over a person's decision).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +22,7 @@ import { automaticSourceIds } from './adapters/index.js';
 import type { RegisterRow } from './merge.js';
 import { recordVersion } from '../modules/publishing/versions.js';
 import { correctedSource } from './source-corrections.js';
-import { applyCodingConfirmations } from './coding.js';
+import { applyCodingProposals } from './coding.js';
 
 const sha = (b: Buffer) => crypto.createHash('sha256').update(b).digest('hex');
 const str = (v: unknown) => (v == null || v === '' ? null : typeof v === 'string' ? v : JSON.stringify(v));
@@ -125,7 +125,7 @@ export async function importSnapshot(db: Db, o: { dir?: string; force?: boolean;
     return { snapshot: id, first_import: !existing, rows_in_snapshot: snap.rows.length, inserted: inserted.length, already_there: snap.rows.length - inserted.length, forced: !!o.force,
       systems_in_register: total, sources: snap.sources.length, coverage: snap.coverage.length, landscape: snap.landscape.length };
   });
-  return { ...result, coding_confirmations: await applyCodingConfirmations(db) };
+  return { ...result, coding_proposals: await applyCodingProposals(db) };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -140,7 +140,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   console.log(`Global Algorithm Register: snapshot ${r.snapshot} ${r.first_import ? 'imported' : 'was already imported'}.`);
   console.log(`  ${r.inserted} systems added, ${r.already_there} already there${r.forced ? ' (overwritten with the snapshot: --force)' : ''}; ${r.systems_in_register} systems in the register.`);
   console.log(`  ${r.sources} sources, ${r.coverage} coverage rows, ${r.landscape} registers in the world landscape.`);
-  console.log(`  Coded-field confirmations of the source audit: ${r.coding_confirmations.applied} recorded, ${r.coding_confirmations.already} already there, ${r.coding_confirmations.kept_person} left as a person decided${r.coding_confirmations.missing.length ? `, ${r.coding_confirmations.missing.length} entries not in the register` : ''}.`);
+  console.log(`  Coded-field proposals of the source audit (to confirm in the admin, not public): ${r.coding_proposals.proposed} stored, ${r.coding_proposals.already} already there, ${r.coding_proposals.kept_person} left as a person decided${r.coding_proposals.missing.length ? `, ${r.coding_proposals.missing.length} entries not in the register` : ''}.`);
   if (!args.includes('--no-workbook')) {
     try {
       const { ensureWorkbook } = await import('./workbook.js');
