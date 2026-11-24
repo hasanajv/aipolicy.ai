@@ -249,9 +249,17 @@ export const STEPS: StepDef[] = [
     }
     // The Hub queue's worker job ("hub") crawls them as well; this step helps while it has time. AI is never used here.
     if (Date.now() < c.until && !(await c.cancelled())) await runQueue(c.db, null, c.deps.fetcher ?? fetch, { types: ['crawl_source'], minutes: Math.max(0.05, (c.until - Date.now()) / 60_000) });
-    const jobs = (await c.db.query<any>(`SELECT j.id::int AS id, j.status, j.error, j.stats, j.source_id, s.name, j.dead_at IS NOT NULL AS dead FROM intel_jobs j LEFT JOIN news_sources s ON s.id = j.source_id
-      WHERE j.type = 'crawl_source' AND j.requested_by = $1 ORDER BY j.id`, [c.tag])).rows as TaggedJob[];
-    const sources = jobs.map((j) => ({ ...sourceOf({ ...j, stats: { ...(j.stats ?? {}), ok: undefined } }), items: j.stats?.found ?? j.stats?.documents ?? null, new: j.stats?.new ?? null }));
+    const jobs = (await c.db.query<any>(`SELECT j.id::int AS id, j.status, j.error, j.stats, j.source_id, s.name, j.dead_at IS NOT NULL AS dead,
+        (SELECT l.message FROM intel_job_logs l WHERE l.job_id = j.id AND l.level = 'info' ORDER BY l.id LIMIT 1) AS note
+      FROM intel_jobs j LEFT JOIN news_sources s ON s.id = j.source_id WHERE j.type = 'crawl_source' AND j.requested_by = $1 ORDER BY j.id`, [c.tag])).rows as (TaggedJob & { note: string | null })[];
+    // The crawler ends a source whose listing page or feed could not be read with nothing listed (not an error of the
+    // job): the report counts that as a failed source, with the crawler's own note as the reason.
+    const unreadable = /not readable|No feed, API or query configured|Unknown crawl method/;
+    const sources = jobs.map((j): SourceRow => {
+      const base = sourceOf({ ...j, stats: { ...(j.stats ?? {}), ok: undefined } });
+      if (base.ok && !Number(j.stats?.listed) && j.note && unreadable.test(j.note)) return { ...base, ok: false, reason: j.note.replace(/^[^:]*: /, '') };
+      return { ...base, items: j.stats?.listed ?? null, new: j.stats?.new ?? null };
+    });
     const t = tallyOf(sources);
     const paused = !!((await c.db.query<{ value: any }>(`SELECT value FROM settings WHERE key = 'intel.crawler'`)).rows[0]?.value?.paused);
     const result: StepResult = { summary: `${sourcesLine(t)}${c.state.already_open ? ` (${c.state.already_open} already had a crawl waiting, not counted)` : ''}. New or changed documents go to processing and change detection; with AI paused they are versioned and compared by fixed rules.`,

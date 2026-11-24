@@ -1586,8 +1586,8 @@
     "transparency_disclosure",
     "accountability_liability"
    ],
-   "summary": "Defines 'synthetically generated information' and requires intermediaries to ensure AI-generated audio-visual content is prominently labelled, with user declarations and sharply shortened takedown timelines (reported as two to three hours for certain content).",
-   "official_url": "",
+   "summary": "Defines 'synthetically generated information' (audio, visual or audio-visual information artificially or algorithmically created or altered so that it appears real) and requires it to be prominently labelled; significant social media intermediaries must require users to declare whether content is synthetically generated. Takedown timelines were shortened: three hours instead of 36 after a court order or government intimation, and two hours instead of 24 for certain sensitive complaints.",
+   "official_url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
    "secondary_url": "https://www.mondaq.com/india/new-technology/1749230/the-regulation-of-synthetic-media-in-india-a-clause-by-clause-legal-analysis-of-the-it-rules-2026-amendment",
    "notes": "Draft was published for consultation in Oct 2025 (date from prior knowledge). Sources differ on whether provenance metadata is mandated. Gazette URL not captured."
   },
@@ -1629,7 +1629,7 @@
    "scope": "data_or_related",
    "date_proposed": "",
    "date_adopted": "",
-   "date_in_force": "2025-11-13",
+   "date_in_force": "2025-11",
    "application_milestones": "Board provisions from 13 Nov 2025; consent-manager provisions from Nov 2026; remaining obligations 18 months after notification (reported as 12 or 13 May 2027).",
    "issuing_body": "Parliament of India / MeitY",
    "topics": [
@@ -1637,9 +1637,9 @@
     "children_online_safety",
     "accountability_liability"
    ],
-   "summary": "Consent-based personal data law for 'data fiduciaries', enforced by the Data Protection Board of India. Rules notified in November 2025 bring the Act into operation in phases.",
-   "official_url": "",
-   "secondary_url": "https://www.azbpartners.com/bank/update-indias-digital-personal-data-protection-framework-comes-into-effect/",
+   "summary": "Personal data law setting obligations for entities that handle digital personal data (Data Fiduciaries) and rights for individuals, with consent among its core principles; the Data Protection Board of India oversees compliance. The Digital Personal Data Protection Rules, 2025, notified in November 2025, make the Act fully operational, with an 18-month phased compliance timeline.",
+   "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2",
+   "secondary_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&reg=48&lang=2",
    "notes": "Sources give 13 Nov (gazette) and 14 Nov 2025 (announcement)."
   },
   {
@@ -1723,13 +1723,13 @@
    "jurisdiction": "PK",
    "level": "national",
    "subnational_unit": "",
-   "title_en": "Regulation of Artificial Intelligence Act, 2024",
+   "title_en": "Regulation of Artificial Intelligence Bill, 2024",
    "title_original": "",
    "instrument_type": "bill",
    "bindingness": "binding",
-   "status": "proposed",
+   "status": "repealed_or_withdrawn",
    "scope": "horizontal",
-   "date_proposed": "",
+   "date_proposed": "2024-09-09",
    "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
@@ -1739,9 +1739,9 @@
     "accountability_liability",
     "risk_management"
    ],
-   "summary": "Private member's bill to create a national AI regulator and penalties for misuse. MoITT told the Senate committee that policy and ecosystem come before legislation.",
-   "official_url": "",
-   "secondary_url": "https://www.mofo.com/artificial-intelligence/pakistan",
+   "summary": "Private member's bill moved by Senator Dr. Afnan Ullah Khan, introduced in the Senate and referred to committee on 9 September 2024. The Senate Standing Committee on Information Technology and Telecommunication discussed it in July 2025. According to the Senate record the committee neither passed nor rejected the bill, which stands withdrawn from the committee and disposed of.",
+   "official_url": "https://www.senate.gov.pk/en/billsummary.php?bid=1544",
+   "secondary_url": "https://www.senate.gov.pk/com/pressreleasedetail.php?id=MzE5&pressid=NjE5OA%3D%3D",
    "notes": "Current committee status not verified; may have lapsed."
   },
   {
@@ -2377,7 +2377,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "",
+   "date_adopted": "2023-09",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "SDAIA",
@@ -2388,9 +2388,9 @@
     "accountability_liability",
     "data_governance_privacy"
    ],
-   "summary": "Seven ethics principles with risk categories and lifecycle controls for entities developing or using AI in the Kingdom.",
-   "official_url": "",
-   "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/kingdom-of-saudi-arabia",
+   "summary": "Seven ethics principles (fairness, privacy and security, humanity, social and environmental benefits, reliability and safety, transparency and explainability, accountability and responsibility) with risk categories and controls across the AI system lifecycle, applying to all AI stakeholders designing, developing, deploying, using or affected by AI systems in Saudi Arabia.",
+   "official_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+   "secondary_url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
    "notes": "Version and date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
   },
   {
@@ -2404,7 +2404,7 @@
    "status": "in_force",
    "scope": "genai_specific",
    "date_proposed": "",
-   "date_adopted": "",
+   "date_adopted": "2024",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "SDAIA",
@@ -2414,9 +2414,9 @@
     "transparency_disclosure",
     "data_governance_privacy"
    ],
-   "summary": "Two guideline documents on responsible use of generative AI, one for government entities and one for the public.",
-   "official_url": "",
-   "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/kingdom-of-saudi-arabia",
+   "summary": "SDAIA guidelines on the responsible use of generative AI, issued in early 2024 for government entities and for the general public.",
+   "official_url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenerativeAIPublicEN.pdf",
+   "secondary_url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
    "notes": "Date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
   },
   {
@@ -2503,7 +2503,7 @@
    "bindingness": "binding",
    "status": "proposed",
    "scope": "horizontal",
-   "date_proposed": "",
+   "date_proposed": "2026-04-02",
    "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "Consultation 3 April to 3 May 2026.",
@@ -2516,7 +2516,7 @@
     "institutional_setup",
     "accountability_liability"
    ],
-   "summary": "Would apply to government, private and non-profit bodies and individuals developing or using AI; four risk tiers (critical-risk systems barred from release, high-risk systems needing SDAIA-accredited safety reports), registration, and SDAIA as oversight authority.",
+   "summary": "Draft policy put out for public consultation by the Saudi Data and AI Authority (SDAIA) on the Istitlaa platform in April 2026. It would apply to public, private and non-profit entities and individuals involved in AI in the Kingdom, classify AI systems into four risk tiers (critical, high, limited, minimal or no risk) and prohibit the deployment of critical-risk systems; AI service providers would have to register their products.",
    "official_url": "",
    "secondary_url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/11/responsible-ai-policy-shift-guiding-regime-supervisory-one.pdf",
    "notes": "Binding only if issued as a binding policy; finalisation not confirmed."
@@ -2557,7 +2557,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "",
+   "date_adopted": "2020",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "SDAIA",
@@ -2567,9 +2567,9 @@
     "compute_infrastructure",
     "data_governance_privacy"
    ],
-   "summary": "National data and AI strategy aligned with Vision 2030, with skills, investment and regulatory targets to 2030.",
-   "official_url": "",
-   "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/kingdom-of-saudi-arabia",
+   "summary": "National strategy for data and AI launched in 2020; the Saudi Data and AI Authority (SDAIA) was established in 2019 to deliver it, in support of Saudi Vision 2030.",
+   "official_url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+   "secondary_url": "https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf",
    "notes": "[Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
   },
   {
@@ -2909,14 +2909,14 @@
    "jurisdiction": "IL",
    "level": "national",
    "subnational_unit": "",
-   "title_en": "National AI Plan (five-year plan)",
+   "title_en": "National AI Plan (2026)",
    "title_original": "",
    "instrument_type": "strategy_or_plan",
    "bindingness": "non_binding",
-   "status": "in_force",
+   "status": "proposed",
    "scope": "horizontal",
-   "date_proposed": "",
-   "date_adopted": "2026-08",
+   "date_proposed": "2026-08",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "Public consultation on execution closed 6 or 10 September 2026.",
    "issuing_body": "National AI Directorate, Prime Minister's Office",
@@ -2926,7 +2926,7 @@
     "r_and_d_funding",
     "public_sector_use"
    ],
-   "summary": "Five-year plan implementing the government resolution on accelerating AI, including a national computing base of at least 100,000 advanced AI accelerators.",
+   "summary": "National AI plan unveiled in August 2026 by the National Artificial Intelligence Directorate, set up under the Prime Minister's Office. Among other things it contains a statement of intent to purchase up to 100,000 Nvidia processors within a few years.",
    "official_url": "",
    "secondary_url": "https://en.globes.co.il/en/article-1001552634",
    "notes": "Release reported as 12 or 13 August 2026; budget figures conflict."
@@ -3092,8 +3092,8 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2026-08-18",
-   "date_in_force": "2026-08-18",
+   "date_adopted": "2026-08-17",
+   "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Presidency of the Republic of Türkiye (Presidential Circular 2026/9); Ministry of Industry and Technology",
    "topics": [
@@ -3103,9 +3103,9 @@
     "public_sector_use",
     "institutional_setup"
    ],
-   "summary": "Four axes (awareness, use, production, governance) and priority actions; targets include 1 GW of data-centre capacity and USD 10 billion of private investment, plus a legal and ethical framework.",
-   "official_url": "",
-   "secondary_url": "https://www.erdem-erdem.av.tr/bilgi-bankasi/turkiye-yapay-zeka-eylem-plani-2026-2030-genelgesi-resmi-gazetede-yayimlandi",
+   "summary": "Action plan for 2026–2030, the subject of Presidential Circular 2026/9 of 17 August 2026, published in the Official Gazette of 18 August 2026 (issue 33344).",
+   "official_url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.htm",
+   "secondary_url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-8.pdf",
    "notes": "Official Gazette No. 33344. The circular binds public bodies; the plan is a policy document."
   },
   {
@@ -3119,7 +3119,7 @@
    "status": "lapsed",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "",
+   "date_adopted": "2021-08",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Presidency Digital Transformation Office; Ministry of Industry and Technology",
@@ -3129,9 +3129,9 @@
     "data_governance_privacy",
     "international_cooperation"
    ],
-   "summary": "First national AI strategy with six priorities.",
-   "official_url": "",
-   "secondary_url": "https://www.dailysabah.com/opinion/op-ed/turkiyes-2026-ai-strategy-and-the-logic-of-middle-power-autonomy",
+   "summary": "Türkiye's first national AI strategy, prepared by the Presidency's Digital Transformation Office and the Ministry of Industry and Technology and designed around six strategic priorities.",
+   "official_url": "https://www.bilgem.tubitak.gov.tr/wp-content/uploads/sites/8/TR-UlusalYZStratejisi2021-2025-1.pdf",
+   "secondary_url": "",
    "notes": "Published by Presidential Circular 2021/18 (prior knowledge). [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
   },
   {
@@ -3142,18 +3142,18 @@
    "title_original": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik",
    "instrument_type": "regulation_or_decree",
    "bindingness": "binding",
-   "status": "adopted",
+   "status": "in_force",
    "scope": "sectoral",
    "date_proposed": "",
-   "date_adopted": "2026-07-01",
-   "date_in_force": "",
+   "date_adopted": "",
+   "date_in_force": "2026-08-01",
    "application_milestones": "",
    "issuing_body": "Ministry of Trade",
    "topics": [
     "synthetic_content_labelling",
     "transparency_disclosure"
    ],
-   "summary": "Advertisements using AI-generated digital characters indistinguishable from humans must state this clearly and distinguishably.",
+   "summary": "Advertisements using AI-generated digital characters that cannot be told apart from humans must say so in a clear, understandable and distinguishable way; advertisements in which an AI-generated digital copy of a real person appears to have tried or to recommend a product are banned. Published in the Official Gazette on 1 July 2026; in force from 1 August 2026.",
    "official_url": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-ticari-reklam-ve-haksiz-ticari-uygulamalar-yonetmeliginde-yapilan-degisikliklerle-tuketicilerin-aldatici-reklam-ve-ticari-uygulamalara-karsi-korunmasi-guclendiriliyor",
    "secondary_url": "https://www.ntv.com.tr/turkiye/aldatici-indirim-ve-yapay-zeka-reklamlarina-yeni-onlem-1730847",
    "notes": "Official Gazette No. 33297 of 1 July 2026; effective date not verified, so status is coded 'adopted'."

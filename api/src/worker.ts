@@ -124,7 +124,7 @@ import { syncCatalog, type CatalogEntry } from './modules/jobs/automation.js';
 import { monthlySettings, nextScheduled } from './intel/monthly.js';
 import { weeklySettings } from './weekly/settings.js';
 import { log, redact } from './core/log.js';
-import { tickMonthlyUpdate, collectorsGated, MU_JOB } from './jobs/monthly-update.js';
+import { tickMonthlyUpdate, collectorsGated } from './jobs/monthly-update.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
   /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
@@ -334,7 +334,7 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Standards Implementation Tracker: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 06:15 UTC (each source monthly; free public sources only; no AI; nothing is published)', due: dailyAt(6, 15), minutes: 5,
     run: ({ db }) => scheduleStandardsCollection(db),
   },
-  [MU_JOB]: {
+  'monthly-update': {
     label: 'Monthly update: advance a run started by a person (Settings → Monthly update) and work its steps', schedule: 'Every minute (nothing to do unless a person started a monthly update; never starts one by itself)', due: every(1), minutes: 30, heartbeat: true,
     run: (d) => tickMonthlyUpdate(d.db, d, { budgetMs: 25 * 60_000 }),
   },
@@ -392,7 +392,7 @@ export const JOB_META: Record<string, Meta> = {
   'evaluations-collect': { area: 'observatories', dataset: 'evaluations' },
   'standards-collect': { area: 'observatories', dataset: 'standards-implementation' },
   'system-health': { area: 'health', dataset: null },
-  [MU_JOB]: { area: 'automation', dataset: null },
+  'monthly-update': { area: 'automation', dataset: null },
 };
 
 /**

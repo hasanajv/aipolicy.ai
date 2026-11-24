@@ -522,7 +522,7 @@
    "title": "California AI Transparency Act (SB 942, as amended by AB 853)",
    "class": "UNSUPPORTED",
    "reason": "not found in any credible source: number sb 942=sb 942, number ab 853=ab 853, adopted_on=2024-09-19 | summary items absent from all its sources: 853",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (VERIFIED-AFTER-REPAIR); the seed row carries only the links the importer reads (one or two), which do not cover every fact, so a fresh import keeps it for an editor"
+   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
   },
   {
    "key": "2026-11/instrument/US/california/generative-ai-training-data-transparency-act-ab-2013",
@@ -577,15 +577,6 @@
    "class": "UNSUPPORTED",
    "reason": "not found in any credible source: number 71/2025=71/2025, adopted_on=2025-06-14, in_force_on=2026-01-01, status=in_force",
    "repair_2026_11_24": "STILL-HELD after the source repair of 24 November 2026: no official copy of Law No. 71/2025/QH15 could be found that is readable by automated means (vanban.chinhphu.vn / quochoi.vn not located); the number and dates appear only in commercial legal databases. A person should open the official text."
-  },
-  {
-   "key": "2026-11/international/delhi_ai_impact_declaration",
-   "target_type": "record",
-   "country": "INT",
-   "title": "AI Impact Summit Declaration, New Delhi",
-   "class": "UNSUPPORTED",
-   "reason": "not found in any credible source: status=adopted | summary items absent from all its sources: 16, 21, 18",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (VERIFIED-AFTER-REPAIR); the seed row carries only the links the importer reads (one or two), which do not cover every fact, so a fresh import keeps it for an editor"
   },
   {
    "key": "2026-11/international/asean_ai_guide",
@@ -675,7 +666,7 @@
    "title": "Santiago Declaration to Promote Ethical AI in Latin America and the Caribbean",
    "class": "UNSUPPORTED",
    "reason": "no source text names the instrument (best title match 0.29)",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (VERIFIED-AFTER-REPAIR); the seed row carries only the links the importer reads (one or two), which do not cover every fact, so a fresh import keeps it for an editor"
+   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
   },
   {
    "key": "2026-11/institution/BD/ict-division-ministry-of-posts-telecommunications-and-information-technology",
@@ -866,6 +857,96 @@
    "title": "Biometric Processing Privacy Code 2025",
    "class": "UNSUPPORTED",
    "reason": "not found in any credible source: adopted_on=2025-08"
+  },
+  {
+   "key": "2026-11/instrument/KR//framework-act-on-the-development-of-artificial-intelligence-and-establishment-of-a-foundation-for-trust-ai-basic-act",
+   "target_type": "record",
+   "country": "KR",
+   "title": "Framework Act on the Development of Artificial Intelligence and Establishment of a Foundation for Trust (AI Basic Act)",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: In-force date 22 January 2026 is stated only by a law firm (Cooley). The official law.go.kr page shows the current amended version instead, which the record does not mention.",
+   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
+  },
+  {
+   "key": "2026-11/instrument/MA//bill-proposing-a-national-agency-for-artificial-intelligence",
+   "target_type": "record",
+   "country": "MA",
+   "title": "Bill proposing a National Agency for Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: Could not be verified: the only source (Morocco World News) returns 403 to this session, and the repair log shows it was 403 for the repairer too. A binding bill with one unread news source.",
+   "repair_2026_11_24": "STILL-HELD after the second source repair of 24 November 2026: Binding bill whose only source (Morocco World News, April 2024) refuses automated readers (HTTP 403, again on 24 November 2026), and a search of the House of Representatives site found no page for the proposal. A person must open the news article and, better, find the proposal on chambredesrepresentants.ma before the record returns."
+  },
+  {
+   "key": "2026-11/instrument/OM//royal-decree-50-2026-establishing-a-special-zone-for-artificial-intelligence-in-muscat",
+   "target_type": "record",
+   "country": "OM",
+   "title": "Royal Decree 50/2026 establishing a special zone for artificial intelligence in Muscat",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: Binding Royal Decree rests on one newspaper article (Oman Observer). Adoption date is only a year.",
+   "repair_2026_11_24": "STILL-HELD after the second source repair of 24 November 2026: Binding Royal Decree resting on one newspaper article. The official publishers do not open to an automated reader: the Oman News Agency site (omannews.gov.om) fails the security-certificate check and the Ministry of Justice and Legal Affairs legislation page (mjla.gov.om) is served by script only. A person must open one of them (for example omannews.gov.om/topics/ar/85/show/466959 or the decree entry on mjla.gov.om) and confirm the decree number and date. Prepared correction: the private legal publisher decree.om gives the issue date as 30 April 2026."
+  },
+  {
+   "key": "2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act",
+   "target_type": "record",
+   "country": "PH",
+   "title": "Artificial Intelligence Development and Regulation Act",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: Summary and title detail not supported. The only source (Daily Tribune, 14 July 2026) does not say \"substitute bill\", does not mention consolidated bills, resolutions or a privilege speech, an AI council under DICT, or a National AI Computing Center.",
+   "repair_2026_11_24": "STILL-HELD after the second source repair of 24 November 2026: Binding bill resting on one newspaper report (Daily Tribune, 14 July 2026). The official site of the House of Representatives (congress.gov.ph) refuses automated readers (HTTP 403) and the Philippine News Agency page found by search returns 404. A person must open the House committee record (the committee calendar lists a \"Substitute Bill ... Artificial Intelligence Development and Regulation Act\") and confirm the bill numbers, the consolidation and the status before the record returns."
+  },
+  {
+   "key": "2026-11/instrument/RW//cabinet-decision-establishing-the-national-ai-agency",
+   "target_type": "record",
+   "country": "RW",
+   "title": "Cabinet decision establishing the National AI Agency",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: Cabinet decision marked binding rests on one tech-news site (We Are Tech Africa). Note the repair removed the date 8 June 2026 although the source states it.",
+   "repair_2026_11_24": "STILL-HELD after the second source repair of 24 November 2026: Cabinet decision marked binding, resting on one technology-news site. The official list of Cabinet communiqués (gov.rw/cabinet-resolutions, opened) shows communiqués of 2 April, 30 June, 24 July, 18 September and 26 October 2026 and none for 8 June 2026; the 30 June communiqué (opened) does not mention the agency. The government AI catalogue (ai.gov.rw) names a \"Rwanda Artificial Intelligence Agency (RAIA)\" but not the Cabinet decision. A person must find the official communiqué or Official Gazette text; the 8 June 2026 date comes from the news report only."
+  },
+  {
+   "key": "2026-11/instrument/SA//draft-responsible-ai-policy",
+   "target_type": "record",
+   "country": "SA",
+   "title": "Draft Responsible AI Policy",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: Binding draft rests on one law-firm briefing (Clifford Chance, Nov 2026). No SDAIA / Istitlaa consultation page cited.",
+   "repair_2026_11_24": "STILL-HELD after the second source repair of 24 November 2026: Binding draft resting on a state news agency report (Saudi Press Agency, 2 April 2026) and a law-firm briefing. The official consultation page could not be opened: the SDAIA Istitlaa page breaks the connection for an automated reader and no SDAIA page that opens names the draft policy. A person must open the consultation entry on istitlaa.ncc.gov.sa (or the SDAIA announcement) and add it as the official source; the facts shown match the two sources already attached."
+  },
+  {
+   "key": "2026-11/instrument/RW//africa-declaration-on-artificial-intelligence",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Africa Declaration on Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: Duplicate of the next record (#192, same declaration), and its summary is not supported: the only source (Digital Policy Alert) does not mention Kigali, an Africa AI Fund, the Africa AI Council or Smart Africa.",
+   "repair_2026_11_24": "STILL-HELD after the second source repair of 24 November 2026: Duplicate of the record \"Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)\" (same declaration, signed in Kigali on 4 April 2025). Held for an editor to merge the two records; the kept record now cites the declaration text and this record's source, so nothing is lost."
+  },
+  {
+   "key": "2026-11/international/africa_declaration_ai_2025",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: \"Africa AI Fund\" and \"talent, data, compute\" priorities are not in the readable text (news teaser and a centre home page). Same declaration as #191.",
+   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
+  },
+  {
+   "key": "2026-11/international/china_global_ai_governance_action_plan",
+   "target_type": "record",
+   "country": "INT",
+   "title": "China's Global AI Governance Initiative (2023), Shanghai Declaration (2024) and Global AI Governance Action Plan (2025)",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: One record for three instruments, but the source covers only the 2025 Action Plan. The 2023 Initiative and the 2024 Shanghai Declaration are not in it; the date 26 July 2025 applies to the Action Plan only.",
+   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
+  },
+  {
+   "key": "2026-11/international/global_digital_compact",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Global Digital Compact (annex to the Pact for the Future, A/RES/79/1)",
+   "class": "UNSUPPORTED",
+   "reason": "independent recheck of 24 November 2026: The document number \"A/RES/79/1\" and \"Pact for the Future\" are not on the cited page. I found a UN page that states them.",
+   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
   }
  ],
  "url_fixes": [
@@ -894,5 +975,6 @@
    "to": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy"
   }
  ],
- "repair": "Source repair of 24 November 2026 (reports/SOURCE-REPAIR-LAW-2026-11-24.md): rows repaired against official sources were removed from this list; every remaining row carries \"repair_2026_11_24\" saying why it is still held."
+ "repair": "Source repair of 24 November 2026 (reports/SOURCE-REPAIR-LAW-2026-11-24.md): rows repaired against official sources were removed from this list; every remaining row carries \"repair_2026_11_24\" saying why it is still held.",
+ "repair_2": "Second source repair of 24 November 2026 (reports/SOURCE-REPAIR-2-LAW-2026-11-24.md), after the independent recheck: 5 rows returned to this list as STILL-HELD (no official source that could be opened, or a duplicate); rows whose seed links cannot carry every quoted fact are kept for an editor."
 }

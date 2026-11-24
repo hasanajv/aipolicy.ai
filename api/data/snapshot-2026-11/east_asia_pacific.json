@@ -1687,8 +1687,8 @@
     "risk_management",
     "human_oversight"
    ],
-   "summary": "First rules for AI companions offering sustained emotional interaction: bans virtual partners and other intimate-relationship services for minors, requires guardian consent under 14, anti-addiction measures, protections for elderly users, and penalties including fines and service suspension. Customer service and productivity assistants are excluded.",
-   "official_url": "",
+   "summary": "Rules for services that use AI to simulate human personality and offer the public sustained emotional interaction. Providers may not offer minors virtual relatives, virtual partners or other virtual intimate-relationship services, and need a parent's or guardian's consent to serve children under 14. They must not aim at inducing addiction or dependence, must remind users after every two hours of continuous use, and must give older users guidance and risk warnings. Penalties include warnings, suspension of services and fines. Customer service, knowledge Q&A, work-assistant, education and research services without sustained emotional interaction are excluded.",
+   "official_url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
    "secondary_url": "https://www.lw.com/en/insights/china-introduces-rules-for-ai-companion-and-emotional-interaction-services",
    "notes": "[V:search] One source attributes the final rule to NDRC, MIIT, MPS and SAMR rather than CAC plus four; official text not opened. Chinese title from memory of the draft."
   },
@@ -1907,7 +1907,7 @@
    "status": "in_force",
    "scope": "genai_specific",
    "date_proposed": "",
-   "date_adopted": "",
+   "date_adopted": "2025-04-15",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Digital Policy Office, HKSAR Government",
@@ -1917,9 +1917,9 @@
     "copyright_ip",
     "transparency_disclosure"
    ],
-   "summary": "Voluntary guidance for developers, service providers and users of generative AI in Hong Kong, covering privacy, intellectual property, crime prevention, reliability and trustworthiness. Updated December 2025.",
-   "official_url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/",
-   "secondary_url": "https://law.asia/hong-kong-ai-governance-framework/",
+   "summary": "Practical guide for technology developers, service providers and service users of generative AI in Hong Kong, covering among other things personal data privacy, intellectual property, crime prevention, and reliability and trustworthiness. Released by the Digital Policy Office on 15 April 2025; current text is Version 1.1 of December 2025.",
+   "official_url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
+   "secondary_url": "https://www.info.gov.hk/gia/general/202504/15/P2025041500227.htm",
    "notes": "[V:search] Hong Kong government reiterated in early 2026 that it will regulate AI mainly through existing regimes. Official URL from memory (DPO AI page)."
   },
   {
@@ -2104,7 +2104,7 @@
     "r_and_d_funding",
     "risk_management"
    ],
-   "summary": "Horizontal law combining industry promotion with duties for operators of high-impact and generative AI: user notice, labelling of AI-generated content, risk management, impact assessment, safety measures for high-compute systems, and domestic representatives for large foreign operators. Fines up to KRW 30 million.",
+   "summary": "Law combining promotion of the AI industry with duties for operators of high-impact and generative AI: advance notice to users, labelling of AI-generated content, impact assessments for high-impact AI, safety obligations for high-performance systems above a compute threshold, and a domestic representative for certain foreign operators. Fines up to KRW 30 million. In force since 22 January 2026; amended by Act No. 21311 of 20 January 2026 (amended version in force from 21 July 2026).",
    "official_url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법",
    "secondary_url": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
    "notes": "[V:search] in-force date, grace period and fine cap; passage and promulgation dates from memory."
@@ -2223,7 +2223,7 @@
    "scope": "horizontal",
    "date_proposed": "",
    "date_adopted": "2025-12-23",
-   "date_in_force": "",
+   "date_in_force": "2026-01-14",
    "application_milestones": "",
    "issuing_body": "Legislative Yuan",
    "topics": [
@@ -2234,9 +2234,9 @@
     "data_governance_privacy",
     "r_and_d_funding"
    ],
-   "summary": "Framework law setting seven governance principles, naming the NSTC as central competent authority, requiring an Executive Yuan AI committee chaired by the Premier, and tasking MODA with a risk classification framework for sector regulators. No penalty provisions.",
-   "official_url": "https://moda.gov.tw/en/press/press-releases/18316",
-   "secondary_url": "https://www.bakermckenzie.com/en/insight/publications/2026/01/taiwan-ai-basic-act",
+   "summary": "Framework law passed by the Legislative Yuan on 23 December 2025 and promulgated on 14 January 2026. It sets principles for the government's promotion of AI research and applications, names the National Science and Technology Council as central competent authority, requires the Executive Yuan to set up a national AI strategy committee convened by the Premier, and tasks the Ministry of Digital Affairs with promoting an AI risk classification framework for sector regulators.",
+   "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+   "secondary_url": "https://moda.gov.tw/en/press/press-releases/18316",
    "notes": "[V:search] Official URL is a MODA press release, not the statute text."
   },
   {
@@ -2443,8 +2443,8 @@
     "prohibited_uses"
    ],
    "summary": "Bans publishing digitally generated or manipulated content that realistically depicts an election candidate saying or doing something they did not, from the writ of election to the close of polling; the Returning Officer may issue corrective directions.",
-   "official_url": "https://www.mddi.gov.sg/newsroom/closing-speech-by-minister-josephine-teo-at-the-second-reading-of-the-eliona-bill/",
-   "secondary_url": "https://digitalpolicyalert.org/event/27683-implemented-elections-integrity-of-online-advertising-amendment-bill-no-292024",
+   "official_url": "https://sso.agc.gov.sg/Acts-Supp/34-2024/Published/20241121?DocDate=20241121",
+   "secondary_url": "https://www.mddi.gov.sg/newsroom/new-legal-measures-uphold-integrity-online-advertising-elections/",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL is the Elections Department home page; statute URL not verified."
   },
   {
@@ -2809,8 +2809,8 @@
     "accountability_liability",
     "elections_deepfakes"
    ],
-   "summary": "Proposed single cross-sector AI law applying to all entities in the AI lifecycle, with exemptions only for personal use and national security, risk-based duties with stricter requirements for high-risk systems, and a central AI authority with investigation and enforcement powers.",
-   "official_url": "",
+   "summary": "Proposed bill being prepared by the Ministry of Digital through the National AI Office. According to the ministry it would be Malaysia's first cross-sector (horizontal) legal framework dedicated to AI governance, using a risk-based approach that allocates governance responsibilities by role and level of control, and would not directly regulate AI outputs. Engagement sessions and a public consultation began in July 2026; the minister said in September 2026 that the bill is expected to be tabled in Parliament by the first quarter of 2027 at the latest.",
+   "official_url": "https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)",
    "secondary_url": "https://www.thestar.com.my/news/nation/2026/09/10/ai-governance-bill-expected-to-be-tabled-in-parliament-by-q1-2027-at-the-latest-says-gobind",
    "notes": "[V:search] Tabled version may differ from the July consultation draft."
   },
@@ -3002,7 +3002,7 @@
    "jurisdiction": "PH",
    "level": "national",
    "subnational_unit": "",
-   "title_en": "Artificial Intelligence Development and Regulation Act (House substitute bill)",
+   "title_en": "Artificial Intelligence Development and Regulation Act",
    "title_original": "",
    "instrument_type": "bill",
    "bindingness": "binding",
@@ -3020,7 +3020,7 @@
     "compute_infrastructure",
     "r_and_d_funding"
    ],
-   "summary": "Substitute bill consolidating several House bills, resolutions and a privilege speech: promotes AI development, regulates only high-risk applications, and envisages an AI council under DICT and a National AI Computing Center.",
+   "summary": "Proposed law advanced by a House technical working group in July 2026. It seeks to promote AI development while regulating only high-risk applications, exempts most AI systems from government registration, creates a regulatory sandbox, and includes worker protections.",
    "official_url": "",
    "secondary_url": "https://tribune.net.ph/2026/07/14/house-advances-ai-bill-with-risk-based-approach",
    "notes": "[V:search] Working-group plan targeted House passage by July 2026 and enactment by January 2027; plenary approval not confirmed."
@@ -3230,7 +3230,7 @@
     "transparency_disclosure",
     "safety_testing_evaluation"
    ],
-   "summary": "Voluntary guidance for organisations in two parts (Foundations and Implementation Practices) with six essential practices; replaces the earlier Voluntary AI Safety Standard and its ten guardrails.",
+   "summary": "Government guidance for organisations adopting AI, built around six essential practices to strengthen governance, manage risk and maintain human oversight. It comes as foundations guidance for organisations earlier in their AI use and as more detailed implementation guidance.",
    "official_url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance",
    "secondary_url": "",
    "notes": "[V:search] PDFs re-issued on ai.gov.au in 2026."
@@ -3372,9 +3372,9 @@
    "bindingness": "non_binding",
    "status": "in_force",
    "scope": "frontier_models",
-   "date_proposed": "",
+   "date_proposed": "2025-12-02",
    "date_adopted": "",
-   "date_in_force": "2026",
+   "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Department of Industry, Science and Resources",
    "topics": [
@@ -3383,9 +3383,9 @@
     "general_purpose_frontier_models",
     "international_cooperation"
    ],
-   "summary": "Government institute backed by a A$29.9 million commitment, to be established in early 2026 to monitor, test and share information on emerging AI capabilities, risks and harms.",
+   "summary": "Government institute backed by a $29.9 million commitment, to be established in early 2026 to monitor, test and share information on emerging AI capabilities, risks and harms.",
    "official_url": "https://www.minister.industry.gov.au/t-ayres/media/national-ai-plan-empowering-all-australians",
-   "secondary_url": "https://www.gadens.com/insights/australia-launches-ai-safety-institute-and-releases-national-ai-plan",
+   "secondary_url": "",
    "notes": "[V:search] Announcement day from memory. Institutional entry rather than a legal instrument."
   },
   {

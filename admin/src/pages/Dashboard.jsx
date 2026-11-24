@@ -28,7 +28,7 @@ export default function Dashboard({ me }) {
 
   return (
     <div class="stack" style="gap:24px">
-      <div class="ph" style="margin:0"><div><h1>{greet()}, {first}</h1><p>{waiting ? `${tasks.length} thing${tasks.length === 1 ? '' : 's'} need${tasks.length === 1 ? 's' : ''} you. Everything else runs by itself.` : 'Nothing is waiting for you right now. Everything runs by itself.'}</p></div></div>
+      <div class="ph" style="margin:0"><div><h1>{greet()}, {first}</h1><p>{waiting ? `${tasks.length} thing${tasks.length === 1 ? '' : 's'} need${tasks.length === 1 ? 's' : ''} you. Everything else runs by itself.` : 'Nothing is waiting for you right now. Everything runs by itself.'}</p></div>{me.areas?.includes('automation') && <div><a href="#/monthly-update" class="btn btn--secondary" title="Updates all eleven datasets for review; nothing is published by it">Monthly update <Icon name="go" size={16} /></a></div>}</div>
       {waiting && <section aria-labelledby="todo-h" class="card">
         <div class="card__head"><h2 id="todo-h">Needs you now</h2><a href="#/review" class="btn btn--ghost btn--sm">Review list <Icon name="go" size={16} /></a></div>
         <ul class="todo">{tasks.map((t) => <li><a href={t.link}><span class="todo__n" title={`Priority ${t.priority}`}>{t.count ?? '!'}</span>

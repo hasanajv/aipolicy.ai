@@ -1,6 +1,20 @@
 {
   "entries": [
     {
+      "version": "v1.14.17",
+      "date": "2026-11-24",
+      "tag": "data · downloads",
+      "title": "Every database can be downloaded for R; JSON added where it was missing",
+      "desc": "The owner asked that readers with a free account can download every database in Excel and R as well as CSV and JSON. Each \"Use the data\" block now offers a file for R: a ZIP with the data as CSV, a script that loads it into R with its column types and labels, a codebook, a read-me with the licence and citation, and checksums. The files hold the same published records, with the same filters and the same withheld fields, as the existing downloads.",
+      "bullets": [
+        "New button text \"Download for R\" in the \"Use the data\" blocks of the Enforcement, Procurement, Impact Assessment, Evaluation, Standards Implementation and Accountability databases, the Governance Implementation codebook and observations, the AI Incident Map, the Global Algorithm Register and Law & Standards.",
+        "New button text \"Download as JSON\" in the \"Use the data\" blocks of the AI Incident Map, the Global Algorithm Register and Law & Standards (the other databases already had it).",
+        "New button text \"Download as Excel\" in the Law & Standards \"Use the data\" block, shown once a public monthly workbook exists.",
+        "Bias Registry: its published aggregate tables (never a single report) can be downloaded through the public API as CSV, Excel, JSON and R once the publication threshold is reached; the website shows no download for them yet.",
+        "Like every other download, the new files need a free reader account and each download is recorded without an address."
+      ]
+    },
+    {
       "version": "v1.14.16",
       "date": "2026-11-24",
       "tag": "design · databases",

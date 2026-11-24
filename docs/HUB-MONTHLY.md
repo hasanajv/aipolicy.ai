@@ -1,5 +1,12 @@
 # Intelligence Hub: the monthly run, the archive and the workbook
 
+> **Since 24 November 2026 the datasets are updated through the owner's "Run monthly update"** (Settings → Monthly
+> update; `docs/MONTHLY-UPDATE.md`): one run of every collector of the eleven datasets, change detection, verification,
+> deduplication, coverage and the other steps, with a report for review. With the configuration-centre switch *Run
+> collectors only through the monthly update* on (the default), the **scheduled start** of the run described below is
+> held; it can still be started by hand (Intelligence Hub → Monthly run → Start now) and a started run is still advanced.
+> This page remains the description of the Law & Standards country cycle, its archive and its workbook.
+
 Status: built and tested locally (unit tests and one trial against real sources for three countries). **The automatic
 monthly schedule has not been exercised in production.** Until someone has watched it fire on the live server, treat
 the first of the month as a date to check, not as a guarantee.

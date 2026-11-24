@@ -220,6 +220,14 @@ history as "migration 200"; Changelog v1.14.4).
 no AIPolicy News article is approved by automatic publication (`news/write.ts`) and the AIPolicy News settings refuse to
 switch automatic publication on (409 `editor_approval_required`).
 
+### Monthly update (24 Nov 2026)
+
+`automation.collectors_only_via_monthly_update` (group Automation, boolean, default **on**, Administrators): while on, the
+worker does not start the scheduled collectors of the eleven datasets and the three monthly database runs start no
+scheduled run; the owner's **Run monthly update** reads the sources instead (`docs/MONTHLY-UPDATE.md` §5). New admin
+route row `/monthly-update` → `automation:view` / `automation:edit` (Super Administrators and Administrators; the
+Settings tab "Monthly update" and the Home button); `npm run roles:sync-demo` re-run.
+
 ### Admin routes added 23 Nov 2026 (under existing route-table rows)
 
 `/automation/ai/*` (M4.7 AI tasks; row `/automation`: administrators), `/intel/legal-status/*` (M2.5) and

@@ -4,6 +4,9 @@
 // a Wikipedia-only source, an instrument mis-described by its only source, and a verified record that is published.
 // Source repair of 24 November 2026 (reports/SOURCE-REPAIR-LAW-2026-11-24.md): rows repaired against official sources
 // left the hold list and are published again with the official sources; two repaired examples are checked below.
+// Second source repair of 24 November 2026 (reports/SOURCE-REPAIR-2-LAW-2026-11-24.md), after the independent recheck:
+// rows with no official source that could be opened (or a duplicate) are back on the hold list, and corrected facts
+// (a promulgation date, an in-force date, a draft that had been shown as adopted) are in the seed rows.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,6 +58,32 @@ describe('source audit hold list', () => {
     expect(JSON.stringify(charter)).not.toMatch(/sponsored-content/);
     const pax = JSON.parse(fs.readFileSync(path.join(DIR, 'international.json'), 'utf8')).instruments.find((r: { id: string }) => r.id === 'pax_silica');
     expect(pax.url).toBe(PAX_URL);
+  });
+
+  it('second repair: rows without an official source are held again, and corrected facts are in the seed rows', () => {
+    const holds = sourceAuditHolds();
+    const file = JSON.parse(fs.readFileSync(SOURCE_AUDIT_FILE, 'utf8'));
+    const reheld = ['2026-11/instrument/OM//royal-decree-50-2026-establishing-a-special-zone-for-artificial-intelligence-in-muscat', '2026-11/instrument/RW//cabinet-decision-establishing-the-national-ai-agency',
+      '2026-11/instrument/MA//bill-proposing-a-national-agency-for-artificial-intelligence', '2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act',
+      '2026-11/instrument/SA//draft-responsible-ai-policy', '2026-11/instrument/RW//africa-declaration-on-artificial-intelligence'];
+    for (const k of reheld) {
+      expect(holds.has(k)).toBe(true);
+      expect(file.holds.find((h: { key: string }) => h.key === k).repair_2026_11_24).toMatch(/^STILL-HELD after the second source repair/);
+    }
+    expect(file.holds.find((h: { key: string }) => h.key === reheld[5]).repair_2026_11_24).toMatch(/Duplicate/);
+    const rows = (f: string) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')).instruments as Record<string, string>[];
+    const chile = rows('americas.json').find((r) => r.title_en!.startsWith('Law 21.719'))!;
+    expect(chile.date_adopted).toBe('2024-11-25');                                   // promulgation, not the publication date
+    const turkiye = rows('south_central_west_asia.json').find((r) => r.title_en!.startsWith('Regulation amending the Regulation on Commercial Advertising'))!;
+    expect(turkiye).toMatchObject({ status: 'in_force', date_in_force: '2026-08-01', date_adopted: '' });
+    const algeria = rows('africa.json').find((r) => r.jurisdiction === 'DZ' && r.title_en!.startsWith('National Artificial Intelligence Strategy'))!;
+    expect(algeria).toMatchObject({ title_en: 'National Artificial Intelligence Strategy (draft)', status: 'proposed' });
+    expect(rows('africa.json').find((r) => r.jurisdiction === 'LS' && r.title_en === 'Artificial Intelligence Policy and Implementation Plan')!.status).toBe('proposed');
+    const washington = rows('americas.json').find((r) => r.title_en!.startsWith('Washington HB 2225'))!;
+    expect(washington.official_url).toBe('https://app.leg.wa.gov/billsummary?BillNumber=2225&Year=2025');
+    expect(rows('europe.json').find((r) => r.title_en!.startsWith('Regulating for Growth Bill'))!.official_url).toBe('https://www.gov.uk/government/speeches/the-kings-speech-2026');
+    // a repaired row whose seed links cover every quoted fact is off the list
+    expect(holds.has('2026-11/international/delhi_ai_impact_declaration')).toBe(false);
   });
 
   it('holdReason keeps the earlier rules and adds the audit', () => {

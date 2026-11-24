@@ -465,6 +465,33 @@ first page p50 **241 ms** (p95 339 ms; was 1,450 ms p50 in §7.3); whole server 
 p95 223 ms, p99 326 ms, 0 errors; the slowest path is now the Register dashboard (p50 270 ms). Raw results:
 `scratchpad/p8b-load-after.json`, `p8b-before-pg.json`, `p8b-after-pg.json`, `p8b-order-{before,after}.json`.
 
+## 7.6 Updating the datasets: the monthly update (24 November 2026)
+
+The datasets are updated when the owner asks: Settings → Monthly update → **Run monthly update** (Super Administrators
+and Administrators). Full description: `docs/MONTHLY-UPDATE.md`. What an operator needs to know:
+
+- **What must run.** The `worker` service, with the job `monthly-update` not paused (AI & automation). The Law & Standards
+  crawl and the official-page re-check also use the Hub queue (job `hub`, Hub crawler not paused); without it those two
+  steps stop waiting at their limit (24 h and 12 h) and the update ends "finished with problems".
+- **Scheduled collectors are held** while the configuration-centre switch *Run collectors only through the monthly
+  update* is on (default): `hub-schedule`, `hub-recheck`, `hub-oecd`, `hub-discovery`, `law-monitor`, `collect-sources`,
+  `source-discovery` and the five observatory collectors do not start on their schedule; `hub-monthly`,
+  `register-monthly` and `incidents-monthly` start no scheduled run (requested runs are still carried out). Retention,
+  system health, the activity-log anchor, the syncs, deduplication, data quality, coverage, News and Weekly keep their
+  schedules. The automation centre shows held jobs without a next run. System health lists a held collector with an old
+  last run while the switch is on; that is expected and raises no alert.
+- **Watching a run.** The page refreshes itself every few seconds; on the server
+  `docker compose -f deploy/docker-compose.yml exec worker node dist/jobs/monthly-update.js status` prints the latest run
+  step by step; the worker logs `monthly update finished` with the run and its status.
+- **Starting from the server:** `… exec worker node dist/jobs/monthly-update.js start --by "<name>"`. One run at a time.
+- **Restart safety.** A restart of the worker during a run loses nothing: the step job's lease expires and it runs
+  again, finding what it already started by its keys. Cancel stops queued work at once and a working step at its next
+  source.
+- **E-mail notice.** With `SMTP_URL` set, the person who started the run gets one e-mail with counts and a link; without
+  it the notice is a log line. No address is stored in the run.
+- **Nothing is published by a run.** The Algorithm Register is compared only; apply its refresh in Settings → Databases:
+  updates when the report shows the changes you expect.
+
 ## 8. Deferred
 
 | Item | Why | Next step |

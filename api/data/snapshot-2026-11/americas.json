@@ -1717,7 +1717,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "",
+   "date_adopted": "2025-07",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Executive Office of the President (OSTP)",
@@ -1729,9 +1729,9 @@
     "international_cooperation",
     "national_security_defence"
    ],
-   "summary": "National AI strategy with three pillars (accelerate innovation, build American AI infrastructure, lead in international AI diplomacy and security) and over 90 federal actions, including deregulation and scrutiny of state AI rules.",
+   "summary": "National AI action plan with three pillars: accelerate AI innovation, build American AI infrastructure, and lead in international AI diplomacy and security. It calls for removing \"red tape and onerous regulation\" and for federal funding decisions to take account of states' AI regulation.",
    "official_url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
-   "secondary_url": "https://www.ropesgray.com/en/insights/alerts/2026/03/examining-the-landscape-and-limitations-of-the-federal-push-to-override-state-ai-regulation",
+   "secondary_url": "",
    "notes": "Official URL from researcher background knowledge; could not be opened in this session (host not reachable)."
   },
   {
@@ -2126,16 +2126,16 @@
    "scope": "genai_specific",
    "date_proposed": "",
    "date_adopted": "2024-09-19",
-   "date_in_force": "2026-08-02",
+   "date_in_force": "2026-08",
    "application_milestones": "Operative date moved from 2026-01-01 to 2026-08-02 by AB 853 (2025); platform duties from 2027-01-01 and capture-device duties from 2028-01-01. A further amendment (SB 1000, 2026) was sent to the Governor; outcome not verified.",
    "issuing_body": "California Legislature",
    "topics": [
     "synthetic_content_labelling",
     "transparency_disclosure"
    ],
-   "summary": "Requires large generative AI providers to offer a free AI-detection tool and include manifest and latent disclosures in AI-generated image, video and audio content; AB 853 adds duties for large platforms and device makers.",
+   "summary": "Requires providers of generative AI systems with over 1,000,000 monthly visitors or users to make an AI detection tool available at no cost and to label AI-generated content. AB 853 adds duties for large online platforms, capture device manufacturers and generative AI hosting platforms. Signed on 19 September 2024; the start of the Act was moved from 1 January 2026 to August 2026.",
    "official_url": "https://sd13.senate.ca.gov/news/press-release/september-19-2024/governor-signs-landmark-ai-transparency-bill-empowering",
-   "secondary_url": "https://www.gov.ca.gov/2025/10/13/governor-newsom-signs-bills-to-further-strengthen-californias-leadership-in-protecting-children-online/",
+   "secondary_url": "https://sjud.senate.ca.gov/system/files/2025-07/ab-853-wicks-sjud-analysis.pdf",
    "notes": "Sources conflict on whether the core duties applied from 1 Jan or 2 Aug 2026; the delay to 2 Aug 2026 is the better-supported reading."
   },
   {
@@ -2228,7 +2228,7 @@
    "status": "adopted",
    "scope": "frontier_models",
    "date_proposed": "",
-   "date_adopted": "2025-12",
+   "date_adopted": "2025-12-19",
    "date_in_force": "",
    "application_milestones": "Signed December 2025 (sources give 16 or 19 December); chapter amendments signed 2026-03-27; effective 2027-01-01.",
    "issuing_body": "New York State Legislature",
@@ -2238,9 +2238,9 @@
     "transparency_disclosure",
     "risk_management"
    ],
-   "summary": "Requires large frontier model developers to publish safety frameworks and report safety incidents to the state. Chapter amendments signed 27 March 2026 (S.8828 / A.9449) aligned it with California's transparency-and-reporting model for frontier AI.",
-   "official_url": "https://www.nysenate.gov/legislation/bills/2025/S6953",
-   "secondary_url": "https://www.cooley.com/news/insight/2026/2026-03-31-new-yorks-frontier-ai-law-gets-a-california-makeover-with-some-key-differences",
+   "summary": "Requires large AI developers to create and publish information about their safety protocols for frontier models and to report incidents to the State within 72 hours. Signed on 19 December 2025; chapter amendments (S.8828 / A.9449) were signed on 27 March 2026.",
+   "official_url": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+   "secondary_url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A09449&term=2025&Summary=Y&Actions=Y",
    "notes": "Exact signing day unresolved between sources."
   },
   {
@@ -2355,8 +2355,8 @@
    "status": "in_force",
    "scope": "sectoral",
    "date_proposed": "",
-   "date_adopted": "",
-   "date_in_force": "",
+   "date_adopted": "2025-08",
+   "date_in_force": "2025-08",
    "application_milestones": "",
    "issuing_body": "Illinois General Assembly",
    "topics": [
@@ -2364,8 +2364,8 @@
     "prohibited_uses",
     "human_oversight"
    ],
-   "summary": "Prohibits offering AI-delivered therapy or psychotherapy services and bars licensed professionals from letting AI make therapeutic decisions or interact therapeutically with clients; administrative support uses allowed.",
-   "official_url": "",
+   "summary": "Prohibits anyone from using AI to provide mental health and therapeutic decision-making, while allowing the use of AI for administrative and supplementary support; the state regulator (IDFPR) may investigate and fine violations up to $10,000. Signed by the Governor in August 2025 and in effect immediately on signature.",
+   "official_url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/news/2025/2025-08-04-idfpr-press-release-hb1806.pdf",
    "secondary_url": "https://www.multistate.ai/2025-enacted-ai-laws-report",
    "notes": "Bill number and dates from background knowledge; search did not return a direct source for HB 1806."
   },
@@ -2431,7 +2431,7 @@
    "scope": "genai_specific",
    "date_proposed": "",
    "date_adopted": "2026-03-24",
-   "date_in_force": "",
+   "date_in_force": "2027-01-01",
    "application_milestones": "",
    "issuing_body": "Washington State Legislature",
    "topics": [
@@ -2439,8 +2439,8 @@
     "transparency_disclosure",
     "accountability_liability"
    ],
-   "summary": "Regulates AI companion chatbots, with disclosure and safety duties and a private right of action. Signed 24 March 2026.",
-   "official_url": "",
+   "summary": "Regulates AI companion chatbots: operators must disclose that the chatbot is artificial and not human and must maintain protocols for users expressing suicidal ideation or self-harm; the law carries a private right of action. Signed on 24 March 2026 (Chapter 168, Laws of 2026); effective 1 January 2027.",
+   "official_url": "https://app.leg.wa.gov/billsummary?BillNumber=2225&Year=2025",
    "secondary_url": "https://hunton.com/privacy-and-cybersecurity-law-blog/washington-state-enacts-law-regulating-ai-companion-chatbots-with-private-right-of-action",
    "notes": "Effective date of HB 2225 not verified."
   },
@@ -2560,7 +2560,7 @@
    "status": "in_force",
    "scope": "public_sector",
    "date_proposed": "",
-   "date_adopted": "",
+   "date_adopted": "2025-03-04",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Treasury Board of Canada Secretariat",
@@ -2569,9 +2569,9 @@
     "talent_skills",
     "institutional_setup"
    ],
-   "summary": "First government-wide strategy for responsible AI adoption in the federal public service: AI Centre of Expertise, secure infrastructure, training, and transparency towards the public.",
+   "summary": "First AI strategy for the federal public service, launched on 4 March 2025. Four priority areas: an AI Centre of Expertise to support and coordinate government-wide AI efforts, secure and responsible use of AI systems, training and talent development, and trust through openness and transparency in how AI is used.",
    "official_url": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/gc-ai-strategy-overview.html",
-   "secondary_url": "",
+   "secondary_url": "https://www.canada.ca/en/treasury-board-secretariat/news/2025/03/canada-launches-first-ever-artificial-intelligence-strategy-for-the-federal-public-service.html",
    "notes": "Official URL from researcher background knowledge; could not be opened in this session (host not reachable)."
   },
   {
@@ -2817,7 +2817,7 @@
    "bindingness": "binding",
    "status": "proposed",
    "scope": "horizontal",
-   "date_proposed": "",
+   "date_proposed": "2024-05-07",
    "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "Approved in general by the Chamber 2025-08-04; sent to the Senate (second stage); Senate committee reportedly approved in general 2026-10-26, with amendments deadline proposed for 2026-12-04.",
@@ -2832,7 +2832,7 @@
    ],
    "summary": "Executive bill inspired by the EU AI Act: unacceptable-risk, high-risk, limited-risk and no-evident-risk categories, obligations on operators, sandboxes, and oversight by the future data protection agency.",
    "official_url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=16821-19",
-   "secondary_url": "https://www.camara.cl/cms/2025/08/04/camara-apoyo-en-general-regulacion-de-inteligencia-artificial-ia/",
+   "secondary_url": "https://tramitacion.senado.cl/wspublico/tramitacion.php?boletin=16821",
    "notes": "Merged with motion 15869-19. Oct 2026 step from an opinion column; official record not opened."
   },
   {
@@ -2873,7 +2873,7 @@
    "status": "adopted",
    "scope": "data_or_related",
    "date_proposed": "",
-   "date_adopted": "2024-12-13",
+   "date_adopted": "2024-11-25",
    "date_in_force": "",
    "application_milestones": "Applies from 2026-12-01 (24 months after publication).",
    "issuing_body": "Congreso Nacional de Chile",
@@ -2882,7 +2882,7 @@
     "human_oversight",
     "institutional_setup"
    ],
-   "summary": "Overhauls Ley 19.628 with GDPR-style rights, including rights regarding automated decisions and profiling, and creates the Agencia de Proteccion de Datos Personales, which the AI bill would also task with AI oversight.",
+   "summary": "Amends Law 19.628 on the protection of private life to regulate the protection and processing of personal data, including a right to object to, and not be subject to, decisions based on automated processing of personal data, including profiling. Creates the Personal Data Protection Agency (Agencia de Protección de Datos Personales). Promulgated on 25 November 2024 and published in the Diario Oficial on 13 December 2024; the amendments take effect on the first day of the twenty-fourth month after publication.",
    "official_url": "https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf",
    "secondary_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
    "notes": "Not re-verified by live search in this session (search budget exhausted; most hosts unreachable for direct fetch); from researcher background knowledge."
@@ -3368,7 +3368,7 @@
     "institutional_setup",
     "accountability_liability"
    ],
-   "summary": "General AI bill archived by the National Assembly plenary on 15 September 2026 (88 votes to 1), on the ground that parts were already covered by data protection and digital transformation laws.",
+   "summary": "General AI bill archived by the National Assembly plenary on 15 September 2026, in first debate and with 88 votes, among other reasons because part of its subject matter is already regulated by the data protection and digital transformation laws.",
    "official_url": "https://www.asambleanacional.gob.ec/es/noticia/119354-pleno-archiva-proyecto-de-ley-de-inteligencia",
    "secondary_url": "",
    "notes": "Year of filing not verified."
@@ -3408,7 +3408,7 @@
    "bindingness": "binding",
    "status": "proposed",
    "scope": "horizontal",
-   "date_proposed": "",
+   "date_proposed": "2025-05",
    "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
@@ -3418,8 +3418,8 @@
     "high_risk_systems",
     "innovation_sandboxes"
    ],
-   "summary": "Risk-based AI bill filed in the Senate in late July 2026 by Senate president Basilio Nunez; under consultation and discussion.",
-   "official_url": "",
+   "summary": "Risk-based AI bill presented at the Senate in May 2025 by Basilio Núñez, president of Congress, and referred to several committees. It categorises AI risks, defining prohibited applications and high-risk applications subject to stricter control, and provides for algorithmic impact assessment. According to the technology ministry (MITIC) it is under study in the Senate's advisory committees.",
+   "official_url": "https://mitic.gov.py/ministro-villate-insta-al-pronto-tratamiento-de-la-ley-sobre-proteccion-de-datos-personales/",
    "secondary_url": "https://www.ultimahora.com/proyecto-que-regula-la-inteligencia-artificial-ya-tuvo-entrada-en-el-senado",
    "notes": "Text not opened."
   },
@@ -3533,7 +3533,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "",
+   "date_adopted": "2024",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Ministerio de Comunicaciones",
@@ -3543,7 +3543,7 @@
     "public_sector_use",
     "r_and_d_funding"
    ],
-   "summary": "National AI strategy approved in May 2024 within the digital transformation policy; axes include ethics and regulation, human capital, applications, public administration, and science and innovation.",
+   "summary": "National AI strategy adopted in 2024 as part of the national Policy for Digital Transformation; priority axes on ethics and regulation, human capital, applications, public administration, and science and innovation.",
    "official_url": "https://oecd.ai/en/dashboards/policy-initiatives/strategy-for-the-development-of-artificial-intelligence-in-cuba",
    "secondary_url": "",
    "notes": "OECD.AI entry used as reference; Cuban government text not opened."

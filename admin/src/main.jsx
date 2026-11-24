@@ -52,6 +52,7 @@ import Datasets from './pages/core/Datasets.jsx';
 import ApiAccess from './pages/core/ApiAccess.jsx';
 import { AiTasks, LegalStatus, SearchSynonyms } from './pages/core/Backlog23Nov.jsx';
 import ResearchAssistant from './pages/core/ResearchAssistant.jsx';
+import MonthlyUpdate from './pages/core/MonthlyUpdate.jsx';
 import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
 import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
@@ -312,6 +313,7 @@ function App() {
   else if (top === 'automation') page = can('automation') ? <Automation /> : <NotAllowed />;
   else if (top === 'jobs') { const [, , , a, b] = route.split('/'); page = !can('jobs') ? <NotAllowed /> : id === 'run' && a && b ? <AutomationRun key={b} table={a} id={decodeURIComponent(b)} /> : id && a ? <AutomationJob key={`${id}/${a}`} kind={id} name={decodeURIComponent(a)} /> : <Jobs />; }
   else if (top === 'databases') page = can('automation') ? <Databases /> : <NotAllowed />;
+  else if (top === 'monthly-update') page = can('automation') ? <MonthlyUpdate key={id ?? 'latest'} id={id ?? null} /> : <NotAllowed />;   // the owner's "Run monthly update"
   else if (top === 'incident-map') page = can('incidents') ? <IncidentArea sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;
   else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : <HubPage sub={id} item={route.split('/')[3]} me={me} />;
   else if (top === 'experiments') page = !can('experiments') ? <NotAllowed /> : id ? <ExperimentDetail key={id} id={id} me={me} /> : <Experiments me={me} />;

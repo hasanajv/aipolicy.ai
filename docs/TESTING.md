@@ -264,3 +264,15 @@ the alert test, as the worker does at start.
 ## Ask aipolicy research assistant (24 Nov 2026)
 
 `test/research-assistant.test.ts` (7 tests; `docs/RESEARCH-ASSISTANT.md`): meta (in build, not a subscription, every listed database with what it can and cannot answer, missing data, wording keys of the content file); the keyword mapping (themes, sectors, jurisdictions, years, dictionary fields, remaining words; "nothing matched" said plainly); results from published data only (a case in review, a hidden Register entry, a candidate, a draft and an unlisted database never appear), no ranking or score key anywhere, comparisons by name with zeros, records by title, citations, sources, licences, confirmed links only; exports and saved sessions for signed-in readers only and each reader's own; usage counted without any question text; the admin page switch (administrators only, logged); the AI task seeded off with no budget; the AI mode refused while AI is paused and while the task is off (the provider is never called), and, switched on in a throw-away database, answering from published records only with every statement cited.
+
+## Monthly update (24 Nov 2026)
+
+`test/monthly-update.test.ts` (both engines) runs the owner's whole "Run monthly update" offline: a fake fetcher, a
+small imported register, one Incident Map feed that answers and one that does not, an enforcement source with one
+matching item and one whose page is gone, the Hub sources answering 404; the test's clock moves 30 minutes per tick and
+releases retries, standing in for the other workers. It checks that the public state is identical before and after
+(nothing published), that candidates wait for review, the report per dataset, the Excel file and the logged notice;
+one run at a time, cancel, roles; a step taken up again after its worker died (nothing created twice); and the
+configuration-centre switch that holds the scheduled collectors while maintenance keeps running (`docs/MONTHLY-UPDATE.md` §7).
+Each of the two full-run tests takes 10–20 s on PGlite.
+

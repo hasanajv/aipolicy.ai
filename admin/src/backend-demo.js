@@ -29,6 +29,7 @@ import { AREAS, ROLE_CAPABILITIES, MATRIX } from './demo-roles.js';
 import { configDemo } from './demo-config.js';
 import { controlDemo } from './demo-control.js';
 import { workspacesDemo } from './demo-workspaces.js';
+import { monthlyUpdateDemo } from './demo-monthly-update.js';
 
 // The seven-role matrix (M6.6) is generated from the API's permission table: demo-roles.js.
 const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
@@ -259,6 +260,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (blOut) return blOut;
   const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)
   if (ctlOut) return ctlOut;
+  const muOut = monthlyUpdateDemo({ method, seg, me, can, ok, bad, log });   // Settings → Monthly update (sample run and report)
+  if (muOut) return muOut;
   const wsOut = workspacesDemo({ method, seg, q, body, can, caps: ROLE_CAPABILITIES[me.accountRole] ?? [], ok, bad, log });   // M6.3–M6.5 (sample data)
   if (wsOut) return wsOut;
   // --- Databases: updates (sample state of the three databases; "Run now" only queues a sample run)
