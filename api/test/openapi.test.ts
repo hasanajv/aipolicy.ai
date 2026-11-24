@@ -269,10 +269,12 @@ describe('data dictionaries and snapshots (M8.5)', () => {
       // The same version twice (deterministic).
       expect(((await (await ctx.call('GET', `${d.api}/dictionary.json`)).json()) as any).dictionary_version).toBe(j.dictionary_version);
     }
-    // Observatories: exactly the export's columns, with the vocabularies of the definition.
+    // Observatories: exactly the export's columns (as the structure: with nothing published the completeness rule keeps
+    // every field in the dictionary, while a download leaves out the columns no published record has), with the
+    // vocabularies of the definition.
     for (const d of OBSERVATORY_DEFS) {
       const j = await (await ctx.call('GET', `${d.apiPath}/dictionary.json`)).json() as any;
-      const t = await exportRows(ctx.db, d, `${PUB} AND false`, []);
+      const t = await exportRows(ctx.db, d, `${PUB} AND false`, [], () => null, null, 'structure');
       expect(j.tables[0].fields.map((f: any) => f.name)).toEqual(t.head);
       for (const f of d.fields.filter((x) => x.kind === 'enum' && x.public !== false && x.export !== false && x.table === 'specific')) {
         const df = j.tables[0].fields.find((x: any) => x.name === f.name);

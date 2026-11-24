@@ -10,6 +10,8 @@ import ExcelJS from 'exceljs';
 import type { Db } from '../db.js';
 import { storageRoot, resolveStored } from '../intel/archive.js';
 import { CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS, KINDS, countryName, kindLabel } from './constants.js';
+import { REGISTER_FIELDS, codebookShown } from './public-fields.js';
+import { computeVisibility, type Visibility } from '../modules/publishing/field-visibility.js';
 import { guardFormula } from './merge.js';
 import { currentSnapshot, type Snapshot } from './store.js';
 import { PUBLIC_COLS, PUBLIC_JOIN, withPublicCoding } from './public-coding.js';
@@ -40,7 +42,10 @@ export function exportRow(r: any): Record<string, unknown> {
     withdrawn_at: day(r.withdrawn_at) };
 }
 
-async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<{ data: Buffer; rows: number }> {
+async function buildWorkbook(db: Db, snap: Snapshot, now = new Date(), vis?: Visibility): Promise<{ data: Buffer; rows: number }> {
+  // The completeness rule (algorithms/public-fields.ts): fields filled for too few published entries are not exported.
+  const v = vis ?? (await computeVisibility(db, REGISTER_FIELDS));
+  const COLS = EXPORT_COLUMNS.filter(([f]) => v.shows(f));
   const rows = (await db.query<any>(REGISTER_SQL)).rows.map(withPublicCoding);
   const sources = (await db.query<any>(`SELECT * FROM algo_sources ORDER BY ingested DESC, jurisdiction, name`)).rows;
   const landscape = (await db.query<any>(`SELECT * FROM algo_landscape ORDER BY country, name`)).rows;
@@ -91,7 +96,7 @@ async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<
   pair('Sources taken into the register', ingested.length);
   pair('Sources found but not copied (licence, format or access)', sources.length - ingested.length);
   pair('Public bodies', new Set(live.map((r) => `${r.jurisdiction}|${r.body_norm}`)).size);
-  pair('Rows flagged as possibly the same system in two sources', live.filter((r) => r.possible_duplicate_of).length);
+  if (v.shows('possible_duplicate_of')) pair('Rows flagged as possibly the same system in two sources', live.filter((r) => r.possible_duplicate_of).length);
   if (rows.length > N) pair('Rows withdrawn from their source (kept, marked, not counted above)', rows.length - N);
   para('Use the column "Kind of record" in the Register sheet to keep to official register entries only. Research compilations overlap with the official registers and are included for breadth, not for counting.');
   h2('How to read it');
@@ -106,17 +111,17 @@ async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<
   para('Names and descriptions in the "as published" columns are taken from the official source\'s own fields, in their original language; nothing is translated. Where a source describes a system in several fields, they are joined into one description, usually each under a label naming the field; formatting such as HTML tags is removed; descriptions longer than about 4,000 characters are cut, and the cut is marked in the text or in the notes. Empty cells mean the source does not state it; nothing was guessed.');
   para('Columns marked "derived" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a "basis" column: source_field (mapped from the source\'s own category), rule (keyword rule on the source text) or not_coded; human_confirmed where a person has confirmed the code. They have not been checked row by row by a person.');
   para('Policy area, what it does and role in decisions are given only where the source states them or a person has confirmed them. A code from a keyword rule alone is not given until a person has checked it: the cell is empty and its basis reads not_checked.');
-  para('The same system can appear twice when two official sources list it (for example a city register and a national one). Such rows are flagged in "Possibly the same system as", not removed.');
+  if (v.shows('possible_duplicate_of')) para('The same system can appear twice when two official sources list it (for example a city register and a national one). Such rows are flagged in "Possibly the same system as", not removed.');
   para('A system that disappears from its source is kept and marked in "Withdrawn from the source" with the date; it is never deleted.');
   if (terms.licence || terms.citation) h2('Licence and citation');
   if (terms.licence) pair('Licence', `${terms.licence.scope ?? ''} ${terms.licence.name} (${terms.licence.id}): ${terms.licence.url}`.trim());
   if (terms.citation) pair('How to cite', terms.citation.text);
 
   // ---------- Register
-  const reg = sheet('Register', EXPORT_COLUMNS.map(([f]) => FIELD_LABELS[f] ?? f), rows.map((r) => { const x = exportRow(r); return EXPORT_COLUMNS.map(([f]) => x[f]); }), EXPORT_COLUMNS.map(([, w]) => w),
+  const reg = sheet('Register', COLS.map(([f]) => FIELD_LABELS[f] ?? f), rows.map((r) => { const x = exportRow(r); return COLS.map(([f]) => x[f]); }), COLS.map(([, w]) => w),
     { freeze: { xSplit: 9, ySplit: 1 } });
   reg.properties.tabColor = { argb: TEAL };
-  const urlCol = EXPORT_COLUMNS.findIndex(([f]) => f === 'entry_url') + 1;
+  const urlCol = COLS.findIndex(([f]) => f === 'entry_url') + 1;
   rows.forEach((r, i) => {
     const v = r.entry_url;
     if (typeof v === 'string' && /^https?:\/\/\S+$/.test(v) && v.length < 2000 && i < 60000) { const c = reg.getRow(i + 2).getCell(urlCol); c.value = { text: v, hyperlink: v }; c.font = { color: { argb: TEAL }, underline: true }; }
@@ -157,7 +162,7 @@ async function buildWorkbook(db: Db, snap: Snapshot, now = new Date()): Promise<
   if (coverage.length) sheet('Coverage', ['Country', 'Unit (country, state, province or city)', 'ISO code', 'Level', 'Result', 'Register name', 'Entries', 'Legal mandate', 'URL', 'Notes'],
     coverage.map((r) => [r.country, r.unit ?? r.country, r.iso2, r.level, r.status, r.register_name, r.entries, r.legal_mandate, r.url, r.notes]), [16, 30, 8, 12, 20, 40, 9, 36, 40, 60]);
 
-  sheet('Codebook', ['Column', 'Meaning', 'Kind'], CODEBOOK, [32, 120, 12], { filter: false });
+  sheet('Codebook', ['Column', 'Meaning', 'Kind'], CODEBOOK.filter(([label]) => codebookShown(label, v.hidden)), [32, 120, 12], { filter: false });
   return { data: Buffer.from(await wb.xlsx.writeBuffer()), rows: rows.length };
 }
 
@@ -187,13 +192,17 @@ export async function ensureWorkbook(db: Db, o: { root?: string; rebuild?: boole
   const snap = await currentSnapshot(db);
   if (!snap) throw new Error('the register has not been imported');
   const root = o.root ?? storageRoot();
+  // The columns follow the completeness rule: the stored file is kept in a folder named after the hidden columns, so a
+  // file written under another set of shown columns is never served (it is written again).
+  const v = await computeVisibility(db, REGISTER_FIELDS);
+  const cols = `cols-${crypto.createHash('sha256').update([...v.hidden].sort().join(',')).digest('hex').slice(0, 12)}`;
   if (!o.rebuild) {
-    const f = (await db.query<StoredFile>(`SELECT id::text AS id, snapshot, kind, filename, storage_path, bytes::int AS bytes, sha256, created_at FROM algo_files WHERE kind = 'workbook' AND snapshot = $1 ORDER BY created_at DESC LIMIT 1`, [snap.id])).rows[0];
+    const f = (await db.query<StoredFile>(`SELECT id::text AS id, snapshot, kind, filename, storage_path, bytes::int AS bytes, sha256, created_at FROM algo_files WHERE kind = 'workbook' AND snapshot = $1 AND storage_path LIKE $2 ORDER BY created_at DESC LIMIT 1`, [snap.id, `%/${cols}/%`])).rows[0];
     // A person's confirmation after the file was written changes what is public: the file is written again.
     const confirmed = (await db.query<{ at: string | null }>(`SELECT max(greatest(confirmed_at, coalesce(superseded_at, confirmed_at))) AS at FROM algo_coding_confirmations`)).rows[0]?.at;
     const fresh = !confirmed || !f || new Date(f.created_at).getTime() >= new Date(confirmed).getTime();
     if (f && fresh && resolveStored(f.storage_path, root)) return f;
   }
-  const { data } = await buildWorkbook(db, snap, o.now);
-  return storeRegisterFile(db, { relDir: snap.id, filename: workbookName(snap.id), data, kind: 'workbook', snapshot: snap.id }, root);
+  const { data } = await buildWorkbook(db, snap, o.now, v);
+  return storeRegisterFile(db, { relDir: `${snap.id}/${cols}`, filename: workbookName(snap.id), data, kind: 'workbook', snapshot: snap.id }, root);
 }

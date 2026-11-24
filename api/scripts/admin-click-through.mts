@@ -87,7 +87,8 @@ const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
 
 // ------------------------------------------------------------------ browser helpers
 const exe = process.env.CHROME_PATH ?? (fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
-const browser: Browser = await chromium.launch({ headless: true, ...(exe ? { executablePath: exe } : {}) });
+// --disable-dev-shm-usage: a small /dev/shm (containers) otherwise crashes pages under memory pressure.
+const browser: Browser = await chromium.launch({ headless: true, args: ['--disable-dev-shm-usage'], ...(exe ? { executablePath: exe } : {}) });
 const failures: string[] = [];
 const fail = (s: string) => { failures.push(s); console.log('  FAIL ' + s); };
 
@@ -126,10 +127,12 @@ async function sweepRole(role: Role, width: number) {
   await page.goto(`${base}/admin/#/`); await settle();
   let ok = 0, denied = 0;
   const navSeen = new Set<string>();
+  let crashed = false;
   const routeOnly = arg('--routes')?.split(',');
   for (const [hash, need] of ROUTES.filter(([h]) => !routeOnly || routeOnly.includes(h))) {
     errors.length = 0; server5xx.length = 0;
-    const v = await visit(page, settle, hash);
+    let v: Awaited<ReturnType<typeof visit>>;
+    try { v = await visit(page, settle, hash); } catch (e) { fail(`${role} ${hash}: the browser page failed (${(e as Error).message.split('\n')[0]}); the rest of this role is skipped`); crashed = true; break; }
     v.nav.forEach((h) => navSeen.add(h)); v.tabs.forEach((h) => navSeen.add(h));
     const may = allowed(need, caps);
     if (may) {
@@ -151,7 +154,7 @@ async function sweepRole(role: Role, width: number) {
     if (!r) { fail(`${role}: menu link ${h} is not a known screen`); continue; }
     if (!allowed(r[1], caps)) fail(`${role}: menu or tab link ${h} leads to a screen the role may not open`);
   }
-  for (const [from, to] of REDIRECTS) {
+  for (const [from, to] of crashed ? [] : REDIRECTS) {
     if (!allowed(routeOf(to + '/dashboard')?.[1] ?? 'none', caps)) continue;
     const v = await visit(page, settle, from);
     if (!v.hash.startsWith('#' + to)) fail(`${role}: old address #${from} did not lead to #${to} (got ${v.hash})`);

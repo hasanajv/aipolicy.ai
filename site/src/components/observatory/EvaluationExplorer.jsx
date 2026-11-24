@@ -16,7 +16,10 @@ export default function EvaluationExplorer() {
   const exportQs = new URLSearchParams(Object.entries(f).filter(([k, v]) => k !== 'page' && v !== '' && v != null).map(([k, v]) => [k, String(v)])).toString();
   const { data, error, loading } = useApi(`/v1/evaluations/records?${qs}`);
   const set = (k, v) => setF({ ...f, [k]: v, page: k === 'page' ? v : 1 });
-  const facet = (name, label) => (
+  // The completeness rule: the API leaves out the facets and list fields filled for too few published records (none while
+  // nothing is published); a filter without a facet and a column no listed record has are not shown.
+  const has = (k) => !data?.items?.length || data.items.some((r) => k in r);
+  const facet = (name, label) => data && !data.facets?.[name] ? null : (
     <label class="hb-field"><span>{label}</span>
       <select value={f[name]} onChange={(e) => set(name, e.currentTarget.value)}>
         <option value="">{E.filters.all}</option>
@@ -33,10 +36,10 @@ export default function EvaluationExplorer() {
         <>
           <p>{fill(E.count, { n: data.total })}</p>
           <div class="hb-table-wrap"><table class="hb-table hb-table--stack">
-            <thead><tr><th>{E.columns.evaluation}</th><th>{E.columns.type}</th><th>{E.columns.system}</th><th>{E.columns.evaluator}</th><th>{E.columns.independence}</th><th>{E.columns.tested}</th><th>{E.columns.country}</th></tr></thead>
+            <thead><tr><th>{E.columns.evaluation}</th>{has('evaluation_type') && <th>{E.columns.type}</th>}{has('system_name') && <th>{E.columns.system}</th>}{has('evaluator_name') && <th>{E.columns.evaluator}</th>}<th>{E.columns.independence}</th><th>{E.columns.tested}</th><th>{E.columns.country}</th></tr></thead>
             <tbody>{data.items.map((r) => (
               <tr><th><a href={`/evaluations/record/?id=${r.id}`}>{r.title}</a></th>
-                <td>{r.evaluation_type_label}</td><td>{r.system_name}</td><td>{r.evaluator_name}</td>
+                {has('evaluation_type') && <td>{r.evaluation_type_label}</td>}{has('system_name') && <td>{r.system_name}</td>}{has('evaluator_name') && <td>{r.evaluator_name}</td>}
                 <td>{r.independence_label}{r.independence === 'self_reported_by_developer' && <div><small>{C.selfReportNote}</small></div>}</td>
                 <td>{period(r)}</td><td>{r.country_name}</td></tr>))}</tbody></table></div>
           <p><small>{C.scopeNote}</small></p>

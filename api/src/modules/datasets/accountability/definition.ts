@@ -157,7 +157,7 @@ const FIELDS: FieldDef[] = [
   { name: 'practical_text', label: 'Practical availability: as the source states it', kind: 'longtext', table: 'specific', max: 3000, exportQuote: EXPORT_QUOTE, quoteLimit: { max: EXPORT_QUOTE, source: 'practical_source' } },
   { name: 'practical_source', label: 'Practical availability: source', kind: 'url', table: 'specific', required: (r) => !!r.practical_status && r.practical_status !== 'not_assessed' },
   { name: 'practical_checked_on', label: 'Practical availability: checked on', kind: 'date', table: 'specific', required: (r) => !!r.practical_status && r.practical_status !== 'not_assessed' },
-  { name: 'guidance_url', label: 'Official guidance or complaint page', kind: 'url', table: 'specific', required: (r) => r.practical_status === 'documented_procedure' },
+  { name: 'guidance_url', label: 'Official guidance or complaint page', kind: 'url', table: 'specific', visibility: 'identity', required: (r) => r.practical_status === 'documented_procedure' },
   { name: 'guidance_language', label: 'Language of the guidance', kind: 'text', table: 'specific', max: 12 },
   { name: 'sector_scope', label: 'Sectors', kind: 'enum', table: 'specific', vocab: SECTOR_SCOPE, required: true, filter: true, facet: true },
   { name: 'sectors', label: 'Sectors (codes)', kind: 'list', table: 'specific', help: `Codes: ${Object.keys(SECTOR).join(', ')}.` },

@@ -89,7 +89,7 @@ function Country() {
 
       <div class="hd-row hd-row--2">
         <section class="hd-panel" aria-labelledby="ac-area"><h2 class="hd-h" id="ac-area">{X.areaTitle}</h2><p class="hd-note">{U.dash.areaNote}</p>{bars(d.by_policy_area, 'policy_area', 'policy_area', '#008C99')}</section>
-        <section class="hd-panel" aria-labelledby="ac-fn"><h2 class="hd-h" id="ac-fn">{X.functionTitle}</h2><p class="hd-note">{U.dash.functionNote}</p>{bars(d.by_function, 'function', 'function', '#008C99')}</section>
+        {d.by_function && <section class="hd-panel" aria-labelledby="ac-fn"><h2 class="hd-h" id="ac-fn">{X.functionTitle}</h2><p class="hd-note">{U.dash.functionNote}</p>{bars(d.by_function, 'function', 'function', '#008C99')}</section>}
       </div>
       <div class="hd-row hd-row--2">
         <section class="hd-panel" aria-labelledby="ac-level"><h2 class="hd-h" id="ac-level">{X.levelTitle}</h2>{bars(d.by_level, 'level', 'level')}</section>

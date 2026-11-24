@@ -6,7 +6,7 @@
 // THE CAVEAT, carried by every response and shown with every chart: a change in coverage is not a change in prevalence.
 // The Bias Registry has no time series here (aggregate only); Governance observations are per indicator and are not counted.
 import type { Db } from '../../db.js';
-import { ADAPTERS, provenanceOf, publicDatasets } from './datasets.js';
+import { ADAPTERS, provenanceOf, publicAdapters, publicDatasets } from './datasets.js';
 import { sectorOf } from './sectors.js';
 import { NOTES, WORDING } from './notes.js';
 import { jurisdiction } from './countries.js';
@@ -24,7 +24,7 @@ export async function trends(db: Db, o: { dataset?: string | null; jurisdiction?
   const names = new Map((await publicDatasets(db)).map((d) => [d.id, d]));
   const last = new Date().getUTCFullYear() + 1;
   const series = [];
-  for (const a of ADAPTERS.filter((x) => ids.has(x.id) && (!o.dataset || x.id === o.dataset))) {
+  for (const a of (await publicAdapters(db)).filter((x) => ids.has(x.id) && (!o.dataset || x.id === o.dataset))) {   // the completeness rule: no hidden sector or year field
     const codes = s ? s.codes[a.id] ?? [] : null;
     if (s && (!a.sectorExpr || !codes!.length)) continue;   // this database has no code for the sector
     const p: unknown[] = [];

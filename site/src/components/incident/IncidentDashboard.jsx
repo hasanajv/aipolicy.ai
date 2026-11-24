@@ -313,7 +313,8 @@ export default function IncidentDashboard({ app = false }) {
         </div>
       </div>
 
-      <section class="hd-panel" aria-labelledby="im-sanctions">
+      {/* Left out while the sanction amounts are hidden by the completeness rule (the API then sends no "sanctions"). */}
+      {(!d || d.sanctions) && <section class="hd-panel" aria-labelledby="im-sanctions">
         <h2 class="hd-h" id="im-sanctions">{D.sanctions.title}</h2>
         <p class="hd-note">{D.sanctions.note}</p>
         <ImState s={s} empty={d && !sanctions.length} emptyText={D.sanctions.empty}>{d && (
@@ -329,7 +330,7 @@ export default function IncidentDashboard({ app = false }) {
             {d.sanctions?.cases_with_amount != null && !filtered && <p class="ar-rest">{fill(D.sanctions.count, { n: num(d.sanctions.cases_with_amount), total: num(ALL) })}</p>}
           </>
         )}</ImState>
-      </section>
+      </section>}
 
       {!!latest.length && <section class="hd-panel" aria-labelledby="im-latest">
         <h2 class="hd-h" id="im-latest">{D.latest.title}</h2>

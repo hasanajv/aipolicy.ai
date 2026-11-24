@@ -20,12 +20,15 @@ import { PUB, exportRows, publicFields, vocabList } from '../modules/observatory
 import type { FieldDef, ObservatoryDef, VocabMap } from '../modules/observatory/types.js';
 import * as IM from '../incidents/constants.js';
 import * as AL from '../algorithms/constants.js';
-import { RECORD_COLS, INSTITUTION_COLS, type Column } from '../intel/export-workbook.js';
+import { RECORD_COLS, INSTITUTION_COLS, lawWorkbookVisibility, publicColumns, type Column } from '../intel/export-workbook.js';
 import { ENUM_FILTERS as IM_FILTERS } from './incidents.js';
 import { ENUM_CODES as AL_CODES } from './algorithms.js';
 import { codebookTable, observationsTable } from '../modules/datasets/governance-implementation/export.js';
 import { VALUE_STATUSES } from '../modules/datasets/governance-implementation/codebook.js';
 import { aggregateFields } from './registry.js';
+import { computeVisibility } from '../modules/publishing/field-visibility.js';
+import { INCIDENT_FIELDS as INCIDENT_SPEC } from '../incidents/public-fields.js';
+import { REGISTER_FIELDS as REGISTER_SPEC } from '../algorithms/public-fields.js';
 
 export type JsonType = 'string' | 'integer' | 'number' | 'boolean' | 'array';
 export interface DictValue { code: string; label: string; definition: string | null }
@@ -63,7 +66,7 @@ const OBS_FIXED: Record<string, { type: JsonType; format?: string }> = {
 };
 
 async function observatoryDictionary(db: Db, d: ObservatoryDef): Promise<DictTable[]> {
-  const t = await exportRows(db, d, `${PUB} AND false`, []);
+  const t = await exportRows(db, d, `${PUB} AND false`, [], () => null, null, 'structure');
   const byName = new Map<string, FieldDef>(publicFields(d).map((f) => [f.name === 'date_key' ? 'date' : f.name, f]));
   const fields = t.head.map((name, i): DictField => {
     const f = byName.get(name);
@@ -83,12 +86,13 @@ function codebookMeaning(entries: readonly (readonly string[])[], label: string)
   return prefix ? prefix[1]! : null;
 }
 
-function incidentDictionary(): DictTable[] {
+async function incidentDictionary(db: Db): Promise<DictTable[]> {
+  const v = await computeVisibility(db, INCIDENT_SPEC);
   const enums: Record<string, Record<string, unknown>> = { evidence_grade: IM.EVIDENCE_GRADES };
   for (const f of Object.values(IM_FILTERS)) enums[f.col.replace(/^c\./, '')] = f.labels;
   const arrays = new Set<string>(IM.ARRAY_FIELDS), numbers = new Set<string>(IM.NUMBER_FIELDS);
   const partial = new Set(['date_start', 'date_key', 'status_as_of']);
-  const fields = IM.EXPORT_COLUMNS.map((name): DictField => {
+  const fields = IM.EXPORT_COLUMNS.filter((name) => v.lists(name)).map((name): DictField => {
     const label = IM.FIELD_LABELS[name] ?? name;
     const ty: Pick<DictField, 'type' | 'format'> = arrays.has(name) ? { type: 'string', format: 'list' } : numbers.has(name) ? { type: 'number' } : name === 'sources_count' ? { type: 'integer' }
       : partial.has(name) ? { type: 'string', format: 'partial-date' } : /_url$/.test(name) ? { type: 'string', format: 'uri' } : { type: 'string' };
@@ -97,11 +101,12 @@ function incidentDictionary(): DictTable[] {
   return [{ name: 'cases', label: 'Cases', downloads: downloadsOf('incident-map'), fields }];
 }
 
-function registerDictionary(): DictTable[] {
+async function registerDictionary(db: Db): Promise<DictTable[]> {
+  const v = await computeVisibility(db, REGISTER_SPEC);
   const column: Record<string, string> = { role: 'automation_level' };
   const enums: Record<string, Record<string, unknown>> = { developer_type: AL.DEVELOPER_TYPES, public_body_type: AL.BODY_TYPES };
   for (const [param, codes] of Object.entries(AL_CODES)) enums[column[param] ?? param] = codes;
-  const fields = AL.EXPORT_COLUMNS.map(([name]): DictField => {
+  const fields = AL.EXPORT_COLUMNS.filter(([name]) => v.lists(name)).map(([name]): DictField => {
     const label = AL.FIELD_LABELS[name] ?? name;
     const ty: Pick<DictField, 'type' | 'format'> = /_url$/.test(name) ? { type: 'string', format: 'uri' } : name === 'retrieved_at' ? { type: 'string', format: 'date-time' } : { type: 'string' };
     return { name, label, ...ty, description: codebookMeaning(AL.CODEBOOK, label), ...(enums[name] ? { values: values(enums[name]) } : {}) };
@@ -115,10 +120,11 @@ const fromColumns = (cols: Column[]): DictField[] => cols.filter((c) => !c.inter
   ...(c.link ? { format: 'uri' } : /_on$/.test(c.key) || c.key === 'date' ? { format: 'partial-date' } : {}),
   description: c.desc,
 }));
-function lawDictionary(): DictTable[] {
+async function lawDictionary(db: Db): Promise<DictTable[]> {
+  const v = await lawWorkbookVisibility(db);
   return [
-    { name: 'records', label: 'Policy and Regulatory Records', downloads: downloadsOf('law-and-standards', (p) => !p.includes('/institutions/')), fields: fromColumns(RECORD_COLS) },
-    { name: 'institutions', label: 'Institutional Developments', downloads: downloadsOf('law-and-standards', (p) => p.endsWith('/dataset/download') || p.includes('/institutions/') || p.endsWith('/export.r.zip')), fields: fromColumns(INSTITUTION_COLS) },
+    { name: 'records', label: 'Policy and Regulatory Records', downloads: downloadsOf('law-and-standards', (p) => !p.includes('/institutions/')), fields: fromColumns(publicColumns('records', RECORD_COLS, v, 'structure')) },
+    { name: 'institutions', label: 'Institutional Developments', downloads: downloadsOf('law-and-standards', (p) => p.endsWith('/dataset/download') || p.includes('/institutions/') || p.endsWith('/export.r.zip')), fields: fromColumns(publicColumns('institutions', INSTITUTION_COLS, v, 'structure')) },
   ];
 }
 
@@ -130,7 +136,7 @@ async function governanceDictionary(db: Db): Promise<DictTable[]> {
     description: null, ...(name === 'value_status' ? { values: values(VALUE_STATUSES as unknown as Record<string, unknown>) } : {}),
   }));
   const codebook = await codebookTable(db, null);
-  const obs = await observationsTable(db, null);
+  const obs = await observationsTable(db, null, 'structure');
   return [
     { name: 'codebook', label: 'Codebook', downloads: downloadsOf('governance-implementation', (p) => p.includes('/codebook.')), fields: asFields(codebook) },
     { name: 'observations', label: 'Observations', downloads: downloadsOf('governance-implementation', (p) => p.includes('/observations.')), fields: asFields(obs) },
@@ -149,9 +155,9 @@ function registryDictionary(cellMin: number): DictTable[] {
 export async function dictionaryTables(db: Db, dataset: string, cellMin = 10): Promise<DictTable[] | null> {
   const obs = OBSERVATORY_DEFS.find((d) => d.dataset === dataset);
   if (obs) return observatoryDictionary(db, obs);
-  if (dataset === 'incident-map') return incidentDictionary();
-  if (dataset === 'algorithm-register') return registerDictionary();
-  if (dataset === 'law-and-standards') return lawDictionary();
+  if (dataset === 'incident-map') return incidentDictionary(db);
+  if (dataset === 'algorithm-register') return registerDictionary(db);
+  if (dataset === 'law-and-standards') return lawDictionary(db);
   if (dataset === 'governance-implementation') return governanceDictionary(db);
   if (dataset === 'bias-registry') return registryDictionary(cellMin);
   return null;

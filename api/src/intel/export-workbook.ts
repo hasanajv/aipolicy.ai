@@ -17,6 +17,8 @@ import ExcelJS from 'exceljs';
 import type { Db } from '../db.js';
 import { ORIGINAL_DIR, ORIGINAL_VERSION } from './archive.js';
 import { datasetTerms, type Licence } from '../modules/publishing/datasets.js';
+import { computeVisibility, type Visibility } from '../modules/publishing/field-visibility.js';
+import { LAW_DEVELOPMENT_FIELDS, LAW_INSTITUTION_FIELDS, LAW_RECORD_FIELDS } from './public-fields.js';
 import { KINDS, SUBTYPES, LEGAL_STATUSES, POLICY_STATUSES, CONSULTATION_STATUSES, CASE_STATUSES, AGREEMENT_STATUSES, INSTITUTION_TYPES, DEVELOPMENT_CATEGORIES, FINDINGS, DIMENSIONS, GRADES,
   CRAWL_METHODS, SECTORS, THEMES, statusesFor, type Kind } from './taxonomy.js';
 
@@ -114,6 +116,24 @@ export const INSTITUTION_COLS: Column[] = [
   { key: 'last_verified', header: 'last_verified', width: 13, desc: 'Date of that decision; empty = never verified.' },
   { key: 'review_reasons', header: 'review_reasons', width: 60, internal: true, desc: 'Why a person must review the candidate (internal).' },
 ];
+/** The fields of an institution row and of a development row behind each column of "Institutional Developments". */
+const INSTITUTION_COL_FIELDS: Record<string, [string | null, string | null]> = {
+  name: ['name', 'headline'], type: ['type', 'category'], status: ['status', 'status_after'], date: ['established_on', 'event_on'], mandate: ['mandate', 'summary'],
+  supervisory_powers: ['supervisory_powers', null], enforcement_powers: ['enforcement_powers', null], related_record_id: [null, 'record_id'], url: ['website', 'source_url'],
+};
+export interface LawVisibilitySet { records: Visibility; institutions: Visibility; developments: Visibility }
+export const lawWorkbookVisibility = async (db: Db): Promise<LawVisibilitySet> => ({
+  records: await computeVisibility(db, LAW_RECORD_FIELDS), institutions: await computeVisibility(db, LAW_INSTITUTION_FIELDS), developments: await computeVisibility(db, LAW_DEVELOPMENT_FIELDS) });
+/**
+ * The completeness rule on the public workbook's columns (intel/public-fields.ts): a record column is left out when its
+ * field is hidden; an "Institutional Developments" column when it is hidden for institutions and for developments.
+ * `use` 'structure' (the data dictionary) keeps every column while a table has no published row.
+ */
+export function publicColumns(table: 'records' | 'institutions', cols: Column[], v: LawVisibilitySet, use: 'data' | 'structure' = 'data'): Column[] {
+  const ok = (x: Visibility, f: string | null) => f != null && (use === 'data' ? x.shows(f) : x.lists(f));
+  if (table === 'records') return cols.filter((c) => ok(v.records, c.key));
+  return cols.filter((c) => { const m = INSTITUTION_COL_FIELDS[c.key]; return !m || ok(v.institutions, m[0]) || ok(v.developments, m[1]); });
+}
 const IMPLEMENTATION_COLS: Column[] = [
   { key: 'record_id', header: 'record_id', width: 38, desc: 'intel_records.id of the instrument (or intel_proposals.id for a candidate in the internal workbook).' },
   { key: 'country_code', header: 'country_code', width: 10, desc: 'ISO 3166-1 alpha-2 code.' },
@@ -266,6 +286,9 @@ export async function buildDataset(db: Db, opts: { scope: Scope; run?: RunRef | 
   const extractedAt = opts.now ?? new Date();
   const run = opts.run ?? null;
   const cols = (c: Column[]) => c.filter((x) => internal || !x.internal);
+  // Public scope: the completeness rule leaves out the record and institution columns filled for too few published rows.
+  const vis = internal ? null : await lawWorkbookVisibility(db);
+  const publicCols = (table: 'records' | 'institutions', c: Column[]) => (vis ? publicColumns(table, cols(c), vis) : cols(c));
   const decisions = await latestDecisions(db);
   const outcomeOf = (id: string) => decisions.get(id)?.outcome ?? NOT_VERIFIED;
   const verifiedAt = (id: string, fallback?: unknown) => day(decisions.get(id)?.created_at ?? fallback);
@@ -414,11 +437,11 @@ export async function buildDataset(db: Db, opts: { scope: Scope; run?: RunRef | 
 
   const sheets: SheetDef[] = [
     { name: 'Country Overview', about: 'One row per jurisdiction in scope, with counts of the rows in this workbook. A count of 0 means nothing is recorded here, not that nothing exists.', columns: cols(COUNTRY_COLS), rows: countryRows },
-    { name: 'Policy and Regulatory Records', about: `All records${internal ? ', including candidates awaiting verification' : ' (published only)'}.`, columns: cols(RECORD_COLS), rows: recordRows },
-    { name: 'AI Strategies', about: 'Records of class "policy": strategies, action plans, guidelines and policy statements.', columns: cols(RECORD_COLS), rows: strategies },
-    { name: 'Legislation and Regulations', about: 'Records of class "legal" that are adopted or later (not bills or drafts).', columns: cols(RECORD_COLS), rows: legislation },
-    { name: 'Draft Legislation', about: 'Records of class "legal" that are bills or drafts, or whose status is before adoption.', columns: cols(RECORD_COLS), rows: drafts },
-    { name: 'Institutional Developments', about: 'Institutions (row_type "institution") and dated developments (row_type "development").', columns: cols(INSTITUTION_COLS), rows: instRows },
+    { name: 'Policy and Regulatory Records', about: `All records${internal ? ', including candidates awaiting verification' : ' (published only)'}.`, columns: publicCols('records', RECORD_COLS), rows: recordRows },
+    { name: 'AI Strategies', about: 'Records of class "policy": strategies, action plans, guidelines and policy statements.', columns: publicCols('records', RECORD_COLS), rows: strategies },
+    { name: 'Legislation and Regulations', about: 'Records of class "legal" that are adopted or later (not bills or drafts).', columns: publicCols('records', RECORD_COLS), rows: legislation },
+    { name: 'Draft Legislation', about: 'Records of class "legal" that are bills or drafts, or whose status is before adoption.', columns: publicCols('records', RECORD_COLS), rows: drafts },
+    { name: 'Institutional Developments', about: 'Institutions (row_type "institution") and dated developments (row_type "development").', columns: publicCols('institutions', INSTITUTION_COLS), rows: instRows },
     { name: 'Implementation Progress', about: `Milestones, implementation updates and targets that exist in the database. An instrument without any says "${NOT_ASSESSED}". No percentages.`, columns: cols(IMPLEMENTATION_COLS), rows: implRows },
     { name: 'Source Registry', about: 'The sources the Hub monitors, with the result of the last attempt to read each.', columns: cols(SOURCE_COLS), rows: sourceRows },
     { name: 'Verification Results', about: `The latest verification decision per row. "${NOT_VERIFIED}" means no decision exists; it is not a negative result.`, columns: cols(VERIFICATION_COLS), rows: verificationRows },

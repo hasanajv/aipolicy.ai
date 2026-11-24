@@ -45,7 +45,7 @@ export default function Developments() {
         <Select label={F.region} value={f.region} onChange={(v) => set({ region: v })} options={(meta?.regions ?? []).map((r) => [r, r])} />
         <Select label={F.group} value={f.group} onChange={(v) => set({ group: v })} options={(meta?.groups ?? []).map((g) => [g.code, g.name])} />
         <Select label={F.category} value={f.category} onChange={(v) => set({ category: v })} options={Object.entries(meta?.developmentCategories ?? {})} />
-        <Select label={F.sector} value={f.sector} onChange={(v) => set({ sector: v })} options={(meta?.sectors ?? []).map((x) => [x.code, x.name])} />
+        {!!meta?.sectors && <Select label={F.sector} value={f.sector} onChange={(v) => set({ sector: v })} options={meta.sectors.map((x) => [x.code, x.name])} />}
         <label class="hb-field"><span>{F.since}</span><input type="date" value={f.since} onChange={(e) => set({ since: e.currentTarget.value })} /></label>
         <label class="hb-field"><span>{F.until}</span><input type="date" value={f.until} onChange={(e) => set({ until: e.currentTarget.value })} /></label>
         <label class="hb-field"><span>{F.q}</span><input type="search" value={f.q} onChange={(e) => set({ q: e.currentTarget.value })} /></label>

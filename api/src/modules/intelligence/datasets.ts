@@ -9,6 +9,7 @@
 //
 // All SQL fragments are constants of this file; no request value is ever spliced into them.
 import type { Db } from '../../db.js';
+import { fieldVisibility } from '../publishing/field-visibility.js';
 
 export interface Adapter {
   id: string;
@@ -25,6 +26,8 @@ export interface Adapter {
   yearExpr: string;
   /** a text[] of the dataset's own sector codes (empty: none recorded); null when the database has no sector field */
   sectorExpr: string | null;
+  /** The public field (completeness rule, modules/publishing/field-visibility.ts) the sector and the year are read from. */
+  sectorField?: string; yearField?: string;
   /** Algorithm Register only: how the sector was assigned (stated by the source / confirmed by a person; keyword-rule sectors are not counted) */
   sectorBasisExpr?: string;
   page: (id: string) => string;
@@ -69,7 +72,7 @@ export const ADAPTERS: Adapter[] = [
     id: 'incident-map', recordType: 'im_cases', table: 'im_cases', from: 'im_cases r', where: `r.state = 'published'`,
     idExpr: 'r.id', titleExpr: 'r.title', countryExpr: 'r.country',
     publishedExpr: 'coalesce(r.first_published_at, r.published_at)', updatedExpr: 'greatest(r.published_at, coalesce(r.public_updated_at, r.published_at))',
-    yearExpr: 'r.year', sectorExpr: `CASE WHEN r.sector IS NULL THEN '{}'::text[] ELSE ARRAY[r.sector] END`,
+    yearExpr: 'r.year', sectorExpr: `CASE WHEN r.sector IS NULL THEN '{}'::text[] ELSE ARRAY[r.sector] END`, sectorField: 'sector',
     page: (id) => `/registry/incident-map/case/?id=${encodeURIComponent(id)}`,
     rules: { published: 'published cases (im_cases.state = published)', jurisdiction: 'the country where the incident took place, as recorded on the case',
       year: 'the year of the incident as recorded on the case', latest_update: 'the latest publication or public update of a case', sector: 'the case\'s sector field' },
@@ -80,7 +83,7 @@ export const ADAPTERS: Adapter[] = [
     idExpr: 'r.id::text', titleExpr: 'r.title', countryExpr: 'r.country',
     publishedExpr: 'r.published_at', updatedExpr: 'r.updated_at',
     yearExpr: `NULLIF(substring(coalesce(r.adopted_on, r.published_on, r.introduced_on, r.announced_on) FROM '^[0-9]{4}'), '')::int`,
-    sectorExpr: `coalesce(r.sectors, '{}'::text[])`,
+    sectorExpr: `coalesce(r.sectors, '{}'::text[])`, sectorField: 'sectors',
     page: (id) => `/intelligence-hub/record/?id=${encodeURIComponent(id)}`,
     rules: { published: 'published records, not deleted or merged (intel_records)', jurisdiction: 'the jurisdiction of the instrument as recorded (records of no single jurisdiction count only in the database total)',
       year: 'the year of the first recorded date of the instrument: adoption, else publication, else introduction, else announcement', latest_update: 'the latest change to a published record',
@@ -92,7 +95,7 @@ export const ADAPTERS: Adapter[] = [
     id: 'algorithm-register', recordType: 'algo_systems', table: 'algo_systems', from: 'algo_systems r JOIN algo_public_coding pc ON pc.system_id = r.id', where: `r.hidden_at IS NULL AND r.withdrawn_at IS NULL`,
     idExpr: 'r.id', titleExpr: 'coalesce(r.name_en, r.name_original)', countryExpr: 'r.jurisdiction',
     publishedExpr: 'r.retrieved_at', updatedExpr: 'r.retrieved_at',
-    yearExpr: 'r.start_year', sectorExpr: `CASE WHEN pc.policy_area IS NULL THEN '{}'::text[] ELSE ARRAY[pc.policy_area] END`, sectorBasisExpr: 'pc.policy_area_basis',
+    yearExpr: 'r.start_year', yearField: 'start_date', sectorField: 'policy_area', sectorExpr: `CASE WHEN pc.policy_area IS NULL THEN '{}'::text[] ELSE ARRAY[pc.policy_area] END`, sectorBasisExpr: 'pc.policy_area_basis',
     page: (id) => `/intelligence-hub/algorithm-register/system/?id=${encodeURIComponent(id)}`,
     rules: { published: 'entries held from the source registers, not hidden or withdrawn (algo_systems)', jurisdiction: 'the jurisdiction of the source register (regional and city entries count under their country)',
       year: 'the year the system was introduced, as stated by the source register', latest_update: 'the latest retrieval of an entry from its source register',
@@ -101,6 +104,18 @@ export const ADAPTERS: Adapter[] = [
   ...RECORD_OBSERVATORIES.map(obsAdapter),
 ];
 export const adapterOf = (id: string) => ADAPTERS.find((a) => a.id === id);
+/**
+ * The adapter as the public may use it (the completeness rule): no sector when the dataset's sector field is hidden, no
+ * year when its year field is hidden (the year reads as unknown), so profiles, trends and the research assistant never
+ * count or filter by a field the public does not see.
+ */
+export async function publicAdapter(db: Db, a: Adapter): Promise<Adapter> {
+  if (!a.sectorField && !a.yearField) return a;
+  const v = await fieldVisibility(db, a.id, 'records');
+  return { ...a, ...(a.sectorField && !v.shows(a.sectorField) ? { sectorExpr: null, sectorBasisExpr: undefined } : {}), ...(a.yearField && !v.shows(a.yearField) ? { yearExpr: 'NULL::int' } : {}) };
+}
+export const publicAdapterOf = async (db: Db, id: string) => { const a = adapterOf(id); return a ? publicAdapter(db, a) : undefined; };
+export const publicAdapters = async (db: Db) => Promise.all(ADAPTERS.map((a) => publicAdapter(db, a)));
 
 export interface PublicDataset { id: string; number: number | null; name: string; short_name: string | null; kind: string; page_url: string | null; methodology_url: string | null; record_unit: string | null }
 

@@ -8,7 +8,7 @@ const DB = {
   enforcement: 'Enforcement & Litigation', procurement: 'Procurement & Vendors', 'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy',
 };
 const FREQ = { daily: 'Daily', weekly: 'Weekly', off: 'Off' };
-const SAVED = { news: 'News articles', record: 'Records', institution: 'Institutions', research: 'Research', edition: 'Weekly editions' };
+const SAVED = { news: 'News articles', record: 'Records', institution: 'Institutions', research: 'Research', edition: 'Monthly editions' };
 const Stat = ({ label, value, sub, href }) => {
   const body = <><span>{label}</span><strong>{n(value)}</strong>{sub && <small class="muted">{sub}</small>}</>;
   return href ? <a class="card card__pad stat stat--link" href={href}>{body}</a> : <div class="card card__pad stat">{body}</div>;

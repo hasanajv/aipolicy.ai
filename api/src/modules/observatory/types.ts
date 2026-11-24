@@ -49,6 +49,11 @@ export interface FieldDef {
    *  source in the source registry is not an open reuse licence (modules/observatory/licence.ts), the text may have at
    *  most `max` characters — refused on save, a blocking checklist item, a live counter in the admin form. */
   quoteLimit?: { max: number; source: string };
+  /** The completeness rule (modules/publishing/field-visibility.ts): 'identity' (always shown: a title, jurisdiction,
+   *  status, main link or date of record), a subset the field applies to (SQL over o and x, judged within it), or the
+   *  field this one goes with (its basis or source: shown exactly when that field is shown). Default: judged over every
+   *  published record; the defaults of observatory/visibility.ts apply first. */
+  visibility?: 'identity' | { subset: string; label: string } | { with: string };
 }
 
 export interface CheckItem { id: string; ok: boolean; text: string; hint?: string; warn?: boolean; blocking?: boolean }

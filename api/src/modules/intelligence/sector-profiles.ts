@@ -3,7 +3,7 @@
 // Governance observatory do not). Algorithm Register counts are split by how the sector was assigned (stated by the source
 // register / confirmed by a person); a sector from a keyword rule alone is not counted (owner, 24 Nov 2026). Jurisdictions are listed by name.
 import type { Db } from '../../db.js';
-import { ADAPTERS, iso, provenanceOf, publicDatasets, type Adapter } from './datasets.js';
+import { iso, provenanceOf, publicAdapters, publicDatasets, type Adapter } from './datasets.js';
 import { crosswalk, SECTORS, sectorOf, type SectorDef } from './sectors.js';
 import { NOTES, WORDING } from './notes.js';
 import { jurisdiction } from './countries.js';
@@ -11,7 +11,7 @@ import { NO_RECORDS_PUBLISHED } from '../coverage/public.js';
 
 const sectorAdapters = async (db: Db) => {
   const ids = new Set((await publicDatasets(db)).map((d) => d.id));
-  return ADAPTERS.filter((a) => a.sectorExpr && ids.has(a.id));
+  return (await publicAdapters(db)).filter((a) => a.sectorExpr && ids.has(a.id));   // the completeness rule: no hidden sector field
 };
 const dsName = (ds: { id: string; name: string; short_name: string | null }[], id: string) => { const d = ds.find((x) => x.id === id); return { name: d?.name ?? id, short_name: d?.short_name ?? null }; };
 const codesFor = (s: SectorDef, a: Adapter) => s.codes[a.id] ?? [];

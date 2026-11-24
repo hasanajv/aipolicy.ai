@@ -7,13 +7,8 @@
     },
     {
       "id": "services",
-      "label": "Services",
+      "label": "aipolicy",
       "href": "/services/"
-    },
-    {
-      "id": "alignment",
-      "label": "Alignment",
-      "href": "/alignment/"
     },
     {
       "id": "about",

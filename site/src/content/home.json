@@ -395,6 +395,45 @@
         "label": "Report an incident in this sector →",
         "href": "/report-bias/"
       }
+    },
+    "alignment": {
+      "eyebrow": "Alignment",
+      "title": "Where alignment meets real decisions.",
+      "intro": "Alignment asks whether an AI system does what it was meant to do. aipolicy works on the practical side of that question: the gap between what a system was designed or approved to do and what it then does to real people. Each arm is built to cover one part of it.",
+      "arms": [
+        {
+          "num": "01",
+          "name": "Bias Registry",
+          "color": "#B23B2E",
+          "href": "/registry/",
+          "text": "Records what happens after deployment: individual reports of AI decisions, coded against a published taxonomy."
+        },
+        {
+          "num": "02",
+          "name": "Research",
+          "color": "#7A5C3E",
+          "href": "/research/",
+          "text": "Planned studies on whether assurance methods hold outside the settings they were tested in, built for peer review."
+        },
+        {
+          "num": "03",
+          "name": "Intelligence Hub",
+          "color": "#2F5D62",
+          "href": "/intelligence-hub/",
+          "text": "Tracks the laws, standards and public commitments that set what AI systems are expected to do."
+        },
+        {
+          "num": "04",
+          "name": "Advisory",
+          "color": "#4A4F5C",
+          "href": "/advisory/",
+          "text": "Built to test deployed systems as configured, where intent and behaviour come apart in practice."
+        }
+      ],
+      "more": {
+        "label": "Read the alignment programme",
+        "href": "/alignment/"
+      }
     }
   }
 }

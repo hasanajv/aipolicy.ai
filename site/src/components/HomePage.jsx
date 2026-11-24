@@ -336,6 +336,29 @@ export default class HomePage extends Component {
   </section>{" "}
 
   {" "}
+  <section aria-labelledby="home-alignment-title" style="background:#F6F3EC; padding:64px 0; border-top:1px solid #DCD6C8;">{" "}
+    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">{" "}
+      <div style="text-align:center; max-width:760px; margin:0 auto 36px;" data-reveal="">{" "}
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>{P.alignment.eyebrow}</div>{" "}
+        <h2 id="home-alignment-title" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 12px;">{P.alignment.title}</h2>{" "}
+        <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0; text-align:justify; hyphens:auto;">{brandify(P.alignment.intro)}</p>{" "}
+      </div>{" "}
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:14px; max-width:1180px; margin:0 auto;">{" "}
+        {P.alignment.arms.map((a) => (<Fragment key={a.num}>{" "}
+          <a href={a.href} class="hv-home-4" style={`display:flex; flex-direction:column; gap:8px; padding:18px 18px 20px; border:1px solid #DCD6C8; border-top:3px solid ${a.color}; background:#F9F7F1; color:#161A22; text-decoration:none;`}>{" "}
+            <span style={`font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:${a.color};`}>{a.num}</span>{" "}
+            <span style="font-size:15.5px; font-weight:700;">{a.name}</span>{" "}
+            <span style="font-size:13px; line-height:1.5; color:#4A4F5C;">{a.text}</span>{" "}
+          </a>{" "}
+        </Fragment>))}{" "}
+      </div>{" "}
+      <div style="text-align:center; margin-top:28px;">{" "}
+        <a href={P.alignment.more.href} style="font-size:14px; font-weight:700; color:#B23B2E;">{P.alignment.more.label}{" "}<span aria-hidden="true">→</span></a>{" "}
+      </div>{" "}
+    </div>{" "}
+  </section>{" "}
+
+  {" "}
   <section style="background:#F6F3EC; padding:64px 0; border-top:1px solid #DCD6C8;">{" "}
     <div style="max-width:1440px; margin:0 auto; padding:0 32px;">{" "}
       <div style="text-align:center; max-width:720px; margin:0 auto 48px;" data-reveal="">{" "}

@@ -1,4 +1,4 @@
-// aipolicy Monthly (formerly the Weekly) — the public gate, extended to every dataset (M7.7; docs/AIPOLICY-WEEKLY.md §3a).
+// aipolicy Monthly (formerly the Weekly) — the public gate, extended to every dataset (M7.7; docs/AIPOLICY-MONTHLY.md §3a).
 //
 // The confidentiality classes (confidential.ts) decide what may be considered. This gate checks, for every candidate,
 // that the record it stands for IS STILL PUBLIC in its own dataset, by that dataset's own public rule — at collection

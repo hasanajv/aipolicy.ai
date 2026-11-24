@@ -9,7 +9,7 @@
 //
 // SQL only; no dataset module is imported (scripts/check-boundaries.mjs, R4). Request values are always parameters.
 import type { Db } from '../../db.js';
-import { ADAPTERS, adapterOf, iso, provenanceOf, publicDatasets, type Adapter } from '../intelligence/datasets.js';
+import { ADAPTERS, iso, provenanceOf, publicAdapterOf, publicDatasets, type Adapter } from '../intelligence/datasets.js';
 import { SECTORS, sectorOf } from '../intelligence/sectors.js';
 import { relatedRecords } from '../intelligence/related.js';
 import { NOTES } from '../intelligence/notes.js';
@@ -51,7 +51,7 @@ export async function catalogue(db: Db, o: { dictionaries: string[]; registryCel
   const at = new Date().toISOString();
   const out = [];
   for (const { d, row } of await listed(db)) {
-    const a = adapterOf(d.id);
+    const a = await publicAdapterOf(db, d.id);   // the completeness rule: no hidden sector or year field
     let missing: Record<string, number> | null = null;
     if (a) {
       const allSectorCodes = [...new Set(SECTORS.flatMap((s) => s.codes[a.id] ?? []))];
@@ -161,7 +161,7 @@ export async function results(db: Db, q: Query, o: ResultOptions) {
   const page = Math.max(1, Math.floor(o.page ?? 1));
   const blocks = [];
   for (const { d, row } of chosen) {
-    const a = adapterOf(d.id);
+    const a = await publicAdapterOf(db, d.id);   // the completeness rule: no hidden sector or year field
     const base = { dataset: d.id, name: d.name, short_name: d.short_name, record_unit: d.record_unit, page_url: d.page_url, methodology_url: d.methodology_url,
       licence: licenceOf(row), dictionary_url: row.api_url ? `${row.api_url}/dictionary.json` : null };
     if (!a) {

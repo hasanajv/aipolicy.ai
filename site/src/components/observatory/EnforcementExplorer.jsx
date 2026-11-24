@@ -14,7 +14,10 @@ export default function EnforcementExplorer() {
   const exportQs = new URLSearchParams(Object.entries(f).filter(([k, v]) => k !== 'page' && v !== '' && v != null).map(([k, v]) => [k, String(v)])).toString();
   const { data, error, loading } = useApi(`/v1/enforcement/records?${qs}`);
   const set = (k, v) => setF({ ...f, [k]: v, page: k === 'page' ? v : 1 });
-  const facet = (name, label) => (
+  // The completeness rule: the API leaves out the facets and list fields filled for too few published records (none while
+  // nothing is published); a filter without a facet and a column no listed record has are not shown.
+  const has = (k) => !data?.items?.length || data.items.some((r) => k in r);
+  const facet = (name, label) => data && !data.facets?.[name] ? null : (
     <label class="hb-field"><span>{label}</span>
       <select value={f[name]} onChange={(e) => set(name, e.currentTarget.value)}>
         <option value="">{E.filters.all}</option>
@@ -31,11 +34,11 @@ export default function EnforcementExplorer() {
         <>
           <p>{fill(E.count, { n: data.total })}</p>
           <div class="hb-table-wrap"><table class="hb-table hb-table--stack">
-            <thead><tr><th>{E.columns.action}</th><th>{E.columns.status}</th><th>{E.columns.authority}</th><th>{E.columns.country}</th><th>{E.columns.date}</th></tr></thead>
+            <thead><tr><th>{E.columns.action}</th><th>{E.columns.status}</th>{has('authority_name') && <th>{E.columns.authority}</th>}<th>{E.columns.country}</th><th>{E.columns.date}</th></tr></thead>
             <tbody>{data.items.map((r) => (
               <tr><th><a href={`/enforcement/record/?id=${r.id}`}>{r.title}</a>{r.respondent_name && <div>{r.respondent_name}</div>}</th>
                 <td>{r.procedural_status_label}{NOT_FINAL.includes(r.procedural_status) && <div><small>{C.notAFinding}</small></div>}{r.procedural_status === 'settled' && <div><small>{C.settledNote}</small></div>}</td>
-                <td>{r.authority_name}</td><td>{r.country_name}</td><td>{r.date ?? '—'}</td></tr>))}</tbody></table></div>
+                {has('authority_name') && <td>{r.authority_name}</td>}<td>{r.country_name}</td><td>{r.date ?? '—'}</td></tr>))}</tbody></table></div>
           {data.pages > 1 && <p><button type="button" disabled={data.page <= 1} onClick={() => set('page', data.page - 1)}>←</button> {data.page} / {data.pages} <button type="button" disabled={data.page >= data.pages} onClick={() => set('page', data.page + 1)}>→</button></p>}
         </>)}
       <UseData T={T} api="/v1/enforcement" base="/enforcement/" qs={exportQs} />

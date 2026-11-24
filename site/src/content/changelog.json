@@ -1,6 +1,50 @@
 {
   "entries": [
     {
+      "version": "v1.14.22",
+      "date": "2026-11-24",
+      "tag": "site · home · navigation",
+      "title": "Alignment moves onto the home page; the top menu says aipolicy",
+      "desc": "Owner's decision of 24 November 2026: a short Alignment section now follows “The Problem” on the home page. It explains in one paragraph how aipolicy approaches alignment and, in one line per arm, what each of the four arms is built to contribute, with a link to the full alignment programme. “Alignment” is no longer a separate item in the top menu; the Alignment page itself is unchanged and stays reachable from the home page and the footer (“Alignment programme”). In the top menu, “Services” now reads “aipolicy”; it still opens the same page and the same list of the four arms.",
+      "bullets": []
+    },
+    {
+      "version": "v1.14.21",
+      "date": "2026-11-24",
+      "tag": "data · site · app · API · downloads",
+      "title": "Fields with too many gaps are no longer shown",
+      "desc": "Owner's decision of 24 November 2026: fields that are missing for so many records that they make a dataset look incomplete are no longer shown publicly. A field is shown only when at least half of a dataset's published records have it. Identifiers, titles, jurisdictions, sources and links, dates of the record, status, licence and citation are always shown; a field that only applies to some records (for example an end date only for systems that are no longer used) is judged among those records only. Hidden fields are kept in our database and come back on their own as soon as enough records have them. They are left out of the pages, lists, filters, the API, the data dictionaries and every download (CSV, Excel, JSON, R). Datasets with no published records yet lose no field. Hidden on 24 November 2026:",
+      "bullets": [
+        "AI Incident Map: developer or vendor (43.7% of cases); sanction amount and currency (48.1% of the cases decided by a court or regulator, or settled); region, city, date the investigation opened, proceeding, date of the organisation’s position, and the court, regulator or inquiry body (no published case has them yet).",
+        "Global Algorithm Register: in use since (49.2% of entries); ended (19.8% of decommissioned systems); what it does (24.7%); human oversight (24.4%); legal basis (13.7%); developer or supplier (43.3%); contact (46.0%); possibly the same system as (2 entries).",
+        "Global AI Law & Standards Database, records: date of official publication, applicable from, ended on, enforcement from (no record at the stage they belong to has them); sectors (17.9%); original language (1.0%); responsible institution; regulated entities, technologies covered, risk classification, main obligations, transparency, human oversight, data governance, accountability, rights implications, penalties, objectives, budget and budget amount, responsibilities, speaker, kind of position, main positions, detailed summary, key provisions, implications and official gazette reference (no published record has them); and the nine framework flags (risk-based regulation, transparency, human oversight, data governance, accountability, fundamental rights, penalties, public-sector AI, regulatory sandbox), which are still \"unknown\" for every record. While sectors are hidden the Sectors page shows no sector, and the country comparison leaves out the framework flags and sectoral approaches.",
+        "Global AI Law & Standards Database, institutions: mandate, legal basis, responsibilities, supervisory and enforcement powers (still \"unknown\"), note on powers, date established. Developments: sectors (19.0%), institution.",
+        "The six observatories, the AI Governance Implementation Observatory and the Bias Registry: nothing removed (nothing published yet; the Bias Registry publishes aggregate tables only).",
+        "Which fields of a dataset are shown, with each field’s fill rate, is published at /v1/datasets/{id}/fields. The share of records is a setting (default 50%)."
+      ]
+    },
+    {
+      "version": "v1.14.20",
+      "date": "2026-11-24",
+      "tag": "newsletter · site · app · e-mail · privacy",
+      "title": "The newsletter becomes aipolicy Monthly",
+      "desc": "Owner's decision of 24 November 2026: the weekly newsletter is replaced by a monthly one. After each monthly update of the databases a draft is put together automatically from what was actually published in the month (new and updated records, corrections, coverage figures) and from the AI Policy News articles published in the month, every item linked to its record or article. While AI is paused the draft uses fixed sentences and the records' own published text only. An editor still reads it and an administrator approves the exact version before anything is sent. Subscribers stay subscribed; the editions of aipolicy Weekly stay in the archive as they were sent. Each visible text that changed is listed below, old → new.",
+      "bullets": [
+        "Footer sign-up (every page): \"Weekly briefing on AI policy and AI bias, every Monday.\" → \"aipolicy Monthly: a monthly briefing on what aipolicy published and the month’s AI policy news.\"",
+        "Home button beside the app download: \"Subscribe to the Weekly Newsletter\" → \"Subscribe to aipolicy Monthly\".",
+        "Newsletter sign-up box (AI Policy News and /newsletter/): title \"aipolicy Weekly\" → \"aipolicy Monthly\"; text \"A weekly briefing on what mattered in AI governance, research and technology. Confirm by e-mail; unsubscribe with one click.\" → \"A monthly briefing on what aipolicy published in its databases and the month’s AI policy news. Confirm by e-mail; unsubscribe with one click.\"",
+        "Archive page /newsletter/ and edition pages: masthead \"aipolicy WEEKLY\" → \"aipolicy MONTHLY\"; \"Your Weekly Briefing on Global Artificial Intelligence\" → \"Your Monthly Briefing on Global Artificial Intelligence\"; page title \"aipolicy Weekly\" → \"aipolicy Monthly\"; introduction \"Every edition sent to subscribers, from the first. Each one covers a week of developments in AI governance, regulation, research, technology and society.\" → \"Every edition sent to subscribers, from the first. Each monthly edition lists what aipolicy published in its databases during the month and the month’s AI Policy News articles; the earlier editions of aipolicy Weekly each covered a week.\"",
+        "Edition headings: \"This week at a glance\" → \"This month at a glance\"; \"What to watch next week\" → \"What to watch next month\"; new heading \"In the news this month\"; each database has its own heading. Editions of aipolicy Weekly keep their headings and are marked \"aipolicy Weekly\" in the archive.",
+        "Edition footer: \"aipolicy Weekly is an AI-assisted editorial briefing: …\" → \"aipolicy Monthly is an AI-assisted editorial briefing: …\" (rest unchanged) for editions written with AI; editions drafted while AI is paused say instead: \"aipolicy Monthly is drafted automatically from fixed templates and the published records and articles it lists, without AI-written text; it is checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every item is linked to its record or article.\"",
+        "E-mail preferences page: \"Choose what aipolicy Weekly covers for you. Every edition is sent once a week, in English.\" → \"Choose what aipolicy Monthly covers for you. Every edition is sent once a month, in English.\"; frequency \"Weekly\" → \"Monthly\"; \"Stop receiving aipolicy Weekly\" → \"Stop receiving aipolicy Monthly\".",
+        "Subscription confirmed page: \"You're subscribed to the aipolicy Weekly Newsletter. You can unsubscribe from any issue in one click.\" → \"You're subscribed to aipolicy Monthly. You can unsubscribe from any issue in one click.\" Unsubscribe page (study invitations): \"You still receive the Weekly Newsletter, and can unsubscribe from it from any issue.\" → \"You still receive aipolicy Monthly, and can unsubscribe from it from any issue.\"",
+        "App (More): \"aipolicy Weekly\" → \"aipolicy Monthly\"; \"Subscribe to aipolicy Weekly\" → \"Subscribe to aipolicy Monthly\".",
+        "Search page: \"aipolicy Weekly editions\" → \"aipolicy Monthly editions\" (description and introduction); result type \"Weekly editions\" / \"Weekly edition\" → \"Newsletter editions\" / \"Newsletter edition\"; its note \"Editions of aipolicy Weekly that have been sent to subscribers.\" → \"Editions of aipolicy Monthly (and of aipolicy Weekly before it) that have been sent to subscribers.\"; suggested link \"aipolicy Weekly\" → \"aipolicy Monthly\". Account page, saved items: \"Weekly edition\" → \"Newsletter edition\".",
+        "Privacy page, section 2, Newsletter: \"your email address, used solely to send the aipolicy briefing. Unsubscribe at any time.\" → \"your email address, used solely to send aipolicy Monthly, our monthly newsletter. Unsubscribe at any time.\" Nothing else about the data changed: the same address, the same consent, the same one-click unsubscribe.",
+        "E-mails: confirmation subject \"Confirm your aipolicy Weekly Newsletter subscription\" → \"Confirm your aipolicy Monthly subscription\"; its text \"Please confirm your subscription to the aipolicy Weekly Newsletter (every Monday):\" → \"Please confirm your subscription to aipolicy Monthly, the monthly newsletter of aipolicy:\"; edition subject \"aipolicy Weekly No. …\" → \"aipolicy Monthly No. …\"; edition footer \"You receive this because you subscribed to aipolicy Weekly at aipolicy.ai.\" → \"You receive this because you subscribed to aipolicy Monthly at aipolicy.ai.\"; study invitations \"You receive this because you subscribe to the aipolicy Weekly Newsletter.\" → \"You receive this because you subscribe to aipolicy Monthly.\""
+      ]
+    },
+    {
       "version": "v1.14.19",
       "date": "2026-11-24",
       "tag": "naming · design · site · app · newsletter",

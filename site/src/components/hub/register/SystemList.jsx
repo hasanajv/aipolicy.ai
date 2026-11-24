@@ -42,6 +42,8 @@ function Pager({ page, total, pageSize, onPage }) {
 
 export default function SystemList() {
   const meta = useArMeta();
+  // The completeness rule: a field the API's /meta no longer lists (filled for too few entries) has no filter, sort or column.
+  const has = (k) => !meta?.fields || k in meta.fields;
   const [f, setF] = useState(EMPTY);
   const [ready, setReady] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -134,15 +136,15 @@ export default function SystemList() {
             </div>
             <div id="rx-more" class={`rx-more ${more ? 'is-open' : ''}`}>
               <Pick label={F.level} value={f.level} onChange={(v) => set({ level: v })} options={enumOptions(meta, 'level')} />
-              <Pick label={F.function} value={f.function} onChange={(v) => set({ function: v })} options={enumOptions(meta, 'function')} />
+              {has('function') && <Pick label={F.function} value={f.function} onChange={(v) => set({ function: v })} options={enumOptions(meta, 'function')} />}
               <Pick label={F.technology} value={f.technology} onChange={(v) => set({ technology: v })} options={enumOptions(meta, 'technology')} />
               <Pick label={F.role} value={f.role} onChange={(v) => set({ role: v })} options={enumOptions(meta, 'automation_level')} />
               <Pick label={F.personal_data} value={f.personal_data} onChange={(v) => set({ personal_data: v })} options={yn} />
               <Pick label={F.impact_assessment} value={f.impact_assessment} onChange={(v) => set({ impact_assessment: v })} options={yn} />
               <Pick label={F.source} value={f.source} onChange={(v) => set({ source: v })} options={sourceList.map((x) => [x.id, x.name])} />
-              <Year label={F.year_from} value={f.year_from} onChange={(v) => set({ year_from: v })} />
-              <Year label={F.year_to} value={f.year_to} onChange={(v) => set({ year_to: v })} />
-              <Pick label={E.sort} cls="rx-field--sort" value={sortValue} onChange={(v) => { const [k, dr] = v.split(':'); set({ sort: k ?? '', dir: dr ?? '' }); }} options={Object.entries(E.sortOptions)} any={E.sortDefault} />
+              {has('start_date') && <Year label={F.year_from} value={f.year_from} onChange={(v) => set({ year_from: v })} />}
+              {has('start_date') && <Year label={F.year_to} value={f.year_to} onChange={(v) => set({ year_to: v })} />}
+              <Pick label={E.sort} cls="rx-field--sort" value={sortValue} onChange={(v) => { const [k, dr] = v.split(':'); set({ sort: k ?? '', dir: dr ?? '' }); }} options={Object.entries(E.sortOptions).filter(([k]) => !meta?.sorts || meta.sorts.includes(k.split(':')[0]))} any={E.sortDefault} />
             </div>
           </div>
           <div class="rx-sheetfoot"><button type="button" class="hd-btn hd-btn--line" onClick={reset}>{E.reset}</button>
@@ -175,7 +177,7 @@ export default function SystemList() {
               <th scope="col" aria-sort={aria('country')}><Head k="country" /></th>
               <th scope="col" aria-sort={aria('status')}><Head k="status" /></th>
               <th scope="col" aria-sort={aria('policy_area')}><Head k="policy_area" /></th>
-              <th scope="col" aria-sort={aria('start_date')}><Head k="start_date" /></th>
+              {has('start_date') && <th scope="col" aria-sort={aria('start_date')}><Head k="start_date" /></th>}
               <th scope="col" aria-sort={aria('source')}><Head k="source" /></th>
             </tr></thead>
             <tbody>{d.items.map((r) => (
@@ -188,7 +190,7 @@ export default function SystemList() {
                 <td class="ax-c-country"><a href={arCountryHref(r.country)}>{flag(r.country) && <span aria-hidden="true">{flag(r.country)} </span>}{countryName(r.country, r.country_name)}</a></td>
                 <td class="rx-c-status"><StatusChip meta={meta} status={r.status} /></td>
                 <td class="ax-c-area" title={isBlank(r.policy_area) ? undefined : enumLabel(meta, 'policy_area', r.policy_area)}>{r.policy_area_basis === 'not_checked' ? <span class="ax-blank">{U.common.notChecked}</span> : isBlank(r.policy_area) ? <span class="ax-blank">{U.common.notCoded}</span> : enumLabel(meta, 'policy_area', r.policy_area)}</td>
-                <td class="rx-c-date" data-th={E.cols.start_date}>{r.start_date ? sourceDate(r.start_date) : ''}</td>
+                {has('start_date') && <td class="rx-c-date" data-th={E.cols.start_date}>{r.start_date ? sourceDate(r.start_date) : ''}</td>}
                 <td class="ax-c-source" title={r.source_name}>{r.source_name}</td>
               </tr>
             ))}</tbody>

@@ -4,6 +4,7 @@
 // The observatories themselves live in src/modules/datasets/<name>/ and are imported by src/modules/datasets/index.ts.
 import { registerVersionSubject } from '../publishing/versions.js';
 import { registerQueue } from '../review/sync.js';
+import { array, registerFieldSpec, text, type FieldRule, type FieldSpec } from '../publishing/field-visibility.js';
 import type { FieldDef, ObservatoryDef } from './types.js';
 
 const REGISTRY = new Map<string, ObservatoryDef>();
@@ -29,6 +30,42 @@ export function snapshotSql(d: ObservatoryDef): string {
     FROM obs_records o JOIN ${d.recordType} x ON x.id = o.id WHERE o.record_type = '${d.recordType}'`;
 }
 
+/** Common columns that identify a record (title, jurisdiction, main date): always shown by the completeness rule. */
+const IDENTITY_COMMON = ['title', 'country', 'other_countries', 'jurisdiction', 'date_key'];
+/** The name a field has in public answers and exports (the main date is `date`). */
+export const publicNameOf = (f: FieldDef) => (f.name === 'date_key' ? 'date' : f.name);
+/** The field a basis or source column goes with: `<x>_basis`, `<x>_source`, `<x>_source_url` of a field `<x>`, `<x>_name`, `<x>_stated`, `<x>_status` or `<x>_text`. */
+function companionOf(f: FieldDef, all: FieldDef[]): FieldDef | null {
+  if (f.visibility && typeof f.visibility === 'object' && 'with' in f.visibility) { const w = f.visibility.with; return all.find((x) => x.name === w) ?? null; }
+  if (f.visibility) return null;
+  const m = /^(.+?)_(basis|source|source_url)$/.exec(f.name);
+  if (!m) return null;
+  return all.find((x) => x !== f && [m[1], `${m[1]}_name`, `${m[1]}_stated`, `${m[1]}_status`, `${m[1]}_text`].includes(x.name) && !/_(basis|source|source_url)$/.test(x.name)) ?? null;
+}
+/** The completeness-rule spec of an observatory (modules/publishing/field-visibility.ts), built from its definition. */
+export function observatoryFieldSpec(d: ObservatoryDef): FieldSpec {
+  const pub = d.fields.filter((f) => isPublicField(f) && f.kind !== 'entity');
+  const companions = new Map<string, string[]>();
+  const rules: FieldRule[] = [];
+  for (const f of pub) {
+    const host = companionOf(f, pub);
+    if (host) { companions.set(host.name, [...(companions.get(host.name) ?? []), f.name, ...(f.kind === 'enum' ? [`${f.name}_label`] : [])]); continue; }
+  }
+  for (const f of pub) {
+    if (companionOf(f, pub)) continue;
+    const col = f.table === 'common' ? `o."${f.name}"` : `x."${f.name}"`;
+    const filled = f.kind === 'list' || f.kind === 'countries' ? array(col) : text(col);
+    const identity = f.visibility === 'identity' || (f.table === 'common' && IDENTITY_COMMON.includes(f.name)) || f.name === d.statusField || f.name === 'status_as_of';
+    const sub = f.visibility && typeof f.visibility === 'object' && 'subset' in f.visibility ? f.visibility : null;
+    const withNames = [...(f.kind === 'enum' ? [`${f.name}_label`] : []), ...(f.name === 'country' ? ['country_name'] : []), ...(companions.get(f.name) ?? [])];
+    rules.push({ name: publicNameOf(f), label: f.label, class: identity ? 'identity' : sub ? 'subset' : 'field', filled, ...(sub ? { subset: { sql: sub.subset, label: sub.label } } : {}),
+      ...(withNames.length ? { with: withNames } : {}),
+      ...(identity ? { note: f.name === d.statusField ? 'status' : f.name === 'status_as_of' ? 'date of record' : f.visibility === 'identity' ? 'identity or main link' : f.name === 'date_key' ? 'date of record' : f.name === 'title' ? 'title' : 'jurisdiction' } : {}) });
+  }
+  return { dataset: d.dataset, table: 'records', label: d.plural, from: `obs_records o JOIN ${d.recordType} x ON x.id = o.id`,
+    published: `o.dataset = '${d.dataset}' AND o.state = 'published'`, watch: ['obs_records', d.recordType], candidates: `o.dataset = '${d.dataset}' AND o.state IN ('candidate','in_review')`, fields: rules };
+}
+
 export function defineObservatory(d: ObservatoryDef): ObservatoryDef {
   if (!/^[A-Z]{2}$/.test(d.prefix)) throw new Error(`observatory ${d.dataset}: the prefix must be two capital letters`);
   if (!/^[a-z][a-z_]{2,40}$/.test(d.recordType)) throw new Error(`observatory ${d.dataset}: invalid record type`);
@@ -43,6 +80,7 @@ export function defineObservatory(d: ObservatoryDef): ObservatoryDef {
   if (prev && prev !== d) throw new Error(`observatory ${d.dataset} is defined twice`);
   if ([...REGISTRY.values()].some((x) => x !== d && (x.prefix === d.prefix || x.recordType === d.recordType))) throw new Error(`observatory ${d.dataset}: prefix or record type already used`);
   REGISTRY.set(d.dataset, d);
+  registerFieldSpec(observatoryFieldSpec(d));
   registerVersionSubject(d.recordType, { snap: snapshotSql(d), native: (s) => `${s}->>'state'`, history: 'obs_history' });
   registerQueue({
     queue: `observatory_${d.dataset.replace(/-/g, '_')}`, label: `${d.label}s in review (${d.plural})`, dataset: d.dataset, area: d.area, legacy_table: `obs_records:${d.dataset}`,

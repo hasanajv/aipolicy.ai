@@ -22,6 +22,11 @@ import { publicVerification } from '../modules/evidence/verification.js';
 import { datasetName, datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 import { exportFilters, rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
 import { fieldsFor } from './dictionary.js';
+import { computeVisibility, omitHidden, type Visibility } from '../modules/publishing/field-visibility.js';
+import { INCIDENT_FIELDS } from '../incidents/public-fields.js';
+
+/** The completeness rule of the Incident Map (modules/publishing/field-visibility.ts, incidents/public-fields.ts). */
+export const incidentVisibility = (db: Db) => computeVisibility(db, INCIDENT_FIELDS);
 
 const PUB = PUBLISHED;
 const PAGE = 25, PAGE_MAX = 100;
@@ -46,6 +51,9 @@ export const ENUM_FILTERS: Record<string, { col: string; labels: EnumMap; array?
   grounds: { col: 'c.protected_grounds', labels: PROTECTED_GROUNDS, array: true }, status: { col: 'c.legal_status', labels: LEGAL_STATUSES }, status_group: { col: 'c.status_group', labels: GROUP_LABELS },
   deployer_type: { col: 'c.deployer_type', labels: DEPLOYER_TYPES }, ai: { col: 'c.ai_involved', labels: AI_INVOLVED },
 };
+/** The public field each filter reads (a filter on a field the public does not see is ignored, and has no facet). */
+const FILTER_FIELD: Record<string, string> = { sector: 'sector', system_type: 'system_type', harm: 'harm_types', grounds: 'protected_grounds', status: 'legal_status', status_group: 'legal_status',
+  deployer_type: 'deployer_type', ai: 'ai_involved', grade: 'evidence_grade' };
 /** `country` sorts by the country NAME that is shown, not by its code: COUNTRY_ORDER is replaced by the position of the code in the list of codes ordered by name. */
 const COUNTRY_ORDER = '/*country-by-name*/';
 export const SORTS: Record<string, string> = { date: 'c.date_key', start: 'c.date_start', title: 'lower(c.title)', country: COUNTRY_ORDER, sector: 'c.sector', status: 'c.legal_status', grade: 'c.evidence_grade', deployer: 'lower(c.deployer)',
@@ -53,7 +61,7 @@ export const SORTS: Record<string, string> = { date: 'c.date_key', start: 'c.dat
 
 type Query = Record<string, string | undefined>;
 interface Built { where: string; params: unknown[]; ts: number | null }
-function build(q: Query, skip?: string): Built {
+function build(q: Query, skip?: string, v?: Visibility | null): Built {
   const where: string[] = [PUB], params: unknown[] = [];
   const p = (v: unknown) => { params.push(v); return `$${params.length}`; };
   let ts: number | null = null;
@@ -71,10 +79,10 @@ function build(q: Query, skip?: string): Built {
   if (countries.length && skip !== 'country') where.push(`(c.country = ANY(${p(countries)}::text[]) OR c.other_countries && ${p(countries)}::text[])`);
   for (const [name, f] of Object.entries(ENUM_FILTERS)) {
     const vals = list(q[name], CODE);
-    if (vals.length && skip !== name) where.push(f.array ? `${f.col} && ${p(vals)}::text[]` : `${f.col} = ANY(${p(vals)}::text[])`);
+    if (vals.length && skip !== name && (!v || v.shows(FILTER_FIELD[name] ?? name))) where.push(f.array ? `${f.col} && ${p(vals)}::text[]` : `${f.col} = ANY(${p(vals)}::text[])`);
   }
   const grades = list(q.grade?.toUpperCase(), /^[ABC]$/);
-  if (grades.length && skip !== 'grade') where.push(`c.evidence_grade = ANY(${p(grades)}::text[])`);
+  if (grades.length && skip !== 'grade' && (!v || v.shows('evidence_grade'))) where.push(`c.evidence_grade = ANY(${p(grades)}::text[])`);
   const yf = Number(q.year_from), yt = Number(q.year_to);
   if (q.year_from && Number.isInteger(yf)) where.push(`c.year >= ${p(yf)}`);
   if (q.year_to && Number.isInteger(yt)) where.push(`c.year <= ${p(yt)}`);
@@ -100,11 +108,11 @@ const labelsOf = (r: any) => ({ sector: labelOf(SECTORS, r.sector), system_type:
   legal_status: labelOf(LEGAL_STATUSES, r.legal_status), status_group: labelOf(GROUP_LABELS, r.status_group), evidence_grade: labelOf(EVIDENCE_GRADES, r.evidence_grade),
   harm_types: (r.harm_types ?? []).map((h: string) => labelOf(HARM_TYPES, h)) });
 /** A case card: the item of /cases and of the dashboard's `latest`. */
-const listItem = (r: any) => ({
+const listItem = (v: Visibility) => (r: any) => omitHidden(v, {
   id: r.id, title: r.title, country: r.country, country_name: countryName(r.country), place: r.place, date_start: r.date_start, date_key: r.date_key, year: r.year, sector: r.sector, system_type: r.system_type,
   deployer: r.deployer, deployer_type: r.deployer_type, ai_involved: r.ai_involved, harm_types: r.harm_types ?? [], protected_grounds: r.protected_grounds ?? [], legal_status: r.legal_status, status_group: r.status_group, evidence_grade: r.evidence_grade,
   people_affected: r.people_affected, has_point: r.lat != null, published_at: iso(r.first_published_at), labels: labelsOf(r),
-});
+} as Record<string, unknown>);
 const coded = (labels: EnumMap, rows: { code: string; n: number }[]) => rows.filter((r) => r.code != null).map((r) => ({ code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n }));
 const CHANGE_SQL = `SELECT ch.id AS change_id, ch.change, ch.baseline, ch.date, ch.note, c.id, c.title, c.country, c.sector, c.status_group FROM im_changes ch JOIN im_cases c ON c.id = ch.case_id`;
 /** A case the import published is part of the baseline, not news: its "added" line is left out of every list of changes unless it is asked for. */
@@ -139,10 +147,11 @@ export function incidentRoutes(deps: Deps) {
   app.get('/meta', async (c) => {
     cache(c, 300);
     const k = await clock();
+    const v = await incidentVisibility(db);
     return c.json({ ...k, ...(await terms(k.data_as_of)),
-      enums: Object.fromEntries(Object.entries(PUBLIC_ENUMS).map(([name, m]) => [name, enumList(m)])),
+      enums: Object.fromEntries(Object.entries(PUBLIC_ENUMS).filter(([name]) => v.lists(name)).map(([name, m]) => [name, enumList(m)])),
       status_groups: STATUS_GROUPS.map((g) => ({ code: g.code, label: g.label, definition: g.definition, statuses: g.statuses })),
-      fields: FIELD_LABELS, sorts: ['relevance', ...Object.keys(SORTS)], page_size: { default: PAGE, max: PAGE_MAX },
+      fields: Object.fromEntries(Object.entries(FIELD_LABELS).filter(([name]) => v.lists(name))), sorts: ['relevance', ...Object.keys(SORTS)], page_size: { default: PAGE, max: PAGE_MAX },
       id_pattern: '^IM-[0-9A-F]{6,8}$', downloads: { dataset: '/v1/incidents/dataset', csv: '/v1/incidents/export.csv' }, contact: METHODOLOGY.right_of_reply.contact,
       note: 'Only cases a person has checked and published are shown. Each case shows its legal status, evidence grade and sources.' });
   });
@@ -158,6 +167,7 @@ export function incidentRoutes(deps: Deps) {
     const nSanctions = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM im_cases c WHERE ${PUB} AND ${SANCTION}`)).rows[0]!.n;
     const latest = (await db.query<any>(`SELECT ${LIST_COLS} FROM im_cases c WHERE ${PUB} ORDER BY c.first_published_at DESC NULLS LAST, c.date_key DESC NULLS LAST, c.id LIMIT 6`)).rows;
     const changes = (await db.query<any>(`${CHANGE_SQL} WHERE ${PUB} AND ${NEWS} ORDER BY ch.id DESC LIMIT 8`)).rows;
+    const v = await incidentVisibility(db);
     cache(c);
     return c.json({ ...(await clock()), totals,
       by_year: years, by_country: (await countryRows()).map(({ code, name, n, established }) => ({ code, name, n, established })),
@@ -165,10 +175,10 @@ export function incidentRoutes(deps: Deps) {
       by_grounds: coded(PROTECTED_GROUNDS, await unnested('c.protected_grounds')), by_status: coded(LEGAL_STATUSES, await group('c.legal_status')).map((r) => ({ ...r, status_group: STATUS_GROUPS.find((g) => g.statuses.includes(r.code))?.code ?? null })),
       by_status_group: STATUS_GROUPS.map((g) => ({ code: g.code, label: g.label, n: totals[g.code] as number })), by_deployer_type: coded(DEPLOYER_TYPES, await group('c.deployer_type')),
       by_grade: coded(EVIDENCE_GRADES, await group('c.evidence_grade')), by_ai_involved: coded(AI_INVOLVED, await group('c.ai_involved')),
-      sanctions: { cases_with_amount: nSanctions, note: 'Amounts are in the currency of the decision and are not converted, so the order is by number only. Cases that were not upheld are left out: an annulled fine is not a sanction.',
+      ...(v.shows('sanction_amount') ? { sanctions: { cases_with_amount: nSanctions, note: 'Amounts are in the currency of the decision and are not converted, so the order is by number only. Cases that were not upheld are left out: an annulled fine is not a sanction.',
         largest: sanctions.map((r) => ({ id: r.id, title: r.title, country: r.country, country_name: countryName(r.country), year: r.year, amount: Number(r.sanction_amount), currency: r.sanction_currency, legal_status: r.legal_status,
-          status_group: r.status_group })) },
-      latest: latest.map(listItem), latest_changes: changes.map(changeItem) });
+          status_group: r.status_group })) } } : {}),
+      latest: latest.map(listItem(v)), latest_changes: changes.map(changeItem) });
   });
 
   app.get('/map', async (c) => {
@@ -207,7 +217,8 @@ export function incidentRoutes(deps: Deps) {
     if (bad) return c.json({ error: 'invalid', field: bad }, 400);
     if (!(await hit(db, deps.cfg.hashSecret, 'im-cases', c.get('clientKey'), 240, 10))) return c.json({ error: 'rate_limited' }, 429);
     const pageSize = Math.min(PAGE_MAX, Math.max(1, Number(q.pageSize) || PAGE));
-    const b = build(q);
+    const v = await incidentVisibility(db);
+    const b = build(q, undefined, v);
     const sort = q.sort && SORTS[q.sort] ? q.sort : null;
     const dir = (q.dir ? q.dir === 'desc' : !sort || sort === 'date' || sort === 'published') ? 'DESC' : 'ASC';
     const listParams = [...b.params];
@@ -225,14 +236,14 @@ export function incidentRoutes(deps: Deps) {
     const items = (await db.query<any>(`SELECT ${LIST_COLS} FROM im_cases c WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, listParams)).rows;
     const facets: Record<string, { code: string; label: string; n: number }[]> = {};
     if (q.facets !== '0') {
-      const fb = build(q, 'country');
+      const fb = build(q, 'country', v);
       facets.country = (await group('c.country', fb.where, fb.params)).map((r) => ({ code: r.code, label: countryName(r.code), n: r.n }));
-      for (const [name, f] of Object.entries(ENUM_FILTERS)) { const x = build(q, name); facets[name] = coded(f.labels, f.array ? await unnested(f.col, x.where, x.params) : await group(f.col, x.where, x.params)); }
-      const g = build(q, 'grade');
-      facets.grade = coded(EVIDENCE_GRADES, await group('c.evidence_grade', g.where, g.params));
+      for (const [name, f] of Object.entries(ENUM_FILTERS)) { if (!v.shows(FILTER_FIELD[name] ?? name)) continue; const x = build(q, name, v); facets[name] = coded(f.labels, f.array ? await unnested(f.col, x.where, x.params) : await group(f.col, x.where, x.params)); }
+      const g = build(q, 'grade', v);
+      if (v.shows('evidence_grade')) facets.grade = coded(EVIDENCE_GRADES, await group('c.evidence_grade', g.where, g.params));
     }
     cache(c);
-    return c.json({ total, page, pageSize, pages: Math.ceil(total / pageSize), sort: sort ?? (b.ts ? 'relevance' : 'date'), dir: dir.toLowerCase(), items: items.map(listItem), facets });
+    return c.json({ total, page, pageSize, pages: Math.ceil(total / pageSize), sort: sort ?? (b.ts ? 'relevance' : 'date'), dir: dir.toLowerCase(), items: items.map(listItem(v)), facets });
   });
 
   app.get('/cases/:id', async (c) => {
@@ -291,7 +302,7 @@ export function incidentRoutes(deps: Deps) {
     const bad = invalid(q);
     if (bad) return { error: c.json({ error: 'invalid', field: bad }, 400) };
     if (!(await hit(db, deps.cfg.hashSecret, 'im-export', c.get('clientKey'), 30, 10))) return { error: c.json({ error: 'rate_limited' }, 429) };
-    const b = build(q);
+    const b = build(q, undefined, await incidentVisibility(db));
     const rows = await exportRows(db, b.where, b.params);
     const cols = await exportColumns(db);   // M2.2 brief fields at the end, only while their publication switch is on
     const asOf = await dataAsOf(db);
@@ -372,7 +383,10 @@ export async function publicCase(db: Db, rawId: string, o: { preview?: boolean }
     const g = STATUS_GROUPS.find((x) => x.code === r.status_group);
     // M2.2 / M1.10: added only when the configuration centre's publication switches are on (off: DRAFT wording).
     const brief = await publicBrief(db, r), dims = await publicVerification(db, 'im_cases', id);
-    return {
+    // The completeness rule: fields filled for too few published cases are left out (incidents/public-fields.ts).
+    const v = await incidentVisibility(db);
+    const shownBrief = brief ? omitHidden(v, brief) : null;
+    return omitHidden(v, {
       id: r.id, title: r.title, case_name: r.case_name, summary: r.summary, what_the_system_did: r.what_the_system_did, country: r.country, country_name: countryName(r.country),
       other_countries: (r.other_countries ?? []).map((code: string) => ({ code, name: countryName(code) })), place: r.place, lat: r.lat, lon: r.lon, date_start: r.date_start, date_key: r.date_key, year: r.year,
       sector: r.sector, system_name: r.system_name, system_type: r.system_type, ai_involved: r.ai_involved, deployer: r.deployer, deployer_type: r.deployer_type, developer: r.developer, harm_types: r.harm_types ?? [],
@@ -390,6 +404,6 @@ export async function publicCase(db: Db, rawId: string, o: { preview?: boolean }
       published_at: iso(r.first_published_at), updated_at: iso(r.public_updated_at ?? r.published_at),
       corrections, history: history.map((h) => ({ date: iso(h.date), change: h.change, change_label: labelOf(CHANGE_TYPES, h.change), note: h.note, ...(h.baseline ? { baseline: true } : {}) })),
       right_of_reply: METHODOLOGY.right_of_reply,
-      ...(brief ? { brief } : {}), ...(dims ? { verification_dimensions: dims } : {}),
-    };
+      ...(shownBrief && Object.keys(shownBrief).length ? { brief: shownBrief } : {}), ...(dims ? { verification_dimensions: dims } : {}),
+    } as Record<string, any>);
 }

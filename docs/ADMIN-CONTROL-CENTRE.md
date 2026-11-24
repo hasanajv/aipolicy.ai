@@ -53,7 +53,8 @@ additionally filtered by the capability named below (`permissions.ts can()`).
 | Enquiries | `contact_enquiries` open, with the same advisory/research split as the Enquiries page | `enquiries:view` | 5 | Enquiries |
 
 Not in the list yet (brief §14.1 items without a source table today): AI spend (always 0 while AI is paused; on the
-health page), pending corrections and organisation responses (M7.5), upcoming jobs (on the automation centre).
+health page), upcoming jobs (on the automation centre). Pending corrections and organisation responses (M7.5) reach the
+list through the review queue `correction_request` (checked 24 Nov 2026).
 
 ## 2. Review workspace decisions (M6.2)
 
@@ -299,7 +300,7 @@ section's tabs), `admin/src/main.jsx` (routes), `admin/src/pages/Readers.jsx`, `
   suggested sources. Nothing in it is decided automatically.
 - **Sources & data** shows what the databases are built from: one overview page per database, all sources and their
   health, entities, evidence, data quality, coverage, dataset descriptions with versioned snapshots, search synonyms.
-- **News & Weekly**: the newsroom (story ideas, dataset updates, articles) and the Weekly (editions, subscribers).
+- **News & Monthly**: the newsroom (story ideas, dataset updates, articles) and aipolicy Monthly (editions, subscribers).
   Nothing is sent to subscribers until an administrator approves one exact version.
 - **Research & Advisory**: Research Lab studies (with their ethics approval, which you record as Super Administrator),
   research outputs, the research data export, Advisory engagements and the independence register, enquiries.
@@ -329,8 +330,8 @@ section's tabs), `admin/src/main.jsx` (routes), `admin/src/pages/Readers.jsx`, `
 | Intelligence Hub | Algorithm Register | Overview and refresh `#/hub/register` · Codes to check `#/hub/register-codes` (new address; also still on the Register page) · Canonical systems `#/register-systems` |
 | Intelligence Hub | Enforcement & Litigation · Procurement & Vendors · Impact Assessments · Standards Implementation | `#/observatory/<slug>` (records, sources) |
 | Intelligence Hub | Governance Implementation | `#/governance` (also shown to Researchers, who approve indicators) |
-| News & Weekly | AIPolicy News | Dashboard · Control centre · Story ideas · Dataset updates · Articles · Calendar · Images · News sources · Prompts · AI costs · Settings (`#/aipolicy-news/<part>`) |
-| News & Weekly | AIPolicy Weekly | Editions · Subscribers · Settings and prompts · Deliverability (`#/newsletter/<part>`) |
+| News & Monthly | AIPolicy News | Dashboard · Control centre · Story ideas · Dataset updates · Articles · Calendar · Images · News sources · Prompts · AI costs · Settings (`#/aipolicy-news/<part>`) |
+| News & Monthly | aipolicy Monthly | Editions · Subscribers · Settings and prompts · Deliverability (`#/newsletter/<part>`) |
 | Research & Advisory | Research Lab | Studies `#/experiments` · Research outputs `#/research-outputs` · Research data export `#/research` |
 | Research & Advisory | Advisory · Enquiries | Engagements `#/engagements` · Independence register `#/firewall` · `#/enquiries` |
 | Readers & API | Audience · Reader accounts · Public API | `#/audience` · `#/readers` (new) · `#/api-access` |
@@ -353,7 +354,7 @@ longest matching address prefix. Older addresses `#/newsroom`, `#/desk` and `#/b
 | Law legal-status review | Law & Standards → Legal status | was reachable |
 | Corrections and responses | Review → Corrections and responses (and in Home through the review queue `correction_request`) | was reachable; its status filter was a `javascript:` link (blocked by the panel's CSP), **fixed** as buttons |
 | News, dataset updates | AIPolicy News | was reachable; dataset-updates filter **fixed** like corrections; "Editorial intelligence" renamed "Story ideas" |
-| Weekly editions, subscribers | AIPolicy Weekly | was reachable |
+| Monthly editions, subscribers (formerly Weekly) | aipolicy Monthly | was reachable |
 | Research Lab studies, ethics approval by the owner, research outputs, research exports | Research Lab (ethics in each study's lifecycle panel) | was reachable; "Take results offline", "Remove from the library" and "Switch preview link off" **now ask first** |
 | Advisory, independence register, enquiries | Research & Advisory | was reachable |
 | Bias Registry cases, messages | Bias Registry | was reachable |
@@ -387,3 +388,34 @@ on an ephemeral 127.0.0.1 port, and drives Chrome through every screen (96 addre
 permitted screens without page error, error boundary, "not found", refusal or 5xx; forbidden screens refused; every menu
 and tab link permitted; no horizontal overflow at 1440 px (Super Administrator also 1024 and 390 px); old addresses
 redirect — and then the demo build as Valon Hasanaj. Results of 24 Nov 2026: see 11.6.
+
+### 11.6 Results (24 Nov 2026)
+
+- Click-through, full run (seven roles at 1440 px, Super Administrator also at 1024 and 390 px, demo build): every
+  screen permitted by `permissions.ts` opened without page error, error boundary, "not found" or 5xx; every forbidden
+  screen was refused; every menu and tab link pointed to a permitted screen; old addresses redirected. Screens permitted /
+  refused: Super Administrator 96/0, Administrator 96/0, Research Analyst 46/50, Editor 72/24, Researcher 9/87, Advisor
+  7/89, Read-only reviewer 72/24. No 403 answers inside permitted screens. Demo: 96 screens as Valon Hasanaj, demo bar
+  present. The first run found and this change fixed: two `javascript:` filter links (CSP), 16 horizontal overflows
+  (long page-header buttons on the observatory screens at 1024 px; filter labels, a wide select, a small table and card
+  headers at 390 px), six detail pages whose "back" link was broken (`back="#/…"` instead of `{href, label}`).
+- After the rename to aipolicy Monthly: a second click-through of the Super Administrator (1440 and 390 px), the
+  Researcher, the Read-only reviewer and the demo build passed (one reviewer attempt was lost to an out-of-memory kill
+  of the browser by the machine, logged in `dmesg`; the script now reports such a crash as a failure and goes on).
+- Tests (the machine was short on memory, so files ran one at a time with `--maxWorkers=2`): `readers-admin`,
+  `admin-routes` (route inventory, seven-role sweep), `roles-config`, `audience` on PGlite and PostgreSQL 16;
+  `control-centre`, `admin-workspaces` on PGlite — all passed. A full PGlite run was attempted first: 37 test files were
+  killed by the operating system (SIGKILL, out of memory, while other engineers' suites ran) and 4 files timed out in
+  their set-up hook; no assertion of the changed code failed; `seo-eligibility.test.ts` (another engineer's new file)
+  failed once. Full suites are left to integration.
+- `tsc --noEmit --noUnusedLocals` and `check:boundaries` clean; the click-through script type-checks on its own;
+  `npm run roles:sync-demo` run (the demo matrix is unchanged: the new route uses an existing capability); admin builds
+  (normal and demo) to scratch, ASCII-only, removed afterwards.
+
+### 11.7 Not done (deferred)
+
+- Reader accounts are counts only by design: no per-reader list, look-up or action (a reader's own account page handles
+  deletion). A support look-up by exact e-mail address would need an owner decision on privacy.
+- The Incident Map and observatory screens keep their own inner tabs (overview / cases / candidates / feeds; records /
+  sources); they are not repeated in the section bar.
+- Section-bar texts and page titles were aligned in plain English for the admin only; no public site copy was changed.

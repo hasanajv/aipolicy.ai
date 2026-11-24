@@ -279,8 +279,11 @@ describe('Download for R on every public dataset', () => {
     expect(Object.keys(report)).toEqual(['records.csv', 'institutions.csv']);
     const dict = await (await ctx.call('GET', '/v1/intel/dictionary.json')).json() as any;
     for (const [t, file] of [['records', 'records.csv'], ['institutions', 'institutions.csv']] as const) {
-      const fields = dict.tables.find((x: any) => x.name === t).fields;
+      // The package's columns are the dictionary's, in its order, less those no published row has (the completeness
+      // rule: with nothing published the dictionary keeps the structure, the download only the identity columns).
+      const fields = dict.tables.find((x: any) => x.name === t).fields.filter((f: any) => report[file]!.columns.includes(f.name));
       expect(report[file]!.columns).toEqual(fields.map((f: any) => f.name));
+      expect(report[file]!.columns).toEqual(expect.arrayContaining(['id', 'country_code']));
       expect(report[file]!.columns.map((c) => report[file]!.labels[c])).toEqual(fields.map((f: any) => f.label));
       expect(dict.tables.find((x: any) => x.name === t).downloads).toContain('/v1/intel/export.r.zip');
     }

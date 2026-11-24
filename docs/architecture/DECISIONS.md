@@ -200,3 +200,6 @@ starting a milestone. Newest first.
 - **Licence, implemented (Changelog v1.12.5).** Bias Registry: no licence recorded while it publishes nothing; when its
   aggregate statistics go public they follow the same CC BY 4.0 rule (lead's decision under the owner's "as you think
   is best"). Individual reports are never published under any licence.
+
+- **24 Nov 2026 — Alignment on the home page.** Owner approved a short Alignment section straight after "The Problem" on the home page (approved draft text: "Where alignment meets real decisions." plus one line per arm and a link to /alignment/), and removing "Alignment" from the top menu. The Alignment page stays online, linked from the home section and the footer. Changelog v1.14.22.
+- **24 Nov 2026 — Top menu.** Owner: "instead of services, I would write aipolicy". The top-menu item "Services" now reads "aipolicy" (brand-styled); it still opens /services/ with the four arms in its dropdown. Changelog v1.14.22.

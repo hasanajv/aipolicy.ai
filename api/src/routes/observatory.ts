@@ -19,7 +19,7 @@ import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { datasetTerms, licenceLink, liveFacts, type DatasetRow } from '../modules/publishing/datasets.js';
-import { PUB, buildWhere, csvOf, exportRows, invalidQuery, listPublic, metaOf, publicRecord, vocabList, workbookOf, publicFields } from '../modules/observatory/public.js';
+import { PUB, buildWhere, csvOf, exportRows, invalidQuery, listPublic, metaOf, publicRecord, vocabList, workbookOf, shownFields, visibilityOf } from '../modules/observatory/public.js';
 import type { ObservatoryDef } from '../modules/observatory/types.js';
 import { exportFilters, rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
 import { fieldsFor } from './dictionary.js';
@@ -47,7 +47,7 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
   app.get('/meta', async (c) => {
     const { ds, facts } = await clock();
     cache(c, 300);
-    return c.json({ ...metaOf(d), name: ds.name, status: ds.status, records: facts.counts, data_as_of: facts.data_as_of, wording: d.methodology.wording,
+    return c.json({ ...metaOf(d, await visibilityOf(db, d)), name: ds.name, status: ds.status, records: facts.counts, data_as_of: facts.data_as_of, wording: d.methodology.wording,
       page_url: ds.page_url, methodology_url: ds.methodology_url });
   });
   app.get('/records', async (c) => {
@@ -69,7 +69,7 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
     cache(c, 300);
     return c.json({ dataset: d.dataset, name: ds.name, wording: d.methodology.wording, rules: d.methodology.rules, limitations: [...(ds.limitations ?? []), ...(d.methodology.limitations ?? [])],
       update: { frequency: ds.update_frequency, policy: ds.update_policy }, data_as_of: facts.data_as_of, ...terms,
-      codebook: publicFields(d).filter((f) => f.kind !== 'entity').map((f) => ({ field: f.name, label: f.label, kind: f.kind, help: f.help ?? null, values: f.vocab ? vocabList(f.vocab) : null })),
+      codebook: shownFields(d, await visibilityOf(db, d), 'structure').filter((f) => f.kind !== 'entity').map((f) => ({ field: f.name, label: f.label, kind: f.kind, help: f.help ?? null, values: f.vocab ? vocabList(f.vocab) : null })),
       source_types: vocabList(d.sourceTypes), official_source_types: d.officialSourceTypes });
   });
   app.get('/changes', async (c) => {
@@ -86,7 +86,7 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
     if (bad) return { error: c.json({ error: 'invalid', field: bad }, 400) };
     if (!(await hit(db, deps.cfg.hashSecret, `${d.dataset}-export`, c.get('clientKey'), 30, 10))) return { error: c.json({ error: 'rate_limited' }, 429) };
     const { ds, facts } = await clock();
-    const b = buildWhere(d, q);
+    const b = buildWhere(d, q, undefined, await visibilityOf(db, d));
     const terms = await datasetTerms(db, d.dataset, { facts });
     // Per record: aipolicy's own work under the dataset's licence; the source content keeps its own (exportRows).
     const own = terms.licence ? (terms.licence.id === 'CC-BY-4.0' ? 'CC BY 4.0' : terms.licence.name ?? terms.licence.id) : null;

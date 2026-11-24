@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.6.0';
+export const API_DESCRIPTION_VERSION = '1.7.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -108,6 +108,7 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
     { method: 'get', path: '/v1/datasets', tag: T.meta, summary: 'Every publicly listed dataset with live counts, update policy, version, licence, citation, limitations and links.', returns: 'DatasetList' },
     { method: 'get', path: '/v1/datasets/{id}', tag: T.meta, summary: 'One listed dataset (404 for planned or internal ones).', returns: 'Dataset' },
+    { method: 'get', path: '/v1/datasets/{id}/fields', tag: T.meta, summary: 'Which fields of a listed dataset the public sees (the completeness rule: shown when filled for at least the threshold share of the published records; identity fields always; subset fields within their subset): per table, each field with its class, fill rate and shown flag. Values are never returned.' },
     { method: 'get', path: '/v1/datasets/{id}/snapshots', tag: T.meta, summary: 'Versioned snapshot metadata of a dataset: version, date, record counts, data date, dictionary version, SHA-256 checksum.', returns: 'SnapshotList' },
     { method: 'get', path: '/v1/datasets/{id}/snapshots/{version}', tag: T.meta, summary: 'The snapshot manifest, byte for byte as hashed (its SHA-256 is the snapshot checksum).', returns: 'SnapshotManifest' },
     ...DICTIONARY_DATASETS.map((d): Op => ({ method: 'get', path: `${d.api}/dictionary.json`, tag: T.meta, summary: `Data dictionary of the dataset \`${d.dataset}\`: tables, fields, types, definitions and values, from the dataset's own definitions.`, returns: 'Dictionary' })),

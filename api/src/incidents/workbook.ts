@@ -10,6 +10,8 @@ import { CODEBOOK, EXPORT_COLUMNS, FIELD_LABELS, METHODOLOGY, SECTORS, SYSTEM_TY
 import { PUBLISHED, dataAsOf } from './store.js';
 import { datasetTerms } from '../modules/publishing/datasets.js';
 import { BRIEF_EXPORT_COLUMNS, briefExportValues, briefFieldsPublic } from './brief-fields.js';
+import { INCIDENT_FIELDS } from './public-fields.js';
+import { computeVisibility } from '../modules/publishing/field-visibility.js';
 
 const INK = 'FF161A22', RED = 'FFB23B2E';
 const day = (v: unknown) => (v ? new Date(v as string).toISOString().slice(0, 10) : null);
@@ -42,8 +44,10 @@ export async function exportRows(db: Db, where = PUBLISHED, params: unknown[] = 
   return out;
 }
 /** The export columns: the existing ones in their order, then the M2.2 brief fields when their switch is on. */
+/** Columns of fields filled for too few published cases are left out (the completeness rule, incidents/public-fields.ts). */
 export async function exportColumns(db: Db): Promise<string[]> {
-  return (await briefFieldsPublic(db)) ? [...EXPORT_COLUMNS, ...BRIEF_EXPORT_COLUMNS] : [...EXPORT_COLUMNS];
+  const v = await computeVisibility(db, INCIDENT_FIELDS);
+  return ((await briefFieldsPublic(db)) ? [...EXPORT_COLUMNS, ...BRIEF_EXPORT_COLUMNS] : [...EXPORT_COLUMNS]).filter((c) => v.shows(c));
 }
 const COLUMN_LABEL = (f: string) => FIELD_LABELS[f] ?? ({ sources_count: 'Number of sources', first_source_url: 'First source' } as Record<string, string>)[f] ?? f;
 

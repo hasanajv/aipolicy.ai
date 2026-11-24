@@ -2,6 +2,8 @@
 // nothing counts unpublished material. Every rule is written out in METHODOLOGY, which the public methodology page shows.
 import type { Db } from '../db.js';
 import { LEGAL_STATUSES, GROUPS, THEMES, SECTORS, DIMENSIONS } from './taxonomy.js';
+import { computeVisibility } from '../modules/publishing/field-visibility.js';
+import { LAW_RECORD_FIELDS } from './public-fields.js';
 
 const ADOPTED = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.order >= 6 && v.order <= 11).map(([k]) => k);
 const APPLIES = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'applies').map(([k]) => k);
@@ -177,7 +179,12 @@ export async function compareCountries(db: Db, codes: string[]) {
     for (const k of TRI) dims[k] = flag(k);
     out.push({ code, name: f.name, slug: f.slug, region: f.region, groups: f.groups, records: f.records, dims });
   }
-  return { dimensions: COMPARE_DIMENSIONS, countries: out };
+  // The completeness rule (intel/public-fields.ts): a dimension read from a field the public does not see (the nine
+  // framework flags while they are "unknown", sectors) is left out of the comparison.
+  const v = await computeVisibility(db, LAW_RECORD_FIELDS);
+  const hiddenDims = Object.keys(COMPARE_DIMENSIONS).filter((k) => (k.startsWith('f_') || k === 'sectors') && !v.shows(k));
+  for (const c of out) for (const k of hiddenDims) delete (c.dims as Record<string, unknown>)[k];
+  return { dimensions: Object.fromEntries(Object.entries(COMPARE_DIMENSIONS).filter(([k]) => !hiddenDims.includes(k))), countries: out };
 }
 
 /** What the comparison page leads with: counts and named instruments per jurisdiction, from its OWN published records

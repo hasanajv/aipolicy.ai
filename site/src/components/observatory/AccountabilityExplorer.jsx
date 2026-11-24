@@ -15,7 +15,10 @@ export default function AccountabilityExplorer() {
   const exportQs = new URLSearchParams(Object.entries(f).filter(([k, v]) => k !== 'page' && v !== '' && v != null).map(([k, v]) => [k, String(v)])).toString();
   const { data, error, loading } = useApi(`/v1/accountability/records?${qs}`);
   const set = (k, v) => setF({ ...f, [k]: v, page: k === 'page' ? v : 1 });
-  const facet = (name, label) => (
+  // The completeness rule: the API leaves out the facets and list fields filled for too few published records (none while
+  // nothing is published); a filter without a facet and a column no listed record has are not shown.
+  const has = (k) => !data?.items?.length || data.items.some((r) => k in r);
+  const facet = (name, label) => data && !data.facets?.[name] ? null : (
     <label class="hb-field"><span>{label}</span>
       <select value={f[name]} onChange={(e) => set(name, e.currentTarget.value)}>
         <option value="">{E.filters.all}</option>
@@ -32,11 +35,11 @@ export default function AccountabilityExplorer() {
         <>
           <p>{fill(E.count, { n: data.total })}</p>
           <div class="hb-table-wrap"><table class="hb-table hb-table--stack">
-            <thead><tr><th>{E.columns.record}</th><th>{E.columns.type}</th><th>{E.columns.institution}</th><th>{E.columns.legal}</th><th>{E.columns.practical}</th><th>{E.columns.country}</th></tr></thead>
+            <thead><tr><th>{E.columns.record}</th>{has('mechanism_type') && <th>{E.columns.type}</th>}{has('institution_status') && <th>{E.columns.institution}</th>}{has('legal_basis_status') && <th>{E.columns.legal}</th>}{has('practical_status') && <th>{E.columns.practical}</th>}<th>{E.columns.country}</th></tr></thead>
             <tbody>{data.items.map((r) => (
               <tr><th><a href={`/accountability/record/?id=${r.id}`}>{r.title}</a></th>
-                <td>{r.mechanism_type_label}</td><td>{r.institution_status === 'named' ? r.institution_name : r.institution_kind_label}</td>
-                <td>{r.legal_basis_status_label}{r.legal_basis_provision ? ` · ${r.legal_basis_provision}` : ''}</td><td>{r.practical_status_label}</td><td>{r.country_name}</td></tr>))}</tbody></table></div>
+                {has('mechanism_type') && <td>{r.mechanism_type_label}</td>}{has('institution_status') && <td>{r.institution_status === 'named' ? r.institution_name : r.institution_kind_label}</td>}
+                {has('legal_basis_status') && <td>{r.legal_basis_status_label}{r.legal_basis_provision ? ` · ${r.legal_basis_provision}` : ''}</td>}{has('practical_status') && <td>{r.practical_status_label}</td>}<td>{r.country_name}</td></tr>))}</tbody></table></div>
           <p><small>{C.standingNote}</small></p>
           {data.pages > 1 && <p><button type="button" disabled={data.page <= 1} onClick={() => set('page', data.page - 1)}>←</button> {data.page} / {data.pages} <button type="button" disabled={data.page >= data.pages} onClick={() => set('page', data.page + 1)}>→</button></p>}
         </>)}

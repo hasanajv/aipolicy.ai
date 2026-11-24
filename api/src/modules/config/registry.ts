@@ -86,6 +86,10 @@ export const SETTINGS: SettingDef[] = [
   { key: 'publication.register_provenance_public', group: 'Publication rules', label: 'Public Register provenance of coded fields (M2.10)', type: 'boolean', default: true, editBy: 'super_admin',
     help: 'Shows, for each coded field of an Algorithm Register entry, whether the code was taken from the source, assigned by a keyword rule or confirmed by a person. Labels approved by the owner on 24 Nov 2026 (A5.1).',
     usedBy: 'Public API /v1/algorithms/systems/:id (field coding_provenance: field, code and basis only, never who confirmed it or the note).' },
+  // Owner, 24 Nov 2026 (finishing package item 3): sparse fields are left out of public views and downloads, kept internally.
+  { key: 'publication.sparse_field_threshold_percent', group: 'Publication rules', label: 'Show a field when filled for at least (%)', type: 'integer', default: 50, min: 0, max: 100, editBy: 'super_admin',
+    help: 'A field of a dataset is shown publicly only when at least this share of the dataset’s published records has it (identity fields always; fields that apply to a subset of records judged within it). Hidden fields stay in the admin, review and data model and come back on their own once enough records have them. 0 switches the rule off (only fields no published record has are left out).',
+    usedBy: 'Every public surface of the eleven datasets (modules/publishing/field-visibility.ts): record pages and lists through the API, filters and facets, the data dictionaries and every download (CSV, Excel, JSON, R). Read on every request; nothing is stored.' },
   // Owner decision of 24 Nov 2026 (approval pack A3.2): an editor approves every AIPolicy News article until the owner decides otherwise.
   { key: 'news.editor_approves_every_article', group: 'Publication rules', label: 'AI Policy News: an editor approves every article', type: 'boolean', default: true, editBy: 'super_admin',
     help: 'On (owner decision, 24 Nov 2026): no article is published by automatic publication, whatever the AI Policy News automatic-publication settings say; every article waits for an editor. Only the owner turns it off.',

@@ -126,7 +126,7 @@ const FIELDS: FieldDef[] = [
   { name: 'other_countries', label: 'Other countries concerned', kind: 'countries', table: 'common' },
   { name: 'jurisdiction', label: 'Region or municipality', kind: 'text', table: 'common', max: 200 },
   { name: 'date_key', label: 'Main date', kind: 'date', table: 'common', help: 'Set from the date the source gives for the reference, adoption or use.' },
-  { name: 'standard_reference', label: 'Standard (as the source names it)', kind: 'text', table: 'specific', required: true, max: 300, help: 'Verbatim, e.g. "EN 18286:2026", "NIST AI RMF 1.0", "ISO 42001".' },
+  { name: 'standard_reference', label: 'Standard (as the source names it)', kind: 'text', table: 'specific', visibility: 'identity', required: true, max: 300, help: 'Verbatim, e.g. "EN 18286:2026", "NIST AI RMF 1.0", "ISO 42001".' },
   { name: 'standard_id', label: 'Catalogue entry (one version)', kind: 'text', table: 'specific', max: 80, help: 'The catalogue entry of the version the source states (std_standards). Left empty when the source does not state the version.' },
   { name: 'standard_title', label: 'Title of the standard', kind: 'text', table: 'specific', max: 600, help: 'The official title (free public metadata). Never the text of the standard.' },
   { name: 'standard_body', label: 'Body that publishes the standard', kind: 'text', table: 'specific', required: true, max: 300 },

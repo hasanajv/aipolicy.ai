@@ -45,7 +45,7 @@ function Reports() {
         <div style="display:flex;flex-wrap:wrap;gap:12px">
           <Multi label={R.countries} options={COUNTRIES.map((c) => [c.code, c.name])} value={f.countries} onChange={(v) => setF({ ...f, countries: v.slice(0, 60) })} size={8} />
           <Multi label={R.regions} options={(meta?.groups ?? []).map((g) => [g.code, g.name])} value={f.groups} onChange={(v) => setF({ ...f, groups: v.slice(0, 8) })} size={8} />
-          <Multi label={R.sectors} options={(meta?.sectors ?? []).map((s) => [s.code, s.name])} value={f.sectors} onChange={(v) => setF({ ...f, sectors: v.slice(0, 8) })} size={8} />
+          {!!meta?.sectors && <Multi label={R.sectors} options={meta.sectors.map((s) => [s.code, s.name])} value={f.sectors} onChange={(v) => setF({ ...f, sectors: v.slice(0, 8) })} size={8} />}
           <Multi label={R.kinds} options={Object.entries(C.kinds)} value={f.kinds} onChange={(v) => setF({ ...f, kinds: v })} size={8} />
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:flex-end">
@@ -74,7 +74,7 @@ function Reports() {
             <p class="hb-small" style="margin:4px 0 0">{C.sources}: {r.refs.map((n) => <a href={`#ref-${n}`}>[{n}]</a>)}{r.verified ? ` · ${C.verified} ${fmtDate(r.verified)}` : ''}</p>
           </div>)}</section>)}
         {rep.comparison?.countries?.length > 1 && <section><h2>{R.comparison}</h2><div class="hb-table-wrap" tabindex="0" role="region" aria-label={R.comparison}><table class="hb-table"><caption class="visually-hidden">{R.comparison}</caption><thead><tr><th scope="col">{T.compare.dimension}</th>{rep.comparison.countries.map((c) => <th scope="col">{c.name}</th>)}</tr></thead>
-          <tbody>{['ai_law', 'model', 'strategy', 'stage', 'f_transparency', 'f_human_oversight', 'f_risk_based'].map((k) => <tr><th scope="row">{rep.comparison.dimensions[k]}</th>{rep.comparison.countries.map((c) => { const v = c.dims[k]?.value; return <td>{C.yesNo[v] ?? meta?.stages?.[v]?.label ?? String(v)}</td>; })}</tr>)}</tbody></table></div></section>}
+          <tbody>{['ai_law', 'model', 'strategy', 'stage', 'f_transparency', 'f_human_oversight', 'f_risk_based'].filter((k) => k in rep.comparison.dimensions).map((k) => <tr><th scope="row">{rep.comparison.dimensions[k]}</th>{rep.comparison.countries.map((c) => { const v = c.dims[k]?.value; return <td>{C.yesNo[v] ?? meta?.stages?.[v]?.label ?? String(v)}</td>; })}</tr>)}</tbody></table></div></section>}
         {!!rep.developments.length && <section><h2>{T.developments.title}</h2><ul>{rep.developments.map((d) => <li>{fmtDate(d.event_on)} {d.country ? `(${d.country}) ` : ''}{d.headline}</li>)}</ul></section>}
         <section><h2>{R.references}</h2><ol class="refs">{rep.references.map((r) => <li id={`ref-${r.n}`}>{[r.publisher, r.title].filter(Boolean).join(': ')} <Ext href={r.url}>{r.url}</Ext>{r.grade ? ` · grade ${r.grade}` : ''}{r.retrieved_at ? ` · retrieved ${fmtDate(r.retrieved_at)}` : ''}</li>)}</ol></section>
       </article>}

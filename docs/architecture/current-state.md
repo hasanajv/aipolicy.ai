@@ -315,7 +315,7 @@ exports, team, activity); `registry` 15; `incidents` 27; `experiments` 35; `inte
 `intel/monthly` 12; `intel/register` 10; `news` 46; `newsletter` (Weekly + research outputs) 28; `automation` 8;
 `audience` 1; advisory and firewall (`advisory.ts`, own sub-routers) ≈ 9. Endpoint detail per module is in
 `api/README.md`, `docs/INTELLIGENCE-HUB.md`, `docs/ALGORITHM-REGISTER.md`, `docs/INCIDENT-MAP.md`,
-`docs/AIPOLICY-NEWS.md`, `docs/AIPOLICY-WEEKLY.md`, `docs/RESEARCH-LAB.md`.
+`docs/AIPOLICY-NEWS.md`, `docs/AIPOLICY-MONTHLY.md`, `docs/RESEARCH-LAB.md`.
 
 There is **no OpenAPI description**, no API versioning policy beyond the `/v1` prefix, and no API keys for
 third-party clients (brief §16).
@@ -489,7 +489,7 @@ certification rule; firewall is a name list, not linked to entities or to Regist
 
 - News (`api/src/news/*`, `docs/AIPOLICY-NEWS.md`): 13-stage pipeline on the shared queue, grounding checks, editor
   queue, auto-publish off by default, image licence rule. **Working**, never run live.
-- Weekly (`api/src/weekly/*`, `docs/AIPOLICY-WEEKLY.md`): confidentiality classes, scan for identifiers, version-bound
+- Weekly (`api/src/weekly/*`, `docs/AIPOLICY-MONTHLY.md`): confidentiality classes, scan for identifiers, version-bound
   approval, resumable sending, PDF via Chromium. **Working**, never sent live.
 - Search (`api/src/routes/search.ts`): Law DB records, institutions, countries, news, Weekly editions, research
   outputs; computed on the fly with `to_tsvector('simple', …)` + `ILIKE`. **Does not search the Algorithm Register or

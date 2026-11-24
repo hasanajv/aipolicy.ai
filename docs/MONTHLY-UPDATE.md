@@ -33,8 +33,15 @@ Tests: `api/test/monthly-update.test.ts` (both engines).
 - **Updates happen when you ask.** The configuration centre has a new switch, **Run collectors only through the monthly
   update** (Settings → Configuration → Automation), **on** by default: the scheduled collectors no longer start on
   their own. Maintenance that collects nothing keeps its schedule (retention, system health, the activity-log anchor,
-  the nightly syncs, deduplication, data quality, coverage), and so do AIPolicy News and AIPolicy Weekly, which are
-  publications, not datasets. Switch it off and every schedule runs as before.
+  the nightly syncs, deduplication, data quality, coverage), and so do AI Policy News and the newsletter (aipolicy
+  Monthly), which are publications, not datasets. Switch it off and every schedule runs as before.
+
+- **After the update: the aipolicy Monthly draft.** When a run finishes (completed, or finished with problems), the
+  newsletter drafts the month's edition by itself within a minute: what each database actually **published** in the
+  period, the corrections and coverage figures, and the AI Policy News articles of the month, every item linked. While
+  AI is paused the draft uses fixed sentences and the records' own published text only. You are told in the newsletter
+  centre (with a link back to this run) and by e-mail once an e-mail service is configured. **Nothing is sent** until an
+  administrator approves one exact version (Newsletter → the edition → Approve and send). Details: `docs/AIPOLICY-MONTHLY.md` §0.
 
 ## 2. The steps, in order
 
@@ -125,6 +132,17 @@ some). The Excel file has the sheets About (the plain-English report), Datasets,
 stored in the run): counts and a link to the report only. Otherwise one log line ("e-mail notice not sent: no e-mail
 service configured"). The run records `{ channel, sent, at, reason }`, never the address.
 
+## 4b. The newsletter draft after a run (aipolicy Monthly, migration 245)
+
+The run itself is unchanged and publishes nothing. The newsletter's worker job (`weekly`, every minute) reads `mu_runs`:
+a run that finished `completed` or `partial` and has no row in `newsletter_auto_drafts` gets a draft edition
+(`newsletter_editions.mu_run_id` = the run; period since the previous monthly edition, or the calendar month), built and
+checked as described in `docs/AIPOLICY-MONTHLY.md` §0, then left **awaiting approval**. A cancelled or failed run gets
+no draft. An open monthly draft is extended instead of creating a second one; an approved or scheduled edition is not
+touched (the reason is shown). The owner sees the outcome in Newsletter → "Drafts after monthly updates" and on the
+edition ("Drafted automatically after monthly update #N"), and can press "Draft again". No hook was added to
+`jobs/monthly-update*.ts`.
+
 ## 5. The switch "Run collectors only through the monthly update"
 
 Configuration centre setting `automation.collectors_only_via_monthly_update` (group Automation, boolean, default
@@ -134,7 +152,7 @@ Configuration centre setting `automation.collectors_only_via_monthly_update` (gr
 |---|---|
 | Held (do not start on their schedule) | `hub-schedule`, `hub-recheck`, `hub-oecd`, `hub-discovery`, `law-monitor`, `collect-sources`, `source-discovery`, `enforcement-collect`, `procurement-collect`, `impact-assessments-collect`, `evaluations-collect`, `standards-collect` (`COLLECTOR_JOBS` in `worker.ts`) |
 | Run, but start no scheduled run | `hub-monthly`, `register-monthly`, `incidents-monthly`: they still advance or carry out runs a person asked for (Run now, Start now) |
-| Unchanged | everything else: `retention`, `system-health`, `audit-anchor`, the syncs, `change-detect`, `dedup`, `relationships`, `quality-report`, `coverage`, `hub-coverage`, `review-sync`, the queues (`hub`, `queue`), News, Weekly, reader alerts, invitations, pulse, `monthly-update` |
+| Unchanged | everything else: `retention`, `system-health`, `audit-anchor`, the syncs, `change-detect`, `dedup`, `relationships`, `quality-report`, `coverage`, `hub-coverage`, `review-sync`, the queues (`hub`, `queue`), News, the newsletter (job `weekly`: aipolicy Monthly), reader alerts, invitations, pulse, `monthly-update` |
 
 A job started by hand (automation centre "Run now", `npm run job -- <name>`, "Queue collection" on a dataset page) is
 never held. The automation centre shows held jobs without a next run. Switched off, every schedule is as before.

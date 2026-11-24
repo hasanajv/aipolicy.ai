@@ -20,6 +20,8 @@ import { csvOf, safeCell, shortQuote, SOURCE_LICENCE_SQL } from '../../observato
 import { LAYERS, VALUE_STATUSES } from './codebook.js';
 import { RULES } from './derive.js';
 import { STATUS_LABEL, indicatorRows, publicObservation } from './public.js';
+import { computeVisibility, dropHiddenColumns } from '../../publishing/field-visibility.js';
+import { GOVERNANCE_OBSERVATION_FIELDS } from './public-fields.js';
 
 /** Longest third-party quotation an export carries (the evidence quote of an observation). */
 export const EXPORT_QUOTE = 300;
@@ -59,7 +61,9 @@ export async function codebookTable(db: Db, ownLicence: string | null): Promise<
   return { head: cols.map((c) => c[0]), labels: cols.map((c) => c[1]), data: rows.map((i) => cols.map((c) => c[2](i) ?? null)) };
 }
 
-export async function observationsTable(db: Db, ownLicence: string | null): Promise<GovTable> {
+/** `use` 'data' (a download): the completeness rule leaves out columns no published observation has, or too few
+ *  (./public-fields.ts); 'structure' (the data dictionary) lists every column while nothing is published. */
+export async function observationsTable(db: Db, ownLicence: string | null, use: 'data' | 'structure' = 'data'): Promise<GovTable> {
   const ind = Object.fromEntries((await indicatorRows(db, { status: 'approved' })).map((i) => [i.id, i]));
   // The source content's licence from the source registry, matched by the address's host (as recorded there).
   const host = (col: string) => `lower(substring(${col} from '^[a-z]+://(?:www\\.)?([^/:?#]+)'))`;
@@ -84,7 +88,9 @@ export async function observationsTable(db: Db, ownLicence: string | null): Prom
       p.origin === 'derived_from_platform_data' ? `Proposed from the platform's published data (${p.derivation ?? 'rule'}) and confirmed by a person` : 'Coded by a person',
       p.confirmed_on, ownLicence, p.source ? (o.source_licence ?? 'the source\'s own terms') : null, `${SITE}/governance-implementation/indicator/?id=${p.indicator_id}`];
   });
-  return { head, labels, data };
+  const v = await computeVisibility(db, GOVERNANCE_OBSERVATION_FIELDS);
+  if (use === 'structure') { const keep = head.map((h, i) => (v.lists(h) ? i : -1)).filter((i) => i >= 0); return { head: keep.map((i) => head[i]!), labels: keep.map((i) => labels[i]!), data: data.map((r) => keep.map((i) => r[i])) }; }
+  return dropHiddenColumns(v, { head, labels, data });
 }
 
 export const govCsv = (t: GovTable) => csvOf(t);

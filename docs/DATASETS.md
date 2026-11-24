@@ -308,3 +308,40 @@ CSV, the workbook, JSON and the R package (reader account). Nothing about a sing
 thresholds and consent rules are unchanged. The Bias Registry panel shows the number of reports in the published
 statistics (a dash until then).
 
+
+## Sparse fields: the completeness rule (24 Nov 2026, finishing package item 3)
+
+Owner, 24 Nov 2026: "fields (categories) with so many missing values that they make a dataset look incomplete are removed
+from public views and downloads (kept internally)". Lead's rule: a field is shown publicly only when it is filled for **at
+least half** of the dataset's published records; identity fields (id, title or name, jurisdiction, source or link, dates of
+record, status, licence and citation) are always shown; a field that applies only to a defined subset of records is judged
+within that subset. A dataset with **no** published record is not judged: no field is removed, its dictionary and codebook
+keep every field, and its pages and downloads show no column that no published record has. Full per-field figures and the
+reading of "filled" (honest coded answers such as "not stated" count; the "unknown" defaults of Law & Standards' framework
+flags and institution powers do not): `reports/SPARSE-FIELDS-2026-11-24.md`.
+
+- **Mechanism.** `api/src/modules/publishing/field-visibility.ts` (the rule; one aggregate query over the published records,
+  cached per connection while the watched tables are unchanged) with one spec per published table:
+  `incidents/public-fields.ts`, `algorithms/public-fields.ts`, `intel/public-fields.ts` (records, institutions,
+  developments), `modules/datasets/governance-implementation/public-fields.ts` (observations), and for the six observatories
+  `observatoryFieldSpec` built from each definition (`FieldDef.visibility`: `'identity'`, `{ subset, label }` or
+  `{ with }`; `*_basis` / `*_source` columns go with their field). Nothing is stored: a field comes back on its own when
+  enough records have it. Threshold: configuration centre `publication.sparse_field_threshold_percent` (default 50, Super
+  Administrators; 0 switches the rule off).
+- **Where it applies.** Record and list answers of the public API (the key is left out), filters and facets (a hidden
+  field's filter is ignored and has no facet; sorts by it are not offered), `/meta` and methodology codebooks, the data
+  dictionaries, every download (CSV, Excel, JSON, R; the Register's stored workbook is kept per set of shown columns; the Law &
+  Standards workbook tables), the Hub's country comparison, record histories (a change of a hidden field is not listed),
+  and through them the website and app pages. Kept: the admin, review, record versions and the data model.
+- **Endpoints.** `GET /v1/datasets/{id}/fields` (per table: name, label, class, fill rate, shown; never a value);
+  admin `GET /admin/api/datasets/fields` (counts, reasons, and the candidates' fill rates where nothing is published).
+- **Hidden on 24 Nov 2026** (integrated data): Incident Map — developer, sanction amount and currency (48.1% of decided or
+  settled cases), and the six brief fields (region, city, investigation date, proceeding, date of the position, authority:
+  0%). Register — in use since (49.2%), ended (19.8% of decommissioned systems), what it does (24.7%), human oversight
+  (24.4%), legal basis (13.7%), developer (43.3%), contact (46.0%), possibly the same system (0.02%). Law & Standards records
+  — officially published on, applicable from, ended on, enforcement from, sectors (17.9%), original language (1.0%),
+  responsible institution, the sixteen empty text facts (regulated entities … implications, gazette reference), budget
+  amount, the nine framework flags (all "unknown"); institutions — mandate, legal basis, responsibilities, supervisory and
+  enforcement powers ("unknown"), powers note, established on; developments — sectors (19.0%), institution. While sectors
+  are hidden, `/v1/intel/sectors` is empty and a sector page answers 404. The observatories, the Governance observations
+  and the Bias Registry (aggregates only) have nothing published: nothing removed. Changelog v1.14.21.

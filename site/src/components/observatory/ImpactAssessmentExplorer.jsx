@@ -14,7 +14,10 @@ export default function ImpactAssessmentExplorer() {
   const exportQs = new URLSearchParams(Object.entries(f).filter(([k, v]) => k !== 'page' && v !== '' && v != null).map(([k, v]) => [k, String(v)])).toString();
   const { data, error, loading } = useApi(`/v1/impact-assessments/records?${qs}`);
   const set = (k, v) => setF({ ...f, [k]: v, page: k === 'page' ? v : 1 });
-  const facet = (name, label) => (
+  // The completeness rule: the API leaves out the facets and list fields filled for too few published records (none while
+  // nothing is published); a filter without a facet and a column no listed record has are not shown.
+  const has = (k) => !data?.items?.length || data.items.some((r) => k in r);
+  const facet = (name, label) => data && !data.facets?.[name] ? null : (
     <label class="hb-field"><span>{label}</span>
       <select value={f[name]} onChange={(e) => set(name, e.currentTarget.value)}>
         <option value="">{E.filters.all}</option>
@@ -31,12 +34,12 @@ export default function ImpactAssessmentExplorer() {
         <>
           <p>{fill(E.count, { n: data.total })}</p>
           <div class="hb-table-wrap"><table class="hb-table hb-table--stack">
-            <thead><tr><th>{E.columns.assessment}</th><th>{E.columns.type}</th><th>{E.columns.organisation}</th><th>{E.columns.completion}</th><th>{E.columns.availability}</th><th>{E.columns.country}</th><th>{E.columns.date}</th></tr></thead>
+            <thead><tr><th>{E.columns.assessment}</th>{has('assessment_type') && <th>{E.columns.type}</th>}{has('authority_name') && <th>{E.columns.organisation}</th>}<th>{E.columns.completion}</th>{has('document_availability') && <th>{E.columns.availability}</th>}<th>{E.columns.country}</th><th>{E.columns.date}</th></tr></thead>
             <tbody>{data.items.map((r) => (
               <tr><th><a href={`/impact-assessments/record/?id=${r.id}`}>{r.title}</a></th>
-                <td>{r.assessment_type_label}</td><td>{r.authority_name}</td>
+                {has('assessment_type') && <td>{r.assessment_type_label}</td>}{has('authority_name') && <td>{r.authority_name}</td>}
                 <td>{r.completion_status_label}{r.completion_status !== 'completed' && <div><small>{C.notCompletedNote}</small></div>}</td>
-                <td>{r.document_availability_label}</td><td>{r.country_name}</td><td>{r.date ?? '—'}</td></tr>))}</tbody></table></div>
+                {has('document_availability') && <td>{r.document_availability_label}</td>}<td>{r.country_name}</td><td>{r.date ?? '—'}</td></tr>))}</tbody></table></div>
           {data.pages > 1 && <p><button type="button" disabled={data.page <= 1} onClick={() => set('page', data.page - 1)}>←</button> {data.page} / {data.pages} <button type="button" disabled={data.page >= data.pages} onClick={() => set('page', data.page + 1)}>→</button></p>}
         </>)}
       <UseData T={T} api="/v1/impact-assessments" base="/impact-assessments/" qs={exportQs} />

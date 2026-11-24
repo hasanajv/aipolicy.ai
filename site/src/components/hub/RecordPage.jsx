@@ -192,7 +192,8 @@ export default function RecordPage() {
     ? (g === 'applies' ? ['adopted_on', 'in_force_on', ...(r.status === 'in_force' || r.status === 'amended' ? [] : ['applicable_on'])] : g === 'adopted' ? ['adopted_on', ...(r.status === 'published' ? ['published_on'] : []), 'in_force_on']
       : r.status === 'introduced' || r.status === 'under_review' ? ['introduced_on'] : r.status === 'announced' ? ['announced_on'] : r.status === 'repealed' ? ['in_force_on', 'ends_on'] : [])
     : (g === 'adopted' && !r.adopted_on && !r.published_on ? ['adopted_on'] : []);
-  const dateRows = DATE_ROWS.filter((k) => r[k] || expected.includes(k)).map((k) => ({ k, check: r[k] ? confirmedBy(k) : null,
+  // A date the completeness rule hides is not in the record at all (key absent): no row, not even an expected blank one.
+  const dateRows = DATE_ROWS.filter((k) => k in r && (r[k] || expected.includes(k))).map((k) => ({ k, check: r[k] ? confirmedBy(k) : null,
     label: proposal && k === 'in_force_on' ? P.dates.proposedEntry : proposal && k === 'applicable_on' ? P.dates.proposedApplication : P.dates.labels[k] }));
   const anyConfirmed = dateRows.some((x) => x.check);
 

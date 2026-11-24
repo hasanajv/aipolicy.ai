@@ -24,6 +24,17 @@ import { NOT_CHECKED, PUBLIC_CHANGE_SQL, PUBLIC_COLS, PUBLIC_JOIN, WITHHELD_FIEL
 import { datasetName, datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
 import { exportFilters, rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
 import { fieldsFor } from './dictionary.js';
+import { computeVisibility, omitHidden, type Visibility } from '../modules/publishing/field-visibility.js';
+import { REGISTER_FIELDS, codebookShown } from '../algorithms/public-fields.js';
+
+/** The completeness rule of the Register (modules/publishing/field-visibility.ts, algorithms/public-fields.ts). */
+export const registerVisibility = (db: Db) => computeVisibility(db, REGISTER_FIELDS);
+/** An answer without the fields the public does not see, in its top level and in its `labels`. */
+const visible = <T extends Record<string, any>>(v: Visibility, o: T): T => {
+  const out = omitHidden(v, o) as Record<string, any>;
+  if (out.labels && typeof out.labels === 'object') out.labels = omitHidden(v, out.labels);
+  return out as T;
+};
 import { getSetting } from '../modules/config/store.js';
 
 const PAGE = 25, PAGE_MAX = 100;
@@ -51,6 +62,10 @@ const FACETS: Record<string, { col: string; labels?: Record<string, string> }> =
   function: { col: 'pc.function', labels: FUNCTIONS }, technology: { col: 's.technology', labels: TECHNOLOGIES }, role: { col: 'pc.automation_level', labels: AUTOMATION_LEVELS },
   personal_data: { col: 's.personal_data', labels: YES_NO }, impact_assessment: { col: 's.impact_assessment', labels: YES_NO }, source: { col: 's.source_id' },
 };
+/** The public field each filter, facet and sort reads: one on a field the public does not see is ignored (no facet, no sorting by it). */
+const FILTER_FIELD: Record<string, string> = { role: 'automation_level', year_from: 'start_date', year_to: 'start_date', country: 'jurisdiction', source: 'source_id' };
+const SORT_FIELD: Record<string, string> = { official: 'kind', name: 'name_original', country: 'jurisdiction', source: 'source_id', updated: 'source_updated', retrieved: 'retrieved_at' };
+const shows = (v: Visibility | null | undefined, name: string, map = FILTER_FIELD) => !v || v.shows(map[name] ?? name);
 /** Replaced by the position of the country code in the list of codes ordered by country name. */
 const COUNTRY_ORDER = '/*country-by-name*/';
 /**
@@ -75,7 +90,7 @@ export const SUBSTRING_MIN = 3;
 type Query = Record<string, string | undefined>;
 interface Built { where: string; params: unknown[]; ts: number | null }
 /** The WHERE clause for a set of request filters. `skip` leaves one filter out (a facet counts without its own filter). */
-function build(q: Query, skip?: string): Built {
+function build(q: Query, skip?: string, v?: Visibility | null): Built {
   const where: string[] = [VISIBLE], params: unknown[] = [];
   const p = (v: unknown) => { params.push(v); return `$${params.length}`; };
   const withdrawn = q.withdrawn === 'include' || q.withdrawn === 'only' ? q.withdrawn : 'exclude';
@@ -101,7 +116,7 @@ function build(q: Query, skip?: string): Built {
   if (countries.length && skip !== 'country') where.push(`s.jurisdiction = ANY(${p(countries)}::text[])`);
   for (const [name, col] of Object.entries(ENUM_FILTERS)) {
     const vals = list(q[name], CODE);
-    if (vals.length && skip !== name) where.push(`${col} = ANY(${p(vals)}::text[])`);
+    if (vals.length && skip !== name && shows(v, name)) where.push(`${col} = ANY(${p(vals)}::text[])`);
   }
   const sources = list(q.source, /^[a-z0-9-]{2,60}$/);
   if (sources.length && skip !== 'source') where.push(`s.source_id = ANY(${p(sources)}::text[])`);
@@ -110,8 +125,8 @@ function build(q: Query, skip?: string): Built {
   const language = list(q.language?.toLowerCase(), /^[a-z]{2}$/);
   if (language.length) where.push(`s.language = ANY(${p(language)}::text[])`);
   const yf = Number(q.year_from), yt = Number(q.year_to);
-  if (q.year_from && Number.isInteger(yf)) where.push(`s.start_year >= ${p(yf)}`);
-  if (q.year_to && Number.isInteger(yt)) where.push(`s.start_year <= ${p(yt)}`);
+  if (q.year_from && Number.isInteger(yf) && shows(v, 'year_from')) where.push(`s.start_year >= ${p(yf)}`);
+  if (q.year_to && Number.isInteger(yt) && shows(v, 'year_to')) where.push(`s.start_year <= ${p(yt)}`);
   return { where: where.length ? where.join(' AND ') : 'true', params, ts };
 }
 /** Unknown values in a request are an error, not silently ignored: a typo must not look like "no filter". */
@@ -132,7 +147,7 @@ function invalid(q: Query): string | null {
 // ---------------------------------------------------------------- shapes
 const LIST_COLS = `s.id, s.kind, s.jurisdiction, s.level, s.subnational_unit, s.public_body, s.name_original, s.name_en, s.status, s.start_date, pc.policy_area, pc.policy_area_basis, pc.function, pc.function_basis,
   s.technology, pc.automation_level, pc.automation_basis, s.source_id, src.name AS source_name, s.language, s.withdrawn_at`;
-const listItem = (r: any) => ({
+const listItem = (v: Visibility) => (r: any) => visible(v, {
   id: r.id, kind: r.kind, country: r.jurisdiction, country_name: countryName(r.jurisdiction), level: r.level, subnational_unit: r.subnational_unit, public_body: r.public_body, name: r.name_original, name_en: r.name_en,
   status: r.status, start_date: r.start_date, policy_area: r.policy_area, function: r.function, technology: r.technology, role: r.automation_level, source_id: r.source_id, source_name: r.source_name, language: r.language,
   withdrawn_at: iso(r.withdrawn_at),
@@ -140,7 +155,7 @@ const listItem = (r: any) => ({
   policy_area_basis: r.policy_area_basis, function_basis: r.function_basis, role_basis: r.automation_basis,
   labels: { kind: kindLabel(r.kind), level: labelOf(LEVELS, r.level), status: labelOf(STATUSES, r.status), policy_area: labelOf(POLICY_AREAS, r.policy_area), function: labelOf(FUNCTIONS, r.function),
     technology: labelOf(TECHNOLOGIES, r.technology), role: labelOf(AUTOMATION_LEVELS, r.automation_level) },
-});
+} as Record<string, any>);
 /** The label of a withheld value in counts (code null). */
 const WITHHELD_LABEL = BASES[NOT_CHECKED]!;
 const coded = (labels: Record<string, string>, rows: { code: string; n: number }[]) => rows.map((r) => ({ code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n }));
@@ -161,12 +176,12 @@ const landscapeItem = (r: any) => ({ name: r.name, owner: r.owner, country: r.co
 // and a "changed" record with nothing else is not public (PUBLIC_CHANGE_SQL).
 const CHANGE_SQL = `SELECT ch.id AS change_id, ch.snapshot, ch.change, ch.fields, ch.created_at, s.id, s.name_original, s.public_body, s.jurisdiction, s.kind, s.source_id, src.name AS source_name
   FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL JOIN algo_sources src ON src.id = s.source_id WHERE ${PUBLIC_CHANGE_SQL}`;
-const changeItem = (r: any) => ({ id: r.id, name: r.name_original, public_body: r.public_body, country: r.jurisdiction, country_name: countryName(r.jurisdiction), kind: r.kind, change: r.change, snapshot: r.snapshot,
-  fields: publicChangeFields(r.fields).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })), source_id: r.source_id, source_name: r.source_name, date: iso(r.created_at) });
+const changeItem = (v: Visibility) => (r: any) => ({ id: r.id, name: r.name_original, public_body: r.public_body, country: r.jurisdiction, country_name: countryName(r.jurisdiction), kind: r.kind, change: r.change, snapshot: r.snapshot,
+  fields: publicChangeFields(r.fields).filter((f: any) => v.shows(f.field)).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })), source_id: r.source_id, source_name: r.source_name, date: iso(r.created_at) });
 
 // ---------------------------------------------------------------- breakdowns shared by the dashboard, a country and a source
 /** `scope` is a WHERE fragment over alias s with its parameters. */
-async function breakdowns(db: Db, scope: string, params: unknown[]) {
+async function breakdowns(db: Db, scope: string, params: unknown[], v: Visibility) {
   const thisYear = new Date().getUTCFullYear();
   const group = async (col: string) => (await db.query<{ code: string; n: number }>(`SELECT ${col} AS code, count(*)::int AS n FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 2 DESC, 1`, params)).rows;
   // Policy area, function and role: public values only (pc). A withheld keyword-rule value is one row with code null,
@@ -176,20 +191,22 @@ async function breakdowns(db: Db, scope: string, params: unknown[]) {
     .map((r) => (r.code == null ? { code: null, label: WITHHELD_LABEL, n: r.n, from_source: 0, by_rule: 0, by_person: 0, withheld: true }
       : { code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n, from_source: r.from_source, by_rule: r.by_rule, by_person: r.by_person }));
   const years = (await db.query<{ year: number | null; n: number }>(`SELECT s.start_year AS year, count(*)::int AS n FROM algo_systems s WHERE ${scope} GROUP BY 1 ORDER BY 1`, params)).rows;
-  return {
+  return omitHidden(v, {
     by_kind: (await group('s.kind')).map((r) => ({ code: r.code, label: kindLabel(r.code) ?? r.code, n: r.n })),
     by_level: coded(LEVELS, await group('s.level')),
     by_status: coded(STATUSES, await group('s.status')),
     by_policy_area: await derived('pc.policy_area', 'pc.policy_area_basis', POLICY_AREAS),
-    by_function: await derived('pc.function', 'pc.function_basis', FUNCTIONS),
+    ...(v.shows('function') ? { by_function: await derived('pc.function', 'pc.function_basis', FUNCTIONS) } : {}),
     by_technology: await derived('s.technology', 's.technology_basis', TECHNOLOGIES),
     by_role: await derived('pc.automation_level', 'pc.automation_basis', AUTOMATION_LEVELS),
     // A start date in the future (a planned system, or a typing error in the source) is kept in the data but not plotted:
     // by_year stops at the current year and `future` counts the rest.
-    by_year: years.filter((y) => y.year != null && y.year <= thisYear).map((y) => ({ year: y.year!, n: y.n })),
-    future: years.filter((y) => y.year != null && y.year > thisYear).reduce((n, y) => n + y.n, 0),
-    undated: years.find((y) => y.year == null)?.n ?? 0,
-  };
+    ...(v.shows('start_date') ? {
+      by_year: years.filter((y) => y.year != null && y.year <= thisYear).map((y) => ({ year: y.year!, n: y.n })),
+      future: years.filter((y) => y.year != null && y.year > thisYear).reduce((n, y) => n + y.n, 0),
+      undated: years.find((y) => y.year == null)?.n ?? 0,
+    } : {}),
+  } as Record<string, unknown>);
 }
 async function transparency(db: Db, scope: string, params: unknown[]) {
   const t = (await db.query<any>(`SELECT count(*)::int AS total,
@@ -257,13 +274,14 @@ export function algorithmRoutes(deps: Deps) {
   // ---------------------------------------------------------------- meta
   app.get('/meta', async (c) => {
     const k = await clock();
+    const v = await registerVisibility(db);
     cache(c, 300);
     return c.json({ ...k, ...(await terms(k)),
       kinds: Object.entries(KINDS).map(([code, v]) => ({ code, label: v.label, definition: v.definition })),
-      enums: Object.fromEntries(Object.entries({ ...ENUMS, kind: Object.fromEntries(Object.entries(KINDS).map(([code, v]) => [code, v.label])) })
-        .map(([name, labels]) => [name, Object.entries(labels).map(([code, label]) => ({ code, label }))])),
-      fields: Object.fromEntries(SPEC_FIELDS.map((f) => [f, FIELD_LABELS[f] ?? f])),
-      sorts: ['relevance', ...Object.keys(SORTS)], page_size: { default: PAGE, max: PAGE_MAX },
+      enums: Object.fromEntries(Object.entries({ ...ENUMS, kind: Object.fromEntries(Object.entries(KINDS).map(([code, x]) => [code, x.label])) })
+        .filter(([name]) => v.lists(name)).map(([name, labels]) => [name, Object.entries(labels).map(([code, label]) => ({ code, label }))])),
+      fields: Object.fromEntries(SPEC_FIELDS.filter((f) => v.lists(f)).map((f) => [f, FIELD_LABELS[f] ?? f])),
+      sorts: ['relevance', ...Object.keys(SORTS).filter((x) => v.lists(SORT_FIELD[x] ?? x))], page_size: { default: PAGE, max: PAGE_MAX },
       downloads: { dataset: '/v1/algorithms/dataset', csv: '/v1/algorithms/export.csv' },
       note: 'The register shows what public bodies declare, not everything they use. No AI is used to build or refresh it.' });
   });
@@ -280,10 +298,11 @@ export function algorithmRoutes(deps: Deps) {
     const extra = (await db.query<any>(`SELECT (SELECT count(*)::int FROM algo_sources) AS sources_listed, (SELECT count(*)::int FROM algo_systems WHERE withdrawn_at IS NOT NULL AND hidden_at IS NULL) AS withdrawn`)).rows[0];
     const topSources = (await db.query<any>(`SELECT src.id, src.name, src.kind, src.jurisdiction AS country, count(*)::int AS n FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${scope}
       GROUP BY src.id, src.name, src.kind, src.jurisdiction ORDER BY 5 DESC, 1 LIMIT 12`, params)).rows.map((r) => ({ ...r, kind_label: kindLabel(r.kind) }));
-    const changes = (await db.query<any>(`${CHANGE_SQL} ORDER BY ch.id DESC LIMIT 10`)).rows.map(changeItem);
+    const v = await registerVisibility(db);
+    const changes = (await db.query<any>(`${CHANGE_SQL} ORDER BY ch.id DESC LIMIT 10`)).rows.map(changeItem(v));
     cache(c);
     return c.json({ snapshot: k.snapshot, data_as_of: k.data_as_of, next_update: k.next_update, kind: list(kq, CODE),
-      totals: { ...totals, ...extra }, ...(await breakdowns(db, scope, params)),
+      totals: omitHidden(v, { ...totals, ...extra }), ...(await breakdowns(db, scope, params, v)),
       by_country: (await countryRows(scope, params)).map(({ code, name, n, official }) => ({ code, name, n, official })),
       top_sources: topSources, top_bodies: await topBodies(db, scope, params, 15), transparency: await transparency(db, scope, params), latest_changes: changes });
   });
@@ -303,9 +322,10 @@ export function algorithmRoutes(deps: Deps) {
     if (bad) return c.json({ error: 'invalid', field: bad }, 400);
     if (!(await hit(db, deps.cfg.hashSecret, 'algo-systems', c.get('clientKey'), 240, 10))) return c.json({ error: 'rate_limited' }, 429);
     const pageSize = Math.min(PAGE_MAX, Math.max(1, Number(q.pageSize) || PAGE));
-    const b = build(q);
+    const v = await registerVisibility(db);
+    const b = build(q, undefined, v);
     const dir = q.dir === 'desc' ? 'DESC' : 'ASC';
-    const sort = q.sort && SORTS[q.sort] ? q.sort : null;
+    const sort = q.sort && SORTS[q.sort] && shows(v, q.sort, SORT_FIELD) ? q.sort : null;
     const listParams = [...b.params];
     const byCountryName = async () => {
       const codes = (await db.query<{ code: string }>(`SELECT DISTINCT jurisdiction AS code FROM algo_systems`)).rows.map((r) => r.code).sort((x, y) => countryName(x).localeCompare(countryName(y), 'en'));
@@ -325,14 +345,15 @@ export function algorithmRoutes(deps: Deps) {
     if (q.facets !== '0') {
       const names = new Map((await db.query<{ id: string; name: string }>(`SELECT id, name FROM algo_sources WHERE ingested`)).rows.map((r) => [r.id, r.name]));
       for (const [name, f] of Object.entries(FACETS)) {
-        const fb = build(q, name);
+        if (!shows(v, name)) continue;
+        const fb = build(q, name, v);
         const rows = (await db.query<{ code: string; n: number }>(`SELECT ${f.col} AS code, count(*)::int AS n FROM ${SYS} WHERE ${fb.where} GROUP BY 1 ORDER BY 2 DESC, 1`, fb.params)).rows;
         // A withheld keyword-rule value counts under code null ("not yet checked"); it cannot be chosen as a filter.
         facets[name] = rows.map((r) => ({ code: r.code, n: r.n, label: r.code == null ? WITHHELD_LABEL : name === 'country' ? countryName(r.code) : name === 'kind' ? kindLabel(r.code) ?? r.code : name === 'source' ? names.get(r.code) ?? r.code : labelOf(f.labels!, r.code) ?? r.code }));
       }
     }
     cache(c);
-    return c.json({ total, page, pageSize, pages: Math.ceil(total / pageSize), sort: sort ?? (b.ts ? 'relevance' : 'official'), dir: dir.toLowerCase(), items: items.map(listItem), facets });
+    return c.json({ total, page, pageSize, pages: Math.ceil(total / pageSize), sort: sort ?? (b.ts ? 'relevance' : 'official'), dir: dir.toLowerCase(), items: items.map(listItem(v)), facets });
   });
 
   app.get('/systems/:id', async (c) => {
@@ -353,7 +374,8 @@ export function algorithmRoutes(deps: Deps) {
         .map((p) => { const w = WITHHELD_FIELDS.find(([f]) => f === p.field); return w ? { field: p.field, code: r[w[0]] ?? null, basis: r[w[1]] ?? null } : p; })
       : null;
     c.header('Cache-Control', 'no-cache');
-    return c.json({
+    const v = await registerVisibility(db);
+    return c.json(visible(v, {
       id: r.id, kind: r.kind, kind_label: kindLabel(r.kind), country: r.jurisdiction, country_name: countryName(r.jurisdiction), name: r.name_original, role: r.automation_level,
       ...Object.fromEntries(SPEC_FIELDS.map((f) => [f, f === 'retrieved_at' ? iso(r[f]) : r[f] ?? null])),
       language_name: languageName(r.language),
@@ -364,9 +386,9 @@ export function algorithmRoutes(deps: Deps) {
       source: { id: r.source_id, name: r.source_name, owner: r.source_owner, licence: r.source_licence, url: r.source_url, kind: r.kind, refresh_mode: r.refresh_mode, last_refreshed: iso(r.last_refreshed), last_refresh_status: r.last_refresh_status },
       possible_duplicates: dups.map((d) => ({ id: d.id, name: d.name_original, public_body: d.public_body, kind: d.kind, kind_label: kindLabel(d.kind), source_id: d.source_id, source_name: d.source_name, withdrawn_at: iso(d.withdrawn_at) })),
       first_seen: r.first_seen, last_seen: r.last_seen, withdrawn_at: iso(r.withdrawn_at),
-      history: history.map((h) => ({ snapshot: h.snapshot, change: h.change, date: iso(h.created_at), fields: publicChangeFields(h.fields).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })) })),
-      ...(provenance ? { coding_provenance: provenance.map((p) => ({ field: p.field, code: p.code ?? null, basis: p.basis ?? 'not_coded' })) } : {}),
-    });
+      history: history.map((h) => ({ snapshot: h.snapshot, change: h.change, date: iso(h.created_at), fields: publicChangeFields(h.fields).filter((f: any) => v.shows(f.field)).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })) })),
+      ...(provenance ? { coding_provenance: provenance.filter((p) => v.shows(p.field)).map((p) => ({ field: p.field, code: p.code ?? null, basis: p.basis ?? 'not_coded' })) } : {}),
+    } as Record<string, any>));
   });
 
   // ---------------------------------------------------------------- countries
@@ -382,10 +404,11 @@ export function algorithmRoutes(deps: Deps) {
     const sources = (await db.query<any>(`${SOURCES_SQL} WHERE src.id IN (SELECT DISTINCT source_id FROM algo_systems s WHERE s.jurisdiction = $1 AND ${VISIBLE}) OR src.jurisdiction = $1 ORDER BY x.n DESC NULLS LAST, src.name`, [code])).rows;
     const landscape = (await db.query<any>(`SELECT * FROM algo_landscape WHERE country = $1 OR country = $2 ORDER BY position`, [code, countryName(code)])).rows;
     const official = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_systems s WHERE ${scope} AND s.kind = 'official_register'`, params)).rows[0]!.n;
+    const v = await registerVisibility(db);
     cache(c);
     return c.json({ code, name: countryName(code),
       totals: { systems: row?.n ?? 0, official_entries: official, public_bodies: row?.bodies ?? 0, sources: row?.sources ?? 0, national: row?.national ?? 0, regional: row?.regional ?? 0, local: row?.local ?? 0, other: row?.other ?? 0 },
-      ...(await breakdowns(db, scope, params)), transparency: await transparency(db, scope, params),
+      ...(await breakdowns(db, scope, params, v)), transparency: await transparency(db, scope, params),
       sources: sources.map(sourceItem), top_bodies: (await topBodies(db, scope, params, 20)).map(({ name, n }) => ({ name, n })),
       coverage: coverage.map(coverageItem), landscape: landscape.map(landscapeItem) });
   });
@@ -411,9 +434,10 @@ export function algorithmRoutes(deps: Deps) {
       ${['status', 'impact_assessment', 'personal_data', 'technology'].map((f) => `count(*) FILTER (WHERE s.${f} <> 'not_stated')::int AS ${f}`).join(', ')},
       count(*) FILTER (WHERE pc.automation_level <> 'not_stated')::int AS automation_level,
       ${['policy_area', 'function'].map((f) => `count(*) FILTER (WHERE pc.${f} <> 'not_coded')::int AS ${f}`).join(', ')} FROM ${SYS} WHERE ${scope}`, params)).rows[0] : {};
-    const changes = (await db.query<any>(`${CHANGE_SQL} AND ch.source_id = $1 ORDER BY ch.id DESC LIMIT 20`, [id])).rows.map(changeItem);
+    const v = await registerVisibility(db);
+    const changes = (await db.query<any>(`${CHANGE_SQL} AND ch.source_id = $1 ORDER BY ch.id DESC LIMIT 20`, [id])).rows.map(changeItem(v));
     cache(c);
-    return c.json({ ...sourceItem(s), extra: s.extra ?? {}, ...(total ? await breakdowns(db, scope, params) : {}),
+    return c.json({ ...sourceItem(s), extra: s.extra ?? {}, ...(total ? await breakdowns(db, scope, params, v) : {}),
       countries: total ? (await countryRows(scope, params)).map(({ code, name, n }) => ({ code, name, n })) : [],
       completeness: Object.entries(fill).map(([field, n]) => ({ field, label: FIELD_LABELS[field] ?? field, n: n as number, pct: pct(n as number, total) })), latest_changes: changes });
   });
@@ -452,9 +476,10 @@ export function algorithmRoutes(deps: Deps) {
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_changes ch JOIN algo_systems s ON s.id = ch.system_id AND s.hidden_at IS NULL WHERE ${PUBLIC_CHANGE_SQL} AND ${where.join(' AND ')}`, params)).rows[0]!.n;
     const page = Math.min(Math.max(1, Number(q.page) || 1), Math.max(1, Math.ceil(total / pageSize)));
     const items = (await db.query<any>(`${CHANGE_SQL} AND ${where.join(' AND ')} ORDER BY ch.id DESC LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, params)).rows;
+    const v = await registerVisibility(db);
     cache(c);
     return c.json({ snapshots: snapshots.map((s) => ({ id: s.id, kind: s.kind, baseline: s.kind === 'baseline', data_as_of: iso(s.data_as_of), date: iso(s.imported_at), new: s.new, changed: s.changed, withdrawn: s.withdrawn })),
-      total, page, pageSize, pages: Math.ceil(total / pageSize), items: items.map(changeItem),
+      total, page, pageSize, pages: Math.ceil(total / pageSize), items: items.map(changeItem(v)),
       note: 'The first snapshot is the baseline: its systems are the starting point and are not listed as new.' });
   });
 
@@ -463,15 +488,16 @@ export function algorithmRoutes(deps: Deps) {
     const k = await clock();
     const s = (await db.query<any>(`SELECT count(*)::int AS listed, count(*) FILTER (WHERE ingested)::int AS ingested, count(*) FILTER (WHERE refresh_mode = 'automatic')::int AS automatic,
       count(*) FILTER (WHERE refresh_mode = 'manual')::int AS manual FROM algo_sources`)).rows[0];
+    const v = await registerVisibility(db);
     cache(c, 300);
     return c.json({ ...k, ...(await terms(k)),
       what_it_is: 'A database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories. One row is one system as described in one source entry.',
       caveat: 'The register shows what public bodies declare, not everything they use.',
       limits: LIMITS,
       kinds: Object.entries(KINDS).map(([code, v]) => ({ code, label: v.label, definition: v.definition })),
-      codebook: CODEBOOK.map(([column, meaning, kind]) => ({ column, meaning, kind })),
-      derived_rules: DERIVED_RULES,
-      enums: Object.fromEntries(Object.entries(ENUMS).map(([name, labels]) => [name, Object.entries(labels).map(([code, label]) => ({ code, label }))])),
+      codebook: CODEBOOK.filter(([column]) => codebookShown(column, v.hiddenStructure)).map(([column, meaning, kind]) => ({ column, meaning, kind })),
+      derived_rules: DERIVED_RULES.filter((r) => r.field.split(/,\s*/).some((f) => v.lists(f))),
+      enums: Object.fromEntries(Object.entries(ENUMS).filter(([name]) => v.lists(name)).map(([name, labels]) => [name, Object.entries(labels).map(([code, label]) => ({ code, label }))])),
       update: { schedule: k.schedule, next_update: k.next_update, uses_ai: false, sources: s,
         how: ['On the same day and hour as the Intelligence Hub\'s monthly run, each source that has an automatic download is retrieved again from its official address and compared with the register.',
           'A system that was not in the source before is recorded as new. A system whose published fields changed is recorded as changed, with the old and the new value. A system that is no longer in its source is kept and marked withdrawn, with the date.',
@@ -488,7 +514,9 @@ export function algorithmRoutes(deps: Deps) {
     const bad = invalid(q);
     if (bad) return { error: c.json({ error: 'invalid', field: bad }, 400) };
     if (!(await hit(db, deps.cfg.hashSecret, 'algo-export', c.get('clientKey'), 30, 10))) return { error: c.json({ error: 'rate_limited' }, 429) };
-    const b = build(q);
+    const v = await registerVisibility(db);
+    const cols = EXPORT_COLUMNS.filter(([f]) => v.shows(f));   // the completeness rule: hidden fields are not exported
+    const b = build(q, undefined, v);
     const raw = (await db.query<any>(`SELECT s.*, ${PUBLIC_COLS}, (SELECT d.id FROM algo_systems d WHERE d.id = s.possible_duplicate_of AND d.hidden_at IS NULL) AS possible_duplicate_of, src.name AS source_name, src.licence AS source_licence_text FROM ${SYS} JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY s.jurisdiction, s.source_id, s.body_norm, lower(s.name_original), s.id`, b.params)).rows.map(withPublicCoding);
     const rows = raw.map(exportRow);
     // Each source's licence, as the Register's Sources page shows it (for the R package's README).
@@ -501,14 +529,14 @@ export function algorithmRoutes(deps: Deps) {
     const link = licenceLink(t.licence);
     if (link) c.header('Link', link);
     cache(c);
-    return { rows, licences, snap, terms: t, q };
+    return { rows, licences, snap, terms: t, q, cols };
   };
   const fileName = (snap: { id: string } | null, ext: string) => `aipolicy-global-algorithm-register-${snap?.id ?? 'export'}.${ext}`;
   app.get('/export.csv', async (c) => {
     const x = await exportData(c);
     if (x.error) return x.error;
-    const lines = [EXPORT_COLUMNS.map(([f]) => csvCell(FIELD_LABELS[f] ?? f)).join(',')];
-    for (const r of x.rows!) lines.push(EXPORT_COLUMNS.map(([f]) => csvCell(r[f])).join(','));
+    const lines = [x.cols!.map(([f]) => csvCell(FIELD_LABELS[f] ?? f)).join(',')];
+    for (const r of x.rows!) lines.push(x.cols!.map(([f]) => csvCell(r[f])).join(','));
     c.header('Content-Type', 'text/csv; charset=utf-8');
     c.header('Content-Disposition', `attachment; filename="${fileName(x.snap!, 'csv')}"`);
     return c.body('\ufeff' + lines.join('\r\n') + '\r\n');
@@ -519,14 +547,14 @@ export function algorithmRoutes(deps: Deps) {
     if (x.error) return x.error;
     c.header('Content-Disposition', `attachment; filename="${fileName(x.snap!, 'json')}"`);
     return c.json({ dataset: 'algorithm-register', exported_at: new Date().toISOString(), snapshot: x.snap?.id ?? null, data_as_of: iso(x.snap?.data_as_of), total: x.rows!.length,
-      licence: x.terms!.licence, citation: x.terms!.citation, source_licences: x.licences, fields: EXPORT_COLUMNS.map(([name]) => ({ name, label: FIELD_LABELS[name] ?? name })),
-      systems: x.rows!.map((r) => Object.fromEntries(EXPORT_COLUMNS.map(([f]) => [f, r[f] ?? null]))) });
+      licence: x.terms!.licence, citation: x.terms!.citation, source_licences: x.licences, fields: x.cols!.map(([name]) => ({ name, label: FIELD_LABELS[name] ?? name })),
+      systems: x.rows!.map((r) => Object.fromEntries(x.cols!.map(([f]) => [f, r[f] ?? null]))) });
   });
   // The same entries for R (owner, 24 Nov 2026): data CSV, labelled base-R load.R, codebook, README, checksums.
   app.get('/export.r.zip', async (c) => {
     const x = await exportData(c);
     if (x.error) return x.error;
-    const head = EXPORT_COLUMNS.map(([f]) => f);
+    const head = x.cols!.map(([f]) => f);
     const pkg = await rPackage({
       dataset: 'algorithm-register', name: await datasetName(db, 'algorithm-register'), version: x.snap?.id ?? null, dataAsOf: iso(x.snap?.data_as_of), generatedAt: new Date(),
       tables: [{ file: 'systems.csv', title: 'Register entries', fields: await fieldsFor(db, 'algorithm-register', 'systems', head, head.map((f) => FIELD_LABELS[f] ?? f)), rows: x.rows!.map((r) => head.map((f) => r[f])) }],

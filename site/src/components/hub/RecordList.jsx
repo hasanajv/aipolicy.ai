@@ -148,7 +148,7 @@ export default function RecordList({ kind, secondary }) {
               <Year label={F.yearPublished} value={f.year_published} onChange={(v) => set({ year_published: v })} />
               <Year label={F.yearInForce} value={f.year_in_force} onChange={(v) => set({ year_in_force: v })} />
               <Pick label={F.theme} value={f.theme} onChange={(v) => set({ theme: v })} options={(meta?.themes ?? []).map((x) => [x.code, x.name])} />
-              <Pick label={F.sector} value={f.sector} onChange={(v) => set({ sector: v })} options={(meta?.sectors ?? []).map((x) => [x.code, x.name])} />
+              {!!meta?.sectors && <Pick label={F.sector} value={f.sector} onChange={(v) => set({ sector: v })} options={meta.sectors.map((x) => [x.code, x.name])} />}
               <Pick label={F.ai} value={f.ai} onChange={(v) => set({ ai: v })} options={Object.entries(T.common.aiRelation)} />
               <Pick label={F.language} value={f.lang} onChange={(v) => set({ lang: v })} options={Object.entries(meta?.languages ?? {})} />
               <Pick label={F.grade} value={f.grade} onChange={(v) => set({ grade: v })} options={Object.entries(meta?.grades ?? {}).map(([k, g]) => [k, `${k} — ${g.label}`])} />

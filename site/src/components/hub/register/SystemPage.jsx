@@ -116,17 +116,17 @@ export default function SystemPage() {
             <p class="hd-note">{P.factsNote}</p>
             <dl class="rp-kv" data-facts>
               <dt>{P.facts.status}</dt><dd>{enumLabel(meta, 'status', status)}{r.src_status ? <span class="rp-links__m"> · {P.statusSource}: “<span lang={r.language || undefined}>{r.src_status}</span>”</span> : null}</dd>
-              <dt>{P.facts.start_date}</dt><dd>{r.start_date ? sourceDate(r.start_date) : <Blank />}</dd>
-              <dt>{P.facts.end_date}</dt><dd>{r.end_date ? sourceDate(r.end_date) : <Blank />}</dd>
-              <dt>{P.facts.developer}</dt><dd>{r.developer ? <>{r.developer}{!isBlank(r.developer_type) && <span class="rp-links__m"> · {enumLabel(meta, 'developer_type', r.developer_type)}</span>}</> : !isBlank(r.developer_type) ? enumLabel(meta, 'developer_type', r.developer_type) : <Blank />}</dd>
-              <dt>{P.facts.src_category}</dt><dd>{text('src_category', true)}</dd>
-              <dt>{P.facts.src_risk_label}</dt><dd>{r.src_risk_label ? <><span lang={r.language || undefined}>{r.src_risk_label}</span><span class="rp-links__m"> · {P.riskNote}</span></> : <Blank />}</dd>
-              <dt>{P.facts.impact_assessment}</dt><dd>{yn('impact_assessment')}</dd>
-              <dt>{P.facts.impact_assessment_detail}</dt><dd>{text('impact_assessment_detail', true)}</dd>
-              <dt>{P.facts.personal_data}</dt><dd>{yn('personal_data')}</dd>
-              <dt>{P.facts.human_oversight_original}</dt><dd>{text('human_oversight_original', true)}</dd>
-              <dt>{P.facts.legal_basis_original}</dt><dd>{text('legal_basis_original', true)}</dd>
-              <dt>{P.facts.contact_original}</dt><dd>{text('contact_original', false)}</dd>
+              {'start_date' in r && <><dt>{P.facts.start_date}</dt><dd>{r.start_date ? sourceDate(r.start_date) : <Blank />}</dd></>}
+              {'end_date' in r && <><dt>{P.facts.end_date}</dt><dd>{r.end_date ? sourceDate(r.end_date) : <Blank />}</dd></>}
+              {('developer' in r || 'developer_type' in r) && <><dt>{P.facts.developer}</dt><dd>{r.developer ? <>{r.developer}{!isBlank(r.developer_type) && <span class="rp-links__m"> · {enumLabel(meta, 'developer_type', r.developer_type)}</span>}</> : !isBlank(r.developer_type) ? enumLabel(meta, 'developer_type', r.developer_type) : <Blank />}</dd></>}
+              {'src_category' in r && <><dt>{P.facts.src_category}</dt><dd>{text('src_category', true)}</dd></>}
+              {'src_risk_label' in r && <><dt>{P.facts.src_risk_label}</dt><dd>{r.src_risk_label ? <><span lang={r.language || undefined}>{r.src_risk_label}</span><span class="rp-links__m"> · {P.riskNote}</span></> : <Blank />}</dd></>}
+              {'impact_assessment' in r && <><dt>{P.facts.impact_assessment}</dt><dd>{yn('impact_assessment')}</dd></>}
+              {'impact_assessment_detail' in r && <><dt>{P.facts.impact_assessment_detail}</dt><dd>{text('impact_assessment_detail', true)}</dd></>}
+              {'personal_data' in r && <><dt>{P.facts.personal_data}</dt><dd>{yn('personal_data')}</dd></>}
+              {'human_oversight_original' in r && <><dt>{P.facts.human_oversight_original}</dt><dd>{text('human_oversight_original', true)}</dd></>}
+              {'legal_basis_original' in r && <><dt>{P.facts.legal_basis_original}</dt><dd>{text('legal_basis_original', true)}</dd></>}
+              {'contact_original' in r && <><dt>{P.facts.contact_original}</dt><dd>{text('contact_original', false)}</dd></>}
               {r.public_body_type && <><dt>{P.facts.public_body_type}</dt><dd>{enumLabel(meta, 'public_body_type', r.public_body_type)}</dd></>}
               {r.notes && <><dt>{P.facts.notes}</dt><dd>{r.notes}</dd></>}
             </dl>
@@ -137,7 +137,7 @@ export default function SystemPage() {
             <p class="hd-note">{P.derivedNote} <a href={`${AR}/methodology/#derived`}>{U.nav.methodology} →</a></p>
             <div class="hd-scroll"><table class="hd-grid ar-grid--wrap" data-derived>
               <thead><tr><th scope="col">{P.classCol}</th><th scope="col">{P.codeCol}</th><th scope="col">{P.basisCol}</th></tr></thead>
-              <tbody>{DERIVED.map(([k, b]) => {
+              <tbody>{DERIVED.filter(([k]) => k in r).map(([k, b]) => {   // a field the completeness rule hides is not in the answer
                 // With the provenance switch on, the API gives the code and basis in force (a person's current confirmation wins).
                 const pv = RP.approved && Array.isArray(r.coding_provenance) ? r.coding_provenance.find((x) => x.field === k) : null;
                 // Since 24 Nov 2026 a keyword-rule code of policy area, function or role is not public until a person checks it: code null, basis not_checked.

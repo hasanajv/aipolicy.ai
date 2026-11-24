@@ -208,11 +208,12 @@ export default function RegisterDashboard({ app = false }) {
           <p class="hd-note">{D.areaNote}</p>
           <ArState s={s}>{d && <Breakdown items={d.by_policy_area} field="policy_area" meta={meta} total={N} color={TEAL} filter="policy_area" kind={kq} basis />}</ArState>
         </section>
-        <section class="hd-panel" aria-labelledby="ar-fn">
+        {/* Left out while the completeness rule hides the function (the API then sends no by_function). */}
+        {(!d || d.by_function) && <section class="hd-panel" aria-labelledby="ar-fn">
           <h2 class="hd-h" id="ar-fn">{D.functionTitle}</h2>
           <p class="hd-note">{D.functionNote}</p>
           <ArState s={s}>{d && <Breakdown items={d.by_function} field="function" meta={meta} total={N} color={TEAL} filter="function" kind={kq} />}</ArState>
-        </section>
+        </section>}
       </div>
 
       <div class="hd-row ar-row--3">
@@ -233,11 +234,11 @@ export default function RegisterDashboard({ app = false }) {
       </div>
 
       <div class="hd-row hd-row--32">
-        <section class="hd-panel" aria-labelledby="ar-year">
+        {(!d || d.by_year) && <section class="hd-panel" aria-labelledby="ar-year">
           <h2 class="hd-h" id="ar-year">{D.yearTitle}</h2>
           <p class="hd-note">{D.yearNote}</p>
           <ArState s={s}>{d && <YearChart data={years} undated={undated} future={future} />}</ArState>
-        </section>
+        </section>}
         <section class="hd-panel" aria-labelledby="ar-trans">
           <h2 class="hd-h" id="ar-trans">{D.transTitle}</h2>
           <p class="hd-note">{D.transNote}</p>

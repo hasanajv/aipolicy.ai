@@ -135,7 +135,8 @@ function Institution() {
             {i.mandate && <><dt>{T.profile.mandate}</dt><dd>{i.mandate}</dd></>}
             {i.legal_basis && <><dt>{T.institutions.legalBasis}</dt><dd>{i.legal_basis}</dd></>}
             {i.responsibilities && <><dt>{T.record.facts.responsibilities}</dt><dd>{i.responsibilities}</dd></>}
-            <dt>{T.profile.powers}</dt><dd>{C.yesNo[i.supervisory_powers]}</dd><dt>{T.profile.enforcementPowers}</dt><dd>{C.yesNo[i.enforcement_powers]}{i.powers_note ? ` — ${i.powers_note}` : ''}</dd>
+            {/* Powers the completeness rule hides (still "unknown" for nearly every institution) are not in the answer. */}
+            {'supervisory_powers' in i && <><dt>{T.profile.powers}</dt><dd>{C.yesNo[i.supervisory_powers]}</dd></>}{'enforcement_powers' in i && <><dt>{T.profile.enforcementPowers}</dt><dd>{C.yesNo[i.enforcement_powers]}{i.powers_note ? ` — ${i.powers_note}` : ''}</dd></>}
             {i.established_on && <><dt>{T.institutions.established}</dt><dd>{fmtDate(i.established_on)}</dd></>}
             {i.website && <><dt>{T.profile.website}</dt><dd><Ext href={i.website}>{i.website}</Ext></dd></>}
             <dt>{C.lastVerified}</dt><dd>{fmtDate(i.last_verified_at) || '—'}</dd>
@@ -185,6 +186,8 @@ function International() {
 function Sectors() {
   const s = useApi('/sectors');
   const S = T.sectors;
+  // No sector while the completeness rule hides sectors (the API answers an empty list): the existing "not available" line.
+  if (s.data && !s.data.items.length) return <p class="hb-empty">{S.notFound}</p>;
   return <State s={s}>{s.data && <div class="hb-grid hb-grid--3">{s.data.items.map((x) => <a class="hb-tile" href={`${HUB}/sector/?code=${x.code}`}><span style="font-weight:700;font-size:15px;color:#161A22">{x.name}</span><span>{fill(S.records, { n: x.records })} · {fill(S.countries, { n: x.countries })} · {fill(S.developments, { n: x.developments })}</span></a>)}</div>}</State>;
 }
 function Sector() {
