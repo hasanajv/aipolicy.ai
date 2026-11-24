@@ -1,0 +1,134 @@
+// The repository seeds reproduce the audited data of 24 November 2026 on an EMPTY database (reports/
+// SOURCE-AUDIT-LAW-2026-11-24.md with its two repairs, SOURCE-AUDIT-INCIDENTS-OBSERVATORIES-2026-11-24.md,
+// SOURCE-AUDIT-REGISTER-SOURCES-2026-11-24.md). The expected counts and values are those of the audited database copies
+// (and of the integrated copy built from them): a fresh import must give production exactly the audited data.
+//
+// Law & Standards: the seed rows carry every source and quoted passage of a repaired row ("evidence"), the Hub values the
+// snapshot columns cannot express ("hub"), the key a corrected title was first imported under ("key") and institution
+// details ("institution_details"); the hold list holds exactly the items held in the audited copy.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, it, expect, beforeAll } from 'vitest';
+import { setup } from './helpers.js';
+import { importSnapshot } from '../src/intel/snapshot.js';
+import { importVerification } from '../src/intel/verify-export.js';
+import { publishSnapshot, sourceAuditHolds } from '../src/intel/snapshot-publish.js';
+import { importSnapshot as importIncidents } from '../src/incidents/import.js';
+import { importSnapshot as importRegister } from '../src/algorithms/import.js';
+import { runSourcesSync } from '../src/jobs/sources-sync.js';
+
+const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'snapshot-2026-11');
+type Ctx = Awaited<ReturnType<typeof setup>>;
+const n = async (ctx: Ctx, sql: string, p: unknown[] = []) => (await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${sql}`, p)).rows[0]!.n;
+
+describe('Law & Standards: a fresh import and publication of the seed gives the audited set', () => {
+  let ctx: Ctx;
+  let unmatched: string[];
+  beforeAll(async () => {
+    ctx = await setup();
+    await importSnapshot(ctx.db, DIR);
+    unmatched = (await importVerification(ctx.db)).unmatched;
+    await publishSnapshot(ctx.db);
+  }, 300_000);
+  const rec = async (key: string) => (await ctx.db.query<any>(`SELECT p.status AS proposal, r.* FROM intel_proposals p LEFT JOIN intel_records r ON r.id::text = p.target_id::text
+    WHERE p.extras->'snapshot'->>'key' = $1`, [key])).rows[0];
+  const evidence = async (id: string) => (await ctx.db.query<{ url: string; quote: string | null }>(`SELECT url, quote FROM intel_evidence WHERE record_id = $1`, [id])).rows;
+
+  it('publishes 291 records and 143 institutions; 98 records and 6 institutions wait for an editor', async () => {
+    expect(await n(ctx, `intel_records WHERE state = 'published'`)).toBe(291);
+    expect(await n(ctx, `intel_institutions WHERE state = 'published'`)).toBe(143);
+    expect(await n(ctx, `intel_proposals WHERE status = 'pending' AND target_type = 'record'`)).toBe(98);
+    expect(await n(ctx, `intel_proposals WHERE status = 'pending' AND target_type = 'institution'`)).toBe(6);
+    // every key the stored source checks and the hold list use is a key of the import (corrected titles keep theirs)
+    expect(unmatched).toEqual([]);
+    const keys = new Set((await ctx.db.query<{ k: string }>(`SELECT extras->'snapshot'->>'key' AS k FROM intel_proposals`)).rows.map((r) => r.k));
+    for (const k of sourceAuditHolds().keys()) expect(keys.has(k)).toBe(true);
+    expect(sourceAuditHolds().size).toBe(98);
+  });
+
+  it('releases the rows the old two-link seed kept back, with all their sources and quoted passages', async () => {
+    const sv = await rec('2026-11/instrument/SV//law-for-the-promotion-of-artificial-intelligence-and-technologies-legislative-decree-234');
+    expect(sv).toMatchObject({ proposal: 'approved', state: 'published', status: 'in_force', adopted_on: '2025-02-26', in_force_on: '2025-03' });
+    // three sources (the decree, the ANIA regulation that dates it, a law-firm note): more than the old seed could carry
+    const svEv = await evidence(sv.id);
+    expect(svEv).toHaveLength(3);
+    expect(svEv.filter((e) => /^https:\/\/www\.jurisprudencia\.gob\.sv\//.test(e.url))).toHaveLength(2);
+    const kigali = await rec('2026-11/international/africa_declaration_ai_2025');
+    expect(kigali).toMatchObject({ state: 'published', adopted_on: '2025-04-04', official_url: 'https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf' });
+    expect((await evidence(kigali.id)).filter((e) => e.quote).length).toBe(9);
+    for (const k of ['2026-11/international/reaim_2026_a_coruna', '2026-11/international/reaim_call_to_action_2023', '2026-11/international/santiago_declaration_2023',
+      '2026-11/instrument/US/california/california-ai-transparency-act-sb-942-as-amended-by-ab-853', '2026-11/international/china_global_ai_governance_action_plan',
+      '2026-11/international/global_digital_compact', '2026-11/international/delhi_ai_impact_declaration',
+      '2026-11/instrument/KR//framework-act-on-the-development-of-artificial-intelligence-and-establishment-of-a-foundation-for-trust-ai-basic-act']) expect((await rec(k)).state).toBe('published');
+    expect((await rec('2026-11/international/reaim_2026_a_coruna')).adopted_on).toBe('2026-02');
+    // no evidence row of a published record rests on Wikipedia, a sponsored page or the unreadable aggregator
+    expect(await n(ctx, `intel_evidence e JOIN intel_records r ON r.id = e.record_id WHERE r.state = 'published' AND e.url ~ '(wikipedia\\.org|sponsored-content|regulations\\.ai)'`)).toBe(0);
+  });
+
+  it('carries the Hub values and keys the snapshot columns cannot express', async () => {
+    const uk = await rec('2026-11/instrument/GB//regulating-for-growth-bill-regulatory-sandbox-powers');
+    expect(uk).toMatchObject({ status: 'announced', announced_on: '2026-05-13', official_url: 'https://www.gov.uk/government/speeches/the-kings-speech-2026' });
+    // a corrected title keeps the key it was imported, verified and audited under
+    const dz = await rec('2026-11/instrument/DZ//national-artificial-intelligence-strategy-2025-2030');
+    expect(dz).toMatchObject({ title: 'National Artificial Intelligence Strategy (draft)', status: 'in_preparation', announced_on: '2026-05-25', official_url: null, state: 'published' });
+    const au = await rec('2026-11/instrument/AU//criminal-code-amendment-deepfake-sexual-material-act-2024');
+    expect(au).toMatchObject({ adopted_on: '2024-09-02', in_force_on: '2024-09-03' });
+    const inesia = (await ctx.db.query<any>(`SELECT original_name, state FROM intel_institutions WHERE country = 'FR' AND name = 'INESIA'`)).rows[0];
+    expect(inesia).toEqual({ original_name: "Institut national pour l'évaluation et la sécurité de l'intelligence artificielle", state: 'published' });
+  });
+
+  it('keeps the held items held', async () => {
+    for (const k of ['2026-11/instrument/RW//africa-declaration-on-artificial-intelligence', '2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act-house-substitute-bill',
+      '2026-11/instrument/AE//federal-law-on-smart-health-applications-and-ai-in-the-health-sector', '2026-11/instrument/OM//royal-decree-50-2026-establishing-a-special-zone-for-artificial-intelligence-in-muscat'])
+      expect(await rec(k)).toMatchObject({ proposal: 'pending', id: null });
+  });
+});
+
+describe('Incident Map: a fresh preview import of the seed gives the audited set', () => {
+  let ctx: Ctx;
+  beforeAll(async () => {
+    ctx = await setup();
+    await importIncidents(ctx.db, { publish: 'preview', env: { NODE_ENV: 'development' } as NodeJS.ProcessEnv });
+  }, 300_000);
+
+  it('publishes 183 cases; the case the audit sent back and the held case stay in review', async () => {
+    expect(await n(ctx, `im_cases WHERE state = 'published'`)).toBe(183);
+    expect(await n(ctx, `im_cases WHERE state = 'in_review'`)).toBe(2);
+    const raine = (await ctx.db.query<any>(`SELECT state, hold_reason FROM im_cases WHERE key = 'us-raine-v-openai-chatgpt-wrongful-death'`)).rows[0];
+    expect(raine.state).toBe('in_review');
+    expect(raine.hold_reason).toMatch(/^Source audit 24 Nov 2026/);
+  });
+
+  it('cites the moved official addresses', async () => {
+    const urls = (await ctx.db.query<{ url: string }>(`SELECT s.url FROM im_sources s JOIN im_cases c ON c.id = s.case_id WHERE c.key = 'gb-bridges-south-wales-police-facial-recognition'`)).rows.map((r) => r.url);
+    expect(urls).toContain('https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058');
+    expect(await n(ctx, `im_sources WHERE url ~ '(bailii\\.org|sfcityattorney\\.org|lancaster\\.crimewatchpa\\.com)'`)).toBe(0);
+  });
+});
+
+describe('Algorithm Register and source registry: a fresh import of the seed gives the audited set', () => {
+  let ctx: Ctx;
+  beforeAll(async () => {
+    ctx = await setup();
+    await importRegister(ctx.db, { by: 'test' });
+    await runSourcesSync(ctx.db, 'test');
+  }, 600_000);
+
+  it('stores the 21 coded-field corrections as proposals, withheld publicly, never as a person\'s confirmation', async () => {
+    expect(await n(ctx, 'algo_systems')).toBe(9821);
+    expect(await n(ctx, 'algo_coding_proposals WHERE closed_at IS NULL')).toBe(21);
+    expect(await n(ctx, 'algo_coding_confirmations')).toBe(0);
+    const p = (await ctx.db.query<any>(`SELECT code FROM algo_coding_proposals WHERE system_id = 'AR-917E78F2A5' AND field = 'automation_level'`)).rows[0];
+    expect(p.code).toBe('no_decision_about_individuals');
+    const pub = (await ctx.db.query<any>(`SELECT automation_level, automation_basis FROM algo_public_coding WHERE system_id = 'AR-917E78F2A5'`)).rows[0];
+    expect(pub).toEqual({ automation_level: null, automation_basis: 'not_checked' });
+  });
+
+  it('classes the listed-but-not-taken-in sources by their publisher', async () => {
+    const row = async (id: string) => (await ctx.db.query<any>(`SELECT category, official, authority_tier, trusted FROM src_sources WHERE id = $1`, [id])).rows[0];
+    expect(await row('x-onconcourse-demos')).toEqual({ category: 'other', official: false, authority_tier: 4, trusted: false });
+    expect(await row('es-eticas-oasi')).toEqual({ category: 'civil_society', official: false, authority_tier: 3, trusted: true });
+    expect(await row('oecd-opsi-case-study-library')).toEqual({ category: 'igo', official: false, authority_tier: 2, trusted: true });
+    expect(await n(ctx, `src_sources WHERE authority_basis = 'audit: register-source-classes.ts (2026-11-24)'`)).toBe(37);
+  });
+});

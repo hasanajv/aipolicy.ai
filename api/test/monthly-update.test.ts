@@ -133,7 +133,6 @@ describe('Run monthly update', () => {
 
     // The report: per dataset, in plain English, with links into the review lists.
     const report = run.report;
-    if (process.env.MU_DEBUG) process.stderr.write(JSON.stringify({ steps: steps.map((s) => [s.key, s.status, (s.result as any).summary]), text: report.text }, null, 1) + '\n');
     expect(report.published_by_this_run).toBe(0);
     expect(report.datasets.map((d: any) => d.id).sort()).toEqual(['accountability', 'algorithm-register', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments',
       'incident-map', 'law-and-standards', 'procurement', 'standards-implementation']);
