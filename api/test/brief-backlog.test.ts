@@ -35,7 +35,8 @@ beforeAll(async () => {
   await db.query(`INSERT INTO algo_snapshots (id, kind, data_as_of) VALUES ('s1','baseline', now())`);
   await db.query(`INSERT INTO algo_sources (id, name, kind, url, ingested, refresh_mode) VALUES ('nl-reg','Sample register','official_register','https://register.example.org',true,'automatic')`);
   await db.query(`INSERT INTO algo_systems (id, kind, source_id, source_record_id, entry_url, retrieved_at, jurisdiction, level, public_body, name_original, first_seen, last_seen, content_hash)
-    VALUES ('AR-1','system','nl-reg','AR-1','https://register.example.org/e#AR-1', now(),'NL','national','Body','System','s1','s1','h1')`);
+    VALUES ('AR-1','system','nl-reg','AR-1','https://register.example.org/e#AR-1', now(),'NL','national','Body','System','s1','s1','h1'),
+           ('AR-00A1B2','system','nl-reg','AR-00A1B2','https://register.example.org/e#AR-00A1B2', now(),'NL','national','Body','Second system','s1','s1','h3')`);
   editor = await staffCaller(ctx, 'editor', 'Test editor');
   admin = await staffCaller(ctx, 'admin', 'Test administrator');
 });
@@ -77,8 +78,12 @@ describe('M2.5 brief legal status', () => {
     expect((await ctx.db.query<any>(`SELECT basis FROM intel_legal_status_brief WHERE record_id = $1`, [ids.adoptedPast])).rows[0].basis).toBe('person');
   });
 
-  it('the public record has no brief status and no dimensions until the switches are on; then codes only', async () => {
+  it('the switches are on (owner approval 24 Nov 2026, migration 200); off: no brief status and no dimensions; on: codes only', async () => {
     await syncVerification(ctx.db, 'test');
+    expect((await ctx.db.query<any>(`SELECT key, value, updated_by FROM cfg_values WHERE key IN ('publication.legal_status_brief_public','publication.public_verification_dimensions','publication.incident_brief_fields_public','publication.register_provenance_public') ORDER BY key`)).rows
+      .map((r: any) => [r.value, r.updated_by])).toEqual([[true, 'migration 200'], [true, 'migration 200'], [true, 'migration 200'], [true, 'migration 200']]);
+    await setSetting(ctx.db, 'publication.legal_status_brief_public', false, actor, 'test');
+    await setSetting(ctx.db, 'publication.public_verification_dimensions', false, actor, 'test');
     const off = await json(ctx.app.request(`/v1/intel/records/${ids.inforce}`));
     expect(off.status).toBe(200);
     expect(off.data.legal_status_brief).toBeUndefined();
@@ -110,6 +115,7 @@ describe('M2.2 Incident Map brief fields', () => {
   });
 
   it('public case and CSV unchanged while the switch is off; additive (columns at the end) when on', async () => {
+    await setSetting(ctx.db, 'publication.incident_brief_fields_public', false, actor, 'test');
     const off = await json(ctx.app.request('/v1/incidents/cases/IM-ABC123'));
     expect(off.status).toBe(200);
     expect(off.data.brief).toBeUndefined();
@@ -139,6 +145,15 @@ describe('M2.10 Register provenance values', () => {
     expect((await ctx.db.query<any>(`SELECT * FROM algo_systems WHERE id = 'AR-1'`)).rows[0]).toEqual(before);   // entry not edited
     const p = await json(editor('GET', '/intel/register-coding/AR-1'));
     expect(p.data.fields.find((f: any) => f.field === 'technology')).toMatchObject({ code: 'rule_based', basis: 'human_confirmed', stored_basis: 'not_coded', confirmation_stale: false });
+    // public (owner approval 24 Nov 2026, switch on by migration 200): field, code and basis only — never who confirmed it or the note
+    expect((await editor('POST', '/intel/register-coding/AR-00A1B2/confirm', { field: 'technology', code: 'rule_based', note: 'The source describes fixed rules.' })).status).toBe(200);
+    const pub = await json(ctx.app.request('/v1/algorithms/systems/AR-00A1B2'));
+    expect(pub.status).toBe(200);
+    expect(pub.data.coding_provenance.find((f: any) => f.field === 'technology')).toEqual({ field: 'technology', code: 'rule_based', basis: 'human_confirmed' });
+    expect(JSON.stringify(pub.data.coding_provenance)).not.toMatch(/Test editor|fixed rules/);
+    await setSetting(ctx.db, 'publication.register_provenance_public', false, actor, 'test');
+    expect((await json(ctx.app.request('/v1/algorithms/systems/AR-00A1B2'))).data.coding_provenance).toBeUndefined();
+    await setSetting(ctx.db, 'publication.register_provenance_public', true, actor, 'test');
     await ctx.db.query(`UPDATE algo_systems SET content_hash = 'h2' WHERE id = 'AR-1'`);
     const s = await json(editor('GET', '/intel/register-coding/AR-1'));
     expect(s.data.fields.find((f: any) => f.field === 'technology')).toMatchObject({ basis: 'not_coded', confirmation_stale: true });

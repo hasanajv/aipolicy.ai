@@ -112,7 +112,7 @@ unchanged; every reconciliation check passed.
 
 ## Not done yet
 
-* Public display of the dimensions (M1.10): backend and hidden components built (below); wording for the owner's approval.
+* Public display of the dimensions (M1.10): **on since 24 Nov 2026** (owner approval pack A5.1; labels approved, switch on by migration 200; Changelog v1.14.4).
 * The sealed `registry_verification` table for the Bias Registry's internal report coding (report-level, confidential;
   not one of the four public datasets) is not built.
 * `next_review_at` / `last_checked_at` per Incident Map case come with M2.1; the link check has not run yet, so all

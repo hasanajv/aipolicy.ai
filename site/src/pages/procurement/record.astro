@@ -3,7 +3,9 @@
 import Shell from '../../components/observatory/ProcurementShell.astro';
 import RecordPage from '../../components/observatory/ProcurementRecord.jsx';
 import T from '../../content/procurement.json';
+import CorrectionRoute from '../../components/CorrectionRoute.astro';   // correction route of a record page (owner approval of 24 Nov 2026, A4.1)
 ---
 <Shell title={T.record.title} lede={T.record.lede} section="record" noindex>
   <RecordPage client:load />
+  <CorrectionRoute dataset="procurement" />
 </Shell>

@@ -250,7 +250,7 @@
      "date": "2025"
     },
     {
-     "url": "https://cabinet.gov.mn/en/?p=10843",
+     "url": "https://cabinet.gov.mn/en/10843.html",
      "title": "Cabinet news on the National AI and Big Data Strategy",
      "publisher": "Government of Mongolia",
      "date": "2025"
@@ -2313,7 +2313,7 @@
     "data_governance_privacy"
    ],
    "summary": "Mongolia's first national AI and big data strategy, with 66 government-led projects over five years; ministers were instructed to reflect it in the 2026-2030 Five-Year Development Plan.",
-   "official_url": "https://cabinet.gov.mn/en/?p=10843",
+   "official_url": "https://cabinet.gov.mn/en/10843.html",
    "secondary_url": "https://www.undp.org/mongolia/press-releases/ministry-digital-development-innovation-and-communications-and-undp-partner-advance-mongolias-artificial-intelligence",
    "notes": "[V:search] Exact adoption date and approving body not verified."
   },
@@ -3410,7 +3410,7 @@
     "human_oversight"
    ],
    "summary": "Eight voluntary principles for safe, secure and reliable AI design and use, which underpin later guidance and the government AI policy.",
-   "official_url": "https://www.industry.gov.au/publications/australias-artificial-intelligence-ethics-principles",
+   "official_url": "https://www.industry.gov.au/publications/australias-ai-ethics-principles",
    "secondary_url": "",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
   },

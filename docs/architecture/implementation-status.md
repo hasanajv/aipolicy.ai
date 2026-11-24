@@ -32,21 +32,21 @@ Legend: **done** = built and tested; **partly** = what does not need the owner i
 | M1.7 Canonical entities | done | — |
 | M1.8 Documents, passages, claims | done | — |
 | M1.9 Verification dimensions (admin) | done | — |
-| M1.10 Public verification display | **partly (23 Nov)**: API field (codes only) behind `publication.public_verification_dimensions` (off), components on the record and case pages hidden, DRAFT labels | owner: approve labels [COPY], then switch on + Changelog |
+| M1.10 Public verification display | **done (24 Nov)**: labels approved (pack A5.1), `publication.public_verification_dimensions` on (migration 200), shown on Law & Standards record and Incident Map case pages; Changelog v1.14.4 | — |
 | M1.11 Versions and publication states | done | — |
 | M1.12 Unified review tasks | done | — |
 | M1.13 Tamper-evident audit log | done | — |
 | M1.14 Shared validation library | done | — |
 | M2.1 Incident Map record-keeping, first link check | done | first live link check runs with the first monthly check on the server |
-| M2.2 Incident Map brief fields | **partly (23 Nov)**: migration 191, editor, additive API object and CSV/Excel columns at the end behind `publication.incident_brief_fields_public` (off), DRAFT labels | owner: field labels on the case page and methodology [COPY] |
+| M2.2 Incident Map brief fields | **done (24 Nov)**: labels approved (A5.1), switch on (migration 200): case page and the eight CSV/Excel columns; Changelog v1.14.4 | — |
 | M2.3 Discovery and duplicates | done | — |
 | M2.4 AI-assisted incident drafts | waits on owner | "switch AI on"; task name reserved in the AI registry |
-| M2.5 Law DB brief legal status | **partly (23 Nov)**: migration 190, derivation job, 65 ambiguous published records → review tasks on the copy, mapping screen; API field behind `publication.legal_status_brief_public` (off), DRAFT labels | owner: status labels [COPY]; editors: map the 65 |
+| M2.5 Law DB brief legal status | **done (24 Nov)**: labels approved (A5.1), switch on (migration 200); the 65 ambiguous records show "awaiting review" | editors: map the 65 |
 | M2.6 Primary-source review | done | editors' time (0 / 366 reviewed) |
 | M2.7 Change monitoring | done | owner: EUR-Lex / Congress free accounts |
 | M2.8 Canonical Register systems | done (admin) | owner: public linked-entries wording [COPY] |
 | M2.9 Register new adapters | **partly (23 Nov)**: 10 adapters (7 French, Swiss, Basque, Chilean) built and proven equal to the baseline (486 / 486 entries) on the baseline's files, switched off; `npm run register:compare-adapter` | engineer on the real server: live comparison, then switch on (sandbox has no public DNS) |
-| M2.10 Register provenance values | **partly (23 Nov)**: six-value CHECK (validated), confirmations by a person, view `algo_coding_provenance`; no AI suggestion made | AI suggestions wait for "switch AI on"; provenance labels [COPY] |
+| M2.10 Register provenance values | **done (24 Nov)** for what needs no AI: labels approved (A5.1), public `coding_provenance` on `/v1/algorithms/systems/:id` behind `publication.register_provenance_public` (on, migration 200), entry page shows the basis in force | AI suggestions wait for "switch AI on" |
 | M2.11 Bias Registry spam and triage aids | waits on owner | Turnstile account, captcha choice and privacy text [COPY] |
 | M2.12 One search index | done | — |
 | M3.0 Observatory scaffold | done | — |
@@ -61,7 +61,7 @@ Legend: **done** = built and tested; **partly** = what does not need the owner i
 | M4.7 AI task registry and limits | **done (23 Nov)**: migration 192, per-task model/limits, `ai_operations`, admin AI tasks page; AI paused; master ceilings unchanged (the monthly ceiling already existed) | — |
 | M4.8–M4.11 Change detection, dedup, discovery, coverage | done | — |
 | M5.1 Relationships | done | AI-suggested relationships wait for AI |
-| M5.2–M5.6 Relationship explorer, profiles, comparisons, time series | partly (deterministic parts built as unlisted drafts) | owner: wording and listing [COPY] |
+| M5.2–M5.6 Relationship explorer, profiles, comparisons, time series | **done, listed (24 Nov)**: wording approved (A1.1–A1.3), banner removed, list pages indexed and in the sitemap, linked from Coverage and the Hub entrance, related records on record pages; Changelog v1.14.0 | — |
 | M5.7 Search v2 | **partly (23 Nov)**: synonyms table (approved-only, 7 proposed seeds), cross-dataset facets by year and type (additive API) | reader saved searches and any visible facet/synonym wording on `/search/` [COPY] |
 | M5.8 Ask aipolicy v2 | waits on owner | AI on + [OWNER][COPY] |
 | M5.9 Alerts | waits on owner | [OWNER][COPY] |
@@ -69,12 +69,12 @@ Legend: **done** = built and tested; **partly** = what does not need the owner i
 | M7.1 Lab lifecycle | done | owner signs each study |
 | M7.2 / M7.3 Research exports, outputs to Research | done | — |
 | M7.4 Advisory lifecycle | done | — |
-| M7.5 Corrections and organisation responses | in progress (another engineer, migration 185) | — |
-| M7.6 News: dataset updates | in progress (another engineer, migration 186) | — |
+| M7.5 Corrections and organisation responses | **done, listed (24 Nov)**: policy and wording approved (A4.1), migration 201 (answer due dates, second person for high-impact entries, one appeal, identity check), form in the footer, every record page and article links form and history; Changelog v1.14.1 | answer e-mails wait for C1 |
+| M7.6 News: dataset updates | done (migration 186); article pages link their correction history since 24 Nov | — |
 | M7.7 Weekly: dataset sections | in progress (another engineer, migration 187) | — |
 | M8.1 / M8.2 Production first day, staging | waits on owner | hosting, Supabase, domain, mail provider |
 | M8.3 Logs, `/v1/ready`, uptime | done | owner: uptime-monitor account |
-| M8.4 Public API, OpenAPI, keys | done | `/api-docs/` wording [COPY] |
+| M8.4 Public API, OpenAPI, keys | done; `/api-docs/` wording approved (A2.1), banner removed, OpenAPI 1.3.0 `x-wording: approved` | listing (footer, Methodology, sitemap) waits for the info@aipolicy.ai mailbox (B11/C1): `api-docs.json` `listing.listed` |
 | M8.5 Downloads per dataset | partly (dictionaries, snapshot manifests) | owner: licence and citation texts; download pages [COPY] |
 | M8.6 Explore menu | done | — |
 | M8.7 Home page indicators | waits on owner | [COPY][OWNER] |

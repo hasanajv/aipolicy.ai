@@ -6,7 +6,11 @@
  */
 import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
+import apiDocs from '../content/api-docs.json';
 const f = nav.footer;
+// A link with "when" appears only once its condition holds: "apiDocsListed" — the Public API page is listed only once
+// info@aipolicy.ai works (owner decision B11, 24 Nov 2026; content/api-docs.json listing.listed).
+const shown = (l: { when?: string }) => !l.when || (l.when === 'apiDocsListed' && apiDocs.listing?.listed === true);
 const colTitle = 'font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;';
 const hasStatus = Astro.slots.has('status');
 ---
@@ -22,7 +26,7 @@ const hasStatus = Astro.slots.has('status');
         <div>
           <div style={colTitle}>{col.title}</div>
           <div style="display:flex; flex-direction:column; gap:0;">
-            {col.links.map((l) => (
+            {col.links.filter(shown).map((l) => (
               <a href={l.href} class="footer-link" style="font-size:13px; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease; padding-block:3.5px; align-self:flex-start;">{l.label}</a>
             ))}
           </div>

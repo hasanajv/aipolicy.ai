@@ -3,7 +3,9 @@
 import Shell from '../../components/observatory/StandardsShell.astro';
 import RecordPage from '../../components/observatory/StandardsRecord.jsx';
 import T from '../../content/standards-implementation.json';
+import CorrectionRoute from '../../components/CorrectionRoute.astro';   // correction route of a record page (owner approval of 24 Nov 2026, A4.1)
 ---
 <Shell title={T.record.title} lede={T.record.lede} section="record" noindex>
   <RecordPage client:load />
+  <CorrectionRoute dataset="standards-implementation" />
 </Shell>

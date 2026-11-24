@@ -11,7 +11,7 @@ import { audit, type AdminEnv } from './auth.js';
 import { can, type Capability } from './permissions.js';
 import { areaOf, organisationsNamed, resolveSubject, CORRECTABLE_DATASETS } from '../modules/corrections/subjects.js';
 import {
-  CorrectionError, createEntry, createRequest, decideRequest, deleteDraftEntry, draftResponse, ENTRY_KINDS, publishEntry, publishResponse, REQUEST_KINDS, STATUS_LABELS,
+  appealRequest, CorrectionError, createEntry, createRequest, decideRequest, deleteDraftEntry, draftResponse, ENTRY_KINDS, publishEntry, publishResponse, REQUEST_KINDS, STATUS_LABELS,
   updateDraftEntry, withdrawEntry, withdrawResponse,
 } from '../modules/corrections/store.js';
 
@@ -52,10 +52,10 @@ export function correctionsAdmin(deps: Deps) {
     const q = c.req.query();
     const ds = visible(c).filter((d) => !q.dataset || d === q.dataset);
     const status = q.status ?? 'open';
-    const rows = (await db.query<any>(`SELECT id, kind, dataset, subject_type, subject_id, subject_title, status, organisation, origin, consent_publish, assignee, created_at, decided_at, decided_by
+    const rows = (await db.query<any>(`SELECT id, kind, dataset, subject_type, subject_id, subject_title, status, organisation, origin, consent_publish, assignee, created_at, decided_at, decided_by, answer_due_on, appeal_requested_at
       FROM corr_requests WHERE dataset = ANY($1::text[]) AND ($2 = 'all' OR ($2 = 'open' AND status IN ('received','in_review','needs_information')) OR status = $2) AND ($3::text IS NULL OR kind = $3)
       ORDER BY created_at DESC LIMIT 500`, [ds, status, q.kind ?? null])).rows;
-    return c.json({ items: rows.map((r) => ({ ...r, created_at: iso(r.created_at), decided_at: iso(r.decided_at), status_label: STATUS_LABELS[r.status] })) });
+    return c.json({ items: rows.map((r) => ({ ...r, created_at: iso(r.created_at), decided_at: iso(r.decided_at), answer_due_on: day(r.answer_due_on), appeal_requested_at: iso(r.appeal_requested_at), status_label: STATUS_LABELS[r.status] })) });
   });
 
   // A request received another way (e-mail, letter), recorded by a person.
@@ -84,7 +84,7 @@ export function correctionsAdmin(deps: Deps) {
   });
   const entrySchema = z.object({ dataset: z.string().max(40), record_id: z.string().trim().min(1).max(120), subject_type: z.string().max(40).optional(), kind: z.enum(['correction', 'clarification', 'update']),
     entry_date: z.string().regex(DATE), summary: z.string().trim().min(5).max(1000), fields: z.array(z.string().trim().min(1).max(80)).max(10).optional(),
-    version: z.number().int().min(1).nullable().optional(), request_id: z.string().regex(new RegExp(`^${REQ}$`)).nullable().optional() }).strict();
+    version: z.number().int().min(1).nullable().optional(), request_id: z.string().regex(new RegExp(`^${REQ}$`)).nullable().optional(), high_impact: z.boolean().optional() }).strict();
   app.post('/entries', async (c) => {
     const b = entrySchema.safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid', fields: b.error.issues.map((i) => i.path.join('.')) }, 400);
@@ -149,7 +149,9 @@ export function correctionsAdmin(deps: Deps) {
     const contact = editor ? { name: r.requester_name, email: r.requester_email, role: r.requester_role, erased_at: iso(r.contact_erased_at) } : { hidden: true, erased_at: iso(r.contact_erased_at) };
     const { requester_name: _n, requester_email: _e, requester_role: _r, fingerprint: _f, ...rest } = r;
     return c.json({
-      request: { ...rest, created_at: iso(r.created_at), updated_at: iso(r.updated_at), decided_at: iso(r.decided_at), consent_at: iso(r.consent_at), contact_erased_at: iso(r.contact_erased_at), content_erased_at: iso(r.content_erased_at), status_label: STATUS_LABELS[r.status] },
+      request: { ...rest, answer_due_on: day(r.answer_due_on), appeal_requested_at: iso(r.appeal_requested_at), appeal_decided_at: iso(r.appeal_decided_at),
+        appeal_possible: !r.appeal_requested_at && !!r.decided_at && !['received', 'in_review', 'needs_information', 'spam', 'duplicate', 'withdrawn', 'published'].includes(r.status) && new Date(r.decided_at).getTime() > Date.now() - 30 * 86_400_000,
+        created_at: iso(r.created_at), updated_at: iso(r.updated_at), decided_at: iso(r.decided_at), consent_at: iso(r.consent_at), contact_erased_at: iso(r.contact_erased_at), content_erased_at: iso(r.content_erased_at), status_label: STATUS_LABELS[r.status] },
       contact, may_edit: editor,
       record: subject ? { public: true, title: subject.title, page_url: subject.page_url, version_source: subject.version_source } : { public: false, title: r.subject_title, page_url: null },
       organisations_named: r.kind === 'organisation_response' ? await organisationsNamed(db, r.subject_type, r.subject_id) : [],
@@ -170,8 +172,16 @@ export function correctionsAdmin(deps: Deps) {
       return c.json({ ok: true, ...d });
     } catch (e) { return fail(c, e); }
   });
+  // One appeal (second review) within 30 days of the decision (owner policy, 24 Nov 2026), recorded by a person.
+  app.post(`/:id{${REQ}}/appeal`, async (c) => {
+    const { r, res } = await requestOf(c, 'edit'); if (res) return res;
+    const b = z.object({ note: z.string().trim().min(5).max(2000) }).strict().safeParse(await readJson(c));
+    if (!b.success) return c.json({ error: 'note_required' }, 400);
+    try { const d = await appealRequest(db, r.id, b.data.note, staff(c)); await audit(deps, c.get('staff'), 'recorded an appeal (second review) of a correction decision', r.id); return c.json({ ok: true, ...d }); }
+    catch (e) { return fail(c, e); }
+  });
   const responseSchema = z.object({ public_text: z.string().trim().min(10).max(5000).optional(), edit_note: z.string().trim().max(500).nullable().optional(), source_url: z.url({ protocol: /^https?$/ }).max(1000).nullable().optional(),
-    entity_id: z.string().max(80).nullable().optional(), review_note: z.string().max(2000).nullable().optional() }).strict();
+    entity_id: z.string().max(80).nullable().optional(), review_note: z.string().max(2000).nullable().optional(), identity_check: z.string().trim().min(5).max(1000).nullable().optional() }).strict();
   app.post(`/:id{${REQ}}/response`, async (c) => {
     const { r, res } = await requestOf(c, 'edit'); if (res) return res;
     const b = responseSchema.safeParse(await readJson(c));

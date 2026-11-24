@@ -2,6 +2,7 @@
 // Recreated from design reference pages/Methodology.dc.html
 import BaseLayout from '../layouts/BaseLayout.astro';
 import m from '../content/methodology.json';
+import apiDocs from '../content/api-docs.json';   // the Public API link appears only once listing.listed is true (owner decision B11)
 const v = { stages: m.stages, levels: m.levels, limits: m.limits };
 ---
 <BaseLayout title={"Methodology & independence — aipolicy"} description={"How aipolicy turns a report into a finding: the firewall between published and paid work, six review stages, four verification levels, and what we will not claim."}>
@@ -15,6 +16,7 @@ const v = { stages: m.stages, levels: m.levels, limits: m.limits };
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:clamp(30px,4vw,46px); line-height:1.06; margin:0 0 24px; max-width:820px;">How we work — and what we will not claim.</h1>
     <p style="font-size:16.5px; line-height:1.6; color:#4A4F5C; margin:0 0 18px; max-width:660px;">A project that audits other people's processes has to publish its own. This page states how a report becomes a finding, how the arms are kept apart, and where the limits of our evidence lie.</p>
     <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0; max-width:660px;">Last reviewed August 2026. Substantive changes are recorded in the <a href="/changelog/">changelog</a>.</p>
+    {apiDocs.listing?.listed === true && <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:8px 0 0; max-width:660px;" data-api-docs-link><a href="/api-docs/">{apiDocs.listing.methodologyLabel}</a></p>}
   </section>
 
   <section class="meth-section" style="background:#161A22; color:#F6F3EC; padding:64px 32px;">

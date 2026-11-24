@@ -1,10 +1,15 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval (all wording of the public API documentation page /api-docs/, in one file). The page is unlisted: noindex, out of the sitemap, linked from no page or menu. Rules: CLAUDE.md (pre-launch tense: the datasets are in development; no claim of coverage beyond what is published; peer review only as intent).",
+  "_status": "APPROVED — owner approval pack of 24 November 2026, items A2.1, A2.2, B10, B11 (\"All recommended\"; docs/architecture/DECISIONS.md, 24 November 2026). Wording unchanged except \"Draft\" removed from metaDescription; draft banner removed. Listing (A2.2 with the B11 condition): the page is linked from the footer and the Methodology page, indexed and put in the sitemap ONLY once info@aipolicy.ai works (C1) — set listing.listed to true then (and add a Changelog entry). Until then it stays noindex, out of the sitemap and linked from nowhere. Rules: CLAUDE.md (pre-launch tense: the datasets are in development; no claim of coverage beyond what is published; peer review only as intent).",
+  "listing": {
+    "_note": "Owner decision B11 (24 Nov 2026): list the API page only once the info@aipolicy.ai mailbox works (approval pack C1). false: noindex, out of the sitemap, no footer or Methodology link. true: all three. Read by astro.config.mjs, pages/api-docs/index.astro, components/Footer.astro and pages/methodology.astro.",
+    "listed": false,
+    "footerLabel": "Public API",
+    "methodologyLabel": "Public API"
+  },
   "pageTitle": "Public API — aipolicy",
-  "metaDescription": "Draft documentation of the aipolicy public API: datasets, versioning, data dictionaries, snapshots, rate limits and API keys.",
+  "metaDescription": "Documentation of the aipolicy public API: datasets, versioning, data dictionaries, snapshots, rate limits and API keys.",
   "eyebrow": "Open data · in development",
   "title": "Public API",
-  "draftBanner": "Draft page, not yet published. The wording below awaits approval.",
   "lede": "The aipolicy datasets and observatories are in development. Their published records can be read through a read-only API, described in OpenAPI 3.1. Only records a person has checked and published are served.",
   "sections": [
     {

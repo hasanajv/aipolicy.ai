@@ -1059,7 +1059,7 @@
     "next": "Next update: {date}",
     "kpis": {
       "jurisdictions": [
-        "Jurisdictions covered",
+        "Jurisdictions with published records",
         "of {n} in the database"
       ],
       "records": [

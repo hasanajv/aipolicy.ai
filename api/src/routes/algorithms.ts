@@ -18,6 +18,7 @@ import { guardFormula } from '../algorithms/merge.js';
 import { currentSnapshot } from '../algorithms/store.js';
 import { ensureWorkbook, exportRow, workbookName } from '../algorithms/workbook.js';
 import { datasetTerms, licenceLink } from '../modules/publishing/datasets.js';
+import { getSetting } from '../modules/config/store.js';
 
 const PAGE = 25, PAGE_MAX = 100;
 const VISIBLE = 's.hidden_at IS NULL';
@@ -61,6 +62,8 @@ export const SORTS: Record<string, string> = {
   policy_area: 's.policy_area', function: 's.function', technology: 's.technology', updated: 's.source_updated', retrieved: 's.retrieved_at',
 };
 
+/** Shortest query that is also matched inside words (owner decision B14, 24 Nov 2026). */
+export const SUBSTRING_MIN = 3;
 type Query = Record<string, string | undefined>;
 interface Built { where: string; params: unknown[]; ts: number | null }
 /** The WHERE clause for a set of request filters. `skip` leaves one filter out (a facet counts without its own filter). */
@@ -73,10 +76,16 @@ function build(q: Query, skip?: string): Built {
   let ts: number | null = null;
   const text = q.q?.trim().slice(0, 120);
   if (text && text.length >= 2) {
-    const like = p(likeOf(text));
     const words = tsQuery(text);
     // Accent-insensitive: both sides go through aip_fold (migration 037), so "quebec" finds "Québec".
-    const or = [`aip_fold(s.name_original) ILIKE aip_fold(${like})`, `aip_fold(s.name_en) ILIKE aip_fold(${like})`, `aip_fold(s.public_body) ILIKE aip_fold(${like})`, `aip_fold(s.subnational_unit) ILIKE aip_fold(${like})`, `s.id = upper(${p(text)})`];
+    // Owner decision of 24 Nov 2026 (approval pack B14): searching inside words starts from SUBSTRING_MIN (3) letters;
+    // whole words (the word index below) and an entry id still match from 2.
+    const or: string[] = [];
+    if (text.length >= SUBSTRING_MIN) {
+      const like = p(likeOf(text));
+      or.push(`aip_fold(s.name_original) ILIKE aip_fold(${like})`, `aip_fold(s.name_en) ILIKE aip_fold(${like})`, `aip_fold(s.public_body) ILIKE aip_fold(${like})`, `aip_fold(s.subnational_unit) ILIKE aip_fold(${like})`);
+    }
+    or.push(`s.id = upper(${p(text)})`);
     if (words) { const w = p(words); ts = params.length; or.unshift(`s.search @@ to_tsquery('simple', ${w})`, `s.search_fold @@ to_tsquery('simple', aip_fold(${w}))`); }
     where.push(`(${or.join(' OR ')})`);
   }
@@ -316,6 +325,11 @@ export function algorithmRoutes(deps: Deps) {
     const dups = (await db.query<any>(`SELECT s.id, s.name_original, s.public_body, s.kind, s.source_id, src.name AS source_name, s.withdrawn_at FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id
       WHERE (s.id = $2 OR s.possible_duplicate_of = $1) AND ${VISIBLE} ORDER BY s.id`, [id, r.possible_duplicate_of])).rows;
     const history = (await db.query<any>(`SELECT ch.snapshot, ch.change, ch.fields, ch.created_at FROM algo_changes ch WHERE ch.system_id = $1 ORDER BY ch.id DESC`, [id])).rows;
+    // M2.10, approved by the owner on 24 Nov 2026 (A5.1): the basis in force of each coded field (a current confirmation by a
+    // person → human_confirmed). Field, code and basis only — never who confirmed it, when or the note. Behind the switch.
+    const provenance = (await getSetting<boolean>(db, 'publication.register_provenance_public'))
+      ? (await db.query<{ field: string; code: string | null; basis: string | null }>(`SELECT field, code, basis FROM algo_coding_provenance WHERE system_id = $1 ORDER BY field`, [id])).rows
+      : null;
     c.header('Cache-Control', 'no-cache');
     return c.json({
       id: r.id, kind: r.kind, kind_label: kindLabel(r.kind), country: r.jurisdiction, country_name: countryName(r.jurisdiction), name: r.name_original, role: r.automation_level,
@@ -329,6 +343,7 @@ export function algorithmRoutes(deps: Deps) {
       possible_duplicates: dups.map((d) => ({ id: d.id, name: d.name_original, public_body: d.public_body, kind: d.kind, kind_label: kindLabel(d.kind), source_id: d.source_id, source_name: d.source_name, withdrawn_at: iso(d.withdrawn_at) })),
       first_seen: r.first_seen, last_seen: r.last_seen, withdrawn_at: iso(r.withdrawn_at),
       history: history.map((h) => ({ snapshot: h.snapshot, change: h.change, date: iso(h.created_at), fields: (h.fields ?? []).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })) })),
+      ...(provenance ? { coding_provenance: provenance.map((p) => ({ field: p.field, code: p.code ?? null, basis: p.basis ?? 'not_coded' })) } : {}),
     });
   });
 

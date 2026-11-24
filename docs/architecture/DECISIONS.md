@@ -3,6 +3,25 @@
 Decisions taken by the owner (Valon Hasanaj) on the programme in `BRIEF-2026-11-18.md`. Engineers read this before
 starting a milestone. Newest first.
 
+## 24 November 2026
+- **Approval pack (reports/OWNER-APPROVALS-2026-11-24.md): owner chose "All recommended".** Every item is approved as
+  recommended (wording of the hidden draft pages, the listed decisions B1–B17, the corrections policy A4.1, the extra
+  public fields A5.1). Each visible change gets a dated Changelog entry.
+- **Next steps 1–5 approved ("yes"):** apply approvals; full test run **plus a full source audit of every dataset**
+  ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
+  `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
+- AI stays off (no "switch AI on" given).
+
+### 24 November 2026 — approval pack applied
+- Every item of the pack applied as recommended; checklist appended to `reports/OWNER-APPROVALS-2026-11-24.md`
+  ("Applied on 24 November 2026"). Migrations 200 (publication switches on) and 201 (corrections policy); Changelog
+  v1.14.0–v1.14.7; OpenAPI description 1.3.0. Conditions kept: the Public API page is listed only once info@aipolicy.ai
+  works (B11, `api-docs.json` `listing.listed: false`); the app band stays off the home page until the store links exist
+  (A3.1); an editor approves every AIPolicy News article (A3.2, setting `news.editor_approves_every_article`, on).
+- Not applied here: B17 (marking paywalled news sources "Not collected: paid access") is a source-registry data change
+  and the source registry is being audited by another engineer in parallel — handed over; copies of Canadian catalogue and
+  procurement responses stored before B6/B7 are not deleted by the code change (new collections keep metadata only).
+
 ## 23 November 2026
 - **Quotation length on Accountability record pages (owner: "okay as u think best").** Text quoted from institution
   pages, guidance and reports whose licence does not allow reuse (CC BY-ND, all rights reserved, ©, no licence

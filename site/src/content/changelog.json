@@ -1,6 +1,102 @@
 {
   "entries": [
     {
+      "version": "v1.14.7",
+      "date": "2026-11-24",
+      "tag": "databases · algorithm register · search",
+      "title": "Algorithm Register search: matching inside words starts from three letters",
+      "desc": "A search of the Global Algorithm Register now looks inside words only from three letters on; a search of two letters still finds words that begin with them, and entry identifiers. A two-letter search inside words matched most entries and slowed the Register for everyone. The owner approved this on 24 November 2026.",
+      "bullets": [
+        "Example: \"da\" still finds \"data\" and \"database\", but no longer \"Canada\" or \"update\"; \"ada\" finds \"Canada\" as before.",
+        "No entry, field or label changed."
+      ]
+    },
+    {
+      "version": "v1.14.6",
+      "date": "2026-11-24",
+      "tag": "app · wording",
+      "title": "App wording corrected to pre-launch tense",
+      "desc": "The app band said the site had been \"rebuilt as an app\" and described its picture as \"the live engine preview\". The app is not in the stores yet and has not run on a phone, so both described it as operating. Corrected on the owner's approval of 24 November 2026.",
+      "bullets": [
+        "\"… rebuilt as an app for your phone.\" is now \"… being rebuilt as an app for your phone (in development).\"",
+        "The picture's text \"The aipolicy app, showing the live engine preview\" is now \"The aipolicy app, showing a preview of the app\".",
+        "The band stays off the home page until the app is in the stores; it appears only on the download page."
+      ]
+    },
+    {
+      "version": "v1.14.5",
+      "date": "2026-11-24",
+      "tag": "privacy",
+      "title": "Privacy page: reader accounts, corrections and API keys",
+      "desc": "The privacy page did not yet describe what a free reader account stores, what is kept when you ask for a correction, or what is recorded when an API key is issued. The owner approved the three texts on 24 November 2026; the page is updated accordingly (last updated 2026-11-24).",
+      "bullets": [
+        "Section 2, \"What we collect and why\", has a new part \"Reader accounts\": what is stored (including the mobile number when you sign in with WhatsApp, and a record of the data files you download), how it is protected, what is kept on your device, the e-mail we send, what it is used for, the legal basis, how long it is kept, how to delete the account, and who processes it.",
+        "Section 2 also has two new items: \"Corrections and responses\" (contact details optional, never published, deleted 90 days after a decision) and \"API keys\" (only a fingerprint of a key is stored; API usage is counted per day and endpoint, without IP addresses)."
+      ]
+    },
+    {
+      "version": "v1.14.4",
+      "date": "2026-11-24",
+      "tag": "databases · law & standards · incident map · algorithm register",
+      "title": "Record pages show how each record was checked, a summary legal status and further case details",
+      "desc": "Fields built on 23 November 2026 and kept hidden while their labels awaited approval are now shown, on the owner's approval of 24 November 2026. They appear only on records that are already published, and only where the record holds the value.",
+      "bullets": [
+        "Law & Standards record pages and Incident Map case pages: \"How this record was checked\" — each verification check on its own line (could the source be opened, what kind of source it is, whether it supports the record, whether a person has reviewed it, and more). There is no overall score.",
+        "Law & Standards record pages: \"Legal status (summary)\", for example \"In force\" or \"Adopted, not yet in force\", next to the status as recorded, with how it was derived. Where the recorded status is ambiguous, the page says that an editor has not mapped it yet.",
+        "Incident Map case pages: region, city, the date an investigation was opened, the proceeding, the date of the organisation's position and the court, regulator or inquiry involved, where recorded. The CSV and Excel downloads of the Incident Map gain eight columns at the end.",
+        "Algorithm Register entries: the basis of each of the four coded fields now uses the approved labels and shows \"Confirmed by a person\" where a person has confirmed the code.",
+        "The public API returns the same fields (described in the OpenAPI description, version 1.3.0)."
+      ]
+    },
+    {
+      "version": "v1.14.3",
+      "date": "2026-11-24",
+      "tag": "intelligence hub · wording",
+      "title": "\"Jurisdictions covered\" renamed \"Jurisdictions with published records\"",
+      "desc": "The Law & Standards panel of the Intelligence Hub and the database's dashboard labelled one figure \"Jurisdictions covered\". The figure counts jurisdictions with at least one published record, which is not coverage: the content rules say \"jurisdictions in scope\", never coverage of countries. Renamed on the owner's approval of 24 November 2026; the figure itself is unchanged.",
+      "bullets": [
+        "Intelligence Hub entrance, Law & Standards panel, and the Law & Standards dashboard: \"Jurisdictions covered\" is now \"Jurisdictions with published records\", the name the API already used for it."
+      ]
+    },
+    {
+      "version": "v1.14.2",
+      "date": "2026-11-24",
+      "tag": "intelligence hub · wording",
+      "title": "Intelligence Hub header no longer says \"two databases\"",
+      "desc": "The Intelligence Hub now shows more database panels than the two its header named. The header is rewritten without a number, on the owner's approval of 24 November 2026.",
+      "bullets": [
+        "Small heading: \"Two open databases\" is now \"Open databases\".",
+        "Introduction: now \"Open databases on how artificial intelligence is governed and used, kept apart and never mixed. Each database records one kind of evidence, with its own sources and method. All are in development.\"",
+        "Browser title: \"aipolicy Intelligence Hub — open databases on AI governance\"; search-engine summary: \"… holds separate open databases on AI governance, among them the Global AI Law & Standards Database … and the Global Algorithm Register …\".",
+        "Label of the panel group: \"The databases of the Intelligence Hub\"."
+      ]
+    },
+    {
+      "version": "v1.14.1",
+      "date": "2026-11-24",
+      "tag": "corrections · databases · news",
+      "title": "Corrections and responses: a public form and a correction history for every record",
+      "desc": "Anyone can now ask for a correction of a published record in any listed database or of an AIPolicy News article, and an organisation named in a record can send its response. The pages were built earlier but kept unlisted while their wording and the corrections policy awaited approval; the owner approved both on 24 November 2026. A person decides every request, always with a reason.",
+      "bullets": [
+        "New page \"Corrections and responses\" (/corrections/), linked from the footer. Name, e-mail and role are optional, used only to answer, never published, and deleted 90 days after a decision.",
+        "Every record page of the listed databases and every AIPolicy News article now links \"Ask for a correction or send a response\" and the record's \"Correction history\": dated corrections, clarifications and updates published by a person, never naming who asked. A withdrawn entry stays listed with its reason.",
+        "An organisation's response is published next to the record only with the organisation's consent and only after a person has reviewed it.",
+        "The draft banner was removed; the wording is otherwise unchanged."
+      ]
+    },
+    {
+      "version": "v1.14.0",
+      "date": "2026-11-24",
+      "tag": "intelligence hub · profiles",
+      "title": "Profiles and comparisons are now listed",
+      "desc": "The Profiles and comparisons pages of the Intelligence Hub, in development, are now listed. They show, for each jurisdiction in scope, organisation and sector, how many checked and published records each database holds, with side-by-side comparisons and counts by year. They were built earlier but kept unlisted while their wording awaited approval; the owner approved it on 24 November 2026. They are not a ranking, a score or an index, and absence of records is not absence of activity.",
+      "bullets": [
+        "Linked from the Coverage by jurisdiction page and the Intelligence Hub entrance. The pages no longer carry the \"Draft page\" banner and can be found by search engines; the page of one jurisdiction, organisation or sector stays out of search engines, like every record page. The wording is otherwise unchanged.",
+        "Law & Standards record pages, Algorithm Register entries and Incident Map case pages now show \"Related records in other databases\" where a person has confirmed the link. Links proposed by an automatic rule are not shown.",
+        "The public data feed of these pages (/v1/intelligence) now states that its wording is approved."
+      ]
+    },
+    {
       "version": "v1.13.7",
       "date": "2026-11-23",
       "tag": "databases · governance implementation · navigation",

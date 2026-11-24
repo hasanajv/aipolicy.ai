@@ -10,7 +10,7 @@ import type { Db } from '../db.js';
 import { POLICY_AREAS, FUNCTIONS, TECHNOLOGIES, AUTOMATION_LEVELS } from './constants.js';
 
 export const PROVENANCE_VALUES = ['source_field', 'rule', 'not_coded', 'extracted', 'ai_suggested', 'human_confirmed'] as const;
-/** Admin labels (internal wording). Public labels are a DRAFT in site/src/content/drafts/public-fields.json. */
+/** Admin labels (internal wording). Public labels: site/src/content/drafts/public-fields.json (approved 24 Nov 2026, A5.1). */
 export const PROVENANCE_ADMIN_LABELS: Record<(typeof PROVENANCE_VALUES)[number], string> = {
   source_field: 'Mapped from the source’s own category', rule: 'Keyword rule on the source text', not_coded: 'Not coded',
   extracted: 'Extracted from a structured source field', ai_suggested: 'Suggested by AI (a suggestion, not a source statement)', human_confirmed: 'Confirmed by a person',

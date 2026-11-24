@@ -40,7 +40,7 @@ describe('M7.5 public correction requests', () => {
     const ctx = await setup();
     await seed(ctx);
     const meta = await json(await ctx.call('GET', '/v1/corrections/meta'));
-    expect(meta).toMatchObject({ intake_open: true, wording: 'draft' });
+    expect(meta).toMatchObject({ intake_open: true, wording: 'approved' });
     expect(meta.datasets).toEqual(expect.arrayContaining(['incident-map', 'law-and-standards', 'algorithm-register', 'enforcement', 'governance-implementation', 'news']));
     const ok = await ctx.call('POST', '/v1/corrections/requests', ask());
     expect(ok.status).toBe(201);
@@ -132,7 +132,12 @@ describe('M7.5 review, decisions, public history', () => {
       summary: 'The date of the decision was corrected from 2023 to 3 May 2024.', fields: ['Decision date'], version: 1, request_id: a.reference }));
     // a draft is not public
     expect((await json(await ctx.call('GET', '/v1/corrections/records/incident-map/IM-AAAAA1'))).corrections).toEqual([]);
-    expect((await analyst('POST', `/corrections/entries/${e.id}/publish`)).status).toBe(200);
+    // owner policy (24 Nov 2026): an Incident Map correction is proposed as high-impact and is published by a second person
+    expect((await ctx.db.query<any>(`SELECT high_impact FROM corr_entries WHERE id = $1`, [e.id])).rows[0].high_impact).toBe(true);
+    expect((await json(await analyst('POST', `/corrections/entries/${e.id}/publish`))).error).toBe('second_person_required');
+    await expect(ctx.db.query(`UPDATE corr_entries SET state = 'published', published_by = created_by, published_at = now() WHERE id = $1`, [e.id])).rejects.toThrow(/corr_entry_high_impact_second_person/);
+    const second = await staffCaller(ctx, 'analyst', 'Second analyst');
+    expect((await second('POST', `/corrections/entries/${e.id}/publish`)).status).toBe(200);
     // an existing Incident Map correction (im_corrections) is part of the same history
     await ctx.db.query(`INSERT INTO im_corrections (case_id, date, note, created_by) VALUES ('IM-AAAAA1', '2026-10-01', 'Earlier correction of the sector.', 'Editor')`);
     const h = await json(await ctx.call('GET', '/v1/corrections/records/incident-map/IM-AAAAA1'));
@@ -164,10 +169,14 @@ describe('M7.5 review, decisions, public history', () => {
     expect(r1.request).toMatchObject({ kind: 'organisation_response', consent_publish: false });
     expect((await editor('POST', `/corrections/${none.reference}/response`, {})).status).toBe(200);
     expect((await json(await editor('POST', `/corrections/${none.reference}/response/publish`, { reason: 'Reviewed against the record.' }))).error).toBe('no_consent');
-    await expect(ctx.db.query(`UPDATE corr_responses SET state = 'published', published_by = 'x', published_at = now() WHERE request_id = $1`, [none.reference])).rejects.toThrow(/corr_response_published_with_consent/);
+    await expect(ctx.db.query(`UPDATE corr_responses SET state = 'published', published_by = 'x', published_at = now(), identity_check = 'Checked in the test.' WHERE request_id = $1`, [none.reference])).rejects.toThrow(/corr_response_published_with_consent/);
     // a shortened text needs a public note
     expect((await json(await editor('POST', `/corrections/${yes.reference}/response`, { public_text: 'We appealed the decision; the appeal is pending.' }))).error).toBe('edit_note_required');
     expect((await editor('POST', `/corrections/${yes.reference}/response`, { public_text: 'We appealed the decision; the appeal is pending.', edit_note: 'Shortened with the organisation\'s agreement.' })).status).toBe(200);
+    // owner policy (24 Nov 2026): published only after a person recorded how the identity was checked
+    expect((await json(await editor('POST', `/corrections/${yes.reference}/response/publish`, { reason: 'Matches the organisation named in the record.' }))).error).toBe('identity_not_checked');
+    expect((await editor('POST', `/corrections/${yes.reference}/response`, { public_text: 'We appealed the decision; the appeal is pending.', edit_note: 'Shortened with the organisation\'s agreement.',
+      identity_check: 'Reply received from an address on the authority\'s official domain.' })).status).toBe(200);
     expect((await editor('POST', `/corrections/${yes.reference}/response/publish`, { reason: 'Matches the organisation named in the record.' })).status).toBe(200);
     const h = await json(await ctx.call('GET', '/v1/corrections/records/enforcement/EN-00000001'));
     expect(h.responses).toEqual([expect.objectContaining({ organisation: 'Sample Authority', text: 'We appealed the decision; the appeal is pending.', edit_note: 'Shortened with the organisation\'s agreement.' })]);
@@ -265,5 +274,39 @@ describe('M7.7 Weekly', () => {
     expect((await ctx.db.query<any>(`SELECT status, block_reason FROM newsletter_editions WHERE id = $1`, [id])).rows[0]).toMatchObject({ status: 'blocked' });
     const gate = await publicGate(ctx.db, id, 'collection');
     expect(gate.checked).toBeGreaterThan(0);
+  });
+});
+
+describe('Corrections policy approved on 24 Nov 2026 (migration 201)', () => {
+  it('sets the answer due date in working days, allows one appeal within 30 days, decided by another person', async () => {
+    const ctx = await setup();
+    await seed(ctx);
+    expect((await ctx.db.query<any>(`SELECT aip_add_working_days('2026-11-20'::date, 10)::text AS a, aip_add_working_days('2026-11-20'::date, 3)::text AS b`)).rows[0]).toEqual({ a: '2026-12-04', b: '2026-11-25' });
+    const corr = await json(await ctx.call('POST', '/v1/corrections/requests', ask()));
+    const resp = await json(await ctx.call('POST', '/v1/corrections/requests', ask({ kind: 'organisation_response', dataset: 'enforcement', record_id: 'EN-00000001', organisation: 'Sample Authority', message: 'Our position on this record is attached.' })));
+    const due = (await ctx.db.query<any>(`SELECT id, answer_due_on::text AS d, aip_add_working_days(created_at::date, 10)::text AS ten, aip_add_working_days(created_at::date, 3)::text AS three FROM corr_requests`)).rows;
+    const byId = Object.fromEntries(due.map((r: any) => [r.id, r]));
+    expect(byId[corr.reference].d).toBe(byId[corr.reference].ten);
+    expect(byId[resp.reference].d).toBe(byId[resp.reference].three);
+    await syncReview(ctx.db);
+    const task = (await ctx.db.query<any>(`SELECT priority, reasons FROM rev_tasks WHERE queue = 'correction_request' AND legacy_id = $1`, [resp.reference])).rows[0];
+    expect(task.priority).toBe(2);
+    expect(task.reasons).toContain(`Answer due by ${byId[resp.reference].d}`);
+    const first = await staffCaller(ctx, 'analyst', 'First analyst'), other = await staffCaller(ctx, 'analyst', 'Other analyst');
+    expect((await json(await first('POST', `/corrections/${corr.reference}/appeal`, { note: 'The requester asks for a second review.' }))).error).toBe('not_decided');
+    expect((await first('POST', `/corrections/${corr.reference}/decision`, { status: 'rejected', reason: 'The record\'s source supports the date as published.' })).status).toBe(200);
+    expect((await json(await first('GET', `/corrections/${corr.reference}`))).request.appeal_possible).toBe(true);
+    expect((await first('POST', `/corrections/${corr.reference}/appeal`, { note: 'The requester asks for a second review.' })).status).toBe(200);
+    expect((await json(await first('POST', `/corrections/${corr.reference}/appeal`, { note: 'Again.' }))).error).toBe('already_appealed');
+    expect((await json(await first('POST', `/corrections/${corr.reference}/decision`, { status: 'rejected', reason: 'Confirmed on second review.' }))).error).toBe('second_person_required');
+    expect((await other('POST', `/corrections/${corr.reference}/decision`, { status: 'accepted', reason: 'On second review the later source is right.' })).status).toBe(200);
+    const r = (await ctx.db.query<any>(`SELECT status, appeal_original_decider, appeal_decided_at FROM corr_requests WHERE id = $1`, [corr.reference])).rows[0];
+    expect(r).toMatchObject({ status: 'accepted', appeal_original_decider: 'First analyst' });
+    expect(r.appeal_decided_at).not.toBeNull();
+    // too late after 30 days
+    const late = await json(await ctx.call('POST', '/v1/corrections/requests', ask({ message: 'Another detail of this case is wrong.' })));
+    await first('POST', `/corrections/${late.reference}/decision`, { status: 'rejected', reason: 'Supported by the source.' });
+    await ctx.db.query(`UPDATE corr_requests SET decided_at = now() - interval '31 days' WHERE id = $1`, [late.reference]);
+    expect((await json(await other('POST', `/corrections/${late.reference}/appeal`, { note: 'The requester asks for a second review.' }))).error).toBe('appeal_too_late');
   });
 });

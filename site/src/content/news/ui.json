@@ -1,5 +1,5 @@
 {
-  "_status": "DRAFT — new wording for the AIPolicy News redesign, awaiting owner approval (see docs/NEWS-WORDING.md).",
+  "_status": "APPROVED — wording for the AIPolicy News redesign, owner approval pack of 24 November 2026, item A3.2 (\"All recommended\"; docs/NEWS-WORDING.md), with an editor approving every article until the owner decides otherwise (setting news.editor_approves_every_article, on): disclosureAutomatic is therefore not shown on any article while that setting is on.",
   "name": "AIPolicy News",
   "tagline": "The most important AI developments worldwide",
   "description": "AIPolicy News reports the most important developments in AI governance, regulation, politics, technology, research and society, written from attributed sources.",

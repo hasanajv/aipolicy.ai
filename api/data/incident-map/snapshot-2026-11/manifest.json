@@ -1,9 +1,9 @@
 {
  "snapshot": "2026-11",
- "built_at": "2026-11-18T07:09:34.964Z",
+ "built_at": "2026-11-24T05:08:06.956Z",
  "built_by": "npm run incidents:build-snapshot",
  "data_as_of": "2026-11-18T06:55:26.000Z",
- "cases_sha256_uncompressed": "701fa05ddca6d7683644dad681bb1e0a3963d299c369d2765e129d10a72aae4a",
+ "cases_sha256_uncompressed": "a7607c7c21060f6972546d855599987215c4dbd04a357e4ae95522b47f673c63",
  "counts": {
   "lines_read": 185,
   "cases": 185,
@@ -14,7 +14,7 @@
   "countries": 35,
   "sources": 492,
   "with_point": 90,
-  "held_for_editorial_decision": 1,
+  "held_for_editorial_decision": 2,
   "hold_list_problems": 0,
   "would_publish_with_publish_established": 11,
   "by_collector": {
@@ -148,20 +148,20 @@
  },
  "files": {
   "cases.json.gz": {
-   "bytes": 211235,
-   "sha256": "e2043d46b2776f03604cecf298b533222179cec665b05b0f9cdc6f3aba9a6b2b"
+   "bytes": 211368,
+   "sha256": "736a72aa6aa4c11a6a822c66ce652bc73905a85b52c49d8c40d3f46b8c4c2ae5"
   },
   "validation-report.json": {
    "bytes": 4584,
-   "sha256": "61a79be523d6d287b29b8521e0f03d8bdeed28036609b16423c748e32bbbb23c"
+   "sha256": "f721fb986e616a7982de4815a41541ab700229da79e649af9db17b82030eb652"
   },
   "hold.json": {
-   "bytes": 281,
-   "sha256": "f246a590da2c1872c7923da4425b87b2d489f1a6ad72675a82c57c1374299daa"
+   "bytes": 752,
+   "sha256": "8282014125194d6741996487a87b5a62035749352e9057b97ce12da0a66f5daa"
   },
   "demo-cases.json": {
-   "bytes": 79533,
-   "sha256": "363b99769b2852611fd3fc66318dc692625072496c4cecfc45d80f0e9fbe7422"
+   "bytes": 79519,
+   "sha256": "281a60f95da84692478013d0c9dd59113ae7c0a9f43e1d2a9ae91a2fdb60b21c"
   },
   "demo-meta.json": {
    "bytes": 23327,

@@ -462,3 +462,21 @@ exports' "Licence of the source content" column now shows the licence instead of
 `us-congress-api` (US public domain), `us-courtlistener-api` ("free to reuse"), `gb-legislation-ukpga-feed` and
 `gb-legislation-uksi-feed` (OGL in the code, no check date recorded: the licence is kept, no date is invented). Algorithm
 Register licences stay owned by `algo_sources`. Tests: `test/research-exports.test.ts` ("licences checked by an engineer").
+
+## 12. Source audit of 24 Nov 2026 (Register sources and the whole registry)
+
+Report: `reports/SOURCE-AUDIT-REGISTER-SOURCES-2026-11-24.md` (working folder, outside this repository). Changes made here:
+
+- **Listed-but-not-ingested Register sources** (`algo_sources.ingested = false`) carry the default kind `official_register`,
+  so the sync classed every one of them as an official register (tier 1), including NGO and academic databases, an arXiv
+  paper, a journalist's tracker and a vendor demo site. `modules/sources/register-source-classes.ts` now gives the
+  publisher's class for the 37 of them that are not official registers (checked on the publishers' pages);
+  `sync.ts` (`fromRegister`) applies it, with `authority_basis = 'audit: register-source-classes.ts (2026-11-24)'`, while
+  a person has not edited the row. The native label (`register.kind`) is unchanged. The vendor demo
+  (`x-onconcourse-demos`) is `trusted = false`, so the public source list leaves it out.
+- **`official` for intergovernmental organisations and standards bodies** defined in code (OECD, Council of Europe, ISO,
+  IEC, CEN-CENELEC, ETSI, IEEE) is now `false`, as `OFFICIAL_CATEGORIES` and their `news_sources` rows already say; tier 2
+  is unchanged.
+- **`eu-eurlex-rss`**: the EUR-Lex RSS help page moved (404); website is now
+  `https://eur-lex.europa.eu/content/help/search/predefined-rss.html`.
+Test: `test/sources.test.ts` ("classes a listed-but-not-ingested Register source by its audited publisher …").

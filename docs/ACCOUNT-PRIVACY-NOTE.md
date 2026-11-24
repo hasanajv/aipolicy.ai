@@ -3,7 +3,13 @@
 Update 18 Nov 2026 (night): the owner approved the two sentences on **sign-in by WhatsApp** and **data downloads**;
 they are on the privacy page, section 2 (`site/src/content/privacy.json`, Changelog v1.13.1). The section below is still a draft.
 
-Status: **draft for the owner**. Nothing below has been added to `site/src/pages/privacy.astro`. The sentences are
+**Update 24 Nov 2026: approved and published** (approval pack A3.5, "change: add the mobile number and the record of
+data downloads to 'What we store', and the provider names"). The published text is in `site/src/content/privacy.json`
+(`readerAccounts`, shown in section 2 of `/privacy/`, Changelog v1.14.5). Provider names: Supabase and Cloudflare, as
+section 4 of the privacy page names them; the transactional e-mail provider is not chosen yet (C1) and is named once
+chosen. The draft below is kept as it was submitted.
+
+Original status: **draft for the owner**. Nothing below has been added to `site/src/pages/privacy.astro`. The sentences are
 written to be pasted there as a new section once approved. They describe what the code does today
 (`api/src/routes/account.ts`, `api/src/account/alerts.ts`, `api/migrations/026_reader_accounts.sql`); if the code
 changes, change the text with it.

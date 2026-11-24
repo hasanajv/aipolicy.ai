@@ -208,11 +208,17 @@ The configuration page shows the second half of this list read-only, with links 
 
 ### Publication switches for DRAFT public fields (23 Nov 2026)
 
-Three boolean settings, **off by default**, Super Administrators only (`config:restricted`), group "Publication
-rules": `publication.public_verification_dimensions` (M1.10), `publication.legal_status_brief_public` (M2.5),
-`publication.incident_brief_fields_public` (M2.2). Off, the public API does not return the fields; the site components
-additionally need their block in `site/src/content/drafts/public-fields.json` approved. Switch on only after the owner
-has approved the labels (and with a Changelog entry).
+Boolean settings, Super Administrators only (`config:restricted`), group "Publication rules":
+`publication.public_verification_dimensions` (M1.10), `publication.legal_status_brief_public` (M2.5),
+`publication.incident_brief_fields_public` (M2.2) and, since 24 Nov 2026, `publication.register_provenance_public`
+(M2.10). Off, the public API does not return the fields; the site components additionally need their block in
+`site/src/content/drafts/public-fields.json` approved. **On since 24 Nov 2026** (owner approval pack A5.1: labels
+approved; defaults `true` in `registry.ts` and the values written by migration 200, recorded in the configuration
+history as "migration 200"; Changelog v1.14.4).
+
+`news.editor_approves_every_article` (24 Nov 2026, owner decision A3.2; Super Administrators; default **on**): while on,
+no AIPolicy News article is approved by automatic publication (`news/write.ts`) and the AIPolicy News settings refuse to
+switch automatic publication on (409 `editor_approval_required`).
 
 ### Admin routes added 23 Nov 2026 (under existing route-table rows)
 

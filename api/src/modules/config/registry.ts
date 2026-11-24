@@ -71,17 +71,25 @@ export const SETTINGS: SettingDef[] = [
   { key: 'signin.whatsapp_template_language', group: 'Reader sign-in', label: 'WhatsApp template language', type: 'text', default: 'en', editBy: 'super_admin', envVar: 'WHATSAPP_TEMPLATE_LANG',
     pattern: /^[a-z]{2,3}(_[A-Z]{2})?$/, maxLength: 6, placeholder: 'en',
     help: 'The language code of the template as Meta lists it (for example en, en_US, de).', usedBy: 'Reader sign-in (WhatsApp code sender). WHATSAPP_TEMPLATE_LANG in the server environment wins.' },
-  // Public display switches for fields whose public wording is still a DRAFT awaiting the owner (CLAUDE.md working rule).
-  // Off: the public API does not return the field and the site shows nothing. Labels: site/src/content/drafts/public-fields.json.
-  { key: 'publication.public_verification_dimensions', group: 'Publication rules', label: 'Public verification dimensions (M1.10, DRAFT wording)', type: 'boolean', default: false, editBy: 'super_admin',
-    help: 'Shows the separate verification dimensions on Law & Standards record pages and Incident Map case pages. Leave off until the owner has approved the labels of every value.',
+  // Public display switches of the fields built on 23 Nov 2026. Their labels (site/src/content/drafts/public-fields.json)
+  // were approved by the owner on 24 Nov 2026 (approval pack A5.1, "All recommended"): on by default and set on by
+  // migration 200. Off: the public API does not return the field and the site shows nothing.
+  { key: 'publication.public_verification_dimensions', group: 'Publication rules', label: 'Public verification dimensions (M1.10)', type: 'boolean', default: true, editBy: 'super_admin',
+    help: 'Shows the separate verification dimensions on Law & Standards record pages and Incident Map case pages. Labels approved by the owner on 24 Nov 2026 (A5.1).',
     usedBy: 'Public API /v1/intel/records/:id and /v1/incidents/cases/:id (field verification_dimensions: codes only, never the internal basis); the site components show it only when their draft file is approved.' },
-  { key: 'publication.legal_status_brief_public', group: 'Publication rules', label: 'Public brief legal status (M2.5, DRAFT wording)', type: 'boolean', default: false, editBy: 'super_admin',
-    help: 'Returns the derived brief legal status (in force; adopted, not in force; …) next to the native status. Ambiguous records waiting for a person are returned without a value. Leave off until the owner has approved the status labels.',
+  { key: 'publication.legal_status_brief_public', group: 'Publication rules', label: 'Public brief legal status (M2.5)', type: 'boolean', default: true, editBy: 'super_admin',
+    help: 'Returns the derived brief legal status (in force; adopted, not in force; …) next to the native status. Ambiguous records waiting for a person are returned without a value. Labels approved by the owner on 24 Nov 2026 (A5.1).',
     usedBy: 'Public API /v1/intel/records/:id (field legal_status_brief).' },
-  { key: 'publication.incident_brief_fields_public', group: 'Publication rules', label: 'Public Incident Map brief fields (M2.2, DRAFT wording)', type: 'boolean', default: false, editBy: 'super_admin',
-    help: 'Returns region/city, investigation date, proceeding, the date of the organisation’s position and the linked court or regulator on public case pages, and adds them as the last columns of the CSV/Excel downloads. Leave off until the owner has approved the field labels.',
+  { key: 'publication.incident_brief_fields_public', group: 'Publication rules', label: 'Public Incident Map brief fields (M2.2)', type: 'boolean', default: true, editBy: 'super_admin',
+    help: 'Returns region/city, investigation date, proceeding, the date of the organisation’s position and the linked court or regulator on public case pages, and adds them as the last columns of the CSV/Excel downloads. Labels approved by the owner on 24 Nov 2026 (A5.1).',
     usedBy: 'Public API /v1/incidents/cases/:id and the Incident Map CSV/Excel export (columns at the end).' },
+  { key: 'publication.register_provenance_public', group: 'Publication rules', label: 'Public Register provenance of coded fields (M2.10)', type: 'boolean', default: true, editBy: 'super_admin',
+    help: 'Shows, for each coded field of an Algorithm Register entry, whether the code was taken from the source, assigned by a keyword rule or confirmed by a person. Labels approved by the owner on 24 Nov 2026 (A5.1).',
+    usedBy: 'Public API /v1/algorithms/systems/:id (field coding_provenance: field, code and basis only, never who confirmed it or the note).' },
+  // Owner decision of 24 Nov 2026 (approval pack A3.2): an editor approves every AIPolicy News article until the owner decides otherwise.
+  { key: 'news.editor_approves_every_article', group: 'Publication rules', label: 'AIPolicy News: an editor approves every article', type: 'boolean', default: true, editBy: 'super_admin',
+    help: 'On (owner decision, 24 Nov 2026): no article is published by automatic publication, whatever the AIPolicy News automatic-publication settings say; every article waits for an editor. Only the owner turns it off.',
+    usedBy: 'AIPolicy News writer (news/write.ts: automatic approval never applies while on) and the AIPolicy News settings screen (automatic publication cannot be switched on while on).' },
 ];
 export const settingDef = (key: string) => SETTINGS.find((s) => s.key === key);
 

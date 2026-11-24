@@ -1,4 +1,9 @@
-# AIPolicy News — wording for approval (DRAFT)
+# AIPolicy News — wording (APPROVED 24 Nov 2026)
+
+**Approved** by the owner on 24 Nov 2026 (approval pack A3.2 and A3.3, "All recommended"), with one condition: an editor
+approves every article until the owner decides otherwise (setting `news.editor_approves_every_article`, on; automatic
+publication cannot be switched on while it is on, so `article.disclosureAutomatic` is not shown). The list below is the
+wording as it was submitted.
 
 Every visible string added by the AIPolicy News redesign of the website and the app. None of it is approved copy until you say so. Source of truth: `site/src/content/news/ui.json` (edit there; this list is generated from it).
 

@@ -25,6 +25,7 @@ const ld = {
   publisher: { '@type': 'Organization', name: 'aipolicy', url: site, logo: { '@type': 'ImageObject', url: `${site}/apple-touch-icon.png` } },
   isBasedOn: a.sources.map((s) => s.url), contentLocation: a.countries.map((c) => ({ '@type': 'Place', name: c.name })),
 };
+import CorrectionRoute from '../../components/CorrectionRoute.astro';   // correction route of a record page (owner approval of 24 Nov 2026, A4.1)
 ---
 <NewsLayout title={`${a.headline} — ${U.name}`} description={a.subtitle ?? undefined} ogType="article" image={absImage} active={a.category?.slug}>
   <Fragment slot="head">
@@ -38,5 +39,6 @@ const ld = {
   </Fragment>
   <div class="np-wrap np-wrap--article">
     <NewsArticle client:idle initial={a} />
+    <CorrectionRoute dataset="news" idFrom="path" id={a.slug} />
   </div>
 </NewsLayout>

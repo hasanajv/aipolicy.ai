@@ -1,5 +1,5 @@
 {
-  "_status": "DRAFT — wording awaiting owner approval. These messages only appear when the site is connected to the backend (PUBLIC_API_BASE).",
+  "_status": "APPROVED — owner approval pack of 24 November 2026, item A3.6 (\"All recommended\"). These messages only appear when the site is connected to the backend (PUBLIC_API_BASE).",
   "errors": {
     "generic": "Something went wrong and nothing was sent. Please try again, or write to info@aipolicy.ai.",
     "rateLimited": "Too many attempts from this connection. Please wait an hour and try again.",
@@ -31,7 +31,7 @@
     "failed": "This confirmation link is invalid or has already been used."
   },
   "unsubscribePage": {
-    "_status": "DRAFT — new wording awaiting owner approval",
+    "_status": "APPROVED — owner approval pack of 24 November 2026, item A3.6",
     "eyebrow": "Newsletter",
     "title": "Unsubscribe",
     "working": "Removing your address…",

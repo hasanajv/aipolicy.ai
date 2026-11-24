@@ -3,7 +3,9 @@
 import Shell from '../../components/observatory/GovernanceShell.astro';
 import Page from '../../components/observatory/GovernanceIndicator.jsx';
 import T from '../../content/governance-implementation.json';
+import CorrectionRoute from '../../components/CorrectionRoute.astro';   // correction route of a record page (owner approval of 24 Nov 2026, A4.1)
 ---
 <Shell title={T.indicator.title} lede={T.indicator.lede} pageTitle={T.indicator.pageTitle} description={T.indicator.description} section="indicator" noindex>
   <Page client:load />
+  <CorrectionRoute dataset="governance-implementation" />
 </Shell>

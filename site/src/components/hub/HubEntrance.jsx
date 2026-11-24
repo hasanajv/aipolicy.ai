@@ -14,6 +14,7 @@ import { U, ROOT, AR, useAr, longDate } from './register/lib.jsx';
 import { T as IMT, IM, useIm, useImMeta, useShapes, project, groupsOf, groupLabel, Mark } from '../incident/lib.jsx';
 import APP from '../../content/app.json';
 import CV from '../../content/hub/coverage.json';   // the one link to the public coverage view (owner decision 18 Nov 2026, item 9)
+import { links as PFL } from '../../content/hub/intelligence.json';   // link to Profiles and comparisons (owner approval 24 Nov 2026, A1.2)
 import ENF from '../../content/enforcement.json';
 import PROC from '../../content/procurement.json';
 import IAR from '../../content/impact-assessments.json';
@@ -190,6 +191,7 @@ export default function HubEntrance({ app = false }) {
           </table>
           <p class="he-living__cad"><span>{V.cadenceLabel}</span> {V.cadence}</p>
           <p class="he-living__cad" data-coverage-link><a href={`${ROOT}/coverage/`}>{CV.hubLink}</a> — {CV.hubLinkNote}</p>
+          <p class="he-living__cad" data-profiles-link><a href={`${ROOT}/profiles/`}>{PFL.label}</a> — {PFL.note}</p>
         </div>
       </section>
     </div>

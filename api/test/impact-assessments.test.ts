@@ -249,6 +249,9 @@ describe('collection from Canada’s Open Government Portal (saved real response
     expect(JSON.stringify(recs)).not.toMatch(/@/);
     // the response was stored as a document of its source; a second run creates nothing; the scheduler sees it was just collected
     expect((await db.query(`SELECT 1 FROM doc_versions v JOIN doc_documents d ON d.id = v.document_id WHERE d.url LIKE 'https://open.canada.ca/data/api/3/action/package_search%'`)).rows.length).toBeGreaterThan(0);
+    // owner decision B6 (24 Nov 2026): metadata and checksum only, never a copy (the responses carry contact e-mails)
+    expect((await db.query<any>(`SELECT DISTINCT v.storage_policy, v.storage_path FROM doc_versions v JOIN doc_documents d ON d.id = v.document_id WHERE d.url LIKE 'https://open.canada.ca/data/api/3/action/package_search%'`)).rows)
+      .toEqual([{ storage_policy: 'metadata_only', storage_path: null }]);
     expect(await collectForAssessments(db, 'ca-open-government-aia-ckan', { fetcher: fetcherFor(), now: NOW })).toMatchObject({ created: 0, existing: 3 });
     expect(await scheduleAssessmentCollection(db)).toMatchObject({ sources: 0 });
     expect((await scheduleAssessmentCollection(db, { all: true })).sources).toBe(1);

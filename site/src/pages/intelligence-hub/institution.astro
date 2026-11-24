@@ -2,7 +2,9 @@
 import HubShell from '../../components/hub/HubShell.astro';
 import Directory from '../../components/hub/Directory.jsx';
 import T from '../../content/hub/ui.json';
+import CorrectionRoute from '../../components/CorrectionRoute.astro';   // correction route of a record page (owner approval of 24 Nov 2026, A4.1)
 ---
 <HubShell title={T.institutions.title2} lede={undefined} section="institutions" noindex>
   <Directory client:idle view="institution" />
+  <CorrectionRoute dataset="law-and-standards" />
 </HubShell>

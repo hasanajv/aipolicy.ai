@@ -13,7 +13,7 @@ const v = { collectItems: privacy.items };
   <section style="max-width:760px; margin:0 auto; padding:88px 32px 100px;">
     <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Legal</div>
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(34px,5vw,52px); line-height:1.1; margin:0 0 12px;">Privacy Policy</h1>
-    <p style="font-size:15px; color:#4A4F5C; margin:0 0 40px;">Last updated: 2026-11-18</p>
+    <p style="font-size:15px; color:#4A4F5C; margin:0 0 40px;">Last updated: 2026-11-24</p>
     <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">This Privacy Policy explains how aipolicy ("we", "us") processes personal data on aipolicy.ai. We comply with the EU General Data Protection Regulation (GDPR) and the Swiss Federal Act on Data Protection (FADP / nFADP).</p>
 
     <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">1. Data controller</h2>
@@ -24,6 +24,13 @@ const v = { collectItems: privacy.items };
       {(v.collectItems ?? []).map((it, $index) => (<Fragment>
         <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">{it?.label}</strong> — {it?.text}</p>
       </Fragment>))}
+    </div>
+
+    <h3 id="reader-accounts" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:18px; margin:32px 0 12px;">{privacy.readerAccounts.heading}</h3>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      {privacy.readerAccounts.paragraphs.map(([lead, text]) => (
+        <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;">{lead && <strong style="color:#161A22;">{lead}</strong>}{lead && ' '}{text}</p>
+      ))}
     </div>
 
     <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">3. Legal basis (GDPR Art. 6)</h2>

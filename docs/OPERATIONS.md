@@ -186,7 +186,7 @@ run code); Caddy announces `Server: Caddy` (harmless).
 | Audit logs | hash-chained, append-only, nightly anchor | security-and-governance.md §3 |
 | Least privilege | seven roles, minimal new roles; Supabase anon/authenticated roles stripped; **separate runtime database role** (follow-up 23 Nov 2026): migrations as the owner, the app as `aipolicy_app` with row rights only (no DDL, no TRUNCATE/TRIGGER, append-only tables insert-only) | `db-roles.ts`, `migrate.ts`, `deploy/setup.sh`, `deploy/update.sh`; §5.6 |
 | No credentials in code, no env exposure | scan clean; `/v1/ready` and errors expose no detail; error answers are `server_error` only; logs redact | §2, §5.2 |
-| Availability | — | new finding: before migration 165 one Register search could hold the database for ~19 s, so a handful of requests could exhaust it (fixed, §7); still costly: a 2-letter Register search (`q=da`) matches most entries and cannot use the trigram indexes (≈0.8 s per statement, 13 statements) — rate-limited per client; a minimum of 3 letters for the substring part is a candidate code change (deferred to the owner: it changes site behaviour) |
+| Availability | — | new finding: before migration 165 one Register search could hold the database for ~19 s, so a handful of requests could exhaust it (fixed, §7); still costly: a 2-letter Register search (`q=da`) matches most entries and cannot use the trigram indexes (≈0.8 s per statement, 13 statements) — rate-limited per client; a minimum of 3 letters for the substring part — done 24 Nov 2026 (owner decision B14) |
 
 ### 5.5 Global request budget and edge limits (follow-up, 23 November 2026)
 
@@ -427,7 +427,7 @@ waited; after, the remaining slow path is the Register's first page (§7.4).
 - **Register first page and country lists** — **fixed by migration 180** (§7.5).
 - **Register dashboard** (~90–170 ms, 12 aggregate scans of the table) and **admin Home** (~170–200 ms, many small
   queries) are acceptable; a short server-side cache would halve them.
-- **2-letter Register searches** (§5.4).
+- ~~2-letter Register searches~~ (§5.4): substring matching from 3 letters since 24 Nov 2026 (B14).
 - **Admin workspace "Algorithm Register"** (~160–230 ms): reads JSON snapshots of the 12 latest versions; acceptable.
 
 ### 7.5 Register stored sort keys (migration 180, follow-up of 23 November 2026)
@@ -471,8 +471,8 @@ p95 223 ms, p99 326 ms, 0 errors; the slowest path is now the Register dashboard
 |---|---|---|
 | ~~Register stored sort key~~ | **done** (migration 180, §7.5) | — |
 | ~~Report-key re-encryption command~~ | **done** (`registry:rekey-reports`, §6.1) | — |
-| Minimum length for Register substring search | **owner decision**: changes site behaviour (and possibly wording) | 3 letters for the ILIKE part (words still match from 2); until then rate-limited per client and covered by the global budget |
-| ~~Global (all-client) rate limit~~ | **done** in the API (§5.5); Caddy edge timeouts and sizes done | a per-address rate in Caddy needs the `caddy-ratelimit` plugin (owner decision; steps in `deploy/README.md`) |
+| ~~Minimum length for Register substring search~~ | **done 24 Nov 2026** (owner decision B14): `SUBSTRING_MIN = 3` in `routes/algorithms.ts` — the ILIKE part runs from 3 letters; words (prefix) and ids still match from 2; Changelog v1.14.7 | — |
+| ~~Global (all-client) rate limit~~ | **done** in the API (§5.5); Caddy edge timeouts and sizes done | a per-address rate in Caddy needs the `caddy-ratelimit` plugin — owner decision B16 (24 Nov 2026): **no, not now** (steps kept in `deploy/README.md`) |
 | Scheduled dependency audit between pushes | GitHub setting | weekly CI schedule or Dependabot alerts (owner's GitHub settings) |
 | ~~Remaining plain-text `console.*` lines in jobs~~ | **done** for the running API and worker (§2); command-line summaries stay plain text on purpose | — |
 | ~~Separate runtime database role~~ | **done** in code and deploy scripts (§5.6) | first run on Supabase (LAUNCH-CHECKLIST 3.4) |

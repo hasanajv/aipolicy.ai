@@ -1,11 +1,11 @@
 {
   "entrance": {
     "appPageTitle": "AI Hub — aipolicy",
-    "pageTitle": "aipolicy Intelligence Hub — two open databases on AI governance",
-    "description": "The aipolicy Intelligence Hub, in development, holds two separate open databases: the Global AI Law & Standards Database (laws, strategies, institutions; built to cover 100+ jurisdictions in scope) and the Global Algorithm Register (algorithmic and AI systems that public bodies have declared in official registers).",
-    "eyebrow": "Two open databases",
-    "lede": "Two open databases, kept apart and never mixed. One records how artificial intelligence is governed: laws, regulations, strategies and institutions. The other records the algorithmic and AI systems that public bodies have themselves declared. Both are in development.",
-    "panelsLabel": "The two databases of the Intelligence Hub",
+    "pageTitle": "aipolicy Intelligence Hub — open databases on AI governance",
+    "description": "The aipolicy Intelligence Hub, in development, holds separate open databases on AI governance, among them the Global AI Law & Standards Database (laws, strategies, institutions; built to cover 100+ jurisdictions in scope) and the Global Algorithm Register (algorithmic and AI systems that public bodies have declared in official registers).",
+    "eyebrow": "Open databases",
+    "lede": "Open databases on how artificial intelligence is governed and used, kept apart and never mixed. Each database records one kind of evidence, with its own sources and method. All are in development.",
+    "panelsLabel": "The databases of the Intelligence Hub",
     "observatoriesLabel": "Further databases, in development",
     "open": "Open the database",
     "switchTo": "Other database:",
@@ -21,7 +21,7 @@
       "text": "AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text.",
       "foot": "In development, built to cover 100+ jurisdictions in scope.",
       "figures": {
-        "jurisdictions": "Jurisdictions covered",
+        "jurisdictions": "Jurisdictions with published records",
         "records": "Instruments recorded",
         "laws": "Laws and regulations in force",
         "institutions": "Institutions"

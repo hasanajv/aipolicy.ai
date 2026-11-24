@@ -1,10 +1,9 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval (all wording of the Phase 5 intelligence pages and the method notes of /v1/intelligence, in one file). The pages are unlisted: noindex, out of the sitemap, not linked from any page or menu. Rules: CLAUDE.md (pre-launch tense, \"jurisdictions in scope\", no ranking, absence of records is not absence of activity, a change in coverage is not a change in prevalence).",
+  "_status": "APPROVED — owner approval pack of 24 November 2026, items A1.1–A1.3 (\"All recommended\"; docs/architecture/DECISIONS.md, 24 November 2026). The wording is the draft unchanged; the draft banner was removed. Listed: the index, organisations, sectors, compare and over-time pages are indexed and in the sitemap; the pages of one jurisdiction, organisation or sector (their address carries the id) stay noindex, like every record page. Linked from the Coverage page and the Intelligence Hub entrance (links.*: the index page's own title and description, verbatim). related.showOnListedPages: true (Law & Standards record, Register entry and Incident Map case pages). The API answers wording: approved. Changelog v1.14.0. Rules: CLAUDE.md (pre-launch tense, \"jurisdictions in scope\", no ranking, absence of records is not absence of activity, a change in coverage is not a change in prevalence).",
   "common": {
     "titleSuffix": "aipolicy Intelligence Hub",
     "crumb": "Profiles",
     "inDevelopment": "In development",
-    "draftBanner": "Draft page, not yet published: its wording is awaiting review.",
     "standingTitle": "What these figures are",
     "standing": "These pages count only records that a person has checked and published in the aipolicy databases. They describe what each database holds today, not what exists. They are not a ranking, a score or an index, and they are in development.",
     "absence": "Absence of records is not absence of activity: where no records are published yet, there may well be laws, systems, cases, assessments or procurement that we have not yet collected or checked.",
@@ -202,8 +201,13 @@
     "chartLabel": "Published records of {name} by year",
     "tableToggle": "Counts by year"
   },
+  "links": {
+    "_note": "Links to the index page from the Coverage page and the Intelligence Hub entrance (approval pack A1.2): the index page's own approved title and description, verbatim.",
+    "label": "Profiles and comparisons",
+    "note": "What the aipolicy databases hold for each jurisdiction in scope, organisation and sector, from published records only. In development."
+  },
   "related": {
-    "showOnListedPages": false,
+    "showOnListedPages": true,
     "title": "Related records in other databases",
     "note": "Shown only where a person has confirmed the link."
   },

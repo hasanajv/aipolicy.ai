@@ -2,5 +2,9 @@
  {
   "key": "us-cleveland-state-remote-proctoring-room-scan",
   "reason": "The district court ruling was appealed and the appeal outcome could not be retrieved. If the ruling was reversed the case must be reclassified, so it needs a court-record look-up before publishing."
+ },
+ {
+  "key": "us-raine-v-openai-chatgpt-wrongful-death",
+  "reason": "Source audit 24 Nov 2026: the summary, subject position and timeline call OpenAI's November 2025 filing an 'answer'; TechCrunch (the only source for it) says only that OpenAI 'responded to the lawsuit with a filing of its own', and the coordination order quotes that 'no dispositive motion or answer has yet to be filed'. Reword to 'a court filing' (or source the answer) before publishing again."
  }
 ]

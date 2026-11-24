@@ -21,6 +21,7 @@ import { activeTaxonomy, cleanDate, cleanCountries } from './assess.js';
 import { checkArticle, type Evidence, type Check } from './quality.js';
 import { saveVersion, slugFor } from './publish.js';
 import { gatherImages } from './images.js';
+import { getSetting } from '../modules/config/store.js';
 
 const CLAIM_TYPES = ['fact', 'official_statement', 'allegation', 'expert_opinion', 'prediction', 'interpretation'] as const;
 const articleSchema = (categories: string[], tags: string[]) => z.object({
@@ -176,7 +177,10 @@ export async function writeStory(db: Db, ai: Ai, storyId: string, fetcher: Fetch
   if (story.hub_development_id) await db.query(`INSERT INTO news_story_links (story_id, kind, ref) VALUES ($1, 'development', $2) ON CONFLICT DO NOTHING`, [storyId, story.hub_development_id]);
   await gatherImages(db, storyId, a.image_alt, fetcher).catch(() => {});
   // Route: automatic publication only for stories that qualify; otherwise an editor reviews it.
-  const auto = s.autopublish;
+  // Owner decision of 24 Nov 2026 (approval pack A3.2): while `news.editor_approves_every_article` is on (the default),
+  // automatic publication never applies, whatever the AIPolicy News settings say: every article waits for an editor.
+  const editorOnly = await getSetting<boolean>(db, 'news.editor_approves_every_article');
+  const auto = editorOnly ? { ...s.autopublish, enabled: false } : s.autopublish;
   const tiers = ev.length ? Math.max(...(await storyItems(db, storyId)).map((i) => i.tier)) : 9;
   const canAuto = auto.enabled && qa.ok && !reasons.length && story.confidence === 'high' && Number(story.editorial_score) >= auto.minScore && tiers <= auto.maxTier;
   await db.query(`UPDATE news_stories SET status = $2, updated_at = now() WHERE id = $1 AND status = 'generated'`, [storyId, canAuto ? 'approved' : 'awaiting_verification']);

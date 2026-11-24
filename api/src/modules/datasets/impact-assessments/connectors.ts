@@ -64,13 +64,16 @@ export function publishedAssessment(p: any, o: { site: string; datasetPath: stri
 
 const item = (a: PublishedAssessment): CollectedItem => ({ url: a.url, title: a.title, published: a.published, summary: a.description?.slice(0, 1500) ?? null, key: a.key, fields: { assessment: a } });
 
+const METADATA_ONLY = 'catalogue responses carry functional contact e-mails (owner decision B6, 24 Nov 2026)';
 async function send(ctx: ConnectorContext, url: string, timeoutMs: number): Promise<{ doc: FetchedDocument; json: any }> {
   const res = await ctx.http.request(url, { method: 'GET', accept: 'application/json', timeoutMs });
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} from ${url}`), { status: res.status, errorClass: res.status >= 500 ? 'http_5xx' : 'http_4xx' });
   let json: any;
   try { json = JSON.parse(res.body.toString('utf8')); } catch { throw Object.assign(new Error(`not JSON: ${url}`), { errorClass: 'validation' }); }
   if (json?.success !== true || !json.result) throw Object.assign(new Error(`the portal did not return a search result: ${url}`), { errorClass: 'validation' });
-  return { doc: { url, role: 'response', retrieval: { ...res, notModified: false } }, json };
+  // Owner decision B6 (24 Nov 2026): the catalogue's responses carry its functional contact e-mails, so only metadata and
+  // the checksum are kept, never a copy (the contact e-mails were never read into a record either).
+  return { doc: { url, role: 'response', retrieval: { ...res, notModified: false }, metadataOnly: METADATA_ONLY }, json };
 }
 
 export const ckanAiaConnector: Connector = {

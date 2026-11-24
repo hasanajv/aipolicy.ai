@@ -164,14 +164,17 @@ export const QUEUES: QueueDef[] = [
         FROM chg_suggestions s WHERE s.state = 'open' AND s.material GROUP BY 1, s.subject_type, s.subject_id) g`,
     native: `SELECT count(DISTINCT coalesce('c' || change_id, 'e' || legal_event_id) || ':' || subject_type || ':' || subject_id)::int AS n FROM chg_suggestions WHERE state = 'open' AND material` },
   // M7.5 correction requests and organisation responses about public records (docs/CORRECTIONS.md): decided in the
-  // Corrections screen, always with a reason. No contact details are copied into the task; dataset and area per row.
+  // Corrections screen, always with a reason. Owner policy of 24 Nov 2026 (migration 201): the answer due date and an open
+  // appeal are shown as reasons; a response about an Incident Map case or an enforcement record is priority 2 (3 working days). No contact details are copied into the task; dataset and area per row.
   { queue: 'correction_request', label: 'Correction requests and organisation responses', dataset: 'corrections', area: 'observatories', legacy_table: 'corr_requests', perRow: true,   // queue-level area: the filter option only (every role that reviews any public dataset holds it); each row has its own area
     select: `SELECT r.id, r.subject_type, r.subject_id, CASE WHEN r.kind = 'organisation_response' THEN 'organisation_response' ELSE 'correction' END,
       CASE WHEN r.kind = 'organisation_response' THEN 'Response of ' || coalesce(r.organisation, 'an organisation') || ': ' ELSE 'Correction request: ' END || r.subject_title, 1, 'C',
-      CASE WHEN r.kind = 'organisation_response' THEN 3 WHEN r.source_url IS NOT NULL THEN 3 ELSE 4 END, CASE WHEN r.kind = 'organisation_response' OR r.dataset = 'incident-map' THEN 'high' ELSE 'normal' END,
+      CASE WHEN r.kind = 'organisation_response' AND r.dataset IN ('incident-map','enforcement') THEN 2 WHEN r.kind = 'organisation_response' THEN 3 WHEN r.source_url IS NOT NULL THEN 3 ELSE 4 END, CASE WHEN r.kind = 'organisation_response' OR r.dataset = 'incident-map' THEN 'high' ELSE 'normal' END,
       array_remove(ARRAY[CASE WHEN r.kind = 'organisation_response' THEN CASE WHEN r.consent_publish THEN 'Consent to publish given' ELSE 'No consent to publish: cannot be published' END END,
         CASE WHEN r.source_url IS NOT NULL THEN 'Cites a source' END, CASE WHEN r.origin = 'staff' THEN 'Recorded by ' || r.recorded_by END,
-        CASE WHEN r.status = 'needs_information' THEN 'Waiting for information' END], NULL),
+        CASE WHEN r.status = 'needs_information' THEN 'Waiting for information' END,
+        CASE WHEN r.answer_due_on IS NOT NULL THEN 'Answer due by ' || to_char(r.answer_due_on, 'YYYY-MM-DD') END,
+        CASE WHEN r.appeal_requested_at IS NOT NULL AND r.appeal_decided_at IS NULL THEN 'Appeal: decided by another person' END], NULL),
       CASE WHEN r.status = 'needs_information' THEN 'needs_evidence' WHEN r.assignee IS NOT NULL THEN 'assigned' ELSE 'open' END, r.status, r.assignee, '#/corrections/' || r.id, r.created_at, false, r.dataset,
       CASE WHEN r.dataset IN ('law-and-standards','algorithm-register') THEN 'hub' WHEN r.dataset = 'incident-map' THEN 'incidents' WHEN r.dataset = 'news' THEN 'news' ELSE 'observatories' END
       FROM corr_requests r WHERE r.status IN ('received','in_review','needs_information')`,

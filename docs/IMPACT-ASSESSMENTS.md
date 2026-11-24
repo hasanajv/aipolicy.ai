@@ -230,6 +230,8 @@ A reader for the assessment documents themselves (PDF text → the six contents 
 filled automatically; class B once AI is allowed, or fixed-rule extraction of the Canadian results template); a FRIA
 source once the EU database opens (Art. 49/71); DPIA listings of further governments and DPAs (read by a person until a
 machine-readable listing exists); a candidate step for register entries that name an assessment without an address
-(about 640 today: kept out to avoid a review queue of sentences); raw storage of the CKAN responses keeps the catalogue's
-functional contact e-mails as published under OGL-Canada — owner to decide whether this source stores metadata only;
+(about 640 today: kept out to avoid a review queue of sentences — owner decision B8, 24 Nov 2026: **no**, a person adds one when the document is found); ~~raw storage of the CKAN responses keeps the catalogue's
+functional contact e-mails~~ — owner decision B6 (24 Nov 2026): metadata only; the connector marks every response
+`metadataOnly` and the runner stores metadata and checksum only (copies stored before that date are not deleted by the
+code; see implementation-status §9 of 24 Nov 2026);
 public pages per organisation and statistics on assessment disclosure ([COPY]).

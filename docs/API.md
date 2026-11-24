@@ -25,10 +25,12 @@ Milestone M8.4 (and the parts of M8.5 that need no public wording) of `docs/arch
 - **Snapshots**: a snapshot records exactly which published records a dataset held at a moment, with counts, the date of
   the data and a checksum anyone can verify. Taken from *Sources & datasets → Datasets* (or `npm run datasets:snapshot`).
   They are permanent.
-- **For your approval:** the human-readable API page `/api-docs/` is built but **unlisted** (noindex, out of the sitemap,
-  linked from nowhere), with a draft banner; all its wording is in `site/src/content/api-docs.json`. It also proposes the
-  versioning policy below (six months' notice before removing anything) and the way to ask for a key (e-mail to
-  info@aipolicy.ai) — both need your yes.
+- **Approved on 24 Nov 2026** (approval pack A2.1, A2.2, B10, B11, B13; "All recommended"): the wording of the
+  human-readable API page `/api-docs/` (`site/src/content/api-docs.json`; draft banner and "Draft" in the search summary
+  removed), the six months' notice before removing anything, keys requested by e-mail to info@aipolicy.ai, and no bulk
+  downloads with a key alone (a reader account is still needed). **Listing condition (B11):** the page is linked from the
+  footer and the Methodology page, indexed and put in the sitemap only once info@aipolicy.ai works (C1) — set
+  `listing.listed` to `true` in `api-docs.json` then (and add a Changelog entry). Until then it stays unlisted.
 
 ## 1. Where it lives
 
@@ -50,7 +52,7 @@ Small additive exports so the description is generated rather than copied: `ENUM
 ## 2. The OpenAPI description (`GET /v1/openapi.json`)
 
 - OpenAPI **3.1.0**, JSON Schema 2020-12 dialect; `info.version` is the version of the description (§3);
-  `info.x-wording: "draft"` until the owner approves the API documentation's wording.
+  `info.x-wording: "approved"` since the owner approved the API documentation's wording (24 Nov 2026).
 - **Generated where the code has the facts:** the six record observatories (8 operations each) and their filters from
   `OBSERVATORY_DEFS` (enum vocabularies of each `definition.ts`, sorts from `sortsOf`); Incident Map and Register filters
   and sorts from the routes' own tables; `/v1/search` parameters from its zod schema (`z.toJSONSchema`); one dictionary
@@ -103,6 +105,7 @@ means adding it to `operations()` (or to `NOT_DESCRIBED` with a reason) and a ch
 
 | Version | Date | Change |
 |---|---|---|
+| 1.3.0 | 2026-11-24 | Owner approval of 24 Nov 2026 (approval pack A1, A2, A4.1, A5.1): `info.x-wording` is `"approved"`; `/v1/intelligence/*` and `/v1/corrections/*` answer `wording: "approved"` (was `"draft"`; same field, new value). The three publication switches of 1.2.0 are on (migration 200), and a fourth additive field, also on: `coding_provenance` (`[{field, code, basis}]`, never who confirmed it) on `/v1/algorithms/systems/{id}` behind `publication.register_provenance_public`. `/v1/algorithms/systems?q=`: a query of two letters matches words that begin with it and entry ids only, matching inside words starts at three letters (owner decision B14). The code carried 1.1.0 although 1.2.0 was entered below; the version is now 1.3.0. Nothing removed. |
 | 1.2.0 | 2026-11-23 | Added, additive fields only, each off by default (configuration centre, Super Administrators; DRAFT wording awaiting the owner): `verification_dimensions` (codes only) on `/v1/intel/records/{id}` and `/v1/incidents/cases/{id}` (M1.10); `legal_status_brief` on `/v1/intel/records/{id}` (M2.5); `brief` on `/v1/incidents/cases/{id}` and eight CSV/Excel columns at the end of `/v1/incidents/export.csv` and the workbook (M2.2). Always on: `facets.year` and `facets.type` on `/v1/search`, and `synonyms_applied` when an approved synonym widened a query (M5.7; no synonym is approved yet). No new route; nothing removed or changed. If 1.2.0 collides with another entry of the same day, renumber this one. |
 | 1.1.0 | 2026-11-23 | Added (M7.5, draft wording): `/v1/corrections/meta`, `/v1/corrections/records/{dataset}/{id}`, `/v1/corrections/recent` — the public correction history and published organisation responses of public records. `POST /v1/corrections/requests` (the request form) is a site form and listed in `NOT_DESCRIBED`. Nothing removed or changed. |
 | 1.0.0 | 2026-11-23 | First OpenAPI description of `/v1` (M8.4): 177 paths, 177 operations. New: `/v1/openapi.json`; `/v1/datasets/{id}/snapshots`, `/v1/datasets/{id}/snapshots/{version}`; `<dataset API>/dictionary.json` for ten datasets; optional `X-API-Key` header (401 `invalid_api_key`, 429 `rate_limited` with `limit: "api_key"`). Nothing removed or changed. |
@@ -158,9 +161,9 @@ those bytes (`X-Checksum-SHA256`, cached immutable). Versions: the UTC day, `.2`
 with nothing changed returns the latest. Rows can never be updated or deleted (trigger). Taken by a person in the admin
 (datasets:edit; activity log `dataset.snapshot`) or `npm run datasets:snapshot [-- <ids>]`. Not scheduled yet (§9).
 
-## 7. Draft wording for approval
+## 7. Wording (approved 24 Nov 2026)
 
-All in `site/src/content/api-docs.json` (page `/api-docs/`, unlisted, draft banner): title, lede, five sections
+Approved by the owner on 24 Nov 2026 (approval pack A2.1). Below, the text as it stood for approval. All in `site/src/content/api-docs.json` (page `/api-docs/`, unlisted until the mailbox works (B11), banner removed): title, lede, five sections
 (getting started, datasets/dictionaries/snapshots, versioning and stable identifiers — including the six-month
 deprecation notice —, rate limits and API keys — including "write to info@aipolicy.ai" —, licence and citation), the
 endpoint-list labels. The list of endpoints itself is read live from `/v1/openapi.json`. The OpenAPI summaries are
@@ -181,6 +184,7 @@ totals of 23 Nov 2026.
   Register and search; hand-written elsewhere).
 - Scheduled snapshots (a monthly worker job) and downloadable snapshot **content** (the full records of a version, behind
   the reader gate) — the manifest lists ids and change times only.
-- Key scopes for restricted endpoints (e.g. downloads without a reader account) — needs an owner decision; none exists.
+- Key scopes for restricted endpoints (e.g. downloads without a reader account) — owner decision B13 (24 Nov 2026): **no**, not now.
 - Usage retention (rows are counts only; no deletion job yet) and per-key usage alerts.
-- Listing and linking the `/api-docs/` page (owner wording).
+- Listing and linking the `/api-docs/` page: wording approved; waits for the info@aipolicy.ai mailbox (C1), then
+  `listing.listed: true` (footer, Methodology, sitemap, indexed) and a Changelog entry.

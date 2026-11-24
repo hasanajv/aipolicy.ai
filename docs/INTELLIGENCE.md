@@ -14,8 +14,12 @@ scored. Published records can be counted by year, always under the caveat that *
 prevalence**. Records of different databases are shown as related only when **a person confirmed the link**; links a
 rule proposed never appear.
 
-The pages are **drafts**: unlisted (noindex, out of the sitemap, linked from no page or menu), with a draft banner, and
-all their wording is in **one file for your approval in one sitting**: `site/src/content/hub/intelligence.json`.
+**Listed since 24 Nov 2026** (owner approval pack A1.1–A1.3, "All recommended"; Changelog v1.14.0): the wording in
+`site/src/content/hub/intelligence.json` is approved and unchanged, the draft banner is gone, the index, organisations,
+sectors, compare and over-time pages are indexed and in the sitemap (one jurisdiction, organisation or sector stays
+noindex, like every record page), the pages are linked from the Coverage page and the Hub entrance, the API answers
+`wording: "approved"`, and "Related records in other databases" shows on the Law & Standards record, Register entry and
+Incident Map case pages (`related.showOnListedPages: true`).
 
 Today most of the new observatories have **0 published records** (their candidates are waiting for review), no governance
 indicator is approved yet and no cross-database link is confirmed yet. The pages say so plainly.
@@ -107,7 +111,7 @@ organisation list ~1.4–2 s (all entities × published mentions; acceptable, se
 
 Screenshots (1440 and 390): `scratchpad/p5a/shots/*.png`.
 
-## 7. Draft wording for approval
+## 7. Wording (approved 24 Nov 2026; what was submitted)
 
 All in `site/src/content/hub/intelligence.json`: page titles, ledes, headings, labels and notes of the eight pages; the
 "How this is counted" list; the method notes of the API (`apiNotes`, identical to `notes.ts`), the link names
@@ -122,7 +126,7 @@ the draft banner, decide whether to link the pages (e.g. from the Coverage page 
 - Region, supplier, legal-status, evidence-status and technology comparisons (brief §9); research exports (CSV/Excel) of
   profiles and series; OpenAPI description (Phase 8).
 - Sub-national profiles; Bias Registry time series (needs the Registry's own rule for periods).
-- Public listing of the pages and the record-page section — waits for the owner's approval of the wording.
+- ~~Public listing of the pages and the record-page section~~ — done 24 Nov 2026 (approval pack A1).
 
 ## 9. Typed relationships across every dataset (M5.1, 23 Nov 2026)
 

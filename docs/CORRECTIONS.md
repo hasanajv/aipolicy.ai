@@ -19,9 +19,10 @@ News article) and the correction items of M7.7 (Weekly) of `docs/architecture/mi
   or deleted — it can only be withdrawn, with a public note (enforced by the database).
 - An organisation's response is published next to the record **only with the organisation's consent** (database rule) and
   after a person has reviewed it; if the text is shortened, a public note says so.
-- **Nothing is public yet in the website's design:** the form and the history page are DRAFT pages, unlisted
-  (`/corrections/`, `/corrections/record/`), and the corrections **policy** is a proposal for you
-  (`docs/CORRECTIONS-POLICY-DRAFT.md`). All wording is in `site/src/content/corrections.json`. No existing page changed.
+- **Listed since 24 Nov 2026** (owner approval pack A4.1): the form `/corrections/` (indexed, footer) and the history page
+  `/corrections/record/` (noindex: its address carries the record id), linked from every record page of the listed
+  databases and every News article (`site/src/components/CorrectionRoute.astro`). The corrections **policy**
+  (`docs/CORRECTIONS-POLICY-DRAFT.md`) is approved; what it adds is in §10.
 
 ## 1. Where it lives
 
@@ -93,8 +94,8 @@ Collected: the record, the message, an optional source and, only if given, name,
 (only its keyed hash in the shared rate-limit table, 24 h, as for every form), browser details. Retention (daily job):
 contact details erased **90 days after a decision**, or **36 months after receipt** if never decided (the contact-form
 period); spam requests emptied (text, source, contact) **30 days** after the decision. The decision log and the published
-history are kept (they name no requester). The privacy page is unchanged; a proposed sentence is in
-`corrections.json` → `privacyProposal` for the owner.
+history are kept (they name no requester). The privacy page states it (section 2, "Corrections and responses", approved 24 Nov 2026; `corrections.json` →
+`privacyProposal`).
 
 ## 6. Public history and record versions
 
@@ -124,10 +125,24 @@ new queue (0 open). Totals of the full runs: `docs/architecture/implementation-s
 
 ## 9. Deferred / owner decisions
 
-- The corrections **policy** (what counts as a correction vs an update, answer times, appeals, high-impact corrections) —
-  `docs/CORRECTIONS-POLICY-DRAFT.md`, for the owner.
-- Linking the draft pages, adding the history section to record and article pages, the privacy sentence, a Changelog
-  entry — after approval of the wording (`site/src/content/corrections.json`).
+- ~~The corrections policy~~ — approved 24 Nov 2026 (§10). ~~Linking the pages, the privacy sentence, a Changelog
+  entry~~ — done 24 Nov 2026 (record and article pages link the history page; the section itself is not embedded).
 - E-mail answers to requesters (mail is logged, not sent, until the owner's sending service exists); an answer template.
 - Corrections of Governance observations (today: the indicator; an observation is named in the message).
 - A public "all corrections" page fed by `/v1/corrections/recent` (wording needed).
+
+## 10. Policy approved on 24 Nov 2026 (migration 201)
+
+The owner approved every *Proposed* choice of `docs/CORRECTIONS-POLICY-DRAFT.md` (approval pack A4.1). Added:
+
+| Rule | Where |
+|---|---|
+| Answer due date: 10 working days (Monday–Friday) after receipt; 3 for an organisation's response about an Incident Map case or an enforcement record | `corr_requests.answer_due_on`, set by the trigger `corr_requests_answer_due` (functions `aip_add_working_days`, `corr_answer_days`); open requests back-filled. Shown in the admin list and detail and as the review task reason "Answer due by …"; such responses are priority 2 in the review list |
+| High-impact corrections need a second person | `corr_entries.high_impact` (checkbox in the entry dialog; proposed for Incident Map and enforcement records); `publishEntry` and the constraint `corr_entry_high_impact_second_person` refuse publication by the person who wrote the entry |
+| One appeal (second review) within 30 days, decided by another person | `POST /admin/api/corrections/:id/appeal {note}` ("Record an appeal" in the request screen); `corr_requests.appeal_requested_at`, `appeal_note`, `appeal_original_decider`, `appeal_decided_at`; the next decision (or publication of a response) by the first decider is refused (`second_person_required`) |
+| An organisation's response is published only after its identity is checked | `corr_responses.identity_check` (internal note in the "Prepare" dialog); `publishResponse` refuses without it; constraint `corr_response_published_after_identity_check` (NOT VALID for rows published before 201) |
+| Public wording | the API answers `wording: "approved"`; the policy's times and appeal are not stated on the website (no public text was submitted for them) |
+
+Fixed on the way: preparing an already prepared response a second time (the update path of `draftResponse`) answered
+500 (an unused query parameter); it now updates. Tests: `test/corrections.test.ts` (12 tests).
+

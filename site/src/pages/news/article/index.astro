@@ -5,9 +5,11 @@ import NewsLayout from '../../../layouts/NewsLayout.astro';
 import NewsArticle from '../../../components/news/NewsArticle.jsx';
 import U from '../../../content/news/ui.json';
 import { isApp } from '../../../lib/app-mode.js';
+import CorrectionRoute from '../../../components/CorrectionRoute.astro';   // correction route of a record page (owner approval of 24 Nov 2026, A4.1)
 ---
 <NewsLayout title={`${U.name} — aipolicy`} description={U.description} noindex>
   <div class="np-wrap np-wrap--article">
     <NewsArticle client:load app={isApp} />
+    <CorrectionRoute dataset="news" idFrom="slug" />
   </div>
 </NewsLayout>

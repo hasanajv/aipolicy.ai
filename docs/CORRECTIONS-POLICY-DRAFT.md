@@ -1,6 +1,13 @@
-# Corrections policy — PROPOSAL for the owner (not applied)
+# Corrections policy — APPROVED 24 November 2026
 
-**Status: draft proposal, 23 November 2026. Nothing in this document is stated on the website or in the app.** The
+**Approved** by the owner on 24 Nov 2026 (approval pack A4.1, "All recommended"): every *Proposed* choice below is the
+policy; no *Option* was chosen. Applied: migration 201 and `docs/CORRECTIONS.md` §10 (answer due dates, second person
+for high-impact entries, one appeal, identity check of responses); the form and the history pages are listed and linked
+from every record page and the footer (Changelog v1.14.1); the privacy sentence is on the privacy page (v1.14.5). The
+policy's rules themselves (answer times, appeal) are not stated on the website: no public wording for them was submitted.
+Not yet: answer e-mails to requesters (mail is logged until C1), a site-wide corrections log page (needs wording).
+
+Original status line: **draft proposal, 23 November 2026.** The
 corrections policy is an owner decision (migration plan M7.5, [OWNER]). The system described in `docs/CORRECTIONS.md`
 works with any of the options below; the choices marked *Proposed* are what the engineering assumes until you decide.
 Wording follows CLAUDE.md (pre-launch tense; rule 7, corrections are public).

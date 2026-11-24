@@ -1,0 +1,2024 @@
+{
+ "audit": "Source audit of the Law & Standards dataset, 2026-11-24 (reports/SOURCE-AUDIT-LAW-2026-11-24.md)",
+ "rule": "hub:publish-snapshot holds every snapshot row listed here for an editor instead of publishing it; it stays a pending proposal.",
+ "holds": [
+  {
+   "key": "2026-11/instrument/AE//federal-framework-for-agentic-ai-in-government",
+   "target_type": "record",
+   "country": "AE",
+   "title": "Federal framework for agentic AI in government",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: middleeastainews.com (not_credible: one-person newsletter (Substack blog))"
+  },
+  {
+   "key": "2026-11/instrument/AE//federal-law-on-smart-health-applications-and-ai-in-the-health-sector",
+   "target_type": "record",
+   "country": "AE",
+   "title": "Federal law on smart health applications and AI in the health sector",
+   "class": "UNSUPPORTED",
+   "reason": "the only source (a one-person newsletter) does not describe a federal law on smart health and AI; a web search finds a national POLICY for smart health services and AI (uaelegislation.gov.ae, May 2026), not a federal law: the record appears to mis-describe the instrument type"
+  },
+  {
+   "key": "2026-11/instrument/AE//regulatory-intelligence-office-ai-enabled-legislative-system",
+   "target_type": "record",
+   "country": "AE",
+   "title": "Regulatory Intelligence Office (AI-enabled legislative system)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/AE//uae-charter-for-the-development-and-use-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "AE",
+   "title": "UAE Charter for the Development and Use of Artificial Intelligence",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: managingip.com (reputable, sponsored)"
+  },
+  {
+   "key": "2026-11/instrument/AE//uae-national-strategy-for-artificial-intelligence-2031",
+   "target_type": "record",
+   "country": "AE",
+   "title": "UAE National Strategy for Artificial Intelligence 2031",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/AL//appointment-of-diella-as-minister-of-state-for-artificial-intelligence",
+   "target_type": "record",
+   "country": "AL",
+   "title": "Appointment of 'Diella' as Minister of State for Artificial Intelligence",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: en.wikipedia.org (not_credible: tertiary encyclopedia edited by anyone; not a source for legal facts)"
+  },
+  {
+   "key": "2026-11/instrument/AM//law-on-labelling-of-ai-generated-content-in-broadcasting-amendments-to-audiovisual-media-legislation",
+   "target_type": "record",
+   "country": "AM",
+   "title": "Law on labelling of AI-generated content in broadcasting (amendments to audiovisual media legislation)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.25)"
+  },
+  {
+   "key": "2026-11/instrument/AO//draft-law-on-artificial-intelligence",
+   "target_type": "record",
+   "country": "AO",
+   "title": "Draft Law on Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 1.5 billion"
+  },
+  {
+   "key": "2026-11/instrument/AR//ai-bills-before-the-chamber-of-deputies-several-2024-2026",
+   "target_type": "record",
+   "country": "AR",
+   "title": "AI bills before the Chamber of Deputies (several, 2024-2026)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.17)"
+  },
+  {
+   "key": "2026-11/instrument/AU//australian-ai-safety-institute",
+   "target_type": "record",
+   "country": "AU",
+   "title": "Australian AI Safety Institute",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/AU//criminal-code-amendment-deepfake-sexual-material-act-2024",
+   "target_type": "record",
+   "country": "AU",
+   "title": "Criminal Code Amendment (Deepfake Sexual Material) Act 2024",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2024-06-05, adopted_on=2024-08"
+  },
+  {
+   "key": "2026-11/instrument/AU//guidance-for-ai-adoption",
+   "target_type": "record",
+   "country": "AU",
+   "title": "Guidance for AI Adoption",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-10-21 | summary items absent from all its sources: 2024"
+  },
+  {
+   "key": "2026-11/instrument/AU//online-safety-act-industry-codes-age-restricted-material-codes-covering-ai-companion-chatbots",
+   "target_type": "record",
+   "country": "AU",
+   "title": "Online Safety Act industry codes: Age-Restricted Material Codes covering AI companion chatbots",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-09, in_force_on=2026-03-09 | summary items absent from all its sources: 50 million"
+  },
+  {
+   "key": "2026-11/instrument/AU//privacy-and-other-legislation-amendment-act-2024-automated-decision-making-transparency-app-1-7-1-9",
+   "target_type": "record",
+   "country": "AU",
+   "title": "Privacy and Other Legislation Amendment Act 2024: automated decision-making transparency (APP 1.7-1.9)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.08)"
+  },
+  {
+   "key": "2026-11/instrument/AU//proposals-paper-mandatory-guardrails-for-ai-in-high-risk-settings",
+   "target_type": "record",
+   "country": "AU",
+   "title": "Proposals paper: Mandatory guardrails for AI in high-risk settings",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=expired"
+  },
+  {
+   "key": "2026-11/instrument/BD//personal-data-protection-ordinance-2025",
+   "target_type": "record",
+   "country": "BD",
+   "title": "Personal Data Protection Ordinance, 2025",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2025-11-06, status=partially_applicable"
+  },
+  {
+   "key": "2026-11/instrument/BH//artificial-intelligence-regulation-law-proposal",
+   "target_type": "record",
+   "country": "BH",
+   "title": "Artificial Intelligence Regulation Law (proposal)",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: thelawreporters.com (not_credible: low-profile legal news site with unknown editorial standards (its figures are garbled, e.g. \"BD2,0000\"))"
+  },
+  {
+   "key": "2026-11/instrument/BH//national-policy-for-the-use-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "BH",
+   "title": "National Policy for the Use of Artificial Intelligence",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: middleeastainews.com (not_credible: one-person newsletter (Substack blog))"
+  },
+  {
+   "key": "2026-11/instrument/BN//guide-on-artificial-intelligence-governance-and-ethics-for-brunei-darussalam",
+   "target_type": "record",
+   "country": "BN",
+   "title": "Guide on Artificial Intelligence Governance and Ethics for Brunei Darussalam",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2024-07-09, adopted_on=2025-04"
+  },
+  {
+   "key": "2026-11/instrument/BR//bill-2338-2023-legal-framework-for-artificial-intelligence",
+   "target_type": "record",
+   "country": "BR",
+   "title": "Bill 2338/2023 (Legal Framework for Artificial Intelligence)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2023-05-03"
+  },
+  {
+   "key": "2026-11/instrument/BR//general-data-protection-law-lgpd-law-13-709-2018",
+   "target_type": "record",
+   "country": "BR",
+   "title": "General Data Protection Law (LGPD), Law 13.709/2018",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2020-09-18"
+  },
+  {
+   "key": "2026-11/instrument/CA//ai-strategy-for-the-federal-public-service-2025-2027",
+   "target_type": "record",
+   "country": "CA",
+   "title": "AI Strategy for the Federal Public Service 2025-2027",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-03-04"
+  },
+  {
+   "key": "2026-11/instrument/CA//directive-on-automated-decision-making",
+   "target_type": "record",
+   "country": "CA",
+   "title": "Directive on Automated Decision-Making",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (tbs-sct.canada.ca: blocked 403); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/CA//protecting-privacy-and-consumer-data-act-bill-c-36",
+   "target_type": "record",
+   "country": "CA",
+   "title": "Protecting Privacy and Consumer Data Act (Bill C-36)",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: Part 1"
+  },
+  {
+   "key": "2026-11/instrument/CA/quebec/quebec-law-25-act-to-modernize-legislative-provisions-as-regards-the-protection-of-personal-information-automated-decision-provisions",
+   "target_type": "record",
+   "country": "CA",
+   "title": "Quebec Law 25 (Act to modernize legislative provisions as regards the protection of personal information), automated decision provisions",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2021-09-22, in_force_on=2023-09-22"
+  },
+  {
+   "key": "2026-11/instrument/CA//voluntary-code-of-conduct-on-the-responsible-development-and-management-of-advanced-generative-ai-systems",
+   "target_type": "record",
+   "country": "CA",
+   "title": "Voluntary Code of Conduct on the Responsible Development and Management of Advanced Generative AI Systems",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2023-09-27"
+  },
+  {
+   "key": "2026-11/instrument/CD//national-artificial-intelligence-strategy-snia-validated-draft",
+   "target_type": "record",
+   "country": "CD",
+   "title": "National Artificial Intelligence Strategy (SNIA) - validated draft",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 2035"
+  },
+  {
+   "key": "2026-11/instrument/CH//guidelines-on-artificial-intelligence-for-the-confederation",
+   "target_type": "record",
+   "country": "CH",
+   "title": "Guidelines on Artificial Intelligence for the Confederation",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2020-11"
+  },
+  {
+   "key": "2026-11/instrument/CI//national-strategy-for-artificial-intelligence-and-data-governance",
+   "target_type": "record",
+   "country": "CI",
+   "title": "National Strategy for Artificial Intelligence and Data Governance",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 1,000 billion"
+  },
+  {
+   "key": "2026-11/instrument/CL//bill-regulating-artificial-intelligence-systems-boletin-16821-19",
+   "target_type": "record",
+   "country": "CL",
+   "title": "Bill regulating artificial intelligence systems (Boletin 16821-19)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2024-05-07"
+  },
+  {
+   "key": "2026-11/instrument/CL//law-21-719-on-personal-data-protection-and-creating-the-personal-data-protection-agency",
+   "target_type": "record",
+   "country": "CL",
+   "title": "Law 21.719 on personal data protection and creating the Personal Data Protection Agency",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.33)"
+  },
+  {
+   "key": "2026-11/instrument/CN//ai-safety-governance-framework-2-0",
+   "target_type": "record",
+   "country": "CN",
+   "title": "AI Safety Governance Framework 2.0",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.67)"
+  },
+  {
+   "key": "2026-11/instrument/CN//decision-amending-the-cybersecurity-law-new-article-20-on-artificial-intelligence",
+   "target_type": "record",
+   "country": "CN",
+   "title": "Decision amending the Cybersecurity Law (new Article 20 on artificial intelligence)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/CN/hong-kong-sar/hong-kong-generative-artificial-intelligence-technical-and-application-guideline",
+   "target_type": "record",
+   "country": "CN",
+   "title": "Hong Kong Generative Artificial Intelligence Technical and Application Guideline",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-04"
+  },
+  {
+   "key": "2026-11/instrument/CN//interim-measures-for-the-administration-of-anthropomorphic-ai-interaction-services",
+   "target_type": "record",
+   "country": "CN",
+   "title": "Interim Measures for the Administration of Anthropomorphic AI Interaction Services",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2025-12-27"
+  },
+  {
+   "key": "2026-11/instrument/CN//measures-for-science-and-technology-ethics-review-trial",
+   "target_type": "record",
+   "country": "CN",
+   "title": "Measures for Science and Technology Ethics Review (Trial)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/CN//measures-for-the-security-management-of-facial-recognition-technology-applications",
+   "target_type": "record",
+   "country": "CN",
+   "title": "Measures for the Security Management of Facial Recognition Technology Applications",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 100,000"
+  },
+  {
+   "key": "2026-11/instrument/CN//opinions-on-deepening-the-implementation-of-the-ai-plus-action",
+   "target_type": "record",
+   "country": "CN",
+   "title": "Opinions on Deepening the Implementation of the 'AI Plus' Action",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 15"
+  },
+  {
+   "key": "2026-11/instrument/CN//outline-of-the-15th-five-year-plan-for-national-economic-and-social-development-2026-2030-ai-provisions",
+   "target_type": "record",
+   "country": "CN",
+   "title": "Outline of the 15th Five-Year Plan for National Economic and Social Development (2026-2030): AI provisions",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/CO//ai-bill-pl-025-2026-camara",
+   "target_type": "record",
+   "country": "CO",
+   "title": "AI bill PL 025/2026 Camara",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.25)"
+  },
+  {
+   "key": "2026-11/instrument/CO//government-ai-bill-pl-043-2025-senado-324-2025-camara",
+   "target_type": "record",
+   "country": "CO",
+   "title": "Government AI bill (PL 043/2025 Senado - 324/2025 Camara)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.58)"
+  },
+  {
+   "key": "2026-11/instrument/CO//national-artificial-intelligence-policy-conpes-4144",
+   "target_type": "record",
+   "country": "CO",
+   "title": "National Artificial Intelligence Policy (CONPES 4144)",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (colaboracion.dnp.gov.co: error ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/CR//bill-23-771-law-on-the-regulation-of-artificial-intelligence-in-costa-rica",
+   "target_type": "record",
+   "country": "CR",
+   "title": "Bill 23.771, Law on the regulation of artificial intelligence in Costa Rica",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number 23.771=23.771, introduced_on=2023-05"
+  },
+  {
+   "key": "2026-11/instrument/CR//national-artificial-intelligence-strategy-enia-2024-2027",
+   "target_type": "record",
+   "country": "CR",
+   "title": "National Artificial Intelligence Strategy (ENIA) 2024-2027",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-10"
+  },
+  {
+   "key": "2026-11/instrument/CU//strategy-for-the-development-of-artificial-intelligence-in-cuba",
+   "target_type": "record",
+   "country": "CU",
+   "title": "Strategy for the Development of Artificial Intelligence in Cuba",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-05"
+  },
+  {
+   "key": "2026-11/instrument/DE//ai-market-surveillance-and-innovation-promotion-act-ki-mig",
+   "target_type": "record",
+   "country": "DE",
+   "title": "AI Market Surveillance and Innovation Promotion Act (KI-MIG)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2026-02-10"
+  },
+  {
+   "key": "2026-11/instrument/DJ//national-ai-strategy-in-development",
+   "target_type": "record",
+   "country": "DJ",
+   "title": "National AI Strategy (in development)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=in_preparation"
+  },
+  {
+   "key": "2026-11/instrument/DK//bill-l-49-amending-the-copyright-act-protection-against-digitally-generated-imitations-of-personal-characteristics",
+   "target_type": "record",
+   "country": "DK",
+   "title": "Bill L 49 amending the Copyright Act (protection against digitally generated imitations of personal characteristics)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.64)"
+  },
+  {
+   "key": "2026-11/instrument/DO//national-artificial-intelligence-strategy-enia",
+   "target_type": "record",
+   "country": "DO",
+   "title": "National Artificial Intelligence Strategy (ENIA)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2023-10"
+  },
+  {
+   "key": "2026-11/instrument/DZ//inter-ministerial-roadmap-for-implementing-the-national-ai-strategy",
+   "target_type": "record",
+   "country": "DZ",
+   "title": "Inter-ministerial roadmap for implementing the National AI Strategy",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.4)"
+  },
+  {
+   "key": "2026-11/instrument/DZ//national-artificial-intelligence-strategy-2025-2030",
+   "target_type": "record",
+   "country": "DZ",
+   "title": "National Artificial Intelligence Strategy (2025-2030)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-12-08"
+  },
+  {
+   "key": "2026-11/instrument/EC//organic-law-on-the-regulation-and-promotion-of-artificial-intelligence-archived-bill",
+   "target_type": "record",
+   "country": "EC",
+   "title": "Organic Law on the Regulation and Promotion of Artificial Intelligence (archived bill)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2024, status=withdrawn"
+  },
+  {
+   "key": "2026-11/instrument/EG//cabinet-decision-expanding-and-renaming-the-national-council-for-artificial-intelligence-quantum-computing-and-emerging-technologies",
+   "target_type": "record",
+   "country": "EG",
+   "title": "Cabinet decision expanding and renaming the National Council for Artificial Intelligence, Quantum Computing and Emerging Technologies",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/EG//draft-artificial-intelligence-law",
+   "target_type": "record",
+   "country": "EG",
+   "title": "Draft Artificial Intelligence Law",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/ET//national-artificial-intelligence-policy",
+   "target_type": "record",
+   "country": "ET",
+   "title": "National Artificial Intelligence Policy",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-06-27"
+  },
+  {
+   "key": "2026-11/instrument/EU//ai-continent-action-plan",
+   "target_type": "record",
+   "country": "EU",
+   "title": "AI Continent Action Plan",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-04-09"
+  },
+  {
+   "key": "2026-11/instrument/EU//apply-ai-strategy",
+   "target_type": "record",
+   "country": "EU",
+   "title": "Apply AI Strategy",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-10-08"
+  },
+  {
+   "key": "2026-11/instrument/EU//artificial-intelligence-act-regulation-eu-2024-1689",
+   "target_type": "record",
+   "country": "EU",
+   "title": "Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2021-04-21"
+  },
+  {
+   "key": "2026-11/instrument/EU//commission-guidelines-on-prohibited-ai-practices",
+   "target_type": "record",
+   "country": "EU",
+   "title": "Commission Guidelines on prohibited AI practices",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: Article 5"
+  },
+  {
+   "key": "2026-11/instrument/EU//commission-guidelines-on-the-transparency-obligations-in-article-50-of-the-ai-act",
+   "target_type": "record",
+   "country": "EU",
+   "title": "Commission Guidelines on the transparency obligations in Article 50 of the AI Act",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2026-07-20"
+  },
+  {
+   "key": "2026-11/instrument/EU//general-purpose-ai-code-of-practice",
+   "target_type": "record",
+   "country": "EU",
+   "title": "General-Purpose AI Code of Practice",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2025-08-02"
+  },
+  {
+   "key": "2026-11/instrument/EU//guidelines-on-the-scope-of-obligations-for-providers-of-general-purpose-ai-models",
+   "target_type": "record",
+   "country": "EU",
+   "title": "Guidelines on the scope of obligations for providers of general-purpose AI models",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-07"
+  },
+  {
+   "key": "2026-11/instrument/EU//product-liability-directive-directive-eu-2024-2853",
+   "target_type": "record",
+   "country": "EU",
+   "title": "Product Liability Directive (Directive (EU) 2024/2853)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2024-12-08"
+  },
+  {
+   "key": "2026-11/instrument/FI//act-on-the-supervision-of-certain-artificial-intelligence-systems-1377-2025",
+   "target_type": "record",
+   "country": "FI",
+   "title": "Act on the supervision of certain artificial intelligence systems (1377/2025)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-12"
+  },
+  {
+   "key": "2026-11/instrument/FR//national-strategy-for-artificial-intelligence-snia",
+   "target_type": "record",
+   "country": "FR",
+   "title": "National Strategy for Artificial Intelligence (SNIA)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2018-03 | summary items absent from all its sources: 2018, 2030, 2025"
+  },
+  {
+   "key": "2026-11/instrument/GB//crime-and-policing-act-2026-ai-provisions",
+   "target_type": "record",
+   "country": "GB",
+   "title": "Crime and Policing Act 2026 (AI provisions)",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: resultsense.com (not_credible: AI consultancy marketing site re-writing another firm's roundup)"
+  },
+  {
+   "key": "2026-11/instrument/GB//data-use-and-access-act-2025",
+   "target_type": "record",
+   "country": "GB",
+   "title": "Data (Use and Access) Act 2025",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (legislation.gov.uk: thin 202); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/GB//online-safety-act-2023",
+   "target_type": "record",
+   "country": "GB",
+   "title": "Online Safety Act 2023",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (legislation.gov.uk: thin 202); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/GB//regulating-for-growth-bill-regulatory-sandbox-powers",
+   "target_type": "record",
+   "country": "GB",
+   "title": "Regulating for Growth Bill (regulatory sandbox powers)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2026-05-13"
+  },
+  {
+   "key": "2026-11/instrument/GH//data-protection-bill-replacement-of-act-843",
+   "target_type": "record",
+   "country": "GH",
+   "title": "Data Protection Bill (replacement of Act 843)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number 843=843"
+  },
+  {
+   "key": "2026-11/instrument/GH//ghana-national-artificial-intelligence-strategy",
+   "target_type": "record",
+   "country": "GH",
+   "title": "Ghana National Artificial Intelligence Strategy",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 250 m"
+  },
+  {
+   "key": "2026-11/instrument/HU//hungary-s-artificial-intelligence-strategy-2025-2030",
+   "target_type": "record",
+   "country": "HU",
+   "title": "Hungary's Artificial Intelligence Strategy 2025-2030",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 2020"
+  },
+  {
+   "key": "2026-11/instrument/ID//circular-letter-no-9-of-2023-on-the-ethics-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "ID",
+   "title": "Circular Letter No. 9 of 2023 on the Ethics of Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=adopted"
+  },
+  {
+   "key": "2026-11/instrument/ID//draft-presidential-regulation-on-the-national-artificial-intelligence-roadmap-2026-2029",
+   "target_type": "record",
+   "country": "ID",
+   "title": "Draft Presidential Regulation on the National Artificial Intelligence Roadmap 2026-2029",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/ID//national-strategy-for-artificial-intelligence-2020-2045-stranas-ka",
+   "target_type": "record",
+   "country": "ID",
+   "title": "National Strategy for Artificial Intelligence 2020-2045 (Stranas KA)",
+   "class": "DEAD-SOURCE",
+   "reason": "no source answers: https://ai-innovation.id/strategi (dead 404)"
+  },
+  {
+   "key": "2026-11/instrument/IL//government-resolution-no-4255-accelerating-artificial-intelligence-in-israel-and-establishing-global-leadership",
+   "target_type": "record",
+   "country": "IL",
+   "title": "Government Resolution No. 4255: Accelerating Artificial Intelligence in Israel and Establishing Global Leadership",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.4)"
+  },
+  {
+   "key": "2026-11/instrument/IL//guidance-on-the-use-of-privacy-enhancing-technologies-in-ai-systems",
+   "target_type": "record",
+   "country": "IL",
+   "title": "Guidance on the Use of Privacy-Enhancing Technologies in AI Systems",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/IL//guide-for-responsible-ai-use-in-the-public-sector",
+   "target_type": "record",
+   "country": "IL",
+   "title": "Guide for Responsible AI Use in the Public Sector",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/IL//national-ai-plan-five-year-plan",
+   "target_type": "record",
+   "country": "IL",
+   "title": "National AI Plan (five-year plan)",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 4255"
+  },
+  {
+   "key": "2026-11/instrument/IN//digital-personal-data-protection-act-2023-and-dpdp-rules-2025",
+   "target_type": "record",
+   "country": "IN",
+   "title": "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2023-08"
+  },
+  {
+   "key": "2026-11/instrument/IN//india-ai-governance-guidelines",
+   "target_type": "record",
+   "country": "IN",
+   "title": "India AI Governance Guidelines",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-11-05, in_force_on=2025-11-05"
+  },
+  {
+   "key": "2026-11/instrument/IN//indiaai-mission",
+   "target_type": "record",
+   "country": "IN",
+   "title": "IndiaAI Mission",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-03"
+  },
+  {
+   "key": "2026-11/instrument/IN//information-technology-intermediary-guidelines-and-digital-media-ethics-code-amendment-rules-2026",
+   "target_type": "record",
+   "country": "IN",
+   "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2025-10"
+  },
+  {
+   "key": "2026-11/instrument/IR//national-artificial-intelligence-document",
+   "target_type": "record",
+   "country": "IR",
+   "title": "National Artificial Intelligence Document",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/IS//ai-action-plan-2025-2027",
+   "target_type": "record",
+   "country": "IS",
+   "title": "AI Action Plan 2025-2027",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/IT//italian-strategy-for-artificial-intelligence-2024-2026",
+   "target_type": "record",
+   "country": "IT",
+   "title": "Italian Strategy for Artificial Intelligence 2024-2026",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 2022"
+  },
+  {
+   "key": "2026-11/instrument/JP//act-on-promotion-of-research-and-development-and-utilization-of-artificial-intelligence-related-technologies-ai-promotion-act",
+   "target_type": "record",
+   "country": "JP",
+   "title": "Act on Promotion of Research and Development and Utilization of Artificial Intelligence-related Technologies (AI Promotion Act)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2025-02-28"
+  },
+  {
+   "key": "2026-11/instrument/JP//general-understanding-on-ai-and-copyright-in-japan",
+   "target_type": "record",
+   "country": "JP",
+   "title": "General Understanding on AI and Copyright in Japan",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-03"
+  },
+  {
+   "key": "2026-11/instrument/KE//kenya-national-artificial-intelligence-strategy-2025-2030",
+   "target_type": "record",
+   "country": "KE",
+   "title": "Kenya National Artificial Intelligence Strategy 2025-2030",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-03-27"
+  },
+  {
+   "key": "2026-11/instrument/KG//digital-code-of-the-kyrgyz-republic-law-no-178-chapter-on-artificial-intelligence",
+   "target_type": "record",
+   "country": "KG",
+   "title": "Digital Code of the Kyrgyz Republic (Law No. 178), chapter on artificial intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2025-02, in_force_on=2026, status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/KR//bills-to-amend-the-ai-basic-act-generative-ai-disclosure-designation-of-high-risk-ai-models",
+   "target_type": "record",
+   "country": "KR",
+   "title": "Bills to amend the AI Basic Act (generative AI disclosure; designation of high-risk AI models)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.67)"
+  },
+  {
+   "key": "2026-11/instrument/KR//framework-act-on-the-development-of-artificial-intelligence-and-establishment-of-a-foundation-for-trust-ai-basic-act",
+   "target_type": "record",
+   "country": "KR",
+   "title": "Framework Act on the Development of Artificial Intelligence and Establishment of a Foundation for Trust (AI Basic Act)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-12-26"
+  },
+  {
+   "key": "2026-11/instrument/KR//public-official-election-act-article-82-8-ban-on-deepfake-election-campaigning",
+   "target_type": "record",
+   "country": "KR",
+   "title": "Public Official Election Act, Article 82-8 (ban on deepfake election campaigning)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.5)"
+  },
+  {
+   "key": "2026-11/instrument/KW//kuwait-national-ai-strategy-2025-2028-draft",
+   "target_type": "record",
+   "country": "KW",
+   "title": "Kuwait National AI Strategy 2025–2028 (draft)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.6)"
+  },
+  {
+   "key": "2026-11/instrument/KZ//digital-code-of-the-republic-of-kazakhstan-no-255-viii",
+   "target_type": "record",
+   "country": "KZ",
+   "title": "Digital Code of the Republic of Kazakhstan (No. 255-VIII)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number 255=255, adopted_on=2026-01-09"
+  },
+  {
+   "key": "2026-11/instrument/KZ//law-no-231-viii-amending-legislative-acts-on-artificial-intelligence-and-digitalisation",
+   "target_type": "record",
+   "country": "KZ",
+   "title": "Law No. 231-VIII amending legislative acts on artificial intelligence and digitalisation",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.14)"
+  },
+  {
+   "key": "2026-11/instrument/LS//artificial-intelligence-policy-and-implementation-plan",
+   "target_type": "record",
+   "country": "LS",
+   "title": "Artificial Intelligence Policy and Implementation Plan",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2026-08"
+  },
+  {
+   "key": "2026-11/instrument/LU//bill-no-8476-implementing-the-ai-act",
+   "target_type": "record",
+   "country": "LU",
+   "title": "Bill No. 8476 implementing the AI Act",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.33)"
+  },
+  {
+   "key": "2026-11/instrument/MA//bill-proposing-a-national-agency-for-artificial-intelligence",
+   "target_type": "record",
+   "country": "MA",
+   "title": "Bill proposing a National Agency for Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2024-04"
+  },
+  {
+   "key": "2026-11/instrument/MX//senate-bill-for-a-national-law-regulating-the-use-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "MX",
+   "title": "Senate bill for a national law regulating the use of artificial intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.29)"
+  },
+  {
+   "key": "2026-11/instrument/MY//ai-governance-bill-proposed",
+   "target_type": "record",
+   "country": "MY",
+   "title": "AI Governance Bill (proposed)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2026-07-10"
+  },
+  {
+   "key": "2026-11/instrument/MY//malaysia-national-artificial-intelligence-roadmap-2021-2025",
+   "target_type": "record",
+   "country": "MY",
+   "title": "Malaysia National Artificial Intelligence Roadmap 2021-2025",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: airmap.my (not_credible: anonymous \"independent archive\" website; no named publisher)"
+  },
+  {
+   "key": "2026-11/instrument/MY//national-guidelines-on-ai-governance-and-ethics-aige",
+   "target_type": "record",
+   "country": "MY",
+   "title": "National Guidelines on AI Governance and Ethics (AIGE)",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (mastic.mosti.gov.my: error ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/MY//online-safety-act-2025-act-866-and-risk-mitigation-code",
+   "target_type": "record",
+   "country": "MY",
+   "title": "Online Safety Act 2025 (Act 866) and Risk Mitigation Code",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.67)"
+  },
+  {
+   "key": "2026-11/instrument/MZ//national-artificial-intelligence-strategy-draft",
+   "target_type": "record",
+   "country": "MZ",
+   "title": "National Artificial Intelligence Strategy (draft)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2025-12"
+  },
+  {
+   "key": "2026-11/instrument/NA//namibia-artificial-intelligence-strategy-framework-in-consultation",
+   "target_type": "record",
+   "country": "NA",
+   "title": "Namibia Artificial Intelligence Strategy Framework (in consultation)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/NG//draft-code-of-practice-for-artificial-intelligence",
+   "target_type": "record",
+   "country": "NG",
+   "title": "Draft Code of Practice for Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/NG//national-artificial-intelligence-strategy-nais",
+   "target_type": "record",
+   "country": "NG",
+   "title": "National Artificial Intelligence Strategy (NAIS)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2024-08"
+  },
+  {
+   "key": "2026-11/instrument/NG//national-digital-economy-and-e-governance-bill",
+   "target_type": "record",
+   "country": "NG",
+   "title": "National Digital Economy and E-Governance Bill",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/NL//draft-ai-regulation-implementation-act",
+   "target_type": "record",
+   "country": "NL",
+   "title": "Draft AI Regulation Implementation Act",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2026-04-20"
+  },
+  {
+   "key": "2026-11/instrument/NO//draft-act-on-artificial-intelligence-ki-loven-implementing-the-eu-ai-act",
+   "target_type": "record",
+   "country": "NO",
+   "title": "Draft Act on Artificial Intelligence (KI-loven) implementing the EU AI Act",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.67)"
+  },
+  {
+   "key": "2026-11/instrument/NO//national-strategy-for-artificial-intelligence",
+   "target_type": "record",
+   "country": "NO",
+   "title": "National Strategy for Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/NZ//responsible-ai-guidance-for-businesses",
+   "target_type": "record",
+   "country": "NZ",
+   "title": "Responsible AI Guidance for Businesses",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (mbie.govt.nz: thin 200); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/OM//national-program-for-artificial-intelligence-and-advanced-digital-technologies",
+   "target_type": "record",
+   "country": "OM",
+   "title": "National Program for Artificial Intelligence and Advanced Digital Technologies",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.43)"
+  },
+  {
+   "key": "2026-11/instrument/OM//royal-decree-50-2026-establishing-a-special-zone-for-artificial-intelligence-in-muscat",
+   "target_type": "record",
+   "country": "OM",
+   "title": "Royal Decree 50/2026 establishing a special zone for artificial intelligence in Muscat",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/PE//regulation-of-law-31814-supreme-decree-115-2025-pcm",
+   "target_type": "record",
+   "country": "PE",
+   "title": "Regulation of Law 31814 (Supreme Decree 115-2025-PCM)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-09-09, in_force_on=2026-01-22, status=partially_applicable"
+  },
+  {
+   "key": "2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act-house-substitute-bill",
+   "target_type": "record",
+   "country": "PH",
+   "title": "Artificial Intelligence Development and Regulation Act (House substitute bill)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2026-07-13 | summary items absent from all its sources: 26"
+  },
+  {
+   "key": "2026-11/instrument/PH//comelec-resolution-no-11064-guidelines-on-the-use-of-social-media-ai-and-internet-technology-for-digital-election-campaigns",
+   "target_type": "record",
+   "country": "PH",
+   "title": "COMELEC Resolution No. 11064: Guidelines on the use of social media, AI and internet technology for digital election campaigns",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.33)"
+  },
+  {
+   "key": "2026-11/instrument/PH//npc-advisory-no-2024-04-guidelines-on-the-application-of-the-data-privacy-act-to-artificial-intelligence-systems-processing-personal-data",
+   "target_type": "record",
+   "country": "PH",
+   "title": "NPC Advisory No. 2024-04: Guidelines on the Application of the Data Privacy Act to Artificial Intelligence Systems Processing Personal Data",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/PH//national-ai-strategy-roadmap-2-0-naisr-2-0",
+   "target_type": "record",
+   "country": "PH",
+   "title": "National AI Strategy Roadmap 2.0 (NAISR 2.0)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-07 | summary items absent from all its sources: 1.0"
+  },
+  {
+   "key": "2026-11/instrument/PK//regulation-of-artificial-intelligence-act-2024",
+   "target_type": "record",
+   "country": "PK",
+   "title": "Regulation of Artificial Intelligence Act, 2024",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2024"
+  },
+  {
+   "key": "2026-11/instrument/PL//policy-for-the-development-of-artificial-intelligence-in-poland-until-2030",
+   "target_type": "record",
+   "country": "PL",
+   "title": "Policy for the Development of Artificial Intelligence in Poland until 2030",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 2020"
+  },
+  {
+   "key": "2026-11/instrument/PY//bill-regulating-and-promoting-the-creation-development-innovation-and-implementation-of-ai-systems",
+   "target_type": "record",
+   "country": "PY",
+   "title": "Bill regulating and promoting the creation, development, innovation and implementation of AI systems",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2026-07"
+  },
+  {
+   "key": "2026-11/instrument/QA//guidelines-for-secure-adoption-and-usage-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "QA",
+   "title": "Guidelines for Secure Adoption and Usage of Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/QA//principles-and-guidelines-for-the-ethical-development-and-deployment-of-ai",
+   "target_type": "record",
+   "country": "QA",
+   "title": "Principles and Guidelines for the Ethical Development and Deployment of AI",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/QA//qatar-national-artificial-intelligence-strategy",
+   "target_type": "record",
+   "country": "QA",
+   "title": "Qatar National Artificial Intelligence Strategy",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (mcit.gov.qa: blocked 403; regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/RS//strategy-for-the-development-of-artificial-intelligence-in-the-republic-of-serbia-2025-2030",
+   "target_type": "record",
+   "country": "RS",
+   "title": "Strategy for the Development of Artificial Intelligence in the Republic of Serbia 2025-2030",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-01"
+  },
+  {
+   "key": "2026-11/instrument/RU//code-of-ethics-in-the-field-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "RU",
+   "title": "Code of Ethics in the Field of Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2021-10-26"
+  },
+  {
+   "key": "2026-11/instrument/RU//federal-law-no-243-fz-on-supporting-the-development-of-artificial-intelligence-technologies-in-the-russian-federation",
+   "target_type": "record",
+   "country": "RU",
+   "title": "Federal Law No. 243-FZ on supporting the development of artificial intelligence technologies in the Russian Federation",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number 243=243, announced_on=2026-06-25, adopted_on=2026-07-26"
+  },
+  {
+   "key": "2026-11/instrument/RU//federal-law-no-258-fz-on-experimental-legal-regimes-in-the-field-of-digital-innovation-as-amended-by-law-no-169-fz-of-2024",
+   "target_type": "record",
+   "country": "RU",
+   "title": "Federal Law No. 258-FZ on experimental legal regimes in the field of digital innovation (as amended by Law No. 169-FZ of 2024)",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/RU//national-strategy-for-the-development-of-artificial-intelligence-until-2030",
+   "target_type": "record",
+   "country": "RU",
+   "title": "National Strategy for the Development of Artificial Intelligence until 2030",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/RW//cabinet-decision-establishing-the-national-ai-agency",
+   "target_type": "record",
+   "country": "RW",
+   "title": "Cabinet decision establishing the National AI Agency",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2026-06-08"
+  },
+  {
+   "key": "2026-11/instrument/RW//national-artificial-intelligence-policy",
+   "target_type": "record",
+   "country": "RW",
+   "title": "National Artificial Intelligence Policy",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2023-04"
+  },
+  {
+   "key": "2026-11/instrument/SA//ai-adoption-framework",
+   "target_type": "record",
+   "country": "SA",
+   "title": "AI Adoption Framework",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-09"
+  },
+  {
+   "key": "2026-11/instrument/SA//ai-ethics-principles",
+   "target_type": "record",
+   "country": "SA",
+   "title": "AI Ethics Principles",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2023-09"
+  },
+  {
+   "key": "2026-11/instrument/SA//deepfakes-guidelines",
+   "target_type": "record",
+   "country": "SA",
+   "title": "Deepfakes Guidelines",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2024"
+  },
+  {
+   "key": "2026-11/instrument/SA//draft-responsible-ai-policy",
+   "target_type": "record",
+   "country": "SA",
+   "title": "Draft Responsible AI Policy",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2026-04-03"
+  },
+  {
+   "key": "2026-11/instrument/SA//generative-ai-guidelines-for-government-and-for-the-public",
+   "target_type": "record",
+   "country": "SA",
+   "title": "Generative AI Guidelines (for government and for the public)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-01"
+  },
+  {
+   "key": "2026-11/instrument/SA//national-strategy-for-data-and-ai-nsdai",
+   "target_type": "record",
+   "country": "SA",
+   "title": "National Strategy for Data and AI (NSDAI)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2020"
+  },
+  {
+   "key": "2026-11/instrument/SG//ai-verify-testing-framework-and-toolkit",
+   "target_type": "record",
+   "country": "SG",
+   "title": "AI Verify testing framework and toolkit",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: jurisdiction=SG, adopted_on=2022-05"
+  },
+  {
+   "key": "2026-11/instrument/SG//advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems",
+   "target_type": "record",
+   "country": "SG",
+   "title": "Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems",
+   "class": "DEAD-SOURCE",
+   "reason": "no source answers: https://www.pdpc.gov.sg/guidelines-and-consultation/2024/02/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems (dead 404)"
+  },
+  {
+   "key": "2026-11/instrument/SG//elections-integrity-of-online-advertising-amendment-act-2024",
+   "target_type": "record",
+   "country": "SG",
+   "title": "Elections (Integrity of Online Advertising) (Amendment) Act 2024",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.5)"
+  },
+  {
+   "key": "2026-11/instrument/SG//mas-guidelines-on-artificial-intelligence-risk-management",
+   "target_type": "record",
+   "country": "SG",
+   "title": "MAS Guidelines on Artificial Intelligence Risk Management",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2025-11-13"
+  },
+  {
+   "key": "2026-11/instrument/SG//model-ai-governance-framework-for-generative-ai",
+   "target_type": "record",
+   "country": "SG",
+   "title": "Model AI Governance Framework for Generative AI",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.25)"
+  },
+  {
+   "key": "2026-11/instrument/SG//model-artificial-intelligence-governance-framework-second-edition",
+   "target_type": "record",
+   "country": "SG",
+   "title": "Model Artificial Intelligence Governance Framework (Second Edition)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.2)"
+  },
+  {
+   "key": "2026-11/instrument/SG//national-ai-strategy-2-0",
+   "target_type": "record",
+   "country": "SG",
+   "title": "National AI Strategy 2.0",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.5)"
+  },
+  {
+   "key": "2026-11/instrument/SG//singapore-consensus-on-global-ai-safety-research-priorities",
+   "target_type": "record",
+   "country": "SG",
+   "title": "Singapore Consensus on Global AI Safety Research Priorities",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-05-08"
+  },
+  {
+   "key": "2026-11/instrument/SV//law-for-the-promotion-of-artificial-intelligence-and-technologies-legislative-decree-234",
+   "target_type": "record",
+   "country": "SV",
+   "title": "Law for the Promotion of Artificial Intelligence and Technologies (Legislative Decree 234)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number 234=234, adopted_on=2025-02-25"
+  },
+  {
+   "key": "2026-11/instrument/TH//etda-ai-governance-guidelines-ai-governance-guidelines-for-executives-generative-ai-governance-guideline-for-organizations",
+   "target_type": "record",
+   "country": "TH",
+   "title": "ETDA AI governance guidelines (AI Governance Guidelines for Executives; Generative AI Governance Guideline for Organizations)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.67)"
+  },
+  {
+   "key": "2026-11/instrument/TJ//strategy-for-the-development-of-artificial-intelligence-in-the-republic-of-tajikistan-until-2040",
+   "target_type": "record",
+   "country": "TJ",
+   "title": "Strategy for the Development of Artificial Intelligence in the Republic of Tajikistan until 2040",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2022"
+  },
+  {
+   "key": "2026-11/instrument/TR//artificial-intelligence-law-proposal-esas-no-2-2234",
+   "target_type": "record",
+   "country": "TR",
+   "title": "Artificial Intelligence Law Proposal (Esas No 2/2234)",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/TR//bill-on-preventing-misuse-of-artificial-intelligence-mhp-member-s-bill",
+   "target_type": "record",
+   "country": "TR",
+   "title": "Bill on preventing misuse of artificial intelligence (MHP member's bill)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/TR//national-artificial-intelligence-strategy-2021-2025",
+   "target_type": "record",
+   "country": "TR",
+   "title": "National Artificial Intelligence Strategy 2021–2025",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2021-08 | summary items absent from all its sources: 2024, 2025, 2030"
+  },
+  {
+   "key": "2026-11/instrument/TR//regulation-amending-the-regulation-on-commercial-advertising-and-unfair-commercial-practices-ai-generated-characters",
+   "target_type": "record",
+   "country": "TR",
+   "title": "Regulation amending the Regulation on Commercial Advertising and Unfair Commercial Practices (AI-generated characters)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=adopted"
+  },
+  {
+   "key": "2026-11/instrument/TR//turkiye-artificial-intelligence-action-plan-2026-2030",
+   "target_type": "record",
+   "country": "TR",
+   "title": "Türkiye Artificial Intelligence Action Plan (2026–2030)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2026-06 | summary items absent from all its sources: 16, 10,000"
+  },
+  {
+   "key": "2026-11/instrument/TW//artificial-intelligence-basic-act",
+   "target_type": "record",
+   "country": "TW",
+   "title": "Artificial Intelligence Basic Act",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2026-01-14"
+  },
+  {
+   "key": "2026-11/instrument/TW//artificial-intelligence-risk-classification-framework-v1-0",
+   "target_type": "record",
+   "country": "TW",
+   "title": "Artificial Intelligence Risk Classification Framework (v1.0)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2026-03"
+  },
+  {
+   "key": "2026-11/instrument/TW//taiwan-ai-action-plan-2-0-2023-2026",
+   "target_type": "record",
+   "country": "TW",
+   "title": "Taiwan AI Action Plan 2.0 (2023-2026)",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (ai.taiwan.gov.tw: error ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/UA//concept-for-the-development-of-artificial-intelligence-in-ukraine-2020-2030-and-action-plan-2025-2026",
+   "target_type": "record",
+   "country": "UA",
+   "title": "Concept for the Development of Artificial Intelligence in Ukraine (2020-2030) and Action Plan 2025-2026",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2020-12-02 | summary items absent from all its sources: 1556, 2025, 457, 9"
+  },
+  {
+   "key": "2026-11/instrument/UA//roadmap-for-the-regulation-of-artificial-intelligence-in-ukraine",
+   "target_type": "record",
+   "country": "UA",
+   "title": "Roadmap for the Regulation of Artificial Intelligence in Ukraine",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/UA//white-paper-on-artificial-intelligence-regulation-in-ukraine",
+   "target_type": "record",
+   "country": "UA",
+   "title": "White Paper on Artificial Intelligence Regulation in Ukraine",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (regulations.ai: robots ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/US/california/california-ai-transparency-act-sb-942-as-amended-by-ab-853",
+   "target_type": "record",
+   "country": "US",
+   "title": "California AI Transparency Act (SB 942, as amended by AB 853)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number sb 942=sb 942, number ab 853=ab 853, adopted_on=2024-09-19 | summary items absent from all its sources: 853"
+  },
+  {
+   "key": "2026-11/instrument/US/colorado/colorado-artificial-intelligence-act-sb-24-205",
+   "target_type": "record",
+   "country": "US",
+   "title": "Colorado Artificial Intelligence Act (SB 24-205)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=repealed | summary items absent from all its sources: 004, 26, 189"
+  },
+  {
+   "key": "2026-11/instrument/US/california/companion-chatbots-law-sb-243",
+   "target_type": "record",
+   "country": "US",
+   "title": "Companion chatbots law (SB 243)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number sb 243=sb 243, adopted_on=2025-10-13, in_force_on=2026-01-01, status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/US/tennessee/ensuring-likeness-voice-and-image-security-elvis-act",
+   "target_type": "record",
+   "country": "US",
+   "title": "Ensuring Likeness, Voice, and Image Security (ELVIS) Act",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.2)"
+  },
+  {
+   "key": "2026-11/instrument/US//executive-order-14110-on-safe-secure-and-trustworthy-development-and-use-of-ai",
+   "target_type": "record",
+   "country": "US",
+   "title": "Executive Order 14110 on Safe, Secure, and Trustworthy Development and Use of AI",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.12)"
+  },
+  {
+   "key": "2026-11/instrument/US//executive-order-14179-removing-barriers-to-american-leadership-in-artificial-intelligence",
+   "target_type": "record",
+   "country": "US",
+   "title": "Executive Order 14179: Removing Barriers to American Leadership in Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/US/california/generative-ai-training-data-transparency-act-ab-2013",
+   "target_type": "record",
+   "country": "US",
+   "title": "Generative AI Training Data Transparency Act (AB 2013)",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: transformernews.ai (not_credible: newsletter (Substack); commentary, not a record of the instrument)"
+  },
+  {
+   "key": "2026-11/instrument/US/illinois/illinois-hb-3773-ai-in-employment-amendment-to-the-illinois-human-rights-act",
+   "target_type": "record",
+   "country": "US",
+   "title": "Illinois HB 3773 (AI in employment; amendment to the Illinois Human Rights Act)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number hb 3773=hb 3773, adopted_on=2024-08-09"
+  },
+  {
+   "key": "2026-11/instrument/US/new-york/new-york-city-local-law-144-of-2021-automated-employment-decision-tools",
+   "target_type": "record",
+   "country": "US",
+   "title": "New York City Local Law 144 of 2021 (automated employment decision tools)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2021-12-11, in_force_on=2023-01-01, status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/US/new-york/new-york-law-on-unsafe-ai-chatbot-features-for-minors-2026",
+   "target_type": "record",
+   "country": "US",
+   "title": "New York law on unsafe AI chatbot features for minors (2026)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.17)"
+  },
+  {
+   "key": "2026-11/instrument/US/new-york/responsible-ai-safety-and-education-raise-act",
+   "target_type": "record",
+   "country": "US",
+   "title": "Responsible AI Safety and Education (RAISE) Act",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 53"
+  },
+  {
+   "key": "2026-11/instrument/US//take-it-down-act-public-law-119-12",
+   "target_type": "record",
+   "country": "US",
+   "title": "TAKE IT DOWN Act (Public Law 119-12)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/US/texas/texas-responsible-artificial-intelligence-governance-act-traiga-hb-149",
+   "target_type": "record",
+   "country": "US",
+   "title": "Texas Responsible Artificial Intelligence Governance Act (TRAIGA, HB 149)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number hb 149=hb 149, adopted_on=2025-06-22"
+  },
+  {
+   "key": "2026-11/instrument/US/california/transparency-in-frontier-artificial-intelligence-act-sb-53",
+   "target_type": "record",
+   "country": "US",
+   "title": "Transparency in Frontier Artificial Intelligence Act (SB 53)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-09-29"
+  },
+  {
+   "key": "2026-11/instrument/US/washington/washington-hb-2225-ai-companion-chatbots",
+   "target_type": "record",
+   "country": "US",
+   "title": "Washington HB 2225 (AI companion chatbots)",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 1170"
+  },
+  {
+   "key": "2026-11/instrument/US/illinois/wellness-and-oversight-for-psychological-resources-act-hb-1806",
+   "target_type": "record",
+   "country": "US",
+   "title": "Wellness and Oversight for Psychological Resources Act (HB 1806)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-08, in_force_on=2025-08 | summary items absent from all its sources: 10,000"
+  },
+  {
+   "key": "2026-11/instrument/US//winning-the-race-america-s-ai-action-plan",
+   "target_type": "record",
+   "country": "US",
+   "title": "Winning the Race: America's AI Action Plan",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-07-23"
+  },
+  {
+   "key": "2026-11/instrument/UY//law-20-212-2023-article-74-mandate-for-the-national-ai-strategy",
+   "target_type": "record",
+   "country": "UY",
+   "title": "Law 20.212 (2023), Article 74: mandate for the national AI strategy",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2024-01-01"
+  },
+  {
+   "key": "2026-11/instrument/UZ//law-no-zru-1115-on-amendments-to-certain-legislative-acts-in-connection-with-the-regulation-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "UZ",
+   "title": "Law No. ZRU-1115 on amendments to certain legislative acts in connection with the regulation of artificial intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.44)"
+  },
+  {
+   "key": "2026-11/instrument/UZ//rules-of-ethics-for-the-development-implementation-and-use-of-ai-based-solutions-order-no-3787",
+   "target_type": "record",
+   "country": "UZ",
+   "title": "Rules of Ethics for the Development, Implementation and Use of AI-Based Solutions (Order No. 3787)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number 3787=3787, adopted_on=2026-03-14"
+  },
+  {
+   "key": "2026-11/instrument/UZ//strategy-for-the-development-of-artificial-intelligence-technologies-until-2030",
+   "target_type": "record",
+   "country": "UZ",
+   "title": "Strategy for the Development of Artificial Intelligence Technologies until 2030",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-10"
+  },
+  {
+   "key": "2026-11/instrument/VA//guidelines-on-artificial-intelligence-for-vatican-city-state",
+   "target_type": "record",
+   "country": "VA",
+   "title": "Guidelines on Artificial Intelligence for Vatican City State",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.33)"
+  },
+  {
+   "key": "2026-11/instrument/VE//code-of-ethics-for-artificial-intelligence-of-the-bolivarian-republic-of-venezuela",
+   "target_type": "record",
+   "country": "VE",
+   "title": "Code of Ethics for Artificial Intelligence of the Bolivarian Republic of Venezuela",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2026-02 | summary items absent from all its sources: 2025, 2031"
+  },
+  {
+   "key": "2026-11/instrument/VN//decree-detailing-and-guiding-the-law-on-artificial-intelligence-reported-as-no-142-2026-nd-cp",
+   "target_type": "record",
+   "country": "VN",
+   "title": "Decree detailing and guiding the Law on Artificial Intelligence (reported as No. 142/2026/ND-CP)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.6)"
+  },
+  {
+   "key": "2026-11/instrument/VN//law-on-digital-technology-industry-no-71-2025-qh15",
+   "target_type": "record",
+   "country": "VN",
+   "title": "Law on Digital Technology Industry (No. 71/2025/QH15)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: number 71/2025=71/2025, adopted_on=2025-06-14, in_force_on=2026-01-01, status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/ZA//draft-south-africa-national-artificial-intelligence-policy",
+   "target_type": "record",
+   "country": "ZA",
+   "title": "Draft South Africa National Artificial Intelligence Policy",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=withdrawn"
+  },
+  {
+   "key": "2026-11/instrument/ZA//south-africa-national-artificial-intelligence-policy-framework",
+   "target_type": "record",
+   "country": "ZA",
+   "title": "South Africa National Artificial Intelligence Policy Framework",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-08"
+  },
+  {
+   "key": "2026-11/instrument/ZW//zimbabwe-national-artificial-intelligence-strategy-2026-2030",
+   "target_type": "record",
+   "country": "ZW",
+   "title": "Zimbabwe National Artificial Intelligence Strategy 2026-2030",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2026-03-13"
+  },
+  {
+   "key": "2026-11/international/delhi_ai_impact_declaration",
+   "target_type": "record",
+   "country": "INT",
+   "title": "AI Impact Summit Declaration, New Delhi",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=adopted | summary items absent from all its sources: 16, 21, 18"
+  },
+  {
+   "key": "2026-11/international/asean_ai_guide",
+   "target_type": "record",
+   "country": "INT",
+   "title": "ASEAN Guide on AI Governance and Ethics (2024) and Expanded Guide on Generative AI (2025)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.78)"
+  },
+  {
+   "key": "2026-11/instrument/RW//africa-declaration-on-artificial-intelligence",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Africa Declaration on Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 60 billion"
+  },
+  {
+   "key": "2026-11/international/africa_declaration_ai_2025",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.75)"
+  },
+  {
+   "key": "2026-11/instrument/ET//african-union-convention-on-cyber-security-and-personal-data-protection-malabo-convention",
+   "target_type": "record",
+   "country": "INT",
+   "title": "African Union Convention on Cyber Security and Personal Data Protection (Malabo Convention)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2023-06-08, status=in_force"
+  },
+  {
+   "key": "2026-11/international/brics_ai_governance_statement",
+   "target_type": "record",
+   "country": "INT",
+   "title": "BRICS Leaders' Statement on the Global Governance of Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (brics.br: error ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/international/china_global_ai_governance_action_plan",
+   "target_type": "record",
+   "country": "INT",
+   "title": "China's Global AI Governance Initiative (2023), Shanghai Declaration (2024) and Global AI Governance Action Plan (2025)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.6)"
+  },
+  {
+   "key": "2026-11/international/g7_hiroshima_process",
+   "target_type": "record",
+   "country": "INT",
+   "title": "G7 Hiroshima AI Process: International Guiding Principles and International Code of Conduct for Organizations Developing Advanced AI Systems",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2023-10-30"
+  },
+  {
+   "key": "2026-11/international/global_digital_compact",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Global Digital Compact (annex to the Pact for the Future, A/RES/79/1)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-09-22"
+  },
+  {
+   "key": "2026-11/international/gpai",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Global Partnership on Artificial Intelligence (GPAI), integrated partnership with the OECD",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2020-06-15 | summary items absent from all its sources: 15, 2020, 2024"
+  },
+  {
+   "key": "2026-11/international/hiroshima_friends_group",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Hiroshima AI Process Friends Group",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-05-02"
+  },
+  {
+   "key": "2026-11/international/iso_iec_22989",
+   "target_type": "record",
+   "country": "INT",
+   "title": "ISO/IEC 22989:2022 Artificial intelligence concepts and terminology",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/international/iso_iec_23894",
+   "target_type": "record",
+   "country": "INT",
+   "title": "ISO/IEC 23894:2023 Artificial intelligence - Guidance on risk management",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/international/iso_iec_42001",
+   "target_type": "record",
+   "country": "INT",
+   "title": "ISO/IEC 42001:2023 Information technology - Artificial intelligence - Management system",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/international/iso_iec_42005_42006",
+   "target_type": "record",
+   "country": "INT",
+   "title": "ISO/IEC 42005:2025 (AI system impact assessment) and ISO/IEC 42006:2025 (requirements for bodies auditing and certifying AI management systems)",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/international/ibero_american_ai_charter",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Ibero-American Charter on Artificial Intelligence in Public Administration",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.17)"
+  },
+  {
+   "key": "2026-11/international/intl_network_ai_measurement",
+   "target_type": "record",
+   "country": "INT",
+   "title": "International Network for Advanced AI Measurement, Evaluation and Science (formerly International Network of AI Safety Institutes)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2024-11-20"
+  },
+  {
+   "key": "2026-11/international/pax_silica",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Pax Silica Declaration",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: en.wikipedia.org (not_credible: tertiary encyclopedia edited by anyone; not a source for legal facts)"
+  },
+  {
+   "key": "2026-11/international/political_declaration_military_ai",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Political Declaration on Responsible Military Use of Artificial Intelligence and Autonomy",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (state.gov: blocked 405); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/international/reaim_call_to_action_2023",
+   "target_type": "record",
+   "country": "INT",
+   "title": "REAIM 2023 Call to Action (The Hague)",
+   "class": "DEAD-SOURCE",
+   "reason": "no source answers: https://www.government.nl/ministries/ministry-of-foreign-affairs/activities/reaim (dead 404)"
+  },
+  {
+   "key": "2026-11/international/reaim_blueprint_for_action_2024",
+   "target_type": "record",
+   "country": "INT",
+   "title": "REAIM 2024 Blueprint for Action (Seoul)",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (reaim2024.kr: error ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/international/reaim_2026_a_coruna",
+   "target_type": "record",
+   "country": "INT",
+   "title": "REAIM 2026 summit outcome (A Coruna, Spain)",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: en.wikipedia.org (not_credible: tertiary encyclopedia edited by anyone; not a source for legal facts)"
+  },
+  {
+   "key": "2026-11/international/santiago_declaration_2023",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Santiago Declaration to Promote Ethical AI in Latin America and the Caribbean",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.29)"
+  },
+  {
+   "key": "2026-11/international/unesco_ai_ethics_recommendation",
+   "target_type": "record",
+   "country": "INT",
+   "title": "UNESCO Recommendation on the Ethics of Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2021-11-23"
+  },
+  {
+   "key": "2026-11/international/unga_res_78_265",
+   "target_type": "record",
+   "country": "INT",
+   "title": "UNGA resolution 78/265: Seizing the opportunities of safe, secure and trustworthy AI systems for sustainable development",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (undocs.org: thin 200); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/international/unga_res_78_311",
+   "target_type": "record",
+   "country": "INT",
+   "title": "UNGA resolution 78/311: Enhancing international cooperation on capacity-building of artificial intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (undocs.org: thin 200); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/international/unga_laws_resolutions",
+   "target_type": "record",
+   "country": "INT",
+   "title": "UNGA resolutions on lethal autonomous weapons systems (78/241 and successors)",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (undocs.org: thin 200); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/institution/AR/jefatura-de-gabinete",
+   "target_type": "institution",
+   "country": "AR",
+   "title": "Jefatura de Gabinete",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/institution/BD/ict-division-ministry-of-posts-telecommunications-and-information-technology",
+   "target_type": "institution",
+   "country": "BD",
+   "title": "ICT Division, Ministry of Posts, Telecommunications and Information Technology",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.43)"
+  },
+  {
+   "key": "2026-11/institution/BH/information-and-egovernment-authority",
+   "target_type": "institution",
+   "country": "BH",
+   "title": "Information & eGovernment Authority",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: middleeastainews.com (not_credible: one-person newsletter (Substack blog))"
+  },
+  {
+   "key": "2026-11/institution/CO/ministerio-de-ciencia-tecnologia-e-innovacion",
+   "target_type": "institution",
+   "country": "CO",
+   "title": "Ministerio de Ciencia, Tecnologia e Innovacion",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.75)"
+  },
+  {
+   "key": "2026-11/institution/CR/ministerio-de-ciencia-innovacion-tecnologia-y-telecomunicaciones",
+   "target_type": "institution",
+   "country": "CR",
+   "title": "Ministerio de Ciencia, Innovacion, Tecnologia y Telecomunicaciones",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.4)"
+  },
+  {
+   "key": "2026-11/institution/CU/ministerio-de-comunicaciones",
+   "target_type": "institution",
+   "country": "CU",
+   "title": "Ministerio de Comunicaciones",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/institution/FR/inesia",
+   "target_type": "institution",
+   "country": "FR",
+   "title": "INESIA",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/institution/GE/ministry-of-economy-and-sustainable-development",
+   "target_type": "institution",
+   "country": "GE",
+   "title": "Ministry of Economy and Sustainable Development",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.75)"
+  },
+  {
+   "key": "2026-11/institution/IR/national-artificial-intelligence-organization",
+   "target_type": "institution",
+   "country": "IR",
+   "title": "National Artificial Intelligence Organization",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.75)"
+  },
+  {
+   "key": "2026-11/institution/IS/ministry-of-culture-innovation-and-higher-education",
+   "target_type": "institution",
+   "country": "IS",
+   "title": "Ministry of Culture, Innovation and Higher Education",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.4)"
+  },
+  {
+   "key": "2026-11/institution/KW/central-agency-for-information-technology",
+   "target_type": "institution",
+   "country": "KW",
+   "title": "Central Agency for Information Technology",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.75)"
+  },
+  {
+   "key": "2026-11/institution/LA/ministry-of-technology-and-communications",
+   "target_type": "institution",
+   "country": "LA",
+   "title": "Ministry of Technology and Communications",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.67)"
+  },
+  {
+   "key": "2026-11/institution/MD/ministry-of-economic-development-and-digitalization",
+   "target_type": "institution",
+   "country": "MD",
+   "title": "Ministry of Economic Development and Digitalization",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: en.wikipedia.org (not_credible: tertiary encyclopedia edited by anyone; not a source for legal facts)"
+  },
+  {
+   "key": "2026-11/institution/PA/autoridad-nacional-para-la-innovacion-gubernamental",
+   "target_type": "institution",
+   "country": "PA",
+   "title": "Autoridad Nacional para la Innovacion Gubernamental",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.6)"
+  },
+  {
+   "key": "2026-11/institution/RU/ministry-of-digital-development-communications-and-mass-media",
+   "target_type": "institution",
+   "country": "RU",
+   "title": "Ministry of Digital Development, Communications and Mass Media",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.67)"
+  },
+  {
+   "key": "2026-11/institution/TR/ministry-of-industry-and-technology",
+   "target_type": "institution",
+   "country": "TR",
+   "title": "Ministry of Industry and Technology",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.0)"
+  },
+  {
+   "key": "2026-11/instrument/TN//national-artificial-intelligence-strategy-2026-2030-draft",
+   "target_type": "record",
+   "country": "TN",
+   "title": "National Artificial Intelligence Strategy 2026-2030 (draft)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2026-05, status=in_preparation"
+  },
+  {
+   "key": "2026-11/instrument/MU//national-artificial-intelligence-strategy-2025-2029",
+   "target_type": "record",
+   "country": "MU",
+   "title": "National Artificial Intelligence Strategy 2025-2029",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 2018"
+  },
+  {
+   "key": "2026-11/instrument/MX//constitutional-reform-initiatives-to-empower-congress-to-legislate-on-ai-article-73",
+   "target_type": "record",
+   "country": "MX",
+   "title": "Constitutional reform initiatives to empower Congress to legislate on AI (Article 73)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2025 | summary items absent from all its sources: Article 73, Articles 4"
+  },
+  {
+   "key": "2026-11/instrument/PL//act-on-artificial-intelligence-systems",
+   "target_type": "record",
+   "country": "PL",
+   "title": "Act on Artificial Intelligence Systems",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2026-08-11, status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/EU//council-of-europe-framework-convention-on-artificial-intelligence-and-human-rights-democracy-and-the-rule-of-law-cets-no-225",
+   "target_type": "record",
+   "country": "INT",
+   "title": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS No. 225)",
+   "class": "NOT-CREDIBLE-SOURCE",
+   "reason": "only non-credible sources name the instrument: en.wikipedia.org (not_credible: tertiary encyclopedia edited by anyone; not a source for legal facts)"
+  },
+  {
+   "key": "2026-11/instrument/IR//national-artificial-intelligence-development-law",
+   "target_type": "record",
+   "country": "IR",
+   "title": "National Artificial Intelligence Development Law",
+   "class": "UNSUPPORTED",
+   "reason": "no source could be read (zoomit.ir: error ); nothing confirms the instrument"
+  },
+  {
+   "key": "2026-11/instrument/GR//law-4961-2022-on-emerging-information-and-communication-technologies-and-strengthening-digital-governance-ai-provisions",
+   "target_type": "record",
+   "country": "GR",
+   "title": "Law 4961/2022 on emerging information and communication technologies and strengthening digital governance (AI provisions)",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2022-07, in_force_on=2022-07, status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/JP//guideline-for-the-procurement-and-utilization-of-generative-ai-for-the-evolution-and-innovation-of-public-administration",
+   "target_type": "record",
+   "country": "JP",
+   "title": "Guideline for the Procurement and Utilization of Generative AI for the Evolution and Innovation of Public Administration",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: status=in_force"
+  },
+  {
+   "key": "2026-11/instrument/KE//artificial-intelligence-bill-2026-senate-bill-no-4-of-2026",
+   "target_type": "record",
+   "country": "KE",
+   "title": "Artificial Intelligence Bill, 2026 (Senate Bill No. 4 of 2026)",
+   "class": "UNSUPPORTED",
+   "reason": "summary items absent from all its sources: 5 million"
+  },
+  {
+   "key": "2026-11/instrument/BF//national-artificial-intelligence-roadmap-2026-2030",
+   "target_type": "record",
+   "country": "BF",
+   "title": "National Artificial Intelligence Roadmap 2026-2030",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2026-06-17"
+  },
+  {
+   "key": "2026-11/instrument/CN//interim-measures-for-the-management-of-generative-artificial-intelligence-services",
+   "target_type": "record",
+   "country": "CN",
+   "title": "Interim Measures for the Management of Generative Artificial Intelligence Services",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2023-04-11"
+  },
+  {
+   "key": "2026-11/instrument/ID//draft-presidential-regulation-on-the-ethics-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "ID",
+   "title": "Draft Presidential Regulation on the Ethics of Artificial Intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2026-01-27"
+  },
+  {
+   "key": "2026-11/instrument/ES//draft-organic-law-for-the-good-use-and-governance-of-artificial-intelligence",
+   "target_type": "record",
+   "country": "ES",
+   "title": "Draft Organic Law for the good use and governance of artificial intelligence",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: introduced_on=2025-03-11"
+  },
+  {
+   "key": "2026-11/instrument/OM//public-policy-for-the-safe-and-ethical-use-of-artificial-intelligence-systems",
+   "target_type": "record",
+   "country": "OM",
+   "title": "Public Policy for the Safe and Ethical Use of Artificial Intelligence Systems",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: announced_on=2024"
+  },
+  {
+   "key": "2026-11/instrument/PE//law-31814-promoting-the-use-of-artificial-intelligence-for-the-economic-and-social-development-of-the-country",
+   "target_type": "record",
+   "country": "PE",
+   "title": "Law 31814 promoting the use of artificial intelligence for the economic and social development of the country",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: in_force_on=2023-07-06"
+  },
+  {
+   "key": "2026-11/instrument/NZ//new-zealand-s-strategy-for-artificial-intelligence-investing-with-confidence",
+   "target_type": "record",
+   "country": "NZ",
+   "title": "New Zealand's Strategy for Artificial Intelligence: Investing with Confidence",
+   "class": "UNSUPPORTED",
+   "reason": "no source text names the instrument (best title match 0.71)"
+  },
+  {
+   "key": "2026-11/instrument/NZ//biometric-processing-privacy-code-2025",
+   "target_type": "record",
+   "country": "NZ",
+   "title": "Biometric Processing Privacy Code 2025",
+   "class": "UNSUPPORTED",
+   "reason": "not found in any credible source: adopted_on=2025-08"
+  }
+ ],
+ "url_fixes": [
+  {
+   "key": "2026-11/instrument/AU//australia-s-ai-ethics-principles",
+   "title": "Australia's AI Ethics Principles",
+   "from": "https://www.industry.gov.au/publications/australias-artificial-intelligence-ethics-principles",
+   "to": "https://www.industry.gov.au/publications/australias-ai-ethics-principles"
+  },
+  {
+   "key": "2026-11/instrument/BR//digital-statute-of-the-child-and-adolescent-eca-digital-law-15-211-2025",
+   "title": "Digital Statute of the Child and Adolescent (ECA Digital), Law 15.211/2025",
+   "from": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm",
+   "to": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm"
+  },
+  {
+   "key": "2026-11/instrument/MN//national-strategy-for-artificial-intelligence-and-big-data",
+   "title": "National Strategy for Artificial Intelligence and Big Data",
+   "from": "https://cabinet.gov.mn/en/?p=10843",
+   "to": "https://cabinet.gov.mn/en/10843.html"
+  },
+  {
+   "key": "2026-11/instrument/ET//african-union-continental-artificial-intelligence-strategy",
+   "title": "African Union Continental Artificial Intelligence Strategy",
+   "from": "https://au.int/documents/20240809/continental-artificial-intelligence-strategy",
+   "to": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy"
+  }
+ ]
+}

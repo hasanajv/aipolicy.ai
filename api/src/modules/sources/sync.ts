@@ -13,6 +13,7 @@
 // Reads legacy tables in SQL only (scripts/check-boundaries.mjs R4). The worker job "sources-sync" (and the CLI
 // `npm run sources:sync`) first lets the existing seeders load the JSON seed files into news_sources, then calls this.
 import type { Db } from '../../db.js';
+import { NOT_INGESTED_CLASSES, REGISTER_SOURCE_BASIS } from './register-source-classes.js';
 import { originOf } from '../../core/url.js';
 import { CODE_SOURCES, FAMILIES, type CodeSource } from './code-sources.js';
 import { CHECKED_LICENCES, CHECKED_BASIS } from './checked-licences.js';
@@ -89,7 +90,9 @@ function registerConnector(r: any): Connector {
 }
 
 function fromRegister(r: any): Mirror {
-  const k = ofRegisterKind(r.kind);
+  // A listed-but-not-ingested source has the default kind: its publisher's class comes from the audited list (register-source-classes.ts).
+  const audited = !r.ingested ? NOT_INGESTED_CLASSES[r.id] : undefined;
+  const k = audited ? { category: audited.category, official: audited.official, tier: audited.tier } : ofRegisterKind(r.kind);
   const ok = r.last_refresh_status === 'ok' || r.last_refresh_status === 'baseline';
   return {
     legacy_table: 'algo_sources', legacy_id: r.id, origin: 'algo_sources',
@@ -106,8 +109,8 @@ function fromRegister(r: any): Mirror {
     last_attempt_at: r.last_refreshed, last_success_at: ok ? r.last_refreshed ?? r.retrieved_at : r.retrieved_at, last_status: r.last_refresh_status ?? null, last_error: r.last_refresh_error ?? null,
     attempts_total: 0, failures_total: 0,
     native_labels: { 'register.kind': r.kind, 'register.level': r.level ?? null },
-    derived: { category: k.category, official: k.official, authority_tier: k.tier, authority_basis: `register.kind:${r.kind}`,
-      access: r.ingested ? 'public' : accessOfNotIngested(r.not_ingested_reason), access_note: r.ingested ? null : r.not_ingested_reason ?? null, trusted: true },
+    derived: { category: k.category, official: k.official, authority_tier: k.tier, authority_basis: audited ? REGISTER_SOURCE_BASIS : `register.kind:${r.kind}`,
+      access: r.ingested ? 'public' : accessOfNotIngested(r.not_ingested_reason), access_note: r.ingested ? null : r.not_ingested_reason ?? null, trusted: audited?.trusted ?? true },
     added_by: 'register snapshot',
   };
 }

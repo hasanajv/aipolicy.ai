@@ -1,8 +1,8 @@
-// Public display of the backend parts built on 23 Nov 2026 whose wording is a DRAFT (content/drafts/public-fields.json):
+// Public display of the backend parts built on 23 Nov 2026 (wording in content/drafts/public-fields.json, approved 24 Nov 2026):
 // M1.10 verification dimensions, M2.5 brief legal status, M2.2 Incident Map brief fields. Each component renders
 // NOTHING unless (a) its block in the draft file is approved (approved: true) and (b) the API returned the field (the
-// API returns it only when the matching publication switch is on in Settings → Configuration). Both are off: no page
-// changes. Styles reuse the record pages' existing classes (no new design).
+// API returns it only when the matching publication switch is on in Settings → Configuration). Both are on since the
+// owner's approval of 24 Nov 2026 (A5.1; migration 200). Styles reuse the record pages' existing classes (no new design).
 // Named imports: only these blocks of the draft file are bundled.
 import { verificationDimensions, legalStatusBrief, incidentBriefFields } from '../../content/drafts/public-fields.json';
 const D = { verificationDimensions, legalStatusBrief, incidentBriefFields };

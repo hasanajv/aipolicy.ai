@@ -1,16 +1,16 @@
 ---
-// DRAFT, unlisted (M8.4 public API documentation; docs/API.md): noindex, out of the sitemap (astro.config.mjs), linked from
-// no page or menu. All wording is in content/api-docs.json, awaiting the owner's approval. The list of endpoints is read
-// from the API's own OpenAPI description at view time (nothing is copied into the page).
+// M8.4 public API documentation (docs/API.md). Wording approved by the owner on 24 Nov 2026 (approval pack A2.1), all in
+// content/api-docs.json. Listed (indexed, in the sitemap, linked from the footer and Methodology) only once
+// listing.listed is true — owner decision B11: once info@aipolicy.ai works. The list of endpoints is read from the API's
+// own OpenAPI description at view time (nothing is copied into the page).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../content/api-docs.json';
 const API = (import.meta.env.PUBLIC_API_BASE || '') === 'same-origin' ? '' : (import.meta.env.PUBLIC_API_BASE || '').replace(/\/$/, '');
 ---
-<BaseLayout title={T.pageTitle} description={T.metaDescription} noindex={true}>
-  <section class="ad" data-draft-page style="max-width:860px; margin:0 auto; padding:72px 32px 100px;">
+<BaseLayout title={T.pageTitle} description={T.metaDescription} noindex={T.listing.listed !== true}>
+  <section class="ad" style="max-width:860px; margin:0 auto; padding:72px 32px 100px;">
     <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">{T.eyebrow}</div>
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(34px,5vw,52px); line-height:1.1; margin:0 0 20px;">{T.title}</h1>
-    <p role="note" data-draft-banner style="border:1px solid #DCD6C8; background:#EDE8DB; padding:12px 16px; font-size:14px; margin:0 0 24px;">{T.draftBanner}</p>
     <p style="font-size:17px; line-height:1.7; color:#3A3F4B; margin:0 0 36px;">{T.lede}</p>
     {T.sections.map((s) => (
       <section id={s.id} style="margin:0 0 32px;">

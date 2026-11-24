@@ -1,9 +1,9 @@
-// Method notes of the intelligence layer (Phase 5: M5.3–M5.6; docs/INTELLIGENCE.md). DRAFT wording, awaiting the owner's
-// approval: every public response of /v1/intelligence carries `wording: 'draft'` and these notes. The same texts are in
+// Method notes of the intelligence layer (Phase 5: M5.3–M5.6; docs/INTELLIGENCE.md). Wording approved by the owner on
+// 24 Nov 2026 (approval pack A1.1): every public response of /v1/intelligence carries `wording: 'approved'` and these notes. The same texts are in
 // site/src/content/hub/intelligence.json (`apiNotes`), the one file the owner approves in one sitting;
 // test/intelligence.test.ts checks that the two copies are identical. Rules: CLAUDE.md (pre-launch tense, "jurisdictions in
 // scope", no ranking, absence of records is not absence of activity, a change in coverage is not a change in prevalence).
-export const WORDING = 'draft' as const;
+export const WORDING = 'approved' as const;
 
 export const NOTES = {
   what: 'Profiles, comparisons and counts over time, built only from records that a person has checked and published in the aipolicy databases. In development.',

@@ -1,10 +1,9 @@
 {
-  "_status": "DRAFT — awaiting the owner's approval. All public wording of M7.5 (corrections and organisation responses), M7.6 (correction history of AIPolicy News articles) and M7.7 (Weekly section labels) in one file. The pages /corrections/ and /corrections/record/ are unlisted: noindex, out of the sitemap, linked from no page or menu, with a draft banner. The corrections policy itself is a proposal (docs/CORRECTIONS-POLICY-DRAFT.md) and is NOT stated on any page until the owner decides it. Rules: CLAUDE.md (pre-launch tense; rule 7, corrections are public; no claim beyond what aipolicy does today).",
+  "_status": "APPROVED — owner approval pack of 24 November 2026, item A4.1 (\"All recommended\"; docs/architecture/DECISIONS.md, 24 November 2026): the corrections policy (docs/CORRECTIONS-POLICY-DRAFT.md, every Proposed choice) and this wording. Listed: /corrections/ is indexed, in the sitemap and linked from the footer; /corrections/record/ (address carries the record id) stays noindex like every record page; every listed record page and AIPolicy News article links the form and the record's correction history (components/CorrectionRoute.astro, labels history.requestLink and history.heading). The draft markers were removed (banner; \"Draft page:\" in metaDescription; \"· draft\" in the eyebrow); the texts are otherwise unchanged. The privacy sentence (privacyProposal) is on the privacy page, section 2. Changelog v1.14.1 and v1.14.5. Rules: CLAUDE.md (pre-launch tense; rule 7, corrections are public; no claim beyond what aipolicy does today).",
   "pageTitle": "Corrections and responses — aipolicy",
-  "metaDescription": "Draft page: ask for a correction of a published record, or send the response of an organisation named in a record.",
-  "eyebrow": "Corrections · draft",
+  "metaDescription": "Ask for a correction of a published record, or send the response of an organisation named in a record.",
+  "eyebrow": "Corrections",
   "title": "Corrections and responses",
-  "draftBanner": "Draft page, not yet published. The wording below and the corrections policy await approval.",
   "lede": "The aipolicy databases are in development. Each record is published under its database's own rules and sources, and mistakes can happen. If something in a published record is wrong, tell us. If your organisation is named in a record, you can send its response.",
   "how": {
     "heading": "What happens next",
@@ -70,16 +69,16 @@
     "responseSource": "The organisation's own statement",
     "requestLink": "Ask for a correction or send a response",
     "articleSectionHeading": "Corrections and updates to this article",
-    "articleSectionNote": "Draft section for article pages (M7.6), not yet shown on any article."
+    "_articleSectionNote": "Section heading for article pages (M7.6). Article pages link the history page (CorrectionRoute); the section itself is not embedded."
   },
   "weekly": {
-    "_note": "Labels the Weekly would use for the M7.7 items, once the owner approves (the edition text itself is written per edition and approved per version).",
+    "_note": "Labels the Weekly uses for the M7.7 items, approved on 24 Nov 2026 (A4.1; the edition text itself is written per edition and approved per version).",
     "sectionDatabases": "New in the databases",
     "sectionCorrections": "Corrections",
     "registerGroup": "{n} new entries in the Algorithm Register ({country})"
   },
   "privacyProposal": {
-    "_note": "PROPOSED sentence for the privacy page (section 2, 'What we collect'), not applied: the privacy page changes only with the owner's approval and a Changelog entry.",
+    "_note": "Approved on 24 Nov 2026 (A4.1) and applied verbatim on the privacy page, section 2 (content/privacy.json), Changelog v1.14.5.",
     "label": "Corrections and responses",
     "text": "if you ask for a correction or send an organisation's response, the record it concerns, your message, any source you give and, only if you choose to give them, your name, e-mail address and role. Contact details are used only to answer you, never published, and deleted 90 days after a decision (36 months after receipt if no decision is taken). An organisation's response is published only with its consent."
   }

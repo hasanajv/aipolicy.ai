@@ -1,8 +1,8 @@
 ---
-// DRAFT section (M7.5/M7.6): the dated public correction history of a record or an AIPolicy News article, and the
+// Section (M7.5/M7.6; wording approved on 24 Nov 2026, A4.1): the dated public correction history of a record or an AIPolicy News article, and the
 // organisation responses published with consent. Reads GET /v1/corrections/records/{dataset}/{id} at view time; only what
-// a person published is ever returned. Wording: content/corrections.json (history.*). Used only by the unlisted draft
-// page /corrections/record/ until the owner approves it for record and article pages.
+// a person published is ever returned. Wording: content/corrections.json (history.*). Used by /corrections/record/,
+// which every record page and article links (components/CorrectionRoute.astro).
 import T from '../content/corrections.json';
 interface Props { dataset?: string; id?: string; fromQuery?: boolean; article?: boolean }
 const { dataset = '', id = '', fromQuery = false, article = false } = Astro.props;

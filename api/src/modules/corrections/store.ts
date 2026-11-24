@@ -10,6 +10,11 @@
 //              organisation's consent (DB constraint); a shortened text carries a public note.
 //
 // SQL only (R4). Nothing here publishes on its own: every public item has a person's name and time.
+//
+// Policy approved by the owner on 24 Nov 2026 (approval pack A4.1; migration 201; docs/CORRECTIONS.md §10): an answer
+// due date per request (10 working days; 3 for an organisation's response about an Incident Map case or an enforcement
+// record — set by the database); a high-impact entry is published only by a second person; one appeal (second review)
+// within 30 days of the decision, decided by another person; a response is published only after its identity is checked.
 import crypto from 'node:crypto';
 import type { Db } from '../../db.js';
 import { isPublic, resolveSubject, type Subject } from './subjects.js';
@@ -25,6 +30,9 @@ const DECISIONS: Record<keyof typeof REQUEST_KINDS, string[]> = {
   organisation_response: ['in_review', 'needs_information', 'declined', 'duplicate', 'spam', 'withdrawn'],   // 'published' only by publishing the response
 };
 export const ENTRY_KINDS = { correction: 'Correction', clarification: 'Clarification', update: 'Update' } as const;
+/** Datasets whose corrections are proposed as high-impact (findings about named organisations; brief §18 class C). */
+export const HIGH_IMPACT_DATASETS = ['incident-map', 'enforcement'] as const;
+export const APPEAL_DAYS = 30;
 
 export class CorrectionError extends Error {
   constructor(public readonly code: string, message: string, public readonly status = 400) { super(message); }
@@ -76,16 +84,41 @@ export async function decideRequest(db: Db, id: string, to: string, reason: stri
     if (!reason?.trim() || reason.trim().length < 5) throw new CorrectionError('reason_required', 'Every decision needs a reason (at least 5 characters).');
     if (r.status === to) throw new CorrectionError('unchanged', 'The request already has this status.', 409);
     if (r.status === 'published') throw new CorrectionError('published', 'The response is published: withdraw it first.', 409);
+    const appealOpen = r.appeal_requested_at && !r.appeal_decided_at;
+    if (appealOpen && to !== 'in_review' && to !== 'needs_information' && r.appeal_original_decider && r.appeal_original_decider === by.name)
+      throw new CorrectionError('second_person_required', 'An appeal is decided by another person than the one who took the first decision.', 409);
     if (to === 'duplicate') {
       const of = extra.duplicate_of && (await tx.query(`SELECT 1 FROM corr_requests WHERE id = $1 AND id <> $2`, [extra.duplicate_of, id])).rows.length;
       if (!of) throw new CorrectionError('duplicate_of_required', 'Name the request this one duplicates.');
     }
     const decided = !['in_review'].includes(to);
     await tx.query(`UPDATE corr_requests SET status = $2, decision_reason = CASE WHEN $3 THEN $4 ELSE decision_reason END, decided_by = CASE WHEN $3 THEN $5 ELSE decided_by END,
-        decided_at = CASE WHEN $3 THEN now() ELSE decided_at END, duplicate_of = $6, assignee = coalesce($7, assignee), updated_at = now() WHERE id = $1`,
-      [id, to, decided, reason.trim(), by.name, to === 'duplicate' ? extra.duplicate_of : null, extra.assignee ?? null]);
+        decided_at = CASE WHEN $3 THEN now() ELSE decided_at END, duplicate_of = $6, assignee = coalesce($7, assignee),
+        appeal_decided_at = CASE WHEN $8 THEN now() ELSE appeal_decided_at END, updated_at = now() WHERE id = $1`,
+      [id, to, decided, reason.trim(), by.name, to === 'duplicate' ? extra.duplicate_of : null, extra.assignee ?? null, !!appealOpen && decided && to !== 'needs_information']);
     await tx.query(`INSERT INTO corr_decisions (request_id, from_status, to_status, reason, by_id, by_name) VALUES ($1,$2,$3,$4,$5,$6)`, [id, r.status, to, reason.trim(), by.id ?? null, by.name]);
     return { id, from: r.status, to };
+  });
+}
+
+/**
+ * One appeal (second review) of a decided request, within 30 days of the decision (owner policy, 24 Nov 2026). Recorded
+ * by a person when the requester asks (by reply or by e-mail with the reference); the request goes back to review and
+ * its next decision must be taken by another person than the one who decided it first.
+ */
+export async function appealRequest(db: Db, id: string, note: string, by: Staff) {
+  return db.transaction(async (tx) => {
+    const r = (await tx.query<any>(`SELECT *, decided_at < now() - make_interval(days => ${APPEAL_DAYS}) AS too_late FROM corr_requests WHERE id = $1 FOR UPDATE`, [id])).rows[0];
+    if (!r) throw new CorrectionError('not_found', 'No such request.', 404);
+    if (r.appeal_requested_at) throw new CorrectionError('already_appealed', 'A request can be appealed once.', 409);
+    if ((OPEN as readonly string[]).includes(r.status) || !r.decided_at) throw new CorrectionError('not_decided', 'Only a decided request can be appealed.', 409);
+    if (['spam', 'duplicate', 'withdrawn'].includes(r.status)) throw new CorrectionError('not_appealable', `A request decided as "${STATUS_LABELS[r.status]}" is not appealed.`, 409);
+    if (r.too_late) throw new CorrectionError('appeal_too_late', `An appeal is possible within ${APPEAL_DAYS} days of the decision.`, 409);
+    if (!note?.trim() || note.trim().length < 5) throw new CorrectionError('note_required', 'Say what the requester asks to be reviewed (at least 5 characters).');
+    if (r.status === 'published') throw new CorrectionError('published', 'The response is published: withdraw it first.', 409);
+    await tx.query(`UPDATE corr_requests SET status = 'in_review', appeal_requested_at = now(), appeal_note = $2, appeal_original_decider = decided_by, updated_at = now() WHERE id = $1`, [id, note.trim()]);
+    await tx.query(`INSERT INTO corr_decisions (request_id, from_status, to_status, reason, by_id, by_name) VALUES ($1,$2,'in_review',$3,$4,$5)`, [id, r.status, `Appeal (second review): ${note.trim()}`, by.id ?? null, by.name]);
+    return { id, from: r.status, to: 'in_review' };
   });
 }
 
@@ -97,7 +130,7 @@ async function versionExists(db: Db, s: Pick<Subject, 'subject_type' | 'subject_
   return false;
 }
 
-export interface EntryInput { kind: keyof typeof ENTRY_KINDS; entry_date: string; summary: string; fields?: string[]; version?: number | null; request_id?: string | null }
+export interface EntryInput { kind: keyof typeof ENTRY_KINDS; entry_date: string; summary: string; fields?: string[]; version?: number | null; request_id?: string | null; high_impact?: boolean }
 
 /** A draft public correction entry for a public record (published separately, by a person). */
 export async function createEntry(db: Db, dataset: string, recordId: string, subjectType: string | undefined, e: EntryInput, by: Staff) {
@@ -110,9 +143,11 @@ export async function createEntry(db: Db, dataset: string, recordId: string, sub
   }
   if (e.request_id && !(await db.query(`SELECT 1 FROM corr_requests WHERE id = $1 AND subject_type = $2 AND subject_id = $3`, [e.request_id, s.subject_type, s.subject_id])).rows.length)
     throw new CorrectionError('request_mismatch', 'The request is about another record.');
-  const r = (await db.query<{ id: string }>(`INSERT INTO corr_entries (dataset, subject_type, subject_id, kind, entry_date, summary, fields, version, version_source, request_id, created_by)
-    VALUES ($1,$2,$3,$4,$5,$6,$7::text[],$8,$9,$10,$11) RETURNING id::text`,
-    [s.dataset, s.subject_type, s.subject_id, e.kind, e.entry_date, e.summary.trim(), (e.fields ?? []).map((f) => f.trim()).filter(Boolean), e.version ?? null, e.version == null ? null : s.version_source, e.request_id ?? null, by.name])).rows[0]!;
+  // High impact: as the person says; when not said, proposed for Incident Map and enforcement records.
+  const high = e.high_impact ?? (HIGH_IMPACT_DATASETS as readonly string[]).includes(s.dataset);
+  const r = (await db.query<{ id: string }>(`INSERT INTO corr_entries (dataset, subject_type, subject_id, kind, entry_date, summary, fields, version, version_source, request_id, created_by, high_impact)
+    VALUES ($1,$2,$3,$4,$5,$6,$7::text[],$8,$9,$10,$11,$12) RETURNING id::text`,
+    [s.dataset, s.subject_type, s.subject_id, e.kind, e.entry_date, e.summary.trim(), (e.fields ?? []).map((f) => f.trim()).filter(Boolean), e.version ?? null, e.version == null ? null : s.version_source, e.request_id ?? null, by.name, high])).rows[0]!;
   return { id: r.id, subject: s };
 }
 
@@ -125,8 +160,8 @@ export async function updateDraftEntry(db: Db, id: string, e: Partial<EntryInput
     throw new CorrectionError('unknown_version', `Version ${e.version} of this record does not exist.`);
   const vs = e.version === undefined ? cur.version_source : e.version === null ? null : (cur.version_source ?? (cur.subject_type === 'news_stories' ? 'news_story_versions' : cur.subject_type === 'gov_indicators' ? 'gov_indicator_versions' : 'rec_versions'));
   await db.query(`UPDATE corr_entries SET kind = coalesce($2, kind), entry_date = coalesce($3::date, entry_date), summary = coalesce($4, summary), fields = coalesce($5::text[], fields),
-      version = CASE WHEN $6 THEN $7 ELSE version END, version_source = $8, updated_at = now() WHERE id = $1`,
-    [id, e.kind ?? null, e.entry_date ?? null, e.summary?.trim() ?? null, e.fields ?? null, e.version !== undefined, e.version ?? null, vs]);
+      version = CASE WHEN $6 THEN $7 ELSE version END, version_source = $8, high_impact = coalesce($9, high_impact), updated_at = now() WHERE id = $1`,
+    [id, e.kind ?? null, e.entry_date ?? null, e.summary?.trim() ?? null, e.fields ?? null, e.version !== undefined, e.version ?? null, vs, e.high_impact ?? null]);
 }
 
 /** A person publishes a draft entry: from now on it is part of the record's public history. */
@@ -135,6 +170,7 @@ export async function publishEntry(db: Db, id: string, by: Staff) {
   if (!cur) throw new CorrectionError('not_found', 'No such entry.', 404);
   if (cur.state !== 'draft') throw new CorrectionError('wrong_state', `The entry is ${cur.state}.`, 409);
   if (!(await isPublic(db, cur))) throw new CorrectionError('not_public', 'The record is not public: its correction history is not shown, so nothing is published.', 409);
+  if (cur.high_impact && cur.created_by === by.name) throw new CorrectionError('second_person_required', 'A high-impact correction is published by a second person, not by the person who wrote it.', 409);
   await db.query(`UPDATE corr_entries SET state = 'published', published_by = $2, published_at = now(), updated_at = now() WHERE id = $1`, [id, by.name]);
 }
 export async function withdrawEntry(db: Db, id: string, note: string, by: Staff) {
@@ -149,7 +185,9 @@ export async function deleteDraftEntry(db: Db, id: string) {
   if (!n) throw new CorrectionError('not_draft', 'Only a draft is deleted; a published entry is withdrawn with a note.', 409);
 }
 
-export interface ResponseDraft { public_text?: string; edit_note?: string | null; source_url?: string | null; entity_id?: string | null; review_note?: string | null }
+export interface ResponseDraft { public_text?: string; edit_note?: string | null; source_url?: string | null; entity_id?: string | null; review_note?: string | null;
+  /** Internal: how a person checked that the response comes from the organisation (required before publication). */
+  identity_check?: string | null }
 
 /** Prepare an organisation's response for publication (text as received unless a person shortens it with a note). */
 export async function draftResponse(db: Db, requestId: string, d: ResponseDraft, by: Staff) {
@@ -162,10 +200,11 @@ export async function draftResponse(db: Db, requestId: string, d: ResponseDraft,
   const cur = (await db.query<any>(`SELECT id, state FROM corr_responses WHERE request_id = $1`, [requestId])).rows[0];
   if (cur && cur.state !== 'draft') throw new CorrectionError('published', 'The response is published: withdraw it first.', 409);
   const vals = [requestId, r.dataset, r.subject_type, r.subject_id, r.organisation, d.entity_id ?? null, r.message.trim(), text, text === r.message.trim() ? null : d.edit_note!.trim(),
-    d.source_url ?? r.source_url ?? null, day(r.created_at), r.consent_publish, d.review_note ?? null, by.name];
-  if (cur) await db.query(`UPDATE corr_responses SET entity_id = $6, public_text = $8, edit_note = $9, source_url = $10, consent_publish = $12, review_note = $13, updated_at = now() WHERE request_id = $1`, vals);
-  else await db.query(`INSERT INTO corr_responses (request_id, dataset, subject_type, subject_id, organisation, entity_id, response_text, public_text, edit_note, source_url, received_on, consent_publish, review_note, created_by)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`, vals);
+    d.source_url ?? r.source_url ?? null, day(r.created_at), r.consent_publish, d.review_note ?? null, by.name, d.identity_check?.trim() || null];
+  if (cur) await db.query(`UPDATE corr_responses SET entity_id = $2, public_text = $3, edit_note = $4, source_url = $5, consent_publish = $6, review_note = $7,
+      identity_check = coalesce($8, identity_check), updated_at = now() WHERE request_id = $1`, [vals[0], vals[5], vals[7], vals[8], vals[9], vals[11], vals[12], vals[14]]);
+  else await db.query(`INSERT INTO corr_responses (request_id, dataset, subject_type, subject_id, organisation, entity_id, response_text, public_text, edit_note, source_url, received_on, consent_publish, review_note, created_by, identity_check)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`, vals);
   return (await db.query<any>(`SELECT id::text FROM corr_responses WHERE request_id = $1`, [requestId])).rows[0].id as string;
 }
 
@@ -177,10 +216,13 @@ export async function publishResponse(db: Db, requestId: string, reason: string,
     if (!r || !resp) throw new CorrectionError('not_found', 'Prepare the response first.', 404);
     if (resp.state !== 'draft') throw new CorrectionError('wrong_state', `The response is ${resp.state}.`, 409);
     if (!r.consent_publish || !resp.consent_publish) throw new CorrectionError('no_consent', 'The organisation has not agreed to publication: nothing is published without its consent.', 409);
+    if (!resp.identity_check) throw new CorrectionError('identity_not_checked', 'Record how the response was checked to come from the organisation before publishing it.', 409);
+    if (r.appeal_requested_at && !r.appeal_decided_at && r.appeal_original_decider === by.name) throw new CorrectionError('second_person_required', 'An appeal is decided by another person than the one who took the first decision.', 409);
     if (!(await isPublic(tx, r))) throw new CorrectionError('not_public', 'The record is not public.', 409);
     if (!reason?.trim() || reason.trim().length < 5) throw new CorrectionError('reason_required', 'Every decision needs a reason (at least 5 characters).');
     await tx.query(`UPDATE corr_responses SET state = 'published', published_by = $2, published_at = now(), updated_at = now() WHERE request_id = $1`, [requestId, by.name]);
-    await tx.query(`UPDATE corr_requests SET status = 'published', decision_reason = $2, decided_by = $3, decided_at = now(), updated_at = now() WHERE id = $1`, [requestId, reason.trim(), by.name]);
+    await tx.query(`UPDATE corr_requests SET status = 'published', decision_reason = $2, decided_by = $3, decided_at = now(),
+        appeal_decided_at = CASE WHEN appeal_requested_at IS NOT NULL AND appeal_decided_at IS NULL THEN now() ELSE appeal_decided_at END, updated_at = now() WHERE id = $1`, [requestId, reason.trim(), by.name]);
     await tx.query(`INSERT INTO corr_decisions (request_id, from_status, to_status, reason, by_id, by_name) VALUES ($1,$2,'published',$3,$4,$5)`, [requestId, r.status, reason.trim(), by.id ?? null, by.name]);
   });
 }

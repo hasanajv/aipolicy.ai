@@ -177,7 +177,8 @@ observation: all 41 indicators are still drafts awaiting a researcher, and no va
   `database = 'governance-implementation'`): `/v1/governance-implementation/codebook.{csv,xlsx,json}` — every indicator of
   the public codebook (withdrawn entries excluded) with status, status label ("Draft — awaiting a researcher's approval" /
   "Approved by a researcher"), version, approval (version, date, methodology reference — never a staff name) and every
-  codebook field, plus "Licence of aipolicy's work" (CC BY 4.0: the codebook is aipolicy's own work);
+  codebook field, plus "Licence of aipolicy's work" (CC BY 4.0: the codebook is aipolicy's own work; one licence column
+  only — owner decision B9 of 24 Nov 2026: no second column, one is accurate);
   `/v1/governance-implementation/observations.{csv,xlsx,json}` — **only** rows of `gov_public_observations` (confirmed by a
   person, indicator approved, its approved version), one per indicator, jurisdiction and period, ordered by jurisdiction
   **name**, indicator and period, with value or missing-data state, source, the evidence quotation as a short quotation of

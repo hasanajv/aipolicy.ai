@@ -7,6 +7,7 @@ import { z } from 'zod';
 import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
+import { getSetting } from '../modules/config/store.js';
 import { enqueue, setCrawlerPaused } from '../intel/queue.js';
 import { previewSource, type SourceRow } from '../news/ingest.js';
 import { publicHttpUrl } from '../news/web.js';
@@ -599,6 +600,8 @@ export function newsAdmin(deps: Deps) {
     if (ADMIN_ONLY.has(k) && !isAdmin(c)) return c.json({ error: 'forbidden', message: 'Only admins change models, budgets, generation limits and automatic publication.' }, 403);
     const b = schema.safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid', issues: b.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
+    if (k === 'autopublish' && (b.data as any).enabled && (await getSetting<boolean>(db, 'news.editor_approves_every_article')))
+      return c.json({ error: 'editor_approval_required', message: 'Owner decision (24 Nov 2026): an editor approves every article. Automatic publication stays off while "AIPolicy News: an editor approves every article" is on (Settings → Configuration, owner only).' }, 409);
     await setNewsSetting(db, k, b.data as any, by(c));
     await audit(deps, c.get('staff'), 'changed AIPolicy News settings', k, b.data);
     return c.json({ ok: true });

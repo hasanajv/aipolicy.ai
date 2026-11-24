@@ -82,6 +82,20 @@ describe('source registry: backfill and sync', () => {
     expect(setting.files['news-sources.json'].sha256).toMatch(/^[0-9a-f]{64}$/);
   });
 
+  it('classes a listed-but-not-ingested Register source by its audited publisher, not by the default kind (source audit 2026-11-24)', async () => {
+    const { ctx } = await synced();
+    await ctx.db.query(`INSERT INTO algo_sources (id, name, owner, jurisdiction, level, kind, url, ingested, not_ingested_reason, refresh_mode, refresh_enabled) VALUES
+      ('x-eff-atlas-of-surveillance','Atlas of Surveillance','Electronic Frontier Foundation','US','national','official_register','https://atlasofsurveillance.org/',false,'Non-official (NGO/academic) database; records not copied.','none',true),
+      ('x-onconcourse-demos','Dashboard pages','Unknown private operator','US','regional','official_register','https://example.com/report',false,'NOT an official source: looks like a vendor demo.','none',true)`);
+    await syncRegistry(ctx.db);
+    const row = async (id: string) => (await ctx.db.query<any>(`SELECT category, official, authority_tier, authority_basis, trusted, native_labels FROM src_sources WHERE id = $1`, [id])).rows[0];
+    expect(await row('x-eff-atlas-of-surveillance')).toMatchObject({ category: 'civil_society', official: false, authority_tier: 3, authority_basis: 'audit: register-source-classes.ts (2026-11-24)', trusted: true });
+    expect(await row('x-onconcourse-demos')).toMatchObject({ category: 'other', official: false, authority_tier: 4, trusted: false });
+    expect((await row('x-eff-atlas-of-surveillance')).native_labels).toEqual({ 'register.kind': 'official_register', 'register.level': 'national' });   // the native label is kept
+    // A source not in the audited list keeps the default (official register, tier 1).
+    expect(await row('us-sanjose')).toMatchObject({ category: 'register', official: true, authority_tier: 1 });
+  });
+
   it('maps the Register: kind kept verbatim, tier from the kind, reasons for not ingesting kept and classed', async () => {
     const { ctx } = await synced();
     const row = async (id: string) => (await ctx.db.query<any>(`SELECT * FROM src_sources WHERE id = $1`, [id])).rows[0];

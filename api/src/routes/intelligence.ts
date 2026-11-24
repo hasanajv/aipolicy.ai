@@ -1,5 +1,5 @@
 // Public API of the intelligence layer (Phase 5, deterministic parts; docs/INTELLIGENCE.md), mounted at /v1/intelligence.
-// Read-only; published data only; DRAFT wording (`wording: 'draft'` in every response) until the owner approves it.
+// Read-only; published data only; wording approved by the owner on 24 Nov 2026 (`wording: 'approved'` in every response).
 //
 //   GET /meta                          what the layer is, its method notes, the databases and their counting rules
 //   GET /countries                     jurisdictions in scope by name, each with the databases holding published records for it

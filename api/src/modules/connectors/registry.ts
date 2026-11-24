@@ -93,7 +93,8 @@ export async function collectSource(db: Db, sourceId: string, o: CollectOptions 
     const out = await con.collect(src, { db, http, now: o.now ?? new Date(), fetcher: o.fetcher, secret: o.secret, log: (m) => res.notes.push(m), conditional: (u) => conditionalFor(db, u, o.root) });
     res.items = out.items.length; res.rows_total = out.rows_total ?? null; res.notes.push(...out.notes); res.sample = out.items.slice(0, 10); if (o.keepItems) res.all = out.items;
     for (const d of out.documents) {
-      const s: StoreResult = await storeDocument(db, { url: d.url, retrieval: d.retrieval, connector: src.connector, retrievedBy: `connector ${con.id}`, source: src, attemptId: attempt, title: d.title, tabular: d.tabular, root: o.root });
+      const s: StoreResult = await storeDocument(db, { url: d.url, retrieval: d.retrieval, connector: src.connector, retrievedBy: `connector ${con.id}`, source: src, attemptId: attempt, title: d.title, tabular: d.tabular, root: o.root,
+        ...(d.metadataOnly ? { policy: { policy: 'metadata_only' as const, basis: `metadata only: ${d.metadataOnly}`.slice(0, 300) } } : {}) });
       res.documents++; firstStatus ??= d.retrieval.status; contentType ??= d.retrieval.contentType; bytes += d.retrieval.body.length;
       if (s.created) res.new_documents++;
       if (s.notModified) res.not_modified++; else if (s.changed) { res.changed++; if (s.policy === 'raw_stored') res.raw_stored++; else res.metadata_only++; } else res.unchanged++;

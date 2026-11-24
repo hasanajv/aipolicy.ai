@@ -1,11 +1,11 @@
 // "Related records in other databases" on a record page (Phase 5, M5.2): only links a person has confirmed, both
-// directions, both records public (GET /v1/intelligence/related/:type/:id). Renders nothing while there are none, and
-// nothing at all on the listed record pages until the owner approves its wording (intelligence.json
-// related.showOnListedPages; DRAFT). The observatories' own record pages already list confirmed links under their approved
+// directions, both records public (GET /v1/intelligence/related/:type/:id). Renders nothing while there are none. Shown on
+// the listed record pages since the owner approved its wording on 24 Nov 2026 (A1.3; intelligence.json
+// related.showOnListedPages: true). The observatories' own record pages already list confirmed links under their approved
 // "Related records" heading (now in both directions).
 import { useEffect, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../../lib/api.js';
-// Named imports only: the listed record pages ship these two entries, not the rest of the draft file.
+// Named imports only: the listed record pages ship these two entries, not the rest of the content file.
 import { related as R, relationLabels as RL } from '../../../content/hub/intelligence.json';
 
 export default function RelatedRecords({ type, id, force = false }) {

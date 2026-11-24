@@ -64,12 +64,15 @@ const cfgOf = <T extends z.ZodTypeAny>(schema: T, src: ConnectorSource): z.infer
   if (src.auth_secret_name) throw Object.assign(new Error(`this source needs a key (${src.auth_secret_name}); keys cannot be configured yet (configuration centre, M6.7)`), { errorClass: 'validation' });
   return r.data;
 };
+const METADATA_ONLY = 'procurement responses can carry officials\' contact points (owner decision B7, 24 Nov 2026)';
 async function send(ctx: ConnectorContext, url: string, o: { method?: 'GET' | 'POST'; body?: unknown; timeoutMs: number }): Promise<{ doc: FetchedDocument; json: any }> {
   const res = await ctx.http.request(url, { method: o.method ?? 'GET', body: o.body != null ? JSON.stringify(o.body) : undefined, accept: 'application/json', timeoutMs: o.timeoutMs });
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} from ${url}`), { status: res.status, errorClass: res.status >= 500 ? 'http_5xx' : 'http_4xx' });
   let json: any;
   try { json = JSON.parse(res.body.toString('utf8')); } catch { throw Object.assign(new Error(`not JSON: ${url}`), { errorClass: 'validation' }); }
-  return { doc: { url, role: 'response', retrieval: { ...res, notModified: false } }, json };
+  // Owner decision B7 (24 Nov 2026): procurement responses can carry officials' contact points, so only metadata and the
+  // checksum are kept, never a copy (contact points were never read into a record either).
+  return { doc: { url, role: 'response', retrieval: { ...res, notModified: false }, metadataOnly: METADATA_ONLY }, json };
 }
 const item = (n: Notice): CollectedItem => ({ url: n.url, title: n.title, published: n.published, summary: n.description?.slice(0, 1500) ?? null, key: n.key, fields: { notice: n } });
 
@@ -297,7 +300,7 @@ export const samConnector: Connector = {
         if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} from ${u.origin}${u.pathname}`), { status: res.status, errorClass: res.status >= 500 ? 'http_5xx' : 'http_4xx' });
         let json: any;
         try { json = JSON.parse(res.body.toString('utf8')); } catch { throw Object.assign(new Error(`not JSON: ${u.origin}${u.pathname}`), { errorClass: 'validation' }); }
-        out.documents.push({ url: u.toString(), role: 'response', retrieval: { ...res, notModified: false } });
+        out.documents.push({ url: u.toString(), role: 'response', retrieval: { ...res, notModified: false }, metadataOnly: METADATA_ONLY });
         const rows: any[] = Array.isArray(json?.opportunitiesData) ? json.opportunitiesData : [];
         for (const o of rows) { const x = samNotice(o); if (x && !seen.has(x.key)) { seen.add(x.key); out.items.push(item(x)); } }
         if (rows.length < c.limit) break;

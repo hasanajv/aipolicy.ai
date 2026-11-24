@@ -97,7 +97,7 @@ describe('intelligence layer (Phase 5, deterministic)', () => {
     const ctx = await setup();
     const { law } = await seed(ctx);
     const nl0 = await get(ctx, '/v1/intelligence/countries/NL');
-    expect(nl0).toMatchObject({ wording: 'draft', coverage_run: { computed: false } });
+    expect(nl0).toMatchObject({ wording: 'approved', coverage_run: { computed: false } });
     const im0 = nl0.datasets.find((d: any) => d.dataset === 'incident-map');
     expect(im0.primary_source_coverage).toBeNull();
     expect(im0.provenance.primary_source_coverage).toBe('not computed yet');
@@ -283,7 +283,7 @@ describe('intelligence layer (Phase 5, deterministic)', () => {
     byName((await get(ctx, '/v1/intelligence/compare?jurisdictions=NL,FR,DE')).jurisdictions.map((x: any) => x.name));
   });
 
-  it('adapters match the observatory definitions; the draft wording is collected in the one content file', async () => {
+  it('adapters match the observatory definitions; the approved wording is collected in the one content file', async () => {
     expect([...RECORD_OBSERVATORIES].sort()).toEqual(OBSERVATORY_DEFS.map((d) => d.dataset).sort());
     expect([...OBS_MENTION_TYPES].sort()).toEqual(OBSERVATORY_DEFS.map((d) => d.recordType).sort());
     for (const d of OBSERVATORY_DEFS) {
@@ -293,8 +293,8 @@ describe('intelligence layer (Phase 5, deterministic)', () => {
     }
     const ctx = await setup();
     for (const a of ADAPTERS) await ctx.db.query(`SELECT count(*), max(${a.updatedExpr}), max(${a.yearExpr}) ${a.sectorExpr ? `, max(cardinality(${a.sectorExpr}))` : ''} FROM ${a.from} WHERE ${a.where}`);
-    // The API's method notes and link names are the draft texts of the content file, verbatim.
-    expect(CONTENT._status).toMatch(/^DRAFT/);
+    // The API's method notes and link names are the approved texts of the content file, verbatim.
+    expect(CONTENT._status).toMatch(/^APPROVED/);
     expect(CONTENT.apiNotes).toEqual(NOTES);
     expect(CONTENT.relationLabels).toEqual(RELATION_LABELS);
     expect(CONTENT.api).toEqual(API_WORDING);

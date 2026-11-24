@@ -204,7 +204,7 @@ entries (`content/navigation.json` `exploreMenu`, `content/app.json`) and add `e
 A reader for the reports themselves (scope, evaluator, independence and contents as **suggestions** for a person, never
 filled automatically; class B once AI is allowed); per-model pages and a "same system, other versions" view (each record
 keeps its own scope; never merged into one score); the US federal inventory's structured "pre-deployment testing" and
-"independent review" statements (134 entries) as candidates — owner to decide; GAO reports (robots refusal) and the ICO
+"independent review" statements (134 entries) as candidates — owner decision B5 (24 Nov 2026): **no** (no report to check them against); GAO reports (robots refusal) and the ICO
 audit listing (script-loaded) read by a person; OpenAlex once the owner creates the free key; research papers (arXiv) by a
 person only; a NIST FRTE record per published report; deduplication of the same evaluation published by two institutes
 (e.g. a joint UK–US assessment on both sites) by the dedup engine (two candidates today).

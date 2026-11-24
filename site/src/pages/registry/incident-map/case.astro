@@ -2,10 +2,12 @@
 // AI Incident Map — one case (?id=IM-…). The title and the page title are set from the case once it has loaded.
 import IncidentShell from '../../../components/incident/IncidentShell.astro';
 import CasePage from '../../../components/incident/CasePage.jsx';
-import RelatedFromQuery from '../../../components/hub/profiles/RelatedFromQuery.jsx';   // Phase 5: confirmed cross-database links (hidden until its wording is approved)
+import RelatedFromQuery from '../../../components/hub/profiles/RelatedFromQuery.jsx';   // Phase 5: confirmed cross-database links (wording approved 24 Nov 2026, A1.3)
 import T from '../../../content/incident-map.json';
+import CorrectionRoute from '../../../components/CorrectionRoute.astro';   // correction route of a record page (owner approval of 24 Nov 2026, A4.1)
 ---
 <IncidentShell title={T.case.title} lede={T.case.lede} section="cases" noindex>
   <CasePage client:load />
   <RelatedFromQuery client:load type="im_cases" />
+  <CorrectionRoute dataset="incident-map" />
 </IncidentShell>

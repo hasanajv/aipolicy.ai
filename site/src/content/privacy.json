@@ -1,32 +1,86 @@
 {
-  "items": [
-    {
-      "label": "AI Bias Registry submissions",
-      "text": "only what you choose to enter. You may submit anonymously. We do not require an email address. Submissions are stored to support research, regulatory intelligence and public accountability."
-    },
-    {
-      "label": "Contact form",
-      "text": "name, email, organisation and message you send us, used only to respond to your enquiry."
-    },
-    {
-      "label": "Newsletter",
-      "text": "your email address, used solely to send the aipolicy briefing. Unsubscribe at any time."
-    },
-    {
-      "label": "Abuse-prevention signals",
-      "text": "a salted hash of your IP address and a Cloudflare Turnstile result are stored for up to 48 hours to block automated abuse."
-    },
-    {
-      "label": "Server logs",
-      "text": "minimal request logs kept for security and operations."
-    },
-    {
-      "label": "Sign-in by WhatsApp",
-      "text": "if you choose to sign in to a free reader account with WhatsApp once this option is offered, your mobile number, stored encrypted and looked up through a keyed hash, and a six-digit code that Meta's WhatsApp Business service delivers to you. The code is stored only as a keyed hash, works once and expires after 10 minutes. You can remove the number, or delete your account, at any time."
-    },
-    {
-      "label": "Data downloads",
-      "text": "if you download the data files of a database with your reader account, we record which database, the file format, the filters you chose and the time, linked to your account, so that we can see which data is in demand. No network address or browser details are stored with it, and deleting your account deletes these records."
-    }
+ "_status": "Section 2 items and the reader-accounts section. Approved by the owner: WhatsApp sign-in and data downloads (18 Nov 2026, night, Changelog v1.13.1); corrections and responses (A4.1), API keys (B12) and the reader-accounts section (A3.5, completed with the mobile number, the record of data downloads and the provider names) on 24 Nov 2026, Changelog v1.14.5. Draft source of the reader-accounts section: docs/ACCOUNT-PRIVACY-NOTE.md.",
+ "items": [
+  {
+   "label": "AI Bias Registry submissions",
+   "text": "only what you choose to enter. You may submit anonymously. We do not require an email address. Submissions are stored to support research, regulatory intelligence and public accountability."
+  },
+  {
+   "label": "Contact form",
+   "text": "name, email, organisation and message you send us, used only to respond to your enquiry."
+  },
+  {
+   "label": "Newsletter",
+   "text": "your email address, used solely to send the aipolicy briefing. Unsubscribe at any time."
+  },
+  {
+   "label": "Abuse-prevention signals",
+   "text": "a salted hash of your IP address and a Cloudflare Turnstile result are stored for up to 48 hours to block automated abuse."
+  },
+  {
+   "label": "Server logs",
+   "text": "minimal request logs kept for security and operations."
+  },
+  {
+   "label": "Sign-in by WhatsApp",
+   "text": "if you choose to sign in to a free reader account with WhatsApp once this option is offered, your mobile number, stored encrypted and looked up through a keyed hash, and a six-digit code that Meta's WhatsApp Business service delivers to you. The code is stored only as a keyed hash, works once and expires after 10 minutes. You can remove the number, or delete your account, at any time."
+  },
+  {
+   "label": "Data downloads",
+   "text": "if you download the data files of a database with your reader account, we record which database, the file format, the filters you chose and the time, linked to your account, so that we can see which data is in demand. No network address or browser details are stored with it, and deleting your account deletes these records."
+  },
+  {
+   "label": "Corrections and responses",
+   "text": "if you ask for a correction or send an organisation's response, the record it concerns, your message, any source you give and, only if you choose to give them, your name, e-mail address and role. Contact details are used only to answer you, never published, and deleted 90 days after a decision (36 months after receipt if no decision is taken). An organisation's response is published only with its consent."
+  },
+  {
+   "label": "API keys",
+   "text": "If you ask for an API key, we record the name you give and, if you give them, your organisation and purpose, with the key's limits and dates. We store only a fingerprint of the key, never the key itself. API usage is counted per day and endpoint, without IP addresses."
+  }
+ ],
+ "readerAccounts": {
+  "heading": "Reader accounts",
+  "paragraphs": [
+   [
+    "",
+    "A reader account is free and optional. You do not need one to read the site, to report AI bias or to subscribe to the newsletter."
+   ],
+   [
+    "What we store.",
+    "Your e-mail address or, if you sign in with WhatsApp, your mobile number; the items you save (their type, title and link); the countries and topics you follow; how often you want an e-mail update (weekly, daily or off); the date your account was created and the date of your last sign-in; for each e-mail update we sent you, the date and the number of items in it; and, for each data file you download, which database, the file format, the filters you chose and the time. We do not store a name, a password, an IP address or a record of the pages you read."
+   ],
+   [
+    "How it is protected.",
+    "Your e-mail address is stored encrypted, and is looked up through a keyed hash, so the database on its own does not show who has an account. The same applies to a mobile number. There is no password: you sign in with a link we send to your address. The link works once and expires after 15 minutes. Sign-in links and sign-in sessions are stored only as keyed hashes."
+   ],
+   [
+    "On your device.",
+    "When you sign in, a sign-in token is kept in your browser's local storage (or in the app) so that you stay signed in on that device for up to 60 days. It is not a cookie, it is sent only to our own server, and it is removed when you sign out. We set no tracking cookies for accounts."
+   ],
+   [
+    "E-mail we send.",
+    "A sign-in link when you ask for one, and, if you follow countries or topics, an e-mail update listing newly published items for them. Updates are plain text, contain no tracking pixels or tracked links, and are sent only when there is something new. Every update has a link that stops them, and you can change the frequency or switch them off in your account."
+   ],
+   [
+    "What we use it for.",
+    "Only to provide the account: saving items, following countries and topics, downloading data files, and sending the e-mails described above. Account data is not used for advertising or profiling, is not sold, and is not combined with Registry reports, which stay anonymous and are never linked to an account."
+   ],
+   [
+    "Legal basis.",
+    "Performance of the service you asked for when you created the account (Art. 6(1)(b) GDPR; the equivalent basis under the Swiss FADP)."
+   ],
+   [
+    "How long we keep it.",
+    "Until you delete your account. Unused sign-in links are deleted a day after they expire, and expired sessions are deleted."
+   ],
+   [
+    "Deleting your account.",
+    "\"Delete account\" on the account page erases your e-mail address, mobile number, saved items, follows, settings, the log of updates and the record of your data downloads immediately and permanently. A newsletter subscription is separate and continues until you unsubscribe from it."
+   ],
+   [
+    "Who processes it.",
+    "Supabase (database and authentication) and Cloudflare (network, bot mitigation), as listed in section 4, and our transactional email provider, which delivers sign-in links and e-mail updates. If you sign in with WhatsApp, Meta's WhatsApp Business service delivers the code. No one else receives account data."
+   ]
   ]
+ }
 }

@@ -175,5 +175,6 @@ records stay internal.
 Bulk readers (TED eForms packages, OCDS JSONL bulk files of the OCP registry); the SAM.gov key itself (the owner stores
 it in the configuration centre: Free data-portal keys → api.data.gov key); splitting multi-supplier framework notices into one record per contract (a person does it now); value
 conversion and trends (values of different kinds/currencies are not combined); supplier profiles and timelines as public
-pages ([COPY]); raw storage of OCDS responses keeps officials' contact points as published under OGL — owner/legal to
-decide whether to store those responses as metadata only (privacy minimisation).
+pages ([COPY]); ~~raw storage of OCDS responses keeps officials' contact points~~ — owner decision B7 (24 Nov 2026): metadata only;
+every procurement connector (TED, OCDS, USAspending, SAM.gov) marks its responses `metadataOnly`, so the runner keeps
+metadata and the checksum, never a copy (copies stored before that date are not deleted by the code).

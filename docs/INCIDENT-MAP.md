@@ -437,8 +437,8 @@ regulator names it), and the court / regulator / inquiry body as a canonical ent
 `ent_entities`, with `authority_role` court / regulator / inquiry / ombudsman / other; both or neither, checked in the
 route and by a database constraint). The organisation's response text is the existing `subject_position`; its date is
 `subject_position_date` (M7.5's consented, published responses are separate, `corr_responses`). Public only when the
-configuration centre's `publication.incident_brief_fields_public` is on (off: their labels are a DRAFT,
-`site/src/content/drafts/public-fields.json`): then the public case has an additive `brief` object and the CSV/Excel
+configuration centre's `publication.incident_brief_fields_public` is on (on since 24 Nov 2026: labels approved,
+`site/src/content/drafts/public-fields.json`, migration 200): then the public case has an additive `brief` object and the CSV/Excel
 downloads get eight columns **at the end** (region, city, investigation_date, proceeding, subject_position_date,
 authority_name, authority_entity_id, authority_role); the existing columns keep their order. Tests:
 `api/test/brief-backlog.test.ts`.

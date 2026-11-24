@@ -1,0 +1,31 @@
+---
+// The correction route of a record or article page (owner approval of 24 Nov 2026, approval pack A4.1: "the form gets
+// linked from each record page"). Two links, with the approved labels of content/corrections.json: the request form
+// (/corrections/?dataset=…&id=…, prefilled) and the record's dated public correction history
+// (/corrections/record/?dataset=…&id=…). The record id is read in the browser: from ?id= (record pages), ?slug= (the
+// live article page) or the last part of the address (built article pages). No new colours: links in the page's own style.
+import T from '../content/corrections.json';
+interface Props { dataset: string; idFrom?: 'id' | 'slug' | 'path'; id?: string }
+const { dataset, idFrom = 'id', id = '' } = Astro.props;
+---
+<p class="corr-route" data-dataset={dataset} data-id-from={idFrom} data-id={id} style="font-size:14px; line-height:1.6; margin:24px 0 0; overflow-wrap:anywhere;">
+  <a class="corr-route__ask" href={`/corrections/?dataset=${encodeURIComponent(dataset)}${id ? `&id=${encodeURIComponent(id)}` : ''}`}>{T.history.requestLink}</a>
+  <span aria-hidden="true"> · </span>
+  <a class="corr-route__history" href={`/corrections/record/?dataset=${encodeURIComponent(dataset)}${id ? `&id=${encodeURIComponent(id)}` : ''}`}>{T.history.heading}</a>
+</p>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.corr-route')) {
+    let id = box.dataset.id || '';
+    try {
+      const q = new URLSearchParams(location.search);
+      if (!id && box.dataset.idFrom === 'id') id = q.get('id') || '';
+      if (!id && box.dataset.idFrom === 'slug') id = q.get('slug') || '';
+      if (!id && box.dataset.idFrom === 'path') id = location.pathname.split('/').filter(Boolean).pop() || '';
+    } catch {}
+    if (!id) continue;
+    const ds = encodeURIComponent(box.dataset.dataset || '');
+    const ask = box.querySelector<HTMLAnchorElement>('.corr-route__ask'), hist = box.querySelector<HTMLAnchorElement>('.corr-route__history');
+    if (ask) ask.href = `/corrections/?dataset=${ds}&id=${encodeURIComponent(id)}`;
+    if (hist) hist.href = `/corrections/record/?dataset=${ds}&id=${encodeURIComponent(id)}`;
+  }
+</script>

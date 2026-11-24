@@ -230,6 +230,9 @@ describe('sources and collection through the connector interface (saved sample r
     expect(JSON.stringify(recs)).not.toMatch(/@|contactPoint|telephone/);
     // the API responses were stored as documents of their sources
     expect((await db.query(`SELECT 1 FROM doc_versions v JOIN doc_documents d ON d.id = v.document_id WHERE d.url LIKE 'https://api.ted.europa.eu/v3/notices/search%'`)).rows.length).toBeGreaterThan(0);
+    // owner decision B7 (24 Nov 2026): procurement responses are kept as metadata and checksum only, never a copy
+    expect((await db.query<any>(`SELECT DISTINCT v.storage_policy FROM doc_versions v JOIN doc_documents d ON d.id = v.document_id JOIN src_sources s ON s.id = d.source_id WHERE s.datasets @> ARRAY['procurement']`)).rows)
+      .toEqual([{ storage_policy: 'metadata_only' }]);
     // a second run creates nothing new
     expect(await collectForProcurement(db, 'eu-ted-search-api', { fetcher: f, now: NOW })).toMatchObject({ created: 0, existing: 3 });
     expect(await collectForProcurement(db, 'gb-find-a-tender-ocds', { fetcher: f, now: NOW })).toMatchObject({ created: 0, existing: 1 });

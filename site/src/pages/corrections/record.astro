@@ -1,16 +1,14 @@
 ---
-// DRAFT, unlisted (M7.5/M7.6): the public correction history of one record — /corrections/record/?dataset=…&id=… —
-// read at view time from GET /v1/corrections/records/{dataset}/{id}. noindex, out of the sitemap, linked from nowhere.
-// The same section (components/CorrectionsHistory.astro) is the DRAFT section proposed for record and article pages; it is
-// not included in any existing page until the owner approves its wording.
+// M7.5/M7.6: the public correction history of one record — /corrections/record/?dataset=…&id=… — read at view time from
+// GET /v1/corrections/records/{dataset}/{id}. Approved on 24 Nov 2026 (A4.1); noindex and out of the sitemap (its
+// address carries the record id), linked from every record page (components/CorrectionRoute.astro).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CorrectionsHistory from '../../components/CorrectionsHistory.astro';
 import T from '../../content/corrections.json';
 ---
 <BaseLayout title={T.history.pageTitle} description={T.metaDescription} noindex={true}>
-  <section data-draft-page style="max-width:760px; margin:0 auto; padding:72px 16px 100px;">
+  <section style="max-width:760px; margin:0 auto; padding:72px 16px 100px;">
     <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">{T.eyebrow}</div>
-    <p role="note" data-draft-banner style="border:1px solid #DCD6C8; background:#EDE8DB; padding:12px 16px; font-size:14px; margin:0 0 24px;">{T.draftBanner}</p>
     <CorrectionsHistory fromQuery={true} />
   </section>
 </BaseLayout>

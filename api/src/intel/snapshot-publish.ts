@@ -3,9 +3,11 @@
 //   npm run hub:publish-snapshot            (after hub:import-snapshot and hub:import-verification)
 //
 // What is published: every snapshot proposal still awaiting a decision, EXCEPT those a source check contradicted or
-// showed to be outdated, and those named in HOLD (reported instruments for which no primary evidence was found). Those
+// showed to be outdated, those named in HOLD (reported instruments for which no primary evidence was found), and those
+// the source audit of 24 November 2026 held (data/snapshot-2026-11/verification/source-audit-2026-11-24.json). Those
 // stay in the review queue for an editor. Publishing does not claim verification: a record whose sources were not read
 // is shown as "not verified against the primary source", and "last verified" is set only where a check verified it.
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
@@ -18,16 +20,39 @@ const HELD_OUTCOMES = ['contradicted', 'outdated'];
 const HOLD: { country: string; title: RegExp }[] = [{ country: 'IR', title: /law/i }];
 const VERIFIED = ['verified_primary', 'verified_multiple'];
 
+/**
+ * Rows held by the source audit of 24 November 2026 (reports/SOURCE-AUDIT-LAW-2026-11-24.md): every snapshot row whose
+ * key facts were not found in a credible, working source. Listed by their stable snapshot key, so a fresh import and
+ * publication leave them as pending proposals for an editor instead of publishing them again.
+ */
+export const SOURCE_AUDIT_FILE = fileURLToPath(new URL('../../data/snapshot-2026-11/verification/source-audit-2026-11-24.json', import.meta.url));
+export interface AuditHold { key: string; target_type: 'record' | 'institution'; country: string; title: string; class: string; reason: string }
+let auditHolds: Map<string, AuditHold> | null = null;
+export function sourceAuditHolds(file = SOURCE_AUDIT_FILE): Map<string, AuditHold> {
+  if (file === SOURCE_AUDIT_FILE && auditHolds) return auditHolds;
+  const list: AuditHold[] = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).holds ?? [] : [];
+  const m = new Map(list.map((h) => [h.key, h]));
+  if (file === SOURCE_AUDIT_FILE) auditHolds = m;
+  return m;
+}
+/** Why a snapshot proposal is held for an editor instead of published, or null. Pure apart from reading the audit file. */
+export function holdReason(p: { target_type: string; kind: string | null; country: string | null; title: string; verification_outcome: string | null; key?: string | null }): string | null {
+  if (HELD_OUTCOMES.includes(p.verification_outcome ?? '')) return `source check: ${p.verification_outcome}`;
+  if (p.target_type === 'record' && p.kind === 'legal' && HOLD.some((h) => h.country === p.country && h.title.test(p.title))) return 'reported only: no primary evidence found';
+  const a = p.key ? sourceAuditHolds().get(p.key) : undefined;
+  if (a) return `source audit 2026-11-24: ${a.class}`;
+  return null;
+}
+
 export interface PublishResult { published: { records: number; institutions: number }; held: { title: string; country: string | null; reason: string }[]; failed: { title: string; error: string }[] }
 
 export async function publishSnapshot(db: Db, opts: { log?: (line: string) => void } = {}): Promise<PublishResult> {
   const out: PublishResult = { published: { records: 0, institutions: 0 }, held: [], failed: [] };
   // Institutions first, so records link to them instead of creating duplicates.
-  const rows = (await db.query<any>(`SELECT id, target_type, country, kind, title, verification_outcome, verification_at FROM intel_proposals
+  const rows = (await db.query<any>(`SELECT id, target_type, country, kind, title, verification_outcome, verification_at, extras->'snapshot'->>'key' AS key FROM intel_proposals
     WHERE status = 'pending' AND extras->'snapshot'->>'id' = $1 ORDER BY (target_type = 'institution') DESC, created_at, id`, [SNAPSHOT_ID])).rows;
   for (const p of rows) {
-    const reason = HELD_OUTCOMES.includes(p.verification_outcome) ? `source check: ${p.verification_outcome}`
-      : p.target_type === 'record' && p.kind === 'legal' && HOLD.some((h) => h.country === p.country && h.title.test(p.title)) ? 'reported only: no primary evidence found' : null;
+    const reason = holdReason(p);
     if (reason) { out.held.push({ title: p.title, country: p.country, reason }); continue; }
     try {
       const id = await applyProposal(db, p.id, { actor: ACTOR, publish: true, note: `Published from research snapshot ${SNAPSHOT_ID} with its source-check result (${p.verification_outcome ?? 'not checked'}).` });

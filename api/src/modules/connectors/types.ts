@@ -33,6 +33,9 @@ export interface FetchedDocument {
   url: string; retrieval: Retrieval; title?: string | null; tabular?: TabularOptions;
   /** What the document is to this source: the feed or listing itself, a dataset file, a linked item. */
   role: 'feed' | 'listing' | 'dataset' | 'response' | 'page' | 'item';
+  /** Keep metadata and checksum only, never a copy, whatever the source's licence allows — with the reason (e.g. the
+   *  response carries officials' contact details: owner decisions B6/B7 of 24 Nov 2026). */
+  metadataOnly?: string;
 }
 /** One item or row the source lists. `fields` holds the mapped values (or the raw row when there is no mapping). */
 export interface CollectedItem { url: string | null; title: string | null; published: string | null; summary?: string | null; key?: string | null; fields?: Record<string, unknown> }

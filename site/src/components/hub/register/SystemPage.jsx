@@ -10,6 +10,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { setDescription } from '../lib.js';
 import '../../../styles/hub-records.css';
+// M2.10 provenance labels (approved by the owner on 24 Nov 2026, A5.1); used only when the API returns coding_provenance.
+import { registerProvenance as RP } from '../../../content/drafts/public-fields.json';
 import { U, AR, useAr, useArMeta, safeUrl, fill, longDate, sourceDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindDefinition, langName, isBlank, hostOf, isUrl, ArState } from './lib.jsx';
 
 const P = U.system, C = U.common;
@@ -135,10 +137,14 @@ export default function SystemPage() {
             <div class="hd-scroll"><table class="hd-grid ar-grid--wrap" data-derived>
               <thead><tr><th scope="col">{P.classCol}</th><th scope="col">{P.codeCol}</th><th scope="col">{P.basisCol}</th></tr></thead>
               <tbody>{DERIVED.map(([k, b]) => {
-                const blank = isBlank(r[k]), basis = blank ? 'not_coded' : (r[b] ?? 'not_coded');
+                // With the provenance switch on, the API gives the code and basis in force (a person's current confirmation wins).
+                const pv = RP.approved && Array.isArray(r.coding_provenance) ? r.coding_provenance.find((x) => x.field === k) : null;
+                const code = pv ? pv.code : r[k];
+                const blank = isBlank(code), basis = blank ? 'not_coded' : ((pv ? pv.basis : r[b]) ?? 'not_coded');
+                const basisLabel = (pv ? RP.values[basis] : null) ?? P.basis[basis] ?? basis;
                 return <tr data-field={k} data-basis={basis}><th scope="row">{P.derived[k]}</th>
-                  <td>{blank ? <span class="rp-blank">{k === 'automation_level' || k === 'technology' ? enumLabel(meta, k, 'not_stated') : C.notCoded}</span> : <a href={systemsHref({ [k === 'automation_level' ? 'role' : k]: r[k] })}>{enumLabel(meta, k, r[k])}</a>}</td>
-                  <td><span class={`ar-basis ar-basis--${basis}`}>{P.basis[basis] ?? basis}</span></td></tr>;
+                  <td>{blank ? <span class="rp-blank">{k === 'automation_level' || k === 'technology' ? enumLabel(meta, k, 'not_stated') : C.notCoded}</span> : <a href={systemsHref({ [k === 'automation_level' ? 'role' : k]: code })}>{enumLabel(meta, k, code)}</a>}</td>
+                  <td><span class={`ar-basis ar-basis--${basis}`}>{basisLabel}</span></td></tr>;
               })}</tbody>
             </table></div>
           </section>

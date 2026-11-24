@@ -1,6 +1,6 @@
 // Public corrections and organisation responses (M7.5; docs/CORRECTIONS.md). Mounted at /v1/corrections.
 //
-//   GET  /meta                        what can be asked, about which datasets, the limits, and that the wording is a draft
+//   GET  /meta                        what can be asked, about which datasets, the limits, and the wording status (approved by the owner on 24 Nov 2026)
 //   POST /requests                    a correction request or an organisation's response about a PUBLIC record
 //   GET  /records/:dataset/:id        the record's public correction history and published organisation responses
 //   GET  /recent                      published corrections across the datasets, newest first (since, until, dataset, limit)
@@ -45,7 +45,7 @@ export function correctionRoutes(deps: Deps) {
     return c.json({ intake_open: await intakeOpen(), kinds: REQUEST_KINDS, datasets: await openDatasets(db), limits: CORRECTION_LIMITS,
       personal_data: { optional: ['name', 'email', 'role'], public: [], contact_erased_after_decision_days: 90, contact_erased_if_undecided_months: 36 },
       consent: 'An organisation response is published next to the record only if consent_publish is true, and only after a person has reviewed it.',
-      wording: 'draft' });
+      wording: 'approved' });
   });
 
   app.post('/requests', async (c) => {
@@ -79,7 +79,7 @@ export function correctionRoutes(deps: Deps) {
     const h = await publicHistory(db, c.req.param('dataset'), c.req.param('id'));
     if (!h) return c.json({ error: 'not_found' }, 404);
     c.header('Cache-Control', 'public, max-age=60');
-    return c.json({ ...h, wording: 'draft' });
+    return c.json({ ...h, wording: 'approved' });
   });
 
   app.get('/recent', async (c) => {
@@ -90,7 +90,7 @@ export function correctionRoutes(deps: Deps) {
     const limit = q.limit ? Number(q.limit) : 50;
     if (!Number.isInteger(limit) || limit < 1 || limit > 200) return c.json({ error: 'invalid', field: 'limit' }, 400);
     c.header('Cache-Control', 'public, max-age=120');
-    return c.json({ items: await recentPublic(db, { since: q.since ?? null, until: q.until ?? null, dataset: q.dataset ?? null, limit }), wording: 'draft' });
+    return c.json({ items: await recentPublic(db, { since: q.since ?? null, until: q.until ?? null, dataset: q.dataset ?? null, limit }), wording: 'approved' });
   });
 
   return app;

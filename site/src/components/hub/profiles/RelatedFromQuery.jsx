@@ -1,5 +1,5 @@
 // Record pages read their id from ?id=; this mounts the confirmed cross-database links of that record (RelatedRecords).
-// Renders nothing until the owner approves the wording (intelligence.json related.showOnListedPages) and a link is confirmed.
+// Shown since the owner's approval of 24 Nov 2026 (intelligence.json related.showOnListedPages); nothing until a link is confirmed.
 import { useEffect, useState } from 'preact/hooks';
 import RelatedRecords from './RelatedRecords.jsx';
 

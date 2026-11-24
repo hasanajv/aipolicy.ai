@@ -146,6 +146,15 @@
             "href": "/data-request/"
           },
           {
+            "label": "Corrections and responses",
+            "href": "/corrections/"
+          },
+          {
+            "label": "Public API",
+            "href": "/api-docs/",
+            "when": "apiDocsListed"
+          },
+          {
             "label": "Changelog",
             "href": "/changelog/"
           },

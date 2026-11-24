@@ -11,8 +11,8 @@
 // the other answers are described as JSON objects with the fields named in each summary (a full schema per endpoint is
 // deferred, docs/API.md §9).
 //
-// WORDING: summaries and descriptions are technical documentation drafted from the code; `info.x-wording` says "draft"
-// until the owner approves the public API documentation (site/src/content/api-docs.json holds the page's wording).
+// WORDING: summaries and descriptions are technical documentation drafted from the code; `info.x-wording` says "approved"
+// since the owner approved the public API documentation on 24 Nov 2026 (approval pack A2.1; site/src/content/api-docs.json).
 import { z } from 'zod';
 import { OBSERVATORY_DEFS } from '../modules/datasets/index.js';
 import { publicFields, sortsOf } from '../modules/observatory/public.js';
@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.1.0';
+export const API_DESCRIPTION_VERSION = '1.3.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -100,7 +100,7 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
     al: 'Algorithm Register', gov: 'AI Governance Implementation Observatory', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', hub: 'Intelligence Hub documents', news: 'AIPolicy News',
-    weekly: 'AIPolicy Weekly', corr: 'Corrections and organisation responses (draft)', acc: 'Reader account (downloads)', ops: 'Operations' };
+    weekly: 'AIPolicy Weekly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations' };
   return [
     // the API itself, datasets, dictionaries, snapshots
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
@@ -230,7 +230,7 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/newsletter/editions', tag: T.weekly, summary: 'Published editions of AIPolicy Weekly.' },
     { method: 'get', path: '/v1/newsletter/editions/{file}', tag: T.weekly, summary: 'One published edition (web edition).', produces: 'text/html' },
     // M7.5 corrections and organisation responses (the request form itself is a site form: NOT_DESCRIBED)
-    { method: 'get', path: '/v1/corrections/meta', tag: T.corr, summary: 'What can be asked (correction, organisation response), about which datasets, the limits and the personal-data rules; wording is a draft.' },
+    { method: 'get', path: '/v1/corrections/meta', tag: T.corr, summary: 'What can be asked (correction, organisation response), about which datasets, the limits and the personal-data rules, and the wording status.' },
     { method: 'get', path: '/v1/corrections/records/{dataset}/{id}', tag: T.corr, summary: 'The public correction history of one public record (dated entries a person published, withdrawn ones with their note) and the organisation responses published with consent; 404 when the record is not public. For News, {id} is the article slug.' },
     { method: 'get', path: '/v1/corrections/recent', tag: T.corr, summary: 'Published corrections across the datasets, newest first (records still public only).', query: [q('since', 'From (date).', { type: 'string', format: 'date' }), q('until', 'Until (date).', { type: 'string', format: 'date' }), q('dataset', 'Dataset id.'), q('limit', 'Items (1–200).', int(1))] },
     // reader account: what a client needs for the bulk downloads
@@ -297,7 +297,7 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
   return {
     openapi: OPENAPI_VERSION,
     info: {
-      title: 'aipolicy public API', version: API_DESCRIPTION_VERSION, 'x-wording': 'draft',
+      title: 'aipolicy public API', version: API_DESCRIPTION_VERSION, 'x-wording': 'approved',
       description: 'Read-only access to the published records of the aipolicy datasets and observatories (in development). Anonymous access needs no key. Bulk downloads need a free reader account. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
       license: { name: 'CC BY 4.0 for aipolicy\'s own work; third-party content keeps its source\'s terms (see each dataset\'s licence)', url: 'https://creativecommons.org/licenses/by/4.0/' },
     },
