@@ -70,6 +70,7 @@
     "devNote": "The Global Algorithm Register is in development. It shows what public bodies have declared in the sources listed, as published; it is not a list of every algorithm governments use, and coverage is uneven between countries.",
     "notStated": "Not stated by the source",
     "notCoded": "Not coded",
+    "notChecked": "Not yet checked",
     "loading": "Loading…",
     "error": "This could not be loaded. Please try again later.",
     "offline": "The Algorithm Register database is not connected in this build.",
@@ -178,19 +179,21 @@
     "kindTitle": "Kind of record",
     "kindBarNote": "Where each row comes from. Only the first kind is an entry in a register kept by the body or its government.",
     "areaTitle": "Systems by policy area",
-    "areaNote": "Our classification, assigned by written rules. It has not been checked row by row.",
+    "areaNote": "Our classification. Only codes mapped from the source's own category or checked by a person are counted.",
     "functionTitle": "What the systems do",
-    "functionNote": "Function, by keyword rule on the source text.",
+    "functionNote": "Function of the system. Only codes from the source's own label or checked by a person are counted.",
     "techTitle": "Technology",
     "techNote": "As far as the source text allows a rule to tell.",
     "roleTitle": "Role in decisions",
-    "roleNote": "Coded only from explicit statements in the source.",
+    "roleNote": "Coded only from explicit statements in the source. Only codes from a source field or checked by a person are counted.",
     "levelTitle": "Level of government",
     "statusTitle": "Status",
     "statusNote": "Mapped from the wording of each source.",
     "notCodedLine": "{n} of {total} ({pct}%) could not be coded and are not shown as a bar.",
     "notStatedLine": "{n} of {total} ({pct}%) do not state this.",
     "basisLine": "Of the coded systems, {source} come from the source's own category and {rule} from a keyword rule.",
+    "basisLineChecked": "Of the systems shown, {source} come from the source's own category and {person} were checked by a person.",
+    "notCheckedLine": "{n} of {total} ({pct}%) have a code from a keyword rule that a person has not yet checked. It is not shown.",
     "yearTitle": "In use since",
     "yearNote": "Systems by the year the source gives for the start of use.",
     "yearInsight": "{n} of the {total} systems with a stated start year ({pct}%) date from {from} or later.",
@@ -345,7 +348,7 @@
     "official": "Open the official entry",
     "noOfficial": "No link recorded",
     "descTitle": "Description",
-    "descNote": "Shown as published by the source. It has not been translated, shortened or edited.",
+    "descNote": "Taken from the register's own fields, in the original language, not translated. Several fields may be joined under labels; texts over about 4,000 characters are cut.",
     "descNone": "The source gives no description.",
     "language": "Language of the entry",
     "factsTitle": "What the source states",
@@ -371,7 +374,7 @@
     },
     "riskNote": "Labels from different sources are not comparable.",
     "derivedTitle": "Our classification",
-    "derivedNote": "These four codes are not from the source. They were assigned by written rules, and each shows how. They have not been checked row by row by a person.",
+    "derivedNote": "These four codes are not from the source. They were assigned by written rules, and each shows how. They have not been checked row by row by a person. Policy area, what it does and role in decisions are shown only where they come from the source's own category or a person has checked them.",
     "derived": {
       "policy_area": "Policy area",
       "function": "What it does",
@@ -384,7 +387,9 @@
     "basis": {
       "source_field": "From the source's own category",
       "rule": "By keyword rule on the source text",
-      "not_coded": "Not coded: no rule applied"
+      "not_coded": "Not coded: no rule applied",
+      "human_confirmed": "Confirmed by a person",
+      "not_checked": "By keyword rule; not yet checked by a person, so not shown"
     },
     "provTitle": "Provenance",
     "prov": {
@@ -616,7 +621,7 @@
         "id": "original",
         "title": "Original language, nothing translated",
         "body": [
-          "Names and descriptions are copied from the source in their original language and are not translated, shortened or edited. An English name is shown only when the source itself gives one. Descriptions longer than about 4,000 characters are cut, and the cut is marked.",
+          "Names and descriptions are taken from the register's own fields, in their original language. Nothing is translated. Where a register describes a system in several fields, they are joined into one description, usually each under a label that names the field. Formatting such as HTML tags is removed. Descriptions longer than about 4,000 characters are cut; the cut is marked in the text or in the entry's notes. An English name is shown only when the source itself gives one.",
           "An empty field means the source does not state it. The page then reads “Not stated by the source”. Dates, suppliers, status, legal bases, risk levels and the use of personal data are never guessed."
         ]
       },
@@ -627,6 +632,7 @@
           "Four fields are ours and not the source's: policy area, what the system does, technology, and role in decisions. They exist so that entries from different countries can be compared at all.",
           "They are assigned only by written rules: a mapping from the source's own category where it has one, or a keyword rule on the source text, in the language of the entry. Each code shows its basis: from the source's own category, by keyword rule, or not coded. When no rule applies the field stays “not coded”; there is no default guess.",
           "These codes have not been checked row by row by a person. A keyword rule can be wrong: it can miss a system described in unusual words, or assign an area because of a word used in passing. Treat the classifications as an aid for finding entries, not as findings about the systems.",
+          "For policy area, what the system does and role in decisions, a code from a keyword rule is not shown until a person has checked it. These three are shown only where they come from the source's own category or field, or where a person has checked them; otherwise the entry reads “Not yet checked”, and lists and counts leave the code out.",
           "Role in decisions is coded only from explicit statements in the source. Risk and impact labels are the source's own wording, and labels from different sources are not comparable."
         ],
         "codebook": true
@@ -734,7 +740,7 @@
       ],
       [
         "System name and description",
-        "Copied from the source, in the original language, not edited.",
+        "From the register's own fields, in the original language, not translated. Several fields may be joined under labels; descriptions over about 4,000 characters are cut.",
         "source"
       ],
       [
@@ -754,12 +760,12 @@
       ],
       [
         "Policy area",
-        "One of 19 areas, from the source's own category or by keyword rule.",
+        "One of 19 areas, from the source's own category or checked by a person. A keyword-rule code is not shown until a person checks it.",
         "derived"
       ],
       [
         "What it does",
-        "Function of the system, by keyword rule on the source text.",
+        "Function of the system, from the source's own label or checked by a person. A keyword-rule code is not shown until a person checks it.",
         "derived"
       ],
       [
@@ -769,7 +775,7 @@
       ],
       [
         "Role in decisions",
-        "Fully automated decision, a person decides with support, or no decision about individuals; only from explicit source statements.",
+        "Fully automated decision, a person decides with support, or no decision about individuals; only from explicit source statements, shown where the source has a field for it or a person has checked it.",
         "derived"
       ],
       [

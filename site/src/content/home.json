@@ -12,7 +12,7 @@
       "place": "Finland · 2018",
       "year": "",
       "title": "Finnish credit-scoring discrimination ruling",
-      "teaser": "A Finnish tribunal found a credit company discriminated against a loan applicant by refusing credit on a statistical score based on factors including gender, first language, age and place of residence.",
+      "teaser": "A Finnish tribunal found a credit company discriminated against a credit applicant by refusing credit on a statistical score based on factors including gender, first language, age and place of residence.",
       "detail": "The applicant was refused credit for building supplies bought online in July 2015. The tribunal found the company used statistical data about other people and ignored the applicant’s own credit behaviour and creditworthiness, without an individual assessment, and that this was multiple discrimination. It prohibited the company from repeating the practice, enforced by a conditional fine of €100,000. The company had argued that it did not discriminate and that statistical assessment methods are accepted. The tribunal lists the decision as final.",
       "source": "National Non-Discrimination and Equality Tribunal of Finland, decision of 2018 (reg. no. xx16/2017)"
     },
@@ -20,32 +20,32 @@
       "place": "United States · 2023–2026",
       "year": "",
       "title": "UnitedHealth \"nH Predict\" AI care-denial lawsuit",
-      "teaser": "Families of deceased Medicare Advantage patients allege UnitedHealth used an algorithm to wrongfully cut off post-acute care; the complaint says over 90% of claim denials are reversed on appeal.",
-      "detail": "The suit alleges UnitedHealth and naviHealth used nH Predict in place of physicians to make coverage decisions on post-acute care, such as rehabilitation in nursing homes, knowing of its inaccuracies. In February 2025 the court dismissed most claims as preempted by the Medicare Act, letting the contract-based claims proceed; in November 2026 the case was still in pre-trial discovery. The allegations are unproven. UnitedHealth says the tool is used as a guide, not to make coverage determinations, and that the lawsuit has no merit.",
-      "source": "UnitedHealth nH Predict class action, D. Minn., No. 23-cv-3514; court orders (2025, 2026); STAT News (2023)"
+      "teaser": "Medicare Advantage patients and the estates of deceased patients allege UnitedHealth used an algorithm to wrongfully cut off post-acute care. The allegations are unproven; a 2025 court order records that the defendants deny any use of it.",
+      "detail": "The suit alleges UnitedHealth and naviHealth used nH Predict in place of physicians to make coverage decisions on post-acute care, such as rehabilitation in nursing homes, knowing of its inaccuracies; the complaint says over 90% of claim denials are reversed on appeal. In February 2025 the court dismissed most claims as preempted by the Medicare Act, letting the contract-based claims proceed; in November 2026 the case was still in pre-trial discovery. The allegations are unproven. The court’s February 2025 order records that the defendants deny any use of nH Predict; UnitedHealth said in 2023 that the tool is used as a guide, not to make coverage determinations, and that the lawsuit has no merit.",
+      "source": "UnitedHealth nH Predict proposed class action, D. Minn., No. 23-cv-3514; court orders (2025, 2026); STAT News (2023)"
     },
     {
       "place": "United Kingdom · 2024–2026",
       "year": "",
       "title": "UK DWP universal-credit fraud detection",
-      "teaser": "An internal fairness analysis released under freedom-of-information law found a statistically significant outcome disparity by age, disability, marital status and nationality in the DWP’s machine-learning fraud model.",
-      "detail": "The model refers requests for universal-credit advances that it predicts as high risk for human review. Campaigners accused the government of a \"hurt first, fix later\" policy. In its July 2026 assessment DWP found non-UK nationals more likely to be referred, but equally likely to have the advance rejected after referral; it has retrained the model, which needs further testing before going live, and sees only minimal concerns about unfair treatment. DWP says a caseworker always makes the decision.",
+      "teaser": "An internal fairness analysis released under freedom-of-information law found a statistically significant outcome disparity by age, disability, marital status and nationality in the DWP’s machine-learning fraud model. DWP says a caseworker always makes the decision and has retrained the model, which is not yet live.",
+      "detail": "The model refers requests for universal-credit advances that it predicts as high risk for human review. Campaigners accused the government of a \"hurt first, fix later\" policy. In its July 2026 assessment DWP found non-UK nationals more likely to be referred, but equally likely to have the advance rejected after referral, which it says indicates the model is not working as effectively as it could for this group; it has retrained the model, which needs further testing before going live, and sees only minimal concerns about unfair treatment. DWP says a caseworker always makes the decision.",
       "source": "The Guardian (6 Dec 2024); DWP effectiveness assessment of the UC advances model (9 July 2026)"
     },
     {
       "place": "United States · 2024",
       "year": "",
       "title": "SafeRent tenant-screening settlement",
-      "teaser": "A US tenant-screening company agreed to pay up to $2.275M to settle a class action alleging its score unfairly disadvantaged Black and Hispanic rental applicants who use housing vouchers.",
-      "detail": "The suit alleged the score relied too much on credit information and did not take into account the benefits of housing vouchers; the lead plaintiff had sent references showing 16 years of early or on-time rent. Under the settlement, given final approval in November 2024, SafeRent will for at least five years not issue approve or decline recommendations for voucher holders unless civil rights experts have validated the model for fairness. SafeRent denied wrongdoing and says its scores comply with all applicable laws.",
+      "teaser": "A US tenant-screening company agreed to pay up to $2.275M to settle a class action alleging its score unfairly disadvantaged Black and Hispanic rental applicants who use housing vouchers. The company denied wrongdoing.",
+      "detail": "The suit alleged the score relied too much on credit information and did not take into account the benefits of housing vouchers; the lead plaintiff had sent references showing 16 years of early or on-time rent. Under the settlement, given final approval in November 2024, SafeRent will for five years not issue approve or decline recommendations for voucher holders unless civil rights experts have validated the model for fairness. SafeRent denied wrongdoing and says its scores comply with all applicable laws.",
       "source": "SafeRent class action, D. Mass., No. 1:22-cv-10800; settlement agreement and approval order (2024); AP (Nov 2024)"
     },
     {
       "place": "Denmark · 2024",
       "year": "",
       "title": "Denmark’s automated welfare system",
-      "teaser": "Amnesty International reported that Denmark’s welfare-fraud detection algorithms risk discriminating against people with disabilities, low-income individuals, migrants, refugees and marginalised racial groups.",
-      "detail": "Udbetaling Danmark and ATP use a system of up to 60 algorithmic models to flag people for benefit-fraud investigations; Amnesty obtained partial access to four. It concluded the system fuels mass surveillance and functions as a social-scoring system that the EU AI Act should ban. These are an NGO’s findings, not a court’s or regulator’s. UDK says its data collection is legally grounded and rejects the social-scoring assessment.",
+      "teaser": "Amnesty International reported that Denmark’s welfare-fraud detection algorithms risk discriminating against people with disabilities, low-income individuals, migrants, refugees and marginalised racial groups. The authority says its data collection is legally grounded.",
+      "detail": "Udbetaling Danmark and ATP use a system of up to 60 algorithmic models to flag people for benefit-fraud investigations; Amnesty obtained partial access to four. It said the system fuels mass surveillance and that its analysis suggests it functions as a social-scoring system under the EU AI Act and should therefore be banned. These are an NGO’s findings, not a court’s or regulator’s. UDK says its data collection is legally grounded and rejects the social-scoring assessment.",
       "source": "Amnesty International, \"Coded Injustice\" (Nov 2024)"
     },
     {
@@ -78,13 +78,13 @@
       "title": "Optum / UnitedHealth risk-scoring",
       "teaser": "A Science study found that at a given risk score from a widely used healthcare algorithm, Black patients were considerably sicker than White patients, because it predicted costs rather than illness.",
       "detail": "Researchers led by Ziad Obermeyer estimated that remedying the disparity would raise the share of Black patients receiving additional help from 17.7% to 46.5%. New York regulators identified the tool as Optum’s Impact Pro and asked UnitedHealth Group to show it was not racially discriminatory or stop using it; UnitedHealth said the model was highly predictive of cost, which is what it was designed to do.",
-      "source": "Obermeyer et al., Science (2019); New York DFS/DOH letter to UnitedHealth Group (Oct 2019)"
+      "source": "Obermeyer et al., Science (2019); New York DFS/DOH letter to UnitedHealth Group (Oct 2019); Government Technology (Oct 2019)"
     },
     {
       "place": "United States · 2016",
       "year": "",
       "title": "COMPAS and criminal risk scoring",
-      "teaser": "A ProPublica investigation found the COMPAS recidivism algorithm — used in US pre-trial and sentencing decisions — wrongly labelled Black defendants as future criminals at almost twice the rate of white defendants.",
+      "teaser": "A ProPublica investigation found the COMPAS recidivism algorithm — used in US pre-trial and sentencing decisions — wrongly labelled Black defendants as future criminals at almost twice the rate of white defendants. The developer disputes the analysis.",
       "detail": "ProPublica analysed the risk scores of more than 7,000 people arrested in Broward County, Florida. The developer, Northpointe, disputed the analysis, saying the tool is equally fair to Black and white defendants. In 2016 the Wisconsin Supreme Court held that considering a COMPAS assessment at sentencing does not violate due process if used properly, with stated limitations and cautions.",
       "source": "ProPublica, \"Machine Bias\" and technical response (2016); Wisconsin Supreme Court, 2016 WI 68"
     }
@@ -93,23 +93,23 @@
     {
       "num": "01",
       "name": "Bias Registry",
-      "desc": "Anonymous reporting of AI bias from real life — collected, verified and analysed, with optional confidential support.",
+      "desc": "Anonymous reporting of AI bias from real life — collected, verified and analysed, with optional confidential support. The public dataset is in development.",
       "href": "/registry/",
       "highlights": [
         "Anonymous by default, no account required",
         "Independent expert verification before publication",
-        "Optional routing to legal & advocacy support"
+        "Optional routing to legal & advocacy support (in development)"
       ]
     },
     {
       "num": "02",
       "name": "Research",
-      "desc": "Experiments with respondents, research built for peer review, commissioned studies and policy briefs.",
+      "desc": "Experiments with respondents, research built for peer review, commissioned studies and policy briefs — a programme in development.",
       "href": "/research/",
       "highlights": [
         "Studies designed for FAccT / AIES submission",
         "Mandated research for regulators & ministries",
-        "Monthly State of AI Bias briefing"
+        "Monthly State of AI Bias briefing (planned)"
       ]
     },
     {
@@ -119,7 +119,7 @@
       "href": "/intelligence-hub/",
       "highlights": [
         "Standards mapping — AI Act ↔ ISO 42001 ↔ NIST",
-        "Sourced and dated entry per jurisdiction",
+        "Entries sourced and dated as each is published",
         "Regulatory alerts and 'Ask aipolicy' — in build"
       ]
     },
@@ -139,52 +139,52 @@
     {
       "name": "Hiring & HR",
       "desc": "CV screeners, video-interview scoring, internal promotion models.",
-      "detail": "Automated screening tools routinely encode proxies for race, gender and age into keyword filters, resume-parsing logic and video-interview scoring — often trained on historical hiring data that reflects past discrimination. Because these systems operate before any human reviewer sees an application, biased rejections are frequently invisible to both the candidate and the employer."
+      "detail": "Automated screening tools can encode proxies for race, gender and age into keyword filters, resume-parsing logic and video-interview scoring, particularly when trained on historical hiring data that reflects past discrimination. Where these systems operate before any human reviewer sees an application, biased rejections can be invisible to both the candidate and the employer."
     },
     {
       "name": "Credit & Insurance",
       "desc": "Risk scoring, loan denial, premium pricing, fraud triage.",
-      "detail": "Credit and underwriting models can use geography, spending patterns or social network data as proxies for protected characteristics, producing disparate loan denial rates or premium pricing even when the input variables appear neutral on their face. Regulatory frameworks such as GDPR Article 22 and the US Equal Credit Opportunity Act specifically target this category of automated decision-making."
+      "detail": "Credit and underwriting models can use geography, spending patterns or social network data as proxies for protected characteristics, producing disparate loan denial rates or premium pricing even when the input variables appear neutral on their face. GDPR Article 22 gives people the right not to be subject to a decision based solely on automated processing that has legal or similarly significant effects, and the US Equal Credit Opportunity Act makes it unlawful for a creditor to discriminate against an applicant on grounds including race, sex and age."
     },
     {
       "name": "Healthcare",
       "desc": "Triage models, diagnostic AI, organ allocation, mental-health chatbots.",
-      "detail": "Clinical algorithms trained on historical cost or utilization data — rather than actual medical need — have been shown to systematically underestimate the severity of illness in underserved populations, delaying care where it is most needed. Diagnostic imaging models can also perform less accurately on skin tones or demographics underrepresented in training datasets."
+      "detail": "A 2019 study in Science found that a widely used algorithm predicted healthcare costs rather than illness, so that at a given risk score Black patients were considerably sicker than White patients. A 2022 study in Science Advances found that state-of-the-art dermatology AI models showed substantial limitations on a dataset of diverse skin tones, particularly on dark skin tones and uncommon diseases."
     },
     {
       "name": "Justice & Policing",
       "desc": "Recidivism scores, predictive policing, asylum case routing.",
-      "detail": "Risk-assessment tools used in bail, sentencing and parole decisions have been documented to produce higher false-positive rates for certain racial groups, influencing outcomes with direct consequences for liberty. Predictive policing systems trained on historical arrest data can also reinforce over-policing of the same neighbourhoods that generated that data."
+      "detail": "A 2016 ProPublica analysis of a risk-assessment tool used in pre-trial and sentencing decisions found that it wrongly labelled Black defendants as future criminals at almost twice the rate of white defendants; the developer disputed the analysis. Predictive policing systems trained on historical arrest data can also reinforce over-policing of the same neighbourhoods that generated that data."
     },
     {
       "name": "Education",
       "desc": "Admissions, proctoring, automated grading, EdTech personalisation.",
-      "detail": "Automated proctoring software has flagged disabled students and students with darker skin tones as suspicious at disproportionate rates due to camera and lighting assumptions baked into the underlying computer-vision models. Algorithmic grading and admissions tools trained on historical outcomes can similarly compound pre-existing educational inequities."
+      "detail": "A 2022 study of one major automated proctoring product found that students with darker skin tones and Black students were significantly more likely to be marked as needing instructor review for potential cheating. Algorithmic grading and admissions tools trained on historical outcomes can similarly compound pre-existing educational inequities."
     },
     {
       "name": "Public services",
       "desc": "Welfare eligibility, housing allocation, child-protection risk models.",
-      "detail": "Public-sector risk-scoring systems for welfare fraud detection or child-protection referrals have, in multiple documented cases, disproportionately flagged low-income households, single parents and ethnic-minority families for investigation — sometimes based on factors like nationality that courts have since ruled unlawful to include."
+      "detail": "Amnesty International reported that in the Dutch childcare-benefit scandal parents from mostly low-income families were falsely accused of fraud, with people from ethnic minorities disproportionately impacted, and said in 2024 that a French welfare risk-scoring system treats lone parents and people living in poverty with suspicion. The Dutch data protection authority found the tax authority’s use of nationality unlawful and discriminatory."
     },
     {
       "name": "Housing & Migration",
       "desc": "Tenant screening, rent algorithms, asylum processing, border-control risk scoring.",
-      "detail": "Tenant-screening algorithms that weight credit history heavily, without accounting for housing-voucher income, have been found to disproportionately reject Black and Hispanic applicants regardless of actual payment reliability. Border and asylum risk-scoring tools raise similar concerns when nationality or travel history function as bias proxies."
+      "detail": "Tenant-screening algorithms that weight credit history heavily, without accounting for housing-voucher income, were alleged in a US class action, settled without any admission of fault, to unfairly disadvantage Black and Hispanic applicants who use vouchers. Border and asylum risk-scoring tools raise similar concerns when nationality or travel history function as bias proxies."
     },
     {
       "name": "Surveillance & Biometrics",
       "desc": "Facial recognition, gait analysis, emotion detection, workplace monitoring.",
-      "detail": "Facial-recognition systems have consistently shown higher error rates for women and people with darker skin tones, a disparity linked directly to wrongful arrests when police rely on a match without independent corroborating evidence. Workplace monitoring and emotion-detection tools carry additional, less-studied risks around consent and interpretive validity."
+      "detail": "A 2019 US National Institute of Standards and Technology study found demographic differentials in the majority of the facial-recognition algorithms it tested, including higher rates of false positives for Asian and African American faces than for Caucasian faces in one-to-one matching. A false match led to a wrongful arrest in Detroit, the first publicly reported, according to the ACLU. Workplace monitoring and emotion-detection tools raise further questions around consent and interpretive validity."
     },
     {
       "name": "Generative AI & Media",
       "desc": "Content moderation, recommendation algorithms, synthetic media, ad targeting.",
-      "detail": "Content-moderation classifiers have been shown to over-flag dialects and vernacular associated with specific ethnic or cultural groups as toxic, while recommendation and ad-targeting systems can silently exclude protected groups from housing, employment or credit advertising — a pattern that has drawn direct regulatory scrutiny in the US and EU."
+      "detail": "A 2019 study found that hate-speech detection models trained on widely used datasets were up to two times more likely to label tweets in African American English as offensive. Ad-targeting systems can also exclude protected groups from housing, employment or credit advertising; in 2019 the US housing department charged a major social media platform with enabling housing discrimination through its advertising platform."
     },
     {
       "name": "Mobility & Transport",
       "desc": "Autonomous driving, ride-hailing pricing, fare allocation, traffic risk scoring.",
-      "detail": "Pedestrian-detection systems in autonomous vehicles have shown measurably higher miss-rates for pedestrians with darker skin tones in independent testing. Dynamic pricing and dispatch algorithms in ride-hailing can also produce systematically different wait times or fares correlated with neighbourhood demographics."
+      "detail": "A 2023 academic fairness test of eight pedestrian detectors for autonomous driving found the proportion of undetected children to be 20.14% higher than that of adults. A 2020 study of 100 million ride-hailing trips in Chicago found higher fares associated with neighbourhoods with larger non-white populations and higher poverty levels."
     },
     {
       "name": "Energy & Climate",
@@ -194,7 +194,7 @@
     {
       "name": "Defence & Security",
       "desc": "Targeting systems, watchlist screening, border risk, cyber-threat triage.",
-      "detail": "Watchlist-screening and risk-scoring tools used in security contexts operate with limited transparency and due-process protection, and documented cases show name-matching algorithms disproportionately flagging individuals from specific ethnic or religious backgrounds for additional scrutiny."
+      "detail": "Watchlist-screening and risk-scoring tools used in security contexts can operate with limited transparency and due-process protection. US government auditors reported in 2006 that people are most commonly misidentified when their names are identical or similar to names on the terrorist watch list, which can lead to delays and to intensive questioning and searches."
     }
   ],
   "kineticWords": [
@@ -290,7 +290,7 @@
     {
       "num": "2",
       "name": "Research",
-      "desc": "Runs experiments with respondents across the jurisdictions in scope, and turns the evidence into studies with a stated method.",
+      "desc": "Built to run experiments with respondents across the jurisdictions in scope, and to turn the evidence into studies with a stated method.",
       "href": "/research/",
       "color": "#7A5C3E",
       "role": "Experiments"
@@ -316,7 +316,7 @@
     1,
     1,
     2,
-    2,
+    1,
     0,
     4,
     1,
@@ -371,13 +371,13 @@
         "label": "See the full service portfolio →",
         "href": "/services/"
       },
-      "flow": "The Registry collects real-life reports of AI bias. Research runs experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form, and holds a register of algorithms declared by public bodies. Advisory draws on all three, which puts it in a unique position to advise.",
+      "flow": "The Registry collects real-life reports of AI bias. Research is built to run experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form, and holds a register of algorithms declared by public bodies. Advisory draws on all three, which puts it in a unique position to advise.",
       "open": "Open"
     },
     "problem": {
       "eyebrow": "The Problem",
       "title": "AI is making life-altering decisions — biased, unseen, unchallenged.",
-      "intro": "Prominent AI bias cases from around the world.",
+      "intro": "Prominent cases of alleged or documented AI bias from the United States and Europe.",
       "note": "Summarised from the cited public sources, not from our own investigations. Where litigation is pending, allegations are unproven and the subject's position is noted. Corrections:",
       "noteEmail": "info@aipolicy.ai",
       "caseFile": "Case file",
@@ -389,7 +389,7 @@
     },
     "sectors": {
       "eyebrow": "Where bias hurts most",
-      "title": "Priority sectors. Billions of decisions.",
+      "title": "Priority sectors. High-stakes decisions.",
       "brief": "Sector risk brief",
       "report": {
         "label": "Report an incident in this sector →",

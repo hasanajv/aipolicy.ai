@@ -139,11 +139,13 @@ export default function SystemPage() {
               <tbody>{DERIVED.map(([k, b]) => {
                 // With the provenance switch on, the API gives the code and basis in force (a person's current confirmation wins).
                 const pv = RP.approved && Array.isArray(r.coding_provenance) ? r.coding_provenance.find((x) => x.field === k) : null;
+                // Since 24 Nov 2026 a keyword-rule code of policy area, function or role is not public until a person checks it: code null, basis not_checked.
                 const code = pv ? pv.code : r[k];
-                const blank = isBlank(code), basis = blank ? 'not_coded' : ((pv ? pv.basis : r[b]) ?? 'not_coded');
+                const raw = (pv ? pv.basis : r[b]) ?? 'not_coded', withheld = raw === 'not_checked';
+                const blank = isBlank(code), basis = withheld ? 'not_checked' : blank && raw !== 'human_confirmed' ? 'not_coded' : raw;   // a person may confirm "not stated"
                 const basisLabel = (pv ? RP.values[basis] : null) ?? P.basis[basis] ?? basis;
                 return <tr data-field={k} data-basis={basis}><th scope="row">{P.derived[k]}</th>
-                  <td>{blank ? <span class="rp-blank">{k === 'automation_level' || k === 'technology' ? enumLabel(meta, k, 'not_stated') : C.notCoded}</span> : <a href={systemsHref({ [k === 'automation_level' ? 'role' : k]: code })}>{enumLabel(meta, k, code)}</a>}</td>
+                  <td>{withheld ? <span class="rp-blank">{C.notChecked}</span> : blank ? <span class="rp-blank">{k === 'automation_level' || k === 'technology' ? enumLabel(meta, k, 'not_stated') : C.notCoded}</span> : <a href={systemsHref({ [k === 'automation_level' ? 'role' : k]: code })}>{enumLabel(meta, k, code)}</a>}</td>
                   <td><span class={`ar-basis ar-basis--${basis}`}>{basisLabel}</span></td></tr>;
               })}</tbody>
             </table></div>

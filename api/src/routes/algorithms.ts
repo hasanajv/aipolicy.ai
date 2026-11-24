@@ -206,7 +206,7 @@ const topBodies = async (db: Db, scope: string, params: unknown[], limit: number
 
 // The texts of /methodology. They restate the register's own rules (data specification and codebook); the limits are
 // the wording of the Excel deliverable's "What it is not" section.
-const LIMITS = [
+export const LIMITS = [
   'It is not a list of all algorithms governments use. It contains only what public bodies have chosen, or been required, to declare. A country with many rows is a country that publishes more, not necessarily one that uses more. Bodies exempt from declaring (for example defence and intelligence) are absent.',
   // Owner, 24 Nov 2026 ("make it exact"): what is done to the source's text, stated exactly (was "has not been translated or edited").
   'Names and descriptions in the "as published" fields are taken from the official source\'s own fields, in their original language; nothing is translated. Where a source describes a system in several fields, they are joined into one description, usually each under a label naming the field; formatting such as HTML tags is removed; descriptions longer than about 4,000 characters are cut, and the cut is marked in the text or in the notes. An empty field means the source does not state it; nothing was guessed.',

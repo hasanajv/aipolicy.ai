@@ -76,3 +76,56 @@ export function RunChanges({ runId }) {
     <Pager page={d.page} total={d.total} pageSize={d.pageSize} onPage={setPage} />
   </div>;
 }
+
+// Owner, 24 Nov 2026 ("Hide until a person checks"): policy area, function and role in decisions from a keyword rule are
+// not public until a person checks them. This list holds those codes; confirming or correcting one (with a note) makes
+// it public at once. The entry itself is never edited. GET /intel/register-coding/review, POST /intel/register-coding/:id/confirm.
+const REVIEW_FIELDS = [['automation_level', 'Role in decisions'], ['policy_area', 'Policy area'], ['function', 'What it does']];
+export function RegisterCodingReview() {
+  const [field, setField] = useState('automation_level');
+  const [q, setQ] = useState('');
+  const [page, setPage] = useState(1);
+  const [dlg, setDlg] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const dq = useDebounced(q);
+  const { data: d, loading, reload } = useLoad(`/intel/register-coding/review?field=${field}&page=${page}${dq ? `&q=${encodeURIComponent(dq)}` : ''}`);
+  const send = async () => {
+    setBusy(true);
+    const r = await api('POST', `/intel/register-coding/${dlg.item.id}/confirm`, { field, code: dlg.code, note: dlg.note.trim() });
+    setBusy(false);
+    if (!r.ok) return toast(r.data?.message || errText(r), 'bad');
+    toast(dlg.code === dlg.item.code ? 'Confirmed: the code is public now' : 'Corrected: the code is public now');
+    setDlg(null); reload();
+  };
+  const label = REVIEW_FIELDS.find(([k]) => k === field)?.[1];
+  return (
+    <section class="card"><div class="card__head"><h2>Codes to check</h2><span class="muted" style="font-size:13px">{d ? REVIEW_FIELDS.map(([k, l]) => `${l}: ${num(d.to_check?.[k] ?? 0)}`).join(' · ') : ''}</span></div>
+      <div class="card__pad" style="padding-bottom:0">
+        <p class="muted" style="margin:0 0 10px; font-size:13px">These codes were assigned by our keyword rules and are not shown on the public site, in the API or in the downloads until a person checks them. Read the source text, then confirm the code or choose the right one. A note is required; it stays internal. A confirmation lapses when the source's own text changes.</p>
+        <div class="toolbar" style="margin-bottom:10px">
+          <div class="seg" role="group" aria-label="Field">{REVIEW_FIELDS.map(([k, l]) => <button type="button" class={`btn btn--sm ${field === k ? 'btn--primary' : 'btn--secondary'}`} aria-pressed={field === k} onClick={() => { setField(k); setPage(1); }}>{l}</button>)}</div>
+          <Search value={q} onInput={(v) => { setQ(v); setPage(1); }} placeholder="Search a system, public body or id (AR-…)" />
+        </div></div>
+      {loading && !d ? <Loading rows={5} /> : !d?.items.length ? <Empty icon="list" title="Nothing to check" text={`No ${label?.toLowerCase()} code from a keyword rule is waiting.`} /> :
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Codes to check"><table class="t"><thead><tr><th>System</th><th>Source text</th><th>Code from the rule</th><th></th></tr></thead>
+          <tbody>{d.items.map((x) => <tr class={x.public ? '' : 'is-off'}>
+            <td style="max-width:280px; min-width:200px"><strong>{x.name}</strong><div class="muted" style="font-size:12.5px"><span class="ref" style="font-size:12px">{x.id}</span> · {x.public_body} · {x.country}</div>
+              <div class="muted" style="font-size:12px">{x.source_name}{x.public ? '' : ' · not public (hidden or withdrawn)'}</div></td>
+            <td style="font-size:12.5px; max-width:460px; white-space:pre-wrap">{field === 'automation_level' && x.human_oversight ? <><strong>Human oversight:</strong> {x.human_oversight}{'\n'}</> : null}{x.src_category ? <><strong>Category:</strong> {x.src_category}{'\n'}</> : null}{x.description ?? <span class="muted">No description</span>}
+              {x.entry_url && <div><a href={x.entry_url} target="_blank" rel="noopener noreferrer">Open the official entry</a></div>}</td>
+            <td><span class="pill pill--info">{x.label ?? x.code}</span>{x.stale_confirmation && <div class="muted" style="font-size:12px; max-width:200px">Earlier confirmed as {x.stale_confirmation.code} by {x.stale_confirmation.by}; the source text has changed since.</div>}</td>
+            <td style="white-space:nowrap; text-align:right"><Button size="sm" variant="primary" onClick={() => setDlg({ item: x, code: x.code, note: '' })}>Check</Button></td>
+          </tr>)}</tbody></table></div>}
+      {d && <Pager page={d.page} total={d.total} pageSize={d.pageSize} onPage={setPage} />}
+      <Dialog wide open={!!dlg} title={`Check the code: ${label ?? ''}`} onClose={() => setDlg(null)}
+        footer={<><Button variant="ghost" onClick={() => setDlg(null)}>Cancel</Button><Button variant="primary" loading={busy} disabled={!dlg || dlg.note.trim().length < 3} onClick={send}>{dlg && dlg.code !== dlg.item.code ? 'Correct and publish' : 'Confirm and publish'}</Button></>}>
+        {dlg && <div class="stack" style="gap:12px">
+          <div><strong>{dlg.item.name}</strong><div class="muted" style="font-size:13px">{dlg.item.id} · {dlg.item.public_body} · source: {dlg.item.source_name}</div></div>
+          <Field label="Code" hint={`The rule gave: ${dlg.item.label ?? dlg.item.code}`}><select class="select" value={dlg.code} onChange={(e) => setDlg({ ...dlg, code: e.currentTarget.value })}>{(d?.codes?.[field] ?? []).map((o) => <option value={o.code}>{o.label}</option>)}</select></Field>
+          <Field label="Note (required, internal): what in the source supports the code"><textarea class="textarea" style="min-height:80px" value={dlg.note} onInput={(e) => setDlg({ ...dlg, note: e.currentTarget.value })} /></Field>
+          <p class="muted" style="margin:0; font-size:13px">The code becomes public with the basis “Confirmed by a person”. Your name and the note are recorded and never published.</p>
+        </div>}
+      </Dialog>
+    </section>
+  );
+}

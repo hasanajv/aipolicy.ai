@@ -17,6 +17,7 @@ import { parseCsv, csvRecords, pyList, normDate, cleanContactNA, cleanContactEU,
 import { mapCots, mapIndividual } from '../src/algorithms/adapters/us-federal.js';
 import * as derive from '../src/algorithms/derive.js';
 import { MONTHLY_DEFAULTS } from '../src/intel/monthly.js';
+import { applyCodingConfirmations, CODING_CONFIRMATIONS_FILE } from '../src/algorithms/coding.js';
 import { JOBS, runJob } from '../src/worker.js';
 
 process.env.HUB_STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'algo-register-test-'));
@@ -200,8 +201,11 @@ describe('algorithm register: public API', () => {
     expect(body.totals).toMatchObject({ systems: 6, official_entries: 4, countries: 3, sources: 3, public_bodies: 4, sources_listed: 4, withdrawn: 0, possible_duplicates: 1 });
     expect(body.by_kind).toEqual([{ code: 'official_register', label: 'Official register entry', n: 4 }, { code: 'research_compilation', label: 'Research compilation', n: 2 }]);
     expect(body.by_country[0]).toEqual({ code: 'NL', name: 'Netherlands', n: 4, official: 3 });
-    expect(body.by_policy_area.find((p: any) => p.code === 'transport_and_mobility')).toEqual({ code: 'transport_and_mobility', label: 'Transport and mobility', n: 4, from_source: 4, by_rule: 0 });
-    expect(body.by_function.find((p: any) => p.code === 'image_or_video_analysis')).toMatchObject({ n: 3, by_rule: 3 });
+    expect(body.by_policy_area.find((p: any) => p.code === 'transport_and_mobility')).toEqual({ code: 'transport_and_mobility', label: 'Transport and mobility', n: 4, from_source: 4, by_rule: 0, by_person: 0 });
+    // every function and role of the fixture is a keyword-rule code: withheld, counted apart (owner, 24 Nov 2026)
+    expect(body.by_function).toEqual([{ code: null, label: 'Keyword rule, not yet checked by a person: not shown', n: 6, from_source: 0, by_rule: 0, by_person: 0, withheld: true }]);
+    expect(body.by_role).toEqual([{ code: null, label: 'Keyword rule, not yet checked by a person: not shown', n: 6, from_source: 0, by_rule: 0, by_person: 0, withheld: true }]);
+    expect(body.by_technology.find((p: any) => p.code === 'computer_vision')).toMatchObject({ by_rule: 4 });   // technology is unchanged
     expect(body.by_year).toEqual([{ year: 2019, n: 1 }, { year: 2021, n: 4 }]);
     expect(body.undated).toBe(1);
     expect(body.transparency.personal_data_stated).toEqual({ n: 5, pct: 83.3 });
@@ -220,7 +224,9 @@ describe('algorithm register: public API', () => {
     const all = (await ctx.get('/systems')).body;
     expect(all).toMatchObject({ total: 6, page: 1, pageSize: 25, pages: 1 });
     expect(Object.keys(all.items[0]).sort()).toEqual(['country', 'country_name', 'function', 'id', 'kind', 'labels', 'language', 'level', 'name', 'name_en', 'policy_area', 'public_body', 'role', 'source_id', 'source_name',
-      'start_date', 'status', 'subnational_unit', 'technology', 'withdrawn_at'].sort());
+      'start_date', 'status', 'subnational_unit', 'technology', 'withdrawn_at', 'policy_area_basis', 'function_basis', 'role_basis'].sort());
+    expect(all.items.every((i: any) => i.function === null && i.function_basis === 'not_checked' && i.role === null && i.role_basis === 'not_checked')).toBe(true);
+    expect(all.facets.function).toEqual([{ code: null, n: 6, label: 'Keyword rule, not yet checked by a person: not shown' }]);
     expect(all.facets.country).toEqual([{ code: 'NL', n: 4, label: 'Netherlands' }, { code: 'FR', n: 1, label: 'France' }, { code: 'US', n: 1, label: 'United States' }]);
     expect(all.facets.kind.map((f: any) => [f.code, f.n])).toEqual([['official_register', 4], ['research_compilation', 2]]);
     expect(all.facets.source.find((f: any) => f.code === 'xx-register').label).toBe('Register xx-register');
@@ -231,8 +237,10 @@ describe('algorithm register: public API', () => {
     expect(nl.facets.kind.find((f: any) => f.code === 'research_compilation').n).toBe(1);
     expect((await ctx.get('/systems?status=pilot,planned')).body.items.map((i: any) => i.id)).toEqual([ID.r3]);
     expect((await ctx.get('/systems?policy_area=social_benefits&level=national')).body.total).toBe(2);
-    expect((await ctx.get('/systems?function=chatbot_or_virtual_assistant&technology=generative_ai')).body.items[0]).toMatchObject({ id: ID.p2, country: 'FR', country_name: 'France', labels: { technology: 'Generative AI' } });
-    expect((await ctx.get('/systems?role=human_decides_with_support')).body.total).toBe(6);
+    expect((await ctx.get('/systems?technology=generative_ai')).body.items[0]).toMatchObject({ id: ID.p2, country: 'FR', country_name: 'France', labels: { technology: 'Generative AI' } });
+    // a withheld keyword-rule code is not filtered on
+    expect((await ctx.get('/systems?function=chatbot_or_virtual_assistant')).body.total).toBe(0);
+    expect((await ctx.get('/systems?role=human_decides_with_support')).body.total).toBe(0);
     expect((await ctx.get('/systems?source=us-list')).body.items[0].id).toBe(ID.us);
     expect((await ctx.get(`/systems?body=${encodeURIComponent('gemeente utrecht')}`)).body.total).toBe(2);
     expect((await ctx.get('/systems?personal_data=not_stated')).body.total).toBe(1);
@@ -303,7 +311,8 @@ describe('algorithm register: public API', () => {
     expect(status).toBe(200);
     expect(body).toMatchObject({ id: ID.p1, kind: 'research_compilation', kind_label: 'Research compilation', country: 'NL', jurisdiction: 'NL', name: 'Parkeercontrole', name_original: 'Parkeercontrole', source_record_id: 'PSTW-1',
       entry_url: 'https://register.example/r1', retrieved_at: '2026-11-17T10:00:00.000Z', legal_basis_original: 'Parkeerverordening', policy_area_basis: 'source_field', first_seen: '2026-11', last_seen: '2026-11', withdrawn_at: null, history: [] });
-    expect(body.labels).toMatchObject({ status: 'In use', policy_area: 'Transport and mobility', policy_area_basis: "Mapped from the source's own category", automation_level: 'A person decides, with support from the system' });
+    expect(body.labels).toMatchObject({ status: 'In use', policy_area: 'Transport and mobility', policy_area_basis: "Mapped from the source's own category", automation_level: null, automation_basis: 'Keyword rule, not yet checked by a person: not shown' });
+    expect(body).toMatchObject({ role: null, automation_level: null, automation_basis: 'not_checked', function: null, function_basis: 'not_checked', technology: 'computer_vision', technology_basis: 'rule' });
     expect(body.source).toMatchObject({ id: 'eu-jrc-pstw', name: 'Register eu-jrc-pstw', licence: 'CC0', refresh_mode: 'automatic', last_refresh_status: 'baseline' });
     expect(body.possible_duplicates).toEqual([expect.objectContaining({ id: ID.r1, source_id: 'xx-register', kind: 'official_register' })]);
     expect((await ctx.get(`/systems/${ID.r1}`)).body.possible_duplicates.map((d: any) => d.id)).toEqual([ID.p1]);
@@ -844,5 +853,126 @@ describe('algorithm register: administration of entries (hide, notes, sources, r
     expect((await boss('POST', '/databases/nothing/run', {})).status).toBe(404);
     expect((await ctx.db.query<any>(`SELECT status, trigger FROM im_runs`)).rows).toEqual([{ status: 'queued', trigger: 'manual' }]);   // queued, not run in the request
     expect((await ctx.db.query<any>(`SELECT status FROM algo_runs`)).rows).toEqual([{ status: 'queued' }]);
+  });
+});
+
+// Owner, 24 Nov 2026: "Hide until a person checks" (migration 205, src/algorithms/public-coding.ts).
+describe('algorithm register: keyword-rule codes are public only once a person checks them', () => {
+  async function staffOf(ctx: Awaited<ReturnType<typeof setup>>, role: string, base = '/admin/api/intel/register-coding') {
+    const email = `${role}@z.org`;
+    await ctx.db.query(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,$3,$4,false) ON CONFLICT DO NOTHING`, [email, `The ${role}`, role, await hashSecret('correct horse battery')]);
+    const res = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email, password: 'correct horse battery' }) });
+    const cookie = (res.headers.get('set-cookie') ?? '').split(';')[0]!;
+    return (method: string, p: string, body?: unknown) => ctx.app.request(base + p, { method, headers: { 'content-type': 'application/json', cookie, ...W }, body: body === undefined ? undefined : JSON.stringify(body) });
+  }
+  const NOT_SHOWN = 'Keyword rule, not yet checked by a person: not shown';
+
+  it('withheld everywhere public; the admin keeps the stored code and lists it for review; a confirmation makes it public', async () => {
+    const ctx = await ready();
+    const editor = await staffOf(ctx, 'editor');
+    // public: null with basis not_checked, in the list, the system, the CSV and the workbook; the admin sees the stored code
+    expect((await ctx.get(`/systems/${ID.r3}`)).body).toMatchObject({ function: null, function_basis: 'not_checked', policy_area: 'social_benefits', policy_area_basis: 'source_field' });
+    const csvOf = async () => parseCsv((await (await ctx.call('GET', '/v1/algorithms/export.csv?country=NL')).text()).replace(/^﻿/, ''));
+    const head = (await csvOf())[0]!;
+    const col = (f: string, rows: string[][]) => rows.find((l) => l[0] === ID.r3)![head.indexOf(f)];
+    expect(col('What it does (derived)', await csvOf())).toBe('');
+    expect(col('Function: basis', await csvOf())).toBe('not_checked');
+    expect((await ctx.db.query<any>(`SELECT function, function_basis FROM algo_systems WHERE id = $1`, [ID.r3])).rows[0]).toEqual({ function: 'risk_scoring_or_fraud_detection', function_basis: 'rule' });
+    await ctx.call('GET', '/v1/algorithms/dataset');                     // the stored workbook, before the confirmation
+
+    const review = await (await editor('GET', '/review?field=function')).json() as any;
+    expect(review).toMatchObject({ field: 'function', total: 6, to_check: { policy_area: 0, function: 6, automation_level: 6 } });
+    expect(review.items.find((i: any) => i.id === ID.r3)).toMatchObject({ code: 'risk_scoring_or_fraud_detection', basis: 'rule', public: true, stale_confirmation: null });
+    expect(review.codes.function.map((c: any) => c.code).at(-1)).toBe('not_coded');   // "the register states none" is offered last
+    expect((await (await editor('GET', '/review?field=function&q=uitkering')).json() as any).total).toBe(1);
+
+    // a person confirms (or corrects) the code: it is public, counted and filterable; it leaves the review list
+    expect((await editor('POST', `/${ID.r3}/confirm`, { field: 'function', code: 'eligibility_or_entitlement_decision', note: 'The source describes a check of benefit entitlement.' })).status).toBe(200);
+    expect((await ctx.get(`/systems/${ID.r3}`)).body).toMatchObject({ function: 'eligibility_or_entitlement_decision', function_basis: 'human_confirmed', labels: { function_basis: 'Confirmed by a person' } });
+    expect((await ctx.get('/systems?function=eligibility_or_entitlement_decision')).body.items.map((i: any) => i.id)).toEqual([ID.r3]);
+    expect((await ctx.get('/dashboard')).body.by_function).toEqual(expect.arrayContaining([
+      { code: 'eligibility_or_entitlement_decision', label: 'Eligibility or entitlement decision', n: 1, from_source: 0, by_rule: 0, by_person: 1 }, expect.objectContaining({ code: null, n: 5, withheld: true })]));
+    expect(col('What it does (derived)', await csvOf())).toBe('eligibility_or_entitlement_decision');
+    expect((await (await editor('GET', '/review?field=function')).json() as any).total).toBe(5);
+    // the stored workbook is written again after a confirmation
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(await (await ctx.call('GET', '/v1/algorithms/dataset')).arrayBuffer());
+    const reg = wb.getWorksheet('Register')!;
+    const hdr = reg.getRow(1).values as string[];
+    let fn: unknown = null;
+    reg.eachRow((r, i) => { if (i > 1 && r.getCell(hdr.indexOf('Register ID')).value === ID.r3) fn = r.getCell(hdr.indexOf('What it does (derived)')).value; });
+    expect(fn).toBe('eligibility_or_entitlement_decision');
+    let cells = '';
+    reg.eachRow((row) => { cells += ' ' + (row.values as unknown[]).join(' '); });
+    expect(cells).not.toContain('image_or_video_analysis');           // a withheld keyword-rule code is not in the download
+    // the provenance on the system page reads the public value
+    expect((await ctx.get(`/systems/${ID.r1}`)).body.coding_provenance).toEqual(expect.arrayContaining([{ field: 'function', code: null, basis: 'not_checked' }, { field: 'technology', code: 'computer_vision', basis: 'rule' }]));
+
+    // re-deriving the codes (content_hash changes, the source text does not) keeps the confirmation; a changed source text makes it stale
+    await ctx.db.query(`UPDATE algo_systems SET content_hash = 'rederived', function = 'other' WHERE id = $1`, [ID.r3]);
+    expect((await ctx.get(`/systems/${ID.r3}`)).body.function_basis).toBe('human_confirmed');
+    await ctx.db.query(`UPDATE algo_systems SET description_original = 'Nieuwe omschrijving' WHERE id = $1`, [ID.r3]);
+    expect((await ctx.get(`/systems/${ID.r3}`)).body).toMatchObject({ function: null, function_basis: 'not_checked' });
+    expect((await (await editor('GET', '/review?field=function')).json() as any).items.find((i: any) => i.id === ID.r3).stale_confirmation).toMatchObject({ code: 'eligibility_or_entitlement_decision', by: 'The editor' });
+  });
+
+  it('a recorded change of a withheld field is not public; the confirmations of a file are applied once and never over a person', async () => {
+    const ctx = await ready();
+    const all = (await ctx.db.query<any>(`SELECT * FROM algo_systems WHERE source_id = 'xx-register'`)).rows;
+    const rows = all.map(({ id, source_id: _s, ...r }) => ({ ...r, function: id === ID.r1 ? 'other' : r.function, status: id === ID.r3 ? 'in_use' : r.status }));
+    const r = await runRefresh(ctx.db, { adapters: { x: fake('xx-register', () => rows as any) }, now: () => new Date('2026-12-01T00:05:00Z') }, { by: 'test' });
+    expect(r.totals.changed).toBe(2);
+    const changes = (await ctx.get('/changes')).body;
+    expect(changes.items.map((i: any) => i.id)).toEqual([ID.r3]);         // r1 changed only in a keyword-rule code
+    expect(changes.snapshots[0]).toMatchObject({ changed: 1 });
+    expect((await ctx.get(`/systems/${ID.r1}`)).body.history).toEqual([]);
+    expect(JSON.stringify(changes)).not.toMatch(/"field":"function"/);
+
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'algo-conf-')), 'c.json');
+    fs.writeFileSync(file, JSON.stringify({ confirmed_by: 'source audit (test)', note_prefix: 'Audit: ', items: [
+      { id: ID.r1, field: 'automation_level', code: 'fully_automated_decision', evidence: 'the source says so' },
+      { id: ID.r3, field: 'function', code: 'other', evidence: 'the source says so' },
+      { id: 'AR-FFFFFFFFFF', field: 'function', code: 'other', evidence: 'no such entry' }] }));
+    const editor = await staffOf(ctx, 'editor');
+    expect((await editor('POST', `/${ID.r3}/confirm`, { field: 'function', code: 'eligibility_or_entitlement_decision', note: 'A person decided first.' })).status).toBe(200);
+    expect(await applyCodingConfirmations(ctx.db, file)).toEqual({ applied: 1, already: 0, kept_person: 1, missing: ['AR-FFFFFFFFFF'] });
+    expect(await applyCodingConfirmations(ctx.db, file)).toEqual({ applied: 0, already: 1, kept_person: 1, missing: ['AR-FFFFFFFFFF'] });
+    // a revised file of the same authors supersedes their earlier value (never a person's)
+    fs.writeFileSync(file, JSON.stringify({ confirmed_by: 'audit revised (test)', replaces_confirmations_by: ['source audit (test)'], note_prefix: 'Revised: ', items: [
+      { id: ID.r1, field: 'automation_level', code: 'not_stated', evidence: 'the register calls it not applicable' },
+      { id: ID.r3, field: 'function', code: 'other', evidence: 'x' }] }));
+    expect(await applyCodingConfirmations(ctx.db, file)).toEqual({ applied: 1, already: 0, kept_person: 1, missing: [] });
+    expect((await ctx.get(`/systems/${ID.r1}`)).body).toMatchObject({ role: 'not_stated', automation_basis: 'human_confirmed' });
+    fs.writeFileSync(file, JSON.stringify({ confirmed_by: 'source audit (test)', note_prefix: 'Audit: ', items: [{ id: ID.r1, field: 'automation_level', code: 'fully_automated_decision', evidence: 'the source says so' }] }));
+    expect((await ctx.get(`/systems/${ID.r3}`)).body.function).toBe('eligibility_or_entitlement_decision');   // the person's decision stands
+    expect((await ctx.db.query<any>(`SELECT note, confirmed_by, superseded_at IS NULL AS current FROM algo_coding_confirmations WHERE system_id = $1 ORDER BY id`, [ID.r1])).rows).toEqual([
+      { note: 'Audit: the source says so', confirmed_by: 'source audit (test)', current: false }, { note: 'Revised: the register calls it not applicable', confirmed_by: 'audit revised (test)', current: true }]);
+    // the repository's file holds the 21 corrections of the source audit of 24 Nov 2026
+    const repo = JSON.parse(fs.readFileSync(CODING_CONFIRMATIONS_FILE, 'utf8'));
+    expect(repo.items).toHaveLength(21);
+    expect(repo.items.filter((i: any) => i.field === 'automation_level')).toHaveLength(15);
+    // independent re-check of 24 Nov 2026: only what the register states; "not applicable" is not_stated, never "fully automated"
+    const code = (id: string) => repo.items.find((i: any) => i.id === id).code;
+    for (const id of ['AR-6D553B854A', 'AR-7510A935B6', 'AR-2C9E6BB246', 'AR-1467C11644', 'AR-569F3124E9']) expect(code(id), id).toBe('not_stated');
+    expect([code('AR-D1FBB08C5D'), code('AR-0FA3A7C5D3')]).toEqual(['human_decides_with_support', 'defence']);
+    expect(NOT_SHOWN).toBe((await ctx.get('/meta')).body.enums.basis.find((b: any) => b.code === 'not_checked').label);
+  });
+
+  it('role in decisions: negations are read within the clause (source audit of 24 Nov 2026)', () => {
+    const lvl = (t: string) => derive.automationLevel(t)[0];
+    expect(lvl('De chatbot en onderliggend taalmodel nemen geen zelfstandige besluiten en zijn ook geen onderdeel van een automatisch besluitvormingsproces zonder tussenkomst van een mens.')).toBe('human_decides_with_support');
+    expect(lvl('The assistant makes no independent decisions.')).toBe('human_decides_with_support');
+    expect(lvl('No procede. El sistema no necesita supervisión. Tiene plena autonomía.')).toBe('fully_automated_decision');
+    expect(lvl('The system operates with full autonomy.')).toBe('fully_automated_decision');
+    expect(lvl('The system does not have full autonomy; staff review every case.')).toBe('human_decides_with_support');
+    expect(lvl('Er is geen sprake van menselijke tussenkomst.')).toBe('fully_automated_decision');
+    expect(lvl('Automated translation engine with no manual review unless human correction is added on the site.')).toBe('fully_automated_decision');
+    expect(lvl('Er worden geen selectie beslissingen gemaakt zonder tussenkomst van een medewerker van het Rijk. Er is dus zeker sprake van human in the loop')).toBe('human_decides_with_support');
+    expect(lvl('De berekeningen worden zonder menselijke tussenkomst gemaakt. De resultaten geven richting, maar zijn niet besluitvormend.')).toBe('no_decision_about_individuals');
+    expect(lvl('No personal data is used. The process is fully automated.')).toBe('fully_automated_decision');   // a negation in another sentence does not count
+    expect(lvl('It is not a chatbot, but it is fully automated.')).toBe('fully_automated_decision');
+    expect(lvl('The decision is not fully automated; a caseworker reviews it.')).toBe('human_decides_with_support');
+    expect(derive.status('En desuso')).toBe('decommissioned');
+    expect(derive.status('En validación')).toBe('pilot');
   });
 });

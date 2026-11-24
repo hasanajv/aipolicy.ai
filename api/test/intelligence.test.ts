@@ -170,7 +170,8 @@ describe('intelligence layer (Phase 5, deterministic)', () => {
     const list = await get(ctx, '/v1/intelligence/sectors');
     const welfare = list.items.find((x: any) => x.code === 'welfare');
     expect(welfare.datasets['incident-map'].published).toBe(1);
-    expect(welfare.datasets['algorithm-register']).toMatchObject({ published: 2, by_basis: { stated_by_source: 1, keyword_rule: 1 } });
+    // a sector from a keyword rule alone is not counted until a person checks it (owner, 24 Nov 2026; migration 205)
+    expect(welfare.datasets['algorithm-register']).toMatchObject({ published: 1, by_basis: { stated_by_source: 1, confirmed_by_person: 0, keyword_rule: 0 } });
     expect(list.datasets.map((d: any) => d.id)).not.toContain('enforcement');   // no sector field
     expect(list.crosswalk.find((x: any) => x.code === 'health').codes.find((c: any) => c.dataset === 'law-and-standards').codes).toEqual([{ code: 'healthcare', label: 'Healthcare' }]);
     const h = await get(ctx, '/v1/intelligence/sectors/health');

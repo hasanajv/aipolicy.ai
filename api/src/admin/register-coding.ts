@@ -1,16 +1,19 @@
 // M2.10 admin: provenance of the Register's derived codes; a person confirms or corrects a coded field (internal).
 // Mounted at /intel/register-coding (area hub, the route table's /intel row): reading = hub:view, confirming = hub:edit.
+// GET /review (24 Nov 2026): the keyword-rule codes of policy area, function and role in decisions that are not public
+// until a person checks them (owner: "Hide until a person checks"); confirming or correcting one makes it public.
 import { Hono } from 'hono';
 import { z } from 'zod';
 import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
-import { confirmCoding, codingProvenance, provenanceTotals } from '../algorithms/coding.js';
+import { confirmCoding, codingProvenance, provenanceTotals, reviewList } from '../algorithms/coding.js';
 
 export function registerCodingAdmin(deps: Deps) {
   const { db } = deps;
   const app = new Hono<AdminEnv>();
   app.get('/', async (c) => c.json(await provenanceTotals(db)));
+  app.get('/review', async (c) => c.json(await reviewList(db, { field: c.req.query('field'), source: c.req.query('source'), q: c.req.query('q'), page: Number(c.req.query('page')) || 1 })));
   app.get('/:id', async (c) => c.json({ system_id: c.req.param('id'), fields: await codingProvenance(db, c.req.param('id')) }));
   app.post('/:id/confirm', async (c) => {
     const b = z.object({ field: z.string(), code: z.string().max(60), note: z.string().trim().min(3).max(1000) }).strict().safeParse(await readJson(c));

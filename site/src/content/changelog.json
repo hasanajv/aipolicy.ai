@@ -1,6 +1,58 @@
 {
   "entries": [
     {
+      "version": "v1.14.11",
+      "date": "2026-11-24",
+      "tag": "home · corrections",
+      "title": "Home page: final accuracy pass on the case studies, sector summaries and programme wording",
+      "desc": "A final pass over every statement on the home page on 24 November 2026. Each factual claim was checked against a source opened that day or against our own published data. Statements that a source did not support were reworded to what the source states, general claims without a source were turned into statements of risk, and wording that described parts of the programme as operating was brought back to their actual state. No case was added or removed, the standing note above the cases is unchanged, and the design is unchanged.",
+      "bullets": [
+        "UnitedHealth nH Predict: the card now says on its face that the allegations are unproven and gives the company's position as the court record has it: the court's order of February 2025 records that the defendants deny any use of nH Predict. The complaint's figure that over 90% of claim denials are reversed on appeal is no longer in the card's summary. The company's statement that the tool \"is used as a guide\" dates from 2023.",
+        "UK DWP: the card now gives DWP's position (a caseworker always makes the decision) and says that DWP has retrained the model, which is not yet live. DWP's July 2026 assessment found non-UK nationals more likely to be referred but equally likely to be rejected after referral, which it says \"indicates the model is not working as effectively as it could for this cohort\".",
+        "SafeRent, Denmark and COMPAS: each card now also gives the other side's position, which the sources report: SafeRent denied wrongdoing; the Danish authority says its data collection is legally grounded; the developer of COMPAS disputes ProPublica's analysis.",
+        "EEOC v. iTutorGroup: the start year 2022 was confirmed against the EEOC's press release of 5 May 2022 announcing the lawsuit. No change to the card.",
+        "Sector summary, Public services: \"in multiple documented cases, disproportionately flagged low-income households, single parents and ethnic-minority families\" is replaced by what the sources state: Amnesty International's report on the Dutch childcare-benefit scandal (2021), its statement on a French welfare risk-scoring system (2024), and the Dutch data protection authority's finding on nationality (2021). The reference to child-protection referrals is removed from this sentence because no source for it was confirmed.",
+        "Sector summaries, Healthcare, Justice & Policing, Education, Surveillance & Biometrics, Generative AI & Media and Mobility & Transport: general statements such as \"have been shown\", \"have been documented\" and \"have consistently shown\" are replaced by the specific study or official source and what it found (Science, 2019; Science Advances, 2022; ProPublica, 2016, with the developer's objection; Frontiers in Education, 2022; US National Institute of Standards and Technology, 2019; Association for Computational Linguistics, 2019; US Department of Housing and Urban Development, 2019; two academic studies of pedestrian detection and ride-hailing fares). Removed because no source was confirmed: that proctoring software flags disabled students disproportionately, that pedestrian detection misses people with darker skin tones more often, and regulatory scrutiny of ad targeting \"in the EU\".",
+        "Sector summary, Credit & Insurance: the sentence on GDPR Article 22 and the US Equal Credit Opportunity Act now says what each provides, instead of saying both \"specifically target\" automated decisions.",
+        "Sector summary, Defence & Security: \"documented cases show name-matching algorithms disproportionately flagging individuals from specific ethnic or religious backgrounds\" is replaced by the finding of a 2006 US Government Accountability Office report that people are most commonly misidentified when their names are identical or similar to names on the watch list.",
+        "Sector summary, Hiring & HR: \"routinely\" and \"frequently\" are now \"can\"; the paragraph describes a risk, not a measured frequency.",
+        "Case studies introduction: \"from around the world\" is now \"from the United States and Europe\", where all eleven cases are from, and \"AI bias cases\" is now \"cases of alleged or documented AI bias\".",
+        "Sector heading: \"Billions of decisions\" is now \"High-stakes decisions\"; we have no source for the figure.",
+        "Programme wording: Research is described as \"built to run\" experiments and as a programme in development; the monthly State of AI Bias briefing is marked planned; the Registry's public dataset and its legal and advocacy referral are marked in development; \"Sourced and dated entry per jurisdiction\" is now \"Entries sourced and dated as each is published\", because not every jurisdiction in scope has a published entry."
+      ]
+    },
+    {
+      "version": "v1.14.10",
+      "date": "2026-11-24",
+      "tag": "databases · algorithm register · corrections",
+      "title": "Algorithm Register: keyword-rule codes not shown until a person checks them; exact wording on descriptions",
+      "desc": "Policy area, what a system does and its role in decisions were shown for every entry, including codes our keyword rules assigned and no person had checked. A source audit found such codes that contradict the register. On the owner's decision of 24 November 2026, these three fields are now shown only where the register itself states the value or a person has checked it. A code from a keyword rule alone is not shown on the site, in the API or in the downloads until a person has checked it, and lists, filters and counts leave it out. Technology is shown as before. The methodology also said that names and descriptions are \"not translated, shortened or edited\"; that was stronger than what we do, and it now says exactly what is done.",
+      "bullets": [
+        "Entries with such a code read \"Not yet checked\"; the basis reads \"By keyword rule; not yet checked by a person, so not shown\". Dashboard, country and sector counts say how many codes are not shown.",
+        "Dashboard notes now read: policy area \"Only codes mapped from the source's own category or checked by a person are counted.\"; what the systems do \"Only codes from the source's own label or checked by a person are counted.\"; role in decisions \"Only codes from a source field or checked by a person are counted.\"",
+        "21 codes were checked by a person against the registers' own words in the source audit of 24 November 2026 and an independent re-check; where a register calls the question not applicable, the entry now reads \"not stated\" rather than \"fully automated\".",
+        "Methodology, \"Original language, nothing translated\": \"Names and descriptions are taken from the register's own fields, in their original language. Nothing is translated. Where a register describes a system in several fields, they are joined into one description, usually each under a label that names the field. Formatting such as HTML tags is removed. Descriptions longer than about 4,000 characters are cut; the cut is marked in the text or in the entry's notes. An English name is shown only when the source itself gives one.\" The same statement is on each entry's description, in the codebook, in the API and in the Excel file.",
+        "The landing pages of two registers pointed to a home page: Vermont now links the Agency of Digital Services page that lists its inventory; California links the page of reports to the State Legislature, because the inventory is published only as a report."
+      ]
+    },
+    {
+      "version": "v1.14.9",
+      "date": "2026-11-24",
+      "tag": "home · corrections",
+      "title": "Home page case studies: wording brought in line with the sources after a second check",
+      "desc": "A second, independent check of the eleven case studies on the home page on 24 November 2026 found no wrong figure, date, quotation or outcome, but found places where the wording said slightly more or less than the cited source, a sector count that did not match the cards, and two sector summaries that conflicted with the cards. These are corrected. Each changed sentence was checked again against its source the same day. No case was added or removed, and the standing note above the cases is unchanged.",
+      "bullets": [
+        "Finland: \"loan applicant\" is now \"credit applicant\". The tribunal's decision speaks of a \"credit applicant\" and of credit to pay for an online purchase.",
+        "UnitedHealth nH Predict: \"Families of deceased Medicare Advantage patients\" is now \"Medicare Advantage patients and the estates of deceased patients\", as the court's order of February 2025 lists the plaintiffs. The source line now says \"proposed class action\": no class has been certified.",
+        "SafeRent: \"for at least five years\" is now \"for five years\", the wording of the settlement agreement.",
+        "Denmark: \"It concluded\" is now \"It said … its analysis suggests\". Amnesty International's own wording is that the information it collected \"suggests\" the system functions as a social-scoring system under the EU AI Act \"and should therefore be banned\".",
+        "Optum: the source line now names Government Technology (October 2019), where UnitedHealth Group's statement is reported.",
+        "Sector counts under \"Priority sectors\": Justice & Policing now shows one case, not two. Each case is now counted once; the Detroit facial-recognition case is counted under Surveillance & Biometrics. The counts now add up to the eleven cases shown.",
+        "Sector summary, Housing & Migration: tenant-screening algorithms \"have been found to\" reject Black and Hispanic applicants is now given as an allegation in a US class action that was settled without any admission of fault.",
+        "Sector summary, Public services: \"courts have since ruled\" the use of nationality unlawful is now credited to the Dutch data protection authority, which made that finding."
+      ]
+    },
+    {
       "version": "v1.14.8",
       "date": "2026-11-24",
       "tag": "home · corrections",

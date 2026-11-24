@@ -1661,7 +1661,7 @@
     "safety_testing_evaluation"
    ],
    "summary": "First AI-specific provision in a national law: the state supports basic AI research, key technologies such as algorithms, and training-data and computing infrastructure, while improving ethics norms and strengthening risk monitoring and safety supervision. The amendment also raises penalties under the Cybersecurity Law.",
-   "official_url": "",
+   "official_url": "https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm",
    "secondary_url": "https://www.loc.gov/item/global-legal-monitor/2026-01-08/china-amended-cybersecurity-law-takes-effect/",
    "notes": "[V:search] Adoption and in-force dates confirmed by several sources; translations of Art. 20 differ in wording; it creates no new specific technical duties according to law-firm analyses."
   },
@@ -1675,7 +1675,7 @@
    "bindingness": "binding",
    "status": "in_force",
    "scope": "genai_specific",
-   "date_proposed": "2025-12-27",
+   "date_proposed": "",
    "date_adopted": "2026-04-10",
    "date_in_force": "2026-07-15",
    "application_milestones": "Draft 27 Dec 2025; consultation closed 25 Jan 2026; issued 10 Apr 2026; effective 15 July 2026.",
@@ -1762,7 +1762,7 @@
     "institutional_setup"
    ],
    "summary": "Requires institutions doing sensitive research, including certain AI work such as algorithm models with public-opinion mobilisation capacity and highly autonomous decision systems, to set up ethics committees and undergo expert re-review.",
-   "official_url": "https://www.gov.cn/zhengceku/202310/content_6908045.htm",
+   "official_url": "https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm",
    "secondary_url": "",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). A separate draft of AI-specific ethics management measures (MIIT and others, Aug 2025) was consulted on; whether it was finalised by Nov 2026 could not be verified."
   },
@@ -1788,7 +1788,7 @@
     "public_sector_use",
     "international_cooperation"
    ],
-   "summary": "State Council plan to integrate AI across science, industry, consumption, welfare, governance and global cooperation, with staged adoption targets to 2027, 2030 and 2035; it frames the AI agenda of the 15th Five-Year Plan.",
+   "summary": "State Council plan to integrate AI across science, industry, consumption, welfare, governance and global cooperation, with staged adoption targets to 2027, 2030 and 2035.",
    "official_url": "https://www.gov.cn/zhengce/content/202508/content_7037861.htm",
    "secondary_url": "https://www.striderintel.com/blog/the-prcs-15th-five-year-plan-inside-the-ai-agenda/",
    "notes": "[V:search] August 2025 release confirmed by secondary sources. Official URL from memory, not opened."
@@ -1907,7 +1907,7 @@
    "status": "in_force",
    "scope": "genai_specific",
    "date_proposed": "",
-   "date_adopted": "2025-04",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Digital Policy Office, HKSAR Government",
@@ -1958,7 +1958,7 @@
    "bindingness": "binding",
    "status": "in_force",
    "scope": "horizontal",
-   "date_proposed": "2025-02-28",
+   "date_proposed": "",
    "date_adopted": "2025-05-28",
    "date_in_force": "2025-09",
    "application_milestones": "Promulgated and partly in force 4 June 2025; AI Strategic Headquarters and Basic Plan provisions in force September 2025 (reported as 1 Sept).",
@@ -2067,7 +2067,7 @@
    "status": "in_force",
    "scope": "genai_specific",
    "date_proposed": "",
-   "date_adopted": "2024-03",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Agency for Cultural Affairs (Copyright Subdivision of the Culture Council)",
@@ -2091,7 +2091,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2024-12-26",
+   "date_adopted": "",
    "date_in_force": "2026-01-22",
    "application_milestones": "Promulgated 21 Jan 2025; in force 22 Jan 2026; government grace period of at least one year before administrative fines are imposed (earliest end 22 Jan 2027, may be extended).",
    "issuing_body": "National Assembly",
@@ -2223,7 +2223,7 @@
    "scope": "horizontal",
    "date_proposed": "",
    "date_adopted": "2025-12-23",
-   "date_in_force": "2026-01-14",
+   "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Legislative Yuan",
    "topics": [
@@ -2249,7 +2249,7 @@
    "bindingness": "non_binding",
    "status": "in_force",
    "scope": "horizontal",
-   "date_proposed": "2026-03",
+   "date_proposed": "",
    "date_adopted": "2026-07-07",
    "date_in_force": "",
    "application_milestones": "",
@@ -2328,7 +2328,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2020-01-21",
+   "date_adopted": "2020-01",
    "date_in_force": "",
    "application_milestones": "First edition January 2019; second edition January 2020.",
    "issuing_body": "IMDA and Personal Data Protection Commission",
@@ -2339,7 +2339,7 @@
     "accountability_liability"
    ],
    "summary": "Voluntary guidance for private-sector organisations deploying AI: internal governance, level of human involvement in AI-augmented decisions, operations management and stakeholder communication.",
-   "official_url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework",
+   "official_url": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf",
    "secondary_url": "",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
   },
@@ -2419,8 +2419,8 @@
     "international_cooperation"
    ],
    "summary": "Updated national strategy ('AI for the Public Good, for Singapore and the World') with 15 actions on industry, government, research, talent, compute, data and a trusted environment; replaces the 2019 strategy.",
-   "official_url": "https://www.smartnation.gov.sg/nais/",
-   "secondary_url": "",
+   "official_url": "https://file.go.gov.sg/nais2023.pdf",
+   "secondary_url": "https://www.smartnation.gov.sg/initiatives/national-ai-strategy/",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
   },
   {
@@ -2435,7 +2435,7 @@
    "scope": "sectoral",
    "date_proposed": "",
    "date_adopted": "2024-10-15",
-   "date_in_force": "2024",
+   "date_in_force": "2025-01-22",
    "application_milestones": "",
    "issuing_body": "Parliament of Singapore",
    "topics": [
@@ -2443,8 +2443,8 @@
     "prohibited_uses"
    ],
    "summary": "Bans publishing digitally generated or manipulated content that realistically depicts an election candidate saying or doing something they did not, from the writ of election to the close of polling; the Returning Officer may issue corrective directions.",
-   "official_url": "https://www.eld.gov.sg/",
-   "secondary_url": "",
+   "official_url": "https://www.mddi.gov.sg/newsroom/closing-speech-by-minister-josephine-teo-at-the-second-reading-of-the-eliona-bill/",
+   "secondary_url": "https://digitalpolicyalert.org/event/27683-implemented-elections-integrity-of-online-advertising-amendment-bill-no-292024",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL is the Elections Department home page; statute URL not verified."
   },
   {
@@ -2482,7 +2482,7 @@
    "bindingness": "non_binding",
    "status": "adopted",
    "scope": "sectoral",
-   "date_proposed": "2025-11-13",
+   "date_proposed": "",
    "date_adopted": "2026-10-07",
    "date_in_force": "",
    "application_milestones": "Financial institutions may meet sections 3 and 4 from 7 Oct 2027 and sections 5 and 6 by 7 Oct 2028 (per law-firm summary).",
@@ -2518,7 +2518,7 @@
     "transparency_disclosure"
    ],
    "summary": "Explains how the PDPA applies when organisations use personal data to develop, test and deploy AI systems, including reliance on the business improvement and research exceptions and notification of users.",
-   "official_url": "https://www.pdpc.gov.sg/guidelines-and-consultation/2024/02/advisory-guidelines-on-use-of-personal-data-in-ai-recommendation-and-decision-systems",
+   "official_url": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/advisory-guidelines/advisory-guidelines-on-the-use-of-personal-data-in-ai-recommendation-and-decision-systems.pdf",
    "secondary_url": "",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
   },
@@ -2544,7 +2544,7 @@
    ],
    "summary": "Voluntary AI governance testing framework and open-source software toolkit for companies to assess AI systems against internationally recognised principles; extended to generative AI through Project Moonshot and assurance pilots.",
    "official_url": "https://aiverifyfoundation.sg/",
-   "secondary_url": "",
+   "secondary_url": "https://www.mddi.gov.sg/newsroom/sg-launches-first-ai-testing-framework-and-toolkit/",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
   },
   {
@@ -2558,7 +2558,7 @@
    "status": "in_force",
    "scope": "frontier_models",
    "date_proposed": "",
-   "date_adopted": "2025-05-08",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Singapore Conference on AI (convened by the Government of Singapore)",
@@ -2797,7 +2797,7 @@
    "bindingness": "binding",
    "status": "proposed",
    "scope": "horizontal",
-   "date_proposed": "2026-07-10",
+   "date_proposed": "",
    "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "Public consultation paper 10-31 July 2026; draft completed October 2026; Cabinet submission pending; tabling targeted for early 2027.",
@@ -2983,7 +2983,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2024-07",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Department of Trade and Industry",
@@ -2993,7 +2993,7 @@
     "compute_infrastructure",
     "institutional_setup"
    ],
-   "summary": "Updated industry-focused AI roadmap responding to generative AI, launched with the Center for AI Research; succeeds NAISR 1.0 of 2021.",
+   "summary": "Updated industry-focused AI roadmap responding to generative AI, launched with the Center for AI Research; succeeds the first national AI roadmap.",
    "official_url": "",
    "secondary_url": "https://conventuslaw.com/report/quicklook-at-ai-philippines-seeks-to-find-firm-footing-in-ai-regulation/",
    "notes": "[V:search] year; month from memory."
@@ -3008,7 +3008,7 @@
    "bindingness": "binding",
    "status": "proposed",
    "scope": "horizontal",
-   "date_proposed": "2026-07-13",
+   "date_proposed": "",
    "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
@@ -3020,7 +3020,7 @@
     "compute_infrastructure",
     "r_and_d_funding"
    ],
-   "summary": "Substitute bill consolidating 26 House bills, three resolutions and a privilege speech: promotes AI development, regulates only high-risk applications, and envisages an AI council under DICT and a National AI Computing Center.",
+   "summary": "Substitute bill consolidating several House bills, resolutions and a privilege speech: promotes AI development, regulates only high-risk applications, and envisages an AI council under DICT and a National AI Computing Center.",
    "official_url": "",
    "secondary_url": "https://tribune.net.ph/2026/07/14/house-advances-ai-bill-with-risk-based-approach",
    "notes": "[V:search] Working-group plan targeted House passage by July 2026 and enactment by January 2027; plenary approval not confirmed."
@@ -3163,8 +3163,8 @@
    "bindingness": "non_binding",
    "status": "in_force",
    "scope": "horizontal",
-   "date_proposed": "2024-07-09",
-   "date_adopted": "2025-04",
+   "date_proposed": "",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "First edition April 2025; second edition April 2026 adds generative AI risks and use cases.",
    "issuing_body": "Authority for Info-communications Technology Industry (AITI)",
@@ -3219,7 +3219,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2025-10-21",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "National AI Centre, Department of Industry, Science and Resources",
@@ -3230,8 +3230,8 @@
     "transparency_disclosure",
     "safety_testing_evaluation"
    ],
-   "summary": "Voluntary guidance for organisations in two parts (Foundations and Implementation Practices) with six essential practices; replaces the 2024 Voluntary AI Safety Standard and its ten guardrails.",
-   "official_url": "https://www.industry.gov.au/publications/guidance-ai-adoption",
+   "summary": "Voluntary guidance for organisations in two parts (Foundations and Implementation Practices) with six essential practices; replaces the earlier Voluntary AI Safety Standard and its ten guardrails.",
+   "official_url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance",
    "secondary_url": "",
    "notes": "[V:search] PDFs re-issued on ai.gov.au in 2026."
   },
@@ -3272,9 +3272,9 @@
    "bindingness": "binding",
    "status": "in_force",
    "scope": "sectoral",
-   "date_proposed": "2024-06-05",
-   "date_adopted": "2024-08",
-   "date_in_force": "2024-09",
+   "date_proposed": "",
+   "date_adopted": "2024-09-02",
+   "date_in_force": "2024-09-03",
    "application_milestones": "",
    "issuing_body": "Parliament of Australia",
    "topics": [
@@ -3283,8 +3283,8 @@
     "accountability_liability"
    ],
    "summary": "Creates Commonwealth offences for transmitting sexually explicit material of adults without consent, expressly including material created or altered using AI or other technology, with aggravated offences for creators.",
-   "official_url": "https://www.legislation.gov.au/C2024A00078/asmade/text",
-   "secondary_url": "",
+   "official_url": "https://www.legislation.gov.au/C2024A00078/asmade/2024-09-02/text/original/epub/OEBPS/document_1/document_1.html",
+   "secondary_url": "https://www.legislation.gov.au/C2024A00078/asmade/text",
    "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Dates and URL from memory; not re-verified. Topic 'elections_deepfakes' used only as the nearest taxonomy term for deepfakes."
   },
   {
@@ -3308,8 +3308,8 @@
     "accountability_liability"
    ],
    "summary": "Requires APP entities to state in their privacy policies when a computer program uses personal information to make, or substantially assist, decisions that significantly affect individuals' rights or interests.",
-   "official_url": "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making",
-   "secondary_url": "https://www.gtlaw.com.au/insights/automated-decision-making-transparency-under-the-privacy-act",
+   "official_url": "https://www.legislation.gov.au/C2024A00128/asmade/2024-12-10/text/original/epub/OEBPS/document_1/document_1.html",
+   "secondary_url": "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making",
    "notes": "[V:search] Not yet applicable at the 16 Nov 2026 snapshot. Assent date from memory."
   },
   {
@@ -3323,7 +3323,7 @@
    "status": "in_force",
    "scope": "sectoral",
    "date_proposed": "",
-   "date_adopted": "2025-09",
+   "date_adopted": "2025-09-09",
    "date_in_force": "2026-03-09",
    "application_milestones": "",
    "issuing_body": "eSafety Commissioner (registered industry codes under the Online Safety Act 2021)",
@@ -3332,9 +3332,9 @@
     "risk_management",
     "accountability_liability"
    ],
-   "summary": "Registered codes requiring services, including AI companion chatbots and generative AI services, to prevent children accessing sexually explicit, self-harm and other age-restricted content, with age assurance; civil penalties of up to about A$50 million.",
+   "summary": "Registered codes requiring services, including AI companion chatbots and generative AI services, to prevent children accessing sexually explicit, self-harm and other age-restricted content, with age assurance; a breach of a direction to comply can bring civil penalties of up to A$49.5 million per breach.",
    "official_url": "https://esafety.gov.au/newsroom/media-releases/new-industry-codes-seek-to-take-on-ai-chatbots-that-encourage-suicide-and-engage-in-sexually-explicit-conversations-with-aussie-kids",
-   "secondary_url": "",
+   "secondary_url": "https://www.esafety.gov.au/industry/codes",
    "notes": "[V:search] Commencement 9 March 2026 confirmed. Penalty maximum reported differently across sources (A$49.5m / A$54.6m)."
   },
   {
@@ -3372,7 +3372,7 @@
    "bindingness": "non_binding",
    "status": "in_force",
    "scope": "frontier_models",
-   "date_proposed": "2025-11-25",
+   "date_proposed": "",
    "date_adopted": "",
    "date_in_force": "2026",
    "application_milestones": "",
@@ -3383,8 +3383,8 @@
     "general_purpose_frontier_models",
     "international_cooperation"
    ],
-   "summary": "Advisory, non-regulatory government hub funded with A$29.9 million to monitor, test and advise on AI risks and harms and support regulators; announced November 2025, starting early 2026 and still recruiting in March 2026.",
-   "official_url": "",
+   "summary": "Government institute backed by a A$29.9 million commitment, to be established in early 2026 to monitor, test and share information on emerging AI capabilities, risks and harms.",
+   "official_url": "https://www.minister.industry.gov.au/t-ayres/media/national-ai-plan-empowering-all-australians",
    "secondary_url": "https://www.gadens.com/insights/australia-launches-ai-safety-institute-and-releases-national-ai-plan",
    "notes": "[V:search] Announcement day from memory. Institutional entry rather than a legal instrument."
   },

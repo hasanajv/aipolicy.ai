@@ -39,18 +39,22 @@ export function Bars({ items, color = INK, of, wide = false }) {
   );
 }
 
-/** A breakdown by one coded field: bars for the coded values, and the uncoded remainder said in words, never drawn. */
+/** A breakdown by one coded field: bars for the coded values, and the uncoded remainder said in words, never drawn.
+ *  Policy area, function and role: a keyword-rule code that no person has checked is not shown (API row `withheld`, code null). */
 function Breakdown({ items, field, meta, total, color, filter, kind, limit, blankLine = D.notCodedLine, basis = false }) {
-  const rows = (items ?? []).map((r) => ({ ...r, label: enumLabel(meta, field, r.code) ?? r.label }));
+  const rows = (items ?? []).filter((r) => !r.withheld).map((r) => ({ ...r, label: enumLabel(meta, field, r.code) ?? r.label }));
+  const withheld = (items ?? []).filter((r) => r.withheld).reduce((n, r) => n + r.n, 0);
   const coded = rows.filter((r) => !isBlank(r.code)).sort((a, b) => (a.code === 'other') - (b.code === 'other') || b.n - a.n);
   const blank = rows.filter((r) => isBlank(r.code)).reduce((n, r) => n + r.n, 0);
   const shown = limit ? coded.slice(0, limit) : coded;
-  const src = coded.reduce((n, r) => n + (r.from_source ?? 0), 0), rule = coded.reduce((n, r) => n + (r.by_rule ?? 0), 0);
+  const src = coded.reduce((n, r) => n + (r.from_source ?? 0), 0), rule = coded.reduce((n, r) => n + (r.by_rule ?? 0), 0), person = coded.reduce((n, r) => n + (r.by_person ?? 0), 0);
   return (
     <>
       <Bars items={shown.map((r) => ({ label: r.label, n: r.n, href: systemsHref({ [filter]: r.code, kind }) }))} color={color} of={total} />
       {blank > 0 && <p class="ar-rest">{fill(blankLine, { n: num(blank), total: num(total), pct: pctText(blank, total) })}</p>}
-      {basis && src + rule > 0 && <p class="ar-rest">{fill(D.basisLine, { source: num(src), rule: num(rule) })}</p>}
+      {withheld > 0 && <p class="ar-rest" data-not-checked>{fill(D.notCheckedLine, { n: num(withheld), total: num(total), pct: pctText(withheld, total) })}</p>}
+      {basis && rule > 0 && <p class="ar-rest">{fill(D.basisLine, { source: num(src), rule: num(rule) })}</p>}
+      {basis && !rule && src + person > 0 && <p class="ar-rest">{fill(D.basisLineChecked, { source: num(src), person: num(person) })}</p>}
     </>
   );
 }

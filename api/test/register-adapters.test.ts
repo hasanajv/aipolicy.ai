@@ -39,6 +39,12 @@ const ctxFor = (key: string): AdapterContext & { requested: string[] } => {
   };
 };
 const COMPARED = SPEC_FIELDS.filter((f) => f !== 'retrieved_at');
+// The role-in-decisions rule was corrected on 24 Nov 2026 (derive.ts negatedAt, source audit E1). These are the only
+// baseline values it changes in these files, and each is the value the audit found in the source ("No procede. El
+// sistema no necesita supervisión. Tiene plena autonomía": fully automated, not "a person decides").
+const RULE_FIX_2026_11_24: Record<string, string> = {
+  'es-pv-catalogo-algoritmos:5.automation_level': 'fully_automated_decision', 'es-pv-catalogo-algoritmos:6.automation_level': 'fully_automated_decision',
+};
 
 describe('M2.9 new Register adapters (switched off)', () => {
   it('are not in the monthly refresh: their sources stay carried forward until a live comparison', () => {
@@ -67,7 +73,7 @@ describe('M2.9 new Register adapters (switched off)', () => {
         const diffs: string[] = [];
         for (const b of base) {
           const r = byId.get(String(b.source_record_id))!;
-          for (const f of COMPARED) if ((r[f] ?? null) !== (b[f] ?? null)) diffs.push(`${b.source_record_id}.${f}: ${JSON.stringify(r[f] ?? null)?.slice(0, 120)} ≠ baseline ${JSON.stringify(b[f] ?? null)?.slice(0, 120)}`);
+          for (const f of COMPARED) if ((r[f] ?? null) !== (RULE_FIX_2026_11_24[`${sid}:${b.source_record_id}.${f}`] ?? b[f] ?? null)) diffs.push(`${b.source_record_id}.${f}: ${JSON.stringify(r[f] ?? null)?.slice(0, 120)} ≠ baseline ${JSON.stringify(b[f] ?? null)?.slice(0, 120)}`);
         }
         expect(diffs.slice(0, 12), `${sid}: ${diffs.length} differing values`).toEqual([]);
         expect(rows.every((r) => r.retrieved_at === ctx.now.toISOString().replace(/\.\d{3}Z$/, 'Z'))).toBe(true);

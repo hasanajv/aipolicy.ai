@@ -187,7 +187,7 @@ export default function SystemList() {
                 <td class="ax-c-body" title={r.public_body}>{r.public_body}</td>
                 <td class="ax-c-country"><a href={arCountryHref(r.country)}>{flag(r.country) && <span aria-hidden="true">{flag(r.country)} </span>}{countryName(r.country, r.country_name)}</a></td>
                 <td class="rx-c-status"><StatusChip meta={meta} status={r.status} /></td>
-                <td class="ax-c-area" title={isBlank(r.policy_area) ? undefined : enumLabel(meta, 'policy_area', r.policy_area)}>{isBlank(r.policy_area) ? <span class="ax-blank">{U.common.notCoded}</span> : enumLabel(meta, 'policy_area', r.policy_area)}</td>
+                <td class="ax-c-area" title={isBlank(r.policy_area) ? undefined : enumLabel(meta, 'policy_area', r.policy_area)}>{r.policy_area_basis === 'not_checked' ? <span class="ax-blank">{U.common.notChecked}</span> : isBlank(r.policy_area) ? <span class="ax-blank">{U.common.notCoded}</span> : enumLabel(meta, 'policy_area', r.policy_area)}</td>
                 <td class="rx-c-date" data-th={E.cols.start_date}>{r.start_date ? sourceDate(r.start_date) : ''}</td>
                 <td class="ax-c-source" title={r.source_name}>{r.source_name}</td>
               </tr>

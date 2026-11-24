@@ -698,6 +698,12 @@
      "title": "Avis sur le projet de loi d'adaptation au droit de l'UE (synthèse)",
      "publisher": "Sénat",
      "date": "2026"
+    },
+    {
+     "url": "https://www.entreprises.gouv.fr/espace-presse/le-gouvernement-annonce-la-creation-de-linstitut-national-pour-levaluation-et-la",
+     "title": "Création de l'INESIA",
+     "publisher": "Direction générale des Entreprises",
+     "date": "2026-11-24"
     }
    ],
    "notes": "Sources differ on the lead role (DGCCRF coordinator vs. CNIL as main authority after a government amendment). INESIA and strategy details are background knowledge. CNIL has run AI-related sandboxes; national AI Act sandbox not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
@@ -952,22 +958,16 @@
    "confidence": "medium",
    "sources": [
     {
-     "url": "https://regulations.ai/regulations/RAI-IS-NA-SUMMARY-2026",
-     "title": "Iceland - AI Regulation Overview",
-     "publisher": "regulations.ai",
-     "date": "2026"
-    },
-    {
      "url": "https://artificialintelligenceact.eu/national-implementation-plans/",
      "title": "Overview of all AI Act National Implementation Plans (last update 17 June 2026)",
      "publisher": "Future of Life Institute",
      "date": "2026-06-17"
     },
     {
-     "url": "https://en.wikipedia.org/wiki/Framework_Convention_on_Artificial_Intelligence",
-     "title": "Framework Convention on Artificial Intelligence (signatories list)",
-     "publisher": "Wikipedia",
-     "date": "2026"
+     "url": "https://www.government.is/ministries/ministry-of-culture-innovation-and-higher-education/",
+     "title": "Ministry of Culture, Innovation and Higher Education",
+     "publisher": "Government of Iceland",
+     "date": "2026-11-24"
     }
    ],
    "notes": "Tracker used: regulations.ai and FLI. Data protection act from background knowledge."
@@ -1246,16 +1246,10 @@
    "confidence": "low",
    "sources": [
     {
-     "url": "https://en.wikipedia.org/wiki/Framework_Convention_on_Artificial_Intelligence",
-     "title": "Framework Convention on Artificial Intelligence (signatories list)",
-     "publisher": "Wikipedia",
-     "date": "2026"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence",
-     "title": "Regulation of artificial intelligence",
-     "publisher": "Wikipedia",
-     "date": "2026"
+     "url": "https://mded.gov.md/",
+     "title": "Ministry of Economic Development and Digitalization",
+     "publisher": "Republic of Moldova",
+     "date": "2026-11-24"
     }
    ],
    "notes": "Baseline check only. A 2024 government 'White Book on AI and data governance' is recalled from background knowledge but could not be verified; no national AI strategy or bill verified. Data protection law details from background knowledge."
@@ -1976,7 +1970,7 @@
    ],
    "summary": "Horizontal, risk-based regulation for providers and deployers of AI systems and general-purpose AI models placed on or used in the EU market: bans, high-risk requirements, transparency duties, GPAI obligations, governance and fines.",
    "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
-   "secondary_url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "secondary_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0106(COD)",
    "notes": ""
   },
   {
@@ -2020,7 +2014,7 @@
    "scope": "frontier_models",
    "date_proposed": "",
    "date_adopted": "2025-07-10",
-   "date_in_force": "2025-08-02",
+   "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "European Commission / AI Office (drafted by independent experts)",
    "topics": [
@@ -2046,7 +2040,7 @@
    "status": "in_force",
    "scope": "frontier_models",
    "date_proposed": "",
-   "date_adopted": "2025-07",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "European Commission",
@@ -2078,7 +2072,7 @@
     "prohibited_uses",
     "biometric_surveillance"
    ],
-   "summary": "Legal explanations and practical examples on the Article 5 prohibitions (manipulation, social scoring, predictive policing, facial-image scraping, emotion recognition at work and school, biometric categorisation, real-time remote biometric identification).",
+   "summary": "Legal explanations and practical examples on the AI Act prohibitions (manipulation, social scoring, predictive policing, facial-image scraping, emotion recognition at work and school, biometric categorisation, real-time remote biometric identification).",
    "official_url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
    "secondary_url": "",
    "notes": ""
@@ -2119,7 +2113,7 @@
    "status": "in_force",
    "scope": "genai_specific",
    "date_proposed": "",
-   "date_adopted": "2026-07-20",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "European Commission",
@@ -2168,7 +2162,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2025-04-09",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "European Commission",
@@ -2195,7 +2189,7 @@
    "status": "in_force",
    "scope": "sectoral",
    "date_proposed": "",
-   "date_adopted": "2025-10-08",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "European Commission",
@@ -2279,7 +2273,7 @@
    ],
    "summary": "Revised no-fault product liability regime that expressly covers software and AI systems as products, with disclosure rules and presumptions for complex cases.",
    "official_url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj",
-   "secondary_url": "",
+   "secondary_url": "https://single-market-economy.ec.europa.eu/single-market/goods/free-movement-sectors/liability-defective-products_en",
    "notes": ""
   },
   {
@@ -2342,7 +2336,7 @@
    "bindingness": "binding",
    "status": "in_force",
    "scope": "horizontal",
-   "date_proposed": "2026-02-10",
+   "date_proposed": "",
    "date_adopted": "2026-07-22",
    "date_in_force": "2026-07-29",
    "application_milestones": "Bundestag 11 June 2026; Bundesrat 10 July 2026; BGBl. 2026 I Nr. 223.",
@@ -2433,7 +2427,7 @@
     "public_sector_use",
     "talent_skills"
    ],
-   "summary": "National strategy covering research, public administration, business and education; successor to the 2022-2024 Strategic Programme.",
+   "summary": "National strategy covering research, public administration, business and education; successor to the earlier Strategic Programme on AI.",
    "official_url": "",
    "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/italy",
    "notes": "From background knowledge; official URL not verified."
@@ -2573,7 +2567,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2018-03",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Government of France",
@@ -2582,7 +2576,7 @@
     "compute_infrastructure",
     "talent_skills"
    ],
-   "summary": "Multi-phase national AI strategy launched in 2018 (AI for Humanity), second phase 2021 under France 2030, third phase announced around the February 2025 AI Action Summit.",
+   "summary": "Multi-phase national AI strategy, beginning with AI for Humanity and continued in later phases.",
    "official_url": "",
    "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/france",
    "notes": "From background knowledge; official URL not verified."
@@ -2633,7 +2627,7 @@
     "public_sector_use",
     "compute_infrastructure"
    ],
-   "summary": "Updated national AI policy from the Ministry of Digital Affairs; succeeds the 2020 Policy for the Development of AI in Poland.",
+   "summary": "Updated national AI policy from the Ministry of Digital Affairs; succeeds the earlier Policy for the Development of AI in Poland.",
    "official_url": "",
    "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/poland",
    "notes": "Exact adoption date of the update not verified."
@@ -2770,7 +2764,7 @@
    "bindingness": "binding",
    "status": "proposed",
    "scope": "horizontal",
-   "date_proposed": "2026-04-20",
+   "date_proposed": "",
    "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "Internet consultation 20 April-1 June 2026; submission to Parliament expected Q4 2026.",
@@ -2795,7 +2789,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2025-12",
+   "date_adopted": "",
    "date_in_force": "2026-01-01",
    "application_milestones": "",
    "issuing_body": "Parliament of Finland",
@@ -2852,7 +2846,7 @@
     "talent_skills",
     "public_sector_use"
    ],
-   "summary": "Updated national AI strategy for 2025-2030, replacing the 2020-2030 strategy.",
+   "summary": "Updated national AI strategy for 2025-2030, replacing the earlier national AI strategy.",
    "official_url": "",
    "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/hungary",
    "notes": ""
@@ -3222,9 +3216,9 @@
     "elections_deepfakes",
     "risk_management"
    ],
-   "summary": "Duties on user-to-user and search services to tackle illegal content and protect children; covers generative AI chatbots and AI-generated content, and created intimate-image offences relevant to deepfakes. Amended by the Crime and Policing Act 2026.",
+   "summary": "Duties on user-to-user and search services to tackle illegal content and protect children; covers generative AI chatbots and AI-generated content, and created intimate-image offences relevant to deepfakes.",
    "official_url": "https://www.legislation.gov.uk/ukpga/2023/50/contents",
-   "secondary_url": "",
+   "secondary_url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
    "notes": ""
   },
   {
@@ -3249,7 +3243,7 @@
    ],
    "summary": "Reforms UK data protection law, relaxing automated decision-making rules for non-special-category data with safeguards, and required government reports on copyright and AI after a parliamentary dispute over training data.",
    "official_url": "https://www.legislation.gov.uk/ukpga/2025/18/contents",
-   "secondary_url": "",
+   "secondary_url": "https://www.legislation.gov.uk/ukpga/2025/18/enacted",
    "notes": "Royal Assent date from background knowledge. Content of the statutory copyright-and-AI reports not verified."
   },
   {
@@ -3273,8 +3267,8 @@
     "prohibited_uses"
    ],
    "summary": "Creates offences of making, adapting or supplying CSA image-generators and generators of purported intimate images, with corporate liability, and amends the Online Safety Act so ministers can regulate illegal AI-generated content and AI services.",
-   "official_url": "",
-   "secondary_url": "https://www.resultsense.com/news/2026-05-28-uk-ai-regulatory-may-2026-roundup/",
+   "official_url": "https://www.legislation.gov.uk/ukpga/2026/20/section/72",
+   "secondary_url": "https://www.legislation.gov.uk/ukpga/2026/20/introduction/enacted",
    "notes": "Royal Assent 29 April 2026 per secondary source; chapter number and commencement dates not verified."
   },
   {
@@ -3287,7 +3281,7 @@
    "bindingness": "binding",
    "status": "proposed",
    "scope": "horizontal",
-   "date_proposed": "2026-05-13",
+   "date_proposed": "",
    "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
@@ -3413,7 +3407,7 @@
    "status": "in_force",
    "scope": "public_sector",
    "date_proposed": "",
-   "date_adopted": "2020-11",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Swiss Federal Council",
@@ -3526,8 +3520,8 @@
     "talent_skills"
    ],
    "summary": "Twenty funded actions across five areas (AI for the good of all, competitive business, education, public services, healthcare), operationalising the 2021 Policy on Artificial Intelligence, with emphasis on the Icelandic language.",
-   "official_url": "",
-   "secondary_url": "https://regulations.ai/regulations/RAI-IS-NA-SUMMARY-2026",
+   "official_url": "https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027",
+   "secondary_url": "",
    "notes": "Official URL not verified."
   },
   {
@@ -3620,7 +3614,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2021-10-26",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "AI Alliance Russia",
@@ -3645,7 +3639,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2020-12-02",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Cabinet of Ministers of Ukraine",
@@ -3655,7 +3649,7 @@
     "public_sector_use",
     "international_cooperation"
    ],
-   "summary": "Cabinet of Ministers concept (Order No. 1556-r) setting AI priorities and the need to update the legal framework; action plan for 2025-2026 approved by Order No. 457-r of 9 May 2025.",
+   "summary": "Cabinet of Ministers concept setting AI priorities and the need to update the legal framework.",
    "official_url": "https://zakon.rada.gov.ua/laws/show/1556-2020-%D1%80",
    "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/ukraine",
    "notes": "Official URL not reachable from this session."
@@ -3671,7 +3665,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2023-10-07",
+   "date_adopted": "2023-10",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Ministry of Digital Transformation",
@@ -3681,8 +3675,8 @@
     "international_cooperation"
    ],
    "summary": "Two-stage 'bottom-up' approach: voluntary tools (guidance, codes of conduct, sandbox, impact assessment) first, then binding legislation aligned with the EU AI Act.",
-   "official_url": "",
-   "secondary_url": "https://regulations.ai/regulations/RAI-UA-NA-SUMMARY-2026",
+   "official_url": "https://ai.thedigital.gov.ua/en/news/Artificial%20intelligence%20regulation%20in%20Ukraine:%20presenting%20the%20roadmap",
+   "secondary_url": "",
    "notes": ""
   },
   {
@@ -3705,9 +3699,9 @@
     "transparency_disclosure",
     "synthetic_content_labelling"
    ],
-   "summary": "Sets out the Ministry's regulatory vision and specifies the voluntary first-stage tools ahead of a law aligned with the EU AI Act; a draft bill is planned for Q4 2026.",
-   "official_url": "",
-   "secondary_url": "https://regulations.ai/regulations/RAI-UA-NA-SUMMARY-2026",
+   "summary": "Sets out the Ministry's regulatory vision and specifies the voluntary first-stage tools ahead of a law aligned with the EU AI Act.",
+   "official_url": "https://www.kmu.gov.ua/en/news/rehuliuvannia-shtuchnoho-intelektu-v-ukraini-mintsyfry-prezentuie-bilu-knyhu",
+   "secondary_url": "",
    "notes": ""
   },
   {
@@ -3721,7 +3715,7 @@
    "status": "in_force",
    "scope": "horizontal",
    "date_proposed": "",
-   "date_adopted": "2025-01",
+   "date_adopted": "",
    "date_in_force": "",
    "application_milestones": "",
    "issuing_body": "Government of Serbia",

@@ -9,7 +9,8 @@ const T = X.sectors;
 export function SectorCell({ c }) {
   if (c == null) return <span class="cy-none">{T.notCounted}</span>;
   if (!c.published) return <None />;
-  return <span data-published={c.published}>{num(c.published)}{c.by_basis && <span class="pf-sub">{fill(T.stated, { n: num(c.by_basis.stated_by_source) })}; {fill(T.rule, { n: num(c.by_basis.keyword_rule) })}</span>}</span>;
+  // Since 24 Nov 2026 a Register sector from a keyword rule alone is not counted (keyword_rule is 0); a person's confirmation is.
+  return <span data-published={c.published}>{num(c.published)}{c.by_basis && <span class="pf-sub">{fill(T.stated, { n: num(c.by_basis.stated_by_source) })}; {c.by_basis.keyword_rule ? fill(T.rule, { n: num(c.by_basis.keyword_rule) }) : fill(T.person, { n: num(c.by_basis.confirmed_by_person ?? 0) })}</span>}</span>;
 }
 
 export function Crosswalk({ rows, names }) {

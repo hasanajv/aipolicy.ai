@@ -4,7 +4,7 @@
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, toast, errText, ago, fmtDateTime } from '../../ui.jsx';
 import { num } from './common.jsx';
-import { RegisterSystems, RunChanges } from './RegisterAdmin.jsx';
+import { RegisterSystems, RunChanges, RegisterCodingReview } from './RegisterAdmin.jsx';
 
 const RUN = { queued: ['info', 'Queued'], running: ['work', 'Running'], completed: ['ok', 'Completed'], partial: ['new', 'Partial'], failed: ['bad', 'Failed'] };
 const SRC = { ok: ['ok', 'Refreshed'], failed: ['bad', 'Failed'], carried_forward: ['off', 'Carried forward'], baseline: ['info', 'As imported'] };
@@ -114,6 +114,7 @@ export default function Register() {
             </tr>)}</tbody></table></div></section>
 
       <RegisterSystems onChange={reload} />
+      <RegisterCodingReview />
 
       {d.runs.length > 0 && <section class="card"><div class="card__head"><h2>Earlier refreshes</h2></div>
         <div class="table-wrap" tabIndex={0} role="region" aria-label="Earlier refreshes">

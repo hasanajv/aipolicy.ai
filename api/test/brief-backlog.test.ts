@@ -154,7 +154,11 @@ describe('M2.10 Register provenance values', () => {
     await setSetting(ctx.db, 'publication.register_provenance_public', false, actor, 'test');
     expect((await json(ctx.app.request('/v1/algorithms/systems/AR-00A1B2'))).data.coding_provenance).toBeUndefined();
     await setSetting(ctx.db, 'publication.register_provenance_public', true, actor, 'test');
+    // Re-derived codes alone (content_hash changes, the source's text does not) keep a confirmation (migration 205);
+    // a change of the source's own text makes it stale.
     await ctx.db.query(`UPDATE algo_systems SET content_hash = 'h2' WHERE id = 'AR-1'`);
+    expect((await json(editor('GET', '/intel/register-coding/AR-1'))).data.fields.find((f: any) => f.field === 'technology')).toMatchObject({ basis: 'human_confirmed', confirmation_stale: false });
+    await ctx.db.query(`UPDATE algo_systems SET description_original = coalesce(description_original, '') || ' (changed)' WHERE id = 'AR-1'`);
     const s = await json(editor('GET', '/intel/register-coding/AR-1'));
     expect(s.data.fields.find((f: any) => f.field === 'technology')).toMatchObject({ basis: 'not_coded', confirmation_stale: true });
     const t = await json(editor('GET', '/intel/register-coding'));

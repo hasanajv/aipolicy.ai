@@ -1,0 +1,136 @@
+{
+ "_about": "Coded-field corrections of the source audit of 24 November 2026 (reports/SOURCE-AUDIT-REGISTER-SOURCES-2026-11-24.md, section 7), as revised by the independent re-check of the same day (reports/INDEPENDENT-RECHECK-HOME-REGISTER-2026-11-24.md, Check 2): only what the register itself states is recorded; where the register calls the question not applicable or states no role in decisions, the value is not_stated. Each evidence note quotes the register in full. Applied through confirmCoding (api/src/algorithms/coding.ts applyCodingConfirmations) after every snapshot import; a confirmation made by anyone else is never overridden. The entries themselves are not edited.",
+ "confirmed_by": "source audit and independent re-check 2026-11-24 (research-integrity engineers)",
+ "replaces_confirmations_by": [
+  "source audit 2026-11-24 (research-integrity engineer)"
+ ],
+ "note_prefix": "Source audit 2026-11-24, re-checked: ",
+ "items": [
+  {
+   "id": "AR-917E78F2A5",
+   "field": "automation_level",
+   "code": "no_decision_about_individuals",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/23189993, Menselijke tussenkomst): \"De chatbot en onderliggend taalmodel nemen geen zelfstandige besluiten en zijn ook geen onderdeel van een automatisch besluitvormingsproces zonder tussenkomst van een mens. Alle gegenereerde antwoorden worden beoordeeld door de gebruiker.\""
+  },
+  {
+   "id": "AR-D1FBB08C5D",
+   "field": "automation_level",
+   "code": "human_decides_with_support",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/25848768, Menselijke tussenkomst): \"Het huidige beleid is dat gegenereerde content altijd door de gebruiker gecontroleerd dient te worden voordat deze wordt gebruikt. Er wordt expliciet uitgelegd dat de output van generatieve AI niet gebruikt mag worden als besluitvorming zonder menselijke tussenkomst.\""
+  },
+  {
+   "id": "AR-2F4399DB9D",
+   "field": "automation_level",
+   "code": "no_decision_about_individuals",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/85137657, Menselijke tussenkomst): \"WetWijzer Bedrijven en de toegepaste taalmodellen nemen geen autonome besluiten en maken geen onderdeel uit van een geautomatiseerd besluitvormingsproces zonder menselijke tussenkomst.\""
+  },
+  {
+   "id": "AR-2EDFF40F13",
+   "field": "automation_level",
+   "code": "human_decides_with_support",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/78452666, Menselijke tussenkomst): \"Afhankelijk van de uitkomst van de controle bepaalt de subsidiemedewerker altijd of eventueel vervolgstappen in het subsidieproces moeten worden ondernomen.\" and \"Er is géén sprake van geautomatiseerde besluitvorming.\""
+  },
+  {
+   "id": "AR-05A73DDC6D",
+   "field": "automation_level",
+   "code": "human_decides_with_support",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/55762537, Menselijke tussenkomst): \"Er worden geen selectie beslissingen gemaakt zonder tussenkomst van een medewerker van het Rijk. Er is dus zeker sprake van \"human in the loop\", omdat het advies wordt opgesteld door een persoon en de score slechts een onderdeel is van deze beslissing.\""
+  },
+  {
+   "id": "AR-75773C19B3",
+   "field": "automation_level",
+   "code": "human_decides_with_support",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/93511953, Menselijke tussenkomst): \"Een persoon controleert de verslagen aan de hand van het volledig automatisch gegenereerde transcript. Is er dan nog twijfel, dan wordt de originele audio-opname gebruikt.\" (The register states that a person checks the output; it does not mention a decision.)"
+  },
+  {
+   "id": "AR-313C92002C",
+   "field": "automation_level",
+   "code": "no_decision_about_individuals",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/53624651, Menselijke tussenkomst): \"De berekeningen worden zonder menselijke tussenkomst gemaakt. De resultaten geven richting, maar zijn niet besluitvormend.\""
+  },
+  {
+   "id": "AR-72F5195A3E",
+   "field": "automation_level",
+   "code": "human_decides_with_support",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/87726767, Risicobeheer): \"wordt de uiteindelijke beslissing van het IMG in alle gevallen gecontroleerd door een mens.\" (Menselijke tussenkomst: \"Het uiteindelijke 'besluit' is de beslissing die het IMG neemt op basis van een schadeaanvraag.\")"
+  },
+  {
+   "id": "AR-B4AE50488D",
+   "field": "automation_level",
+   "code": "human_decides_with_support",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/38391718, Menselijke tussenkomst): \"Menselijke controle: Medewerkers controleren de uitkomsten van het algoritme door de gegevens te vergelijken met hun eigen kennis en ervaring.\" The register also says: \"Geen menselijke tussenkomst: In sommige gevallen is er geen menselijke tussenkomst nodig. Bijvoorbeeld, als het algoritme automatisch berichten stuurt naar mantelzorgers met tips en adviezen\"."
+  },
+  {
+   "id": "AR-569F3124E9",
+   "field": "automation_level",
+   "code": "not_stated",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/91642110) states no role in decisions about people. It says the noise is measured \"maar niet op individueel niveau\", and (Menselijke tussenkomst): \"Wanneer de tekst wordt geprojecteerd, is er geen menselijke tussenkomst geweest tussen de meting en de projectie. Wel is er menselijke tussenkomst voor de uiteindelijke evaluatie\"."
+  },
+  {
+   "id": "AR-7E789556D0",
+   "field": "automation_level",
+   "code": "fully_automated_decision",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/39555540): \"Menselijke tussenkomst: Er is geen sprake van menselijke tussenkomst.\" The entry assesses whether notifications from \"burgers, bedrijven en instellingen\" are admissible."
+  },
+  {
+   "id": "AR-6D553B854A",
+   "field": "automation_level",
+   "code": "not_stated",
+   "evidence": "Register (https://algoritmes.overheid.nl/nl/algoritme/46645395, Menselijke tussenkomst): \"Niet van toepassing. De spraak wordt automatisch gegenereerd wanneer een gebruiker de knop \"Lees voor\" activeert. Er vindt geen menselijke beoordeling of sturing plaats.\" The register calls the question not applicable; no role in decisions is stated."
+  },
+  {
+   "id": "AR-7510A935B6",
+   "field": "automation_level",
+   "code": "not_stated",
+   "evidence": "Register (data.sf.gov 9tj4-z32q, record \"SFPUC-G Translate | Google Translate\", q15_human_oversight): \"Low level of human-in-the-loop oversight. Automated translation engine with no manual review unless human correction is added on the site.\" A website translation tool; the register states no decision."
+  },
+  {
+   "id": "AR-2C9E6BB246",
+   "field": "automation_level",
+   "code": "not_stated",
+   "evidence": "Register (opendata.euskadi.eus catalogo_algoritmos_ia.xlsx, row 5, SUPERVISIÓN HUMANA): \"No procede. El sistema no necesita supervisión. Tiene plena autonomía.\" The register calls the question not applicable; no role in decisions is stated."
+  },
+  {
+   "id": "AR-1467C11644",
+   "field": "automation_level",
+   "code": "not_stated",
+   "evidence": "Register (opendata.euskadi.eus catalogo_algoritmos_ia.xlsx, row 6, SUPERVISIÓN HUMANA): \"No procede. El sistema no necesita supervisión. Tiene plena autonomía.\" The register calls the question not applicable; no role in decisions is stated."
+  },
+  {
+   "id": "AR-31973DA4FA",
+   "field": "policy_area",
+   "code": "employment",
+   "evidence": "Register (WaTech ADS 2023 Inventory for Posting.xlsx): agency \"Department of Employment Security\"; system \"eResponse\"; \"Employeers can register to get a pin to use Sides E-rsponse\" (spelling as in the file)."
+  },
+  {
+   "id": "AR-FC90EBBDA3",
+   "field": "policy_area",
+   "code": "internal_administration",
+   "evidence": "Register (scottishairegister.com/systems/decisions-for-microsoft-teams/): \"Decisions for Microsoft Teams is a plug-in that provides AI-augmented meeting management, helping users better plan and manage the administration around meetings.\"; \"Function Operations\"."
+  },
+  {
+   "id": "AR-EFD18F42F2",
+   "field": "policy_area",
+   "code": "public_services_and_customer_contact",
+   "evidence": "Register (JRC PSTW dataset, PSTW-2560): \"The City of Gijón aimed to modernise access to municipal services\"; COFOG level I \"General public services\"; Process type \"Public services and engagement\"; Application type \"Authentication of self-sovereign Digital ID services\"."
+  },
+  {
+   "id": "AR-7DAAABDBA4",
+   "field": "function",
+   "code": "classification_or_detection",
+   "evidence": "Register (Vermont ADS 2026 Annual Report, \"AI System Report for Okta Adaptive Authentication / Multifactor Authentication\"): \"Purpose and proposed use: Provide secure identity and access management\"; \"What decisions are to make or support: Final decisions for MFA prompt\"; \"General capabilities: Adaptive Security, Bot detection\"."
+  },
+  {
+   "id": "AR-3B97DBB04E",
+   "field": "function",
+   "code": "other",
+   "evidence": "Register (2025 Federal Agency AI Use Case Inventory, NASA-833): topic_area \"Science\"; \"Radiative transfer models for satellite data assimilation and physical atmospheric retrievals need to be both fast and accurate ... implementation and results of deep learning in this context.\""
+  },
+  {
+   "id": "AR-0FA3A7C5D3",
+   "field": "policy_area",
+   "code": "defence",
+   "evidence": "Register (KI-Projekte der Bundesverwaltung CSV, ID 77): department \"Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)\"; office \"Bundesamt für Rüstung armasuisse\"; other body \"Schweizer Drohnen- und Robotik-Zentrum des VBS\"; target group \"Schweizer Armee und weitere Behörden staatlicher Sicherheit\"; \"Untersuchung der Boden-Robotik für die Anwendungen für staatliche Sicherheitsbehörden\"."
+  }
+ ]
+}

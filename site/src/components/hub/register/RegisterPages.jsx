@@ -69,10 +69,12 @@ function Country() {
   const t = d.totals ?? d, N = t.systems ?? t.n ?? 0;
   const sources = d.sources ?? [], bodies = d.top_bodies ?? d.bodies ?? [], coverage = d.coverage ?? [];
   const bars = (items, field, filter, color) => {
-    const rows = (items ?? []).filter((r) => !isBlank(r.code)).sort((a, b) => b.n - a.n).slice(0, 8);
-    const blank = (items ?? []).filter((r) => isBlank(r.code)).reduce((n, r) => n + r.n, 0);
+    const rows = (items ?? []).filter((r) => !r.withheld && !isBlank(r.code)).sort((a, b) => b.n - a.n).slice(0, 8);
+    const blank = (items ?? []).filter((r) => !r.withheld && isBlank(r.code)).reduce((n, r) => n + r.n, 0);
+    const withheld = (items ?? []).filter((r) => r.withheld).reduce((n, r) => n + r.n, 0);   // keyword-rule codes not yet checked by a person: not shown
     return <>{rows.length ? <Bars of={N} color={color} items={rows.map((r) => ({ label: enumLabel(meta, field, r.code), n: r.n, href: systemsHref({ country: code, [filter]: r.code }) }))} /> : null}
-      {blank > 0 && <p class="ar-rest">{fill(field === 'policy_area' || field === 'function' ? U.dash.notCodedLine : U.dash.notStatedLine, { n: num(blank), total: num(N), pct: pctText(blank, N) })}</p>}</>;
+      {blank > 0 && <p class="ar-rest">{fill(field === 'policy_area' || field === 'function' ? U.dash.notCodedLine : U.dash.notStatedLine, { n: num(blank), total: num(N), pct: pctText(blank, N) })}</p>}
+      {withheld > 0 && <p class="ar-rest" data-not-checked>{fill(U.dash.notCheckedLine, { n: num(withheld), total: num(N), pct: pctText(withheld, N) })}</p>}</>;
   };
   return (
     <div class="hd ar" data-country={code}>

@@ -25,7 +25,7 @@ export interface Adapter {
   yearExpr: string;
   /** a text[] of the dataset's own sector codes (empty: none recorded); null when the database has no sector field */
   sectorExpr: string | null;
-  /** Algorithm Register only: how the sector was assigned (stated by the source / keyword rule) */
+  /** Algorithm Register only: how the sector was assigned (stated by the source / confirmed by a person; keyword-rule sectors are not counted) */
   sectorBasisExpr?: string;
   page: (id: string) => string;
   rules: { published: string; jurisdiction: string; year: string; latest_update: string; sector: string | null };
@@ -87,14 +87,16 @@ export const ADAPTERS: Adapter[] = [
       sector: 'the record\'s sectors (a record may name several)' },
   },
   {
-    id: 'algorithm-register', recordType: 'algo_systems', table: 'algo_systems', from: 'algo_systems r', where: `r.hidden_at IS NULL AND r.withdrawn_at IS NULL`,
+    // The sector is the PUBLIC policy area (view algo_public_coding, migration 205): a keyword-rule code that no person has
+    // checked is not counted under any sector (owner, 24 Nov 2026).
+    id: 'algorithm-register', recordType: 'algo_systems', table: 'algo_systems', from: 'algo_systems r JOIN algo_public_coding pc ON pc.system_id = r.id', where: `r.hidden_at IS NULL AND r.withdrawn_at IS NULL`,
     idExpr: 'r.id', titleExpr: 'coalesce(r.name_en, r.name_original)', countryExpr: 'r.jurisdiction',
     publishedExpr: 'r.retrieved_at', updatedExpr: 'r.retrieved_at',
-    yearExpr: 'r.start_year', sectorExpr: `CASE WHEN r.policy_area IS NULL THEN '{}'::text[] ELSE ARRAY[r.policy_area] END`, sectorBasisExpr: 'r.policy_area_basis',
+    yearExpr: 'r.start_year', sectorExpr: `CASE WHEN pc.policy_area IS NULL THEN '{}'::text[] ELSE ARRAY[pc.policy_area] END`, sectorBasisExpr: 'pc.policy_area_basis',
     page: (id) => `/intelligence-hub/algorithm-register/system/?id=${encodeURIComponent(id)}`,
     rules: { published: 'entries held from the source registers, not hidden or withdrawn (algo_systems)', jurisdiction: 'the jurisdiction of the source register (regional and city entries count under their country)',
       year: 'the year the system was introduced, as stated by the source register', latest_update: 'the latest retrieval of an entry from its source register',
-      sector: 'the entry\'s policy area: stated by the source register, or assigned by a keyword rule (counted separately)' },
+      sector: 'the entry\'s policy area where the source register states it or a person has confirmed it (counted separately); a policy area assigned only by a keyword rule is not counted until a person checks it' },
   },
   ...RECORD_OBSERVATORIES.map(obsAdapter),
 ];

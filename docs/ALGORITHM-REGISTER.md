@@ -349,3 +349,72 @@ basis in force (`human_confirmed` while the entry's compared content is the one 
 the confirmation shown as stale). `ai_suggested` is reserved for AI suggestions kept apart in `ai_operations`
 (M4.7): **none is made — AI is off**, and a suggestion is never shown as a statement of the source. No public route
 reads the view yet: the provenance labels are a DRAFT (`site/src/content/drafts/public-fields.json`).
+
+## What is public of the coded fields (24 Nov 2026, migrations 205–207)
+
+Owner decision of 24 Nov 2026 ("Hide until a person checks"; `docs/architecture/DECISIONS.md`). **Policy area,
+function and role in decisions** are public (site, app, `/v1/algorithms/*`, CSV, Excel, `/v1/intelligence/sectors*`,
+the dataset dictionary) only when the register itself states the value (basis `source_field` or `extracted`) or a
+person has confirmed it (`human_confirmed`). A value produced only by our keyword rules (basis `rule`, or an AI
+suggestion) is **withheld**: code `null`, public basis `not_checked` (label "Keyword rule, not yet checked by a person:
+not shown"; on the site "Not yet checked"). "Not coded" / "not stated" (basis `not_coded`) is no claim and is shown as
+before. **Technology is unchanged.** Stored rows are never edited; the admin sees every stored value.
+
+- **Where:** view `algo_public_coding` (migration 205) gives the public value and basis per entry; every public reader
+  joins it (`src/algorithms/public-coding.ts`: `PUBLIC_JOIN`, alias `pc`; `withPublicCoding` for `s.*` readers).
+  Filters, facets, sorting, dashboard/country/source breakdowns and completeness read `pc.*`; a withheld value counts
+  as one row with code `null` and `withheld: true`. List items carry `policy_area_basis`, `function_basis`,
+  `role_basis`. `coding_provenance` on one system takes these three from the public values.
+- **Changes:** a recorded change of these fields may hold a rule value, so `/changes`, the dashboard's latest changes
+  and a system's `history` leave those fields out, and a "changed" record with nothing else is not public
+  (`PUBLIC_CHANGE_SQL`). The admin's run changes show everything.
+- **Excel:** the stored workbook is rebuilt on the next download after any confirmation (and once after migration
+  205, which removed the stored workbook rows written with rule codes).
+- **Confirmations stay current** while the entry's compared content (`content_hash`) **or** the source's own text
+  (`algo_source_hash(row)`: body, names, language, description, category, status wording, dates, developer, risk
+  label, impact-assessment detail, human-oversight and legal-basis texts; stored as `algo_coding_confirmations.source_hash`)
+  is the one confirmed — so re-deriving the codes with corrected rules does not undo a person's check; a change of the
+  source's text makes it stale (and the value is withheld again). `algo_coding_provenance` uses the same rule.
+- **A person may confirm "not stated" / "not coded"** (the register states no value): shown as such with basis
+  `human_confirmed`.
+- **Review list (admin):** Intelligence Hub → Algorithm Register → "Codes to check" (`GET
+  /admin/api/intel/register-coding/review?field=automation_level|policy_area|function&q=&source=&page=`, hub:view):
+  every withheld value with the source text, the rule's code, a stale earlier confirmation; "Check" confirms or
+  corrects it with a required internal note (`POST …/:id/confirm`, hub:edit).
+- **The 21 corrections of the source audit**, as revised by the independent re-check of the same day
+  (`reports/INDEPENDENT-RECHECK-HOME-REGISTER-2026-11-24.md`, Check 2: only what the register states; "Niet van
+  toepassing" / "No procede" → `not_stated`; Apeldoorn Copilot → `human_decides_with_support`; Rotterdam noise →
+  `not_stated`; Swiss ground robotics → `defence`; full quotations), are in
+  `api/data/algorithm-register/coding-confirmations-2026-11-24.json` and recorded through `confirmCoding` after every
+  snapshot import (`applyCodingConfirmations`): idempotent; an earlier confirmation by the audit itself is superseded;
+  a confirmation by anyone else is never overridden. **On the server:** run `npm run register:import-snapshot` once
+  (it changes no entry; it applies migrations 205–207, the landing-page corrections and the 21 confirmations).
+- **Counts on the audit copy** (9,821 live entries, after 205–207 and the 21 confirmations): policy area shown 7,895
+  (6,487 from the source's category, 4 confirmed, plus 1,404 not coded), withheld 1,926; function shown 2,430 (533 +
+  2 confirmed, plus 1,895 not coded), withheld 7,391; role in decisions shown 8,697 (120 from a source field, 15
+  confirmed of which 5 "not stated", plus 8,562 not stated), withheld 1,124.
+
+### Keyword rule for role in decisions (derive.ts, 24 Nov 2026)
+
+`automationLevel` reads a negation **within the clause** (back to the last `. ; : ! ?`, line break or "but"-word, at
+most 100 characters) instead of the fixed 30 characters of `shared/derive.py`, and knows a few more phrases
+(`AUTOMATION_EXTRA`: "no independent decisions", "geen zelfstandige besluiten", "niet besluitvormend", "full autonomy",
+"no manual review", "geen sprake van menselijke tussenkomst", …). `status()` maps the Basque "En desuso" to
+`decommissioned` (`STATUS_EXTRA`). `derive-data.ts` stays the generated copy of the research module; these additions
+live in `derive.ts` and must be ported to `shared/derive.py` when it is next rebuilt. On the baseline files of the ten
+pending adapters the only changed values are the two Basque tools (`register-adapters.test.ts` records them). A refresh
+of an automatic source will re-derive some role codes; they stay withheld unless a person confirms them, and a
+confirmation survives the re-derivation (source hash).
+
+### Landing pages and the methodology sentence (24 Nov 2026)
+
+- `src/algorithms/source-corrections.ts` (applied by every import) and migration 206: `us-vt-ai-inventory` →
+  https://digitalservices.vermont.gov/ai (the Agency of Digital Services page listing the Inventory of Automated
+  Decision Systems); `us-ca-high-risk-ads` → CDT's "Reports to the State Legislature" page, with a note that CDT
+  publishes the inventory only as a report (no web page of its own). Both opened on 24 Nov 2026; data files unchanged.
+- The methodology no longer says names and descriptions are "not translated, shortened or edited". What the code does
+  (checked in the adapters and on the 9,821 rows): text from the register's own fields, original language, never
+  translated; several description fields joined, usually each under a label naming the field (some sources, e.g.
+  Antibes and Île-de-France, join without labels); HTML markup removed; texts over 4,000 characters cut (marked " […]"
+  in the text, or in the notes for one Brazilian entry). Same statement in `/methodology` `limits`, the codebook,
+  the Excel "Read me" and `ds_datasets.limitations` (migration 207). Changelog v1.14.10 (`site/src/content/changelog.json`).

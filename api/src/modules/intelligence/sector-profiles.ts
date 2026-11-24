@@ -1,7 +1,7 @@
 // Sector profiles and sector comparisons (M5.5, M5.6), from published data only, through the open table of correspondences
 // in sectors.ts. Only databases that carry a sector field take part (the Enforcement tracker, the Bias Registry and the
 // Governance observatory do not). Algorithm Register counts are split by how the sector was assigned (stated by the source
-// register / keyword rule), never added up as if the source had stated them all. Jurisdictions are listed by name.
+// register / confirmed by a person); a sector from a keyword rule alone is not counted (owner, 24 Nov 2026). Jurisdictions are listed by name.
 import type { Db } from '../../db.js';
 import { ADAPTERS, iso, provenanceOf, publicDatasets, type Adapter } from './datasets.js';
 import { crosswalk, SECTORS, sectorOf, type SectorDef } from './sectors.js';
@@ -22,9 +22,11 @@ async function sectorCount(db: Db, a: Adapter, codes: string[], j: string | null
   const p: unknown[] = [codes];
   let w = `${a.where} AND (${a.sectorExpr}) && $1::text[]`;
   if (j) { p.push(j); w += ` AND ${a.countryExpr} = $2`; }
-  const basis = a.sectorBasisExpr ? `, count(*) FILTER (WHERE ${a.sectorBasisExpr} = 'source_field')::int AS stated, count(*) FILTER (WHERE ${a.sectorBasisExpr} = 'rule')::int AS rule` : '';
+  // Register: keyword_rule stays in the answer and is 0 since 24 Nov 2026 (a rule-coded sector is not counted until a person checks it).
+  const basis = a.sectorBasisExpr ? `, count(*) FILTER (WHERE ${a.sectorBasisExpr} IN ('source_field','extracted'))::int AS stated, count(*) FILTER (WHERE ${a.sectorBasisExpr} = 'rule')::int AS rule,
+    count(*) FILTER (WHERE ${a.sectorBasisExpr} = 'human_confirmed')::int AS person` : '';
   const r = (await db.query<any>(`SELECT count(*)::int AS n, max(${a.updatedExpr}) AS u ${basis} FROM ${a.from} WHERE ${w}`, p)).rows[0];
-  return { published: Number(r.n), latest_update: iso(r.u), ...(a.sectorBasisExpr ? { by_basis: { stated_by_source: Number(r.stated), keyword_rule: Number(r.rule) } } : {}) };
+  return { published: Number(r.n), latest_update: iso(r.u), ...(a.sectorBasisExpr ? { by_basis: { stated_by_source: Number(r.stated), confirmed_by_person: Number(r.person), keyword_rule: Number(r.rule) } } : {}) };
 }
 
 /** Published records with no sector a profile counts (no code, or other / not stated / not coded …). */
