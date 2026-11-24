@@ -11,6 +11,12 @@ starting a milestone. Newest first.
   ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
   `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
 - AI stays off (no "switch AI on" given).
+- **Home page named cases (owner, 24 Nov: "indeed fix it ... do not change the design just put cases that are
+  relevant and 100% accurate").** Correct the 11 home-page case cards per
+  reports/HOME-PAGE-CORRECTIONS-PROPOSAL-2026-11-24.md; any card whose current facts cannot be fully confirmed against
+  an openable primary/credible source today (e.g. AMS Austria, where the court rulings could not be opened; pending
+  dockets that may have moved) is replaced by a relevant, fully sourced published Incident Map case (preferably a final
+  court/regulator finding). Design unchanged; dated Changelog entry.
 
 ### 24 November 2026 — approval pack applied
 - Every item of the pack applied as recommended; checklist appended to `reports/OWNER-APPROVALS-2026-11-24.md`
