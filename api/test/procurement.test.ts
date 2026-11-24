@@ -237,7 +237,11 @@ describe('sources and collection through the connector interface (saved sample r
     expect(await collectForProcurement(db, 'eu-ted-search-api', { fetcher: f, now: NOW })).toMatchObject({ created: 0, existing: 3 });
     expect(await collectForProcurement(db, 'gb-find-a-tender-ocds', { fetcher: f, now: NOW })).toMatchObject({ created: 0, existing: 1 });
     // the shared layers: review queue, versions, quality report; candidates never in the search index
+    // the database is retired (migration 256): its candidates are not review tasks while it is retired; listed again once it returns
+    expect((await syncReview(db)).stats.observatory_procurement).toMatchObject({ open: 0 });
+    await db.query(`UPDATE ds_datasets SET status = 'in_development' WHERE id = 'procurement'`);
     expect((await syncReview(db)).stats.observatory_procurement).toMatchObject({ open: 8 });
+    await db.query(`UPDATE ds_datasets SET status = 'retired' WHERE id = 'procurement'`);
     expect((await syncVersions(db)).reconciliation.every((r) => r.ok)).toBe(true);
     expect((await runQualityReport(db)).stats.pr_procurements.records).toBe(8);
     expect((await db.query(`SELECT 1 FROM search_documents WHERE doc_type = 'procurement'`)).rows.length).toBe(0);

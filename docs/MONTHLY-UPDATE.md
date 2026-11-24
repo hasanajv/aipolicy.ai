@@ -172,6 +172,10 @@ one by one; nothing let the owner approve one database's changes as a whole. Now
   approved later; an approval is final.
 - **Not gated**, listed for information: the Incident Map (intake candidates become cases only through a person), the
   Algorithm Register (its refresh is applied by hand in Databases: updates) and the Bias Registry (collects nothing).
+- **A retired database** (the AI Procurement & Vendor Database since migration 256) is not collected: its step is written
+  as "skipped" when the run is planned (`startRun`, `jobs/monthly-update.ts`; the code stays), it is not offered for approval,
+  and its observatory review queue lists nothing (`modules/observatory/registry.ts`), so the admin Review list and Home
+  count nothing for it.
 - Every decision is in the activity log. Code: `api/src/jobs/monthly-update-approve.ts`, `api/src/admin/monthly-update.ts`,
   `admin/src/pages/core/MonthlyUpdate.jsx` (and the demo backend). Tests: `api/test/publication-holds-approvals.test.ts`
   (a run's item refused before the approval, only the owner decides, another database's approval does not release it,

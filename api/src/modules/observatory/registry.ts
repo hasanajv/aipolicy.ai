@@ -69,6 +69,9 @@ export function observatoryFieldSpec(d: ObservatoryDef): FieldSpec {
 /** A record held by an independent source check is listed in the review queue publication_held instead (migration 257). */
 const HELD = (id: string) => `EXISTS (SELECT 1 FROM pub_holds h WHERE h.subject_type = 'obs_records' AND h.subject_id = ${id} AND h.state = 'held')`;
 
+/** A retired dataset (e.g. Procurement, migration 256) has no review tasks: nothing of it can be published. */
+const RETIRED = (dataset: string) => `EXISTS (SELECT 1 FROM ds_datasets r WHERE r.id = '${dataset}' AND r.status = 'retired')`;
+
 export function defineObservatory(d: ObservatoryDef): ObservatoryDef {
   if (!/^[A-Z]{2}$/.test(d.prefix)) throw new Error(`observatory ${d.dataset}: the prefix must be two capital letters`);
   if (!/^[a-z][a-z_]{2,40}$/.test(d.recordType)) throw new Error(`observatory ${d.dataset}: invalid record type`);
@@ -92,8 +95,8 @@ export function defineObservatory(d: ObservatoryDef): ObservatoryDef {
         array_remove(ARRAY['Names a real organisation: a person checks it against its sources before publication',
           CASE WHEN o.origin LIKE 'seed:%' THEN 'Candidate from our own data (' || substr(o.origin, 6) || ')' WHEN o.origin LIKE 'collector:%' THEN 'Collected from ' || substr(o.origin, 11) END], NULL),
         'open', o.state, o.reviewer, '#/observatory/${d.slug}/record/' || o.id, o.created_at, false
-      FROM obs_records o WHERE o.dataset = '${d.dataset}' AND o.state IN ('candidate','in_review') AND NOT ${HELD('o.id')}`,
-    native: `SELECT count(*)::int AS n FROM obs_records o WHERE o.dataset = '${d.dataset}' AND o.state IN ('candidate','in_review') AND NOT ${HELD('o.id')}`,
+      FROM obs_records o WHERE o.dataset = '${d.dataset}' AND o.state IN ('candidate','in_review') AND NOT ${HELD('o.id')} AND NOT ${RETIRED(d.dataset)}`,
+    native: `SELECT count(*)::int AS n FROM obs_records o WHERE o.dataset = '${d.dataset}' AND o.state IN ('candidate','in_review') AND NOT ${HELD('o.id')} AND NOT ${RETIRED(d.dataset)}`,
   });
   return d;
 }

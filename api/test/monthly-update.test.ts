@@ -116,10 +116,11 @@ describe('Run monthly update', () => {
     const run = (await getRun(ctx.db, id))!;
     expect(['completed', 'partial']).toContain(run.status);
     const steps = await stepsOf(ctx.db, id);
-    expect(steps.filter((s) => !['succeeded', 'waiting_for_ai', 'timed_out'].includes(s.status)).map((s) => [s.key, s.status, s.error])).toEqual([]);
+    // The retired Procurement database (migration 256) is not collected: its step is skipped.
+    expect(steps.filter((s) => !['succeeded', 'waiting_for_ai', 'timed_out'].includes(s.status)).map((s) => [s.key, s.status, s.error])).toEqual([['procurement-collect', 'skipped', null]]);
     // Every step ran as a job of the shared queue with its idempotency key, one after the other.
     const jobs = await q(ctx, `SELECT idempotency_key, status FROM intel_jobs WHERE type = $1 ORDER BY id`, [MU_STEP_TYPE]);
-    expect(jobs.length).toBeGreaterThanOrEqual(STEPS.filter((s) => s.kind !== 'ai').length);
+    expect(jobs.length).toBeGreaterThanOrEqual(STEPS.filter((s) => s.kind !== 'ai' && s.key !== 'procurement-collect').length);
     expect(jobs.every((j) => /^monthly-update:\d+:[a-z-]+:\d+$/.test(j.idempotency_key) && j.status === 'succeeded')).toBe(true);
 
     // Nothing was published, edited or applied; the public state is exactly as before.

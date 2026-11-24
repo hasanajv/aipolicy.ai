@@ -29,6 +29,8 @@ export const SHORT_ADDRESSES = [
   { from: '/ai-regulation/', to: '/intelligence-hub/law-and-standards/' },
   { from: '/ai-incidents/', to: '/registry/incident-map/' },
   { from: '/ai-governance/', to: '/ai-governance/', onlyWhenIndexable: true },   // the DRAFT pillar itself: no rule until approved
+  // The AI Procurement & Vendor Database was removed (owner, 24 Nov 2026; migration 256): its old addresses go to the Hub.
+  { from: '/procurement/*', to: '/intelligence-hub/' },
 ];
 
 const lines = ['# Written by scripts/seo-redirects.mjs at build time. Do not edit: change the script.'];

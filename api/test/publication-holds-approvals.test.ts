@@ -16,6 +16,8 @@ import { addHold } from '../src/modules/publishing/holds.js';
 import { syncReview } from '../src/modules/review/sync.js';
 import { seedCodebook, decideObservation } from '../src/modules/datasets/governance-implementation/index.js';
 import { approveIndicatorByOwnerDecision } from '../src/modules/datasets/governance-implementation/store.js';
+import { PROCUREMENT } from '../src/modules/datasets/procurement/index.js';
+import { startRun, stepsOf } from '../src/jobs/monthly-update.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
 const SYSTEM: Actor = { name: 'test collector', kind: 'system' };
@@ -172,5 +174,20 @@ describe('the owner approves each monthly update per database', () => {
     const o = (await db.query<{ id: number }>(`INSERT INTO gov_observations (indicator_id, indicator_version, jurisdiction, period, value_status, value_code, source_url, evidence_quote, review_state, origin, created_by)
       VALUES ('GOV-LEG-01', 1, 'FR', '2026', 'value', 'yes', 'https://example.org/law', 'quote (sample)', 'proposed', 'person', 'test') RETURNING id::int AS id`)).rows[0]!.id;
     await expect(decideObservation(db, o, { decision: 'confirm' }, { name: 'Test editor', staffId: editorId, role: 'editor' })).rejects.toMatchObject({ code: 'monthly_approval_required' });
+  });
+});
+
+describe('a retired database (Procurement, migration 256)', () => {
+  it('has no review tasks and its monthly collection step is skipped (code kept)', async () => {
+    const { db } = await setup();
+    expect((await db.query(`SELECT status FROM ds_datasets WHERE id = 'procurement'`)).rows[0]).toEqual({ status: 'retired' });
+    await createRecord(db, PROCUREMENT, { key: 'test:pr', fields: { title: 'Sample tender (sample)', country: 'FR' } }, SYSTEM);
+    const r = await syncReview(db, 'test');
+    expect(r.stats.observatory_procurement!.open).toBe(0);
+    const run = await startRun(db, { by: 'Test Owner' });
+    const step = (await stepsOf(db, run.run.id)).find((s) => s.key === 'procurement-collect')!;
+    expect(step.status).toBe('skipped');
+    expect((step.result as { summary?: string }).summary).toMatch(/retired/);
+    expect((await stepsOf(db, run.run.id)).find((s) => s.key === 'enforcement-collect')!.status).toBe('pending');
   });
 });

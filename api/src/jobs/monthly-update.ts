@@ -466,10 +466,14 @@ export async function startRun(db: Db, o: { by: string; byId?: string | null; st
       [o.by.slice(0, 200), o.byId ?? null, aiPaused, JSON.stringify(baseline)])).rows[0];
     if (!r) return null;
     let seq = 0;
+    // A retired dataset (e.g. Procurement, migration 256) is not collected: its step is skipped, its code kept.
+    const retired = new Set((await tx.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE status = 'retired'`)).rows.map((x) => x.id));
     for (const s of STEPS) {
       seq++;
-      const status: StepStatus = s.kind === 'ai' ? (aiPaused ? 'waiting_for_ai' : 'skipped') : 'pending';
-      const result: StepResult | Record<string, never> = s.kind === 'ai' ? { summary: aiPaused ? 'Waiting for the AI switch (AI is paused).' : 'AI is on, but a monthly update never runs AI steps: start them from their own screens.', notes: [s.ai!] } : {};
+      const off = s.kind !== 'ai' && !!s.dataset && retired.has(s.dataset);
+      const status: StepStatus = s.kind === 'ai' ? (aiPaused ? 'waiting_for_ai' : 'skipped') : off ? 'skipped' : 'pending';
+      const result: StepResult | Record<string, never> = s.kind === 'ai' ? { summary: aiPaused ? 'Waiting for the AI switch (AI is paused).' : 'AI is on, but a monthly update never runs AI steps: start them from their own screens.', notes: [s.ai!] }
+        : off ? { summary: 'Skipped: this database is retired (removed from the public platform); nothing is collected.' } : {};
       await tx.query(`INSERT INTO mu_steps (run_id, key, seq, phase, phase_label, dataset, label, kind, status, result, finished_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb, CASE WHEN $9 = 'pending' THEN NULL ELSE now() END)`,
         [r.id, s.key, seq, s.phase, PHASES[s.phase], s.dataset, s.label, s.kind, status, JSON.stringify(result)]);
     }
