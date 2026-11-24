@@ -89,8 +89,11 @@ describe('snapshot import (real files)', () => {
     const us = (await get(ctx, '/v1/intel/countries/united-states')).data;
     expect(us.counts).toMatchObject({ legal: 0, policies: 0, institutions: 0 });
     expect(us.news).toEqual([]);
-    // No quotation was invented, and the automatic rules would refuse every one of them.
-    expect(await n(`intel_proposals p, jsonb_array_elements(p.evidence) e WHERE e->>'quote' IS NOT NULL OR e->>'url' !~ '^https?://'`)).toBe(0);
+    // No quotation was invented: a quote appears only in a row that carries the passages the source repairs of 24 Nov 2026
+    // copied from the opened pages, and such a proposal says so; the automatic rules would refuse every one of them.
+    expect(await n(`intel_proposals p, jsonb_array_elements(p.evidence) e WHERE e->>'url' !~ '^https?://'`)).toBe(0);
+    expect(await n(`intel_proposals p, jsonb_array_elements(p.evidence) e WHERE e->>'quote' IS NOT NULL AND NOT ('Quoted passages from the source repair of 24 November 2026: check each against its page' = ANY(p.review_reasons))`)).toBe(0);
+    expect(await n(`intel_proposals p, jsonb_array_elements(p.evidence) e WHERE e->>'quote' IS NOT NULL`)).toBeGreaterThan(300);
     const rules = await autoRules(ctx.db);
     expect(rules.enabled).toBe(true);
     const all = (await ctx.db.query<any>('SELECT confidence, review_reasons FROM intel_proposals')).rows;
@@ -148,7 +151,7 @@ describe('snapshot import (real files)', () => {
     const rec = (await get(ctx, `/v1/intel/records/${rid}`)).data;
     expect(rec.record).toMatchObject({ title: law.title, kind: 'legal', subtype: 'law', country: 'KR', verification: 'human', evidence_grade: 'A' });
     expect(rec.evidence.length).toBeGreaterThan(0);
-    expect(rec.evidence[0].url).toBe(law.fields.official_url);
+    expect(rec.evidence.map((e: { url: string }) => e.url)).toContain(law.fields.official_url);
     expect((await get(ctx, '/v1/intel/records')).data.total).toBe(1);
     // One of each kind and status the import produced goes through the same code without error.
     const kinds = (await ctx.db.query<any>(`SELECT DISTINCT ON (kind, fields->>'subtype', fields->>'status') id FROM intel_proposals WHERE status = 'pending' AND target_type = 'record'`)).rows;

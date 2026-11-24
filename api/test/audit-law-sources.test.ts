@@ -64,7 +64,8 @@ describe('source audit hold list', () => {
     const holds = sourceAuditHolds();
     const file = JSON.parse(fs.readFileSync(SOURCE_AUDIT_FILE, 'utf8'));
     const reheld = ['2026-11/instrument/OM//royal-decree-50-2026-establishing-a-special-zone-for-artificial-intelligence-in-muscat', '2026-11/instrument/RW//cabinet-decision-establishing-the-national-ai-agency',
-      '2026-11/instrument/MA//bill-proposing-a-national-agency-for-artificial-intelligence', '2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act',
+      '2026-11/instrument/MA//bill-proposing-a-national-agency-for-artificial-intelligence', '2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act-house-substitute-bill',   // the key it was imported under (title corrected since)
+     
       '2026-11/instrument/SA//draft-responsible-ai-policy', '2026-11/instrument/RW//africa-declaration-on-artificial-intelligence'];
     for (const k of reheld) {
       expect(holds.has(k)).toBe(true);

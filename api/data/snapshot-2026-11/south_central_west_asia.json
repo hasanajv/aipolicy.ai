@@ -148,7 +148,35 @@
      "date": "2026"
     }
    ],
-   "notes": "The 2020 strategy title/year is from prior knowledge. Whether the ordinances were ratified by the parliament elected in 2026, and the final status of the AI policy after the change of government, were not verified."
+   "notes": "The 2020 strategy title/year is from prior knowledge. Whether the ordinances were ratified by the parliament elected in 2026, and the final status of the AI policy after the change of government, were not verified.",
+   "institution_details": {
+    "ICT Division, Ministry of Posts, Telecommunications and Information Technology": {
+     "website": "https://ictd.gov.bd/",
+     "evidence": [
+      {
+       "url": "https://thefinancialexpress.com.bd/national/draft-ai-policy-tightens-state-oversight",
+       "field": "name",
+       "source_title": "Draft AI policy tightens state oversight",
+       "publisher": "The Financial Express (Bangladesh)",
+       "published_on": "2026"
+      },
+      {
+       "url": "https://www.dhakatribune.com/bangladesh/393590/bangladesh-government-approves-personal-data",
+       "field": "name",
+       "source_title": "Government approves Personal Data Protection Ordinance, 2025",
+       "publisher": "Dhaka Tribune",
+       "published_on": "2025-10-09"
+      },
+      {
+       "url": "https://ictd.gov.bd/",
+       "field": "name",
+       "source_title": "Information and Communication Technology Division",
+       "publisher": "Government of the People's Republic of Bangladesh",
+       "grade": "A"
+      }
+     ]
+    }
+   }
   },
   {
    "code": "LK",
@@ -874,7 +902,36 @@
      "date": "2026-11-24"
     }
    ],
-   "notes": "Policy title wording not verified. The deepfake vote rests on one source. The AI bill has faced pushback in the lower house; its prospects are uncertain. PDPL from prior knowledge."
+   "notes": "Policy title wording not verified. The deepfake vote rests on one source. The AI bill has faced pushback in the lower house; its prospects are uncertain. PDPL from prior knowledge.",
+   "institution_details": {
+    "Information & eGovernment Authority": {
+     "website": "https://www.iga.gov.bh/",
+     "original_name": "هيئة المعلومات والحكومة الإلكترونية",
+     "evidence": [
+      {
+       "url": "https://www.lexis.ae/2024/05/03/bh-shura-council-curbs-ai-abuse-law/",
+       "field": "name",
+       "source_title": "Bahrain: Shura Council approves law to curb AI abuse",
+       "publisher": "Lexis Middle East",
+       "published_on": "2024-05-03"
+      },
+      {
+       "url": "https://www.newsofbahrain.com/en/article/deepfake-penalties-rejected-2015",
+       "field": "name",
+       "source_title": "Deepfake penalties rejected 20–15",
+       "publisher": "The Daily Tribune (News of Bahrain)",
+       "published_on": "2026-11"
+      },
+      {
+       "url": "https://www.iga.gov.bh/",
+       "field": "name",
+       "source_title": "Information & eGovernment Authority",
+       "publisher": "Kingdom of Bahrain",
+       "grade": "A"
+      }
+     ]
+    }
+   }
   },
   {
    "code": "KW",
@@ -1336,7 +1393,43 @@
      "date": "2026-11-24"
     }
    ],
-   "notes": "Coded targeted_binding_rules on the strength of the advertising rule only; its effective date was not verified. Private members' bills are not counted as a pending comprehensive bill because none is government-backed or has advanced. Labelling and penalties coded partial (advertising only; consumer-law sanctions). KVKK guidance on generative AI (2025) could not be re-verified."
+   "notes": "Coded targeted_binding_rules on the strength of the advertising rule only; its effective date was not verified. Private members' bills are not counted as a pending comprehensive bill because none is government-backed or has advanced. Labelling and penalties coded partial (advertising only; consumer-law sanctions). KVKK guidance on generative AI (2025) could not be re-verified.",
+   "institution_details": {
+    "Ministry of Industry and Technology": {
+     "website": "https://www.sanayi.gov.tr/",
+     "original_name": "Sanayi ve Teknoloji Bakanlığı",
+     "evidence": [
+      {
+       "url": "https://www.erdem-erdem.av.tr/bilgi-bankasi/turkiye-yapay-zeka-eylem-plani-2026-2030-genelgesi-resmi-gazetede-yayimlandi",
+       "field": "name",
+       "source_title": "Türkiye Yapay Zekâ Eylem Planı (2026-2030) Genelgesi Resmî Gazete'de yayımlandı",
+       "publisher": "Erdem & Erdem",
+       "published_on": "2026-08"
+      },
+      {
+       "url": "https://www.ntv.com.tr/turkiye/aldatici-indirim-ve-yapay-zeka-reklamlarina-yeni-onlem-1730847",
+       "field": "name",
+       "source_title": "Aldatıcı indirim ve yapay zeka reklamlarına yeni önlem",
+       "publisher": "NTV",
+       "published_on": "2026-07"
+      },
+      {
+       "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y4/T2/WebOnergeMetni/bea5e062-b03b-44a6-aae8-c1d2efcb257d.pdf",
+       "field": "name",
+       "source_title": "Kanun teklifi (Esas No 2/3744)",
+       "publisher": "Grand National Assembly of Türkiye",
+       "published_on": "2026-06-26"
+      },
+      {
+       "url": "https://www.sanayi.gov.tr/",
+       "field": "name",
+       "source_title": "Ministry of Industry and Technology",
+       "publisher": "Republic of Turkiye",
+       "grade": "A"
+      }
+     ]
+    }
+   }
   },
   {
    "code": "CY",
@@ -1534,7 +1627,35 @@
      "date": "2026-11-24"
     }
    ],
-   "notes": "Baseline check only. Georgia signed the Council of Europe Framework Convention on AI in 2024 (prior knowledge, not re-verified). Data protection law from prior knowledge. National Bank of Georgia model-risk rules not checked."
+   "notes": "Baseline check only. Georgia signed the Council of Europe Framework Convention on AI in 2024 (prior knowledge, not re-verified). Data protection law from prior knowledge. National Bank of Georgia model-risk rules not checked.",
+   "institution_details": {
+    "Ministry of Economy and Sustainable Development": {
+     "website": "https://www.economy.ge/?lang=en",
+     "evidence": [
+      {
+       "url": "https://info.imedi.ge/en/economy/10426/georgian-economy-minister-georgias-digital-transformation-aims-to-create-opportunities-ensure-every-citizen-benefits-from-digital-economy",
+       "field": "name",
+       "source_title": "Economy minister on Georgia's digital transformation",
+       "publisher": "Imedi",
+       "published_on": "2026-07-18"
+      },
+      {
+       "url": "https://pmcg-i.com/project/ai-readiness-country-report-for-georgia-and-ukraine/",
+       "field": "name",
+       "source_title": "AI readiness country report for Georgia and Ukraine",
+       "publisher": "PMCG",
+       "published_on": "2025"
+      },
+      {
+       "url": "https://www.economy.ge/?lang=en",
+       "field": "name",
+       "source_title": "Ministry of Economy and Sustainable Development of Georgia",
+       "publisher": "Government of Georgia",
+       "grade": "A"
+      }
+     ]
+    }
+   }
   }
  ],
  "instruments": [
@@ -1589,7 +1710,106 @@
    "summary": "Defines 'synthetically generated information' (audio, visual or audio-visual information artificially or algorithmically created or altered so that it appears real) and requires it to be prominently labelled; significant social media intermediaries must require users to declare whether content is synthetically generated. Takedown timelines were shortened: three hours instead of 36 after a court order or government intimation, and two hours instead of 24 for certain sensitive complaints.",
    "official_url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
    "secondary_url": "https://www.mondaq.com/india/new-technology/1749230/the-regulation-of-synthetic-media-in-india-a-clause-by-clause-legal-analysis-of-the-it-rules-2026-amendment",
-   "notes": "Draft was published for consultation in Oct 2025 (date from prior knowledge). Sources differ on whether provenance metadata is mandated. Gazette URL not captured."
+   "notes": "Draft was published for consultation in Oct 2025 (date from prior knowledge). Sources differ on whether provenance metadata is mandated. Gazette URL not captured.",
+   "evidence": [
+    {
+     "url": "https://www.mondaq.com/india/new-technology/1749230/the-regulation-of-synthetic-media-in-india-a-clause-by-clause-legal-analysis-of-the-it-rules-2026-amendment",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "record",
+     "source_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, as amended by G.S.R. 120(E) of 10.02.2026",
+     "publisher": "Ministry of Electronics and Information Technology, Government of India",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291671&reg=48&lang=2",
+     "field": "summary",
+     "source_title": "Government Enhances User Safety with Faster Removal of Unlawful AI-Generated Content (30 July 2026)",
+     "publisher": "Press Information Bureau, Government of India",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "summary",
+     "claim": "notification of 10 February 2026",
+     "quote": "Ins. by G.S.R. 120(E), dated 10.02.2026.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "title",
+     "claim": "title of the Rules amended",
+     "quote": "These rules may be called the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "summary",
+     "claim": "definition",
+     "quote": "‘synthetically generated information’ means audio, visual or audio-visual information which is artificially or algorithmically created, generated, modified or altered using a computer resource, in a manner that such information appears to be real, authentic or true",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "summary",
+     "claim": "prominent labelling",
+     "quote": "is prominently labelled in a manner that ensures prominent visibility in the visual display that is easily noticeable and adequately perceivable",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "summary",
+     "claim": "user declarations",
+     "quote": "require users to declare whether such information is synthetically generated information",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "summary",
+     "claim": "three hours",
+     "quote": "remove or disable access to such information within 1[three hours] of the receipt of such actual knowledge",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "summary",
+     "claim": "three hours replaced thirty-six",
+     "quote": "1 Subs. by G.S.R. 120(E), dated 10.02.2026 for “thirty-six hours”.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "summary",
+     "claim": "two hours",
+     "quote": "The intermediary shall, within 8[two hours] from the receipt of a complaint",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf",
+     "field": "summary",
+     "claim": "two hours replaced twenty-four",
+     "quote": "8 Subs. by G.S.R. 120(E), dated 10.02.2026 for “twenty-four hours”.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291671&reg=48&lang=2",
+     "field": "record",
+     "claim": "secondary: official release on the amendment",
+     "quote": "On 10th February, 2026, the Government strengthened the regulatory framework by amending the IT Rules, 2021 to address harms arising from synthetically generated information (SGI), including deepfakes and AI-generated content.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.mondaq.com/india/new-technology/1749230/the-regulation-of-synthetic-media-in-india-a-clause-by-clause-legal-analysis-of-the-it-rules-2026-amendment",
+     "field": "in_force_on",
+     "claim": "in force 20 February 2026 (law-firm article, alongside the official text)",
+     "quote": "The Amendment, notified on 10 February 2026 and effective from 20 February 2026",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "IN",
@@ -1640,7 +1860,85 @@
    "summary": "Personal data law setting obligations for entities that handle digital personal data (Data Fiduciaries) and rights for individuals, with consent among its core principles; the Data Protection Board of India oversees compliance. The Digital Personal Data Protection Rules, 2025, notified in November 2025, make the Act fully operational, with an 18-month phased compliance timeline.",
    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2",
    "secondary_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&reg=48&lang=2",
-   "notes": "Sources give 13 Nov (gazette) and 14 Nov 2025 (announcement)."
+   "notes": "Sources give 13 Nov (gazette) and 14 Nov 2025 (announcement).",
+   "evidence": [
+    {
+     "url": "https://www.azbpartners.com/bank/update-indias-digital-personal-data-protection-framework-comes-into-effect/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2",
+     "field": "record",
+     "source_title": "Government notifies DPDP Rules to empower citizens and protect privacy (14 November 2025)",
+     "publisher": "Press Information Bureau, Government of India (Ministry of Electronics & IT)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&reg=48&lang=2",
+     "field": "summary",
+     "source_title": "DPDP Rules, 2025 Notified (PIB Backgrounder, 17 November 2025)",
+     "publisher": "Press Information Bureau, Government of India",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2",
+     "field": "summary",
+     "claim": "Act and Rules; notification; full operation",
+     "quote": "The Government of India has notified the Digital Personal Data Protection (DPDP) Rules, 2025, marking the full operationalisation of the DPDP Act, 2023.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2",
+     "field": "adopted_on",
+     "claim": "release date",
+     "quote": "Posted On: 14 NOV 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2",
+     "field": "summary",
+     "claim": "Data Fiduciaries; rights",
+     "quote": "setting out the obligations of entities handling such data ( Data Fiduciaries ) and the rights and duties of individuals ( Data Principals )",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2",
+     "field": "summary",
+     "claim": "consent among core principles",
+     "quote": "The Act is guided by seven core principles including consent and transparency",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2",
+     "field": "summary",
+     "claim": "phased: partially applicable",
+     "quote": "The DPDP Rules provide an 18-month phased compliance timeline",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&reg=48&lang=2",
+     "field": "summary",
+     "claim": "Board",
+     "quote": "A central feature of the Act is the creation of the Data Protection Board of India. The Board functions as an independent body that oversees compliance, inquires into breaches",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&reg=48&lang=2",
+     "field": "summary",
+     "claim": "notified November 2025 (official: 14 November)",
+     "quote": "The Government of India notified the Digital Personal Data Protection (DPDP) Rules, 2025 on 14 November 2025.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.azbpartners.com/bank/update-indias-digital-personal-data-protection-framework-comes-into-effect/",
+     "field": "record",
+     "claim": "secondary: phased start in November 2025",
+     "quote": "Phase I – Effective November 13, 2025",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "IN",
@@ -1742,7 +2040,66 @@
    "summary": "Private member's bill moved by Senator Dr. Afnan Ullah Khan, introduced in the Senate and referred to committee on 9 September 2024. The Senate Standing Committee on Information Technology and Telecommunication discussed it in July 2025. According to the Senate record the committee neither passed nor rejected the bill, which stands withdrawn from the committee and disposed of.",
    "official_url": "https://www.senate.gov.pk/en/billsummary.php?bid=1544",
    "secondary_url": "https://www.senate.gov.pk/com/pressreleasedetail.php?id=MzE5&pressid=NjE5OA%3D%3D",
-   "notes": "Current committee status not verified; may have lapsed."
+   "notes": "Current committee status not verified; may have lapsed.",
+   "key": "2026-11/instrument/PK//regulation-of-artificial-intelligence-act-2024",
+   "evidence": [
+    {
+     "url": "https://www.senate.gov.pk/en/billsummary.php?bid=1544",
+     "field": "record",
+     "source_title": "Bill Summary: The Regulation of Artificial Intelligence Bill, 2024",
+     "publisher": "Senate of Pakistan",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.senate.gov.pk/com/pressreleasedetail.php?id=MzE5&pressid=NjE5OA%3D%3D",
+     "field": "summary",
+     "source_title": "Press release, Senate Standing Committee on Information Technology and Telecommunication (31 July 2025)",
+     "publisher": "Senate of Pakistan",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.senate.gov.pk/en/billsummary.php?bid=1544",
+     "field": "title",
+     "claim": "title; private member's bill; mover; dates",
+     "quote": "Bill Title The Regulation of Artificial Intelligence Bill, 2024.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.senate.gov.pk/en/billsummary.php?bid=1544",
+     "field": "summary",
+     "claim": "type",
+     "quote": "Bill Type Private Members' Bill",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.senate.gov.pk/en/billsummary.php?bid=1544",
+     "field": "introduced_on",
+     "claim": "mover; notice; introduction",
+     "quote": "Senator Dr. Afnan Ullah Khan Date of receipt of Notice of the Bill August 9, 2024 Date of introduction of Bill in Senate and reference to Committee September 9, 2024",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.senate.gov.pk/en/billsummary.php?bid=1544",
+     "field": "status",
+     "claim": "status withdrawn / disposed of",
+     "quote": "The Bill was neither passed nor rejected by the Committee. Consequently, the Bill stands withdrawn from the Committee. The Bill is disposed of in terms of proviso to Standing Order No. 2.53A (iii)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.senate.gov.pk/com/pressreleasedetail.php?id=MzE5&pressid=NjE5OA%3D%3D",
+     "field": "summary",
+     "claim": "committee discussion, July 2025",
+     "quote": "Press Release Date: 31st July, 2025 A meeting of the Senate Standing Committee on Information Technology and Telecommunication was held today at Parliament House",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.senate.gov.pk/com/pressreleasedetail.php?id=MzE5&pressid=NjE5OA%3D%3D",
+     "field": "title",
+     "claim": "committee discussion names the bill",
+     "quote": "including the \"Regulation of Artificial Intelligence Bill, 2024,\"",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "BD",
@@ -1793,7 +2150,22 @@
    "summary": "Applies to entities processing personal data in Bangladesh and to those abroad handling Bangladeshi citizens' data; sets accountability duties for data controllers.",
    "official_url": "",
    "secondary_url": "https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401",
-   "notes": "Parliamentary ratification status not verified."
+   "notes": "Parliamentary ratification status not verified.",
+   "evidence": [
+    {
+     "url": "https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://en.prothomalo.com/bangladesh/government/teeopu4dfv",
+     "field": "in_force_on",
+     "source_title": "Govt issues gazettes of 2 landmark ordinances on data protection, governance",
+     "publisher": "Prothom Alo",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "LK",
@@ -2002,7 +2374,10 @@
    "summary": "Codifies rules on digital data, digital identity, platforms, government digital services and the use of AI technologies; operates as a parallel layer to the AI Law.",
    "official_url": "",
    "secondary_url": "https://kazakhstan.moore-global.com/digital-code-of-the-republic-of-kazakhstan-what-citizens-and-businesses-need-to-know/",
-   "notes": ""
+   "notes": "",
+   "hub": {
+    "adopted_on": null
+   }
   },
   {
    "jurisdiction": "KZ",
@@ -2054,7 +2429,32 @@
    "summary": "Amends the Law 'On Informatization' and the Code of Administrative Liability: defines AI, sets baseline safeguards and creates an administrative offence for unlawful AI-driven processing or dissemination of personal data.",
    "official_url": "https://lex.uz/ru/docs/8011377",
    "secondary_url": "https://gov.uz/en/digital/news/view/122739",
-   "notes": "Whether the labelling duty survived into the signed text is not confirmed; lex.uz URL not captured."
+   "notes": "Whether the labelling duty survived into the signed text is not confirmed; lex.uz URL not captured.",
+   "hub": {
+    "original_language": "ru"
+   },
+   "evidence": [
+    {
+     "url": "https://kun.uz/en/news/2026/01/21/uzbekistan-tightens-oversight-of-ai-with-penalties-for-data-misuse",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://lex.uz/ru/docs/8011377",
+     "field": "record",
+     "source_title": "ZRU-1115 of 21.01.2026",
+     "publisher": "Lex.uz, National Database of Legislation",
+     "grade": "A"
+    },
+    {
+     "url": "https://gov.uz/en/digital/news/view/122739",
+     "field": "record",
+     "source_title": "Liability Established for the Illegal Processing of Personal Data Using Artificial Intelligence",
+     "publisher": "Ministry of Digital Technologies of Uzbekistan",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "UZ",
@@ -2080,7 +2480,25 @@
    "summary": "Ethics rules that organisations and specialists working with AI must follow, including limits on relying solely on AI in sensitive areas.",
    "official_url": "https://lex.uz/ru/docs/8083233",
    "secondary_url": "https://kun.uz/en/news/2026/03/16/uzbekistan-introduces-ethical-guidelines-for-ai-use",
-   "notes": "Described as mandatory by press; enforcement mechanism not verified."
+   "notes": "Described as mandatory by press; enforcement mechanism not verified.",
+   "hub": {
+    "original_language": "uz"
+   },
+   "evidence": [
+    {
+     "url": "https://kun.uz/en/news/2026/03/16/uzbekistan-introduces-ethical-guidelines-for-ai-use",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://lex.uz/ru/docs/8083233",
+     "field": "record",
+     "source_title": "No. 3787 of 14.03.2026 (Rules of ethics for AI-based solutions)",
+     "publisher": "Lex.uz, National Database of Legislation",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "UZ",
@@ -2238,7 +2656,23 @@
    "summary": "Twelve principles for safe, fair and transparent AI development and use in the UAE.",
    "official_url": "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/Ai/The-UAE-Charter-for-the-Development-and-Use-of-Artificial-Intelligence",
    "secondary_url": "https://ai.gov.ae/wp-content/uploads/2024/07/UAEAI-Methaq-EN2-3.pdf",
-   "notes": "Issued mid-2024; month not verified. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+   "notes": "Issued mid-2024; month not verified. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]",
+   "evidence": [
+    {
+     "url": "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/Ai/The-UAE-Charter-for-the-Development-and-Use-of-Artificial-Intelligence",
+     "field": "record",
+     "source_title": "The UAE Charter for the Development and Use of Artificial Intelligence",
+     "publisher": "The UAE Government portal (u.ae)",
+     "grade": "E"
+    },
+    {
+     "url": "https://ai.gov.ae/wp-content/uploads/2024/07/UAEAI-Methaq-EN2-3.pdf",
+     "field": "record",
+     "source_title": "UAE Charter for the Development and Use of AI (PDF)",
+     "publisher": "UAE Artificial Intelligence Office",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "AE",
@@ -2391,7 +2825,78 @@
    "summary": "Seven ethics principles (fairness, privacy and security, humanity, social and environmental benefits, reliability and safety, transparency and explainability, accountability and responsibility) with risk categories and controls across the AI system lifecycle, applying to all AI stakeholders designing, developing, deploying, using or affected by AI systems in Saudi Arabia.",
    "official_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
    "secondary_url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
-   "notes": "Version and date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+   "notes": "Version and date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]",
+   "evidence": [
+    {
+     "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/kingdom-of-saudi-arabia",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+     "field": "record",
+     "source_title": "AI Ethics Principles",
+     "publisher": "Saudi Data and AI Authority (SDAIA)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+     "field": "adopted_on",
+     "source_title": "State of AI in Saudi Arabia (September 2024)",
+     "publisher": "Saudi Data and AI Authority (SDAIA)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+     "field": "title",
+     "claim": "title",
+     "quote": "AI Ethics Principles Introduction",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+     "field": "summary",
+     "claim": "seven principles",
+     "quote": "Principle 7 – Accountability & Responsibility",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+     "field": "summary",
+     "claim": "principle 1",
+     "quote": "Principle 1 – Fairness",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+     "field": "summary",
+     "claim": "risk categories",
+     "quote": "levels of risks associated with the development and/or use of artificial intelligence are classified into the following: Little or no risk",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+     "field": "summary",
+     "claim": "lifecycle controls",
+     "quote": "standards, testing, and controls are embedded into various stages of the AI System Lifecycle",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+     "field": "summary",
+     "claim": "scope",
+     "quote": "This AI Ethics Framework shall apply to all AI stakeholders designing, developing, deploying, implementing, using, or being affected by AI systems within KSA",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+     "field": "adopted_on",
+     "claim": "issued September 2023",
+     "quote": "In September 2023, SDAIA introduced AI Ethics Principles developed by analyzing global best practices and standards.",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "SA",
@@ -2417,7 +2922,64 @@
    "summary": "SDAIA guidelines on the responsible use of generative AI, issued in early 2024 for government entities and for the general public.",
    "official_url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenerativeAIPublicEN.pdf",
    "secondary_url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
-   "notes": "Date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+   "notes": "Date from prior knowledge. [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]",
+   "evidence": [
+    {
+     "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/kingdom-of-saudi-arabia",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenerativeAIPublicEN.pdf",
+     "field": "record",
+     "source_title": "Generative Artificial Intelligence Guidelines for Public",
+     "publisher": "Saudi Data and AI Authority (SDAIA)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf",
+     "field": "record",
+     "source_title": "AI Adoption Framework",
+     "publisher": "Saudi Data and AI Authority (SDAIA)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+     "field": "adopted_on",
+     "source_title": "State of AI in Saudi Arabia (September 2024)",
+     "publisher": "Saudi Data and AI Authority (SDAIA)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenerativeAIPublicEN.pdf",
+     "field": "summary",
+     "claim": "guideline for the public",
+     "quote": "Generative Artificial Intelligence Guidelines For Public",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+     "field": "adopted_on",
+     "claim": "issued early 2024, for government and public",
+     "quote": "SDAIA issued Generative AI Guidelines early in 2024, designed for both government entities and the general public.",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+     "field": "summary",
+     "claim": "responsible use",
+     "quote": "These guidelines provide a robust framework for the responsible use of generative AI systems",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf",
+     "field": "record",
+     "claim": "secondary: both guidelines named",
+     "quote": "the Generative Artificial Intelligence Guidelines for Government, and the Generative Artificial Intelligence Guidelines for Public",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "SA",
@@ -2519,7 +3081,58 @@
    "summary": "Draft policy put out for public consultation by the Saudi Data and AI Authority (SDAIA) on the Istitlaa platform in April 2026. It would apply to public, private and non-profit entities and individuals involved in AI in the Kingdom, classify AI systems into four risk tiers (critical, high, limited, minimal or no risk) and prohibit the deployment of critical-risk systems; AI service providers would have to register their products.",
    "official_url": "",
    "secondary_url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/11/responsible-ai-policy-shift-guiding-regime-supervisory-one.pdf",
-   "notes": "Binding only if issued as a binding policy; finalisation not confirmed."
+   "notes": "Binding only if issued as a binding policy; finalisation not confirmed.",
+   "evidence": [
+    {
+     "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/11/responsible-ai-policy-shift-guiding-regime-supervisory-one.pdf",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.spa.gov.sa/en/N2551533",
+     "field": "record",
+     "source_title": "SDAIA Invites Public, Entities to Share Views on Responsible AI Policy Draft (2 April 2026)",
+     "publisher": "Saudi Press Agency (state news agency)",
+     "grade": "D"
+    },
+    {
+     "url": "https://www.spa.gov.sa/en/N2551533",
+     "field": "status",
+     "claim": "secondary: draft; consultation; date (state news agency)",
+     "quote": "Riyadh, April 02, 2026, SPA -- The Saudi Data and Artificial Intelligence Authority (SDAIA) called on the public and government, private, and non-profit entities to submit their views on a draft responsible artificial intelligence policy through the unified electronic platform for public and government consultations, Istitlaa Platform",
+     "publisher": "Saudi Press Agency (state news agency)",
+     "grade": "D"
+    },
+    {
+     "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/11/responsible-ai-policy-shift-guiding-regime-supervisory-one.pdf",
+     "field": "summary",
+     "claim": "scope (secondary)",
+     "quote": "sectors, and individuals involved in any aspect of AI within the Kingdom, whether as developers, operators, deployers, or users",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/11/responsible-ai-policy-shift-guiding-regime-supervisory-one.pdf",
+     "field": "summary",
+     "claim": "four tiers (secondary)",
+     "quote": "classifies AI systems into four tiers. These are Critical Risk, High Risk, Limited Risk, and Minimal or No Risk.",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/11/responsible-ai-policy-shift-guiding-regime-supervisory-one.pdf",
+     "field": "summary",
+     "claim": "critical risk prohibited (secondary)",
+     "quote": "the deployment of any AI system classified as Critical Risk is prohibited outright under the RAI Policy",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/11/responsible-ai-policy-shift-guiding-regime-supervisory-one.pdf",
+     "field": "summary",
+     "claim": "registration (secondary)",
+     "quote": "all AI service providers must register their products on the AI Gov",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "SA",
@@ -2570,7 +3183,43 @@
    "summary": "National strategy for data and AI launched in 2020; the Saudi Data and AI Authority (SDAIA) was established in 2019 to deliver it, in support of Saudi Vision 2030.",
    "official_url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
    "secondary_url": "https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf",
-   "notes": "[Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+   "notes": "[Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]",
+   "evidence": [
+    {
+     "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/kingdom-of-saudi-arabia",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+     "field": "record",
+     "source_title": "State of AI in Saudi Arabia (September 2024)",
+     "publisher": "Saudi Data and AI Authority (SDAIA)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf",
+     "field": "title",
+     "source_title": "AI Adoption Framework",
+     "publisher": "Saudi Data and AI Authority (SDAIA)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+     "field": "adopted_on",
+     "claim": "strategy, launch year, SDAIA, Vision 2030",
+     "quote": "Saudi Arabia, under its ambitious Vision 2030, aims to fully leverage AI capabilities to become a leader in data-driven economies. To achieve this, Saudi Arabia established the Saudi Data & AI Authority (SDAIA) in 2019 to achieve its National Strategy for Data & AI (NSDI) launched in 2020",
+     "grade": "A"
+    },
+    {
+     "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf",
+     "field": "title",
+     "claim": "title and acronym NSDAI",
+     "quote": "the National Strategy for Data and AI (NSDAI)",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "QA",
@@ -2648,7 +3297,19 @@
    "summary": "Ethical principles and guidelines for the development and use of AI issued by the Ministry of Communications and Information Technology.",
    "official_url": "https://qna.org.qa/en/News-Area/News/2025-5/25/mcit-outlines-efforts-to-establish-regulatory-ethical-frameworks-for-ai-use-at-doha-conference",
    "secondary_url": "",
-   "notes": ""
+   "notes": "",
+   "hub": {
+    "official_url": null
+   },
+   "evidence": [
+    {
+     "url": "https://qna.org.qa/en/News-Area/News/2025-5/25/mcit-outlines-efforts-to-establish-regulatory-ethical-frameworks-for-ai-use-at-doha-conference",
+     "field": "record",
+     "source_title": "MCIT outlines efforts to establish regulatory ethical frameworks for AI use at Doha conference",
+     "publisher": "Qatar News Agency",
+     "grade": "D"
+    }
+   ]
   },
   {
    "jurisdiction": "QA",
@@ -2672,7 +3333,26 @@
    "summary": "Technical guidance on managing cybersecurity risks across the AI lifecycle.",
    "official_url": "https://www.qna.org.qa/en/News-Area/News/2024-02/19/0032-ncsa-organizes-conference-on-secure-usage-of-artificial-intelligence",
    "secondary_url": "https://thepeninsulaqatar.com/article/20/02/2024/ncsa-launches-guidelines-for-secure-adoption-and-use-of-ai",
-   "notes": ""
+   "notes": "",
+   "hub": {
+    "official_url": null
+   },
+   "evidence": [
+    {
+     "url": "https://www.qna.org.qa/en/News-Area/News/2024-02/19/0032-ncsa-organizes-conference-on-secure-usage-of-artificial-intelligence",
+     "field": "record",
+     "source_title": "NCSA organizes conference on secure usage of artificial intelligence",
+     "publisher": "Qatar News Agency",
+     "grade": "D"
+    },
+    {
+     "url": "https://thepeninsulaqatar.com/article/20/02/2024/ncsa-launches-guidelines-for-secure-adoption-and-use-of-ai",
+     "field": "record",
+     "source_title": "NCSA launches guidelines for secure adoption and use of AI",
+     "publisher": "The Peninsula",
+     "grade": "D"
+    }
+   ]
   },
   {
    "jurisdiction": "QA",
@@ -2851,7 +3531,22 @@
    "summary": "Creates a special economic zone for AI in Muscat to attract AI and digital-economy investment.",
    "official_url": "",
    "secondary_url": "https://www.omanobserver.om/article/1188895/oman/artificial-intelligence-special-zone-in-muscat-to-drive-digital-economy",
-   "notes": "Decree date and incentives not verified."
+   "notes": "Decree date and incentives not verified.",
+   "evidence": [
+    {
+     "url": "https://www.omanobserver.om/article/1188895/oman/artificial-intelligence-special-zone-in-muscat-to-drive-digital-economy",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.omanobserver.om/article/1188895/oman/artificial-intelligence-special-zone-in-muscat-to-drive-digital-economy",
+     "field": "record",
+     "claim": "secondary: newspaper report naming the decree",
+     "quote": "Oman has issued Royal Decree No (50/2026) establishing a Artificial Intelligence Special Zone in Muscat Governorate",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "IL",
@@ -2929,7 +3624,47 @@
    "summary": "National AI plan unveiled in August 2026 by the National Artificial Intelligence Directorate, set up under the Prime Minister's Office. Among other things it contains a statement of intent to purchase up to 100,000 Nvidia processors within a few years.",
    "official_url": "",
    "secondary_url": "https://en.globes.co.il/en/article-1001552634",
-   "notes": "Release reported as 12 or 13 August 2026; budget figures conflict."
+   "notes": "Release reported as 12 or 13 August 2026; budget figures conflict.",
+   "key": "2026-11/instrument/IL//national-ai-plan-five-year-plan",
+   "hub": {
+    "status": "announced"
+   },
+   "evidence": [
+    {
+     "url": "https://en.globes.co.il/en/article-1001552634",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://en.globes.co.il/en/article-1001552634",
+     "field": "summary",
+     "claim": "plan unveiled; Directorate",
+     "quote": "Israel AI Directorate unveils modest national plan",
+     "grade": "E"
+    },
+    {
+     "url": "https://en.globes.co.il/en/article-1001552634",
+     "field": "summary",
+     "claim": "date",
+     "quote": "18 Aug, 2026 16:05",
+     "grade": "E"
+    },
+    {
+     "url": "https://en.globes.co.il/en/article-1001552634",
+     "field": "summary",
+     "claim": "Directorate under PMO",
+     "quote": "the Prime Minister's Office has been promoting the National Artificial Intelligence Directorate that has been established under its auspices over the past year",
+     "grade": "E"
+    },
+    {
+     "url": "https://en.globes.co.il/en/article-1001552634",
+     "field": "summary",
+     "claim": "up to 100,000 processors, statement of intent",
+     "quote": "a statement of intentions for the purchase of up to 100,000 Nvidia processors within a few years at an undisclosed cost",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "IL",
@@ -2955,7 +3690,19 @@
    "summary": "Guidance for government bodies on responsible adoption and use of AI.",
    "official_url": "https://www.gov.il/BlobFolder/news/ai-guide/en/DL-57805%20AI%20Responsible%20User%20-%20English%20Guide%208.9.pdf",
    "secondary_url": "",
-   "notes": "Single tracker source; mandatory status not verified."
+   "notes": "Single tracker source; mandatory status not verified.",
+   "hub": {
+    "official_url": null
+   },
+   "evidence": [
+    {
+     "url": "https://www.gov.il/BlobFolder/news/ai-guide/en/DL-57805%20AI%20Responsible%20User%20-%20English%20Guide%208.9.pdf",
+     "field": "record",
+     "source_title": "Guide for Responsible AI Use in the Public Sector (English)",
+     "publisher": "Israel National Digital Agency (gov.il)",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "IL",
@@ -3106,7 +3853,60 @@
    "summary": "Action plan for 2026–2030, the subject of Presidential Circular 2026/9 of 17 August 2026, published in the Official Gazette of 18 August 2026 (issue 33344).",
    "official_url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.htm",
    "secondary_url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-8.pdf",
-   "notes": "Official Gazette No. 33344. The circular binds public bodies; the plan is a policy document."
+   "notes": "Official Gazette No. 33344. The circular binds public bodies; the plan is a policy document.",
+   "hub": {
+    "published_on": "2026-08-18"
+   },
+   "evidence": [
+    {
+     "url": "https://www.erdem-erdem.av.tr/bilgi-bankasi/turkiye-yapay-zeka-eylem-plani-2026-2030-genelgesi-resmi-gazetede-yayimlandi",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.htm",
+     "field": "record",
+     "source_title": "18 Ağustos 2026 Tarihli ve 33344 Sayılı Resmî Gazete (fihrist)",
+     "publisher": "T.C. Resmî Gazete",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-8.pdf",
+     "field": "adopted_on",
+     "source_title": "Genelge 2026/9: Türkiye Yapay Zekâ Eylem Planı (2026-2030)",
+     "publisher": "T.C. Resmî Gazete",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.htm",
+     "field": "published_on",
+     "claim": "title; circular number; gazette date and issue",
+     "quote": "18 Ağustos 2026 Tarihli ve 33344 Sayılı Resmî Gazete",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.htm",
+     "field": "summary",
+     "claim": "circular listed",
+     "quote": "GENELGE –– Türkiye Yapay Zekâ Eylem Planı (2026-2030) ile İlgili 2026/9 Sayılı Cumhurbaşkanlığı Genelgesi",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-8.pdf",
+     "field": "summary",
+     "claim": "circular dated 17 August 2026",
+     "quote": "Konu: Türkiye Yapay Zekâ Eylem Planı (2026-2030) GENELGE 2026/9 17 Ağustos 2026",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.erdem-erdem.av.tr/bilgi-bankasi/turkiye-yapay-zeka-eylem-plani-2026-2030-genelgesi-resmi-gazetede-yayimlandi",
+     "field": "record",
+     "claim": "secondary",
+     "quote": "18 Ağustos 2026 tarihli ve 33344 sayılı Resmî Gazete’de yayımlanan 2026/9 sayılı Cumhurbaşkanlığı Genelgesi ile Türkiye Yapay Zekâ Eylem Planı (2026-2030)",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "TR",
@@ -3132,7 +3932,37 @@
    "summary": "Türkiye's first national AI strategy, prepared by the Presidency's Digital Transformation Office and the Ministry of Industry and Technology and designed around six strategic priorities.",
    "official_url": "https://www.bilgem.tubitak.gov.tr/wp-content/uploads/sites/8/TR-UlusalYZStratejisi2021-2025-1.pdf",
    "secondary_url": "",
-   "notes": "Published by Presidential Circular 2021/18 (prior knowledge). [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]"
+   "notes": "Published by Presidential Circular 2021/18 (prior knowledge). [Not re-verified against a primary source in this session: page fetching was blocked and the search budget ran out.]",
+   "evidence": [
+    {
+     "url": "https://www.bilgem.tubitak.gov.tr/wp-content/uploads/sites/8/TR-UlusalYZStratejisi2021-2025-1.pdf",
+     "field": "record",
+     "source_title": "Ulusal Yapay Zekâ Stratejisi 2021-2025 (Ağustos 2021)",
+     "publisher": "T.C. Cumhurbaşkanlığı Dijital Dönüşüm Ofisi / Sanayi ve Teknoloji Bakanlığı (hosted by TÜBİTAK BİLGEM)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bilgem.tubitak.gov.tr/wp-content/uploads/sites/8/TR-UlusalYZStratejisi2021-2025-1.pdf",
+     "field": "title",
+     "claim": "title; date",
+     "quote": "ULUSAL YAPAY ZEKÂ STRATEJİSİ 2021-2025 https://www.cbddo.gov.tr/UYZS Ağustos 2021",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bilgem.tubitak.gov.tr/wp-content/uploads/sites/8/TR-UlusalYZStratejisi2021-2025-1.pdf",
+     "field": "summary",
+     "claim": "prepared by; first national strategy",
+     "quote": "Sanayi ve Teknoloji Bakanlığı (STB) tarafından hazırlanmıştır. UYZS; YZ alanının hızla gelişmesi, ülkemizin bu alandaki ilk ulusal stratejisi olması",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bilgem.tubitak.gov.tr/wp-content/uploads/sites/8/TR-UlusalYZStratejisi2021-2025-1.pdf",
+     "field": "summary",
+     "claim": "six strategic priorities",
+     "quote": "6 stratejik öncelik etrafında tasarlanmıştır",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "TR",
@@ -3156,7 +3986,54 @@
    "summary": "Advertisements using AI-generated digital characters that cannot be told apart from humans must say so in a clear, understandable and distinguishable way; advertisements in which an AI-generated digital copy of a real person appears to have tried or to recommend a product are banned. Published in the Official Gazette on 1 July 2026; in force from 1 August 2026.",
    "official_url": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-ticari-reklam-ve-haksiz-ticari-uygulamalar-yonetmeliginde-yapilan-degisikliklerle-tuketicilerin-aldatici-reklam-ve-ticari-uygulamalara-karsi-korunmasi-guclendiriliyor",
    "secondary_url": "https://www.ntv.com.tr/turkiye/aldatici-indirim-ve-yapay-zeka-reklamlarina-yeni-onlem-1730847",
-   "notes": "Official Gazette No. 33297 of 1 July 2026; effective date not verified, so status is coded 'adopted'."
+   "notes": "Official Gazette No. 33297 of 1 July 2026; effective date not verified, so status is coded 'adopted'.",
+   "hub": {
+    "published_on": "2026-07-01"
+   },
+   "evidence": [
+    {
+     "url": "https://www.ntv.com.tr/turkiye/aldatici-indirim-ve-yapay-zeka-reklamlarina-yeni-onlem-1730847",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-ticari-reklam-ve-haksiz-ticari-uygulamalar-yonetmeliginde-yapilan-degisikliklerle-tuketicilerin-aldatici-reklam-ve-ticari-uygulamalara-karsi-korunmasi-guclendiriliyor",
+     "field": "record",
+     "quote": "Söz konusu değişikliklere ilişkin yeni Yönetmelik 33297 sayılı Resmî Gazete'de 01.07.2026 tarihinde yayınlanmıştır.",
+     "source_title": "Ticari Reklam ve Haksiz Ticari Uygulamalar Yonetmeliginde yapilan degisiklikler",
+     "publisher": "T.C. Ticaret Bakanligi (Ministry of Trade)",
+     "grade": "A"
+    },
+    {
+     "url": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-ticari-reklam-ve-haksiz-ticari-uygulamalar-yonetmeliginde-yapilan-degisikliklerle-tuketicilerin-aldatici-reklam-ve-ticari-uygulamalara-karsi-korunmasi-guclendiriliyor",
+     "field": "published_on",
+     "claim": "title; published 1 July 2026, Official Gazette 33297",
+     "quote": "“ Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde” değişiklikler yapılmıştır. Söz konusu değişikliklere ilişkin yeni Yönetmelik 33297 sayılı Resmi Gazete’de 01.07.2026 tarihinde yayınlanmıştır.",
+     "grade": "A"
+    },
+    {
+     "url": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-ticari-reklam-ve-haksiz-ticari-uygulamalar-yonetmeliginde-yapilan-degisikliklerle-tuketicilerin-aldatici-reklam-ve-ticari-uygulamalara-karsi-korunmasi-guclendiriliyor",
+     "field": "in_force_on",
+     "claim": "in force 1 August 2026",
+     "quote": "1 Ağustos 2026 tarihinde yürürlüğe girecek olan söz konusu düzenlemelerle",
+     "grade": "A"
+    },
+    {
+     "url": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-ticari-reklam-ve-haksiz-ticari-uygulamalar-yonetmeliginde-yapilan-degisikliklerle-tuketicilerin-aldatici-reklam-ve-ticari-uygulamalara-karsi-korunmasi-guclendiriliyor",
+     "field": "summary",
+     "claim": "AI characters must be disclosed",
+     "quote": "Reklamlarda yapay zekâ teknolojileri kullanılarak insandan ayırt edilemeyecek dijital karakterlere yer verilmesi halinde, bu durumun açık, anlaşılır ve ayırt edilebilir şekilde belirtilmesi zorunlu tutulmuştur.",
+     "grade": "A"
+    },
+    {
+     "url": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-ticari-reklam-ve-haksiz-ticari-uygulamalar-yonetmeliginde-yapilan-degisikliklerle-tuketicilerin-aldatici-reklam-ve-ticari-uygulamalara-karsi-korunmasi-guclendiriliyor",
+     "field": "summary",
+     "claim": "digital copy of a real person",
+     "quote": "gerçek bir kişinin yapay zekâ teknolojileri kullanılarak oluşturulmuş dijital kopyasının, bir mal veya hizmeti bizzat deneyimlediği izlenimi verdiği ya da tavsiyede bulunduğu reklamların yapılması yasaklanmıştır",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "TR",

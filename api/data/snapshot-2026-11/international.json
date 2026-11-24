@@ -37,7 +37,10 @@
    "summary": "Multistakeholder partnership to support responsible AI in line with the OECD AI Principles; hosted by the OECD and run as an integrated partnership with OECD AI work.",
    "url": "https://oecd.ai/en/",
    "membership_source_url": "https://www.oecd.org/en/about/programmes/global-partnership-on-artificial-intelligence.html",
-   "status_note": "Official current member list could NOT be retrieved (oecd.org blocked; gpai.ai redirects to oecd.ai). No membership rows coded. Wikipedia's list is internally inconsistent and predates the OECD integration. Needs manual check."
+   "status_note": "Official current member list could NOT be retrieved (oecd.org blocked; gpai.ai redirects to oecd.ai). No membership rows coded. Wikipedia's list is internally inconsistent and predates the OECD integration. Needs manual check.",
+   "hub": {
+    "status": "adopted"
+   }
   },
   {
    "id": "unesco_ai_ethics_recommendation",
@@ -50,7 +53,32 @@
    "summary": "First global standard on AI ethics, adopted by UNESCO's 193 Member States in November 2021. It sets out values and principles and concrete policy action areas to implement them.",
    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
    "membership_source_url": "https://www.unesco.org/ethics-ai/en/global-hub",
-   "status_note": "unesco.org rejected all requests in this session: adoption count (193 member states), current non-members and the RAM country list are NOT verified and no rows are coded. Needs manual check of the UNESCO Global AI Ethics and Governance Observatory."
+   "status_note": "unesco.org rejected all requests in this session: adoption count (193 member states), current non-members and the RAM country list are NOT verified and no rows are coded. Needs manual check of the UNESCO Global AI Ethics and Governance Observatory.",
+   "hub": {
+    "official_url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+   },
+   "evidence": [
+    {
+     "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+     "field": "record",
+     "source_title": "Source page, as listed in the 2026-11 research snapshot",
+     "publisher": "UNESCO"
+    },
+    {
+     "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+     "field": "adopted_on",
+     "claim": "title; adoption",
+     "quote": "In November 2021, UNESCO's 193 Member States adopted the first global standard on AI ethics: the Recommendation on the Ethics of Artificial Intelligence.",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+     "field": "summary",
+     "claim": "values, principles, policy areas",
+     "quote": "This Recommendation doesn’t focus only on ethical values and principles but also lays out concrete policy recommendations to help implement them, across policy areas from gender to data to international cooperation.",
+     "grade": "E"
+    }
+   ]
   },
   {
    "id": "g7_hiroshima_process",
@@ -63,7 +91,10 @@
    "summary": "Process launched May 2023; G7 Digital and Tech Ministers agreed the Comprehensive Policy Framework (guiding principles and voluntary code of conduct for advanced AI developers) in December 2023, endorsed by G7 Leaders. Companies report through an OECD-hosted framework.",
    "url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/index.html",
    "membership_source_url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/index.html",
-   "status_note": "Rows = G7 members and EU. The 30 Oct 2023 date for the principles and code and the Feb 2025 launch of the OECD reporting framework (transparency.oecd.ai) are from prior knowledge, not re-verified in this session."
+   "status_note": "Rows = G7 members and EU. The 30 Oct 2023 date for the principles and code and the Feb 2025 launch of the OECD reporting framework (transparency.oecd.ai) are from prior knowledge, not re-verified in this session.",
+   "hub": {
+    "status": "adopted"
+   }
   },
   {
    "id": "hiroshima_friends_group",
@@ -76,7 +107,10 @@
    "summary": "Voluntary group of governments supporting the spirit of the Hiroshima AI Process, launched in May 2024 to promote safe, secure and trustworthy AI; meets online and in person; has a Partners Community of companies and organisations.",
    "url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/supporters.html",
    "membership_source_url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/supporters.html",
-   "status_note": "Official list 'as of August 2026': 69 countries plus EU. Moldova joined 18 Aug 2026. Third in-person meeting set for 17-18 Feb 2027, Tokyo. Launch day (2 May 2024) from prior knowledge; site says May 2024."
+   "status_note": "Official list 'as of August 2026': 69 countries plus EU. Moldova joined 18 Aug 2026. Third in-person meeting set for 17-18 Feb 2027, Tokyo. Launch day (2 May 2024) from prior knowledge; site says May 2024.",
+   "hub": {
+    "status": "adopted"
+   }
   },
   {
    "id": "bletchley_declaration",
@@ -141,7 +175,67 @@
    "summary": "Declaration adopted at the AI Impact Summit held in New Delhi on 18–19 February 2026 and endorsed by 92 countries and international organisations. It is structured around seven pillars (Chakras): democratising AI resources, economic growth and social good, secure and trusted AI, AI for science, access for social empowerment, human capital development, and resilient, efficient and innovative AI systems. Participants committed to promoting voluntary, non-binding frameworks.",
    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2",
    "membership_source_url": "https://d19ob9sqegt2wc.cloudfront.net/stage/uploads/AI_Impact_Summit_Declaration_f208574dfc.pdf",
-   "status_note": "Official PDF lists 89 countries plus EU and IFAD as endorsers 'as on 23rd February 2026'. Unlike Paris, the United States, United Kingdom, China and Russia all endorsed. Next summits: Geneva (Switzerland) 2027; UAE 2028 (press reports via Wikipedia)."
+   "status_note": "Official PDF lists 89 countries plus EU and IFAD as endorsers 'as on 23rd February 2026'. Unlike Paris, the United States, United Kingdom, China and Russia all endorsed. Next summits: Geneva (Switzerland) 2027; UAE 2028 (press reports via Wikipedia).",
+   "hub": {
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2"
+   },
+   "evidence": [
+    {
+     "url": "https://impact.indiaai.gov.in/outcome-resources",
+     "field": "record",
+     "source_title": "Source page, as listed in the 2026-11 research snapshot",
+     "publisher": "India AI Impact Summit 2026 (India host)"
+    },
+    {
+     "url": "https://negd.gov.in/press_release/ai-impact-summit-2026-concludes-with-adoption-of-new-delhi-declaration/",
+     "field": "status",
+     "source_title": "AI Impact Summit 2026 concludes with adoption of New Delhi Declaration",
+     "publisher": "National e-Governance Division, Government of India",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2",
+     "field": "record",
+     "source_title": "AI Impact Summit 2026 Concludes with Adoption of New Delhi Declaration (21 February 2026)",
+     "publisher": "Press Information Bureau, Government of India (Ministry of Electronics & IT)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2",
+     "field": "adopted_on",
+     "claim": "adopted; date; place",
+     "quote": "The AI Impact Summit 2026, held in New Delhi on 18–19 February, concluded with the adoption of the New Delhi Declaration on AI Impact",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2",
+     "field": "summary",
+     "claim": "endorsements",
+     "quote": "The Declaration has been endorsed by 92 countries and international organisations",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2",
+     "field": "summary",
+     "claim": "seven pillars",
+     "quote": "Seven Pillars (Chakras) of Action The Declaration is structured around seven key pillars , forming the foundation of global AI cooperation: Democratizing AI Resources Economic Growth & Social Good Secure & Trusted AI AI for Science Access for Social Empowerment Human Capital Development Resilient, Efficient & Innovative AI Systems",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2",
+     "field": "summary",
+     "claim": "voluntary, non-binding",
+     "quote": "Promoting voluntary, non-binding frameworks",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2",
+     "field": "summary",
+     "claim": "year",
+     "quote": "Posted On: 21 FEB 2026",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "intl_network_ai_measurement",
@@ -154,7 +248,40 @@
    "summary": "International network established in November 2024, bringing together Australia, Canada, the European Union, France, Japan, Kenya, the Republic of Korea, Singapore, the United Kingdom and the United States to build shared scientific understanding of how to measure and evaluate advanced AI. Renamed from the International Network of AI Safety Institutes in December 2025, with the UK as Network Coordinator.",
    "url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua",
    "membership_source_url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua",
-   "status_note": "Ten members per UK government release of 9 Dec 2025. Institute names in row notes are from prior knowledge except UK and US. No later membership change found, but not exhaustively checked for 2026."
+   "status_note": "Ten members per UK government release of 9 Dec 2025. Institute names in row notes are from prior knowledge except UK and US. No later membership change found, but not exhaustively checked for 2026.",
+   "hub": {
+    "status": "adopted",
+    "official_url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua"
+   },
+   "evidence": [
+    {
+     "url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua",
+     "field": "record",
+     "source_title": "Source page, as listed in the 2026-11 research snapshot",
+     "publisher": "Member governments' AI safety/security institutes; UK AI Security Institute is Network Coordinator"
+    },
+    {
+     "url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua",
+     "field": "title",
+     "claim": "rename; UK coordinator",
+     "quote": "The International Network of AI Safety Institutes becomes the International Network for Advanced AI Measurement, Evaluation and Science Group’s re-focus reflects long-term priorities and pace of AI development, with the UK taking on the role of Network Coordinator",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua",
+     "field": "summary",
+     "claim": "established November 2024; members; purpose",
+     "quote": "Established in November 2024, the Network brings together Australia, Canada, the European Union, France, Japan, Kenya, the Republic of Korea, Singapore, the United Kingdom and the United States to build shared scientific understanding and internationally recognised approaches for measuring and evaluating the capabilities of advanced AI",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua",
+     "field": "summary",
+     "claim": "December 2025",
+     "quote": "Published: 9 December 2025",
+     "grade": "E"
+    }
+   ]
   },
   {
    "id": "unga_res_78_265",
@@ -167,7 +294,54 @@
    "summary": "General Assembly resolution adopted on 21 March 2024 on promoting safe, secure and trustworthy AI systems that also benefit sustainable development. It emphasises that human rights and fundamental freedoms must be respected, protected and promoted throughout the life cycle of AI systems.",
    "url": "https://digitallibrary.un.org/record/4043244/files/A_RES_78_265-EN.pdf",
    "membership_source_url": "",
-   "status_note": "Adopted by consensus, so no country rows. Details from prior knowledge; not re-verified in this session."
+   "status_note": "Adopted by consensus, so no country rows. Details from prior knowledge; not re-verified in this session.",
+   "hub": {
+    "official_url": "https://digitallibrary.un.org/record/4043244/files/A_RES_78_265-EN.pdf"
+   },
+   "evidence": [
+    {
+     "url": "https://digitallibrary.un.org/record/4043244/files/A_RES_78_265-EN.pdf",
+     "field": "record",
+     "source_title": "A/RES/78/265",
+     "publisher": "United Nations Digital Library",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/sustainabledevelopment/blog/2024/03/general-assembly-adopts-landmark-resolution-on-artificial-intelligence",
+     "field": "record",
+     "source_title": "General Assembly adopts landmark resolution on artificial intelligence",
+     "publisher": "United Nations",
+     "grade": "B"
+    },
+    {
+     "url": "https://news.un.org/en/story/2024/03/1147831",
+     "field": "summary",
+     "source_title": "General Assembly adopts landmark resolution on artificial intelligence (21 March 2024)",
+     "publisher": "UN News (United Nations)",
+     "grade": "B"
+    },
+    {
+     "url": "https://digitallibrary.un.org/record/4043244/files/A_RES_78_265-EN.pdf",
+     "field": "title",
+     "claim": "number; date; title",
+     "quote": "Resolution adopted by the General Assembly on 21 March 2024 [without reference to a Main Committee (A/78/L.49)] 78/265. Seizing the opportunities of safe, secure and trustworthy artificial",
+     "grade": "B"
+    },
+    {
+     "url": "https://digitallibrary.un.org/record/4043244/files/A_RES_78_265-EN.pdf",
+     "field": "summary",
+     "claim": "human rights across the life cycle",
+     "quote": "Emphasizes that human rights and fundamental freedoms must be respected, protected and promoted throughout the life cycle of artificial intelligence systems",
+     "grade": "B"
+    },
+    {
+     "url": "https://news.un.org/en/story/2024/03/1147831",
+     "field": "record",
+     "claim": "secondary: adoption (UN News)",
+     "quote": "The UN General Assembly on Thursday adopted a landmark resolution on the promotion of “safe, secure and trustworthy” artificial intelligence (AI) systems that will also benefit sustainable development for all.",
+     "grade": "B"
+    }
+   ]
   },
   {
    "id": "unga_res_78_311",
@@ -180,7 +354,33 @@
    "summary": "General Assembly resolution adopted on 1 July 2024. It resolves to bridge the artificial intelligence and other digital divides between and within countries and to enhance international cooperation on capacity-building in developing countries.",
    "url": "https://digitallibrary.un.org/record/4054005/files/A_RES_78_311-EN.pdf",
    "membership_source_url": "",
-   "status_note": "Adopted by consensus, so no country rows. Details from prior knowledge; not re-verified in this session."
+   "status_note": "Adopted by consensus, so no country rows. Details from prior knowledge; not re-verified in this session.",
+   "hub": {
+    "official_url": "https://digitallibrary.un.org/record/4054005/files/A_RES_78_311-EN.pdf"
+   },
+   "evidence": [
+    {
+     "url": "https://digitallibrary.un.org/record/4054005/files/A_RES_78_311-EN.pdf",
+     "field": "record",
+     "source_title": "A/RES/78/311",
+     "publisher": "United Nations Digital Library",
+     "grade": "B"
+    },
+    {
+     "url": "https://digitallibrary.un.org/record/4054005/files/A_RES_78_311-EN.pdf",
+     "field": "title",
+     "claim": "number; date; title",
+     "quote": "Resolution adopted by the General Assembly on 1 July 2024 [without reference to a Main Committee (A/78/L.86)] 78/311. Enhancing international cooperation on capacity-building of artificia",
+     "grade": "B"
+    },
+    {
+     "url": "https://digitallibrary.un.org/record/4054005/files/A_RES_78_311-EN.pdf",
+     "field": "summary",
+     "claim": "content",
+     "quote": "Resolves to bridge the artificial intelligence and other digital divides between and within countries, and to enhance international cooperation on capacity- building in developing countries",
+     "grade": "B"
+    }
+   ]
   },
   {
    "id": "global_digital_compact",
@@ -193,7 +393,81 @@
    "summary": "UN framework for global digital cooperation, adopted on 22 September 2024 at the Summit of the Future as part of the Pact for the Future. Under its objective on the international governance of AI, states committed to establish an Independent International Scientific Panel on AI and to initiate a Global Dialogue on AI Governance within the United Nations.",
    "url": "https://www.un.org/digital-emerging-technologies/global-digital-compact",
    "membership_source_url": "",
-   "status_note": "Adopted by the General Assembly as a whole; no country rows. UN Office for Digital and Emerging Technologies established 1 January 2025."
+   "status_note": "Adopted by the General Assembly as a whole; no country rows. UN Office for Digital and Emerging Technologies established 1 January 2025.",
+   "hub": {
+    "official_url": "https://www.un.org/digital-emerging-technologies/global-digital-compact"
+   },
+   "evidence": [
+    {
+     "url": "https://www.un.org/digital-emerging-technologies/",
+     "field": "record",
+     "source_title": "Source page, as listed in the 2026-11 research snapshot",
+     "publisher": "UN General Assembly"
+    },
+    {
+     "url": "https://www.un.org/digital-emerging-technologies/global-digital-compact",
+     "field": "record",
+     "source_title": "Global Digital Compact",
+     "publisher": "United Nations Office for Digital and Emerging Technologies",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/en/summit-of-the-future/global-digital-compact",
+     "field": "title",
+     "source_title": "Global Digital Compact (Summit of the Future)",
+     "publisher": "United Nations",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/global-digital-compact/sites/default/files/2024-09/Global%20Digital%20Compact%20-%20English_0.pdf",
+     "field": "summary",
+     "source_title": "Global Digital Compact (text, A/79/L.2)",
+     "publisher": "United Nations",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/digital-emerging-technologies/global-digital-compact",
+     "field": "adopted_on",
+     "claim": "adopted 22 September 2024; part of the Pact",
+     "quote": "On 22 September 2024, world leaders convened in New York for the Summit of the Future, where they adopted a Pact for the Future that includes a Global Digital Compact.",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/en/summit-of-the-future/global-digital-compact",
+     "field": "title",
+     "claim": "document number",
+     "quote": "Outcome Document: A/RES/79/1 Adopted outcome document: Pact for the Future including the Global Digital Compact and Declaration on Future Generations",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/en/summit-of-the-future/global-digital-compact",
+     "field": "summary",
+     "claim": "annex to the Pact",
+     "quote": "will be annexed to the Pact for the Future",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/global-digital-compact/sites/default/files/2024-09/Global%20Digital%20Compact%20-%20English_0.pdf",
+     "field": "summary",
+     "claim": "AI objective",
+     "quote": "Objective 5. Enhance international governance of artificial intelligence for the benefit of humanity",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/global-digital-compact/sites/default/files/2024-09/Global%20Digital%20Compact%20-%20English_0.pdf",
+     "field": "summary",
+     "claim": "Scientific Panel",
+     "quote": "Establish, within the United Nations, a multidisciplinary Independent International Scientific Panel on AI",
+     "grade": "B"
+    },
+    {
+     "url": "https://www.un.org/global-digital-compact/sites/default/files/2024-09/Global%20Digital%20Compact%20-%20English_0.pdf",
+     "field": "summary",
+     "claim": "Global Dialogue",
+     "quote": "Initiate, within the United Nations, a Global Dialogue on AI Governance involving Governments and all relevant stakeholders",
+     "grade": "B"
+    }
+   ]
   },
   {
    "id": "un_scientific_panel_ai",
@@ -245,7 +519,26 @@
    "summary": "Outcome of the first Summit on Responsible AI in the Military Domain, calling for responsible development and use of military AI in line with international law.",
    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2023/02/16/call-to-action-verantwoord-gebruik-ai-in-het-militaire-domein",
    "membership_source_url": "",
-   "status_note": "Endorser list NOT retrieved; no rows. Wikipedia reports about 57-60 endorsing states including the United States and China."
+   "status_note": "Endorser list NOT retrieved; no rows. Wikipedia reports about 57-60 endorsing states including the United States and China.",
+   "hub": {
+    "official_url": "https://www.rijksoverheid.nl/actueel/nieuws/2023/02/16/call-to-action-verantwoord-gebruik-ai-in-het-militaire-domein"
+   },
+   "evidence": [
+    {
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2023/02/16/call-to-action-verantwoord-gebruik-ai-in-het-militaire-domein",
+     "field": "record",
+     "source_title": "Call to action verantwoord gebruik AI in het militaire domein",
+     "publisher": "Rijksoverheid (Government of the Netherlands)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.government.nl/documents/2023/02/16/speech-by-minister-hoekstra-at-the-reaim-summit-closing-event-on-thursday-16-february-2023",
+     "field": "record",
+     "source_title": "Speech by Minister Hoekstra at the REAIM Summit closing event, 16 February 2023",
+     "publisher": "Government of the Netherlands",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "reaim_blueprint_for_action_2024",
@@ -258,7 +551,33 @@
    "summary": "Declaration adopted at the closing ceremony of the 2024 REAIM (Responsible AI in the Military Domain) Summit, held in Seoul on 9–10 September 2024, setting out proposed norms for the military use of AI.",
    "url": "https://www.korea.net/NewsFocus/policies/view?articleId=258173",
    "membership_source_url": "",
-   "status_note": "Official site unreachable; endorser list NOT retrieved; no rows."
+   "status_note": "Official site unreachable; endorser list NOT retrieved; no rows.",
+   "hub": {
+    "official_url": "https://www.korea.net/NewsFocus/policies/view?articleId=258173"
+   },
+   "evidence": [
+    {
+     "url": "https://www.korea.net/NewsFocus/policies/view?articleId=258173",
+     "field": "record",
+     "source_title": "REAIM Summit 2024",
+     "publisher": "Korea.net (Ministry of Culture, Sports and Tourism)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.korea.net/NewsFocus/policies/view?articleId=258173",
+     "field": "adopted_on",
+     "claim": "adoption at the closing ceremony",
+     "quote": "The closing ceremony saw the adoption of the declaration Blueprint for Action on proposed norms for military use of AI.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.korea.net/NewsFocus/policies/view?articleId=258173",
+     "field": "summary",
+     "claim": "summit, dates, place",
+     "quote": "The 2024 REAIM (Responsible AI in the Military domain) Summit from Sept. 9-10 at Lotte Hotel in Seoul",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "reaim_2026_a_coruna",
@@ -271,7 +590,27 @@
    "summary": "Third REAIM summit, held in A Coruna on 4-5 February 2026.",
    "url": "https://www.exteriores.gob.es/en/REAIM2026/Paginas/default.aspx",
    "membership_source_url": "",
-   "status_note": "Only the summit dates and venue are verified (Wikipedia). Outcome document title and endorsers NOT retrieved; no rows. Kenya is reported to be preparing a later summit."
+   "status_note": "Only the summit dates and venue are verified (Wikipedia). Outcome document title and endorsers NOT retrieved; no rows. Kenya is reported to be preparing a later summit.",
+   "hub": {
+    "official_url": "https://www.exteriores.gob.es/en/REAIM2026/Paginas/default.aspx"
+   },
+   "evidence": [
+    {
+     "url": "https://www.exteriores.gob.es/es/Comunicacion/NotasPrensa/Paginas/2026_NOTAS_P/Exteriores-clausura-en-A-Coruna-el-mayor-debate-mundial-sobre-el-uso-responsable-de-la-IA-militar.aspx",
+     "field": "record",
+     "quote": "5 de febrero de 2026 El Ministerio de Asuntos Exteriores, Unión Europea y Cooperación clausuró este jueves la tercera cumbre REAIM sobre el uso responsable de la IA en el ámbito militar",
+     "source_title": "Exteriores clausura en A Coruna el mayor debate mundial sobre el uso responsable de la IA militar",
+     "publisher": "Ministerio de Asuntos Exteriores, UE y Cooperacion",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.exteriores.gob.es/en/REAIM2026/Paginas/default.aspx",
+     "field": "record",
+     "source_title": "A Coruna Declaration: REAIM 2026 Pathways to Action",
+     "publisher": "Ministerio de Asuntos Exteriores, UE y Cooperacion",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "unga_laws_resolutions",
@@ -284,7 +623,19 @@
    "summary": "Annual General Assembly resolutions on lethal autonomous weapons systems; the first, 78/241, was adopted on 22 December 2023 and requested a Secretary-General report.",
    "url": "https://digitallibrary.un.org/record/4033027/files/A_RES_78_241-EN.pdf",
    "membership_source_url": "",
-   "status_note": "Per-country votes not retrieved; no rows. Later resolutions (79/62 in 2024 and any 2025-2026 texts) not verified in this session."
+   "status_note": "Per-country votes not retrieved; no rows. Later resolutions (79/62 in 2024 and any 2025-2026 texts) not verified in this session.",
+   "hub": {
+    "official_url": "https://digitallibrary.un.org/record/4033027/files/A_RES_78_241-EN.pdf"
+   },
+   "evidence": [
+    {
+     "url": "https://digitallibrary.un.org/record/4033027/files/A_RES_78_241-EN.pdf",
+     "field": "record",
+     "source_title": "A/RES/78/241",
+     "publisher": "United Nations Digital Library",
+     "grade": "B"
+    }
+   ]
   },
   {
    "id": "eu_ai_act",
@@ -323,7 +674,96 @@
    "summary": "Declaration signed in Kigali on 4 April 2025 at the Global AI Summit on Africa, with commitments on talent, data, compute infrastructure, market, investment, governance and institutional cooperation. It provides for a US$60 billion Africa AI Fund and endorses the establishment of the Africa AI Council.",
    "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
    "membership_source_url": "",
-   "status_note": "NOT verified in this session: date, content and signatory list all from prior knowledge; no official list retrieved; no rows."
+   "status_note": "NOT verified in this session: date, content and signatory list all from prior knowledge; no official list retrieved; no rows.",
+   "hub": {
+    "official_url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf"
+   },
+   "evidence": [
+    {
+     "url": "https://newtimes.co.rw/article/25438/news/technology/what-the-africa-declaration-on-artificial-intelligence-means",
+     "field": "record",
+     "source_title": "What the Africa Declaration on Artificial Intelligence means",
+     "publisher": "The New Times (Rwanda)",
+     "grade": "D"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "record",
+     "source_title": "The Africa Declaration on Artificial Intelligence (text, English and French)",
+     "publisher": "Centre for the Fourth Industrial Revolution Rwanda (C4IR), host of the Global AI Summit on Africa",
+     "grade": "B"
+    },
+    {
+     "url": "https://digitalpolicyalert.org/change/14109-artificial-intelligence-authority-governance-in-the-africa-declaration-on-artificial-intelligence",
+     "field": "adopted_on",
+     "source_title": "Africa Declaration on Artificial Intelligence (adopted 4 April 2025)",
+     "publisher": "Digital Policy Alert",
+     "grade": "D"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "title",
+     "claim": "title",
+     "quote": "The Africa Declaration on Artificial Intelligence",
+     "grade": "B"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "summary",
+     "claim": "Kigali, 4 April 2025",
+     "quote": "Kigali, Rwanda, on 4th April 2025.",
+     "grade": "B"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "summary",
+     "claim": "talent",
+     "quote": "3.1. Talent",
+     "grade": "B"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "summary",
+     "claim": "compute",
+     "quote": "3.3. Compute Infrastructure",
+     "grade": "B"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "summary",
+     "claim": "market",
+     "quote": "3.4. Market",
+     "grade": "B"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "summary",
+     "claim": "investment: Africa AI Fund",
+     "quote": "3.5.1. A $60 billion Africa AI Fund will be",
+     "grade": "B"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "summary",
+     "claim": "governance",
+     "quote": "3.6.1. We shall support adopting innovative and responsible national AI policies and governance frameworks",
+     "grade": "B"
+    },
+    {
+     "url": "https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf",
+     "field": "summary",
+     "claim": "Africa AI Council",
+     "quote": "3.7.1. We endorse the establishment of the Africa AI Council",
+     "grade": "B"
+    },
+    {
+     "url": "https://digitalpolicyalert.org/change/14109-artificial-intelligence-authority-governance-in-the-africa-declaration-on-artificial-intelligence",
+     "field": "summary",
+     "claim": "summit; signature date",
+     "quote": "On 4 April 2025, delegates at the Global AI Summit on Africa signed the Africa Declaration on Artificial Intelligence.",
+     "grade": "D"
+    }
+   ]
   },
   {
    "id": "asean_ai_guide",
@@ -336,7 +776,29 @@
    "summary": "Voluntary practical guide for organisations in ASEAN on designing, developing and deploying AI responsibly, with national and regional recommendations; expanded in 2025 to cover generative AI.",
    "url": "https://asean.org/book/asean-guide-on-ai-governance-and-ethics/",
    "membership_source_url": "https://asean.org/member-states/",
-   "status_note": "No signatures: applies across ASEAN (see asean_members). ASEAN page confirms the Guide; the 2025 generative AI expansion and ASEAN Responsible AI Roadmap were not re-verified in this session."
+   "status_note": "No signatures: applies across ASEAN (see asean_members). ASEAN page confirms the Guide; the 2025 generative AI expansion and ASEAN Responsible AI Roadmap were not re-verified in this session.",
+   "evidence": [
+    {
+     "url": "https://asean.org/book/asean-guide-on-ai-governance-and-ethics/",
+     "field": "record",
+     "source_title": "Source page, as listed in the 2026-11 research snapshot",
+     "publisher": "ASEAN"
+    },
+    {
+     "url": "https://pdpc.gov.sg/news-and-events/announcements/2024/02/two-guides-unveiled-at-adgmin-2024",
+     "field": "record",
+     "source_title": "Two Guides Unveiled at ASEAN Digital Ministers Meeting (ADGMIN) 2024",
+     "publisher": "Personal Data Protection Commission Singapore",
+     "grade": "A"
+    },
+    {
+     "url": "https://pdpc.gov.sg/news-and-events/announcements/2025/01/three-guides-unveiled-at-asean-digital-ministers-meeting-(adgmin)-2025",
+     "field": "record",
+     "source_title": "Three Guides Unveiled at ADGMIN 2025",
+     "publisher": "Personal Data Protection Commission Singapore",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "santiago_declaration_2023",
@@ -349,7 +811,77 @@
    "summary": "Regional declaration signed by 20 countries at the Forum of High Authorities held in Santiago on 23–24 October 2023. It takes up the UNESCO Recommendation on the Ethics of AI and approves a working group, led by Chile, with a view to creating an intergovernmental council on AI for Latin America and the Caribbean.",
    "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/uruguay-participo-foro-altas-autoridades-sobre-etica-inteligencia-artificial",
    "membership_source_url": "",
-   "status_note": "NOT verified in this session; signatory list not retrieved; no rows. Follow-ups (Montevideo Declaration 2024, Cartagena) likewise unverified."
+   "status_note": "NOT verified in this session; signatory list not retrieved; no rows. Follow-ups (Montevideo Declaration 2024, Cartagena) likewise unverified.",
+   "title_original": "Declaración de Santiago para promover una inteligencia artificial ética en América Latina y el Caribe",
+   "hub": {
+    "official_url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/uruguay-participo-foro-altas-autoridades-sobre-etica-inteligencia-artificial",
+    "original_language": "es"
+   },
+   "evidence": [
+    {
+     "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/uruguay-participo-foro-altas-autoridades-sobre-etica-inteligencia-artificial",
+     "field": "record",
+     "source_title": "Uruguay participo en el Foro de Altas Autoridades sobre Etica de la Inteligencia Artificial",
+     "publisher": "AGESIC, Government of Uruguay",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.elmostrador.cl/cultura/2023/10/25/chile-liderara-iniciativa-de-gobernanza-de-inteligencia-artificial-en-america-latina/",
+     "field": "record",
+     "source_title": "Chile liderara iniciativa de gobernanza de IA en America Latina",
+     "publisher": "El Mostrador",
+     "grade": "D"
+    },
+    {
+     "url": "https://www.elmostrador.cl/cultura/2023/10/25/chile-liderara-iniciativa-de-gobernanza-de-inteligencia-artificial-en-america-latina/",
+     "field": "title",
+     "claim": "title; signature",
+     "quote": "Con la firma de la “Declaración de Santiago para promover una Inteligencia Artificial (IA) ética en América Latina y el Caribe”, culminó este martes el Foro de Altas Autoridades en esta materia",
+     "grade": "D"
+    },
+    {
+     "url": "https://www.elmostrador.cl/cultura/2023/10/25/chile-liderara-iniciativa-de-gobernanza-de-inteligencia-artificial-en-america-latina/",
+     "field": "summary",
+     "claim": "20 countries; UNESCO Recommendation",
+     "quote": "La Declaración firmada por los 20 países recoge la Recomendación sobre la Ética de la Inteligencia Artificial de la UNESCO",
+     "grade": "D"
+    },
+    {
+     "url": "https://www.elmostrador.cl/cultura/2023/10/25/chile-liderara-iniciativa-de-gobernanza-de-inteligencia-artificial-en-america-latina/",
+     "field": "summary",
+     "claim": "Chile leads the working group",
+     "quote": "elegir a la República de Chile para encabezar el Grupo de Trabajo",
+     "grade": "D"
+    },
+    {
+     "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/uruguay-participo-foro-altas-autoridades-sobre-etica-inteligencia-artificial",
+     "field": "summary",
+     "claim": "dates and place (official)",
+     "quote": "el 23 y 24 de octubre en Santiago de Chile",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/uruguay-participo-foro-altas-autoridades-sobre-etica-inteligencia-artificial",
+     "field": "adopted_on",
+     "claim": "declaration signed (official)",
+     "quote": "Durante el encuentro, se firmó la Declaración de Santiago sobre Inteligencia Artificial",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/uruguay-participo-foro-altas-autoridades-sobre-etica-inteligencia-artificial",
+     "field": "summary",
+     "claim": "working group; council (official)",
+     "quote": "se aprobó el establecimiento de un grupo de trabajo con miras a la constitución de un Consejo intergubernamental de Inteligencia Artificial para América Latina y el Caribe, en el marco de la Recomendación sobre la Ética de la IA de la UNESCO",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/uruguay-participo-foro-altas-autoridades-sobre-etica-inteligencia-artificial",
+     "field": "summary",
+     "claim": "year",
+     "quote": "25/10/2023",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "ibero_american_ai_charter",
@@ -362,7 +894,26 @@
    "summary": "Non-binding charter adopted by CLAD member states' public administration ministers, setting principles for AI use in government.",
    "url": "https://clad.org/",
    "membership_source_url": "",
-   "status_note": "NOT verified in this session; no rows."
+   "status_note": "NOT verified in this session; no rows.",
+   "title_original": "Carta Iberoamericana de Inteligencia Artificial en la Administración Pública",
+   "hub": {
+    "original_language": "es"
+   },
+   "evidence": [
+    {
+     "url": "https://clad.org/",
+     "field": "record",
+     "source_title": "Source page, as listed in the 2026-11 research snapshot",
+     "publisher": "CLAD (Latin American Centre for Development Administration)"
+    },
+    {
+     "url": "https://laadministracionaldia.inap.es/noticia.asp?id=1515105",
+     "field": "record",
+     "source_title": "Carta Iberoamericana de Inteligencia Artificial en la Administracion Publica",
+     "publisher": "INAP, La Administracion al Dia",
+     "grade": "D"
+    }
+   ]
   },
   {
    "id": "china_global_ai_governance_action_plan",
@@ -375,7 +926,89 @@
    "summary": "Three Chinese statements on global AI governance: the Global AI Governance Initiative (October 2023), the Shanghai Declaration on Global AI Governance (issued on 4 July 2024 at the World AI Conference) and the Global AI Governance Action Plan (published on 26 July 2025 at the World AI Conference). They stress respect for national sovereignty, the United Nations as the main channel, open-source cooperation, and support for developing countries and the Global South.",
    "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
    "membership_source_url": "",
-   "status_note": "Unilateral Chinese documents without country signatories; no rows. Dates from prior knowledge; not re-verified in this session."
+   "status_note": "Unilateral Chinese documents without country signatories; no rows. Dates from prior knowledge; not re-verified in this session.",
+   "hub": {
+    "official_url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html"
+   },
+   "evidence": [
+    {
+     "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
+     "field": "record",
+     "source_title": "Global AI Governance Action Plan",
+     "publisher": "Ministry of Foreign Affairs of the People's Republic of China",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.mfa.gov.cn/eng/xw/zyxw/202407/t20240704_11448351.html",
+     "field": "record",
+     "source_title": "Full text: Shanghai Declaration on Global AI Governance (4 July 2024)",
+     "publisher": "Ministry of Foreign Affairs of the People's Republic of China",
+     "grade": "A"
+    },
+    {
+     "url": "https://ps.china-office.gov.cn/eng/zxxx/202310/t20231022_11165583.htm",
+     "field": "record",
+     "source_title": "Global AI Governance Initiative (Full Text), 22 October 2023",
+     "publisher": "Office of the People's Republic of China to the State of Palestine (PRC diplomatic mission site)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
+     "field": "summary",
+     "claim": "2025 Action Plan; 26 July 2025; World AI Conference",
+     "quote": "The 2025 World artificial intelligence (AI) Conference and High-Level Meeting on Global AI Governance published Global AI Governance Action Plan on July 26.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
+     "field": "summary",
+     "claim": "sovereignty",
+     "quote": "respecting national sovereignty, aligning with development goals",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
+     "field": "summary",
+     "claim": "UN as main channel",
+     "quote": "We need to take the U.N. as the main channel",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
+     "field": "summary",
+     "claim": "open source",
+     "quote": "We need to build cross-border open-source communities and secure, reliable open-source platforms",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
+     "field": "summary",
+     "claim": "Global South",
+     "quote": "We need to support countries, especially the Global South, in developing AI technologies and services in line with their national conditions",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.mfa.gov.cn/eng/xw/zyxw/202407/t20240704_11448351.html",
+     "field": "summary",
+     "claim": "2024 Shanghai Declaration; date; conference",
+     "quote": "Updated: July 04, 2024 22:22 The 2024 World AI Conference and High-Level Meeting on Global AI Governance on Thursday issued Shanghai Declaration on Global AI Governance.",
+     "grade": "A"
+    },
+    {
+     "url": "https://ps.china-office.gov.cn/eng/zxxx/202310/t20231022_11165583.htm",
+     "field": "summary",
+     "claim": "2023 Initiative; date",
+     "quote": "Global AI Governance Initiative (Full Text) 2023-10-22",
+     "grade": "A"
+    },
+    {
+     "url": "https://ps.china-office.gov.cn/eng/zxxx/202310/t20231022_11165583.htm",
+     "field": "summary",
+     "claim": "2023 Initiative: developing countries",
+     "quote": "We should increase the representation and voice of developing countries in global AI governance",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "waico",
@@ -401,7 +1034,19 @@
    "summary": "US-led economic-security initiative on AI and its supply chain (compute, semiconductors, critical minerals, energy, data infrastructure), launched with a non-binding declaration signed in Washington on 12 December 2025.",
    "url": "https://www.industry.gov.au/publications/pax-silica-declaration-countries-attending-pax-silica-summit-12-december-2025",
    "membership_source_url": "https://en.wikipedia.org/wiki/Pax_Silica",
-   "status_note": "Not an AI governance instrument in the narrow sense; included as the US-led counterpart to WAICO. Signatory list from Wikipedia only (state.gov blocked); treat as secondary. Netherlands is described as a 'non-signing partner'."
+   "status_note": "Not an AI governance instrument in the narrow sense; included as the US-led counterpart to WAICO. Signatory list from Wikipedia only (state.gov blocked); treat as secondary. Netherlands is described as a 'non-signing partner'.",
+   "hub": {
+    "official_url": "https://www.industry.gov.au/publications/pax-silica-declaration-countries-attending-pax-silica-summit-12-december-2025"
+   },
+   "evidence": [
+    {
+     "url": "https://www.industry.gov.au/publications/pax-silica-declaration-countries-attending-pax-silica-summit-12-december-2025",
+     "field": "record",
+     "source_title": "The Pax Silica Declaration by countries attending the Pax Silica Summit, 12 December 2025",
+     "publisher": "Australian Government Department of Industry, Science and Resources",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "brics_ai_governance_statement",
@@ -414,7 +1059,22 @@
    "summary": "Statement adopted at the Rio de Janeiro BRICS summit calling for UN-centred, inclusive AI governance, digital sovereignty, and fair access to AI for developing countries.",
    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2142786",
    "membership_source_url": "https://en.wikipedia.org/wiki/BRICS",
-   "status_note": "Issued by BRICS as a group (see brics_members); no separate rows. Date and content from prior knowledge; not re-verified in this session."
+   "status_note": "Issued by BRICS as a group (see brics_members); no separate rows. Date and content from prior knowledge; not re-verified in this session.",
+   "evidence": [
+    {
+     "url": "https://brics.br/en",
+     "field": "record",
+     "source_title": "Source page, as listed in the 2026-11 research snapshot",
+     "publisher": "BRICS"
+    },
+    {
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2142786",
+     "field": "record",
+     "source_title": "Rio de Janeiro Declaration and statements (BRICS 2025)",
+     "publisher": "Press Information Bureau, Government of India",
+     "grade": "A"
+    }
+   ]
   },
   {
    "id": "arab_gcc_commonwealth_oas_other",

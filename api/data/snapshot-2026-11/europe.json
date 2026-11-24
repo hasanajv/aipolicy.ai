@@ -706,7 +706,68 @@
      "date": "2026-11-24"
     }
    ],
-   "notes": "Sources differ on the lead role (DGCCRF coordinator vs. CNIL as main authority after a government amendment). INESIA and strategy details are background knowledge. CNIL has run AI-related sandboxes; national AI Act sandbox not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority."
+   "notes": "Sources differ on the lead role (DGCCRF coordinator vs. CNIL as main authority after a government amendment). INESIA and strategy details are background knowledge. CNIL has run AI-related sandboxes; national AI Act sandbox not verified.  Feature flags reflect EU law binding in this country as of 16 Nov 2026: prohibitions (since 2 Feb 2025), GPAI duties (2 Aug 2025), Art. 50 transparency (2 Aug 2026; legacy-system watermarking by 2 Dec 2026). High-risk duties deferred to 2 Dec 2027 / 2 Aug 2028 by Regulation (EU) 2026/1744. f_public_sector_ai_rules='partial' = prohibitions apply to public bodies but high-risk/FRIA duties not yet applicable. f_regulatory_sandbox='partial' = EU duty to have a national sandbox by 2 Aug 2027, national sandbox not verified. f_penalties='partial' = AI Act fine ceilings apply but no verified national penalty rules/authority.",
+   "institution_details": {
+    "Ministry of the Economy": {
+     "evidence": [
+      {
+       "url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+       "field": "name",
+       "source_title": "Overview of all AI Act National Implementation Plans (last update 17 June 2026)",
+       "publisher": "Future of Life Institute",
+       "published_on": "2026-06-17"
+      },
+      {
+       "url": "https://www.entreprises.gouv.fr/espace-presse/la-dge-et-la-dgccrf-publient-le-projet-de-designation-des-autorites-nationales-en",
+       "field": "name",
+       "source_title": "La DGE et la DGCCRF publient le projet de désignation des autorités nationales",
+       "publisher": "DGE",
+       "published_on": "2025-09"
+      },
+      {
+       "url": "https://www.senat.fr/rap/a25-337/a25-337-syn.pdf",
+       "field": "name",
+       "source_title": "Avis sur le projet de loi d'adaptation au droit de l'UE (synthèse)",
+       "publisher": "Sénat",
+       "published_on": "2026"
+      }
+     ]
+    },
+    "INESIA": {
+     "website": "https://www.entreprises.gouv.fr/espace-presse/le-gouvernement-annonce-la-creation-de-linstitut-national-pour-levaluation-et-la",
+     "original_name": "Institut national pour l'évaluation et la sécurité de l'intelligence artificielle",
+     "evidence": [
+      {
+       "url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+       "field": "name",
+       "source_title": "Overview of all AI Act National Implementation Plans (last update 17 June 2026)",
+       "publisher": "Future of Life Institute",
+       "published_on": "2026-06-17"
+      },
+      {
+       "url": "https://www.entreprises.gouv.fr/espace-presse/la-dge-et-la-dgccrf-publient-le-projet-de-designation-des-autorites-nationales-en",
+       "field": "name",
+       "source_title": "La DGE et la DGCCRF publient le projet de désignation des autorités nationales",
+       "publisher": "DGE",
+       "published_on": "2025-09"
+      },
+      {
+       "url": "https://www.senat.fr/rap/a25-337/a25-337-syn.pdf",
+       "field": "name",
+       "source_title": "Avis sur le projet de loi d'adaptation au droit de l'UE (synthèse)",
+       "publisher": "Sénat",
+       "published_on": "2026"
+      },
+      {
+       "url": "https://www.entreprises.gouv.fr/espace-presse/le-gouvernement-annonce-la-creation-de-linstitut-national-pour-levaluation-et-la",
+       "field": "name",
+       "source_title": "Le Gouvernement annonce la création de l'Institut national pour l'évaluation et la sécurité de l'IA (INESIA)",
+       "publisher": "Direction générale des Entreprises, Ministère de l'Economie",
+       "grade": "A"
+      }
+     ]
+    }
+   }
   },
   {
    "code": "GB",
@@ -970,7 +1031,28 @@
      "date": "2026-11-24"
     }
    ],
-   "notes": "Tracker used: regulations.ai and FLI. Data protection act from background knowledge."
+   "notes": "Tracker used: regulations.ai and FLI. Data protection act from background knowledge.",
+   "institution_details": {
+    "Ministry of Culture, Innovation and Higher Education": {
+     "website": "https://www.government.is/ministries/ministry-of-culture-innovation-and-higher-education/",
+     "evidence": [
+      {
+       "url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+       "field": "name",
+       "source_title": "Overview of all AI Act National Implementation Plans (last update 17 June 2026)",
+       "publisher": "Future of Life Institute",
+       "published_on": "2026-06-17"
+      },
+      {
+       "url": "https://www.government.is/ministries/ministry-of-culture-innovation-and-higher-education/",
+       "field": "name",
+       "source_title": "Ministry of Culture, Innovation and Higher Education",
+       "publisher": "Government of Iceland",
+       "grade": "A"
+      }
+     ]
+    }
+   }
   },
   {
    "code": "IT",
@@ -1252,7 +1334,22 @@
      "date": "2026-11-24"
     }
    ],
-   "notes": "Baseline check only. A 2024 government 'White Book on AI and data governance' is recalled from background knowledge but could not be verified; no national AI strategy or bill verified. Data protection law details from background knowledge."
+   "notes": "Baseline check only. A 2024 government 'White Book on AI and data governance' is recalled from background knowledge but could not be verified; no national AI strategy or bill verified. Data protection law details from background knowledge.",
+   "institution_details": {
+    "Ministry of Economic Development and Digitalization": {
+     "website": "https://mded.gov.md/",
+     "original_name": "Ministerul Dezvoltării Economice și Digitalizării",
+     "evidence": [
+      {
+       "url": "https://mded.gov.md/",
+       "field": "name",
+       "source_title": "Ministry of Economic Development and Digitalization",
+       "publisher": "Republic of Moldova",
+       "grade": "A"
+      }
+     ]
+    }
+   }
   },
   {
    "code": "ME",
@@ -1971,7 +2068,28 @@
    "summary": "Horizontal, risk-based regulation for providers and deployers of AI systems and general-purpose AI models placed on or used in the EU market: bans, high-risk requirements, transparency duties, GPAI obligations, governance and fines.",
    "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
    "secondary_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0106(COD)",
-   "notes": ""
+   "notes": "",
+   "evidence": [
+    {
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0106(COD)",
+     "field": "announced_on",
+     "source_title": "Procedure file 2021/0106(COD)",
+     "publisher": "European Parliament Legislative Observatory",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "EU",
@@ -2075,7 +2193,43 @@
    "summary": "Commission guidelines giving legal explanations and practical examples on the AI practices prohibited by the AI Act, such as harmful manipulation, social scoring and real-time remote biometric identification. They are non-binding; authoritative interpretation is reserved for the Court of Justice of the EU.",
    "official_url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
    "secondary_url": "",
-   "notes": ""
+   "notes": "",
+   "evidence": [
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
+     "field": "published_on",
+     "claim": "title; published 4 February 2025",
+     "quote": "Commission publishes the Guidelines on prohibited artificial intelligence (AI) practices, as defined by the AI Act. POLICY AND LEGISLATION Publication 04 February 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
+     "field": "title",
+     "claim": "practices named",
+     "quote": "The guidelines specifically address practices such as harmful manipulation, social scoring, and real-time remote biometric identification, among others.",
+     "grade": "A"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
+     "field": "summary",
+     "claim": "non-binding",
+     "quote": "they are non-binding, with authoritative interpretations reserved for the Court of Justice of the European Union (CJEU)",
+     "grade": "A"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
+     "field": "summary",
+     "claim": "legal explanations and practical examples",
+     "quote": "The guidelines provide legal explanations and practical examples to help stakeholders understand and comply with the AI Act's requirements.",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "EU",
@@ -2124,7 +2278,37 @@
    "summary": "Commission guidelines defining the scope of the transparency obligations for providers and deployers of AI systems under Article 50 of the AI Act, which apply from 2 August 2026. They offer practical guidance to competent authorities, providers and deployers.",
    "official_url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems",
    "secondary_url": "",
-   "notes": "Adoption date and reference C(2026) 5054 from secondary sources; official page linked is the Commission's code/guidelines hub."
+   "notes": "Adoption date and reference C(2026) 5054 from secondary sources; official page linked is the Commission's code/guidelines hub.",
+   "evidence": [
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems",
+     "field": "record",
+     "source_title": "Guidelines on transparency obligations for providers and deployers of AI systems (20 July 2026)",
+     "publisher": "European Commission",
+     "grade": "A"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems",
+     "field": "published_on",
+     "claim": "published 20 July 2026; scope; Article 50",
+     "quote": "Publication 20 July 2026 These guidelines define the scope of transparency obligations for providers and deployers of AI systems under Article 50 of the AI Act.",
+     "grade": "A"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems",
+     "field": "summary",
+     "claim": "apply from 2 August 2026",
+     "quote": "These transparency obligations apply from 2 August 2026.",
+     "grade": "A"
+    },
+    {
+     "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems",
+     "field": "status",
+     "claim": "status adopted; practical guidance",
+     "quote": "The Commission adopted these guidelines to offer practical guidance to competent authorities, as well as providers and deployers of AI systems.",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "EU",
@@ -2274,7 +2458,22 @@
    "summary": "Revised no-fault product liability regime that expressly covers software and AI systems as products, with disclosure rules and presumptions for complex cases.",
    "official_url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj",
    "secondary_url": "https://single-market-economy.ec.europa.eu/single-market/goods/free-movement-sectors/liability-defective-products_en",
-   "notes": ""
+   "notes": "",
+   "evidence": [
+    {
+     "url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://single-market-economy.ec.europa.eu/single-market/goods/free-movement-sectors/liability-defective-products_en",
+     "field": "in_force_on",
+     "source_title": "Liability for defective products",
+     "publisher": "European Commission",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "EU",
@@ -2350,7 +2549,102 @@
    "summary": "Implements the EU AI Act in Germany. The Bundesnetzagentur becomes the competent market surveillance authority in the areas where no existing supervisory structure can be used, hosts a coordination and competence centre for the AI Regulation that supports the other competent authorities, and is to set up and operate an AI regulatory sandbox (KI-Reallabor). The Bundestag adopted the bill on 11 June 2026; the Act was promulgated on 28 July 2026 and entered into force on 29 July 2026.",
    "official_url": "https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung",
    "secondary_url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw24-de-ki-1183820",
-   "notes": ""
+   "notes": "",
+   "hub": {
+    "published_on": "2026-07-28"
+   },
+   "evidence": [
+    {
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw24-de-ki-1183820",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung",
+     "field": "record",
+     "source_title": "Gesetz zur Durchführung der Verordnung über künstliche Intelligenz (Gesetzgebungsverfahren)",
+     "publisher": "Bundesministerium für Digitales und Staatsmodernisierung",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260729_KI_VO.html",
+     "field": "in_force_on",
+     "source_title": "Bundesnetzagentur übernimmt zentrale Rolle bei der Umsetzung der KI-Verordnung (29.07.2026)",
+     "publisher": "Bundesnetzagentur",
+     "grade": "A"
+    },
+    {
+     "url": "https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung",
+     "field": "title",
+     "claim": "title (KI-MIG) and purpose",
+     "quote": "Mit dem in Artikel 1 enthaltenen KI-Marktüberwachungs- und Innovationsförderungsgesetz (KI-MIG) werden insbesondere die national zuständigen Behörden (die nationale KI-Governance) benannt",
+     "grade": "A"
+    },
+    {
+     "url": "https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung",
+     "field": "in_force_on",
+     "claim": "in force 29 July 2026; promulgated 28 July 2026",
+     "quote": "Das Gesetz trat am 29. Juli 2026 in Kraft (gem. Art 5 einen Tag nach Verkündung).",
+     "grade": "A"
+    },
+    {
+     "url": "https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung",
+     "field": "published_on",
+     "claim": "promulgation date",
+     "quote": "vom 28.07.2026",
+     "grade": "A"
+    },
+    {
+     "url": "https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung",
+     "field": "summary",
+     "claim": "coordination centre at the Bundesnetzagentur",
+     "quote": "Bei der Bundesnetzagentur (BNetzA) wird daher ein Koordinierungs- und Kompetenzzentrum für die KI-Verordnung (KoKIVO) geschaffen",
+     "grade": "A"
+    },
+    {
+     "url": "https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung",
+     "field": "summary",
+     "claim": "sandbox",
+     "quote": "Insbesondere soll die BNetzA ein KI-Reallabor errichten und betreiben.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw24-de-ki-1183820",
+     "field": "adopted_on",
+     "claim": "Bundestag adoption 11 June 2026",
+     "quote": "Der Bundestag hat sich am Donnerstag, 11. Juni 2026, mit dem Thema Künstliche Intelligenz befasst.",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw24-de-ki-1183820",
+     "field": "adopted_on",
+     "claim": "Bundestag adoption (vote)",
+     "quote": "angenommen wurde. Für den Gesetzentwurf stimmten die Koalitionsfraktionen CDU/CSU und SPD",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260729_KI_VO.html",
+     "field": "record",
+     "claim": "secondary: in force today (29.07.2026)",
+     "quote": "welches heute in Kraft tritt",
+     "grade": "A"
+    },
+    {
+     "url": "https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung",
+     "field": "summary",
+     "claim": "Bundesnetzagentur as market surveillance authority",
+     "quote": "wird die BNetzA zuständige Marktüberwachungsbehörde, soweit nicht die Länder die zuständigen Behörden bestimmen",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260729_KI_VO.html",
+     "field": "summary",
+     "claim": "secondary: Bundesnetzagentur roles",
+     "quote": "Die Bundesnetzagentur wird damit zur Marktüberwachungsbehörde, Anlaufstelle und Beschwerdestelle für die KI -Verordnung",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "DE",
@@ -2430,7 +2724,54 @@
    "summary": "National strategy drafted by a committee of experts to support the government in defining national legislation and policy on AI, with strategic actions grouped in four macro areas: research, public administration, enterprise and training.",
    "official_url": "https://www.agid.gov.it/en/news/the-italian-strategy-for-artificial-intelligence",
    "secondary_url": "https://www.agid.gov.it/it/agenzia/stampa-e-comunicazione/notizie/2024/07/22/pubblicato-il-documento-completo-strategia-italiana-lintelligenza-artificiale-2024",
-   "notes": "From background knowledge; official URL not verified."
+   "notes": "From background knowledge; official URL not verified.",
+   "hub": {
+    "published_on": "2024-07-22"
+   },
+   "evidence": [
+    {
+     "url": "https://www.agid.gov.it/en/news/the-italian-strategy-for-artificial-intelligence",
+     "field": "record",
+     "source_title": "The Italian Strategy for Artificial Intelligence 2024-2026",
+     "publisher": "Agenzia per l'Italia Digitale (AgID)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.agid.gov.it/it/agenzia/stampa-e-comunicazione/notizie/2024/07/22/pubblicato-il-documento-completo-strategia-italiana-lintelligenza-artificiale-2024",
+     "field": "original_title",
+     "source_title": "Pubblicato il documento completo della Strategia Italiana per l’Intelligenza Artificiale 2024-2026",
+     "publisher": "Agenzia per l'Italia Digitale (AgID)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.agid.gov.it/en/news/the-italian-strategy-for-artificial-intelligence",
+     "field": "published_on",
+     "claim": "title; published 22 July 2024",
+     "quote": "News • 07/22/2024 A few days after the publication of the EU AI Act, the final document of the Italian Strategy for Artificial Intelligence 2024-2026 is available online.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.agid.gov.it/en/news/the-italian-strategy-for-artificial-intelligence",
+     "field": "status",
+     "claim": "drafted by a committee of experts",
+     "quote": "The text was drafted by a Committee of experts to support the government in defining national legislation and strategies related to this technology.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.agid.gov.it/en/news/the-italian-strategy-for-artificial-intelligence",
+     "field": "summary",
+     "claim": "four macro areas",
+     "quote": "defines strategic actions grouped in four macro areas: Research, Public Administration, Enterprise and Training",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.agid.gov.it/it/agenzia/stampa-e-comunicazione/notizie/2024/07/22/pubblicato-il-documento-completo-strategia-italiana-lintelligenza-artificiale-2024",
+     "field": "title",
+     "claim": "Italian title",
+     "quote": "Pubblicato il documento completo della Strategia Italiana per l’Intelligenza Artificiale 2024-2026",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "ES",
@@ -2579,7 +2920,44 @@
    "summary": "National AI strategy launched by the President of the Republic in 2018. Its first phase structured the national research ecosystem; the second phase, launched in 2022, aims to spread AI through the economy; a strand dedicated to generative AI was added in 2023.",
    "official_url": "https://www.info.gouv.fr/upload/media/content/0001/10/1e3304508d16af36727cd284ced41f53f9bfd346.pdf",
    "secondary_url": "",
-   "notes": "From background knowledge; official URL not verified."
+   "notes": "From background knowledge; official URL not verified.",
+   "evidence": [
+    {
+     "url": "https://www.info.gouv.fr/upload/media/content/0001/10/1e3304508d16af36727cd284ced41f53f9bfd346.pdf",
+     "field": "record",
+     "source_title": "Dossier de presse : France 2030 et l’IA (22 mai 2024)",
+     "publisher": "Gouvernement français (info.gouv.fr)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.info.gouv.fr/upload/media/content/0001/10/1e3304508d16af36727cd284ced41f53f9bfd346.pdf",
+     "field": "adopted_on",
+     "claim": "title, acronym, launch 2018, first phase",
+     "quote": "La première phase de la Stratégie nationale pour l’IA (SNIA), lancée par le Président de la République en 2018, a permis de structurer l’écosystème de recherche national",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.info.gouv.fr/upload/media/content/0001/10/1e3304508d16af36727cd284ced41f53f9bfd346.pdf",
+     "field": "title",
+     "claim": "French title in full",
+     "quote": "Dans le cadre de France 2030 et de la stratégie nationale pour l’intelligence artificielle",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.info.gouv.fr/upload/media/content/0001/10/1e3304508d16af36727cd284ced41f53f9bfd346.pdf",
+     "field": "summary",
+     "claim": "second phase 2022",
+     "quote": "La phase 2, lancée en 2022, a pour objectif de diffuser l'IA dans l’économie.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.info.gouv.fr/upload/media/content/0001/10/1e3304508d16af36727cd284ced41f53f9bfd346.pdf",
+     "field": "summary",
+     "claim": "generative AI strand 2023",
+     "quote": "En 2023, un nouvel axe de la SNIA dédié à l’IA générative a été lancé",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "PL",
@@ -2776,7 +3154,64 @@
    "summary": "Draft act implementing the EU AI Regulation, put out for internet consultation by the State Secretary for Digital Economy and Sovereignty on 20 April 2026 (open until 1 June 2026). Existing supervisors would oversee AI within their own domains; the Data Protection Authority (AP) is proposed as supervisor where no clear supervisor exists, and the AP and the National Digital Infrastructure Inspectorate (RDI) get a coordinating role.",
    "official_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels",
    "secondary_url": "https://artificialintelligenceact.eu/national-implementation-plans/",
-   "notes": "Not confirmed as formally submitted to the House of Representatives."
+   "notes": "Not confirmed as formally submitted to the House of Representatives.",
+   "evidence": [
+    {
+     "url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels",
+     "field": "record",
+     "source_title": "Kabinet zet stap met toezicht op Europese AI-regels (20-04-2026)",
+     "publisher": "Rijksoverheid",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels",
+     "field": "status",
+     "claim": "title and status: draft in consultation, 20 April 2026",
+     "quote": "heeft het voorstel voor de uitvoeringswet AI-verordening vandaag in internetconsultatie gebracht",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels",
+     "field": "summary",
+     "claim": "date",
+     "quote": "Nieuwsbericht 20-04-2026",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels",
+     "field": "summary",
+     "claim": "supervisors in own domain",
+     "quote": "In het voorstel houden de toezichthouders binnen hun eigen domein toezicht op AI.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels",
+     "field": "summary",
+     "claim": "AP where no supervisor",
+     "quote": "wordt de Autoriteit Persoonsgegevens (AP) voorgesteld als de toezichthouder met een speciale AI-bestuurder",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels",
+     "field": "summary",
+     "claim": "AP and RDI coordinate",
+     "quote": "De Autoriteit Persoonsgegevens en de Rijksinspectie Digitale Infrastructuur (RDI) krijgen een coördinerende rol binnen dit voorgenomen toezichtstelsel.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels",
+     "field": "status",
+     "claim": "consultation until 1 June 2026",
+     "quote": "Het wetsvoorstel is tot en met 1 juni 2026",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "FI",
@@ -2800,7 +3235,94 @@
    "summary": "Designates the market surveillance authorities for the EU AI Act (among them the Safety and Chemicals Agency, the Energy Authority and the Financial Supervisory Authority), names the Finnish Transport and Communications Agency (Traficom) as the single point of contact, and designates the notifying authorities. In force since 1 January 2026.",
    "official_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1377",
    "secondary_url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
-   "notes": ""
+   "notes": "",
+   "hub": {
+    "published_on": "2025-12-29"
+   },
+   "evidence": [
+    {
+     "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1377",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "in_force_on",
+     "source_title": "Suomen säädöskokoelma 1377/2025: Laki eräiden tekoälyjärjestelmien valvonnasta (PDF)",
+     "publisher": "Finlex / Oikeusministeriö",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "title",
+     "claim": "title and number",
+     "quote": "1377/2025 Laki eräiden tekoälyjärjestelmien valvonnasta",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "in_force_on",
+     "claim": "in force 1 January 2026",
+     "quote": "Tämä laki tulee voimaan 1 päivänä tammikuuta 2026.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "adopted_on",
+     "claim": "signed 22 December 2025",
+     "quote": "Helsingissä 22.12.2025 Tasavallan Presidentti Alexander Stubb",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "published_on",
+     "claim": "published 29 December 2025",
+     "quote": "Julkaistu Helsingissä 29 päivänä joulukuuta 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "summary",
+     "claim": "market surveillance authorities (Tukes)",
+     "quote": "valvova markkinavalvontaviranomainen on: 1) Turvallisuus- ja kemikaalivirasto",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "summary",
+     "claim": "market surveillance authorities (Energy Authority)",
+     "quote": "valvova markkinavalvontaviranomainen on: 1) Energiavirasto",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "summary",
+     "claim": "Financial Supervisory Authority",
+     "quote": "6) Finanssivalvonta, jos:",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "summary",
+     "claim": "Traficom single point of contact",
+     "quote": "Liikenne- ja viestintävirasto toimii tekoälyasetuksen 70 artiklan 2 kohdassa tarkoitettu- na keskitettynä yhteyspisteenä.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf?timestamp=2025-12-29T07%3A54%3A55.090Z",
+     "field": "summary",
+     "claim": "notifying authorities",
+     "quote": "8§ Ilmoittamisesta vastaavat viranomaiset",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "HU",
@@ -3219,7 +3741,71 @@
    "summary": "Imposes duties of care on providers of user-to-user services and search services, including duties about illegal content and duties protecting children, regulated by Ofcom; also creates offences of sharing or threatening to share an intimate photograph or film, including one that appears to show a person in an intimate state.",
    "official_url": "https://www.legislation.gov.uk/ukpga/2023/50/contents",
    "secondary_url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
-   "notes": ""
+   "notes": "",
+   "evidence": [
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
+     "field": "record",
+     "source_title": "Online Safety Act 2023 (as enacted)",
+     "publisher": "legislation.gov.uk (The National Archives)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
+     "field": "title",
+     "claim": "title; date of Royal Assent",
+     "quote": "Online Safety Act 2023 2023 CHAPTER 50 An Act to make provision for and in connection with the regulation by OFCOM of certain internet services; for and in connection with communications offences; and for connected purposes. [26th October 2023]",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
+     "field": "summary",
+     "claim": "duties of care",
+     "quote": "This Part imposes duties of care on providers of regulated user-to-user services and regulated search services and requires OFCOM to issue codes of pra",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents",
+     "field": "summary",
+     "claim": "illegal content; children",
+     "quote": "10. Safety duties about illegal content User-to-user services likely to be accessed by children 11. Children’s risk assessment duties 12. Safety duties protecting children",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
+     "field": "summary",
+     "claim": "intimate image offence",
+     "quote": "188 Sharing or threatening to share intimate photograph or film In the Sexual Offences Act 2003, after section 66A (inserted by section 187), insert",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
+     "field": "summary",
+     "claim": "appears to show",
+     "quote": "A person (A) who shares a photograph or film which shows, or appears to show, another person (B) in an intimate state",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
+     "field": "in_force_on",
+     "claim": "partly in force from 26 October 2023; rest by regulations",
+     "quote": "this Act comes into force on such day as the Secretary of State may by regulations appoint",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2023/50/enacted",
+     "field": "in_force_on",
+     "claim": "in force on passing (some provisions)",
+     "quote": "The following provisions come into force on the day on which this Act is passed— (a) Parts 1 and 2;",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "GB",
@@ -3244,7 +3830,22 @@
    "summary": "Reforms UK data protection law, relaxing automated decision-making rules for non-special-category data with safeguards, and required government reports on copyright and AI after a parliamentary dispute over training data.",
    "official_url": "https://www.legislation.gov.uk/ukpga/2025/18/contents",
    "secondary_url": "https://www.legislation.gov.uk/ukpga/2025/18/enacted",
-   "notes": "Royal Assent date from background knowledge. Content of the statutory copyright-and-AI reports not verified."
+   "notes": "Royal Assent date from background knowledge. Content of the statutory copyright-and-AI reports not verified.",
+   "evidence": [
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2025/18/contents",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2025/18/enacted",
+     "field": "record",
+     "source_title": "Data (Use and Access) Act 2025 (as enacted)",
+     "publisher": "legislation.gov.uk (The National Archives)",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "GB",
@@ -3269,7 +3870,30 @@
    "summary": "Creates offences of making, adapting or supplying CSA image-generators and generators of purported intimate images, with corporate liability, and amends the Online Safety Act so ministers can regulate illegal AI-generated content and AI services.",
    "official_url": "https://www.legislation.gov.uk/ukpga/2026/20/section/72",
    "secondary_url": "https://www.legislation.gov.uk/ukpga/2026/20/introduction/enacted",
-   "notes": "Royal Assent 29 April 2026 per secondary source; chapter number and commencement dates not verified."
+   "notes": "Royal Assent 29 April 2026 per secondary source; chapter number and commencement dates not verified.",
+   "evidence": [
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2026/20/section/72",
+     "field": "record",
+     "source_title": "Crime and Policing Act 2026, section 72",
+     "publisher": "legislation.gov.uk (The National Archives)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.uk/government/publications/crime-and-policing-act-2026-factsheets/crime-and-policing-act-overarching-factsheet",
+     "field": "record",
+     "source_title": "Crime and Policing Act 2026: overarching factsheet",
+     "publisher": "Home Office (GOV.UK)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2026/20/introduction/enacted",
+     "field": "adopted_on",
+     "source_title": "Crime and Policing Act 2026 (introductory text, as enacted)",
+     "publisher": "legislation.gov.uk (The National Archives)",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "GB",
@@ -3292,7 +3916,75 @@
    "summary": "Announced in the King's Speech of 13 May 2026 as legislation to reduce the burden of unnecessary regulation through innovation. According to the government's briefing notes the Bill will create cross-economy sandboxing powers: legal powers to allow existing rules to be temporarily relaxed, under strict controls, to test new products and technologies in real-world settings, including cross-cutting AI sandboxes.",
    "official_url": "https://www.gov.uk/government/speeches/the-kings-speech-2026",
    "secondary_url": "https://assets.publishing.service.gov.uk/media/6a046665c0cc74b4523e4d3b/The_King_s_Speech_2026_-_background_briefing_notes.pdf",
-   "notes": "Introduction and text of the bill not verified; one weak source claims wider AI provisions."
+   "notes": "Introduction and text of the bill not verified; one weak source claims wider AI provisions.",
+   "hub": {
+    "status": "announced",
+    "announced_on": "2026-05-13"
+   },
+   "evidence": [
+    {
+     "url": "https://www.scl.org/kings-speech-2026-key-developments-in-digital-and-tech/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.gov.uk/government/speeches/the-kings-speech-2026",
+     "field": "record",
+     "source_title": "The King's Speech 2026 (13 May 2026)",
+     "publisher": "Prime Minister's Office, 10 Downing Street (gov.uk)",
+     "grade": "A"
+    },
+    {
+     "url": "https://assets.publishing.service.gov.uk/media/6a046665c0cc74b4523e4d3b/The_King_s_Speech_2026_-_background_briefing_notes.pdf",
+     "field": "summary",
+     "source_title": "The King's Speech 2026: background briefing notes",
+     "publisher": "Prime Minister's Office, 10 Downing Street (gov.uk)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.uk/government/speeches/the-kings-speech-2026",
+     "field": "title",
+     "claim": "bill named; purpose",
+     "quote": "to reduce the burden of unnecessary regulation through innovation [Regulating for Growth Bill]",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.uk/government/speeches/the-kings-speech-2026",
+     "field": "summary",
+     "claim": "date 13 May 2026",
+     "quote": "Delivered on: 13 May 2026",
+     "grade": "A"
+    },
+    {
+     "url": "https://assets.publishing.service.gov.uk/media/6a046665c0cc74b4523e4d3b/The_King_s_Speech_2026_-_background_briefing_notes.pdf",
+     "field": "summary",
+     "claim": "sandbox powers",
+     "quote": "the Bill will create cross-economy “sandboxing powers” so that businesses can test cutting-edge new products and technologies safely",
+     "grade": "A"
+    },
+    {
+     "url": "https://assets.publishing.service.gov.uk/media/6a046665c0cc74b4523e4d3b/The_King_s_Speech_2026_-_background_briefing_notes.pdf",
+     "field": "summary",
+     "claim": "temporary relaxation of rules",
+     "quote": "These sandboxing powers will be legal powers to allow existing rules to be temporarily relaxed, under strict controls, to test new products and technologies in real-world settings.",
+     "grade": "A"
+    },
+    {
+     "url": "https://assets.publishing.service.gov.uk/media/6a046665c0cc74b4523e4d3b/The_King_s_Speech_2026_-_background_briefing_notes.pdf",
+     "field": "summary",
+     "claim": "AI sandboxes",
+     "quote": "Exploring cross-cutting AI sandboxes, enabling responsible testing and adoption of AI-enabled products and services across multiple sectors",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.scl.org/kings-speech-2026-key-developments-in-digital-and-tech/",
+     "field": "record",
+     "claim": "secondary",
+     "quote": "AI still appears within the Regulating for Growth bill which sets out plans for a regulatory sandbox",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "GB",
@@ -3419,7 +4111,85 @@
    "summary": "Seven guidelines adopted by the Federal Council as a general frame of reference for the Federal Administration's handling of AI, including when drawing up sectoral AI strategies. They include putting people at the centre, transparency, accountability and safety.",
    "official_url": "https://www.bakom.admin.ch/en/ai-guidelines",
    "secondary_url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
-   "notes": ""
+   "notes": "",
+   "evidence": [
+    {
+     "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/switzerland",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.bakom.admin.ch/en/ai-guidelines",
+     "field": "record",
+     "source_title": "AI - Guidelines",
+     "publisher": "Federal Office of Communications OFCOM (Switzerland)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
+     "field": "original_title",
+     "source_title": "Leitlinien «Künstliche Intelligenz» für den Bund",
+     "publisher": "Der Bundesrat (Swiss Federal Council), on sbfi.admin.ch",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bakom.admin.ch/en/ai-guidelines",
+     "field": "adopted_on",
+     "claim": "title; adopted November 2020; seven",
+     "quote": "In November 2020, the Federal Council adopted the Guidelines on Artificial Intelligence for the Confederation . The seven guidelines in total provide the Federal Administration and the agencies entrusted with performing administrative tasks for the Confederation with a general frame of reference",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
+     "field": "title",
+     "claim": "German title",
+     "quote": "Leitlinien «Künstliche Intelligenz» für den Bund Orientierungsrahmen für den Umgang mit künstlicher Intelligenz in der Bundesverwaltung",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
+     "field": "summary",
+     "claim": "sectoral strategies",
+     "quote": "bei der Erarbeitung sektoraler KI-Strategien mit dem Ziel, Kohärenz in der KI-relevanten Politik des Bundes zu erreichen",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
+     "field": "summary",
+     "claim": "people at the centre",
+     "quote": "Leitlinie 1: Den Menschen in den Mittelpunkt stellen",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
+     "field": "summary",
+     "claim": "transparency",
+     "quote": "Leitlinie 3: Transparenz, Nachvollziehbarkeit und Erklärbarkeit",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
+     "field": "summary",
+     "claim": "accountability",
+     "quote": "Leitlinie 4: Verantwortlichkeit",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
+     "field": "summary",
+     "claim": "safety",
+     "quote": "Leitlinie 5: Sicherheit",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.sbfi.admin.ch/dam/de/sd-web/-uy97trD1VMc/Leitlinien%2520K%C3%BCnstliche%2520Intelligenz%2520-%2520DE%5B1%5D.pdf",
+     "field": "summary",
+     "claim": "seventh guideline",
+     "quote": "Leitlinie 7: Einbezug aller relevanten nationalen und internationalen Akteure",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "CH",
@@ -3522,7 +4292,51 @@
    "summary": "Action plan supporting the government's strategy of establishing a clear legal framework for AI, intended to protect fundamental rights and promote public trust. It also aims to promote innovation and technological development, in part by streamlining government operations, increasing productivity and developing digital healthcare services, and reflects Iceland's 2021 Strategy on Artificial Intelligence.",
    "official_url": "https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027",
    "secondary_url": "",
-   "notes": "Official URL not verified."
+   "notes": "Official URL not verified.",
+   "evidence": [
+    {
+     "url": "https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027",
+     "field": "record",
+     "source_title": "Iceland's AI Action Plan 2025-2027",
+     "publisher": "Government of Iceland",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027",
+     "field": "title",
+     "claim": "title",
+     "quote": "Iceland's AI Action Plan 2025-2027",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027",
+     "field": "summary",
+     "claim": "purpose",
+     "quote": "This Action Plan supports the government's stated strategy of establishing a clear legal framework for AI, which is intended to ensure the protection of fundamental rights and promote public trust in the technology.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027",
+     "field": "summary",
+     "claim": "aims",
+     "quote": "It also aims to promote innovation and technological development, in part by streamlining government operations, increasing productivity, and by developing digital healthcare services.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027",
+     "field": "summary",
+     "claim": "2021 strategy",
+     "quote": "The Action Plan also reflects Iceland's Strategy on Artificial Intelligence of 2021.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027",
+     "field": "summary",
+     "claim": "year 2025",
+     "quote": "2025-07-01T11:59:00",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "RU",
@@ -3551,7 +4365,11 @@
    "summary": "Framework law (13 articles) defining AI and regulatory principles; creates 'sovereign' and 'national' large foundation model categories with Russian data-centre localisation and state support; permits training on publicly available copyrighted works; platform tools for labelling AI content.",
    "official_url": "https://sozd.duma.gov.ru/bill/1271570-8",
    "secondary_url": "https://www.lidings.com/media/legalupdates/ai_new/",
-   "notes": "Official URL is the Duma bill page (not reachable from this session). One source gives 4 Aug 2026 as an entry-into-force date."
+   "notes": "Official URL is the Duma bill page (not reachable from this session). One source gives 4 Aug 2026 as an entry-into-force date.",
+   "hub": {
+    "announced_on": null,
+    "adopted_on": null
+   }
   },
   {
    "jurisdiction": "RU",
@@ -3652,7 +4470,30 @@
    "summary": "Strategic documents that define priority areas for AI development and establish the need to update the legal framework. The Ministry of Digital Transformation initiated and coordinates the Concept.",
    "official_url": "",
    "secondary_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/ukraine",
-   "notes": "Official URL not reachable from this session."
+   "notes": "Official URL not reachable from this session.",
+   "key": "2026-11/instrument/UA//concept-for-the-development-of-artificial-intelligence-in-ukraine-2020-2030-and-action-plan-2025-2026",
+   "evidence": [
+    {
+     "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/ukraine",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/ukraine",
+     "field": "title",
+     "claim": "title; content",
+     "quote": "The Concept for the Development of Artificial Intelligence in Ukraine and the action plan for its implementation define priority areas for AI development and establish the need to update the legal framework",
+     "grade": "E"
+    },
+    {
+     "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/ukraine",
+     "field": "summary",
+     "claim": "ministry",
+     "quote": "It initiated and coordinates the Concept for the Development of Artificial Intelligence in Ukraine",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "UA",
@@ -3677,7 +4518,19 @@
    "summary": "Two-stage 'bottom-up' approach: voluntary tools (guidance, codes of conduct, sandbox, impact assessment) first, then binding legislation aligned with the EU AI Act.",
    "official_url": "https://ai.thedigital.gov.ua/en/news/Artificial%20intelligence%20regulation%20in%20Ukraine:%20presenting%20the%20roadmap",
    "secondary_url": "",
-   "notes": ""
+   "notes": "",
+   "hub": {
+    "official_url": null
+   },
+   "evidence": [
+    {
+     "url": "https://ai.thedigital.gov.ua/en/news/Artificial%20intelligence%20regulation%20in%20Ukraine:%20presenting%20the%20roadmap",
+     "field": "record",
+     "source_title": "Artificial intelligence regulation in Ukraine: presenting the roadmap",
+     "publisher": "Ministry of Digital Transformation of Ukraine",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "UA",
@@ -3702,7 +4555,19 @@
    "summary": "Sets out the Ministry's regulatory vision and specifies the voluntary first-stage tools ahead of a law aligned with the EU AI Act.",
    "official_url": "https://www.kmu.gov.ua/en/news/rehuliuvannia-shtuchnoho-intelektu-v-ukraini-mintsyfry-prezentuie-bilu-knyhu",
    "secondary_url": "",
-   "notes": ""
+   "notes": "",
+   "hub": {
+    "official_url": null
+   },
+   "evidence": [
+    {
+     "url": "https://www.kmu.gov.ua/en/news/rehuliuvannia-shtuchnoho-intelektu-v-ukraini-mintsyfry-prezentuie-bilu-knyhu",
+     "field": "record",
+     "source_title": "Regulation of artificial intelligence in Ukraine: Ministry of Digital Transformation presents White Paper",
+     "publisher": "Government Portal of Ukraine (kmu.gov.ua)",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "RS",
@@ -3728,7 +4593,71 @@
    "summary": "Adopted by the Government of Serbia on 10 January 2025 on the proposal of the Ministry of Science, Technological Development and Innovation, continuing the strategy adopted in 2019. It focuses on advancing legislative frameworks, investing in education, fostering innovation and infrastructure, and expanding AI applications in the public sector.",
    "official_url": "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php",
    "secondary_url": "https://www.srbija.gov.rs/vest/en/241045/strategy-for-ai-development-until-2030-adopted.php",
-   "notes": "Official URL is the government page for the 2020-2025 strategy; the 2025-2030 text URL and exact adoption date were not verified."
+   "notes": "Official URL is the government page for the 2020-2025 strategy; the 2025-2030 text URL and exact adoption date were not verified.",
+   "evidence": [
+    {
+     "url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/serbia",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php",
+     "field": "record",
+     "source_title": "Serbia Adopts Strategy for the Development of Artificial Intelligence for the Period 2025–2030",
+     "publisher": "Government of the Republic of Serbia, National AI Platform (ai.gov.rs)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.srbija.gov.rs/vest/en/241045/strategy-for-ai-development-until-2030-adopted.php",
+     "field": "adopted_on",
+     "source_title": "Strategy for AI Development until 2030 adopted (Belgrade, 10 January 2025)",
+     "publisher": "Government of the Republic of Serbia",
+     "grade": "A"
+    },
+    {
+     "url": "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php",
+     "field": "adopted_on",
+     "claim": "title, adoption",
+     "quote": "the Government of the Republic of Serbia has adopted the Strategy for the Development of Artificial Intelligence for the period 2025–2030",
+     "grade": "A"
+    },
+    {
+     "url": "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php",
+     "field": "summary",
+     "claim": "date 10 January 2025",
+     "quote": "Serbia Adopts Strategy for the Development of Artificial Intelligence for the Period 2025–2030 10 January 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php",
+     "field": "summary",
+     "claim": "continues the earlier strategy",
+     "quote": "continuing the momentum initiated by the strategy adopted in 2019",
+     "grade": "A"
+    },
+    {
+     "url": "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php",
+     "field": "summary",
+     "claim": "focus",
+     "quote": "the updated plan focuses on advancing legislative frameworks, investing in education, fostering innovation and infrastructure, and expanding AI applications in the public sector",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.srbija.gov.rs/vest/en/241045/strategy-for-ai-development-until-2030-adopted.php",
+     "field": "summary",
+     "claim": "government session 10 January 2025",
+     "quote": "Strategy for AI Development until 2030 adopted Belgrade, 10 January 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php",
+     "field": "summary",
+     "claim": "proposed by the ministry",
+     "quote": "At the proposal of the Ministry of Science, Technological Development, and Innovation, the Government of the Republic of Serbia has adopted",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "RS",

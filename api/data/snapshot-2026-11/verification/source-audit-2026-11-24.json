@@ -471,15 +471,6 @@
    "repair_2026_11_24": "STILL-HELD after the source repair of 24 November 2026: not repaired in this pass: no source text names the instrument (best title match 0.25) (cited sources: aiverifyfoundation.sg: dead); no official source for the missing facts was located or readable by automated means. A person should add the official page."
   },
   {
-   "key": "2026-11/instrument/SV//law-for-the-promotion-of-artificial-intelligence-and-technologies-legislative-decree-234",
-   "target_type": "record",
-   "country": "SV",
-   "title": "Law for the Promotion of Artificial Intelligence and Technologies (Legislative Decree 234)",
-   "class": "UNSUPPORTED",
-   "reason": "not found in any credible source: number 234=234, adopted_on=2025-02-25",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (VERIFIED-AFTER-REPAIR); the seed row carries only the links the importer reads (one or two), which do not cover every fact, so a fresh import keeps it for an editor"
-  },
-  {
    "key": "2026-11/instrument/TH//etda-ai-governance-guidelines-ai-governance-guidelines-for-executives-generative-ai-governance-guideline-for-organizations",
    "target_type": "record",
    "country": "TH",
@@ -514,15 +505,6 @@
    "class": "UNSUPPORTED",
    "reason": "no source could be read (ai.taiwan.gov.tw: error ); nothing confirms the instrument",
    "repair_2026_11_24": "STILL-HELD after the source repair of 24 November 2026: not repaired in this pass: no source could be read (ai.taiwan.gov.tw: error ); nothing confirms the instrument (cited sources: ai.taiwan.gov.tw: error); no official source for the missing facts was located or readable by automated means. A person should add the official page."
-  },
-  {
-   "key": "2026-11/instrument/US/california/california-ai-transparency-act-sb-942-as-amended-by-ab-853",
-   "target_type": "record",
-   "country": "US",
-   "title": "California AI Transparency Act (SB 942, as amended by AB 853)",
-   "class": "UNSUPPORTED",
-   "reason": "not found in any credible source: number sb 942=sb 942, number ab 853=ab 853, adopted_on=2024-09-19 | summary items absent from all its sources: 853",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
   },
   {
    "key": "2026-11/instrument/US/california/generative-ai-training-data-transparency-act-ab-2013",
@@ -640,33 +622,6 @@
    "class": "UNSUPPORTED",
    "reason": "no source could be read (state.gov: blocked 405); nothing confirms the instrument",
    "repair_2026_11_24": "STILL-HELD after the source repair of 24 November 2026: state.gov and its 2021-2025 archive refuse automated access (403/405); no other official text of the Political Declaration could be read."
-  },
-  {
-   "key": "2026-11/international/reaim_call_to_action_2023",
-   "target_type": "record",
-   "country": "INT",
-   "title": "REAIM 2023 Call to Action (The Hague)",
-   "class": "DEAD-SOURCE",
-   "reason": "no source answers: https://www.government.nl/ministries/ministry-of-foreign-affairs/activities/reaim (dead 404)",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (VERIFIED-AFTER-REPAIR); the seed row carries only the links the importer reads (one or two), which do not cover every fact, so a fresh import keeps it for an editor"
-  },
-  {
-   "key": "2026-11/international/reaim_2026_a_coruna",
-   "target_type": "record",
-   "country": "INT",
-   "title": "REAIM 2026 summit outcome (A Coruna, Spain)",
-   "class": "NOT-CREDIBLE-SOURCE",
-   "reason": "only non-credible sources name the instrument: en.wikipedia.org (not_credible: tertiary encyclopedia edited by anyone; not a source for legal facts)",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (VERIFIED-AFTER-REPAIR); the seed row carries only the links the importer reads (one or two), which do not cover every fact, so a fresh import keeps it for an editor"
-  },
-  {
-   "key": "2026-11/international/santiago_declaration_2023",
-   "target_type": "record",
-   "country": "INT",
-   "title": "Santiago Declaration to Promote Ethical AI in Latin America and the Caribbean",
-   "class": "UNSUPPORTED",
-   "reason": "no source text names the instrument (best title match 0.29)",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
   },
   {
    "key": "2026-11/institution/BD/ict-division-ministry-of-posts-telecommunications-and-information-technology",
@@ -859,15 +814,6 @@
    "reason": "not found in any credible source: adopted_on=2025-08"
   },
   {
-   "key": "2026-11/instrument/KR//framework-act-on-the-development-of-artificial-intelligence-and-establishment-of-a-foundation-for-trust-ai-basic-act",
-   "target_type": "record",
-   "country": "KR",
-   "title": "Framework Act on the Development of Artificial Intelligence and Establishment of a Foundation for Trust (AI Basic Act)",
-   "class": "UNSUPPORTED",
-   "reason": "independent recheck of 24 November 2026: In-force date 22 January 2026 is stated only by a law firm (Cooley). The official law.go.kr page shows the current amended version instead, which the record does not mention.",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
-  },
-  {
    "key": "2026-11/instrument/MA//bill-proposing-a-national-agency-for-artificial-intelligence",
    "target_type": "record",
    "country": "MA",
@@ -886,7 +832,7 @@
    "repair_2026_11_24": "STILL-HELD after the second source repair of 24 November 2026: Binding Royal Decree resting on one newspaper article. The official publishers do not open to an automated reader: the Oman News Agency site (omannews.gov.om) fails the security-certificate check and the Ministry of Justice and Legal Affairs legislation page (mjla.gov.om) is served by script only. A person must open one of them (for example omannews.gov.om/topics/ar/85/show/466959 or the decree entry on mjla.gov.om) and confirm the decree number and date. Prepared correction: the private legal publisher decree.om gives the issue date as 30 April 2026."
   },
   {
-   "key": "2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act",
+   "key": "2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act-house-substitute-bill",
    "target_type": "record",
    "country": "PH",
    "title": "Artificial Intelligence Development and Regulation Act",
@@ -920,33 +866,6 @@
    "class": "UNSUPPORTED",
    "reason": "independent recheck of 24 November 2026: Duplicate of the next record (#192, same declaration), and its summary is not supported: the only source (Digital Policy Alert) does not mention Kigali, an Africa AI Fund, the Africa AI Council or Smart Africa.",
    "repair_2026_11_24": "STILL-HELD after the second source repair of 24 November 2026: Duplicate of the record \"Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)\" (same declaration, signed in Kigali on 4 April 2025). Held for an editor to merge the two records; the kept record now cites the declaration text and this record's source, so nothing is lost."
-  },
-  {
-   "key": "2026-11/international/africa_declaration_ai_2025",
-   "target_type": "record",
-   "country": "INT",
-   "title": "Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)",
-   "class": "UNSUPPORTED",
-   "reason": "independent recheck of 24 November 2026: \"Africa AI Fund\" and \"talent, data, compute\" priorities are not in the readable text (news teaser and a centre home page). Same declaration as #191.",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
-  },
-  {
-   "key": "2026-11/international/china_global_ai_governance_action_plan",
-   "target_type": "record",
-   "country": "INT",
-   "title": "China's Global AI Governance Initiative (2023), Shanghai Declaration (2024) and Global AI Governance Action Plan (2025)",
-   "class": "UNSUPPORTED",
-   "reason": "independent recheck of 24 November 2026: One record for three instruments, but the source covers only the 2025 Action Plan. The 2023 Initiative and the 2024 Shanghai Declaration are not in it; the date 26 July 2025 applies to the Action Plan only.",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
-  },
-  {
-   "key": "2026-11/international/global_digital_compact",
-   "target_type": "record",
-   "country": "INT",
-   "title": "Global Digital Compact (annex to the Pact for the Future, A/RES/79/1)",
-   "class": "UNSUPPORTED",
-   "reason": "independent recheck of 24 November 2026: The document number \"A/RES/79/1\" and \"Pact for the Future\" are not on the cited page. I found a UN page that states them.",
-   "repair_2026_11_24": "repaired and returned to publication in the database copy (second source repair, 24 November 2026); the seed row carries only the links the importer reads (one or two), which do not cover every quoted fact, so a fresh import keeps it for an editor"
   }
  ],
  "url_fixes": [
@@ -976,5 +895,6 @@
   }
  ],
  "repair": "Source repair of 24 November 2026 (reports/SOURCE-REPAIR-LAW-2026-11-24.md): rows repaired against official sources were removed from this list; every remaining row carries \"repair_2026_11_24\" saying why it is still held.",
- "repair_2": "Second source repair of 24 November 2026 (reports/SOURCE-REPAIR-2-LAW-2026-11-24.md), after the independent recheck: 5 rows returned to this list as STILL-HELD (no official source that could be opened, or a duplicate); rows whose seed links cannot carry every quoted fact are kept for an editor."
+ "repair_2": "Second source repair of 24 November 2026 (reports/SOURCE-REPAIR-2-LAW-2026-11-24.md), after the independent recheck: 5 rows returned to this list as STILL-HELD (no official source that could be opened, or a duplicate); rows whose seed links cannot carry every quoted fact are kept for an editor.",
+ "seed_evidence": "Seed format extension of 24 November 2026: every repaired row carries all its sources and quoted passages (\"evidence\"), its Hub values (\"hub\") and, where a title was corrected, its original key (\"key\"); institutions carry theirs under \"institution_details\" of their jurisdiction row (api/src/intel/snapshot.ts). The rows that were kept here only because the seed could carry one or two links were released; the list now holds exactly the items held in the audited database copy (scratchpad/audit-law-pg)."
 }

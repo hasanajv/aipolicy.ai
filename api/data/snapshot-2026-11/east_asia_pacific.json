@@ -262,7 +262,34 @@
      "date": "2026-09"
     }
    ],
-   "notes": "Baseline check via search summaries only. Whether the transparency-law amendments are in force was not verified (single source), so approach kept at strategy_only and ai_binding_law at no; f_public_sector_ai_rules coded partial on that basis. Data protection law from memory (in force May 2022)."
+   "notes": "Baseline check via search summaries only. Whether the transparency-law amendments are in force was not verified (single source), so approach kept at strategy_only and ai_binding_law at no; f_public_sector_ai_rules coded partial on that basis. Data protection law from memory (in force May 2022).",
+   "institution_details": {
+    "Ministry of Digital Development, Innovation and Communications": {
+     "evidence": [
+      {
+       "url": "https://www.undp.org/mongolia/press-releases/ministry-digital-development-innovation-and-communications-and-undp-partner-advance-mongolias-artificial-intelligence",
+       "field": "name",
+       "source_title": "Ministry and UNDP partner to advance Mongolia's AI",
+       "publisher": "UNDP Mongolia",
+       "published_on": "2025"
+      },
+      {
+       "url": "https://cabinet.gov.mn/en/?p=10843",
+       "field": "name",
+       "source_title": "Cabinet news on the National AI and Big Data Strategy",
+       "publisher": "Government of Mongolia",
+       "published_on": "2025"
+      },
+      {
+       "url": "https://www.pwc.com/mn/en/tax_alerts/pdf/2026/legal_alert_en_08_2026.pdf",
+       "field": "name",
+       "source_title": "Legal Alert 08/2026",
+       "publisher": "PwC Mongolia",
+       "published_on": "2026-09"
+      }
+     ]
+    }
+   }
   },
   {
    "code": "KP",
@@ -706,7 +733,35 @@
      "date": "2026"
     }
    ],
-   "notes": "Adoption status not verified. Lead body and data protection law from memory."
+   "notes": "Adoption status not verified. Lead body and data protection law from memory.",
+   "institution_details": {
+    "Ministry of Technology and Communications": {
+     "website": "https://mtc.gov.la/",
+     "evidence": [
+      {
+       "url": "https://data.laos.opendevelopmentmekong.net/lo/library_record/draft-national-artificial-intelligence-strategy-2025-2030-version-5",
+       "field": "name",
+       "source_title": "Draft National Artificial Intelligence Strategy 2025-2030 (version 5)",
+       "publisher": "Open Development Laos",
+       "published_on": "2025"
+      },
+      {
+       "url": "https://fulcrum.sg/what-is-shaping-artificial-intelligence-ai-governance-policies-in-southeast-asia/",
+       "field": "name",
+       "source_title": "What is Shaping Artificial Intelligence (AI) Governance Policies in Southeast Asia?",
+       "publisher": "ISEAS - Yusof Ishak Institute (Fulcrum)",
+       "published_on": "2026"
+      },
+      {
+       "url": "https://mtc.gov.la/",
+       "field": "name",
+       "source_title": "Ministry of Technology and Communications",
+       "publisher": "Lao PDR",
+       "grade": "A"
+      }
+     ]
+    }
+   }
   },
   {
    "code": "MM",
@@ -1663,7 +1718,22 @@
    "summary": "First AI-specific provision in a national law: the state supports basic AI research, key technologies such as algorithms, and training-data and computing infrastructure, while improving ethics norms and strengthening risk monitoring and safety supervision. The amendment also raises penalties under the Cybersecurity Law.",
    "official_url": "https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm",
    "secondary_url": "https://www.loc.gov/item/global-legal-monitor/2026-01-08/china-amended-cybersecurity-law-takes-effect/",
-   "notes": "[V:search] Adoption and in-force dates confirmed by several sources; translations of Art. 20 differ in wording; it creates no new specific technical duties according to law-firm analyses."
+   "notes": "[V:search] Adoption and in-force dates confirmed by several sources; translations of Art. 20 differ in wording; it creates no new specific technical duties according to law-firm analyses.",
+   "evidence": [
+    {
+     "url": "https://www.loc.gov/item/global-legal-monitor/2026-01-08/china-amended-cybersecurity-law-takes-effect/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm",
+     "field": "record",
+     "source_title": "全国人民代表大会常务委员会关于修改《中华人民共和国网络安全法》的决定",
+     "publisher": "Cyberspace Administration of China (Xinhua text)",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "CN",
@@ -1690,7 +1760,85 @@
    "summary": "Rules for services that use AI to simulate human personality and offer the public sustained emotional interaction. Providers may not offer minors virtual relatives, virtual partners or other virtual intimate-relationship services, and need a parent's or guardian's consent to serve children under 14. They must not aim at inducing addiction or dependence, must remind users after every two hours of continuous use, and must give older users guidance and risk warnings. Penalties include warnings, suspension of services and fines. Customer service, knowledge Q&A, work-assistant, education and research services without sustained emotional interaction are excluded.",
    "official_url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
    "secondary_url": "https://www.lw.com/en/insights/china-introduces-rules-for-ai-companion-and-emotional-interaction-services",
-   "notes": "[V:search] One source attributes the final rule to NDRC, MIIT, MPS and SAMR rather than CAC plus four; official text not opened. Chinese title from memory of the draft."
+   "notes": "[V:search] One source attributes the final rule to NDRC, MIIT, MPS and SAMR rather than CAC plus four; official text not opened. Chinese title from memory of the draft.",
+   "evidence": [
+    {
+     "url": "https://www.lw.com/en/insights/china-introduces-rules-for-ai-companion-and-emotional-interaction-services",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "record",
+     "source_title": "人工智能拟人化互动服务管理暂行办法 (Order No. 21), State Council Gazette 2026 No. 17",
+     "publisher": "State Council of the People's Republic of China (gov.cn)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "title",
+     "claim": "title, issuing bodies, order number",
+     "quote": "国家市场监督管理总局令(第21号) 人工智能拟人化互动服务管理暂行办法",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "in_force_on",
+     "claim": "adopted 10 April 2026; in force 15 July 2026",
+     "quote": "2026年4月10日国家网信办、国家发展改革委、工业和信息化部、公安部、市场监管总局令第21号公布 自2026年7月15日起施行",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "summary",
+     "claim": "scope: sustained emotional interaction simulating human personality",
+     "quote": "向中华人民共和国境内公众提供模拟自然人人格特征、思维模式和沟通风格的持续性的情感互动服务(以下简称拟人化互动服务),适用本办法",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "summary",
+     "claim": "exclusions",
+     "quote": "提供智能客服、知识问答、工作助手、学习教育、科学研究等服务,不涉及持续性的情感互动的,不适用本办法",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "summary",
+     "claim": "minors: no virtual intimate relationships; consent under 14",
+     "quote": "拟人化互动服务提供者不得向未成年人提供虚拟亲属、虚拟伴侣等虚拟亲密关系的服务;向不满十四周岁未成年人提供其他拟人化互动服务的,应当取得未成年人的父母或者其他监护人的同意",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "summary",
+     "claim": "no addiction/dependence as a service goal",
+     "quote": "不得将替代社会交往、控制用户心理、诱导沉迷依赖等作为服务目标",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "summary",
+     "claim": "two-hour reminder",
+     "quote": "对用户连续使用拟人化互动服务每超过2个小时的,应当以对话或者弹窗等方式提醒用户注意使用",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "summary",
+     "claim": "older users",
+     "quote": "拟人化互动服务提供者向老年人提供服务的,应当加强对老年人健康使用服务的指导,以显著方式提示安全风险",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+     "field": "summary",
+     "claim": "penalties",
+     "quote": "予以警告、通报批评,责令限期改正,可以要求其采取暂停用户账号注册或者其他相关服务等措施;拒不改正或者情节严重的,责令停止提供相关服务,可以并处一万元以上十万元以下罚款",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "CN",
@@ -1739,7 +1887,22 @@
    "summary": "Sets conditions for processing facial information: necessity, separate consent, alternatives to face verification, impact assessments, bans on use in private spaces such as hotel rooms, and filing with cyberspace authorities once 100,000 individuals' facial data are stored.",
    "official_url": "https://www.cac.gov.cn/2025-03/21/c_1744174262156096.htm",
    "secondary_url": "",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Official URL from memory; details not re-verified."
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Official URL from memory; details not re-verified.",
+   "evidence": [
+    {
+     "url": "https://www.cac.gov.cn/2025-03/21/c_1744174262156096.htm",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.cac.gov.cn/2025-03/21/c_1744174262156096.htm",
+     "field": "summary",
+     "claim": "Art. 15: filing within 30 working days once facial information of 100,000 (10万) people is stored",
+     "quote": "第十五条 个人信息处理者应当在应用人脸识别技术处理的人脸信息存储数量达到10万人之日起30个工作日内向所在地省级以上网信部门履行备案手续。",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "CN",
@@ -1764,7 +1927,16 @@
    "summary": "Requires institutions doing sensitive research, including certain AI work such as algorithm models with public-opinion mobilisation capacity and highly autonomous decision systems, to set up ethics committees and undergo expert re-review.",
    "official_url": "https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm",
    "secondary_url": "",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). A separate draft of AI-specific ethics management measures (MIIT and others, Aug 2025) was consulted on; whether it was finalised by Nov 2026 could not be verified."
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). A separate draft of AI-specific ethics management measures (MIIT and others, Aug 2025) was consulted on; whether it was finalised by Nov 2026 could not be verified.",
+   "evidence": [
+    {
+     "url": "https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm",
+     "field": "record",
+     "source_title": "关于印发《科技伦理审查办法(试行)》的通知 (国科发监〔2023〕167号)",
+     "publisher": "中国政府网 (gov.cn)",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "CN",
@@ -1920,7 +2092,85 @@
    "summary": "Practical guide for technology developers, service providers and service users of generative AI in Hong Kong, covering among other things personal data privacy, intellectual property, crime prevention, and reliability and trustworthiness. Released by the Digital Policy Office on 15 April 2025; current text is Version 1.1 of December 2025.",
    "official_url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
    "secondary_url": "https://www.info.gov.hk/gia/general/202504/15/P2025041500227.htm",
-   "notes": "[V:search] Hong Kong government reiterated in early 2026 that it will regulate AI mainly through existing regimes. Official URL from memory (DPO AI page)."
+   "notes": "[V:search] Hong Kong government reiterated in early 2026 that it will regulate AI mainly through existing regimes. Official URL from memory (DPO AI page).",
+   "evidence": [
+    {
+     "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
+     "field": "record",
+     "source_title": "Hong Kong Generative Artificial Intelligence Technical and Application Guideline (Version 1.1, December 2025)",
+     "publisher": "Digital Policy Office, Government of the Hong Kong SAR",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.info.gov.hk/gia/general/202504/15/P2025041500227.htm",
+     "field": "adopted_on",
+     "source_title": "Digital Policy Office releases Hong Kong Generative Artificial Intelligence Technical and Application Guideline",
+     "publisher": "Government of the Hong Kong SAR (press release)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
+     "field": "title",
+     "claim": "title and version",
+     "quote": "Hong Kong Generative Artificial Intelligence Technical and Application Guideline Version: 1.1 December 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
+     "field": "summary",
+     "claim": "audience",
+     "quote": "This Guideline documents the technical background and governance principles of generative AI, and provides a practical guide to Technology Developers, Service Providers and Service Users.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
+     "field": "summary",
+     "claim": "personal data privacy",
+     "quote": "2.2.1 Personal Data Privacy The rapid growth of generative AI presents unprecedented challenges to personal data privacy protection.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
+     "field": "summary",
+     "claim": "intellectual property",
+     "quote": "2.2.2 Intellectual Property The intellectual property system of each place",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
+     "field": "summary",
+     "claim": "crime prevention",
+     "quote": "2.2.3 Crime Prevention The evolution of generative AI presents both opportunities and",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf",
+     "field": "summary",
+     "claim": "reliability and trustworthiness",
+     "quote": "2.2.4 Reliability and Trustworthiness The credibility of generative AI refers to its ability",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.info.gov.hk/gia/general/202504/15/P2025041500227.htm",
+     "field": "adopted_on",
+     "claim": "released 15 April 2025",
+     "quote": "The Digital Policy Office (DPO) released today (April 15) the Hong Kong Generative Artificial Intelligence Technical and Application Guideline (the Guideline).",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.info.gov.hk/gia/general/202504/15/P2025041500227.htm",
+     "field": "summary",
+     "claim": "year",
+     "quote": "Ends/Tuesday, April 15, 2025",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "CN",
@@ -2107,7 +2357,98 @@
    "summary": "Law combining promotion of the AI industry with duties for operators of high-impact and generative AI: advance notice to users, labelling of AI-generated content, impact assessments for high-impact AI, safety obligations for high-performance systems above a compute threshold, and a domestic representative for certain foreign operators. Fines up to KRW 30 million. In force since 22 January 2026; amended by Act No. 21311 of 20 January 2026 (amended version in force from 21 July 2026).",
    "official_url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법",
    "secondary_url": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
-   "notes": "[V:search] in-force date, grace period and fine cap; passage and promulgation dates from memory."
+   "notes": "[V:search] in-force date, grace period and fine cap; passage and promulgation dates from memory.",
+   "evidence": [
+    {
+     "url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148958380",
+     "field": "in_force_on",
+     "source_title": "'인공지능기본법' 22일 시행 (정책뉴스, 2026.01.21)",
+     "publisher": "Ministry of Science and ICT, via Korea Policy Briefing (korea.kr)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법",
+     "field": "title",
+     "claim": "title; current amended version",
+     "quote": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 [시행 2026. 7. 21.] [법률 제21311호, 2026. 1. 20., 일부개정]",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148958380",
+     "field": "in_force_on",
+     "claim": "in force 22 January 2026 (official)",
+     "quote": "과학기술정보통신부는 '인공지능 발전과 신뢰 기반 조성 등에 관한 기본법(인공지능기본법)'이 22일부터 시행된다고 전했다.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148958380",
+     "field": "in_force_on",
+     "claim": "year and month of commencement (official)",
+     "quote": "올해 1월 20일 국무회의 의결을 거쳐 1월 22일부터 인공지능기본법이 시행된다",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148958380",
+     "field": "summary",
+     "claim": "date of the official notice",
+     "quote": "2026.01.21 과학기술정보통신부",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
+     "field": "in_force_on",
+     "claim": "in force 22 January 2026 (secondary)",
+     "quote": "took effect on January 22, 2026",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
+     "field": "summary",
+     "claim": "notice and labelling (secondary)",
+     "quote": "required to notify users in advance if their product or service is developed using AI. Operators of generative AI must also include a label that informs whether content has been produced by generative AI.",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
+     "field": "summary",
+     "claim": "impact assessments (secondary)",
+     "quote": "High-impact AI operators must also make efforts to assess their AI’s impact on fundamental rights (“impact assessments”)",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
+     "field": "summary",
+     "claim": "high-performance AI, compute threshold (secondary)",
+     "quote": "those systems that exceed a certain compute threshold (see more below) – are subject to additional safety obligations",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
+     "field": "summary",
+     "claim": "fines; domestic representative (secondary)",
+     "quote": "Fines of up to 30 million KRW (about US$21,000) for: Failing to notify users about the use of AI. Failing to appoint a domestic representative.",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148958380",
+     "field": "summary",
+     "claim": "industry promotion and safety/trust basis (official)",
+     "quote": "인공지능 산업 활성화와 인프라 조성, 인공지능 혁신을 뒷받침하는 안전신뢰 기반에 관한 내용을 담고 있다",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "KR",
@@ -2237,7 +2578,87 @@
    "summary": "Framework law passed by the Legislative Yuan on 23 December 2025 and promulgated on 14 January 2026. It sets principles for the government's promotion of AI research and applications, names the National Science and Technology Council as central competent authority, requires the Executive Yuan to set up a national AI strategy committee convened by the Premier, and tasks the Ministry of Digital Affairs with promoting an AI risk classification framework for sector regulators.",
    "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
    "secondary_url": "https://moda.gov.tw/en/press/press-releases/18316",
-   "notes": "[V:search] Official URL is a MODA press release, not the statute text."
+   "notes": "[V:search] Official URL is a MODA press release, not the statute text.",
+   "hub": {
+    "published_on": "2026-01-14"
+   },
+   "evidence": [
+    {
+     "url": "https://moda.gov.tw/en/press/press-releases/18316",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bakermckenzie.com/en/insight/publications/2026/01/taiwan-ai-basic-act",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+     "field": "record",
+     "source_title": "人工智慧基本法 (全國法規資料庫)",
+     "publisher": "Ministry of Justice, Laws and Regulations Database of the Republic of China (Taiwan)",
+     "grade": "A"
+    },
+    {
+     "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+     "field": "published_on",
+     "claim": "Chinese title; promulgated 14 January 2026",
+     "quote": "法規名稱: 人工智慧基本法 EN 公布日期: 民國 115 年 01 月 14 日",
+     "grade": "A"
+    },
+    {
+     "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+     "field": "in_force_on",
+     "claim": "in force on promulgation",
+     "quote": "第 20 條 本法自公布之日起施行。",
+     "grade": "A"
+    },
+    {
+     "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+     "field": "summary",
+     "claim": "principles",
+     "quote": "並遵循下列原則",
+     "grade": "A"
+    },
+    {
+     "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+     "field": "summary",
+     "claim": "central competent authority",
+     "quote": "本法所稱主管機關:在中央為國家科學及技術委員會",
+     "grade": "A"
+    },
+    {
+     "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+     "field": "summary",
+     "claim": "committee convened by the Premier",
+     "quote": "行政院應成立國家人工智慧戰略特別委員會,由行政院院長召集",
+     "grade": "A"
+    },
+    {
+     "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+     "field": "summary",
+     "claim": "risk classification framework (MODA)",
+     "quote": "數位發展部應參考國際標準或規範,推動與國際介接之人工智慧風險分類框架",
+     "grade": "A"
+    },
+    {
+     "url": "https://moda.gov.tw/en/press/press-releases/18316",
+     "field": "adopted_on",
+     "claim": "passed 23 December 2025",
+     "quote": "The Legislative Yuan passed the Artificial Intelligence Fundamental Act on December 23, 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.bakermckenzie.com/en/insight/publications/2026/01/taiwan-ai-basic-act",
+     "field": "record",
+     "claim": "secondary: English title",
+     "quote": "Taiwan's Legislative Yuan passed the Artificial Intelligence Basic Act",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "TW",
@@ -2315,7 +2736,21 @@
    "summary": "Mongolia's first national AI and big data strategy, with 66 government-led projects over five years; ministers were instructed to reflect it in the 2026-2030 Five-Year Development Plan.",
    "official_url": "https://cabinet.gov.mn/en/10843.html",
    "secondary_url": "https://www.undp.org/mongolia/press-releases/ministry-digital-development-innovation-and-communications-and-undp-partner-advance-mongolias-artificial-intelligence",
-   "notes": "[V:search] Exact adoption date and approving body not verified."
+   "notes": "[V:search] Exact adoption date and approving body not verified.",
+   "evidence": [
+    {
+     "url": "https://cabinet.gov.mn/en/?p=10843",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.undp.org/mongolia/press-releases/ministry-digital-development-innovation-and-communications-and-undp-partner-advance-mongolias-artificial-intelligence",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "SG",
@@ -2341,7 +2776,25 @@
    "summary": "Voluntary guidance for private-sector organisations deploying AI: internal governance, level of human involvement in AI-augmented decisions, operations management and stakeholder communication.",
    "official_url": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf",
    "secondary_url": "",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). ",
+   "hub": {
+    "official_url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework"
+   },
+   "evidence": [
+    {
+     "url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf",
+     "field": "record",
+     "source_title": "Model Artificial Intelligence Governance Framework, Second Edition (PDF)",
+     "publisher": "PDPC and IMDA Singapore",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "SG",
@@ -2421,7 +2874,26 @@
    "summary": "Updated national strategy ('AI for the Public Good, for Singapore and the World') with 15 actions on industry, government, research, talent, compute, data and a trusted environment; replaces the 2019 strategy.",
    "official_url": "https://file.go.gov.sg/nais2023.pdf",
    "secondary_url": "https://www.smartnation.gov.sg/initiatives/national-ai-strategy/",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). ",
+   "hub": {
+    "official_url": "https://www.smartnation.gov.sg/initiatives/national-ai-strategy/"
+   },
+   "evidence": [
+    {
+     "url": "https://file.go.gov.sg/nais2023.pdf",
+     "field": "record",
+     "source_title": "National AI Strategy 2.0 (PDF)",
+     "publisher": "Smart Nation Singapore",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.smartnation.gov.sg/initiatives/national-ai-strategy/",
+     "field": "record",
+     "source_title": "National AI Strategy",
+     "publisher": "Smart Nation Singapore",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "SG",
@@ -2445,7 +2917,86 @@
    "summary": "Bans publishing digitally generated or manipulated content that realistically depicts an election candidate saying or doing something they did not, from the writ of election to the close of polling; the Returning Officer may issue corrective directions.",
    "official_url": "https://sso.agc.gov.sg/Acts-Supp/34-2024/Published/20241121?DocDate=20241121",
    "secondary_url": "https://www.mddi.gov.sg/newsroom/new-legal-measures-uphold-integrity-online-advertising-elections/",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL is the Elections Department home page; statute URL not verified."
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). URL is the Elections Department home page; statute URL not verified.",
+   "evidence": [
+    {
+     "url": "https://www.mddi.gov.sg/newsroom/new-legal-measures-uphold-integrity-online-advertising-elections/",
+     "field": "record",
+     "source_title": "New Legal Measures to Uphold Integrity of Online Advertising During Elections",
+     "publisher": "Ministry of Digital Development and Information",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.mddi.gov.sg/newsroom/closing-speech-by-minister-josephine-teo-at-the-second-reading-of-the-eliona-bill/",
+     "field": "adopted_on",
+     "source_title": "Closing speech at the Second Reading of the ELIONA Bill, 15 October 2024",
+     "publisher": "Ministry of Digital Development and Information",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.eld.gov.sg/gazettes/2025/Elections%20(Integrity%20of%20Online%20Advertising)%20(Amendment)%20Act%202024%20(Commencement)%20Notification%202025.pdf",
+     "field": "in_force_on",
+     "source_title": "Elections (Integrity of Online Advertising) (Amendment) Act 2024 (Commencement) Notification 2025",
+     "publisher": "Elections Department Singapore (Government Gazette)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sso.agc.gov.sg/Acts-Supp/34-2024/Published/20241121?DocDate=20241121",
+     "field": "adopted_on",
+     "source_title": "Elections (Integrity of Online Advertising) (Amendment) Act 2024 (No. 34 of 2024)",
+     "publisher": "Singapore Statutes Online (Attorney-General's Chambers)",
+     "grade": "A"
+    },
+    {
+     "url": "https://sso.agc.gov.sg/Acts-Supp/34-2024/Published/20241121?DocDate=20241121",
+     "field": "adopted_on",
+     "claim": "title; passed 15 October 2024",
+     "quote": "The following Act was passed by Parliament on 15 October 2024 and assented to by the President on 8 November 2024:— Elections (Integrity of Online Advertising) (Amendment) Act 2024",
+     "grade": "A"
+    },
+    {
+     "url": "https://sso.agc.gov.sg/Acts-Supp/34-2024/Published/20241121?DocDate=20241121",
+     "field": "in_force_on",
+     "claim": "in force 22 January 2025",
+     "quote": "ommencement: 22 January 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://sso.agc.gov.sg/Acts-Supp/34-2024/Published/20241121?DocDate=20241121",
+     "field": "summary",
+     "claim": "object of the Act",
+     "quote": "to prohibit the publication of online election advertising containing certain digitally generated or manipulated content about candidates",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.eld.gov.sg/gazettes/2025/Elections%20(Integrity%20of%20Online%20Advertising)%20(Amendment)%20Act%202024%20(Commencement)%20Notification%202025.pdf",
+     "field": "record",
+     "claim": "secondary: commencement notification",
+     "quote": "The Elections (Integrity of Online Advertising) (Amendment) Act 2024 comes into operation on 22 January 2025.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.mddi.gov.sg/newsroom/new-legal-measures-uphold-integrity-online-advertising-elections/",
+     "field": "summary",
+     "claim": "prohibition; period",
+     "quote": "From the issuance of the Writ to the close of polling on Polling Day, the Bill proposes to prohibit the publication of digitally generated or manipulated",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.mddi.gov.sg/newsroom/new-legal-measures-uphold-integrity-online-advertising-elections/",
+     "field": "summary",
+     "claim": "realistic depiction of a candidate",
+     "quote": "that realistically depicts a candidate saying or doing something that he or she did not",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.mddi.gov.sg/newsroom/new-legal-measures-uphold-integrity-online-advertising-elections/",
+     "field": "summary",
+     "claim": "corrective directions",
+     "quote": "The Returning Officer (RO) can issue corrective directions",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "SG",
@@ -2520,7 +3071,16 @@
    "summary": "Explains how the PDPA applies when organisations use personal data to develop, test and deploy AI systems, including reliance on the business improvement and research exceptions and notification of users.",
    "official_url": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/advisory-guidelines/advisory-guidelines-on-the-use-of-personal-data-in-ai-recommendation-and-decision-systems.pdf",
    "secondary_url": "",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). ",
+   "evidence": [
+    {
+     "url": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/advisory-guidelines/advisory-guidelines-on-the-use-of-personal-data-in-ai-recommendation-and-decision-systems.pdf",
+     "field": "record",
+     "source_title": "Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems (PDF)",
+     "publisher": "Personal Data Protection Commission Singapore",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "SG",
@@ -2545,7 +3105,22 @@
    "summary": "Voluntary AI governance testing framework and open-source software toolkit for companies to assess AI systems against internationally recognised principles; extended to generative AI through Project Moonshot and assurance pilots.",
    "official_url": "https://aiverifyfoundation.sg/",
    "secondary_url": "https://www.mddi.gov.sg/newsroom/sg-launches-first-ai-testing-framework-and-toolkit/",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). ",
+   "evidence": [
+    {
+     "url": "https://aiverifyfoundation.sg/",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.mddi.gov.sg/newsroom/sg-launches-first-ai-testing-framework-and-toolkit/",
+     "field": "adopted_on",
+     "source_title": "Singapore launches world's first AI testing framework and toolkit to promote transparency",
+     "publisher": "Ministry of Digital Development and Information",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "SG",
@@ -2653,7 +3228,11 @@
    "summary": "Industry law for digital technology, semiconductors and digital assets; its AI chapter introduced principles, risk classification and labelling, which were then developed and largely superseded by the standalone 2025 AI Law.",
    "official_url": "",
    "secondary_url": "https://blogs.duanemorris.com/vietnam/2026/03/03/vietnam-the-first-law-on-artificial-intelligence-what-you-must-know/",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Relationship to the AI Law (repeal of the AI chapter) not re-verified; secondary URL is the general AI Law explainer."
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Relationship to the AI Law (repeal of the AI chapter) not re-verified; secondary URL is the general AI Law explainer.",
+   "hub": {
+    "adopted_on": null,
+    "in_force_on": null
+   }
   },
   {
    "jurisdiction": "VN",
@@ -2733,7 +3312,22 @@
    "summary": "Non-binding ethical guidance for businesses and electronic system operators doing AI-based programming: inclusivity, humanity, security, accessibility, transparency, credibility, accountability, data protection and sustainability.",
    "official_url": "https://jdih.komdigi.go.id/produk_hukum/view/id/883/t/surat+edaran+menteri+komunikasi+dan+informatika+nomor+9+tahun+2023",
    "secondary_url": "",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Official URL from memory; not opened."
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Official URL from memory; not opened.",
+   "evidence": [
+    {
+     "url": "https://jdih.komdigi.go.id/produk_hukum/view/id/883/t/surat+edaran+menteri+komunikasi+dan+informatika+nomor+9+tahun+2023",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://jdih.komdigi.go.id/produk_hukum/view/id/883/t/surat+edaran+menteri+komunikasi+dan+informatika+nomor+9+tahun+2023",
+     "field": "status",
+     "claim": "date of enactment and of promulgation 19 December 2023 (official legal database of the ministry); the checker vocabulary has no Indonesian word for \"enacted\"",
+     "quote": "Nomor 9 Tahun 2023 ... Tanggal Penetapan 19-12-2023 Tanggal Pengundangan 19-12-2023 Tempat Penetapan Jakarta",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "ID",
@@ -2812,7 +3406,68 @@
    "summary": "Proposed bill being prepared by the Ministry of Digital through the National AI Office. According to the ministry it would be Malaysia's first cross-sector (horizontal) legal framework dedicated to AI governance, using a risk-based approach that allocates governance responsibilities by role and level of control, and would not directly regulate AI outputs. Engagement sessions and a public consultation began in July 2026; the minister said in September 2026 that the bill is expected to be tabled in Parliament by the first quarter of 2027 at the latest.",
    "official_url": "https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)",
    "secondary_url": "https://www.thestar.com.my/news/nation/2026/09/10/ai-governance-bill-expected-to-be-tabled-in-parliament-by-q1-2027-at-the-latest-says-gobind",
-   "notes": "[V:search] Tabled version may differ from the July consultation draft."
+   "notes": "[V:search] Tabled version may differ from the July consultation draft.",
+   "hub": {
+    "status": "announced",
+    "announced_on": "2026-07-10"
+   },
+   "evidence": [
+    {
+     "url": "https://www.thestar.com.my/news/nation/2026/09/10/ai-governance-bill-expected-to-be-tabled-in-parliament-by-q1-2027-at-the-latest-says-gobind",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)",
+     "field": "record",
+     "source_title": "Siaran Media: Kementerian Digital Mulakan Libat Urus Cadangan Rang Undang-Undang Tadbir Urus Kecerdasan Buatan (AI), 10 Julai 2026",
+     "publisher": "Kementerian Digital Malaysia (Ministry of Digital)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)",
+     "field": "summary",
+     "claim": "proposed bill; ministry; National AI Office; date",
+     "quote": "PUTRAJAYA, 10 Julai 2026 – Kementerian Digital melalui Pejabat AI Kebangsaan (NAIO), memulakan sesi libat urus sepanjang Julai 2026 bagi memperincikan cadangan Rang Undang-Undang (RUU) Tadbir Urus Kecerdasan Buatan (AI).",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)",
+     "field": "summary",
+     "claim": "first horizontal framework",
+     "quote": "RUU ini bakal menjadi kerangka perundangan merentas sektor (horizontal legal framework) pertama di Malaysia yang khusus untuk tadbir urus AI.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)",
+     "field": "summary",
+     "claim": "risk-based",
+     "quote": "Kerangka ini menggunakan pendekatan berasaskan risiko dengan mengambil kira ancaman AI yang boleh muncul pada mana-mana peringkat dalam kitar hayat sistemnya. Oleh itu, tanggungjawab tadbir urus akan diagihkan mengikut peranan dan tahap kawalan pihak yang terlibat.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)",
+     "field": "summary",
+     "claim": "no direct regulation of outputs",
+     "quote": "Menteri Digital, YB Gobind Singh Deo menegaskan bahawa ia tidak akan mengawal selia output AI secara langsung",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)",
+     "field": "status",
+     "claim": "public consultation from 10 July 2026",
+     "quote": "bermula pada 10 Julai 2026",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.thestar.com.my/news/nation/2026/09/10/ai-governance-bill-expected-to-be-tabled-in-parliament-by-q1-2027-at-the-latest-says-gobind",
+     "field": "summary",
+     "claim": "timetable (secondary)",
+     "quote": "The Artificial Intelligence (AI) Governance Bill being drafted by the Digital Ministry is expected to be tabled in Parliament this quarter or by the first quarter of next year at the latest, said Digital Minister Gobind Singh Deo.",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "MY",
@@ -3023,7 +3678,44 @@
    "summary": "Proposed law advanced by a House technical working group in July 2026. It seeks to promote AI development while regulating only high-risk applications, exempts most AI systems from government registration, creates a regulatory sandbox, and includes worker protections.",
    "official_url": "",
    "secondary_url": "https://tribune.net.ph/2026/07/14/house-advances-ai-bill-with-risk-based-approach",
-   "notes": "[V:search] Working-group plan targeted House passage by July 2026 and enactment by January 2027; plenary approval not confirmed."
+   "notes": "[V:search] Working-group plan targeted House passage by July 2026 and enactment by January 2027; plenary approval not confirmed.",
+   "key": "2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act-house-substitute-bill",
+   "evidence": [
+    {
+     "url": "https://tribune.net.ph/2026/07/14/house-advances-ai-bill-with-risk-based-approach",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://tribune.net.ph/2026/07/14/house-advances-ai-bill-with-risk-based-approach",
+     "field": "record",
+     "claim": "secondary: title and approach",
+     "quote": "The proposed Artificial Intelligence Development and Regulation Act would expand access to computing resources for researchers",
+     "grade": "E"
+    },
+    {
+     "url": "https://tribune.net.ph/2026/07/14/house-advances-ai-bill-with-risk-based-approach",
+     "field": "record",
+     "claim": "secondary: working group; high-risk only",
+     "quote": "A House technical working group on Monday advanced a proposed law that seeks to promote artificial intelligence (AI) development while regulating only high-risk applications.",
+     "grade": "E"
+    },
+    {
+     "url": "https://tribune.net.ph/2026/07/14/house-advances-ai-bill-with-risk-based-approach",
+     "field": "record",
+     "claim": "secondary: registration, sandbox",
+     "quote": "The draft bill exempts most AI systems from government registration, requiring oversight only for high-risk applications. It also creates a regulatory sandbox where startups can develop and test AI technologies under government supervision.",
+     "grade": "E"
+    },
+    {
+     "url": "https://tribune.net.ph/2026/07/14/house-advances-ai-bill-with-risk-based-approach",
+     "field": "record",
+     "claim": "secondary: workers",
+     "quote": "The measure further prohibits employers from dismissing workers",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "PH",
@@ -3074,7 +3766,22 @@
    "summary": "Requires registration of campaign social media accounts and disclosure of AI-generated or manipulated content in election materials, and prohibits deepfakes and AI used for election disinformation; applied to the 2025 elections.",
    "official_url": "",
    "secondary_url": "https://www.mofo.com/artificial-intelligence/philippines",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Not re-verified; secondary URL is a general Philippines AI page from search results, not opened."
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Not re-verified; secondary URL is a general Philippines AI page from search results, not opened.",
+   "evidence": [
+    {
+     "url": "https://www.mofo.com/artificial-intelligence/philippines",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://lawphil.net/administ/comelec/comres2024/comres_11064_2024.pdf",
+     "field": "record",
+     "source_title": "COMELEC Resolution No. 11064 (2024)",
+     "publisher": "LawPhil Project (Arellano Law Foundation)",
+     "grade": "D"
+    }
+   ]
   },
   {
    "jurisdiction": "PH",
@@ -3233,7 +3940,50 @@
    "summary": "Government guidance for organisations adopting AI, built around six essential practices to strengthen governance, manage risk and maintain human oversight. It comes as foundations guidance for organisations earlier in their AI use and as more detailed implementation guidance.",
    "official_url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance",
    "secondary_url": "",
-   "notes": "[V:search] PDFs re-issued on ai.gov.au in 2026."
+   "notes": "[V:search] PDFs re-issued on ai.gov.au in 2026.",
+   "evidence": [
+    {
+     "url": "https://www.industry.gov.au/publications/guidance-ai-adoption",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance",
+     "field": "record",
+     "source_title": "Guidance for AI Adoption: Implementation guidance",
+     "publisher": "National AI Centre (ai.gov.au)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance",
+     "field": "title",
+     "claim": "title",
+     "quote": "Guidance for AI adoption: implementation guidance | National AI Centre",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance",
+     "field": "summary",
+     "claim": "six essential practices",
+     "quote": "Work through all 6 essential practices to strengthen governance, manage risk and maintain human oversight.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance",
+     "field": "summary",
+     "claim": "foundations and implementation",
+     "quote": "If your organisation is earlier in its AI use, start with the foundations guidance .",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance",
+     "field": "summary",
+     "claim": "more detailed guidance",
+     "quote": "want more detailed or specialist guidance",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "AU",
@@ -3285,7 +4035,22 @@
    "summary": "Creates Commonwealth offences for transmitting sexually explicit material of adults without consent, expressly including material created or altered using AI or other technology, with aggravated offences for creators.",
    "official_url": "https://www.legislation.gov.au/C2024A00078/asmade/2024-09-02/text/original/epub/OEBPS/document_1/document_1.html",
    "secondary_url": "https://www.legislation.gov.au/C2024A00078/asmade/text",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Dates and URL from memory; not re-verified. Topic 'elections_deepfakes' used only as the nearest taxonomy term for deepfakes."
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). Dates and URL from memory; not re-verified. Topic 'elections_deepfakes' used only as the nearest taxonomy term for deepfakes.",
+   "evidence": [
+    {
+     "url": "https://www.legislation.gov.au/C2024A00078/asmade/text",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.legislation.gov.au/C2024A00078/asmade/2024-09-02/text/original/epub/OEBPS/document_1/document_1.html",
+     "field": "adopted_on",
+     "source_title": "Criminal Code Amendment (Deepfake Sexual Material) Act 2024, No. 78, 2024 (as made)",
+     "publisher": "Federal Register of Legislation",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "AU",
@@ -3310,7 +4075,28 @@
    "summary": "Requires APP entities to state in their privacy policies when a computer program uses personal information to make, or substantially assist, decisions that significantly affect individuals' rights or interests.",
    "official_url": "https://www.legislation.gov.au/C2024A00128/asmade/2024-12-10/text/original/epub/OEBPS/document_1/document_1.html",
    "secondary_url": "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making",
-   "notes": "[V:search] Not yet applicable at the 16 Nov 2026 snapshot. Assent date from memory."
+   "notes": "[V:search] Not yet applicable at the 16 Nov 2026 snapshot. Assent date from memory.",
+   "evidence": [
+    {
+     "url": "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gtlaw.com.au/insights/automated-decision-making-transparency-under-the-privacy-act",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.legislation.gov.au/C2024A00128/asmade/2024-12-10/text/original/epub/OEBPS/document_1/document_1.html",
+     "field": "in_force_on",
+     "source_title": "Privacy and Other Legislation Amendment Act 2024, No. 128, 2024 (as made)",
+     "publisher": "Federal Register of Legislation",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "AU",
@@ -3335,7 +4121,22 @@
    "summary": "Registered codes requiring services, including AI companion chatbots and generative AI services, to prevent children accessing sexually explicit, self-harm and other age-restricted content, with age assurance; a breach of a direction to comply can bring civil penalties of up to A$49.5 million per breach.",
    "official_url": "https://esafety.gov.au/newsroom/media-releases/new-industry-codes-seek-to-take-on-ai-chatbots-that-encourage-suicide-and-engage-in-sexually-explicit-conversations-with-aussie-kids",
    "secondary_url": "https://www.esafety.gov.au/industry/codes",
-   "notes": "[V:search] Commencement 9 March 2026 confirmed. Penalty maximum reported differently across sources (A$49.5m / A$54.6m)."
+   "notes": "[V:search] Commencement 9 March 2026 confirmed. Penalty maximum reported differently across sources (A$49.5m / A$54.6m).",
+   "evidence": [
+    {
+     "url": "https://esafety.gov.au/newsroom/media-releases/new-industry-codes-seek-to-take-on-ai-chatbots-that-encourage-suicide-and-engage-in-sexually-explicit-conversations-with-aussie-kids",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.esafety.gov.au/industry/codes",
+     "field": "in_force_on",
+     "source_title": "Industry codes",
+     "publisher": "eSafety Commissioner",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "AU",
@@ -3386,7 +4187,37 @@
    "summary": "Government institute backed by a $29.9 million commitment, to be established in early 2026 to monitor, test and share information on emerging AI capabilities, risks and harms.",
    "official_url": "https://www.minister.industry.gov.au/t-ayres/media/national-ai-plan-empowering-all-australians",
    "secondary_url": "",
-   "notes": "[V:search] Announcement day from memory. Institutional entry rather than a legal instrument."
+   "notes": "[V:search] Announcement day from memory. Institutional entry rather than a legal instrument.",
+   "evidence": [
+    {
+     "url": "https://www.minister.industry.gov.au/t-ayres/media/national-ai-plan-empowering-all-australians",
+     "field": "record",
+     "source_title": "National AI Plan: Empowering all Australians",
+     "publisher": "Minister for Industry and Innovation (Senator the Hon Tim Ayres)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.minister.industry.gov.au/t-ayres/media/national-ai-plan-empowering-all-australians",
+     "field": "summary",
+     "claim": "institute; role",
+     "quote": "setting up the recently announced AI Safety Institute to monitor, test and share information on emerging AI capabilities, risks and harms",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.minister.industry.gov.au/t-ayres/media/national-ai-plan-empowering-all-australians",
+     "field": "summary",
+     "claim": "commitment; early 2026",
+     "quote": "Today’s announcement is backed by a $29.9 million commitment to establish the AI Safety Institute in early 2026",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.minister.industry.gov.au/t-ayres/media/national-ai-plan-empowering-all-australians",
+     "field": "summary",
+     "claim": "date",
+     "quote": "National AI Plan: Empowering all Australians 2 December 2025 Media release",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "AU",
@@ -3412,7 +4243,15 @@
    "summary": "Eight voluntary principles for safe, secure and reliable AI design and use, which underpin later guidance and the government AI policy.",
    "official_url": "https://www.industry.gov.au/publications/australias-ai-ethics-principles",
    "secondary_url": "",
-   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). "
+   "notes": "[V:memory] researcher background knowledge, not re-verified live (search budget exhausted; page fetches blocked). ",
+   "evidence": [
+    {
+     "url": "https://www.industry.gov.au/publications/australias-artificial-intelligence-ethics-principles",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "NZ",

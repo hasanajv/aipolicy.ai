@@ -2519,7 +2519,21 @@
    "summary": "Africa-centric, development-focused AI strategy for the 55 AU member states: calls for national AI strategies, governance structures, capacity, data and compute, with phased implementation 2025-2030 (Phase 1: 2025-2026).",
    "official_url": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy",
    "secondary_url": "https://fpf.org/blog/global/the-african-unions-continental-ai-strategy-data-protection-and-governance-laws-set-to-play-a-key-role-in-ai-regulation/",
-   "notes": "Jurisdiction coded ET as AU host state. Endorsed at the 45th Executive Council session, Accra, July 2024."
+   "notes": "Jurisdiction coded ET as AU host state. Endorsed at the 45th Executive Council session, Accra, July 2024.",
+   "evidence": [
+    {
+     "url": "https://au.int/documents/20240809/continental-artificial-intelligence-strategy",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://fpf.org/blog/global/the-african-unions-continental-ai-strategy-data-protection-and-governance-laws-set-to-play-a-key-role-in-ai-regulation/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "ET",
@@ -2543,7 +2557,29 @@
    "summary": "Treaty on electronic transactions, personal data protection and cybersecurity/cybercrime; binds ratifying AU states only. Underpins data protection regimes relevant to AI.",
    "official_url": "https://au.int/en/treaties/african-union-convention-cyber-security-and-personal-data-protection",
    "secondary_url": "https://cipit.strathmore.edu/?p=4817",
-   "notes": "URL and dates from researcher background knowledge; list of parties not verified this session (15 ratifications triggered entry into force)."
+   "notes": "URL and dates from researcher background knowledge; list of parties not verified this session (15 ratifications triggered entry into force).",
+   "evidence": [
+    {
+     "url": "https://au.int/en/treaties/african-union-convention-cyber-security-and-personal-data-protection",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://cipit.strathmore.edu/?p=4817",
+     "field": "in_force_on",
+     "source_title": "The African Union Convention on Cyber Security and Personal Data Protection: Key Insights",
+     "publisher": "CIPIT, Strathmore University",
+     "grade": "C"
+    },
+    {
+     "url": "https://au.int/sites/default/files/treaties/29560-sl-AFRICAN_UNION_CONVENTION_ON_CYBER_SECURITY_AND_PERSONAL_DATA_PROTECTION_0.pdf",
+     "field": "status",
+     "source_title": "List of countries which have signed, ratified/acceded to the Convention (02/02/2026)",
+     "publisher": "African Union",
+     "grade": "B"
+    }
+   ]
   },
   {
    "jurisdiction": "ET",
@@ -2594,7 +2630,22 @@
    "summary": "Political declaration by African states at the Kigali summit committing to AI talent, data, compute, governance and a proposed Africa AI Fund; links to the Smart Africa-hosted Africa AI Council.",
    "official_url": "",
    "secondary_url": "https://digitalpolicyalert.org/change/14109-artificial-intelligence-authority-governance-in-the-africa-declaration-on-artificial-intelligence",
-   "notes": "Jurisdiction coded RW as host. Number of signatories (reported c. 49 states) and status of the Africa AI Fund not verified this session."
+   "notes": "Jurisdiction coded RW as host. Number of signatories (reported c. 49 states) and status of the Africa AI Fund not verified this session.",
+   "evidence": [
+    {
+     "url": "https://digitalpolicyalert.org/change/14109-artificial-intelligence-authority-governance-in-the-africa-declaration-on-artificial-intelligence",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://digitalpolicyalert.org/change/14109-artificial-intelligence-authority-governance-in-the-africa-declaration-on-artificial-intelligence",
+     "field": "summary",
+     "claim": "same declaration, same date",
+     "quote": "On 4 April 2025, delegates at the Global AI Summit on Africa signed the Africa Declaration on Artificial Intelligence.",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "BF",
@@ -2670,7 +2721,37 @@
    "summary": "Draft strategy reviewed at a government meeting chaired by the Prime Minister on 25 May 2026. It relies on three main structural axes: data, digital infrastructure and human skills. After its adoption by the Council of Ministers it is to be followed by action plans.",
    "official_url": "",
    "secondary_url": "https://news.radioalgerie.dz/en/node/86938",
-   "notes": "Adoption date disputed: adopted by AI Council Dec 2024 per one outlet; described as a draft reviewed by government on 25 May 2026 by Radio Algérie."
+   "notes": "Adoption date disputed: adopted by AI Council Dec 2024 per one outlet; described as a draft reviewed by government on 25 May 2026 by Radio Algérie.",
+   "key": "2026-11/instrument/DZ//national-artificial-intelligence-strategy-2025-2030",
+   "evidence": [
+    {
+     "url": "https://news.radioalgerie.dz/en/node/86938",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://news.radioalgerie.dz/en/node/86938",
+     "field": "status",
+     "claim": "draft; reviewed 25 May 2026",
+     "quote": "chaired a government meeting this Monday, May 25, 2026, dedicated to reviewing the draft National Artificial Intelligence Strategy",
+     "grade": "E"
+    },
+    {
+     "url": "https://news.radioalgerie.dz/en/node/86938",
+     "field": "summary",
+     "claim": "three axes",
+     "quote": "the strategy relies on three main structural axes: data, digital infrastructure, and human skills",
+     "grade": "E"
+    },
+    {
+     "url": "https://news.radioalgerie.dz/en/node/86938",
+     "field": "status",
+     "claim": "not yet adopted",
+     "quote": "Following its adoption by the Council of Ministers, this strategy will be subject to action plans for its practical implementation",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "DZ",
@@ -2798,7 +2879,50 @@
    "summary": "The Cabinet approved renaming the National Council for Artificial Intelligence (established in 2019) the National Council for Artificial Intelligence, Quantum Computing and Emerging Technologies, expanding its mandate to the governance of emerging technologies, including biotechnology and quantum computing.",
    "official_url": "https://mcit.gov.eg/en/Artificial_Intelligence",
    "secondary_url": "https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/",
-   "notes": "Institutional decree; not substantive AI regulation. Date in force assumed from cabinet approval; not verified in the Official Gazette."
+   "notes": "Institutional decree; not substantive AI regulation. Date in force assumed from cabinet approval; not verified in the Official Gazette.",
+   "evidence": [
+    {
+     "url": "https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://mcit.gov.eg/en/Artificial_Intelligence",
+     "field": "record",
+     "source_title": "National Council for Artificial Intelligence",
+     "publisher": "Ministry of Communications and Information Technology (Egypt)",
+     "grade": "A"
+    },
+    {
+     "url": "https://mcit.gov.eg/en/Artificial_Intelligence",
+     "field": "summary",
+     "claim": "established 2019",
+     "quote": "The National Council for Artificial Intelligence (NCAI), established in 2019, serves as Egypt’s highest authority for AI policy direction and governance.",
+     "grade": "A"
+    },
+    {
+     "url": "https://mcit.gov.eg/en/Artificial_Intelligence",
+     "field": "title",
+     "claim": "renamed and expanded, January 2026",
+     "quote": "In January 2026, NCAI expanded its mandate and became the National Council for Artificial Intelligence, Quantum Computing, and Emerging Technologies",
+     "grade": "A"
+    },
+    {
+     "url": "https://mcit.gov.eg/en/Artificial_Intelligence",
+     "field": "summary",
+     "claim": "mandate",
+     "quote": "Governing the use of emerging technologies, including biotechnology and quantum computing",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/",
+     "field": "adopted_on",
+     "claim": "Cabinet approval (secondary)",
+     "quote": "the cabinet approved renaming the National Council for Artificial Intelligence to the “National Council for Artificial Intelligence, Quantum Computing, and Emerging Technologies.”",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "EG",
@@ -3194,7 +3318,22 @@
    "summary": "Creates Rwanda's first body fully dedicated to AI, to coordinate AI development, adoption, investment and governance.",
    "official_url": "",
    "secondary_url": "https://wearetech.africa/en/fils-uk/news/tech/rwanda-launches-dedicated-ai-agency-to-drive-investment-and-innovation",
-   "notes": "Enabling legal instrument (law/prime minister's order) not seen."
+   "notes": "Enabling legal instrument (law/prime minister's order) not seen.",
+   "evidence": [
+    {
+     "url": "https://wearetech.africa/en/fils-uk/news/tech/rwanda-launches-dedicated-ai-agency-to-drive-investment-and-innovation",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://wearetech.africa/en/fils-uk/news/tech/rwanda-launches-dedicated-ai-agency-to-drive-investment-and-innovation",
+     "field": "record",
+     "claim": "secondary: Cabinet approval on 8 June",
+     "quote": "Rwanda’s Cabinet approved the creation of a National Artificial Intelligence Agency on June 8",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "ZM",
@@ -3382,7 +3521,43 @@
    "summary": "Draft national AI strategy presented in May 2026 by the National Institute of Information and Communication Technologies (INTIC) as part of the digital transformation agenda, aimed at promoting the responsible adoption of AI. It was released for public consultation from 4 May to 4 June 2026.",
    "official_url": "",
    "secondary_url": "https://itweb.africa/article/mozambique-unveils-national-ai-strategy/LPwQ5Mlb1DpvNgkj",
-   "notes": ""
+   "notes": "",
+   "evidence": [
+    {
+     "url": "https://itweb.africa/article/mozambique-unveils-national-ai-strategy/LPwQ5Mlb1DpvNgkj",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://itweb.africa/article/mozambique-unveils-national-ai-strategy/LPwQ5Mlb1DpvNgkj",
+     "field": "status",
+     "claim": "draft; purpose",
+     "quote": "Mozambique has presented a draft National Artificial Intelligence (AI) Strategy as part of its broader digital transformation agenda aimed at promoting the responsible adoption of AI technologies.",
+     "grade": "E"
+    },
+    {
+     "url": "https://itweb.africa/article/mozambique-unveils-national-ai-strategy/LPwQ5Mlb1DpvNgkj",
+     "field": "summary",
+     "claim": "INTIC",
+     "quote": "chairman of the board of directors at the National Institute of Information and Communication Technologies (INTIC)",
+     "grade": "E"
+    },
+    {
+     "url": "https://itweb.africa/article/mozambique-unveils-national-ai-strategy/LPwQ5Mlb1DpvNgkj",
+     "field": "status",
+     "claim": "consultation",
+     "quote": "The document has been released for public consultation from 4 May to 4 June 2026.",
+     "grade": "E"
+    },
+    {
+     "url": "https://itweb.africa/article/mozambique-unveils-national-ai-strategy/LPwQ5Mlb1DpvNgkj",
+     "field": "summary",
+     "claim": "date of the report",
+     "quote": "Johannesburg, 22 May 2026",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "AO",
@@ -3408,7 +3583,81 @@
    "summary": "Draft AI law proposed by the Ministry of Telecommunications, Information Technologies and Social Communication and put to public consultation. It would apply to the development, supply and use of AI in Angola and to activities abroad that may affect public interests or the rights of persons domiciled in Angola. It provides for administrative fines and for prison sentences of 1 to 12 years for the intentional deployment or use of AI systems for specified purposes.",
    "official_url": "https://consultapublica.minttics.gov.ao/storage/docs/Proposta%20de%20Lei%20Sobre%20a%20Intelig%C3%AAncia%20Artificial.pdf",
    "secondary_url": "https://consultapublica.minttics.gov.ao/",
-   "notes": "One February 2026 report says it was approved in general by the National Assembly; other 2026 sources still call it a draft."
+   "notes": "One February 2026 report says it was approved in general by the National Assembly; other 2026 sources still call it a draft.",
+   "hub": {
+    "announced_on": "2025-09"
+   },
+   "evidence": [
+    {
+     "url": "https://www.techhiveadvisory.africa/insights/review-of-angolas-proposed-law-on-artificial-intelligence",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://consultapublica.minttics.gov.ao/storage/docs/Proposta%20de%20Lei%20Sobre%20a%20Intelig%C3%AAncia%20Artificial.pdf",
+     "field": "record",
+     "source_title": "Proposta de Lei sobre a Inteligência Artificial (relatório de fundamentação e articulado), Setembro de 2025",
+     "publisher": "Ministério das Telecomunicações, Tecnologias de Informação e Comunicação Social (Angola), portal de consulta pública",
+     "grade": "A"
+    },
+    {
+     "url": "https://consultapublica.minttics.gov.ao/",
+     "field": "status",
+     "source_title": "Consulta Pública a Proposta de Lei da Inteligência Artificial",
+     "publisher": "MINTTICS (Angola)",
+     "grade": "A"
+    },
+    {
+     "url": "https://consultapublica.minttics.gov.ao/storage/docs/Proposta%20de%20Lei%20Sobre%20a%20Intelig%C3%AAncia%20Artificial.pdf",
+     "field": "title",
+     "claim": "title, proposing ministry, date",
+     "quote": "PROPOSTA DE LEI SOBRE A INTELIGÊNCIA ARTIFICIAL PROPONENTE: MINISTÉRIO DAS TELECOMUNICAÇÕES, TECNOLOGIAS DE INFORMAÇÃO E COMUNICAÇÃO SOCIAL Luanda, Setembro de 2025",
+     "grade": "A"
+    },
+    {
+     "url": "https://consultapublica.minttics.gov.ao/",
+     "field": "status",
+     "claim": "status drafted: in public consultation",
+     "quote": "Documentos em Consulta Pública Extensão: .PDF Proposta de Lei Sobre a Inteligência Artificial",
+     "grade": "A"
+    },
+    {
+     "url": "https://consultapublica.minttics.gov.ao/storage/docs/Proposta%20de%20Lei%20Sobre%20a%20Intelig%C3%AAncia%20Artificial.pdf",
+     "field": "summary",
+     "claim": "scope in Angola",
+     "quote": "A presente Lei aplica-se às actividades de desenvolvimento, fornecimento e uso de IA realizadas no território da República de Angola.",
+     "grade": "A"
+    },
+    {
+     "url": "https://consultapublica.minttics.gov.ao/storage/docs/Proposta%20de%20Lei%20Sobre%20a%20Intelig%C3%AAncia%20Artificial.pdf",
+     "field": "summary",
+     "claim": "reach abroad",
+     "quote": "A presente Lei também se aplica às actividades de desenvolvimento, fornecimento e uso de IA realizadas fora do território de Angola que possam afectar os interesses públicos, ou os direitos e interesses legítimos de pessoas singulares e colectivas domiciliadas em Angola.",
+     "grade": "A"
+    },
+    {
+     "url": "https://consultapublica.minttics.gov.ao/storage/docs/Proposta%20de%20Lei%20Sobre%20a%20Intelig%C3%AAncia%20Artificial.pdf",
+     "field": "summary",
+     "claim": "administrative fines",
+     "quote": "As contra-ordenações simples são puníveis com as seguintes coimas",
+     "grade": "A"
+    },
+    {
+     "url": "https://consultapublica.minttics.gov.ao/storage/docs/Proposta%20de%20Lei%20Sobre%20a%20Intelig%C3%AAncia%20Artificial.pdf",
+     "field": "summary",
+     "claim": "prison 1 to 12 years",
+     "quote": "Comete crime punível com pena de prisão de 1 a 12 anos",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.techhiveadvisory.africa/insights/review-of-angolas-proposed-law-on-artificial-intelligence",
+     "field": "record",
+     "claim": "secondary: review of the draft",
+     "quote": "The bill establishes harsh criminal penalties of 1 to 12 years in prison",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "AO",
@@ -3487,7 +3736,36 @@
    "summary": "Strategy presented and validated by members of the government on 4 August 2026 in Kinshasa, together with the Digital Economy Sector Policy; the two documents set the country's priorities to 2030. The strategy aims to place the DRC among the African countries that want to master AI and provides for strengthening national research capacity.",
    "official_url": "",
    "secondary_url": "https://www.digitalbusiness.africa/rdc-augustin-kibassa-devoile-la-strategie-numerique-et-ia-pour-batir-un-congo-souverain-connecte-innovant-et-inclusif/",
-   "notes": "Awaiting Council of Ministers."
+   "notes": "Awaiting Council of Ministers.",
+   "evidence": [
+    {
+     "url": "https://www.digitalbusiness.africa/rdc-augustin-kibassa-devoile-la-strategie-numerique-et-ia-pour-batir-un-congo-souverain-connecte-innovant-et-inclusif/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.digitalbusiness.africa/rdc-augustin-kibassa-devoile-la-strategie-numerique-et-ia-pour-batir-un-congo-souverain-connecte-innovant-et-inclusif/",
+     "field": "title",
+     "claim": "title; validated 4 August 2026",
+     "quote": "Réunis le 4 août 2026 à Kinshasa, les membres du gouvernement ont procédé à la présentation et à la validation de la Politique sectorielle de l’économie numérique (PSEN) et de la Stratégie nationale de l’intelligence artificielle (SNIA)",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.digitalbusiness.africa/rdc-augustin-kibassa-devoile-la-strategie-numerique-et-ia-pour-batir-un-congo-souverain-connecte-innovant-et-inclusif/",
+     "field": "summary",
+     "claim": "priorities to 2030",
+     "quote": "deux documents qui fixeront les priorités du pays à l’horizon 2030",
+     "grade": "E"
+    },
+    {
+     "url": "https://www.digitalbusiness.africa/rdc-augustin-kibassa-devoile-la-strategie-numerique-et-ia-pour-batir-un-congo-souverain-connecte-innovant-et-inclusif/",
+     "field": "summary",
+     "claim": "ambition",
+     "quote": "la Stratégie nationale de l’intelligence artificielle ambitionne de positionner la RDC parmi les pays africains qui souhaitent maîtriser cette technologie stratégique. Le document prévoit le renforcement des capacités nationales en recherche",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "LS",
@@ -3514,7 +3792,36 @@
    "summary": "Proposed AI policy and implementation plan led by the Ministry of Information, Communications, Science, Technology and Innovation, setting a national framework for responsible AI development, deployment and use. Listed by the OECD as proposed or under development.",
    "official_url": "",
    "secondary_url": "https://oecd.ai/en/dashboards/policy-initiatives/artificial-intelligence-policy-and-implementation-plan",
-   "notes": "Publication reported 17 August 2026; adoption date uncertain."
+   "notes": "Publication reported 17 August 2026; adoption date uncertain.",
+   "evidence": [
+    {
+     "url": "https://oecd.ai/en/dashboards/policy-initiatives/artificial-intelligence-policy-and-implementation-plan",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://oecd.ai/en/dashboards/policy-initiatives/artificial-intelligence-policy-and-implementation-plan",
+     "field": "title",
+     "claim": "title; lead ministry; purpose",
+     "quote": "The Artificial Intelligence Policy and Implementation Plan of Lesotho, led by the Ministry of Information, Communications, Science, Technology and Innovation, sets a national framework for responsible AI development, deployment and use.",
+     "grade": "E"
+    },
+    {
+     "url": "https://oecd.ai/en/dashboards/policy-initiatives/artificial-intelligence-policy-and-implementation-plan",
+     "field": "status",
+     "claim": "status",
+     "quote": "Status: Proposed or under development",
+     "grade": "E"
+    },
+    {
+     "url": "https://oecd.ai/en/dashboards/policy-initiatives/artificial-intelligence-policy-and-implementation-plan",
+     "field": "summary",
+     "claim": "date of the OECD entry",
+     "quote": "Updated on: 28 Apr 2026",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "NA",
@@ -3567,7 +3874,30 @@
    "summary": "Policy framework of the Department of Communications and Digital Technologies, dated August 2024, on which 32 submissions were received. The Draft National AI Policy published in 2026 is based on it.",
    "official_url": "https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf",
    "secondary_url": "",
-   "notes": "Published for consultation August 2024; a framework, not a Cabinet-approved policy."
+   "notes": "Published for consultation August 2024; a framework, not a Cabinet-approved policy.",
+   "evidence": [
+    {
+     "url": "https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf",
+     "field": "record",
+     "source_title": "Government Gazette No. 54477, General Notice 3880 of 2026: Draft South Africa National Artificial Intelligence (AI) Policy",
+     "publisher": "Department of Communications and Digital Technologies, Republic of South Africa (gov.za)",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf",
+     "field": "title",
+     "claim": "title; date; submissions",
+     "quote": "The Draft National AI Policy is based on the South Africa National Artificial Intelligence Policy Framework of August 2024, the 32 submissions received on this Framework, and consultations with government structures through the Cabinet Cluster process.",
+     "grade": "A"
+    },
+    {
+     "url": "https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf",
+     "field": "summary",
+     "claim": "department",
+     "quote": "the Department of Communications and Digital Technologies",
+     "grade": "A"
+    }
+   ]
   },
   {
    "jurisdiction": "ZA",
@@ -3594,7 +3924,23 @@
    "summary": "Draft policy proposing a National AI Commission, AI Ethics Board, AI Regulatory Authority, incentives and an AI fund; withdrawn after fictitious AI-generated citations were found.",
    "official_url": "https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf",
    "secondary_url": "https://mg.co.za/article/2026-04-27-malatsi-withdraws-draft-ai-policy-over-fake-citations/",
-   "notes": ""
+   "notes": "",
+   "evidence": [
+    {
+     "url": "https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf",
+     "field": "record",
+     "source_title": "Official text or page, as listed in the 2026-11 research snapshot",
+     "grade": "A"
+    },
+    {
+     "url": "https://mg.co.za/article/2026-04-27-malatsi-withdraws-draft-ai-policy-over-fake-citations/",
+     "field": "status",
+     "quote": "Malatsi withdraws draft AI policy over fake citations ... Solly Malatsi, Minister of the Department of Communications and Digital Technologies",
+     "source_title": "Malatsi withdraws draft AI policy over fake citations",
+     "publisher": "Mail & Guardian",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "BJ",
@@ -3732,7 +4078,43 @@
    "summary": "National AI strategy approved by Cabinet in February 2026, as announced by the Minister of Communication, Digital Technology and Innovations. The policy framework is designed to build local AI capacity while embedding fairness, transparency and accountability in the deployment of AI systems.",
    "official_url": "",
    "secondary_url": "https://citinewsroom.com/2026/02/ghanas-national-ai-strategy-secures-cabinet-approval-sam-george/",
-   "notes": ""
+   "notes": "",
+   "evidence": [
+    {
+     "url": "https://citinewsroom.com/2026/02/ghanas-national-ai-strategy-secures-cabinet-approval-sam-george/",
+     "field": "record",
+     "source_title": "Secondary description, as listed in the 2026-11 research snapshot",
+     "grade": "E"
+    },
+    {
+     "url": "https://citinewsroom.com/2026/02/ghanas-national-ai-strategy-secures-cabinet-approval-sam-george/",
+     "field": "adopted_on",
+     "claim": "title; Cabinet approval",
+     "quote": "Minister of Communication, Digital Technology and Innovations, Samuel Nartey George, has announced Cabinet approval of Ghana’s National Artificial Intelligence Strategy.",
+     "grade": "E"
+    },
+    {
+     "url": "https://citinewsroom.com/2026/02/ghanas-national-ai-strategy-secures-cabinet-approval-sam-george/",
+     "field": "summary",
+     "claim": "content",
+     "quote": "The policy framework is designed to build local AI capacity while embedding fairness, transparency and accountability in the deployment of artificial intelligence systems.",
+     "grade": "E"
+    },
+    {
+     "url": "https://citinewsroom.com/2026/02/ghanas-national-ai-strategy-secures-cabinet-approval-sam-george/",
+     "field": "adopted_on",
+     "claim": "approved in February 2026",
+     "quote": "“The National AI Strategy has been approved by cabinet last week",
+     "grade": "E"
+    },
+    {
+     "url": "https://citinewsroom.com/2026/02/ghanas-national-ai-strategy-secures-cabinet-approval-sam-george/",
+     "field": "summary",
+     "claim": "date of the report",
+     "quote": "2026-02-26T19:49:00+00:00",
+     "grade": "E"
+    }
+   ]
   },
   {
    "jurisdiction": "GH",

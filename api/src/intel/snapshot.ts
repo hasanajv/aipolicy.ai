@@ -7,14 +7,31 @@
 //     and every proposal carries review reasons, so a person has to open the source and approve it;
 //   - the snapshot's own vocabulary is translated to the Hub's (taxonomy.ts). Where a value has no clean equivalent
 //     the most cautious Hub value is used (or the field is left empty) and the choice is written into the review reasons;
-//   - no quotations are invented: the evidence is the snapshot's source links, without quotes;
+//   - no quotations are invented: the evidence is the snapshot's source links, without quotes, unless the row carries
+//     its own evidence list (below), whose passages were quoted from the opened source pages by the source repairs;
 //   - running it again creates nothing new (a stable key per row in extras.snapshot.key; also skipped when a record or
 //     an open proposal with the same country and title exists).
+//
+// Optional per-row extensions (all backward compatible: a row without them is imported exactly as before):
+//   - `key`: the row's stable snapshot key. Set where a correction changed the English title, so that the row keeps the
+//     key it was first imported, verified and audited under (the hold list and the stored source checks use that key).
+//   - `evidence`: EVERY source of the row, as [{ url, field?, claim?, quote?, source_title?, publisher?, published_on?,
+//     grade? }]. When present it replaces the one or two links derived from official_url / secondary_url / url. A quote
+//     is only ever a passage copied from the source page (the source repairs of 24 November 2026).
+//   - `hub`: values in the Hub's own vocabulary that the snapshot's coarser columns cannot express (status such as
+//     "announced" or "under review", the date of publication, an official link that is not the official text, ...):
+//     { status?, announced_on?, introduced_on?, adopted_on?, published_on?, in_force_on?, official_url?, original_language? }.
+//     A value of null clears the field. Each value is checked (a status of the record's kind, and never an adopted or
+//     in-force status for a bill; a date; a link); one that fails is left out and written into the review reasons.
+//   - international rows: `title_original`, as in the regional files.
+//   - jurisdiction rows: `institution_details`: { "<institution name as named in the row>": { website?, original_name?,
+//     type?, evidence? } } — the same, for the institutions the row names.
+// None of this publishes anything or relaxes a hold: publication stays with hub:publish-snapshot and its hold rules.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
-import { SECTORS, THEMES, slugOf } from './taxonomy.js';
+import { INSTITUTION_TYPES, LEGAL_STATUSES, SECTORS, THEMES, slugOf, statusesFor, type Kind } from './taxonomy.js';
 import { sameInstitution, titleSimilarity } from './process.js';
 import { DATE_SHAPE } from '../modules/quality/validate.js';
 
@@ -120,6 +137,50 @@ const cap = (c: string | undefined) => (c === 'high' || c === 'medium' ? 'medium
 const clean = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const isUrl = (v: unknown) => /^https?:\/\/\S+$/.test(clean(v));
 const key = (...parts: string[]) => [SNAPSHOT_ID, ...parts].join('/');
+/** The row's own stable key (see the header), or the derived one. */
+const keyOf = (r: any, derived: string) => (typeof r?.key === 'string' && r.key.startsWith(`${SNAPSHOT_ID}/`) ? r.key.trim() : derived);
+const GRADES = ['A', 'B', 'C', 'D', 'E'];
+
+/** A row's own evidence list (every source, with quoted passages), or null when the row has none. Pure. */
+export function rowEvidence(list: unknown, defaultField: string): Record<string, unknown>[] | null {
+  if (!Array.isArray(list)) return null;
+  const out = list.filter((e: any) => e && isUrl(e.url)).map((e: any) => {
+    const quote = clean(e.quote) || null;
+    return {
+      field: (clean(e.field) || defaultField).slice(0, 40), claim: clean(e.claim) || null, quote, quote_found: quote ? true : null, url: clean(e.url),
+      source_title: clean(e.source_title) || null, publisher: clean(e.publisher) || null, published_on: DATE.test(clean(e.published_on)) ? clean(e.published_on) : null,
+      grade: GRADES.includes(e.grade) ? e.grade : null,
+    };
+  });
+  return out.length ? out : null;
+}
+
+const HUB_DATES = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on'];
+/** Applies a row's `hub` values to the mapped fields (see the header); what fails its check goes into `notes`. */
+function applyHub(fields: Record<string, unknown>, hub: any, kind: Kind, bill: boolean, notes: string[]) {
+  if (!hub || typeof hub !== 'object') return;
+  if ('status' in hub) {
+    const v = hub.status;
+    const ok = v === null || (typeof v === 'string' && Object.prototype.hasOwnProperty.call(statusesFor(kind), v) && !(bill && !['pre', 'ended'].includes(LEGAL_STATUSES[v]?.group ?? '')));
+    if (ok) fields.status = v; else notes.push(`row status "${String(v)}" is not a status a ${bill ? 'bill' : kind} record can have; the mapped status was kept`);
+  }
+  for (const d of HUB_DATES) {
+    if (!(d in hub)) continue;
+    const v = hub[d];
+    if (v === null) delete fields[d];
+    else if (typeof v === 'string' && DATE.test(v.trim())) fields[d] = v.trim();
+    else notes.push(`row ${d} "${String(v)}" is not a date; left out`);
+  }
+  if ('official_url' in hub) {
+    if (hub.official_url === null) delete fields.official_url;
+    else if (isUrl(hub.official_url)) fields.official_url = clean(hub.official_url);
+    else notes.push('row official_url is not a link; left out');
+  }
+  if ('original_language' in hub) {
+    if (hub.original_language === null) delete fields.original_language;
+    else if (typeof hub.original_language === 'string' && /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(hub.original_language)) fields.original_language = hub.original_language;
+  }
+}
 
 interface Proposal {
   key: string; target_type: 'record' | 'institution'; country: string | null; kind: string; title: string; fields: Record<string, unknown>;
@@ -127,8 +188,9 @@ interface Proposal {
 }
 type Mapped = { proposal: Proposal } | { unmapped: string };
 
-function recordReasons(kind: string, confidence: string, notes: string[], official: boolean) {
-  return [SNAPSHOT_REASON, ...(kind === 'legal' ? ['New legal instrument'] : []), `Confidence ${confidence}`, 'No verbatim quotes: the evidence is source links only',
+function recordReasons(kind: string, confidence: string, notes: string[], official: boolean, quoted = false) {
+  return [SNAPSHOT_REASON, ...(kind === 'legal' ? ['New legal instrument'] : []), `Confidence ${confidence}`,
+    quoted ? 'Quoted passages from the source repair of 24 November 2026: check each against its page' : 'No verbatim quotes: the evidence is source links only',
     ...(official ? [] : ['No official source link: secondary source only']), ...notes.map((n) => `Mapping: ${n}`)];
 }
 const linkEvidence = (official: string, secondary: string) => [
@@ -141,7 +203,7 @@ export function mapInstrument(r: any, file: string, countries: Set<string>, conf
   const title = clean(r.title_en);
   if (!title) return { unmapped: 'no English title' };
   if (!countries.has(r.jurisdiction)) return { unmapped: `unknown jurisdiction "${r.jurisdiction}"` };
-  if (!isUrl(r.official_url) && !isUrl(r.secondary_url)) return { unmapped: 'no source link' };
+  if (!isUrl(r.official_url) && !isUrl(r.secondary_url) && !rowEvidence(r.evidence, 'record')) return { unmapped: 'no source link' };
   const notes: string[] = [];
   const t = typeOf(r);
   if (t.note) notes.push(t.note);
@@ -182,10 +244,12 @@ export function mapInstrument(r: any, file: string, countries: Set<string>, conf
     fields[to] = v;
     if (from === 'date_proposed') notes.push(`snapshot "date proposed" ${v} recorded as ${to === 'introduced_on' ? 'the date of introduction' : 'the date of announcement'}; check what happened on that date`);
   }
+  applyHub(fields, r.hub, t.kind, r.instrument_type === 'bill', notes);
   const confidence = cap(confidenceOfCountry.get(r.jurisdiction));
+  const own = rowEvidence(r.evidence, 'record');
   return { proposal: {
-    key: key('instrument', r.jurisdiction, slugOf(unit), slugOf(title)), target_type: 'record', country: international ? null : r.jurisdiction, kind: t.kind, title, fields,
-    evidence: linkEvidence(r.official_url, r.secondary_url), confidence, reasons: recordReasons(t.kind, confidence, notes, isUrl(r.official_url)),
+    key: keyOf(r, key('instrument', r.jurisdiction, slugOf(unit), slugOf(title))), target_type: 'record', country: international ? null : r.jurisdiction, kind: t.kind, title, fields,
+    evidence: own ?? linkEvidence(r.official_url, r.secondary_url), confidence, reasons: recordReasons(t.kind, confidence, notes, !!fields.official_url, !!own?.some((e) => e.quote)),
     snapshot: { file, instrument_type: r.instrument_type, status: r.status, scope: r.scope, level: r.level, subnational_unit: unit || null, jurisdiction: r.jurisdiction, issuing_body: clean(r.issuing_body) || null,
       application_milestones: clean(r.application_milestones) || null, notes: clean(r.notes) || null, secondary_url: clean(r.secondary_url) || null },
   } };
@@ -199,10 +263,11 @@ export function mapInternational(r: any, file: string): Mapped {
   const t = INTL_TYPES[r.type];
   if (!t) return { unmapped: `type "${r.type}" has no Hub equivalent` };
   if (r.type === 'regional_framework' && r.binding === 'binding') return { unmapped: 'a binding regional framework belongs under its own jurisdiction (regional files), not among international agreements' };
-  if (!isUrl(r.url)) return { unmapped: 'no source link' };
+  if (!isUrl(r.url) && !rowEvidence(r.evidence, 'record')) return { unmapped: 'no source link' };
   const notes: string[] = t.note ? [t.note] : [];
   const fields: Record<string, unknown> = { kind: 'agreement', subtype: t.subtype, title, summary: clean(r.summary) || null, themes: [], sectors: [], tags: [] };
   if (r.binding === 'binding' || r.binding === 'non_binding') fields.binding = r.binding === 'binding';
+  if (clean(r.title_original) && clean(r.title_original) !== title) fields.original_title = clean(r.title_original);   // optional column, as in the regional files
   const adopted = clean(r.date_adopted), inForce = clean(r.date_in_force);
   if (DATE.test(adopted)) fields.adopted_on = adopted;
   // The international file has no status column. "In force" only for a binding text with an entry-into-force date.
@@ -210,10 +275,12 @@ export function mapInternational(r: any, file: string): Mapped {
   else if (DATE.test(adopted)) { fields.status = 'adopted'; notes.push('status "adopted" derived from the snapshot\'s adoption date (the snapshot gives no status for international instruments)'); }
   else { fields.status = null; notes.push('no status or adoption date in the snapshot; status left empty'); }
   notes.push('AI relation left empty: the snapshot gives no scope for international instruments');
+  applyHub(fields, r.hub, 'agreement', false, notes);
   // The linked page is the adopting body's own page for most rows but not all, so its grade is left open.
-  const evidence = [{ field: 'record', quote: null, quote_found: null, url: clean(r.url), source_title: `Source page, as listed in the ${SNAPSHOT_ID} research snapshot`, publisher: clean(r.body) || null, grade: null }];
-  return { proposal: { key: key('international', String(r.id ?? slugOf(title))), target_type: 'record', country: null, kind: 'agreement', title, fields, evidence, confidence: 'low',
-    reasons: recordReasons('agreement', 'low', notes, true),
+  const own = rowEvidence(r.evidence, 'record');
+  const evidence = own ?? [{ field: 'record', quote: null, quote_found: null, url: clean(r.url), source_title: `Source page, as listed in the ${SNAPSHOT_ID} research snapshot`, publisher: clean(r.body) || null, grade: null }];
+  return { proposal: { key: keyOf(r, key('international', String(r.id ?? slugOf(title)))), target_type: 'record', country: null, kind: 'agreement', title, fields, evidence, confidence: 'low',
+    reasons: recordReasons('agreement', 'low', notes, true, !!own?.some((e) => e.quote)),
     snapshot: { file, instrument_type: r.type, issuing_body: clean(r.body) || null, notes: clean(r.status_note) || null, membership_source_url: clean(r.membership_source_url) || null } } };
 }
 
@@ -238,14 +305,22 @@ function mapInstitutions(j: any, file: string): { role: string; mapped: Mapped |
   return ROLES.map(([field, role]) => {
     const n = institutionName(j[field]);
     if (!('name' in n)) return { role, mapped: n };
-    if (!evidence.length) return { role, mapped: { unmapped: 'no source link in the jurisdiction row' } };
+    if (!evidence.length && !rowEvidence(j.institution_details?.[n.name]?.evidence, 'name')) return { role, mapped: { unmapped: 'no source link in the jurisdiction row' } };
     const ministry = /\b(ministry|ministerio|department)\b/i.test(n.name);
     const confidence = cap(j.confidence);
+    // The row's details for this institution (see the header): its own sources, website, original name and type.
+    const d = j.institution_details && typeof j.institution_details === 'object' ? j.institution_details[n.name] : undefined;
+    const fields: Record<string, unknown> = { name: n.name, type: ministry ? 'ministry' : 'other' };
+    if (d && typeof d.type === 'string' && Object.prototype.hasOwnProperty.call(INSTITUTION_TYPES, d.type)) fields.type = d.type;
+    if (d && isUrl(d.website)) fields.website = clean(d.website);
+    if (d && clean(d.original_name)) fields.original_name = clean(d.original_name);
+    const own = rowEvidence(d?.evidence, 'name');
+    const typed = fields.type !== 'other' || ministry;
     return { role, mapped: { proposal: {
-      key: key('institution', j.code, slugOf(n.name)), target_type: 'institution' as const, country: j.code, kind: 'institution', title: n.name, fields: { name: n.name, type: ministry ? 'ministry' : 'other' },
-      evidence, confidence,
-      reasons: [SNAPSHOT_REASON, 'New institution', `Confidence ${confidence}`, 'No verbatim quotes: the evidence is source links only', `Named in the snapshot as ${role}: "${clean(j[field])}"; check the exact official name`,
-        ...(ministry ? [] : ['Mapping: the snapshot does not code the type of body; recorded as "other", choose the right type'])],
+      key: keyOf(d, key('institution', j.code, slugOf(n.name))), target_type: 'institution' as const, country: j.code, kind: 'institution', title: n.name, fields,
+      evidence: own ?? evidence, confidence,
+      reasons: [SNAPSHOT_REASON, 'New institution', `Confidence ${confidence}`, own?.some((e) => e.quote) ? 'Quoted passages from the source repair of 24 November 2026: check each against its page' : 'No verbatim quotes: the evidence is source links only', `Named in the snapshot as ${role}: "${clean(j[field])}"; check the exact official name`,
+        ...(typed ? [] : ['Mapping: the snapshot does not code the type of body; recorded as "other", choose the right type'])],
       snapshot: { file, role, source_text: clean(j[field]), jurisdiction: j.code, notes: clean(j.notes) || null },
     } } };
   });
