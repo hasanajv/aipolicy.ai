@@ -198,7 +198,7 @@ async function breakdowns(db: Db, scope: string, params: unknown[], v: Visibilit
     by_policy_area: await derived('pc.policy_area', 'pc.policy_area_basis', POLICY_AREAS),
     ...(v.shows('function') ? { by_function: await derived('pc.function', 'pc.function_basis', FUNCTIONS) } : {}),
     by_technology: await derived('s.technology', 's.technology_basis', TECHNOLOGIES),
-    by_role: await derived('pc.automation_level', 'pc.automation_basis', AUTOMATION_LEVELS),
+    ...(v.shows('automation_level') ? { by_role: await derived('pc.automation_level', 'pc.automation_basis', AUTOMATION_LEVELS) } : {}),
     // A start date in the future (a planned system, or a typing error in the source) is kept in the data but not plotted:
     // by_year stops at the current year and `future` counts the rest.
     ...(v.shows('start_date') ? {

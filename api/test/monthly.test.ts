@@ -376,7 +376,9 @@ describe('workbook, archive and public dataset', () => {
     expect(rows(wbI, 'AI Strategies').map((r) => r.id)).toEqual([strategy]);
     expect(rows(wbI, 'Legislation and Regulations').map((r) => r.id)).toEqual([published]);
     expect(rows(wbP, 'Legislation and Regulations')[0]).toMatchObject({ status: 'In force', status_code: 'in_force', type: 'Law (act of parliament)', publication_state: 'published', official_url: 'https://gov.example/law', verification_outcome: 'verified_primary' });
-    expect((wbP.getWorksheet('Legislation and Regulations')!.getRow(2).getCell('AA').value as any).hyperlink).toBe('https://gov.example/law');
+    // The official_url column (its letter depends on the columns the completeness rule shows) is a link.
+    const legal = wbP.getWorksheet('Legislation and Regulations')!, urlCol = (legal.getRow(1).values as any[]).indexOf('official_url');
+    expect((legal.getRow(2).getCell(urlCol).value as any).hyperlink).toBe('https://gov.example/law');
     expect(rows(wbI, 'Institutional Developments').find((r) => r.id === inst)).toMatchObject({ row_type: 'proposal', publication_state: AWAITING });
     expect(rows(wbP, 'Institutional Developments')).toEqual([expect.objectContaining({ row_type: 'development', related_record_id: published, verification_outcome: 'verified_primary' })]);   // written when the record was published
     // A cell can never run as a formula; internal columns exist only internally.

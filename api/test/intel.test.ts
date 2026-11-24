@@ -400,6 +400,7 @@ describe('public hub: live statistics, verification, explorer filters and map me
 
   it('counts published records only, exposes verification safely and filters the explorer', async () => {
     const ctx = await setup();
+    await ctx.db.query(`INSERT INTO cfg_values (key, value, updated_by) VALUES ('publication.sparse_field_threshold_percent', '0'::jsonb, 'test')`);   // the completeness rule off: this fixture is small (rule: test/sparse-fields.test.ts)
     const inst = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_institutions (name, type, country, state) VALUES ('AI Office of Ruritania', 'national_ai_office', 'XK', 'published') RETURNING id`)).rows[0]!.id;
     const act = await rec(ctx, { country: 'XK', title: 'Artificial Intelligence Act', status: 'in_force', adopted_on: '2025-03-03', in_force_on: '2026-06-01', themes: ['transparency'], sectors: ['healthcare'], summary: 'A summary.', institution_id: inst });
     const bill = await rec(ctx, { country: 'XK', subtype: 'bill', title: 'Draft Algorithmic Accountability Bill', status: 'introduced' });
@@ -490,8 +491,10 @@ describe('public hub: live statistics, verification, explorer filters and map me
     expect(await n('region=Asia')).toBe(0);
     expect(await n('year_adopted=2025')).toBe(1);
     expect(await n('year_in_force=2026&country=XK&kind=legal&status=in_force&theme=transparency&sector=healthcare&outcome=verified_primary&q=artificial')).toBe(1);
-    expect(await n('year_published=2024')).toBe(1);
-    expect(await n('year_published=2023')).toBe(0);
+    // The official publication date is judged among records with the status "published" (the completeness rule): none
+    // here, so the field is hidden and its year filter is ignored rather than revealing it.
+    expect(await n('year_published=2024')).toBe(await n(''));
+    expect(await n('year_published=2023')).toBe(await n(''));
     expect(await n('implementation=planned')).toBe(1);
     expect(await n('implementation=delayed')).toBe(1);
     expect(await n('implementation=not_assessed')).toBe(1);
@@ -561,6 +564,7 @@ describe('country index and profile: in force, pipeline, guidance, monitoring an
 
   it('classifies published records once for the index and the profile; a draft is never in force', async () => {
     const ctx = await setup();
+    await ctx.db.query(`INSERT INTO cfg_values (key, value, updated_by) VALUES ('publication.sparse_field_threshold_percent', '0'::jsonb, 'test')`);   // the completeness rule off: this fixture is small (rule: test/sparse-fields.test.ts)
     await hubSource(ctx);
     const office = (await ctx.db.query<{ id: string }>(`INSERT INTO intel_institutions (name, type, country, state) VALUES ('AI Office of Ruritania', 'national_ai_office', 'XK', 'published') RETURNING id`)).rows[0]!.id;
     await ctx.db.query(`INSERT INTO intel_institutions (name, type, country, state) VALUES ('Ministry of Economy', 'ministry', 'XK', 'published'), ('Hidden body', 'ai_regulator', 'XK', 'draft'), ('Ministry of Innovation', 'ministry', 'AL', 'published')`);

@@ -194,6 +194,9 @@ describe('not upheld: the public API', () => {
 describe('not upheld: the checklist and the admin panel', () => {
   it('the organisation\'s position is optional for a matter that was not upheld, and still required for a pending one', async () => {
     const ctx = await setup();
+    // These tests read every public field of a small fixture: the completeness rule's threshold is switched off (0) here
+    // (fields no published record has are still left out); the rule itself is tested in test/sparse-fields.test.ts.
+    await ctx.db.query(`INSERT INTO cfg_values (key, value, updated_by) VALUES ('publication.sparse_field_threshold_percent', '0'::jsonb, 'test')`);
     await importSnapshot(ctx.db, { dir: snapshot([...CASES, kase('au-pending-f', { country: 'AU', legal_status: 'pending_litigation', sources: [src(7)] })]).out });
     const c = await loadCase(ctx.db, ID('us-rejected-c'));
     expect(c.subject_position).toBeNull();
@@ -216,7 +219,9 @@ describe('not upheld: the checklist and the admin panel', () => {
     expect((await boss('PUT', `/cases/${e}`, { fields: { subject_position: null } })).status).toBe(409);    // still pending: the position cannot be removed
     expect((await boss('POST', `/cases/${e}/status`, { legal_status: 'claim_rejected_or_no_violation_found', status_as_of: '2026-11-10', source_url: 'https://court.example/doc-5' })).status).toBe(200);
     expect((await boss('PUT', `/cases/${e}`, { fields: { subject_position: null } })).status).toBe(200);
-    expect((await get(ctx, `/cases/${e}`)).body).toMatchObject({ status_group: 'not_upheld', subject_position: null, subject_position_required: false });
+    const after = (await get(ctx, `/cases/${e}`)).body;
+    expect(after).toMatchObject({ status_group: 'not_upheld', subject_position_required: false });
+    expect(after.subject_position ?? null).toBeNull();   // null, or left out by the completeness rule when no case in its subset has one
     expect((await get(ctx, `/cases/${e}`)).body.history[0]).toMatchObject({ change: 'updated' });
     expect((await get(ctx, `/cases/${e}`)).body.history.map((h: any) => h.change)).toContain('status_changed');
   });

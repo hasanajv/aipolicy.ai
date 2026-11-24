@@ -138,7 +138,7 @@ export default function SystemList() {
               <Pick label={F.level} value={f.level} onChange={(v) => set({ level: v })} options={enumOptions(meta, 'level')} />
               {has('function') && <Pick label={F.function} value={f.function} onChange={(v) => set({ function: v })} options={enumOptions(meta, 'function')} />}
               <Pick label={F.technology} value={f.technology} onChange={(v) => set({ technology: v })} options={enumOptions(meta, 'technology')} />
-              <Pick label={F.role} value={f.role} onChange={(v) => set({ role: v })} options={enumOptions(meta, 'automation_level')} />
+              {has('automation_level') && <Pick label={F.role} value={f.role} onChange={(v) => set({ role: v })} options={enumOptions(meta, 'automation_level')} />}
               <Pick label={F.personal_data} value={f.personal_data} onChange={(v) => set({ personal_data: v })} options={yn} />
               <Pick label={F.impact_assessment} value={f.impact_assessment} onChange={(v) => set({ impact_assessment: v })} options={yn} />
               <Pick label={F.source} value={f.source} onChange={(v) => set({ source: v })} options={sourceList.map((x) => [x.id, x.name])} />

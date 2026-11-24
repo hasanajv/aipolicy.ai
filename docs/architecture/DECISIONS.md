@@ -203,3 +203,4 @@ starting a milestone. Newest first.
 
 - **24 Nov 2026 — Alignment on the home page.** Owner approved a short Alignment section straight after "The Problem" on the home page (approved draft text: "Where alignment meets real decisions." plus one line per arm and a link to /alignment/), and removing "Alignment" from the top menu. The Alignment page stays online, linked from the home section and the footer. Changelog v1.14.22.
 - **24 Nov 2026 — Top menu.** Owner: "instead of services, I would write aipolicy". The top-menu item "Services" now reads "aipolicy" (brand-styled); it still opens /services/ with the four arms in its dropdown. Changelog v1.14.22.
+- **24 Nov 2026 — Hub "Sectors" tab.** Owner: "yes" to removing the Law & Standards "Sectors" tab while sectors are hidden by the completeness rule (v1.14.21). The page /intelligence-hub/sectors/ still exists; restore the tab in content/hub/ui.json when sectors pass 50%. Changelog v1.14.22.

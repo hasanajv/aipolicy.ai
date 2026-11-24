@@ -92,6 +92,9 @@
 .he-living td { font: 600 13.5px/1.4 'SF Mono', 'Roboto Mono', monospace; color: #F6F3EC; }
 .he-living__cad { margin: 14px 0 0; font: 600 13.5px/1.4 'SF Mono', 'Roboto Mono', monospace; color: #F6F3EC; }
 .he-living__cad span { display: block; font: 700 11px/1.3 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #9AA0AB; margin-bottom: 4px; }
+/* Links on the dark panel use the logo's light red so they stay readable (WCAG AA); owner approved 24 Nov 2026. */
+.he-living__cad a { color: #E8785A; text-decoration-color: #E8785A; }
+.he-living__cad a:hover, .he-living__cad a:focus-visible { color: #F6F3EC; }
 @media (min-width: 901px) { .he-name { min-height: 2.24em; } .he-text { min-height: 6.4em; } }
 @media (max-width: 900px) {
   .he-panels { grid-template-columns: minmax(0, 1fr); gap: 20px; }

@@ -199,6 +199,9 @@ describe('incident map: import and the publication rule', () => {
 describe('incident map: public API', () => {
   async function ready() {
     const ctx = await setup();
+    // These tests read every public field of a three-case fixture: the completeness rule's threshold is switched off (0)
+    // here (fields no published case has are still left out); the rule itself is tested in test/sparse-fields.test.ts.
+    await ctx.db.query(`INSERT INTO cfg_values (key, value, updated_by) VALUES ('publication.sparse_field_threshold_percent', '0'::jsonb, 'test')`);
     await importSnapshot(ctx.db, { dir: snapshot().out });
     for (const key of ['nl-established-a', 'us-pending-b', 'fr-regulator-d']) await publishCase(ctx.db, ID(key), { by: 'Tester', anyway: true, canOverride: true });
     return ctx;
@@ -366,7 +369,8 @@ describe('incident map: public API', () => {
     expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);      // UTF-8 with a byte-order mark, so Excel reads the accents
     const csv = await res.text();
     expect(csv).toContain(`'=Example Biometrics Inc`);                // a cell that starts with = cannot be read as a formula
-    expect(csv.split('\r\n')[0]).toMatch(/^﻿?Case ID,Title,Formal case name,Country code,Country/);   // the body starts with the header row: no comment line
+    // the body starts with the header row: no comment line ("Formal case name" only while a published case has one: the completeness rule)
+    expect(csv.split('\r\n')[0]).toMatch(/^﻿?Case ID,Title,(Formal case name,)?Country code,Country/);
     expect(csv).toContain('Regulator decision');
     const wbRes = await ctx.call('GET', '/v1/incidents/dataset');
     expect(wbRes.headers.get('content-disposition')).toMatch(/aipolicy-ai-incident-map-\d{4}-\d{2}-\d{2}\.xlsx/);
@@ -381,7 +385,8 @@ describe('incident map: public API', () => {
     expect(readme).toContain(m.citation.text);
     expect(wb.getWorksheet('Sources')!.rowCount).toBe(1 + 2 + 2 + 1);   // one row per source
     expect(wb.getWorksheet('Timeline')!.rowCount).toBe(1 + 2 + 1 + 2);
-    const deployers = wb.getWorksheet('Cases')!.getColumn(16).values.map(String);
+    const cases = wb.getWorksheet('Cases')!;   // the deployer's column, found by its header (columns follow the completeness rule)
+    const deployers = cases.getColumn((cases.getRow(1).values as any[]).indexOf('Organisation that used the system')).values.map(String);
     expect(deployers).toContain(`'=Example Biometrics Inc`);
     // Both files need a reader account: nothing without one, the same file with a download ticket.
     for (const p of ['/v1/incidents/export.csv', '/v1/incidents/dataset']) {

@@ -72,6 +72,9 @@ function research(): string {
 const out = () => fs.mkdtempSync(path.join(os.tmpdir(), 'algo-snapshot-'));
 async function ready() {
   const ctx = await setup();
+  // These tests read every public field of a small fixture: the completeness rule's threshold is switched off (0) here
+  // (fields no published record has are still left out); the rule itself is tested in test/sparse-fields.test.ts.
+  await ctx.db.query(`INSERT INTO cfg_values (key, value, updated_by) VALUES ('publication.sparse_field_threshold_percent', '0'::jsonb, 'test')`);
   const built = buildSnapshot(research(), '2026-11', out());
   const imported = await importSnapshot(ctx.db, { dir: built.out });
   const get = async (p: string) => { const res = await ctx.call('GET', `/v1/algorithms${p}`); return { status: res.status, body: res.headers.get('content-type')?.includes('json') ? await res.json() as any : await res.text(), res }; };
@@ -195,7 +198,10 @@ describe('algorithm register: public API', () => {
     expect(new Date(body.next_update).getUTCDate()).toBe(1);
     expect(body.kinds.map((k: any) => k.code)).toEqual(['official_register', 'research_compilation', 'commercial_ai_category', 'oversight_compendium', 'academic_repository', 'non_official_open_database', 'official_survey']);
     expect(body.kinds.every((k: any) => k.label && k.definition)).toBe(true);
-    for (const e of ['status', 'level', 'policy_area', 'function', 'technology', 'automation_level', 'kind']) expect(body.enums[e].length, e).toBeGreaterThan(3);
+    for (const e of ['status', 'level', 'policy_area', 'technology', 'kind']) expect(body.enums[e].length, e).toBeGreaterThan(3);
+    // Function and role in decisions: every code of the fixture is a withheld keyword-rule code, so no published entry has
+    // one and the completeness rule leaves both fields out (test/sparse-fields.test.ts).
+    for (const e of ['function', 'automation_level']) expect(body.enums[e], e).toBeUndefined();
     expect(body.enums.status.find((s: any) => s.code === 'decommissioned').label).toBe('Ended');
   });
 
@@ -206,8 +212,8 @@ describe('algorithm register: public API', () => {
     expect(body.by_country[0]).toEqual({ code: 'NL', name: 'Netherlands', n: 4, official: 3 });
     expect(body.by_policy_area.find((p: any) => p.code === 'transport_and_mobility')).toEqual({ code: 'transport_and_mobility', label: 'Transport and mobility', n: 4, from_source: 4, by_rule: 0, by_person: 0 });
     // every function and role of the fixture is a keyword-rule code: withheld, counted apart (owner, 24 Nov 2026)
-    expect(body.by_function).toEqual([{ code: null, label: 'Keyword rule, not yet checked by a person: not shown', n: 6, from_source: 0, by_rule: 0, by_person: 0, withheld: true }]);
-    expect(body.by_role).toEqual([{ code: null, label: 'Keyword rule, not yet checked by a person: not shown', n: 6, from_source: 0, by_rule: 0, by_person: 0, withheld: true }]);
+    expect(body.by_function).toBeUndefined();   // no published entry has a public function (all withheld): the field is hidden
+    expect(body.by_role).toBeUndefined();       // role in decisions likewise
     expect(body.by_technology.find((p: any) => p.code === 'computer_vision')).toMatchObject({ by_rule: 4 });   // technology is unchanged
     expect(body.by_year).toEqual([{ year: 2019, n: 1 }, { year: 2021, n: 4 }]);
     expect(body.undated).toBe(1);
@@ -226,10 +232,15 @@ describe('algorithm register: public API', () => {
   it('systems: filters, search, sorting, paging and facets', async () => {
     const all = (await ctx.get('/systems')).body;
     expect(all).toMatchObject({ total: 6, page: 1, pageSize: 25, pages: 1 });
+    // Function and role in decisions are hidden (no published entry has a public value: all withheld keyword-rule codes).
+    // Every field of a list item, less those the completeness rule hides for this fixture (as /v1/datasets/…/fields says).
+    const hidden = new Set(((await (await ctx.call('GET', '/v1/datasets/algorithm-register/fields')).json()) as any).tables[0].fields.filter((f: any) => !f.shown).map((f: any) => f.name));
+    expect(hidden.has('function') && hidden.has('automation_level')).toBe(true);
+    const alias: Record<string, string> = { role: 'automation_level', role_basis: 'automation_level', function_basis: 'function', country: 'jurisdiction', country_name: 'jurisdiction', name: 'name_original' };
     expect(Object.keys(all.items[0]).sort()).toEqual(['country', 'country_name', 'function', 'id', 'kind', 'labels', 'language', 'level', 'name', 'name_en', 'policy_area', 'public_body', 'role', 'source_id', 'source_name',
-      'start_date', 'status', 'subnational_unit', 'technology', 'withdrawn_at', 'policy_area_basis', 'function_basis', 'role_basis'].sort());
-    expect(all.items.every((i: any) => i.function === null && i.function_basis === 'not_checked' && i.role === null && i.role_basis === 'not_checked')).toBe(true);
-    expect(all.facets.function).toEqual([{ code: null, n: 6, label: 'Keyword rule, not yet checked by a person: not shown' }]);
+      'start_date', 'status', 'subnational_unit', 'technology', 'withdrawn_at', 'policy_area_basis', 'function_basis', 'role_basis'].filter((k) => !hidden.has(alias[k] ?? k)).sort());
+    expect(all.items.every((i: any) => !('function' in i) && !('function_basis' in i) && !('role' in i) && !('role_basis' in i) && !('function' in i.labels))).toBe(true);
+    expect(all.facets.function).toBeUndefined();   // a hidden field has no facet
     expect(all.facets.country).toEqual([{ code: 'NL', n: 4, label: 'Netherlands' }, { code: 'FR', n: 1, label: 'France' }, { code: 'US', n: 1, label: 'United States' }]);
     expect(all.facets.kind.map((f: any) => [f.code, f.n])).toEqual([['official_register', 4], ['research_compilation', 2]]);
     expect(all.facets.source.find((f: any) => f.code === 'xx-register').label).toBe('Register xx-register');
@@ -241,9 +252,10 @@ describe('algorithm register: public API', () => {
     expect((await ctx.get('/systems?status=pilot,planned')).body.items.map((i: any) => i.id)).toEqual([ID.r3]);
     expect((await ctx.get('/systems?policy_area=social_benefits&level=national')).body.total).toBe(2);
     expect((await ctx.get('/systems?technology=generative_ai')).body.items[0]).toMatchObject({ id: ID.p2, country: 'FR', country_name: 'France', labels: { technology: 'Generative AI' } });
-    // a withheld keyword-rule code is not filtered on
-    expect((await ctx.get('/systems?function=chatbot_or_virtual_assistant')).body.total).toBe(0);
-    expect((await ctx.get('/systems?role=human_decides_with_support')).body.total).toBe(0);
+    // a withheld keyword-rule code is not filtered on: here no entry has a public function or role, so both fields are
+    // hidden by the completeness rule and their filters are ignored (they would otherwise reveal the hidden values)
+    expect((await ctx.get('/systems?function=chatbot_or_virtual_assistant')).body.total).toBe(6);
+    expect((await ctx.get('/systems?role=human_decides_with_support')).body.total).toBe(6);
     expect((await ctx.get('/systems?source=us-list')).body.items[0].id).toBe(ID.us);
     expect((await ctx.get(`/systems?body=${encodeURIComponent('gemeente utrecht')}`)).body.total).toBe(2);
     expect((await ctx.get('/systems?personal_data=not_stated')).body.total).toBe(1);
@@ -314,8 +326,10 @@ describe('algorithm register: public API', () => {
     expect(status).toBe(200);
     expect(body).toMatchObject({ id: ID.p1, kind: 'research_compilation', kind_label: 'Research compilation', country: 'NL', jurisdiction: 'NL', name: 'Parkeercontrole', name_original: 'Parkeercontrole', source_record_id: 'PSTW-1',
       entry_url: 'https://register.example/r1', retrieved_at: '2026-11-17T10:00:00.000Z', legal_basis_original: 'Parkeerverordening', policy_area_basis: 'source_field', first_seen: '2026-11', last_seen: '2026-11', withdrawn_at: null, history: [] });
-    expect(body.labels).toMatchObject({ status: 'In use', policy_area: 'Transport and mobility', policy_area_basis: "Mapped from the source's own category", automation_level: null, automation_basis: 'Keyword rule, not yet checked by a person: not shown' });
-    expect(body).toMatchObject({ role: null, automation_level: null, automation_basis: 'not_checked', function: null, function_basis: 'not_checked', technology: 'computer_vision', technology_basis: 'rule' });
+    expect(body.labels).toMatchObject({ status: 'In use', policy_area: 'Transport and mobility', policy_area_basis: "Mapped from the source's own category" });
+    expect(body).toMatchObject({ technology: 'computer_vision', technology_basis: 'rule' });
+    // Role in decisions and function: hidden by the completeness rule (no published entry has a public value).
+    for (const k of ['role', 'automation_level', 'automation_basis', 'function', 'function_basis']) { expect(k in body, k).toBe(false); expect(k in body.labels, k).toBe(false); }
     expect(body.source).toMatchObject({ id: 'eu-jrc-pstw', name: 'Register eu-jrc-pstw', licence: 'CC0', refresh_mode: 'automatic', last_refresh_status: 'baseline' });
     expect(body.possible_duplicates).toEqual([expect.objectContaining({ id: ID.r1, source_id: 'xx-register', kind: 'official_register' })]);
     expect((await ctx.get(`/systems/${ID.r1}`)).body.possible_duplicates.map((d: any) => d.id)).toEqual([ID.p1]);
@@ -434,7 +448,8 @@ describe('algorithm register: public API', () => {
     expect(JSON.stringify(wb.getWorksheet('Read me')!.getSheetValues())).toContain('a Swiss-based research project');
     // The stored file is reused, not rebuilt, on the next download.
     const files = (await ctx.db.query<any>(`SELECT storage_path, kind, snapshot FROM algo_files`)).rows;
-    expect(files).toEqual([{ storage_path: 'algorithm-register/2026-11/aipolicy-global-algorithm-register-2026-11.xlsx', kind: 'workbook', snapshot: '2026-11' }]);
+    // Kept in a folder named after the set of hidden columns (the completeness rule), so a change of that set writes it again.
+    expect(files).toEqual([{ storage_path: expect.stringMatching(/^algorithm-register\/2026-11\/cols-[0-9a-f]{12}\/aipolicy-global-algorithm-register-2026-11\.xlsx$/), kind: 'workbook', snapshot: '2026-11' }]);
     expect((await ctx.call('GET', '/v1/algorithms/dataset')).status).toBe(200);
     expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM algo_files`)).rows[0].n).toBe(1);
   });
@@ -888,12 +903,16 @@ describe('algorithm register: keyword-rule codes are public only once a person c
     const ctx = await ready();
     const editor = await staffOf(ctx, 'editor');
     // public: null with basis not_checked, in the list, the system, the CSV and the workbook; the admin sees the stored code
-    expect((await ctx.get(`/systems/${ID.r3}`)).body).toMatchObject({ function: null, function_basis: 'not_checked', policy_area: 'social_benefits', policy_area_basis: 'source_field' });
+    // No published entry has a public function yet: the completeness rule leaves the field out until one has.
+    expect((await ctx.get(`/systems/${ID.r3}`)).body).toMatchObject({ policy_area: 'social_benefits', policy_area_basis: 'source_field' });
+    expect('function' in (await ctx.get(`/systems/${ID.r3}`)).body).toBe(false);
     const csvOf = async () => parseCsv((await (await ctx.call('GET', '/v1/algorithms/export.csv?country=NL')).text()).replace(/^﻿/, ''));
     const head = (await csvOf())[0]!;
-    const col = (f: string, rows: string[][]) => rows.find((l) => l[0] === ID.r3)![head.indexOf(f)];
-    expect(col('What it does (derived)', await csvOf())).toBe('');
-    expect(col('Function: basis', await csvOf())).toBe('not_checked');
+    const col = (f: string, rows: string[][]) => rows.find((l) => l[0] === ID.r3)![rows[0]!.indexOf(f)];   // the header of that CSV (its columns follow the completeness rule)
+    // Hidden by the completeness rule while no published entry has a public function: not a column of the CSV.
+    expect(head).not.toContain('What it does (derived)');
+    expect(head).not.toContain('Function: basis');
+
     expect((await ctx.db.query<any>(`SELECT function, function_basis FROM algo_systems WHERE id = $1`, [ID.r3])).rows[0]).toEqual({ function: 'risk_scoring_or_fraud_detection', function_basis: 'rule' });
     await ctx.call('GET', '/v1/algorithms/dataset');                     // the stored workbook, before the confirmation
 
@@ -929,7 +948,8 @@ describe('algorithm register: keyword-rule codes are public only once a person c
     await ctx.db.query(`UPDATE algo_systems SET content_hash = 'rederived', function = 'other' WHERE id = $1`, [ID.r3]);
     expect((await ctx.get(`/systems/${ID.r3}`)).body.function_basis).toBe('human_confirmed');
     await ctx.db.query(`UPDATE algo_systems SET description_original = 'Nieuwe omschrijving' WHERE id = $1`, [ID.r3]);
-    expect((await ctx.get(`/systems/${ID.r3}`)).body).toMatchObject({ function: null, function_basis: 'not_checked' });
+    // withheld again: no published entry has a public function, so the completeness rule leaves the field out
+    expect('function' in (await ctx.get(`/systems/${ID.r3}`)).body).toBe(false);
     expect((await (await editor('GET', '/review?field=function')).json() as any).items.find((i: any) => i.id === ID.r3).stale_confirmation).toMatchObject({ code: 'eligibility_or_entitlement_decision', by: 'The editor' });
   });
 

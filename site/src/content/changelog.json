@@ -5,7 +5,7 @@
       "date": "2026-11-24",
       "tag": "site · home · navigation",
       "title": "Alignment moves onto the home page; the top menu says aipolicy",
-      "desc": "Owner's decision of 24 November 2026: a short Alignment section now follows “The Problem” on the home page. It explains in one paragraph how aipolicy approaches alignment and, in one line per arm, what each of the four arms is built to contribute, with a link to the full alignment programme. “Alignment” is no longer a separate item in the top menu; the Alignment page itself is unchanged and stays reachable from the home page and the footer (“Alignment programme”). In the top menu, “Services” now reads “aipolicy”; it still opens the same page and the same list of the four arms.",
+      "desc": "Owner's decision of 24 November 2026: a short Alignment section now follows “The Problem” on the home page. It explains in one paragraph how aipolicy approaches alignment and, in one line per arm, what each of the four arms is built to contribute, with a link to the full alignment programme. “Alignment” is no longer a separate item in the top menu; the Alignment page itself is unchanged and stays reachable from the home page and the footer (“Alignment programme”). In the top menu, “Services” now reads “aipolicy”; it still opens the same page and the same list of the four arms. On the Intelligence Hub’s Law & Standards pages, the “Sectors” tab is removed for now: sectors are recorded for fewer than half of the published records, so they are hidden (v1.14.21); the tab will return when that changes.",
       "bullets": []
     },
     {

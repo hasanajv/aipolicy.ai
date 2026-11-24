@@ -526,8 +526,8 @@ for the approval pack; D5 (GA4/GTM) not added; D8 (Register systems) later.
 - **Result on 24 Nov 2026** (build to a scratch folder, no API reachable): 326 pages, 285 indexable, 40 noindex;
   285 sitemap URLs (pages 70, countries 199, news 16); 6 redirects; **0 errors, 1 warning** (the known item). The two
   noindex pages the old filter leaked (`/intelligence-hub/algorithm-register/country/`, `/system/`) are out. Each error
-  rule was also checked on a deliberately broken copy. With `PUBLIC_APP=1` (app build, not gated): see
-  `implementation-status.md`.
+  rule was also checked on a deliberately broken copy. The `PUBLIC_APP=1` app build (not gated, unchanged)
+  builds as before (329 pages, internal-material check passed); it has no sitemaps by design.
 
 ### 4.2 WP-2 (API; `docs/API.md` §10)
 - `api/src/modules/seo/eligibility.ts`: the rules of §2.2 per dataset (published + source audit + minimums; merged →

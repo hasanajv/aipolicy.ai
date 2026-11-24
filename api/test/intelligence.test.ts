@@ -28,6 +28,8 @@ async function staff(db: Db, role: string): Promise<Actor> {
 /** Published and unpublished records in several databases, entities that name them, and links in every state. */
 async function seed(ctx: Ctx) {
   const db = ctx.db;
+  // A small fixture across datasets: the completeness rule's threshold is switched off (0) here (test/sparse-fields.test.ts).
+  await db.query(`INSERT INTO cfg_values (key, value, updated_by) VALUES ('publication.sparse_field_threshold_percent', '0'::jsonb, 'test')`);
   const p = await staff(db, 'analyst');
   // Incident Map: NL published (2023, social benefits), NL in review, DE published (2021, health).
   await db.query(`INSERT INTO im_cases (id, key, title, country, state, year, sector, deployer) VALUES
@@ -43,9 +45,9 @@ async function seed(ctx: Ctx) {
   await db.query(`INSERT INTO algo_snapshots (id, kind, data_as_of) VALUES ('s1','baseline', now())`);
   await db.query(`INSERT INTO algo_sources (id, name, kind, url, ingested, refresh_mode) VALUES ('nl-reg','Sample register','official_register','https://register.example.org',true,'automatic')`);
   for (const [id, basis, hidden, year] of [['AR-1', 'source_field', false, 2020], ['AR-2', 'rule', false, null], ['AR-3', 'source_field', true, 2022]] as const)
-    await db.query(`INSERT INTO algo_systems (id, kind, source_id, source_record_id, entry_url, retrieved_at, jurisdiction, level, public_body, name_original, first_seen, last_seen, policy_area, policy_area_basis, start_year, hidden_at)
-      VALUES ($1,'system','nl-reg',$1,$2, now(),'NL','national','Sample Benefits Agency',$3,'s1','s1','social_benefits',$4,$5,$6)`,
-      [id, `https://register.example.org/e#${id}`, `Sample system ${id}`, basis, year, hidden ? new Date() : null]);
+    await db.query(`INSERT INTO algo_systems (id, kind, source_id, source_record_id, entry_url, retrieved_at, jurisdiction, level, public_body, name_original, first_seen, last_seen, policy_area, policy_area_basis, start_year, start_date, hidden_at)
+      VALUES ($1,'system','nl-reg',$1,$2, now(),'NL','national','Sample Benefits Agency',$3,'s1','s1','social_benefits',$4,$5,$7,$6)`,
+      [id, `https://register.example.org/e#${id}`, `Sample system ${id}`, basis, year, hidden ? new Date() : null, year == null ? null : String(year)]);
   // Enforcement observatory: one published record in NL (by a person), one candidate in NL.
   for (const [id, state] of [['EN-0000000A', 'published'], ['EN-0000000B', 'candidate']] as const)
     await db.query(`INSERT INTO obs_records (id, dataset, record_type, key, title, country, year, state, origin, created_by, created_by_kind, approved_by_staff, published_by_staff, approved_at, published_at, first_published_at)

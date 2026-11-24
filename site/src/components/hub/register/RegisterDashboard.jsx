@@ -222,11 +222,11 @@ export default function RegisterDashboard({ app = false }) {
           <p class="hd-note">{D.techNote}</p>
           <ArState s={s}>{d && <Breakdown items={d.by_technology} field="technology" meta={meta} total={N} color={TEAL} filter="technology" kind={kq} blankLine={D.notStatedLine} />}</ArState>
         </section>
-        <section class="hd-panel" aria-labelledby="ar-role">
+        {(!d || d.by_role) && <section class="hd-panel" aria-labelledby="ar-role">
           <h2 class="hd-h" id="ar-role">{D.roleTitle}</h2>
           <p class="hd-note">{D.roleNote}</p>
           <ArState s={s}>{d && <Breakdown items={d.by_role} field="automation_level" meta={meta} total={N} color={TEAL} filter="role" kind={kq} blankLine={D.notStatedLine} />}</ArState>
-        </section>
+        </section>}
         <section class="hd-panel" aria-labelledby="ar-level">
           <h2 class="hd-h" id="ar-level">{D.levelTitle}</h2>
           <ArState s={s}>{d && <Breakdown items={d.by_level} field="level" meta={meta} total={N} filter="level" kind={kq} blankLine={D.notStatedLine} />}</ArState>

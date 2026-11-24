@@ -215,7 +215,9 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     for (const id of [...PLANNED, ...UNLISTED]) expect(all.some((i) => i.dataset === id)).toBe(false);
     // header (desktop and mobile) shows the arms only: no Explore item; the app's More has no Explore group
     const nav = siteJson('navigation.json');
-    expect(nav.main.map((x: any) => x.id)).toEqual(['home', 'services', 'alignment', 'about', 'contact']);
+    // Alignment left the top menu (owner, 24 Nov 2026): it is a home-page section and a footer link
+    expect(siteJson('home.json').page.alignment.more.href).toBe('/alignment/');
+    expect(nav.main.map((x: any) => x.id)).toEqual(['home', 'services', 'about', 'contact']);
     expect(nav).not.toHaveProperty('exploreMenu');
     expect(nav.servicesMenu.map((x: any) => x.href)).toEqual(['/registry/', '/research/', '/intelligence-hub/', '/advisory/']);
     const header = fs.readFileSync(new URL('../../site/src/components/Header.astro', import.meta.url), 'utf8');
