@@ -3,6 +3,7 @@
 // (GET /v1/intelligence/organisations/:id). The grouping rule is stated on the page.
 import { useEffect, useMemo } from 'preact/hooks';
 import { X, C, ROOT, fill, num, day, useQuery, useIntel, Status, Standing, Provenance, How } from './lib.jsx';
+import { setBrandText } from '../../../lib/brand.js';
 
 const T = X.organisation;
 
@@ -16,7 +17,7 @@ export default function OrganisationProfile() {
     if (s.body?.moved_to) { location.replace(`${ROOT}/organisation/?id=${encodeURIComponent(s.body.moved_to)}`); return; }
     if (!d) return;
     const t = document.querySelector('[data-pf-title]'); if (t) t.textContent = d.organisation.name;
-    const l = document.querySelector('[data-pf-lede]'); if (l) l.textContent = fill(T.lede, { name: d.organisation.name });
+    const l = document.querySelector('[data-pf-lede]'); if (l) setBrandText(l, fill(T.lede, { name: d.organisation.name }));
     document.title = fill(T.pageTitle, { name: d.organisation.name });
   }, [d, s.body]);
   const o = d?.organisation;

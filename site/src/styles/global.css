@@ -184,6 +184,6 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 .brand { color:#161A22; text-transform:none; white-space:nowrap; }
 .brand-ai { color:#B23B2E; }
 a .brand { color:inherit; }
-:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .is-dark) .brand { color:inherit; }
-:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .is-dark) .brand-ai { color:#E8785A; }
+:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .sf, .is-dark) .brand { color:inherit; }
+:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .sf, .is-dark) .brand-ai { color:#E8785A; }
 :is(button, [role="button"], [style*="background:#B23B2E"], [style*="background: #B23B2E"], [style*="background:#8E2E24"], [style*="background: #8E2E24"], [style*="background:#E8785A"], [style*="background: #E8785A"]) :is(.brand, .brand-ai) { color:inherit; }

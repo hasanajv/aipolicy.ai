@@ -51,7 +51,7 @@ export default function ResearchAssistant() {
       setMeta(r.data); setState('ready');
     });
   }, []);
-  if (state !== 'ready') return <p class="hb-empty" role="status" data-state={state}>{T.state[state] ?? T.state.loading}</p>;
+  if (state !== 'ready') return <p class="hb-empty" role="status" data-state={state}>{brandify(T.state[state] ?? T.state.loading)}</p>;
 
   const names = new Map(meta.datasets.map((d) => [d.id, d.name]));
   const jname = new Map(meta.jurisdictions.map((j) => [j.code, j.name]));
@@ -176,7 +176,7 @@ function Results({ res, names, page, onPage }) {
             <span class="pf-sub">{[r.id, r.country_name, r.year].filter((x) => x != null && x !== '').join(' · ')}</span>
             {r.summary && <p class="ra-summary">{r.summary}</p>}
             <p class="pf-sub">{R.sources}: {r.sources.length ? r.sources.map((s, i) => <>{i ? ' · ' : ''}<a href={s.url} rel="noopener nofollow" target="_blank">{s.publisher || s.title || new URL(s.url).hostname}</a></>) : R.noSources}</p>
-            <p class="pf-sub">{r.licence && fill(R.licence, { id: r.licence })}{r.source_licence && ` · ${fill(R.sourceLicence, { l: r.source_licence })}`}</p>
+            <p class="pf-sub">{r.licence && brandify(fill(R.licence, { id: r.licence }))}{r.source_licence && ` · ${fill(R.sourceLicence, { l: r.source_licence })}`}</p>
             <details class="ra-details"><summary>{R.cite}</summary><p class="ra-cite">{brandify(r.citation)}</p></details>
             {!!r.related?.length && <details class="ra-details"><summary>{R.related} ({r.related.length})</summary>
               <ul class="ra-list">{r.related.map((x) => <li>{x.relation_label}: <a href={x.url}>{x.title}</a> <span class="pf-sub" style="display:inline">({names.get(x.dataset) ?? x.dataset})</span></li>)}</ul></details>}

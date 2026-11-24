@@ -5,6 +5,7 @@ import { Component } from 'preact';
 import home from '../content/home.json';
 import ScanFeed from './ScanFeed.jsx';
 import '../styles/app-home.css';
+import { brandify } from './Brand.jsx';
 
 const P = home.page;
 
@@ -35,7 +36,7 @@ export default class AppHome extends Component {
         </section>
 
         <section class="ah-section">
-          <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.arms.eyebrow}</p>
+          <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{brandify(P.arms.eyebrow)}</p>
           <h2 class="ah-h2">{P.arms.title}</h2>
           <p class="ah-p ah-flow">{P.arms.flow}</p>
           <ul class="ah-quad">

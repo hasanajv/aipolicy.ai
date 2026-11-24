@@ -8,7 +8,7 @@ import msgs from '../content/system-messages.json';
 import { apiEnabled, apiPost } from '../lib/api.js';
 import '../styles/survey.css';
 import RegistryPulse from './RegistryPulse.jsx';
-import { Brand } from './Brand.jsx';
+import { Brand, brandify } from './Brand.jsx';
 
 const UI = inst.ui;
 const STEPS = inst.steps;
@@ -347,7 +347,7 @@ export default class ReportForm extends Component {
         ))}
         {minor && <p class="rs-warn" role="status"><span aria-hidden="true" class="rs-warn-i">!</span><span>{UI.minorNotice}</span></p>}
         <fieldset class="rs-q rs-fieldset">
-          <legend class="rs-label">{UI.helpLabel}</legend>
+          <legend class="rs-label">{brandify(UI.helpLabel)}</legend>
           <div class="rs-radios">
             <label class={`rs-opt${!s.wantHelp ? ' is-on' : ''}`}><input type="radio" name="help" checked={!s.wantHelp} onChange={() => this.setState({ wantHelp: false })} /><span>{UI.helpNo}</span></label>
             <label class={`rs-opt${s.wantHelp ? ' is-on' : ''}`}><input type="radio" name="help" checked={s.wantHelp} onChange={() => this.setState({ wantHelp: true })} /><span>{UI.helpYes}</span></label>
@@ -365,7 +365,7 @@ export default class ReportForm extends Component {
                     <input id={`q-consent-${c.id}`} type="checkbox" checked={!!s.consents[c.id]} disabled={minor && c.minorBlocked}
                       aria-invalid={err ? 'true' : undefined} aria-describedby={err ? `q-consent-${c.id}-err` : undefined}
                       onChange={(e) => this.setConsent(c.id, e.target.checked)} />
-                    <span>{c.label}{c.required ? ` ${UI.requiredMark}` : ''}</span>
+                    <span>{brandify(c.label)}{c.required ? ` ${UI.requiredMark}` : ''}</span>
                   </label>
                   {err && <p id={`q-consent-${c.id}-err`} class="rs-error" role="alert">{err}</p>}
                 </div>
@@ -403,7 +403,7 @@ export default class ReportForm extends Component {
             {i + 1 === CONSENT_STEP && (
               <ul class="rs-review-list">
                 <li>{s.wantHelp ? '✓' : '✕'} {UI.helpYes}</li>
-                {inst.consents.map((c) => <li>{s.consents[c.id] ? '✓' : '✕'} {c.label}</li>)}
+                {inst.consents.map((c) => <li>{s.consents[c.id] ? '✓' : '✕'} {brandify(c.label)}</li>)}
               </ul>
             )}
           </section>

@@ -7,6 +7,7 @@ import DownloadLink from '../account/DownloadLink.jsx';
 import LicenceText from '../LicenceText.jsx';
 import { API_BASE } from '../../lib/api.js';
 import AU from '../../content/account/ui.json';
+import { brandify } from '../Brand.jsx';
 
 const H = T.home, C = T.common, U = T.use;
 const API = '/v1/governance-implementation';
@@ -33,7 +34,7 @@ function UseData({ licence }) {
         </div>
         <div data-files="codebook">
           <h3 class="hd-h">{C.codebookLink}</h3>
-          <p class="hd-note">{U.codebookNote}</p>
+          <p class="hd-note">{brandify(U.codebookNote)}</p>
           {files('codebook')}
           <h3 class="hd-h" style="margin-top:16px">{U.observationsTitle}</h3>
           <p class="hd-note">{U.observationsNote}</p>

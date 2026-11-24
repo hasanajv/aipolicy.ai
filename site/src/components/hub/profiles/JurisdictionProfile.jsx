@@ -4,6 +4,7 @@
 import { useEffect, useMemo } from 'preact/hooks';
 import { Ext } from '../ui.jsx';
 import { X, C, ROOT, fill, num, day, pub, useQuery, useIntel, Status, Standing, Provenance, How, None } from './lib.jsx';
+import { setBrandText } from '../../../lib/brand.js';
 
 const T = X.country;
 
@@ -21,7 +22,7 @@ export default function JurisdictionProfile() {
   useEffect(() => {
     if (!d) return;
     const t = document.querySelector('[data-pf-title]'); if (t) t.textContent = d.jurisdiction.name;
-    const l = document.querySelector('[data-pf-lede]'); if (l) l.textContent = fill(T.lede, { name: d.jurisdiction.name });
+    const l = document.querySelector('[data-pf-lede]'); if (l) setBrandText(l, fill(T.lede, { name: d.jurisdiction.name }));
     document.title = fill(T.pageTitle, { name: d.jurisdiction.name });
   }, [d]);
   if (q && !code) return <p class="hb-empty" role="status">{C.notFound}</p>;

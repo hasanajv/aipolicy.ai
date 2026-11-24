@@ -128,7 +128,7 @@ export default function CasePage() {
         <div class="rp-main">
           <section class="hd-panel" aria-labelledby="im-sum">
             <h2 class="hd-h" id="im-sum">{P.summaryTitle}</h2>
-            <p class="hd-note">{P.summaryNote}</p>
+            <p class="hd-note">{brandify(P.summaryNote)}</p>
             {!established && !notUpheld && tone !== 'appeal' && tone !== 'reported' && <p class="im-allegnote" data-summary-alleged>{P.summaryAlleged}</p>}
             {notUpheld && <p class="im-allegnote im-allegnote--not_upheld" data-summary-not-upheld>{P.summaryNotUpheld[status] ?? P.summaryNotUpheld.other}</p>}
             <p class="rp-text" data-summary>{r.summary}</p>

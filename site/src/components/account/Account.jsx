@@ -9,6 +9,7 @@ import { appPathFor } from '../../lib/app-links.js';
 import { apiEnabled, isSignedIn, openLink, accountFetch, signOut, deleteAccount, savedItems, toggleSaved, safeNext, signInMethods } from '../../lib/account.js';
 import SignIn, { PhoneCode } from './SignIn.jsx';
 import '../../styles/account.css';
+import { brandify } from '../Brand.jsx';
 
 const T = U.account;
 const A = U.auth;
@@ -169,7 +170,7 @@ export default function Account() {
 
       <section class="acct__section" aria-labelledby="acct-follows">
         <h2 id="acct-follows" class="acct__h2">{T.followsTitle}</h2>
-        <p class="acct__muted">{T.followsIntro}</p>
+        <p class="acct__muted">{brandify(T.followsIntro)}</p>
         {!follows.length ? <p class="acct__muted">{T.followsNone}</p> : (
           <ul class="acct__chips">
             {follows.map((x) => (

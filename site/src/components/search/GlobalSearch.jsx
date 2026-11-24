@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import U from '../../content/search/ui.json';
 import { getJson, apiEnabled, articleHref } from '../../lib/news.js';
+import { brandify } from '../Brand.jsx';
 
 const TYPES = Object.keys(U.types);
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
@@ -195,7 +196,7 @@ export default function GlobalSearch() {
                   <h2 class="gs-group__title" id={`gs-h-${g.type}`}>{U.types[g.type]?.name ?? g.type} <span class="gs-group__n">{g.count}</span></h2>
                   {!f.type && g.count > g.items.length && <button type="button" class="gs-link" onClick={() => apply({ q: f.q, type: g.type })}>{fill(U.showAll, { n: g.count })}</button>}
                 </div>
-                {U.sourceNotes[g.type] && <p class="gs-group__note">{U.sourceNotes[g.type]}</p>}
+                {U.sourceNotes[g.type] && <p class="gs-group__note">{brandify(U.sourceNotes[g.type])}</p>}
                 <ul class="gs-list">{g.items.map((i) => <Result item={i} key={`${i.type}-${i.id}`} />)}</ul>
                 {f.type && g.count > g.items.length && <p class="gs-group__note">{fill(U.showingFirst, { shown: g.items.length, n: g.count })}</p>}
               </section>

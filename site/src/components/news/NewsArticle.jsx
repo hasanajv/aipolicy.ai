@@ -7,6 +7,7 @@ import { publicOrigin } from '../../lib/app-mode.js';
 import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, dateTime, longDate, countryName, isSaved, toggleSaved, savedArticle, share } from '../../lib/news.js';
 import { Picture, Cover, Card, Failed } from './parts.jsx';
 import SaveButton from '../account/SaveButton.jsx';
+import { brandify } from '../Brand.jsx';
 
 const A = U.article;
 const human = (s) => (s ? s.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) : '');
@@ -131,7 +132,7 @@ export default function NewsArticle({ initial = null, app = false }) {
         {hasIntel ? (
           <section class="np-intel" aria-labelledby="np-intel-h">
             <h2 id="np-intel-h" class="np-h2">{A.relatedIntel}</h2>
-            <p class="np-muted">{A.relatedIntelIntro}</p>
+            <p class="np-muted">{brandify(A.relatedIntelIntro)}</p>
             <div class="np-intel__grid">
               {ri.countries.length > 0 && <div><h3 class="np-h4">{A.countryProfile}</h3><ul>{ri.countries.map((c) => <li>{c.hubPath ? <a href={c.hubPath}>{c.name}</a> : c.name}</li>)}</ul></div>}
               {ri.records.length > 0 && <div><h3 class="np-h4">{A.instruments}</h3><ul>{ri.records.map((r) => <li><a href={r.path}>{r.title}</a><span class="np-meta"> {r.countryName ?? countryName(r.country)}{r.status ? ` · ${human(r.status)}` : ''}</span></li>)}</ul></div>}

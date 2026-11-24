@@ -37,6 +37,7 @@ import { observatoryRoutes } from './routes/observatory.js';
 import { governanceRoutes } from './routes/governance.js';
 import { intelligenceRoutes } from './routes/intelligence.js';
 import { researchAssistantRoutes } from './routes/research-assistant.js';
+import { seoRoutes } from './routes/seo.js';
 import { publicApiRoutes } from './routes/public-api.js';
 import { apiKeys, usage } from './modules/api/middleware.js';
 import { UsageRecorder } from './modules/api/usage.js';
@@ -168,6 +169,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/governance-implementation', governanceRoutes(deps));
   app.route('/v1/intelligence', intelligenceRoutes(deps));   // Phase 5 intelligence layer: profiles, comparisons, time series, confirmed links (draft wording)
   app.route('/v1/research-assistant', researchAssistantRoutes(deps));   // "Ask aipolicy" (in build): guided research over published data; AI answering mode built, off
+  app.route('/v1/seo', seoRoutes(deps));   // SEO feed for the website build: indexing eligibility, public payloads only (docs/SEO-ARCHITECTURE.md §2.4)
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
   app.onError((err, c) => {

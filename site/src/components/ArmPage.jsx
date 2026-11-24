@@ -1,6 +1,7 @@
 // Interactive island recreated from design reference pages/ArmPage.dc.html.
 // The class mirrors the reference's Component (state + renderVals); markup is unchanged.
 import { Component, Fragment } from 'preact';
+import { brandify } from './Brand.jsx';
 
 
 export default class ArmPage extends Component {
@@ -185,7 +186,7 @@ export default class ArmPage extends Component {
       <button type="button" onClick={v.closeCapDetail} aria-label="Close" style="position:absolute; top:16px; right:18px; background:none; border:none; font-size:18px; color:#4A4F5C; cursor:pointer;">✕</button>{" "}
       <div style="font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Capability{" "}{v.activeCap?.n}</div>{" "}
       <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:20px; margin:0 0 14px; line-height:1.3;">{v.activeCap?.text}</h3>{" "}
-      <p style="font-size:15.5px; line-height:1.6; color:#3A3F4B; margin:0; text-wrap:pretty;">{v.activeCap?.detail}</p>{" "}
+      <p style="font-size:15.5px; line-height:1.6; color:#3A3F4B; margin:0; text-wrap:pretty;">{brandify(v.activeCap?.detail)}</p>{" "}
     </div>{" "}
   </div>
 </Fragment>)}
@@ -226,7 +227,7 @@ export default class ArmPage extends Component {
       <button type="button" onClick={v.closeStepDetail} aria-label="Close" style="position:absolute; top:16px; right:18px; background:none; border:none; font-size:18px; color:#4A4F5C; cursor:pointer;">✕</button>{" "}
       <div style="font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Step{" "}{v.activeStep?.n}</div>{" "}
       <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:20px; margin:0 0 14px; line-height:1.3;">{v.activeStep?.title}</h3>{" "}
-      <p style="font-size:15.5px; line-height:1.6; color:#3A3F4B; margin:0; text-wrap:pretty;">{v.activeStep?.detail}</p>{" "}
+      <p style="font-size:15.5px; line-height:1.6; color:#3A3F4B; margin:0; text-wrap:pretty;">{brandify(v.activeStep?.detail)}</p>{" "}
     </div>{" "}
   </div>
 </Fragment>)}
@@ -242,7 +243,7 @@ export default class ArmPage extends Component {
         <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:18px; margin:0 0 8px;">{ws?.title}</h3>{" "}
         <p style="font-size:14.5px; line-height:1.5; color:#4A4F5C; margin:0;">{ws?.desc}</p>{" "}
         {(ws?.hovered) && (<Fragment>{" "}
-          <p style="font-size:14px; line-height:1.5; color:#3A3F4B; margin:12px 0 0; padding-top:12px; border-top:1px solid #DCD6C8;">{ws?.detail}</p>{" "}
+          <p style="font-size:14px; line-height:1.5; color:#3A3F4B; margin:12px 0 0; padding-top:12px; border-top:1px solid #DCD6C8;">{brandify(ws?.detail)}</p>{" "}
         </Fragment>)}{" "}
       </div>{" "}
     </Fragment>))}{" "}

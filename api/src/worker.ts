@@ -56,6 +56,8 @@
 //   impact-assessments-collect  daily 05:55  AI Impact Assessment Registry: queue its collected sources that are due (weekly each; candidates only; M3.11)
 //   evaluations-collect  daily 06:05  AI System Evaluation & Audit Observatory: queue its collected sources that are due (weekly each; candidates only; M3.15)
 //   standards-collect  daily 06:15  Standards Implementation Tracker: queue its collected sources that are due (monthly each; candidates only; M3.19)
+//   seo-rebuild  every 15 min  website rebuild after publication: the deploy hook at most every 6 h, only if the SEO manifest changed (D3)
+//   indexnow     every 30 min  IndexNow: added, changed and removed addresses of the live sitemaps (D6; off without INDEXNOW_KEY)
 //   monthly-update every minute  the owner's "Run monthly update" (Settings → Monthly update; jobs/monthly-update.ts): advances a run a
 //                                person started and works its steps (every collector, change detection, verification, dedup,
 //                                relationships, quality, coverage, reconciliations, snapshots, report). Nothing to do without a run
@@ -125,6 +127,10 @@ import { monthlySettings, nextScheduled } from './intel/monthly.js';
 import { weeklySettings } from './weekly/settings.js';
 import { log, redact } from './core/log.js';
 import { tickMonthlyUpdate, collectorsGated } from './jobs/monthly-update.js';
+import { maybeRebuildSite } from './modules/publishing/rebuild.js';
+import { manifestHash } from './modules/seo/eligibility.js';
+import { notifyIndexNow } from './modules/seo/indexnow.js';
+import { seoContext } from './seo-context.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
   /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
@@ -347,6 +353,17 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Shared job queue: run queued jobs (Run now, registered job types)', schedule: 'Every minute (works the queue for up to 4 minutes; several workers may run it at once)', due: every(1), minutes: 5,
     run: (d) => runRegisteredQueue(d.db, d, { minutes: 4 }),
   },
+  // SEO (docs/SEO-ARCHITECTURE.md): owner decisions D3 (rebuild after publication, at most every 6 hours, only if
+  // something changed) and D6 (IndexNow for added, changed and removed addresses of the live sitemaps). Both are off
+  // until their setting exists (SITE_REBUILD_HOOK, INDEXNOW_KEY in deploy/.env).
+  'seo-rebuild': {
+    label: 'Website rebuild after publication (at most every 6 hours, only if the published set changed)', schedule: 'Checked every 15 minutes; the deploy hook is called at most every 6 hours (needs SITE_REBUILD_HOOK)', due: every(15), minutes: 5,
+    run: ({ db }) => maybeRebuildSite(db, { hash: () => manifestHash(db, seoContext()) }),
+  },
+  indexnow: {
+    label: 'IndexNow: announce added, changed and removed addresses of the live sitemaps', schedule: 'Every 30 minutes (needs INDEXNOW_KEY; no data about visitors)', due: every(30), minutes: 5,
+    run: ({ db, cfg }) => notifyIndexNow(db, { site: cfg.publicSiteUrl }),
+  },
   retention: {
     label: 'Retention schedule', schedule: 'Daily, 03:30 UTC', due: dailyAt(3, 30), minutes: 30,
     run: async ({ db }) => ({
@@ -393,6 +410,7 @@ export const JOB_META: Record<string, Meta> = {
   'standards-collect': { area: 'observatories', dataset: 'standards-implementation' },
   'system-health': { area: 'health', dataset: null },
   'monthly-update': { area: 'automation', dataset: null },
+  'seo-rebuild': { area: 'automation', dataset: null }, indexnow: { area: 'automation', dataset: null },
 };
 
 /**

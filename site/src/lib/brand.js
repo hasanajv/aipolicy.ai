@@ -29,7 +29,7 @@ export function brandSplit(text) {
 
 // Elements whose text is never styled: raw text, form option labels, code samples, drawings, and hydrated Preact
 // islands (they style their own text with brandify(), so the server HTML and the browser render match).
-const SKIP = new Set(['head', 'title', 'script', 'style', 'textarea', 'option', 'select', 'pre', 'code', 'kbd', 'samp', 'svg', 'math', 'astro-island', 'template', 'noscript']);
+const SKIP = new Set(['head', 'title', 'script', 'style', 'textarea', 'option', 'select', 'pre', 'code', 'kbd', 'samp', 'svg', 'math', 'astro-island', 'template']);
 const RAW = new Set(['script', 'style', 'textarea', 'title']);
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const TOKEN = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<![^>]*>|<\/?([a-zA-Z][\w:-]*)(?:[^>"']|"[^"]*"|'[^']*')*>/g;
@@ -71,4 +71,16 @@ export function brandHtml(html) {
     if (!closing && !selfClosing && (SKIP.has(name) || /\sdata-brand=["']?plain/.test(tag))) skip = { name, depth: 1 };
   }
   return out + text(html.slice(pos));
+}
+
+/** Browser only: put `text` into `el` (as textContent would), with the brand name styled. For the few islands that
+ *  update a static element of the page after loading data. */
+export function setBrandText(el, text) {
+  el.replaceChildren(...brandSplit(String(text ?? '')).map((p) => {
+    if (p !== true) return p;
+    const b = document.createElement('span'); b.className = 'brand';
+    const a = document.createElement('span'); a.className = 'brand-ai'; a.textContent = 'ai';
+    b.append(a, 'policy');
+    return b;
+  }));
 }

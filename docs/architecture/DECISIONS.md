@@ -11,6 +11,16 @@ starting a milestone. Newest first.
   ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
   `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
 - AI stays off (no "switch AI on" given).
+- **Monthly newsletter instead of the Weekly (owner, 24 Nov):** "switch to monthly newsletter, which will be
+  automatically produced after the dataset updates are completed, and this letter would address key findings from that
+  dataset and from the news that were published throughout the month." The Weekly becomes "aipolicy Monthly"; when a
+  monthly update run completes, a draft edition is generated automatically from (a) what that run and the month's
+  reviews actually published in each dataset (new and changed published records, corrections, coverage changes) and
+  (b) the news articles published during the month. Facts only from published data, every item linked to its record or
+  article. While AI is off the draft is built from fixed templates (no AI prose); with AI on, AI may draft summaries
+  under the existing grounding rules. Sending still needs the existing approval step (lead's reading: "automatically
+  produced" = drafted automatically, not sent unseen). Subscribers and their consent carry over; the subscription
+  wording, frequency statements and privacy text are updated with a Changelog entry.
 - **Brand rule (owner, 24 Nov): "use aipolicy whenever you refer to the platform. ai in red, policy in black. For all
   others, AI Policy."** The platform is always written "aipolicy" (lower case, one word; also "aipolicy Weekly" etc.),
   styled with "ai" in the brand red and "policy" in ink wherever the text is rendered on a page (plain text in titles,

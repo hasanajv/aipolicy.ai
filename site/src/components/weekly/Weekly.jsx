@@ -6,6 +6,7 @@ import W from '../../content/weekly/ui.json';
 import { getJson, apiEnabled } from '../../lib/news.js';
 import { apiPost } from '../../lib/api.js';
 import { publicOrigin } from '../../lib/app-mode.js';
+import { brandify } from '../Brand.jsx';
 /** "1 page", "3 pages" (QA F17). */
 const pagesText = (n) => `${n} ${Number(n) === 1 ? W.page : W.pages}`;
 
@@ -120,8 +121,8 @@ export function WeeklyEdition() {
         {body}
         <section class="wk-sec"><h2 class="wk-h2">{W.sources}</h2>
           <ol class="wk-srcs">{order.map((id, k) => { const s = e.sources[id]; const href = s.url || s.platformUrl;
-            return <li id={`ref-${k + 1}`}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{s.title}</a> : s.title}{s.platformUrl && s.platformUrl !== href && <> · <a href={s.platformUrl}>{W.onAipolicy}</a></>}</li>; })}</ol></section>
-        <p class="wk-foot">{W.disclosure} {W.corrections} <a href="/contact/">{W.contactPage}</a>.</p>
+            return <li id={`ref-${k + 1}`}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{s.title}</a> : s.title}{s.platformUrl && s.platformUrl !== href && <> · <a href={s.platformUrl}>{brandify(W.onAipolicy)}</a></>}</li>; })}</ol></section>
+        <p class="wk-foot">{brandify(W.disclosure)} {W.corrections} <a href="/contact/">{W.contactPage}</a>.</p>
         <p class="wk-pager"><a href="/newsletter/">{W.allEditions}</a>{e.number > 1 && <> · <a href={`/newsletter/edition/?n=${e.number - 1}`}>{W.previous}</a></>}</p>
       </div>
     </article>
@@ -162,7 +163,7 @@ export function WeeklyPreferences() {
       <fieldset><legend>{W.prefsLanguage}</legend><label class="wk-check"><input type="radio" checked readOnly />{W.prefsEnglish}</label></fieldset>
       <button type="submit" class="np-btn np-btn--ink">{W.prefsSave}</button>
       {msg && <p class="wk-muted" role="status" style="margin-top:12px">{msg}</p>}
-      <div class="wk-unsub"><a href={unsubscribe}>{W.prefsUnsubscribe}</a><p class="wk-muted">{W.prefsUnsubscribeNote}</p></div>
+      <div class="wk-unsub"><a href={unsubscribe}>{brandify(W.prefsUnsubscribe)}</a><p class="wk-muted">{W.prefsUnsubscribeNote}</p></div>
     </form>
   );
 }

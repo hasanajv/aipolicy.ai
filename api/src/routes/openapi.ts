@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.5.0';
+export const API_DESCRIPTION_VERSION = '1.6.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -111,6 +111,10 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/datasets/{id}/snapshots', tag: T.meta, summary: 'Versioned snapshot metadata of a dataset: version, date, record counts, data date, dictionary version, SHA-256 checksum.', returns: 'SnapshotList' },
     { method: 'get', path: '/v1/datasets/{id}/snapshots/{version}', tag: T.meta, summary: 'The snapshot manifest, byte for byte as hashed (its SHA-256 is the snapshot checksum).', returns: 'SnapshotManifest' },
     ...DICTIONARY_DATASETS.map((d): Op => ({ method: 'get', path: `${d.api}/dictionary.json`, tag: T.meta, summary: `Data dictionary of the dataset \`${d.dataset}\`: tables, fields, types, definitions and values, from the dataset's own definitions.`, returns: 'Dictionary' })),
+    // SEO feed for the website build (docs/SEO-ARCHITECTURE.md §2.2, §2.4)
+    { method: 'get', path: '/v1/seo/manifest', tag: T.meta, summary: 'Indexing eligibility per dataset: eligible and built-noindex items (id, key, lastmod, reason codes), merged → surviving pairs, public-key redirects, news section and region counts, version hash. Published records only; never a Bias Registry report.' },
+    { method: 'get', path: '/v1/seo/records/{dataset}', tag: T.meta, summary: 'The public payloads of a dataset\'s eligible and built-noindex items, each exactly as its public detail endpoint answers (never more). 404 for the Bias Registry and Register systems.',
+      query: [PAGE, PAGE_SIZE(50), q('decision', 'Only eligible or only built-noindex items.', { type: 'string', enum: ['eligible', 'noindex'] })] },
     // coverage, sources, search
     { method: 'get', path: '/v1/coverage', tag: T.cov, summary: 'Public coverage view: published counts and primary-source coverage per jurisdiction and dataset.' },
     { method: 'get', path: '/v1/sources', tag: T.cov, summary: 'The central source registry, public fields only (sources of listed datasets).', query: [TEXT, q('dataset', 'Dataset id.'), COUNTRY_LIST, q('category', 'Source category.'), q('access', 'Access kind.'), PAGE] },

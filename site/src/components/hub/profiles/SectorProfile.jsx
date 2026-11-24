@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from 'preact/hooks';
 import { X, C, ROOT, fill, num, useQuery, useIntel, Status, Standing, Provenance, How } from './lib.jsx';
 import { SectorCell, Crosswalk } from './Sectors.jsx';
+import { setBrandText } from '../../../lib/brand.js';
 
 const T = X.sector;
 
@@ -15,7 +16,7 @@ export default function SectorProfile() {
   useEffect(() => {
     if (!d) return;
     const t = document.querySelector('[data-pf-title]'); if (t) t.textContent = d.sector.label + (d.jurisdiction ? ` — ${d.jurisdiction.name}` : '');
-    const l = document.querySelector('[data-pf-lede]'); if (l) l.textContent = fill(T.lede, { name: d.sector.label });
+    const l = document.querySelector('[data-pf-lede]'); if (l) setBrandText(l, fill(T.lede, { name: d.sector.label }));
     document.title = fill(T.pageTitle, { name: d.sector.label });
   }, [d]);
   return (

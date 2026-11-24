@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "version": "v1.14.19",
+      "date": "2026-11-24",
+      "tag": "naming · design · site · app · newsletter",
+      "title": "The platform's name is written \"aipolicy\" everywhere, with \"ai\" in red",
+      "desc": "Owner's brand rule of 24 November 2026: the platform is always called \"aipolicy\", in lower case and as one word, and the general subject stays \"AI policy\". On the website and in the app the name is shown with \"ai\" in the brand red and \"policy\" in ink; in page titles, search-engine text, e-mails and downloaded files it is written as plain \"aipolicy\". No claim, figure or rule changed.",
+      "bullets": [
+        "\"AIPolicy\" and \"AIPOLICY\" became \"aipolicy\": the home introduction now begins \"aipolicy is a global platform for AI governance, alignment and research, …\" (otherwise word for word as before), and the newsletter is \"aipolicy Weekly\" on the website, in the app, in its e-mails and in its archive.",
+        "The newsroom's name is written \"AI Policy News\" throughout, as in the menu and the footer; a few pages and the article byline had spelled it \"AIPolicy News\".",
+        "Where the name appears in page text (headings, paragraphs, buttons, cards, footers, app screens) \"ai\" is red and \"policy\" is ink. On dark backgrounds it uses the lighter red of the logo, and inside red buttons it takes the button's own text colour, so it stays readable.",
+        "Earlier entries in this changelog keep the spelling they were written with."
+      ]
+    },
+    {
       "version": "v1.14.18",
       "date": "2026-11-24",
       "tag": "databases · navigation · bias registry · app · privacy",

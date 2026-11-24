@@ -5,6 +5,7 @@ import type { Db } from '../db.js';
 import { slugOf } from '../intel/taxonomy.js';
 import { newsSettings } from './config.js';
 import { regionsOf } from './stages.js';
+import { requestSiteRebuild } from '../modules/publishing/rebuild.js';
 
 const EDITABLE = ['headline', 'dek', 'body', 'category', 'tags', 'jurisdictions', 'event_date', 'image_asset_id', 'breaking', 'priority'] as const;
 type Editable = (typeof EDITABLE)[number];
@@ -116,12 +117,9 @@ export async function reject(db: Db, id: string, by: string, reason: string) {
   await db.query(`UPDATE news_stories SET status = 'rejected', reject_reason = $2, rejected_by_ai = false, decided_by = $3, decided_at = now(), updated_at = now() WHERE id = $1`, [id, reason, by]);
 }
 
-/** The website's article pages are built ahead of time. When SITE_REBUILD_HOOK is set (a deploy hook URL), a rebuild is
- *  requested after a publication change, at most every 10 minutes; until then the site's live article page serves it. */
-let lastRebuild = 0;
-async function rebuildSite(_db: Db) {
-  const hook = process.env.SITE_REBUILD_HOOK;
-  if (!hook || Date.now() - lastRebuild < 600_000) return false;
-  lastRebuild = Date.now();
-  try { await fetch(hook, { method: 'POST', signal: AbortSignal.timeout(10_000) }); return true; } catch { return false; }
+/** The website's article pages are built ahead of time. A publication change is recorded for the website rebuild, which
+ *  the worker job "seo-rebuild" requests at most every 6 hours and only if something changed (owner decision D3,
+ *  modules/publishing/rebuild.ts); until then the site's live article page serves the article. */
+async function rebuildSite(db: Db) {
+  await requestSiteRebuild(db, 'news publication');
 }

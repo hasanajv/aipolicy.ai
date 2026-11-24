@@ -17,12 +17,13 @@ const m = msgs.confirmPage;
 <script>
   import { apiEnabled, apiPost } from '../../lib/api.js';
   import msgs from '../../content/system-messages.json';
+  import { setBrandText } from '../../lib/brand.js';
   const out = document.querySelector<HTMLElement>('[data-status]')!;
   const token = new URLSearchParams(location.search).get('token');
   (async () => {
     if (!apiEnabled || !token) { out.textContent = msgs.confirmPage.failed; return; }
     const res = await apiPost('/v1/subscriptions/confirm', { token });
-    out.textContent = res.ok ? msgs.confirmPage.done : msgs.confirmPage.failed;
+    setBrandText(out, res.ok ? msgs.confirmPage.done : msgs.confirmPage.failed);
     history.replaceState(null, '', location.pathname); // drop the token from the address bar
   })();
 </script>

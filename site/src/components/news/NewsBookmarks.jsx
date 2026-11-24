@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
 import { savedList, toggleSaved, articleHref, categoryName, longDate } from '../../lib/news.js';
 import { isApp } from '../../lib/app-mode.js';
+import { brandify } from '../Brand.jsx';
 
 export default function NewsBookmarks() {
   const [list, setList] = useState(null);
@@ -15,7 +16,7 @@ export default function NewsBookmarks() {
   if (!list) return null;
   return (
     <div class="np-saved">
-      <p class="np-muted">{U.bookmarks.intro}{isApp ? '' : ` ${U.bookmarks.offlineNote}`}</p>
+      <p class="np-muted">{brandify(U.bookmarks.intro)}{isApp ? '' : <> {brandify(U.bookmarks.offlineNote)}</>}</p>
       {!list.length ? <p class="np-empty__title">{U.bookmarks.none}</p> : (
         <ul class="np-saved__list">
           {list.map((s) => (

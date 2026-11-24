@@ -10,6 +10,7 @@ import { isSignedIn, accountFetch, onAccountChange } from '../../lib/account.js'
 import { articleHref, categoryName, longDate } from '../../lib/news.js';
 import X from '../../content/hub/ui-country.json';
 import DownloadLink from '../account/DownloadLink.jsx';
+import { brandify } from '../Brand.jsx';
 
 const P = T.profile, C = T.common, V = T.verify, N = X.profile;
 const PAGE = 10;   // rows shown before "Show all (n)"
@@ -375,7 +376,7 @@ export default function CountryProfile({ slug }) {
         <div class="cy-cite">
           <div>
             <p class="hd-cite__l">{N.cite.label}</p>
-            <p class="hd-cite" data-cite>{fill(N.cite.text, { name, date: fmtDate(String(dataDate ?? '').slice(0, 10)), slug: d.country.slug })}</p>
+            <p class="hd-cite" data-cite>{brandify(fill(N.cite.text, { name, date: fmtDate(String(dataDate ?? '').slice(0, 10)), slug: d.country.slug }))}</p>
           </div>
           <div>
             <p class="cy-line">{fill(N.cite.downloadNote, { name })}</p>
