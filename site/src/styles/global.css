@@ -176,3 +176,14 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 /* Justified running text (class set by a small script on real paragraphs only). */
 .tj { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; overflow-wrap: break-word; }
 @media (max-width: 420px) { .tj { hyphenate-limit-chars: 6 3 2; } }
+
+/* Platform name in page text (owner brand rule, 24 Nov 2026; lib/brand.js, components/Brand.*, src/middleware.js):
+   "ai" in the brand red, "policy" in ink, always lower case. Red #B23B2E on paper/white/footer keeps at least 4.5:1.
+   In links "policy" keeps the link colour. On dark grounds "ai" takes the logo's light-variant red and "policy" the
+   surrounding light text; inside buttons and red fills both simply inherit (no red on red). */
+.brand { color:#161A22; text-transform:none; white-space:nowrap; }
+.brand-ai { color:#B23B2E; }
+a .brand { color:inherit; }
+:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .is-dark) .brand { color:inherit; }
+:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .is-dark) .brand-ai { color:#E8785A; }
+:is(button, [role="button"], [style*="background:#B23B2E"], [style*="background: #B23B2E"], [style*="background:#8E2E24"], [style*="background: #8E2E24"], [style*="background:#E8785A"], [style*="background: #E8785A"]) :is(.brand, .brand-ai) { color:inherit; }

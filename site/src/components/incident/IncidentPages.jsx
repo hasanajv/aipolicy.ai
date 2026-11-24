@@ -10,6 +10,7 @@ import '../../styles/hub-records.css';
 import { T, groupsOf, yearRow, groupShort, useIm, useImMeta, orderYears, fill, num, longDate, yearOf, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, statusDefinition, gradeDefinition, readQuery, writeQuery, Mark, GradeBadge, ImState } from './lib.jsx';
 import { YearStrip } from './IncidentDashboard.jsx';
 import LicenceText from '../LicenceText.jsx';
+import { brandify } from '../Brand.jsx';
 
 const C = T.common;
 
@@ -160,8 +161,8 @@ function MethodologyPage() {
             <section class="hd-panel" id={x.id} aria-labelledby={`${x.id}-h`} data-section={x.id} data-from={a ? 'api' : 'static'}>
               <h2 class="hd-h" id={`${x.id}-h`}>{x.title}</h2>
               <div class="hb-prose">
-                {body.map((p) => <p>{p}</p>)}
-                {!!list.length && <ul class="im-rules">{list.map((p) => <li>{p}</li>)}</ul>}
+                {body.map((p) => <p>{brandify(p)}</p>)}
+                {!!list.length && <ul class="im-rules">{list.map((p) => <li>{brandify(p)}</li>)}</ul>}
               </div>
               {x.grades && <div class="hd-scroll"><table class="hd-grid ar-grid--wrap im-deftable" data-grades>
                 <thead><tr>{L.gradeCols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
@@ -179,8 +180,8 @@ function MethodologyPage() {
                 <tbody>{GROUPS.map((g) => <tr data-group={g}><td class="im-deftable__m"><Mark g={g} size={18} title={T.groups[g]?.mark} /></td><th scope="row">{groupLabel(meta, g)}</th>
                   <td>{meta?.status_groups?.find((y) => y.code === g)?.definition ?? groupShort(meta, g)}<span class="ar-sub">{(meta?.status_groups?.find((y) => y.code === g)?.statuses ?? T.statusGroups[g] ?? []).map((c) => enumLabel(meta, 'legal_status', c)).join(' · ')}</span></td></tr>)}</tbody>
               </table></div>}
-              {x.groups && (notUpheld.length || x.notUpheld) && <div class="hb-prose" style="margin-top:12px" data-not-upheld-note data-from={notUpheld.length ? 'api' : 'static'}>{(notUpheld.length ? notUpheld : [x.notUpheld]).map((p) => <p>{p}</p>)}</div>}
-              {!!a?.after?.length && <div class="hb-prose" style="margin-top:12px">{a.after.map((p) => <p>{p}</p>)}</div>}
+              {x.groups && (notUpheld.length || x.notUpheld) && <div class="hb-prose" style="margin-top:12px" data-not-upheld-note data-from={notUpheld.length ? 'api' : 'static'}>{(notUpheld.length ? notUpheld : [x.notUpheld]).map((p) => <p>{brandify(p)}</p>)}</div>}
+              {!!a?.after?.length && <div class="hb-prose" style="margin-top:12px">{a.after.map((p) => <p>{brandify(p)}</p>)}</div>}
               {x.contact && <p class="rp-actions" style="margin-top:14px"><a class="hd-btn" href="/contact/">{L.contactBtn}</a></p>}
             </section>
           );

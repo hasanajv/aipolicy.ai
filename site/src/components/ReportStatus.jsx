@@ -5,6 +5,7 @@ import t from '../content/report-status.json';
 import msgs from '../content/system-messages.json';
 import { apiEnabled, apiPost } from '../lib/api.js';
 import '../styles/survey.css';
+import { Brand, brandify } from './Brand.jsx';
 
 const STAGE = { received: 1, in_review: 2, published: 3, held: 2, merged: 3, declined: 3 };
 const day = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -44,10 +45,10 @@ export default class ReportStatus extends Component {
     const stage = r ? (r.status === 'published' || r.status === 'merged' || r.status === 'declined' ? 4 : STAGE[r.status] ?? 2) : 0;
     return (
       <div class="rs">
-        <section class="rs-back"><a href="/registry/">← About the aipolicy Bias Registry</a></section>
+        <section class="rs-back"><a href="/registry/">← About the <Brand /> Bias Registry</a></section>
         <section class="rs-wrap">
           <div class="rs-card">
-            <div class="rs-eyebrow" style="margin-bottom:8px">{t.eyebrow}</div>
+            <div class="rs-eyebrow" style="margin-bottom:8px">{brandify(t.eyebrow)}</div>
             <h1 class="rs-h1">{t.title}</h1>
             {!r && (
               <form class="rs-stack" onSubmit={(e) => this.open(e)} noValidate>

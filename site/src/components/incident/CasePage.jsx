@@ -17,6 +17,7 @@ import { setDescription } from '../hub/lib.js';
 import '../../styles/hub-records.css';
 import { IncidentBrief, VerificationDimensions } from '../drafts/DraftFields.jsx';
 import { T, IM, useIm, useImMeta, fill, longDate, imUrl, caseHref, casesHref, flag, countryName, enumLabel, groupOf, groupLabel, bannerTone, statusDefinition, gradeDefinition, langName, hostOf, isUrl, safeUrl, contactHref, money, Mark, GradeBadge, ImState, Ext } from './lib.jsx';
+import { brandify } from '../Brand.jsx';
 
 const P = T.case, C = T.common, BN = T.banner;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{1,80}$/;
@@ -237,7 +238,7 @@ export default function CasePage() {
 
           <section class="hd-panel rp-citebox" aria-labelledby="im-cite">
             <h2 class="hd-h" id="im-cite">{P.citeTitle}</h2>
-            <p class="hd-cite" data-citation>{citation()}</p>
+            <p class="hd-cite" data-citation>{brandify(citation())}</p>
             <p class="rp-foot">{P.citeNote}</p>
             <p class="rp-actions" data-no-print>
               <CopyButton text={citation} label={P.copy} done={P.copied} cls="hd-btn" />

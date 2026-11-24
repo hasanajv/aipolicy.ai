@@ -5,6 +5,7 @@ import { State, Ext, VerifyBadge, ImplBadge, StatusBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 import DownloadLink from '../account/DownloadLink.jsx';
 import LicenceText from '../LicenceText.jsx';
+import { Brand, brandify } from '../Brand.jsx';
 
 const C = T.common;
 
@@ -62,7 +63,7 @@ function Reports() {
           <button type="button" class="hb-btn" onClick={word} disabled={!!busy}>{busy === 'docx' ? R.building : R.word}</button>
         </div>
         <h2 id="rep-title" style="margin-top:8px">{rep.title}</h2>
-        <p class="hb-small hb-muted">aipolicy Intelligence Hub · {R.extracted} {rep.extracted_at.slice(0, 16).replace('T', ' ')} UTC</p>
+        <p class="hb-small hb-muted"><Brand /> Intelligence Hub · {R.extracted} {rep.extracted_at.slice(0, 16).replace('T', ' ')} UTC</p>
         <h3>{R.method}</h3><p style="line-height:1.6">{rep.methodology}</p>
         <h3>{R.limits}</h3><ul>{rep.limitations.map((l) => <li>{l}</li>)}</ul>
         {rep.sections.map((sec) => <section><h2><a href={countryHref(sec.country.slug)}>{sec.country.name}</a></h2>
@@ -129,13 +130,13 @@ function Methodology() {
   const s = useApi('/methodology');
   const d = s.data;
   const toc = [['status', M.statusTitle], ['discovery', M.discoveryTitle], ['sources', M.tiersTitle], ['verification', M.outcomesTitle], ['confidence', M.confidenceTitle], ['statuses', M.statuses], ['implementation', M.implTitle], ['statistics', M.statsTitle], ['monitoring', M.monthlyTitle], ['ai', M.aiTitle], ['indicators', M.indicators], ['limits', M.limits]];
-  const Prose = ({ items }) => <div class="hb-prose">{items.map((x) => <p>{x}</p>)}</div>;
+  const Prose = ({ items }) => <div class="hb-prose">{items.map((x) => <p>{brandify(x)}</p>)}</div>;
   return (
     <>
       <nav aria-label={M.toc}><ul class="hb-toc">{toc.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ul></nav>
       <section class="hb-section" id="status"><h2 class="hb-h2">{M.statusTitle}</h2><Prose items={M.statusText} /></section>
       <section class="hb-section" id="discovery"><h2 class="hb-h2">{M.discoveryTitle}</h2><Prose items={M.discoveryText} />
-        <div class="hb-grid hb-grid--2" style="margin-top:14px">{M.discoveryCols.map(([h, items]) => <div class="hb-card"><h3 class="hb-h3">{h}</h3><ul class="hb-plain">{items.map((x) => <li>{x}</li>)}</ul></div>)}</div></section>
+        <div class="hb-grid hb-grid--2" style="margin-top:14px">{M.discoveryCols.map(([h, items]) => <div class="hb-card"><h3 class="hb-h3">{h}</h3><ul class="hb-plain">{items.map((x) => <li>{brandify(x)}</li>)}</ul></div>)}</div></section>
       <State s={s}>{d && <>
         <section class="hb-section" id="sources"><h2 class="hb-h2">{M.tiersTitle}</h2><Prose items={M.tiersText} />
           <dl class="hb-kv" data-tiers>{Object.values(d.sourceTiers).map((v) => <><dt>{v.label}</dt><dd>{v.definition}</dd></>)}</dl>
@@ -159,7 +160,7 @@ function Methodology() {
           <h3 class="hb-h3" style="margin-top:18px">{M.mapTitle}</h3><p class="hb-sub">{M.mapText}</p>
           <dl class="hb-kv">{Object.values(d.mapMetrics).map((v) => <><dt>{v.label}</dt><dd>{v.definition}</dd></>)}</dl></section>
       </>}</State>
-      <section class="hb-section" id="monitoring"><h2 class="hb-h2">{M.monthlyTitle}</h2><Prose items={M.monthlyText} /><ol class="hb-plain">{M.monthlySteps.map((x) => <li>{x}</li>)}</ol><p class="hb-note" style="margin-top:14px">{M.monthlyNote}</p></section>
+      <section class="hb-section" id="monitoring"><h2 class="hb-h2">{M.monthlyTitle}</h2><Prose items={M.monthlyText} /><ol class="hb-plain">{M.monthlySteps.map((x) => <li>{brandify(x)}</li>)}</ol><p class="hb-note" style="margin-top:14px">{M.monthlyNote}</p></section>
       <section class="hb-section" id="ai"><h2 class="hb-h2">{M.aiTitle}</h2><Prose items={M.aiParas} /></section>
       <State s={s}>{d && <section class="hb-section" id="indicators"><h2 class="hb-h2">{M.indicators}</h2><p class="hb-sub">{M.indicatorsText}</p>
         <details class="hb-legendbox"><summary>{M.indicatorsOpen}</summary>
@@ -171,7 +172,7 @@ function Methodology() {
         <details class="hb-legendbox" id="findings"><summary>{M.findings}</summary><dl class="hb-kv" style="margin-top:10px">{Object.values(d.findings).map((v) => <><dt>{v.label}</dt><dd>{v.definition}</dd></>)}</dl></details>
         <details class="hb-legendbox" id="regions"><summary>{M.regions}</summary><dl class="hb-kv" style="margin-top:10px">{d.groups.map((g) => <><dt>{g.name} <span class="hb-small hb-muted">({fill(M.members, { n: g.members })})</span></dt><dd>{g.definition}{g.sourceUrl && <> <Ext href={g.sourceUrl}>{C.source}</Ext></>}</dd></>)}</dl></details>
       </section>}</State>
-      <section class="hb-section" id="limits"><h2 class="hb-h2">{M.limits}</h2><ul class="hb-plain" style="max-width:820px">{M.limitsList.map((x) => <li>{x}</li>)}</ul>
+      <section class="hb-section" id="limits"><h2 class="hb-h2">{M.limits}</h2><ul class="hb-plain" style="max-width:820px">{M.limitsList.map((x) => <li>{brandify(x)}</li>)}</ul>
         <p class="hb-note" style="margin-top:14px" data-licence><LicenceText text={M.licence} /></p></section>
     </>
   );

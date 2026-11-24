@@ -1,5 +1,17 @@
+# aipolicy.ai (docs/SEO-ARCHITECTURE.md §2.5; owner decision D4, 24 Nov 2026: search engines and AI search crawlers
+# may read the public pages only). Private areas are closed to every crawler and also carry noindex.
 User-agent: *
 Allow: /
 Disallow: /auth/
+Disallow: /account/
+Disallow: /newsletter/confirm/
+Disallow: /newsletter/unsubscribe/
+Disallow: /newsletter/preferences/
+Disallow: /report-bias/status/
+Disallow: /registry/delete/
+Disallow: /news/bookmarks/
+Disallow: /app/
+Disallow: /app-update/
 
 Sitemap: https://aipolicy.ai/sitemap-index.xml
+Sitemap: https://aipolicy.ai/news-sitemap.xml

@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../../lib/api.js';
 import X from '../../../content/hub/intelligence.json';
+import { brandify } from '../../Brand.jsx';
 
 export { X, apiEnabled };
 export const ROOT = '/intelligence-hub/profiles';
@@ -46,7 +47,7 @@ export function Standing({ extra }) {
   return (
     <section class="hd-panel" role="note" aria-labelledby="pf-standing-h" data-standing-note>
       <h2 class="hd-h" id="pf-standing-h">{C.standingTitle}</h2>
-      <p class="hd-note" style="margin:0 0 6px">{C.standing}</p>
+      <p class="hd-note" style="margin:0 0 6px">{brandify(C.standing)}</p>
       <p class="hd-note" style="margin:0">{C.absence}</p>
       {extra && <p class="hd-note" style="margin:6px 0 0">{extra}</p>}
     </section>

@@ -100,7 +100,7 @@ export async function ensureAiPrices(db: Db) {
     await db.query(`UPDATE settings SET value = jsonb_set(value, ARRAY[$1::text], $2::jsonb), updated_at = now() WHERE key = 'ai.prices' AND NOT (value ? $1::text)`, [model, JSON.stringify(price)]);
 }
 /** The refusal for a model whose cost could not be counted. */
-export const unpriced = (model: string) => new AiUnavailable(`no price set for model ${model}: add its price in the admin (AIPolicy News, AI costs, Prices) before use`);
+export const unpriced = (model: string) => new AiUnavailable(`no price set for model ${model}: add its price in the admin (AI Policy News, AI costs, Prices) before use`);
 export function priceOf(prices: Prices, model: string | null | undefined) {
   if (!model) return null;
   if (prices[model]) return prices[model]!;

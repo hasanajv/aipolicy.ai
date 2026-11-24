@@ -8,6 +8,7 @@ import msgs from '../content/system-messages.json';
 import { apiEnabled, apiPost } from '../lib/api.js';
 import '../styles/survey.css';
 import RegistryPulse from './RegistryPulse.jsx';
+import { Brand } from './Brand.jsx';
 
 const UI = inst.ui;
 const STEPS = inst.steps;
@@ -328,7 +329,7 @@ export default class ReportForm extends Component {
     return (
       <div id="q-role-warn" class="rs-warn">
         <span aria-hidden="true" class="rs-warn-i">!</span>
-        <span>If you are reporting your own employer: filing here does <strong>not</strong> give you whistleblower protection under EU Directive 2019/1937 or national law, and aipolicy is not a designated reporting channel. Consider seeking legal advice first — we can point you to a partner.</span>
+        <span>If you are reporting your own employer: filing here does <strong>not</strong> give you whistleblower protection under EU Directive 2019/1937 or national law, and <Brand /> is not a designated reporting channel. Consider seeking legal advice first — we can point you to a partner.</span>
       </div>
     );
   }
@@ -425,11 +426,11 @@ export default class ReportForm extends Component {
     const errorLabel = (k) => k.startsWith('consent-') ? 'Consent' : byId[k]?.label ?? k;
     return (
       <div class="rs">
-        <section class="rs-back"><a href="/registry/">← About the aipolicy Bias Registry</a></section>
+        <section class="rs-back"><a href="/registry/">← About the <Brand /> Bias Registry</a></section>
         <section class="rs-wrap">
           <div class="rs-card">
             <div class="rs-top">
-              <div class="rs-eyebrow">aipolicy Bias Registry</div>
+              <div class="rs-eyebrow"><Brand /> Bias Registry</div>
               <div class="rs-badges">
                 <span><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="9" width="12" height="8.5" rx="1"></rect><path d="M7 9V6.5a3 3 0 0 1 6 0V9"></path></svg>Anonymous by default</span>
                 <span><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M2.5 10h15M10 2.5c2 2.2 2 12.8 0 15M10 2.5c-2 2.2-2 12.8 0 15"></path></svg>EU-hosted · GDPR &amp; FADP</span>

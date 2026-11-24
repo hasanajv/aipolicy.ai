@@ -23,6 +23,7 @@ import STD from '../../content/standards-implementation.json';
 import ACC from '../../content/accountability.json';
 import GOV from '../../content/governance-implementation.json';
 import { useApi as useObs } from '../observatory/lib.js';
+import { brandify } from '../Brand.jsx';
 
 const E = U.entrance, V = E.living;
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
@@ -85,7 +86,7 @@ const HubPanel = ({ dataset, level, law, reg }) => (dataset === 'law-and-standar
   : dataset === 'algorithm-register' ? <RegisterPanel level={level} reg={reg} /> : <ObservatoryPanel id={dataset} level={level} />);
 
 /** The research assistant, one small line (the page's own title and "in build"; CLAUDE.md rule 4). Also on the AI Bias arm page. */
-export const ResearchAssistantLink = ({ class: cls }) => <p class={cls} data-research-assistant-link><a href={DB.researchAssistant.href}>{DB.researchAssistant.label}</a> {DB.researchAssistant.inBuild}</p>;
+export const ResearchAssistantLink = ({ class: cls }) => <p class={cls} data-research-assistant-link><a href={DB.researchAssistant.href}>{brandify(DB.researchAssistant.label)}</a> {DB.researchAssistant.inBuild}</p>;
 
 export default function HubEntrance({ app = false }) {
   const law = useApi('/stats'), lawDash = useApi('/dashboard'), reg = useAr('/dashboard');
@@ -121,7 +122,7 @@ export default function HubEntrance({ app = false }) {
           </table>
           <p class="he-living__cad"><span>{V.cadenceLabel}</span> {V.cadence}</p>
           <p class="he-living__cad" data-coverage-link><a href={`${ROOT}/coverage/`}>{CV.hubLink}</a> — {CV.hubLinkNote}</p>
-          <p class="he-living__cad" data-profiles-link><a href={`${ROOT}/profiles/`}>{PFL.label}</a> — {PFL.note}</p>
+          <p class="he-living__cad" data-profiles-link><a href={`${ROOT}/profiles/`}>{PFL.label}</a> — {brandify(PFL.note)}</p>
           <ResearchAssistantLink class="he-living__cad" />
         </div>
       </section>

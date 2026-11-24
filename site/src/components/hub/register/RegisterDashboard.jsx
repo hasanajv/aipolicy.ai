@@ -9,6 +9,7 @@ import RegisterMap from './RegisterMap.jsx';
 import DownloadLink from '../../account/DownloadLink.jsx';
 import AU from '../../../content/account/ui.json';
 import LicenceText, { citationParts } from '../../LicenceText.jsx';
+import { brandify } from '../../Brand.jsx';
 
 const D = U.dash;
 const TEAL = '#008C99', INK = '#161A22';
@@ -297,7 +298,7 @@ export default function RegisterDashboard({ app = false }) {
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>
-            <p class="hd-cite">{fill(D.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '', ...citationParts(d?.data_as_of, longDate) })}</p>
+            <p class="hd-cite">{brandify(fill(D.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '', ...citationParts(d?.data_as_of, longDate) }))}</p>
             <p class="hb-small hb-muted" style="margin:12px 0 0">{D.caveat}</p>
           </div>
         </div>

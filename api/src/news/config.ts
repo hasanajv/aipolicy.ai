@@ -7,7 +7,7 @@ export const DIMENSIONS = ['global', 'policy', 'technology', 'society', 'novelty
 export type Dimension = (typeof DIMENSIONS)[number];
 export const DIMENSION_LABELS: Record<Dimension, string> = {
   global: 'Global significance', policy: 'Policy and regulatory relevance', technology: 'Technological importance', society: 'Societal and economic impact',
-  novelty: 'Novelty', credibility: 'Source credibility', audience: 'Relevance to the AIPolicy audience',
+  novelty: 'Novelty', credibility: 'Source credibility', audience: 'Relevance to the aipolicy audience',
 };
 
 export interface NewsSettings {

@@ -138,7 +138,7 @@ function AiControl({ control, reload }) {
             <input type="number" min="0" max="100000" step="1" value={ask} onInput={(e) => setAsk(e.currentTarget.value)} placeholder={`server default (${control.askPerDayDefault ?? 300})`} style="width:170px" /></label>
           <Button variant="ghost" disabled={busy} onClick={() => save({ paused: control.paused, ...limits })}>Save limits</Button>
         </div>
-        <p class="muted" style="margin:0; font-size:13px">Spent today: ${Number(control.spentTodayUsd || 0).toFixed(2)}{control.dailyUsd != null ? ` of $${control.dailyUsd}` : ''}. Spent this month: ${Number(control.spentMonthUsd || 0).toFixed(2)}{control.monthlyUsd != null ? ` of $${control.monthlyUsd}` : ''}. When a limit is reached, AI stops until the next day or the next month (UTC). A model without a price is never called: add its price under AIPolicy News, AI costs, Prices.</p>
+        <p class="muted" style="margin:0; font-size:13px">Spent today: ${Number(control.spentTodayUsd || 0).toFixed(2)}{control.dailyUsd != null ? ` of $${control.dailyUsd}` : ''}. Spent this month: ${Number(control.spentMonthUsd || 0).toFixed(2)}{control.monthlyUsd != null ? ` of $${control.monthlyUsd}` : ''}. When a limit is reached, AI stops until the next day or the next month (UTC). A model without a price is never called: add its price under AI Policy News, AI costs, Prices.</p>
       </div>
     </section>
   );

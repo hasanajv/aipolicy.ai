@@ -114,7 +114,7 @@ function Selection({ d, id, admin, reload, locked }) {
           <tbody>{list.map((c) => <tr>
             <td><strong>{c.title}</strong>{c.summary && <div class="muted" style="font-size:12.5px; max-width:52ch">{c.summary.slice(0, 180)}{c.summary.length > 180 ? '…' : ''}</div>}
               <div class="muted" style="font-size:12px">{[c.country, c.status_label, c.event_date && `event ${day(c.event_date)}`, c.published_date && `published ${day(c.published_date)}`].filter(Boolean).join(' · ')}</div>
-              <div style="font-size:12px">{c.url && <Ext href={c.url}>source</Ext>} {c.internal_url && <Ext href={c.internal_url}>on AIPolicy</Ext>}</div></td>
+              <div style="font-size:12px">{c.url && <Ext href={c.url}>source</Ext>} {c.internal_url && <Ext href={c.internal_url}>on aipolicy</Ext>}</div></td>
             <td>{MODULE[c.module]}<div class="muted" style="font-size:12px">{c.cite}</div></td>
             <td><Pill map={CLASS} v={c.classification} />{c.pii?.length > 0 && <div class="pill pill--bad" style="margin-top:4px">Found: {c.pii.join(', ')}</div>}</td>
             <td class="num">{c.score ?? '—'}{c.dims && <details class="wk-dims"><summary>dimensions</summary><ul>{Object.entries(c.dims).map(([k, v]) => <li>{DIMS[k] ?? k}: {v}</li>)}</ul></details>}</td>

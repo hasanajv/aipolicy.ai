@@ -10,7 +10,7 @@ function Overview() {
   const max = Math.max(1, ...data.weeks.map((w) => Math.max(w.joined, w.left)));
   return <div class="stack" style="margin-bottom:18px">
     <div class="card card__pad nl-next">
-      <div><p class="nr-kicker">Latest AIPolicy Weekly edition</p>
+      <div><p class="nr-kicker">Latest aipolicy Weekly edition</p>
         {l ? <><p style="margin:2px 0 6px; font-size:18px; font-weight:700">{l.title || 'Not written yet'}</p>
           <p style="margin:0" class="muted">Week of {fmtDate(l.week_start)} to {fmtDate(l.week_end)} · <span class={`pill pill--${ISSUE[l.status]?.[0]}`}>{ISSUE[l.status]?.[1]}</span>
             {l.status === 'scheduled' && l.send_after ? ` · goes out ${fmtDateTime(l.send_after)}` : ''}{l.status === 'distributed' ? ` · ${l.recipients} recipients, ${fmtDateTime(l.sent_at)}` : ''}</p></>
@@ -67,7 +67,7 @@ export default function Newsletter({ me }) {
 
   return (
     <div>
-      <PageHeader back={{ href: '#/newsletter', label: 'Newsletter centre' }} title="Subscribers" sub="Everyone who signed up for AIPolicy Weekly on the website or in the app. Only people who confirmed through the link we e-mailed them receive it."
+      <PageHeader back={{ href: '#/newsletter', label: 'Newsletter centre' }} title="Subscribers" sub="Everyone who signed up for aipolicy Weekly on the website or in the app. Only people who confirmed through the link we e-mailed them receive it."
         actions={<Button variant="primary" loading={busy} onClick={download}><Icon name="download" size={16} />Download confirmed list</Button>} />
       <Overview />
       <div class="toolbar">

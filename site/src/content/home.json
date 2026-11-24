@@ -330,7 +330,7 @@
     "hero": {
       "eyebrow": "AI Accountability & Policy Intelligence",
       "titleRest": "AI, for all.",
-      "intro": "AIPolicy is a global platform for AI governance, alignment and research, bringing together comprehensive data, human expertise and advanced AI capabilities to explore regulation, algorithmic bias and emerging developments, while advancing a more transparent, fair and accountable AI future.",
+      "intro": "aipolicy is a global platform for AI governance, alignment and research, bringing together comprehensive data, human expertise and advanced AI capabilities to explore regulation, algorithmic bias and emerging developments, while advancing a more transparent, fair and accountable AI future.",
       "primary": {
         "label": "Report AI Bias — 3 minutes"
       },
@@ -356,7 +356,7 @@
       ]
     },
     "engine": {
-      "title": "AIPOLICY ENGINE",
+      "title": "aipolicy ENGINE",
       "biasScan": "Bias scan · preview",
       "regScan": "Regulatory scan · preview",
       "flagged": "flagged",

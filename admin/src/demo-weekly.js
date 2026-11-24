@@ -22,7 +22,7 @@ const content = (headline) => ({
     { id: 'research', title: 'Research, technology and innovation', intro: null, items: [{ heading: 'Sample: an open dataset of incident reports', what: 'Sample: the institute released a dataset (not peer-reviewed).', where: null, who: 'Sample institute', why: 'Sample: researchers can compare incidents across sectors.', next: null, kind: 'research', cites: ['R1'] }] },
   ],
   watch_next: [{ date: day(-10), text: 'Sample: the consultation closes.', cites: ['H1'] }, { date: null, text: 'Sample: a parliamentary committee hearing.', cites: ['H2'] }],
-  platform: [{ text: 'Sample: read the AIPolicy News coverage of the consultation.', cites: ['N1'] }],
+  platform: [{ text: 'Sample: read the AI Policy News coverage of the consultation.', cites: ['N1'] }],
 });
 const checksFor = (ok = true) => ({ ok, words: 640, estimatedPages: 1.4, at: ago(1), items: [
   { id: 'citations', group: 'quality', ok: true, severity: 'block', label: 'Every citation refers to supplied material' },
@@ -78,8 +78,8 @@ export const outputs = [
 ];
 
 const SAMPLE_HTML = (c, kind) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#F4F1EB;font:16px/1.6 Georgia,serif;color:#33394A}.w{max-width:${kind === 'email' ? 600 : 760}px;margin:0 auto;background:#fff}.m{background:#14213D;color:#fff;padding:26px 30px}.m b{font:700 26px Arial,sans-serif;letter-spacing:.04em}.m i{display:block;color:#C9D1E3;margin-top:6px}.in{padding:6px 30px 26px}h1{font:700 26px/1.2 Arial,sans-serif;color:#1B2233}h2{font:700 19px Arial,sans-serif;color:#14213D;border-top:2px solid #14213D;padding-top:10px;margin-top:26px}.demo{background:#F7EED9;color:#8A5A00;font:700 12px Arial,sans-serif;padding:8px 30px}</style></head>
-<body><div class="w"><div class="demo">Demo: a sample rendering. In the real panel this is the server’s own template.</div><div class="m"><b>AIPOLICY WEEKLY</b><i>Your Weekly Briefing on Global Artificial Intelligence</i></div><div class="in"><h1>${c.headline}</h1><p>${c.intro}</p>${c.sections.map((s) => `<h2>${s.title}</h2>${s.items.map((i) => `<h3>${i.heading}</h3><p>${i.what}</p><p><b>Why it matters.</b> ${i.why}</p>`).join('')}`).join('')}
-<p style="font:12px Arial,sans-serif;color:#5F6575;border-top:1px solid #D9D4C9;padding-top:12px">AIPolicy Weekly is an AI-assisted editorial briefing, approved by an editor before it is sent.</p></div></div></body></html>`;
+<body><div class="w"><div class="demo">Demo: a sample rendering. In the real panel this is the server’s own template.</div><div class="m"><b>aipolicy WEEKLY</b><i>Your Weekly Briefing on Global Artificial Intelligence</i></div><div class="in"><h1>${c.headline}</h1><p>${c.intro}</p>${c.sections.map((s) => `<h2>${s.title}</h2>${s.items.map((i) => `<h3>${i.heading}</h3><p>${i.what}</p><p><b>Why it matters.</b> ${i.why}</p>`).join('')}`).join('')}
+<p style="font:12px Arial,sans-serif;color:#5F6575;border-top:1px solid #D9D4C9;padding-top:12px">aipolicy Weekly is an AI-assisted editorial briefing, approved by an editor before it is sent.</p></div></div></body></html>`;
 const out = (e) => { const { versions, candidates: _c, tests: _t, deliveries: _d, ...rest } = e; return { ...rest, headline: versions.find((v) => v.version === e.current_version)?.content.headline }; };
 
 export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, subscribers }) {
@@ -140,7 +140,7 @@ export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, sub
     }
     if (act === 'versions') { const x = e.versions.find((y) => y.version === Number(seg[4])); return x ? ok({ ...x, edition_id: e.id }) : bad(404, 'not_found'); }
     if (act === 'compare') { const a = e.versions.find((y) => y.version === Number(q.a)), b = e.versions.find((y) => y.version === Number(q.b)); if (!a || !b) return bad(404, 'not_found'); return ok({ a: a.version, b: b.version, parts: [{ value: a.content.headline, removed: true }, { value: ' ' }, { value: b.content.headline, added: true }, { value: ' — Demo: only the headline is compared here.' }] }); }
-    if (act === 'preview') { if (!v) return bad(404, 'not_found'); const c = v.content; return { ok: true, status: 200, text: seg[4] === 'text' ? `AIPOLICY WEEKLY — Demo sample\n\n${c.headline}\n\n${c.intro}\n\n${c.sections.map((s) => `${s.title.toUpperCase()}\n${s.items.map((i) => `${i.heading}\n${i.what}`).join('\n\n')}`).join('\n\n')}` : SAMPLE_HTML(c, seg[4]) }; }
+    if (act === 'preview') { if (!v) return bad(404, 'not_found'); const c = v.content; return { ok: true, status: 200, text: seg[4] === 'text' ? `aipolicy WEEKLY — Demo sample\n\n${c.headline}\n\n${c.intro}\n\n${c.sections.map((s) => `${s.title.toUpperCase()}\n${s.items.map((i) => `${i.heading}\n${i.what}`).join('\n\n')}`).join('\n\n')}` : SAMPLE_HTML(c, seg[4]) }; }
     if (act === 'pdf') return bad(503, 'pdf_unavailable', { message: 'Demo: no PDF is rendered. In the real panel the server prints the web edition to A4 and counts the pages.' });
     if (!admin && ['approve', 'schedule', 'unschedule', 'test', 'archive'].includes(act)) return bad(403, 'forbidden');
     if (act === 'approve') {

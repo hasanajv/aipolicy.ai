@@ -13,6 +13,7 @@ import '../../../styles/hub-records.css';
 // M2.10 provenance labels (approved by the owner on 24 Nov 2026, A5.1); used only when the API returns coding_provenance.
 import { registerProvenance as RP } from '../../../content/drafts/public-fields.json';
 import { U, AR, useAr, useArMeta, safeUrl, fill, longDate, sourceDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindDefinition, langName, isBlank, hostOf, isUrl, ArState } from './lib.jsx';
+import { brandify } from '../../Brand.jsx';
 
 const P = U.system, C = U.common;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{1,80}$/;
@@ -189,7 +190,7 @@ export default function SystemPage() {
 
           <section class="hd-panel rp-citebox" aria-labelledby="ar-cite">
             <h2 class="hd-h" id="ar-cite">{P.citeTitle}</h2>
-            <p class="hd-cite" data-citation>{citation()}</p>
+            <p class="hd-cite" data-citation>{brandify(citation())}</p>
             <p class="rp-foot">{P.citeNote}</p>
             <p class="rp-actions" data-no-print>
               <CopyButton text={citation} label={P.copy} done={P.copied} cls="hd-btn" />

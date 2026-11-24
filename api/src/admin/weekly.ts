@@ -243,7 +243,7 @@ export function weeklyAdmin(deps: Deps) {
     const b = sch[k].safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid', issues: b.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
     await setWeeklySetting(db, k, b.data as any, by(c));
-    await audit(deps, c.get('staff'), 'changed AIPolicy Weekly settings', k, b.data);
+    await audit(deps, c.get('staff'), 'changed aipolicy Weekly settings', k, b.data);
     return c.json({ ok: true });
   });
   app.get('/prompts/:name', async (c) => {

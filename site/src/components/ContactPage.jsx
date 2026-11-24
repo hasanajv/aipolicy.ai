@@ -3,6 +3,7 @@
 import { Component, Fragment } from 'preact';
 import msgs from '../content/system-messages.json';
 import { API_BASE, apiEnabled, apiPost } from '../lib/api.js';
+import { Brand } from './Brand.jsx';
 // Sends to the aipolicy API (../api) when PUBLIC_API_BASE is set; otherwise front-end only, as in the reference.
 
 export default class ContactPage extends Component {
@@ -79,7 +80,7 @@ export default class ContactPage extends Component {
       <div role="status" style="border:1px solid #B23B2E; border-left:4px solid #B23B2E; padding:32px 36px; background:#EFEAE0;">{" "}
         <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Message received</div>{" "}
         <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:0 0 10px;">Thank you — your message is with us.</h2>{" "}
-        <p style="font-size:15.5px; line-height:1.6; color:#4A4F5C; margin:0 0 14px;">We read every message and reply as soon as we can — reports of harm come first. Enquiries are routed to the relevant arm of aipolicy. If your matter is urgent, or you would rather not use a web form, write to us directly.</p>{" "}
+        <p style="font-size:15.5px; line-height:1.6; color:#4A4F5C; margin:0 0 14px;">We read every message and reply as soon as we can — reports of harm come first. Enquiries are routed to the relevant arm of <Brand />. If your matter is urgent, or you would rather not use a web form, write to us directly.</p>{" "}
         <a href="mailto:info@aipolicy.ai" style="font-size:14.5px; font-weight:700;">info@aipolicy.ai</a>{" "}
       </div>{" "}
     </Fragment>)}{" "}

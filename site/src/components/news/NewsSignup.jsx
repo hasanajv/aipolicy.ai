@@ -3,6 +3,7 @@
 import { useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
 import { apiPost, apiEnabled } from '../../lib/api.js';
+import { brandify } from '../Brand.jsx';
 
 export default function NewsSignup({ compact = false }) {
   const [state, setState] = useState('idle');
@@ -19,7 +20,7 @@ export default function NewsSignup({ compact = false }) {
   };
   return (
     <section class={`np-signup${compact ? ' np-signup--compact' : ''}`} aria-labelledby="np-signup-h">
-      <h2 id="np-signup-h" class="np-h3">{U.newsletterTitle}</h2>
+      <h2 id="np-signup-h" class="np-h3">{brandify(U.newsletterTitle)}</h2>
       <p class="np-signup__intro">{U.newsletterIntro}</p>
       {state === 'done' ? <p class="np-signup__thanks" role="status">{U.newsletterThanks}</p> : (
         <form onSubmit={submit} class="np-signup__form">

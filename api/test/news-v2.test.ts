@@ -63,7 +63,7 @@ async function editor(ctx: Awaited<ReturnType<typeof setup>>, role = 'editor') {
   return (method: string, path: string, body?: unknown) => ctx.app.request('/admin/api' + path, { method, headers: { 'content-type': 'application/json', cookie, ...W }, body: body === undefined ? undefined : JSON.stringify(body) });
 }
 
-describe('AIPolicy News v2: rules', () => {
+describe('AI Policy News v2: rules', () => {
   it('filters promotional, listicle and old items; fingerprints near-duplicates; maps regions', () => {
     const t = new Date().toISOString();
     expect(filterReason({ title: '10 AI tools you need this week', summary: null, published_at: t }, 72)).toBe('explainer_or_listicle');
@@ -105,7 +105,7 @@ describe('AIPolicy News v2: rules', () => {
   });
 });
 
-describe('AIPolicy News v2: pipeline', () => {
+describe('AI Policy News v2: pipeline', () => {
   it('crawls, filters, clusters, assesses, selects, writes, checks, waits for an editor, then publishes', async () => {
     png = await sharp({ create: { width: 1200, height: 800, channels: 3, background: { r: 40, g: 60, b: 90 } } }).png().toBuffer();
     const ctx = await setup({}, { newsFetcher: fetcher as any, ai });

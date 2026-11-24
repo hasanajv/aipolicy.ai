@@ -38,7 +38,7 @@ export const SUBJECTS: Def[] = [
   { dataset: 'governance-implementation', subject_type: 'gov_indicators', label: 'Governance indicator', id: /^GOV-[A-Z]{3}-[0-9]{2}$/, version_source: 'gov_indicator_versions',
     page: (id) => `/governance-implementation/indicator/?id=${encodeURIComponent(id)}`,
     sql: `SELECT i.id, i.name AS title, NULL::text AS country FROM gov_indicators i WHERE i.status = 'approved' AND i.id = $1` },
-  { dataset: 'news', subject_type: 'news_stories', label: 'AIPolicy News article', id: /^[a-z0-9][a-z0-9-]{0,119}$|^[0-9a-f-]{36}$/, version_source: 'news_story_versions',
+  { dataset: 'news', subject_type: 'news_stories', label: 'AI Policy News article', id: /^[a-z0-9][a-z0-9-]{0,119}$|^[0-9a-f-]{36}$/, version_source: 'news_story_versions',
     page: (_id, r) => `/news/${r.slug}/`,
     sql: `SELECT s.id::text AS id, s.headline AS title, s.jurisdictions[1] AS country, s.slug FROM news_stories s WHERE s.status = 'published' AND s.slug IS NOT NULL AND (s.slug = $1 OR s.id::text = $1)` },
 ];

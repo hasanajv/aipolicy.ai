@@ -445,7 +445,7 @@ export async function buildDataset(db: Db, opts: { scope: Scope; run?: RunRef | 
     counts: { records: recordRows.length, published_records: recordRows.filter((r) => r.publication_state === 'published').length, awaiting_verification: recordRows.filter((r) => r.publication_state === AWAITING).length,
       strategies: strategies.length, legislation: legislation.length, drafts: drafts.length, institutions: institutionCount, developments: devs.length, implementation_rows: implRows.filter((r) => r.assessment === 'Assessed').length,
       sources: sourceRows.length, countries: countryRows.length, monthly_changes: changeRows.length, unverified: unverifiedRows.length },
-    citation: terms.citation?.text ?? `aipolicy.ai Intelligence Hub. Global AI Policy and Regulation Database, dataset version ${datasetVersion}, extracted ${extractedAt.toISOString().slice(0, 10)}. https://aipolicy.ai/intelligence-hub/`,
+    citation: terms.citation?.text ?? `aipolicy Intelligence Hub. Global AI Policy and Regulation Database, dataset version ${datasetVersion}, extracted ${extractedAt.toISOString().slice(0, 10)}. https://aipolicy.ai/intelligence-hub/`,
   };
 }
 

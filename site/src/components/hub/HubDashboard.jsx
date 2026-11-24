@@ -10,6 +10,7 @@ import Changes from './Changes.jsx';
 import DownloadLink from '../account/DownloadLink.jsx';
 import AU from '../../content/account/ui.json';
 import LicenceText, { citationParts } from '../LicenceText.jsx';
+import { brandify } from '../Brand.jsx';
 
 const D = T.dash, L = T.landing;
 const SERIES = [['law', '#008C99'], ['draft', '#B23B2E'], ['policy', '#B8801F'], ['other', '#5A68B0']];   // validated categorical order (dataviz validator)
@@ -277,8 +278,8 @@ export default function HubDashboard({ app = false }) {
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>
-            <p class="hd-cite">{fill(D.citation, { date: d ? day(d.generated_at) : '', ...citationParts(d?.generated_at, day) })}</p>
-            <p class="hb-small hb-muted" style="margin:12px 0 0"><strong>{L.inBuildTitle}</strong> {L.inBuild}</p>
+            <p class="hd-cite">{brandify(fill(D.citation, { date: d ? day(d.generated_at) : '', ...citationParts(d?.generated_at, day) }))}</p>
+            <p class="hb-small hb-muted" style="margin:12px 0 0"><strong>{L.inBuildTitle}</strong> {brandify(L.inBuild)}</p>
           </div>
         </div>
       </section>

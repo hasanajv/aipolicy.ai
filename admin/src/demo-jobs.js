@@ -5,7 +5,7 @@
 
 const ago = (min) => new Date(Date.now() - min * 60_000).toISOString();
 const ahead = (min) => new Date(Date.now() + min * 60_000).toISOString();
-const DATASET = { 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', news: 'AIPolicy News', weekly: 'AIPolicy Weekly' };
+const DATASET = { 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', news: 'AI Policy News', weekly: 'aipolicy Weekly' };
 const CODE_NOTE = 'This schedule is defined in the code (api/src/worker.ts) and changes only with a release. It can be paused here.';
 const QUEUE_NOTE = 'Jobs of this type are added to the queue by other jobs or by hand; there is no schedule of its own.';
 
@@ -16,8 +16,8 @@ const run = (table, o) => ({ source_table: table, run_id: String(o.run_id ?? seq
 
 // [kind, name, label, dataset, area, schedule, scheduleSource, nextMin, runs(table, …)]
 const JOBS = [
-  ['worker', 'news', 'AIPolicy News: crawl, assess, select and write', 'news', 'news', 'Every 10 minutes (each source at its own frequency)', 'code', 6, 'B', [run('job_runs', { at: ago(4), dur: 212, p: 31, c: 9 })]],
-  ['worker', 'news-publish', 'AIPolicy News: publish scheduled articles', 'news', 'news', 'Every minute', 'code', 1, 'A', [run('job_runs', { at: ago(1), dur: 1, p: 0 })]],
+  ['worker', 'news', 'AI Policy News: crawl, assess, select and write', 'news', 'news', 'Every 10 minutes (each source at its own frequency)', 'code', 6, 'B', [run('job_runs', { at: ago(4), dur: 212, p: 31, c: 9 })]],
+  ['worker', 'news-publish', 'AI Policy News: publish scheduled articles', 'news', 'news', 'Every minute', 'code', 1, 'A', [run('job_runs', { at: ago(1), dur: 1, p: 0 })]],
   ['worker', 'hub', 'Intelligence Hub: crawl and process', 'law-and-standards', 'hub', 'Every 5 minutes (works the job queue for up to 4 minutes)', 'code', 3, 'B', [run('job_runs', { at: ago(2), dur: 240, p: 18 })]],
   ['worker', 'hub-schedule', 'Intelligence Hub: schedule source crawls', 'law-and-standards', 'hub', 'Every 30 minutes (each source at its own frequency)', 'code', 22, 'A', [run('job_runs', { at: ago(8), dur: 3, c: 12 })]],
   ['worker', 'hub-monthly', 'Intelligence Hub: monthly monitoring run', 'law-and-standards', 'hub', 'Every minute (starts the run for the previous month once, on the configured day and hour)', 'setting', 60 * 24 * 12, 'B',
@@ -26,7 +26,7 @@ const JOBS = [
     [run('algo_runs', { run_id: 41, at: ago(60 * 24 * 17), dur: 1260, status: 'partial', p: 9100, c: 37, u: 112, r: 4, e: 1, period: '2026-10', by: 'scheduler', error: 'Sample: one source answered HTTP 503' })]],
   ['worker', 'incidents-monthly', 'Bias Registry: AI Incident Map monthly check', 'incident-map', 'reports', 'Every minute (queues the check once on the monthly day and hour; no AI; never publishes)', 'setting', 60 * 24 * 12, 'A',
     [run('im_runs', { at: ago(60 * 24 * 17), dur: 840, p: 410, c: 6, u: 120, period: '2026-10', by: 'scheduler' })]],
-  ['worker', 'weekly', 'AIPolicy Weekly: prepare, and send approved editions', 'weekly', 'newsletter', 'Every minute (the preparation runs on the configured weekday and time)', 'setting', 60 * 24 * 4, 'B',
+  ['worker', 'weekly', 'aipolicy Weekly: prepare, and send approved editions', 'weekly', 'newsletter', 'Every minute (the preparation runs on the configured weekday and time)', 'setting', 60 * 24 * 4, 'B',
     [run('newsletter_editions', { at: ago(60 * 24 * 3), status: 'waiting', by: 'schedule', period: '2026-11-09' })]],
   ['worker', 'sources-sync', 'Source registry: keep the central list of sources in step', null, 'sources', 'Every hour (no network, no AI)', 'code', 37, 'A',
     [run('job_runs', { at: ago(23), dur: null, status: 'failed', e: 1, error: 'Sample: connection to the database was reset' })]],
@@ -34,7 +34,7 @@ const JOBS = [
   ['worker', 'queue', 'Shared job queue: run queued jobs (Run now, registered job types)', null, 'automation', 'Every minute (works the queue for up to 4 minutes)', 'code', 1, 'A', [run('job_runs', { at: ago(1), dur: 2, p: 0 })]],
   ['queue', 'crawl_source', 'Intelligence Hub: crawl one source', 'law-and-standards', 'hub', 'Queued by hub-schedule, the monthly run or the Crawler page', 'queue', 2, 'A',
     [run('intel_jobs', { at: ago(5), dur: 9, p: 24, c: 2, retries: 0, by: 'scheduler' })]],
-  ['queue', 'news_cycle', 'AIPolicy News: news cycle (normalise, dedupe, assess, select)', 'news', 'news', 'Queued by news', 'queue', 14, 'B',
+  ['queue', 'news_cycle', 'AI Policy News: news cycle (normalise, dedupe, assess, select)', 'news', 'news', 'Queued by news', 'queue', 14, 'B',
     [run('intel_jobs', { at: ago(12), dur: 75, p: 140, c: 11, r: 96, retries: 0, by: 'scheduler' })]],
   ['queue', 'worker_run', 'Run a scheduled job now (automation centre)', null, 'automation', 'Queued by other jobs or by hand', 'queue', null, 'A', []],
   ['manual', 'lab-benchmark', 'Research Lab: AI benchmark runs', null, 'experiments', 'Started by hand on a study page (Research Lab)', 'manual', null, 'B', []],
@@ -47,7 +47,7 @@ const dead = [{ id: 9001, type: 'crawl_source', dataset: 'law-and-standards', id
   attempts: 3, max_attempts: 3, error: 'Sample: HTTP 403 from the source (access refused)', last_error_class: 'http_4xx', dead_at: ago(300), requested_by: 'scheduler' }];
 const limits = [{ key: 'host:example.org', max_running: 2, configured: true, note: 'Sample limit', running: 0, queued: 1, dead: 0, updated_by: 'Valon Hasanaj', updated_at: ago(600) }];
 let monthly = { kind: 'monthly', enabled: true, day: 1, hour: 0, note: 'One schedule for the three monthly database updates (Law & Standards, Algorithm Register, Incident Map).' };
-let weekly = { kind: 'weekly', weekday: 1, prepareAt: '05:00', note: 'The AIPolicy Weekly preparation day and time (UTC). Sending follows the approval of each edition.' };
+let weekly = { kind: 'weekly', weekday: 1, prepareAt: '05:00', note: 'The aipolicy Weekly preparation day and time (UTC). Sending follows the approval of each edition.' };
 
 const shape = (j, canControl) => {
   const last = j.runs[0] ?? null;

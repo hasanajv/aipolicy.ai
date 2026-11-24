@@ -135,8 +135,8 @@ export async function sendEdition(db: Db, mail: Mailer, cfg: Config, id: string)
     const ctx = await renderContext(db, id, site, links, cfg.publicApiUrl);
     const oneClick = `${cfg.publicApiUrl}/v1/subscriptions/unsubscribe?token=${encodeURIComponent(token)}`;
     try {
-      await mail({ to: s.email, subject: `AIPolicy Weekly No. ${ctx.number}: ${c.content!.headline}`, text: renderText(c.content!, ctx), html: renderEmail(c.content!, ctx),
-        headers: { 'List-Unsubscribe': `<${oneClick}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click', 'List-Id': 'AIPolicy Weekly <weekly.aipolicy.ai>' } });
+      await mail({ to: s.email, subject: `aipolicy Weekly No. ${ctx.number}: ${c.content!.headline}`, text: renderText(c.content!, ctx), html: renderEmail(c.content!, ctx),
+        headers: { 'List-Unsubscribe': `<${oneClick}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click', 'List-Id': 'aipolicy Weekly <weekly.aipolicy.ai>' } });
       await db.query(`INSERT INTO newsletter_deliveries (edition_id, subscription_id, version, status) VALUES ($1,$2,$3,'sent') ON CONFLICT (edition_id, subscription_id, kind) DO UPDATE SET status = 'sent', error = NULL, attempts = newsletter_deliveries.attempts + 1, at = now()`, [id, s.id, c.ed.current_version]);
       await db.query(`UPDATE subscriptions SET last_sent_at = now() WHERE id = $1`, [s.id]);
       sent++;
@@ -174,7 +174,7 @@ export async function testSend(db: Db, mail: Mailer, cfg: Config, id: string, st
   const out = [];
   for (const s of staff) {
     try {
-      await mail({ to: s.email, subject: `[Test] AIPolicy Weekly No. ${ctx.number}: ${c.content!.headline}`, text: renderText(c.content!, ctx), html: renderEmail(c.content!, ctx) });
+      await mail({ to: s.email, subject: `[Test] aipolicy Weekly No. ${ctx.number}: ${c.content!.headline}`, text: renderText(c.content!, ctx), html: renderEmail(c.content!, ctx) });
       await db.query(`INSERT INTO newsletter_test_sends (edition_id, version, to_staff, sent_by, ok) VALUES ($1,$2,$3,$4,true)`, [id, c.ed.current_version, s.name, by]);
       out.push({ to: s.name, ok: true });
     } catch (e) {
@@ -215,7 +215,7 @@ export async function notifyAdmins(db: Db, mail: Mailer, cfg: Config, id: string
   const admins = (await db.query<{ email: string }>(`SELECT email FROM staff_users WHERE role = 'admin' AND active`)).rows;
   const link = `${cfg.publicApiUrl}/admin/#/newsletter/${id}`;
   const failed = (c.v?.checks?.items ?? []).filter((x: any) => !x.ok && x.severity !== 'info');
-  for (const a of admins) await mail({ to: a.email, subject: `AIPolicy Weekly draft ready for review (${c.ed.status.replace(/_/g, ' ')})`,
-    text: `The AIPolicy Weekly draft for ${String(c.ed.period_start).slice(0, 10)} to ${String(c.ed.period_end).slice(0, 10)} is ${c.ed.status.replace(/_/g, ' ')}.\n\n${c.ed.block_reason ? `Blocked: ${c.ed.block_reason}\n\n` : ''}${failed.length ? `Checks to look at:\n- ${failed.map((x: any) => `${x.label}${x.detail ? `: ${x.detail}` : ''}`).join('\n- ')}\n\n` : 'All checks passed.\n\n'}Nothing is sent without your approval: ${link}` });
+  for (const a of admins) await mail({ to: a.email, subject: `aipolicy Weekly draft ready for review (${c.ed.status.replace(/_/g, ' ')})`,
+    text: `The aipolicy Weekly draft for ${String(c.ed.period_start).slice(0, 10)} to ${String(c.ed.period_end).slice(0, 10)} is ${c.ed.status.replace(/_/g, ' ')}.\n\n${c.ed.block_reason ? `Blocked: ${c.ed.block_reason}\n\n` : ''}${failed.length ? `Checks to look at:\n- ${failed.map((x: any) => `${x.label}${x.detail ? `: ${x.detail}` : ''}`).join('\n- ')}\n\n` : 'All checks passed.\n\n'}Nothing is sent without your approval: ${link}` });
   return admins.length;
 }

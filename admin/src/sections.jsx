@@ -82,14 +82,14 @@ export const SECTIONS = {
 
   // ------------------------------------------------------------------ publications
   news: {
-    label: 'AIPolicy News', icon: 'news', count: 'stories', href: '#/aipolicy-news/dashboard',
+    label: 'AI Policy News', icon: 'news', count: 'stories', href: '#/aipolicy-news/dashboard',
     about: 'The newsroom. The crawler reads the news sources; rules drop weak items and duplicates; the strongest stories are written with every fact quoted from its sources and wait for an editor here. “Dataset updates” offers newly published database records as story ideas. AI is paused, so nothing is written automatically until AI is switched on.',
     tabs: [['dashboard', 'Dashboard'], ['control', 'Control centre'], ['candidates', 'Story ideas'], ['dataset-updates', 'Dataset updates'], ['articles', 'Articles'], ['calendar', 'Calendar'], ['images', 'Images'], ['sources', 'News sources'], ['prompts', 'Prompts'], ['costs', 'AI costs'], ['settings', 'Settings']]
       .map(([k, label]) => t(`#/aipolicy-news/${k}`, label, 'news')),
     prefixes: ['aipolicy-news', 'newsroom', 'desk'],
   },
   newsletter: {
-    label: 'AIPolicy Weekly', icon: 'send', count: 'briefings', href: '#/newsletter/dashboard',
+    label: 'aipolicy Weekly', icon: 'send', count: 'briefings', href: '#/newsletter/dashboard',
     about: 'The weekly briefing for subscribers. Each week a draft is put together from what the platform made public, with anything internal removed first. Nothing is sent until an administrator approves one exact version.',
     tabs: [t('#/newsletter/dashboard', 'Editions', 'newsletter'), t('#/newsletter/subscribers', 'Subscribers', 'subscribers'), t('#/newsletter/settings', 'Settings and prompts', 'newsletter'), t('#/newsletter/deliverability', 'Deliverability', 'newsletter')],
     prefixes: ['newsletter', 'briefings'],

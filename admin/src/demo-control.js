@@ -9,16 +9,16 @@ const ACTIONS = [
   { id: 'review:incident_case', area: 'reports', category: 'review', category_label: 'Review', priority: 2, title: 'Incident Map cases in review', detail: '1 high risk (demo)', count: 1, link: '#/review?queue=incident_case', since: ago(90) },
   { id: 'messages:reporters', area: 'reports', category: 'messages', category_label: 'Messages', priority: 2, title: 'Reporters waiting for a reply', detail: 'Sample count (demo)', count: 2, link: '#/inbox', since: null },
   { id: 'job:worker:sources-sync', area: 'jobs', category: 'jobs', category_label: 'Failed jobs', priority: 2, title: 'Source registry: keep the central list of sources in step', detail: 'The last run failed (sample)', count: null, link: '#/jobs/worker/sources-sync', since: null },
-  { id: 'review:weekly_edition', area: 'newsletter', category: 'review', category_label: 'Review', priority: 3, title: 'AIPolicy Weekly editions awaiting approval', detail: null, count: 1, link: '#/review?queue=weekly_edition', since: ago(14) },
+  { id: 'review:weekly_edition', area: 'newsletter', category: 'review', category_label: 'Review', priority: 3, title: 'aipolicy Weekly editions awaiting approval', detail: null, count: 1, link: '#/review?queue=weekly_edition', since: ago(14) },
   { id: 'sources:failing', area: 'sources', category: 'sources', category_label: 'Failing sources', priority: 4, title: '2 sources failing (demo)', detail: 'Sample regulator feed (demo), Sample open-data portal (demo)', count: 2, link: '#/sources?health=failing', since: null },
   { id: 'expiring:engagements', area: 'advisory', category: 'expiring', category_label: 'Due soon', priority: 4, title: 'Advisory engagements due in the next 14 days or overdue', detail: 'Sample count (demo)', count: 1, link: '#/engagements', since: null },
-  { id: 'review:news_draft', area: 'news', category: 'review', category_label: 'Review', priority: 5, title: 'AIPolicy News drafts awaiting the editor', detail: null, count: 1, link: '#/review?queue=news_draft', since: ago(3) },
+  { id: 'review:news_draft', area: 'news', category: 'review', category_label: 'Review', priority: 5, title: 'AI Policy News drafts awaiting the editor', detail: null, count: 1, link: '#/review?queue=news_draft', since: ago(3) },
   { id: 'enquiries:open', area: 'enquiries', category: 'enquiries', category_label: 'Enquiries', priority: 5, title: 'Messages from the contact form', detail: 'Sample count (demo)', count: 3, link: '#/enquiries', since: ago(50) },
   { id: 'review:incident_candidate', area: 'reports', category: 'review', category_label: 'Review', priority: 7, title: 'Incident Map intake candidates', detail: null, count: 1, link: '#/review?queue=incident_candidate', since: ago(10) },
 ];
 
 function health() {
-  const jobs = [['worker', 'news', 'AIPolicy News: crawl, assess, select and write', 'succeeded', 0.1], ['worker', 'review-sync', 'Review tasks: mirror every review queue into the unified review list', 'succeeded', 0.1],
+  const jobs = [['worker', 'news', 'AI Policy News: crawl, assess, select and write', 'succeeded', 0.1], ['worker', 'review-sync', 'Review tasks: mirror every review queue into the unified review list', 'succeeded', 0.1],
     ['worker', 'sources-sync', 'Source registry: keep the central list of sources in step', 'failed', 1], ['worker', 'audit-anchor', 'Activity log: verify the chain and anchor its latest hash', 'succeeded', 60],
     ['worker', 'system-health', 'System health: run the health checks, open and close alerts, e-mail new alerts as configured', 'succeeded', 0.2]]
     .map(([kind, name, label, st, h]) => ({ kind, name, label: `${label} (demo)`, last_status: st, last_run_at: ago(h), last_success_at: st === 'succeeded' ? ago(h) : ago(25), last_error: st === 'failed' ? 'Sample error: connection refused' : null, failed_7d: st === 'failed' ? 1 : 0 }));

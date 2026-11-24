@@ -13,6 +13,7 @@ import IncidentMap from './IncidentMap.jsx';
 import DownloadLink from '../account/DownloadLink.jsx';
 import AU from '../../content/account/ui.json';
 import LicenceText, { citationParts } from '../LicenceText.jsx';
+import { brandify } from '../Brand.jsx';
 
 const D = T.dash, F = D.filters, C = T.common;
 const EMPTY = { group: '', sector: '', harm: '', from: '', to: '' };
@@ -352,7 +353,7 @@ export default function IncidentDashboard({ app = false }) {
           </div>
           <div>
             <p class="hd-cite__l">{D.use.cite}</p>
-            <p class="hd-cite">{fill(D.use.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '', ...citationParts(d?.data_as_of, longDate) })}</p>
+            <p class="hd-cite">{brandify(fill(D.use.citation, { date: d?.data_as_of ? longDate(d.data_as_of) : '', ...citationParts(d?.data_as_of, longDate) }))}</p>
             <p class="hb-small hb-muted" style="margin:12px 0 0">{D.read} {D.readNotUpheld}</p>
           </div>
         </div>

@@ -25,7 +25,7 @@ const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOStrin
 const CODE_NOTE = 'This schedule is defined in the code (api/src/worker.ts) and changes only with a release. It can be paused here.';
 const QUEUE_NOTE = 'Jobs of this type are added to the queue by other jobs or by hand; there is no schedule of its own.';
 const MANUAL_NOTE = 'Started by hand where the work is done (the study page in the Research Lab).';
-const DATASET_LABEL: Record<string, string> = { 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', news: 'AIPolicy News', weekly: 'AIPolicy Weekly' };
+const DATASET_LABEL: Record<string, string> = { 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', news: 'AI Policy News', weekly: 'aipolicy Weekly' };
 
 /** Links from a run into the admin pages of what it touched (where the run table records it). */
 async function runLinks(db: Deps['db'], run: RunRow): Promise<{ label: string; href: string }[]> {
@@ -116,7 +116,7 @@ export function jobsAdmin(deps: Deps) {
       table: e.runTables.includes(q.table ?? '') ? q.table : undefined });
     let schedule_setting: Record<string, unknown> | null = null;
     if (e.scheduleSource === 'setting') {
-      if (e.name === 'weekly') { const s = (await weeklySettings(db)).schedule; schedule_setting = { kind: 'weekly', weekday: s.weekday, prepareAt: s.prepareAt, note: 'The AIPolicy Weekly preparation day and time (UTC). Sending follows the approval of each edition.' }; }
+      if (e.name === 'weekly') { const s = (await weeklySettings(db)).schedule; schedule_setting = { kind: 'weekly', weekday: s.weekday, prepareAt: s.prepareAt, note: 'The aipolicy Weekly preparation day and time (UTC). Sending follows the approval of each edition.' }; }
       else { const s = await monthlySettings(db); schedule_setting = { kind: 'monthly', enabled: s.enabled, day: s.day, hour: s.hour, note: 'One schedule for the three monthly database updates (Law & Standards, Algorithm Register, Incident Map).' }; }
     }
     const dead = e.kind === 'queue' ? (await db.query<any>(`SELECT id::int AS id, idempotency_key, concurrency_key, payload, source_id, document_id, attempts, max_attempts, error, last_error_class, dead_at, requested_by

@@ -559,7 +559,7 @@ export function newsAdmin(deps: Deps) {
         await db.query(`INSERT INTO news_image_variants (sha256, width, format, data, height, bytes) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING`, [sha, info.width, f, data, info.height, data.length]);
       }
       const r = (await db.query<{ id: number }>(`INSERT INTO news_image_assets (story_id, kind, url, source_name, licence, attribution, width, height, mime, sha256, status, reason, alt, decided_by, decided_at, retrieved_at)
-        VALUES ($1,'generated',$2,'AIPolicy News','Created for AIPolicy News','Illustration: AI-generated for AIPolicy News',$3,$4,'image/webp',$5,'candidate',$6,$7,$8,now(),now()) RETURNING id`,
+        VALUES ($1,'generated',$2,'AI Policy News','Created for AI Policy News','Illustration: AI-generated for AI Policy News',$3,$4,'image/webp',$5,'candidate',$6,$7,$8,now(),now()) RETURNING id`,
         [s.id, `generated:${sha}`, meta.width, meta.height, sha, `Requested by ${by(c)}: ${b.data.purpose}`, b.data.brief.slice(0, 200), by(c)])).rows[0]!;
       await audit(deps, c.get('staff'), 'asked for an AI illustration for a news article', (s.headline ?? '').slice(0, 120), { purpose: b.data.purpose });
       return c.json({ id: r.id });
@@ -601,9 +601,9 @@ export function newsAdmin(deps: Deps) {
     const b = schema.safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid', issues: b.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
     if (k === 'autopublish' && (b.data as any).enabled && (await getSetting<boolean>(db, 'news.editor_approves_every_article')))
-      return c.json({ error: 'editor_approval_required', message: 'Owner decision (24 Nov 2026): an editor approves every article. Automatic publication stays off while "AIPolicy News: an editor approves every article" is on (Settings → Configuration, owner only).' }, 409);
+      return c.json({ error: 'editor_approval_required', message: 'Owner decision (24 Nov 2026): an editor approves every article. Automatic publication stays off while "AI Policy News: an editor approves every article" is on (Settings → Configuration, owner only).' }, 409);
     await setNewsSetting(db, k, b.data as any, by(c));
-    await audit(deps, c.get('staff'), 'changed AIPolicy News settings', k, b.data);
+    await audit(deps, c.get('staff'), 'changed AI Policy News settings', k, b.data);
     return c.json({ ok: true });
   });
   app.get('/taxonomy', async (c) => c.json({

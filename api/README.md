@@ -1,6 +1,6 @@
 # aipolicy API
 
-One TypeScript service (Hono on Node 22) with PostgreSQL. It backs the website, the app and the admin panel: registry reports, AIPolicy News
+One TypeScript service (Hono on Node 22) with PostgreSQL. It backs the website, the app and the admin panel: registry reports, AI Policy News
 and Weekly, the Intelligence Hub, the Research Lab, reader accounts, search and the contact form.
 
 ```bash

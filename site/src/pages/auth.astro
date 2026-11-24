@@ -1,9 +1,10 @@
 ---
 // Recreated from design reference pages/Auth.dc.html
+// noindex (SEO WP-1): a sign-in page is never a search result. robots.txt also closes /auth/ (owner decision D4).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AuthPage from '../components/AuthPage.jsx';
 ---
-<BaseLayout title={"Login / Sign up — aipolicy"} description={"Access your aipolicy account for Advisory, Research and Intelligence Hub services."}>
+<BaseLayout title={"Login / Sign up — aipolicy"} description={"Access your aipolicy account for Advisory, Research and Intelligence Hub services."} noindex>
 <AuthPage client:load />
 
 </BaseLayout>

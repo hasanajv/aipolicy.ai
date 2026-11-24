@@ -1,9 +1,9 @@
 {
   "pageTitle": "Search — aipolicy",
-  "description": "Search the published Intelligence Hub records, institutions and country profiles, AIPolicy News articles, AIPolicy Weekly editions and public research outputs.",
+  "description": "Search the published Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy Weekly editions and public research outputs.",
   "kicker": "Search",
   "title": "Search aipolicy",
-  "intro": "One search across what has been published so far: Intelligence Hub records, institutions and country profiles, AIPolicy News articles, AIPolicy Weekly editions and public research outputs. The platform is in build, so results cover only what is published today.",
+  "intro": "One search across what has been published so far: Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy Weekly editions and public research outputs. The platform is in build, so results cover only what is published today.",
   "label": "Search terms",
   "placeholder": "A country, a law, an institution or a topic",
   "button": "Search",
@@ -31,10 +31,10 @@
     "institution": "Institution entries in the Intelligence Hub.",
     "country": "Country profiles in the Intelligence Hub.",
     "news": "Articles drafted with AI assistance from attributed sources and approved by an editor before publication.",
-    "newsletter": "Editions of AIPolicy Weekly that have been sent to subscribers.",
+    "newsletter": "Editions of aipolicy Weekly that have been sent to subscribers.",
     "research": "Research outputs aipolicy has made public."
   },
-  "legend": "“Original record” marks entries in the Intelligence Hub. “AI-assisted article” marks AIPolicy News articles, which are drafted with AI assistance and approved by an editor.",
+  "legend": "“Original record” marks entries in the Intelligence Hub. “AI-assisted article” marks AI Policy News articles, which are drafted with AI assistance and approved by an editor.",
   "summaryOne": "1 result for “{q}”",
   "summaryMany": "{n} results for “{q}”",
   "showAll": "Show all {n}",
@@ -58,8 +58,8 @@
   "browseTitle": "Browse instead",
   "browse": [
     { "label": "Intelligence Hub", "href": "/intelligence-hub/" },
-    { "label": "AIPolicy News", "href": "/news/" },
-    { "label": "AIPolicy Weekly", "href": "/newsletter/" },
+    { "label": "AI Policy News", "href": "/news/" },
+    { "label": "aipolicy Weekly", "href": "/newsletter/" },
     { "label": "Research", "href": "/research/" }
   ]
 }

@@ -7,7 +7,7 @@ import type { Connector, ConnectorSource } from '../modules/connectors/types.js'
 import { previewSource, type SourceRow } from './ingest.js';
 
 export const newsSourceConnector: Connector = {
-  id: 'news-source', label: 'AIPolicy News / Intelligence Hub source (newsroom reader)', family: 'feed', methods: [], rowGuard: false,
+  id: 'news-source', label: 'AI Policy News / Intelligence Hub source (newsroom reader)', family: 'feed', methods: [], rowGuard: false,
   appliesTo: (s: ConnectorSource) => s.legacy_table === 'news_sources',
   async collect(src, ctx) {
     const row = (await ctx.db.query<SourceRow>(`SELECT * FROM news_sources WHERE id = $1`, [src.legacy_id])).rows[0];

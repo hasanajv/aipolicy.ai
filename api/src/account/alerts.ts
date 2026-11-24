@@ -85,7 +85,7 @@ export async function sendReaderAlerts(db: Db, mail: Mailer, cfg: Config, limit 
     if (items) {
       const off = `${base}/account/?alerts_off=${alertsOffToken(cfg.hashSecret, u.id)}`;
       const text = `New on aipolicy for the countries and topics you follow (${u.alert_frequency} update).\n\n`
-        + section('AIPolicy News', found.news)
+        + section('AI Policy News', found.news)
         + section('Intelligence Hub: new records', found.records)
         + section('Intelligence Hub: developments', found.developments)
         + `Change what you follow or how often we write: ${base}/account/\nStop these e-mails: ${off}\n`;

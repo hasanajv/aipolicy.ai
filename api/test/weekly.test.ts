@@ -64,7 +64,7 @@ async function seed(ctx: any) {
   await db.query(`INSERT INTO subscriptions (email, email_hash, status, unsub_token_hash, confirmed_at) VALUES ('reader@example.org','h1','confirmed','t1',now()), ('pending@example.org','h2','pending','t2',null)`);
 }
 
-describe('AIPolicy Weekly: rules', () => {
+describe('aipolicy Weekly: rules', () => {
   it('scans for personal and internal details; only public (or approved) records are eligible', () => {
     expect(scan('Write to jane.doe@example.org')).toEqual(['email address']);
     expect(scan('Call +44 20 7946 0958 today')).toEqual(['phone number']);
@@ -83,7 +83,7 @@ describe('AIPolicy Weekly: rules', () => {
   });
 });
 
-describe('AIPolicy Weekly: workflow', () => {
+describe('aipolicy Weekly: workflow', () => {
   it('collects, filters, selects, writes, checks, needs a version-bound approval, then sends and archives', async () => {
     const sent: any[] = [];
     const mail = async (m: any) => { sent.push(m); };
@@ -125,13 +125,13 @@ describe('AIPolicy Weekly: workflow', () => {
     const staffIds = d.staff.length ? d.staff : (await (await boss('GET', `/newsletter/editions/${id}`)).json() as any).staff;
     const t = await (await boss('POST', `/newsletter/editions/${id}/test`, { staff_ids: [staffIds.find((s: any) => s.role === 'admin').id] })).json() as any;
     expect(t.results).toEqual([{ to: 'Ada', ok: true }]);
-    expect(sent.at(-1).subject).toMatch(/^\[Test\] AIPolicy Weekly No\. 1:/);
+    expect(sent.at(-1).subject).toMatch(/^\[Test\] aipolicy Weekly No\. 1:/);
     expect((await boss('POST', `/newsletter/editions/${id}/schedule`, { now: true })).status).toBe(200);
     sent.length = 0;
     await weeklyTick(ctx.db, ai, mail, ctx.cfg);
     expect(sent.map((m) => m.to)).toEqual(['reader@example.org']);                       // confirmed subscribers only
     expect(sent[0].headers['List-Unsubscribe']).toContain('/v1/subscriptions/unsubscribe?token=');
-    expect(sent[0].html).toContain('AIPOLICY WEEKLY');
+    expect(sent[0].html).toContain('aipolicy WEEKLY');
     expect(sent[0].html).toContain('AI-assisted editorial briefing');
     expect(sent[0].html).not.toContain('jane.doe@example.org');
     d = await (await boss('GET', `/newsletter/editions/${id}`)).json() as any;
@@ -177,7 +177,7 @@ describe('AIPolicy Weekly: workflow', () => {
   });
 });
 
-describe('AIPolicy Weekly: the live server without an e-mail service (pre-launch review)', () => {
+describe('aipolicy Weekly: the live server without an e-mail service (pre-launch review)', () => {
   it('holds an approved edition instead of recording it as sent and publishing it in the archive', async () => {
     const sent: any[] = [];
     const mail = async (m: any) => { sent.push(m); };
@@ -213,7 +213,7 @@ describe('AIPolicy Weekly: the live server without an e-mail service (pre-launch
   });
 });
 
-describe('AIPolicy Weekly: PDF rendering (pre-launch review)', () => {
+describe('aipolicy Weekly: PDF rendering (pre-launch review)', () => {
   it('a browser that cannot start, or dies while printing, means no PDF — not an error', async () => {
     const { printWith } = await import('../src/weekly/render.js');
     const warn = console.warn; console.warn = () => {};

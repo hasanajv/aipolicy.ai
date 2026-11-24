@@ -12,7 +12,7 @@ export default function WeeklyOverview({ me }) {
   const s = d.subscribers, cur = d.current;
   return (
     <div class="stack">
-      <PageHeader title="AIPolicy Weekly" sub="Your Weekly Briefing on Global Artificial Intelligence. Each week the platform collects what its modules published, filters it for confidentiality, selects what mattered, writes a draft, checks it and waits for an admin’s approval. Nothing is ever sent without that approval."
+      <PageHeader title="aipolicy Weekly" sub="Your Weekly Briefing on Global Artificial Intelligence. Each week the platform collects what its modules published, filters it for confidentiality, selects what mattered, writes a draft, checks it and waits for an admin’s approval. Nothing is ever sent without that approval."
         actions={<><Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button><Button variant="primary" onClick={() => setCreate(true)}><Icon name="plus" size={15} />New edition</Button></>} />
       <div class="grid grid--4">
         <Stat label="Active subscribers" value={s.active} sub={`confirmed · ${num(s.pending)} waiting to confirm`} href={href('subscribers')} />

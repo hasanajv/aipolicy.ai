@@ -1,0 +1,102 @@
+// Writes dist/_redirects (Netlify) for the website build (docs/SEO-ARCHITECTURE.md §2.1, §2.4, WP-1). Every rule is a
+// single 301 hop to a page that exists in this build; nothing links to a redirect source internally (seo-check.mjs
+// fails on chains, on missing targets and on internal links to a redirect).
+//
+//   node scripts/seo-redirects.mjs [distDir]
+//
+// Rules, in this order:
+//   1. Short addresses (owner decision D7, 24 Nov 2026), permanent: /ai-bias/, /ai-regulation/, /ai-incidents/ and
+//      /countries/<x>/. /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
+//   2. The address of the sitemap that @astrojs/sitemap wrote (/sitemap-0.xml) → /sitemap-index.xml.
+//   3. From the API's SEO manifest (GET /v1/seo/manifest, WP-2), when it can be read:
+//        * a record merged into another (merged_into) → the record that survives;
+//        * a Law & Standards public key changed by hand (seo_redirects) → the new key;
+//        * for every record built as a static page (WP-5): its live query address (?id=) → the static page, one rule per
+//          id (never a wildcard, so ids published after the build still reach the live template).
+//      Rules are written only where the target page is in this build; otherwise the live template keeps answering.
+// The *.netlify.app → aipolicy.ai rule and the /news-sitemap.xml proxy are in netlify.toml (they are not build output).
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadEnv } from 'vite';
+import { distOf, siteDir, resolveInBuild, parsePage } from './seo-lib.mjs';
+
+const dist = distOf(process.argv[2]);
+if (!fs.existsSync(dist)) { console.error(`${dist} not found — run astro build first`); process.exit(1); }
+
+/** D7 short addresses. `from` must have no page of its own; `to` must be an indexable page of this build. */
+export const SHORT_ADDRESSES = [
+  { from: '/ai-bias/', to: '/registry/' },
+  { from: '/ai-regulation/', to: '/intelligence-hub/law-and-standards/' },
+  { from: '/ai-incidents/', to: '/registry/incident-map/' },
+  { from: '/ai-governance/', to: '/ai-governance/', onlyWhenIndexable: true },   // the DRAFT pillar itself: no rule until approved
+];
+
+const lines = ['# Written by scripts/seo-redirects.mjs at build time. Do not edit: change the script.'];
+const skipped = [];
+const indexable = (urlPath) => {
+  const f = resolveInBuild(dist, urlPath);
+  if (!f || !f.endsWith('.html')) return false;
+  return !parsePage(fs.readFileSync(f, 'utf8'), urlPath).noindex;
+};
+const rule = (from, to, status = '301', query = '') => lines.push([from, query, to, status].filter(Boolean).join(' '));
+
+lines.push('', '# Short addresses (owner decision D7, 24 Nov 2026)');
+for (const a of SHORT_ADDRESSES) {
+  if (a.onlyWhenIndexable) continue;   // /ai-governance/ is the page's own address: nothing to redirect (listed for the record)
+  if (resolveInBuild(dist, a.from)) { skipped.push(`${a.from}: a page exists at that address`); continue; }
+  if (!indexable(a.to)) { skipped.push(`${a.from}: target ${a.to} is not an indexable page of this build`); continue; }
+  rule(a.from, a.to);
+}
+if (fs.existsSync(path.join(dist, 'intelligence-hub/countries/index.html')) && !resolveInBuild(dist, '/countries/')) {
+  rule('/countries', '/intelligence-hub/countries/');
+  rule('/countries/*', '/intelligence-hub/countries/:splat');
+} else skipped.push('/countries/*: the country pages are not in this build');
+
+lines.push('', '# The former sitemap file (@astrojs/sitemap)');
+if (!fs.existsSync(path.join(dist, 'sitemap-0.xml'))) rule('/sitemap-0.xml', '/sitemap-index.xml');
+
+// ------------------------------------------------------------------ records, from the API's SEO manifest
+async function manifest() {
+  const env = loadEnv('production', siteDir, 'PUBLIC_');
+  const base = process.env.PUBLIC_API_BASE ?? env.PUBLIC_API_BASE;
+  if (process.env.PUBLIC_APP === '1' || !base || base === 'same-origin') return null;
+  try {
+    const r = await fetch(`${base.replace(/\/$/, '')}/v1/seo/manifest`, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } catch (e) { console.warn(`! SEO manifest not read (${e.message}): no record redirects in this build`); return null; }
+}
+const m = await manifest();
+let recordRules = 0;
+if (m?.datasets) {
+  lines.push('', '# Records (GET /v1/seo/manifest)');
+  const pathOf = (d, key) => (d.path_template && key ? d.path_template.replace('{key}', encodeURIComponent(key)) : null);
+  const built = (p) => !!p && !!resolveInBuild(dist, p);
+  for (const [name, d] of Object.entries(m.datasets)) {
+    const q = d.query_template;   // { path, param }
+    const keyOf = new Map([...(d.eligible ?? []), ...(d.noindex ?? [])].map((r) => [r.id, r.key ?? r.id]));
+    // A merged record → the one that survives (its static page when built, else its live query address).
+    for (const x of d.merged ?? []) {
+      const target = pathOf(d, x.to_key) && built(pathOf(d, x.to_key)) ? pathOf(d, x.to_key) : q ? `${q.path}?${q.param}=${encodeURIComponent(x.to_id)}` : null;
+      if (!target) continue;
+      if (q) { rule(q.path, target, '301!', `${q.param}=${x.from_id}`); recordRules++; }
+      const from = pathOf(d, x.from_key);
+      if (from && !built(from) && built(pathOf(d, x.to_key))) { rule(from, target); recordRules++; }
+    }
+    // Every record built as a static page: its live query address → the page.
+    if (q) for (const [id, key] of keyOf) {
+      const p = pathOf(d, key);
+      if (built(p)) { rule(q.path, p, '301!', `${q.param}=${id}`); recordRules++; }
+    }
+    void name;
+  }
+  for (const x of m.redirects ?? []) {
+    const d = m.datasets[x.dataset];
+    const from = d && pathOf(d, x.from_key), to = d && pathOf(d, x.to_key);
+    if (from && to && built(to) && !built(from)) { rule(from, to); recordRules++; }
+  }
+}
+
+fs.writeFileSync(path.join(dist, '_redirects'), lines.join('\n') + '\n');
+console.log(`✓ _redirects written (${lines.filter((l) => l && !l.startsWith('#')).length} rules, ${recordRules} from the SEO manifest${m ? '' : ': not available'})`);
+for (const s of skipped) console.warn(`! redirect not written — ${s}`);

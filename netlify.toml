@@ -7,3 +7,25 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# SEO (docs/SEO-ARCHITECTURE.md, WP-1). One host only: the Netlify address and www answer with a single 301 to
+# https://aipolicy.ai (the rest of the path kept). If the Netlify site is renamed, change the first rule's host.
+[[redirects]]
+  from = "https://aipolicy.netlify.app/*"
+  to = "https://aipolicy.ai/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.aipolicy.ai/*"
+  to = "https://aipolicy.ai/:splat"
+  status = 301
+  force = true
+
+# The Google News sitemap (articles of the last 48 hours) is made by the API; served under aipolicy.ai so that every
+# sitemap is on the site's own host (robots.txt names it). A 200 rewrite (proxy), not a redirect.
+[[redirects]]
+  from = "/news-sitemap.xml"
+  to = "https://api.aipolicy.ai/v1/news/sitemap.xml"
+  status = 200
+  force = true

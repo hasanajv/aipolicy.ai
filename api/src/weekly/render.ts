@@ -49,7 +49,7 @@ export function renderEmail(c: Edition, ctx: RenderCtx) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.soft}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${C.paper};border:1px solid ${C.rule}">`);
   // Masthead
-  L.push(`<tr><td style="background:${C.navy};padding:26px 32px 22px"><p style="margin:0;font:700 26px/1 ${SANS};letter-spacing:.04em;color:#FFFFFF">AIPOLICY WEEKLY</p>
+  L.push(`<tr><td style="background:${C.navy};padding:26px 32px 22px"><p style="margin:0;font:700 26px/1 ${SANS};letter-spacing:.04em;color:#FFFFFF">aipolicy WEEKLY</p>
     <p style="margin:6px 0 0;font:italic 14px ${SERIF};color:#C9D1E3">Your Weekly Briefing on Global Artificial Intelligence</p>
     <p style="margin:14px 0 0;font:600 12px ${SANS};letter-spacing:.06em;text-transform:uppercase;color:#C9D1E3">No. ${ctx.number}${ctx.provisional ? ' (preview)' : ''} · ${esc(fmtDay(ctx.publishedOn))} · ${esc(fmtDay(ctx.periodStart))} – ${esc(fmtDay(ctx.periodEnd))}</p></td></tr>`);
   L.push(row(`<h1 style="margin:28px 0 12px;font:700 28px/1.2 ${SANS};color:${C.ink}">${esc(c.headline)}</h1>${p(esc(c.intro))}`));
@@ -72,13 +72,13 @@ export function renderEmail(c: Edition, ctx: RenderCtx) {
   if (c.watch_next.length) L.push(h2('What to watch next week') + row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${c.watch_next.map((w) => `<tr><td valign="top" style="padding:8px 12px 8px 0;width:28%;font:700 13px ${SANS};color:${C.accent};border-bottom:1px solid ${C.rule}">${esc(w.date ? fmtDay(w.date.length === 7 ? `${w.date}-01` : w.date).replace(/^1 /, w.date.length === 7 ? '' : '1 ') : 'Coming up')}</td><td style="padding:8px 0;font:15px/1.5 ${SERIF};color:${C.body};border-bottom:1px solid ${C.rule}">${esc(w.text)}${sup(mark(w.cites))}</td></tr>`).join('')}</table>`));
   // Sources
   L.push(h2('Sources') + row(`<ol style="margin:0;padding-left:20px;font:13px/1.5 ${SANS};color:${C.muted}">${order.map((id) => { const s = ctx.sources.get(id)!; const href = s.url ?? s.internal_url ?? ctx.site;
-    return `<li style="margin-bottom:6px"><a href="${esc(href)}" style="color:${C.navy}">${esc(s.title)}</a>${s.internal_url && s.internal_url !== href ? ` · <a href="${esc(s.internal_url)}" style="color:${C.teal}">on AIPolicy</a>` : ''}</li>`; }).join('')}</ol>`));
+    return `<li style="margin-bottom:6px"><a href="${esc(href)}" style="color:${C.navy}">${esc(s.title)}</a>${s.internal_url && s.internal_url !== href ? ` · <a href="${esc(s.internal_url)}" style="color:${C.teal}">on aipolicy</a>` : ''}</li>`; }).join('')}</ol>`));
   // Footer: disclosure, corrections, links
   L.push(`<tr><td style="padding:28px 32px 30px;background:${C.soft};border-top:1px solid ${C.rule};margin-top:24px">
-    <p style="margin:0 0 10px;font:12px/1.6 ${SANS};color:${C.muted}">AIPolicy Weekly is an AI-assisted editorial briefing: it is written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every factual statement is linked to its source above.</p>
+    <p style="margin:0 0 10px;font:12px/1.6 ${SANS};color:${C.muted}">aipolicy Weekly is an AI-assisted editorial briefing: it is written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every factual statement is linked to its source above.</p>
     <p style="margin:0 0 10px;font:12px/1.6 ${SANS};color:${C.muted}">Spotted an error? Tell us through the <a href="${esc(ctx.site)}/contact/" style="color:${C.navy}">contact page</a>; corrections are noted in the online edition.</p>
     <p style="margin:0;font:12px/1.6 ${SANS};color:${C.muted}">${ctx.webUrl ? `<a href="${esc(ctx.webUrl)}" style="color:${C.navy}">Read online</a> · ` : ''}${ctx.pdfUrl ? `<a href="${esc(ctx.pdfUrl)}" style="color:${C.navy}">PDF</a> · ` : ''}<a href="${esc(ctx.site)}/newsletter/" style="color:${C.navy}">Past editions</a>${ctx.preferences ? ` · <a href="${esc(ctx.preferences)}" style="color:${C.navy}">Email preferences</a>` : ''}${ctx.unsubscribe ? ` · <a href="${esc(ctx.unsubscribe)}" style="color:${C.navy}">Unsubscribe</a>` : ''}</p>
-    <p style="margin:10px 0 0;font:11px ${SANS};color:${C.muted}">You receive this because you subscribed to AIPolicy Weekly at ${esc(ctx.site.replace(/^https?:\/\//, ''))}.</p></td></tr>`);
+    <p style="margin:10px 0 0;font:11px ${SANS};color:${C.muted}">You receive this because you subscribed to aipolicy Weekly at ${esc(ctx.site.replace(/^https?:\/\//, ''))}.</p></td></tr>`);
   L.push(`</table></td></tr></table></body></html>`);
   return L.join('\n');
 }
@@ -86,7 +86,7 @@ export function renderEmail(c: Edition, ctx: RenderCtx) {
 export function renderText(c: Edition, ctx: RenderCtx) {
   const { order, mark } = refs(ctx);
   const m = (cs: string[]) => { const n = mark(cs); return n.length ? ` [${n.join(',')}]` : ''; };
-  const t: string[] = [`AIPOLICY WEEKLY — No. ${ctx.number} — ${fmtDay(ctx.publishedOn)}`, `${fmtDay(ctx.periodStart)} – ${fmtDay(ctx.periodEnd)}`, '', c.headline, '', c.intro, ''];
+  const t: string[] = [`aipolicy WEEKLY — No. ${ctx.number} — ${fmtDay(ctx.publishedOn)}`, `${fmtDay(ctx.periodStart)} – ${fmtDay(ctx.periodEnd)}`, '', c.headline, '', c.intro, ''];
   if (c.key_developments.length) { t.push('KEY DEVELOPMENTS'); for (const k of c.key_developments) t.push(`- ${k.text}${m(k.cites)}`); t.push(''); }
   if (c.at_a_glance.length) { t.push('THIS WEEK AT A GLANCE'); for (const a of c.at_a_glance) t.push(`- ${a.label}: ${a.text}${m(a.cites)}`); t.push(''); }
   if (c.editorial_note) t.push(`Editor’s note. ${c.editorial_note}`, '');
@@ -94,7 +94,7 @@ export function renderText(c: Edition, ctx: RenderCtx) {
   if (c.platform.length) { t.push('FROM THE PLATFORM'); for (const x of c.platform) t.push(`- ${x.text}${m(x.cites)}`); t.push(''); }
   if (c.watch_next.length) { t.push('WHAT TO WATCH NEXT WEEK'); for (const w of c.watch_next) t.push(`- ${w.date ?? 'Coming up'}: ${w.text}${m(w.cites)}`); t.push(''); }
   t.push('SOURCES'); order.forEach((id, i) => { const s = ctx.sources.get(id)!; t.push(`${i + 1}. ${s.title} — ${s.url ?? s.internal_url ?? ctx.site}`); });
-  t.push('', 'AIPolicy Weekly is an AI-assisted editorial briefing, written from records approved for public communication and approved by an editor before sending. No original interviews.',
+  t.push('', 'aipolicy Weekly is an AI-assisted editorial briefing, written from records approved for public communication and approved by an editor before sending. No original interviews.',
     `Corrections: ${ctx.site}/contact/`, ...(ctx.preferences ? [`Email preferences: ${ctx.preferences}`] : []), ...(ctx.unsubscribe ? [`Unsubscribe: ${ctx.unsubscribe}`] : []));
   return t.join('\n');
 }
@@ -114,7 +114,7 @@ export function renderWeb(c: Edition, ctx: RenderCtx, opts: { forPdf?: boolean }
   const sup = (ns: number[]) => (ns.length ? `<sup class="ref">${ns.map((n) => `<a href="#ref-${n}">${n}</a>`).join(',')}</sup>` : '');
   const sec = c.sections.map((s, k) => `<section class="sec${k > 0 && longEdition ? ' brk' : ''}"><p class="kicker">${esc(SECTION_TITLES[s.id] ?? s.title)}</p><h2>${esc(s.title || SECTION_TITLES[s.id]!)}</h2>${s.intro ? `<p class="lead">${esc(s.intro)}</p>` : ''}
     ${s.items.map((i) => `<article class="item"><h3>${esc(i.heading)}</h3>${i.where || i.who ? `<p class="meta">${esc([i.where, i.who].filter(Boolean).join(' · '))}</p>` : ''}<p>${esc(i.what)}${sup(mark(i.cites))}</p><p><b>Why it matters.</b> ${esc(i.why)}</p>${i.next ? `<p><b>Next.</b> ${esc(i.next)}</p>` : ''}</article>`).join('')}</section>`).join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.headline)} · AIPolicy Weekly No. ${ctx.number}</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.headline)} · aipolicy Weekly No. ${ctx.number}</title>
 <style>
 :root{--navy:${C.navy};--ink:${C.ink};--body:${C.body};--muted:${C.muted};--rule:${C.rule};--soft:${C.soft};--accent:${C.accent};--teal:${C.teal}}
 *{box-sizing:border-box}html{background:var(--soft)}body{margin:0;color:var(--body);font:17px/1.62 ${SERIF};-webkit-font-smoothing:antialiased}
@@ -133,7 +133,7 @@ h3{font:700 19px/1.3 ${SANS};color:var(--ink);margin:22px 0 4px}.kicker{font:700
 @page{size:A4;margin:16mm 15mm 18mm}
 @media print{html{background:#fff}body{font-size:10.5pt;line-height:1.5}h1{font-size:22pt}h2{font-size:15pt}h3{font-size:12pt}.mast{padding:20px 28px 16px}.mast .name{font-size:24pt}.in{padding:0 28px}.sec{margin-top:20px}.wrap{border:0;max-width:none}.brk{break-before:page}.item,.box,tr{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit;text-decoration:none}.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><main class="wrap">
-<header class="mast"><p class="name">AIPOLICY WEEKLY</p><p class="tag">Your Weekly Briefing on Global Artificial Intelligence</p><p class="ed">No. ${ctx.number}${ctx.provisional ? ' (preview)' : ''} · ${esc(fmtDay(ctx.publishedOn))} · Reporting period ${esc(fmtDay(ctx.periodStart))} – ${esc(fmtDay(ctx.periodEnd))}</p></header>
+<header class="mast"><p class="name">aipolicy WEEKLY</p><p class="tag">Your Weekly Briefing on Global Artificial Intelligence</p><p class="ed">No. ${ctx.number}${ctx.provisional ? ' (preview)' : ''} · ${esc(fmtDay(ctx.publishedOn))} · Reporting period ${esc(fmtDay(ctx.periodStart))} – ${esc(fmtDay(ctx.periodEnd))}</p></header>
 <div class="in"><h1>${esc(c.headline)}</h1><p>${esc(c.intro)}</p>
 ${c.key_developments.length ? `<div class="box"><h4>Key developments</h4><ul>${c.key_developments.map((k) => `<li>${esc(k.text)}${sup(mark(k.cites))}</li>`).join('')}</ul></div>` : ''}
 ${c.at_a_glance.length ? `<div class="glance"><h4>This week at a glance</h4><table>${c.at_a_glance.map((a) => `<tr><td>${esc(a.label)}</td><td>${esc(a.text)}${sup(mark(a.cites))}</td></tr>`).join('')}</table></div>` : ''}
@@ -141,8 +141,8 @@ ${c.editorial_note ? `<p class="note"><b>Editor’s note.</b> ${esc(c.editorial_
 ${sec}
 ${c.platform.length ? `<section class="sec"><p class="kicker">Platform intelligence</p><h2>From the platform</h2>${c.platform.map((x) => `<p>${esc(x.text)}${sup(mark(x.cites))}</p>`).join('')}</section>` : ''}
 ${c.watch_next.length ? `<section class="sec watch"><p class="kicker">Next week</p><h2>What to watch next week</h2><table>${c.watch_next.map((w) => `<tr><td>${esc(w.date ? fmtDay(w.date.length === 7 ? `${w.date}-01` : w.date) : 'Coming up')}</td><td>${esc(w.text)}${sup(mark(w.cites))}</td></tr>`).join('')}</table></section>` : ''}
-<section class="sec"><p class="kicker">References</p><h2>Sources</h2><ol class="srcs">${order.map((id, i) => { const s = ctx.sources.get(id)!; const href = s.url ?? s.internal_url ?? ctx.site; return `<li id="ref-${i + 1}"><a href="${esc(href)}">${esc(s.title)}</a>${s.internal_url && s.internal_url !== href ? ` · <a href="${esc(s.internal_url)}">on AIPolicy</a>` : ''}</li>`; }).join('')}</ol></section>
-<p class="foot">AIPolicy Weekly is an AI-assisted editorial briefing: written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Spotted an error? Tell us through the <a href="${esc(ctx.site)}/contact/">contact page</a>.${opts.forPdf ? '' : ` <a href="${esc(ctx.site)}/newsletter/">Past editions</a>.`}</p>
+<section class="sec"><p class="kicker">References</p><h2>Sources</h2><ol class="srcs">${order.map((id, i) => { const s = ctx.sources.get(id)!; const href = s.url ?? s.internal_url ?? ctx.site; return `<li id="ref-${i + 1}"><a href="${esc(href)}">${esc(s.title)}</a>${s.internal_url && s.internal_url !== href ? ` · <a href="${esc(s.internal_url)}">on aipolicy</a>` : ''}</li>`; }).join('')}</ol></section>
+<p class="foot">aipolicy Weekly is an AI-assisted editorial briefing: written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Spotted an error? Tell us through the <a href="${esc(ctx.site)}/contact/">contact page</a>.${opts.forPdf ? '' : ` <a href="${esc(ctx.site)}/newsletter/">Past editions</a>.`}</p>
 </div></main></body></html>`;
 }
 

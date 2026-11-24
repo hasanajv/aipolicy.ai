@@ -1,8 +1,8 @@
 {
   "_note": "APPROVED — wording for AIPolicy Weekly pages, owner approval pack of 24 November 2026, item A3.3 (\"All recommended\"; listed in docs/NEWS-WORDING.md).",
-  "name": "AIPOLICY WEEKLY",
+  "name": "aipolicy WEEKLY",
   "tagline": "Your Weekly Briefing on Global Artificial Intelligence",
-  "archiveTitle": "AIPolicy Weekly",
+  "archiveTitle": "aipolicy Weekly",
   "archiveIntro": "Every edition sent to subscribers, from the first. Each one covers a week of developments in AI governance, regulation, research, technology and society.",
   "archiveEmpty": "No editions published yet.",
   "archiveEmptyNote": "The first edition will appear here once it has been sent to subscribers.",
@@ -30,8 +30,8 @@
   "watchNext": "What to watch next week",
   "comingUp": "Coming up",
   "sources": "Sources",
-  "onAipolicy": "on AIPolicy",
-  "disclosure": "AIPolicy Weekly is an AI-assisted editorial briefing: it is written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every factual statement is linked to its source.",
+  "onAipolicy": "on aipolicy",
+  "disclosure": "aipolicy Weekly is an AI-assisted editorial briefing: it is written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every factual statement is linked to its source.",
   "corrections": "Spotted an error? Tell us through the",
   "contactPage": "contact page",
   "allEditions": "All editions",
@@ -44,7 +44,7 @@
   "notFound": "This edition could not be found.",
   "loading": "Loading the edition…",
   "prefsTitle": "Your e-mail preferences",
-  "prefsIntro": "Choose what AIPolicy Weekly covers for you. Every edition is sent once a week, in English.",
+  "prefsIntro": "Choose what aipolicy Weekly covers for you. Every edition is sent once a week, in English.",
   "prefsTopics": "Sections you want",
   "prefsTopicsNote": "Leave all unticked to receive every section.",
   "prefsFrequency": "How often",
@@ -55,6 +55,6 @@
   "prefsSaved": "Your preferences are saved.",
   "prefsInvalid": "This link is not valid or has expired. Use the link in your most recent edition.",
   "prefsFailed": "Your preferences could not be saved. Please try again later.",
-  "prefsUnsubscribe": "Stop receiving AIPolicy Weekly",
+  "prefsUnsubscribe": "Stop receiving aipolicy Weekly",
   "prefsUnsubscribeNote": "Unsubscribing removes your address; we keep only a scrambled fingerprint so it is never e-mailed again."
 }

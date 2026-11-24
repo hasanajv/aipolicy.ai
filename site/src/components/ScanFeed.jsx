@@ -4,6 +4,7 @@
 import { Component } from 'preact';
 import home from '../content/home.json';
 import '../styles/scan-feed.css';
+import { brandify } from './Brand.jsx';
 
 const E = home.page.engine;
 const POOLS = { bias: home.scanTicker, reg: home.regTicker };
@@ -75,7 +76,7 @@ export default class ScanFeed extends Component {
     return (
       <div ref={(el) => (this.root = el)} class={`sf${this.props.compact ? ' sf--compact' : ''}${s.running ? ' is-running' : ''}`} aria-label={E.title} role="group">
         <div class="sf__head">
-          <span class="sf__title"><span class="sf__pulse" aria-hidden="true"></span>{E.title}</span>
+          <span class="sf__title"><span class="sf__pulse" aria-hidden="true"></span>{brandify(E.title)}</span>
           <span class="sf__count" aria-hidden="true">{s.scanned.toLocaleString('en')} {E.scanned}</span>
         </div>
         {!this.props.compact && (

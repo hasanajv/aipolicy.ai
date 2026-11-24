@@ -1,9 +1,11 @@
 ---
 // One AIPolicy Weekly edition, read online: /newsletter/edition/?n=<number> (GET /v1/newsletter/editions/:n).
+// noindex (SEO WP-1): the address carries the edition number, so one template would repeat the archive's title and
+// description for every edition; /newsletter/ is the indexed page.
 import WeeklyLayout from '../../layouts/WeeklyLayout.astro';
 import { WeeklyEdition } from '../../components/weekly/Weekly.jsx';
 import W from '../../content/weekly/ui.json';
 ---
-<WeeklyLayout title={`${W.archiveTitle} — aipolicy`} description={W.archiveIntro}>
+<WeeklyLayout title={`${W.archiveTitle} — aipolicy`} description={W.archiveIntro} noindex>
   <div class="wk-wrap wk-wrap--read"><WeeklyEdition client:load /></div>
 </WeeklyLayout>

@@ -335,7 +335,7 @@
     "targets": "Targets and progress",
     "findingsNote": "When no record exists, researchers record what the search found. These findings are different and are never merged:",
     "news": "Latest news",
-    "newsNote": "Recent AIPolicy News articles about {name}. News articles are journalism, not Hub records.",
+    "newsNote": "Recent AI Policy News articles about {name}. News articles are journalism, not Hub records.",
     "notFound": "This country is not in the database.",
     "euNationalNote": "What {name} itself has done in relation to EU AI law: national implementing laws, the authorities it designated, national sandboxes, guidance and parliamentary debate. Recorded under {name}, separately from the EU regulation.",
     "followAccount": "Follow {name}",

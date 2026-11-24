@@ -6,6 +6,7 @@
 // hold the column headers only, which is what the database holds.
 import DownloadLink from '../account/DownloadLink.jsx';
 import LicenceText from '../LicenceText.jsx';
+import { brandify } from '../Brand.jsx';
 import { API_BASE } from '../../lib/api.js';
 import AU from '../../content/account/ui.json';
 
@@ -20,7 +21,7 @@ export default function UseData({ T, api, base, qs = "" }) {
           <h2 class="hd-h" id="ob-use">{E.useTitle}</h2>
           <p class="hd-note">{E.download}</p>
           {licence && <p class="hd-note" data-licence><LicenceText text={licence} /></p>}
-          <p class="hd-note">{E.licenceColumns}</p>
+          <p class="hd-note">{brandify(E.licenceColumns)}</p>
         </div>
         <div>
           <p class="hd-use__a">

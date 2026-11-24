@@ -11,6 +11,11 @@ starting a milestone. Newest first.
   ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
   `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
 - AI stays off (no "switch AI on" given).
+- **Brand rule (owner, 24 Nov): "use aipolicy whenever you refer to the platform. ai in red, policy in black. For all
+  others, AI Policy."** The platform is always written "aipolicy" (lower case, one word; also "aipolicy Weekly" etc.),
+  styled with "ai" in the brand red and "policy" in ink wherever the text is rendered on a page (plain text in titles,
+  meta, e-mails and files). The general subject is written "AI Policy"/"AI policy" as normal English. Supersedes the
+  "AIPolicy" spelling in the owner's home introduction (same sentence, platform name in the new form).
 - **SEO decisions (owner, 24 Nov):** D1 brand in titles and site text: "aipolicy" (lower case; the owner's own home
   introduction sentence keeps its "AIPolicy" as written). D3 rebuild after publication at most every 6 hours, only if
   something changed. D4 AI search crawlers allowed on public pages only. D6 IndexNow and D7 short 301 addresses

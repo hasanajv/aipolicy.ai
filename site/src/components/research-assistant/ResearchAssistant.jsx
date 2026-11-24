@@ -8,6 +8,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import { isSignedIn, onAccountChange, readerToken } from '../../lib/account.js';
 import T from '../../content/research-assistant.json';
+import { brandify } from '../Brand.jsx';
 
 const BASE = '/v1/research-assistant';
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? `{${k}}`));
@@ -176,7 +177,7 @@ function Results({ res, names, page, onPage }) {
             {r.summary && <p class="ra-summary">{r.summary}</p>}
             <p class="pf-sub">{R.sources}: {r.sources.length ? r.sources.map((s, i) => <>{i ? ' · ' : ''}<a href={s.url} rel="noopener nofollow" target="_blank">{s.publisher || s.title || new URL(s.url).hostname}</a></>) : R.noSources}</p>
             <p class="pf-sub">{r.licence && fill(R.licence, { id: r.licence })}{r.source_licence && ` · ${fill(R.sourceLicence, { l: r.source_licence })}`}</p>
-            <details class="ra-details"><summary>{R.cite}</summary><p class="ra-cite">{r.citation}</p></details>
+            <details class="ra-details"><summary>{R.cite}</summary><p class="ra-cite">{brandify(r.citation)}</p></details>
             {!!r.related?.length && <details class="ra-details"><summary>{R.related} ({r.related.length})</summary>
               <ul class="ra-list">{r.related.map((x) => <li>{x.relation_label}: <a href={x.url}>{x.title}</a> <span class="pf-sub" style="display:inline">({names.get(x.dataset) ?? x.dataset})</span></li>)}</ul></details>}
           </li>)}</ol>

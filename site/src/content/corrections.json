@@ -18,7 +18,7 @@
     "kinds": { "correction": "Ask for a correction", "organisation_response": "Send my organisation's response" },
     "datasetLabel": "Database",
     "recordLabel": "Record id or address",
-    "recordHint": "The id shown on the record page (for example IM-3FA9C2), or the article's address for AIPolicy News.",
+    "recordHint": "The id shown on the record page (for example IM-3FA9C2), or the article's address for AI Policy News.",
     "partLabel": "Which part is wrong? (optional)",
     "messageLabel": "What should be changed, and why?",
     "messageHint": "Between 10 and 5,000 characters. Please do not include personal details of other people.",
@@ -52,7 +52,7 @@
     "standards-implementation": "Standards Implementation Tracker",
     "accountability": "AI Accountability & Remedy Observatory",
     "governance-implementation": "AI Governance Implementation Observatory",
-    "news": "AIPolicy News"
+    "news": "AI Policy News"
   },
   "history": {
     "pageTitle": "Correction history — aipolicy",

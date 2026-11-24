@@ -216,13 +216,13 @@ export function newsRoutes(deps: Deps) {
   app.get('/sitemap.xml', async (c) => {
     const rows = (await db.query<any>(`SELECT slug, headline, published_at, jurisdictions FROM news_stories s WHERE ${PUBLISHED} AND s.published_at > now() - interval '48 hours' ORDER BY s.published_at DESC LIMIT 1000`)).rows;
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${rows.map((r) =>
-      `<url><loc>${esc(`${site}/news/${r.slug}/`)}</loc><news:news><news:publication><news:name>AIPolicy News</news:name><news:language>en</news:language></news:publication><news:publication_date>${iso(r.published_at)}</news:publication_date><news:title>${esc(r.headline)}</news:title></news:news></url>`).join('\n')}\n</urlset>\n`;
+      `<url><loc>${esc(`${site}/news/${r.slug}/`)}</loc><news:news><news:publication><news:name>AI Policy News</news:name><news:language>en</news:language></news:publication><news:publication_date>${iso(r.published_at)}</news:publication_date><news:title>${esc(r.headline)}</news:title></news:news></url>`).join('\n')}\n</urlset>\n`;
     return c.body(xml, 200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
   });
   app.get('/feed.xml', async (c) => {
     const cat = c.req.query('category');
     const rows = (await db.query<any>(`SELECT slug, headline, dek, published_at, category FROM news_stories s WHERE ${PUBLISHED} ${cat && /^[a-z0-9-]+$/.test(cat) ? 'AND s.category = $1' : ''} ORDER BY s.published_at DESC LIMIT 50`, cat && /^[a-z0-9-]+$/.test(cat) ? [cat] : [])).rows;
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AIPolicy News</title><link>${esc(site)}/news/</link><description>The most important AI developments worldwide.</description><language>en</language>
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI Policy News</title><link>${esc(site)}/news/</link><description>The most important AI developments worldwide.</description><language>en</language>
 <atom:link href="${esc(deps.cfg.publicApiUrl)}/v1/news/feed.xml" rel="self" type="application/rss+xml"/>
 ${rows.map((r) => `<item><title>${esc(r.headline)}</title><link>${esc(`${site}/news/${r.slug}/`)}</link><guid isPermaLink="true">${esc(`${site}/news/${r.slug}/`)}</guid><pubDate>${new Date(r.published_at).toUTCString()}</pubDate>${r.category ? `<category>${esc(r.category)}</category>` : ''}<description>${esc(r.dek ?? '')}</description></item>`).join('\n')}
 </channel></rss>\n`;

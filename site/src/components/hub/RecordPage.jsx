@@ -7,6 +7,7 @@ import { State, Ext, VerifyBadge, VerifyLegend } from './ui.jsx';
 import { L, statusGroup, fmtLong, firstDay, hostOf, Tick, ExtIcon } from './records-ui.jsx';
 import ChangesOverTime from './ChangesOverTime.jsx';
 import { VerificationDimensions, LegalStatusBrief } from '../drafts/DraftFields.jsx';
+import { brandify } from '../Brand.jsx';
 
 const R = T.record, C = T.common, V = T.verify, P = L.record;
 const DATE_ROWS = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on'];
@@ -355,7 +356,7 @@ export default function RecordPage() {
         <aside class="rp-side">
           <section class="hd-panel rp-citebox" aria-labelledby="rp-cite">
             <h2 class="hd-h" id="rp-cite">{P.cite.title}</h2>
-            <p class="hd-cite" data-citation>{citation()}</p>
+            <p class="hd-cite" data-citation>{brandify(citation())}</p>
             <p class="rp-foot">{P.cite.note}</p>
             <p class="rp-actions" data-no-print>
               <CopyButton text={citation} label={P.cite.copy} done={P.cite.copied} cls="hd-btn" />

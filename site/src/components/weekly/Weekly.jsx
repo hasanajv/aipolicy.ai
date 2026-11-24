@@ -54,7 +54,7 @@ export function WeeklyEdition() {
     if (!num) { setState('missing'); return; }
     setSaved(savedList().some((x) => x.n === num));
     getJson(`/v1/newsletter/editions/${num}`).then((r) => {
-      if (r.ok) { setE(r.data); setState('ok'); document.title = `${r.data.content.headline} — AIPolicy Weekly No. ${num}`; } else setState(r.status === 404 ? 'missing' : 'failed');
+      if (r.ok) { setE(r.data); setState('ok'); document.title = `${r.data.content.headline} — aipolicy Weekly No. ${num}`; } else setState(r.status === 404 ? 'missing' : 'failed');
     });
   }, []);
   if (state === 'offline') return <p class="wk-muted">{W.archiveOffline}</p>;

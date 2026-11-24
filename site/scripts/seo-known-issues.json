@@ -1,0 +1,10 @@
+{
+  "_about": "Existing SEO findings whose fix is visible text (titles, descriptions, H1s), which waits for the owner's approval pack (D2). seo-check.mjs reports exactly these items as warnings; any other occurrence is an error. Remove an item once it is fixed (seo-check reports it as resolved). Listed in docs/SEO-ARCHITECTURE.md, 'WP-1 status'.",
+  "items": [
+    {
+      "rule": "description-missing",
+      "subject": "/alignment/",
+      "reason": "No meta description and a placeholder title (TODO in src/pages/alignment.astro); the wording is in the approval pack (D2, SEO-ARCHITECTURE §2.3 row /alignment/)."
+    }
+  ]
+}

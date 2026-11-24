@@ -10,6 +10,7 @@ import { Select } from './ui.jsx';
 import X from '../../content/hub/coverage.json';
 import { links as PFL } from '../../content/hub/intelligence.json';   // link to Profiles and comparisons (owner approval 24 Nov 2026, A1.2)
 import COUNTRIES from '../../data/hub-countries.json';
+import { brandify } from '../Brand.jsx';
 
 const REGIONS = ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania'];
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
@@ -57,8 +58,8 @@ export default function Coverage() {
     <div class="ci cv" data-coverage={d ? (d.computed ? 'computed' : 'not-computed') : s.error ?? 'loading'}>
       <section class="hd-panel" role="note" aria-labelledby="cv-note-h" data-coverage-note>
         <h2 class="hd-h" id="cv-note-h">{X.noteTitle}</h2>
-        <p class="hd-note" style="margin:0">{X.note}</p>
-        <p class="hd-note" style="margin:8px 0 0" data-profiles-link><a href="/intelligence-hub/profiles/">{PFL.label}</a> — {PFL.note}</p>
+        <p class="hd-note" style="margin:0">{brandify(X.note)}</p>
+        <p class="hd-note" style="margin:8px 0 0" data-profiles-link><a href="/intelligence-hub/profiles/">{PFL.label}</a> — {brandify(PFL.note)}</p>
       </section>
 
       {!d ? <p class="hb-empty" role="status">{s.error === 'offline' ? X.offline : s.error ? X.error : X.loading}</p>

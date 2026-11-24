@@ -79,7 +79,7 @@ function sourceHealth(q) {
 }
 
 const SCOPES = [['published', 'Published (search index)', 'dashboard'], ['records', 'Records not public', 'observatories'], ['entities', 'Entities', 'sources'], ['sources', 'Sources', 'sources'],
-  ['tasks', 'Review tasks', 'dashboard'], ['changes', 'Change suggestions', 'sources'], ['documents', 'Documents (title and metadata)', 'sources'], ['news', 'AIPolicy News articles (every state)', 'news']];
+  ['tasks', 'Review tasks', 'dashboard'], ['changes', 'Change suggestions', 'sources'], ['documents', 'Documents (title and metadata)', 'sources'], ['news', 'AI Policy News articles (every state)', 'news']];
 const HITS = [
   ['published', 'record', 'Law & Standards record', 'SAMPLE-LAW-1', 'Sample national AI act (demo)', 'published', '#/hub/records'],
   ['published', 'incident', 'Incident Map case', 'IM-SAMPLE1', 'Sample case: automated benefit decisions (demo)', 'published', '#/incident-map/cases'],

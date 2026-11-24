@@ -19,7 +19,7 @@ const CATEGORIES = [['policy', 'AI Policy & Regulation'], ['politics', 'Global A
 const TAGS = [['ai-act', 'EU AI Act', 'policy'], ['legislation', 'Legislation', 'policy'], ['regulators', 'Regulators', 'policy'], ['us-china', 'US–China', 'politics'], ['compute', 'Compute and infrastructure', 'technology'],
   ['frontier-models', 'Frontier models', 'technology'], ['evaluation', 'Evaluation', 'research'], ['employment', 'Employment and labour', 'society'], ['education', 'Education', 'society'], ['ai-safety', 'AI safety', 'safety'], ['investment', 'Investment', 'business']]
   .map(([slug, name, category]) => ({ slug, name, category, active: true, published: 0 }));
-const DIM_LABELS = { global: 'Global significance', policy: 'Policy and regulatory relevance', technology: 'Technological importance', society: 'Societal and economic impact', novelty: 'Novelty', credibility: 'Source credibility', audience: 'Relevance to the AIPolicy audience' };
+const DIM_LABELS = { global: 'Global significance', policy: 'Policy and regulatory relevance', technology: 'Technological importance', society: 'Societal and economic impact', novelty: 'Novelty', credibility: 'Source credibility', audience: 'Relevance to the aipolicy audience' };
 let settings = {
   edition: { target: 5, max: 8, breakingMax: 2 }, weights: { global: 20, policy: 20, technology: 15, society: 15, novelty: 15, credibility: 10, audience: 5 },
   thresholds: { preScore: 4, minScore: 60, breakingScore: 88, minConfidence: 'medium', maxAgeHours: 72, assessBatch: 15, assessPerCycle: 45 },
@@ -264,7 +264,7 @@ export function newsDemo({ method, p, seg, q, body, me, can, ok, bad, log }) {
   // -------------------------------------------------------------- settings, taxonomy, briefings
   if (part === 'settings' && method === 'GET') return ok({ settings, defaults: settings, dimensions: Object.entries(DIM_LABELS).map(([id, label]) => ({ id, label })), push: false,
     models: { available: Object.keys(prices).filter((m) => !m.startsWith('text-')).map((id) => ({ id, price: prices[id] })), configured: { enabled: true, providers: [{ name: 'openai', model: 'sample-model', configured: true }] } } });
-  if (part === 'settings') { if (['models', 'budget', 'generation', 'autopublish'].includes(seg[2]) && !admin) return bad(403, 'forbidden'); settings = { ...settings, [seg[2]]: body }; log('changed AIPolicy News settings (demo)', seg[2]); return ok({ ok: true }); }
+  if (part === 'settings') { if (['models', 'budget', 'generation', 'autopublish'].includes(seg[2]) && !admin) return bad(403, 'forbidden'); settings = { ...settings, [seg[2]]: body }; log('changed AI Policy News settings (demo)', seg[2]); return ok({ ok: true }); }
   if (part === 'taxonomy' && !seg[2]) return ok({ categories: CATEGORIES, tags: TAGS, regions: { europe: 'Europe', north_america: 'North America', latin_america: 'Latin America', asia_pacific: 'Asia-Pacific', middle_east: 'Middle East', africa: 'Africa', global: 'Global' } });
   if (part === 'taxonomy') { const list = seg[2] === 'categories' ? CATEGORIES : TAGS; const x = list.find((c) => c.slug === body.slug); if (x) Object.assign(x, body); else list.push({ ...body, published: 0 }); return ok({ ok: true }); }
   if (part === 'briefings' && !seg[2]) return ok({ items: [{ id: 'b1', day: day(1), headline: 'Sample: the day in AI policy', intro: 'Sample introduction of one or two sentences.', items: [], status: 'published', checks: { ok: true }, model: 'sample', created_at: ago(26), published_at: ago(26) },
