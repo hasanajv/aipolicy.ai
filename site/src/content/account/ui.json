@@ -138,6 +138,7 @@
     "started": "Your download has started.",
     "failed": "The download could not be prepared. Try again.",
     "ready": "You are signed in. Download now",
-    "readyTitle": "You are signed in"
+    "readyTitle": "You are signed in",
+    "formats": { "r": "Download for R", "json": "Download as JSON", "xlsx": "Download as Excel" }
   }
 }

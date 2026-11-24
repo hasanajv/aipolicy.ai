@@ -262,7 +262,8 @@ describe('data dictionaries and snapshots (M8.5)', () => {
       expect(j.dictionary_version).toMatch(/^sha256:[0-9a-f]{16}$/);
       expect(j.tables.length).toBeGreaterThan(0);
       for (const t of j.tables) {
-        expect(t.fields.length, `${d.dataset}.${t.name}`).toBeGreaterThan(5);
+        // The Bias Registry's aggregate tables are small (2–5 columns); every record table has more than five.
+        expect(t.fields.length, `${d.dataset}.${t.name}`).toBeGreaterThan(d.dataset === 'bias-registry' ? 1 : 5);
         for (const f of t.fields) { expect(f.name).toBeTruthy(); expect(f.label).toBeTruthy(); expect(['string', 'integer', 'number', 'boolean', 'array']).toContain(f.type); expect('description' in f).toBe(true); }
       }
       // The same version twice (deterministic).
@@ -278,6 +279,9 @@ describe('data dictionaries and snapshots (M8.5)', () => {
         expect(df.values.map((v: any) => v.code), `${d.dataset}.${f.name}`).toEqual(Object.keys(f.vocab!));
       }
     }
+    // Every table names its R package among its downloads (owner, 24 Nov 2026: Download for R for every dataset).
+    for (const d of DICTIONARY_DATASETS) for (const t of ((await (await ctx.call('GET', `${d.api}/dictionary.json`)).json()) as any).tables)
+      expect(t.downloads.some((p: string) => p.endsWith('.r.zip')), `${d.dataset}.${t.name}`).toBe(true);
     // Codebook definitions are carried over (Incident Map: evidence grade).
     const im = await (await ctx.call('GET', '/v1/incidents/dictionary.json')).json() as any;
     expect(im.tables[0].fields.find((f: any) => f.name === 'evidence_grade').description).toMatch(/^A: an official document/);

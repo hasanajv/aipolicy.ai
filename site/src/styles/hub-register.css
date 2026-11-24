@@ -29,11 +29,31 @@
 .he-kicker { font: 600 12px/1.3 'SF Mono', 'Roboto Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #4A4F5C; }
 .he-visual { display: block; height: 118px; margin: 22px -30px 0; background: #F1EEE6; border-top: 1px solid #E4DFD2; border-bottom: 1px solid #E4DFD2; overflow: hidden; }
 .he-visual svg { display: block; width: 100%; height: 100%; }
-.he-visual--map path { fill: #2F9AA4; }
 .he-visual--grid { padding: 18px 30px; box-sizing: border-box; }
-.he-visual--grid .is-a { fill: #161A22; }
-.he-visual--grid .is-b { fill: #B8801F; }
-.he-visual--grid .is-0 { fill: #DCD6C8; }
+/* One motif per database (components/hub/Motif.jsx), all on the Register's pixel grid, in the panel palette only. */
+.he-motif svg { shape-rendering: crispEdges; }
+.he-motif circle, .he-motif path { shape-rendering: geometricPrecision; }
+.he-motif .m-ink { fill: #161A22; }
+.he-motif .m-gold { fill: #B8801F; }
+.he-motif .m-teal { fill: #2F9AA4; }
+.he-motif .m-rule { fill: #DCD6C8; }
+.he-motif .m-rule--dark { fill: #BDB4A2; }
+.he-motif .m-hair { fill: #E4DFD2; }
+.he-motif .m-band { fill: #E4DFD2; }
+.he-motif .m-card { fill: #fff; stroke: #DCD6C8; stroke-width: 1; }
+.he-motif .m-open { fill: #fff; stroke: #161A22; stroke-width: 1.5; }
+.he-motif .m-open--rule { stroke: #BDB4A2; stroke-width: 1.2; }
+.he-motif .m-box { fill: #fff; stroke: #161A22; stroke-width: 1.5; }
+.he-motif .m-box--faint { stroke: #BDB4A2; }
+.he-motif .m-stroke { fill: none; stroke: #161A22; stroke-width: 2.2; stroke-linecap: square; stroke-linejoin: miter; }
+.he-motif .m-stroke--gold { stroke: #B8801F; }
+.he-motif .m-path { fill: none; stroke: #161A22; stroke-width: 2; stroke-dasharray: 4 3; }
+.he-motif .m-path--faint { stroke: #BDB4A2; }
+.he-motif .m-seal, .he-motif .m-ring { fill: none; stroke: #161A22; }
+.he-motif .m-seal { stroke-width: 2.4; stroke-dasharray: 2.1 1.6; }
+.he-motif .m-ring { stroke-width: 1.4; }
+.he-motif .is-gold { stroke: #B8801F; }
+.he-motif .is-open { stroke: #BDB4A2; }
 .he-name { margin: 24px 0 0; font: 800 clamp(24px, 2.5vw, 32px)/1.12 'Sora', sans-serif; letter-spacing: -0.02em; }
 .he-link { color: #161A22; text-decoration: none; outline: none; }
 .he-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }

@@ -8,6 +8,7 @@ import { State, VerifyBreakdown, VerifyLegend } from './ui.jsx';
 import WorldMap from './WorldMap.jsx';
 import Changes from './Changes.jsx';
 import DownloadLink from '../account/DownloadLink.jsx';
+import AU from '../../content/account/ui.json';
 import LicenceText, { citationParts } from '../LicenceText.jsx';
 
 const D = T.dash, L = T.landing;
@@ -126,6 +127,8 @@ function Schedule({ sch }) {
 
 export default function HubDashboard({ app = false }) {
   const s = useApi('/stats'), t = useApi('/dashboard'), feed = useApi('/developments?verified=1&limit=6'), meta = useMeta();
+  // The public monthly workbook (Excel) is offered once a monthly run has published one.
+  const wb = useApi('/dataset');
   const laws = useApi('/records?kind=legal&status=in_force,partially_applicable,fully_applicable&ai=ai_specific');
   const d = s.data, x = t.data, I = d?.indicators;
   return (
@@ -270,7 +273,7 @@ export default function HubDashboard({ app = false }) {
             <h2 class="hd-h" id="hd-use">{D.useTitle}</h2>
             <p class="hd-note">{D.useNote}</p>
             <p class="hd-note" data-licence><LicenceText text={D.licence} /></p>
-            <p class="hd-use__a"><DownloadLink class="hd-btn" href={apiUrl('/export.csv')}>{D.download}</DownloadLink><a class="hd-btn hd-btn--line" href={`${HUB}/methodology/`}>{D.methodology}</a></p>
+            <p class="hd-use__a"><DownloadLink class="hd-btn" href={apiUrl('/export.csv')}>{D.download}</DownloadLink>{wb.data?.available && <DownloadLink class="hd-btn hd-btn--line" data-xlsx href={apiUrl('/dataset/download')}>{AU.download.formats.xlsx}</DownloadLink>}<DownloadLink class="hd-btn hd-btn--line" data-json href={apiUrl('/export.json')}>{AU.download.formats.json}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-r href={apiUrl('/export.r.zip')}>{AU.download.formats.r}</DownloadLink><a class="hd-btn hd-btn--line" href={`${HUB}/methodology/`}>{D.methodology}</a></p>
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>

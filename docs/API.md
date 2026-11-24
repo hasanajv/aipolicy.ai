@@ -68,7 +68,7 @@ Small additive exports so the description is generated rather than copied: `ENUM
 - **Not described (with the reason, `NOT_DESCRIBED`):** Bias Registry intake (`/v1/reports*`, `/v2/reports`), site forms
   (subscriptions, contact), the page-view counter (`/v1/collect`), Research Lab participation (`/v1/experiments/*`), the
   reader's own account except sign-in and download tickets, Weekly subscriber preferences and the mail-event hook, web
-  push, "Ask aipolicy" (`POST /v1/intel/ask`, in build, AI off), and the token-only Registry research export.
+  push, "Ask aipolicy" (`POST /v1/intel/ask`, in build, AI off), the "Ask aipolicy" research assistant (`/v1/research-assistant/*`, in build; `docs/RESEARCH-ASSISTANT.md`), and the token-only Registry research export.
 - `/v1/ready` (operations engineer, M8.3) is **described only**; its code is unchanged.
 
 **The drift test** (`test/openapi.test.ts`, "describes every public route"): reads `app.routes` of the composed app;
@@ -105,6 +105,7 @@ means adding it to `operations()` (or to `NOT_DESCRIBED` with a reason) and a ch
 
 | Version | Date | Change |
 |---|---|---|
+| 1.5.0 | 2026-11-24 | Owner decision of 24 Nov 2026 (finishing package item 4: "Downloads for registered (reader-account) users: Excel and R … for every dataset"). Added, all bulk downloads behind the reader account (`readerSession` / `downloadTicket`, `x-bulk-download`), recorded in `reader_downloads` (format `r`, database `bias-registry`; migration 215): **Download for R** (`application/zip`: data CSV, base-R `load.R`, `codebook.csv`, `README.txt`, `SHA256SUMS.txt`) at `/v1/{enforcement,procurement,impact-assessments,evaluations,standards-implementation,accountability}/export.r.zip`, `/v1/incidents/export.r.zip`, `/v1/algorithms/export.r.zip`, `/v1/intel/export.r.zip` (records and institutions/developments), `/v1/governance-implementation/{codebook,observations}.r.zip`, `/v1/registry/aggregates.r.zip`; JSON where it was missing: `/v1/incidents/export.json`, `/v1/algorithms/export.json`, `/v1/intel/institutions/export.json`; the Bias Registry's published aggregate tables `/v1/registry/aggregates.{csv,json,xlsx}` (404 `not_published` below the threshold; never a report) and its dictionary `/v1/registry/dictionary.json` (tables `counts`, `monthly`, `rights`). Every dictionary table lists its R package in `downloads`. Same rows, filters and withheld fields as the existing downloads; CSV, Excel and existing JSON bodies unchanged. Nothing removed. |
 | 1.4.0 | 2026-11-24 | Owner decision of 24 Nov 2026 ("Hide until a person checks"; migration 205): on every `/v1/algorithms/*` route, the downloads and `/v1/intelligence/sectors*`, policy area, function and role in decisions are given only when the register states them (basis `source_field`/`extracted`) or a person has confirmed them (`human_confirmed`); a keyword-rule value is `null` with basis `not_checked` (new value of `enums.basis`, label "Keyword rule, not yet checked by a person: not shown"). Filters, facets, sorting and counts use only shown values (a withheld value counts under code `null`). Additive fields: `policy_area_basis`, `function_basis`, `role_basis` on `/systems` items; `by_person` and, on the withheld row, `withheld: true` in `by_policy_area`/`by_function`/`by_role`; `by_basis.confirmed_by_person` on sector counts (`keyword_rule` stays, now 0). `/changes` and `history` leave out recorded changes of these three fields (a change record with nothing else is not listed). `/methodology` `limits` 2 and 3, the codebook and the Excel "Read me" state exactly what is done to the source's text. No route, field or code removed. |
 | 1.3.0 | 2026-11-24 | Owner approval of 24 Nov 2026 (approval pack A1, A2, A4.1, A5.1): `info.x-wording` is `"approved"`; `/v1/intelligence/*` and `/v1/corrections/*` answer `wording: "approved"` (was `"draft"`; same field, new value). The three publication switches of 1.2.0 are on (migration 200), and a fourth additive field, also on: `coding_provenance` (`[{field, code, basis}]`, never who confirmed it) on `/v1/algorithms/systems/{id}` behind `publication.register_provenance_public`. `/v1/algorithms/systems?q=`: a query of two letters matches words that begin with it and entry ids only, matching inside words starts at three letters (owner decision B14). The code carried 1.1.0 although 1.2.0 was entered below; the version is now 1.3.0. Nothing removed. |
 | 1.2.0 | 2026-11-23 | Added, additive fields only, each off by default (configuration centre, Super Administrators; DRAFT wording awaiting the owner): `verification_dimensions` (codes only) on `/v1/intel/records/{id}` and `/v1/incidents/cases/{id}` (M1.10); `legal_status_brief` on `/v1/intel/records/{id}` (M2.5); `brief` on `/v1/incidents/cases/{id}` and eight CSV/Excel columns at the end of `/v1/incidents/export.csv` and the workbook (M2.2). Always on: `facets.year` and `facets.type` on `/v1/search`, and `synonyms_applied` when an approved synonym widened a query (M5.7; no synonym is approved yet). No new route; nothing removed or changed. If 1.2.0 collides with another entry of the same day, renumber this one. |
@@ -144,14 +145,31 @@ endpoint and day.
 ## 6. Data dictionaries and snapshots (M8.5, machine-readable parts)
 
 **Dictionaries** — `GET <api>/dictionary.json` for `incident-map` (`/v1/incidents`), `law-and-standards` (`/v1/intel`),
-`algorithm-register` (`/v1/algorithms`), the six record observatories and `governance-implementation`; 404 while the
-dataset is not listed. Answer: `{dataset, name, dictionary_version, licence, methodology_url, tables: [{name, label,
+`algorithm-register` (`/v1/algorithms`), the six record observatories, `governance-implementation` and (since 1.5.0)
+`bias-registry` (`/v1/registry`: its three published aggregate tables only); 404 while the dataset is not listed. Answer: `{dataset, name, dictionary_version, licence, methodology_url, tables: [{name, label,
 downloads, fields: [{name, label, type, format?, description, values?}]}]}`. Sources (nothing new written):
 observatories — exactly the export's columns (`exportRows` with no rows), `help` and vocabularies of `definition.ts`;
 Incident Map and Register — `EXPORT_COLUMNS`, `FIELD_LABELS`, `CODEBOOK` meanings (matched by label) and the /meta
 vocabularies; Law & Standards — the public workbook's column definitions (records and institutions); Governance —
-the codebook and observations export columns, value statuses. A column with no existing definition has
-`description: null`. The Bias Registry (aggregates only) has no dictionary.
+the codebook and observations export columns, value statuses; Bias Registry — the aggregate tables of `/v1/registry/stats`
+(question labels from the instrument; `routes/registry.ts` `aggregateFields`). A column with no existing definition has
+`description: null`. The dictionaries type and label the columns of the **Download for R** packages (§6a).
+
+### 6a. Download for R (24 Nov 2026)
+
+Every public dataset has a ZIP for R next to its CSV, Excel and JSON downloads (paths in the 1.5.0 changelog row; reader
+account, ticket, `reader_downloads.format = 'r'`). Contents (`src/modules/publishing/r-package.ts`, writers shared with the
+Research Lab in `src/core/stat-files.ts`, ZIP from `src/core/zip.ts`): `<table>.csv` (UTF-8, no BOM, variable names in the
+first row, the rows and cells of the dataset's CSV/JSON export with the same filters — published records only, withheld
+fields withheld, short quotations kept short, the same formula guard), `load.R` (base R, no package, ASCII only: `read.csv`
+with fixed `colClasses`, `as.Date`/`as.POSIXct` for full dates and ISO times, a factor with labels where every value that
+occurs is labelled in the dictionary — codes or labels —, `attr(, "labels")` otherwise, `attr(, "label")` for every column),
+`codebook.csv` (variable, dictionary name, label, R type, factor, definition, values, labels, definitions), `README.txt`
+(dataset, version, date of the data, generated, filters, contents, licence lines — aipolicy's CC BY 4.0 work and how each
+row's source licence is given —, citation, use) and `SHA256SUMS.txt`. A column is numeric, a date or a factor only when
+every value fits; otherwise it stays text (never a silent NA). Tests: `api/test/r-downloads.test.ts` with the R check
+`api/test/r-check.ts` (R is not installed on the test machines; the script is lexed, parsed and checked against its CSV,
+and run with `Rscript` when it is on the PATH).
 
 **Snapshots** — `ds_snapshots` (042) + `manifest`, `data_as_of`, `dictionary_version` (171). The manifest is canonical
 JSON: `{dataset, name, version, created_at, counts, data_as_of, dictionary_version, licence, record_unit, records}`,

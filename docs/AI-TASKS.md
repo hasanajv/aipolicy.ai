@@ -41,3 +41,9 @@ field here), `GET operations`, `POST operations/:id/decision`. Every change is i
 at its daily calls / daily spend / monthly spend limit are refused while other tasks run; prefix rows; model override
 and token cap reach the provider; history append-only; AI operations output fixed, decisions final, never deleted;
 admin page access, validation and audit. The tests switch AI on only inside their own throw-away databases.
+
+## `ask_aipolicy` (24 Nov 2026, migration 221)
+
+The "Ask aipolicy" AI answering mode (`docs/RESEARCH-ASSISTANT.md` §5) has its own row, area `assistant`, **seeded switched off**
+(`enabled = false`) with every limit unset. It is the only seeded task that is off. Switching it on needs AI unpaused by the
+owner first and then this row switched on (reason required). The gate and the master control are unchanged.

@@ -6,6 +6,7 @@ const tasks = [
 ].map(([task, area, label]) => ({ task, area, label, automation_class: 'B', enabled: true, openai_model: null, max_output_tokens: null, daily_usd: null, monthly_usd: null, max_calls_per_day: null, note: null,
   updated_by: 'migration 192', updated_at: new Date().toISOString(), usage: { dayUsd: 0, monthUsd: 0, dayCalls: 0 } }));
 const history = [];
+const RA_PAGE = { visible: true, updated_by: 'migration 220', updated_at: null };
 const statusItems = [
   { id: '00000000-0000-4000-8000-000000000001', title: 'Act on Algorithmic Accountability (sample)', country: 'NL', kind: 'legal', subtype: 'law', native_status: 'adopted', record_state: 'published',
     legal_status_brief: 'in_force', basis: 'rule', derived_status: 'in_force', ambiguous: true, reasons: ['Recorded "adopted" with an entry-into-force date in the past (2025-03-01)'], awaiting_person: true, mapping_stale: false },
@@ -17,6 +18,13 @@ const synonyms = [['GDPR', 'General Data Protection Regulation', 'en'], ['AI Act
   .map(([term, expands_to, language], i) => ({ id: i + 1, term, expands_to, language, note: null, state: 'proposed', proposed_by: 'migration 194', proposed_at: new Date().toISOString(), approved_by: null, approved_at: null }));
 
 export function backlogDemo({ method, p, seg, body, me, can, ok, bad, log }) {
+  if (seg[0] === 'automation' && seg[1] === 'research-assistant') {
+    if (!can('automation')) return bad(403, 'not_allowed');
+    if (seg[2] === 'page' && method === 'POST') { if (!body?.reason || body.reason.length < 3) return bad(400, 'invalid'); RA_PAGE.visible = !!body.visible; RA_PAGE.updated_by = me.name; RA_PAGE.updated_at = new Date().toISOString(); log(RA_PAGE.visible ? 'showed the research assistant page' : 'hid the research assistant page'); return ok({ ...RA_PAGE }); }
+    return ok({ page: { ...RA_PAGE, url: '/research-assistant/', in_build: true }, ai_mode: { available: false, state: 'paused', ai_paused: true, task: { task: 'ask_aipolicy', enabled: false }, changed_on: 'Settings → AI tasks (task ask_aipolicy) and AI & automation (master control)' },
+      usage: { days: 30, totals: [{ event: 'plan', n: 12 }, { event: 'results', n: 9 }, { event: 'export_csv', n: 2 }], by_day: [], by_dataset: [], saved_sessions: 1, readers_with_sessions: 1 },
+      notes: ['Sample counts (demo). Counts only: no question, filter, reader or address is recorded.'] });
+  }
   if (seg[0] === 'automation' && seg[1] === 'ai') {
     if (!can('automation')) return bad(403, 'not_allowed');
     if (p === '/automation/ai/tasks') return ok({ control: { paused: true, dailyUsd: 1.5, monthlyUsd: 45, spentTodayUsd: 0, spentMonthUsd: 0, editable_here: false }, tasks, history,

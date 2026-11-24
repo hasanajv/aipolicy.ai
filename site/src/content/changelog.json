@@ -1,6 +1,30 @@
 {
   "entries": [
     {
+      "version": "v1.14.16",
+      "date": "2026-11-24",
+      "tag": "design · databases",
+      "title": "Each database panel has its own motif",
+      "desc": "The small decorative motif in each database panel (Intelligence Hub entrance and the app's AI Hub tab) is now drawn for that database alone, in the same grid style and colours, instead of several panels sharing one pattern. The motifs are decorative only and carry no figures; no wording, layout or figure changed.",
+      "bullets": [
+        "Law & Standards: statute lines with section marks and indented paragraphs. Algorithm Register: ledger rows with ID ticks. Enforcement & Litigation: docket cards with seals. Procurement: tender to award. Impact Assessments: a checklist. Evaluations & Audits: test runs against a baseline. Standards Implementation: a ruler with versions. Accountability & Remedy: the steps of a complaint. Governance Implementation: separate indicator columns, deliberately not a ranking.",
+        "The AI Incident Map keeps its map with one marker per placed case."
+      ]
+    },
+    {
+      "version": "v1.14.15",
+      "date": "2026-11-24",
+      "tag": "research assistant · in build",
+      "title": "Ask aipolicy: a research assistant page, in build",
+      "desc": "A new page, /research-assistant/, in build and not part of any subscription. A researcher describes what they want to study; written keyword rules (no AI) map the words to the databases, fields and filters that can answer it, and the page shows what each database can and cannot answer, then counts, compares and lists the matching published records with their sources, licences and a citation. Only published records are used; nothing is added by the assistant. Signed-in readers can export the result and save a research session. An answer in words by AI is built but switched off, as all AI is.",
+      "bullets": [
+        "Comparisons are counts by jurisdiction (listed by name) and by year. They are not a ranking or a score, and counts from different databases are never added together.",
+        "Where no records are published, the page says so; absence of records is not absence of activity.",
+        "Exports: CSV, Excel, JSON and R, free with a reader account. A saved session keeps the text and choices entered, linked to the reader's account, until the reader deletes it or the account.",
+        "The page is not yet linked from the menus."
+      ]
+    },
+    {
       "version": "v1.14.14",
       "date": "2026-11-24",
       "tag": "about · wording",

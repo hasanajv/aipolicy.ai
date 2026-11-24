@@ -1,4 +1,4 @@
-// Every bulk download of the three databases (CSV, JSON, Excel) goes through this link. The files are free with a
+// Every bulk download of the databases (CSV, JSON, Excel, and the ZIP for R) goes through this link. The files are free with a
 // reader account (api/src/account/downloads.ts):
 //   * signed in: asks for a two-minute ticket for exactly this file and starts the download ("Preparing your download…");
 //   * signed out: the link stays visible with a small "Free account" tag and opens a dialog with the sign-in

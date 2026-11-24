@@ -11,6 +11,7 @@ import '../../styles/hub-records.css';
 import { T, IM, groupsOf, yearRow, groupFill, INK, TEAL, useIm, useImMeta, useAllCases, fill, num, pct, pctText, longDate, yearOf, imUrl, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, money, readQuery, writeQuery, orderYears, contactHref, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
 import IncidentMap from './IncidentMap.jsx';
 import DownloadLink from '../account/DownloadLink.jsx';
+import AU from '../../content/account/ui.json';
 import LicenceText, { citationParts } from '../LicenceText.jsx';
 
 const D = T.dash, F = D.filters, C = T.common;
@@ -345,7 +346,7 @@ export default function IncidentDashboard({ app = false }) {
           <div>
             <h2 class="hd-h" id="im-use">{D.use.title}</h2>
             <p class="hd-note">{D.use.note}</p>
-            <p class="hd-use__a"><DownloadLink class="hd-btn" data-dataset href={imUrl('/dataset')}>{D.use.excel}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-csv href={imUrl('/export.csv')}>{D.use.csv}</DownloadLink><a class="hd-btn hd-btn--line" href={`${IM}/methodology/`}>{D.use.methodology}</a></p>
+            <p class="hd-use__a"><DownloadLink class="hd-btn" data-dataset href={imUrl('/dataset')}>{D.use.excel}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-csv href={imUrl('/export.csv')}>{D.use.csv}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-json href={imUrl('/export.json')}>{AU.download.formats.json}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-r href={imUrl('/export.r.zip')}>{AU.download.formats.r}</DownloadLink><a class="hd-btn hd-btn--line" href={`${IM}/methodology/`}>{D.use.methodology}</a></p>
             <p class="hd-note im-use__corr">{D.use.correctionNote} <a href={contactHref()} data-correction>{D.use.correction} →</a></p>
             <p class="hd-note" data-licence><LicenceText text={D.use.licence} /></p>
           </div>

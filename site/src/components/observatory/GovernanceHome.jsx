@@ -6,6 +6,7 @@ import { useApi, fill } from './lib.js';
 import DownloadLink from '../account/DownloadLink.jsx';
 import LicenceText from '../LicenceText.jsx';
 import { API_BASE } from '../../lib/api.js';
+import AU from '../../content/account/ui.json';
 
 const H = T.home, C = T.common, U = T.use;
 const API = '/v1/governance-implementation';
@@ -19,6 +20,7 @@ function UseData({ licence }) {
       <DownloadLink class="hd-btn" data-csv href={`${API_BASE}${API}/${t}.csv`}>{U.formats.csv}</DownloadLink>
       <DownloadLink class="hd-btn hd-btn--line" data-xlsx href={`${API_BASE}${API}/${t}.xlsx`}>{U.formats.xlsx}</DownloadLink>
       <DownloadLink class="hd-btn hd-btn--line" data-json href={`${API_BASE}${API}/${t}.json`}>{U.formats.json}</DownloadLink>
+      <DownloadLink class="hd-btn hd-btn--line" data-r href={`${API_BASE}${API}/${t}.r.zip`}>{AU.download.formats.r}</DownloadLink>
     </p>);
   return (
     <section class="hd-panel" aria-labelledby="gv-use" data-use style="margin-top:16px">

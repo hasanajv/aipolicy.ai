@@ -7,6 +7,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { U, AR, useAr, useArMeta, fill, num, pct, pct1, pctText, longDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, isBlank, readQuery, writeQuery, ArState } from './lib.jsx';
 import RegisterMap from './RegisterMap.jsx';
 import DownloadLink from '../../account/DownloadLink.jsx';
+import AU from '../../../content/account/ui.json';
 import LicenceText, { citationParts } from '../../LicenceText.jsx';
 
 const D = U.dash;
@@ -292,7 +293,7 @@ export default function RegisterDashboard({ app = false }) {
             <h2 class="hd-h" id="ar-use">{D.useTitle}</h2>
             <p class="hd-note">{D.useNote}</p>
             <p class="hd-note" data-licence><LicenceText text={D.licence} /></p>
-            <p class="hd-use__a"><DownloadLink class="hd-btn" data-dataset href={arUrl('/dataset')}>{D.excel}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-csv href={arUrl(`/export.csv${kind ? `?kind=${kind}` : ''}`)}>{D.csv}</DownloadLink><a class="hd-btn hd-btn--line" href={`${AR}/methodology/`}>{D.methodology}</a></p>
+            <p class="hd-use__a"><DownloadLink class="hd-btn" data-dataset href={arUrl('/dataset')}>{D.excel}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-csv href={arUrl(`/export.csv${kind ? `?kind=${kind}` : ''}`)}>{D.csv}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-json href={arUrl(`/export.json${kind ? `?kind=${kind}` : ''}`)}>{AU.download.formats.json}</DownloadLink><DownloadLink class="hd-btn hd-btn--line" data-r href={arUrl(`/export.r.zip${kind ? `?kind=${kind}` : ''}`)}>{AU.download.formats.r}</DownloadLink><a class="hd-btn hd-btn--line" href={`${AR}/methodology/`}>{D.methodology}</a></p>
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>

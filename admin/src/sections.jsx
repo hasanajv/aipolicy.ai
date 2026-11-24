@@ -84,8 +84,8 @@ export const SECTIONS = {
   settings: {
     label: 'Settings', icon: 'key', count: 'failingJobs', href: '#/automation',
     about: 'The AI models, the automatic schedule and the source lists; every automated job with its runs, failures and controls; who has access and what each role may do; the configuration centre (typed settings with their history, write-only secrets, and where every other setting lives); the public API (its description, API keys and usage); system health (database, worker, queue, jobs, storage, network, activity-log chain, alerts); and a log of every action taken in this panel.',
-    tabs: [{ href: '#/automation', label: 'AI & automation', area: 'automation' }, { href: '#/ai-tasks', label: 'AI tasks', area: 'automation' }, { href: '#/jobs', label: 'Automation', area: 'jobs' }, { href: '#/databases', label: 'Databases: updates', area: 'automation' }, { href: '#/team', label: 'Team & roles', area: 'team' }, { href: '#/config', label: 'Configuration', area: 'config' }, { href: '#/api-access', label: 'Public API', area: 'config' }, { href: '#/system-health', label: 'System health', area: 'health' }, { href: '#/activity', label: 'Activity log', area: 'activity' }],
-    match: ['automation', 'ai-tasks', 'jobs', 'databases', 'team', 'config', 'api-access', 'system-health', 'activity'],
+    tabs: [{ href: '#/automation', label: 'AI & automation', area: 'automation' }, { href: '#/ai-tasks', label: 'AI tasks', area: 'automation' }, { href: '#/research-assistant', label: 'Research assistant', area: 'automation' }, { href: '#/jobs', label: 'Automation', area: 'jobs' }, { href: '#/databases', label: 'Databases: updates', area: 'automation' }, { href: '#/team', label: 'Team & roles', area: 'team' }, { href: '#/config', label: 'Configuration', area: 'config' }, { href: '#/api-access', label: 'Public API', area: 'config' }, { href: '#/system-health', label: 'System health', area: 'health' }, { href: '#/activity', label: 'Activity log', area: 'activity' }],
+    match: ['automation', 'ai-tasks', 'research-assistant', 'jobs', 'databases', 'team', 'config', 'api-access', 'system-health', 'activity'],
   },
 };
 

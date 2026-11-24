@@ -236,3 +236,44 @@ aipolicy's licence; `docs/GOVERNANCE-IMPLEMENTATION.md` §7). The codebook's ind
 (`search_documents.doc_type` gains `governance-implementation`). Rollback: `status = 'planned', public = false`. The Explore
 menu and the app's Explore group list it after the Accountability & Remedy Observatory; `UNLISTED` in
 `test/datasets.test.ts` is now empty.
+
+## Downloads for reader accounts in every format, and Download for R (24 Nov 2026, migration 215)
+
+Owner, 24 Nov 2026 (finishing package, item 4): "Downloads for registered (reader-account) users: Excel and R (data +
+labelled R load script; also CSV/JSON as now) for every dataset." Every download below needs a free reader account
+(`requireReader`, two-minute HMAC ticket) and is recorded in `reader_downloads` (format `csv`, `json`, `xlsx` or `r`;
+migration 215 adds `r` and the database `bias-registry`, rebuilding both list constraints from either stored form and
+keeping every value). `test/r-downloads.test.ts` checks that every dataset has all four formats.
+
+| Dataset | CSV | Excel | JSON | R (ZIP) |
+|---|---|---|---|---|
+| Law & Standards — records | `/v1/intel/export.csv` | `/v1/intel/dataset/download` (public monthly workbook) | `/v1/intel/export.json` | `/v1/intel/export.r.zip` |
+| Law & Standards — institutions and developments | `/v1/intel/dataset/download?format=csv&table=institutions-developments` | in the workbook | **new** `/v1/intel/institutions/export.json` | in `/v1/intel/export.r.zip` (`institutions.csv`) |
+| Algorithm Register | `/v1/algorithms/export.csv` | `/v1/algorithms/dataset` | **new** `/v1/algorithms/export.json` | `/v1/algorithms/export.r.zip` |
+| AI Incident Map | `/v1/incidents/export.csv` | `/v1/incidents/dataset` | **new** `/v1/incidents/export.json` | `/v1/incidents/export.r.zip` |
+| Enforcement, Procurement, Impact Assessments, Evaluations, Standards Implementation, Accountability | `<api>/export.csv` | `<api>/export.xlsx` | `<api>/export.json` | `<api>/export.r.zip` |
+| Governance Implementation — codebook / confirmed observations | `/codebook.csv`, `/observations.csv` | `.xlsx` | `.json` | `/codebook.r.zip`, `/observations.r.zip` |
+| Bias Registry — published aggregate tables only | **new** `/v1/registry/aggregates.csv?table=counts\|monthly\|rights` | **new** `/v1/registry/aggregates.xlsx` | **new** `/v1/registry/aggregates.json` | **new** `/v1/registry/aggregates.r.zip` |
+
+- **Same data as before.** JSON and R are built by the same code as each dataset's CSV (one builder per route): only
+  published records, the same filters, the same withheld fields (Register keyword-rule codes, migration 205), the same
+  short quotations for restricted licences (Accountability, Governance evidence), the same formula guard. Law & Standards'
+  R package and institutions JSON use the public monthly workbook's tables and columns (`buildDataset`, public scope)
+  built live; record filters narrow the records, `country` also the institutions. CSV and Excel bodies are unchanged.
+- **Bias Registry:** the three tables of `/v1/registry/stats` (counts by answer and region, reports by month, shares of
+  the rights questions), never a report; 404 `not_published` until `REGISTRY_PUBLIC_MIN` qualifying reports; counts
+  below `REGISTRY_CELL_MIN` empty. No licence is recorded for the Bias Registry (it was not part of the 18 Nov licence
+  decision), and the README says so. Its data dictionary is new (`/v1/registry/dictionary.json`). The website has no
+  download block for it yet (adding one needs new wording; it would show nothing until the threshold is reached).
+- **The R package** (`src/modules/publishing/r-package.ts`; writers shared with the Research Lab exports in
+  `src/core/stat-files.ts`): `<table>.csv` (UTF-8, no BOM), `load.R` (base R only; `colClasses`, Date/POSIXct, factors
+  with labels from the data dictionary where every value that occurs is labelled, `attr(, "labels")` otherwise, variable
+  labels; ASCII only), `codebook.csv`, `README.txt` (dataset, version, date of the data, generated, filters, contents,
+  licence lines — aipolicy's work under the dataset's licence and how each row's source licence is given: the
+  `source_licence` column of the observatories and Governance observations, each register's licence for the Register,
+  the sources' own terms for the Incident Map and Law & Standards —, citation, use), `SHA256SUMS.txt`. Folder and file
+  `aipolicy-<dataset>-r-<date>.zip`. Details: `docs/API.md` §6a.
+- **Website and app:** "Use the data" blocks gain a "Download for R" button (observatories, Governance per table,
+  Incident Map, Register, Law & Standards); the Incident Map, Register and Law & Standards blocks also gain "Download as
+  JSON", and Law & Standards "Download as Excel" once a public monthly workbook exists. Labels in
+  `site/src/content/account/ui.json` (`download.formats`); Changelog entry of 24 Nov 2026.

@@ -51,6 +51,7 @@ import AllSources, { SourceDetail as RegistrySourceDetail } from './pages/core/S
 import Datasets from './pages/core/Datasets.jsx';
 import ApiAccess from './pages/core/ApiAccess.jsx';
 import { AiTasks, LegalStatus, SearchSynonyms } from './pages/core/Backlog23Nov.jsx';
+import ResearchAssistant from './pages/core/ResearchAssistant.jsx';
 import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
 import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
@@ -341,6 +342,7 @@ function App() {
   else if (top === 'config') page = can('config') ? <Config me={me} /> : <NotAllowed />;
   else if (top === 'api-access') page = can('config') ? <ApiAccess me={me} /> : <NotAllowed />;   // M8.4
   else if (top === 'ai-tasks') page = can('automation') ? <AiTasks /> : <NotAllowed />;   // M4.7
+  else if (top === 'research-assistant') page = can('automation') ? <ResearchAssistant /> : <NotAllowed />;   // Ask aipolicy (in build)
   else if (top === 'search-synonyms') page = can('datasets') ? <SearchSynonyms /> : <NotAllowed />;   // M5.7
   else if (top === 'system-health') page = can('health') ? <Health /> : <NotAllowed />;
   else if (top === 'activity') page = can('activity') ? <Activity me={me} /> : <NotAllowed />;

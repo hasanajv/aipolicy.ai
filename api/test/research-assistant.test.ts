@@ -5,6 +5,7 @@
 // only, each reader their own; usage counted without any question text; the page switch; and the AI answering mode, which
 // runs only through the AI gate as task ask_aipolicy — refused while AI is paused and while the task is off (its default).
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import http from 'node:http';
 import { describe, expect, it } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
@@ -19,6 +20,7 @@ import { SECTORS } from '../src/modules/intelligence/sectors.js';
 import type { AiConfig } from '../src/config.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
+const CONTENT = JSON.parse(fs.readFileSync(new URL('../../site/src/content/research-assistant.json', import.meta.url), 'utf8'));
 const SECRET_WORDS = ['Unpublishedcase', 'Hiddenentry', 'Candidaterecord', 'Draftlaw'];
 
 async function seed(ctx: Ctx) {
@@ -87,7 +89,12 @@ describe('Ask aipolicy: guided research (no AI)', () => {
     expect(byId('incident-map').dictionary_url).toBe('/v1/incidents/dictionary.json');
     expect(m.notes.absence).toMatch(/Absence of records is not absence of activity/);
     noRanking(m, 'meta');
-    // every rule points to a sector that exists
+    // every rule points to a sector that exists; the page words every theme and every limit; "in build", never a subscription
+    for (const r of TOPIC_RULES) expect(CONTENT.step2.themes[r.id], r.id).toEqual(expect.any(String));
+    for (const l of ['aggregate_only', 'not_record_based', 'no_sector_field', 'no_code_for_sector', 'no_records_published']) expect(CONTENT.limits[l], l).toEqual(expect.any(String));
+    expect(CONTENT.badge).toBe('In build');
+    expect(CONTENT.notice).toMatch(/^In build\. Not part of any subscription\./);
+    expect(JSON.stringify(CONTENT)).not.toMatch(/countries tracked|peer-reviewed|ranking of|best|worst|score/i);
     for (const r of SECTOR_RULES) expect(SECTORS.some((s) => s.code === r.sector), r.sector).toBe(true);
   });
 
