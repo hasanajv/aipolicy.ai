@@ -98,12 +98,12 @@
   ],
   "photos": {
     "hq": {
-      "src": null,
-      "alt": "Bern, Switzerland"
+      "src": "/images/about/swiss-office.svg",
+      "alt": "Illustration of a small office in Bern, Switzerland, with the Alps behind it"
     },
     "founder": {
-      "src": null,
-      "alt": "Dr. Valon Hasanaj"
+      "src": "/images/about/valon-hasanaj.webp",
+      "alt": "Portrait of Dr. Valon Hasanaj"
     }
   }
 }

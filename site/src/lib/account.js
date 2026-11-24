@@ -12,6 +12,8 @@ const announce = () => { try { window.dispatchEvent(new CustomEvent(EVENT)); } c
 function getToken() { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } }
 function setToken(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch {} savedPromise = null; announce(); }
 export const isSignedIn = () => apiEnabled && Boolean(getToken());
+/** The session token for a request outside /v1/account that needs the reader (the research assistant's exports and saved sessions). */
+export const readerToken = () => (apiEnabled ? getToken() : '');
 /** Calls f when this device signs in or out (also from another tab). Returns the function that stops listening. */
 export function onAccountChange(f) {
   const g = (e) => { if (!e.key || e.key === KEY) f(); };

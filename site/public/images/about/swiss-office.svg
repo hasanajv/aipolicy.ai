@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 448" width="448" height="448" role="img" aria-label="Illustration: a small office building in Bern, Switzerland, with the Alps behind it">
+  <!-- sky -->
+  <rect width="448" height="448" fill="#EFEAE0"/>
+  <circle cx="340" cy="112" r="34" fill="#E9C46A" opacity="0.55"/>
+  <!-- distant Alps -->
+  <path d="M0 250 L70 170 L112 205 L170 120 L226 190 L262 150 L318 214 L372 140 L448 228 L448 300 L0 300 Z" fill="#C9C2B2"/>
+  <path d="M170 120 L190 145 L178 142 L170 152 L160 140 L150 147 Z" fill="#F6F3EC"/>
+  <path d="M372 140 L392 165 L381 162 L372 172 L362 160 L352 166 Z" fill="#F6F3EC"/>
+  <path d="M70 170 L86 189 L76 186 L70 194 L62 185 L55 188 Z" fill="#F6F3EC"/>
+  <!-- nearer hills -->
+  <path d="M0 292 Q90 252 190 284 T448 270 L448 340 L0 340 Z" fill="#B7AE9C"/>
+  <!-- old-town arcade building (Bern sandstone) -->
+  <rect x="96" y="214" width="256" height="150" fill="#D8CDB4" stroke="#161A22" stroke-width="3"/>
+  <!-- roof -->
+  <path d="M84 216 L224 160 L364 216 Z" fill="#8E2E24" stroke="#161A22" stroke-width="3" stroke-linejoin="round"/>
+  <!-- dormer -->
+  <rect x="208" y="184" width="32" height="24" fill="#F6F3EC" stroke="#161A22" stroke-width="2.5"/>
+  <line x1="224" y1="184" x2="224" y2="208" stroke="#161A22" stroke-width="2"/>
+  <!-- upper windows -->
+  <g fill="#F6F3EC" stroke="#161A22" stroke-width="2.5">
+    <rect x="120" y="234" width="34" height="40"/>
+    <rect x="178" y="234" width="34" height="40"/>
+    <rect x="236" y="234" width="34" height="40"/>
+    <rect x="294" y="234" width="34" height="40"/>
+  </g>
+  <g stroke="#161A22" stroke-width="1.6">
+    <line x1="137" y1="234" x2="137" y2="274"/><line x1="195" y1="234" x2="195" y2="274"/>
+    <line x1="253" y1="234" x2="253" y2="274"/><line x1="311" y1="234" x2="311" y2="274"/>
+  </g>
+  <!-- arcades (Lauben) -->
+  <g fill="#161A22">
+    <path d="M108 364 V318 a22 22 0 0 1 44 0 V364 Z" opacity="0.88"/>
+    <path d="M168 364 V318 a22 22 0 0 1 44 0 V364 Z" opacity="0.88"/>
+    <path d="M236 364 V318 a22 22 0 0 1 44 0 V364 Z" opacity="0.88"/>
+    <path d="M296 364 V318 a22 22 0 0 1 44 0 V364 Z" opacity="0.88"/>
+  </g>
+  <!-- warm light in one arcade: the office -->
+  <path d="M244 364 V322 a14 14 0 0 1 28 0 V364 Z" fill="#E9C46A"/>
+  <!-- flag -->
+  <line x1="334" y1="214" x2="334" y2="150" stroke="#161A22" stroke-width="3"/>
+  <rect x="334" y="150" width="40" height="40" fill="#D52B1E" stroke="#161A22" stroke-width="2"/>
+  <rect x="350" y="157" width="8" height="26" fill="#FFFFFF"/>
+  <rect x="341" y="166" width="26" height="8" fill="#FFFFFF"/>
+  <!-- street -->
+  <rect x="0" y="364" width="448" height="84" fill="#A59C89"/>
+  <g stroke="#8F8676" stroke-width="2">
+    <line x1="0" y1="392" x2="448" y2="392"/><line x1="0" y1="420" x2="448" y2="420"/>
+  </g>
+</svg>

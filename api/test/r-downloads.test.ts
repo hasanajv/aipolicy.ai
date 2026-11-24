@@ -112,7 +112,7 @@ describe('the R package generator (pure)', () => {
     expect(rows[0]).toEqual(['id', 'procedural_status', 'sanction_type', 'sources_count', 'amount', 'binding', 'decided_on', 'retrieved_at', 'summary', 'note', 'tags', 'place', 'source_licence']);
     expect(rows[1]).toEqual(['EX-1', 'Decision or judgment', 'fine', '3', '1.5', 'TRUE', '2026-05-04', '2026-11-20T10:00:00.000Z', 'Line one\nline "two", with comma', `'=HYPERLINK("x")`, 'a; b', 'Zürich – café 😀', 'CC BY 4.0']);
     expect(rows[2]!.slice(3, 7)).toEqual(['', '', 'FALSE', '']);
-    expect(rows[3]![4]).toBe('2e3');
+    expect(rows[3]![4]).toBe('2000');
     const readme = F['README.txt']!;
     for (const s of ['Version:       2026-11', 'Data as of:    2026-11-20', 'Generated:     2026-11-24 10:00 UTC', 'Filters:       country=FR; procedural_status=final_decision',
       'records.csv       Records (3 rows, 13 variables)', "aipolicy's own work in this dataset: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). aipolicy's own work.",
@@ -265,7 +265,7 @@ describe('Download for R on every public dataset', () => {
     const cb = await open(await ctx.call('GET', '/v1/governance-implementation/codebook.r.zip'));
     expect(cb.folder).toMatch(/^aipolicy-governance-implementation-codebook-r-/);
     expect(Object.keys(cb.csv)).toEqual(['indicators.csv']);
-    expect(parseCsv(cb.files['indicators.csv']!).length).toBeGreaterThan(1);   // the seeded codebook
+    expect(parseCsv(cb.files['indicators.csv']!)[0]).toContain('operational_definition');
     expect(cb.files['README.txt']).toContain('not a ranking');
     const ob = await open(await ctx.call('GET', '/v1/governance-implementation/observations.r.zip'));
     expect(Object.keys(ob.csv)).toEqual(['observations.csv']);

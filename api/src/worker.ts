@@ -56,6 +56,15 @@
 //   impact-assessments-collect  daily 05:55  AI Impact Assessment Registry: queue its collected sources that are due (weekly each; candidates only; M3.11)
 //   evaluations-collect  daily 06:05  AI System Evaluation & Audit Observatory: queue its collected sources that are due (weekly each; candidates only; M3.15)
 //   standards-collect  daily 06:15  Standards Implementation Tracker: queue its collected sources that are due (monthly each; candidates only; M3.19)
+//   monthly-update every minute  the owner's "Run monthly update" (Settings → Monthly update; jobs/monthly-update.ts): advances a run a
+//                                person started and works its steps (every collector, change detection, verification, dedup,
+//                                relationships, quality, coverage, reconciliations, snapshots, report). Nothing to do without a run
+//
+// Configuration-centre switch "Run collectors only through the monthly update" (automation.collectors_only_via_monthly_update,
+// default ON, owner 24 Nov 2026): the jobs in COLLECTOR_JOBS do not start on their schedule, and hub-monthly, register-monthly
+// and incidents-monthly start no scheduled run (they still carry out runs a person asked for). Everything else keeps its
+// schedule: retention, system health, the activity-log anchor, the syncs, dedup, quality, coverage, News and Weekly. A job
+// started by hand (Run now, npm run job) is never held.
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
 // (AI & automation). Nothing is ever published or sent without a person's approval.
@@ -115,12 +124,15 @@ import { syncCatalog, type CatalogEntry } from './modules/jobs/automation.js';
 import { monthlySettings, nextScheduled } from './intel/monthly.js';
 import { weeklySettings } from './weekly/settings.js';
 import { log, redact } from './core/log.js';
+import { tickMonthlyUpdate, collectorsGated, MU_JOB } from './jobs/monthly-update.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
   /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
   now?: () => Date;
   /** Set when a job is started by hand from the command line (npm run job -- <name>). */
-  manual?: boolean }
+  manual?: boolean;
+  /** Set by the scheduler while "Run collectors only through the monthly update" is on: the monthly trio starts no scheduled run. */
+  collectorsGated?: boolean }
 /** Is the job due? `next` (when known from the code) says when it will next be due, for the automation centre. */
 type Due = ((now: Date, last: Date | null) => boolean) & { next?: (now: Date, last: Date | null) => Date };
 
@@ -200,15 +212,15 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
   },
   'hub-monthly': {
     label: 'Intelligence Hub: monthly monitoring run', schedule: 'Every minute (starts the run for the previous month once, on the configured day and hour, default day 1 at 00:00 UTC; then advances it)', due: every(1), minutes: 15,
-    run: ({ db, ai, now, manual }) => monthlyJob(db, { ai, now }, { force: manual }),
+    run: ({ db, ai, now, manual, collectorsGated: held }) => monthlyJob(db, { ai, now }, { force: manual, schedule: !held }),
   },
   [REGISTER_JOB]: {
     label: 'Intelligence Hub: Global Algorithm Register monthly refresh', schedule: 'Every minute (queues the refresh once on the Hub\'s monthly day and hour, default day 1 at 00:00 UTC, and carries out refreshes asked for in the admin panel; no AI)', due: every(1), minutes: REGISTER_LOCK_MINUTES, heartbeat: true,
-    run: ({ db, fetcher, now, manual }) => registerJob(db, { fetcher, now }, { force: manual }),
+    run: ({ db, fetcher, now, manual, collectorsGated: held }) => registerJob(db, { fetcher, now }, { force: manual, schedule: !held }),
   },
   [INCIDENTS_JOB]: {
     label: 'Bias Registry: AI Incident Map monthly check', schedule: 'Every minute (queues the check once on the Hub\'s monthly day and hour, default day 1 at 00:00 UTC, and carries out checks asked for in the admin panel; no AI; never publishes)', due: every(1), minutes: INCIDENTS_LOCK_MINUTES, heartbeat: true,
-    run: ({ db, cfg, fetcher, now, manual }) => incidentsJob(db, { fetcher, now, aiStartPaused: !!cfg.ai.startPaused }, { force: manual }),
+    run: ({ db, cfg, fetcher, now, manual, collectorsGated: held }) => incidentsJob(db, { fetcher, now, aiStartPaused: !!cfg.ai.startPaused }, { force: manual, schedule: !held }),
   },
   weekly: {
     label: 'AIPolicy Weekly: prepare, and send approved editions', schedule: 'Every minute (the preparation runs on the configured weekday and time)', due: every(1), minutes: 15,
@@ -322,6 +334,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Standards Implementation Tracker: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 06:15 UTC (each source monthly; free public sources only; no AI; nothing is published)', due: dailyAt(6, 15), minutes: 5,
     run: ({ db }) => scheduleStandardsCollection(db),
   },
+  [MU_JOB]: {
+    label: 'Monthly update: advance a run started by a person (Settings → Monthly update) and work its steps', schedule: 'Every minute (nothing to do unless a person started a monthly update; never starts one by itself)', due: every(1), minutes: 30, heartbeat: true,
+    run: (d) => tickMonthlyUpdate(d.db, d, { budgetMs: 25 * 60_000 }),
+  },
   // M6.8: health checks and alerts (sys_alerts); e-mails only as the configuration centre's notification settings say.
   'system-health': {
     label: 'System health: run the health checks, open and close alerts, e-mail new alerts as configured', schedule: 'Every 15 minutes (no network, no AI; e-mail only when switched on in Settings → Configuration)', due: every(15), minutes: 5,
@@ -376,7 +392,16 @@ export const JOB_META: Record<string, Meta> = {
   'evaluations-collect': { area: 'observatories', dataset: 'evaluations' },
   'standards-collect': { area: 'observatories', dataset: 'standards-implementation' },
   'system-health': { area: 'health', dataset: null },
+  [MU_JOB]: { area: 'automation', dataset: null },
 };
+
+/**
+ * The scheduled collectors held while "Run collectors only through the monthly update" is on (they read sources). The
+ * monthly trio (hub-monthly, register-monthly, incidents-monthly) is not in the list: it keeps running to carry out
+ * requested runs and only skips its scheduled start (WorkerDeps.collectorsGated).
+ */
+export const COLLECTOR_JOBS = new Set(['hub-schedule', 'hub-recheck', 'hub-oecd', 'hub-discovery', 'law-monitor', 'collect-sources', 'source-discovery',
+  'enforcement-collect', 'procurement-collect', 'impact-assessments-collect', 'evaluations-collect', 'standards-collect']);
 
 /** "Run now" from the automation centre: the job is queued and the worker runs it (never in the web request). */
 export const WORKER_RUN = defineJob<z.ZodObject<{ job: z.ZodString }>, WorkerDeps>({
@@ -429,6 +454,7 @@ export async function syncJobCatalog(db: Db, force = false) {
 /** When a scheduled job is next due (null: paused or no schedule). */
 export async function nextRunOf(db: Db, name: string, last: Date | null, now = new Date()): Promise<Date | null> {
   const meta = JOB_META[name];
+  if ((COLLECTOR_JOBS.has(name) || meta?.scheduleSetting === 'monthly') && await collectorsGated(db)) return null;   // held: runs through the monthly update
   if (meta?.scheduleSetting === 'monthly') return nextScheduled(now, await monthlySettings(db));
   if (meta?.scheduleSetting === 'weekly') {
     const s = (await weeklySettings(db)).schedule;
@@ -465,10 +491,11 @@ export async function tick(d: WorkerDeps, now = new Date()) {
   const paused = new Set(await pausedJobs(d.db));
   const last = new Map((await d.db.query<{ job: string; at: string }>(`SELECT job, max(started_at) AS at FROM job_runs GROUP BY job`)).rows.map((r) => [r.job, new Date(r.at)]));
   const started: string[] = [];
+  const held = await collectorsGated(d.db);
   for (const [name, def] of Object.entries(JOBS)) {
-    if (paused.has(name) || !def.due(now, last.get(name) ?? null)) continue;
+    if (paused.has(name) || (held && COLLECTOR_JOBS.has(name)) || !def.due(now, last.get(name) ?? null)) continue;
     started.push(name);
-    void runJob(d, name).catch((e) => log('error', 'job failed', { job: name, error: (e as Error).name, detail: redact((e as Error).message, 200) }));
+    void runJob({ ...d, collectorsGated: held }, name).catch((e) => log('error', 'job failed', { job: name, error: (e as Error).name, detail: redact((e as Error).message, 200) }));
   }
   return started;
 }

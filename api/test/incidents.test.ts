@@ -15,6 +15,8 @@ import { runMonthly, keywordMatcher, incidentsDue, incidentsJob, queueRun, INCID
 import { INCIDENT_ADMIN_ROUTES } from '../src/admin/incidents.js';
 import { MONTHLY_DEFAULTS } from '../src/intel/monthly.js';
 import { JOBS, runJob } from '../src/worker.js';
+import { unzipStore } from '../src/core/zip.js';
+import { checkLoadR, parseCsv as parseRCsv } from './r-check.js';
 
 const W = { 'x-admin-request': '1' };
 type Ctx = Awaited<ReturnType<typeof setup>>;
@@ -392,6 +394,19 @@ describe('incident map: public API', () => {
       expect(byTicket.headers.get('link')).toContain('rel="license"');
     }
     expect((await ctx.db.query<any>(`SELECT format, count(*)::int AS n FROM reader_downloads WHERE database = 'incidents' GROUP BY 1 ORDER BY 1`)).rows).toEqual([{ format: 'csv', n: 2 }, { format: 'xlsx', n: 2 }]);
+    // JSON and R (owner, 24 Nov 2026): the published cases of the CSV, typed and labelled from the dictionary.
+    const json = await (await ctx.call('GET', '/v1/incidents/export.json')).json() as any;
+    expect(json.cases.length).toBe(json.total);
+    expect(json.cases.every((x: any) => /^IM-/.test(x.id))).toBe(true);
+    const zip = unzipStore(new Uint8Array(await (await ctx.call('GET', '/v1/incidents/export.r.zip')).arrayBuffer()));
+    const rf = Object.fromEntries([...zip].map(([k, v]) => [k.split('/').slice(1).join('/'), new TextDecoder().decode(v)]));
+    const rep = checkLoadR(rf['load.R']!, { 'cases.csv': rf['cases.csv']! })['cases.csv']!;
+    expect(parseRCsv(rf['cases.csv']!).length - 1).toBe(json.total);
+    expect(rep.factors.legal_status).toBeTruthy();                   // codes in the data, labels in R
+    expect(rep.factors.evidence_grade).toBeTruthy();
+    expect(rep.classes.sources_count).toBe('integer');
+    expect(rf['cases.csv']).toContain(`'=Example Biometrics Inc`);   // the same formula guard as the CSV
+    expect((await ctx.db.query<any>(`SELECT format, count(*)::int AS n FROM reader_downloads WHERE database = 'incidents' AND format IN ('json','r') GROUP BY 1 ORDER BY 1`)).rows).toEqual([{ format: 'json', n: 1 }, { format: 'r', n: 1 }]);
     expect((await ctx.callAnon('GET', '/v1/incidents/cases')).status).toBe(200);   // reading stays public
   });
 });

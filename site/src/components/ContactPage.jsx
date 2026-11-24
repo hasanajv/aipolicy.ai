@@ -63,7 +63,7 @@ export default class ContactPage extends Component {
           <a href="mailto:info@aipolicy.ai" style="font-size:16px; font-weight:600;">info@aipolicy.ai</a>{" "}
         </div>{" "}
         <div>{" "}
-          <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:6px;">Headquarters</div>{" "}
+          <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:6px;">Swiss office</div>{" "}
           <div style="font-size:16px;">Bern, Switzerland</div>{" "}
         </div>{" "}
       </div>{" "}

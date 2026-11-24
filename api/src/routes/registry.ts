@@ -183,7 +183,7 @@ export function registryDownloadRoutes(deps: Deps) {
       `Any count below ${x.st!.cellMin} is left empty; shares are given only for groups of at least ${x.st!.cellMin} answers.`,
       ...(x.terms!.licence ? [`Licence: ${x.terms!.licence.name ?? x.terms!.licence.id}. ${x.terms!.licence.scope ?? ''}`] : []), ...(x.terms!.citation ? [`Cite as: ${x.terms!.citation.text}`] : [])]) rm.addRow([line]);
     for (const t of x.tables!) {
-      const ws = wb.addWorksheet(t.label.slice(0, 31), { views: [{ state: 'frozen', ySplit: 1 }] });
+      const ws = wb.addWorksheet(t.name[0]!.toUpperCase() + t.name.slice(1), { views: [{ state: 'frozen', ySplit: 1 }] });
       ws.columns = t.fields.map((f) => ({ header: f.label, width: Math.max(12, Math.min(60, f.label.length + 6)) }));
       ws.getRow(1).font = { bold: true };
       for (const r of t.rows) ws.addRow(r.map((v) => (typeof v === 'string' && /^[=+\-@\t]/.test(v) ? `'${v}` : v)));

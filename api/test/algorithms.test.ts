@@ -19,6 +19,9 @@ import * as derive from '../src/algorithms/derive.js';
 import { MONTHLY_DEFAULTS } from '../src/intel/monthly.js';
 import { applyCodingProposals, CODING_PROPOSALS_FILE } from '../src/algorithms/coding.js';
 import { JOBS, runJob } from '../src/worker.js';
+import { unzipStore } from '../src/core/zip.js';
+import { WITHHELD_RULE } from '../src/algorithms/constants.js';
+import { checkLoadR } from './r-check.js';
 
 process.env.HUB_STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'algo-register-test-'));
 const W = { 'x-admin-request': '1' };
@@ -393,6 +396,20 @@ describe('algorithm register: public API', () => {
     expect(text).not.toMatch(/(^|,|\n)=HYPERLINK/);
     expect((await ctx.get('/export.csv?kind=research_compilation')).res.headers.get('x-total-count')).toBe('2');
     expect((await ctx.get('/export.csv?sort=bogus')).status).toBe(400);
+    // JSON and R (owner, 24 Nov 2026): the same entries and cells as the CSV, the same filters; keyword-rule codes withheld.
+    const json = await (await ctx.call('GET', '/v1/algorithms/export.json?country=NL')).json() as any;
+    expect(json).toMatchObject({ dataset: 'algorithm-register', snapshot: '2026-11', total: 4 });
+    expect(json.source_licences.length).toBeGreaterThan(0);
+    expect(json.systems.map((x: any) => x.id).sort()).toEqual(lines.slice(1).map((l) => l[0]).sort());
+    const zip = unzipStore(new Uint8Array(await (await ctx.call('GET', '/v1/algorithms/export.r.zip?country=NL')).arrayBuffer()));
+    const rf = Object.fromEntries([...zip].map(([k, v]) => [k.split('/').slice(1).join('/'), new TextDecoder().decode(v)]));
+    const rcsv = parseCsv(rf['systems.csv']!);
+    expect(rcsv.slice(1)).toEqual(lines.slice(1));                                     // the same cells, formula guard included
+    checkLoadR(rf['load.R']!, { 'systems.csv': rf['systems.csv']! });
+    expect(rf['README.txt']).toContain('Filters:       country=NL');
+    expect(rf['README.txt']).toContain(WITHHELD_RULE);
+    expect(rf['README.txt']).toMatch(/The licences of the registers in this file:\n {4}\S/);
+    for (const r of json.systems) if (r.policy_area_basis === 'not_checked') expect(r.policy_area).toBeNull();
 
     const res = await ctx.call('GET', '/v1/algorithms/dataset');
     expect(res.status).toBe(200);

@@ -24,6 +24,7 @@ import type { Config } from '../config.js';
 import type { Ai } from '../ai/llm.js';
 import type { Mailer } from '../mailer.js';
 import type { Fetcher } from '../core/http.js';
+import type { Adapter } from '../algorithms/adapters/types.js';
 import { log } from '../core/log.js';
 import { withJobLock } from '../job-lock.js';
 import { defineJob, ensureRegisteredTypes, runClaimed, type RegisteredJob } from '../modules/jobs/registry.js';
@@ -58,7 +59,8 @@ import { syncStatusBriefs } from '../intel/status-brief.js';
 import { runRefresh } from '../algorithms/refresh.js';
 import { queueRun as queueIncidentRun, executeNextRun as executeIncidentRun, INCIDENTS_JOB, INCIDENTS_LOCK_MINUTES } from '../incidents/monthly.js';
 import { prepareTracker, ENFORCEMENT_COLLECT } from '../modules/datasets/enforcement/index.js';
-import { prepareProcurement, PROCUREMENT_COLLECT, sourceKey } from '../modules/datasets/procurement/index.js';
+import { prepareProcurement, PROCUREMENT_COLLECT } from '../modules/datasets/procurement/index.js';
+import { sourceKey } from '../modules/datasets/procurement/collect.js';
 import { prepareAssessments, ASSESSMENT_COLLECT } from '../modules/datasets/impact-assessments/index.js';
 import { prepareEvaluations, EVALUATION_COLLECT } from '../modules/datasets/evaluations/index.js';
 import { prepareStandards, STANDARDS_COLLECT } from '../modules/datasets/standards-implementation/index.js';
@@ -73,7 +75,9 @@ export const GATE_KEY = 'automation.collectors_only_via_monthly_update';
 
 export interface MuDeps { db?: Db; cfg: Config; ai?: Ai | null; mail?: Mailer | null; fetcher?: Fetcher; now?: () => Date; storageDir?: string;
   /** How long one step job works before it hands back (and is checked again a minute later). Default 20 minutes. */
-  stepBudgetMs?: number }
+  stepBudgetMs?: number;
+  /** Tests: the Register adapters (default: the real ones) and the pause between two requests to one host. */
+  registerAdapters?: Record<string, Adapter>; gapMs?: number }
 const nowOf = (d: Pick<MuDeps, 'now'>) => (d.now ?? (() => new Date()))();
 
 /** Is the switch "Run collectors only through the monthly update" on? (Default on; an unreadable value counts as on.) */
@@ -207,7 +211,7 @@ export const STEPS: StepDef[] = [
       if (!c.state.synced) { c.state.synced = await syncWatches(c.db); }
       for (let i = 0; i < 200 && Date.now() < c.until; i++) {
         if (await c.cancelled()) break;
-        const r = await runWatches(c.db, { fetcher: c.deps.fetcher, by: c.tag });
+        const r = await runWatches(c.db, { fetcher: c.deps.fetcher, gapMs: c.deps.gapMs, by: c.tag });
         for (const k of Object.keys(acc)) acc[k] += (r as any)[k] ?? 0;
         if (!r.checked) { c.state.watches_done = true; break; }
       }
@@ -271,7 +275,7 @@ export const STEPS: StepDef[] = [
   { key: 'register-compare', phase: 1, dataset: 'algorithm-register', label: 'Global Algorithm Register: download every official register again and compare (compare only: nothing is written)', kind: 'collect', run: async (c) => {
     if (!(await c.db.query(`SELECT 1 FROM algo_snapshots LIMIT 1`)).rows.length) return done({ summary: 'The register has not been imported on this server: nothing to compare.', notes: ['npm run register:import-snapshot'] });
     let r;
-    try { r = await runRefresh(c.db, { fetcher: c.deps.fetcher, storageDir: c.deps.storageDir }, { dryRun: true, by: c.tag }); }
+    try { r = await runRefresh(c.db, { fetcher: c.deps.fetcher, storageDir: c.deps.storageDir, adapters: c.deps.registerAdapters, gapMs: c.deps.gapMs }, { dryRun: true, by: c.tag }); }
     catch (e) { return done({ summary: `The comparison could not run: ${errText(e)}`, errors: [errText(e)] }, true); }
     const names = new Map((await c.db.query<{ id: string; name: string }>(`SELECT id, name FROM algo_sources`)).rows.map((s) => [s.id, s.name]));
     const sources: SourceRow[] = r.sources.map((s) => ({ id: s.source_id, name: names.get(s.source_id) ?? s.source_id, ok: s.status === 'ok', reason: s.error ?? null, items: s.rows, new: s.new }));
@@ -288,7 +292,7 @@ export const STEPS: StepDef[] = [
     }
     let row = (await c.db.query<any>(`SELECT id::int AS id, status, stats, feeds, error FROM im_runs WHERE id = $1`, [c.state.im_run_id])).rows[0];
     if (row?.status === 'queued') {
-      const held = await withJobLock(c.db, INCIDENTS_JOB, INCIDENTS_LOCK_MINUTES, () => executeIncidentRun(c.db, { fetcher: c.deps.fetcher, storageDir: c.deps.storageDir, aiStartPaused: true }), { heartbeat: true });
+      const held = await withJobLock(c.db, INCIDENTS_JOB, INCIDENTS_LOCK_MINUTES, () => executeIncidentRun(c.db, { fetcher: c.deps.fetcher, storageDir: c.deps.storageDir, gapMs: c.deps.gapMs, aiStartPaused: true }), { heartbeat: true });
       if (held.busy) c.state.lock_busy = true;
       row = (await c.db.query<any>(`SELECT id::int AS id, status, stats, feeds, error FROM im_runs WHERE id = $1`, [c.state.im_run_id])).rows[0];
     }

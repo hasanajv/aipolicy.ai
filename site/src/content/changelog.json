@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "version": "v1.14.14",
+      "date": "2026-11-24",
+      "tag": "about · wording",
+      "title": "About: founder portrait and a Swiss office illustration; \"Headquarters\" replaced by \"Swiss office\"",
+      "desc": "At the owner's request the About page now shows Dr. Valon Hasanaj's portrait and an illustration of a small office in Bern, and the word \"Headquarters\" is no longer used for aipolicy's office.",
+      "bullets": [
+        "About: the leadership card shows the founder's portrait; the office card shows an illustration of a small office in Bern's old town with the Alps behind it.",
+        "About: \"Headquarters & Leadership\" → \"Swiss Office & Leadership\"; \"Headquarters\" → \"Swiss office\"; \"neutral HQ, Bern\" → \"Swiss office, Bern\".",
+        "Home: the figure label \"neutral HQ\" → \"Swiss office\". Contact: \"Headquarters\" → \"Swiss office\". Imprint: \"Headquarters: Bern, Switzerland\" → \"Office: Bern, Switzerland\". Privacy and Press: \"Headquartered in Bern\" → \"Based in Bern\"."
+      ]
+    },
+    {
       "version": "v1.14.13",
       "date": "2026-11-24",
       "tag": "home",
