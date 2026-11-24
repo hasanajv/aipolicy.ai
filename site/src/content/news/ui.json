@@ -24,6 +24,8 @@
   "published": "Published",
   "regionsTitle": "By region",
   "regionsIntro": "AI developments by where they happen.",
+  "regionDescription": "AI policy news from {name}: laws, regulation, governance and research, written from attributed sources by AI Policy News.",
+  "regionDescriptionGlobal": "Global AI policy news: laws, regulation, governance and research, written from attributed sources by AI Policy News.",
   "articlesCount": "articles in the last 90 days",
   "mostRead": "Most read",
   "mostReadNote": "Based on page views in the last seven days.",

@@ -2,26 +2,26 @@
   "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, indexed). Changelog v1.13.3. The texts are the drafts unchanged; only the draft banner was removed, the panel labels added and the download line and labels brought in line with the other two databases (JSON added).",
   "panel": {
     "tag": "I",
-    "kicker": "Database · In development",
+    "kicker": "Living database · Updated monthly",
     "figures": { "records": "Records published", "countries": "Countries" }
   },
   "common": {
     "titleSuffix": "AI Impact Assessment Registry — aipolicy",
     "name": "AI Impact Assessment Registry",
-    "inDevelopment": "In development",
-    "devNote": "The registry is in development. It lists only assessments that a person has checked against their sources and published. It is not a complete list.",
+    "inDevelopment": "Living database · Updated monthly",
+    "devNote": "A living database: it is updated every month, and new assessments are added only after they have been checked against their sources. It is not a complete list.",
     "methodologyLink": "How the registry is built",
     "notProofNote": "An assessment documents what an organisation examined. It does not show that the system is lawful, safe, fair or compliant.",
     "notCompletedNote": "Not stated as completed: the sources do not show a completed assessment.",
     "levelNote": "The level is shown as the document states it. It is never computed or inferred.",
     "offline": "The registry could not be loaded. Please try again later.",
-    "empty": "No assessment has been published yet. Records appear here once a person has checked them against their sources."
+    "empty": "No assessment has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {
     "pageTitle": "AI Impact Assessment Registry — aipolicy",
     "title": "AI Impact Assessment Registry",
     "lede": "Algorithmic and AI impact assessments, fundamental-rights impact assessments, DPIAs about AI systems and other assessments that public bodies publish or refer to — who assessed which system, under which framework, whether it is completed and published, and what the document covers.",
-    "description": "Impact assessments of AI and algorithmic systems, with their framework, completion, availability and contents, each with its source. In development.",
+    "description": "Impact assessments of AI and algorithmic systems, with their framework, completion, availability and contents, each with its source. A living database, updated monthly.",
     "searchLabel": "Search the registry",
     "searchPlaceholder": "Organisation, system or document",
     "filters": { "type": "Kind of assessment", "framework": "Legal framework", "completion": "Completion", "availability": "Public availability", "country": "Country", "all": "All" },
@@ -59,7 +59,7 @@
       { "h": "Levels are never inferred", "p": "A risk or impact level is shown only as the document states it, with the document as its source. It is never computed from questionnaire answers or inferred from other facts. Levels from different frameworks are not comparable." },
       { "h": "What the document covers", "p": "For risks assessed, affected groups, consultation, mitigation, human oversight and monitoring, a record either quotes the document, with its source, or says that the documents consulted do not address it. Nothing is inferred. “Not stated” describes the document, not what the organisation did." },
       { "h": "Where the records come from", "p": "From free public sources only: algorithm registers that state assessments (for example in the Netherlands, the United Kingdom, the United States, Canada and France) and Canada’s Open Government Portal, where federal institutions publish their Algorithmic Impact Assessments. Candidates are selected by written rules, without AI. Paid databases are not used." },
-      { "h": "How a record is checked", "p": "Every candidate is checked by a person against its sources, completed and published. Nothing is published automatically. Links to a system in the Algorithm Register or to a procurement record are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them." },
+      { "h": "How a record is checked", "p": "Every candidate is checked against its sources, completed and published. Nothing is published automatically. Links to a system in the Algorithm Register are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them." },
       { "h": "What it is not", "p": "It is not a complete list of AI impact assessments: most are not published, and many registers only say that one exists. A country or organisation with more records is not necessarily one that assesses more. The registry does not evaluate the quality of the assessments or verify that the measures they describe were taken." },
       { "h": "Licence and citation", "p": "aipolicy's own work in the registry (summaries, classifications, structure and codebook) is available under CC BY 4.0. Assessment documents remain their publishers' and keep their own terms." }
     ]

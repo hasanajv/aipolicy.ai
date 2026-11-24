@@ -2,13 +2,13 @@
 // What it is, how far it has got (status and finding kept apart), the respondent's position while it is not final,
 // the official sources, the procedural steps, related records, the dated changes and the correction route.
 import T from '../../content/enforcement.json';
-import { useApi, safeUrl, NOT_FINAL } from './lib.js';
+import { useApi, pageParam, safeUrl, NOT_FINAL } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
 const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
-export default function EnforcementRecord() {
-  const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null;
-  const { data: r, error } = useApi(id ? `/v1/enforcement/records/${encodeURIComponent(id)}` : null);
+export default function EnforcementRecord({ id: given, initial } = {}) {
+  const id = pageParam(given, 'id');
+  const { data: r, error } = useApi(id ? `/v1/enforcement/records/${encodeURIComponent(id)}` : null, initial);
   if (!id || error) return <p>{C.offline}</p>;
   if (!r) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;

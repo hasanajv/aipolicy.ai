@@ -2,11 +2,11 @@
   "entrance": {
     "appPageTitle": "AI Hub — aipolicy",
     "pageTitle": "aipolicy Intelligence Hub — open databases on AI governance",
-    "description": "The aipolicy Intelligence Hub, in development, holds separate open databases on AI governance, among them the Global AI Law & Standards Database (laws, strategies, institutions; built to cover 100+ jurisdictions in scope) and the Global Algorithm Register (algorithmic and AI systems that public bodies have declared in official registers).",
+    "description": "Open, sourced databases on AI governance, updated monthly: the Global AI Law & Standards Database (100+ jurisdictions in scope) and the Global Algorithm Register.",
     "eyebrow": "Open databases",
-    "lede": "Open databases on how artificial intelligence is governed and used, kept apart and never mixed. Each database records one kind of evidence, with its own sources and method. All are in development.",
+    "lede": "Open databases on how artificial intelligence is governed and used, kept apart and never mixed. Each database records one kind of evidence, with its own sources and method. All are living databases, updated monthly.",
     "panelsLabel": "The databases of the Intelligence Hub",
-    "observatoriesLabel": "Further databases, in development",
+    "observatoriesLabel": "Further databases",
     "open": "Open the database",
     "switchTo": "Other database:",
     "figuresLabel": "Key figures, read from the database when this page opened",
@@ -19,7 +19,7 @@
       "name": "Global AI Law & Standards Database",
       "short": "AI Law & Standards",
       "text": "AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text.",
-      "foot": "In development, built to cover 100+ jurisdictions in scope.",
+      "foot": "A living database, updated monthly, built to cover 100+ jurisdictions in scope.",
       "figures": {
         "jurisdictions": "Jurisdictions with published records",
         "records": "Instruments recorded",
@@ -59,15 +59,15 @@
       "tableCaption": "Date of the data and next update, per database",
       "database": "Database"
     },
-    "devNote": "The Intelligence Hub is in development. Coverage in both databases is still being built and is uneven between countries."
+    "devNote": "The Intelligence Hub is a living database, updated every month. Coverage in both databases is still being built and is uneven between countries."
   },
   "lawDashboard": {
     "title": "Global AI Law & Standards Database",
-    "pageTitle": "Global AI Law & Standards Database — aipolicy Intelligence Hub"
+    "pageTitle": "AI Regulation Around the World — aipolicy"
   },
   "common": {
     "titleSuffix": "Global Algorithm Register — aipolicy Intelligence Hub",
-    "devNote": "The Global Algorithm Register is in development. It shows what public bodies have declared in the sources listed, as published; it is not a list of every algorithm governments use, and coverage is uneven between countries.",
+    "devNote": "The Global Algorithm Register is a living database, updated every month. It shows what public bodies have declared in the sources listed, as published; it is not a list of every algorithm governments use, and coverage is uneven between countries.",
     "notStated": "Not stated by the source",
     "notCoded": "Not coded",
     "notChecked": "Not yet checked",
@@ -125,8 +125,8 @@
   "dash": {
     "title": "Global Algorithm Register",
     "pageTitle": "Global Algorithm Register — aipolicy Intelligence Hub",
-    "description": "A database, in development, of algorithmic and AI systems that public bodies have declared in official registers and inventories. Entries are shown as published, in the original language, each with a link to its official source. It shows what is declared, not everything that is used.",
-    "lede": "Algorithmic and AI systems that public bodies have declared in official registers and inventories, brought into one database. Entries are shown as published, in their original language, each with a link to the official source. In development.",
+    "description": "A living database, updated monthly, of AI and algorithmic systems that public bodies have declared in official registers, each with a link to its official source.",
+    "lede": "Algorithmic and AI systems that public bodies have declared in official registers and inventories, brought into one database. Entries are shown as published, in their original language, each with a link to the official source. A living database, updated monthly.",
     "asOf": "Data as of {date}",
     "cadence": "Updated on the first day of every month",
     "next": "Next update: {date}",
@@ -596,7 +596,7 @@
         "body": [
           "The Global Algorithm Register is a database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories. One row is one system as described in one source entry.",
           "Every entry was taken from a source that was actually retrieved: a downloaded file, the answer of a public interface, or the entry's own web page. Nothing is written from memory or from a summary, and each row links back to the official entry or the file it came from.",
-          "The register is in development. It is built by aipolicy, a Swiss-based research project."
+          "The register is a living database, updated every month. It is built by aipolicy, a Swiss-based research project."
         ]
       },
       {

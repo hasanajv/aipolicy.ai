@@ -14,8 +14,12 @@ import '../../styles/hub-register.css';
 // The Hub holds two separate databases. `database` picks the frame: 'law' (Global AI Law & Standards Database, the
 // default) or 'register' (Global Algorithm Register), each with its own section menu, breadcrumb and search.
 // `entrance` is the Hub's front door (/intelligence-hub/): the hero and the two panels, no section menu.
-interface Props { title: string; lede?: string; section: string; pageTitle?: string; description?: string; noindex?: boolean; badge?: string; landing?: boolean; entrance?: boolean; database?: 'law' | 'register'; action?: { href: string; label: string } }
-const { title, lede, section, pageTitle, description, noindex = false, badge, landing = false, entrance = false, database = 'law' } = Astro.props;
+interface Props { title: string; lede?: string; section: string; pageTitle?: string; description?: string; noindex?: boolean; badge?: string; landing?: boolean; entrance?: boolean; database?: 'law' | 'register'; action?: { href: string; label: string }
+  /** SEO (WP-4/5), passed to BaseLayout: robots variant, JSON-LD nodes, sitemap group and last change from data. */
+  robots?: string | null; jsonLd?: (Record<string, unknown> | null | undefined)[]; sitemapGroup?: string; lastmod?: string | null;
+  /** A record page's own section (e.g. 'regulations'), shown in the breadcrumb with its existing menu name (SEO approval pack S35). */
+  crumbSection?: string }
+const { title, lede, section, pageTitle, description, noindex = false, badge, landing = false, entrance = false, database = 'law', robots, jsonLd, sitemapGroup, lastmod, crumbSection } = Astro.props;
 const ROOT = '/intelligence-hub';
 const reg = database === 'register';
 const T = TL;
@@ -35,8 +39,17 @@ const isCurrent = (id: string) => (id === '' ? landing : id === section);
 const inMore = N.more.some(([id]) => isCurrent(id));
 const crumb = landing ? null : [...N.primary, ...N.more, ['methodology', N.methodology]].find(([id]) => id !== '' && id === section);
 const big = landing || entrance;
+// The breadcrumb as the page shows it (Intelligence Hub / database / section), ending with the page's own h1: written as
+// BreadcrumbList JSON-LD by BaseLayout. Labels are the existing ones; nothing is added.
+const crumbFor = crumbSection ? [...N.primary, ...N.more].find(([id]) => id === crumbSection) ?? crumb : crumb;
+const trail = entrance ? [] : [
+  { name: T.common.eyebrow, href: `${ROOT}/` },
+  { name: dbName, href: HOME },
+  ...(crumbFor ? [{ name: crumbFor[1], href: `${HUB}/${crumbFor[0]}/` }] : []),
+  ...(landing || (crumbFor && crumbFor[1] === title) ? [] : [{ name: title }]),
+];
 ---
-<BaseLayout title={pageTitle ?? `${title} — ${reg ? TR.common.titleSuffix : 'aipolicy Intelligence Hub'}`} description={description ?? lede} active="services" noindex={noindex}>
+<BaseLayout title={pageTitle ?? `${title} — ${reg ? TR.common.titleSuffix : 'aipolicy Intelligence Hub'}`} description={description ?? lede} active="services" noindex={noindex} robots={robots} jsonLd={jsonLd} breadcrumbs={trail} sitemapGroup={sitemapGroup} lastmod={lastmod}>
   <div class="hb">
     <header class:list={['hb-head', big ? 'hb-head--landing' : 'hb-head--sub', { 'hb-head--entrance': entrance }]} data-hero={big ? '' : undefined} data-database={entrance ? undefined : database}>
       <div class="hb-wrap hb-head__top">
@@ -45,7 +58,7 @@ const big = landing || entrance;
           <p class="hb-eyebrow hb-crumb">
             <a href={`${ROOT}/`}>{T.common.eyebrow}</a>
             <span class="hb-crumb__sep" aria-hidden="true">/</span>{landing ? <span>{dbName}</span> : <a href={HOME}>{dbName}</a>}
-            {crumb && <Fragment><span class="hb-crumb__sep" aria-hidden="true">/</span>{crumb[1] === title ? <span>{crumb[1]}</span> : <a href={`${HUB}/${crumb[0]}/`}>{crumb[1]}</a>}</Fragment>}
+            {crumbFor && <Fragment><span class="hb-crumb__sep" aria-hidden="true">/</span>{crumbFor[1] === title ? <span>{crumbFor[1]}</span> : <a href={`${HUB}/${crumbFor[0]}/`}>{crumbFor[1]}</a>}</Fragment>}
             <span class="hb-dev">{T.common.inDevelopment}</span>
             <a class="hb-switch" href={other.href} data-switch><span>{E.switchTo}</span> {other.label} <span aria-hidden="true">→</span></a>
           </p>

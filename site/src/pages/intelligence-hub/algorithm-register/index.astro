@@ -3,7 +3,10 @@
 import HubShell from '../../../components/hub/HubShell.astro';
 import RegisterDashboard from '../../../components/hub/register/RegisterDashboard.jsx';
 import U from '../../../content/hub/ui-register.json';
+import { datasetNode } from '../../../lib/seo/pages.js';
+// Dataset JSON-LD (WP-4): name, licence, citation and date of the data from /v1/datasets; the description is the lede shown here.
+const datasetLd = await datasetNode('algorithm-register', Astro.url.pathname, U.dash.lede);
 ---
-<HubShell database="register" title={U.dash.title} lede={U.dash.lede} section="" landing pageTitle={U.dash.pageTitle} description={U.dash.description}>
+<HubShell database="register" title={U.dash.title} lede={U.dash.lede} section="" landing pageTitle={U.dash.pageTitle} description={U.dash.description} jsonLd={[datasetLd]}>
   <RegisterDashboard client:load />
 </HubShell>

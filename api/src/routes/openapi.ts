@@ -316,7 +316,7 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
     openapi: OPENAPI_VERSION,
     info: {
       title: 'aipolicy public API', version: API_DESCRIPTION_VERSION, 'x-wording': 'approved',
-      description: 'Read-only access to the published records of the aipolicy datasets and observatories (in development). Anonymous access needs no key. Bulk downloads need a free reader account. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
+      description: 'Read-only access to the published records of the aipolicy datasets and observatories, living databases updated monthly. Anonymous access needs no key. Bulk downloads need a free reader account. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
       license: { name: 'CC BY 4.0 for aipolicy\'s own work; third-party content keeps its source\'s terms (see each dataset\'s licence)', url: 'https://creativecommons.org/licenses/by/4.0/' },
     },
     jsonSchemaDialect: 'https://spec.openapis.org/oas/3.1/dialect/base',

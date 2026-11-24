@@ -1,0 +1,24 @@
+---
+// One accountability record as a static page (docs/SEO-ARCHITECTURE.md §2.4, WP-5), built from the API's SEO feed
+// (GET /v1/seo/records/accountability: the public record endpoint's own answer, hidden sparse fields already left out). Same island and
+// frame as the live template (record/?id=), given the record so it is in the HTML. The page title is the one the
+// island already sets in the browser; the h1, lede and description stay the template's (no new wording, WP-4 approval pack).
+// Indexed only when the API's eligibility rule says so; otherwise "noindex, follow" and not in the sitemap.
+import Shell from '../../../components/observatory/AccountabilityShell.astro';
+import RecordPage from '../../../components/observatory/AccountabilityRecord.jsx';
+import CorrectionRoute from '../../../components/CorrectionRoute.astro';
+import T from '../../../content/accountability.json';
+import { recordPaths, recordSeo, observatoryDescription } from '../../../lib/seo/pages.js';
+
+export async function getStaticPaths() { return recordPaths('accountability'); }
+const { item } = Astro.props;
+const r = item.record;
+const seo = recordSeo('observatory', item, Astro.url.pathname, 'observatories');
+// Meta description (SEO approval pack S28): the record's status label, then the first sentence of its summary.
+const description = observatoryDescription(r, 'formal_status', null) || undefined;
+---
+<Shell title={T.record.title} lede={T.record.lede} section="record" pageTitle={`${r.title} — ${T.common.titleSuffix}`} description={description}
+  robots={seo.robots} jsonLd={seo.jsonLd} sitemapGroup={seo.sitemapGroup} lastmod={seo.lastmod}>
+  <div data-seo-content><RecordPage client:load id={item.id} initial={r} /></div>
+  <CorrectionRoute dataset="accountability" id={item.id} />
+</Shell>

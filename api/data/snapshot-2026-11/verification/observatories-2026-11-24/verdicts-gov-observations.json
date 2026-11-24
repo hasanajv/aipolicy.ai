@@ -1,0 +1,2049 @@
+[
+ {
+  "id": 1,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "AE",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=2ba51549-d69a-4c4e-a08d-65996251cfa3 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Morgan Lewis, June 2026, \"UAE Establishes Federal Authority for Artificial Intelligence and Data\": section \"WHAT WAS ANNOUNCED … The Authority will be led by …\"; \"… is not yet clear from the announcement\".",
+  "reason": "The only source reports an announcement of the Authority. It names no decree and does not say that a legal instrument is in force, so \"AI-specific binding law in force\" is not shown. No official text is cited."
+ },
+ {
+  "id": 2,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "CN",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+   "source_publisher": "Cyberspace Administration of China (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=b989d8ca-f278-487f-a64f-e10ffd8b5d6e (no answer: the site is not live; TLS name mismatch)",
+   "https://www.loc.gov/item/global-legal-monitor/2026-01-08/china-amended-cybersecurity-law-takes-effect/ (403)",
+   "https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm (200)",
+   "https://www.lw.com/en/insights/china-introduces-rules-for-ai-companion-and-emotional-interaction-services (200)",
+   "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm (200)",
+   "https://www.gov.cn/zhengceku/202310/content_6908045.htm (404)",
+   "https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm (200)",
+   "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "cac.gov.cn: \"互联网信息服务深度合成管理规定 … 令 第12号\"; \"关于印发《人工智能生成合成内容标识办法》的通知 国信办通字〔2025〕2号\"; \"全国人民代表大会常务委员会关于修改《中华人民共和国网络安全法》的决定\" (29 Oct 2025); gov.cn: \"关于印发《科技伦理审查办法（试行）》的通知 国科发监〔2023〕167号\". Latham & Watkins: the human-like interaction measures \"take effect on July 15, 2026\".",
+  "reason": "Confirmed on official sites. The address stored for the ethics-review measures answers 404; the working address is https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 3,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "CY",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://legalblogs.wolterskluwer.com/copyright-blog/identity-in-the-age-of-synthetic-doubles-cyprus-adopts-new-copyright-provisions-on-deepfakes/",
+   "source_publisher": "Kluwer Copyright Blog (T. Synodinou, University of Cyprus), 22 June 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=cb130a22-e95a-4313-931a-93517a96a168 (no answer: the site is not live; TLS name mismatch)",
+   "https://legalblogs.wolterskluwer.com/copyright-blog/identity-in-the-age-of-synthetic-doubles-cyprus-adopts-new-copyright-provisions-on-deepfakes/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"In March 2026 the Cyprus House of Representatives amended the Copyright and Related Rights Law 59/1976, introducing a new sui generis right against imitations, through 'deepfake products' …\"; \"Cyprus' Law 29(I)/2026, by prohibiting the making available of a deepfake without consent …\".",
+  "reason": "Instrument, number and enactment confirmed in an academic law blog; no official gazette text is cited. Caveat for the researcher: it is an amending act to the copyright law whose whole subject is deepfakes; it counts as \"AI-specific\" only under the database's own classification. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 4,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "DE",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=be0ba876-ddbd-4c1a-bbca-d3ed61745b2a (no answer: the site is not live; TLS name mismatch)",
+   "https://www.gesetze-im-internet.de/ki-mig/BJNR0DF0B0026.html (no connection)",
+   "https://www.bundestag.de/dokumente/textarchiv/2026/kw24-de-ki-1183820 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "gesetze-im-internet.de (the cited official text): connection refused three times, and the host is outside this session's network. Bundestag page (kw24, 2026): \"Dafür hat sie den Gesetzentwurf für ein KI-Marktüberwachungs-und-Innovationsförderungs-Gesetz (21/4594) vorgelegt\". artificialintelligenceact.eu (update 17 June 2026): \"On 10 February 2026, the Federal Cabinet adopted the draft … The Act must still pass the Bundestag\".",
+  "reason": "Source unreachable: the official text could not be opened, and every source that could be read describes a draft still before parliament. \"In force\" is not confirmed."
+ },
+ {
+  "id": 5,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "DK",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "source_publisher": "EU AI Act website (Future of Life Institute), national implementation overview, last update 17 June 2026; official text: https://www.retsinformation.dk/eli/lta/2025/467"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=96424dd7-a064-4a0a-b722-0228008e8dbf (no answer: the site is not live; TLS name mismatch)",
+   "https://www.retsinformation.dk/eli/lta/2025/467 (200)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Denmark Clear. Law No. 467, the Act on Supplementary Provisions to the AI Regulation (Lov om supplerende bestemmelser til forordningen om kunstig intelligens) … The law entered into force on 2 August 2025.\"",
+  "reason": "Confirmed. The official address (retsinformation.dk) answers, but its text is drawn by scripts and could not be read here; a person should open it once. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 6,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "ES",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.boe.es/eli/es/rd/2023/08/22/729",
+   "source_publisher": "Boletín Oficial del Estado"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=07ebe818-08c6-4630-9aef-e6c7787dd229 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.boe.es/eli/es/rd/2023/08/22/729 (200)",
+   "https://www.aesia.gob.es/ (200)",
+   "https://www.boe.es/eli/es/rd/2023/11/08/817 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "BOE-A-2023-18911 \"Real Decreto 729/2023, de 22 de agosto, por el que se aprueba el Estatuto de la Agencia Española de Supervisión de Inteligencia Artificial\"; BOE-A-2023-22767 \"Real Decreto 817/2023, de 8 de noviembre, que establece un entorno controlado de pruebas …\".",
+  "reason": "Both instruments confirmed in the official gazette. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 7,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "EU",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "source_publisher": "European Commission (official); official text: https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=f51814ed-8d2b-41a8-b418-f4609dcfafb9 (no answer: the site is not live; TLS name mismatch)",
+   "https://eur-lex.europa.eu/eli/reg/2024/1689/oj (202)",
+   "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai (200)",
+   "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0106(COD) (200)",
+   "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng (202)",
+   "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Commission page: \"The AI Act (Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence) is the first-ever legal framework on AI\"; artificialintelligenceact.eu: \"the AI Act entered into force on 1 August 2024\". EUR-Lex answered HTTP 202 with an empty page (bot check) for both acts.",
+  "reason": "The AI Act is confirmed on the Commission's own page. The second evidence record (Regulation (EU) 2026/1744, Digital Omnibus) could not be confirmed as in force: EUR-Lex was unreachable and the only other source (Gibson Dunn, 27 May 2026) describes a provisional agreement. Publish on the AI Act alone and drop or re-check the second record. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 8,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "FI",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1377",
+   "source_publisher": "Finlex (official statute book)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=3ac0ca42-d4fe-4149-a724-3c0af24bd2ca (no answer: the site is not live; TLS name mismatch)",
+   "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1377 (200)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Finlex: \"Laki eräiden tekoälyjärjestelmien valvonnasta | 1377/2025 | Suomen säädöskokoelma\". artificialintelligenceact.eu: \"Finland Clear. Law 1377/2025, Act on the supervision of certain artificial intelligence systems … The law entered into force on 1 January 2026.\"",
+  "reason": "Confirmed in the official statute book. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 9,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "GB",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=f31d8bc0-6d70-4b9a-9e0e-ebd49f77bc5f (no answer: the site is not live; TLS name mismatch)",
+   "https://www.resultsense.com/news/2026-05-28-uk-ai-regulatory-may-2026-roundup/ (200)",
+   "https://www.legislation.gov.uk/ukpga/2026/20/section/72 (200)",
+   "https://www.gov.uk/government/publications/crime-and-policing-act-2026-factsheets/crime-and-policing-act-overarching-factsheet (200)",
+   "https://www.legislation.gov.uk/ukpga/2026/20/introduction/enacted (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "legislation.gov.uk, 2026 c. 20: \"Crime and Policing Act 2026 … An Act to make provision about anti-social behaviour, offensive weapons, offences against people (including sexual off[ences]) …\".",
+  "reason": "The Act exists, but it is a general criminal-justice act with some AI provisions. The indicator's own definition excludes \"a general law with incidental AI provisions\", so it does not support \"yes\". Meaning does not match."
+ },
+ {
+  "id": 10,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "HU",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/hungary",
+   "source_publisher": "CMS, AI Regulation Scanner: Hungary"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=863344d9-5c1e-458d-8fdb-f50673350c27 (no answer: the site is not live; TLS name mismatch)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/hungary (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The following national laws implement the EU AI Act: Act LXXV of 2025 on the Implementation in Hungary of the European Union Regulation on Artificial Intelligence; Government Decree 344/2025 (31.X.) …\".",
+  "reason": "Confirmed by a law-firm guide; no official gazette text is cited (add the Magyar Közlöny or njt.hu reference when available). Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 11,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "IE",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.irishstatutebook.ie/eli/2025/si/366/made/en/print",
+   "source_publisher": "Irish Statute Book (Office of the Attorney General)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=44fa008b-962b-4a4c-9ee5-de9ae9588e3d (no answer: the site is not live; TLS name mismatch)",
+   "https://www.irishstatutebook.ie/eli/2025/si/366/made/en/print (200)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"S.I. No. 366/2025 - European Union (Artificial Intelligence) (Designation) Regulations 2025\".",
+  "reason": "Confirmed in the official statute book. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 12,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "IN",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.mondaq.com/india/new-technology/1749230/the-regulation-of-synthetic-media-in-india-a-clause-by-clause-legal-analysis-of-the-it-rules-2026-amendment",
+   "source_publisher": "King, Stubb & Kasiva (law firm), via Mondaq"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=b9cdefc4-7574-4ec7-b0d7-d1d7d09bd915 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.mondaq.com/india/new-technology/1749230/the-regulation-of-synthetic-media-in-india-a-clause-by-clause-legal-analysis-of-the-it-rules-2026-amendment (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 … The Amendment, notified on 10 February 2026 and effective from 20 February 2026\".",
+  "reason": "Confirmed by a law-firm analysis; the official Gazette notification is not cited. It is an amendment on synthetic media to the general intermediary rules (\"AI-specific\" under the database's classification). Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 13,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "IT",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132",
+   "source_publisher": "Normattiva (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=07d37b55-8c25-4413-aa28-58b1d16eda05 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132 (200)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"LEGGE 23 settembre 2025, n. 132 — Disposizioni e deleghe al Governo in materia di intelligenza artificiale … Entrata in vigore del provvedimento: 10/10/2025\".",
+  "reason": "Confirmed in the official legal database. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 14,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "JP",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://laws.e-gov.go.jp/law/507AC0000000053",
+   "source_publisher": "e-Gov law database, Japan (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=2341c658-474d-4d98-9571-a93df583118e (no answer: the site is not live; TLS name mismatch)",
+   "https://laws.e-gov.go.jp/law/507AC0000000053 (200)",
+   "https://www.whitecase.com/insight-alert/japans-first-ai-legislation-becomes-law-focus-promoting-research-and-development-no (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "e-Gov API record 507AC0000000053: law_num 令和七年法律第五十三号, law_title 人工知能関連技術の研究開発及び活用の推進に関する法律, promulgation_date 2025-06-04, amendment_enforcement_date 2025-09-01. White & Case: \"On May 28, 2025, Japan's Parliament passed … the Act on Promotion of Research and Development and Utilization of Artificial Intelligence-Related Technologies\".",
+  "reason": "Confirmed in the official database (read through its public data interface; the web page itself is drawn by scripts). Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 15,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "KG",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=c65ead03-0db6-4028-905d-e16cd075e2fa (no answer: the site is not live; TLS name mismatch)",
+   "https://24.kg/english/353564__Cabinet_approves_requirements_for_safety_and_quality_of_AI_systems (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "24.kg news agency, 5 Dec 2025: \"The Cabinet of Ministers of Kyrgyzstan adopted a resolution establishing, for the first time at the national level, requirements for assessing the safety of artificial intelligence (AI) systems\".",
+  "reason": "A news report of the adoption is the only source: no official text, number or date of entry into force. \"In force\" is not shown. Likely repairable with the official publication."
+ },
+ {
+  "id": 16,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "KR",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법",
+   "source_publisher": "Korea Ministry of Government Legislation, National Law Information Center (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=09ebb973-8219-43a7-b343-23d743982729 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법시행령 (200)",
+   "https://www.trade.gov/market-intelligence/south-korea-ai-basic-act (200)",
+   "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법 (200)",
+   "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways (200)",
+   "https://view.asiae.co.kr/en/article/2026072018350629507 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "law.go.kr: \"인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 [시행 2026. 7. 21.] [법률 제21311호, 2026. 1. 20., 일부개정]\"; Enforcement Decree \"[시행 2026. 8. 20.] [대통령령 제36580호]\". trade.gov: \"South Korea's AI Basic Act and its Enforcement Decree took effect on January 22, 2026\".",
+  "reason": "Act, decree and 2026 amendment confirmed in the official database. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 17,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "KZ",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.ey.com/en_kz/technical/tax-alerts/2025/12/law-on-artificial-intelligence-kazakhstan",
+   "source_publisher": "EY Kazakhstan, tax and law alert, December 2025"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=390f4efd-e54b-4467-9e29-311dd2c88c11 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.ey.com/en_kz/technical/tax-alerts/2025/12/law-on-artificial-intelligence-kazakhstan (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"the President signed Law No. 230-VIII of the Republic of Kazakhstan 'On Artificial Intelligence' … The Law will come into force on 18 January 2026.\"",
+  "reason": "Confirmed by a professional-services alert; the official text (adilet.zan.kz) is not cited and should be added. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 18,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "LT",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=19d12bae-2a69-4bee-a7b7-688f9c7480ef (no answer: the site is not live; TLS name mismatch)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "artificialintelligenceact.eu: \"Lithuania Clear. The Communications Regulatory Authority was designated the market surveillance authority and single point of contact. The Innovation Agency is the notifying authority.\"",
+  "reason": "The only source says that authorities were designated. It names no law or regulation and does not say one is in force, so an \"AI-specific binding law in force\" is not shown."
+ },
+ {
+  "id": 19,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "PE",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-01 PE is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 20,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "RU",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-01 RU is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 21,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "SI",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "source_publisher": "EU AI Act website (Future of Life Institute), national implementation overview, last update 17 June 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=66bc5e7e-6865-4a71-b022-f88cf7441d93 (no answer: the site is not live; TLS name mismatch)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Slovenia Clear. National legislation entered into force in November 2025. The Agency for Communication Networks and Services was appointed as the single point of contact and a market surveillance authority … The law appoints five notifying authorities\".",
+  "reason": "Confirmed by a specialised tracker; the act's official name, number and gazette reference are not cited and should be added. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 22,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "SK",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=c70665af-667c-4659-9485-b11b16e8b11d (no answer: the site is not live; TLS name mismatch)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/slovakia (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "CMS, AI Regulation Scanner: Slovakia: \"Act No. 56/2018 Z.z. on conformity assessment of products was amended by Act No. 318/2025 Z.z. to reference and enforce certain obligations and penalties under EU AI ACT … (no standalone AI Act in Slovakia)\".",
+  "reason": "The source itself says there is no standalone AI act in Slovakia; the instrument is an amendment to the general product-conformity act. Under the indicator's definition this is a general law with AI provisions. Meaning does not match."
+ },
+ {
+  "id": 23,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "SV",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2025/03/108ABE.PDF",
+   "source_publisher": "Asamblea Legislativa de El Salvador, Decreto N.° 234 (official text, Centro de Documentación Judicial)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=28021149-d928-4f65-a6df-14c43280ca3b (no answer: the site is not live; TLS name mismatch)",
+   "https://www.pwc.com/ia/es/publicaciones/Noticias-Tax-Legal/Tax-and-legal-2025/Disposiciones-sobre-implementacion-de-IA.pdf (200)",
+   "https://www.pearlcohen.com/el-salvador-is-the-first-latin-american-country-to-regulate-ai/ (200)",
+   "https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2025/03/108ABE.PDF (200)",
+   "https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2025/08/10D107.PDF (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"DECRETO N.° 234 … Vigencia Art. 29.- El presente decreto entrará en vigencia ocho días después de su publicación en el Diario Oficial.\" PwC, Sept 2025: \"La Agencia Nacional de Inteligencia Artificial (ANIA) emitió la Resolución No. 0001/2025 … publicadas en el Diario Oficial Número 158\".",
+  "reason": "Law confirmed in the official text; implementing resolution confirmed by PwC. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 24,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "TW",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.leeandli.com/EN/NewslettersDetail/7566.htm",
+   "source_publisher": "Lee and Li, Attorneys-at-Law, 15 Jan 2026; passage: Ministry of Digital Affairs press release https://moda.gov.tw/en/press/press-releases/18316"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=6b429e24-35e0-4012-a388-95ef0e2c5925 (no answer: the site is not live; TLS name mismatch)",
+   "https://moda.gov.tw/en/press/press-releases/18316 (200)",
+   "https://www.bakermckenzie.com/en/insight/publications/2026/01/taiwan-ai-basic-act (200)",
+   "https://www.leeandli.com/EN/NewslettersDetail/7566.htm (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "MODA: \"The Legislative Yuan passed the Artificial Intelligence Fundamental Act on December 23, 2025\". Lee and Li: \"The Artificial Intelligence Basic Act is promulgated and enters into force … On January 14, 2026 …\".",
+  "reason": "The sources cited by the record show only that the act was passed (\"will become effective upon presidential promulgation\"). Entry into force is confirmed by a law-firm note found in this check: add it (or the official promulgation notice) as the source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 25,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "US",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ12/pdf/PLAW-119publ12.pdf",
+   "source_publisher": "U.S. Government Publishing Office (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=f9af92fc-b2f6-4d0e-93b7-7863b21b41dc (no answer: the site is not live; TLS name mismatch)",
+   "https://www.congress.gov/bill/119th-congress/senate-bill/146 (403)",
+   "https://www.ropesgray.com/en/insights/alerts/2026/03/examining-the-landscape-and-limitations-of-the-federal-push-to-override-state-ai-regulation (403)",
+   "https://www.govinfo.gov/content/pkg/PLAW-119publ12/pdf/PLAW-119publ12.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Public Law 119–12: \"Be it enacted … 'Tools to Address Known Exploitation by Immobilizing Technological Deepfakes on Websites and Networks Act' or the 'TAKE IT DOWN Act'\".",
+  "reason": "Law confirmed in the official text. Caveat for the researcher: the Act covers intimate images whether real or computer-generated; it counts as \"AI-specific\" only under the database's own classification. congress.gov refused automated access (403). Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 26,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "UY",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=44c53fc6-84a9-4478-a937-e6e701b55963 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.impo.com.uy/bases/leyes/20212-2023 (200)",
+   "https://www.cidob.org/publicaciones/raices-regionales-contribuciones-globales-voz-america-latina-ia (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "IMPO: Ley N° 20.212 (Rendición de Cuentas). CIDOB: \"Uruguay no cuenta con una ley específica dedicada a la IA, pero cabe destacar que los artículos 74 y 75 de la ley de Rendición de Cuentas … 20.212 asignan a … AGESIC la responsabilidad de diseñar la estrategia nacional de IA.\"",
+  "reason": "The cited source says in terms that Uruguay has no specific AI law; the instrument is one article of a budget law. Under the indicator's definition this does not support \"yes\"."
+ },
+ {
+  "id": 27,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "UZ",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://lex.uz/ru/docs/8011377",
+   "source_publisher": "Lex.uz, National Legislation Database of Uzbekistan (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=e3e46644-0136-4997-b016-134981fe32dc (no answer: the site is not live; TLS name mismatch)",
+   "https://kun.uz/en/news/2026/01/21/uzbekistan-tightens-oversight-of-ai-with-penalties-for-data-misuse (200)",
+   "https://lex.uz/ru/docs/8011377 (200)",
+   "https://gov.uz/en/digital/news/view/122739 (200)",
+   "https://kun.uz/en/news/2026/03/16/uzbekistan-introduces-ethical-guidelines-for-ai-use (200)",
+   "https://lex.uz/ru/docs/8083233 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "lex.uz: \"ЗРУ-1115 … 21.01.2026. О внесении дополнений и изменений в некоторые законодательные акты Республики Узбекистан в связи с регулированием отношений, возникающих при применении искусственного интеллекта\"; lex.uz 8083233: order registered 14.03.2026, No. 3787 (AI ethics rules); kun.uz: \"The rules will officially enter into force on June 17, 2026.\"",
+  "reason": "Both instruments confirmed in the official database. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 28,
+  "indicator_id": "GOV-LEG-01",
+  "jurisdiction": "VN",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://english.luatvietnam.vn/law-no-134-2025-qh15-dated-december-10-2025-of-the-national-assembly-on-artificial-intelligence-422299-doc1.html",
+   "source_publisher": "LuatVietnam (legal database; English translations of the Official Gazette)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=9aeecc1b-21cf-42d6-9c02-ad1d138e36ac (no answer: the site is not live; TLS name mismatch)",
+   "https://english.luatvietnam.vn/law-no-134-2025-qh15-dated-december-10-2025-of-the-national-assembly-on-artificial-intelligence-422299-doc1.html (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Law No. 134/2025/QH15 dated December 10, 2025 of the National Assembly on Artificial Intelligence … The Law takes effect from March 1, 2026\".",
+  "reason": "Confirmed by a legal database; the official gazette address is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 29,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "AO",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=a9093b2d-b1af-4c19-a4a8-8d01e47ef442 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.techhiveadvisory.africa/insights/review-of-angolas-proposed-law-on-artificial-intelligence (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Tech Hive Advisory Africa, 29 Dec 2025, \"Review of Angola's Proposed Law on Artificial Intelligence\".",
+  "reason": "The only source is an advisory firm's review dated December 2025. Nothing read shows the proposal is still pending in 2026, and no official source is cited."
+ },
+ {
+  "id": 30,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "AR",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 AR is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 31,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "BH",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 BH is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 32,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "BO",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=1f9c1ec3-e11c-4248-94fa-c1de7f214399 (no answer: the site is not live; TLS name mismatch)",
+   "https://correodelsur.com/politica/20251023/senado-aprueba-proyecto-de-ley-para-regular-el-uso-de-inteligencia-artificial-en-bolivia.html (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Correo del Sur, 23 Oct 2025: \"la Cámara de Senadores aprobó … un proyecto de ley para regular el uso de la inteligencia artificial … Ley N° 178/2024-2025 … fue remitido a la Cámara de Diputados … antes del cierre de la legislatura\".",
+  "reason": "The source is from October 2025, at the close of that legislature. Nothing read shows the bill is still pending in 2026."
+ },
+ {
+  "id": 33,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "BR",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+   "source_publisher": "Câmara dos Deputados, Brazil (official bill page)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=8c95b38d-a160-42a3-b931-07a6e878829a (no answer: the site is not live; TLS name mismatch)",
+   "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262 (200)",
+   "https://www.mobiletime.com.br/noticias/24/08/2026/marco-ia-voto-fim-do-ano/ (200)",
+   "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Câmara page \"PL 2338/2023\"; Senado page \"PL 2338/2023 - Senado Federal\". Mobile Time, 24 Aug 2026: \"a votação do Marco Regulatório de Inteligência Artificial (PL 2338/2023) deve ficar para o final do ano\".",
+  "reason": "Pending confirmed on the official bill pages and in an August 2026 report. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 34,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "CL",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://tramitacion.senado.cl/wspublico/tramitacion.php?boletin=16821",
+   "source_publisher": "Senado de Chile (official bill-tracking service)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=0cb31089-6475-4efd-b746-c8f92dae9d43 (no answer: the site is not live; TLS name mismatch)",
+   "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=16821-19 (200)",
+   "https://www.camara.cl/cms/2025/08/04/camara-apoyo-en-general-regulacion-de-inteligencia-artificial-ia/ (403)",
+   "https://tramitacion.senado.cl/wspublico/tramitacion.php?boletin=16821 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"<boletin>16821-19 <titulo>Regula los sistemas de inteligencia artificial … <etapa>Segundo trámite constitucional (Senado) <subetapa>Discusión general … <estado>En tramitación\"; last step 11/11/2026 \"Cuenta de primer informe de comisión\".",
+  "reason": "Pending confirmed in the Senate's official data on today's date. The address stored in the record opens a general list drawn by scripts; use the service address. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 35,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "CO",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 CO is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 36,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "CR",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://oecd.ai/en/dashboards/policy-initiatives/law-on-the-regulation-of-artificial-intelligence-in-costa-rica-23771",
+   "source_publisher": "OECD.AI policy dashboard (updated 17 May 2026)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=cc1aba98-4f73-4975-a37e-c500abb4aea3 (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/law-on-the-regulation-of-artificial-intelligence-in-costa-rica-23771 (200)",
+   "https://tec.ac.cr/sites/default/files/media/doc/s3418-art-13-pronunciamiento-proyecto-23.771-sci-662-2025.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "OECD.AI: \"Law on the Regulation of Artificial Intelligence in Costa Rica (23771) … Status: Proposed or under development … Updated on: 17 May 2026\". Instituto Tecnológico de Costa Rica, 13 Aug 2025: opinion on \"proyecto de ley Expediente N.° 23.771\".",
+  "reason": "Pending status confirmed by an intergovernmental source in 2026; the Legislative Assembly's own file page is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 37,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "CY",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://en.politis.com.cy/life/tech/1026739/cyprus-moves-to-implement-eu-ai-rulebook",
+   "source_publisher": "Politis (Cyprus), 18 Aug 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=b2f18719-cdfe-4cf3-b988-6b662e34bb9b (no answer: the site is not live; TLS name mismatch)",
+   "https://en.politis.com.cy/life/tech/1026739/cyprus-moves-to-implement-eu-ai-rulebook (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Cyprus' national framework for implementing the European Union's Artificial Intelligence Act (AI Act) has been released for public consultation … The proposed Artificial Intelligence Law of 2026\".",
+  "reason": "Draft under consultation confirmed by a national newspaper; the government consultation page is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 38,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "CZ",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "source_publisher": "EU AI Act website (Future of Life Institute), last update 17 June 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=30231b64-5ed9-4ab8-b043-34271ea511ae (no answer: the site is not live; TLS name mismatch)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Czech Republic Partial clarity. A legislative proposal designates the Telecommunication Office (Český telekomunikační úřad) as the main market surveillance authority\".",
+  "reason": "A legislative proposal is confirmed by a specialised tracker; the official bill page is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 39,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "DK",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 DK is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 40,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "EC",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.asambleanacional.gob.ec/es/noticia/118939-cecilia-baltazar-presenta-proyecto-de-ley-sobre-el-uso",
+   "source_publisher": "Asamblea Nacional del Ecuador (official news), 1 Sept 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=73291b58-fca6-463a-b86c-0601a97a8608 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.asambleanacional.gob.ec/es/noticia/118939-cecilia-baltazar-presenta-proyecto-de-ley-sobre-el-uso (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Cecilia Baltazar presenta proyecto de ley sobre el uso de la inteligencia artificial — Martes, 01 de septiembre del 2026\".",
+  "reason": "Bill presented, confirmed on the parliament's own site. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 41,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "EG",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 EG is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 42,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "FR",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=4fbe7331-d7e2-42ef-8130-5df7ef25faa2 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.senat.fr/rap/a25-337/a25-337-syn.pdf (200)",
+   "https://www.entreprises.gouv.fr/espace-presse/la-dge-et-la-dgccrf-publient-le-projet-de-designation-des-autorites-nationales-en (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Sénat, avis n° 337 (3 Feb 2026): \"article 35 du projet de loi portant diverses dispositions d'adaptation au droit de l'Union européenne en matière économique, financière, environnementale, énergétique, d'information, de transport, de santé, d'agriculture et de pêche\".",
+  "reason": "The instrument is one article of a broad omnibus bill, not an AI-specific bill, and the sources date from February 2026: its status on the date of observation was not confirmed."
+ },
+ {
+  "id": 43,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "GB",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.lewissilkin.com/insights/2026/09/14/ai-judgment-day-on-the-horizon-while-uk-lawmakers-play-catch-up",
+   "source_publisher": "Lewis Silkin (law firm), 14 Sept 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=86f83a57-dbe7-40c0-baa9-ac951fe79b8a (no answer: the site is not live; TLS name mismatch)",
+   "https://www.lewissilkin.com/insights/2026/09/14/ai-judgment-day-on-the-horizon-while-uk-lawmakers-play-catch-up (200)",
+   "https://www.scl.org/kings-speech-2026-key-developments-in-digital-and-tech/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"a Private Member's Bill proposing to prohibit the development of artificial superintelligence has now been introduced in the Commons\". Society for Computers and Law on the second record: \"While there is no specific AI bill, AI still appears within the Regulating for Growth bill\".",
+  "reason": "Supported by the private member's bill only. The second evidence record (Regulating for Growth Bill) is, in its own source's words, not an AI bill: remove it from the evidence. The bill page on bills.parliament.uk should be cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 44,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "GH",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=feed6692-78a0-47a5-97fc-6c5f0eda8bd4 (no answer: the site is not live; TLS name mismatch)",
+   "https://citinewsroom.com/2025/11/govt-to-lay-emerging-technologies-bill-before-parliament-in-2026/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Citi Newsroom, Nov 2025: \"The ministry has developed an Emerging Technologies Bill, which is currently undergoing stakeholder review … it will be laid before Parliament, hopefully next year … Artificial Intelligence (AI), blockchain, and other emerging technologies\".",
+  "reason": "The source predates 2026, and the bill covers emerging technologies in general (AI, blockchain and others), not AI specifically."
+ },
+ {
+  "id": 45,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "ID",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 ID is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 46,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "IE",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://enterprise.gov.ie/en/legislation/general-scheme-of-the-regulation-of-artificial-intelligence-bill-2026.html",
+   "source_publisher": "Department of Enterprise, Tourism and Employment, Ireland (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=cf9e8436-9ce3-4e8f-af95-e2950d5ba6d1 (no answer: the site is not live; TLS name mismatch)",
+   "https://enterprise.gov.ie/en/legislation/general-scheme-of-the-regulation-of-artificial-intelligence-bill-2026.html (200)",
+   "https://www.mondaq.com/ireland/government-policy-public-finance/1809044/irish-ai-office-loses-market-surveillance-role (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"General Scheme of the Regulation of Artificial Intelligence Bill 2026 - DETE\".",
+  "reason": "General scheme of the bill confirmed on the department's site. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 47,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "KR",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 KR is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 48,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "LB",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=71c0610c-88a7-4972-a6f0-b702d88d80d7 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.lbcgroup.tv/news/news-bulletin-reports/859305/artificial-intelligence-real-obstacles-lebanons-struggle-to-regulate-t/en (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "LBCI, 11 June 2025: \"In June 2025, MPs César Abi Khalil and Nicolas Sehnaoui introduced a draft law to establish a 'National Authority for Artificial Intelligence'\".",
+  "reason": "The only source is a June 2025 news report. Nothing read shows the draft is still pending in 2026."
+ },
+ {
+  "id": 49,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "LU",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 LU is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 50,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "MA",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=f1e47caa-a4a2-4b33-93dc-f2fdd20c126f (no answer: the site is not live; TLS name mismatch)",
+   "https://cadeproject.org/?p=152484 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "CADE (Diplo), 7 Nov 2025: \"Morocco introduces Digital X.0 law to drive AI governance and digital sovereignty … the bill is currently under review by the General Secretariat of the Government\".",
+  "reason": "The source predates 2026 and describes a general digital framework law, not an AI-specific bill."
+ },
+ {
+  "id": 51,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "MX",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 MX is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 52,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "MY",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.thestar.com.my/news/nation/2026/09/10/ai-governance-bill-expected-to-be-tabled-in-parliament-by-q1-2027-at-the-latest-says-gobind",
+   "source_publisher": "The Star (Malaysia), 10 Sept 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=2c353737-0387-4222-9186-ac6fe7e69b97 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.thestar.com.my/news/nation/2026/09/10/ai-governance-bill-expected-to-be-tabled-in-parliament-by-q1-2027-at-the-latest-says-gobind (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"AI Governance Bill expected to be tabled in Parliament by Q1 2027 at the latest, says Gobind\".",
+  "reason": "An announced bill, not yet tabled. This fits the indicator only because its definition counts \"announced\" proposals; the public label should say \"announced\", not \"under consideration\". Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 53,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "NG",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 NG is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 54,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "NL",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "source_publisher": "EU AI Act website (Future of Life Institute), last update 17 June 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=90b802d2-0054-446c-ae31-23d19eef2078 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.raadvanstate.nl/publicaties/consultaties/wetsvoorstel-uitvoeringswet-ai/ (403)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The Netherlands Partial clarity. Draft legislation published in April 2026 proposes a decentralised model\". The Raad van State page stored as the official address refused automated access (403).",
+  "reason": "Draft confirmed by a specialised tracker; the official address could not be opened here and should be checked by hand. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 55,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "NO",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 NO is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 56,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "PH",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://fma.ph/regulating-risk-the-20th-congress-of-the-philippines-response-to-artificial-intelligence/",
+   "source_publisher": "Foundation for Media Alternatives (Philippines), 28 May 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=b2fb65a0-5070-4347-8995-4059e6af2d93 (no answer: the site is not live; TLS name mismatch)",
+   "https://fma.ph/regulating-risk-the-20th-congress-of-the-philippines-response-to-artificial-intelligence/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Senate Bill. No. 852 ARTIFICIAL INTELLIGENCE (AI) REGULATION ACT — Introduced: August 2025 by Senator Jinggoy Ejercito Estrada — Status: Pending in the Committee\".",
+  "reason": "Pending status confirmed by a civil-society review of May 2026; the Senate's own bill page is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 57,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "PK",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 PK is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 58,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "PY",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=e25b683d-29a0-4409-add5-92a52bcf89cf (no answer: the site is not live; TLS name mismatch)",
+   "https://www.ultimahora.com/proyecto-que-regula-la-inteligencia-artificial-ya-tuvo-entrada-en-el-senado (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Última Hora, 13 May 2025: \"Proyecto que regula la inteligencia artificial ya tuvo entrada en el Senado\".",
+  "reason": "The only source is a May 2025 news report. Nothing read shows the bill is still pending in 2026; the Senate's own file is not cited."
+ },
+ {
+  "id": 59,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "SA",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 SA is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 60,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "TH",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.tilleke.com/insights/thailand-releases-new-draft-artificial-intelligence-act",
+   "source_publisher": "Tilleke & Gibbins (law firm), 2 July 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=265a0e3f-406b-49da-b478-44e5d7446dcc (no answer: the site is not live; TLS name mismatch)",
+   "https://www.tilleke.com/insights/thailand-releases-new-draft-artificial-intelligence-act (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Thailand's Electronic Transactions Development Agency (ETDA) released a new version of the draft Act on Artificial Intelligence on July 2, 2026, for a public hearing period expected to be approximately 30 days.\"",
+  "reason": "Draft under consultation confirmed by a law firm; the ETDA page is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 61,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "TR",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-02 TR is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 62,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "US",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.globalpolicywatch.com/2026/05/senate-judiciary-committee-advances-guard-act-regulating-minor-use-of-ai/",
+   "source_publisher": "Covington & Burling, Global Policy Watch, May 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=1a8c3077-cc19-41d8-8ef3-e990da0678d3 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.congress.gov/bill/119th-congress/senate-bill/3062 (403)",
+   "https://www.globalpolicywatch.com/2026/05/senate-judiciary-committee-advances-guard-act-regulating-minor-use-of-ai/ (200)",
+   "https://www.broadbandbreakfast.com/ai-preemption-battle-lands-in-congress-with-substantive-discussion-draft/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Following its unanimous committee approval, the GUARD Act moves on to the full Senate.\" Broadband Breakfast on the Great American Artificial Intelligence Act of 2026: \"The bill's introduction as a discussion draft\".",
+  "reason": "Both proposals confirmed by 2026 sources. congress.gov refused automated access (403); the bill page should be checked by hand. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 63,
+  "indicator_id": "GOV-LEG-02",
+  "jurisdiction": "VE",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://dplnews.com/?p=301437",
+   "source_publisher": "DPL News, 8 Jan 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=6f2de2c8-93dc-4604-a136-12e65657b66a (no answer: the site is not live; TLS name mismatch)",
+   "https://dplnews.com/?p=301437 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Delcy Rodríguez … presentó ante la Asamblea Nacional (AN) un paquete de leyes … la Ley de Inteligencia Artificial (IA), que actualmente se debate en la AN\".",
+  "reason": "Bill under debate confirmed by a trade news outlet in January 2026; no official source is cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 64,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "AE",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-03 AE is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 65,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "AZ",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.techandjustice.bsg.ox.ac.uk/azerbaijans-ai-integration-in-criminal-justice-challenges-and-progress-ai-atlas",
+   "source_publisher": "Blavatnik School of Government, University of Oxford (AI Atlas)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=5c389225-9210-4ee7-bf34-c271795196ea (no answer: the site is not live; TLS name mismatch)",
+   "https://www.techandjustice.bsg.ox.ac.uk/azerbaijans-ai-integration-in-criminal-justice-challenges-and-progress-ai-atlas (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Its 2025-2028 AI Strategy, approved by President Aliyev in March 2025\".",
+  "reason": "Confirmed by a university source; the presidential order is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 66,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "BJ",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.osiris.sn/IA-et-megadonnees-le-Benin-se-dote.html",
+   "source_publisher": "OSIRIS (Observatoire sur les systèmes d'information, les réseaux et les inforoutes au Sénégal), press review"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=da26acdf-b704-44fa-85ad-7b3fe30c8218 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.osiris.sn/IA-et-megadonnees-le-Benin-se-dote.html (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Ladite stratégie a été adoptée à l'issue du conseil des ministres du 18 janvier 2023 … stratégie nationale d'Intelligence Artificielle et des Mégadonnées (SNIAM) 2023-2027.\"",
+  "reason": "Adoption confirmed by a press review; the government's own communiqué is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 67,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "CA",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://gowlingwlg.com/en/insights-resources/articles/2026/canada-launches-ai-for-all-national-artificial-intelligence-strategy",
+   "source_publisher": "Gowling WLG (law firm), 4 June 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=894f9f07-5777-4d30-8491-c1f882715c94 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/gc-ai-strategy-overview.html (200)",
+   "https://gowlingwlg.com/en/insights-resources/articles/2026/canada-launches-ai-for-all-national-artificial-intelligence-strategy (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"On June 4, 2026, Prime Minister Mark Carney launched 'AI for All,' Canada's new national artificial intelligence strategy\". canada.ca: \"AI Strategy for the Federal Public Service 2025-2027: Overview\".",
+  "reason": "Supported by \"AI for All\". The second evidence record (AI Strategy for the Federal Public Service) is a strategy for the public service, not a national AI strategy: remove it from the evidence. The government's own page for \"AI for All\" should be cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 68,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "CI",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=65b9676e-f7c5-407c-8d26-e755014f6532 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.osiris.sn/la-cote-d-ivoire-devoile-sa-strategie-de-l-ia-et-de-la-gouvernance-des-donnees.html (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "OSIRIS press review, March 2025: \"La Côte d'Ivoire a présenté le jeudi 13 mars, sa stratégie nationale … le document a été officiellement remis au Premier ministre … en vue de son adoption par le gouvernement et de son lancement prochain.\"",
+  "reason": "The source says the strategy was handed over with a view to its adoption. Adoption itself is not shown."
+ },
+ {
+  "id": 69,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "CM",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=676099d2-584c-4ba7-a11b-76148da86e68 (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/cameroons-national-artificial-intelligence-strategy-snia (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "OECD.AI (updated 28 Apr 2026): \"Cameroon's National Artificial Intelligence Strategy (SNIA), unveiled in July 2025 … Status: Proposed or under development\".",
+  "reason": "The source gives the status \"Proposed or under development\". \"Adopted\" is not shown."
+ },
+ {
+  "id": 70,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "CR",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://delfino.cr/2026/02/niubox-costa-rica-se-posiciona-como-referente-en-politicas-publicas-sobre-ia-en-centroamerica",
+   "source_publisher": "Delfino.cr, Feb 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=02be4fc8-5a15-40ae-8de8-0bbf1095b2fe (no answer: the site is not live; TLS name mismatch)",
+   "https://delfino.cr/2026/02/niubox-costa-rica-se-posiciona-como-referente-en-politicas-publicas-sobre-ia-en-centroamerica (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Costa Rica … el primer país en contar con una política pública dedicada a la IA, mediante la publicación de la Estrategia Nacional de Inteligencia Artificial (2024-2027).\"",
+  "reason": "Supported, but thinly: the sentence is a company statement quoted in a news item. Add the ministry's (MICITT) own publication as the source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 71,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "CU",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://oecd.ai/en/dashboards/policy-initiatives/strategy-for-the-development-of-artificial-intelligence-in-cuba",
+   "source_publisher": "OECD.AI policy dashboard (updated 28 Apr 2026)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=276d56e7-3850-4aaa-8b49-42c66d101e4d (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/strategy-for-the-development-of-artificial-intelligence-in-cuba (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Cuba's Estrategia para el desarrollo de la Inteligencia Artificial is part of the national Policy for Digital Transformation and was adopted in 2024 … Status: Active\".",
+  "reason": "Confirmed by an intergovernmental source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 72,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "CY",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://cyprus-mail.com/2026/11/11/cyprus-approves-its-ai-strategy-now-it-must-fund-it",
+   "source_publisher": "Cyprus Mail, 11 Nov 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=07ced5eb-61bb-43db-bb35-c0cbd3352d1f (no answer: the site is not live; TLS name mismatch)",
+   "https://cyprus-mail.com/2026/11/11/cyprus-approves-its-ai-strategy-now-it-must-fund-it (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Cyprus approves its AI strategy … A comparison of the July consultation draft with the November approved version\".",
+  "reason": "Approval confirmed by a national newspaper; the government decision is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 73,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "CZ",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "source_publisher": "EU AI Act website (Future of Life Institute), last update 17 June 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=358324a4-b193-4fe7-87c7-27892ece86a9 (no answer: the site is not live; TLS name mismatch)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The Ministry of Industry and Trade was also in charge of adopting a revised national AI strategy in July 2024.\"",
+  "reason": "Supported, but only in passing and without the strategy's title. Add the Czech government's own publication. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 74,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "DE",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.ki-strategie-deutschland.de/",
+   "source_publisher": "German Federal Government, ki-strategie-deutschland.de (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=bc95cfb8-4073-4c51-96fe-957fefaf17de (no answer: the site is not live; TLS name mismatch)",
+   "https://www.ki-strategie-deutschland.de/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Official site listing \"Nationale KI-Strategie\", \"Nationale KI-Strategie: Fortschreibung 2020\", \"Zwischenbericht zur KI-Strategie\".",
+  "reason": "Confirmed on the government's own site. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 75,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "DO",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://acento.com.do/actualidad/en-que-quedo-la-estrategia-de-inteligencia-artificial-de-republica-dominicana-9533130.html",
+   "source_publisher": "Acento (Dominican Republic), 5 Aug 2025"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=7457458d-044c-4c83-a639-96e83ec08010 (no answer: the site is not live; TLS name mismatch)",
+   "https://acento.com.do/actualidad/en-que-quedo-la-estrategia-de-inteligencia-artificial-de-republica-dominicana-9533130.html (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"el Gobierno lanzó en 2023 la Estrategia Nacional de Inteligencia Artificial (ENIA). El plan, presentado por el presidente Luis Abinader\".",
+  "reason": "Launch confirmed by a national news outlet (the same article reports weak implementation); the government's publication is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 76,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "DZ",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-03 DZ is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 77,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "EG",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://oecd.ai/en/wonk/governing-ai-with-inclusion-an-egyptian-model-for-the-global-south",
+   "source_publisher": "OECD.AI Policy Observatory blog"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=3e990e28-1bc5-4c50-b5f5-a0609c612aff (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/wonk/governing-ai-with-inclusion-an-egyptian-model-for-the-global-south (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"In January 2025, President Abdel Fattah El-Sisi unveiled the second National AI Strategy (2025–2030)\".",
+  "reason": "Confirmed by an intergovernmental source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 78,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "ES",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/spain",
+   "source_publisher": "CMS, AI Regulation Scanner: Spain"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=71586c1e-4e1d-40a3-8b6f-b2e5083341a9 (no answer: the site is not live; TLS name mismatch)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/spain (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Spain adopted the Artificial Intelligence Strategy 2024, approved by the Council of Ministers in May 2024\".",
+  "reason": "Confirmed by a law-firm guide; the government's own publication is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 79,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "FR",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=008b9678-b7fd-40db-a5fa-b1f3c1a0f1ec (no answer: the site is not live; TLS name mismatch)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/france (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "CMS, AI Regulation Scanner: France, section \"AI Guidance, Policies, and Strategic Frameworks\": \"the Government and governmental bodies have published sectoral AI strategies and roadmaps (for example, a national AI & health strategy and public-service guidance on AI use)\".",
+  "reason": "The only source does not name the National Strategy for Artificial Intelligence at all. The instrument is real and well known, but the cited evidence does not support the record: cite the government's own page."
+ },
+ {
+  "id": 80,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "GH",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://citinewsroom.com/2026/02/ghanas-national-ai-strategy-secures-cabinet-approval-sam-george/",
+   "source_publisher": "Citi Newsroom (Ghana), 26 Feb 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=4d3d5315-1fc2-413e-aac1-c88469fac197 (no answer: the site is not live; TLS name mismatch)",
+   "https://moc.gov.gh/2026/04/24/ghana-launches-national-ai-strategy-to-drive-digital-transformation-and-economic-growth/ (no connection)",
+   "https://citinewsroom.com/2026/02/ghanas-national-ai-strategy-secures-cabinet-approval-sam-george/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Minister of Communication, Digital Technology and Innovations, Samuel Nartey George, has announced Cabinet approval of Ghana's National Artificial Intelligence Strategy.\"",
+  "reason": "Cabinet approval confirmed by national news. The ministry page stored as the official address (moc.gov.gh) refused the connection three times today. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 81,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "HU",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/hungary",
+   "source_publisher": "CMS, AI Regulation Scanner: Hungary"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=6a71b528-7d10-472e-b44a-afba08d88bac (no answer: the site is not live; TLS name mismatch)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/hungary (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"On 3 September 2025 the Hungarian government published Hungary's Artificial Intelligence Strategy for the 2025-2030 period.\"",
+  "reason": "Confirmed by a law-firm guide; the government's own publication is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 82,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "ID",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-03 ID is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"; recheck note: [Source audit 24 Nov 2026] NOT-CREDIBLE-SOURCE: The only evidence record (Indonesia, National Strategy for AI 2020-2045) cites https://ai-innovation.id/strategi, which now redirects to a Wix event site (groovyeoindonesia.wixstudio.com/mysite3, title \"AIIS2025\") and answers 404: the domain no longer belongs to the official publisher. Find the official BRIN/government copy (Law & Standards record to be fixed by that audit).",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 83,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "IE",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/publications/national-ai-strategy-refresh-2024/",
+   "source_publisher": "Government of Ireland (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=1f3a4de2-e31a-4553-9ea5-04961faad85c (no answer: the site is not live; TLS name mismatch)",
+   "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/publications/national-ai-strategy-refresh-2024/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"National AI Strategy Refresh 2024 — From: Department of Enterprise, Tourism and Employment — Published on: 6 November 2024 … 'AI – Here for Good' was launched in July 2021.\"",
+  "reason": "Confirmed on the government's own site. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 84,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "IT",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=fa54312b-037d-4d2f-9b7d-73d1ae9936eb (no answer: the site is not live; TLS name mismatch)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/italy (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "CMS, AI Regulation Scanner: Italy, section \"AI Guidance, Policies, and Strategic Frameworks\": lists data-protection guidance and AgID guidelines; no mention of the \"Italian Strategy for Artificial Intelligence 2024-2026\".",
+  "reason": "The only source does not name the strategy. The cited evidence does not support the record: cite AgID's or the Department for Digital Transformation's own publication."
+ },
+ {
+  "id": 85,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "KE",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.data4sdgs.org/sites/default/files/2025-06/Kenya_AI_Strategy_2025_2030.pdf",
+   "source_publisher": "Republic of Kenya, Ministry of Information, Communications and the Digital Economy (copy hosted by the Global Partnership for Sustainable Development Data)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=b525b5c9-7de5-40e3-87c4-1e0feafe561b (no answer: the site is not live; TLS name mismatch)",
+   "https://www.data4sdgs.org/sites/default/files/2025-06/Kenya_AI_Strategy_2025_2030.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Strategy document \"Kenya AI Strategy\" with foreword signed \"H.E. Hon. William Kabogo Gitau, Cabinet Secretary, Ministry of Information, Communications and the Digital Economy\".",
+  "reason": "The strategy document itself was read, on a partner's site; the ministry's own address should be cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 86,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "LU",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "source_publisher": "EU AI Act website (Future of Life Institute), last update 17 June 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=56d11dae-3c66-4663-848f-e7a478429fbf (no answer: the site is not live; TLS name mismatch)",
+   "https://artificialintelligenceact.eu/national-implementation-plans/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Luxembourg published its national AI strategy on 19 May 2025.\"",
+  "reason": "Confirmed by a specialised tracker; the government's own publication is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 87,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "LY",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-of-libya-2025-2030",
+   "source_publisher": "OECD.AI policy dashboard (updated 28 Apr 2026)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=2db3f58c-84bf-405c-9a72-3301d0866dde (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-of-libya-2025-2030 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The National Artificial Intelligence Strategy of Libya 2025–2030 sets a national framework … Status: Active\".",
+  "reason": "Confirmed by an intergovernmental source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 88,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "MN",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=e960735a-4bb0-4f0b-9136-68b30d5b15da (no answer: the site is not live; TLS name mismatch)",
+   "https://cabinet.gov.mn/en/?p=10843 (200)",
+   "https://www.undp.org/mongolia/press-releases/ministry-digital-development-innovation-and-communications-and-undp-partner-advance-mongolias-artificial-intelligence (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "cabinet.gov.mn: \"Draft National Strategy for Big Data and Artificial Intelligence Discussed — Minister … presented the draft National Strategy … to the Cabinet. Ministers were instructed to integrate …\". UNDP, Feb 2025: an initiative \"to accelerate Mongolia's National Artificial Intelligence (AI) Vision and Strategy\".",
+  "reason": "The official source describes a draft discussed in cabinet. Adoption is not shown."
+ },
+ {
+  "id": 89,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "MR",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=695049a5-c325-418b-99e9-95bcd989d0a5 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.mtnima.gov.mr/wp-content/uploads/2024/04/Mauritani-AI-Strategy-Draft-April-2024_.pdf (200)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-of-mauritania-2024-2029 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Ministry file \"Mauritani-AI-Strategy-Draft-April-2024_.pdf\": \"Foreword — Draft by The Ministry of Digital Transformation …\", with a \"Draft Review\" form link. OECD.AI (28 Apr 2026): \"Status: Active\".",
+  "reason": "The official document cited is expressly a draft, while the OECD lists the strategy as active. The two disagree; adoption is not shown by an official source."
+ },
+ {
+  "id": 90,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "NG",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-nais",
+   "source_publisher": "OECD.AI policy dashboard (updated 28 Apr 2026)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=75198007-0183-4376-8468-c418b1f7ad52 (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-nais (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Nigeria's National Artificial Intelligence Strategy (NAIS), published in September 2025 … Status: Active\".",
+  "reason": "Confirmed by an intergovernmental source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 91,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "NO",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-03 NO is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 92,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "PH",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://conventuslaw.com/report/quicklook-at-ai-philippines-seeks-to-find-firm-footing-in-ai-regulation/",
+   "source_publisher": "Conventus Law"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=29c0d726-6e6a-4e40-93fa-c386171dac0c (no answer: the site is not live; TLS name mismatch)",
+   "https://conventuslaw.com/report/quicklook-at-ai-philippines-seeks-to-find-firm-footing-in-ai-regulation/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The Department of Trade and Industry has also proposed a National AI Strategy Roadmap (NAISR) … An updated version, NAISR 2.0, was launched in 2024.\"",
+  "reason": "Launch confirmed by a legal publisher; the Department of Trade and Industry's own page is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 93,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "PS",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.trade.gov/market-intelligence/west-bank-palestinian-national-strategy-artificial-intelligence",
+   "source_publisher": "U.S. International Trade Administration (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=4a9489c3-d147-4207-8b6f-14dad205923d (no answer: the site is not live; TLS name mismatch)",
+   "https://www.trade.gov/market-intelligence/west-bank-palestinian-national-strategy-artificial-intelligence (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"As a result, a National Artificial Intelligence Strategy was launched in 2023.\"",
+  "reason": "Confirmed by an official (foreign-government) source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 94,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "QA",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-03 QA is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 95,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "RO",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/romania",
+   "source_publisher": "CMS, AI Regulation Scanner: Romania"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=5d7f7837-422d-4d9e-b292-07c70744f582 (no answer: the site is not live; TLS name mismatch)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/romania (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The Romanian Government approved the National Strategy in the field of Artificial Intelligence for the period 2024-2027.\"",
+  "reason": "Confirmed by a law-firm guide; the government decision is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 96,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "RS",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/serbia",
+   "source_publisher": "CMS, AI Regulation Scanner: Serbia"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=8a49135c-f4ba-4d02-b31b-4b7b0d29e213 (no answer: the site is not live; TLS name mismatch)",
+   "https://www.srbija.gov.rs/tekst/en/151323/strategy-for-the-development-of-artificial-intelligence-in-the-republic-of-serbia-for-the-period-2020-2025.php (200)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/serbia (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Strategies for the Development of Artificial Intelligence in the Republic of Serbia for the period 2020-2025 and 2025-2030: The primary policy document\".",
+  "reason": "Confirmed by a law-firm guide. The government page stored as the official address is the earlier 2020-2025 strategy; replace it with the page of the 2025-2030 strategy. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 97,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "RU",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [],
+  "date_checked": "2026-11-24",
+  "evidence": "Observation GOV-LEG-03 RU is in state \"withdrawn\"; decision note: \"The platform's published data no longer gives this value.\"",
+  "reason": "Already withdrawn by the platform: the Law & Standards record it rested on is no longer published (it was sent back after the source audit). There is nothing to publish; its sources were not re-opened in this check."
+ },
+ {
+  "id": 98,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "SA",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=f060922b-faa5-4c2d-a5b0-0613c7f73e87 (no answer: the site is not live; TLS name mismatch)",
+   "https://cms.law/en/int/expert-guides/ai-regulation-scanner/kingdom-of-saudi-arabia (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "CMS, AI Regulation Scanner: Kingdom of Saudi Arabia: lists SDAIA guidelines (Generative AI Guideline for Public, for Government, …); no mention of the \"National Strategy for Data and AI\".",
+  "reason": "The only source does not name the strategy. The cited evidence does not support the record: cite SDAIA's own publication."
+ },
+ {
+  "id": 99,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "SG",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://file.go.gov.sg/nais2023.pdf",
+   "source_publisher": "Government of Singapore (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=887def0c-a1cc-4d9e-b5e3-527db7f9bb8b (no answer: the site is not live; TLS name mismatch)",
+   "https://www.smartnation.gov.sg/nais/ (404)",
+   "https://file.go.gov.sg/nais2023.pdf (200)",
+   "https://www.smartnation.gov.sg/initiatives/national-ai-strategy/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "NAIS 2.0 document, contents: \"National AI Strategy 2.0 — Our Vision and Goals\". smartnation.gov.sg: \"In May 2026, we released an Update to NAIS … since NAIS 2.0\".",
+  "reason": "Confirmed in the official document. The address first stored (smartnation.gov.sg/nais/) answers 404; the working addresses are those above. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 100,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "SN",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://oecd.ai/en/dashboards/policy-initiatives/senegal-national-artificial-intelligence-strategy-and-road-map",
+   "source_publisher": "OECD.AI policy dashboard (updated 28 Apr 2026)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=86db1e05-e5d3-44ed-9538-6f72e7d406e9 (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/senegal-national-artificial-intelligence-strategy-and-road-map (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Senegal's National AI Strategy and Road Map, published in 2023 … Status: Active\".",
+  "reason": "Confirmed by an intergovernmental source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 101,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "TH",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://ai.in.th/en/about-ai-thailand/",
+   "source_publisher": "AI Thailand (national programme site)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=6b09b101-7308-4b71-80ae-098d08ae18ac (no answer: the site is not live; TLS name mismatch)",
+   "https://ai.in.th/en/about-ai-thailand/ (200)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/thailand-national-ai-strategy-and-action-plan-2022-2027-1728 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Thailand national AI strategy and action plan (2022 – 2027) has been approved from the Prime Minister's Cabinet Office on July 26, 2022.\"",
+  "reason": "Confirmed by the national programme's site and by OECD.AI (entry by the national contact point). Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 102,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "TJ",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://eng.khovar.tj/?p=72218",
+   "source_publisher": "Khovar, National Information Agency of Tajikistan, 28 Apr 2026"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=5b0ee683-0cfa-4782-b4d9-84e77b7bb1ef (no answer: the site is not live; TLS name mismatch)",
+   "https://eng.khovar.tj/?p=72218 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Tajikistan Adopts AI Development Strategy Through 2040\".",
+  "reason": "Adoption confirmed by the state news agency; the government resolution is not cited. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 103,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "UY",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.cidob.org/publicaciones/raices-regionales-contribuciones-globales-voz-america-latina-ia",
+   "source_publisher": "CIDOB (Barcelona Centre for International Affairs)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=0fb28831-85bd-4839-a770-cfc0aec4e57c (no answer: the site is not live; TLS name mismatch)",
+   "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/ (200)",
+   "https://www.cidob.org/publicaciones/raices-regionales-contribuciones-globales-voz-america-latina-ia (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"los tres países [Chile, Brasil y Uruguay] han consolidado estrategias en la materia que se han actualizado para reflejar nuevos desarrollos\".",
+  "reason": "Supported only in general terms: the source says Uruguay has an AI strategy but does not name the 2024-2030 document, and the address stored as official is the agency's home page. Add AGESIC's page of the strategy. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 104,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "UZ",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://www.strategeast.org/all_reports/AI-Central-Eurasia-Report-2025.pdf",
+   "source_publisher": "StrategEast, AI in Central Eurasia Report 2025"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=e85cb90e-5d66-4fa9-a48c-e5a8703937df (no answer: the site is not live; TLS name mismatch)",
+   "https://www.strategeast.org/all_reports/AI-Central-Eurasia-Report-2025.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Interview passage in the report (two-column page, read as text): \"Presidential Decree on the strategy for the development … of artificial intelligence technologies until 2030\".",
+  "reason": "Supported by a quoted statement in a think-tank report; the presidential resolution itself (lex.uz) is not cited and should be added. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 105,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "VN",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://en.baochinhphu.vn/national-strategy-on-rd-and-application-of-artificial-intelligence-11140663.htm",
+   "source_publisher": "Government of Viet Nam, Online Newspaper of the Government (official)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=b86bfe1d-ff5a-4678-ac5c-d94bd9382630 (no answer: the site is not live; TLS name mismatch)",
+   "https://en.baochinhphu.vn/national-strategy-on-rd-and-application-of-artificial-intelligence-11140663.htm (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The following is the Prime Minister's Decision issuing the National Strategy on research, development and application of artificial intelligence (AI) until 2030. March 17, 2021\".",
+  "reason": "Confirmed on the government's own news site, with the decision text. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 106,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "ZM",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-of-zambia-2025-2027",
+   "source_publisher": "OECD.AI policy dashboard (updated 28 Apr 2026)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=c2113df0-8493-477e-8b12-95d2bf1be6a1 (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-of-zambia-2025-2027 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"The National Artificial Intelligence Strategy of Zambia 2024–2026, led by the Ministry of Technology and Science … Status: Active\".",
+  "reason": "Confirmed by an intergovernmental source (its page gives the period as 2024–2026 while its address says 2025-2027; the record should state the period from the official document). Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 107,
+  "indicator_id": "GOV-LEG-03",
+  "jurisdiction": "ZW",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "source_url": "https://oecd.ai/en/dashboards/policy-initiatives/zimbabwe-national-artificial-intelligence-strategy-2026-2030",
+   "source_publisher": "OECD.AI policy dashboard (updated 28 Apr 2026)"
+  },
+  "checked_urls": [
+   "https://aipolicy.ai/intelligence-hub/record/?id=f106026a-502f-48d0-b544-204355da3419 (no answer: the site is not live; TLS name mismatch)",
+   "https://oecd.ai/en/dashboards/policy-initiatives/zimbabwe-national-artificial-intelligence-strategy-2026-2030 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "\"Zimbabwe's National Artificial Intelligence Strategy 2026–2030 is led by the Ministry of Information Communication Technology, Postal and Courier Services … Status: Active\".",
+  "reason": "Confirmed by an intergovernmental source. Fix needed in every case: the stored source address is our own record page on aipolicy.ai, which does not answer today; cite the source that was actually read."
+ },
+ {
+  "id": 108,
+  "indicator_id": "GOV-REG-01",
+  "jurisdiction": "CA",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://search.open.canada.ca/opendata/?search_text=%22Algorithmic+Impact+Assessment%22 (200)",
+   "https://open.canada.ca/data/en/dataset/fcbc0200-79ba-4fa4-94a6-00e32facea6b (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "open.canada.ca: \"Government of Canada AI Register (Minimum Viable Product)\" (Treasury Board of Canada Secretariat); search.open.canada.ca \"Algorithmic Impact Assessment\": \"Found 42 records\".",
+  "reason": "A national register run by a public body exists and is public. Note: the stored source address is the search of impact assessments; the AI Register dataset is the better first source."
+ },
+ {
+  "id": 109,
+  "indicator_id": "GOV-REG-01",
+  "jurisdiction": "CH",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.bk.admin.ch/de/projekte (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "bk.admin.ch: \"Die Anlaufstelle führt eine Liste von KI-Projekten in der Bundesverwaltung.\"",
+  "reason": "An official national list kept by the Federal Chancellery exists and is public."
+ },
+ {
+  "id": 110,
+  "indicator_id": "GOV-REG-01",
+  "jurisdiction": "EE",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.kratid.ee/kasutuslood-kratid (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "kratid.ee: \"Kasutuslugude leht annab lühiülevaate läbiviidud kratiprojektidest\" (public-sector AI use cases).",
+  "reason": "An official national list of public-sector AI use cases exists and is public."
+ },
+ {
+  "id": 111,
+  "indicator_id": "GOV-REG-01",
+  "jurisdiction": "GB",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.gov.uk/algorithmic-transparency-records (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "GOV.UK: \"Find out how algorithmic tools are used in public organisations … 157 records\".",
+  "reason": "Official national register confirmed."
+ },
+ {
+  "id": 112,
+  "indicator_id": "GOV-REG-01",
+  "jurisdiction": "NL",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "algoritmes.overheid.nl: \"Het Algoritmeregister van de Nederlandse overheid — Vind een van de 1677 algoritmes\".",
+  "reason": "Official national register confirmed."
+ },
+ {
+  "id": 113,
+  "indicator_id": "GOV-REG-01",
+  "jurisdiction": "NZ",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.justice.govt.nz/justice-sector-policy/key-initiatives/cross-government/the-algorithm-charter/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "justice.govt.nz, \"The Algorithm Charter\": the Ministry of Justice describes its own algorithms (for example \"Task Generator algorithm … Why do we use the Task Generator algorithm?\").",
+  "reason": "The page is one ministry's account of its own algorithms under the Algorithm Charter, not a register at national level listing systems used by public bodies. Meaning does not match the indicator."
+ },
+ {
+  "id": 114,
+  "indicator_id": "GOV-REG-01",
+  "jurisdiction": "US",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory (403)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "OMB repository README: \"This 2025 Federal Agency Artificial Intelligence (AI) Use Case Inventory repository consolidates AI use case inventories from across U.S. Federal agencies\"; the CSV holds 3,611 use cases today.",
+  "reason": "Official national inventory confirmed. The github.com page itself returned 403 to this session (a session restriction); the repository's files were read from the raw address."
+ },
+ {
+  "id": 115,
+  "indicator_id": "GOV-REG-01",
+  "jurisdiction": "UY",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/casos-de-uso-inteligencia-artificial (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "gub.uy (AGESIC): \"Casos de uso de inteligencia artificial (IA) en el Estado — Listado de iniciativas de aplicación de IA en organismos públicos.\"",
+  "reason": "Official national list confirmed."
+ },
+ {
+  "id": 116,
+  "indicator_id": "GOV-REG-02",
+  "jurisdiction": "CA",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://data.ontario.ca/dataset/artificial-intelligence-ai-use-cases-in-the-ontario-public-service (200)",
+   "https://www.donneesquebec.ca/recherche/dataset/portrait-public-des-utilisations-de-l-ia-dans-l-administration-publique-quebecoise (200)",
+   "https://www.toronto.ca/city-government/accountability-operations-customer-service/ai-register/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "data.ontario.ca: \"Artificial Intelligence (AI) use cases in the Ontario Public Service\"; donneesquebec.ca: \"Portrait public des utilisations de l'IA dans l'administration publique québécoise\"; toronto.ca: \"Artificial Intelligence (AI) Register – City of Toronto\".",
+  "reason": "Three sub-national registers confirmed on official sites."
+ },
+ {
+  "id": 117,
+  "indicator_id": "GOV-REG-02",
+  "jurisdiction": "ES",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://analisi.transparenciacatalunya.cat/d/2auv-ctwd (200)",
+   "https://www.euskadi.eus/catalogo-algoritmos-ia/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "analisi.transparenciacatalunya.cat: \"Registre de sistemes d'intel·ligència artificial i altres algorismes de l'Administració de la Generalitat\" (35 rows); euskadi.eus: \"Catálogo de algoritmos y sistemas de Inteligencia Artifical - Gobierno Vasco\" (spelling as on the page).",
+  "reason": "Two regional registers confirmed on official sites."
+ },
+ {
+  "id": 118,
+  "indicator_id": "GOV-REG-02",
+  "jurisdiction": "FI",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.hel.fi/en/decision-making/information-on-helsinki/design-and-digitalisation/digital-helsinki/ai-in-the-city-of-helsinkis-services/ai-register (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "hel.fi: \"AI Register | City of Helsinki\".",
+  "reason": "City register confirmed."
+ },
+ {
+  "id": 119,
+  "indicator_id": "GOV-REG-02",
+  "jurisdiction": "FR",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_refs": "remove \"fr-paris\" until its address can be opened"
+  },
+  "checked_urls": [
+   "https://www.data.gouv.fr/datasets/algorithmes-mis-en-oeuvre-par-la-ville-dantibes (200)",
+   "https://www.data.gouv.fr/datasets/inventaire-des-principaux-algorithmes-de-la-region-ile-de-france (200)",
+   "https://www.data.gouv.fr/datasets/registre-des-algorithmes-de-la-communaute-d-agglomeration-de-l (200)",
+   "https://www.data.gouv.fr/datasets/registre-des-algorithmes-de-la-ville-de-la-rochelle (200)",
+   "https://www.data.gouv.fr/datasets/algorithmes-de-nantes-metropole (200)",
+   "https://www.data.gouv.fr/datasets/algorithmes-de-la-ville-de-paris (no connection)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "data.gouv.fr datasets open for Antibes, Région Île-de-France, Communauté d'agglomération de La Rochelle, Ville de La Rochelle and Nantes Métropole. The Paris dataset address refused the connection three times.",
+  "reason": "Value supported by five registers. The sixth (Ville de Paris) was unreachable today and should not be listed as evidence until it opens."
+ },
+ {
+  "id": 120,
+  "indicator_id": "GOV-REG-02",
+  "jurisdiction": "GB",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://scottishairegister.com/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "scottishairegister.com: \"Scottish Government — Scottish AI Register … Showing 1 to 6 of 34 systems\".",
+  "reason": "Register confirmed; the site names the Scottish Government."
+ },
+ {
+  "id": 121,
+  "indicator_id": "GOV-REG-02",
+  "jurisdiction": "US",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.cdt.ca.gov/resources/reports-to-the-state-legislature/ (200)",
+   "https://data.ct.gov/d/8kut-uzcx (200)",
+   "https://ai.maryland.gov/ai-inventory (200)",
+   "https://data.ny.gov/d/fgvt-qr4i (200)",
+   "https://data.cityofnewyork.us/City-Government/Algorithmic-Tools-Compliance-Report/jaw4-yuem (200)",
+   "https://data.sf.gov/d/9tj4-z32q (200)",
+   "https://digitalservices.vermont.gov/ai (200)",
+   "https://watech.wa.gov/sites/default/files/2023-12/ADS%20Inventory%20Dec%202023%20Final.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "All eight addresses open: California CDT (\"2026 High-Risk ADS Report for Program Year 2025\"), Connecticut, Maryland (\"AI Inventory | Maryland AI\"), New York State (19 rows), New York City, San Francisco (52 rows), Vermont (\"Inventory of Automated Decision Systems\"), Washington (\"Automated Decision Systems Inventory December 2023\").",
+  "reason": "Sub-national registers confirmed on official sites."
+ },
+ {
+  "id": 122,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "CA",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://search.open.canada.ca/opendata/?search_text=%22Algorithmic+Impact+Assessment%22 (200)",
+   "https://open.canada.ca/data/en/dataset/fcbc0200-79ba-4fa4-94a6-00e32facea6b (200)",
+   "https://data.ontario.ca/dataset/artificial-intelligence-ai-use-cases-in-the-ontario-public-service (200)",
+   "https://www.donneesquebec.ca/recherche/dataset/portrait-public-des-utilisations-de-l-ia-dans-l-administration-publique-quebecoise (200)",
+   "https://www.toronto.ca/city-government/accountability-operations-customer-service/ai-register/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Open Government search today: \"Found 42 records\" (39 held). The other four registers open, but their entries were not re-counted in this check.",
+  "reason": "The count (889) could not be confirmed against the live registers; one part already differs."
+ },
+ {
+  "id": 123,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "CH",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.bk.admin.ch/de/projekte (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "bk.admin.ch opens and describes the list; the list itself is not in the page text read here.",
+  "reason": "The count (116) could not be re-counted from the live source in this check."
+ },
+ {
+  "id": 124,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "EE",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.kratid.ee/kasutuslood-kratid (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "kratid.ee opens; the page text read here shows 12 use cases (the rest load on demand).",
+  "reason": "The count (131) could not be re-counted from the live source in this check."
+ },
+ {
+  "id": 125,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "ES",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://analisi.transparenciacatalunya.cat/d/2auv-ctwd (200)",
+   "https://www.euskadi.eus/catalogo-algoritmos-ia/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Catalonia: 35 rows today (35 held). Basque catalogue file today: Ids 1 to 18, that is 18 systems (17 held); the dataset says it was last updated on 10 June 2026, before our retrieval.",
+  "reason": "The count (52) does not match the sources today (53), and the difference is not explained by a later update of the register. Re-ingest the Basque catalogue first."
+ },
+ {
+  "id": 126,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "FI",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.hel.fi/en/decision-making/information-on-helsinki/design-and-digitalisation/digital-helsinki/ai-in-the-city-of-helsinkis-services/ai-register (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "hel.fi register page opens; its entries were not re-counted.",
+  "reason": "The count (15) could not be re-counted from the live source in this check."
+ },
+ {
+  "id": 127,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "FR",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.data.gouv.fr/datasets/algorithmes-mis-en-oeuvre-par-la-ville-dantibes (200)",
+   "https://www.data.gouv.fr/datasets/inventaire-des-principaux-algorithmes-de-la-region-ile-de-france (200)",
+   "https://www.data.gouv.fr/datasets/registre-des-algorithmes-de-la-communaute-d-agglomeration-de-l (200)",
+   "https://www.data.gouv.fr/datasets/registre-des-algorithmes-de-la-ville-de-la-rochelle (200)",
+   "https://www.data.gouv.fr/datasets/algorithmes-de-nantes-metropole (200)",
+   "https://www.data.gouv.fr/datasets/algorithmes-de-la-ville-de-paris (no connection)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Five of six data.gouv.fr datasets open; the Paris dataset refused the connection; entries were not re-counted.",
+  "reason": "One source unreachable and the count (40) not re-counted."
+ },
+ {
+  "id": 128,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "GB",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "as_of": "2026-11-17"
+  },
+  "checked_urls": [
+   "https://scottishairegister.com/ (200)",
+   "https://www.gov.uk/algorithmic-transparency-records (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "GOV.UK today: \"157 records\" (155 held); Scottish AI Register today: \"34 systems\" (34 held).",
+  "reason": "The number (189) is what we held on 17 Nov; the registers show 191 today. Correct only with the retrieval date as its \"as of\" date."
+ },
+ {
+  "id": 129,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "NL",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "as_of": "2026-11-17"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "The register's home page says today: \"Vind een van de 1677 algoritmes\". Our snapshot of 17 Nov 2026 holds 1,662 entries.",
+  "reason": "The number is what we held on 17 Nov, not what the register shows today (1,677). It is correct only with the retrieval date as its \"as of\" date."
+ },
+ {
+  "id": 130,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "NZ",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.justice.govt.nz/justice-sector-policy/key-initiatives/cross-government/the-algorithm-charter/ (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "justice.govt.nz, \"The Algorithm Charter\": one ministry's account of its own algorithms.",
+  "reason": "Not an official register in the indicator's sense (see observation 113), so a count of \"register entries\" does not apply."
+ },
+ {
+  "id": 131,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "US",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.cdt.ca.gov/resources/reports-to-the-state-legislature/ (200)",
+   "https://data.ct.gov/d/8kut-uzcx (200)",
+   "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory (403)",
+   "https://ai.maryland.gov/ai-inventory (200)",
+   "https://data.ny.gov/d/fgvt-qr4i (200)",
+   "https://data.cityofnewyork.us/City-Government/Algorithmic-Tools-Compliance-Report/jaw4-yuem (200)",
+   "https://data.sf.gov/d/9tj4-z32q (200)",
+   "https://digitalservices.vermont.gov/ai (200)",
+   "https://watech.wa.gov/sites/default/files/2023-12/ADS%20Inventory%20Dec%202023%20Final.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Federal CSV today: 3,611 use cases (3,609 held); San Francisco 52 (52 held); New York State 19 (19 held). Connecticut shows 57 rows and New York City 218 rows against 28 and 86 held (we keep one reporting period). Maryland, Vermont, Washington and California were not re-counted.",
+  "reason": "The total (4,089) could not be confirmed against the live registers; it mixes nine registers with different units and reporting periods."
+ },
+ {
+  "id": 132,
+  "indicator_id": "GOV-REG-03",
+  "jurisdiction": "UY",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/casos-de-uso-inteligencia-artificial (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "gub.uy page opens and describes the list; the entries were not re-counted.",
+  "reason": "The count (35) could not be re-counted from the live source in this check."
+ }
+]

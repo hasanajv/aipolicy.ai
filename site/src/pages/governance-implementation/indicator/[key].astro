@@ -1,0 +1,19 @@
+---
+// One AI Governance Implementation indicator as a static page (WP-5), from GET /v1/seo/records/governance-indicators (the
+// public indicator endpoint's own answer). Same frame and island as indicator/?id=; the page title is the one the island
+// already sets; h1, lede and description stay the template's. Indexed only when the API's eligibility rule says so.
+import Shell from '../../../components/observatory/GovernanceShell.astro';
+import Page from '../../../components/observatory/GovernanceIndicator.jsx';
+import CorrectionRoute from '../../../components/CorrectionRoute.astro';
+import T from '../../../content/governance-implementation.json';
+import { recordPaths, recordSeo, indicatorDescription } from '../../../lib/seo/pages.js';
+
+export async function getStaticPaths() { return recordPaths('governance-indicators'); }
+const { item } = Astro.props;
+const seo = recordSeo('governance-indicator', item, Astro.url.pathname, 'observatories');
+---
+<Shell title={T.indicator.title} lede={T.indicator.lede} pageTitle={`${item.record.indicator.name} — ${T.common.titleSuffix}`} description={indicatorDescription(item.record.indicator) || T.indicator.description} section="indicator"
+  robots={seo.robots} jsonLd={seo.jsonLd} sitemapGroup={seo.sitemapGroup} lastmod={seo.lastmod}>
+  <div data-seo-content><Page client:load id={item.id} initial={item.record} /></div>
+  <CorrectionRoute dataset="governance-implementation" id={item.id} />
+</Shell>

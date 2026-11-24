@@ -3,7 +3,10 @@
 import Shell from '../../components/observatory/GovernanceShell.astro';
 import Page from '../../components/observatory/GovernanceHome.jsx';
 import T from '../../content/governance-implementation.json';
+import { datasetNode } from '../../lib/seo/pages.js';
+// Dataset JSON-LD (WP-4): name, licence, citation and date of the data from /v1/datasets; the description is the lede shown here.
+const datasetLd = await datasetNode('governance-implementation', Astro.url.pathname, T.home.lede);
 ---
-<Shell title={T.home.title} lede={T.home.lede} pageTitle={T.home.pageTitle} description={T.home.description}>
+<Shell title={T.home.title} lede={T.home.lede} pageTitle={T.home.pageTitle} description={T.home.description} jsonLd={[datasetLd]}>
   <Page client:load />
 </Shell>

@@ -1,8 +1,8 @@
-// The Intelligence Hub's front door (/intelligence-hub/ and the app's AI Hub tab): the Hub's seven databases as large
+// The Intelligence Hub's front door (/intelligence-hub/ and the app's AI Hub tab): the Hub's six databases as large
 // panels, each a single link, in two headed groups (owner's database placement of 24 Nov 2026, finishing package item 1;
 // the list is content/arms/databases.json `hub`): "Laws and enforcement" (the Global AI Law & Standards Database, the AI
 // Enforcement & Litigation Tracker, the Standards Implementation Tracker) and "Public-sector AI" (the Global Algorithm
-// Register, the AI Impact Assessment Registry, the AI Procurement & Vendor Database, the AI Governance Implementation
+// Register, the AI Impact Assessment Registry, the AI Governance Implementation
 // Observatory); then the note that the Hub is a living database, with the links to the coverage view, to profiles and
 // comparisons and to the research assistant ("Ask aipolicy", in build). The two original panels (Law & Standards,
 // Register) read their figures from their own APIs (/v1/intel/stats and /v1/algorithms/dashboard); the observatories

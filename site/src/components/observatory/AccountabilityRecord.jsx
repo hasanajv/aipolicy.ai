@@ -4,15 +4,15 @@
 // sections, each with its own source; the items as the sources state them (or "not stated"); sources, related records
 // (confirmed only), changes. Always with the standing note: not legal advice; the official body is the place to ask.
 import T from '../../content/accountability.json';
-import { useApi, safeUrl } from './lib.js';
+import { useApi, pageParam, safeUrl } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
 const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
 const KEYS = ['eligibility', 'procedure', 'time_limits', 'costs', 'human_review', 'appeal', 'remedies', 'languages', 'accessibility'];
-export default function AccountabilityRecord() {
-  const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null;
-  const { data: r, error } = useApi(id ? `/v1/accountability/records/${encodeURIComponent(id)}` : null);
+export default function AccountabilityRecord({ id: given, initial } = {}) {
+  const id = pageParam(given, 'id');
+  const { data: r, error } = useApi(id ? `/v1/accountability/records/${encodeURIComponent(id)}` : null, initial);
   if (!id || error) return <p>{C.offline}</p>;
   if (!r) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;

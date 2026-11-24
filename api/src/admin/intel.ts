@@ -21,7 +21,7 @@ const uuid = /^[0-9a-f-]{36}$/;
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
 const PAGE = 50;
 const page = (v?: string) => Math.max(1, Math.min(1000, Number(v) || 1));
-const errOut = (c: any, e: any) => c.json({ error: e.code ?? 'failed', message: e.message }, e.code === 'not_found' ? 404 : e.code === 'decided' ? 409 : 400);
+const errOut = (c: any, e: any) => c.json({ error: e.code ?? 'failed', message: e.message }, e.code === 'not_found' ? 404 : e.code === 'decided' || e.code === 'monthly_approval_required' ? 409 : 400);
 const PROMPTS = ['intel-extractor', 'intel-assistant', 'intel-briefing'];
 
 export function intelAdmin(deps: Deps) {

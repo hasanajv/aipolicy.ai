@@ -19,7 +19,10 @@ Tests: `api/test/monthly-update.test.ts` (both engines).
 - The update reads the official sources of **all eleven datasets** and then runs, in order, document change detection,
   the verification re-checks, deduplication, the relationship rules, the data-quality report, coverage, the search,
   version and review reconciliations and the dataset snapshots. The list of steps is shown before you start.
-- **Nothing is published.** Everything new or changed waits in the review list of its dataset for a person. The
+- **You approve each database.** When an update has finished, the run page lists the databases one by one with what the
+  update brought in. Nothing from the update can be published until you press **Approve** for that database; you can
+  approve one and leave the others, or **Decline** (§4c).
+- **Nothing is published by the update itself.** Everything new or changed waits in the review list of its dataset. The
   Algorithm Register is **compared only**: its changes would become public with a refresh, so the update lists them
   and you apply the refresh yourself (Settings → Databases: updates → Global Algorithm Register → Run now).
 - **AI stays paused.** The three AI steps are listed as "waiting for the AI switch" and do not run.
@@ -142,6 +145,37 @@ no draft. An open monthly draft is extended instead of creating a second one; an
 touched (the reason is shown). The owner sees the outcome in Newsletter → "Drafts after monthly updates" and on the
 edition ("Drafted automatically after monthly update #N"), and can press "Draft again". No hook was added to
 `jobs/monthly-update*.ts`.
+
+## 4c. The owner's approval per database (migration 258, 24 Nov 2026)
+
+Owner, 24 Nov 2026: "once monthly updates come, I should be able to approve the new changes for each database"
+(`docs/architecture/DECISIONS.md`). Before this, a run's items waited in the review lists and any editor could publish them
+one by one; nothing let the owner approve one database's changes as a whole. Now:
+
+- **The gate.** An item a run brought in (created while the run was open, the same window the report counts) cannot be
+  published until the owner has approved its database for that run. The check sits inside the publication functions
+  themselves (`api/src/modules/publishing/monthly-gate.ts`, called by `observatory/store.ts` `publishRecord` and
+  `publishByOwnerDecision`, Governance `decideObservation` and `confirmObservationByOwnerDecision`, Law & Standards
+  `intel/records.ts` `applyProposal`), so no screen, batch or automatic rule can go round it; the refusal names the run
+  (`monthly_approval_required`, HTTP 409). Gated databases: Law & Standards, the five observatories (and Procurement if it
+  returns) and the Governance Implementation Observatory.
+- **Approve** (Settings → Monthly update → the run → "Your approval, database by database"; `POST
+  /admin/api/monthly-update/runs/:id/approvals/:dataset` `{ decision: 'approve', note }`). Super Administrator only, after
+  the run has finished. The decision is stored first (`mu_dataset_approvals`: run, database, decision, person, role, note,
+  time, outcome), then the run's items of that database go through the **normal publication path as the owner's own
+  approval**: observatory records are sent to review and published by `publishRecord` (the server checklist still blocks;
+  its warnings count as acknowledged by the approval), Governance proposals are confirmed by `decideObservation`. Items
+  the checklist refuses, and items held by a source check, stay in review and are listed with the reason. Law & Standards:
+  approving releases the gate; each proposal is still decided in Verify (the brief's mandatory per-item review of legal
+  instruments).
+- **Decline** publishes nothing; the items stay in review and stay unpublishable for that run. A declined database can be
+  approved later; an approval is final.
+- **Not gated**, listed for information: the Incident Map (intake candidates become cases only through a person), the
+  Algorithm Register (its refresh is applied by hand in Databases: updates) and the Bias Registry (collects nothing).
+- Every decision is in the activity log. Code: `api/src/jobs/monthly-update-approve.ts`, `api/src/admin/monthly-update.ts`,
+  `admin/src/pages/core/MonthlyUpdate.jsx` (and the demo backend). Tests: `api/test/publication-holds-approvals.test.ts`
+  (a run's item refused before the approval, only the owner decides, another database's approval does not release it,
+  decline keeps it in review, approve publishes it as the owner's approval; a Governance proposal of a run is gated too).
 
 ## 5. The switch "Run collectors only through the monthly update"
 

@@ -61,7 +61,7 @@ export const AVAILABILITY: VocabMap = {
   not_stated: { label: 'Availability not stated', definition: 'The sources do not say whether the document is available.' },
 };
 export const LEVEL_BASIS: VocabMap = {
-  checked_in_document: { label: 'As stated in the document (checked by a person)' },
+  checked_in_document: { label: 'As stated in the document (checked in the document)', definition: 'Compared word for word with the document: by a person, or by the independent source check of 24 Nov 2026 (records published by the owner\u2019s decision).' },
   register_extract: { label: 'Copied from the Algorithm Register’s extraction (not yet checked)', definition: 'The Algorithm Register read the level from the document by a written rule. A person checks it in the document before publication.' },
 };
 export const CONTENT: VocabMap = {
@@ -209,8 +209,8 @@ export const IMPACT_ASSESSMENTS = defineObservatory({
       { id: 'level_not_inferred', text: 'A risk or impact level is shown only as the document states it, with the document as its source. It is never computed from questionnaire answers or inferred from other facts.' },
       { id: 'planned_not_completed', text: 'A planned or required assessment is not a completed one. An assessment is shown as completed only where a source cited on the record states it; an assessment date, a level and a conclusion are shown only for completed assessments.' },
       { id: 'contents', text: 'Risks assessed, affected groups, consultation, mitigation, human oversight and monitoring are quoted as the document states them, with their source, or marked "not stated in the document". They are never inferred. "Not stated" describes the document, not what the organisation did.' },
-      { id: 'links', text: 'Links to systems in the Algorithm Register and to procurement records are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them.' },
-      { id: 'selection', text: 'Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — selected by written rules, without AI. Every candidate is checked by a person before it is published; nothing is published automatically.' },
+      { id: 'links', text: 'Links to systems in the Algorithm Register are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them.' },
+      { id: 'selection', text: 'Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically.' },
     ],
     limitations: ['It is not a complete list of AI impact assessments. Most assessments are not published; many registers only say that one exists.',
       'A country or organisation with more records is not necessarily one that assesses more: it may publish more of its assessments, or publish them in the places we read.',

@@ -19,13 +19,15 @@ export async function post(path, body) {
 export const apiUrl = (path) => `${API_BASE}/v1/intel${path}`;
 
 /** Load a path (null = skip). Returns { data, error, loading }. */
-export function useApi(path) {
-  const [s, set] = useState({ data: null, error: null, loading: !!path });
+/** `initial`: the same answer taken at build time (static record and country pages, WP-5): rendered at once (and in the
+ *  HTML), then refreshed quietly; a failed refresh keeps what is shown. Without it: fetched in the browser as before. */
+export function useApi(path, initial = null) {
+  const [s, set] = useState(initial ? { data: initial, error: null, loading: false } : { data: null, error: null, loading: !!path });
   useEffect(() => {
-    if (!path || !apiEnabled) { set({ data: null, error: apiEnabled ? null : 'offline', loading: false }); return; }
+    if (!path || !apiEnabled) { if (!initial) set({ data: null, error: apiEnabled ? null : 'offline', loading: false }); return; }
     let live = true;
-    set((x) => ({ ...x, loading: true, error: null }));
-    get(path).then((data) => live && set({ data, error: null, loading: false })).catch((e) => live && set({ data: null, error: e.status ?? 'error', loading: false }));
+    if (!initial) set((x) => ({ ...x, loading: true, error: null }));
+    get(path).then((data) => live && set({ data, error: null, loading: false })).catch((e) => live && !initial && set({ data: null, error: e.status ?? 'error', loading: false }));
     return () => { live = false; };
   }, [path]);
   return s;
@@ -33,12 +35,13 @@ export function useApi(path) {
 
 let metaPromise = null;
 /** Labels for kinds, subtypes, statuses, sectors, themes, groups … (one request per page). */
-export function useMeta() {
-  const [m, set] = useState(null);
+/** `initial`: /v1/intel/meta taken at build time (static pages): labels are right in the HTML too. */
+export function useMeta(initial = null) {
+  const [m, set] = useState(initial);
   useEffect(() => {
     if (!apiEnabled) return;
     metaPromise ??= get('/meta').catch(() => null);
-    metaPromise.then(set);
+    metaPromise.then((x) => { if (x || !initial) set(x); });
   }, []);
   return m;
 }

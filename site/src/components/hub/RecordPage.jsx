@@ -142,16 +142,18 @@ function CopyButton({ text, label, done, cls = 'hd-btn hd-btn--line' }) {
   return <button type="button" class={cls} onClick={copy}><span aria-live="polite">{ok ? done : label}</span></button>;
 }
 
-export default function RecordPage() {
-  const [id, setId] = useState(null);
-  useEffect(() => { setId(new URLSearchParams(location.search).get('id')); }, []);
-  const s = useApi(id && /^[0-9a-f-]{36}$/.test(id) ? `/records/${id}` : null);
-  const meta = useMeta();
+export default function RecordPage({ id: given = null, initial = null, initialMeta = null } = {}) {
+  // A static record page (WP-5) gives the id and the record taken at build time; the query template reads ?id=.
+  const [id, setId] = useState(given);
+  useEffect(() => { if (!given) setId(new URLSearchParams(location.search).get('id')); }, []);
+  const s = useApi(id && /^[0-9a-f-]{36}$/.test(id) ? `/records/${id}` : null, initial);
+  const meta = useMeta(initialMeta);
   const { w, toggle } = useWatch();
   const kind = s.data?.record?.kind;
   useEffect(() => {
     const r = s.data?.record; if (!r) return;
-    document.title = `${r.title} — aipolicy Intelligence Hub`;
+    // Tab title (SEO approval pack S33): the database name is dropped when the title would pass 60 characters.
+    document.title = `${r.title} — aipolicy Intelligence Hub`.length <= 60 ? `${r.title} — aipolicy Intelligence Hub` : `${r.title} — aipolicy`;
     const h = document.querySelector('.hb-title'); if (h) h.firstChild.textContent = r.title;
     // The id is in the query string, so the section is only known now: mark it in the Hub menu.
     const sec = r.kind === 'legal' ? 'regulations' : r.kind === 'policy' || r.kind === 'research' ? 'policies' : null;

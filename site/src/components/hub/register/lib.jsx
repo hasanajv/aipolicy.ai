@@ -17,22 +17,23 @@ async function arGet(path) {
   return res.json();
 }
 /** Load a path of /v1/algorithms (null = skip). Returns { data, error, loading }. */
-export function useAr(path) {
-  const [s, set] = useState({ data: null, error: null, loading: !!path });
+/** `initial`: the same answer taken at build time (static register-country pages, WP-5): rendered at once, refreshed quietly. */
+export function useAr(path, initial = null) {
+  const [s, set] = useState(initial ? { data: initial, error: null, loading: false } : { data: null, error: null, loading: !!path });
   useEffect(() => {
-    if (!path || !apiEnabled) { set({ data: null, error: apiEnabled ? null : 'offline', loading: false }); return; }
+    if (!path || !apiEnabled) { if (!initial) set({ data: null, error: apiEnabled ? null : 'offline', loading: false }); return; }
     let live = true;
-    set((x) => ({ ...x, loading: true, error: null }));
-    arGet(path).then((data) => live && set({ data, error: null, loading: false })).catch((e) => live && set({ data: null, error: e.status ?? 'error', loading: false }));
+    if (!initial) set((x) => ({ ...x, loading: true, error: null }));
+    arGet(path).then((data) => live && set({ data, error: null, loading: false })).catch((e) => live && !initial && set({ data: null, error: e.status ?? 'error', loading: false }));
     return () => { live = false; };
   }, [path]);
   return s;
 }
 let metaPromise = null;
 /** Kinds of record and the labels of every code (one request per page). */
-export function useArMeta() {
-  const [m, set] = useState(null);
-  useEffect(() => { if (!apiEnabled) return; metaPromise ??= arGet('/meta').catch(() => null); metaPromise.then(set); }, []);
+export function useArMeta(initial = null) {
+  const [m, set] = useState(initial);
+  useEffect(() => { if (!apiEnabled) return; metaPromise ??= arGet('/meta').catch(() => null); metaPromise.then((x) => { if (x || !initial) set(x); }); }, []);
   return m;
 }
 

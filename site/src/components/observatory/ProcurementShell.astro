@@ -8,12 +8,16 @@ import T from '../../content/procurement.json';
 import TL from '../../content/hub/ui.json';
 import '../../styles/hub.css';
 
-interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'record' | 'methodology'; noindex?: boolean }
+interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'record' | 'methodology'; noindex?: boolean;
+  /** SEO (WP-4/5), passed to BaseLayout. */
+  robots?: string | null; jsonLd?: (Record<string, unknown> | null | undefined)[]; sitemapGroup?: string; lastmod?: string | null }
 // A record page (?id=…) is noindex and left out of the sitemap, as the Hub's, the Register's and the Incident Map's record pages.
-const { title, lede, pageTitle, description, section = '', noindex = false } = Astro.props;
+const { title, lede, pageTitle, description, section = '', noindex = false, robots, jsonLd, sitemapGroup, lastmod } = Astro.props;
 const C = T.common;
+// The breadcrumb as the page shows it, ending with the page's h1 (BreadcrumbList JSON-LD; existing labels only).
+const trail = [{ name: TL.common.eyebrow, href: '/intelligence-hub/' }, { name: C.name, href: '/procurement/' }, ...(section === '' ? [] : [{ name: title }])];
 ---
-<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="services" noindex={noindex}>
+<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="services" noindex={noindex} robots={robots} jsonLd={jsonLd} breadcrumbs={trail} sitemapGroup={sitemapGroup} lastmod={lastmod}>
   <div class="hb">
     <header class="hb-head hb-head--sub" data-database="procurement">
       <div class="hb-wrap hb-head__top">

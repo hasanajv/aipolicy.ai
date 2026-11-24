@@ -1,0 +1,542 @@
+[
+ {
+  "id": "ST-013274BB",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.gov.uk/algorithmic-transparency-records/defra-ask-the-toolkit"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Entry 5.1: \"Accessibility: automated testing against WCAG 2.2 AA on 15 October 2026 found no failures.\" Published: 27 October 2026; Organisation: Department for Environment, Food and Rural Affairs.",
+  "reason": "Quote, body, system, version and date all found on the GOV.UK record."
+ },
+ {
+  "id": "ST-05014D74",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.gov.uk/algorithmic-transparency-records/career-choices-dewis-gyrfa-ltd-ccdg-cari-16-18-triage-chatbot"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Entry: \"...set out mitigations including WCAG-compliant design, human escalation routes...\"; 1 - Name \"Cari - Post-16 Triage Chatbot\"; Published: 19 August 2026. GOV.UK metadata gives \"Organisation: Welsh Government\"; the page title names Career Choices Dewis Gyrfa Ltd (CCDG).",
+  "reason": "Quote, system and date found. No version stated in the source, as recorded."
+ },
+ {
+  "id": "ST-1CCD9B77",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other",
+   "standard_reference": "NIST AI Risk Management Framework",
+   "title": "ADM-DDS — NIST AI Risk Management Framework named in the algorithm register entry for Dscout AI (statement of the supplier, Dscout, as reported in the entry)"
+  },
+  "checked_urls": [
+   "https://data.sf.gov/d/9tj4-z32q#ADM-DDS-Dscout_AI",
+   "https://data.sf.gov/resource/9tj4-z32q.json (200; the dataset behind the page)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "data.sf.gov dataset 9tj4-z32q, row id \"ADM-DDS-Dscout AI\", q11_bias_testing: \"Dscout states that minimizing bias in AI output is a core trust guardrail and that industry standards including ISO 42001 and NIST AI Risk Management Framework inform their AI risk management approach.\" data_loaded_at 8/6/26.",
+  "reason": "The statement is the supplier's (Dscout), reported by the department; it is not a public body stating that it uses the standard. The source names the standard \"NIST AI Risk Management Framework\". \"ADM-DDS\" is the department code as the dataset gives it."
+ },
+ {
+  "id": "ST-23D2E776",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/69387151 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Brunssum\"; Laatst gewijzigd op 4 juli 2024 om 10:20; Status In gebruik; field \"Wettelijke basis\" contains: \"1: WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-2CFCE3D4",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/36942435 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Webreader - Gemeente Krimpen aan den IJssel\"; Laatst gewijzigd op 30 maart 2026 om 9:21; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-448FB9BE",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/26346999 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Bergeijk\"; Laatst gewijzigd op 15 juli 2024 om 5:41; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-46211801",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/31138723 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Beekdaelen\"; Laatst gewijzigd op 30 september 2024 om 14:45; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.1, niveau A en AA zijn verplicht.\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-4BFBD087",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/49788570"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Entry, field \"Menselijke tussenkomst\": \"Zodat je document voldoet aan alle WCAG 2.1-eisen.\" Head: \"NLdoc - Logius\"; Laatst gewijzigd op 11 juni 2025; Status In gebruik.",
+  "reason": "Quote, body, system, version and date found. The entry describes what the tool is for (documents that meet WCAG 2.1)."
+ },
+ {
+  "id": "ST-4E8168F0",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other",
+   "standard_reference": "WCAG 2.1",
+   "standard_version": "2.1",
+   "version_status": "stated"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/65189274 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Voorleessoftware website - Gemeente Woensdrecht\"; Laatst gewijzigd op 1 mei 2025 om 10:11; Status In gebruik; field \"Wettelijke basis\" contains: \"Web Content Accessibility Guidelines (WCAG) 2.1: niveau A en AA\". The same field reads: \"Web Content Accessibility Guidelines (WCAG) 2.1: niveau A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly). The source states version 2.1, which the record leaves empty."
+ },
+ {
+  "id": "ST-606C5EFB",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/41476521 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Landgraaf\"; Laatst gewijzigd op 17 maart 2025 om 12:50; Status In gebruik; field \"Wettelijke basis\" contains: \"Vanaf 5 oktober 2023 wordt WCAG 2.2 A en AA aanbevolen.\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-63BF77E4",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other",
+   "standard_reference": "WCAG 2.1",
+   "standard_version": "2.1",
+   "version_status": "stated"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/99627674 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Voorleessoftware website / Readspeaker - Gemeente Asten\"; Laatst gewijzigd op 10 december 2025 om 6:56; Status In gebruik; field \"Wettelijke basis\" contains: \"Web Content Accessibility Guidelines (WCAG) 2.1: niveau A en AA\". The same field reads: \"Web Content Accessibility Guidelines (WCAG) 2.1: niveau A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly). The source states version 2.1, which the record leaves empty."
+ },
+ {
+  "id": "ST-6446164C",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/74366431 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Voorleessoftware Readspeaker - Gemeente Mook en Middelaar\"; Laatst gewijzigd op 24 maart 2026 om 12:16; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-6547C98F",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/37195449 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Arnhem\"; Laatst gewijzigd op 22 mei 2024 om 9:18; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-6803C95E",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/39628291 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente De Bilt\"; Laatst gewijzigd op 11 maart 2026 om 12:16; Status In gebruik; field \"Wettelijke basis\" contains: \"Web Content Accessibility Guidelines (WCAG)\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-739E89AA",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/96174135 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Samenwerking Kempengemeenten\"; Laatst gewijzigd op 11 juni 2024 om 9:31; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-766EB4E6",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/41476521 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Landgraaf\"; Laatst gewijzigd op 17 maart 2025 om 12:50; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.1, niveau A en AA zijn verplicht.\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-79E47A39",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/54156845 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Tolkie Leeshulp - Gemeente Pekela\"; Laatst gewijzigd op 16 november 2026 om 14:26; Status In gebruik; field \"Wettelijke basis\" contains: \"Daarin staan de WCAG-richtlijnen.\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-7CFF7CC3",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "sources[0].quote": "¿Se utiliza algún sistema/procedimiento para medir el riesgo del algoritmo? Norma EN ISO 14971",
+   "sources[0].date": "2026-06-10"
+  },
+  "checked_urls": [
+   "https://opendata.euskadi.eus/catalogo/-/catalogo-de-algoritmos-y-sistemas-de-ia/#id=11",
+   "https://opendata.euskadi.eus/contenidos/ds_registros/catalogo_algoritmos_ia/opendata/catalogo_algoritmos_ia.xlsx (200; the catalogue file the page offers)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Catalogue workbook (catalogo_algoritmos_ia.xlsx, Spanish sheet), Id 11 \"Quantus Mama\": Departamento de Salud / Osakidetza; Estado \"En validación\"; column \"¿Se utiliza algún sistema/procedimiento para medir el riesgo del algoritmo?\" = \"Norma EN ISO 14971\"; \"Riesgos conocidos\": \"...analizados en el proceso realizado conforme a la norma EN I[SO 14971]\". Dataset page: Fecha de actualización 10/06/2026.",
+  "reason": "Facts confirmed. The stored \"quote\" is our own composed note (it contains English words that are not in the source): replace it with the source's words. The stored source date (17 Nov 2026) is our retrieval date; the dataset states it was updated on 10 June 2026."
+ },
+ {
+  "id": "ST-7D03DCCC",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj (HTTP 202, empty: bot check)",
+   "https://www.boe.es/doue/2026/2274/L00001-00003.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Official Journal L, 2026/2274, 14.10.2026 (read in the official Spanish edition hosted by the Boletín Oficial del Estado): Commission Implementing Decision (EU) 2026/2274 of 12 October 2026; Article 1 publishes the reference of the harmonised standard listed in the annex; Annex: \"1. EN 18286:2026 Inteligencia artificial: sistema de gestión de la calidad con fines reglamentarios del Reglamento de Inteligencia Artificial de la UE\"; ELI http://data.europa.eu/eli/dec_impl/2026/2274/oj.",
+  "reason": "Act, standard reference, adopting body and kind confirmed in the Official Journal. The cited EUR-Lex address answered automated requests with an empty HTTP 202 (bot check), so the same Official Journal text was read at boe.es; a person should open the EUR-Lex link once in a browser before publication."
+ },
+ {
+  "id": "ST-7E15C9EA",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/85936124 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Eersel\"; Laatst gewijzigd op 27 juni 2024 om 6:41; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-8C183BF7",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "sources[0].date": null
+  },
+  "checked_urls": [
+   "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/main/Data/2025_individually_reported_AI_use_cases.csv#record=TREAS-IRS-76 (403 from this session)",
+   "https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/main/Data/2025_individually_reported_AI_use_cases.csv (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "OMB inventory CSV (raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/main/Data/2025_individually_reported_AI_use_cases.csv), row TREAS-IRS-76 \"AI-Augmented Software Modernization and Insight\", Department of the Treasury / Internal Revenue Service (IRS): \"Model documentation and provenance support auditability and align with federal AI risk-management frameworks, including NIST AI RMF 1.0.\"",
+  "reason": "Quote, body, system and version confirmed in the file. The source date 2026-05-14 could not be confirmed (the repository history page was not reachable from this session): drop it or confirm it by hand. The github.com \"blob\" address returned 403 to this session; the same file was read from the raw address."
+ },
+ {
+  "id": "ST-905E1176",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Scottish Water (entry in the Scottish AI Register, listed under \"Organisation: Scottish Government\") — WCAG 2.2 named in the register entry for Public facing Chatbot and Search Improvements"
+  },
+  "checked_urls": [
+   "https://scottishairegister.com/systems/public-facing-chatbot-and-search-improvements/"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Entry: \"Accessibility — designed to WCAG 2.2 AA to broaden reach to disabled users and users of assistive technology.\" The entry describes \"a Microsoft Copilot Studio-based conversational agent deployed on scottishwater.co.uk\"; tag \"Scottish Water\"; \"Organisation role: Deployer\"; metadata \"Organisation Scottish Government\"; Last updated 09.11.2026.",
+  "reason": "Quote, version and date confirmed. The system belongs to Scottish Water (the text says so), while the register's metadata field says \"Scottish Government\": the title should not present it as a Scottish Government system."
+ },
+ {
+  "id": "ST-9B19FE48",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "sources[0].publisher": "NSW Ombudsman",
+   "title": "Transport for NSW — ISO 31000 named in the NSW Ombudsman's Compendium of ADM systems, entry for Enterprise Threat, Risk, and Assurance Management"
+  },
+  "checked_urls": [
+   "https://cmsassets.ombo.nsw.gov.au/assets/Reports/Compendium-of-ADM-Systems.pdf#page=37"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Compendium of ADM systems (NSW Ombudsman, 8 March 2024), PDF page 37 (printed page 33), row Transport for NSW / \"Enterprise Threat, Risk, and Assurance Management\" / In use: \"An enterprise-wide Risk and Compliance platform used by Transport and Sydney Metro for Compliance Management, embedding ISO 31000 standards and manage organisational risks and audit issues.\"",
+  "reason": "Quote, body, system and date confirmed. The document is published by the NSW Ombudsman (agencies' descriptions collected for its report), not by Transport for NSW, and it is not an algorithm register entry of the agency."
+ },
+ {
+  "id": "ST-B2D60BFA",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/46645395 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"ReadSpeaker - Gemeente Rijswijk\"; Laatst gewijzigd op 31 juli 2026 om 11:43; Status In gebruik; field \"Wettelijke basis\" contains: \"Web Content Accessibility Guidelines (WCAG)\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-B4CB3A97",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/14691964 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Oirschot\"; Laatst gewijzigd op 8 juli 2025 om 13:26; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-B6266F76",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/31138723 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Beekdaelen\"; Laatst gewijzigd op 30 september 2024 om 14:45; Status In gebruik; field \"Wettelijke basis\" contains: \"Vanaf 5 oktober 2023 wordt WCAG 2.2 A en AA aanbevolen.\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-B95CE767",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/29344954 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Leeshulp op gemeente websites - Gemeente Noordwijk\"; Laatst gewijzigd op 17 september 2026 om 6:34; Status In gebruik; field \"Wettelijke basis\" contains: \"Dat besluit voert de Europese richtlijn (EU) 2016/2102 uit en verplicht overheden om hun websites en apps te laten voldoen aan de standaard EN 301 549, waarin de WCAG-richtlijnen zijn opgenomen.\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-BA95E972",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/32441941"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Entry, field \"Wettelijke basis\": \"De fotomatrix is gebaseerd op de door de internationale standaarden van DOC9303 en ISO 19794:5 vastgestelde criteria.\" Head: \"Vereisten pasfoto voor een reisdocument controleren - Gemeente Almere\"; Laatst gewijzigd op 20 mei 2026.",
+  "reason": "Quote, body, system and date found; the standard is named as the source writes it (\"ISO 19794:5\")."
+ },
+ {
+  "id": "ST-C4DE1ABF",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other",
+   "standard_reference": "WCAG 2.1",
+   "standard_version": "2.1",
+   "version_status": "stated"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/44298962 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Gorinchem\"; Laatst gewijzigd op 24 juni 2026 om 8:43; Status In gebruik; field \"Wettelijke basis\" contains: \"Web Content Accessibility Guidelines (WCAG)\". The same field reads: \"Web Content Accessibility Guidelines (WCAG) 2.1: niveau A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly). The source states version 2.1, which the record leaves empty."
+ },
+ {
+  "id": "ST-C69AF6C5",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/86646664"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Entry, field \"Wettelijke basis\": \"De fotomatrix is gebaseerd op de door de internationale standaarden van DOC9303 en ISO 19794:5 vastgestelde criteria.\" Head: \"Verhoudingen van pasfoto voor een reisdocument controleren - Rijksdienst voor Identiteitsgegevens\"; Laatst gewijzigd op 14 juni 2024.",
+  "reason": "Quote, body, system and date found."
+ },
+ {
+  "id": "ST-CC35E653",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://scottishairegister.com/systems/thrive-ai-summary-generator/"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Entry: \"Human oversight — The tool is GDPR compliant and operates within an ISO 27001-certified infrastructure.\" Organisation Scottish Government; Last updated 07.10.2026.",
+  "reason": "Quote, body, system and date confirmed. The entry says the infrastructure is certified; it does not say the body applies the standard to the system, and it names no certifying body, so neither \"Use stated by a public body\" nor \"Certification stated\" fits: use \"Other evidence\"."
+ },
+ {
+  "id": "ST-CF4B09E7",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/26297558 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"ReadSpeaker - Gemeente Beuningen\"; Laatst gewijzigd op 19 december 2025 om 7:03; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-D04C3A90",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/84928984 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Bladel\"; Laatst gewijzigd op 31 oktober 2024 om 15:04; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-D2A3005A",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/78772931 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Modulaire gemeenschappelijke regeling Rijk van Nijmegen\"; Laatst gewijzigd op 11 juni 2026 om 12:15; Status In gebruik; field \"Wettelijke basis\" contains: \"Wet digitale overheid met de WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-E11E48EE",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/37333384 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker voorleessoftware - GGD IJsselland\"; Laatst gewijzigd op 16 december 2025 om 13:47; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG2.0\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-E179A3EA",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other",
+   "title": "ADM-DDS — ISO 42001 named in the algorithm register entry for Dscout AI (statement of the supplier, Dscout, as reported in the entry)"
+  },
+  "checked_urls": [
+   "https://data.sf.gov/d/9tj4-z32q#ADM-DDS-Dscout_AI",
+   "https://data.sf.gov/resource/9tj4-z32q.json (200; the dataset behind the page)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "data.sf.gov dataset 9tj4-z32q, row id \"ADM-DDS-Dscout AI\", q11_bias_testing: \"Dscout states that ... industry standards including ISO 42001 and NIST AI Risk Management Framework inform their AI risk management approach.\" data_loaded_at 8/6/26.",
+  "reason": "The statement is the supplier's (Dscout), reported by the department; it is not a public body stating that it uses the standard."
+ },
+ {
+  "id": "ST-EA9691EC",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/89359743 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"Readspeaker - Gemeente Midden-Groningen\"; Laatst gewijzigd op 14 januari 2025 om 10:36; Status In gebruik; field \"Wettelijke basis\" contains: \"WCAG 2.2 A en AA\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-F2524100",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/36236578 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"textmetrics - Provincie Flevoland\"; Laatst gewijzigd op 15 december 2025 om 8:59; Status In gebruik; field \"Wettelijke basis\" contains: \"Algemene Verordening Gegevensbescherming (AVG): deze wet beschermt persoonsgegevens en schrijft voor dat organisaties transparant omgaan met data.EU AI Act: deze verordening stelt eisen aan het verantwoord gebruik van AI, zoals transparantie, menselijk toezicht en het voorkomen van discriminatie.EU Toegankelijkheidswet (EAA) en WCAG-richtlijnen: deze regels zorgen ervoor dat digitale informatie begrijpelijk en toegankelijk is voor iedereen, inclusief mensen met een beperking.Het doel van deze wetten is om burgers te beschermen, gelijke toegang tot informatie te waarborgen en misbruik van data\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-F6751146",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.gov.uk/algorithmic-transparency-records/hmrc-ask-hmrc-online"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Entry 5.1: \"Service Accessibility Statement. Service accessible to WCAG 2.1 AA.\" Published: 26 June 2025; Organisation: HM Revenue & Customs.",
+  "reason": "Quote, body, system, version and date found on the GOV.UK record."
+ },
+ {
+  "id": "ST-F6886115",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evidence_type": "other"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/49657890 (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Page head \"ReadSpeaker - Gemeente Borne\"; Laatst gewijzigd op 24 juni 2026 om 13:13; Status In gebruik; field \"Wettelijke basis\" contains: \"Web Content Accessibility Guidelines (WCAG)\".",
+  "reason": "Facts confirmed (body, system, standard, wording, date of the entry). But the entry names the standard under \"Wettelijke basis\" (legal basis) for having the tool; it does not say the standard is applied to the system. The label \"Use stated by a public body\" says more than the source: change the kind to \"Other evidence\" (or the owner keeps the label knowingly)."
+ },
+ {
+  "id": "ST-F9E2FBE5",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "sources[0].quote": "¿Se utiliza algún sistema/procedimiento para medir el riesgo del algoritmo? Norma EN ISO 14971",
+   "sources[0].date": "2026-06-10"
+  },
+  "checked_urls": [
+   "https://opendata.euskadi.eus/catalogo/-/catalogo-de-algoritmos-y-sistemas-de-ia/#id=12",
+   "https://opendata.euskadi.eus/contenidos/ds_registros/catalogo_algoritmos_ia/opendata/catalogo_algoritmos_ia.xlsx (200; the catalogue file the page offers)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Catalogue workbook (Spanish sheet), Id 12 \"Quantus Skin\": Departamento de Salud / Osakidetza; Estado \"En desuso\"; risk-procedure column = \"Norma EN ISO 14971\". Dataset page: Fecha de actualización 10/06/2026.",
+  "reason": "Facts confirmed. Same two fixes as Quantus Mama. Note for the editor: the catalogue marks this system \"En desuso\" (no longer in use); the record should say so if it describes the system's status."
+ }
+]

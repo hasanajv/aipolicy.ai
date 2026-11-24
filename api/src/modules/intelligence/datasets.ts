@@ -58,7 +58,7 @@ const obsAdapter = (id: string): Adapter => {
     yearExpr: 'r.year', sectorExpr: s ? s.expr : null,
     page: (rid) => `${OBS_PAGE[id]}record/?id=${encodeURIComponent(rid)}`,
     rules: {
-      published: 'records of this observatory that a person approved and published (obs_records.state = published)',
+      published: 'records of this observatory that have been checked against their sources and published (obs_records.state = published)',
       jurisdiction: 'the country recorded on the record',
       year: 'the year of the record\'s main date as the observatory defines it',
       latest_update: 'the latest publication or public update of a record',

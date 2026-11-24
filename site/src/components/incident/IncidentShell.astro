@@ -11,15 +11,20 @@ import '../../styles/hub.css';
 import '../../styles/hub-register.css';
 import '../../styles/incident-map.css';
 
-interface Props { title: string; lede?: string; section: string; pageTitle?: string; description?: string; noindex?: boolean; landing?: boolean }
-const { title, lede, section, pageTitle, description, noindex = false, landing = false } = Astro.props;
+interface Props { title: string; lede?: string; section: string; pageTitle?: string; description?: string; noindex?: boolean; landing?: boolean
+  /** SEO (WP-4/5), passed to BaseLayout: robots variant, JSON-LD nodes, sitemap group and last change from data. */
+  robots?: string | null; jsonLd?: (Record<string, unknown> | null | undefined)[]; sitemapGroup?: string; lastmod?: string | null }
+const { title, lede, section, pageTitle, description, noindex = false, landing = false, robots, jsonLd, sitemapGroup, lastmod } = Astro.props;
 const ARM = '/registry';
 const IM = `${ARM}/incident-map`;
 const N = T.nav, S = T.search, C = T.common;
 const isCurrent = (id: string) => (id === '' ? landing : id === section);
 const crumb = landing ? null : [...N.primary, ['methodology', N.methodology]].find(([id]) => id !== '' && id === section);
+// The breadcrumb as the page shows it (Bias Registry / AI Incident Map / section), ending with the page's h1 (BreadcrumbList JSON-LD).
+const trail = [{ name: C.arm, href: `${ARM}/` }, { name: C.name, href: `${IM}/` },
+  ...(crumb ? [{ name: crumb[1], href: `${IM}/${crumb[0]}/` }] : []), ...(landing || (crumb && crumb[1] === title) ? [] : [{ name: title }])];
 ---
-<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="services" noindex={noindex}>
+<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="services" noindex={noindex} robots={robots} jsonLd={jsonLd} breadcrumbs={trail} sitemapGroup={sitemapGroup} lastmod={lastmod}>
   <div class="hb im-shell">
     <header class:list={['hb-head', landing ? 'hb-head--landing' : 'hb-head--sub']} data-hero={landing ? '' : undefined} data-database="incident-map">
       <div class="hb-wrap hb-head__top">

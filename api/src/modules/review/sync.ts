@@ -179,6 +179,18 @@ export const QUEUES: QueueDef[] = [
       CASE WHEN r.dataset IN ('law-and-standards','algorithm-register') THEN 'hub' WHEN r.dataset = 'incident-map' THEN 'incidents' WHEN r.dataset = 'news' THEN 'news' ELSE 'observatories' END
       FROM corr_requests r WHERE r.status IN ('received','in_review','needs_information')`,
     native: `SELECT count(*)::int AS n FROM corr_requests WHERE status IN ('received','in_review','needs_information')` },
+  // Records HELD by an independent source check (migration 257, pub_holds; reports/PUBLICATION-2026-11-24.md): every
+  // database, governance observations included, one task per record, with the checker's reason. Decided in the held
+  // list of the Review screen (approve and publish, edit then publish, keep held or reject: admin/held.ts). A held
+  // observatory record is not listed again in its observatory's queue (modules/observatory/registry.ts).
+  { queue: 'publication_held', label: 'Held by the independent source check (re-check before publishing)', dataset: 'records', area: 'observatories', legacy_table: 'pub_holds', perRow: true,
+    select: `SELECT h.id::text, h.subject_type, h.subject_id, 'held', h.title, 1, 'C', 2, 'high',
+      ARRAY['Held by the ' || h.check_name || ' (' || to_char(h.checked_on, 'YYYY-MM-DD') || '): ' || left(h.reason, 400),
+        CASE WHEN h.fixes <> '{}'::jsonb THEN 'Corrections proposed by the check' ELSE 'No corrections proposed' END,
+        jsonb_array_length(h.checked_urls) || ' address(es) checked'], 'open', 'held', NULL::text,
+      '#/review?queue=publication_held&hold=' || h.id, h.created_at, false, h.dataset, 'observatories'
+      FROM pub_holds h WHERE h.state = 'held'`,
+    native: `SELECT count(*)::int AS n FROM pub_holds WHERE state = 'held'` },
 ];
 
 /** Further queues (one per observatory, M3.0) are registered by modules/observatory/registry.ts when it is defined. */

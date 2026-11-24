@@ -1,0 +1,30 @@
+---
+// One Law & Standards record as a static page (docs/SEO-ARCHITECTURE.md §2.4, WP-5), at its public key, built from the
+// API's SEO feed (GET /v1/seo/records/law-and-standards: the public record endpoint's own answer, hidden sparse fields
+// already left out). Same frame and island as the live template (record/?id=), given the record so it is in the HTML.
+// Title and h1 are the ones the live template already sets in the browser (RecordPage.jsx). The template has no meta
+// description; the proposed one is in the approval pack (reports/SEO-APPROVAL-PACK-2026-11-24.md), so none is written.
+// Indexed only when the API's eligibility rule says so (verified records); otherwise "noindex, follow".
+import HubShell from '../../../components/hub/HubShell.astro';
+import RecordPage from '../../../components/hub/RecordPage.jsx';
+import RelatedRecords from '../../../components/hub/profiles/RelatedRecords.jsx';
+import CorrectionRoute from '../../../components/CorrectionRoute.astro';
+import { recordPaths, recordSeo, lawDescription, shortTitle } from '../../../lib/seo/pages.js';
+import { buildJson } from '../../../lib/seo/build-data.js';
+
+export async function getStaticPaths() { return recordPaths('law-and-standards'); }
+const { item } = Astro.props;
+const r = item.record.record;
+const meta = await buildJson('/v1/intel/meta');
+const seo = recordSeo('law', item, Astro.url.pathname, 'laws');
+// Breadcrumb section (S35): binding instruments under "Laws and regulations", strategies and research under "Policies and strategies" (the same rule RecordPage.jsx uses to mark the menu).
+const crumbSection = r.kind === 'legal' ? 'regulations' : r.kind === 'policy' || r.kind === 'research' ? 'policies' : undefined;
+---
+<HubShell title={r.title} lede={undefined} section="" pageTitle={shortTitle(r.title, 'aipolicy Intelligence Hub')} description={lawDescription(item.record)} crumbSection={crumbSection}
+  robots={seo.robots} jsonLd={seo.jsonLd} sitemapGroup={seo.sitemapGroup} lastmod={seo.lastmod}>
+  <div class="rp-root" data-seo-content>
+    <RecordPage client:load id={r.id} initial={item.record} initialMeta={meta} />
+    <RelatedRecords client:idle type="intel_records" id={r.id} />
+  </div>
+  <CorrectionRoute dataset="law-and-standards" id={r.id} />
+</HubShell>

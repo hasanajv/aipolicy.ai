@@ -195,6 +195,10 @@ describe('Download for R on every public dataset', () => {
         expect(await res.json()).toEqual({ error: 'not_published', threshold: ctx.cfg.registryPublicMin });
         continue;
       }
+      if (p === '/v1/procurement/export.r.zip') {   // removed from the public platform (migration 256): the dormant route answers 404
+        expect(res.status).toBe(404);
+        continue;
+      }
       expect(res.headers.get('cache-control'), p).toBe('private, no-store');
       const { files } = await open(res);
       expect(files['README.txt'], p).toContain('Download for R');

@@ -9,17 +9,18 @@ export const outputHref = (slug) => `/research/output/?slug=${encodeURIComponent
 export const libraryHref = (filters) => { const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => v)); return `${LIBRARY}${q.toString() ? `?${q}` : ''}`; };
 
 /** Load /v1/research{path} (null = skip). Returns { data, error, loading }; never throws. */
-export function useApi(path) {
-  const [s, set] = useState({ data: null, error: null, loading: !!path });
+/** `initial`: the same answer taken at build time (static output pages, WP-5): rendered at once, refreshed quietly. */
+export function useApi(path, initial = null) {
+  const [s, set] = useState(initial ? { data: initial, error: null, loading: false } : { data: null, error: null, loading: !!path });
   useEffect(() => {
     if (!path) return;
-    if (!apiEnabled) { set({ data: null, error: 'offline', loading: false }); return; }
+    if (!apiEnabled) { if (!initial) set({ data: null, error: 'offline', loading: false }); return; }
     let live = true;
-    set((x) => ({ ...x, loading: true, error: null }));
+    if (!initial) set((x) => ({ ...x, loading: true, error: null }));
     fetch(`${API_BASE}/v1/research${path}`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then((data) => live && set({ data, error: null, loading: false }))
-      .catch((e) => live && set({ data: null, error: typeof e === 'number' ? e : 'error', loading: false }));
+      .catch((e) => live && !initial && set({ data: null, error: typeof e === 'number' ? e : 'error', loading: false }));
     return () => { live = false; };
   }, [path]);
   return s;

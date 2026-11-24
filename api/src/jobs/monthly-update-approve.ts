@@ -1,0 +1,101 @@
+// The owner's approval of a monthly update, database by database (owner, 24 Nov 2026: "once monthly updates come, I
+// should be able to approve the new changes for each database"; migration 258; docs/MONTHLY-UPDATE.md §4c).
+//
+// An item that a run brought in — created while the run was open — cannot be published until the owner (a Super
+// Administrator) has approved its database for that run (modules/publishing/monthly-gate.ts, checked inside the
+// publication functions). The owner decides per database, after the run has finished:
+//   * approve: the decision is recorded first, then the run's items of that database go through the NORMAL publication
+//     path as the owner's own approval — observatory submitRecord + publishRecord (the server checklist still blocks;
+//     warnings are acknowledged by the approval), Governance decideObservation (confirm). An item the checklist refuses,
+//     or one held by a source check, stays in review and is listed with the reason. Law & Standards: approving releases
+//     the gate; each proposal is still decided in Verify (the brief's mandatory human review of legal instruments).
+//   * decline: nothing is published; the items stay in review, and they stay unpublishable for that run until the owner
+//     approves the database later.
+// Databases outside the gate (Incident Map intake candidates become cases only through a person; the Algorithm Register's
+// refresh is applied by hand; the Bias Registry collects nothing) are listed for information.
+import type { Db } from '../db.js';
+import '../modules/datasets/index.js';
+import { observatory } from '../modules/observatory/registry.js';
+import { publishRecord, submitRecord, ObservatoryError } from '../modules/observatory/store.js';
+import { decideObservation } from '../modules/datasets/governance-implementation/store.js';
+import { GATED_DATASETS } from '../modules/publishing/monthly-gate.js';
+/** The statuses of a finished run (migration 210). */
+const TERMINAL_RUN = ['completed', 'partial', 'failed', 'cancelled'];
+
+export interface Staff { id: string; name: string; role: string }
+interface Window { id: number; status: string; from: string; to: string | null }
+const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
+
+async function windowOf(db: Db, runId: number): Promise<Window | null> {
+  const r = (await db.query<any>(`SELECT id::int AS id, status, requested_at, finished_at FROM mu_runs WHERE id = $1`, [runId])).rows[0];
+  return r ? { id: r.id, status: r.status, from: iso(r.requested_at)!, to: iso(r.finished_at) } : null;
+}
+const W = (col: string) => `${col} >= $2::timestamptz AND ($3::timestamptz IS NULL OR ${col} <= $3::timestamptz)`;
+
+/** The run's items of one database that wait for a decision (ids), in a fixed order. */
+export async function runItems(db: Db, runId: number, dataset: string): Promise<string[]> {
+  const w = await windowOf(db, runId);
+  if (!w) return [];
+  const p = [dataset, w.from, w.to];
+  if (dataset === 'governance-implementation')
+    return (await db.query<{ id: string }>(`SELECT id::text AS id FROM gov_observations WHERE $1 = $1 AND review_state = 'proposed' AND ${W('created_at')} ORDER BY id`, p)).rows.map((r) => r.id);
+  if (dataset === 'law-and-standards')
+    return (await db.query<{ id: string }>(`SELECT id::text AS id FROM intel_proposals WHERE $1 = $1 AND status IN ('pending','needs_research') AND ${W('created_at')} ORDER BY created_at, id`, p)).rows.map((r) => r.id);
+  return (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE dataset = $1 AND state IN ('candidate','in_review') AND ${W('created_at')} ORDER BY id`, p)).rows.map((r) => r.id);
+}
+
+/** Per gated database: how many items the run brought in that wait, and the owner's decision if there is one. */
+export async function approvalsOf(db: Db, runId: number) {
+  const decisions = (await db.query<any>(`SELECT dataset, decision, staff_name, staff_role, note, outcome, decided_at FROM mu_dataset_approvals WHERE run_id = $1`, [runId])).rows;
+  const out = [];
+  for (const dataset of GATED_DATASETS) {
+    if (dataset === 'procurement' && !(await db.query(`SELECT 1 FROM ds_datasets WHERE id = 'procurement' AND status = 'in_development'`)).rows.length) continue;
+    const d = decisions.find((x) => x.dataset === dataset);
+    out.push({ dataset, waiting: (await runItems(db, runId, dataset)).length, decision: d ? { ...d, decided_at: iso(d.decided_at) } : null,
+      effect: dataset === 'law-and-standards' ? 'Approving lets the run\'s proposals be published; each is still decided in Verify.'
+        : 'Approving publishes the run\'s items of this database that pass the publication checklist, as your approval; the rest stay in review.' });
+  }
+  return out;
+}
+
+export class ApprovalError extends Error { constructor(public code: string, public status: 400 | 403 | 404 | 409, message: string) { super(message); } }
+
+/** The owner approves or declines one database's changes of one finished run. */
+export async function decideDataset(db: Db, runId: number, dataset: string, decision: 'approve' | 'decline', staff: Staff, note: string | null) {
+  if (staff.role !== 'super_admin') throw new ApprovalError('owner_only', 403, 'Only the owner (a Super Administrator) approves a monthly update per database.');
+  if (!(GATED_DATASETS as readonly string[]).includes(dataset)) throw new ApprovalError('not_gated', 400, 'This database publishes nothing a run brings in by itself.');
+  const w = await windowOf(db, runId);
+  if (!w) throw new ApprovalError('not_found', 404, 'No such update.');
+  if (!TERMINAL_RUN.includes(w.status)) throw new ApprovalError('run_open', 409, 'The update is still running: decide when it has finished.');
+  const cur = (await db.query<{ decision: string }>(`SELECT decision FROM mu_dataset_approvals WHERE run_id = $1 AND dataset = $2`, [runId, dataset])).rows[0];
+  if (cur?.decision === 'approved') throw new ApprovalError('decided', 409, 'This database is already approved for this update.');
+  if (cur?.decision === 'declined' && decision === 'decline') throw new ApprovalError('decided', 409, 'This database is already declined for this update.');
+  const items = await runItems(db, runId, dataset);
+  const row = [runId, dataset, decision === 'approve' ? 'approved' : 'declined', staff.id, staff.name, staff.role, note];
+  // The decision is recorded first: the gate then lets the items through the publication functions below.
+  if (cur) await db.query(`UPDATE mu_dataset_approvals SET decision = $3, staff_id = $4, staff_name = $5, staff_role = $6, note = $7, decided_at = now(), outcome = '{}' WHERE run_id = $1 AND dataset = $2`, row);
+  else await db.query(`INSERT INTO mu_dataset_approvals (run_id, dataset, decision, staff_id, staff_name, staff_role, note) VALUES ($1,$2,$3,$4,$5,$6,$7)`, row);
+  const outcome = { items: items.length, published: [] as string[], left_in_review: [] as { id: string; reason: string }[], released: 0 };
+  if (decision === 'approve') {
+    const why = `Monthly update #${runId}: changes of this database approved by ${staff.name}${note ? ` (${note})` : ''}.`;
+    const held = new Set((await db.query<{ id: string }>(`SELECT subject_id AS id FROM pub_holds WHERE state = 'held'`)).rows.map((r) => r.id));
+    for (const id of items) {
+      if (held.has(id)) { outcome.left_in_review.push({ id, reason: 'held by a source check' }); continue; }
+      try {
+        if (dataset === 'law-and-standards') { outcome.released++; continue; }
+        if (dataset === 'governance-implementation') { await decideObservation(db, Number(id), { decision: 'confirm', note: why }, { name: staff.name, staffId: staff.id, role: staff.role }); outcome.published.push(id); continue; }
+        const d = observatory(dataset)!;
+        const actor = { name: staff.name, kind: 'person' as const, staffId: staff.id };
+        const st = (await db.query<{ state: string }>(`SELECT state FROM obs_records WHERE id = $1`, [id])).rows[0]?.state;
+        if (st === 'candidate') await submitRecord(db, d, id, actor, why);
+        await publishRecord(db, d, id, actor, { acknowledge: true, note: why });
+        outcome.published.push(id);
+      } catch (e) {
+        const extra = e instanceof ObservatoryError ? (e.extra.open as string[] | undefined)?.join('; ') : null;
+        outcome.left_in_review.push({ id, reason: (extra || (e as Error).message).slice(0, 300) });
+      }
+    }
+  }
+  await db.query(`UPDATE mu_dataset_approvals SET outcome = $3::jsonb WHERE run_id = $1 AND dataset = $2`, [runId, dataset, JSON.stringify(outcome)]);
+  return outcome;
+}

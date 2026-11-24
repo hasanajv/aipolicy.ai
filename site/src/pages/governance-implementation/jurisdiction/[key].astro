@@ -1,0 +1,16 @@
+---
+// One AI Governance Implementation jurisdiction as a static page (WP-5), from GET /v1/seo/records/governance-jurisdictions.
+// Same frame and island as jurisdiction/?code=; the page title is the one the island already sets. Never a score.
+import Shell from '../../../components/observatory/GovernanceShell.astro';
+import Page from '../../../components/observatory/GovernanceJurisdiction.jsx';
+import T from '../../../content/governance-implementation.json';
+import { recordPaths, recordSeo, jurisdictionDescription } from '../../../lib/seo/pages.js';
+
+export async function getStaticPaths() { return recordPaths('governance-jurisdictions'); }
+const { item } = Astro.props;
+const seo = recordSeo('governance-jurisdiction', item, Astro.url.pathname, 'observatories');
+---
+<Shell title={T.jurisdiction.title} lede={T.jurisdiction.lede} pageTitle={`${item.record.jurisdiction.name} — ${T.common.titleSuffix}`} description={jurisdictionDescription(item.record) ?? T.jurisdiction.description} section="jurisdiction"
+  robots={seo.robots} jsonLd={seo.jsonLd} sitemapGroup={seo.sitemapGroup} lastmod={seo.lastmod}>
+  <div data-seo-content><Page client:load code={item.id} initial={item.record} /></div>
+</Shell>

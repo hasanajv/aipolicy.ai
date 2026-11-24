@@ -4,14 +4,14 @@
 // recognition in law, the source's own words quoted), the sources, related records (confirmed only), changes, corrections.
 // Always with the standing note: a standard's publication is not its adoption; nothing is shown to comply.
 import T from '../../content/standards-implementation.json';
-import { useApi, safeUrl } from './lib.js';
+import { useApi, pageParam, safeUrl } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
 const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
-export default function StandardsRecord() {
-  const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null;
-  const { data: r, error } = useApi(id ? `/v1/standards-implementation/records/${encodeURIComponent(id)}` : null);
+export default function StandardsRecord({ id: given, initial } = {}) {
+  const id = pageParam(given, 'id');
+  const { data: r, error } = useApi(id ? `/v1/standards-implementation/records/${encodeURIComponent(id)}` : null, initial);
   if (!id || error) return <p>{C.offline}</p>;
   if (!r) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;

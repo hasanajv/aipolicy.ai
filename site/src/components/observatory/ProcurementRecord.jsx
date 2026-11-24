@@ -3,15 +3,15 @@
 // for how much (value with its kind), whether its use is evidenced (an award is not a deployment), the clauses the
 // documents disclose (quoted, or "not disclosed"), the sources, related records (confirmed only), changes, corrections.
 import T from '../../content/procurement.json';
-import { useApi, safeUrl } from './lib.js';
+import { useApi, pageParam, safeUrl } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
 const CLAUSES = ['oversight', 'audit', 'transparency', 'data_protection', 'accountability'];
 const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{u}</a> : null);
-export default function ProcurementRecord() {
-  const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null;
-  const { data: r, error } = useApi(id ? `/v1/procurement/records/${encodeURIComponent(id)}` : null);
+export default function ProcurementRecord({ id: given, initial } = {}) {
+  const id = pageParam(given, 'id');
+  const { data: r, error } = useApi(id ? `/v1/procurement/records/${encodeURIComponent(id)}` : null, initial);
   if (!id || error) return <p>{C.offline}</p>;
   if (!r) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;

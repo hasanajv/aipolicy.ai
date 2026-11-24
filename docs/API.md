@@ -226,7 +226,7 @@ public data from two addresses. Only published records appear; a Bias Registry r
 | Routes | `api/src/routes/seo.ts` (`DETAIL_PATH`), mounted in `app.ts` at `/v1/seo` |
 | Public keys | migration `240_seo_public_keys.sql`: `intel_records.public_key`, `seo_redirects`, trigger `intel_records_public_key_trg` |
 | Rebuild and IndexNow | `api/src/modules/publishing/rebuild.ts` (D3), `api/src/modules/seo/indexnow.ts` (D6), worker jobs `seo-rebuild`, `indexnow`; migration `241_seo_site_state.sql` |
-| Tests | `api/test/seo-eligibility.test.ts` (12 tests, both engines) |
+| Tests | `api/test/seo-eligibility.test.ts` (13 tests, both engines) |
 
 **`GET /v1/seo/manifest`** → `{version: 1, hash, generated_at, datasets: {<name>: {dataset, rule, path_template,
 query_template: {path, param} | null, eligible: [{id, key, lastmod}], noindex: [{id, key, lastmod, reasons}], merged:
@@ -249,7 +249,7 @@ held back until a person decides), `draft`, `no_confirmed_observation`, `few_obs
 | Law & Standards | verification outcome `verified_primary` or `verified_multiple`; title, country, kind, status; `official_url` or an evidence address; summary ≥ 120; not held by the 24 Nov source audit (title + country; such a record is left out entirely); not merged |
 | Observatories | dataset `in_development`; title, country, date; summary ≥ 120; a source with an address; at least half of the dataset's public specific fields filled |
 | Governance | indicator: approved with ≥ 1 confirmed observation (draft → `draft`); jurisdiction: ≥ 3 confirmed observations (1–2 → noindex, 0 → no page) |
-| Hub institutions / sectors | institution: a mandate and ≥ 1 linked published record; sector: ≥ 3 published records (1–2 → noindex) |
+| Hub institutions / sectors | institution: a mandate and ≥ 1 linked published record; sector: ≥ 3 published records (1–2 → noindex), and **none at all while the completeness rule hides the sectors field** for both records and developments (then `/v1/intel/sectors/:code` answers 404, so no sector page may be built; `EligibilityContext.hubSectorsShown`, WP-5, 24 Nov 2026) |
 | Register countries | ≥ 1 listed system and its source register. Systems: never in Phase 1 (D8) |
 | Countries | ≥ 1 eligible Law & Standards record, or ≥ 3 eligible items (incidents, observatory records, listed Register systems counted up to 3, published developments and commitments) |
 | News | published with a slug (= `routes/news.ts` PUBLISHED); sections and regions indexable from 3 articles |

@@ -16,6 +16,8 @@ import { publishSnapshot, sourceAuditHolds } from '../src/intel/snapshot-publish
 import { importSnapshot as importIncidents } from '../src/incidents/import.js';
 import { importSnapshot as importRegister } from '../src/algorithms/import.js';
 import { runSourcesSync } from '../src/jobs/sources-sync.js';
+import { importCandidateSnapshot, publishInitialCollections } from '../src/jobs/initial-collections-2026-11.js';
+import { syncReview } from '../src/modules/review/sync.js';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'snapshot-2026-11');
 type Ctx = Awaited<ReturnType<typeof setup>>;
@@ -132,5 +134,65 @@ describe('Algorithm Register and source registry: a fresh import of the seed giv
     expect(await row('es-eticas-oasi')).toEqual({ category: 'civil_society', official: false, authority_tier: 3, trusted: true });
     expect(await row('oecd-opsi-case-study-library')).toEqual({ category: 'igo', official: false, authority_tier: 2, trusted: true });
     expect(await n(ctx, `src_sources WHERE authority_basis = 'audit: register-source-classes.ts (2026-11-24)'`)).toBe(37);
+  });
+});
+
+describe('Observatories: a fresh import of the candidates and the verdicts gives the published initial collections', () => {
+  let ctx: Ctx;
+  let first: Awaited<ReturnType<typeof publishInitialCollections>>;
+  beforeAll(async () => {
+    ctx = await setup();
+    await importCandidateSnapshot(ctx.db);
+    first = await publishInitialCollections(ctx.db);
+    await syncReview(ctx.db, 'test');
+  }, 900_000);
+
+  it('publishes per dataset exactly what passed the check and the checklist, and holds the rest', async () => {
+    const by = Object.fromEntries(first.observatories.map((o) => [o.dataset, [o.published.length, o.held.length + o.blocked.length]]));
+    expect(by).toEqual({ 'impact-assessments': [192, 81], enforcement: [76, 57], accountability: [30, 3], 'standards-implementation': [40, 1], evaluations: [14, 2] });
+    expect(first.governance.indicators.approved).toHaveLength(41);
+    expect(first.governance.indicators.reworded.sort()).toEqual(['GOV-ENF-03', 'GOV-LEG-01', 'GOV-LEG-02', 'GOV-LEG-03', 'GOV-OVR-01', 'GOV-RCP-01', 'GOV-REG-01', 'GOV-REG-03']);
+    expect(first.governance.observations.published).toHaveLength(79);
+    expect(first.governance.observations.held).toHaveLength(53);
+    // the public API (GET /v1/datasets) shows the same counts
+    const list = await (await ctx.callAnon('GET', '/v1/datasets')).json() as { items: { id: string; records: Record<string, number> | null }[] };
+    const rec = (id: string) => list.items.find((x) => x.id === id)?.records;
+    expect([rec('impact-assessments')?.records, rec('enforcement')?.records, rec('accountability')?.records, rec('standards-implementation')?.records, rec('evaluations')?.records]).toEqual([192, 76, 30, 40, 14]);
+    expect(rec('governance-implementation')).toMatchObject({ indicators_approved: 41, observations: 79 });
+    expect(list.items.some((x) => x.id === 'procurement')).toBe(false);
+  });
+
+  it('records the approval as the owner\'s decision after the check, never as a person\'s review', async () => {
+    expect(await n(ctx, `obs_records WHERE state = 'published' AND (approval_basis <> 'owner_decision' OR approved_by_staff IS NOT NULL OR approval_decision NOT LIKE 'Owner decision of 24 Nov 2026%')`)).toBe(0);
+    expect(await n(ctx, `ev_verification v JOIN obs_records o ON o.id = v.subject_id WHERE v.current AND v.dimension = 'human_review' AND o.state = 'published' AND v.value <> 'bulk_published_no_individual_review'`)).toBe(0);
+    expect(await n(ctx, `gov_indicators WHERE status = 'approved' AND approval_basis = 'owner_decision' AND approved_by_staff IS NULL AND version = 2`)).toBe(41);
+    expect(await n(ctx, `gov_indicators WHERE concat(name, concept, operational_definition, source_description, coding_rules, limitations) LIKE '%awaiting a researcher%'`)).toBe(0);
+    expect(await n(ctx, `gov_observations WHERE review_state = 'confirmed' AND (confirmation_basis <> 'owner_decision' OR source_url LIKE 'https://aipolicy.ai/%')`)).toBe(0);
+    expect(await n(ctx, `gov_public_observations`)).toBe(79);
+    // every summary written by the template is marked as such in the record's provenance
+    expect(await n(ctx, `obs_records WHERE state = 'published' AND (btrim(summary) = '' OR method_note NOT LIKE '%fixed sentence template%')`)).toBe(0);
+  });
+
+  it('applies the checker\'s values exactly and the owner\'s accepted proposals', async () => {
+    const one = async (sql: string, p: unknown[] = []) => (await ctx.db.query<any>(sql, p)).rows[0];
+    expect(await one(`SELECT authority_name FROM enf_actions WHERE id = 'EN-02F6CE61'`)).toEqual({ authority_name: 'Ofcom' });
+    expect(await one(`SELECT independence FROM evo_evaluations WHERE id = 'EV-67BCC701'`)).toEqual({ independence: 'self_reported_by_developer' });
+    expect(await one(`SELECT independence FROM evo_evaluations WHERE id = 'EV-31A3A859'`)).toEqual({ independence: 'self_reported_by_developer' });
+    expect(await n(ctx, `std_adoptions x JOIN obs_records o ON o.id = x.id WHERE o.country = 'NL' AND x.evidence_type = 'other'`)).toBe(26);
+    expect(await n(ctx, `ia_assessments x JOIN obs_records o ON o.id = x.id WHERE o.country = 'CA' AND o.state = 'published' AND x.risk_level_basis = 'checked_in_document'`)).toBe(39);
+    expect(await one(`SELECT as_of FROM gov_observations WHERE id = 129`)).toEqual({ as_of: '2026-11-17' });
+    expect(await one(`SELECT as_of FROM gov_observations WHERE id = 128`)).toEqual({ as_of: '2026-11-17' });
+    expect(await one(`SELECT status_as_of FROM ia_assessments WHERE id = 'IA-003E8E3C'`)).toEqual({ status_as_of: '2026-04-14' });
+  });
+
+  it('lists every held record in the Review list with the checker\'s reason, and a second run changes nothing', async () => {
+    expect(await n(ctx, `pub_holds WHERE state = 'held'`)).toBe(197);
+    expect(await n(ctx, `rev_tasks WHERE queue = 'publication_held' AND state <> 'resolved'`)).toBe(197);
+    expect(await n(ctx, `rev_tasks WHERE queue LIKE 'observatory_%' AND state <> 'resolved'`)).toBe(0);
+    const again = await publishInitialCollections(ctx.db);
+    expect(again.observatories.map((o) => o.published.length + o.blocked.length)).toEqual([0, 0, 0, 0, 0]);
+    expect(again.governance.observations.published).toHaveLength(0);
+    expect(await n(ctx, `pub_holds`)).toBe(197);
+    expect(await n(ctx, `obs_records WHERE state = 'published'`)).toBe(352);
   });
 });

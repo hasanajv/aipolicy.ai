@@ -1,0 +1,19 @@
+---
+// One research output as a static page (WP-5), from GET /v1/seo/records/research (the public output endpoint's own
+// answer: the library rule). Same frame and island as output/?slug=; the page title is the one the island already sets.
+// The template has no meta description; the proposal is in the approval pack, so none is written here.
+import LibraryShell from '../../../components/research/LibraryShell.astro';
+import OutputPage from '../../../components/research/OutputPage.jsx';
+import T from '../../../content/research/library-ui.json';
+import { recordPaths, recordSeo, researchDescription } from '../../../lib/seo/pages.js';
+import { kindLabel } from '../../../components/research/lib.js';
+
+export async function getStaticPaths() { return recordPaths('research'); }
+const { item } = Astro.props;
+const o = item.record.output;
+const seo = recordSeo('research', item, Astro.url.pathname, 'research');
+---
+<LibraryShell pageTitle={`${o.title} — ${T.output.titleSuffix}`} description={researchDescription(o, kindLabel(o.kind)) || undefined} crumbName={o.title}
+  robots={seo.robots} jsonLd={seo.jsonLd} sitemapGroup={seo.sitemapGroup} lastmod={seo.lastmod}>
+  <div data-seo-content><OutputPage client:load slug={item.key} initial={item.record} /></div>
+</LibraryShell>

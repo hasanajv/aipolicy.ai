@@ -5,8 +5,9 @@ import HomePage from '../components/HomePage.jsx';
 import AppHome from '../components/AppHome.jsx';
 import HeroPhone from '../components/HeroPhone.astro';
 import { isApp } from '../lib/app-mode.js';
+import { organization, website } from '../lib/seo/schema.js';   // WP-4: the publisher (as /imprint/ states it) and the site with its search
 ---
-<BaseLayout title={"aipolicy — AI accountability & policy intelligence"} description={"Independent audits, research built for peer review, regulatory intelligence and a global AI bias registry in development. Report unfair AI treatment in about 3 minutes."} active="home" headerVariant="home">
+<BaseLayout title={"aipolicy — Global AI Governance, Policy and Research"} description={"aipolicy is a global platform for AI governance, alignment and research, with open, sourced databases on AI law, AI incidents and public-sector AI, updated monthly."} active="home" headerVariant="home" jsonLd={[organization(), website()]}>
 {isApp ? <AppHome client:load /> : <HomePage client:idle><HeroPhone slot="engine" /></HomePage>}
 
 </BaseLayout>

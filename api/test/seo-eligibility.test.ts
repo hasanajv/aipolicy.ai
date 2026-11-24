@@ -156,6 +156,22 @@ describe('SEO eligibility: observatories, countries, Bias Registry', () => {
     expect(m.datasets.countries!.noindex.length + el.length).toBe(Number((await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM countries WHERE slug IS NOT NULL`)).rows[0]!.n));
   });
 
+  it('sector pages exist only while the public sees sectors (completeness rule): the manifest follows the public route', async () => {
+    const ctx = await setup();
+    const sector = (await ctx.db.query<{ code: string }>(`SELECT code FROM intel_sectors ORDER BY sort LIMIT 1`)).rows[0]!.code;
+    for (const t of ['Sample Act A', 'Sample Act B', 'Sample Act C']) await law(ctx.db, t, { sectors: [sector] });
+    let m = await buildManifest(ctx.db, seoContext());
+    expect(ids(m, 'hub-sectors', 'eligible')).toEqual([sector]);
+    expect((await ctx.call('GET', `/v1/intel/sectors/${sector}`)).status).toBe(200);
+    // Five more records without sectors: 3 of 8 (37.5 %) is under the 50 % threshold, so the field is hidden publicly.
+    for (const t of ['Sample Act D', 'Sample Act E', 'Sample Act F', 'Sample Act G', 'Sample Act H']) await law(ctx.db, t);
+    m = await buildManifest(ctx.db, seoContext());
+    expect(m.datasets['hub-sectors']).toMatchObject({ eligible: [], noindex: [] });
+    expect((await ctx.call('GET', `/v1/intel/sectors/${sector}`)).status).toBe(404);
+    // Without the context's visibility check (older callers) sectors are judged by their record count only.
+    expect(ids(await buildManifest(ctx.db, ctxOf()), 'hub-sectors', 'eligible')).toEqual([sector]);
+  });
+
   it('Bias Registry reports are never listed, and their records feed does not exist', async () => {
     const ctx = await setup();
     const m = await (await ctx.call('GET', '/v1/seo/manifest')).json() as SeoManifest;

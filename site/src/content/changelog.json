@@ -1,6 +1,78 @@
 {
   "entries": [
     {
+      "version": "v1.14.29",
+      "date": "2026-11-24",
+      "tag": "databases · publication",
+      "title": "First records published in five more databases",
+      "desc": "Owner’s decision of 24 November 2026. The first records of the AI Impact Assessment Registry, the AI Enforcement & Litigation Tracker, the AI Accountability & Remedy Observatory, the Standards Implementation Tracker and the AI System Evaluation & Audit Observatory, and the first indicator values of the AI Governance Implementation Observatory, are now public. Every record was first checked against its sources by an independent check, corrected where the check found an error, and then published by the owner’s decision; they were not each reviewed by a person. Records the check could not confirm, or whose source could not be opened, are held and stay out until they have been checked again. Each published record has a short summary written from a fixed template using only the record’s own fields.",
+      "bullets": [
+        "AI Impact Assessment Registry: 192 records published, 81 held.",
+        "AI Enforcement & Litigation Tracker: 76 records published, 57 held (34 of them because no official source, such as the decision or the authority’s own notice, is cited yet).",
+        "AI Accountability & Remedy Observatory: 30 records published, 3 held.",
+        "Standards Implementation Tracker: 40 records published, 1 held.",
+        "AI System Evaluation & Audit Observatory: 14 records published, 2 held.",
+        "AI Governance Implementation Observatory: 41 indicator definitions approved and 79 values published, 53 values held.",
+        "From now on, the changes of each monthly update are published only after the owner has approved them, database by database."
+      ]
+    },
+    {
+      "version": "v1.14.28",
+      "date": "2026-11-24",
+      "tag": "site · search engines",
+      "title": "Page titles and descriptions for search engines",
+      "desc": "Owner's decision of 24 November 2026 (SEO approval pack S1–S36, “Yes, apply all”). These texts appear mainly in browser tabs and search results; the visible page text is unchanged except the visit-counting notice link and the record breadcrumb. One correction of substance: the Research description no longer says the programme is “produced with universities and regulators”, because no such partnership exists yet.",
+      "bullets": [
+        "Home: title “aipolicy — AI accountability & policy intelligence” → “aipolicy — Global AI Governance, Policy and Research”; description rewritten to “aipolicy is a global platform for AI governance, alignment and research, with open, sourced databases on AI law, AI incidents and public-sector AI, updated monthly.”",
+        "Alignment: title “Alignment programme — aipolicy” → “AI Alignment in Practice — aipolicy”; a description is added.",
+        "About, Research, Bias Registry, Intelligence Hub, Law & Standards, Laws and regulations, Policies and strategies, Countries, country pages, Algorithm Register, Incident Map, Accountability, Governance Implementation and news region pages: clearer titles and descriptions (full list in reports/SEO-APPROVAL-PACK-2026-11-24.md).",
+        "Record pages (Law & Standards, Incident Map cases, observatory records, Register countries, governance pages, research outputs): descriptions are built from each record’s own published fields only; long titles are shortened in the browser tab.",
+        "Visit-counting notice: “Learn more” → “How we count visits”.",
+        "Law & Standards record pages: the breadcrumb now includes “Laws and regulations” or “Policies and strategies”."
+      ]
+    },
+    {
+      "version": "v1.14.27",
+      "date": "2026-11-24",
+      "tag": "site · about · press",
+      "title": "Founder title",
+      "desc": "Owner's decision of 24 November 2026: Dr. Valon Hasanaj is titled “Founder”. About page: “Leadership · Founder & CEO” becomes “Founder”; Press page: “Founder & CEO” becomes “Founder”.",
+      "bullets": []
+    },
+    {
+      "version": "v1.14.25",
+      "date": "2026-11-24",
+      "tag": "site · home",
+      "title": "Home figure: jurisdictions with published records",
+      "desc": "The first figure on the home page now counts what the databases hold, not only what they are built to cover: “110+ jurisdictions in scope” becomes “110+ jurisdictions with published records”. On 24 November 2026, 118 countries and the European Union have at least one published record across the Global AI Law & Standards Database, the AI Incident Map and the Global Algorithm Register. The figure is rounded down so that it stays true as records are added.",
+      "bullets": []
+    },
+    {
+      "version": "v1.14.24",
+      "date": "2026-11-24",
+      "tag": "site · app · databases",
+      "title": "Databases are labelled as living databases",
+      "desc": "Owner's decision of 24 November 2026: the databases are no longer labelled “In development”. Each database now carries the label “Living database · Updated monthly”, and its standard note reads: “A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.” (with the database's own noun, for example actions, assessments or evaluations). The change covers the AI Incident Map, the Global AI Law & Standards Database and the Intelligence Hub as a whole, the Global Algorithm Register, the AI Enforcement & Litigation Tracker, the AI Impact Assessment Registry, the AI System Evaluation & Audit Observatory, the Standards Implementation Tracker, the AI Accountability & Remedy Observatory and the AI Governance Implementation Observatory. Correction: the earlier notes said that records were listed only after “a person has checked” them. The initial collections were published after an independent check of every record against its sources, under the owner's decision of the same day, not after a review of each record by a person, so the notes now say “checked against their sources”. The Bias Registry keeps its pre-launch wording, because it is not live; the research assistant “Ask aipolicy” and real-time alerts are still in build; the Research library is still in development. The AI Procurement & Vendor Database is removed from the platform for now because no records had been collected; it can return when it has records checked against their sources.",
+      "bullets": [
+        "Database cards, page labels and kickers on the website and in the app: “Database · In development” and “In development” → “Living database · Updated monthly”.",
+        "Enforcement, Impact Assessments, Evaluations, Standards Implementation and Accountability: the standard note as above; the empty-list text now reads “Records appear here once they have been checked against their sources”; page descriptions end “A living database, updated monthly.” instead of “In development.”; the methodology no longer says each candidate is checked “by a person”.",
+        "AI Governance Implementation Observatory: “A living database: it is updated every month, and new values are added only for indicators a researcher has approved, and only after they have been checked against their sources. Jurisdictions in scope are not all covered.”",
+        "AI Incident Map: the note, description, lede, About and limitations texts say it is a living database, updated monthly; new cases are added only after they have been checked against their sources.",
+        "Intelligence Hub, Law & Standards and Algorithm Register: “The Intelligence Hub is in development” → “The Intelligence Hub is a living database, updated every month” (front page, methodology, overview, changes, institutions and register pages); the Law & Standards card foot reads “A living database, updated monthly, built to cover 100+ jurisdictions in scope.”; citation templates read “aipolicy Intelligence Hub” without “(in development)”.",
+        "Profiles and comparisons, the coverage view, the corrections page, the home page and the services page: “In development” removed or replaced with “living databases, updated monthly”; “a record counts once a person has checked it” → “once it has been checked against its sources”. The coverage note's title reads “Coverage is still being built”.",
+        "API: GET /v1/datasets carries the same descriptions and notes (migration 255); the OpenAPI description, the Intelligence Hub export citation, the profiles method note and the Incident Map and observatory methodology texts follow the same wording; the profiles' counting rule for observatory records reads “checked against their sources and published” instead of “a person approved and published”.",
+        "AI Procurement & Vendor Database removed (owner's decision of 24 November 2026): its card on the Intelligence Hub, its pages (/procurement/, its record and methodology pages) and its mentions in the related-record notes of the Impact Assessment Registry and the AI System Evaluation & Audit Observatory are gone from the website and the app; GET /v1/datasets no longer lists it and its public API answers 404 (migration 256). Nothing was deleted from the database and the code is kept, so it can return."
+      ]
+    },
+    {
+      "version": "v1.14.23",
+      "date": "2026-11-24",
+      "tag": "site · home",
+      "title": "Home introduction in two sentences",
+      "desc": "Owner's decision of 24 November 2026: the home-page introduction is split into two sentences for readability. Old: “aipolicy is a global platform for AI governance, alignment and research, bringing together comprehensive data, human expertise and advanced AI capabilities to explore regulation, algorithmic bias and emerging developments, while advancing a more transparent, fair and accountable AI future.” New: “aipolicy is a global platform for AI governance, alignment and research. It brings together comprehensive data, human expertise and advanced AI capabilities to explore regulation, algorithmic bias and emerging developments, advancing a more transparent, fair and accountable AI future.”",
+      "bullets": []
+    },
+    {
       "version": "v1.14.22",
       "date": "2026-11-24",
       "tag": "site · home · navigation",

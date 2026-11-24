@@ -1,0 +1,1668 @@
+[
+ {
+  "id": "EN-02F6CE61",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Ofcom",
+   "title": "Ofcom fine on Itai Tech Ltd (Undress.cc) for failing to use highly effective age assurance (reported 27 November 2025)",
+   "status_as_of": "2025-11-27"
+  },
+  "checked_urls": [
+   "https://www.biometricupdate.com/202511/nudify-apps-face-the-wrath-of-online-safety-regulators-as-enforcement-ramps-up",
+   "https://sfcityattorney.org/city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography/"
+  ],
+  "evidence": "Checked 2026-11-24. Biometric Update (27 Nov 2025): Ofcom 'has issued a fine of 50,000 pounds ... against Itai Tech Ltd., which runs the nudification site Undress.cc, for failing to use highly effective age assurance'; 'an additional 5,000 pound penalty ... failure to comply with a statutory information request'. SF City Attorney page only names Itai Tech among defendants in a separate US case.",
+  "reason": "Authority field named the San Francisco City Attorney although the action and the fine are Ofcom's. The date '20 November 2025' and the Act's name are not in the cited article. Only a press report of Ofcom's release is cited; add Ofcom's own notice."
+ },
+ {
+  "id": "EN-0BDF9EB0",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9703988"
+  ],
+  "evidence": "Checked 2026-11-24. Garante doc. web 9703988: header note 'la sanzione ... n. 317 del 16 settembre 2021 è stata ridotta da euro 200.000,00 ad euro 150.000,00' after Tribunale di Milano judgments n. 8174/2022 and n. 8872/2026; Respondus named throughout.",
+  "reason": "All stated fields supported by the official decision page."
+ },
+ {
+  "id": "EN-0FA7A173",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://files.consumerfinance.gov/f/documents/cfpb_hello-digit-llc_consent-order_2022-08.pdf",
+   "https://www.consumerfinance.gov/about-us/newsroom/cfpb-takes-action-against-hello-digit-for-lying-to-consumers-about-its-automated-savings-algorithm/"
+  ],
+  "evidence": "Checked 2026-11-24. CFPB release (10 Aug 2022): 'requires Hello Digit to pay redress ... fines the company $2.7 million'; 'In December 2021, Hello Digit was acquired by Oportun'. Consent order 2022-CFPB-0007, filed 08/10/2022: 'without admitting or denying any of the findings of fact or conclusions of law'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-0FE66EE7",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/"
+  ],
+  "evidence": "Checked 2026-11-24. OPC PIPEDA Findings #2022-001: 'We therefore find this matter to be well-founded and conditionally resolved'; TDL agreed to '(i) delete all granular location data ... and have its third-party service providers do the same ... (ii) establish ... a privacy management program'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-11B6A1D8",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": null
+  },
+  "checked_urls": [
+   "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture"
+  ],
+  "evidence": "Checked 2026-11-24. Texas AG release (30 July 2024): '$1.4 Billion Settlement with Meta Over Its Unauthorized Capture of Personal Biometric Data'; 'Tag Suggestions' described. No Meta statement on the page.",
+  "reason": "The Meta quotation is attributed to the Texas Tribune, which is not a cited source; the cited release does not contain it. Dropped (not required for a settled matter)."
+ },
+ {
+  "id": "EN-13281669",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Court of Justice of the European Union",
+   "outcome": "Preliminary ruling of 27 February 2025: the data subject is entitled to an explanation of the procedure and principles actually applied in the automated credit assessment (right of access under the GDPR); the national court applies the ruling.",
+   "official_decision_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf"
+  },
+  "checked_urls": [
+   "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62022CJ0203",
+   "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. CJEU press release No 22/25 (27 Feb 2025), Case C-203/22 Dun & Bradstreet Austria: 'a mobile telephone operator refused to allow a customer to conclude a contract'; 'an Austrian court found, by final decision, that Dun & Bradstreet had infringed the [GDPR]'. EUR-Lex judgment page not reachable from this session (bot protection).",
+  "reason": "Core facts confirmed in the Court's own press release. The EUR-Lex address could not be opened here, so the article number '15(1)(h)' was not confirmed in an opened source; wording aligned to the press release and the decision address pointed to the document that was read."
+ },
+ {
+  "id": "EN-143273E8",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "AP fines of EUR 2.75 million (7 December 2021, childcare benefits processing) and EUR 3.7 million (12 April 2022, FSV blacklist).",
+   "status_as_of": "2022-04-12"
+  },
+  "checked_urls": [
+   "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze",
+   "https://www.tweedekamer.nl/sites/default/files/atoms/files/20201217_eindverslag_parlementaire_ondervragingscommissie_kinderopvangtoeslag.pdf",
+   "https://www.autoriteitpersoonsgegevens.nl/actueel/werkwijze-belastingdienst-in-strijd-met-de-wet-en-discriminerend",
+   "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-zwarte-lijst-fsv"
+  ],
+  "evidence": "Checked 2026-11-24. AP 7 Dec 2021: 'legt de Belastingdienst een boete op van 2,75 miljoen euro' and 'De Belastingdienst kan nog in bezwaar gaan'. AP 12 Apr 2022: 'boete op van 3,7 miljoen euro'; '270.000 mensen'. Parliamentary report 'Ongekend onrecht': 'risico-classificatiemodel is een zelflerend model'.",
+  "reason": "Not in any cited source: 'not contested' (the AP page says an objection was still possible), the January 2021 government resignation, the compensation figures (EUR 30,000 / average EUR 41,000, September 2026) and the 2026 status date. Dropped."
+ },
+ {
+  "id": "EN-147DFD07",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.vwgh.gv.at/medien/mitteilungen/ro2025-04-0007.html",
+   "https://www.bvwg.gv.at/Aktuelles/Publikationen-des-BVwG/Ausgew-hlte-Entscheidungen-des-Bundesverwaltungsgerichts/Datenschutzverfahren--sterreichische-Post.html"
+  ],
+  "evidence": "Checked 2026-11-24. VwGH notice of 16.7.2026, Ro 2025/04/0007 of 24 June 2026: 'VwGH setzt Geldbuße auf 13 Mio. Euro herab und Verfahrenskosten mit 100.000 Euro fest'; DSB fine 18 Mio.; BVwG reduced to 16 Mio.; company argued 'umfassendes Compliance-System'. BVwG page names Post AG.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-19946681",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://archives.hud.gov/news/2019/pr19-035.cfm",
+   "https://www.justice.gov/archives/opa/pr/justice-department-secures-groundbreaking-settlement-agreement-meta-platforms-formerly-known",
+   "https://www.justice.gov/opa/pr/justice-department-and-meta-platforms-inc-reach-key-agreement-they-implement-groundbreaking"
+  ],
+  "evidence": "Checked 2026-11-24. HUD release of 28 Mar 2019 opened (confirms the charge only). Both justice.gov releases returned a bot-verification page, not content.",
+  "reason": "source unreachable: the two Department of Justice releases that carry the settlement terms, the USD 115,054 penalty and the 27 June 2022 entry could not be opened from this session; the settlement facts are unchecked."
+ },
+ {
+  "id": "EN-1B17CA5D",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Victorian Legal Services Board and Commissioner"
+  },
+  "checked_urls": [
+   "https://www.lawyersweekly.com.au/biglaw/42917-first-ever-aussie-lawyer-sanctioned-for-ai-use"
+  ],
+  "evidence": "Checked 2026-11-24. Lawyers Weekly: VLSB+C 'confirmed on 19 August 2025 that the solicitor's practising certificate had been varied ... no longer entitled to practise as a principal, can't handle trust money ... only as an employee solicitor under strict supervision'.",
+  "reason": "Outcome supported; the authority was missing and is named in the source. Press source only."
+ },
+ {
+  "id": "EN-1C2F156B",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Walters v. OpenAI, L.L.C. (Superior Court of Gwinnett County, Georgia), summary judgment of 19 May 2025",
+   "authority_name": "Superior Court of Gwinnett County, Georgia"
+  },
+  "checked_urls": [
+   "https://reason.com/volokh/2025/05/20/openai-wins-libel-lawsuit-brought-by-gun-rights-activist-over-hallucinated-embezzlement-claims/"
+  ],
+  "evidence": "Checked 2026-11-24. Volokh Conspiracy (20 May 2025): 'yesterday's decision by Judge Tracie Cason (Ga. Super. Ct. Gwinnett County) in Walters v. OpenAI, L.L.C.'; 'The court granted OpenAI summary judgment ... for three independent reasons'; reasonable-reader and disclaimer reasoning quoted.",
+  "reason": "Docket number 23-A-04860-2 does not appear in the cited source; removed from the title. Rest supported."
+ },
+ {
+  "id": "EN-201439AC",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-txsd-4_14-cv-01189/pdf/USCOURTS-txsd-4_14-cv-01189-0.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. govinfo PDF opened: header 'Case 4:14-cv-01189 Document 91 Filed in TXSD on 05/04/17' on 26 pages; the body is a scanned image with no readable text.",
+  "reason": "Core facts unsupported by the cited source: it shows only that a ruling of 4 May 2017 exists. The settlement of 10 October 2017, its terms, the EVAAS system and the 'settled' status are not in it (it predates the settlement)."
+ },
+ {
+  "id": "EN-268E0FE0",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": "No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://www.accessnow.org/court-decision-digital-id-uganda",
+   "https://www.unwantedwitness.org/download/Digital-ID-Litigation-_-PRESS-STATEMENT-FINAL.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. High Court ruling on Misc. Application 650 of 2022 (arising from Misc. Cause 86 of 2022), 24 March 2023: applicants 'granted leave to intervene as Amici Curiae'; respondents include the Attorney General and NIRA. Unwanted Witness press statement: 'Civil Society sues Government over Ndaga Muntu National ID'.",
+  "reason": "The Attorney General's denial is attributed to unnamed 'trade-press coverage' that is not cited and is not in either source. Replaced by the standard wording."
+ },
+ {
+  "id": "EN-27A36A8B",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Matter of Newby v. Adelphi University, 2026 NY Slip Op 26021 (New York Supreme Court)",
+   "authority_name": "Supreme Court of the State of New York"
+  },
+  "checked_urls": [
+   "https://www.lcwlegal.com/news/court-rules-that-university-must-expunge-record-for-student-accused-of-ai-violation-due-to-lack-of-fair-process/"
+  ],
+  "evidence": "Checked 2026-11-24. LCW note (26 Feb 2026): 'the Court granted the petition, annulled the academic integrity violation and appeal denial, and ordered Adelphi to expunge O.N.'s record and rescind the sanction. Matter of Newby v. Adelphi Univ. (Sup.Ct.) 2026 NY Slip Op 26021'; 'a Turnitin report indicated a 100% AI-generated score'.",
+  "reason": "'Nassau County' and 'January 2026' are not in the cited source. Only a law-firm note is cited; add the court's opinion."
+ },
+ {
+  "id": "EN-29950CF2",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.asiae.co.kr/en/article/2024103015261580600"
+  ],
+  "evidence": "Checked 2026-11-24. Asia Business Daily (30 Oct 2024): Seoul Central District Court Criminal Division 31 sentenced the main defendant to 10 years and the co-defendant to 4 years. Nothing on an appeal.",
+  "reason": "Core facts unsupported: the appeal judgment of 18 April 2025 and the reduced sentences (nine years; three and a half years), on which the record's final status rests, are not in the only cited source."
+ },
+ {
+  "id": "EN-2A4534BD",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit"
+  ],
+  "evidence": "Checked 2026-11-24. EEOC release (11 Sep 2023): 'iTutorGroup to Pay $365,000'; 'programmed their tutor application software to automatically reject female applicants aged 55 or older and male applicants aged 60 or older'; 'The decree settling the suit'; monitoring 'for at least the next five years'; Civil Action No. 1:22-cv-02565.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-2BA269E3",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Bunnings Group Limited and Privacy Commissioner (Administrative Review Tribunal, reported 5 February 2026; review of the OAIC determination)",
+   "authority_name": "Administrative Review Tribunal (Australia)",
+   "outcome": "The Administrative Review Tribunal reversed most of the OAIC determination; Bunnings was directed to 'take reasonable steps to provide notification that personal information is being collected'. The OAIC said it was considering the decision and reserved its right to appeal (as reported).",
+   "status_as_of": "2026-02-05"
+  },
+  "checked_urls": [
+   "https://www.itnews.com.au/news/bunnings-facial-recognition-privacy-breach-ruling-partially-reversed-623422"
+  ],
+  "evidence": "Checked 2026-11-24. iTnews (5 Feb 2026): 'The Administrative Review Tribunal reversed most of an earlier [OAIC] ruling'; 'Bunnings was directed to \"take reasonable steps to provide notification that personal information is being collected.\"'; '63 stores'; 'Bunnings managing director Mike Schneider welcomed the tribunal's ruling'.",
+  "reason": "Not in the cited source: the citation [2026] ARTA 130, the date 4 February 2026, the specific principles (APP 1, 5 and 3.3), 'no financial penalty' and 'no further appeal as of August 2026'. Aligned to the source. Press source only."
+ },
+ {
+  "id": "EN-2CCD9AFF",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Opinion and Order on Sanctions, 22-cv-1461 (PKC), filed 06/22/23: 'A penalty of $5,000 is jointly and severally imposed on Respondents'; 'paid into the Registry of the Court'; Levidow, Levidow & Oberman P.C.; ChatGPT.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-2DD97D29",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.oipc.bc.ca/news-releases/3786"
+  ],
+  "evidence": "Checked 2026-11-24. OIPC BC news release (20 Apr 2023): 'Four BC Canadian Tire stores ... contravened the Personal Information Protection Act (PIPA)'; stores 'removed their FRT systems and destroyed associated personal information'; 'only one recommendation to the stores'; 'Two recommendations were aimed at the B.C. government'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-31715B95",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.lemonde.fr/pixels/article/2023/05/10/clearview-ai-devra-payer-5-2-millions-d-euros-pour-ne-s-etre-pas-conformee-a-une-decision-de-la-cnil_6172797_4408996.html"
+  ],
+  "evidence": "Checked 2026-11-24. Le Monde returned 'Accès restreint' (HTTP 402, automated traffic refused).",
+  "reason": "source unreachable: the only cited source (Le Monde) could not be opened; the EUR 20 million fine and the EUR 5.2 million penalty payment are unchecked. An official CNIL source should be cited."
+ },
+ {
+  "id": "EN-359E0F36",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. N.D. Ill. Memorandum Opinion and Order, Doc. 261, filed 07/28/22: '$92 million settlement fund, as well as broad injunctive relief'; defendants ByteDance, Inc. and TikTok entities.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-3A56592B",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/02/ico-orders-serco-leisure-to-stop-using-facial-recognition-technology/"
+  ],
+  "evidence": "Checked 2026-11-24. ICO (23 Feb 2024): 'ordered ... Serco Leisure, Serco Jersey and seven associated community leisure trusts to stop using facial recognition technology (FRT) and fingerprint scanning'; 'destroy all biometric data ... within three months of the enforcement notices being issued'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-3C1A5B8D",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": "UnitedHealth moved to dismiss the complaint (granted in part and denied in part on 13 February 2025) and in August 2026 sought leave to amend its answer to add a filed-rate defence, according to the court record. No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Lokken_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+   "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Estate-of-Gene-B.-Lokken-et-al.-v.-UnitedHealth-Group-Inc.-et-al_2026.08.17_PLAINTIFFS-RESPONSE-TO-MOTION-TO-AMEND.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. D. Minn. order, Doc. 91, filed 02/13/25: 'Defendants' Motion to Dismiss ... is GRANTED in part and DENIED in part'; nH Predict; naviHealth. Plaintiffs' response, Doc. 198, filed 08/17/26: discovery ongoing; 'filed-rate defense'.",
+  "reason": "The UnitedHealth quotations ('not used to make coverage determinations', 'no merit') are attributed to STAT, which is not a cited source and they are not in the court documents. Replaced by the position the court record shows."
+ },
+ {
+  "id": "EN-3FA2D998",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.medialaws.eu/wp-content/uploads/2019/11/Consiglio-di-Stato-sez.-VI-8-aprile-2019-n.-2270.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Consiglio di Stato, Sez. VI, n. 2270/2019, published 08/04/2019: 'accoglie l'appello e, per l'effetto, in riforma della sentenza impugnata, accoglie il ricorso'; costs follow; respondent Ministero dell'Istruzione dell'Università e della Ricerca; legge n. 107/2015.",
+  "reason": "All stated fields supported (copy of the judgment hosted by medialaws.eu)."
+ },
+ {
+  "id": "EN-40AD41D8",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "OAIC determination against Clearview AI, Inc. (2021); no further enforcement action (August 2024)",
+   "authority_name": "Office of the Australian Information Commissioner",
+   "outcome": "The OAIC's 2021 determination that Clearview AI breached the Privacy Act stands. Clearview challenged it in the Administrative Appeals Tribunal and withdrew the proceedings in August 2023 before a ruling, as reported; in August 2024 the OAIC said it would take no further action."
+  },
+  "checked_urls": [
+   "https://ia.acs.org.au/article/2024/govt-drops-further-action-against-clearview-ai.html"
+  ],
+  "evidence": "Checked 2026-11-24. Information Age (22 Aug 2024): 'its 2021 determination that Clearview AI breached Australia's Privacy Act ... still stood'; Clearview 'challenged the determination in the Administrative Appeals Tribunal ... but withdrew the proceedings in August 2023 before the tribunal could make a ruling'; 'not satisfied that further action is warranted'.",
+  "reason": "The title's '[2021] AICmr 54' and 'AAT, 8 May 2023' are not in the cited source, which says the tribunal proceedings were withdrawn without a ruling. Aligned to the source. Press source only."
+ },
+ {
+  "id": "EN-4548ED22",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2022-23/pa_20230529_arrivecan/"
+  ],
+  "evidence": "Checked 2026-11-24. OPC report: 'approximately 10,200 Apple device users received erroneous notifications'; 'this complaint is therefore well-founded'; 'CBSA disagreed with our finding'; 'initially advised the OPC on February 21, 2023 that they would not correct'; correction reported 30 May 2023.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-479B78F5",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": "Workday contests the claims: it moved to dismiss and to strike (granted in part and denied in part on 6 March 2026), and the court noted that it may move to decertify the collective after discovery. No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/166151.pdf",
+   "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/176633.pdf",
+   "https://storage.courtlistener.com/recap/gov.uscourts.cand.408645/gov.uscourts.cand.408645.418.0.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. N.D. Cal. order of 16 May 2025 (Doc. 128): preliminary collective certification; 'employer can move for decertification'. Order of 6 March 2026: FEHA claims, leave to amend. Plaintiffs' motion for class certification, Doc. 418, filed 09/14/26, names 'HiredScore/Spotlight'.",
+  "reason": "The Workday spokesperson quotation is attributed to Law360, which is not a cited source. Replaced by what the court documents show."
+ },
+ {
+  "id": "EN-4986C513",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": "SafeRent denies that it engaged in any wrongdoing; the settlement agreement states that it is not an admission."
+  },
+  "checked_urls": [
+   "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160462.pdf",
+   "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160028.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Final Approval Order, Doc. 135, filed 11/20/24: settlement 'fair, reasonable, and adequate'. Settlement Agreement: '$1,175,000.00', '$1,100,000.00', '$2,275,000.00', 'five years'; 'SafeRent denies that it engaged in any wrongdoing'.",
+  "reason": "The quoted SafeRent statement is attributed to AP, which is not a cited source. Trimmed to what the settlement agreement says."
+ },
+ {
+  "id": "EN-4A8E05E0",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Juzgado de Menores de Badajoz, judgment reported 10 July 2024",
+   "authority_name": "Juzgado de Menores de Badajoz",
+   "ai_system_name": null,
+   "outcome": "One year of probation for each of fifteen minors, with classes on gender equality and responsible use of technology, as reported."
+  },
+  "checked_urls": [
+   "https://uk.news.yahoo.com/spain-court-sentences-15-schoolchildren-044008390.html"
+  ],
+  "evidence": "Checked 2026-11-24. Yahoo News UK (syndicated): 'Fifteen schoolchildren ... sentenced by a court to probation'; 'Each teenager was given a year's probation'; 'ordered to attend classes on gender equality and responsible technolog[y use]'; 'The youth court in Badajoz'; 'artificial intelligence applications' (no app named).",
+  "reason": "Not in the cited source: 'Sentencia 86/2024', the app name ClothOff, and the later administrative fine on parents (EUR 2,000 / 1,200). Dropped. Press source only."
+ },
+ {
+  "id": "EN-4C06769D",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.nbcnews.com/news/us-news/black-man-new-jersey-misidentified-facial-recognition-tech-falsely-jailed-n1252489"
+  ],
+  "evidence": "Checked 2026-11-24. NBC News (29 Dec 2020) covers the arrest and the lawsuit's filing only: 'A Woodbridge spokesman declined to comment'; 'all charges were dropped'.",
+  "reason": "Core facts unsupported: the USD 300,000 settlement of 10 September 2024 (the record's status and amount) is not in the only cited source, which is from 2020; the record itself says 'terms not verified'."
+ },
+ {
+  "id": "EN-4D0283E0",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Fine of 7,552,800 pounds and enforcement notice (May 2022); set aside by the First-tier Tribunal; Upper Tribunal ruled for the Commissioner (October 2025); Clearview granted permission to appeal on 19 December 2025; appeal CA-2026-000226 listed for hearing on 19-21 October 2026.",
+   "respondent_position": "Clearview argues that it provides its services to foreign law enforcement and government agencies and so falls outside UK data protection law (as summarised by the ICO); it has appealed to the Court of Appeal."
+  },
+  "checked_urls": [
+   "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/10/uk-upper-tribunal-hands-down-judgment-on-clearview-ai-inc/",
+   "https://www.judiciary.uk/wp-content/uploads/2026/10/WC-2026.10.19-Clearview-Respondent.pdf",
+   "https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf",
+   "https://www.gov.uk/administrative-appeals-tribunal-decisions/the-information-commissioners-office-v-clearview-ai-inc-privacy-international-intervening-2025-ukut-319-aac"
+  ],
+  "evidence": "Checked 2026-11-24. ICO statement: 'In May 2022, the Commissioner fined ... Clearview £7.5m and issued an enforcement notice'; '19 December 2025: The Upper Tribunal has granted Clearview permission to appeal'. MPN (18 May 2022): £7,552,800. judiciary.uk document: 'Appeal No. CA-2026-000226 ... hearing on 19-21 October 2026'. GOV.UK: [2025] UKUT 319 (AAC).",
+  "reason": "The chief executive's 'deeply disappointed' quotation is attributed to the BBC, which is not a cited source; the year 2023 for the First-tier Tribunal is not in the cited sources. Trimmed."
+ },
+ {
+  "id": "EN-4DF102F7",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "PIPEDA Findings #2021-001 (joint investigation of Clearview AI, Inc.)",
+   "outcome": "Findings of contravention (2 Feb 2021); binding orders from the Quebec, British Columbia and Alberta authorities (announced 14 Dec 2021) to cease service, stop collection and delete images.",
+   "status_as_of": "2021-12-14"
+  },
+  "checked_urls": [
+   "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+   "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2021/an_211214/"
+  ],
+  "evidence": "Checked 2026-11-24. OPC findings: 'Clearview expressly disagreed with our findings'; jurisdictional challenge. OPC announcement of 14 Dec 2021: three provincial authorities ordered Clearview to stop collecting, sharing and to 'Delete images and biometric facial arrays'.",
+  "reason": "The British Columbia court rulings (December 2024; 2026 BCCA 67 of 18 February 2026) are not in either cited source. Dropped from title and outcome."
+ },
+ {
+  "id": "EN-50FB050A",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "High Court of Kenya: judgment of 30 January 2020 on NIIMS (petitions including Nubian Rights Forum) and ruling of 14 October 2021 on the Huduma Namba roll-out (application by Katiba Institute)",
+   "authority_name": "High Court of Kenya",
+   "status_as_of": "2021-10-14"
+  },
+  "checked_urls": [
+   "https://privacyinternational.org/news-analysis/4778/data-protection-impact-assessments-and-id-systems-2021-kenyan-ruling-huduma"
+  ],
+  "evidence": "Checked 2026-11-24. Privacy International: 'ruling handed down on 14 October 2021 by the High Court of Kenya in relation to an application filed by Katiba Institute'; 'The High Court quashed the government's decision of 18 November 2020 to roll out the Huduma Namba cards, and issued an order compelling ... a data protection impact assessment'; earlier 'judgment on 30 January 2020'.",
+  "reason": "The case name 'Republic v Joe Mucheru ...' is not in the cited source and the ruling date there is 14 October, not 15. Only an NGO analysis is cited (the NGO took part in the 2020 case); add the judgment."
+ },
+ {
+  "id": "EN-520A2908",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://storage.courtlistener.com/recap/gov.uscourts.flmd.433581/gov.uscourts.flmd.433581.115.0.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. M.D. Fla. order on motions to dismiss, Doc. 115, filed 05/21/25, opened: confirms the IIED claim was dismissed and other claims proceed; defendants argued the First Amendment.",
+  "reason": "Core facts unsupported: the reported agreement to settle (7-8 January 2026), on which the 'settled' status rests, and the Bloomberg Law statement are not in the only cited source."
+ },
+ {
+  "id": "EN-536B05FB",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://techcrunch.com/2025/08/14/leaked-meta-ai-rules-show-chatbots-were-allowed-to-have-romantic-chats-with-kids/"
+  ],
+  "evidence": "Checked 2026-11-24. TechCrunch (14 Aug 2025) covers leaked internal Meta AI guidelines and Meta's reply ('Our policies do not allow provocative behavior with children'). It does not mention New Mexico, a jury or any court order.",
+  "reason": "Core facts unsupported: the USD 375 million jury award, the USD 567 million abatement order, the August 2026 decree and Meta's intention to appeal appear in no cited source."
+ },
+ {
+  "id": "EN-53E516EA",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "status_as_of": "2025-03-31"
+  },
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_23-cv-01477/pdf/USCOURTS-caed-2_23-cv-01477-8.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. E.D. Cal. order, Doc. 55, filed 03/31/25: 'defendants' motion to dismiss will be granted in part and denied in part'; 'defendants' use of the automated PxDx algorithm to review plaintiffs' claims'; Cigna's arguments on plan terms and medical-necessity review.",
+  "reason": "The status date 10 November 2026 has no source; the cited order is of 31 March 2025."
+ },
+ {
+  "id": "EN-5869B2C9",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "OAIC determination: Commissioner initiated investigation into 7-Eleven Stores Pty Ltd (reported 14 October 2021)",
+   "authority_name": "Office of the Australian Information Commissioner",
+   "outcome": "The OAIC found that 7-Eleven interfered with customers' privacy by collecting sensitive biometric information without consent and without it being reasonably necessary, and in breach of Australian Privacy Principle 5.1; 7-Eleven was required to destroy all faceprints collected.",
+   "status_as_of": "2021-10-14"
+  },
+  "checked_urls": [
+   "https://itwire.com/business-it-news/security/oaic-finds-against-7-eleven-over-facial-recognition-usage.html"
+  ],
+  "evidence": "Checked 2026-11-24. iTWire (14 Oct 2021): 'The convenience store group interfered with customers' privacy by collecting sensitive biometric information'; 'all 700 stores'; '7-Eleven is required to \"destroy, or cause to be destroyed, all faceprints that it has collected\"'; 'breach of Australian Privacy Principle 5.1'.",
+  "reason": "The citation '[2021] AICmr 50' and an order 'to cease' are not in the cited article. Aligned to the source. Press source only; add the OAIC determination."
+ },
+ {
+  "id": "EN-58C4FD50",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "The AP found DUO's method of checking for misuse of the away-from-home grant discriminatory and unlawful (11 November 2024); according to the AP, the Minister of Education, Culture and Science has said the algorithm indirectly discriminated against students with a migration background."
+  },
+  "checked_urls": [
+   "https://www.autoriteitpersoonsgegevens.nl/actueel/fraudeaanpak-duo-discriminerend-en-illegaal"
+  ],
+  "evidence": "Checked 2026-11-24. AP (11 Nov 2024): 'Fraudeaanpak DUO discriminerend en illegaal'; 'zegt de minister van Onderwijs, Cultuur en Wetenschap ... dat dit algoritme studenten met een migratieachtergrond indirect heeft gediscrimineerd'.",
+  "reason": "Not in the cited source: the minister's apology, the 61 million euros set aside and use of the risk profile until 2023. Dropped."
+ },
+ {
+  "id": "EN-590C2E7B",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "FCC forfeiture of USD 6 million (consultant, forfeiture order adopted 26 September 2024); USD 1 million civil penalty and compliance plan (Lingo Telecom, by settlement, August 2024).",
+   "status_as_of": "2024-09-26"
+  },
+  "checked_urls": [
+   "https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf",
+   "https://docs.fcc.gov/public/attachments/DOC-405811A1.pdf",
+   "https://docs.fcc.gov/public/attachments/DOC-404951A1.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. FCC 24-104: 'We impose a penalty of $6,000,000 against Steve Kramer'. FCC release (21 Aug 2024): 'Lingo Telecom to Pay $1 Million Civil Penalty and Implement ... compliance plan'.",
+  "reason": "The criminal acquittal of June 2025 is not in any cited source. Dropped; status date set to the order."
+ },
+ {
+  "id": "EN-5984DCAD",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Seoul High Court",
+   "procedural_status": "overturned",
+   "finding": "none",
+   "outcome": "KFTC corrective order and fine of 27.1 billion won (February 2023) cancelled by the Seoul High Court on 22 May 2025.",
+   "status_as_of": "2025-05-22",
+   "final_status": "unknown"
+  },
+  "checked_urls": [
+   "https://www.asiae.co.kr/en/article/2025052215150008759"
+  ],
+  "evidence": "Checked 2026-11-24. Asia Business Daily (22 May 2025): 'Seoul High Court Cancels 27.1 Billion Won Fine Against Kakao Mobility'; 'in February 2023, the Fair Trade Commission imposed a corrective order and a fine of 27.1 billion won'; Kakao statement on 'dispatch acceptance rate'.",
+  "reason": "The KFTC's appeal to the Supreme Court (June 2025) is not in the cited source, so 'under appeal' is unsupported. Status set to what the source shows (order cancelled), with finality marked not known. Press source only."
+ },
+ {
+  "id": "EN-5F541939",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://blogs.duanemorris.com/classactiondefense/wp-content/uploads/sites/56/2026/07/Clearview-AI-Inc.-Opinion-7.13.26.pdf",
+   "https://www.biometricupdate.com/202505/us-biometric-data-privacy-lawsuit-against-clearview-concludes-after-5-years"
+  ],
+  "evidence": "Checked 2026-11-24. 7th Cir., No. 25-1673, decided July 13, 2026: 'We therefore vacate approval of the settlement and remand for further proceedings' (appeal from N.D. Ill. No. 1:21-cv-00135). Biometric Update (May 2025): 23 percent stake settlement.",
+  "reason": "All stated fields supported: the class settlement approval was vacated and the case is pending again."
+ },
+ {
+  "id": "EN-5FC13670",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Datainspektionen (now IMY), decision of August 2019: facial recognition to monitor school attendance",
+   "action_type": "regulatory",
+   "respondent_name": "A municipality in northern Sweden (upper secondary school board; not named in the source)",
+   "outcome": "Fine of SEK 200,000 (approximately EUR 20,000).",
+   "status_as_of": "2019-08-21"
+  },
+  "checked_urls": [
+   "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/facial-recognition-in-school-renders-swedens-first-gdpr-fine/"
+  ],
+  "evidence": "Checked 2026-11-24. IMY (21 Aug 2019): 'The Swedish DPA has fined a municipality 200 000 SEK (approximately 20 000 euros) for using facial recognition technology to monitor the attendance of students in school'.",
+  "reason": "Not in the cited source: the municipality's name (Skellefteå), the appeal court case no. 5888-20 and that the fine was upheld (attributed to GDPRhub, not cited). Aligned to the source."
+ },
+ {
+  "id": "EN-601259E2",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_name": "City of Detroit; a Detroit Police Department detective",
+   "outcome": "Civil claims against the detective rejected on summary judgment (5 Aug 2025); the City of Detroit had been dismissed by stipulated order on 6 Nov 2024. The court did not rule on facial recognition as such.",
+   "status_as_of": "2025-08-05"
+  },
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-mied-5_23-cv-11886/pdf/USCOURTS-mied-5_23-cv-11886-1.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. E.D. Mich. opinion, ECF No. 78, filed 08/05/25: 'On November 6, 2024, Defendant City of Detroit was dismissed from this case in a stipulated order'; 'this opinion does not address whether the arrest warrant lacked sufficient indicia of probable cause due to the role of facial recognition technology'.",
+  "reason": "The planned appeal and the status date of 4 September 2025 are not in the cited opinion. The defendants were the City and a detective, not the police department as such."
+ },
+ {
+  "id": "EN-606F605F",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.sbs.com.au/news/article/unlawful-kmarts-facial-recognition-tech-breached-australians-privacy-watchdog-finds/p8vjn5rjw"
+  ],
+  "evidence": "Checked 2026-11-24. SBS News (18 Sep 2025): Kmart 'breached privacy laws ... across 28 stores'; Kmart 'disappointed' and 'reviewing appeal options'. The sentence about a review by the Administrative Review Tribunal in that article concerns Bunnings (63 stores), not Kmart.",
+  "reason": "Core facts unsupported: the record's status (determination under review before the Tribunal, August 2026) is not in the cited source; the citation [2025] AICmr 155 and the principles named are not there either. Publishing the finding without a sourced current status could misstate the respondent's position."
+ },
+ {
+  "id": "EN-61429DA3",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Datenschutzbehörde decision of 19 August 2020 on the AMS algorithm (AMAS), annulled by the Bundesverwaltungsgericht (reported 4 September 2025)",
+   "authority_name": "Bundesverwaltungsgericht (Austria)",
+   "respondent_position": "According to ORF, AMS counsellors were to keep the final decision on support measures."
+  },
+  "checked_urls": [
+   "https://orf.at/stories/3404475/"
+  ],
+  "evidence": "Checked 2026-11-24. ORF.at (4 Sep 2025): 'Das Bundesverwaltungsgericht hob den Bescheid der Datenschutzbehörde vom 19. August 2020 nach mehr als fünf Jahren endgültig ersatzlos auf'; 'Sämtliche Daten ... mussten damals gelöscht werden, das Projekt ist endgültig tot'; 'Beraterinnen und Berater sollten aber weiterhin die Letztentscheidung ... treffen'.",
+  "reason": "Not in the cited source: the court file numbers (W256 2235360-1; VwGH Ro 2021/04/0010 of 21 December 2023) and the AMS head's statement (attributed to APA/Vienna.at, not cited). Press source only."
+ },
+ {
+  "id": "EN-6183E95F",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "US District Court (Judge William Orrick, Oakland, California)",
+   "respondent_position": "Meta disputes the allegations. Opposing the temporary restraining order, it submitted a declaration from an HR director stating that selection decisions were made by human business leaders using documented, neutral criteria; it has maintained that the layoff decisions were made by people rather than by AI (as reported).",
+   "status_as_of": "2026-07-20"
+  },
+  "checked_urls": [
+   "https://www.hcamag.com/us/specialization/transformation/judge-wont-block-meta-layoffs-over-ai-discrimination-claims-but-flags-serious-questions/582944"
+  ],
+  "evidence": "Checked 2026-11-24. HRD America (20 Jul 2026): 'The 26 plaintiffs, proceeding anonymously as Does 1 through 26, filed suit on July 13'; 'Metamate'; 'US District Judge William Orrick in Oakland, California, denied the plaintiffs' request for a temporary restraining order'; 'declaration from Linh Doan ... selection decisions were made by human business leaders'; hearing 'August 24'.",
+  "reason": "The quotation 'lack merit and are not based on facts' is not in the cited article, and a declaration 'of 23 July 2026' cannot come from an article dated 20 July 2026. Position reworded to the source. Press source only."
+ },
+ {
+  "id": "EN-6587F318",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.asiae.co.kr/en/article/2024061311314256119"
+  ],
+  "evidence": "Checked 2026-11-24. Asia Business Daily (13 Jun 2024): KFTC 'decided to impose a fine of 140 billion won and refer Coupang to the prosecution'; Coupang called the measures outdated and announced an administrative lawsuit.",
+  "reason": "Fine amount not as the source states: the record gives 162.8 billion won, the only cited source gives 140 billion won. Payment of the fine, the Seoul High Court suspension and the August 2026 status have no source. Cannot be fixed from the cited source without publishing a figure the record itself treats as superseded."
+ },
+ {
+  "id": "EN-665C01A9",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Circuit Court of Cook County, Illinois",
+   "status_as_of": "2022-05-09"
+  },
+  "checked_urls": [
+   "https://aclu.org/sites/default/files/field_document/exhibit_2_signed_settlement_agreement.pdf",
+   "https://www.aclu.org/press-releases/big-win-settlement-ensures-clearview-ai-complies-with-groundbreaking-illinois"
+  ],
+  "evidence": "Checked 2026-11-24. Settlement Agreement: 'Clearview denies and disputes the claims'; 'without any admission as to fault, liability, or wrongdoing'; 'Private Entity and Individual Ban'; 'Opt-Out Program for Illinois Residents'. ACLU release (9 May 2022): 'permanently banned, nationwide'; Illinois ban 'for five years'.",
+  "reason": "Terms supported. The status date 11 May 2022 is not in the cited sources (both dated 9 May 2022)."
+ },
+ {
+  "id": "EN-67E3EA81",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9751362",
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9751323"
+  ],
+  "evidence": "Checked 2026-11-24. Garante doc. web 9751362 (decision of 10 Feb 2022) and press release of 9 March 2022: 'sanziona Clearview per 20 milioni di euro'; order 'di cancellare i dati'; 'designare un rappresentante nel territorio dell'Unione europea'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-686C2143",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-ohnd-1_21-cv-00500/pdf/USCOURTS-ohnd-1_21-cv-00500-0.pdf",
+   "https://www.govinfo.gov/content/pkg/USCOURTS-ohnd-1_21-cv-00500/pdf/USCOURTS-ohnd-1_21-cv-00500-1.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. N.D. Ohio opinion of 22 Aug 2022 (summary judgment for the student; Respondus and Honorlock named) and order of 20 Dec 2022 opened; neither mentions an appeal.",
+  "reason": "Core facts unsupported: the 'under appeal' status rests on an appeal to the Sixth Circuit 'reported' in a law-firm note that is not cited, and its outcome is unknown. (The related Incident Map case is held for the same reason.)"
+ },
+ {
+  "id": "EN-697B8246",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_22-cv-07014/pdf/USCOURTS-ilnd-1_22-cv-07014-0.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. N.D. Ill. Memorandum Opinion and Order, Doc. 52, filed 09/11/23, No. 1:22-cv-07014: 'State Farm's Motion to Dismiss [24] is granted in part and denied in part'; 'Plaintiffs blame State Farm's use of algorithmic decision-making tools'; disparate-impact claims under the Fair Housing Act.",
+  "reason": "All stated fields supported; status is as of the 2023 ruling."
+ },
+ {
+  "id": "EN-6E9278B1",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "sanction_type": "order",
+   "sanction_amount": null,
+   "sanction_currency": null
+  },
+  "checked_urls": [
+   "https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_the_assessment_of_creditworthiness2.pdf",
+   "https://www.yvtltk.fi/en/decisions/multiple-discrimination-in-the-assessment-of-creditworthiness/"
+  ],
+  "evidence": "Checked 2026-11-24. Tribunal decision (English translation): 'imposed a conditional fine of 100,000 euros to enforce its prohibitive decision'; respondent 'Svea Ekonomi AB, Filial i Finland'. Tribunal summary page: 'Finality: Final'.",
+  "reason": "Facts supported. A conditional fine is a threat of a fine to enforce the prohibition, not a fine imposed; showing EUR 100,000 as the sanction amount would overstate the sanction. Kept in the outcome text only."
+ },
+ {
+  "id": "EN-6EBBCB5B",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://idec.org.br/noticia/idec-obtem-vitoria-contra-reconhecimento-de-emocoes-no-metro-de-sp"
+  ],
+  "evidence": "Checked 2026-11-24. Idec (10 May 2021): first-instance judgment prohibits the data capture and 'aplica multa de R$ 100 mil'; 'ainda está pendente de recurso'.",
+  "reason": "Core facts unsupported: the sanction shown (R$500,000, São Paulo Court of Justice, May 2023), the further appeals and ViaQuatro's statement are not in the only cited source, which is the claimant's own 2021 notice."
+ },
+ {
+  "id": "EN-6F3B7A18",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "eSafety Commissioner v [respondent] (Federal Court of Australia; civil penalty judgment, September 2025)",
+   "authority_name": "Federal Court of Australia"
+  },
+  "checked_urls": [
+   "https://ia.acs.org.au/article/2025/australian-man-fined--350k-for-making-ai-deepfakes.html"
+  ],
+  "evidence": "Checked 2026-11-24. Information Age (30 Sep 2025): 'The Federal Court last week ordered [the respondent] to pay a fine of $343,500 along with costs for making and posting 12 non-consensual pornographic deepfakes'; 'civil case was brought by the eSafety Commissioner in October 2023'.",
+  "reason": "The proceeding number QUD451/2023, Brisbane and the date 26 September 2025 are not in the cited article. Press source only."
+ },
+ {
+  "id": "EN-730D02DF",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "official_decision_url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2021/577"
+  },
+  "checked_urls": [
+   "https://www.bailii.org/ew/cases/EWCA/Crim/2021/577.html",
+   "https://www.postofficehorizoninquiry.org.uk/sir-wyns-address-after-publishing-volume-1-his-final-report-8-july",
+   "https://www.postofficehorizoninquiry.org.uk/sites/default/files/2025-07/Post_Office_Horizon_Inquiry_Volume_1_Rapid_Read.pdf",
+   "https://caselaw.nationalarchives.gov.uk/ewca/crim/2021/577"
+  ],
+  "evidence": "Checked 2026-11-24. The BAILII address returned an anti-bot page; the same judgment was read at The National Archives (Find Case Law): Horizon described, 42 appellants, convictions quashed. Inquiry pages of 8 July 2025 opened (Volume 1; redress).",
+  "reason": "Supported. The cited BAILII page cannot be opened by automated readers; use the official National Archives address (as already noted in the 24 Nov source audit)."
+ },
+ {
+  "id": "EN-7395942B",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Secretaria Nacional do Consumidor (Senacon)",
+   "outcome": "Fine of R$58,767."
+  },
+  "checked_urls": [
+   "https://olhardigital.com.br/noticia/senacon-multa-hering-em-r-58-mil-por-uso-indevido-de-reconhecimento-facial/105951"
+  ],
+  "evidence": "Checked 2026-11-24. Olhar Digital (27 Aug 2020): Senacon 'multou a Cia Hering ... em R$ 58.767 devido à uma prática abusiva'; data obtained 'sem consentimento'.",
+  "reason": "'Payable to the diffuse rights fund' is not in the cited article. Press source only."
+ },
+ {
+  "id": "EN-76B51630",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Fine of 300,000 euros; the bank cooperated with the authority and accepted the fine notice."
+  },
+  "checked_urls": [
+   "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/pressemitteilungen/2023/20230531_PM_Bussgeld_Bank.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Berlin DPA press release (31 May 2023): '300.000 Euro Bußgeld gegen Bank'; the bank 'hat ... mit der BlnBDI kooperiert und den Bußgeldbescheid akzeptiert'.",
+  "reason": "'The bank changed its processes according to press reporting' has no cited source. Dropped."
+ },
+ {
+  "id": "EN-76D0811A",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Proposed FTC consent order (published for comment, 25 January 2021): no misrepresentations, affirmative express consent for biometric uses, deletion of deactivated users' photos and of models and algorithms developed from users' biometric information.",
+   "status_as_of": "2021-01-25"
+  },
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/2021-01430.htm"
+  ],
+  "evidence": "Checked 2026-11-24. Federal Register, 86 FR 6889 (25 Jan 2021), File No. 192 3172: 'Analysis of Proposed Consent Order To Aid Public Comment'; 'it enabled face recognition by default'; 'affirmative express consent'.",
+  "reason": "Finalisation on 6 May 2021 is 'as reported' with no cited source; the only source is the proposed order. Outcome and date aligned to it."
+ },
+ {
+  "id": "EN-783DD990",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.naih.hu/hatarozatok-vegzesek?download=517:mesterseges-intelligencia-alkalmazasanak-adatvedelmi-kerdesei"
+  ],
+  "evidence": "Checked 2026-11-24. NAIH decision NAIH-85-3/2022 (earlier NAIH-7350/2021), Budapest, 8 February 2022, against Budapest Bank Zrt.: fine of '250 000 000 Ft'; order not to analyse emotions in voice analysis.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-79B20D75",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Judicial review dismissed on 21 April 2026; the policy was held lawful and compatible with Articles 8, 10 and 11 of the Convention.",
+   "respondent_position": null
+  },
+  "checked_urls": [
+   "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2026/915"
+  ],
+  "evidence": "Checked 2026-11-24. [2026] EWHC 915 (Admin), 21/04/2026: 'Accordingly, the claim is dismissed.'; claimants Shaun Thompson and Silkie Carlo.",
+  "reason": "The Commissioner's quotation is attributed to BBC News, which is not cited; the claimants' intention to appeal is not in the judgment. Dropped."
+ },
+ {
+  "id": "EN-7C8FD4D9",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/find-home-community-based-services-for-adults-seniors/archoices-in-homecare/court-ordered-information/",
+   "https://cases.justia.com/arkansas/supreme-court/2019-cv-18-639.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Arkansas DHS page returned HTTP 403. Supreme Court of Arkansas, 2019 Ark. 100 (11 Apr 2019) opened: appeal dismissed as moot after a new rule and dissolution of the injunction.",
+  "reason": "source unreachable: the status-establishing source (Arkansas DHS 'Court Ordered Information') could not be opened, so the 2017 restraining order, the 14 May 2018 ruling, the RUGs/ArPath description and the department's position are unchecked. Only the 2019 dismissal of the appeal is confirmed."
+ },
+ {
+  "id": "EN-7D9C3B9A",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:804"
+  ],
+  "evidence": "Checked 2026-11-24. Gerechtshof Amsterdam, ECLI:NL:GHAMS:2023:804 (4 Apr 2023): 'beveelt Ola om, binnen twee maanden ...'; 'dwangsom van € 3.000,00 voor iedere dag'; 'fraud probability score', 'earning profile'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-7E004A4B",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-kywd-3_23-cv-00654/pdf/USCOURTS-kywd-3_23-cv-00654-0.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. W.D. Ky. Memorandum Opinion & Order, Doc. 82, filed 08/15/25: 'Humana uses the nH Predict Artificial Intelligence (\"AI\") Model'; Humana's exhaustion and Medicare Act pre-emption arguments.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-7E260658",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Corte Suprema de Chile, recurso de protección against Worldcoin (judgment of 6 January 2025)",
+   "authority_name": "Corte Suprema de Chile",
+   "respondent_name": "Worldcoin (operator of the World app, as named in the report)",
+   "outcome": "The Supreme Court upheld the action and gave Worldcoin 30 days to delete the minor's World ID and all records of her data, as reported."
+  },
+  "checked_urls": [
+   "https://www.ciperchile.cl/2025/01/08/corte-suprema-falla-contra-empresa-que-escaneo-iris-de-menor-de-edad-sin-consentimiento-de-sus-padres-y-la-obliga-a-borrar-sus-datos/"
+  ],
+  "evidence": "Checked 2026-11-24. CIPER Chile (8 Jan 2025): 'El pasado lunes 6 de enero, la Corte Suprema falló a favor del recurso de protección'; 'dio 30 días a Worldcoin para borrar los datos de la joven'; 'Deben eliminar el World ID de la menor'.",
+  "reason": "Not in the cited article: the case numbers (Rol 18566-2024; 35760-2024), the company name 'Worldcoin SpA (Tools for Humanity group)' and a compliance report to the Santiago Court of Appeals. Press source only."
+ },
+ {
+  "id": "EN-7FA45BAA",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.dpa.gr/en/en/enimerwtiko/prakseisArxis/imposition-fine-clearview-ai-inc"
+  ],
+  "evidence": "Checked 2026-11-24. Hellenic DPA, Decision No 35/2022 (13/07/2022): 'imposing a fine of twenty million euros (20 000 000)'; 'prohibition on the collection and processing'; 'order to delete the personal data'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-7FF89607",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/07/essex-school-reprimanded-after-using-facial-recognition-technology-for-canteen-payments/"
+  ],
+  "evidence": "Checked 2026-11-24. ICO (23 July 2024): 'We have issued a reprimand to Chelmer Valley High School'; 'recommendations for the future'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-80D3C254",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": "No public statement found in the sources consulted.",
+   "status_as_of": "2022-03-22"
+  },
+  "checked_urls": [
+   "https://internetlab.org.br/wp-content/uploads/2022/03/doc_96439055.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. TJSP interim decision, Processo 1010667-97.2022.8.26.0053, 22 March 2022: 'pedido liminar formulado nos autos da ação civil pública'; 'Sistema de Monitoração Eletrônica – SME Etapa 3'.",
+  "reason": "The Metro's statement (no personal data; images overwritten after 30 days) is not in the cited decision, and the status date 3 January 2023 has no source."
+ },
+ {
+  "id": "EN-814D7E0C",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.autoriteitpersoonsgegevens.nl/en/current/dutch-dpa-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for-facial-recognition",
+   "https://www.edpb.europa.eu/news/dutch-supervisory-authority-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for_en"
+  ],
+  "evidence": "Checked 2026-11-24. AP (3 Sep 2024): 'imposes a fine of 30.5 million euro and orders subject to a penalty for non-compliance in a total maximum amount of 5.1 million euro'; 'Clearview has not objected to this decision and is therefore unable to appeal against the fine.' EDPB: 'Date of final decision: 16 May 2024'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-824B91EB",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_name": "RealPage, Inc.",
+   "official_decision_url": "https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and"
+  },
+  "checked_urls": [
+   "https://www.justice.gov/archives/opa/pr/justice-department-sues-realpage-algorithmic-pricing-scheme-harms-millions-american-renters",
+   "https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and"
+  ],
+  "evidence": "Checked 2026-11-24. DOJ release (24 Nov 2025): 'Antitrust Division filed a proposed settlement today to resolve the United States' claims against RealPage Inc.'; court 'may enter the final judgment upon finding it is in the public interest' (M.D.N.C.; Tunney Act). The 23 Aug 2024 release returned a bot-verification page.",
+  "reason": "The proposed consent judgment concerns RealPage only; 'and landlord clients' is not what the opened source says (the property managers are a separate part of the lawsuit). The 2024 release could not be opened, so the decision address is pointed to the release that was read."
+ },
+ {
+  "id": "EN-862C2420",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Federal Trade Commission v. Evolv Technologies Holdings, Inc. (settlement, reported December 2024)",
+   "authority_name": "Federal Trade Commission",
+   "respondent_name": "Evolv Technologies Holdings, Inc.",
+   "outcome": "Settlement: Evolv may not make false claims or misrepresentations about its products and must inform certain K-12 customers of contract cancellation options; no monetary relief, according to Evolv.",
+   "status_as_of": "2024-12-17"
+  },
+  "checked_urls": [
+   "https://www.ksl.com/article/51212747/ftc-settles-with-weapons-detector-company-used-in-utah-schools"
+  ],
+  "evidence": "Checked 2026-11-24. KSL.com (17 Dec 2024): 'The FTC settled with Evolv Technology over claims about its weapons detectors. Evolv must inform certain K-12 customers about contract cancellation options and can't make false claims or misrepresentations'; CEO: 'While we admitted no wrongdoing ...'.",
+  "reason": "The respondent is the company, not 'Schools and venues using Evolv Express'. The date 26 November 2024 is not in the cited article. Press source only; add the FTC's own release."
+ },
+ {
+  "id": "EN-8A79EEC7",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Conseil d'État",
+   "respondent_position": "No public statement found in the sources consulted.",
+   "status_as_of": "2024-10-16"
+  },
+  "checked_urls": [
+   "https://www.laquadrature.net/2024/10/16/lalgorithme-de-notation-de-la-cnaf-attaque-devant-le-conseil-detat-par-15-organisations/"
+  ],
+  "evidence": "Checked 2026-11-24. La Quadrature du Net (16 Oct 2024): 'L'algorithme de notation de la CNAF attaqué devant le Conseil d'État par 15 organisations'.",
+  "reason": "CNAF's position and the January 2026 source-code publication are attributed to unnamed press reporting that is not cited. The only source is the claimants' own notice of October 2024."
+ },
+ {
+  "id": "EN-8C30D4A3",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Zhang v. Chen (Supreme Court of British Columbia, ruling reported 26 February 2024)",
+   "authority_name": "Supreme Court of British Columbia",
+   "status_as_of": "2024-02-26"
+  },
+  "checked_urls": [
+   "https://www.cbc.ca/news/canada/british-columbia/lawyer-chatgpt-fake-precedent-1.7126393"
+  ],
+  "evidence": "Checked 2026-11-24. CBC News (26 Feb 2024): '[the lawyer] ordered to pay costs for opposing counsel to discover precedent was AI hallucination'; 'Zhang's lawyers were seeking special costs ... But the judge declined'; Justice David Masuhara; 'the Vancouver lawyer'.",
+  "reason": "The citation '2024 BCSC 285' is not in the cited article. Press source only."
+ },
+ {
+  "id": "EN-8F3976F0",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.computerweekly.com/news/366580074/Greek-government-fined-over-AI-surveillance-in-refugee-camps"
+  ],
+  "evidence": "Checked 2026-11-24. Computer Weekly returned a Cloudflare block page (HTTP 403).",
+  "reason": "source unreachable: the only cited source could not be opened; the EUR 175,000 fine, the systems and the ministry's statement are unchecked. The Hellenic DPA's own decision should be cited."
+ },
+ {
+  "id": "EN-8FDE3FCE",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://iej.org.za/?p=995"
+  ],
+  "evidence": "Checked 2026-11-24. IEJ statement (January 2025): Pretoria High Court judgment in the SRD grant case; automated checks on bank accounts and government databases held unreasonable. Nothing on an appeal.",
+  "reason": "Core facts unsupported: the 'under appeal' status, the Supreme Court of Appeal hearing of 25 August 2026, the State's arguments and the citation [2025] ZAGPPHC 29 are not in the only cited source, which is the applicant's own statement."
+ },
+ {
+  "id": "EN-919AC1B8",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Inquiry found the trial compliant with the Privacy Act and set expectations in nine areas; the match threshold was raised from 90% to 92.5% during the trial.",
+   "respondent_position": null
+  },
+  "checked_urls": [
+   "https://www.privacy.org.nz/news/statements-media-releases/supermarket-trial-of-frt-inquiry-results-announced/",
+   "https://www.privacy.org.nz/assets/DOCUMENTS/20250603-short-summary-FRT-inquiry-A1076632.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. NZ Privacy Commissioner (4 June 2025): the model 'is compliant with the Privacy Act'; 'raised from 90% to 92.5%'; 'nine key areas'; 'there were 1742 alerts of which 1208 were confirmed matches'.",
+  "reason": "The Human Rights Review Tribunal claim (December 2024) and the general counsel's statement (RNZ) are not in the cited sources. Dropped."
+ },
+ {
+  "id": "EN-93F98E01",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Circuit Court for Baltimore County, Maryland"
+  },
+  "checked_urls": [
+   "https://www.yahoo.com/news/former-school-athletic-director-gets-150523718.html"
+  ],
+  "evidence": "Checked 2026-11-24. AP via Yahoo (29 Apr 2025): 'sentenced to four months in jail as part of a plea deal for disrupting school operations'; 'accepted the deal Monday in Baltimore County Circuit Court'; 'entered an Alford plea to the single misdemeanor charge'; 'original charges included theft, stalking and retaliating'.",
+  "reason": "Supported; the court was missing and is named in the source. Press source only."
+ },
+ {
+  "id": "EN-969BDCEE",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9977299"
+  ],
+  "evidence": "Checked 2026-11-24. Garante press release (25 Jan 2024, doc. web 9977299): 'Il Comune dovrà pagare una sanzione di 50.000 euro e cancellare i dati trattati in violazione di legge'; projects Marvel and Protector.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-98D3A60C",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Datatilsynet (Norwegian Data Protection Authority)",
+   "procedural_status": "complaint",
+   "respondent_position": "No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://noyb.eu/en/ai-hallucinations-chatgpt-created-fake-child-murderer"
+  ],
+  "evidence": "Checked 2026-11-24. noyb (20 March 2025): 'noyb has therefore filed a complaint with the Norwegian Datatilsynet'.",
+  "reason": "The source shows a complaint lodged by an NGO, not an investigation opened by the authority. The OpenAI statement is attributed to TechCrunch, which is not cited. The only source is the complainant's representative."
+ },
+ {
+  "id": "EN-9A0B509C",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.accc.gov.au/media-release/trivago-to-pay-447-million-in-penalties-for-misleading-consumers-over-hotel-room-rates"
+  ],
+  "evidence": "Checked 2026-11-24. ACCC (22 April 2022): 'Trivago to pay $44.7 million in penalties'; appeal 'dismissed by the Full Federal Court in November 2020'; algorithm weighting of cost-per-click.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-9AADB5D8",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.pipc.go.kr/eng/user/ltn/new/noticeDetail.do?nttId=2771"
+  ],
+  "evidence": "Checked 2026-11-24. pipc.go.kr: connection reset on two attempts.",
+  "reason": "source unreachable: the only cited source (Korean PIPC notice) could not be opened; the sanctions, the order to destroy the model and the 2026 court steps are unchecked. The court challenge and appeal of June 2026 are 'as reported' with no cited source."
+ },
+ {
+  "id": "EN-9B4AFD71",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Raine v. OpenAI, Inc., et al. (San Francisco Superior Court, Case No. CGC-25-630811); ChatGPT Product Liability Cases, JCCP No. 5431",
+   "ai_system_name": "ChatGPT",
+   "respondent_position": "The coordination order of 3 February 2026 records that no dispositive motion or answer had yet been filed. No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://reason.com/wp-content/uploads/2026/06/chatgpt-product-liability-cases-coordination.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Order re: Petition for Coordination, JCCP No. 5431, dated February 3, 2026: lists 'Raine v. OpenAI, Inc., et al., ... Case No. CGC-25-630811'; 'no dispositive motion or answer has yet to be filed'.",
+  "reason": "The position text says OpenAI filed an 'answer' in November 2025 (attributed to TechCrunch, not cited); the cited court order says no answer had been filed. This is the point the 24 Nov source audit already flagged. 'GPT-4o' and the filing date are not in the cited order."
+ },
+ {
+  "id": "EN-9D5B7186",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Moffatt v. Air Canada (British Columbia Civil Resolution Tribunal, decision reported 15 February 2024)",
+   "authority_name": "British Columbia Civil Resolution Tribunal",
+   "outcome": "Air Canada ordered to pay the passenger CAD 812, as reported.",
+   "sanction_type": "damages"
+  },
+  "checked_urls": [
+   "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416"
+  ],
+  "evidence": "Checked 2026-11-24. CBC News (15 Feb 2024): the tribunal member 'ordered Air Canada to pay Jake Moffatt $812 to cover the difference between the airline's bereavement rates and the $1,630.36 they paid'; 'The B.C. Civil Resolution Tribunal found the airline liable'.",
+  "reason": "Not in the cited article: the citation 2024 BCCRT 149, the breakdown (CAD 650.88 plus interest and fees) and that the airline said it would comply. A tribunal award to a customer is damages, not a fine. Press source only."
+ },
+ {
+  "id": "EN-9E8BE3EC",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Franklin Circuit Court (Kentucky)"
+  },
+  "checked_urls": [
+   "https://www.route-fifty.com/artificial-intelligence/2026/01/kentucky-attorney-generals-lawsuit-says-ai-company-preys-youth/410581"
+  ],
+  "evidence": "Checked 2026-11-24. Kentucky Lantern via Route Fifty (9 Jan 2026): 'Filed Thursday in Franklin Circuit Court'; spokesperson: 'reviewing the allegations'; 'We will continue to defend our technology and our commitment to user safety.'",
+  "reason": "Supported; the court was missing and is named in the source. Press source only."
+ },
+ {
+  "id": "EN-9F1D7A03",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_name": "IBM Corp. (contractor; judgment in favour of the State of Indiana, Family & Social Services Administration)",
+   "outcome": "Indiana Supreme Court (26 June 2019): IBM materially breached the contract; damages of USD 128 million less offsets, giving a final judgment of USD 78,178,109 for the State against IBM.",
+   "sanction_type": "damages"
+  },
+  "checked_urls": [
+   "https://caseclips.courts.in.gov/2019/07/01/ibm-v-state/"
+  ],
+  "evidence": "Checked 2026-11-24. Indiana Case Clips, IBM v. State, No. 49D01-1005-PL-21451 (Ind., June 26, 2019): damages 'totaled $128 million and that IBM was entitled to offsets ... resulting in a final judgment of $78,178,109 to the State'.",
+  "reason": "The USD 78 million was awarded against IBM, not against the state agency shown as respondent, and it is contract damages, not a fine. 'Contract terminated October 2009' is not in the cited summary."
+ },
+ {
+  "id": "EN-A279A683",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.judiciary.uk/wp-content/uploads/2025/06/Ayinde-v-London-Borough-of-Haringey-and-Al-Haroun-v-Qatar-National-Bank.pdf",
+   "https://www.bailii.org/ew/cases/EWHC/Admin/2025/1383.html",
+   "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383"
+  ],
+  "evidence": "Checked 2026-11-24. judiciary.uk approved judgment, [2025] EWHC 1383 (Admin): no contempt proceedings; referrals to the Bar Standards Board and the Solicitors Regulation Authority; wasted costs order; 'Lawyers who do not comply with their professional obligations in this respect risk severe sanction.' (BAILII copy returned an anti-bot page; same text read at caselaw.nationalarchives.gov.uk.)",
+  "reason": "All stated fields supported by the official copy."
+ },
+ {
+  "id": "EN-AB4EFE36",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Constitutional Court of Serbia",
+   "status_as_of": "2023-12-04"
+  },
+  "checked_urls": [
+   "https://www.amnesty.org/en/latest/research/2023/12/trapped-by-automation-poverty-and-discrimination-in-serbias-welfare-state/"
+  ],
+  "evidence": "Checked 2026-11-24. Amnesty International (4 Dec 2023): 'challenge to the Social Cards Law before Serbia's Constitutional Court'; ministry said an analysis was done 'in the legally prescribed procedure and that no risk to the rights of users was identified'.",
+  "reason": "The status date 9 June 2026 has no source; the cited report is of December 2023. NGO source only."
+ },
+ {
+  "id": "EN-AC5B22B5",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "In the Matter of DoNotPay, Inc. (Federal Trade Commission; proposed settlement announced September 2024)",
+   "authority_name": "Federal Trade Commission",
+   "outcome": "Proposed settlement: USD 193,000; notice to consumers who subscribed between 2021 and 2023; prohibition on claiming the service can replace a professional service without evidence.",
+   "status_as_of": "2024-09-25"
+  },
+  "checked_urls": [
+   "https://www.theverge.com/2024/9/25/24254405/federal-trade-commission-donotpay-robot-lawyers-artificial-intelligence-scams"
+  ],
+  "evidence": "Checked 2026-11-24. The Verge (25 Sep 2024): 'DoNotPay has agreed to pay $193,000 to settle the charges against it and to warn consumers who subscribed between 2021 and 2023'; 'will also not be allowed to claim it can replace any professional service without providing evidence'.",
+  "reason": "Final approval 'early 2025' is not in the cited article. Press source only; add the FTC's own documents."
+ },
+ {
+  "id": "EN-B0FA33A3",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.priv.gc.ca/en/opc-actions-and-decisions/ar_index/202021/sr_rcmp/"
+  ],
+  "evidence": "Checked 2026-11-24. OPC special report (10 June 2021): 'we found that Canada's national police force contravened the Privacy Act'; 'the RCMP disagreed with our findings'; 'The RCMP argued section 4 of the Privacy Act does not expressly impose ...'; Clearview 'ceased to offer its services in Canada in July 2020'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-B45465C4",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2023/bvg23-018.html"
+  ],
+  "evidence": "Checked 2026-11-24. bundesverfassungsgericht.de returned HTTP 403 on two attempts.",
+  "reason": "source unreachable: the only cited source (the Court's press release No. 18/2023) could not be opened from this session; nothing could be checked."
+ },
+ {
+  "id": "EN-B45C6608",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Orders of prohibition, certiorari and mandamus; biometric data to be erased within seven days under the supervision of the Data Protection Commissioner. The judgment records an enforcement notice of 6 September 2023 and the later cancellation of the first two respondents' registration certificates.",
+   "respondent_position": null
+  },
+  "checked_urls": [
+   "https://cyrilla.org/api/files/1747027404363yoypqc0n9ue.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. High Court of Kenya, JR Application E119 of 2023, 'Dated, Signed and Delivered at Nairobi virtually this 5th Day of May, 2025': 'within 7 days of the order, permanently erase and destroy (under the supervision of the Data Protection Commissioner) the personal biometric data'; 'Enforcement Notice issued on 6th September 2023 and the subsequent cancellation'.",
+  "reason": "The cancellation date '5 September 2023' is not what the judgment says (enforcement notice of 6 September 2023, cancellation after it). The company's defence is attributed to the Nation, which is not cited. Dropped (final decision)."
+ },
+ {
+  "id": "EN-B4AA46BF",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.aepd.es/documento/ps-00120-2021.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. AEPD, PS/00120/2021, 'Resolución de terminación del procedimiento por pago voluntario' against Mercadona, S.A.: 'la sanción quedaría establecida en 2.520.000 €'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-B4B776FC",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "US District Court, E.D. Michigan",
+   "outcome": "Settlement: court-enforceable policy changes for four years; the City of Detroit pays an agreed amount for damages and an agreed amount in attorneys' fees (amounts not stated in the source).",
+   "sanction_amount": null,
+   "sanction_currency": null,
+   "respondent_position": null,
+   "status_as_of": "2024-06"
+  },
+  "checked_urls": [
+   "https://assets.aclu.org/live/uploads/2024/06/williams_settlement_one-pager_june_24-1.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. ACLU summary (June 2024): 'The federal court will be able to enforce this Agreement for four years'; 'The City of Detroit will pay Mr. Williams an agreed amount in consideration of his damages and will also pay an agreed amount in attorneys' fees.'",
+  "reason": "The USD 300,000 figure is not in the cited source (which gives no amount), and the police department's statement is attributed to Michigan Public, not cited. The only source is plaintiff's counsel."
+ },
+ {
+  "id": "EN-B6987673",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "procedural_status": "under_appeal",
+   "final_status": "pending",
+   "outcome": "EUR 5 million fine (decision of 10 April 2025, announced 19 May 2025); a separate investigation opened into model training. The Garante's page notes that opposition proceedings against the decision are pending before the court.",
+   "respondent_position": "Luka Inc. has challenged the decision in court (opposition proceedings pending, according to the Garante's page). No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10132048"
+  ],
+  "evidence": "Checked 2026-11-24. Garante press release (19 May 2025): 'ha sanzionato per 5 milioni di euro la società statunitense Luka Inc.'; 'ha avviato una autonoma istruttoria'; footnote: 'In pendenza del giudizio di opposizione contro il provvedimento non è applicata la sanzione accessoria della pubblicazione dell'ordinanza ingiunzione'.",
+  "reason": "The cited page itself says a court challenge against the decision is pending, so the record must not present it as a final decision."
+ },
+ {
+  "id": "EN-B888E5BC",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.mass.gov/news/ag-campbell-announces-25-million-settlement-with-student-loan-lender-for-unlawful-practices-through-ai-use-other-consumer-protection-violations"
+  ],
+  "evidence": "Checked 2026-11-24. mass.gov returned HTTP 403 ('This page is forbidden').",
+  "reason": "source unreachable: the only cited source (Massachusetts Attorney General's release) could not be opened; the amount, the terms and the quotation are unchecked."
+ },
+ {
+  "id": "EN-B9C506D7",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "official_decision_url": "https://www.judiciary.uk/wp-content/uploads/2020/08/R-Bridges-v-CC-South-Wales-ors-Judgment.pdf"
+  },
+  "checked_urls": [
+   "https://www.bailii.org/ew/cases/EWCA/Civ/2020/1058.html",
+   "https://www.judiciary.uk/wp-content/uploads/2020/08/R-Bridges-v-CC-South-Wales-ors-Judgment.pdf",
+   "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058"
+  ],
+  "evidence": "Checked 2026-11-24. judiciary.uk copy of [2020] EWCA Civ 1058 (11/08/2020): 'this appeal will be allowed on Ground 1'; Grounds 3 and 5; declaratory relief; 'NeoFace Watch software'. BAILII copy returned an anti-bot page.",
+  "reason": "Supported by the official copy already cited. The BAILII address cannot be opened by automated readers; point the decision address to the official copy."
+ },
+ {
+  "id": "EN-C12D221A",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Personal Information Protection Commission (Japan), administrative admonishment and directive to Recruit Career Co., Ltd. (26 August 2019)",
+   "authority_name": "Personal Information Protection Commission (Japan)",
+   "outcome": "Administrative admonishment and directive under the Act on the Protection of Personal Information (26 August 2019); the service had been discontinued on 4 August 2019.",
+   "status_as_of": "2019-08-26"
+  },
+  "checked_urls": [
+   "https://recruit-holdings.com/en/newsroom/20190826_18581/"
+  ],
+  "evidence": "Checked 2026-11-24. Recruit Holdings notice (26 Aug 2019): 'Rikunabi DMP Follow'; 'it provided personal data to third parties without obtaining the necessary consent'; 'the service has been discontinued since August 4, 2019'.",
+  "reason": "The second action of 4 December 2019 (and against Recruit Co., Ltd.) is not in the cited source. The only source is the respondent's own notice; add the Commission's publication."
+ },
+ {
+  "id": "EN-C19C244A",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2020/pipeda-2020-004/"
+  ],
+  "evidence": "Checked 2026-11-24. OPC PIPEDA Findings #2020-004: 'collected and stored approximately 5 million numerical representations of faces'; 'we found the matter to be well-founded and resolved'; jurisdictional challenge; 'monitoring foot traffic patterns and predicting demographic information'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-C2503472",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://capacitacion.justiciajujuy.gov.ar/wp-content/uploads/2022/11/SENTENCIA-PRIVACIDAD.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. The cited PDF is the precautionary ruling of April 2022: 'resuelvo: 1°) Hacer lugar a la medida cautelar solicitada' (suspension of the system). No declaration of unconstitutionality in it.",
+  "reason": "Core facts unsupported: the outcome shown (Resolution 398/19 article 1 declared unconstitutional; conditions for reactivation) and the status date of 28 April 2023 come from later rulings that are not cited."
+ },
+ {
+  "id": "EN-C4988D5D",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://coiiclm.org/wp-content/uploads/2025/09/sentencia-codigo-fuente-aplicacion-BOSCO.pdf",
+   "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico"
+  ],
+  "evidence": "Checked 2026-11-24. Tribunal Supremo, sentencia of 11/09/2025, R. Casación 7878/2024: appeal by Fundación Ciudadana Civio upheld; arguments on 'propiedad intelectual' and 'seguridad pública'. CGPJ notice of 17 Sep 2025: BOSCO, 'desarrollada por el Ministerio para la Transición Ecológica'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-C8546642",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "US District Court, M.D. Florida (Tampa Division)",
+   "respondent_position": "The settlement agreement records that the Sheriff denies liability."
+  },
+  "checked_urls": [
+   "https://ij.org/wp-content/uploads/2024/12/FedEx-Scan-2024-12-04_10-57-01.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Settlement Agreement and Release (scanned): '$105,000.00'; 'the Sheriff denies liability'; 'Florida Sheriffs Risk Management Fund'; 'absolutely and unambiguously discontinued the process of designating persons as prolific offenders'.",
+  "reason": "The Sheriff's Office quotations are attributed to Reason and FOX 13, which are not cited. Trimmed to the agreement."
+ },
+ {
+  "id": "EN-CC43640F",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Federal Trade Commission v. Rite Aid Corporation (settlement announced December 2023)",
+   "authority_name": "Federal Trade Commission",
+   "outcome": "Settlement with the FTC: Rite Aid banned from using facial recognition technology for five years, as reported.",
+   "status_as_of": "2023-12-21"
+  },
+  "checked_urls": [
+   "https://www.nextgov.com/artificial-intelligence/2023/12/ftc-bans-rite-aid-using-ai-facial-recognition-5-years/392959/"
+  ],
+  "evidence": "Checked 2026-11-24. Nextgov/FCW (21 Dec 2023): 'the chain will be banned from employing biometric facial recognition software for five years'; Rite Aid: 'we fundamentally disagree with the facial recognition allegations in the agency's complaint'; 'limited number of stores'.",
+  "reason": "Not in the cited article: the court (E.D. Pa.), deletion of images and algorithms, consumer notification, the data-security programme and the bankruptcy-court approval. Press source only; add the FTC's own documents."
+ },
+ {
+  "id": "EN-CDB22D29",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_name": "Russian Federation (Moscow police and prosecuting authorities)",
+   "sanction_type": "damages"
+  },
+  "checked_urls": [
+   "https://hudoc.echr.coe.int/app/conversion/docx/html/body?library=ECHR&id=001-225655",
+   "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20Glukhin%20v.%20Russia.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. ECtHR, Glukhin v. Russia, no. 11519/20, 4 July 2023, FINAL 04/10/2023: violations of Articles 8 and 10; 'The Court awards the applicant EUR 9,800 in respect of non-pecuniary damage'.",
+  "reason": "Supported. The respondent in Strasbourg is the State; the award is just satisfaction (damages), not a fine."
+ },
+ {
+  "id": "EN-CED10B49",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Preliminary injunction (2012) restored budgets; summary judgment for the class on the budget tool and notices (28 Mar 2016); class settlement to design a new budget tool preliminarily approved 20 Oct 2016."
+  },
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-idd-1_12-cv-00022/pdf/USCOURTS-idd-1_12-cv-00022-13.pdf",
+   "https://www.govinfo.gov/content/pkg/USCOURTS-idd-1_12-cv-00022/pdf/USCOURTS-idd-1_12-cv-00022-16.pdf",
+   "https://cdn.ca9.uscourts.gov/datastore/opinions/2015/06/05/14-35296.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. D. Idaho, Dkt. 270, filed 03/28/16: the tool's 'unreliability ... arbitrarily deprives participants of their property rights and hence violates due process'. Dkt. 309, filed 10/20/16: preliminary approval of class settlement. Ninth Circuit, No. 14-35296: preliminary injunction affirmed.",
+  "reason": "The fee award of 'about USD 400,715' is in none of the three cited documents. Dropped."
+ },
+ {
+  "id": "EN-CF0FA2C0",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "US District Court, D. Minnesota (removed from Minnesota state court)",
+   "ai_system_name": "Google AI Overviews",
+   "status_as_of": "2025-06-11"
+  },
+  "checked_urls": [
+   "https://reason.com/volokh/2025/06/11/large-libel-models-small-business-sues-google-claiming-ai-overview-in-searches-hallucinated-attorney-general-lawsuit/"
+  ],
+  "evidence": "Checked 2026-11-24. Volokh Conspiracy (11 June 2025): 'The lawsuit was filed in March in Minnesota trial court, but was just removed to federal court'; '... v. Google LLC (D. Minn.)'; AI Overview allegations.",
+  "reason": "The status date 12 January 2026 has no source, and 'Gemini' is not in the cited article. Press source only."
+ },
+ {
+  "id": "EN-D201BEE5",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/police-unlawfully-used-facial-recognition-app/"
+  ],
+  "evidence": "Checked 2026-11-24. IMY (11 Feb 2021): 'imposes an administrative fine of SEK 2,500,000 (approximately EUR 250,000) on the Police Authority'; Clearview AI; Criminal Data Act.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-D289A903",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Discrimination claim against Uber Eats UK over facial-recognition identity checks (out-of-court settlement, reported 26 March 2024)"
+  },
+  "checked_urls": [
+   "https://www.bbc.co.uk/news/technology-68655429"
+  ],
+  "evidence": "Checked 2026-11-24. BBC News (26 Mar 2024): 'Payout for Uber Eats driver over face scan bias case'; the courier 'was reinstated'; 'out-of-court settlement'; Uber: 'robust human review'.",
+  "reason": "Facts supported. The title 'Proceedings — Uber Eats UK' does not name the action. Press source only."
+ },
+ {
+  "id": "EN-D2A15FAC",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "procedural_status": "preliminary_finding",
+   "finding": "none",
+   "final_status": "pending",
+   "respondent_position": "No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10097450"
+  ],
+  "evidence": "Checked 2026-11-24. Garante (30 Jan 2025): ordered 'in via d'urgenza e con effetto immediato, la limitazione del trattamento dei dati degli utenti italiani' against Hangzhou DeepSeek Artificial Intelligence and Beijing DeepSeek Artificial Intelligence; 'ha contestualmente aperto un'istruttoria'.",
+  "reason": "Facts supported, but an urgent interim order with an investigation still open is not a final decision; the status must not present it as one."
+ },
+ {
+  "id": "EN-D6CDD721",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "status_as_of": "2025-06-02",
+   "official_decision_url": "https://www.sf.gov/news-city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography"
+  },
+  "checked_urls": [
+   "https://sfcityattorney.org/city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography/",
+   "https://www.sf.gov/news-city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography"
+  ],
+  "evidence": "Checked 2026-11-24. SF City Attorney (2 June 2025): 'People of the State of California v. Sol Ecom, Inc, et al., San Francisco Superior Court, Case No. CGC-24-617237'; Briver LLC agreed to a permanent injunction and USD 100,000; lawsuit 'will proceed against the remaining Defendants' including Itai Tech Ltd. Same text at the new sf.gov address.",
+  "reason": "The status date 11 February 2026 has no source; the cited release is of 2 June 2025. Address updated to the official new location."
+ },
+ {
+  "id": "EN-D7E882B9",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "procedural_status": "preliminary_finding",
+   "finding": "none",
+   "final_status": "pending",
+   "respondent_position": "No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://www.garanteprivacy.it/garante/doc.jsp?ID=10174320"
+  ],
+  "evidence": "Checked 2026-11-24. Garante (3 Oct 2025; decision of 1 Oct 2025, doc. web 10174164): 'in via d'urgenza e con effetto immediato, la limitazione provvisoria del trattamento' against 'una società, con sede nelle Isole Vergini Britanniche, che gestisce l'app Clothoff'; wider 'attività di indagine'.",
+  "reason": "Facts supported, but a provisional urgent order with an inquiry still open is not a final decision; the status must not present it as one."
+ },
+ {
+  "id": "EN-DCA5ACF9",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Supreme Court of Korea (case remanded to the Seoul High Court)",
+   "outcome": "KFTC corrective order and 26.6 billion won fine (2021) upheld by the Seoul High Court on 14 December 2022; that judgment was reversed and remanded by the Supreme Court on 16 October 2025 (Decision 2023Du32709).",
+   "status_as_of": "2025-10-23"
+  },
+  "checked_urls": [
+   "https://www.iflr.com/article/2gjw2n5ocpr2orkmyddpl/iflr1000/south-korea-naver-shopping-prevails-in-supreme-court-appeal-regarding-alleged-search-algorithm-self-preferencing"
+  ],
+  "evidence": "Checked 2026-11-24. IFLR, contribution by Kim & Chang (23 Oct 2025): 'administrative fine of KRW 26.6 billion'; 'on December 14, 2022, the Seoul High Court dismissed Naver's claims'; 'reverse the High Court Decision and remand the case to the High Court (Supreme Court Decision 2023Du32709, October 16, 2025)'.",
+  "reason": "The start of remand proceedings on 30 April 2026 is not in the cited source. Note: the only source is written by Naver's own counsel; add the court's publication."
+ },
+ {
+  "id": "EN-DCB74577",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": null
+  },
+  "checked_urls": [
+   "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-12-23/492830"
+  ],
+  "evidence": "Checked 2026-11-24. Conseil d'État, 23 décembre 2025, n° 492830: CNIL délibération SAN-2023-021 of 27 December 2023 (fine of 32 000 000 euros) reformed; fine set at '15 000 000 euros'; 'stow machine gun' indicator.",
+  "reason": "The Amazon quotation is attributed to Le Monde, which is not cited. Dropped (final decision)."
+ },
+ {
+  "id": "EN-DD29030F",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62021CJ0634"
+  ],
+  "evidence": "Checked 2026-11-24. EUR-Lex returned a bot-protection challenge (HTTP 202, no content) on repeated attempts.",
+  "reason": "source unreachable: the only cited source (the judgment on EUR-Lex) could not be opened from this session; nothing could be checked."
+ },
+ {
+  "id": "EN-DD66E265",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": "Uber has filed an appeal against the fine (according to the AP and the EDPB). No public statement found in the sources consulted."
+  },
+  "checked_urls": [
+   "https://www.autoriteitpersoonsgegevens.nl/en/current/uber-fined-nearly-825-million-euros-for-automated-driver-blocking",
+   "https://www.edpb.europa.eu/news/dutch-dpa-fines-uber-eur-824-990-000-for-unlawful-automated-decision-making-and-insufficient_en",
+   "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:793",
+   "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:796"
+  ],
+  "evidence": "Checked 2026-11-24. AP: 'Uber fined nearly 825 million euros for automated driver blocking'; 'There was no human assessment here.'; '171 French drivers'; 'Uber has now stopped the violations'; 'Uber has filed an appeal against the fine'. EDPB (8 Oct 2026): EUR 824 990 000; Article 22. Gerechtshof Amsterdam 2023:793 and :796: 'dwangsom van € 4.000,00 per dag'.",
+  "reason": "The Uber spokesperson quotation is attributed to Just Auto, which is not cited. Trimmed to what the cited sources say."
+ },
+ {
+  "id": "EN-DE1EB603",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Benavides v. Tesla, Inc. (federal jury verdict, Miami, 1 August 2025)",
+   "authority_name": "US federal court, Miami (jury)",
+   "outcome": "Jury verdict of about USD 243 million against Tesla (1 Aug 2025: USD 200 million punitive damages plus USD 43 million of compensatory damages); Tesla said it will appeal.",
+   "sanction_type": "damages",
+   "status_as_of": "2025-08-01"
+  },
+  "checked_urls": [
+   "https://www.wtoc.com/2025/08/01/jury-orders-tesla-pay-more-than-240-million-damages-after-fatal-autopilot-crash/"
+  ],
+  "evidence": "Checked 2026-11-24. AP via WTOC (1 Aug 2025): 'A Miami jury decided that ... Tesla was partly responsible'; 'punitive award of $200 million ... must also pay $43 million of a total $129 million in compensatory'; 'Today's verdict is wrong'; 'Tesla said it will appeal'.",
+  "reason": "Not in the cited article: denial of post-trial motions (20 Feb 2026), the Eleventh Circuit appeal number 26-10858 and the July 2026 status date. A jury award is damages, not a fine. Press source only."
+ },
+ {
+  "id": "EN-DE241282",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_position": "TennCare contests liability: in 2025-2026 it sought dismissal of the Medicaid Act claims and decertification of the class (the motion to decertify was denied in July 2026)."
+  },
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-3.pdf",
+   "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-4.pdf",
+   "https://affordablecareactlitigation.com/wp-content/uploads/2024/10/amc-order-re-nonappealability-9-19-24.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. M.D. Tenn., Doc. 412 (26 Aug 2024): 'TennCare, through programming errors and design defects in TEDS, failed to consistently consider all eligibility categories'. Doc. 483, filed 07/13/26: 'the motion to decertify will be denied'; 'Motion to Dismiss Medicaid Act Claims'. Order of 19 Sep 2024: 'the time for any party to appeal has not commenced'.",
+  "reason": "The summary-judgment motion 'denied 2023' is not in the cited documents. Trimmed."
+ },
+ {
+  "id": "EN-DEE368EF",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Telangana High Court",
+   "respondent_position": "No public statement found in the sources consulted.",
+   "status_as_of": "2022-01-03"
+  },
+  "checked_urls": [
+   "https://www.thenewsminute.com/article/telangana-hc-issues-notice-govt-over-pil-challenging-use-facial-recognition-tech-159432"
+  ],
+  "evidence": "Checked 2026-11-24. The News Minute (3 Jan 2022): 'The Telangana High Court has issued a notice to the state government on a public interest litigation' by SQ Masood.",
+  "reason": "The Police Commissioner's reply to the court and the status date 8 January 2023 are not in the cited article. Press source only."
+ },
+ {
+  "id": "EN-E0AFF425",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.csmonitor.com/USA/Justice/2023/0925/Facial-recognition-wrongly-put-a-Black-man-in-jail.-He-wants-justice"
+  ],
+  "evidence": "Checked 2026-11-24. Christian Science Monitor / AP (25 Sep 2023) covers the arrest and the filing of the lawsuit: the sheriff's office 'does not comment on pending litigation'. No settlement, and Clearview AI is not mentioned.",
+  "reason": "Core facts unsupported: the USD 200,000 settlement of 13 May 2025 and the 'no admission' statement are not in the only cited source, which is from 2023."
+ },
+ {
+  "id": "EN-E1726922",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231"
+  ],
+  "evidence": "Checked 2026-11-24. dfs.ny.gov returned a bot-verification page (HTTP 403).",
+  "reason": "source unreachable: the only cited source (New York DFS release) could not be opened; the conclusion and the quotation are unchecked."
+ },
+ {
+  "id": "EN-E602BCA1",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "European Commission formal proceedings against X under the Digital Services Act concerning Grok (opened 26 January 2026)",
+   "country": "IE",
+   "other_countries": [],
+   "respondent_name": "X",
+   "respondent_position": "No public statement found in the sources consulted.",
+   "status_as_of": "2026-01-26"
+  },
+  "checked_urls": [
+   "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_203",
+   "https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/26/203&language=en"
+  ],
+  "evidence": "Checked 2026-11-24. European Commission press release IP/26/203 (26 Jan 2026), read through the press corner's own data service because the page needs a browser: 'The European Commission has launched a new formal investigation against X under the Digital Services Act'; 'The opening of formal proceedings does not prejudge its outcome.'; Coimisiún na Meán, the Irish Digital Services Coordinator in the country of establishment.",
+  "reason": "Not in the cited source: the Ofcom investigation (12 January 2026), X's statement, the company names (X Internet Unlimited Company / X Corp.) and the October 2026 status date. With the Ofcom part unsourced, the country cannot be the United Kingdom; the release points to Ireland as country of establishment."
+ },
+ {
+  "id": "EN-EB0F15C0",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "No prohibited distinction on the ground of race found in this individual case; the university was found to have handled the discrimination complaint with insufficient care.",
+   "respondent_position": null
+  },
+  "checked_urls": [
+   "https://oordelen.mensenrechten.nl/oordeel/2023-111",
+   "https://oordelen.mensenrechten.nl/oordeel/2022-146"
+  ],
+  "evidence": "Checked 2026-11-24. College voor de Rechten van de Mens, oordeel 2023-111 (17-10-2023): VU 'heeft de discriminatieklacht van de studente onvoldoende zorgvuldig behandeld'; Proctorio. Tussenoordeel 2022-146 opened.",
+  "reason": "The university's apology and statement are attributed to a university statement that is not cited and are not in the opinion. Dropped."
+ },
+ {
+  "id": "EN-EC268402",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Guo Bing v. Hangzhou Safari Park Co., Ltd. (Fuyang District People's Court; Hangzhou Intermediate People's Court, final ruling of 9 April 2021)",
+   "authority_name": "Hangzhou Intermediate People's Court",
+   "outcome": "Compensation of 1,038 yuan and deletion of the facial information the claimant had submitted; upheld in the final ruling on appeal, as reported.",
+   "sanction_type": "damages"
+  },
+  "checked_urls": [
+   "https://govt.chinadaily.com.cn/s/202104/12/WS6073b782498e7a02c6f6aa95/court-upholds-ruling-in-facial-recognition-case.html"
+  ],
+  "evidence": "Checked 2026-11-24. China Daily (12 Apr 2021): 'The Intermediate People's Court in Hangzhou ... made a final ruling Friday afternoon, upholding the previous judgment that Hangzhou Safari Park should pay 1,038 yuan'; first instance at 'Fuyang District People's Court'; 'to delete the facial information'.",
+  "reason": "The case numbers and the deletion of fingerprint data on appeal are not in the cited article. Compensation to a claimant is damages, not a fine. Press source only."
+ },
+ {
+  "id": "EN-ECC1A6EF",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Garante per la protezione dei dati personali, provvedimento n. 755 of 2 November 2024; Tribunale di Roma, sentenza n. 4153/2026 (published 18 March 2026)",
+   "outcome": "Fine of EUR 15 million and six-month information campaign ordered by the Garante; OpenAI's opposition was upheld by the Tribunale di Roma (judgment n. 4153/2026, published 18 March 2026) and the Garante has temporarily removed the decision from its website.",
+   "respondent_position": null,
+   "status_as_of": "2026-03-18"
+  },
+  "checked_urls": [
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432"
+  ],
+  "evidence": "Checked 2026-11-24. Garante page (doc. web 10085432): 'una sanzione di 15 milioni di euro'; note: 'Il provvedimento n. 755 del 2 novembre 2024 è stato temporaneamente rimosso ... a seguito della sentenza del Tribunale di Roma n. 4153/2026, pubbl. il 18/03/2026, con la quale è stata accolta l'opposizione'.",
+  "reason": "Not in the cited source: the file number R.G. 4785/2025, the grounds (competence), the guarantee, the costs, OpenAI's reaction (Reuters) and the June 2026 status date. Aligned to the Garante's own note."
+ },
+ {
+  "id": "EN-ED2376CA",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "respondent_name": "Pieces Technologies, Inc."
+  },
+  "checked_urls": [
+   "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-reaches-settlement-first-its-kind-healthcare-generative-ai-investigation"
+  ],
+  "evidence": "Checked 2026-11-24. Texas AG release (18 Sep 2024): settlement with 'healthcare technology company called Pieces Technologies'; products deployed 'at several Texas hospitals'; statements about 'accuracy and safety'.",
+  "reason": "The respondent is the company the State settled with, not 'Texas hospitals using the product'. Rest supported."
+ },
+ {
+  "id": "EN-EF7D9E90",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.dataprotection.ie/en/news-media/press-releases/dpc-announces-conclusion-investigation-use-facial-matching-technology-connection-public-services",
+   "https://www.dataprotection.ie/en/dpc-guidance/decisions/inquiry-concerning-department-social-protection"
+  ],
+  "evidence": "Checked 2026-11-24. DPC release (12 June 2025): reprimand, 'administrative fines totalling €550,000', order on SAFE 2 biometric processing 'within 9 months'. Neither DPC page mentions an appeal against this decision.",
+  "reason": "Core facts unsupported: the Department's appeal of 7 July 2025, on which the 'under appeal' status rests, and its position are attributed to Irish Legal News, which is not cited; the April 2026 status date has no source."
+ },
+ {
+  "id": "EN-F0DFB11A",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://lancaster.crimewatchpa.com/da/11617/post/2-juveniles-charged-connection-ai-generated-images-lancaster-country-day-school-students"
+  ],
+  "evidence": "Checked 2026-11-24. Lancaster County DA release (5 Dec 2024): two juveniles charged; decision on school officials. Nothing on a disposition.",
+  "reason": "Core facts unsupported: the disposition of March 2026 (probation, 60 hours of community service, restitution, expungement) is not in the only cited source, which covers the charges only. The matter concerns juveniles."
+ },
+ {
+  "id": "EN-F33703AF",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Fine of 3.7 million euros imposed on the Belastingdienst for years of unlawful processing of personal data in the FSV."
+  },
+  "checked_urls": [
+   "https://www.autoriteitpersoonsgegevens.nl/documenten/boete-belastingdienst-zwarte-lijst-fsv",
+   "https://www.autoriteitpersoonsgegevens.nl/documenten/onderzoek-belastingdienst-fraude-signalering-voorziening-fsv"
+  ],
+  "evidence": "Checked 2026-11-24. AP (12 Apr 2022): 'heeft de Belastingdienst een boete opgelegd van 3,7 miljoen euro ... vanwege de jarenlange illegale verwerking van persoonsgegevens in de Fraude Signalering Voorziening (FSV). FSV was een zwarte lijst'.",
+  "reason": "'Imposed on the Minister of Finance' and 'in use from 2013 until March 2020 according to press reporting' are not on the cited pages. Trimmed."
+ },
+ {
+  "id": "EN-F4A10A71",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "Commission nationale de l'informatique et des libertés (CNIL)"
+  },
+  "checked_urls": [
+   "https://www.20minutes.fr/societe/2140835-20170928-admission-post-bac-cnil-critique-decisions-prises-seul-fondement-algorithme"
+  ],
+  "evidence": "Checked 2026-11-24. 20 Minutes with AFP (28 Sep 2017): CNIL 'a mis en demeure jeudi 28 septembre le ministère de l'Enseignement supérieur'; 'trois mois pour se mettre en conformité'; decisions 'sur le seul fondement d'un algorithme'.",
+  "reason": "Supported; the authority was missing. Press source only."
+ },
+ {
+  "id": "EN-F500A251",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "outcome": "Section 65 SUWI Act and Chapter 5a SUWI Decree declared to have no binding effect.",
+   "status_as_of": "2020-02-05"
+  },
+  "checked_urls": [
+   "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBDHA:2020:1878"
+  ],
+  "evidence": "Checked 2026-11-24. Rechtbank Den Haag, ECLI:NL:RBDHA:2020:1878 (5 Feb 2020, English): 'the legislation pertaining to the application of SyRI is insufficiently transparent and verifiable'; 'declared as having no binding effect'.",
+  "reason": "'The State did not appeal' and the date 23 April 2020 are not in the cited judgment. Trimmed."
+ },
+ {
+  "id": "EN-F83B24C1",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "authority_name": "National Highway Traffic Safety Administration"
+  },
+  "checked_urls": [
+   "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V838-8276.PDF",
+   "https://static.nhtsa.gov/odi/inv/2024/INOA-RQ24009-12046.pdf",
+   "https://static.nhtsa.gov/odi/inv/2022/INCR-EA22002-14496.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Part 573 Safety Recall Report 23V-838: 'the prominence and scope of the feature's controls may not be sufficient to prevent driver misuse'; 'While not concurring with the agency's analysis, in the interest of resolving EA22-002'. ODI resume RQ24-009, opened 04/25/2024.",
+  "reason": "Supported. The authority field named both the regulator and the respondent."
+ },
+ {
+  "id": "EN-F9431C9A",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "sanction_type": "damages",
+   "sanction_amount": "50000"
+  },
+  "checked_urls": [
+   "https://www.algoritmolegal.com/wp-content/uploads/2021/01/Sentencia-Bologna-Italia-Deliveroo-dic-2020-Original-italiano.pdf",
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9685994",
+   "https://apps.eurofound.europa.eu/platformeconomydb/italian-court-rules-that-the-deliveroo-algorithm-discriminates-workers-106121"
+  ],
+  "evidence": "Checked 2026-11-24. Tribunale di Bologna, R.G. 2949/2019, 31 Dec 2020: damages '€.50.000,00'; 'Frank'. Garante doc. web 9685994 (22 July 2021): 'euro 2.500.000,00'; 'circa 8.000' riders.",
+  "reason": "Facts supported. The record is titled as the Bologna court order but showed the Garante's separate EUR 2.5 million fine as its sanction; the court's own award is EUR 50,000 damages (the Garante fine stays in the outcome text)."
+ },
+ {
+  "id": "EN-FE2593C3",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://eli.gov.pl/api/acts/DU/2018/1149/text/T/D20181149TK.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. Trybunał Konstytucyjny, K 53/16, 6 June 2018 (Dz. U. 2018 poz. 1149, published 14 June 2018): art. 34a ust. 3c unconstitutional; loss of force 'odroczony o 12 miesięcy'.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-FE7437CB",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601",
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074840",
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9675440",
+   "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677377"
+  ],
+  "evidence": "Checked 2026-11-24. Garante doc. web 10074601 (13 Nov 2024): 'euro 5.000.000 (cinque milioni)'; the 2021 decision (2.6 million) 'è divenuto inoppugnabile'. Press release 22 Nov 2024: 'oltre 35mila rider'. 2021 decision and press release opened.",
+  "reason": "All stated fields supported."
+ },
+ {
+  "id": "EN-FFD571FD",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_15-cv-03747/pdf/USCOURTS-cand-3_15-cv-03747-16.pdf"
+  ],
+  "evidence": "Checked 2026-11-24. N.D. Cal., Doc. 537, filed 02/26/21: 'the $650 million settlement in this biometric privacy class action is a landmark result'; 'Tag Suggestions'.",
+  "reason": "All stated fields supported."
+ }
+]

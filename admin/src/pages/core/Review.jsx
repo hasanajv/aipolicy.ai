@@ -7,6 +7,7 @@
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pager, Search, useDebounced, toast, errText, ago, fmtDate, Dialog, Field, hashQuery } from '../../ui.jsx';
 import { Select, num } from '../intel/common.jsx';
+import Held from './Held.jsx';
 
 const GROUP_LABEL = { dataset: 'Dataset', queue: 'Queue', priority: 'Priority', risk: 'Risk', class: 'Automation class', age: 'Age', reviewer: 'Reviewer', authority: 'Source authority', verification: 'Claim support' };
 const RISK = { high: 'High', normal: 'Normal', low: 'Low' };
@@ -89,6 +90,8 @@ export default function Review() {
         <Select label="Risk" value={f.risk} onChange={(x) => set({ risk: x })} options={RISK} />
         <Select label="State" value={f.state} onChange={(x) => set({ state: x })} options={{ all: 'All, including resolved', ...STATE }} all="Open (not resolved)" />
       </div>
+      {/* Records held by the independent source check of 24 Nov 2026: reason, addresses, proposed corrections, decisions. */}
+      {(f.queue === 'publication_held' || hq.get('hold')) && <Held dataset={f.dataset} focus={hq.get('hold')} />}
       {loading && !d ? <div class="card"><Loading /></div> : d && <>
         <section class="card card__pad"><h2 class="nr-h">By {GROUP_LABEL[d.group].toLowerCase()}</h2>
           {!d.groups.length ? <p class="muted" style="margin:0">Nothing is waiting.</p> :

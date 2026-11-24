@@ -30,7 +30,7 @@ const TAB_ROOTS = ['/', '/registry/', '/intelligence-hub/', '/app/news/', '/app/
 // The databases outside /registry/ and /intelligence-hub/ sit under their arm's tab (content/arms/databases.json): a
 // database's own page goes up to its tab, its other pages to the database's own page.
 const BIAS_DBS = ['/evaluations/', '/accountability/'];
-const HUB_DBS = ['/enforcement/', '/procurement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/'];
+const HUB_DBS = ['/enforcement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/'];
 const dbOf = (p: string) => [...BIAS_DBS, ...HUB_DBS].find((r) => p.startsWith(r));
 const upOf = (p: string) =>
   dbOf(p) ? (p === dbOf(p) ? (BIAS_DBS.includes(dbOf(p)!) ? '/registry/' : '/intelligence-hub/') : dbOf(p)!)

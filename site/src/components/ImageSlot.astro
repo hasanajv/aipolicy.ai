@@ -3,12 +3,14 @@
  * Photo slot. Renders the photo when `src` is set (in content/about.json). Until photos are supplied it
  * shows a designed emblem instead of an editor placeholder: a monogram for a person, a location mark otherwise.
  */
-interface Props { src?: string | null; alt: string; monogram?: string; shape?: 'circle' | 'rect' }
-const { src, alt, monogram, shape = 'circle' } = Astro.props;
+interface Props { src?: string | null; alt: string; monogram?: string; shape?: 'circle' | 'rect'; width?: number; height?: number }
+// width/height: the photo's own size (WP-7). The slot's style still fills its frame; the attributes only let the browser
+// reserve the space before the file arrives (no layout shift). Nothing changes visually.
+const { src, alt, monogram, shape = 'circle', width, height } = Astro.props;
 const radius = shape === 'circle' ? '50%' : '0';
 ---
 {src ? (
-  <img src={src} alt={alt} loading="lazy" decoding="async" style={`width:100%; height:100%; display:block; object-fit:cover; border-radius:${radius};`} />
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={`width:100%; height:100%; display:block; object-fit:cover; border-radius:${radius};`} />
 ) : monogram ? (
   <div role="img" aria-label={alt} class="emblem emblem--mono" style={`border-radius:${radius};`}>
     <span aria-hidden="true">{monogram}</span>

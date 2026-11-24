@@ -61,6 +61,10 @@ function reportFor(run) {
       'Nothing was published by this update. Every new or changed item waits in its review queue for a person; the Algorithm Register was compared, not refreshed.',
       `AI is paused, so ${plural(ai.length, 'AI step')} did not run (waiting for the AI switch).`, ...datasets.map((d) => `${d.name}: ${d.summary}`)] };
 }
+// The owner's approval per database (migration 258): sample counts are the run's new candidates.
+const GATED = ['law-and-standards', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation'];
+const approvalsOf = (r) => GATED.map((dataset) => ({ dataset, waiting: r.approvals?.[dataset]?.decision === 'approved' ? 0 : SAMPLE[dataset][2], decision: r.approvals?.[dataset] ?? null,
+  effect: dataset === 'law-and-standards' ? 'Approving lets the run\u2019s proposals be published; each is still decided in Verify.' : 'Approving publishes the run\u2019s items of this database that pass the publication checklist, as your approval; the rest stay in review.' }));
 const shape = (r) => ({ id: r.id, status: r.status, requested_by: r.requested_by, requested_at: r.requested_at, started_at: r.started_at, finished_at: r.finished_at, cancel_requested_by: r.cancel_requested_by ?? null,
   ai_paused: true, last_tick_at: iso(Date.now() - 30_000), error: null, notice: r.finished_at ? { channel: 'log', sent: false, at: r.finished_at, reason: 'no e-mail service configured' } : null, totals: r.report?.totals ?? null });
 
@@ -73,7 +77,7 @@ const shape = (r) => ({ id: r.id, status: r.status, requested_by: r.requested_by
   c.report = reportFor(c); runs.push(c);
 }
 
-export function monthlyUpdateDemo({ method, seg, me, can, ok, bad, log }) {
+export function monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body }) {
   if (seg[0] !== 'monthly-update') return null;
   if (!can('automation')) return bad(403, 'not_allowed');
   const open = runs.find((r) => ['queued', 'running', 'cancelling'].includes(r.status));
@@ -113,7 +117,18 @@ export function monthlyUpdateDemo({ method, seg, me, can, ok, bad, log }) {
     }
     const steps = stepsFor(r, r.done);
     const current = steps.filter((s) => ['running'].includes(s.status)).map((s) => ({ key: s.key, label: s.label, status: s.status, summary: null }));
-    return ok({ run: shape(r), progress: { done: steps.filter((s) => !['pending', 'running', 'queued'].includes(s.status)).length, total: steps.length, current }, steps, report: r.report ?? null });
+    return ok({ run: shape(r), progress: { done: steps.filter((s) => !['pending', 'running', 'queued'].includes(s.status)).length, total: steps.length, current }, steps, report: r.report ?? null,
+      approvals: approvalsOf(r), can_approve: me.accountRole === 'super_admin' });
+  }
+  if (seg[3] === 'approvals' && seg[4] && method === 'POST') {
+    const a = approvalsOf(r).find((x) => x.dataset === seg[4]);
+    if (!a) return bad(400, 'not_gated');
+    if (!['completed', 'partial', 'failed', 'cancelled'].includes(r.status)) return bad(409, 'run_open');
+    const approve = body?.decision === 'approve';
+    const outcome = { items: a.waiting, published: approve && seg[4] !== 'law-and-standards' ? Array.from({ length: a.waiting }, (_, i) => `SAMPLE-${i + 1}`) : [], left_in_review: [], released: approve && seg[4] === 'law-and-standards' ? a.waiting : 0 };
+    (r.approvals ??= {})[seg[4]] = { dataset: seg[4], decision: approve ? 'approved' : 'declined', staff_name: me.name, staff_role: me.role, note: body?.note || null, outcome, decided_at: iso(Date.now()) };
+    log(approve ? 'approved the monthly update for a database' : 'declined the monthly update for a database', `run ${r.id}: ${seg[4]}`);
+    return ok({ ok: true, outcome, approvals: approvalsOf(r) });
   }
   return bad(404, 'not_found');
 }

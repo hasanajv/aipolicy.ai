@@ -28,6 +28,10 @@ export interface EligibilityContext {
   positionRequired: (statusGroup: string | null) => boolean;
   /** Law & Standards rows held by the source audit of 24 Nov 2026 (intel/snapshot-publish.ts sourceAuditHolds). */
   lawAuditHolds: { country: string | null; title: string; target_type: string }[];
+  /** Whether the public sees Law & Standards sectors at all (the completeness rule, v1.14.21: while the sectors field is
+   *  hidden for both records and developments, a sector page answers 404, so no sector page is built or indexed). Absent:
+   *  sectors are judged by their record count only. */
+  hubSectorsShown?: (db: Db) => Promise<boolean>;
 }
 
 /** Minimums of §2.2, in one place (tests and docs refer to these). */
@@ -182,7 +186,7 @@ export async function governanceEligibility(db: Db): Promise<SeoDataset[]> {
 }
 
 // ------------------------------------------------------------------ Intelligence Hub institutions and sectors
-export async function hubEntityEligibility(db: Db): Promise<SeoDataset[]> {
+export async function hubEntityEligibility(db: Db, ctx?: EligibilityContext): Promise<SeoDataset[]> {
   const LAW = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
   const inst = { dataset: 'hub-institutions', rule: 'published, with a description (mandate) and at least one linked published record',
     path_template: '/intelligence-hub/institution/{key}/', query_template: { path: '/intelligence-hub/institution/', param: 'id' } };
@@ -195,6 +199,8 @@ export async function hubEntityEligibility(db: Db): Promise<SeoDataset[]> {
     FROM intel_institutions i WHERE i.state = 'published' AND i.deleted_at IS NULL`)).rows;
   const instItems = institutions.map((i) => ({ id: i.id, key: i.id, lastmod: iso(i.updated_at ?? i.published_at), _dup: '', _order: i.id,
     reasons: [...(!filled(i.mandate) ? ['no_description'] : []), ...(!i.records ? ['no_published_record'] : [])] }));
+  // Hidden by the completeness rule (field-visibility.ts): no public sector page exists, so the manifest lists none.
+  if (ctx?.hubSectorsShown && !(await ctx.hubSectorsShown(db))) return [finish(inst, instItems), { ...sec, rule: `${sec.rule}; none while the sectors field is hidden by the completeness rule`, eligible: [], noindex: [], merged: [] }];
   const sectors = (await db.query<any>(`SELECT s.code, (SELECT count(*)::int FROM intel_records r WHERE ${LAW} AND s.code = ANY(r.sectors)) AS n,
       (SELECT max(r.published_at) FROM intel_records r WHERE ${LAW} AND s.code = ANY(r.sectors)) AS last FROM intel_sectors s`)).rows.filter((s) => s.n > 0);
   const secItems = sectors.map((s) => ({ id: s.code, key: s.code, lastmod: iso(s.last), _dup: '', _order: s.code, reasons: s.n < MIN.sectorRecords ? ['few_records'] : [] }));
@@ -291,7 +297,7 @@ export async function buildManifest(db: Db, ctx: EligibilityContext): Promise<Se
   const observatories: SeoDataset[] = [];
   for (const d of OBSERVATORY_DEFS) observatories.push(await observatoryEligibility(db, d));
   const governance = await governanceEligibility(db);
-  const hub = await hubEntityEligibility(db);
+  const hub = await hubEntityEligibility(db, ctx);
   const register = await registerEligibility(db);
   const countries = await countryEligibility(db, law, incidents, observatories);
   const { sections, regions, ...news } = await newsEligibility(db);

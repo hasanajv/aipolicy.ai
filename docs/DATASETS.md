@@ -345,3 +345,52 @@ flags and institution powers do not): `reports/SPARSE-FIELDS-2026-11-24.md`.
   enforcement powers ("unknown"), powers note, established on; developments — sectors (19.0%), institution. While sectors
   are hidden, `/v1/intel/sectors` is empty and a sector page answers 404. The observatories, the Governance observations
   and the Bias Registry (aggregates only) have nothing published: nothing removed. Changelog v1.14.21.
+
+## Initial collections of the observatories published (24 Nov 2026, migrations 257–258)
+
+Owner decision of 24 Nov 2026 (`docs/architecture/DECISIONS.md`, "Publish the initial collections after checking"); what
+is public and what is held: `reports/PUBLICATION-2026-11-24.md`. Applied by `api/scripts/publish-initial-collections-2026-11-24.mts`
+(code `api/src/jobs/initial-collections-2026-11.ts`) from the verdict files of the independent source check, copied to
+`api/data/snapshot-2026-11/verification/observatories-2026-11-24/` together with `candidates.json`, the candidates as they
+stood before the check, so a fresh database reproduces the published state (`importCandidateSnapshot`, then
+`publishInitialCollections`; `api/test/seed-reproduces-audits.test.ts`).
+
+- **Approval basis.** `obs_records.approval_basis`, `gov_indicators.approval_basis`, `gov_indicator_approvals.basis` and
+  `gov_observations.confirmation_basis` are `person` (the staff account is required, as before) or `owner_decision` (the
+  decision is named instead: approver "Owner decision of 24 Nov 2026", publisher "Initial collections 2026-11-24
+  publication", the reference to this decision and the check's report). The database accepts nothing else. A record
+  published by the decision has the verification dimension human_review "Bulk-published, not individually reviewed" and
+  its "last checked" date is the date of the check; it is never shown or counted as a person's review. The next decision
+  by a person (publish again, unpublish, a new indicator version) sets the basis back to `person`.
+- **Corrections.** Every fix of the check is written exactly as given, with its trail line ("Independent source check 24
+  Nov 2026") and a record version. Notation: a field name; `sources[n].field` (the n-th source; a corrected address also
+  replaces the same address in the record's document, report or source fields); `sources[n]: null` (remove the source).
+  Evaluations: `evaluator` → evaluator name (its source and basis: the report the check read, "stated by the source"),
+  `system` → system name, `self_reported` → independence "self-reported by the developer". The owner also accepted the
+  check's advisory for Canada: the 39 impact levels are "as stated in the document" (the label of that basis now reads
+  "As stated in the document (checked in the document)", no longer "checked by a person"). Governance: replaced source
+  addresses drop the title of our own record page (the check gives none); the 8 indicator wording fixes make version 2 of
+  each indicator (all 41: the draft sentence is removed on approval; where it was the whole of the limitations, the text
+  reads "No further limitations are recorded beyond the coding rules and the missing-data treatment (approved 24 Nov
+  2026)."); the derivation rules are kept, so later proposals still come from the platform's data and need approval.
+- **Template summaries.** No record had a summary. Each published record has a summary written from a fixed sentence
+  template over its own checked fields (`api/src/modules/observatory/template-summary.ts`; no AI, no new facts), marked in
+  `method_note` ("Summary generated from a fixed sentence template …") and in its trail.
+- **Required fields left empty** under this decision (nothing invented; hidden publicly by the completeness rule while
+  fewer than half of the published records have them): Enforcement — alleged violation, type of action, decided, appeal,
+  final status, finding; Impact Assessments — legal framework, sector, the six content items (risks … monitoring);
+  Evaluations — kind of evaluation, category, kind of evaluator, sector, version / configuration / test period stated?,
+  the eleven content items; Standards — version stated?; Accountability — the nine content items (who may use it …
+  accessibility). Two checklist items that only say a coded value is still empty stay open and are shown as such:
+  Standards "no claim recorded yet", Accountability "legal basis not checked". Every other blocking item still blocks; the
+  38 records it refused are held (34 Enforcement records without an official source, and IA-747D9421, ST-7D03DCCC,
+  EV-9692281F). `DECISION_RELAXED_REQUIRED` / `DECISION_RELAXED_ITEMS` hold the lists; the same lists apply when a person
+  approves a held record of these collections.
+- **Held records.** `pub_holds` keeps, per held record (and Governance observation), the check's reason, the addresses it
+  checked, its proposed corrections and its evidence. They are tasks of the Review list (queue `publication_held`,
+  priority 2, one per record, grouped by database; the record leaves its observatory's own queue) and of Home "Needs you
+  now". The held list in Review (admin API `/admin/api/held`) offers "Approve and publish", "Edit, then publish" (the
+  corrections and the summary pre-filled), "Keep held" and "Reject"; approving runs the dataset's normal publication path
+  and is recorded as that person's own review.
+- **Hidden by the completeness rule after publication** (integrated copy, 24 Nov 2026): see `GET /v1/datasets/{id}/fields`;
+  among others the empty fields above, and for Governance the source title (64 of 79 replaced addresses have none).

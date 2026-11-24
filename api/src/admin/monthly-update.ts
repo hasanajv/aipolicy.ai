@@ -6,6 +6,8 @@
 //   GET  /runs/:id                 the run, its steps (live progress) and its report
 //   POST /runs/:id/cancel          cancel (queued work at once; a working step stops at its next source)
 //   GET  /runs/:id/report.xlsx     the run report as an Excel workbook
+//   POST /runs/:id/approvals/:dataset   { decision: approve | decline, note }  the owner's approval of ONE database's changes
+//                                  of a finished run (Super Administrator only; migration 258, jobs/monthly-update-approve.ts)
 //
 // The web request never runs a step: the worker job "monthly-update" carries the run out. Every action is in the activity log.
 import { Hono } from 'hono';
@@ -15,6 +17,7 @@ import { workbook } from './excel.js';
 import { readAiControl } from '../ai/control.js';
 import { collectorsGated, GATE_KEY, getRun, MU_JOB, openRun, plan, requestCancel, startRun, stepsOf, TERMINAL, type RunRow, type StepRow } from '../jobs/monthly-update.js';
 import { buildReport, type RunReport } from '../jobs/monthly-update-report.js';
+import { approvalsOf, decideDataset, ApprovalError } from '../jobs/monthly-update-approve.js';
 
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
@@ -42,7 +45,7 @@ export function monthlyUpdateAdmin(deps: Deps) {
       ai: { paused: ai.paused },
       worker: { last_tick_at: iso(tick), job: MU_JOB, paused },
       plan: plan(), open: open ? shapeRun(open) : null, runs: runs.map(shapeRun),
-      rules: ['Nothing is published: new and changed items go to the review queues of their datasets.', 'AI steps are not run while AI is paused; they are listed as waiting for the AI switch.',
+      rules: ['Nothing is published by the update: new and changed items go to the review queues of their datasets, and they can be published only after the owner has approved that database for the update (below the report, one database at a time).', 'AI steps are not run while AI is paused; they are listed as waiting for the AI switch.',
         'The Algorithm Register is compared, not refreshed: apply its refresh in Databases: updates.', 'One update at a time; it continues after a restart of the worker.'],
     });
   });
@@ -62,7 +65,26 @@ export function monthlyUpdateAdmin(deps: Deps) {
     const steps = await stepsOf(db, run.id);
     const doneN = steps.filter((s) => TERMINAL.includes(s.status)).length;
     const current = steps.filter((s) => ['running', 'queued', 'waiting'].includes(s.status)).map((s) => ({ key: s.key, label: s.label, status: s.status, summary: (s.result as any)?.summary ?? null }));
-    return c.json({ run: shapeRun(run), progress: { done: doneN, total: steps.length, current }, steps: steps.map(shapeStep), report: run.report ?? null });
+    return c.json({ run: shapeRun(run), progress: { done: doneN, total: steps.length, current }, steps: steps.map(shapeStep), report: run.report ?? null,
+      approvals: await approvalsOf(db, run.id), can_approve: c.get('staff').accountRole === 'super_admin' });
+  });
+
+  app.post('/runs/:id/approvals/:dataset', async (c) => {
+    const run = await runOf(c.req.param('id'));
+    if (!run) return c.json({ error: 'not_found' }, 404);
+    const b = (await c.req.json().catch(() => null)) ?? {};
+    if (b.decision !== 'approve' && b.decision !== 'decline') return c.json({ error: 'invalid', message: 'decision: approve or decline' }, 400);
+    const s = c.get('staff');
+    const note = typeof b.note === 'string' && b.note.trim() ? b.note.trim().slice(0, 1000) : null;
+    try {
+      const outcome = await decideDataset(db, run.id, c.req.param('dataset'), b.decision, { id: s.id, name: s.name, role: s.accountRole }, note);
+      await audit(deps, s, b.decision === 'approve' ? 'approved the monthly update for a database' : 'declined the monthly update for a database', `run ${run.id}: ${c.req.param('dataset')}`,
+        { published: outcome.published.length, left_in_review: outcome.left_in_review.length, released: outcome.released });
+      return c.json({ ok: true, outcome, approvals: await approvalsOf(db, run.id) });
+    } catch (e) {
+      if (e instanceof ApprovalError) return c.json({ error: e.code, message: e.message }, e.status);
+      throw e;
+    }
   });
 
   app.post('/runs/:id/cancel', async (c) => {

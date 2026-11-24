@@ -39,4 +39,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   // An AIPolicy News article published after the last site build: open it on the live article page.
   const m = location.pathname.match(/^\/news\/([a-z0-9-]{1,120})\/?$/);
   if (m) location.replace(`/news/article/?slug=${m[1]}`);
+  // A record published after the last build has no static page yet (docs/SEO-ARCHITECTURE.md §2.4, WP-5): open it on its
+  // live template. Keys are the record ids in lower case (standards and research keys are the id/slug as they are).
+  // Law & Standards keys are public keys that the browser cannot map to an id: those stay on this page.
+  const R: [RegExp, string, string, boolean][] = [
+    [/^\/registry\/incident-map\/case\/([a-z0-9-]{3,40})\/?$/, '/registry/incident-map/case/', 'id', true],
+    [/^\/(enforcement|impact-assessments|evaluations|accountability)\/record\/([a-z]{2}-[0-9a-f]{8,12})\/?$/, '', 'id', true],
+    [/^\/standards-implementation\/record\/([a-z0-9][a-z0-9.-]{2,80})\/?$/, '/standards-implementation/record/', 'id', false],
+    [/^\/governance-implementation\/indicator\/(gov-[a-z]{3}-[0-9]{2})\/?$/, '/governance-implementation/indicator/', 'id', true],
+    [/^\/governance-implementation\/jurisdiction\/([a-z]{2})\/?$/, '/governance-implementation/jurisdiction/', 'code', true],
+    [/^\/intelligence-hub\/algorithm-register\/country\/([a-z]{2})\/?$/, '/intelligence-hub/algorithm-register/country/', 'code', true],
+    [/^\/research\/output\/([a-z0-9-]{1,120})\/?$/, '/research/output/', 'slug', false],
+  ];
+  if (!m) for (const [re, base, param, upper] of R) {
+    const x = location.pathname.match(re);
+    if (!x) continue;
+    const key = x[x.length - 1], to = base || `/${x[1]}/record/`;
+    location.replace(`${to}?${param}=${encodeURIComponent(upper ? key.toUpperCase() : key)}`);
+    break;
+  }
 </script>

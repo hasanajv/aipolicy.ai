@@ -5,16 +5,16 @@
 // only), changes, corrections. Always with the standing note: a result applies only to the version, configuration and
 // date tested; it does not show that the system is safe, fair or compliant.
 import T from '../../content/evaluations.json';
-import { useApi, safeUrl } from './lib.js';
+import { useApi, pageParam, safeUrl } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
 const CONTENTS = ['methodology', 'benchmark', 'sample', 'population', 'task', 'groups', 'results', 'findings', 'limitations', 'uncertainty', 'replication'];
 const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
 const Scope = ({ k, status, text, src }) => <div><dt>{k}</dt><dd>{status === 'stated' ? <>{text} · <Link u={src} /></> : C.notStatedScope}</dd></div>;
-export default function EvaluationRecord() {
-  const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null;
-  const { data: r, error } = useApi(id ? `/v1/evaluations/records/${encodeURIComponent(id)}` : null);
+export default function EvaluationRecord({ id: given, initial } = {}) {
+  const id = pageParam(given, 'id');
+  const { data: r, error } = useApi(id ? `/v1/evaluations/records/${encodeURIComponent(id)}` : null, initial);
   if (!id || error) return <p>{C.offline}</p>;
   if (!r) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;

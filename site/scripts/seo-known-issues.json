@@ -1,10 +1,6 @@
 {
   "_about": "Existing SEO findings whose fix is visible text (titles, descriptions, H1s), which waits for the owner's approval pack (D2). seo-check.mjs reports exactly these items as warnings; any other occurrence is an error. Remove an item once it is fixed (seo-check reports it as resolved). Listed in docs/SEO-ARCHITECTURE.md, 'WP-1 status'.",
-  "items": [
-    {
-      "rule": "description-missing",
-      "subject": "/alignment/",
-      "reason": "No meta description and a placeholder title (TODO in src/pages/alignment.astro); the wording is in the approval pack (D2, SEO-ARCHITECTURE §2.3 row /alignment/)."
-    }
-  ]
+  "items": [],
+  "_about_patterns": "Known PATTERNS (WP-4/WP-5, 24 Nov 2026): a rule on a class of record pages whose fix is a new meta description, which is visible text and waits for the owner's approval pack (reports/SEO-APPROVAL-PACK-2026-11-24.md, section 3). A finding is known when its page (or, for a duplicate, every page sharing the text) matches `path`. Reported as warnings; anything else stays an error. Remove a pattern once its description is approved and applied.",
+  "patterns": []
 }

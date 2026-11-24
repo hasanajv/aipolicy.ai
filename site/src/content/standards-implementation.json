@@ -2,7 +2,7 @@
   "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the AI System Evaluation & Audit Observatory, the AI Impact Assessment Registry, the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, indexed; migration 136). Changelog v1.13.5. The texts are the drafts unchanged; only the draft banner was removed and the panel labels and the shared label of the source licence on record pages added.",
   "panel": {
     "tag": "S",
-    "kicker": "Database · In development",
+    "kicker": "Living database · Updated monthly",
     "figures": {
       "records": "Records published",
       "countries": "Countries"
@@ -11,8 +11,8 @@
   "common": {
     "titleSuffix": "Standards Implementation Tracker — aipolicy",
     "name": "Standards Implementation Tracker",
-    "inDevelopment": "In development",
-    "devNote": "The tracker is in development. It lists only records that a person has checked against their sources and published. It is not a complete list.",
+    "inDevelopment": "Living database · Updated monthly",
+    "devNote": "A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.",
     "methodologyLink": "How the tracker is built",
     "standingNote": "A standard’s publication is not its adoption. Each record shows what a named body or an official act states, with its source. It does not show that anyone complies with a standard.",
     "versionNote": "Versions are separate: a record concerns the version its source names.",
@@ -20,13 +20,13 @@
     "noTextNote": "The text of the standard is not reproduced here. Only its reference, version, title and publishing body are shown.",
     "recognitionNote": "Shown with the official reference. What follows from it in law is decided by the law and the courts.",
     "offline": "The tracker could not be loaded. Please try again later.",
-    "empty": "No record has been published yet. Records appear here once a person has checked them against their sources."
+    "empty": "No record has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {
     "pageTitle": "Standards Implementation Tracker — aipolicy",
     "title": "Standards Implementation Tracker",
     "lede": "What happens to AI standards after they are published: references in law and in the EU Official Journal, adoptions by other standards bodies, official guidance, and uses, certifications or declarations that named bodies state — each with its source.",
-    "description": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version, each with the official reference or the body that states it. In development.",
+    "description": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version, each with the official reference or the body that states it. A living database, updated monthly.",
     "searchLabel": "Search the tracker",
     "searchPlaceholder": "Standard, body or law",
     "filters": {
@@ -130,7 +130,7 @@
       },
       {
         "h": "How a record is checked",
-        "p": "Every candidate is checked by a person against its sources, completed and published. Nothing is published automatically."
+        "p": "Every candidate is checked against its sources, completed and published. Nothing is published automatically."
       },
       {
         "h": "What it is not",

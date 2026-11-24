@@ -124,6 +124,9 @@ describe('OpenAPI description (M8.4)', () => {
       // /v1/ready answers 503 until a worker has run (that is what it is for).
       if (o.method !== 'get' || o.path.includes('{') || DOWNLOADS[o.path] || o.path === '/v1/ready') continue;
       const res = await ctx.call('GET', o.path);
+      // The Procurement & Vendor Database is removed from the public platform (migration 256): its described routes stay
+      // in the code, dormant, and answer 404.
+      if (o.path.startsWith('/v1/procurement/')) { if (res.status !== 404) bad.push(`${o.path} → ${res.status} (removed: expected 404)`); continue; }
       // Two answers depend on data an empty database does not have: the public monthly workbook and the Registry pulse.
       if (res.status >= 500 || (res.status === 404 && !['/v1/intel/dataset', '/v1/registry/pulse', '/v1/news/briefing'].includes(o.path))) bad.push(`${o.path} → ${res.status}`);
     }
@@ -254,6 +257,8 @@ describe('data dictionaries and snapshots (M8.5)', () => {
   it('every listed dataset with records has a dictionary built from its own definitions', async () => {
     const listed = new Set(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id));
     for (const d of DICTIONARY_DATASETS) {
+      // removed from the public platform (migration 256): not listed, its dictionary answers 404
+      if (d.dataset === 'procurement') { expect(listed.has(d.dataset)).toBe(false); expect((await ctx.call('GET', `${d.api}/dictionary.json`)).status).toBe(404); continue; }
       expect(listed.has(d.dataset), d.dataset).toBe(true);
       const res = await ctx.call('GET', `${d.api}/dictionary.json`);
       expect(res.status, d.dataset).toBe(200);
@@ -272,7 +277,7 @@ describe('data dictionaries and snapshots (M8.5)', () => {
     // Observatories: exactly the export's columns (as the structure: with nothing published the completeness rule keeps
     // every field in the dictionary, while a download leaves out the columns no published record has), with the
     // vocabularies of the definition.
-    for (const d of OBSERVATORY_DEFS) {
+    for (const d of OBSERVATORY_DEFS.filter((x) => x.dataset !== 'procurement')) {   // procurement: removed (migration 256), 404 above
       const j = await (await ctx.call('GET', `${d.apiPath}/dictionary.json`)).json() as any;
       const t = await exportRows(ctx.db, d, `${PUB} AND false`, [], () => null, null, 'structure');
       expect(j.tables[0].fields.map((f: any) => f.name)).toEqual(t.head);
@@ -282,7 +287,7 @@ describe('data dictionaries and snapshots (M8.5)', () => {
       }
     }
     // Every table names its R package among its downloads (owner, 24 Nov 2026: Download for R for every dataset).
-    for (const d of DICTIONARY_DATASETS) for (const t of ((await (await ctx.call('GET', `${d.api}/dictionary.json`)).json()) as any).tables)
+    for (const d of DICTIONARY_DATASETS.filter((x) => x.dataset !== 'procurement')) for (const t of ((await (await ctx.call('GET', `${d.api}/dictionary.json`)).json()) as any).tables)
       expect(t.downloads.some((p: string) => p.endsWith('.r.zip')), `${d.dataset}.${t.name}`).toBe(true);
     // Codebook definitions are carried over (Incident Map: evidence grade).
     const im = await (await ctx.call('GET', '/v1/incidents/dictionary.json')).json() as any;

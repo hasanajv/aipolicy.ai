@@ -13,7 +13,7 @@ const under = (...roots: string[]) => roots.some((r) => path === r || path === r
 // Evaluation and Accountability observatories light AI Bias; the other observatories and the research assistant AI Hub.
 const tabOf = path === '/' ? 'home'
   : under('/registry/', '/report-bias/', '/evaluations/', '/accountability/') ? 'bias'
-  : under('/intelligence-hub/', '/enforcement/', '/procurement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/', '/research-assistant/') ? 'hub'
+  : under('/intelligence-hub/', '/enforcement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/', '/research-assistant/') ? 'hub'
   : under('/app/news/', '/news/', '/newsletter/', '/newsroom/', '/app/experiments/', '/experiments/') ? 'news'
   : 'more';
 const current = (id: string, _href: string) => id === tabOf;

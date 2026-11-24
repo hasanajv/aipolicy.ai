@@ -48,6 +48,7 @@ import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREA
 import { securityAdmin } from './security.js';
 import { observatoryAdmin } from './observatory.js';
 import { governanceAdmin } from './governance.js';
+import { heldAdmin } from './held.js';
 import { configAdmin } from './config.js';
 import { apiAccessAdmin } from './api-access.js';
 import { snapshotsAdmin } from './snapshots.js';
@@ -220,7 +221,10 @@ export function adminApi(deps: Deps) {
   app.use('/observatories', requireArea('observatories'));
   app.use('/observatories/*', requireArea('observatories'));
   app.route('/observatories', observatoryAdmin(deps));   // M3.0 observatory workspaces (Enforcement & Litigation, …)
-  app.route('/governance', governanceAdmin(deps));   // M3.25 Governance Implementation (guards: permission table — approval for researchers, the rest observatories)
+  app.route('/governance', governanceAdmin(deps));
+  app.use('/held', requireArea('observatories'));
+  app.use('/held/*', requireArea('observatories'));
+  app.route('/held', heldAdmin(deps));   // records held by the independent source check of 24 Nov 2026 (approve and publish, edit then publish, keep held, reject)   // M3.25 Governance Implementation (guards: permission table — approval for researchers, the rest observatories)
   app.use('/system-health', requireArea('health'));
   app.use('/system-health/*', requireArea('health'));
   app.route('/system-health', healthAdmin(deps));   // M6.8 system health (administrators)

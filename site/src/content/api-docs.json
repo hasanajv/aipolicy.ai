@@ -8,9 +8,9 @@
   },
   "pageTitle": "Public API — aipolicy",
   "metaDescription": "Documentation of the aipolicy public API: datasets, versioning, data dictionaries, snapshots, rate limits and API keys.",
-  "eyebrow": "Open data · in development",
+  "eyebrow": "Open data · Updated monthly",
   "title": "Public API",
-  "lede": "The aipolicy datasets and observatories are in development. Their published records can be read through a read-only API, described in OpenAPI 3.1. Only records a person has checked and published are served.",
+  "lede": "The aipolicy datasets and observatories are living databases, updated monthly. Their published records can be read through a read-only API, described in OpenAPI 3.1. Only records that have been checked against their sources and published are served.",
   "sections": [
     {
       "id": "start",

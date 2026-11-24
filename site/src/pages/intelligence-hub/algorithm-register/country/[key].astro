@@ -1,0 +1,22 @@
+---
+// Global Algorithm Register — one country as a static page (WP-5, Phase 1: register-country pages only, aggregate and
+// sourced), from GET /v1/seo/records/register-countries (the public country endpoint's own answer). Same frame and island
+// as country/?code=; title and h1 are the ones the island already sets in the browser (RegisterPages.jsx).
+import HubShell from '../../../../components/hub/HubShell.astro';
+import RegisterPages from '../../../../components/hub/register/RegisterPages.jsx';
+import U from '../../../../content/hub/ui-register.json';
+import { countryName } from '../../../../components/hub/register/lib.jsx';
+import { recordPaths, recordSeo, registerDescription } from '../../../../lib/seo/pages.js';
+import { buildJson } from '../../../../lib/seo/build-data.js';
+
+export async function getStaticPaths() { return recordPaths('register-countries'); }
+const { item } = Astro.props;
+const d = item.record;
+const name = countryName(d.code ?? item.id, d.name);
+const meta = await buildJson('/v1/algorithms/meta');
+const seo = recordSeo('register-country', { ...item, record: { ...d, name } }, Astro.url.pathname, 'register');
+---
+<HubShell database="register" title={name} lede={U.country.lede} section="countries" pageTitle={`${name} — ${U.common.titleSuffix}`} description={registerDescription(d, name) ?? undefined}
+  robots={seo.robots} jsonLd={seo.jsonLd} sitemapGroup={seo.sitemapGroup} lastmod={seo.lastmod}>
+  <div data-seo-content><RegisterPages client:load view="country" code={item.id} initial={d} initialMeta={meta} /></div>
+</HubShell>

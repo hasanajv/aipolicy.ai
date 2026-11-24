@@ -33,7 +33,7 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) =
   if (e.isDirectory()) return walk(p);
   if (e.name !== 'index.html') return;
   const html = fs.readFileSync(p, 'utf8');
-  if (/<meta name="robots" content="noindex"/.test(html)) return;
+  if (/<meta name="robots" content="noindex/.test(html)) return;   // also "noindex, follow" (built records that are not eligible)
   const raw = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
   if (!raw) return;
   const title = raw.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+—\s+aipolicy.*$/, '').trim();

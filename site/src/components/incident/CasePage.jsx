@@ -36,17 +36,19 @@ function CopyButton({ text, label, done, cls = 'hd-btn hd-btn--line' }) {
 const OFFICIAL = new Set(T.officialSourceTypes);
 const NONE = /^no public statement found/i;
 
-export default function CasePage() {
-  const [id, setId] = useState(null);
-  useEffect(() => { setId(new URLSearchParams(location.search).get('id') ?? ''); }, []);
+export default function CasePage({ id: given = null, initial = null, initialMeta = null } = {}) {
+  // A static case page (WP-5) gives the id and the case taken at build time; the query template reads ?id=.
+  const [id, setId] = useState(given);
+  useEffect(() => { if (!given) setId(new URLSearchParams(location.search).get('id') ?? ''); }, []);
   const ok = id && ID.test(id);
-  const s = useIm(ok ? `/cases/${encodeURIComponent(id)}` : null);
-  const meta = useImMeta();
+  const s = useIm(ok ? `/cases/${encodeURIComponent(id)}` : null, initial);
+  const meta = useImMeta(initialMeta);
   const r = s.data?.case ?? s.data?.item ?? s.data;
   const title = r?.title;
   useEffect(() => {
     if (!title) return;
-    document.title = `${title} — ${C.titleSuffix}`;
+    // Tab title (SEO approval pack S33): the database name is dropped when the title would pass 60 characters.
+    document.title = `${title} — ${C.titleSuffix}`.length <= 60 ? `${title} — ${C.titleSuffix}` : `${title} — aipolicy`;
     // The description always starts with the legal status, so a link preview never shows a case without it.
     setDescription(`${enumLabel(meta, 'legal_status', r.legal_status)}. ${r.summary ?? ''}`);
     const h = document.querySelector('.hb-title'); if (h) h.textContent = title;

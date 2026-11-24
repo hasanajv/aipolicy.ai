@@ -1,0 +1,274 @@
+[
+ {
+  "id": "GOV-LEG-01",
+  "verdict": "approve_with_fixes",
+  "fixes": {
+   "coding_rules": "add after the first sentence: \"An article or part of a general law (for example a criminal-justice, budget, copyright or product-safety act) is not coded yes, even if the record is classified AI-specific.\"",
+   "source_description": "delete \"(aipolicy dataset 3)\""
+  },
+  "reason": "The definition excludes \"a general law with incidental AI provisions\", but the coding rule accepts whatever the database classifies as AI-specific. In this check the rule proposed \"yes\" from a criminal-justice act (GB), one article of a budget law (UY) and an amendment to a product-conformity act (SK). The rule must say what the definition says. Otherwise: Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-LEG-02",
+  "verdict": "approve_with_fixes",
+  "fixes": {
+   "name": "AI-specific bill or draft law announced or under consideration",
+   "concept": "Whether an AI-specific legislative proposal of the jurisdiction is announced or pending.",
+   "allowed_values[yes].definition": "A source meeting the evidence requirements shows that an AI-specific bill or draft of the jurisdiction is announced or pending.",
+   "coding_rules": "add: \"The source must date from the period observed or be the legislature's own current file; a report from an earlier year does not show that a proposal is still pending.\"",
+   "source_description": "delete \"(aipolicy dataset 3)\""
+  },
+  "reason": "The definition counts proposals that are only \"announced\", while the name and the \"yes\" value say \"under consideration\" and \"pending\": a bill a minister has promised is not under consideration. Several proposals rested on 2025 news reports, which cannot show a bill is pending in 2026. Otherwise: Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-LEG-03",
+  "verdict": "approve_with_fixes",
+  "fixes": {
+   "coding_rules": "replace \"status adopted or published, being implemented or completed\" with \"status adopted or published, or being implemented\"; add: \"A strategy for one sector or for the public service only is not a national AI strategy. A draft presented to the government, or handed over for adoption, is not adopted.\"",
+   "source_description": "delete \"(aipolicy dataset 3)\""
+  },
+  "reason": "The definition says \"adopted or being implemented at the date of observation\", but the coding rule also accepts \"completed\" (ended) strategies. In this check the rule also proposed \"yes\" from drafts (MN, CI, CM) and from a public-service strategy (CA). Otherwise: Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-LEG-04",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-INS-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-INS-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-INS-03",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-RCP-01",
+  "verdict": "approve_with_fixes",
+  "fixes": {
+   "name": "Staff working on AI supervision (as stated)"
+  },
+  "reason": "The name says \"full-time equivalents\" while the rule allows persons \"as stated\"; the name should not promise a unit the sources may not use. Otherwise: Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-RCP-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-RCP-03",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-PST-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-PST-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-REG-01",
+  "verdict": "approve_with_fixes",
+  "fixes": {
+   "operational_definition": "add: \"A page on which a single public body describes its own systems is not a register at national level.\"",
+   "source_description": "delete \"(aipolicy dataset 4)\""
+  },
+  "reason": "In this check the rule proposed \"yes\" for New Zealand from one ministry's page about its own algorithms. The definition should exclude that case in words. Otherwise: Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-REG-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md. Optional tidy-up: the source description numbers our own database (\"aipolicy dataset 4\"); the public pages number the databases differently since 24 Nov 2026, so the number is better left out."
+ },
+ {
+  "id": "GOV-REG-03",
+  "verdict": "approve_with_fixes",
+  "fixes": {
+   "name": "Register entries held by the Global Algorithm Register from the jurisdiction's official registers",
+   "concept": "How many entries of the jurisdiction's official registers the Global Algorithm Register held on the date it last retrieved them.",
+   "coding_rules": "replace the last sentence with: \"The period is the calendar year the observation describes; 'as of' is the date the registers were last retrieved, not the date the count was derived.\"",
+   "source_description": "delete \"(aipolicy dataset 4)\""
+  },
+  "reason": "The name says \"entries published in the registers\", but the number is what we held on the day of retrieval. Registers change daily (the Dutch register showed 1,677 entries today against 1,662 held), so the count is true only with the retrieval date. As drafted, the observations carry today's date. It is a count, not a score, and the limitation already says it is no measure of good governance. Otherwise: Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-REG-04",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-IAS-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-IAS-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-IAS-03",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md. Optional tidy-up: the source description numbers our own database (\"aipolicy dataset 5\"); the public pages number the databases differently since 24 Nov 2026, so the number is better left out."
+ },
+ {
+  "id": "GOV-PRC-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-PRC-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md. Optional tidy-up: the source description numbers our own database (\"aipolicy dataset 6\"); the public pages number the databases differently since 24 Nov 2026, so the number is better left out."
+ },
+ {
+  "id": "GOV-PRC-03",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-OVR-01",
+  "verdict": "approve_with_fixes",
+  "fixes": {
+   "name": "Human oversight required for high-risk AI systems or automated decisions"
+  },
+  "reason": "The name reads as \"high-risk decisions\"; the definition means high-risk AI systems. Otherwise: Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-OVR-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-OVR-03",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-CMP-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md. Optional tidy-up: the source description numbers our own database (\"aipolicy dataset 9\"); the public pages number the databases differently since 24 Nov 2026, so the number is better left out."
+ },
+ {
+  "id": "GOV-CMP-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md. Optional tidy-up: the source description numbers our own database (\"aipolicy dataset 9\"); the public pages number the databases differently since 24 Nov 2026, so the number is better left out."
+ },
+ {
+  "id": "GOV-CMP-03",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-ENF-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-ENF-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md. Optional tidy-up: the source description numbers our own database (\"aipolicy dataset 8\"); the public pages number the databases differently since 24 Nov 2026, so the number is better left out."
+ },
+ {
+  "id": "GOV-ENF-03",
+  "verdict": "approve_with_fixes",
+  "fixes": {
+   "limitations": "add before the draft sentence: \"Numbers are not comparable across authorities or jurisdictions and say nothing about the quality of enforcement.\""
+  },
+  "reason": "A count of sanctions invites comparison between jurisdictions. The other count indicators carry a sentence against that; this one has none. Otherwise: Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-STD-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md. Optional tidy-up: the source description numbers our own database (\"aipolicy dataset 11\"); the public pages number the databases differently since 24 Nov 2026, so the number is better left out."
+ },
+ {
+  "id": "GOV-STD-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-STD-03",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md. Optional tidy-up: the source description numbers our own database (\"aipolicy dataset 11\"); the public pages number the databases differently since 24 Nov 2026, so the number is better left out."
+ },
+ {
+  "id": "GOV-IND-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-IND-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-IND-03",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-PAR-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-PAR-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-RES-01",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ },
+ {
+  "id": "GOV-RES-02",
+  "verdict": "approve",
+  "fixes": {},
+  "reason": "Clear, neutral and measurable from public sources. One fact per jurisdiction (yes/no, a stated number or a status); no ranking, score or index; \"no\" and 0 are never inferred from missing data. Nothing in it breaks the content rules of CLAUDE.md."
+ }
+]

@@ -1,11 +1,11 @@
 {
   "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the Standards Implementation Tracker, the AI System Evaluation & Audit Observatory, the AI Impact Assessment Registry, the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, indexed; migration 141). Changelog v1.13.6. The texts are the drafts unchanged; only the draft banner was removed and the panel labels and the shared label of the source licence on record pages added. The standing note (not legal advice) stays on every page.",
-  "panel": { "tag": "R", "kicker": "Database · In development", "figures": { "records": "Records published", "countries": "Countries" } },
+  "panel": { "tag": "R", "kicker": "Living database · Updated monthly", "figures": { "records": "Records published", "countries": "Countries" } },
   "common": {
     "titleSuffix": "AI Accountability & Remedy Observatory — aipolicy",
     "name": "AI Accountability & Remedy Observatory",
-    "inDevelopment": "In development",
-    "devNote": "The observatory is in development. It lists only records that a person has checked against their sources and published. It is not a complete list.",
+    "inDevelopment": "Living database · Updated monthly",
+    "devNote": "A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.",
     "methodologyLink": "How the observatory is built",
     "standingNote": "This observatory describes mechanisms as their sources state them. It is not legal advice and does not say what anyone is entitled to or should do. A right in law is not evidence that it is available or effective in practice. For a specific situation, the official body named on the record is the place to ask.",
     "lawNotPractice": "A right in law is not evidence that it is available or effective in practice. The legal basis and the practical availability are shown separately, each with its own source.",
@@ -13,13 +13,13 @@
     "notAssessed": "Practical availability not assessed",
     "officialBody": "Official body",
     "offline": "The observatory could not be loaded. Please try again later.",
-    "empty": "No mechanism has been published yet. Records appear here once a person has checked them against their sources."
+    "empty": "No mechanism has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {
     "pageTitle": "AI Accountability & Remedy Observatory — aipolicy",
     "title": "AI Accountability & Remedy Observatory",
     "lede": "Ways to obtain an explanation, a human review, to complain, appeal or seek a remedy when AI or automated systems are used — per country and institution, with the legal basis and the practical availability each shown with its own source.",
-    "description": "Rights to explanation and human review, complaint routes to data protection authorities, ombuds and equality bodies, appeals, judicial remedies and transparency obligations, each with its legal basis and its practical availability as the sources state them. In development.",
+    "description": "Rights to explanation and human review, complaint routes and remedies for automated decisions, each with its legal basis and source. A living database, updated monthly.",
     "searchLabel": "Search the observatory",
     "searchPlaceholder": "Institution, law or mechanism",
     "filters": { "type": "Kind of mechanism", "institution": "Kind of institution", "legal": "Legal basis", "practical": "Practical availability", "country": "Country", "all": "All" },
@@ -59,7 +59,7 @@
       { "h": "Not legal advice", "p": "The observatory describes mechanisms; it does not advise. It never says what any person is entitled to or should do, and it does not assess an individual situation. For a specific situation, the official body named on the record is the place to ask." },
       { "h": "Related records", "p": "Links to the Law & Standards record of a legal basis, to Enforcement records and to Incident Map cases are proposed by written rules that need two signals — for example the same institution and a document on its official website — and are shown only after a person confirms them. A link is not evidence that the mechanism was used in that case." },
       { "h": "Where the records come from", "p": "From free public sources only: the official texts of laws (for EU law, as the Publications Office of the European Union publishes them), the complaint and help pages of data protection authorities, ombuds institutions and equality bodies, and laws already described in the Global AI Law & Standards Database. Candidates are selected by written rules, without AI. Paid legal databases are not used." },
-      { "h": "How a record is checked", "p": "Every candidate is checked by a person against its sources, completed and published. Nothing is published automatically." },
+      { "h": "How a record is checked", "p": "Every candidate is checked against its sources, completed and published. Nothing is published automatically." },
       { "h": "What it is not", "p": "It is not a complete list of accountability mechanisms. A country with more records does not necessarily offer more or better remedies: it may publish more, or publish in the places and languages we read. The observatory does not test whether a mechanism works, how long it takes or whether it succeeds." },
       { "h": "Licence and citation", "p": "aipolicy's own work in the observatory (summaries, classifications, structure and codebook) is available under CC BY 4.0. Laws, official pages, guidance and reports remain their authors' and keep their own terms." }
     ]

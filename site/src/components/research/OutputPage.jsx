@@ -9,11 +9,12 @@ const O = T.output, C = T.common;
 const lines = (s) => String(s ?? '').split(/\n+/).map((x) => x.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean);
 const Paras = ({ text }) => String(text).split(/\n{2,}/).map((p) => <p>{p}</p>);
 
-export default function OutputPage() {
-  const [slug, setSlug] = useState(null);
-  useEffect(() => { setSlug(new URLSearchParams(location.search).get('slug') ?? ''); }, []);
+export default function OutputPage({ slug: given = null, initial = null } = {}) {
+  // A static output page (WP-5) gives the slug and the output taken at build time; the template reads ?slug=.
+  const [slug, setSlug] = useState(given);
+  useEffect(() => { if (!given) setSlug(new URLSearchParams(location.search).get('slug') ?? ''); }, []);
   const valid = /^[a-z0-9-]{1,120}$/.test(slug ?? '');
-  const s = useApi(valid ? `/outputs/${slug}` : null);
+  const s = useApi(valid ? `/outputs/${slug}` : null, initial);
   const o = s.data?.output;
   useEffect(() => { if (o) document.title = `${o.title} — ${O.titleSuffix}`; }, [o]);
 

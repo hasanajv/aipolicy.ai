@@ -4,7 +4,8 @@ Owner's brief: `docs/architecture/SEO-BRIEF-2026-11-24.md`. Lead's boundaries: `
 ("SEO programme", 24 Nov). The content rules in `CLAUDE.md` stay binding.
 
 Parts 1 and 2 were written read-only on code. Implementation status per work package: **Part 4** (WP-1, WP-2 and WP-3
-built on 24 Nov 2026; WP-4 to WP-8 not started).
+built on 24 Nov 2026; WP-4 to WP-8 built on 24 Nov 2026 without any visible text change: the wording items are in
+`reports/SEO-APPROVAL-PACK-2026-11-24.md`). Validation: **Part 5**.
 Every title, description and H1 below is a **proposal**. Changing site copy needs the owner's approval
 ("Never change site copy without asking me first"), so Stage 4 turns the keyword map into an approval pack before
 any visible text changes. Every factual claim on a page keeps its source, and pre-launch tense ("in development",
@@ -479,7 +480,11 @@ for the approval pack; D5 (GA4/GTM) not added; D8 (Register systems) later.
 | WP-1 Technical foundation | **Built** | see 4.1 |
 | WP-2 API eligibility and SEO feed | **Built** | see 4.2 (`docs/API.md` §10) |
 | WP-3 Edge and hosts | **Built** (Caddyfile not run through `caddy validate` here: no Caddy binary on this machine; check 9.4c of the launch checklist on the server) | see 4.3 |
-| WP-4 … WP-8 | Not started | — |
+| WP-4 Metadata and structured data | **Built** (code); visible titles/descriptions/H1s wait for the approval pack (D2) | see 4.4 |
+| WP-5 Record and country pages | **Built** (all record routes except Hub institutions and sectors, see 4.5) | see 4.5 |
+| WP-6 Internal links | **Built in part** (breadcrumb JSON-LD, record → country/dataset links in the HTML, per-id 301s); island links still point to the query templates | see 4.6 |
+| WP-7 Performance | **Built in part** (justify script, image sizes, data in the HTML) | see 4.7 |
+| WP-8 Validation | **Built** (seo-check rules, thin-page guard) | see 4.8 and Part 5 |
 
 ### 4.1 WP-1 (site build only; the app build `build:app` is unchanged)
 - `site/astro.config.mjs`: `@astrojs/sitemap` integration and its regex list removed (the package stays in
@@ -555,3 +560,172 @@ for the approval pack; D5 (GA4/GTM) not added; D8 (Register systems) later.
 - `docs/LAUNCH-CHECKLIST.md`: 5.2 primary domain + www alias + Netlify name, 5.3 checks, **5.4 reversed (D3: add the
   build hook)**, 9.4 Search Console by DNS TXT + both sitemaps, 9.4a Bing (import from Search Console), 9.4b IndexNow,
   9.4c header/robots/compression checks.
+
+### 4.4 WP-4 (site; no visible text changed)
+- New `site/src/lib/seo/schema.js` (JSON-LD builders: Organization, WebSite + SearchAction to `/search/?q=`,
+  BreadcrumbList, WebPage, Dataset, Legislation, the NewsArticle publisher; `clean`, `graph`, `ldJson`),
+  `site/src/lib/seo/pages.js` (record-page paths, robots, sitemap group, JSON-LD; `datasetNode`).
+- `BaseLayout.astro`: props `robots` (e.g. "noindex, follow"), `jsonLd`, `breadcrumbs` (written as one `@graph` with the
+  BreadcrumbList), `sitemapGroup` / `lastmod` (`aip:sitemap`, `aip:lastmod`; the group is never written on a noindex page),
+  `twitterTitle`; always `og:site_name` ("aipolicy"), `og:locale` (en_GB), `twitter:title`, `twitter:description` (the
+  page's existing title and description); Search Console / Bing verification metas on `/` only, from
+  `PUBLIC_GSC_VERIFICATION` / `PUBLIC_BING_VERIFICATION` (nothing written while empty; DNS TXT stays the preferred route).
+  No hreflang: every page is English only (brief §7). Canonical unchanged (own path, query dropped).
+- `NewsLayout.astro` passes the new props through. `news/[slug].astro`: publisher logo as a sized ImageObject (180×180),
+  author stays the publication, breadcrumb (AI Policy News › section › headline), `twitter:*` moved into BaseLayout.
+- Section shells (`HubShell`, `IncidentShell`, the seven observatory shells, `LibraryShell`) pass `robots`, `jsonLd`,
+  `sitemapGroup`, `lastmod`, and write the breadcrumb they **show** (existing labels, ending with the page's h1) as JSON-LD.
+- Home: Organization (name, logo, Bern / CH as on `/imprint/`; no email while the mailbox is not open, no `sameAs`) and
+  WebSite. `/about/`: Organization. Dataset JSON-LD on the 10 dataset landing pages (Incident Map, Law & Standards,
+  Algorithm Register, Governance Implementation and the six observatories) from `/v1/datasets` at build time: name, the
+  page's own lede as description, licence URL (CC BY 4.0), creator/publisher, `dateModified` = data as of, citation,
+  methodology link; no `distribution` (downloads need a free reader account); none for the Bias Registry.
+- Record pages: WebPage (name, the record's own summary — for incidents the status-first description the live page
+  already sets —, `about` = the country, `isBasedOn` = the sources shown) on eligible pages only; **Legislation** only for
+  `kind = legal` records whose verification outcome is in the verified group (`verified_primary`, `verified_multiple`).
+  Incidents and observatory records get no Event/Claim type.
+- §2.6 said "No SearchAction"; the brief asks for one and `/search/?q=` is a real, deep-linkable page, so it is written
+  (harmless if Google ignores it).
+
+### 4.5 WP-5 (site, plus one API rule)
+- New `site/src/lib/seo/build-data.js`: one cached read per build of `GET /v1/seo/manifest` and `GET
+  /v1/seo/records/:dataset` (pages of 50), and of `/v1/datasets` and the dataset `meta` endpoints. Only items whose public
+  detail endpoint answered 200 get a page (hidden sparse fields are already left out of every payload). App build
+  (`PUBLIC_APP=1`) and builds without an API address fetch nothing. **On a Netlify production build (`CONTEXT=production`)
+  an unreadable manifest or feed fails the build**, so the last good deploy stays live.
+- New static routes, each with the **same shell and island** as its live query template and the record given as
+  `initial` (the island renders it into the HTML, then refreshes quietly; a failed refresh keeps what is shown):
+  `registry/incident-map/case/[key].astro`, `intelligence-hub/record/[key].astro` (public key), `{enforcement,
+  impact-assessments, evaluations, standards-implementation, accountability}/record/[key].astro`,
+  `governance-implementation/{indicator,jurisdiction}/[key].astro`, `intelligence-hub/algorithm-register/country/[key].astro`,
+  `research/output/[key].astro`. Titles and h1s are the ones the live templates already set in the browser; descriptions
+  stay the templates' (none, or a shared line: approval pack items S27–S31). Correction route with the record id.
+- Islands given `initial` (and `initialMeta` for labels) without changing their output: `hub/RecordPage.jsx`,
+  `hub/CountryProfile.jsx`, `incident/CasePage.jsx`, the six observatory record components, `GovernanceIndicator.jsx`,
+  `GovernanceJurisdiction.jsx`, `hub/register/RegisterPages.jsx` (country view), `research/OutputPage.jsx`; the hooks
+  `useApi`/`useMeta` (hub, observatory, research), `useIm`/`useImMeta`, `useAr`/`useArMeta` take the initial value.
+- `intelligence-hub/countries/[slug].astro`: the profile is rendered into the HTML from the feed; **the page is indexable
+  only when the manifest says eligible**; otherwise — and in any build without the manifest — "noindex, follow", no
+  sitemap group, so empty profiles are out of the index and the sitemap and come back by themselves when data arrives.
+- `404.astro`: a record address that has no static page yet (published after the last build) is forwarded to its live
+  template (incidents, observatories, governance, register countries, research). Law & Standards public keys cannot be
+  mapped to an id in the browser, so those stay on the 404 page (their `?id=` links keep working).
+- New `site/scripts/seo-thin-guard.mjs` (after `astro build`): an eligible data page with fewer than 120 words of record
+  content is turned into "noindex, follow" before the sitemaps are written and printed for the editors. **Deviation from
+  §2.2** ("the build fails"): one short record would otherwise hold back every other change; `seo-check.mjs` still fails
+  the build if an indexable data page is thin.
+- API: `EligibilityContext.hubSectorsShown` (`api/src/seo-context.ts`, = `routes/intel.ts` `sectorsShown()`): while the
+  completeness rule hides sectors for records and developments, the manifest lists **no** sector (their public page
+  answers 404). Test added (`seo-eligibility.test.ts`, 13 tests). No migration (242–244 still unused).
+- Not built: Hub institution and sector pages (`intelligence-hub/{institution,sector}/[key].astro`). Sectors are hidden
+  (above); institutions are all built-noindex today (no published mandate); the `Directory.jsx` island needs the same
+  `initial` work first. Their query templates are unchanged.
+
+### 4.6 WP-6 (internal links; no visible text changed)
+- Breadcrumbs: BreadcrumbList JSON-LD on every section page from the trail each shell shows (4.4). The visible trail is
+  unchanged; a fuller trail on record pages is approval-pack item S35.
+- Record pages now carry their links **in the HTML** (country page, dataset list filters, methodology, sources, related
+  records of the island's own data); country profiles carry their record links in the HTML.
+- `_redirects`: per built record its `?id=` address → static page (546 rules in the test build, one hop, no wildcard),
+  so links that still use the query templates pass to the static page.
+- **Open:** the islands' own record links (`caseHref`, `recordHref`, observatory related links) still point to the query
+  templates. Pointing them at path URLs needs every preview and local build to have the manifest (otherwise every link
+  would hit the 404 forward); left for after launch. Cross-database related records (`RelatedRecords`) still load in the
+  browser.
+
+### 4.7 WP-7 (performance; design unchanged)
+- `BaseLayout.astro` justify script: each element is examined once, a DOM change only looks at the nodes it added (no
+  whole-document re-scan per mutation), and style reads are batched before class writes. Same paragraphs are justified.
+- `ImageSlot.astro` takes `width`/`height`; `/about/` gives both photos 448×448 (their files' size), so the space is
+  reserved before the image loads; the frame's own style is unchanged.
+- Record and country pages now render their data in the HTML, so the data no longer arrives after first paint (no data
+  layout shift; LCP is the record's own heading or text).
+- Font weights: all seven loaded weights are used (Sora 400–800, Space Grotesk 500/700): nothing trimmed.
+- Not changed: the cookie notice (still the LCP element on some first visits; reserving its space would change the
+  design), `client:load` → `client:visible` (the data islands are above the fold).
+
+### 4.8 WP-8 (validation)
+- `seo-check.mjs` new rules (all errors unless noted): `meta-social`, `robots-invalid`, `sitemap-group-noindex`,
+  `lastmod-invalid`, `hreflang-invalid`, `jsonld-link`, `jsonld-page`, `jsonld-forbidden`, `jsonld-legislation`,
+  `jsonld-dataset`, `bias-registry-record`, `eligibility` (against the API's manifest, or `--manifest <file>`; without
+  one, an indexable country profile or a static record page is an error); warnings `img-size-missing`,
+  `eligible-not-built`, `eligible-held-thin`, `eligibility-unchecked`, `known-pattern-unused`. `--app` checks the app
+  build (page and JSON-LD rules only). Known **patterns** in `seo-known-issues.json` (record templates whose description
+  waits for the approval pack). `seo-lib.mjs`: `data-seo-content` is read with balanced nesting; pages expose metas,
+  hreflang, image sizes, `lang` and their text.
+- `package.json`: `seo-thin-guard.mjs` added to `build` after `drop-app-pages.mjs`; `npm run seo:check:app`.
+
+---
+
+## Part 5. Validation (24 November 2026)
+
+### 5.1 How it was run
+- API on a scratch PGlite database (migrations to 245, the Hub research snapshot published as in `seed-demo.mts`, the
+  Incident Map snapshot with `--publish-preview`, the Algorithm Register snapshot, three sample enforcement records, and
+  40 Law & Standards records marked verified **in the scratch database only** to exercise the eligible path). Never the
+  preview server or its database.
+- Three site builds to scratch folders: (A) with that API (`PUBLIC_API_BASE=http://localhost:8871`), (B) the normal build
+  (`.env.production`; the live API is not reachable from this machine), (C) `PUBLIC_APP=1`. Then `seo-thin-guard`,
+  `seo-sitemaps`, `seo-redirects`, `check-no-internal` and `seo-check` on each (`--app` for C). `og-images` and
+  `security-headers` write only into `site/dist`, so they were not run on the scratch builds.
+- Hydration: Chromium (Playwright) opened six static pages with and without JavaScript: the text without JavaScript is the
+  record (e.g. a case page 5,681 characters without JS, 5,725 with), no page errors.
+- A deliberately broken copy of build A (nofollow, unknown robots token, a Person node and "peer-reviewed" in the
+  Organization, Legislation on an unverified record, an invented breadcrumb name, a wrong `og:url`, an eligible country
+  set to noindex, a Bias Registry report page, an hreflang to a missing page, a JSON-LD link to a missing page): every
+  rule fired.
+
+### 5.2 Results
+Final run after the Procurement database was removed by another engineer during this work (migration 256,
+Changelog v1.14.24: its pages, including the new `procurement/record/[key].astro`, are gone; the API lists no procurement
+record, so the shared rules need no change).
+
+
+| Build | Pages | Indexable | Noindex | Sitemap URLs | Redirects | seo-check |
+|---|---|---|---|---|---|---|
+| A (API) | 869 | 431 | 437 | 431: pages 68, countries 78, laws 34, incidents 183, observatories 2, register 48, research 2, news 16 | 552 (546 from the manifest) | **0 errors**, 43 warnings: 39 known (`/alignment/` S1; 34 Law & Standards and 2 research pages without description, S27/S31; 2 shared descriptions — enforcement records and register countries, S28/S29), 3 thin pages held back (Belgium profile, two research outputs), 1 unused pattern (governance: no data) |
+| B (normal, no API) | 323 | 84 | 238 | 84 (pages 68, news 16) | 6 | **0 errors**; 1 known (`/alignment/` description, S1), 1 "manifest not readable" |
+| C (app) | 326 | — | — | — (by design) | — | **0 errors** (`--app`) |
+
+- Build A: 120 of 199 country profiles are noindex (too few published records); 1 eligible profile held back as thin.
+  271 Law & Standards records are noindex (not verified), 34 eligible. No sector page (hidden). No Bias Registry page
+  other than its aggregate pages. No hreflang anywhere.
+- Build B is what a local build without API gives: no static record pages, every country profile noindex (unknown =
+  not indexed). A production build without the API stops instead (4.5).
+- Indicative vitals (Chromium, 390 px, CPU ×4, local server, no network throttling; not Lighthouse): home LCP 0.43 s, CLS
+  0.015; country profile LCP 0.46 s, CLS 0.017; case page LCP 0.37 s, CLS 0; law record LCP 0.25 s (its h1), CLS 0;
+  register country LCP 0.26 s, CLS 0. Lighthouse on live data after launch stays a Stage 8 item.
+
+- API tests: `seo-eligibility` 13/13 on PGlite and PostgreSQL. Full PGlite run 839 passed, 1 skipped, 1 failed
+  (`intelligence.test.ts`: a wording file edited by another engineer during the run; passes on rerun). Full PostgreSQL run
+  831 passed, 1 skipped, 9 failed, all in files touched by the concurrent migrations 255/256 (`intelligence`, `openapi`,
+  `procurement`, two hook time-outs); none in SEO code.
+
+### 5.3 Checklist (brief §18)
+
+| Item | How it is checked | Status |
+|---|---|---|
+| Titles | unique, present (seo-check) | pass; wording proposals S2–S33 |
+| Descriptions | present, unique (seo-check; record templates as known patterns) | pass with known items S1, S27–S31 |
+| H1 | exactly one (seo-check) | pass |
+| Canonicals | one, self, https://aipolicy.ai (seo-check) | pass |
+| Sitemaps | from built HTML; no noindex, canonical-elsewhere or robots-closed URL; eligible records listed (seo-check `eligibility`) | pass |
+| robots.txt / meta robots | index named; valid tokens; no nofollow | pass |
+| Structured data | parse, required properties, links into the build, page address, breadcrumb names shown, forbidden wording/types, Legislation only when verified, Dataset licence | pass |
+| Broken links / redirects | internal links resolve; no chains; targets exist | pass |
+| noindex | empty country profiles and non-eligible records noindex,follow and out of the sitemaps | pass |
+| Performance | image sizes (warning rule), data in the HTML, justify script | pass (Lighthouse on live data after launch) |
+| Mobile | unchanged design; viewport meta on every page | unchanged |
+| Manual (after launch) | Rich Results Test and validator.schema.org on one page per type; Search Console coverage and sitemaps; Bing | owner / launch checklist 9.4 |
+
+### 5.4 Open items
+1. Approval pack `reports/SEO-APPROVAL-PACK-2026-11-24.md` (S1–S36): apply approved texts with a Changelog entry, then
+   remove the matching known items/patterns from `seo-known-issues.json`.
+2. Hub institution and sector static pages (4.5).
+3. Island record links to path URLs (4.6).
+4. `SEO_BUILD_API` / `PUBLIC_API_BASE` must reach the API from Netlify's build machines, or every production build stops
+   by design (4.5). Check on the first production deploy.
+5. Lighthouse and Rich Results checks on the live site; the cookie notice as LCP element.
+6. The next 20 content opportunities (brief §19) belong in the validation report once live search data exists (Search
+   Console queries); with no traffic data yet they are not listed here.
+

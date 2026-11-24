@@ -208,7 +208,7 @@ export const PROCUREMENT = defineObservatory({
       { id: 'supplier_not_developer', text: 'A supplier is not necessarily the developer of the model or system. The developer is shown only where a source states it.' },
       { id: 'value', text: 'A value is shown only with its currency, its kind (estimated, awarded, contract total, amount obligated) and the source that states it. Values of different kinds are not added up.' },
       { id: 'clauses', text: 'Clauses on human oversight, audit rights, transparency, data protection and accountability are quoted as published, with their source, or marked "not disclosed" in the documents consulted. They are never inferred. "Not disclosed" does not mean the contract has no such clause.' },
-      { id: 'selection', text: 'Collected notices are selected by written keyword rules in several languages and by classification codes, without AI. Every selected notice is checked by a person before it is published; nothing is published automatically.' },
+      { id: 'selection', text: 'Collected notices are selected by written keyword rules in several languages and by classification codes, without AI. Every selected notice is checked against its sources before it is published; nothing is published automatically.' },
     ],
     limitations: ['It is not a complete list of public AI procurement. It contains notices that our written rules selected from free public sources, and records a person added, checked against their sources.',
       'A country with more records is not necessarily a country that buys more AI: it may publish more of its procurement, in more detail, in the portals we read.',

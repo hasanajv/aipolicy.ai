@@ -6,7 +6,7 @@
 export const WORDING = 'approved' as const;
 
 export const NOTES = {
-  what: 'Profiles, comparisons and counts over time, built only from records that a person has checked and published in the aipolicy databases. In development.',
+  what: 'Profiles, comparisons and counts over time, built only from records that have been checked against their sources and published in the aipolicy databases.',
   published_only: 'Only published records are counted. Records still being collected or reviewed, candidates and proposed links are never included.',
   absence: 'Absence of records is not absence of activity: where no records are published yet, there may well be laws, systems, cases, assessments or procurement that we have not yet collected or checked.',
   coverage_change: 'A change in these counts over time shows a change in what we have collected and published (our coverage), not a change in how common something is (its prevalence).',

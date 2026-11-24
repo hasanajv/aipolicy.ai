@@ -1,0 +1,242 @@
+[
+ {
+  "id": "EV-0445D882",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evaluator": "Data Science Team at Shared Services Canada (SSC)"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/f95dbd40-1236-428c-acd1-25b7559686be (200)",
+   "https://open.canada.ca/data/dataset/f95dbd40-1236-428c-acd1-25b7559686be/resource/ad8dd581-6a9c-40f1-ae56-1ed2f0698701/download/peer-review-summary-overseas-spouse-or-partner-advanced-analytics-project-english.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"PEER REVIEW OF THE FAMILY CLASS OVERSEAS SPOUSE OR PARTNERS APPLICATIONS ELIGIBILITY MODELS — EXECUTIVE SUMMARY ... the peer review was completed by the Data Science Team at Shared Services Canada (SSC).\" Portal record \"Family Class Spouses and Partners Overseas Applications\", publisher Immigration, Refugees and Citizenship Canada, Record Modified 2024-11-22.",
+  "reason": "Report exists and is what the label says. The report names who did the review: record it (the record shows the evaluator as not stated)."
+ },
+ {
+  "id": "EV-23115CC0",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "system": "Advanced Analytics Triage of Visitor Record Applications",
+   "evaluator": "Shared Services Canada (SSC)"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/01396e33-2c69-47e5-9381-32e717943b96 (200)",
+   "https://open.canada.ca/data/dataset/01396e33-2c69-47e5-9381-32e717943b96/resource/75dddd64-f482-4b6e-a2e0-7f6ab35fef84/download/annex-a-vr-model-peer-review-summary-en.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"PEER REVIEW BY SHARED SERVICES CANADA OF THE ADVANCED ANALYTICS TRIAGE FOR VISITOR RECORD APPLICATIONS — EXECUTIVE SUMMARY ... a team of Shared Services Canada (SSC) data scientists and business analysts worked with IRCC\". Portal record modified 2025-02-21, publisher IRCC.",
+  "reason": "Report confirmed. The \"system\" field carries the portal record's title (\"Algorithmic Impact Assessment – …\"), which names a document, not the system. The report names the reviewer."
+ },
+ {
+  "id": "EV-2899555E",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evaluator": "Verdonck, Klooster & Associates (VKA)"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/35672180 (200)",
+   "https://open.amsterdam/woo-zoeken/detail/70f3a4ed-3398-4e1d-b1b1-792e1a9ea8d8 (200)",
+   "https://id.archief.amsterdam/70f3a4ed-3398-4e1d-b1b1-792e1a9ea8d8 (200; archive record and PDF behind the Open Amsterdam page)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Register entry (Gemeente Amsterdam, Blurring as a Service, last changed 11 Dec 2025) lists \"Rapport technische review BaaS\" with this address. Open Amsterdam record: \"Algoritme Blurring as a Service - Rapport technische review BaaS\" (file Rapport_technische_review_BaaS.pdf). Report, page 1: \"Rapportage technische review blurringsalgoritme gemeente Amsterdam, juni 2023 ... Verdonck, Klooster & Associates (VKA) is gevraagd om een technische review uit te voeren op het ontwikkelde algoritme\".",
+  "reason": "Report exists and is a technical review of this system. It names the reviewer (an outside firm): record it. The PDF has no machine-readable text; the first two pages were read as images."
+ },
+ {
+  "id": "EV-31A3A859",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "self_reported": true,
+   "evaluator": "Computer Vision Team, Directie Digitalisering & Innovatie, Gemeente Amsterdam"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/35672180 (200)",
+   "https://open.amsterdam/woo-zoeken/detail/a20a4b2c-19e4-4c44-9d35-7f6ce8ed50c2 (200)",
+   "https://id.archief.amsterdam/a20a4b2c-19e4-4c44-9d35-7f6ce8ed50c2 (200; archive record and PDF behind the Open Amsterdam page)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"Fairness analyse 'Blurring as a Service' — Computer Vision Team, Directie Digitalisering & Innovatie, Gemeente Amsterdam — Versie 0.1, 1 februari 2023 ... Het Computer Vision Team van de Gemeente Amsterdam heeft in samenwerking met Gemeente Utrecht ... een bluralgoritme ontwikkeld.\"",
+  "reason": "Report confirmed; category \"bias and fairness\" fits. The analysis was written by the team that developed the algorithm, so under the dataset's own rule the record must be labelled \"self-reported by the developer\" (it says false)."
+ },
+ {
+  "id": "EV-483FDE8E",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "system": "Claim Summary Tool (CST)",
+   "evaluator": "Immigration, Refugees and Citizenship Canada (IRCC) peer reviewers"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/c839bedc-0d5f-4b02-98a7-671d1f60ac51 (200)",
+   "https://open.canada.ca/data/dataset/c839bedc-0d5f-4b02-98a7-671d1f60ac51/resource/5c2dd8dc-caec-4c5d-a06b-91bf9694c7d0/download/claim-summary-tool-cst-ircc-peer-review-executive-summary.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"VETERAN AFFAIRS CANADA – CLAIM SUMMARY TOOL — IRCC Peer Review — February 2026 ... the evidence presented by VAC and assessed by IRCC peer reviewers\". Portal record publisher Veterans Affairs Canada, Record Modified 2026-03-12.",
+  "reason": "Report confirmed. Same two fixes: the system name without the document prefix, and the reviewer the report names."
+ },
+ {
+  "id": "EV-67BCC701",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "system": "Draft One (Axon)",
+   "self_reported": true,
+   "evaluator": "Axon, with twenty-four external expert reviewers (as the study states)",
+   "category": null,
+   "sources[0].date": "2025-08-18"
+  },
+  "checked_urls": [
+   "https://data.sf.gov/d/9tj4-z32q#POL-Axon (200)",
+   "https://a.storyblok.com/f/198504/x/7a83779017/axon_marketing_draft-one_double-blind-study_fnl.pdf (200)",
+   "https://data.sf.gov/resource/9tj4-z32q.json (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "data.sf.gov row \"POL-Axon\", q11_bias_testing: \"See the Draft One study here https://a.storyblok.com/…/axon_marketing_draft-one_double-blind-study_fnl.pdf\"; data_loaded_at 8/18/25. Study (published by Axon): \"Comparing quality between Officer-only and Draft One report narratives ... Axon partnered with external experts to conduct a double-blind study ... Axon selected report narratives ... Twenty-four experts independent of Axon were selected to review the narratives\"; rated on completeness, neutrality, objectivity, terminology, coherence.",
+  "reason": "The study exists and the register entry points to it. Four corrections: (1) it concerns the product Draft One, not \"Axon\"; (2) it is published and designed by the developer, so it is self-reported; (3) it compares report quality, it is not a bias or fairness test of protected groups, so the category should be empty; (4) the register row was loaded on 18 Aug 2025, not 6 Aug 2026."
+ },
+ {
+  "id": "EV-8F5BC8CF",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evaluator": "Global Affairs Canada (GAC)"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/b92cbf7b-3b1c-4b02-a219-ce5b9bdb030d (200)",
+   "https://open.canada.ca/data/dataset/b92cbf7b-3b1c-4b02-a219-ce5b9bdb030d/resource/37f7ffe5-3a8a-49ab-9a7a-6fde6266703c/download/en_peer-review-of-the-automation-to-process-cuaet-tr-applications-executive-summary.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"PEER REVIEW OF THE AUTOMATION TO PROCESS CANADA-UKRAINE AUTHORIZATION FOR EMERGENCY TRAVEL (CUAET) TEMPORARY RESIDENT (TR) APPLICATIONS — Completed by Global Affairs Canada — Introduction and Response by Immigration, Refugees and Citizenship Canada\". Portal record modified 2025-07-29.",
+  "reason": "Report confirmed. The report names the reviewer."
+ },
+ {
+  "id": "EV-928BD76E",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evaluator": "Dribia Data Research",
+   "sources[1].url": "https://repositori.justicia.gencat.cat/bitstream/handle/20.500.14226/1321/auditoria-algorisme-riscanvi-resum-executiu.pdf"
+  },
+  "checked_urls": [
+   "https://analisi.transparenciacatalunya.cat/d/2auv-ctwd#registre=1021 (200)",
+   "https://justicia.gencat.cat/ca/ambits/reinsercio_i_serveis_penitenciaris/serveis_penitenciaris/RisCanvi/ (200)",
+   "https://analisi.transparenciacatalunya.cat/resource/2auv-ctwd.json (200)",
+   "https://repositori.justicia.gencat.cat/bitstream/handle/20.500.14226/1321/auditoria-algorisme-riscanvi-resum-executiu.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Register row 1021 RISCANVI (Secretaria de Mesures Penals, Reinserció i Atenció a la Víctima): \"avaluacio_execucio_sistema: Protocol d'avaluació del risc i auditoria de l'algorisme: https://justicia.gencat.cat/…/RisCanvi/\"; data_ultima_avaluacio 2024-01-09. That page links \"Auditoria de l'algoritme. Informe final (2024)\" and \"Resum executiu (2024)\". Summary: \"Informe Tiresias — Resum executiu — Auditoria de l'algorisme RisCanvi — Versió 9 de gener de 2024 — Autoria Dribia Data Research\".",
+  "reason": "An audit report of this system is published. The stored address is the general RisCanvi page, not the report: point to the report. The report names its author."
+ },
+ {
+  "id": "EV-92DAB359",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "system": "Client Reporting and Engagement System (CRES)/ReportIn",
+   "evaluator": "Data Science Division, Chief Data Officer Branch, Employment and Social Development Canada"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/eaeb269c-6ac5-4429-a5aa-1fcc07c77933 (200)",
+   "https://open.canada.ca/data/dataset/eaeb269c-6ac5-4429-a5aa-1fcc07c77933/resource/f7df9ed5-31d2-4a1f-a98f-cf1b836b5b1e/download/cres-reportin-peer-review-report-and-response-final.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"Peer Review — Remote Reporting Program — Client Reporting and Engagement System (CRES)/ReportIn ... This peer review was completed by the Data Science Division, Chief Data Officer Branch, at Employment and Social Development Canada.\" Portal record publisher Canada Border Services Agency, modified 2026-02-02.",
+  "reason": "Report confirmed. System name without the document prefix; reviewer as the report names it."
+ },
+ {
+  "id": "EV-9692281F",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "system": "CBSA Traveller Compliance Indicator (TCI)"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/b8a34d1b-d27f-4506-973c-d2ea2f68c623 (200)",
+   "https://open.canada.ca/data/dataset/b8a34d1b-d27f-4506-973c-d2ea2f68c623/resource/1456b0c8-b753-4457-ab2a-2326c605f9da/download/cbsa-traveller-compliance-indicator-tci-plain-language-summary-of-peer-review-and-responses.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"CBSA Traveller Compliance Indicator (TCI) – Plain Language Summary of Peer Review and Responses ... A peer review was conducted in June 2025 by reviewers from the TBS, Shared Services Can[ada] ...\". Portal record released and modified 2026-08-18, publisher Canada Border Services Agency.",
+  "reason": "Report confirmed (a plain-language summary, as the title says). System name without the document prefix. The summary names several reviewing bodies; an editor should copy them from the document."
+ },
+ {
+  "id": "EV-C9C1BF08",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "system": "Pre-load Air Cargo Targeting (PACT)",
+   "evaluator": "Shared Services Canada (SSC) Artificial Intelligence Centre of Excellence (AICoE)"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/c088f841-2d79-4c7e-9281-cc65cbae1b06 (200)",
+   "https://open.canada.ca/data/dataset/c088f841-2d79-4c7e-9281-cc65cbae1b06/resource/acfe70cb-a602-495b-896e-7b51fbaf9e23/download/peer-review-assessment-report-summary_for-publication.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"Summary of the Peer Review Assessment for the Pre-load Air Cargo Targeting Program ... Shared Services Canada's (SSC) Artificial Intelligence Centre of Excellence (AICoE) conducted an independent peer review of the PACT system.\" Portal record publisher Transport Canada, modified 2025-12-04.",
+  "reason": "Report confirmed. System name without the document prefix; reviewer as named. The summary itself calls the review \"independent\" (its own word; the record may quote it, not adopt it)."
+ },
+ {
+  "id": "EV-CF1A9739",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evaluator": "Data Science Team at Global Affairs Canada (GAC)"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/b4a417f7-5040-4328-9863-bb8bbb8568c3 (200)",
+   "https://open.canada.ca/data/dataset/b4a417f7-5040-4328-9863-bb8bbb8568c3/resource/e8f6ca6b-c2ca-42c7-97d8-394fe7663382/download/peer-review-of-the-international-experience-canada-work-permit-eligibility-model-executive-summa.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"PEER REVIEW OF THE INTERNATIONAL EXPERIENCE CANADA WORK PERMIT ELIGIBILITY MODEL — EXECUTIVE SUMMARY ... a peer review of this model was conducted by the Data Science Team at Global Affairs Canada (GAC).\" Portal record modified 2024-11-22.",
+  "reason": "Report confirmed. The report names the reviewer."
+ },
+ {
+  "id": "EV-E2B74E55",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "evaluator": "Interne Audit & Beleidsonderzoek (IA&BO), Gemeente Amsterdam"
+  },
+  "checked_urls": [
+   "https://algoritmes.overheid.nl/nl/algoritme/35672180 (200)",
+   "https://open.amsterdam/woo-zoeken/detail/a98c6237-646f-4e02-a882-db7082c85231 (200)",
+   "https://id.archief.amsterdam/a98c6237-646f-4e02-a882-db7082c85231 (200; archive record and PDF behind the Open Amsterdam page)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"Auditrapport Blurmodel — Referentie: VIC2023/Verzoek 1 — Opdrachtgever: Concerncontroller — Auteur: IA&BO — 14 september 2023 (Final versie 1.0) ... Is voor het algoritme Blurmodel voldaan aan de gemeentelijke vereisten voor algoritmen?\"",
+  "reason": "Report confirmed as an audit of this system. The author is the municipality's own internal audit department: record it, and do not present the audit as external."
+ },
+ {
+  "id": "EV-F6B1E2D8",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "system": "Advanced Analytics Triage of Overseas Temporary Resident Visa Applications",
+   "evaluator": "National Research Council Canada (NRC)"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0 (200)",
+   "https://open.canada.ca/data/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0/resource/3ad57506-42ea-4916-8e5f-d06ea01e449b/download/peer-review-for-advanced-analytics-triage-of-overseas-temporary-resident-visa-applications-engli.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"PEER REVIEW OF THE TEMPORARY RESIDENT VISA ELIGIBILITY MODEL ... This document provides an evaluation by the National Research Council Canada (NRC) in July 2018 of the proposed methodology\". Portal record modified 2025-01-27.",
+  "reason": "Report confirmed. System name without the document prefix; reviewer as named. Note: the review dates from July 2018 and concerns the methodology as then proposed; the record should state that date."
+ },
+ {
+  "id": "EV-F9E9477D",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Energy%20and%20Digital/Reports%20and%20Resources/W~Agency%20of%20Digital%20Services~2026%20Annual%20Report%20Final~1-21-2026.pdf#hcfba69db48b5 (200)",
+   "https://www.sciencedirect.com/science/article/pii/S258975002300225X (403)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Vermont ADS 2026 Annual Report, \"AI System Report for M365 Copilot\": \"Yes, numerous tests have been performed highlighting the need for content review. ... Recent test: https://www.sciencedirect.com/science/article/pii/S258975002300225X\". The ScienceDirect address answered HTTP 403 with a robot check.",
+  "reason": "Source unreachable: the report itself could not be opened, so what was tested, by whom and on which system is unverified. The address is a journal article (the identifier belongs to The Lancet Digital Health, 2023), which makes it unlikely to be a test of M365 Copilot as deployed in Vermont; \"Multiple\" is also not an organisation. Do not publish until a person has read the article and confirmed the system tested."
+ },
+ {
+  "id": "EV-FB753274",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "system": "Integrity Trends Analysis Tool (ITAT)",
+   "evaluator": "Statistics Canada"
+  },
+  "checked_urls": [
+   "https://open.canada.ca/data/en/dataset/240f1dbc-a3b5-46b1-9b5f-d0d3cbec9378 (200)",
+   "https://open.canada.ca/data/dataset/240f1dbc-a3b5-46b1-9b5f-d0d3cbec9378/resource/f2d56909-b044-49ea-9759-cb75466c1f41/download/3.0-annex-a-peer-review-for-itat-and-ircc-response.pdf (200)"
+  ],
+  "date_checked": "2026-11-24",
+  "evidence": "Report: \"Peer Review for Integrity Trends Analysis Tool (ITAT) — Completed by Statistics Canada — Introduction and Response by IRCC\". Portal record modified 2025-03-28.",
+  "reason": "Report confirmed. System name without the document prefix; reviewer as named."
+ }
+]

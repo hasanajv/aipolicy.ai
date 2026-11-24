@@ -3,9 +3,9 @@
   "common": {
     "name": "AI Incident Map",
     "arm": "Bias Registry",
-    "inDevelopment": "In development",
+    "inDevelopment": "Living database · Updated monthly",
     "titleSuffix": "AI Incident Map — aipolicy Bias Registry",
-    "devNote": "The AI Incident Map is in development. It is a selection of documented cases, not a count of all harm caused by automated systems, and coverage is uneven between countries and languages. A pending case or a settlement is an allegation, not a finding. Some cases are shown although the claim was not upheld, so that the record is complete.",
+    "devNote": "The AI Incident Map is a living database: it is updated every month, and new cases are added only after they have been checked against their sources. It is a selection of documented cases, not a count of all harm caused by automated systems, and coverage is uneven between countries and languages. A pending case or a settlement is an allegation, not a finding. Some cases are shown although the claim was not upheld, so that the record is complete.",
     "methodologyLink": "Methodology",
     "loading": "Loading…",
     "error": "This could not be loaded. Please try again later.",
@@ -111,9 +111,9 @@
   },
   "dash": {
     "title": "AI Incident Map",
-    "pageTitle": "AI Incident Map — aipolicy Bias Registry",
-    "description": "A sourced map and timeline, in development, of documented cases in which an automated system harmed people or is alleged in legal proceedings to have done so. Built from court rulings, regulator decisions, official inquiries and press reports. Each case shows how far the matter has got.",
-    "lede": "A sourced map and timeline of documented cases in which an automated system harmed people, or is alleged in legal proceedings to have done so. Built from court rulings, regulator decisions, official inquiries and press reports. In development.",
+    "pageTitle": "AI Incident Map: Documented AI Harm Cases — aipolicy",
+    "description": "A sourced map, updated monthly, of documented cases in which an automated system harmed people or is alleged to have done so. Each case shows how far the matter has got.",
+    "lede": "A sourced map and timeline of documented cases in which an automated system harmed people, or is alleged in legal proceedings to have done so. Built from court rulings, regulator decisions, official inquiries and press reports. A living database, updated monthly.",
     "asOf": "Data as of {date}",
     "cadence": "Reviewed and updated monthly",
     "next": "Next update: {date}",
@@ -514,7 +514,7 @@
         "title": "What the Incident Map is",
         "body": [
           "The AI Incident Map is a sourced record of documented cases in which an automated or AI system harmed people, or is alleged in legal proceedings to have done so. It is built from court rulings, regulator decisions, official inquiries and press reports. One entry is one case: one system, one deployer, one course of events.",
-          "It is published by aipolicy, a Swiss-based research project, under the Bias Registry. It is in development: the set of cases is still being built, and it is reviewed and updated monthly.",
+          "It is published by aipolicy, a Swiss-based research project, under the Bias Registry. It is a living database: the set of cases is still being built, and it is reviewed and updated monthly.",
           "It is a selection of documented cases, not a count of all harm. Most harm from automated decisions never reaches a court, a regulator or a newsroom, and is not here."
         ]
       },
@@ -621,7 +621,7 @@
           "Legal status is correct on the date shown. Between monthly updates a matter may have moved on.",
           "Sources in languages other than English were read in the original where possible. Where a case rests on our reading of a document in another language, it was flagged for the reviewer.",
           "Figures for people affected and for sanctions are the sources' figures. They are not comparable between cases and are not added up.",
-          "The Incident Map is in development and has not been externally reviewed."
+          "The Incident Map is a living database, updated monthly, and has not been externally reviewed."
         ]
       }
     ],
@@ -857,7 +857,7 @@
     "panel": {
       "eyebrow": "Also in the Bias Registry",
       "tag": "M",
-      "kicker": "Database · In development",
+      "kicker": "Living database · Updated monthly",
       "name": "AI Incident Map",
       "text": "A sourced map and timeline of documented cases in which an automated system harmed people, or is alleged in legal proceedings to have done so. Built from court rulings, regulator decisions, official inquiries and press reports.",
       "foot": "A selection of documented cases, not a count of all harm. Kept separate from the reports people file here.",

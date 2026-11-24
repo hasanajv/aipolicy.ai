@@ -10,7 +10,10 @@ import { citationFor } from '../src/modules/publishing/datasets.js';
 // the Evaluation & Audit Observatory, the Standards Implementation Tracker, the Accountability & Remedy Observatory and the
 // Governance Implementation Observatory in the same way (ordered by position: impact-assessments 110, procurement 120,
 // evaluations 130, enforcement 140, accountability 150, governance-implementation 160, standards-implementation 170).
-const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'];
+// Migration 256 (owner, 24 Nov 2026): the Procurement & Vendor Database is removed from the public platform (retired, not
+// public; no records had been collected); its code and tables stay dormant.
+const REMOVED = ['procurement'];
+const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'];
 // No observatory is planned any more (governance-implementation left 'planned' with migration 145).
 const PLANNED: string[] = [];
 // In development but not listed publicly: none since migration 146 (the Governance Implementation Observatory is listed).
@@ -39,7 +42,9 @@ describe('GET /v1/datasets', () => {
       expect(d).not.toHaveProperty('updated_by');
       expect(d).not.toHaveProperty('position');
     }
-    for (const id of [...PLANNED, ...UNLISTED, 'news', 'weekly']) expect((await ctx.call('GET', `/v1/datasets/${id}`)).status).toBe(404);
+    for (const id of [...PLANNED, ...UNLISTED, ...REMOVED, 'news', 'weekly']) expect((await ctx.call('GET', `/v1/datasets/${id}`)).status).toBe(404);
+    // the removed database's public routes answer 404 too
+    for (const p of ['/v1/procurement/meta', '/v1/procurement/records', '/v1/procurement/changes']) expect((await ctx.call('GET', p)).status, p).toBe(404);
     expect((await ctx.call('GET', '/v1/datasets/no-such')).status).toBe(404);
     expect((await ctx.call('GET', '/v1/datasets/%27%3B')).status).toBe(404);
   });
@@ -106,7 +111,7 @@ describe('GET /v1/datasets', () => {
     const services = siteJson('services.json');
     expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
     // migrations 110, 125, 130, 136 and 141: the six observatories carry their approved page texts verbatim
-    for (const id of ['enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability']) {
+    for (const id of ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability']) {
       const t = siteJson(`${id}.json`);
       expect(by[id].name).toBe(t.common.name);
       expect(by[id].description).toBe(t.explorer.description);
@@ -184,7 +189,7 @@ describe('admin: dataset registry (read-only)', () => {
     const enf = items.find((x) => x.id === 'enforcement');
     expect(enf).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
     expect(enf.records).toEqual({ records: 0, countries: 0 });   // published records only
-    expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
+    expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'retired', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 256, removed (dormant)
     expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 125, listed
     expect(items.find((x) => x.id === 'evaluations')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 130, listed
     expect(items.find((x) => x.id === 'standards-implementation')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 136, listed
@@ -203,16 +208,18 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     const db = siteJson('arms/databases.json');
     const bias = db.bias.items as { dataset: string; href: string }[];
     const hub = (db.hub.groups as { title: string; items: { dataset: string; href: string }[] }[]);
-    // AI Bias arm: databases 1–4; Intelligence Hub: 5–11 in two headed groups
+    // AI Bias arm: databases 1–4; Intelligence Hub: the other six in two headed groups (Procurement removed, migration 256)
     expect(bias.map((x) => x.dataset)).toEqual(['bias-registry', 'incident-map', 'evaluations', 'accountability']);
     expect(hub.map((g) => [g.title, g.items.map((x) => x.dataset)])).toEqual([
       ['Laws and enforcement', ['law-and-standards', 'enforcement', 'standards-implementation']],
-      ['Public-sector AI', ['algorithm-register', 'impact-assessments', 'procurement', 'governance-implementation']],
+      ['Public-sector AI', ['algorithm-register', 'impact-assessments', 'governance-implementation']],
     ]);
     const all = [...bias, ...hub.flatMap((g) => g.items)];
     expect(all.map((x) => x.dataset).sort()).toEqual([...PUBLIC].sort());   // exactly the public datasets, each once
     for (const x of all) expect(listed[x.dataset].page_url, x.dataset).toBe(x.href);
-    for (const id of [...PLANNED, ...UNLISTED]) expect(all.some((i) => i.dataset === id)).toBe(false);
+    for (const id of [...PLANNED, ...UNLISTED, ...REMOVED]) expect(all.some((i) => i.dataset === id)).toBe(false);
+    // no page of the removed database is built (migration 256; the components stay in the repository, unused)
+    expect(fs.existsSync(new URL('../../site/src/pages/procurement', import.meta.url))).toBe(false);
     // header (desktop and mobile) shows the arms only: no Explore item; the app's More has no Explore group
     const nav = siteJson('navigation.json');
     // Alignment left the top menu (owner, 24 Nov 2026): it is a home-page section and a footer link

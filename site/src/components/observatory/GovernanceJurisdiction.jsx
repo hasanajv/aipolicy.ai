@@ -2,13 +2,13 @@
 // its own, grouped by dimension, with its value and source or its missing-data state ("not collected" by default). No
 // total, no score, no comparison across indicators or jurisdictions, no colour scale.
 import T from '../../content/governance-implementation.json';
-import { useApi, fill } from './lib.js';
+import { useApi, pageParam, fill } from './lib.js';
 import { Observation } from './GovernanceLib.jsx';
 
 const J = T.jurisdiction, C = T.common;
-export default function GovernanceJurisdiction() {
-  const code = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('code') : null;
-  const { data, error } = useApi(code ? `/v1/governance-implementation/jurisdictions/${encodeURIComponent(code)}` : null);
+export default function GovernanceJurisdiction({ code: given, initial } = {}) {
+  const code = pageParam(given, 'code');
+  const { data, error } = useApi(code ? `/v1/governance-implementation/jurisdictions/${encodeURIComponent(code)}` : null, initial);
   if (!code || error) return <p>{C.offline}</p>;
   if (!data) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${data.jurisdiction.name} — ${C.titleSuffix}`;

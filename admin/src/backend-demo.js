@@ -260,8 +260,10 @@ export async function request(method, path, body, { file = false, text = false, 
   if (blOut) return blOut;
   const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)
   if (ctlOut) return ctlOut;
-  const muOut = monthlyUpdateDemo({ method, seg, me, can, ok, bad, log });   // Settings → Monthly update (sample run and report)
+  const muOut = monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body });   // Settings → Monthly update (sample run and report)
   if (muOut) return muOut;
+  // Records held by the independent source check (admin/held.ts): none in the demo (sample data only).
+  if (seg[0] === 'held') return can('observatories') ? (method === 'GET' && !seg[1] ? ok({ total: 0, groups: [] }) : bad(404, 'not_found')) : bad(403, 'not_allowed');
   const wsOut = workspacesDemo({ method, seg, q, body, can, caps: ROLE_CAPABILITIES[me.accountRole] ?? [], ok, bad, log });   // M6.3–M6.5 (sample data)
   if (wsOut) return wsOut;
   // --- Databases: updates (sample state of the three databases; "Run now" only queues a sample run)

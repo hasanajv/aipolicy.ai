@@ -1,6 +1,8 @@
 // Settings → Monthly update (owner, 24 Nov 2026): one button that runs every update step of the eleven datasets, in
 // order, on the shared job queue; live progress while it runs; cancel; and the run report per dataset with links into
-// the review lists, downloadable as Excel. Nothing is published by a run; AI steps wait for the AI switch.
+// the review lists, downloadable as Excel. Nothing is published by a run; AI steps wait for the AI switch. After a run, the
+// owner approves (or declines) its changes database by database (migration 258): only then can that database's new items
+// be published.
 import { useEffect, useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, toast, errText, ago, fmtDateTime, saveBlob } from '../../ui.jsx';
 
@@ -69,7 +71,7 @@ function RunView({ id, onChange }) {
   useEffect(() => { if (!live) return undefined; const t = setInterval(() => { reload(); }, 4000); return () => clearInterval(t); }, [live, reload]);
   useEffect(() => { if (data && !live) onChange?.(); }, [data?.run.status]);
   if (!data) return <div class="card"><Loading rows={6} /></div>;
-  const { run, progress, steps, report } = data;
+  const { run, progress, steps, report, approvals, can_approve: canApprove } = data;
   const cancel = async () => {
     if (!confirm('Cancel this monthly update? Queued work stops now; a step that is working stops at its next source. Nothing already collected is removed.')) return;
     setBusy('cancel'); const r = await api('POST', `/monthly-update/runs/${id}/cancel`, {}); setBusy('');
@@ -94,6 +96,7 @@ function RunView({ id, onChange }) {
       </section>
 
       {report && <Report report={report} />}
+      {approvals && <Approvals id={id} approvals={approvals} canApprove={canApprove} finished={!OPEN.includes(run.status)} names={Object.fromEntries((report?.datasets ?? []).map((x) => [x.id, x.name]))} onDone={reload} />}
 
       <section class="card"><div class="card__head"><h2>Steps</h2><Button size="sm" variant="ghost" onClick={() => setShowSteps(!showSteps)}>{showSteps ? 'Hide details' : 'Show details'}</Button></div>
         <table class="t"><thead><tr><th scope="col">No.</th><th scope="col">Step</th><th scope="col">Status</th><th scope="col">Result</th></tr></thead>
@@ -105,6 +108,39 @@ function RunView({ id, onChange }) {
               {showSteps && s.result?.notes?.map((n) => <div class="muted">{n}</div>)}</td></tr>
           </>)}</tbody></table></section>
     </>
+  );
+}
+
+/** The owner's approval per database (migration 258): one decision per database and update. */
+function Approvals({ id, approvals, canApprove, finished, names, onDone }) {
+  const [busy, setBusy] = useState('');
+  const decide = async (a, decision) => {
+    let note = '';
+    if (decision === 'decline') { note = prompt('Why do you decline the changes of this database? (kept with the decision)') ?? ''; if (!note.trim()) return; }
+    else if (!confirm(`Approve the changes of ${names[a.dataset] ?? a.dataset} from update #${id}? ${a.effect}`)) return;
+    setBusy(a.dataset);
+    const r = await api('POST', `/monthly-update/runs/${id}/approvals/${encodeURIComponent(a.dataset)}`, { decision, note });
+    setBusy('');
+    if (!r.ok) return toast(r.data?.message || errText(r), 'bad');
+    const o = r.data.outcome;
+    toast(decision === 'decline' ? 'Declined: nothing was published.' : a.dataset === 'law-and-standards' ? `Approved: ${o.released} proposal(s) can now be decided in Verify.` : `Approved: ${o.published.length} published, ${o.left_in_review.length} left in review.`);
+    onDone();
+  };
+  return (
+    <section class="card"><div class="card__head"><h2>Your approval, database by database</h2></div>
+      <div class="card__pad"><p class="muted" style="margin:0; font-size:13px">Nothing this update found can be published until you approve its database here. You can approve one database and leave the others. {canApprove ? '' : 'Only the owner (a Super Administrator) decides here.'}{finished ? '' : ' Decide when the update has finished.'}</p></div>
+      <table class="t"><thead><tr><th scope="col">Database</th><th scope="col" style="text-align:right">From this update, waiting</th><th scope="col">Decision</th><th scope="col"><span class="sr">Decide</span></th></tr></thead>
+        <tbody>{approvals.map((a) => <tr>
+          <td><strong>{names[a.dataset] ?? a.dataset}</strong><div class="muted" style="font-size:12.5px">{a.effect}</div></td>
+          <td style="text-align:right">{num(a.waiting)}</td>
+          <td style="font-size:13px">{a.decision ? <><span class={`pill pill--${a.decision.decision === 'approved' ? 'ok' : 'off'}`}>{a.decision.decision === 'approved' ? 'Approved' : 'Declined'}</span> by {a.decision.staff_name}, {fmtDateTime(a.decision.decided_at)}
+            {a.decision.outcome?.published && <div class="muted">{a.decision.outcome.published.length} published{a.decision.outcome.left_in_review?.length ? `, ${a.decision.outcome.left_in_review.length} left in review` : ''}{a.decision.outcome.released ? `, ${a.decision.outcome.released} released to Verify` : ''}</div>}
+            {a.decision.note && <div class="muted">{a.decision.note}</div>}</> : <span class="muted">Waiting for your approval</span>}</td>
+          <td style="white-space:nowrap">{canApprove && finished && a.decision?.decision !== 'approved' && <div class="row" style="gap:4px">
+            <Button size="sm" variant="primary" loading={busy === a.dataset} onClick={() => decide(a, 'approve')}>Approve</Button>
+            {!a.decision && <Button size="sm" variant="ghost" onClick={() => decide(a, 'decline')}>Decline</Button>}</div>}</td>
+        </tr>)}</tbody></table>
+    </section>
   );
 }
 

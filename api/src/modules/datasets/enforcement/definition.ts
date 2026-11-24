@@ -155,7 +155,7 @@ export const ENFORCEMENT = defineObservatory({
       { id: 'sanction', text: 'An amount is shown as a sanction only where an authority or a court decided it, or a settlement was paid. A proposed or annulled amount is told in the outcome text, never as a figure.' },
       { id: 'position', text: 'While a matter is not final, the record gives the respondent’s position, or says that no public statement was found in the sources consulted.' },
       { id: 'sources', text: 'Every record cites at least one official source: the decision, the judgment, the filing or the authority’s own publication.' },
-      { id: 'review', text: 'Every record is checked by a person against its sources before it is published. Nothing is published automatically, and no AI publishes anything.' },
+      { id: 'review', text: 'Every record is checked against its sources before it is published. Nothing is published automatically, and no AI publishes anything.' },
       { id: 'separate', text: 'The tracker is related to, but separate from, the AI Incident Map: a record is about the legal action, and links to an Incident Map case where both rest on the same source.' },
     ],
     limitations: ['It is not a complete list. It contains the actions we could trace to official sources we opened and read.',

@@ -9,6 +9,7 @@ import type { Db } from '../db.js';
 import { DEVELOPMENT_CATEGORIES, LEGAL_STATUSES, statusesFor, type Kind } from './taxonomy.js';
 import { enqueue } from './queue.js';
 import { recordVersion } from '../modules/publishing/versions.js';
+import { monthlyGate } from '../modules/publishing/monthly-gate.js';
 
 export const EDITABLE = ['kind', 'subtype', 'country', 'institution_id', 'title', 'original_title', 'original_language', 'title_machine_translated', 'status', 'ai_relation', 'binding',
   'announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on', 'scope', 'regulated_entities', 'technologies', 'risk_classification',
@@ -120,6 +121,8 @@ export async function applyProposal(outer: Db, proposalId: string, o: { actor: s
   if (p.status !== 'pending' && p.status !== 'needs_research') throw Object.assign(new Error('already decided'), { code: 'decided' });
   const verification = o.automatic ? 'automatic' : 'human';
   const publish = o.publish !== false;
+  // A proposal a monthly run brought in is published only once the owner has approved Law & Standards for that run.
+  if (publish) await monthlyGate(db, 'law-and-standards', p.created_at);
   const fields = { ...p.fields, ...(o.edits ?? {}) };
   let targetId: string;
   if (p.target_type === 'institution' && p.action === 'update' && p.target_id) {

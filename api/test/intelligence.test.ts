@@ -116,7 +116,8 @@ describe('intelligence layer (Phase 5, deterministic)', () => {
     expect(block('bias-registry')).toMatchObject({ aggregate_only: true, published: null, withheld: 'below_publication_threshold' });
     for (const b of nl.datasets) expect(b.provenance, b.dataset).toMatchObject({ dataset: b.dataset, counted_at: expect.any(String), rules: { published: expect.any(String) } });
     // missing coverage, never "no activity"
-    expect(nl.missing_coverage.datasets_without_published_records).toEqual(expect.arrayContaining(['law-and-standards', 'procurement', 'impact-assessments']));
+    expect(nl.missing_coverage.datasets_without_published_records).toEqual(expect.arrayContaining(['law-and-standards', 'impact-assessments']));
+    expect(nl.missing_coverage.datasets_without_published_records).not.toContain('procurement');   // removed (migration 256)
     expect(nl.missing_coverage.datasets_without_published_records).not.toContain('incident-map');
     expect(nl.missing_coverage.note).toBe(NOTES.absence);
     expect(JSON.stringify(nl)).not.toMatch(/no activity|countries tracked/i);
@@ -200,7 +201,7 @@ describe('intelligence layer (Phase 5, deterministic)', () => {
     expect(s('law-and-standards').points).toEqual([{ year: 2024, published: 1 }]);
     expect(t.series.map((x: any) => x.dataset)).not.toContain('bias-registry');
     const nl = await get(ctx, '/v1/intelligence/trends?jurisdiction=NL&sector=welfare');
-    expect(nl.series.map((x: any) => x.dataset)).toEqual(['incident-map', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'procurement', 'evaluations', 'accountability', 'standards-implementation']);
+    expect(nl.series.map((x: any) => x.dataset)).toEqual(['incident-map', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'evaluations', 'accountability', 'standards-implementation']);   // procurement removed (migration 256)
     expect(nl.caveat).toBe(NOTES.coverage_change);
     await get(ctx, '/v1/intelligence/trends?dataset=nonsense', 400);
     await get(ctx, '/v1/intelligence/trends?sector=nonsense', 400);

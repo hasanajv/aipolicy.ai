@@ -1,0 +1,389 @@
+[
+ {
+  "id": "AM-026F0BCB",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Quebec, Act respecting the protection of personal information in the private sector, section 12.1 — Human review or intervention",
+   "legal_basis_status": "quoted",
+   "legal_basis_instrument": "Act respecting the protection of personal information in the private sector (CQLR, chapter P-39.1), as amended by Quebec Law 25 (S.Q. 2021, c. 25)",
+   "legal_basis_provision": "Section 12.1, third paragraph",
+   "legal_basis_text": "The person concerned must be given the opportunity to submit observations to a member of the personnel of the enterprise who is in a position to review the decision."
+  },
+  "checked_urls": [
+   "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+  ],
+  "evidence": "Checked 2026-11-24. Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), official LégisQuébec text opened 2026-11-24, section 12.1: 'Any person carrying on an enterprise who uses personal information to render a decision based exclusively on an automated processing of such information must inform the person concerned accordingly ... He must also inform the person concerned, at the latter's request, (1) of the personal information used to render the decision; (2) of the reasons and the principal factors and parameters that led to the decision; and (3) of the right ... to have the personal information used to render the decision corrected. The person concerned must be given the opportunity to submit observations to a member of the personnel of the enterprise who is in a position to review the decision.'",
+  "reason": "The mechanism is in the official text; the candidate only named the law. Provision added word for word so the record rests on the law and not on the Law & Standards summary."
+ },
+ {
+  "id": "AM-06331B5F",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Directive on Automated Decision-Making (Canada), section 6.4.1 — Right to contest or object",
+   "mechanism_type": "contest_or_object",
+   "legal_basis_status": "quoted",
+   "legal_basis_provision": "Section 6.4.1 and 6.4.1.1",
+   "legal_basis_text": "Informing clients of recourse options to challenge the administrative decision. Ensuring that recourse options are timely, effective, and easy to access."
+  },
+  "checked_urls": [
+   "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+  ],
+  "evidence": "Checked 2026-11-24. Treasury Board Directive on Automated Decision-Making, official text opened 2026-11-24: '6.2.3 Providing a meaningful explanation to clients of how and why the decision was made, as prescribed in Appendix C.'; '6.3.13 Ensuring that the automated decision system allows for human involvement, as prescribed in Appendix C.'; '6.4.1 Informing clients of recourse options to challenge the administrative decision. 6.4.1.1 Ensuring that recourse options are timely, effective, and easy to access.'",
+  "reason": "The candidate's kind of mechanism was 'Other'; the official text describes recourse to challenge the decision, which is the dataset's 'Right to contest or object'. Provision added word for word. The Directive is a federal government policy instrument that binds departments; it is not an Act giving individuals an enforceable right, and the record should not be read as one."
+ },
+ {
+  "id": "AM-1C41A59B",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://cppa.ca.gov/regulations/ccpa_updates.html"
+  ],
+  "evidence": "Checked 2026-11-24. California Privacy Protection Agency, official regulations page opened 2026-11-24: 'On July 24, 2025, the [Agency] Board adopted regulations that ... (3) implemented consumers' rights to access and opt–out of businesses' use of ADMT ... Effective Date: January 1, 2026 ... On September 22, 2025, the regulations were approved by the Office of Administrative Law'.",
+  "reason": "The agency's own page confirms that the regulations give consumers a right of access concerning automated decision-making technology. The record only names the instrument (no provision quoted), which is what it says."
+ },
+ {
+  "id": "AM-1E736801",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://ico.org.uk/make-a-complaint/"
+  ],
+  "evidence": "Checked 2026-11-24. Official page opened 2026-11-24 (HTTP 200); page title: “Make a complaint | ICO”.",
+  "reason": "Institution, page title and address confirmed. The record claims only that an official complaint page exists."
+ },
+ {
+  "id": "AM-248897B9",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.ombudsman.europa.eu/en/make-a-complaint"
+  ],
+  "evidence": "Checked 2026-11-24. ombudsman.europa.eu answered HTTP 200 with the site title 'European Ombudsman' and 'Loading ...' only; the page content is built in the browser and could not be read.",
+  "reason": "source unreachable: the content of the only cited page could not be read from this session, and the record itself carries no page title or procedure text to check."
+ },
+ {
+  "id": "AM-30AE434D",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.garanteprivacy.it/diritti/come-agire-per-tutelare-i-tuoi-dati-personali/reclamo"
+  ],
+  "evidence": "Checked 2026-11-24. Official page opened 2026-11-24 (HTTP 200); page title: “Reclami - Garante Privacy”.",
+  "reason": "Institution, page title and address confirmed."
+ },
+ {
+  "id": "AM-3AF3470F",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://cppa.ca.gov/regulations/ccpa_updates.html"
+  ],
+  "evidence": "Checked 2026-11-24. California Privacy Protection Agency, official regulations page opened 2026-11-24: 'On July 24, 2025, the [Agency] Board adopted regulations that ... (3) implemented consumers' rights to access and opt–out of businesses' use of ADMT ... Effective Date: January 1, 2026 ... On September 22, 2025, the regulations were approved by the Office of Administrative Law'.",
+  "reason": "The agency's own page confirms that the regulations give consumers a right to opt out of businesses' use of automated decision-making technology. The record only names the instrument (no provision quoted), which is what it says."
+ },
+ {
+  "id": "AM-438C99BF",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32016R0679",
+   "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-4C4B3B49",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap"
+  ],
+  "evidence": "Checked 2026-11-24. Official page opened 2026-11-24 (HTTP 200); page title: “Een tip of klacht indienen bij de AP | Autoriteit Persoonsgegevens”.",
+  "reason": "Institution, page title and address confirmed."
+ },
+ {
+  "id": "AM-5EF3BC2B",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32016R0679",
+   "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-6845A9D8",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.odpc.go.ke/file-a-complaint/"
+  ],
+  "evidence": "Checked 2026-11-24. odpc.go.ke returned a CAPTCHA page ('Radware Captcha Page') instead of the content.",
+  "reason": "source unreachable: the only cited page could not be opened from this session; the page title stated in the record is unchecked."
+ },
+ {
+  "id": "AM-6A63B0FE",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32024R1689",
+   "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-6D6B2324",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.defenseurdesdroits.fr/demander-de-laide-au-defenseur-des-droits-146"
+  ],
+  "evidence": "Checked 2026-11-24. Official page opened 2026-11-24 (HTTP 200); page title: “Demander de l'aide au Défenseur des droits | Défenseur des Droits”.",
+  "reason": "Institution, page title and address confirmed."
+ },
+ {
+  "id": "AM-74C0B857",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32016R0679",
+   "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-7E3B893D",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32016R0679",
+   "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-82DCC3FD",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32024R1689",
+   "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-8EE7CBEA",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Directive on Automated Decision-Making (Canada), section 6.3.13 — Human review or intervention",
+   "legal_basis_status": "quoted",
+   "legal_basis_provision": "Section 6.3.13",
+   "legal_basis_text": "Ensuring that the automated decision system allows for human involvement, as prescribed in Appendix C."
+  },
+  "checked_urls": [
+   "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+  ],
+  "evidence": "Checked 2026-11-24. Treasury Board Directive on Automated Decision-Making, official text opened 2026-11-24: '6.2.3 Providing a meaningful explanation to clients of how and why the decision was made, as prescribed in Appendix C.'; '6.3.13 Ensuring that the automated decision system allows for human involvement, as prescribed in Appendix C.'; '6.4.1 Informing clients of recourse options to challenge the administrative decision. 6.4.1.1 Ensuring that recourse options are timely, effective, and easy to access.'",
+  "reason": "The requirement is in the official text; provision added word for word. The Directive is a federal government policy instrument that binds departments; it is not an Act giving individuals an enforceable right, and the record should not be read as one."
+ },
+ {
+  "id": "AM-95A2317E",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32016R0679",
+   "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-9E2DDD37",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "practical_text": "Official page titled “Signaal doorgeven”: a form for reporting a signal to the Institute. The page says the Institute reads every signal but cannot reply to it or answer questions."
+  },
+  "checked_urls": [
+   "https://klachtenformulier.mensenrechten.nl/meldformulier"
+  ],
+  "evidence": "Checked 2026-11-24. Official page opened 2026-11-24 (HTTP 200); page title: “Signaal doorgeven | Netherlands Institute for Human Rights”. Text: 'Gebruik dit formulier om je signaal te delen. Wij lezen elk signaal met aandacht. Helaas is het niet mogelijk om een reactie te geven op je signaal of vragen te beantwoorden.' 'AI of algoritmes' is one of the themes offered.",
+  "reason": "The page is a reporting form, not a complaint procedure that leads to a reply or a ruling; the record should say so, so that readers do not expect a remedy from it. (The page title carries the institution's name in the language requested; same institution.)"
+ },
+ {
+  "id": "AM-A6AD6A20",
+  "verdict": "hold",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/BeschwerdeBeiDatenschutzbehoereden.html"
+  ],
+  "evidence": "Checked 2026-11-24. bfdi.bund.de returned HTTP 403 ('403 Forbidden').",
+  "reason": "source unreachable: the only cited page could not be opened from this session; the page title stated in the record is unchecked."
+ },
+ {
+  "id": "AM-AC6B1A6A",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://leg.colorado.gov/bills/sb26-189"
+  ],
+  "evidence": "Checked 2026-11-24. Colorado General Assembly, SB26-189 page opened 2026-11-24 (status 'Became Law'; Signed Act 05/14/2026; 'This summary applies to this bill as enacted'): 'Consumers have the right to request personal data and correction of factually incorrect personal data used by a covered ADMT. The act also grants consumers the right to request meaningful human review and reconsideration following a covered ADMT making a consequential decision resulting in an adverse outcome.'",
+  "reason": "The legislature's summary of the enacted bill confirms the right to request personal data used by a covered system. The record only names the instrument, which is what it says; the Act's own section should be quoted before the entry is expanded."
+ },
+ {
+  "id": "AM-AFE8278B",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.cnil.fr/fr/plaintes"
+  ],
+  "evidence": "Checked 2026-11-24. Official page opened 2026-11-24 (HTTP 200); page title: “Plaintes | CNIL”.",
+  "reason": "Institution, page title and address confirmed."
+ },
+ {
+  "id": "AM-B6FA2955",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32016R0679",
+   "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-B9C57083",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.nationaleombudsman.nl/klacht-indienen/uw-klacht"
+  ],
+  "evidence": "Checked 2026-11-24. Official page opened 2026-11-24 (HTTP 200); page title: “Uw klacht | Nationale ombudsman”. Text: 'Gebruik dit formulier om uw klacht online bij ons in te dienen.'",
+  "reason": "Institution, page title and address confirmed."
+ },
+ {
+  "id": "AM-BA4E9555",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://leg.colorado.gov/bills/sb26-189"
+  ],
+  "evidence": "Checked 2026-11-24. Colorado General Assembly, SB26-189 page opened 2026-11-24 (status 'Became Law'; Signed Act 05/14/2026; 'This summary applies to this bill as enacted'): 'Consumers have the right to request personal data and correction of factually incorrect personal data used by a covered ADMT. The act also grants consumers the right to request meaningful human review and reconsideration following a covered ADMT making a consequential decision resulting in an adverse outcome.'",
+  "reason": "The legislature's summary of the enacted bill confirms the right to request meaningful human review and reconsideration. The record only names the instrument, which is what it says."
+ },
+ {
+  "id": "AM-BBC4AFDC",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.ombudsman.org.uk/making-complaint"
+  ],
+  "evidence": "Checked 2026-11-24. Official page opened 2026-11-24 (HTTP 200); page title: “Making a complaint | Public Service Ombudsman”. The page source names the 'Parliamentary and Health Service Ombudsman'.",
+  "reason": "Institution, page title and address confirmed."
+ },
+ {
+  "id": "AM-BDF7A64B",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32024R1689",
+   "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-BE14AC4C",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32024R1689",
+   "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-C1AF63FC",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Directive on Automated Decision-Making (Canada), section 6.2.3 — Right to an explanation",
+   "legal_basis_status": "quoted",
+   "legal_basis_provision": "Section 6.2.3",
+   "legal_basis_text": "Providing a meaningful explanation to clients of how and why the decision was made, as prescribed in Appendix C."
+  },
+  "checked_urls": [
+   "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+  ],
+  "evidence": "Checked 2026-11-24. Treasury Board Directive on Automated Decision-Making, official text opened 2026-11-24: '6.2.3 Providing a meaningful explanation to clients of how and why the decision was made, as prescribed in Appendix C.'; '6.3.13 Ensuring that the automated decision system allows for human involvement, as prescribed in Appendix C.'; '6.4.1 Informing clients of recourse options to challenge the administrative decision. 6.4.1.1 Ensuring that recourse options are timely, effective, and easy to access.'",
+  "reason": "The requirement is in the official text; provision added word for word. The Directive is a federal government policy instrument that binds departments; it is not an Act giving individuals an enforceable right, and the record should not be read as one."
+ },
+ {
+  "id": "AM-CF81C0D1",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://publications.europa.eu/resource/celex/32016R0679",
+   "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1"
+  ],
+  "evidence": "Official Journal text served by the EU Publications Office (the cited address redirects to the Cellar XHTML of the OJ edition), opened 2026-11-24: the quoted provision was found word for word under the article heading given in the title. The second source (EUR-Lex ELI) returned a bot-protection challenge and could not be opened.",
+  "reason": "Legal text quoted exactly from the official source; the record claims only that the right exists in law (practical availability 'not assessed'). Note: the cited Publications Office address answers a plain browser request with a redirect to an http:// address; consider the EUR-Lex ELI address as the public link, as the 24 Nov source audit proposed."
+ },
+ {
+  "id": "AM-E47EDE27",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Provisions on the Administration of Algorithmic Recommendation in Internet Information Services (China), Article 17 — Opt-out",
+   "legal_basis_status": "quoted",
+   "legal_basis_provision": "Article 17, first paragraph",
+   "legal_basis_text": "算法推荐服务提供者应当向用户提供不针对其个人特征的选项，或者向用户提供便捷的关闭算法推荐服务的选项。用户选择关闭算法推荐服务的，算法推荐服务提供者应当立即停止提供相关服务。"
+  },
+  "checked_urls": [
+   "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
+  ],
+  "evidence": "Checked 2026-11-24. Cyberspace Administration of China, official text opened 2026-11-24, 第十七条: providers must offer users an option not targeted at their personal characteristics or a convenient option to switch off the algorithmic recommendation service, and must stop at once when the user switches it off.",
+  "reason": "The mechanism is in the official text; the candidate only named the instrument. Provision added word for word in the original language (no official English version was consulted)."
+ },
+ {
+  "id": "AM-EC9F167E",
+  "verdict": "publish_with_fixes",
+  "fixes": {
+   "title": "Quebec, Act respecting the protection of personal information in the private sector, section 12.1 — Right to an explanation",
+   "legal_basis_status": "quoted",
+   "legal_basis_instrument": "Act respecting the protection of personal information in the private sector (CQLR, chapter P-39.1), as amended by Quebec Law 25 (S.Q. 2021, c. 25)",
+   "legal_basis_provision": "Section 12.1, second paragraph",
+   "legal_basis_text": "He must also inform the person concerned, at the latter’s request, (1) of the personal information used to render the decision; (2) of the reasons and the principal factors and parameters that led to the decision; and (3) of the right of the person concerned to have the personal information used to render the decision corrected."
+  },
+  "checked_urls": [
+   "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+  ],
+  "evidence": "Checked 2026-11-24. Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), official LégisQuébec text opened 2026-11-24, section 12.1: 'Any person carrying on an enterprise who uses personal information to render a decision based exclusively on an automated processing of such information must inform the person concerned accordingly ... He must also inform the person concerned, at the latter's request, (1) of the personal information used to render the decision; (2) of the reasons and the principal factors and parameters that led to the decision; and (3) of the right ... to have the personal information used to render the decision corrected. The person concerned must be given the opportunity to submit observations to a member of the personnel of the enterprise who is in a position to review the decision.'",
+  "reason": "The mechanism is in the official text; the candidate only named the law. Provision added word for word."
+ },
+ {
+  "id": "AM-EDD3810E",
+  "verdict": "publish",
+  "fixes": {},
+  "checked_urls": [
+   "https://www.mlaw.gov.sg/online-safety-commission-and-online-safety-relief-and-accountability-act-2025-to-start-on-29-june-2026/"
+  ],
+  "evidence": "Checked 2026-11-24. Singapore Ministry of Law press release of 14 May 2026, opened 2026-11-24: 'From 29 June 2026 ... The Online Safety Commission (OSC) will commence operations, and specified provisions on the statutory torts under the Online Safety (Relief and Accountability) Act 2025 (OSRAA) will come into effect'; 'the Commissioner can direct action to stop the harm'; 'allow victims to seek remedies from the court'.",
+  "reason": "The ministry's release confirms the Act and the two avenues it gives victims (the Commission and court claims). The record only names the instrument. Note: the cited source is a ministry press release, not the Act's text, although it is filed as 'official legal text'."
+ }
+]

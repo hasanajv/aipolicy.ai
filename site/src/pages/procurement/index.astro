@@ -1,9 +1,0 @@
----
-// AI Procurement & Vendor Database — explorer. Listed (owner, 18 Nov 2026, evening).
-import Shell from '../../components/observatory/ProcurementShell.astro';
-import Explorer from '../../components/observatory/ProcurementExplorer.jsx';
-import T from '../../content/procurement.json';
----
-<Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
-  <Explorer client:load />
-</Shell>

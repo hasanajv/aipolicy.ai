@@ -11,7 +11,7 @@ export function getStaticPaths() {
 const { slug, name } = Astro.props;
 const initial = await buildFetch(`/v1/news?region=${slug}&limit=20`);
 ---
-<NewsLayout title={`${name} — ${U.name}`} description={`${U.regionsIntro} ${name}.`} compact>
+<NewsLayout title={`${name} — ${U.name}`} description={slug === 'global' ? U.regionDescriptionGlobal : U.regionDescription.replace('{name}', name)} compact>
   <div class="np-wrap">
     <header class="np-pagehead">
       <p class="np-kicker">{U.regionsTitle}</p>

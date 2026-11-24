@@ -3,13 +3,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import about from '../content/about.json';
+import { organization } from '../lib/seo/schema.js';   // WP-4: the publisher, as /imprint/ states it
 const v = {
   served: about.served.map((s, i) => ({ ...s, revealDelay: (i * 0.08).toFixed(2), isIndividuals: i === 0, isPrivate: i === 1, isPublic: i === 2, isAcademia: i === 3 })),
   angles: about.angles,
   principles: about.principles.map((p, i) => ({ ...p, revealDelay: (i * 0.07).toFixed(2) })),
 };
 ---
-<BaseLayout title={"About — aipolicy"} description={"aipolicy is a Swiss-based research project in Bern. We follow AI bias from the first report to the final rule — working for fair AI, for all."} active="about">
+<BaseLayout title={"About — aipolicy"} description={"aipolicy, based in Bern, Switzerland, is a global platform for AI governance, alignment and research. We follow AI bias from the first report to the final rule."} active="about" jsonLd={[organization()]}>
 <div>
   
 
@@ -103,7 +104,7 @@ const v = {
         <div style="padding:32px 28px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; background:#EFEAE0;">
           <div style="position:relative; width:112px; height:112px; flex-shrink:0;">
             <div style="width:112px; height:112px; border-radius:50%; overflow:hidden;">
-              <ImageSlot src={about.photos.hq.src} alt={about.photos.hq.alt} />
+              <ImageSlot src={about.photos.hq.src} alt={about.photos.hq.alt} width={448} height={448} />
             </div>
             <div style="position:absolute; bottom:-2px; right:-2px; width:26px; height:26px; border-radius:50%; background:#D52B1E; border:2px solid #F6F3EC; display:flex; align-items:center; justify-content:center;">
               <svg width="14" height="14" viewBox="0 0 20 20"><rect x="8" y="3" width="4" height="14" fill="#FFFFFF"></rect><rect x="3" y="8" width="14" height="4" fill="#FFFFFF"></rect></svg>
@@ -118,10 +119,10 @@ const v = {
         </div>
         <div style="padding:32px 28px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; background:#EFEAE0;">
           <div style="width:112px; height:112px; border-radius:50%; overflow:hidden; flex-shrink:0;">
-            <ImageSlot src={about.photos.founder.src} alt={about.photos.founder.alt} monogram="VH" />
+            <ImageSlot src={about.photos.founder.src} alt={about.photos.founder.alt} monogram="VH" width={448} height={448} />
           </div>
           <div>
-            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:4px;">Leadership · Founder &amp; CEO</div>
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:4px;">Founder</div>
             <div style="font-family:'Sora', sans-serif; font-size:19px; margin-bottom:14px;">Dr. Valon Hasanaj</div>
           </div>
           <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:19px; margin:0;">Behind aipolicy.</h3>

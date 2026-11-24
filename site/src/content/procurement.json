@@ -2,26 +2,26 @@
   "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1): listed like the existing databases (Intelligence Hub panel, navigation, sitemap, indexed). Changelog v1.13.0. The texts are the drafts unchanged; only the draft banner was removed and the panel labels added.",
   "panel": {
     "tag": "P",
-    "kicker": "Database · In development",
+    "kicker": "Living database · Updated monthly",
     "figures": { "records": "Records published", "countries": "Countries" }
   },
   "common": {
     "titleSuffix": "AI Procurement & Vendor Database — aipolicy",
     "name": "AI Procurement & Vendor Database",
-    "inDevelopment": "In development",
-    "devNote": "The database is in development. It lists only procurement records that a person has checked against their sources and published. It is not a complete list.",
+    "inDevelopment": "Living database · Updated monthly",
+    "devNote": "A living database: it is updated every month, and new procurement records are added only after they have been checked against their sources. It is not a complete list.",
     "methodologyLink": "How the database is built",
     "tenderNote": "A tender, not an award: no supplier has been chosen.",
     "deploymentNote": "An award is not a deployment: the sources do not show whether the system is in use.",
     "developerNote": "The supplier is not necessarily the developer of the model or system.",
     "offline": "The database could not be loaded. Please try again later.",
-    "empty": "No procurement record has been published yet. Records appear here once a person has checked them against their sources."
+    "empty": "No procurement record has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {
     "pageTitle": "AI Procurement & Vendor Database — aipolicy",
     "title": "AI Procurement & Vendor Database",
     "lede": "Public tenders, awards and contracts for AI systems and services — who buys, from whom, at which stage, for how much, and which oversight, audit, transparency, data-protection and accountability clauses the published documents disclose.",
-    "description": "Public procurement of AI systems and services, with stages, suppliers, values and disclosed clauses, each with its source. In development.",
+    "description": "Public procurement of AI systems and services, with stages, suppliers, values and disclosed clauses, each with its source. A living database, updated monthly.",
     "searchLabel": "Search the database",
     "searchPlaceholder": "Authority, supplier, system or identifier",
     "filters": { "stage": "Stage", "technology": "AI technology", "sector": "Sector", "use": "Use of the system", "country": "Country", "all": "All" },
@@ -60,7 +60,7 @@
       { "h": "Values", "p": "A value is shown only with its currency, its kind — estimated value of a tender, framework maximum, awarded value, total contract value, or amount obligated — and the source that states it. Values of different kinds are not added up or compared." },
       { "h": "Disclosed clauses", "p": "For human oversight, audit rights, transparency, data protection and accountability, a record either quotes the clause as published, with its source, or says that the documents consulted do not disclose one. Nothing is inferred. Many contracts are not published in full, so “not disclosed” describes the documents, not the contract." },
       { "h": "Where the records come from", "p": "From free public sources only: the EU’s Tenders Electronic Daily, the UK’s Contracts Finder and Find a Tender service, USAspending.gov and national open-contracting data. Notices are selected by written keyword rules in several languages and by classification codes, without AI. Paid databases are not used." },
-      { "h": "How a record is checked", "p": "Every selected notice is a candidate until a person checks it against its sources, completes it and publishes it. Nothing is published automatically. Links to a system in the Algorithm Register or to an impact assessment are proposed by rule — the same authority and a matching supplier or system name — and shown only after a person confirms them." },
+      { "h": "How a record is checked", "p": "Every selected notice is a candidate until it has been checked against its sources, completed and published. Nothing is published automatically. Links to a system in the Algorithm Register or to an impact assessment are proposed by rule — the same authority and a matching supplier or system name — and shown only after a person confirms them." },
       { "h": "What it is not", "p": "It is not a complete list of public AI procurement. A country with more records is not necessarily a country that buys more AI: it may publish more of its procurement, in more detail, in the portals we read." },
       { "h": "Licence and citation", "p": "aipolicy's own work in the database (summaries, classifications, structure and codebook) is available under CC BY 4.0. Notices, contracts and other official documents remain their publishers' and keep their own terms." }
     ]

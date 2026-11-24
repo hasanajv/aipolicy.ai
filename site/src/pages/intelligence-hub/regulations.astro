@@ -3,6 +3,6 @@ import HubShell from '../../components/hub/HubShell.astro';
 import RecordList from '../../components/hub/RecordList.jsx';
 import T from '../../content/hub/ui.json';
 ---
-<HubShell title={T.lists.regulations.title} lede={T.lists.regulations.lede} section="regulations">
+<HubShell title={T.lists.regulations.title} lede={T.lists.regulations.lede} section="regulations" pageTitle={T.lists.regulations.pageTitle}>
   <RecordList client:idle kind="legal" />
 </HubShell>

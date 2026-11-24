@@ -14,6 +14,7 @@
 import crypto from 'node:crypto';
 import type { Db } from '../../db.js';
 import { recordVersion } from '../publishing/versions.js';
+import { monthlyGate } from '../publishing/monthly-gate.js';
 import { cleanText, httpUrl, isBlank, isCalendarDate, isIsoCountry, isJurisdiction, partialDate, completeness, type RecordSpec } from '../quality/validate.js';
 import { INTERNAL_COMMON, commonFields, isPublicField, isRequired, specificFields } from './registry.js';
 import { SHORTEN_MESSAGE, isOpenReuseLicence, quoteItems, quoteViolations } from './licence.js';
@@ -314,8 +315,13 @@ export function deriveDimensions(d: ObservatoryDef, r: FullRecord, claimSupport:
     { dimension: 'completeness', value: comp.value, basis: 'the field rules of the observatory', detail: { required: comp.required, optional: comp.optional } },
     { dimension: 'classification_confidence', value: r.approved_by_staff ? 'human_confirmed' : r.created_by_kind === 'system' ? 'extracted' : 'human_confirmed',
       basis: r.approved_by_staff ? 'approved by a person' : r.created_by_kind === 'system' ? `derived by a fixed rule from ${r.origin}; not yet confirmed by a person` : 'entered by a person' },
-    { dimension: 'human_review', value: r.state === 'rejected' ? 'rejected' : r.approved_by_staff ? 'individually_reviewed' : 'not_reviewed', basis: 'approval by a person (obs_records.approved_by_staff)' },
-    { dimension: 'current_status', value: r.last_checked_at ? `confirmed_current_at:${String(r.last_checked_at).slice(0, 10)}` : statusAsOf ? `stated_as_of:${statusAsOf}` : 'not_checked', basis: 'last check by a person, else the status date stated' },
+    // A record published by the owner's decision after an independent source check (migration 257) was not reviewed by a
+    // person one by one: it never reads as an individual review.
+    r.approval_basis === 'owner_decision' && r.state === 'published'
+      ? { dimension: 'human_review', value: 'bulk_published_no_individual_review', basis: `published by an owner decision after an independent source check (${String(r.approval_decision ?? '').slice(0, 200)}): not individually reviewed by a person` }
+      : { dimension: 'human_review', value: r.state === 'rejected' ? 'rejected' : r.approved_by_staff ? 'individually_reviewed' : 'not_reviewed', basis: 'approval by a person (obs_records.approved_by_staff)' },
+    { dimension: 'current_status', value: r.last_checked_at ? `confirmed_current_at:${String(r.last_checked_at).slice(0, 10)}` : statusAsOf ? `stated_as_of:${statusAsOf}` : 'not_checked',
+      basis: r.approval_basis === 'owner_decision' && r.last_checked_at ? 'the date of the independent source check, else the status date stated' : 'last check by a person, else the status date stated' },
   ];
 }
 async function writeDimensions(db: Db, d: ObservatoryDef, r: FullRecord) {
@@ -477,7 +483,7 @@ export async function decideLinkIn(db: Db, d: ObservatoryDef, id: string, linkId
 // ------------------------------------------------------------------ editorial moves
 const needPerson = (a: Actor) => { if (a.kind !== 'person' || !a.staffId) throw new ObservatoryError('person_required', 403, { message: 'Only a signed-in person can do this.' }); };
 async function stateOf(db: Db, d: ObservatoryDef, id: string) {
-  const r = (await db.query<{ state: string; first_published_at: unknown }>(`SELECT state, first_published_at FROM obs_records WHERE id = $1 AND dataset = $2 FOR UPDATE`, [id, d.dataset])).rows[0];
+  const r = (await db.query<{ state: string; first_published_at: unknown; created_at: Date | string }>(`SELECT state, first_published_at, created_at FROM obs_records WHERE id = $1 AND dataset = $2 FOR UPDATE`, [id, d.dataset])).rows[0];
   if (!r) throw new ObservatoryError('not_found', 404);
   return r;
 }
@@ -496,17 +502,19 @@ export async function submitRecord(outer: Db, d: ObservatoryDef, id: string, act
  * Approve and publish (one decision of one person, recorded with the checklist as it stood). From 'in review' only; no
  * open blocking item; open warnings must be acknowledged. Nobody can override a blocking item.
  */
-export async function publishRecord(outer: Db, d: ObservatoryDef, id: string, actor: Actor, o: { acknowledge?: boolean; note?: string | null } = {}) {
+export async function publishRecord(outer: Db, d: ObservatoryDef, id: string, actor: Actor, o: { acknowledge?: boolean; note?: string | null; relaxRequired?: string[]; relaxItems?: string[] } = {}) {
   needPerson(actor);
   return outer.transaction(async (db) => {
     const s = await stateOf(db, d, id);
     if (s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state, message: s.state === 'candidate' ? 'Send the record to review first.' : undefined });
+    await gate(db, d, s.created_at);
     const r = (await loadRecord(db, d, id))!;
-    const items = checklist(d, r);
-    const blocking = openBlocking(items), warnings = openWarnings(items);
+    // relaxRequired / relaxItems: only for a record held by the source check of 24 Nov 2026, approved by a person from the
+    // held list (admin/held.ts) under the same documented rule as the collection it belongs to (template-summary.ts).
+    const { items, blocking, warnings } = relaxedChecklist(d, r, o.relaxRequired, o.relaxItems);
     if (blocking.length) throw new ObservatoryError('checklist_open', 409, { open: blocking.map((x) => x.text), items: blocking });
     if (warnings.length && !o.acknowledge) throw new ObservatoryError('warnings_unacknowledged', 409, { open: warnings.map((x) => x.text), items: warnings });
-    await db.query(`UPDATE obs_records SET state = 'published', state_reason = NULL, approved_by = $2, approved_by_staff = $3, approved_at = now(), approval_checklist = $4::jsonb,
+    await db.query(`UPDATE obs_records SET state = 'published', state_reason = NULL, approval_basis = 'person', approval_decision = NULL, approved_by = $2, approved_by_staff = $3, approved_at = now(), approval_checklist = $4::jsonb,
         published_by = $2, published_by_staff = $3, published_at = now(), first_published_at = coalesce(first_published_at, now()), public_updated_at = now(),
         reviewer = coalesce(reviewer, $2), reviewed_at = now(), last_checked_at = now(), updated_at = now() WHERE id = $1`,
       [id, actor.name, actor.staffId, JSON.stringify({ items, acknowledged: warnings.map((x) => x.id), at: new Date().toISOString() })]);
@@ -515,6 +523,98 @@ export async function publishRecord(outer: Db, d: ObservatoryDef, id: string, ac
     return { id, state: 'published' };
   });
 }
+/** The owner's per-database approval of a monthly update (modules/publishing/monthly-gate.ts), in the observatory's words. */
+async function gate(db: Db, d: ObservatoryDef, createdAt: Date | string) {
+  try { await monthlyGate(db, d.dataset, createdAt); } catch (e) {
+    if ((e as { code?: string }).code === 'monthly_approval_required') throw new ObservatoryError('monthly_approval_required', 409, { message: (e as Error).message, run: (e as { runId?: number }).runId });
+    throw e;
+  }
+}
+
+/** The server's checklist with the documented relaxations of 24 Nov 2026 (empty required fields, empty coded values). */
+export function relaxedChecklist(d: ObservatoryDef, r: FullRecord, relaxRequired: string[] = [], relaxItems: string[] = []) {
+  const relax = new Set(relaxRequired);
+  const missing = d.fields.filter((f) => isRequired(f, r) && isBlank(r[f.name]));
+  const waived = missing.filter((f) => relax.has(f.name));
+  const items = checklist(d, r).map((x) => (x.id === 'required' && !x.ok && missing.length && missing.every((f) => relax.has(f.name))
+    ? { ...x, ok: true, text: `Required fields left empty under the owner's decision of 24 Nov 2026 (hidden publicly while too few records have them): ${waived.map((f) => f.label).join(', ')}` } : x));
+  const relaxedItems = new Set(relaxItems);
+  const kept = openBlocking(items).filter((x) => relaxedItems.has(x.id));
+  return { items, waived, blocking: openBlocking(items).filter((x) => !relaxedItems.has(x.id)), warnings: [...openWarnings(items), ...kept.map((x) => ({ ...x, warn: true }))] };
+}
+
+/** How a record published by an owner decision is approved (migration 257). */
+export interface OwnerDecision {
+  /** obs_records.approved_by: the decision, e.g. "Owner decision of 24 Nov 2026". */
+  approver: string;
+  /** obs_records.published_by: who carried it out; ends in "publication" (a bulk actor, never a person's review). */
+  publisher: string;
+  /** obs_records.approval_decision: where the decision and the check are written down. */
+  reference: string;
+  /** The note of the history line. */
+  note: string;
+  /** The date of the independent source check (obs_records.last_checked_at). */
+  checkedOn: string;
+  /** Required fields that may stay empty under this decision (documented with the decision; hidden publicly by the
+   *  completeness rule while too few records have them). Every other blocking checklist item still blocks. */
+  relaxRequired?: string[];
+  /** Checklist items (by id) that may stay open under the decision because they only say a coded value is still empty. */
+  relaxItems?: string[];
+}
+/**
+ * Publish a record by the OWNER'S DECISION after an independent source check (owner, 24 Nov 2026; migration 257). Not a
+ * person's review: the approval names the decision (approval_basis 'owner_decision'), the trail line is written by the
+ * system, and the verification dimension human_review reads "bulk-published, not individually reviewed". A candidate is
+ * sent to review and published in one step. The checklist is the server's own: every open blocking item refuses the
+ * record, except required fields named in `relaxRequired` that are empty; warnings are recorded as acknowledged by the
+ * decision. Returns the open items that were waived or acknowledged.
+ */
+export async function publishByOwnerDecision(outer: Db, d: ObservatoryDef, id: string, o: OwnerDecision) {
+  const actor: Actor = { name: o.publisher, kind: 'system' };
+  return outer.transaction(async (db) => {
+    const s = await stateOf(db, d, id);
+    if (s.state !== 'candidate' && s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state });
+    await gate(db, d, s.created_at);
+    const r = (await loadRecord(db, d, id))!;
+    const { items, waived, blocking, warnings } = relaxedChecklist(d, r, o.relaxRequired, o.relaxItems);
+    if (blocking.length) throw new ObservatoryError('checklist_open', 409, { open: blocking.map((x) => x.text), items: blocking });
+    if (s.state === 'candidate') {
+      await db.query(`UPDATE obs_records SET state = 'in_review', state_reason = NULL, updated_at = now() WHERE id = $1`, [id]);
+      await addHistory(db, id, actor, 'submitted', [{ field: 'state', from: 'candidate', to: 'in_review' }], o.note);
+    }
+    await db.query(`UPDATE obs_records SET state = 'published', state_reason = NULL, approval_basis = 'owner_decision', approval_decision = $4, approved_by = $2, approved_by_staff = NULL, approved_at = now(),
+        approval_checklist = $5::jsonb, published_by = $3, published_by_staff = NULL, published_at = now(), first_published_at = coalesce(first_published_at, now()), public_updated_at = now(),
+        reviewed_at = NULL, last_checked_at = $6::date, updated_at = now() WHERE id = $1`,
+      [id, o.approver, o.publisher, o.reference, JSON.stringify({ items, acknowledged: warnings.map((x) => x.id), waived_required: waived.map((f) => f.name), basis: 'owner_decision', at: new Date().toISOString() }), o.checkedOn]);
+    await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'added',$2,$3)`, [id, s.first_published_at ? 'Published again.' : null, o.publisher]);
+    await afterWrite(db, d, id, actor, 'published_by_owner_decision', [{ field: 'state', from: s.state, to: 'published' }],
+      `${o.note}${warnings.length ? ` Warnings recorded: ${warnings.map((x) => x.text).join(' | ')}` : ''}${waived.length ? ` Required fields left empty: ${waived.map((f) => f.name).join(', ')}.` : ''}`.slice(0, 4000));
+    return { id, state: 'published', waived: waived.map((f) => f.name), warnings: warnings.map((x) => x.id) };
+  });
+}
+
+/**
+ * Apply corrections from an independent check to a record that is not yet published (the system writes them, with the
+ * check named in the trail; a person's edit uses updateRecord). Same cleaning, normalisation, trail, claims and version as
+ * an edit. `fields`: values by field name; `sources`: the full new source list, when the check corrected a source.
+ */
+export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: string, patch: { fields?: Record<string, unknown>; sources?: ObsSource[] }, by: string, note: string) {
+  const actor: Actor = { name: by, kind: 'system' };
+  return outer.transaction(async (db) => {
+    const cur = await loadRecord(db, d, id);
+    if (!cur) throw new ObservatoryError('not_found', 404);
+    if (cur.state === 'published' || cur.state === 'archived') throw new ObservatoryError('wrong_state', 409, { state: cur.state });
+    let values = cleanFields(d, patch.fields ?? {});
+    if (d.normalise) values = { ...values, ...Object.fromEntries(Object.entries(d.normalise({ ...cur, ...values })).filter(([k]) => d.fields.some((f) => f.name === k))) };
+    const diff: Diff[] = Object.entries(values).filter(([k, v]) => canon(cur[k] ?? (Array.isArray(v) ? [] : null)) !== canon(v ?? (Array.isArray(v) ? [] : null))).map(([field, to]) => ({ field, from: cur[field] ?? null, to }));
+    await writeColumns(db, d, id, Object.fromEntries(diff.map((x) => [x.field, x.to])));
+    if (patch.sources) await writeSources(db, d, id, patch.sources, actor);
+    await checkQuotations(db, d, id);
+    await afterWrite(db, d, id, actor, 'corrected_by_check', patch.sources ? [...diff, { field: 'sources', from: cur.sources.length, to: patch.sources.length }] : diff, note.slice(0, 4000));
+    return { changed: diff.map((x) => x.field), sources: !!patch.sources };
+  });
+}
+
 /** published → unpublished (with a reason; listed publicly as withdrawn); candidate/in review → rejected; rejected/unpublished → in review. */
 export async function moveRecord(outer: Db, d: ObservatoryDef, id: string, to: 'unpublished' | 'rejected' | 'in_review' | 'archived', actor: Actor, reason?: string | null) {
   needPerson(actor);
@@ -527,6 +627,7 @@ export async function moveRecord(outer: Db, d: ObservatoryDef, id: string, to: '
     await db.query(`UPDATE obs_records SET state = $2, state_reason = $3, published_at = CASE WHEN $2 = 'unpublished' THEN NULL ELSE published_at END,
         published_by = CASE WHEN $2 = 'unpublished' THEN NULL ELSE published_by END, published_by_staff = CASE WHEN $2 = 'unpublished' THEN NULL ELSE published_by_staff END,
         approved_by_staff = CASE WHEN $2 IN ('unpublished','in_review') THEN NULL ELSE approved_by_staff END, approved_at = CASE WHEN $2 IN ('unpublished','in_review') THEN NULL ELSE approved_at END,
+        approval_basis = CASE WHEN $2 IN ('unpublished','in_review') THEN 'person' ELSE approval_basis END, approval_decision = CASE WHEN $2 IN ('unpublished','in_review') THEN NULL ELSE approval_decision END,
         updated_at = now() WHERE id = $1`, [id, to, why]);
     if (to === 'unpublished') await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'withdrawn',$2,$3)`, [id, why, actor.name]);
     await afterWrite(db, d, id, actor, to === 'in_review' ? 'reopened' : to, [{ field: 'state', from: s.state, to }], why);

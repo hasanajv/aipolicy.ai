@@ -160,9 +160,10 @@ function EmptyState({ d }) {
   );
 }
 
-export default function CountryProfile({ slug }) {
-  const s = useApi(`/countries/${slug}`);
-  const meta = useMeta();
+export default function CountryProfile({ slug, initial = null, initialMeta = null }) {
+  // initial / initialMeta: the profile and the labels taken at build time (static country pages, WP-5).
+  const s = useApi(`/countries/${slug}`, initial);
+  const meta = useMeta(initialMeta);
   const { w, toggle } = useWatch();
   const d = s.data;
   // A link to a folded section opens it.

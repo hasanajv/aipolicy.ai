@@ -153,7 +153,7 @@ export function incidentRoutes(deps: Deps) {
       status_groups: STATUS_GROUPS.map((g) => ({ code: g.code, label: g.label, definition: g.definition, statuses: g.statuses })),
       fields: Object.fromEntries(Object.entries(FIELD_LABELS).filter(([name]) => v.lists(name))), sorts: ['relevance', ...Object.keys(SORTS)], page_size: { default: PAGE, max: PAGE_MAX },
       id_pattern: '^IM-[0-9A-F]{6,8}$', downloads: { dataset: '/v1/incidents/dataset', csv: '/v1/incidents/export.csv' }, contact: METHODOLOGY.right_of_reply.contact,
-      note: 'Only cases a person has checked and published are shown. Each case shows its legal status, evidence grade and sources.' });
+      note: 'Only cases that have been checked against their sources and published are shown. Each case shows its legal status, evidence grade and sources.' });
   });
 
   // ---------------------------------------------------------------- dashboard, map, timeline

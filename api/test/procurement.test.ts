@@ -286,9 +286,17 @@ describe('relationships: proposed through shared entities and names, never confi
   });
 });
 
+// Migration 256 (owner, 24 Nov 2026): the database is removed from the public platform (retired, not public) and its code
+// is kept dormant. These tests switch it back on, as the rollback of migration 256 would, to keep the dormant public API tested.
+const restoreListing = (db: any) => db.query(`UPDATE ds_datasets SET status = 'in_development', public = true WHERE id = 'procurement'`);
+
 describe('the publication rule and the listed public API', () => {
   it('a system cannot publish; a person publishes from review; the public API shows the rules, related records only when confirmed; listed; exports behind the reader gate', async () => {
     const ctx = await setup();
+    // removed (migration 256): not listed, every public route 404
+    expect((await ctx.call('GET', '/v1/procurement/meta')).status).toBe(404);
+    expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).not.toContain('procurement');
+    await restoreListing(ctx.db);
     const r = await createRecord(ctx.db, PROCUREMENT, { key: 'test:pub', fields: COMPLETE, sources: SOURCES }, SYSTEM);
     await expect(publishRecord(ctx.db, PROCUREMENT, r.id, SYSTEM)).rejects.toMatchObject({ code: 'person_required' });
     await expect(ctx.db.query(`UPDATE obs_records SET state = 'published', published_at = now() WHERE id = $1`, [r.id])).rejects.toThrow(/obs_published_by_a_person/);
@@ -336,6 +344,7 @@ describe('the publication rule and the listed public API', () => {
 
   it('third-party content keeps its own licence per record and in downloads: Rwanda CC BY-NC-SA, "licence not stated by the publisher" for Prozorro', async () => {
     const ctx = await setup();
+    await restoreListing(ctx.db);
     await syncRegistry(ctx.db);
     const p = await person(ctx.db);
     const recs: string[] = [];

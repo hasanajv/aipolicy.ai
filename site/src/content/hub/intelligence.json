@@ -3,9 +3,9 @@
   "common": {
     "titleSuffix": "aipolicy Intelligence Hub",
     "crumb": "Profiles",
-    "inDevelopment": "In development",
+    "inDevelopment": "Living database · Updated monthly",
     "standingTitle": "What these figures are",
-    "standing": "These pages count only records that a person has checked and published in the aipolicy databases. They describe what each database holds today, not what exists. They are not a ranking, a score or an index, and they are in development.",
+    "standing": "These pages count only records that have been checked against their sources and published in the aipolicy databases. They describe what each database holds today, not what exists. They are not a ranking, a score or an index.",
     "absence": "Absence of records is not absence of activity: where no records are published yet, there may well be laws, systems, cases, assessments or procurement that we have not yet collected or checked.",
     "noneYet": "No records published yet",
     "notComputed": "Not computed yet",
@@ -48,8 +48,8 @@
   "index": {
     "pageTitle": "Profiles and comparisons — aipolicy Intelligence Hub",
     "title": "Profiles and comparisons",
-    "description": "What the aipolicy databases hold for each jurisdiction in scope, organisation and sector, from published records only. In development.",
-    "lede": "What the aipolicy databases hold for each jurisdiction in scope, each organisation and each sector, counted from published records only. In development.",
+    "description": "What the aipolicy databases hold for each jurisdiction in scope, organisation and sector, from published records only.",
+    "lede": "What the aipolicy databases hold for each jurisdiction in scope, each organisation and each sector, counted from published records only.",
     "listTitle": "Jurisdictions in scope",
     "scope": "{n} jurisdictions in scope: the countries, the European Union and international instruments. Being in scope does not mean that a jurisdiction is covered.",
     "search": "Find a jurisdiction",
@@ -66,7 +66,7 @@
   "country": {
     "pageTitle": "{name} — profile — aipolicy Intelligence Hub",
     "titleFallback": "Jurisdiction profile",
-    "description": "What the aipolicy databases hold for this jurisdiction, from published records only. In development.",
+    "description": "What the aipolicy databases hold for this jurisdiction, from published records only.",
     "lede": "What each aipolicy database holds for {name}, from published records only.",
     "holdsTitle": "What each database holds",
     "colDatabase": "Database",
@@ -99,7 +99,7 @@
   "organisations": {
     "pageTitle": "Organisations — aipolicy Intelligence Hub",
     "title": "Organisations",
-    "description": "Public authorities, regulators, institutions, organisations and companies named by published records of the aipolicy databases. In development.",
+    "description": "Public authorities, regulators, institutions, organisations and companies named by published records of the aipolicy databases.",
     "lede": "Public authorities, regulators, institutions, organisations and companies, as the published records of the aipolicy databases name them.",
     "search": "Find an organisation",
     "type": "Kind",
@@ -124,7 +124,7 @@
   "organisation": {
     "pageTitle": "{name} — organisation — aipolicy Intelligence Hub",
     "titleFallback": "Organisation profile",
-    "description": "The published records of the aipolicy databases that name this organisation. In development.",
+    "description": "The published records of the aipolicy databases that name this organisation.",
     "lede": "The published records of the aipolicy databases that name {name}, and the links between them that a person has confirmed.",
     "groupingTitle": "How this profile is grouped",
     "namesTitle": "Names used in published records",
@@ -141,7 +141,7 @@
   "sectors": {
     "pageTitle": "Sectors — aipolicy Intelligence Hub",
     "title": "Sectors",
-    "description": "Published records of the aipolicy databases by sector, through an open table of correspondences between each database's own sector codes. In development.",
+    "description": "Published records of the aipolicy databases by sector, through an open table of correspondences between each database's own sector codes.",
     "lede": "Published records by sector, for the databases that record a sector. Each database's own codes are matched to the sectors in the open table below.",
     "colSector": "Sector",
     "withoutTitle": "Published records not counted under any sector",
@@ -157,7 +157,7 @@
   "sector": {
     "pageTitle": "{name} — sector — aipolicy Intelligence Hub",
     "titleFallback": "Sector profile",
-    "description": "Published records of the aipolicy databases in this sector. In development.",
+    "description": "Published records of the aipolicy databases in this sector.",
     "lede": "Published records of the aipolicy databases in the sector {name}.",
     "inJurisdiction": "In {name}",
     "allJurisdictions": "All jurisdictions",
@@ -168,7 +168,7 @@
   "compare": {
     "pageTitle": "Compare — aipolicy Intelligence Hub",
     "title": "Compare side by side",
-    "description": "Published records of the aipolicy databases side by side for two to six jurisdictions or sectors. Not a ranking. In development.",
+    "description": "Published records of the aipolicy databases side by side for two to six jurisdictions or sectors. Not a ranking.",
     "lede": "Published records of each database side by side, for two to six jurisdictions or sectors. Columns are listed by name; this is not a ranking.",
     "modeJurisdictions": "Jurisdictions",
     "modeSectors": "Sectors",
@@ -185,7 +185,7 @@
   "trends": {
     "pageTitle": "Over time — aipolicy Intelligence Hub",
     "title": "Published records over time",
-    "description": "Published records of the aipolicy databases by year. A change in coverage is not a change in prevalence. In development.",
+    "description": "Published records of the aipolicy databases by year. A change in coverage is not a change in prevalence.",
     "lede": "Published records of each database by the year of the record itself (for example the year of an incident or of a law's adoption).",
     "caveatTitle": "A change in coverage is not a change in prevalence",
     "filters": "Filters",
@@ -205,7 +205,7 @@
   "links": {
     "_note": "Links to the index page from the Coverage page and the Intelligence Hub entrance (approval pack A1.2): the index page's own approved title and description, verbatim.",
     "label": "Profiles and comparisons",
-    "note": "What the aipolicy databases hold for each jurisdiction in scope, organisation and sector, from published records only. In development."
+    "note": "What the aipolicy databases hold for each jurisdiction in scope, organisation and sector, from published records only."
   },
   "related": {
     "showOnListedPages": true,
@@ -213,7 +213,7 @@
     "note": "Shown only where a person has confirmed the link."
   },
   "how": [
-    "Published records only: a record counts once a person has checked and published it (Algorithm Register: entries held from official and other registers, not hidden or withdrawn). Candidates, records in review and proposed links are never counted.",
+    "Published records only: a record counts once it has been checked against its sources and published (Algorithm Register: entries held from official and other registers, not hidden or withdrawn). Candidates, records in review and proposed links are never counted.",
     "Each database is counted with its own rules, shown with every figure. Counts from different databases are never added together, weighted or combined into a score.",
     "Records are counted under the jurisdiction recorded on them. Records of no single jurisdiction count only in their database's total.",
     "Primary-source coverage comes from the daily coverage count and means that an official primary source has been collected for that database and jurisdiction, or that at least one record is backed by one.",
@@ -262,7 +262,7 @@
     }
   },
   "apiNotes": {
-    "what": "Profiles, comparisons and counts over time, built only from records that a person has checked and published in the aipolicy databases. In development.",
+    "what": "Profiles, comparisons and counts over time, built only from records that have been checked against their sources and published in the aipolicy databases.",
     "published_only": "Only published records are counted. Records still being collected or reviewed, candidates and proposed links are never included.",
     "absence": "Absence of records is not absence of activity: where no records are published yet, there may well be laws, systems, cases, assessments or procurement that we have not yet collected or checked.",
     "coverage_change": "A change in these counts over time shows a change in what we have collected and published (our coverage), not a change in how common something is (its prevalence).",
@@ -300,42 +300,42 @@
         "sector": "the entry's policy area where the source register states it or a person has confirmed it (counted separately); a policy area assigned only by a keyword rule is not counted until a person checks it"
       },
       "impact-assessments": {
-        "published": "records of this observatory that a person approved and published (obs_records.state = published)",
+        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
         "year": "the year of the record's main date as the observatory defines it",
         "latest_update": "the latest publication or public update of a record",
         "sector": "the record's sector field, as coded by the observatory"
       },
       "procurement": {
-        "published": "records of this observatory that a person approved and published (obs_records.state = published)",
+        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
         "year": "the year of the record's main date as the observatory defines it",
         "latest_update": "the latest publication or public update of a record",
         "sector": "the record's sector field, as coded by the observatory"
       },
       "evaluations": {
-        "published": "records of this observatory that a person approved and published (obs_records.state = published)",
+        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
         "year": "the year of the record's main date as the observatory defines it",
         "latest_update": "the latest publication or public update of a record",
         "sector": "the record's sector field, as coded by the observatory"
       },
       "enforcement": {
-        "published": "records of this observatory that a person approved and published (obs_records.state = published)",
+        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
         "year": "the year of the record's main date as the observatory defines it",
         "latest_update": "the latest publication or public update of a record",
         "sector": null
       },
       "accountability": {
-        "published": "records of this observatory that a person approved and published (obs_records.state = published)",
+        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
         "year": "the year of the record's main date as the observatory defines it",
         "latest_update": "the latest publication or public update of a record",
         "sector": "the record's sector field, as coded by the observatory"
       },
       "standards-implementation": {
-        "published": "records of this observatory that a person approved and published (obs_records.state = published)",
+        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
         "year": "the year of the record's main date as the observatory defines it",
         "latest_update": "the latest publication or public update of a record",

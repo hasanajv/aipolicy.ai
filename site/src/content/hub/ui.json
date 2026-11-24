@@ -1,8 +1,8 @@
 {
   "common": {
     "eyebrow": "Intelligence Hub",
-    "inDevelopment": "In development",
-    "devNote": "The Intelligence Hub is in development. It shows published records only, each with its own verification label; records that have not been checked against the primary source say so. Coverage is still being built and is uneven between countries.",
+    "inDevelopment": "Living database · Updated monthly",
+    "devNote": "The Intelligence Hub is a living database, updated every month. It shows published records only, each with its own verification label; records that have not been checked against the primary source say so. Coverage is still being built and is uneven between countries.",
     "loading": "Loading…",
     "error": "This could not be loaded. Please try again later.",
     "offline": "The Intelligence Hub database is not connected in this build.",
@@ -223,7 +223,7 @@
   },
   "overview": {
     "title": "Statistics",
-    "lede": "Country-level indicators, the stage of AI-specific legislation and recent activity, computed from the published records. The Hub is in development.",
+    "lede": "Country-level indicators, the stage of AI-specific legislation and recent activity, computed from the published records. The Hub is a living database, updated monthly.",
     "indicatorsTitle": "Indicators by country",
     "indicatorsNote": "Counts of countries with at least one published record that meets the definition, out of all countries in the database. A country without a record may still have an instrument that has not been recorded yet.",
     "developmentsTitle": "New developments",
@@ -292,6 +292,8 @@
   },
   "countries": {
     "title": "Countries",
+    "pageTitle": "AI Regulation by Country — aipolicy Intelligence Hub",
+    "description": "A profile for every jurisdiction in scope: its AI laws, strategies, institutions and developments, each record with its source and verification status. Updated monthly.",
     "lede": "Every jurisdiction in the database has a profile from the first day. A profile with few or no records means little has been recorded so far, not that the country regulates little.",
     "region": "Region",
     "records": "Published records",
@@ -300,7 +302,7 @@
   },
   "profile": {
     "titleSuffix": "AI governance profile",
-    "descTemplate": "{name}: AI strategy, legislation, institutions, implementation and sources, each record with its verification status — aipolicy Intelligence Hub (in development).",
+    "descTemplate": "{name}: AI strategy, legislation, institutions, implementation and sources, each record with its verification status — aipolicy Intelligence Hub.",
     "researchNote": "Research note",
     "briefing": "Intelligence briefing",
     "briefingNote": "Drafted by AI from the published records listed and published by an editor. Data as of {date}.",
@@ -444,10 +446,12 @@
   "lists": {
     "regulations": {
       "title": "Laws and regulations",
+      "pageTitle": "AI Laws and Regulations by Country — aipolicy Intelligence Hub",
       "lede": "AI-specific laws and regulations, AI provisions in wider laws, bills, decrees, executive orders, guidance and binding decisions — with their exact legal status."
     },
     "policies": {
       "title": "Policies and strategies",
+      "pageTitle": "National AI Strategies and Policies — aipolicy Intelligence Hub",
       "lede": "National AI strategies, action plans and policy frameworks. Research and innovation programmes are listed separately, so innovation policy is not mistaken for regulation.",
       "research": "Research and innovation programmes"
     },
@@ -547,7 +551,7 @@
       "facts": "{n} adopted AI laws are in the published records. None has a recorded milestone or implementation step, so every one of them would read “Not assessed”.",
       "factsNone": "No adopted AI law is in the published records yet.",
       "what": "For each adopted AI law: implementing acts, guidance, appointments of authorities, sandboxes, enforcement and court records, and the milestones that were met, are scheduled, were delayed or passed without confirmation.",
-      "why": "“Not assessed” means no milestone or implementation step has been recorded. It says nothing about whether a law is being implemented. Listing every law with that label would look like a finding, so the list appears here once the first implementation steps have been recorded and checked. The Hub is in development.",
+      "why": "“Not assessed” means no milestone or implementation step has been recorded. It says nothing about whether a law is being implemented. Listing every law with that label would look like a finding, so the list appears here once the first implementation steps have been recorded and checked. The Hub is a living database, updated monthly.",
       "linkLaws": "The laws in force",
       "linkMethod": "How implementation is recorded"
     }
@@ -743,7 +747,7 @@
       "facts": "None of the {n} published records has a dated milestone recorded yet, so there is no calendar to show.",
       "factsPlain": "No dated milestone is recorded in the published records yet, so there is no calendar to show.",
       "what": "Upcoming entry-into-force and application dates, compliance and implementation deadlines, consultation closing dates, votes and scheduled reviews, month by month, each linked to its record.",
-      "why": "A date is added only when a published record states it and it has been checked against the source. The records published so far were recorded with their status and their past dates (adoption, entry into force), which are shown on each record page; forward-looking milestones have not been recorded yet. This is a gap in the Hub, which is in development, not a finding that no deadlines exist.",
+      "why": "A date is added only when a published record states it and it has been checked against the source. The records published so far were recorded with their status and their past dates (adoption, entry into force), which are shown on each record page; forward-looking milestones have not been recorded yet. This is a gap in the Hub, a living database updated monthly, not a finding that no deadlines exist.",
       "linkLaws": "Laws in force, with their dates",
       "linkDevelopments": "Latest developments"
     }
@@ -820,7 +824,7 @@
   "methodology": {
     "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.",
     "title": "Methodology",
-    "lede": "How the Intelligence Hub is designed to find, verify, classify and count. The Hub is in development: this page describes the method as built, and says where a part has not yet run.",
+    "lede": "How the Intelligence Hub is designed to find, verify, classify and count. The Hub is a living database, updated every month: this page describes the method as built, and says where a part has not yet run.",
     "toc": "On this page",
     "aiTitle": "What is AI-assisted",
     "indicators": "Indicators",
@@ -845,7 +849,7 @@
     ],
     "statusTitle": "Status of the Hub",
     "statusText": [
-      "The Intelligence Hub is in development. The pipeline, the verification engine and the public pages described here are built; the database is being filled and checked, and coverage is incomplete and uneven.",
+      "The Intelligence Hub is a living database, updated every month. The pipeline, the verification engine and the public pages described here are built; the database is being filled and checked, and coverage is incomplete and uneven.",
       "100+ jurisdictions are in scope. That is the scope of the programme. It is not a count of what has been recorded: the number of jurisdictions with published records, and the number of records verified against a primary source, are shown live on the Hub's front page with their denominators.",
       "The method has not been externally reviewed. It is built for peer review, and this page is written so that a reader can check each rule against the data."
     ],
@@ -1015,8 +1019,8 @@
     "sourcesChecked1": "1 source checked"
   },
   "landing": {
-    "description": "A source-based database of AI laws, strategies and institutions, in development and built to cover 100+ jurisdictions in scope. Every record shows its sources and its verification status.",
-    "lede": "An open database of AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text. In development, built to cover 100+ jurisdictions in scope.",
+    "description": "A source-based living database of AI laws, strategies and institutions, updated monthly and built to cover 100+ jurisdictions in scope. Every record shows its sources and its verification status.",
+    "lede": "An open database of AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text. A living database, updated monthly, built to cover 100+ jurisdictions in scope.",
     "emptyTitle": "No verified records yet.",
     "emptyText": "The database holds no published records at the moment: records are still being checked against their primary sources. The figures below are therefore zero, not estimates.",
     "inBuildTitle": "In build.",
@@ -1163,7 +1167,7 @@
     "title": "What changed in the last update",
     "fullTitle": "What changed in the last update",
     "pageTitle": "What changed",
-    "lede": "New, changed, newly verified and ended records from the latest monthly update of the Intelligence Hub. The Hub is in development.",
+    "lede": "New, changed, newly verified and ended records from the latest monthly update of the Intelligence Hub. The Hub is a living database, updated monthly.",
     "noRun": "No monthly update has run yet. Until the first one ({date}), this shows what was published and verified in the last {days} days.",
     "noRunNoDate": "No monthly update has run yet. Until the first one, this shows what was published and verified in the last {days} days.",
     "runLine": "Monthly update for {period}, run from {from} to {to}. Published records only.",

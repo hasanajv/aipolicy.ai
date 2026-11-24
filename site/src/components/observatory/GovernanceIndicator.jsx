@@ -1,13 +1,13 @@
 // AI Governance Implementation Observatory — one indicator (listed, migration 146; noindex, record-like; ?id=GOV-…). The codebook entry, its
 // versions and researcher decisions, and its values per jurisdiction listed BY NAME (no order by value, no colour scale).
 import T from '../../content/governance-implementation.json';
-import { useApi } from './lib.js';
+import { useApi, pageParam } from './lib.js';
 import { Observation, StatusTag } from './GovernanceLib.jsx';
 
 const I = T.indicator, C = T.common, F = T.codebook.fields;
-export default function GovernanceIndicator() {
-  const id = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('id') : null;
-  const { data, error } = useApi(id ? `/v1/governance-implementation/indicators/${encodeURIComponent(id)}` : null);
+export default function GovernanceIndicator({ id: given, initial } = {}) {
+  const id = pageParam(given, 'id');
+  const { data, error } = useApi(id ? `/v1/governance-implementation/indicators/${encodeURIComponent(id)}` : null, initial);
   if (!id || error) return <p>{C.offline}</p>;
   if (!data) return <p aria-busy="true">…</p>;
   const i = data.indicator;

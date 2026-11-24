@@ -115,7 +115,7 @@
     {
       "num": "03",
       "name": "Intelligence Hub",
-      "desc": "A searchable repository of AI law, enforcement and standards, built to cover 110+ jurisdictions, and a register of algorithms declared by public bodies, in development.",
+      "desc": "A searchable repository of AI law, enforcement and standards, built to cover 110+ jurisdictions, and a register of algorithms declared by public bodies. Living databases, updated monthly.",
       "href": "/intelligence-hub/",
       "highlights": [
         "Standards mapping — AI Act ↔ ISO 42001 ↔ NIST",
@@ -330,7 +330,7 @@
     "hero": {
       "eyebrow": "AI Accountability & Policy Intelligence",
       "titleRest": "AI, for all.",
-      "intro": "aipolicy is a global platform for AI governance, alignment and research, bringing together comprehensive data, human expertise and advanced AI capabilities to explore regulation, algorithmic bias and emerging developments, while advancing a more transparent, fair and accountable AI future.",
+      "intro": "aipolicy is a global platform for AI governance, alignment and research. It brings together comprehensive data, human expertise and advanced AI capabilities to explore regulation, algorithmic bias and emerging developments, advancing a more transparent, fair and accountable AI future.",
       "primary": {
         "label": "Report AI Bias — 3 minutes"
       },
@@ -342,7 +342,7 @@
           "value": "110+",
           "countTo": 110,
           "suffix": "+",
-          "label": "jurisdictions in scope"
+          "label": "jurisdictions with published records"
         },
         {
           "value": "4",

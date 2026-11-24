@@ -59,10 +59,6 @@
             "href": "/impact-assessments/"
           },
           {
-            "dataset": "procurement",
-            "href": "/procurement/"
-          },
-          {
             "dataset": "governance-implementation",
             "href": "/governance-implementation/"
           }
@@ -77,7 +73,7 @@
     "inBuild": "(in build)"
   },
   "biasRegistry": {
-    "_note": "The Bias Registry's own panel on the AI Bias arm page. Verbatim reuse of approved wording: kicker (incident-map.json outside.panel.kicker), text (arms/registry.json header.intro, first sentence), foot (registry-stats.json lede, second sentence), report (arms/registry.json header.ctaLabel), figure label (registry-stats.json total), open (registry-pulse.json more). New: figuresLabel.",
+    "_note": "The Bias Registry's own panel on the AI Bias arm page. Verbatim reuse of approved wording: kicker (the pre-launch kicker the Incident Map carried until 24 Nov 2026; kept for the Bias Registry, CLAUDE.md rule 1), text (arms/registry.json header.intro, first sentence), foot (registry-stats.json lede, second sentence), report (arms/registry.json header.ctaLabel), figure label (registry-stats.json total), open (registry-pulse.json more). New: figuresLabel.",
     "tag": "BR",
     "kicker": "Database · In development",
     "name": "Bias Registry",

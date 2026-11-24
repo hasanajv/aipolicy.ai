@@ -59,6 +59,21 @@ export function readPages(dist) {
   return out.sort((a, b) => a.path.localeCompare(b.path));
 }
 
+/** The inner HTML of the first element carrying `attribute`, with nested elements of the same name balanced. */
+export function elementWith(html, attribute) {
+  const open = new RegExp(`<([a-z][a-z0-9-]*)\\b[^>]*\\s${attribute}(?=[\\s=>/])[^>]*>`, 'i').exec(html);
+  if (!open) return null;
+  const name = open[1].toLowerCase();
+  const re = new RegExp(`<(/?)${name}\\b[^>]*>`, 'gi');
+  re.lastIndex = open.index + open[0].length;
+  let depth = 1, m;
+  while ((m = re.exec(html))) {
+    if (m[1]) { if (--depth === 0) return html.slice(open.index + open[0].length, m.index); }
+    else if (!m[0].endsWith('/>')) depth++;
+  }
+  return html.slice(open.index + open[0].length);
+}
+
 export function parsePage(html, urlPath, file = null) {
   const headEnd = html.search(/<\/head>/i);
   const head = headEnd >= 0 ? html.slice(0, headEnd) : html;
@@ -69,17 +84,21 @@ export function parsePage(html, urlPath, file = null) {
   const canonicals = tagsOf(head, 'link').filter((t) => (attr(t, 'rel') ?? '').toLowerCase().split(/\s+/).includes('canonical')).map((t) => attr(t, 'href'));
   const descriptions = tagsOf(head, 'meta').filter((t) => attr(t, 'name')?.toLowerCase() === 'description').map((t) => attr(t, 'content') ?? '');
   const h1 = (bodyNoScript.match(/<h1\b/gi) ?? []).length;
-  const images = tagsOf(bodyNoScript, 'img').map((t) => ({ src: attr(t, 'src'), alt: attr(t, 'alt') }));
+  const images = tagsOf(bodyNoScript, 'img').map((t) => ({ src: attr(t, 'src'), alt: attr(t, 'alt'), width: attr(t, 'width'), height: attr(t, 'height') }));
+  const hreflangs = tagsOf(head, 'link').filter((t) => attr(t, 'hreflang') != null).map((t) => ({ lang: attr(t, 'hreflang'), href: attr(t, 'href') }));
+  const meta = {};
+  for (const t of tagsOf(head, 'meta')) { const n = (attr(t, 'name') ?? attr(t, 'property'))?.toLowerCase(); if (n && !(n in meta)) meta[n] = attr(t, 'content'); }
+  const htmlLang = attr(tagsOf(html, 'html')[0] ?? '', 'lang');
   const links = tagsOf(bodyNoScript, 'a').map((t) => attr(t, 'href')).filter((h) => h != null);
   const jsonld = [...html.matchAll(/<script\b[^>]*type\s*=\s*"application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
   // Record content for the thin-page guard: the element marked data-seo-content if any, else <main>, else the body.
-  const marked = /<([a-z0-9]+)\b[^>]*\sdata-seo-content\b[^>]*>([\s\S]*?)<\/\1>/i.exec(bodyNoScript);
+  const marked = elementWith(bodyNoScript, 'data-seo-content');
   const main = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(bodyNoScript);
-  const contentText = textOf(marked ? marked[2] : main ? main[1] : bodyNoScript);
+  const contentText = textOf(marked ?? (main ? main[1] : bodyNoScript));
   return {
     file, path: urlPath, title: titleM ? decode(titleM[1]).replace(/\s+/g, ' ').trim() : null,
     descriptions, description: descriptions[0] ?? null, robots, noindex: /\bnoindex\b|\bnone\b/.test(robots),
-    canonicals, canonical: canonicals[0] ?? null, h1, images, links, jsonld,
+    canonicals, canonical: canonicals[0] ?? null, h1, images, links, jsonld, hreflangs, meta, htmlLang, bodyText: textOf(bodyNoScript), html,
     group: metaNamed(head, 'aip:sitemap'), lastmod: metaNamed(head, 'aip:lastmod') ?? metaNamed(head, 'article:modified_time'),
     ogImage: metaNamed(head, 'og:image'),
     words: wordsOf(contentText),

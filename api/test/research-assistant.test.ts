@@ -85,7 +85,7 @@ describe('Ask aipolicy: guided research (no AI)', () => {
     expect(byId('enforcement')).toMatchObject({ can: { list_records: true, sector: false }, missing_data: { published: 1 } });
     expect(byId('enforcement').limits).toContain('no_sector_field');
     expect(byId('incident-map').missing_data).toMatchObject({ published: 2, without_jurisdiction: 0, without_year: 0 });
-    expect(byId('procurement').limits).toContain('no_records_published');
+    expect(byId('procurement')).toBeUndefined();   // removed from the public platform (migration 256): not a listed database
     expect(byId('incident-map').dictionary_url).toBe('/v1/incidents/dictionary.json');
     expect(m.notes.absence).toMatch(/Absence of records is not absence of activity/);
     noRanking(m, 'meta');
@@ -147,7 +147,7 @@ describe('Ask aipolicy: guided research (no AI)', () => {
     // Enforcement records no sector: said, not guessed; its count without the sector filter is given
     expect(b('enforcement')).toMatchObject({ applicable: false, published: null, published_without_sector_filter: 1, records: [] });
     expect(b('enforcement').limits).toContain('no_sector_field');
-    expect(b('procurement').limits).toContain('no_records_published');
+    expect(b('procurement')).toBeUndefined();   // asked for, but removed (migration 256): left out, like any unlisted database
     expect(b('incident-map').fields.length).toBeGreaterThan(0);
     expect(d.notes.absence).toMatch(/not absence of activity/);
     // without a sector: the published enforcement record, with its confirmed link to the law (the proposed one is absent)

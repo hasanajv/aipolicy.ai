@@ -51,11 +51,12 @@ function Countries() {
 }
 
 // ------------------------------------------------------------------------------------------------ one country
-function Country() {
-  const [code, setCode] = useState(null);
-  useEffect(() => { setCode((new URLSearchParams(location.search).get('code') ?? '').toUpperCase()); }, []);
+function Country({ code: given = null, initial = null, initialMeta = null } = {}) {
+  // A static register-country page (WP-5) gives the code and the answer taken at build time; the template reads ?code=.
+  const [code, setCode] = useState(given);
+  useEffect(() => { if (!given) setCode((new URLSearchParams(location.search).get('code') ?? '').toUpperCase()); }, []);
   const ok = code && /^[A-Z]{2}$/.test(code);
-  const s = useAr(ok ? `/countries/${code}` : null), meta = useArMeta(), X = U.country;
+  const s = useAr(ok ? `/countries/${code}` : null, initial), meta = useArMeta(initialMeta), X = U.country;
   const d = s.data, name = d ? countryName(d.code ?? code, d.name) : '';
   useEffect(() => {
     if (!name) return;
@@ -336,4 +337,4 @@ function Methodology() {
 }
 
 const VIEWS = { countries: Countries, country: Country, sources: Sources, landscape: Landscape, changes: Changes, methodology: Methodology };
-export default function RegisterPages({ view }) { const V = VIEWS[view]; return V ? <V /> : null; }
+export default function RegisterPages({ view, ...props }) { const V = VIEWS[view]; return V ? <V {...props} /> : null; }
