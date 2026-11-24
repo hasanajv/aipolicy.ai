@@ -22,7 +22,10 @@ aipolicy's own work in the three databases (summaries and classifications, codin
 structure, codebooks and data dictionaries) is licensed **CC BY 4.0**. Third-party content keeps its source's terms:
 Register entries keep each register's licence (`algo_sources.licence`, shown on the Register's Sources page and on
 every entry); quotations and official texts remain their authors'; OECD descriptions stay internal. The Bias Registry
-(aggregates only) has no licence recorded: it was not part of the decision.
+(aggregates only) had no licence recorded until 24 Nov 2026: per the lead's decision under the owner's "as you think is
+best" (18 Nov), its aggregate statistics follow the same CC BY 4.0 rule once they are public; migration
+`230_bias_registry_aggregate_licence.sql` records it (scope: the published aggregate statistics, counts and shares, never a
+single report; individual reports are never published under any licence).
 
 - `licence` (SPDX id `CC-BY-4.0`), `licence_name`, `licence_url`, `licence_scope` (the scope note is the wording the
   owner approved for the public pages, without "Licence:"). 065 only fills empty fields and never overwrites an edit.
@@ -262,9 +265,10 @@ keeping every value). `test/r-downloads.test.ts` checks that every dataset has a
   built live; record filters narrow the records, `country` also the institutions. CSV and Excel bodies are unchanged.
 - **Bias Registry:** the three tables of `/v1/registry/stats` (counts by answer and region, reports by month, shares of
   the rights questions), never a report; 404 `not_published` until `REGISTRY_PUBLIC_MIN` qualifying reports; counts
-  below `REGISTRY_CELL_MIN` empty. No licence is recorded for the Bias Registry (it was not part of the 18 Nov licence
-  decision), and the README says so. Its data dictionary is new (`/v1/registry/dictionary.json`). The website has no
-  download block for it yet (adding one needs new wording; it would show nothing until the threshold is reached).
+  below `REGISTRY_CELL_MIN` empty. Licence CC BY 4.0 for the published aggregates (migration 230, 24 Nov 2026): in
+  `GET /v1/datasets`, the dictionary (`/v1/registry/dictionary.json` `licence`), the JSON (`licence`), the Excel "Read me",
+  the R README and the `Link` header. The website's "Use the data" block for them is on the AI Bias arm page
+  (`/registry/`, "What reports show", below) and is shown only once the statistics are published.
 - **The R package** (`src/modules/publishing/r-package.ts`; writers shared with the Research Lab exports in
   `src/core/stat-files.ts`): `<table>.csv` (UTF-8, no BOM), `load.R` (base R only; `colClasses`, Date/POSIXct, factors
   with labels from the data dictionary where every value that occurs is labelled, `attr(, "labels")` otherwise, variable
@@ -277,3 +281,30 @@ keeping every value). `test/r-downloads.test.ts` checks that every dataset has a
   Incident Map, Register, Law & Standards); the Incident Map, Register and Law & Standards blocks also gain "Download as
   JSON", and Law & Standards "Download as Excel" once a public monthly workbook exists. Labels in
   `site/src/content/account/ui.json` (`download.formats`); Changelog entry of 24 Nov 2026.
+
+## Database placement and the Bias Registry summaries template (24 Nov 2026, migration 230)
+
+Owner, 24 Nov 2026 (finishing package items 1, 2, 5 and 9; `docs/architecture/DECISIONS.md`). The Explore menu (header,
+mobile menu, the app's More → Explore) is removed. Every publicly listed dataset is shown on exactly one arm page, from
+`site/src/content/arms/databases.json` (`test/datasets.test.ts` checks it against `GET /v1/datasets`: same ids, each once,
+`page_url` = the link):
+
+| Arm page (website and app tab) | Databases |
+|---|---|
+| AI Bias — `/registry/` (app: AI Bias) | 1 Bias Registry, 2 AI Incident Map, 3 AI System Evaluation & Audit Observatory, 4 AI Accountability & Remedy Observatory |
+| Intelligence Hub — `/intelligence-hub/` (app: AI Hub), "Laws and enforcement" | 5 Global AI Law & Standards Database, 6 AI Enforcement & Litigation Tracker, 7 Standards Implementation Tracker |
+| Intelligence Hub, "Public-sector AI" | 8 Global Algorithm Register, 9 AI Impact Assessment Registry, 10 AI Procurement & Vendor Database, 11 AI Governance Implementation Observatory |
+
+Coverage by jurisdiction and Profiles and comparisons stay linked from the Hub entrance; the research assistant
+(`/research-assistant/`, in build) is linked by one line from both arm pages. Research and Advisory hold no databases.
+Evaluations and Accountability pages carry the breadcrumb "AI Bias / …".
+
+**"What reports show"** (`site/src/components/BiasDatabases.jsx`, wording `site/src/content/arms/databases.json`
+`summaries`): reads only `GET /v1/registry/stats`. While `live` is false (fewer than `REGISTRY_PUBLIC_MIN` qualifying
+reports: consent to an aggregated summary, not declined, merged or coded "not credible") it shows its empty state and the
+cell minimum; once `live`, it shows the existing statistics (`RegistryStats`: totals, months, breakdowns, rights shares;
+counts below `REGISTRY_CELL_MIN` shown as "fewer than N") and a "Use the data" block with the three aggregate tables as
+CSV, the workbook, JSON and the R package (reader account). Nothing about a single report is read or shown; the
+thresholds and consent rules are unchanged. The Bias Registry panel shows the number of reports in the published
+statistics (a dash until then).
+

@@ -111,7 +111,7 @@ function EditOutput({ item, me, onClose, onSaved }) {
           {' '}Only an output classified Public with the status Published or Completed can be shown. Save your changes before publishing.</p>
         {admin ? <div class="row" style="gap:8px">
           {!item.live && <Button size="sm" loading={busy} onClick={() => library('publish')}>{item.published_at ? 'Publish again' : 'Publish to the library'}</Button>}
-          {item.published_at && <Button size="sm" variant="ghost" loading={busy} onClick={() => library('unpublish')}>Remove from the library</Button>}
+          {item.published_at && <Button size="sm" variant="ghost" loading={busy} onClick={() => { if (confirm('Remove this output from the public research library? It leaves the website at once; you can publish it again later.')) library('unpublish'); }}>Remove from the library</Button>}
         </div> : <p class="muted" style="margin:0; font-size:13px">Only admins publish to the library.</p>}
       </fieldset>}
       {item.id && <EvaluationLinks output={item} />}

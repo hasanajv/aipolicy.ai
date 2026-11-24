@@ -80,6 +80,8 @@ export function hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged 
       pending: proposals.filter((x) => x.country === c.code && x.status === 'pending').length, last_document: null, last_verified: verified ? ago(48) : null, score: parts.sources + parts.verified + parts.recency, parts,
       gaps: [!official && 'No official source monitored', !verified && 'No verified record'].filter(Boolean), stage: verified ? 'ai_law_adopted' : 'no_verified_information', findings: findings[c.code] ?? {} }; });
   if (s1 === 'monthly') return monthlyDemo({ method, seg, q, body, admin, ok, bad, log });
+  // Register → Codes to check: the demo's sample Register has no keyword-rule codes waiting (an honest empty list).
+  if (s1 === 'register-coding') return s2 === 'review' ? ok({ items: [], total: 0, page: 1, pageSize: 25, to_check: { automation_level: 0, policy_area: 0, function: 0 }, proposed: {} }) : s2 ? bad(404, 'not_found') : ok({ fields: {} });
   if (s1 === 'register') return registerDemo({ method, seg, q, body, me, ok, bad, log });
   if (s1 === 'verification') return verificationDemo({ method, seg, q, body, me, ok, bad, log, proposals });
   if (s1 === 'meta') return ok({ kinds: KINDS, subtypes: SUBTYPES, statuses: STATUSES, institutionTypes: INST_TYPES, findings: FINDINGS, dimensions: DIMENSIONS, methods: METHODS, editable: EDITABLE });

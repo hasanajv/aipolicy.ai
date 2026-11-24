@@ -14,7 +14,7 @@ export default function Verify() {
   const set = (p) => setF({ ...f, page: 1, ...p });
   return (
     <div class="stack">
-      <PageHeader title="Verify" sub="Proposals from the AI pipeline, oldest first and high-impact (new laws, changes of legal status) on top. Check each value against its quote in the source document before you approve it." />
+      <PageHeader title="Proposals to verify" sub="Proposals from the AI pipeline, oldest first and high-impact (new laws, changes of legal status) on top. Check each value against its quote in the source document before you approve it." />
       <div class="chips" role="group" aria-label="Status">{Object.entries(PROPOSAL).map(([k, [, l]]) => <button type="button" class="chip" aria-pressed={f.status === k} onClick={() => set({ status: k })}>{l} {num(counts[k] ?? 0)}</button>)}</div>
       <div class="toolbar" style="margin:0">
         <label class="check"><input type="checkbox" checked={f.impact === 'high'} onChange={(e) => set({ impact: e.currentTarget.checked ? 'high' : '' })} />High impact only</label>

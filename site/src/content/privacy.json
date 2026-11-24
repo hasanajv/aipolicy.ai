@@ -1,5 +1,5 @@
 {
- "_status": "Section 2 items and the reader-accounts section. Approved by the owner: WhatsApp sign-in and data downloads (18 Nov 2026, night, Changelog v1.13.1); corrections and responses (A4.1), API keys (B12) and the reader-accounts section (A3.5, completed with the mobile number, the record of data downloads and the provider names) on 24 Nov 2026, Changelog v1.14.5. Draft source of the reader-accounts section: docs/ACCOUNT-PRIVACY-NOTE.md.",
+ "_status": "Section 2 items and the reader-accounts section. Approved by the owner: WhatsApp sign-in and data downloads (18 Nov 2026, night, Changelog v1.13.1); corrections and responses (A4.1), API keys (B12) and the reader-accounts section (A3.5, completed with the mobile number, the record of data downloads and the provider names) on 24 Nov 2026, Changelog v1.14.5. Draft source of the reader-accounts section: docs/ACCOUNT-PRIVACY-NOTE.md. Saved research sessions sentence (reader-accounts section, \"What we store.\"; owner's finishing package of 24 Nov 2026, item 9) added on 24 Nov 2026, Changelog v1.14.18.",
  "items": [
   {
    "label": "AI Bias Registry submissions",
@@ -47,7 +47,7 @@
    ],
    [
     "What we store.",
-    "Your e-mail address or, if you sign in with WhatsApp, your mobile number; the items you save (their type, title and link); the countries and topics you follow; how often you want an e-mail update (weekly, daily or off); the date your account was created and the date of your last sign-in; for each e-mail update we sent you, the date and the number of items in it; and, for each data file you download, which database, the file format, the filters you chose and the time. We do not store a name, a password, an IP address or a record of the pages you read."
+    "Your e-mail address or, if you sign in with WhatsApp, your mobile number; the items you save (their type, title and link); the countries and topics you follow; how often you want an e-mail update (weekly, daily or off); the date your account was created and the date of your last sign-in; for each e-mail update we sent you, the date and the number of items in it; and, for each data file you download, which database, the file format, the filters you chose and the time. If you save a research session in the research assistant (Ask aipolicy, in build), its title, the text you entered and your choices are stored with your account until you delete the session, and are deleted with your account. We do not store a name, a password, an IP address or a record of the pages you read."
    ],
    [
     "How it is protected.",

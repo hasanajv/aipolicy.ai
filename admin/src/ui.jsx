@@ -129,6 +129,7 @@ export const initials = (n = '') => n.split(/\s+/).filter(Boolean).slice(0, 2).m
 
 // ---------------------------------------------------------------- components
 export function PageHeader({ title, sub, actions, back }) {
+  if (typeof back === 'string') back = { href: back, label: 'Back' };   // a plain address still gives a working link
   return (
     <div>
       {back && <a class="crumb" href={back.href}><Icon name="back" size={16} />{back.label}</a>}
@@ -168,7 +169,13 @@ export const Field = ({ label, hint, children, error }) => (
 );
 
 export function Empty({ icon = 'inbox', title, text, children }) {
-  return <div class="empty"><Icon name={icon} size={40} /><strong>{title}</strong>{text && <div>{text}</div>}{children && <div style="margin-top:14px">{children}</div>}</div>;
+  // A page that could not load says what to do next (finishing package item 6): try again, then System health.
+  if (!text && !children && /^Could not load/.test(title ?? '')) {
+    text = 'The server did not answer as expected. Nothing was changed. Try again; if it keeps failing, an administrator can look at Settings → System health.';
+    children = <button type="button" class="btn btn--secondary" onClick={() => location.reload()}>Try again</button>;
+    icon = 'alert';
+  }
+  return <div class="empty" role={icon === 'alert' ? 'alert' : undefined}><Icon name={icon} size={40} /><strong>{title}</strong>{text && <div>{text}</div>}{children && <div style="margin-top:14px">{children}</div>}</div>;
 }
 
 export function Loading({ rows = 5 }) {
@@ -243,6 +250,11 @@ const ICONS = {
   wall: 'M3 5h18v14H3zM3 9.7h18M3 14.3h18M8 5v4.7M15 5v4.7M11.5 9.7v4.6M8 14.3V19M15 14.3V19',
   up: 'M18 15l-6-6-6 6', down: 'M6 9l6 6 6-6', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
   edit: 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
+  map: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  calendar: 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4',
+  pulse: 'M3 12h4l3-8 4 16 3-8h4',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 7v5l3 2',
 };
 export function Icon({ name, size = 20 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONS[name] || ICONS.info} /></svg>;

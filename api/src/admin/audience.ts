@@ -33,8 +33,8 @@ export function audienceAdmin(deps: Deps) {
         (SELECT count(*)::int FROM news_stories WHERE status = 'published') AS stories,
         (SELECT min(at) FROM page_views) AS counting_since`);
     return c.json({ weeks, days, topPages, topStories, referrers, devices, platforms, totals: { ...totals, counting_since: totals.counting_since ? new Date(totals.counting_since).toISOString() : null },
-      // There is no paid plan and no user account system yet; the site's sign-in page is a mock-up.
-      paid: { available: false, note: 'No paid plans or user accounts exist yet. The Intelligence Hub subscription is not on sale (pre-launch).' } });
+      // There is no paid plan. Free reader accounts exist (counts: GET /readers, Readers & API → Reader accounts).
+      paid: { available: false, note: 'No paid plans exist yet. The Intelligence Hub subscription is not on sale (pre-launch). Free reader accounts are counted under Readers & API → Reader accounts.' } });
   });
   return app;
 }

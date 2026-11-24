@@ -101,7 +101,7 @@ export function Share({ e }) {
   const { data: kit, reload } = useLoad(`/experiments/${e.id}/share`);
   const [busy, setBusy] = useState(false);
   const make = async () => { setBusy(true); const r = await api('POST', `/experiments/${e.id}/share/preview`); setBusy(false); if (!r.ok) return toast(errText(r), 'bad'); toast('Preview link ready'); reload(); };
-  const off = async () => { const r = await api('DELETE', `/experiments/${e.id}/share/preview`); if (!r.ok) return toast(errText(r), 'bad'); toast('Preview link switched off'); reload(); };
+  const off = async () => { if (!confirm('Switch the preview link off? Anyone who has it can no longer open the preview.')) return; const r = await api('DELETE', `/experiments/${e.id}/share/preview`); if (!r.ok) return toast(errText(r), 'bad'); toast('Preview link switched off'); reload(); };
   if (!kit) return <div class="card"><Loading /></div>;
   const live = ['live', 'paused'].includes(e.status);
   return (
@@ -323,7 +323,7 @@ function Publish({ e }) {
         <div><Button size="sm" loading={drafting} onClick={draft}><Icon name="note" size={14} />Draft from the findings</Button> <span class="muted" style="font-size:12.5px">Uses the AI writer on the key findings only (no individual answers); falls back to a plain draft. You edit and publish it.</span></div>
         <div class="row" style="gap:8px">
           <Button variant="primary" loading={busy} onClick={() => go('publish-results', { summary: text.trim() })}>{e.results_public ? 'Update the published results' : 'Publish results'}</Button>
-          {e.results_public && <Button variant="ghost" onClick={() => go('unpublish-results')}>Take offline</Button>}
+          {e.results_public && <Button variant="ghost" onClick={() => { if (confirm('Take the published results offline? The results page leaves the website and the app at once; you can publish again later.')) go('unpublish-results'); }}>Take offline</Button>}
         </div>
       </div>
     </section>

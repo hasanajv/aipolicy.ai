@@ -92,7 +92,7 @@ function ChangeDetail({ id }) {
   };
   return (
     <div class="stack">
-      <PageHeader back="#/changes" title={KIND[c.kind]} sub={c.title || c.url} />
+      <PageHeader back={{ href: '#/changes', label: 'Change detection' }} title={KIND[c.kind]} sub={c.title || c.url} />
       <section class="card card__pad">
         <dl class="kv">
           <div><dt>Document</dt><dd style="word-break:break-all"><a href={c.url} target="_blank" rel="noopener noreferrer">{c.url}</a></dd></div>

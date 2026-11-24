@@ -2,8 +2,7 @@
 // Recreated from design reference pages/Registry.dc.html
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArmPage from '../components/ArmPage.jsx';
-import RegistryStats from '../components/RegistryStats.jsx';
-import IncidentPanel from '../components/incident/IncidentPanel.jsx';
+import BiasDatabases from '../components/BiasDatabases.jsx';
 import arm from '../content/arms/registry.json';
 import AppBias from '../components/AppBias.jsx';
 import { isApp } from '../lib/app-mode.js';
@@ -16,14 +15,15 @@ import '../styles/arm-visuals.css';
   
 
   <ArmPage client:load compact="slim" ctaRed {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
-    <!-- The AI Incident Map (a database of this arm, docs/INCIDENT-MAP.md): one large panel, directly under the slim
-         hero and its one-line figures, so the whole panel is on the first screen of a laptop. Its numbers are read
-         live from /v1/incidents/dashboard. -->
-    <section id="incident-map">
-      <IncidentPanel client:load />
-    </section>
-    {/* App build only (the AI Bias tab opens this page): check a report, live pulse and statistics, the documented
-        cases and the priority sectors. */}
+    <!-- The AI Bias arm's databases (owner's placement of 24 Nov 2026; content/arms/databases.json): the Bias Registry
+         (its own panel: what it is, the report button, its aggregate statistics), the AI Incident Map (directly under
+         it, so the panels start on the first screen under the slim hero and its red report button), the AI System
+         Evaluation & Audit Observatory and the AI Accountability & Remedy Observatory; one line to the research
+         assistant (in build); then "What reports show", filled only from the published aggregate statistics
+         (/v1/registry/stats) and empty until they are published. Website and app (the AI Bias tab). -->
+    <BiasDatabases client:load />
+    {/* App build only (the AI Bias tab opens this page): check a report, the live pulse, the documented cases and the
+        priority sectors (the statistics are in "What reports show" above). */}
     {isApp && <AppBias client:load />}
   </ArmPage>
   
@@ -49,9 +49,6 @@ import '../styles/arm-visuals.css';
     <p style="font-size:14.5px; line-height:1.6; color:#4A4F5C; margin:0 0 12px; max-width:720px;">The <a href="/registry/incident-map/">AI Incident Map</a>, in development within this arm, complements the reports: it records cases already documented by courts, regulators and the press, and is kept separate from the reports people file here.</p>
     <p style="font-size:14.5px; line-height:1.6; color:#4A4F5C; margin:0 0 8px; max-width:720px;">Collecting testimony directly is considerably harder than indexing coverage — it requires anonymity that holds, verification that is documented, and an intake process built for people describing something that harmed them. Our <a href="/methodology/">methodology page</a> sets out how we do it and what we will not claim from it.</p>
   </section>
-
-  <!-- Live statistics: rendered only once the API says they are live (enough reports); nothing is shown before. -->
-  {!isApp && <RegistryStats client:idle />}
 
   <section style="max-width:1440px; margin:56px auto 0; padding:0 32px 120px;">
     <div class="cta-box" style="background:#161A22; color:#F6F3EC; padding:56px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;">

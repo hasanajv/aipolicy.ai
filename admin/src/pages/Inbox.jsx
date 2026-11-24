@@ -5,7 +5,7 @@ export default function Inbox() {
   const { data, loading } = useLoad('/inbox');
   return (
     <div>
-      <PageHeader title="Messages" sub="Reporters write to you anonymously, through the reference ID they received. Those waiting for an answer are at the top; open a case to read and reply. They are never e-mailed: they see your reply the next time they open their report." />
+      <PageHeader title="Messages from reporters" sub="Reporters write to you anonymously, through the reference ID they received. Those waiting for an answer are at the top; open a case to read and reply. They are never e-mailed: they see your reply the next time they open their report." />
       <div class="card">
         {loading && !data ? <Loading /> : !data?.items.length ? (
           <Empty icon="chat" title="No one is waiting" text="New messages from reporters will appear here." />

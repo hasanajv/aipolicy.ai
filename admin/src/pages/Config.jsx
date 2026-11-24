@@ -104,6 +104,7 @@ function Secrets({ canSecrets }) {
   if (loading && !data) return <div class="card card__pad"><Loading rows={4} /></div>;
   if (!data) return null;
   const clear = async (s) => {
+    if (!confirm(`Remove the stored value of “${s.label ?? s.name}”? Anything that uses it stops working until a new value is stored. This cannot be undone.`)) return;
     setBusy(s.name);
     const r = await api('DELETE', `/config/secrets/${s.name}`);
     setBusy('');

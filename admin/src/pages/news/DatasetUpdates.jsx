@@ -26,7 +26,7 @@ export default function DatasetUpdates() {
     <div class="stack">
       <PageHeader title="Dataset updates" sub="Records newly published in the public databases, after a person checked and published them. Not every update is news: add one to the stories (it then waits there like any other candidate; nothing is written or published automatically) or set it aside with a reason. Algorithm Register entries arrive from the official registers in groups, so they are shown as one item per register and day."
         actions={<Button loading={busy} onClick={() => act('/news/dataset-updates/refresh', undefined, 'Looked for new records')}>Look now</Button>} />
-      <nav class="sbar__tabs" aria-label="Show">{Object.entries(STATE).map(([k, [, l]]) => <a href="javascript:void 0" aria-current={state === k ? 'page' : undefined} onClick={() => setState(k)}>{l}{data?.counts?.[k] ? ` (${data.counts[k]})` : ''}</a>)}</nav>
+      <nav class="sbar__tabs" aria-label="Show">{Object.entries(STATE).map(([k, [, l]]) => <button type="button" aria-pressed={state === k} onClick={() => setState(k)}>{l}{data?.counts?.[k] ? ` (${data.counts[k]})` : ''}</button>)}</nav>
       <section class="card">
         {loading && !data ? <Loading /> : !data?.items.length ? <Empty icon="news" title="Nothing here" text={`Only records published after ${data?.since ? fmtDateTime(data.since) : 'this feature was switched on'} are offered.`} /> :
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Dataset updates"><table class="t">

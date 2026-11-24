@@ -27,7 +27,7 @@ function RequestList() {
         actions={meta?.may_switch_intake && <Button onClick={switchIntake}>{meta.intake_open ? 'Close the public form' : 'Open the public form'}</Button>} />
       {meta && !meta.intake_open && <p class="card card__pad" role="status">The public form is closed: the website answers that requests cannot be received now. Requests can still be recorded here.</p>}
       <nav class="sbar__tabs" aria-label="Show">{[['open', 'Open'], ['all', 'All'], ['accepted', 'Accepted'], ['rejected', 'Not accepted'], ['published', 'Responses published'], ['spam', 'Spam']].map(([k, l]) =>
-        <a href="javascript:void 0" aria-current={status === k ? 'page' : undefined} onClick={() => setStatus(k)}>{l}</a>)}</nav>
+        <button type="button" aria-pressed={status === k} onClick={() => setStatus(k)}>{l}</button>)}</nav>
       <section class="card">
         {loading && !data ? <Loading /> : !data?.items.length ? <Empty icon="check" title="No requests" text="Requests arrive from the public form (/corrections/) or are recorded here." /> :
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Requests"><table class="t">

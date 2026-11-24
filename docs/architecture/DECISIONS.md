@@ -11,6 +11,21 @@ starting a milestone. Newest first.
   ("double check every source to make sure it is credible and no fake or hallucinations in the datasets"); push to
   `transformation`; refresh previews; final report. Records that fail the audit leave publication and go to review.
 - AI stays off (no "switch AI on" given).
+- **SEO decisions (owner, 24 Nov):** D1 brand in titles and site text: "aipolicy" (lower case; the owner's own home
+  introduction sentence keeps its "AIPolicy" as written). D3 rebuild after publication at most every 6 hours, only if
+  something changed. D4 AI search crawlers allowed on public pages only. D6 IndexNow and D7 short 301 addresses
+  (/ai-bias/, /ai-regulation/, /ai-incidents/, …): owner had no preference — lead applies both (free, no tracking,
+  reversible). D5 GA4/GTM: not added. D2 visible titles/descriptions/H1s: approval pack to follow. D8 Register systems
+  indexing: later.
+- **SEO programme (owner, 24 Nov): "MASTER PROMPT: AIPOLICY — GLOBAL SEO ARCHITECTURE AND IMPLEMENTATION"** — full text
+  condensed in docs/architecture/SEO-BRIEF-2026-11-24.md. Implement after/alongside the finishing package. Lead's
+  boundaries: (a) no keyword stuffing, no generic AI-written articles, every factual sentence sourced (content rules in
+  CLAUDE.md stay binding); new explanatory/topic pages are built and kept unlisted as DRAFT until the owner approves the
+  wording, while data-driven pages (records, country profiles, datasets) follow the indexing-eligibility rule;
+  (b) Search Console and Bing verification are prepared (owner adds the codes); Google Analytics/Tag Manager are NOT
+  added because the site promises no tracking cookies — any analytics change is an owner decision with a privacy-page
+  update; (c) the SEO validation report is an SEO deliverable and is allowed (the postponed "final report" is a
+  different document).
 - **Home introduction and Report button (owner, 24 Nov).** Hero intro replaced verbatim with the owner's text ("AIPolicy is a global platform for AI governance, alignment and research, …"), justified; the home "Report AI Bias — 3 minutes" button now opens the AI Bias page (/registry/), whose red report button is enlarged. Changelog v1.14.13. This supersedes "A Swiss-based research project" as the home-page self-description.
 - **Database placement and finishing package (owner, 24 Nov, after the current tasks):**
   1. Remove the Explore menu. AI Bias arm: Bias Registry, AI Incident Map, AI System Evaluation & Audit Observatory,

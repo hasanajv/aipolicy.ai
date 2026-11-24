@@ -8,7 +8,7 @@ import '@fontsource/sora/700.css';
 import '@fontsource/sora/800.css';
 import './styles.css';
 import { DEMO } from 'backend';
-import { api, setAuthHandlers, Icon, Toasts, Button, Field, ERRORS, errText, initials, ROLE } from './ui.jsx';
+import { api, setAuthHandlers, Icon, Toasts, Button, Field, ERRORS, errText, initials, ROLE, PageHeader } from './ui.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Reports from './pages/Reports.jsx';
 import ReportDetail from './pages/ReportDetail.jsx';
@@ -70,7 +70,9 @@ import SourceHealth from './pages/core/SourceHealth.jsx';
 import SearchPage from './pages/core/Search.jsx';
 import ObservatoryArea from './pages/observatory/index.jsx';
 import GovernanceArea from './pages/observatory/Governance.jsx';
-import { SECTIONS, SectionBar, sectionOf } from './sections.jsx';
+import { SECTIONS, NAV, SectionBar, sectionOf, sectionHref, sectionVisible } from './sections.jsx';
+import Readers from './pages/Readers.jsx';
+import { RegisterCodingReview } from './pages/intel/RegisterAdmin.jsx';
 
 // Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
 function useRoute() {
@@ -80,15 +82,8 @@ function useRoute() {
   return r;
 }
 
-// The menu: one item per area of work (see sections.jsx). Each person sees the areas their role covers.
-const NAV = [
-  { group: null, items: ['home', 'search', 'review', 'audience'] },
-  { group: 'Publishing', items: ['news', 'newsletter'] },
-  { group: 'Evidence', items: ['reports', 'research', 'hub', 'observatories', 'sources'] },
-  { group: 'Organisation', items: ['advisory', 'enquiries', 'settings'] },
-];
-const navItem = (key) => key === 'home' ? { key, href: '#/', icon: 'home', label: 'Home', areas: ['dashboard'] }
-  : { key, ...SECTIONS[key], areas: SECTIONS[key].tabs.length ? SECTIONS[key].tabs.map((t) => t.area) : [{ news: 'news', enquiries: 'enquiries', audience: 'audience', review: 'dashboard', search: 'dashboard' }[key]] };
+// The menu: grouped like the public site (sections.jsx NAV). Each person sees the sections their role covers.
+const HOME = { key: 'home', href: '#/', icon: 'home', label: 'Home', about: 'Needs you now: everything waiting for a person, most urgent first.' };
 
 /** If one page fails, show a calm message for that page; the menu and the rest of the panel keep working. */
 class PageGuard extends Component {
@@ -126,7 +121,7 @@ function Shell({ me, onSignOut, children, route }) {
   useEffect(() => {
     const t = setTimeout(() => {
       const h = document.querySelector('#main h1')?.textContent?.trim();
-      const sec = SECTIONS[sectionOf(route.split('/')[1])]?.label;
+      const sec = SECTIONS[sectionOf(route)]?.label;
       document.title = `${route === '/' ? 'Home' : h || sec || 'aipolicy'} · aipolicy admin`;
       if (!first.current) document.getElementById('main')?.focus({ preventScroll: true });
       first.current = false;
@@ -147,12 +142,12 @@ function Shell({ me, onSignOut, children, route }) {
           <a class="brand" href="#/"><span class="brand__mark">a</span><span class="brand__name">aipolicy<small>Admin</small></span></a>
           <nav class="nav">
             {NAV.map((g) => {
-              const items = g.items.map(navItem).filter((i) => i.areas.some((a) => me.areas.includes(a)));
+              const items = g.items.filter((k) => k === 'home' || sectionVisible(k, me)).map((k) => (k === 'home' ? HOME : { key: k, ...SECTIONS[k] }));
               if (!items.length) return null;
               return <>
-                {g.group && <div class="nav__group">{g.group}</div>}
-                {items.map((i) => <a href={i.key === 'home' ? '#/' : (SECTIONS[i.key].tabs.find((t) => me.areas.includes(t.area))?.href ?? i.href)} title={i.about}
-                  aria-current={(i.key === 'home' ? route === '/' : sectionOf(route.split('/')[1]) === i.key) ? 'page' : undefined}>
+                {g.group && <div class="nav__group" role="presentation">{g.group}</div>}
+                {items.map((i) => <a href={i.key === 'home' ? '#/' : sectionHref(i.key, me)} title={i.about}
+                  aria-current={(i.key === 'home' ? route === '/' : sectionOf(route) === i.key) ? 'page' : undefined}>
                   <Icon name={i.icon} size={19} />{i.label}{i.count && counts[i.count] > 0 && <span class="count" aria-label={`${counts[i.count]} waiting`}>{counts[i.count]}</span>}</a>)}
               </>;
             })}
@@ -310,6 +305,7 @@ function App() {
   else if (top === 'newsroom' || top === 'desk') { location.replace('#/aipolicy-news'); page = null; }   // older links
   else if (top === 'briefings') { location.replace(id ? `#/newsletter/${id}` : '#/newsletter'); page = null; }   // older links
   else if (top === 'audience') page = can('audience') ? <Audience /> : <NotAllowed />;
+  else if (top === 'readers') page = can('audience') ? <Readers /> : <NotAllowed />;   // reader accounts (counts only), finishing package item 6
   else if (top === 'automation') page = can('automation') ? <Automation /> : <NotAllowed />;
   else if (top === 'jobs') { const [, , , a, b] = route.split('/'); page = !can('jobs') ? <NotAllowed /> : id === 'run' && a && b ? <AutomationRun key={b} table={a} id={decodeURIComponent(b)} /> : id && a ? <AutomationJob key={`${id}/${a}`} kind={id} name={decodeURIComponent(a)} /> : <Jobs />; }
   else if (top === 'databases') page = can('automation') ? <Databases /> : <NotAllowed />;
@@ -351,7 +347,7 @@ function App() {
   else if (top === 'account') page = <Account me={me} onChange={setMe} />;
   else page = <div class="card card__pad"><h1 style="font-size:20px">Page not found</h1><p><a href="#/">Back to Home</a></p></div>;
 
-  const sec = sectionOf(top);
+  const sec = sectionOf(route);
   return <Shell me={me} onSignOut={signOut} route={route}>{sec && <SectionBar section={sec} route={route} me={me} />}<PageGuard route={route}>{page}</PageGuard></Shell>;
 }
 
@@ -373,6 +369,7 @@ function HubPage({ sub, item, me }) {
     case 'external': return <External />;
     case 'monthly': return <Monthly me={me} />;
     case 'register': return <Register />;
+    case 'register-codes': return <div class="stack"><PageHeader title="Codes to check" sub="Policy area, function and role in decisions of Register entries, as assigned by our keyword rules. They are not public until a person checks them: read the source text, confirm the code or choose the right one, with a note. The entry itself is never edited." /><RegisterCodingReview /></div>;   // M2.10, also on the Register page
     case 'archive': return <Archive />;
     case 'briefings': return k ? <IntelBriefing key={k} id={k} /> : <IntelBriefings />;
     case 'ai': return <AiConfig me={me} />;

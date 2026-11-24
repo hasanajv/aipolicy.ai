@@ -65,7 +65,7 @@ export default function Experiments({ me } = {}) {
   ];
   return (
     <div>
-      <PageHeader title="Experiments Lab" sub="Studies the public takes part in on the website and in the app: surveys, A/B experiments, choice games, card games and quick polls. Each is pre-registered, approved by a second person, then fielded, analysed and — if you choose — published."
+      <PageHeader title="Studies" sub="Studies the public takes part in on the website and in the app: surveys, A/B experiments, choice games, card games and quick polls. Each is pre-registered, approved by a second person, then fielded, analysed and — if you choose — published."
         actions={<Button variant="primary" onClick={() => setCreating(true)}><Icon name="plus" size={16} />New study</Button>} />
 
       {me?.superAdmin && items.some((e) => e.awaiting_owner_ethics) && <div class="notice notice--warn" role="status" style="margin-bottom:18px" data-awaiting-ethics-notice><Icon name="alert" size={18} />

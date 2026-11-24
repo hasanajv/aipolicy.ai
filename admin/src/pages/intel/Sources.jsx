@@ -18,7 +18,7 @@ export default function Sources() {
   }, []);
   return (
     <div class="stack">
-      <PageHeader title="Sources" sub="The websites the crawler monitors: official sources first (grade A), then institutional, academic and press sources. Secondary sources can point to developments but never establish a legal status on their own." />
+      <PageHeader title="Hub sources" sub="The websites the crawler monitors: official sources first (grade A), then institutional, academic and press sources. Secondary sources can point to developments but never establish a legal status on their own." />
       <Tabs value={tab} onChange={setTab} tabs={[{ id: 'registry', label: 'Registry' }, { id: 'coverage', label: 'Coverage by country' }, { id: 'suggestions', label: 'Suggested sources' }]} />
       {tab === 'registry' && <Registry key={hash} />}
       {tab === 'coverage' && <Coverage />}

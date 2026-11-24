@@ -128,7 +128,7 @@ export default function Jobs() {
   const datasets = [...new Set(data.jobs.map((j) => j.dataset_label))].sort();
   const t = data.totals;
   return <>
-    <PageHeader title="Automation" sub="Every automated job in one place: what ran, when, with what result, and what runs next. No job fails silently: a failed run is counted on Home under “Needs you now”."
+    <PageHeader title="Jobs" sub="Every automated job in one place: what ran, when, with what result, and what runs next. No job fails silently: a failed run is counted on Home under “Needs you now”."
       actions={<Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button>} />
     {!data.can_control && <div class="notice" style="margin-bottom:14px"><Icon name="lock" size={18} /><span>You can see the jobs of your own areas. Starting, pausing and retrying jobs, and changing schedules, is for admins.</span></div>}
     <div class="grid grid--4" style="margin-bottom:14px">

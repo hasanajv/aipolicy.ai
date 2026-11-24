@@ -182,7 +182,7 @@ export function RecordDetail({ id }) {
             <div class="row"><Button variant="primary" disabled={!v.to_id} onClick={() => sub('relationships', { to_id: v.to_id, type: v.type })}>Save link</Button><Button variant="ghost" onClick={() => setForm(null)}>Cancel</Button></div></div>}
           {!data.relationships.length ? <p class="card__pad muted" style="margin:0">None.</p> : <ul class="activity">{data.relationships.map((x) => <li style="justify-content:space-between">
             <span>{x.from_id === id ? <>This {x.type.replace(/_/g, ' ')} <a href={`#/hub/records/${x.to_id}`}>{x.to_title}</a></> : <><a href={`#/hub/records/${x.from_id}`}>{x.from_title}</a> {x.type.replace(/_/g, ' ')} this</>}</span>
-            <Button size="sm" variant="ghost" aria-label="Remove link" onClick={() => call('DELETE', `/intel/relationships/${x.id}`, undefined, 'Link removed')}><Icon name="trash" size={14} /></Button></li>)}</ul>}</section>
+            <Button size="sm" variant="ghost" aria-label="Remove link" onClick={() => { if (confirm('Remove this link?')) call('DELETE', `/intel/relationships/${x.id}`, undefined, 'Link removed'); }}><Icon name="trash" size={14} /></Button></li>)}</ul>}</section>
         <section class="card"><div class="card__head"><h2>Milestones and deadlines</h2><Button size="sm" onClick={() => { setForm('ms'); setV({ kind: 'compliance_deadline', status: 'scheduled' }); }}><Icon name="plus" size={14} />Add</Button></div>
           {form === 'ms' && <div class="card__pad stack" style="gap:10px">
             <div class="grid grid--2" style="gap:12px"><Field label="Kind"><select class="select" value={v.kind} onChange={(e) => setV({ ...v, kind: e.currentTarget.value })}>{opt(MS_KIND)}</select></Field>
@@ -193,7 +193,7 @@ export function RecordDetail({ id }) {
           {!data.milestones.length ? <p class="card__pad muted" style="margin:0">None.</p> : <ul class="activity">{data.milestones.map((m) => <li style="flex-wrap:wrap; justify-content:space-between">
             <span><strong>{m.due_on}</strong> {m.title} <span class="muted">({m.kind.replace(/_/g, ' ')})</span></span>
             <span class="row" style="gap:6px"><label class="sr" for={`ms-${m.id}`}>Status of {m.title}</label><select id={`ms-${m.id}`} class="select" style="width:auto" value={m.status} onChange={(e) => call('PUT', `/intel/milestones/${m.id}`, { status: e.currentTarget.value }, 'Status saved')}>{opt(MS_STATUS)}</select>
-              <Button size="sm" variant="ghost" aria-label="Remove milestone" onClick={() => call('DELETE', `/intel/milestones/${m.id}`, undefined, 'Removed')}><Icon name="trash" size={14} /></Button></span></li>)}</ul>}</section>
+              <Button size="sm" variant="ghost" aria-label="Remove milestone" onClick={() => { if (confirm('Remove this milestone?')) call('DELETE', `/intel/milestones/${m.id}`, undefined, 'Removed'); }}><Icon name="trash" size={14} /></Button></span></li>)}</ul>}</section>
         <section class="card"><div class="card__head"><h2>Implementation</h2><Button size="sm" onClick={() => { setForm('impl'); setV({ kind: 'guidance' }); }}><Icon name="plus" size={14} />Add</Button></div>
           <p class="card__pad muted" style="margin:0; padding-bottom:0; font-size:12.5px">What actually happened after adoption: implementing acts, guidance, appointments, enforcement, sandboxes, delays and gaps.</p>
           {form === 'impl' && <div class="card__pad stack" style="gap:10px">
@@ -203,7 +203,7 @@ export function RecordDetail({ id }) {
             <Field label="Source address"><input class="input" type="url" value={v.source_url ?? ''} onInput={(e) => setV({ ...v, source_url: e.currentTarget.value })} /></Field>
             <div class="row"><Button variant="primary" onClick={() => sub('implementation', { kind: v.kind, title: v.title ?? '', ...(v.happened_on ? { happened_on: v.happened_on } : {}), ...(v.source_url ? { source_url: v.source_url } : {}) })}>Save</Button><Button variant="ghost" onClick={() => setForm(null)}>Cancel</Button></div></div>}
           {!data.implementation.length ? <p class="card__pad muted" style="margin:0">Nothing recorded.</p> : <ul class="activity">{data.implementation.map((m) => <li style="justify-content:space-between"><span><strong>{m.happened_on ?? '—'}</strong> {m.title} <span class="muted">({m.kind.replace(/_/g, ' ')})</span></span>
-            <Button size="sm" variant="ghost" aria-label="Remove" onClick={() => call('DELETE', `/intel/implementation/${m.id}`, undefined, 'Removed')}><Icon name="trash" size={14} /></Button></li>)}</ul>}</section>
+            <Button size="sm" variant="ghost" aria-label="Remove" onClick={() => { if (confirm('Remove this implementation step?')) call('DELETE', `/intel/implementation/${m.id}`, undefined, 'Removed'); }}><Icon name="trash" size={14} /></Button></li>)}</ul>}</section>
         <section class="card"><div class="card__head"><h2>Targets and progress</h2><Button size="sm" onClick={() => { setForm('target'); setV({ status: 'unknown' }); }}><Icon name="plus" size={14} />Add</Button></div>
           <p class="card__pad muted" style="margin:0; padding-bottom:0; font-size:12.5px">For strategies with measurable objectives.</p>
           {form === 'target' && <div class="card__pad stack" style="gap:10px">
@@ -213,7 +213,7 @@ export function RecordDetail({ id }) {
             <div class="row"><Button variant="primary" onClick={() => sub('targets', { target: v.target ?? '', status: v.status, ...(v.deadline ? { deadline: v.deadline } : {}) })}>Save</Button><Button variant="ghost" onClick={() => setForm(null)}>Cancel</Button></div></div>}
           {!data.targets.length ? <p class="card__pad muted" style="margin:0">None.</p> : <ul class="activity">{data.targets.map((t) => <li style="justify-content:space-between; flex-wrap:wrap"><span>{t.target}{t.deadline ? <span class="muted"> · by {t.deadline}</span> : ''}</span>
             <span class="row" style="gap:6px"><label class="sr" for={`tg-${t.id}`}>Progress</label><select id={`tg-${t.id}`} class="select" style="width:auto" value={t.status} onChange={(e) => call('PUT', `/intel/targets/${t.id}`, { status: e.currentTarget.value }, 'Saved')}>{opt(TARGET_STATUS)}</select>
-              <Button size="sm" variant="ghost" aria-label="Remove target" onClick={() => call('DELETE', `/intel/targets/${t.id}`, undefined, 'Removed')}><Icon name="trash" size={14} /></Button></span></li>)}</ul>}</section>
+              <Button size="sm" variant="ghost" aria-label="Remove target" onClick={() => { if (confirm('Remove this target?')) call('DELETE', `/intel/targets/${t.id}`, undefined, 'Removed'); }}><Icon name="trash" size={14} /></Button></span></li>)}</ul>}</section>
       </div>
       <div class="grid grid--2">
         <section class="card"><div class="card__head"><h2>Documents behind it</h2></div>

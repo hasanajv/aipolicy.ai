@@ -1,5 +1,5 @@
 {
-  "_status": "APPROVED — app-only wording, owner approval pack of 24 November 2026, items A3.7 and B1 (\"All recommended\"): tab names and More menu groups approved; the More group keeps the name \"Explore\". Labels marked verbatim reuse approved site copy.",
+  "_status": "APPROVED — app-only wording, owner approval pack of 24 November 2026, items A3.7 and B1 (\"All recommended\"): tab names and More menu groups approved; the More group keeps the name \"Explore\". Labels marked verbatim reuse approved site copy. Database placement of 24 Nov 2026 (owner, finishing package items 1 and 5): the Explore group is removed from More; the databases are on the AI Bias tab (1–4) and the AI Hub tab (5–11, two groups), as on the website (content/arms/databases.json). Two links added to More so that every website page is reachable in the app (24 Nov 2026): \"Daily Briefing\" (Read; AIPolicy News' own label) and \"Corrections and responses\" (Help and legal; the footer's label).",
   "tabs": [
     {
       "id": "home",
@@ -64,66 +64,6 @@
         ]
       },
       {
-        "title": "Explore",
-        "links": [
-          [
-            "Global AI Law & Standards Database",
-            "/intelligence-hub/law-and-standards/",
-            "scale"
-          ],
-          [
-            "Global Algorithm Register",
-            "/intelligence-hub/algorithm-register/",
-            "grid"
-          ],
-          [
-            "AI Incident Map",
-            "/registry/incident-map/",
-            "pin"
-          ],
-          [
-            "AI Enforcement & Litigation Tracker",
-            "/enforcement/",
-            "stamp"
-          ],
-          [
-            "AI Procurement & Vendor Database",
-            "/procurement/",
-            "file"
-          ],
-          [
-            "AI Impact Assessment Registry",
-            "/impact-assessments/",
-            "clipboard"
-          ],
-          [
-            "AI System Evaluation & Audit Observatory",
-            "/evaluations/",
-            "ruler"
-          ],
-          [
-            "Standards Implementation Tracker",
-            "/standards-implementation/",
-            "layers"
-          ],
-          [
-            "AI Accountability & Remedy Observatory",
-            "/accountability/",
-            "chat"
-          ],
-          [
-            "AI Governance Implementation Observatory",
-            "/governance-implementation/",
-            "target"
-          ],
-          [
-            "Coverage by jurisdiction",
-            "/intelligence-hub/coverage/",
-            "table"
-          ]
-        ]
-      },
-      {
         "title": "Take part",
         "links": [
           [
@@ -150,6 +90,11 @@
             "AI Policy News",
             "/app/news/",
             "news"
+          ],
+          [
+            "Daily Briefing",
+            "/news/briefing/",
+            "clock"
           ],
           [
             "AIPolicy Weekly",
@@ -227,6 +172,11 @@
             "file"
           ],
           [
+            "Corrections and responses",
+            "/corrections/",
+            "check"
+          ],
+          [
             "Imprint",
             "/imprint/",
             "stamp"
@@ -243,10 +193,7 @@
     "title": "AI News"
   },
   "hub": {
-    "title": "AI Hub",
-    "incident": {
-      "partOf": "Part of the Bias Registry"
-    }
+    "title": "AI Hub"
   },
   "back": "Back"
 }

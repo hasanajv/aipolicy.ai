@@ -32,6 +32,7 @@ import { registerCodingAdmin } from './register-coding.js';
 import { searchSynonymsAdmin } from './search-synonyms.js';
 import { jobsAdmin, jobsAttention } from './jobs.js';
 import { audienceAdmin } from './audience.js';
+import { readersAdmin } from './readers.js';
 import { datasetsAdmin } from './datasets.js';
 import { sourcesAdmin } from './sources.js';
 import { suggestionsAdmin } from './suggestions.js';
@@ -194,6 +195,8 @@ export function adminApi(deps: Deps) {
   app.route('/jobs', jobsAdmin(deps));   // automation control centre (M4.2)
   app.use('/audience', requireArea('audience'));
   app.route('/audience', audienceAdmin(deps));
+  app.use('/readers', requireArea('audience'));
+  app.route('/readers', readersAdmin(deps));   // reader accounts, counts only (finishing package item 6)
   app.use('/news/*', requireArea('news'));
   app.route('/news/dataset-updates', newsDatasetUpdatesAdmin(deps));   // M7.6 newly published records offered to the newsroom (news area)
   app.route('/news', newsAdmin(deps));

@@ -742,3 +742,28 @@ label.pill:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* Coverage matrix (M4.11): a cell that opens its drill-down */
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .linkish:hover strong, .linkish:focus-visible strong { text-decoration: underline; }
+
+/* Finishing package item 6: the grouped menu has more entries (each database on its own), so it is a little denser. */
+.nav a { padding: 6px 10px; font-size: 14px; }
+.nav__group { padding: 10px 10px 3px; }
+.nav a:focus-visible, .sbar__tabs a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+/* Filter switches that sit in a tab row (Corrections, Dataset updates) are buttons, not links. */
+.sbar__tabs button { padding:10px 12px; font:inherit; font-size:14px; font-weight:600; color:var(--ink-2); background:none; border:0; border-bottom:3px solid transparent; white-space:nowrap; cursor:pointer; }
+.sbar__tabs button:hover { color:var(--ink); }
+.sbar__tabs button[aria-pressed="true"] { color:var(--ink); border-bottom-color:var(--red); }
+.sbar__tabs button:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+
+/* Responsive fixes found by the click-through (24 Nov 2026): long action labels, filter labels with a control inside,
+   wide selects, small tables outside a scroll wrapper and card headers with a button must not push the page sideways. */
+.ph > div:first-child { min-width: 0; }
+.ph__actions { max-width: 100%; }
+.ph__actions .btn { white-space: normal; text-align: center; max-width: 100%; }
+.card__head { flex-wrap: wrap; }
+select.input { max-width: 100%; }
+label.row { max-width: 100%; min-width: 0; }
+label.row > select, label.row > input { min-width: 0; max-width: 100%; }
+@media (max-width: 700px) {
+  #main .btn { white-space: normal; max-width: 100%; text-align: center; }
+  #main label.row { flex-wrap: wrap; }
+  #main .t--mini { display: block; max-width: 100%; overflow-x: auto; }
+}

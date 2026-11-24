@@ -29,15 +29,15 @@ function DotsMotif({ points }) {
   );
 }
 
-export default function IncidentPanel() {
+/** `bare`: the panel alone, without its own frame and eyebrow ("Also in the Bias Registry"), when it is one of the
+ *  databases listed in the "Databases" section of the AI Bias arm page (BiasDatabases.jsx). */
+export default function IncidentPanel({ bare = false }) {
   const s = useIm('/dashboard'), map = useIm('/map'), meta = useImMeta();
   const t = s.data?.totals;
   const state = s.data ? 'ok' : s.error === 'offline' ? 'offline' : s.error ? 'error' : 'loading';
   const figures = [[O.figures.cases, t?.cases], [O.figures.countries, t?.countries]];
   const groups = groupsOf(meta);
-  return (
-    <div class="imp-wrap">
-      <p class="imp-eyebrow">{O.eyebrow}</p>
+  const panel = (
       <article class="imp" data-panel="incident-map" aria-labelledby="imp-name">
         <div class="imp-main">
           <p class="imp-top"><span class="imp-tag" aria-hidden="true">{O.tag}</span><span class="imp-kicker">{O.kicker}</span></p>
@@ -57,6 +57,12 @@ export default function IncidentPanel() {
         </div>
         <p class="imp-open" aria-hidden="true">{O.open} <span class="imp-open__go">→</span></p>
       </article>
+  );
+  if (bare) return panel;
+  return (
+    <div class="imp-wrap">
+      <p class="imp-eyebrow">{O.eyebrow}</p>
+      {panel}
     </div>
   );
 }

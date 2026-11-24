@@ -229,3 +229,24 @@ It publishes every snapshot record and institution with its real verification la
 records a source check contradicted or showed to be outdated, plus reported instruments with no primary evidence (Iran).
 Publishing is not verification: only records confirmed in an official primary source are labelled "verified against a
 primary source", and "last verified" is set only for those. On 17 Nov 2026: 366 records and 149 institutions published, 23 held.
+
+Since the source audit and the two source repairs of 24 Nov 2026 (`reports/SOURCE-AUDIT-LAW-2026-11-24.md`,
+`SOURCE-REPAIR-LAW-2026-11-24.md`, `SOURCE-REPAIR-2-LAW-2026-11-24.md`) the publication also holds every row on
+`data/snapshot-2026-11/verification/source-audit-2026-11-24.json` (98 rows: exactly the items held in the audited
+database copy). A fresh import and publication gives the audited set: 291 records and 143 institutions published; 98
+records and 6 institutions wait for an editor (`api/test/seed-reproduces-audits.test.ts`).
+
+### Seed row extensions (24 Nov 2026, backward compatible)
+
+The snapshot rows can carry what the repairs established and the original columns cannot express
+(`api/src/intel/snapshot.ts`, header). A row without them is imported exactly as before.
+
+| Field | On | Meaning |
+|---|---|---|
+| `key` | instrument rows | The stable snapshot key. Set where a correction changed the English title, so the row keeps the key it was imported, verified and audited under (the stored source checks and the hold list match by key). |
+| `evidence` | instrument rows | Every source of the row: `[{ url, field?, claim?, quote?, source_title?, publisher?, published_on?, grade? }]`. Replaces the one or two links derived from `official_url` / `secondary_url` / `url`. A quote is only a passage copied from the opened source page; such a proposal says so in its review reasons. |
+| `hub` | instrument rows | Hub values the coarser columns cannot express: `status` (e.g. "announced", "under review"), `announced_on`, `introduced_on`, `adopted_on`, `published_on`, `in_force_on`, `official_url`, `original_language`; `null` clears a field. Each value is checked (a status of the record's kind and never adopted or in force for a bill; a date; a link); one that fails is left out and noted in the review reasons. |
+| `title_original` | international rows | As in the regional files. |
+| `institution_details` | jurisdiction rows | `{ "<institution name>": { website?, original_name?, type?, evidence? } }` for the institutions the row names. |
+
+None of this publishes anything by itself or relaxes a hold: publication stays with `hub:publish-snapshot` and its rules.

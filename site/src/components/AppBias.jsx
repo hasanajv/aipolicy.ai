@@ -1,11 +1,10 @@
 // App "AI Bias" tab, lower part. The tab opens the Bias Registry page (/registry/): the arm heading, the red report
 // button and the AI Incident Map panel come from the website's own components; this block follows them in the app
-// build only: the link to check a report, the live pulse and statistics (shown once live), the documented cases
+// build only: the link to check a report, the live pulse, the documented cases
 // (swipeable case files) and the priority sectors.
 // Wording comes from content/home.json (shared with the website home). Each case shows its public
 // source and the standing note stays above the cases (content rule 6).
 import { Component } from 'preact';
-import RegistryStats from './RegistryStats.jsx';
 import RegistryPulse from './RegistryPulse.jsx';
 import stats from '../content/registry-stats.json';
 import home from '../content/home.json';
@@ -90,7 +89,6 @@ export default class AppBias extends Component {
           <a class="ah-row" href="/report-bias/status/">{stats.checkReport}<span aria-hidden="true">›</span></a>
         </section>
         <section class="ah-section ah-section--tight"><RegistryPulse variant="app" /></section>
-        <RegistryStats variant="app" />
 
         <section class="ah-section">
           <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{P.problem.eyebrow}</p>

@@ -45,5 +45,20 @@ export function apiDemo({ method, p, seg, body, me, can, ok, bad, log }) {
     snapshots.unshift(s);
     return ok({ snapshot: s, created: true });
   }
+  // Readers & API → Reader accounts: invented sample counts (no reader exists in the demo; counts only, as in the API).
+  if (seg[0] === 'readers' && method === 'GET') {
+    if (!can('audience')) return bad(403, 'not_allowed');
+    const now = new Date(), wk = (i) => { const d = new Date(now); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) - 7 * i); return d.toISOString().slice(0, 10); };
+    return ok({
+      accounts: { open: 134, closed: 3, with_email: 121, with_phone: 19, with_both: 6, new_30d: 22, signed_in_30d: 71, first_at: new Date(Date.now() - 80 * 864e5).toISOString(), signed_in_now: 48 },
+      weeks: [4, 6, 9, 7, 12, 10, 14, 11, 13, 16, 18, 14].map((n, i) => ({ week: wk(11 - i), n })),
+      updates: { frequency: [{ k: 'weekly', n: 98 }, { k: 'off', n: 24 }, { k: 'daily', n: 12 }], sent_30d: 412, readers_sent_30d: 104 },
+      follows: { readers: 88, countries: [{ k: 'EU', n: 41 }, { k: 'UK', n: 27 }, { k: 'US', n: 24 }, { k: 'CH', n: 13 }], topics: [{ k: 'enforcement', n: 32 }, { k: 'legislation', n: 29 }, { k: 'guidance', n: 11 }] },
+      saved: [{ k: 'record', n: 210 }, { k: 'news', n: 96 }, { k: 'research', n: 17 }],
+      downloads: { days: 30, total: 258, readers: 121, rows: [{ database: 'intel', format: 'csv', n: 88, readers: 52 }, { database: 'algorithms', format: 'xlsx', n: 63, readers: 47 }, { database: 'incidents', format: 'xlsx', n: 35, readers: 30 }, { database: 'enforcement', format: 'r', n: 9, readers: 6 }] },
+      research_assistant: { saved_sessions: 0, readers: 0 },
+      privacy: 'Sample figures (demo). In the real panel: counts only; addresses and phone numbers are stored encrypted and are never shown here.',
+    });
+  }
   return null;
 }

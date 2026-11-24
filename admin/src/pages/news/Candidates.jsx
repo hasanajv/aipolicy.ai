@@ -49,7 +49,7 @@ export default function Candidates() {
   useEffect(() => { document.querySelector(`[data-row="${cur}"]`)?.scrollIntoView({ block: 'nearest' }); }, [cur]);
   return (
     <div class="stack">
-      <PageHeader title="Editorial intelligence" sub="Candidate stories with the rule-based pre-score and the AI assessment. Significance (the editorial score) and factual confidence are judged separately. Selection fills the daily target with the strongest stories, never below the minimum score." />
+      <PageHeader title="Story ideas" sub="Candidate stories with the rule-based pre-score and the AI assessment. Significance (the editorial score) and factual confidence are judged separately. Selection fills the daily target with the strongest stories, never below the minimum score." />
       <div class="chips" role="group" aria-label="View">{Object.entries(VIEWS).map(([k, v]) => <button type="button" class="chip" aria-pressed={f.view === k} onClick={() => set({ view: k })}>{v}{data?.counts?.[k] != null ? ` · ${data.counts[k]}` : ''}</button>)}</div>
       <div class="toolbar" style="margin:0">
         <Search value={f.q} onInput={(v) => setF({ ...f, q: v, page: 1 })} placeholder="Search headlines (any language)" />

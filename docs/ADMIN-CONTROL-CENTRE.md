@@ -277,3 +277,113 @@ Deferred:
 - Search: no synonyms table (M5.7); no search inside documents' text or internal notes (by design); research outputs
   that are not public and Research Lab studies are not searched; a saved search cannot be shared with a colleague.
 - Per-staff saved filters of other pages (brief §22 "saved filters") are not modelled.
+
+## 11. The menu, the owner's guide and the feature inventory (finishing package item 6, 24 Nov 2026)
+
+Owner's request (`docs/architecture/DECISIONS.md`, 24 Nov finishing package item 6): "a proper professional admin panel
+that lets me manage flawlessly all the platform features". Code: `admin/src/sections.jsx` (the menu, its groups and each
+section's tabs), `admin/src/main.jsx` (routes), `admin/src/pages/Readers.jsx`, `api/src/admin/readers.ts`,
+`api/scripts/admin-click-through.mts`. No migration.
+
+### 11.1 Owner's guide (in plain words)
+
+- **Start at Home.** *Needs you now* lists everything that waits for a person, most urgent first; each line opens the
+  screen where it is dealt with. If Home says nothing is waiting, nothing is.
+- **The menu follows the website.** Under **AI Bias**: Bias Registry, Incident Map, Evaluations, Accountability & Remedy.
+  Under **Intelligence Hub**: Law & Standards, Algorithm Register, Enforcement & Litigation, Procurement & Vendors,
+  Impact Assessments, Standards Implementation, Governance Implementation. Each database opens on its own list; a record
+  opens its own page with its sources, checklist, history and the buttons to send it to review, publish, reject or
+  unpublish (always with a reason).
+- **Review** holds every decision list that runs across databases: the review list (all queues), corrections and
+  organisation responses, possible duplicates, duplicate names, proposed links between records, changed sources and
+  suggested sources. Nothing in it is decided automatically.
+- **Sources & data** shows what the databases are built from: one overview page per database, all sources and their
+  health, entities, evidence, data quality, coverage, dataset descriptions with versioned snapshots, search synonyms.
+- **News & Weekly**: the newsroom (story ideas, dataset updates, articles) and the Weekly (editions, subscribers).
+  Nothing is sent to subscribers until an administrator approves one exact version.
+- **Research & Advisory**: Research Lab studies (with their ethics approval, which you record as Super Administrator),
+  research outputs, the research data export, Advisory engagements and the independence register, enquiries.
+- **Readers & API**: Audience (visits, counted without cookies), Reader accounts (counts only — nobody on the team can
+  see who a reader is), Public API (keys, limits, usage).
+- **Settings**: Team & roles, Configuration (settings and write-only secrets), AI & automation (AI is paused; AI tasks,
+  research assistant — in build —, jobs, database updates), Monthly update (one button; publishes nothing), System
+  health, Activity log.
+- **Every page** starts with the section bar (what the section is for, its tabs), then the page title and its buttons.
+  Anything that removes something public or cannot be undone asks first. A page that cannot load says so and offers
+  *Try again*. Old bookmarks still work: every earlier address opens the same screen, now under its new menu item.
+- **Demo build** (`npm run build:demo`): sample data only, a red "Demo — sample data only" bar on every page, signed in as
+  Valon Hasanaj (Super Administrator); nothing is saved.
+
+### 11.2 Menu tree
+
+| Group | Menu item | Tabs (address) |
+|---|---|---|
+| — | Home | Needs you now (`#/`) |
+| — | Search | `#/search` |
+| — | Review | Review list `#/review` · Corrections and responses `#/corrections` · Possible duplicates `#/duplicates` · Duplicate names (entities) `#/entity-review` · Links between records `#/relationships` · Changed sources `#/changes` · Suggested sources `#/source-suggestions` |
+| — | Sources & data | Database overviews `#/workspaces` · All sources `#/sources` · Source health `#/source-health` · Entities `#/entities` · Evidence `#/evidence` · Data quality `#/data-quality` · Coverage `#/coverage` · Datasets and snapshots `#/datasets` · Search synonyms `#/search-synonyms` · All observatories `#/observatory` |
+| AI Bias | Bias Registry | Cases `#/reports` · Overview `#/reports-overview` · Messages from reporters `#/inbox` · Public summary `#/registry-public` |
+| AI Bias | Incident Map | `#/incident-map` (its own tabs: overview, review queue and cases, candidates, feeds and settings) |
+| AI Bias | Evaluations · Accountability & Remedy | `#/observatory/evaluations` · `#/observatory/accountability` (records, sources) |
+| Intelligence Hub | Law & Standards | Overview · Proposals to verify · Primary-source review · Legal status · Source checks · Records · Documents · Countries · Institutions & more · Hub sources · Crawler · Monthly run · Data & verification archive · OECD index · AI briefings · AI & costs · Analytics · Audit trail (`#/hub/<part>`) |
+| Intelligence Hub | Algorithm Register | Overview and refresh `#/hub/register` · Codes to check `#/hub/register-codes` (new address; also still on the Register page) · Canonical systems `#/register-systems` |
+| Intelligence Hub | Enforcement & Litigation · Procurement & Vendors · Impact Assessments · Standards Implementation | `#/observatory/<slug>` (records, sources) |
+| Intelligence Hub | Governance Implementation | `#/governance` (also shown to Researchers, who approve indicators) |
+| News & Weekly | AIPolicy News | Dashboard · Control centre · Story ideas · Dataset updates · Articles · Calendar · Images · News sources · Prompts · AI costs · Settings (`#/aipolicy-news/<part>`) |
+| News & Weekly | AIPolicy Weekly | Editions · Subscribers · Settings and prompts · Deliverability (`#/newsletter/<part>`) |
+| Research & Advisory | Research Lab | Studies `#/experiments` · Research outputs `#/research-outputs` · Research data export `#/research` |
+| Research & Advisory | Advisory · Enquiries | Engagements `#/engagements` · Independence register `#/firewall` · `#/enquiries` |
+| Readers & API | Audience · Reader accounts · Public API | `#/audience` · `#/readers` (new) · `#/api-access` |
+| Settings | Team & roles · Configuration · AI & automation · Monthly update · System health · Activity log | `#/team` · `#/config` · AI & schedule `#/automation`, AI tasks `#/ai-tasks`, Research assistant `#/research-assistant`, Jobs `#/jobs`, Database updates `#/databases` · `#/monthly-update` · `#/system-health` · `#/activity` |
+
+A menu item is shown when the person may open at least one of its tabs (`permissions.ts` area map, plus
+`observatories:approve_indicators` for Governance); its link goes to the first such tab. The section of a page is the
+longest matching address prefix. Older addresses `#/newsroom`, `#/desk` and `#/briefings` still redirect.
+
+### 11.3 Feature inventory (checked 24 Nov 2026)
+
+| Feature | Where | Status |
+|---|---|---|
+| 11 datasets: Law & Standards, Algorithm Register, Incident Map, Bias Registry, Enforcement, Procurement, Impact Assessments, Evaluations, Standards Implementation, Accountability, Governance | one menu item each (before: Hub, Observatories, Bias Reports) | was reachable; **moved** to their own menu items |
+| Review lists (all queues), decisions, assignment, deferral | Review | was reachable |
+| Sources, source health, suggested sources | Sources & data, Review | was reachable |
+| Duplicates, duplicate entities, relationships, change detection | Review | was reachable (under Sources & datasets); **moved** to Review |
+| Coverage, data quality, evidence, entities, workspaces, search synonyms | Sources & data | was reachable |
+| Register "Codes to check" | Algorithm Register | was reachable only as a card at the foot of the Register page; **fixed**: own tab `#/hub/register-codes` |
+| Law legal-status review | Law & Standards → Legal status | was reachable |
+| Corrections and responses | Review → Corrections and responses (and in Home through the review queue `correction_request`) | was reachable; its status filter was a `javascript:` link (blocked by the panel's CSP), **fixed** as buttons |
+| News, dataset updates | AIPolicy News | was reachable; dataset-updates filter **fixed** like corrections; "Editorial intelligence" renamed "Story ideas" |
+| Weekly editions, subscribers | AIPolicy Weekly | was reachable |
+| Research Lab studies, ethics approval by the owner, research outputs, research exports | Research Lab (ethics in each study's lifecycle panel) | was reachable; "Take results offline", "Remove from the library" and "Switch preview link off" **now ask first** |
+| Advisory, independence register, enquiries | Research & Advisory | was reachable |
+| Bias Registry cases, messages | Bias Registry | was reachable |
+| **Reader accounts** | Readers & API → Reader accounts | **missing — added**: `GET /admin/api/readers` (counts only) and `#/readers` |
+| API keys and usage | Readers & API → Public API | was reachable (under Settings) |
+| Audience | Readers & API → Audience | was reachable; its "No paid plans or user accounts exist yet" was wrong since reader accounts exist, **fixed** |
+| Team & roles, configuration & secrets | Settings | was reachable; clearing a secret **now asks first** |
+| AI tasks (paused), research assistant settings, jobs, database updates | Settings → AI & automation | was reachable |
+| Monthly update, system health, activity log | Settings | was reachable |
+| Snapshots / downloads | Sources & data → Datasets and snapshots; download counts on Reader accounts and Database updates | was reachable; tab renamed |
+| Law & Standards record links, milestones, implementation steps, targets | Law & Standards → Records → a record | removing one **now asks first** |
+| Pages that fail to load | every page using "Could not load …" | **now** explain and offer *Try again* |
+
+Route check: every `#/…` address written anywhere in the panel or the API opens a routed screen (no dead links).
+
+### 11.4 Reader accounts (`GET /admin/api/readers`)
+
+Area `audience` (Super Administrators, Administrators, Editors); new `ROUTE_CAPABILITIES` row `/readers`; read-only.
+Counts from `reader_users` (open, closed, with e-mail, with phone, both, new and signed in within 30 days, first
+account), `reader_sessions` (valid sessions now), sign-ups per week (12), `reader_alert_log` (30 days), `reader_follows`
+(top 10 countries and topics), `reader_saved` (by kind), `reader_downloads` (30 days by database and format, distinct
+readers), `ra_sessions` (saved research assistant sessions). Never an address, number, hash or account id; no action on
+an account (readers manage and delete their own). Test: `test/readers-admin.test.ts` (both engines).
+
+### 11.5 Click-through (`api/scripts/admin-click-through.mts`)
+
+Builds are made to a scratch folder first (`npx vite build --outDir <scratch>/admin`, and with `VITE_DEMO=1` to
+`<scratch>/demo`); then `npx tsx scripts/admin-click-through.mts --admin <scratch>/admin --demo <scratch>/demo`. It starts
+its own in-process test server (PGlite in memory, migrated, AI paused, one account and session per role, a few test rows)
+on an ephemeral 127.0.0.1 port, and drives Chrome through every screen (96 addresses) for each of the seven roles —
+permitted screens without page error, error boundary, "not found", refusal or 5xx; forbidden screens refused; every menu
+and tab link permitted; no horizontal overflow at 1440 px (Super Administrator also 1024 and 390 px); old addresses
+redirect — and then the demo build as Valon Hasanaj. Results of 24 Nov 2026: see 11.6.

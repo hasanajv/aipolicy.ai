@@ -1,10 +1,11 @@
 ---
 /**
  * Global site header. One component for every public page.
- * - Desktop: logo · nav (Services has a hover/focus dropdown; Explore is a disclosure button with the same panel, listing
- *   the publicly listed databases and the coverage page, M8.6; AI Policy News carries a live dot) · account icon.
- * - ≤ 920px: nav, account and CTA collapse into a disclosure menu (replaces the reference's wrapping nav). The breakpoint
- *   was 860px before the Explore item was added; between 861 and 920px the CTA would otherwise wrap onto two lines.
+ * - Desktop: logo · nav (Services has a hover/focus dropdown listing the four arms; AI Policy News carries a live dot) ·
+ *   account icon. The Explore menu (M8.6) was removed with the owner's database placement of 24 Nov 2026: the databases
+ *   are reached from their arms (AI Bias: /registry/, Intelligence Hub: /intelligence-hub/; content/arms/databases.json).
+ * - ≤ 860px: nav, account and CTA collapse into a disclosure menu (replaces the reference's wrapping nav), the breakpoint
+ *   it had before the Explore item was added.
  */
 import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
@@ -26,8 +27,15 @@ const isHome = variant === 'home';
 // one level up.
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const TAB_ROOTS = ['/', '/registry/', '/intelligence-hub/', '/app/news/', '/app/more/'];
+// The databases outside /registry/ and /intelligence-hub/ sit under their arm's tab (content/arms/databases.json): a
+// database's own page goes up to its tab, its other pages to the database's own page.
+const BIAS_DBS = ['/evaluations/', '/accountability/'];
+const HUB_DBS = ['/enforcement/', '/procurement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/'];
+const dbOf = (p: string) => [...BIAS_DBS, ...HUB_DBS].find((r) => p.startsWith(r));
 const upOf = (p: string) =>
-  p.startsWith('/registry/incident-map/') ? (p === '/registry/incident-map/' ? '/registry/' : '/registry/incident-map/')
+  dbOf(p) ? (p === dbOf(p) ? (BIAS_DBS.includes(dbOf(p)!) ? '/registry/' : '/intelligence-hub/') : dbOf(p)!)
+  : p === '/research-assistant/' ? '/intelligence-hub/'
+  : p.startsWith('/registry/incident-map/') ? (p === '/registry/incident-map/' ? '/registry/' : '/registry/incident-map/')
   : p === '/report-bias/status/' ? '/report-bias/'
   : p.startsWith('/registry/') || p.startsWith('/report-bias/') ? '/registry/'
   : p.startsWith('/intelligence-hub/algorithm-register/') ? (p === '/intelligence-hub/algorithm-register/' ? '/intelligence-hub/' : '/intelligence-hub/algorithm-register/')
@@ -49,16 +57,7 @@ const inactiveStyle = 'font-weight:500;';
 
     <nav class="site-nav" aria-label="Main" style={`display:flex; align-items:center; gap:18px; flex-wrap:nowrap;${isHome ? ' margin-left:auto;' : ''}`}>
       {nav.main.map((item) =>
-        item.id === 'explore' ? (
-          <div class="services-menu explore-menu" data-explore style="position:relative;">
-            <button type="button" class="nav-link explore-menu__btn" aria-expanded="false" aria-controls="explore-menu-panel" style={`${linkBase} ${inactiveStyle} display:flex; align-items:center; gap:5px;`}>{item.label} <span aria-hidden="true" style="font-size:9px; color:#4A4F5C;">▾</span></button>
-            <div id="explore-menu-panel" class="services-menu__panel explore-menu__panel" style="position:absolute; top:26px; left:0; background:#F6F3EC; border:1px solid #DCD6C8; box-shadow:0 12px 28px rgba(22,26,34,0.12); min-width:200px; z-index:60;">
-              {nav.exploreMenu.items.map((x) => (
-                <a href={x.href} aria-current={path === x.href ? 'page' : undefined} style="display:block; text-decoration:none; color:#161A22; font-size:13.5px; padding:11px 16px; border-bottom:1px solid #DCD6C8; white-space:nowrap;">{x.label}</a>
-              ))}
-            </div>
-          </div>
-        ) : item.id === 'services' ? (
+        item.id === 'services' ? (
           <div class="services-menu" style="position:relative;">
             <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle} display:flex; align-items:center; gap:5px;`}>{item.label} <span aria-hidden="true" style="font-size:9px; color:#4A4F5C;">▾</span></a>
             <div class="services-menu__panel" style="position:absolute; top:26px; left:0; background:#F6F3EC; border:1px solid #DCD6C8; box-shadow:0 12px 28px rgba(22,26,34,0.12); min-width:200px; z-index:60;">
@@ -88,16 +87,7 @@ const inactiveStyle = 'font-weight:500;';
   <div id="mobile-menu" class="mobile-menu" hidden>
     <nav aria-label="Main menu (mobile)">
       <ul>
-        {nav.main.map((item) => item.id === 'explore' ? (
-          <li>
-            <span class="mobile-menu__link" id="mobile-explore">{item.label}</span>
-            <ul class="mobile-menu__sub" aria-labelledby="mobile-explore">
-              {nav.exploreMenu.items.map((x) => (
-                <li><a href={x.href} aria-current={path === x.href ? 'page' : undefined}>{x.label}</a></li>
-              ))}
-            </ul>
-          </li>
-        ) : (
+        {nav.main.map((item) => (
           <li>
             <a href={item.href} aria-current={active === item.id ? 'page' : undefined} class="mobile-menu__link">{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}</a>
             {item.id === 'services' && (
@@ -135,14 +125,8 @@ const inactiveStyle = 'font-weight:500;';
   .services-menu__panel a:hover { background: #EFEAE0; color: #161A22 !important; }
   .services-menu__panel a:last-child { border-bottom: none !important; }
   .services-menu__panel { display:none; }
-  .services-menu:not(.explore-menu):hover .services-menu__panel,
-  .services-menu:not(.explore-menu):focus-within .services-menu__panel { display:block; animation: menuIn 0.16s ease; }
-  /* Explore: the same panel, opened by its button (click, Enter, Space, Arrow Down) or by pointer hover; Escape closes it. */
-  .explore-menu__btn { background:none; border:0; padding:0; margin:0; font-family:inherit; line-height:inherit; cursor:pointer; }
-  .explore-menu:hover .services-menu__panel,
-  .explore-menu__btn[aria-expanded="true"] + .services-menu__panel { display:block; animation: menuIn 0.16s ease; }
-  .explore-menu:hover > .nav-link::after, .explore-menu__btn[aria-expanded="true"]::after { transform: scaleX(1); }
-  .explore-menu__panel a[aria-current="page"] { font-weight:600; }
+  .services-menu:hover .services-menu__panel,
+  .services-menu:focus-within .services-menu__panel { display:block; animation: menuIn 0.16s ease; }
   .services-menu::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; } /* hover bridge to the panel */
   @keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   .icon-btn:hover { border-color:#B23B2E !important; color:#B23B2E !important; }
@@ -175,12 +159,12 @@ const inactiveStyle = 'font-weight:500;';
   .mobile-menu__cta { display:block; text-align:center; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-size:15px; font-weight:700; padding:14px 20px; border-radius:2px; }
   .mobile-menu__cta:hover { background:#8E2E24; }
 
-  @media (max-width:920px) {
+  @media (max-width:860px) {
     .site-nav, .site-header__actions { display:none !important; }
     .menu-toggle { display:flex; }
     .site-header__bar { padding:14px 20px !important; }
   }
-  @media (min-width:921px) {
+  @media (min-width:861px) {
     .mobile-menu { display:none !important; }
   }
 </style>
@@ -216,24 +200,6 @@ const inactiveStyle = 'font-weight:500;';
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Explore menu (desktop): a disclosure button. Click, Enter or Space toggles it; Arrow Down opens it on the first link;
-  // Escape closes it and returns focus to the button; it closes when focus or a click leaves it.
-  const explore = document.querySelector<HTMLElement>('[data-explore]');
-  const exBtn = explore?.querySelector<HTMLButtonElement>('.explore-menu__btn');
-  if (explore && exBtn) {
-    const links = () => Array.from(explore.querySelectorAll<HTMLAnchorElement>('.explore-menu__panel a'));
-    const setEx = (open: boolean) => exBtn.setAttribute('aria-expanded', String(open));
-    exBtn.addEventListener('click', () => setEx(exBtn.getAttribute('aria-expanded') !== 'true'));
-    explore.addEventListener('keydown', (e) => {
-      const list = links(), i = list.indexOf(document.activeElement as HTMLAnchorElement);
-      if (e.key === 'Escape' && exBtn.getAttribute('aria-expanded') === 'true') { setEx(false); exBtn.focus(); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); setEx(true); list[i < 0 ? 0 : Math.min(i + 1, list.length - 1)]?.focus(); }
-      else if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (i === 0 ? exBtn : list[i - 1]).focus(); }
-    });
-    explore.addEventListener('focusout', (e) => { if (!explore.contains(e.relatedTarget as Node)) setEx(false); });
-    document.addEventListener('click', (e) => { if (!explore.contains(e.target as Node)) setEx(false); });
-  }
-
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const menu = document.getElementById('mobile-menu');
   if (toggle && menu) {
@@ -255,6 +221,6 @@ const inactiveStyle = 'font-weight:500;';
     });
     menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
     // Close if the viewport grows past the breakpoint while open.
-    matchMedia('(min-width: 921px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 </script>

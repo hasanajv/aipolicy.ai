@@ -33,7 +33,7 @@ function PairList() {
   for (const c of d?.summary?.counts ?? []) if (c.state === 'open' || c.state === 'deferred') counts[c.dataset] = (counts[c.dataset] ?? 0) + c.n;
   return (
     <div class="stack">
-      <PageHeader title="Duplicate review" sub="Records that may be the same, in every dataset and among the canonical entities. Proposed by fixed rules (identifiers, addresses, normalised titles and names in many languages, aliases, dates), never by AI, and never merged automatically: a person decides each pair."
+      <PageHeader title="Possible duplicates" sub="Records that may be the same, in every dataset and among the canonical entities. Proposed by fixed rules (identifiers, addresses, normalised titles and names in many languages, aliases, dates), never by AI, and never merged automatically: a person decides each pair."
         actions={<Button loading={busy} onClick={run}><Icon name="refresh" size={15} />Run now</Button>} />
       {d && <section class="card card__pad">
         <dl class="kv">
@@ -71,7 +71,7 @@ function PairDetail({ id }) {
   const p = d.pair, open = p.state === 'open' || p.state === 'deferred';
   return (
     <div class="stack">
-      <PageHeader back="#/duplicates" title={`Possible duplicate · ${DATASET[p.dataset] ?? p.dataset}`} sub={<>Score {Number(p.score).toFixed(2)} ({BAND[p.band]}) · <span class={`pill pill--${tone(p.state)}`}>{STATE[p.state] ?? p.state}</span>{p.decided_by ? ` · by ${p.decided_by} ${ago(p.decided_at)}` : ''}</>}
+      <PageHeader back={{ href: '#/duplicates', label: 'Possible duplicates' }} title={`Possible duplicate · ${DATASET[p.dataset] ?? p.dataset}`} sub={<>Score {Number(p.score).toFixed(2)} ({BAND[p.band]}) · <span class={`pill pill--${tone(p.state)}`}>{STATE[p.state] ?? p.state}</span>{p.decided_by ? ` · by ${p.decided_by} ${ago(p.decided_at)}` : ''}</>}
         actions={open && <div class="row" style="gap:6px; flex-wrap:wrap">
           <Button variant="primary" onClick={() => setDlg('same')}>Same record…</Button>
           <Button onClick={() => setDlg('different')}>Different</Button>

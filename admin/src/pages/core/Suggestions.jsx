@@ -84,7 +84,7 @@ export function SuggestionDetail({ id }) {
   const s = data.suggestion;
   return (
     <div class="stack">
-      <PageHeader title={s.name ?? s.domain} back="#/source-suggestions" sub={<><span class={`pill pill--${pill(s.status)}`}>{STATUS[s.status]}</span> {s.decided_by ? ` by ${s.decided_by}, ${fmtDateTime(s.decided_at)}` : ''}</>}
+      <PageHeader title={s.name ?? s.domain} back={{ href: '#/source-suggestions', label: 'Suggested sources' }} sub={<><span class={`pill pill--${pill(s.status)}`}>{STATUS[s.status]}</span> {s.decided_by ? ` by ${s.decided_by}, ${fmtDateTime(s.decided_at)}` : ''}</>}
         actions={data.can_decide && s.status === 'pending' && <><Button variant="primary" onClick={() => setDlg('accept')}>Accept (registered, switched off)</Button>{data.merge_candidates.length > 0 && <Button onClick={() => setDlg('merge')}>Merge with a source</Button>}<Button variant="ghost" onClick={() => setDlg('reject')}>Reject</Button></>} />
       {!data.can_decide && s.status === 'pending' && <p class="muted" style="margin:0">Only an administrator decides on a suggested source.</p>}
       {data.source && <p style="margin:0">Registry entry: <a href={`#/sources/${encodeURIComponent(data.source.id)}`}>{data.source.name}</a> ({data.source.enabled ? 'switched on' : 'switched off'})</p>}

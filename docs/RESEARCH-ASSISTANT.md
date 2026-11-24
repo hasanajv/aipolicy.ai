@@ -16,8 +16,10 @@ The **answer in words (AI)** is built and **off**: it runs only through the exis
 `ask_aipolicy`, which is seeded switched off with no budget of its own. While AI is paused (it is) the page shows the
 guided mode only. Nothing here changes the AI pause or the ceilings.
 
-Page: **`/research-assistant/`** (website and app; same page). It is not linked from the header or menus yet: links are
-placed with the regrouping of the databases (AI Bias arm, Intelligence Hub). The older `/intelligence-hub/ask/` page
+Page: **`/research-assistant/`** (website and app; same page). Linked (24 Nov 2026, database placement) by one small
+line, "Ask aipolicy: research assistant (in build)", on the Intelligence Hub entrance (so also the app's AI Hub tab) and on
+the AI Bias arm page (`site/src/content/arms/databases.json` `researchAssistant`); not in the header. Saved sessions are
+described on the privacy page (reader accounts, "What we store."). The older `/intelligence-hub/ask/` page
 ("Ask Intelligence Hub", `POST /v1/intel/ask`) is unchanged.
 
 ## 2. Where it lives

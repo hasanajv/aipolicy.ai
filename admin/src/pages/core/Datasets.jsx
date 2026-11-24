@@ -14,7 +14,7 @@ export default function Datasets() {
   const live = data.items.filter((d) => d.status !== 'planned'), planned = data.items.filter((d) => d.status === 'planned');
   return (
     <div class="stack">
-      <PageHeader title="Datasets" sub="Every dataset and observatory with the metadata the public API publishes (GET /v1/datasets). Record counts are read live from each dataset’s own tables. Planned observatories are registered here only: they are not listed publicly and have no counts." />
+      <PageHeader title="Datasets and snapshots" sub="Every dataset and observatory with the metadata the public API publishes (GET /v1/datasets). Record counts are read live from each dataset’s own tables. Planned observatories are registered here only: they are not listed publicly and have no counts." />
       <div class="grid grid--2">{live.map((d) => <Card d={d} />)}</div>
       <Snapshots />
       <section class="card"><div class="card__head"><h2>Planned observatories</h2><span class="muted">{planned.length}</span></div>

@@ -47,7 +47,7 @@ function RelList() {
   for (const c of s?.counts ?? []) if (c.status === 'proposed' && !c.gone) open[c.relation] = (open[c.relation] ?? 0) + c.n;
   return (
     <div class="stack">
-      <PageHeader title="Relationships" sub="Typed relationships between records of every dataset, each with its evidence and its basis (a fixed rule or a person). Proposals wait for a person: nothing is confirmed automatically, and being mentioned together is not a relationship. Only confirmed relationships between public records can appear on public pages."
+      <PageHeader title="Links between records" sub="Typed relationships between records of every dataset, each with its evidence and its basis (a fixed rule or a person). Proposals wait for a person: nothing is confirmed automatically, and being mentioned together is not a relationship. Only confirmed relationships between public records can appear on public pages."
         actions={<Button loading={busy} onClick={run}><Icon name="refresh" size={15} />Run the rules now</Button>} />
       {s && <section class="card card__pad"><dl class="kv">
         <div><dt>Open proposals</dt><dd>{Object.keys(open).length ? Object.entries(open).map(([k, n]) => `${k}: ${num(n)}`).join(' · ') : 'none'}</dd></div>
@@ -130,7 +130,7 @@ function RelDetail({ id }) {
   const side = (s) => d.evidence.filter((x) => x.side === s);
   return (
     <div class="stack">
-      <PageHeader back="#/relationships" title={`${r.label} · ${r.relation}`} sub={<><span class={`pill pill--${tone(r.status)}`}>{STATUS[r.status]}</span> · {ORIGIN[r.origin] ?? r.origin} · basis: {r.basis === 'rule' ? `rule (${r.basis_detail})` : 'person'}{r.risk === 'low' ? ' · low risk' : ''}{r.decided_by ? ` · decided by ${r.decided_by}${r.decided_at ? ` ${fmtDateTime(r.decided_at)}` : ''}${r.decision_reason ? `: ${r.decision_reason}` : ''}` : ''}</>}
+      <PageHeader back={{ href: '#/relationships', label: 'Links between records' }} title={`${r.label} · ${r.relation}`} sub={<><span class={`pill pill--${tone(r.status)}`}>{STATUS[r.status]}</span> · {ORIGIN[r.origin] ?? r.origin} · basis: {r.basis === 'rule' ? `rule (${r.basis_detail})` : 'person'}{r.risk === 'low' ? ' · low risk' : ''}{r.decided_by ? ` · decided by ${r.decided_by}${r.decided_at ? ` ${fmtDateTime(r.decided_at)}` : ''}${r.decision_reason ? `: ${r.decision_reason}` : ''}` : ''}</>}
         actions={r.decided_in ? <span class="muted" style="font-size:13px">Decided in {r.decided_in}</span>
           : r.status === 'proposed' ? <div class="row" style="gap:6px"><Button variant="primary" disabled={r.gone} onClick={() => setDlg('confirm')}>Confirm…</Button><Button onClick={() => setDlg('reject')}>Reject…</Button></div>
           : <Button variant="ghost" onClick={() => setDlg('reopen')}>Reopen</Button>} />
@@ -181,7 +181,7 @@ function SystemList() {
   const { data: d, loading } = useLoad(`/register-systems${qs ? `?${qs}` : ''}`);
   return (
     <div class="stack">
-      <PageHeader back="#/hub/register" title="Canonical systems" sub="Algorithm Register entries that a person confirmed describe one system (in duplicate review, or as a confirmed “same system” relationship), grouped under a stable id. Every entry stays exactly as its official register publishes it. Internal only: the public wording is not approved yet." />
+      <PageHeader back={{ href: '#/hub/register', label: 'Algorithm Register' }} title="Canonical systems" sub="Algorithm Register entries that a person confirmed describe one system (in duplicate review, or as a confirmed “same system” relationship), grouped under a stable id. Every entry stays exactly as its official register publishes it. Internal only: the public wording is not approved yet." />
       <div class="toolbar" style="margin:0; flex-wrap:wrap">
         <Select label="Status" value={f.status} onChange={(x) => setF({ ...f, status: x, page: 1 })} all="Active" options={{ merged: 'Merged into another', dissolved: 'Dissolved', all: 'All' }} />
         <input class="input" placeholder="Name, entry or system id" value={f.q} onInput={(e) => setF({ ...f, q: e.currentTarget.value, page: 1 })} style="max-width:260px" />
@@ -210,7 +210,7 @@ function SystemDetail({ id }) {
   const FIELDS = [['source_id', 'Source'], ['source_record_id', 'Id in the source'], ['name_original', 'Name (as published)'], ['name_en', 'Name in English'], ['public_body', 'Public body'], ['jurisdiction', 'Jurisdiction'], ['level', 'Level'], ['status', 'Status'], ['start_date', 'Start'], ['developer', 'Developer'], ['entry_url', 'Entry address'], ['retrieved_at', 'Retrieved']];
   return (
     <div class="stack">
-      <PageHeader back="#/register-systems" title={`Canonical system ${s.id}`} sub={<><span class={`pill pill--${s.status === 'active' ? 'ok' : 'off'}`}>{s.status}</span> · formed {fmtDateTime(s.created_at)} · {d.entries.length} entries</>} />
+      <PageHeader back={{ href: '#/register-systems', label: 'Canonical systems' }} title={`Canonical system ${s.id}`} sub={<><span class={`pill pill--${s.status === 'active' ? 'ok' : 'off'}`}>{s.status}</span> · formed {fmtDateTime(s.created_at)} · {d.entries.length} entries</>} />
       <p class="muted" style="margin:0; font-size:13px">{d.note}</p>
       <section class="card">
         <div class="table-wrap" tabIndex={0} role="region" aria-label="Entries side by side"><table class="t">

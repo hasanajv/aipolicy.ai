@@ -2,13 +2,14 @@
 // Page frame of the AI Accountability & Remedy Observatory (/accountability/…). Listed under the owner's instruction of
 // 18 Nov 2026, evening (DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing ones),
 // exactly as the Standards, Evaluation, Impact Assessment, Enforcement and Procurement pages: indexed, in the sitemap, a
-// panel on the Intelligence Hub's entrance, an entry in the Explore menu and the app's list (migration 141). Wording in
+// panel on the AI Bias arm page (/registry/, owner's database placement of 24 Nov 2026; before: the Intelligence Hub's
+// entrance and the Explore menu, now removed) (migration 141). Wording in
 // content/accountability.json. Every page carries the standing note (not legal advice; a right in law is not evidence of
-// practice; the official body is the place to ask) in its header. Drawn with the Hub's classes (hub.css) and its
-// breadcrumb ("Intelligence Hub / …"), so it reads as one family with the Hub databases.
+// practice; the official body is the place to ask) in its header. Drawn with the Hub's classes (hub.css), with the
+// breadcrumb "AI Bias / …", so it reads as one family with the Hub databases.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../content/accountability.json';
-import TL from '../../content/hub/ui.json';
+import DB from '../../content/arms/databases.json';   // part of the AI Bias arm: breadcrumb "AI Bias / …" (owner, 24 Nov 2026)
 import '../../styles/hub.css';
 
 interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'record' | 'methodology'; noindex?: boolean }
@@ -20,7 +21,7 @@ const C = T.common;
   <div class="hb">
     <header class="hb-head hb-head--sub" data-database="accountability">
       <div class="hb-wrap hb-head__top">
-        <p class="hb-eyebrow hb-crumb"><a href="/intelligence-hub/">{TL.common.eyebrow}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/accountability/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
+        <p class="hb-eyebrow hb-crumb"><a href={DB.bias.crumb.href}>{DB.bias.crumb.label}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/accountability/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
         <h1 class="hb-title">{title}</h1>
         {lede && <p class="hb-lede is-open">{lede}</p>}
         <p class="hb-devnote" style="margin-top:12px" role="note" data-standing-note>{C.standingNote}</p>

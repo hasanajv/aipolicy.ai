@@ -1,0 +1,29 @@
+/* The AI Bias arm page's "Databases" section and "What reports show" block (components/BiasDatabases.jsx). Layout only:
+   the panels are the Incident Map panel (.imp-*, incident-map.css) and the Hub entrance panels (.he-*, hub-register.css),
+   the empty state and downloads the Hub's .hd-panel / .hd-use (hub.css); colours are theirs. */
+.bdb-list { display: flex; flex-direction: column; gap: 28px; }
+.bdb .he-panels { margin-top: 4px; }
+/* The report button sits above the panel's stretched link (.imp-link::after, z-index 2). */
+.bdb-report { position: relative; z-index: 3; margin: 18px 0 0; }
+.bdb-report__btn { display: inline-block; text-decoration: none; background: #B23B2E; color: #F6F3EC; font: 700 14.5px/1.2 'Sora', sans-serif; padding: 13px 20px; border-radius: 2px; transition: background .15s ease; }
+.bdb-report__btn::after { content: " →"; }
+.bdb-report__btn:hover { background: #8F2E24; color: #F6F3EC; }
+.bdb-report__btn:focus-visible { outline: 3px solid #161A22; outline-offset: 3px; }
+/* The Bias Registry's motif fills the data column as the Incident Map's mini map does. */
+.imp-visual--motif { display: flex; align-items: center; }
+.imp-visual--motif .he-visual { margin: 0; width: 100%; height: 100%; min-height: inherit; border: 0; background: transparent; padding: 22px 28px; }
+.imp--bias .imp-state { padding-top: 0; }
+.imp--bias .imp-tag { font-size: 17px; letter-spacing: -0.02em; }
+.bdb-ra { margin: 18px 0 0; font: 600 13.5px/1.4 'SF Mono', 'Roboto Mono', monospace; color: #161A22; }
+.bdb-ra a { color: #161A22; text-decoration: underline; text-decoration-color: #B23B2E; text-underline-offset: 3px; }
+.bdb-ra a:hover { color: #B23B2E; }
+.imp-wrap.bdb-summaries { padding-top: 56px; }
+.bdb-summaries .rgs--embedded { margin: 0 0 24px; }
+.bdb-empty { padding: 24px 26px 10px; }
+.bdb-empty .rgs-lede { margin: 0 0 14px; }
+.bdb-empty__state { margin: 0 0 10px; font: 700 16px/1.4 'Sora', sans-serif; color: #161A22; }
+@media (max-width: 640px) {
+  .imp-wrap.bdb-summaries { padding-top: 40px; }
+  .bdb-empty { padding: 18px 18px 6px; }
+  .imp-visual--motif .he-visual { padding: 14px 18px; }
+}

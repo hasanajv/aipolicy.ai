@@ -61,8 +61,10 @@ describe('Law & Standards: a fresh import and publication of the seed gives the 
       '2026-11/international/global_digital_compact', '2026-11/international/delhi_ai_impact_declaration',
       '2026-11/instrument/KR//framework-act-on-the-development-of-artificial-intelligence-and-establishment-of-a-foundation-for-trust-ai-basic-act']) expect((await rec(k)).state).toBe('published');
     expect((await rec('2026-11/international/reaim_2026_a_coruna')).adopted_on).toBe('2026-02');
-    // no evidence row of a published record rests on Wikipedia, a sponsored page or the unreadable aggregator
-    expect(await n(ctx, `intel_evidence e JOIN intel_records r ON r.id = e.record_id WHERE r.state = 'published' AND e.url ~ '(wikipedia\\.org|sponsored-content|regulations\\.ai)'`)).toBe(0);
+    // no published record cites a sponsored page or the unreadable aggregator; Wikipedia only beside an official text
+    // (the Vatican note, verified on vatican.va by the audit), as in the audited copy
+    expect(await n(ctx, `intel_evidence e JOIN intel_records r ON r.id = e.record_id WHERE r.state = 'published' AND e.url ~ '(sponsored-content|regulations\\.ai)'`)).toBe(0);
+    expect((await ctx.db.query<{ country: string }>(`SELECT DISTINCT r.country FROM intel_evidence e JOIN intel_records r ON r.id = e.record_id WHERE r.state = 'published' AND e.url ~ 'wikipedia\\.org'`)).rows).toEqual([{ country: 'VA' }]);
   });
 
   it('carries the Hub values and keys the snapshot columns cannot express', async () => {

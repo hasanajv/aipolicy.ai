@@ -22,7 +22,7 @@ function WorkspaceList() {
   if (!data) return <div class="card"><Empty title="The workspaces could not be loaded" /></div>;
   return (
     <div class="stack">
-      <PageHeader title="Dataset workspaces" sub={`One overview per dataset you may open: records by state, the review backlog, collection, data quality and duplicates. Read from the database ${ago(data.generated_at)}.`} />
+      <PageHeader title="Database overviews" sub={`One overview per dataset you may open: records by state, the review backlog, collection, data quality and duplicates. Read from the database ${ago(data.generated_at)}.`} />
       {!data.items.length ? <div class="card"><Empty title="No dataset workspace is part of your role" /></div> :
         <div class="card"><div class="table-wrap" tabIndex={0} role="region" aria-label="Dataset workspaces">
           <table class="t"><thead><tr><th>Dataset</th><th>Records</th><th>Published</th><th>Review backlog</th><th>Sources</th><th>Last success</th><th>Quality findings</th><th>Possible duplicates</th></tr></thead>

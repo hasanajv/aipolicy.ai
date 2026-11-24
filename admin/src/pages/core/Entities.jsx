@@ -79,7 +79,7 @@ export function EntityReview() {
   };
   return (
     <div class="stack">
-      <PageHeader title="Duplicate review" sub="Pairs of entities that may be the same. The sync proposes them from the same name in another scope, the same name without brackets or legal form, or a similar spelling; it never merges them itself. Decide each pair: merge (with confirmation, reversible), different entities, or later." />
+      <PageHeader title="Duplicate names (entities)" sub="Pairs of entities that may be the same. The sync proposes them from the same name in another scope, the same name without brackets or legal form, or a similar spelling; it never merges them itself. Decide each pair: merge (with confirmation, reversible), different entities, or later." />
       <div class="toolbar" style="margin:0">
         <Select label="State" value={f.state === 'open' ? '' : f.state} onChange={(v) => set({ state: v || 'open' })} all="Open" options={{ deferred: 'Deferred', merged: 'Merged', distinct: 'Different entities' }} />
         <Select label="Why" value={f.method} onChange={(v) => set({ method: v })} options={METHOD} />

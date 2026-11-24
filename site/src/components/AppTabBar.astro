@@ -5,13 +5,15 @@ import app from '../content/app.json';
 interface Props { active?: string }
 const { active } = Astro.props;
 const path = Astro.url.pathname;
-// Which tab a page belongs to. Every page lights exactly one tab: the Bias Registry and its report form light AI Bias,
-// the Intelligence Hub lights AI Hub, news, the newsletter and the studies light AI News, the home screen lights Home
+// Which tab a page belongs to. Every page lights exactly one tab: the Bias Registry, its report form and the AI Bias
+// arm's other databases light AI Bias, the Intelligence Hub and its databases light AI Hub, news, the newsletter and the studies light AI News, the home screen lights Home
 // and every other page (it is reached from More) lights More.
 const under = (...roots: string[]) => roots.some((r) => path === r || path === r.replace(/\/$/, '') || path.startsWith(r));
+// The databases follow their arm (owner's database placement of 24 Nov 2026, content/arms/databases.json): the
+// Evaluation and Accountability observatories light AI Bias; the other observatories and the research assistant AI Hub.
 const tabOf = path === '/' ? 'home'
-  : under('/registry/', '/report-bias/') ? 'bias'
-  : under('/intelligence-hub/') ? 'hub'
+  : under('/registry/', '/report-bias/', '/evaluations/', '/accountability/') ? 'bias'
+  : under('/intelligence-hub/', '/enforcement/', '/procurement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/', '/research-assistant/') ? 'hub'
   : under('/app/news/', '/news/', '/newsletter/', '/newsroom/', '/app/experiments/', '/experiments/') ? 'news'
   : 'more';
 const current = (id: string, _href: string) => id === tabOf;

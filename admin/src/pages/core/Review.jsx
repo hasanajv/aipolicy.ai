@@ -77,7 +77,7 @@ export default function Review() {
   const done = () => { setAct(null); setSel([]); reload(); };
   return (
     <div class="stack">
-      <PageHeader title="Review" sub="Everything waiting for a person, from every review queue you have access to. Simple decisions can be taken here, always with a reason, and are carried out by each dataset’s own rules; everything else opens its own screen."
+      <PageHeader title="Review list" sub="Everything waiting for a person, from every review queue you have access to. Simple decisions can be taken here, always with a reason, and are carried out by each dataset’s own rules; everything else opens its own screen."
         actions={<Button loading={busy} onClick={sync}><Icon name="refresh" size={15} />Refresh the list</Button>} />
       <div class="toolbar" style="margin:0; flex-wrap:wrap">
         <Search value={f.q} onInput={(x) => set({ q: x })} placeholder="Search a task" />

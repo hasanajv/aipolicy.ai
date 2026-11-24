@@ -2,11 +2,11 @@
 // Page frame of the AI System Evaluation & Audit Observatory (/evaluations/…). Listed under the owner's instruction of
 // 18 Nov 2026, evening (DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing ones),
 // exactly as the Impact Assessment, Enforcement and Procurement pages: indexed, in the sitemap, a panel on the
-// Intelligence Hub's entrance, an entry in the Explore menu and the app's list. Wording in content/evaluations.json. Drawn with the Hub's
-// classes (hub.css) and its breadcrumb ("Intelligence Hub / …"), so it reads as one family with the Hub databases.
+// AI Bias arm page (/registry/, owner's database placement of 24 Nov 2026; before: the Intelligence Hub's entrance and the Explore menu, now removed). Wording in content/evaluations.json. Drawn with the Hub's
+// classes (hub.css), with the breadcrumb "AI Bias / …", so it reads as one family with the Hub databases.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../content/evaluations.json';
-import TL from '../../content/hub/ui.json';
+import DB from '../../content/arms/databases.json';   // part of the AI Bias arm: breadcrumb "AI Bias / …" (owner, 24 Nov 2026)
 import '../../styles/hub.css';
 
 interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'record' | 'methodology'; noindex?: boolean }
@@ -18,7 +18,7 @@ const C = T.common;
   <div class="hb">
     <header class="hb-head hb-head--sub" data-database="evaluations">
       <div class="hb-wrap hb-head__top">
-        <p class="hb-eyebrow hb-crumb"><a href="/intelligence-hub/">{TL.common.eyebrow}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/evaluations/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
+        <p class="hb-eyebrow hb-crumb"><a href={DB.bias.crumb.href}>{DB.bias.crumb.label}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/evaluations/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
         <h1 class="hb-title">{title}</h1>
         {lede && <p class="hb-lede is-open">{lede}</p>}
       </div>

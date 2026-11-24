@@ -58,7 +58,7 @@ export default function Audience() {
       <a class="card card__pad stat" href="#/newsletter"><span>Newsletter subscribers</span><strong>{n(t.subscribers)}</strong><small class="muted">{n(t.pending)} not yet confirmed · {n(t.unsubscribed)} unsubscribed</small></a>
       <a class="card card__pad stat" href="#/reports"><span>Bias reports received</span><strong>{n(t.reports)}</strong><small class="muted">all time</small></a>
       <a class="card card__pad stat" href="#/experiments"><span>Study responses</span><strong>{n(t.responses)}</strong><small class="muted">all time</small></a>
-      <div class="card card__pad stat"><span>Paying customers</span><strong>—</strong><small class="muted">No paid plans or user accounts exist yet</small></div>
+      <a class="card card__pad stat" href="#/readers"><span>Paying customers</span><strong>—</strong><small class="muted">No paid plans exist yet. Free reader accounts: see Reader accounts</small></a>
     </div>
     <div style="margin-bottom:16px"><Weeks weeks={data.weeks} /></div>
     <div class="rp-grid" style="margin-bottom:16px">

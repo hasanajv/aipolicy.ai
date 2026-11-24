@@ -120,7 +120,7 @@ describe('GET /v1/datasets', () => {
     expect(siteJson('registry-pulse.json').method).toBe('Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown.');
   });
 
-  it('licence and citation of the three databases (migration 065); the Bias Registry has none recorded', async () => {
+  it('licence and citation of the three databases (migration 065); the Bias Registry\'s published aggregates CC BY 4.0 (migration 230)', async () => {
     const ctx = await setup();
     const all = (await (await ctx.call('GET', '/v1/datasets')).json() as any).items as any[];
     const by = Object.fromEntries(all.map((d) => [d.id, d]));
@@ -131,7 +131,13 @@ describe('GET /v1/datasets', () => {
     }
     expect(by['algorithm-register'].licence.scope).toBe(`${own} Entries copied from official registers keep each register's licence, listed under Sources.`);
     expect(by['incident-map'].licence.scope).toBe(`${own} Texts and data from other sources keep their own terms; see Sources.`);
-    expect(by['bias-registry'].licence).toBeNull();
+    // 18 Nov 2026 decision: the Bias Registry's aggregate statistics, once public, follow the same CC BY 4.0 rule; never a report.
+    expect(by['bias-registry'].licence).toEqual({ id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/',
+      scope: 'aipolicy\'s published aggregate statistics of the Bias Registry (counts and shares, never a single report) are available under CC BY 4.0 — reuse with credit to aipolicy. Individual reports are never published, under any licence.' });
+    expect(by['bias-registry'].citation).toBeNull();
+    expect((await (await ctx.call('GET', '/v1/registry/dictionary.json')).json() as any).licence).toMatchObject({ id: 'CC-BY-4.0' });
+    // the website's licence line of the aggregate downloads is the recorded scope
+    expect(siteJson('arms/databases.json').summaries.use.licence).toBe(`Licence: ${by['bias-registry'].licence.scope}`);
     // Nothing published yet: no date of the data, so no citation (never a made-up edition).
     expect(by['incident-map'].citation).toBeNull();
     await ctx.db.query(`INSERT INTO im_cases (id, key, title, country, state, published_at) VALUES ('IM-AAAAAA','k1','A case','NL','published', '2026-11-10T08:00:00Z')`);
@@ -190,22 +196,38 @@ describe('admin: dataset registry (read-only)', () => {
   });
 });
 
-describe('Explore menu (M8.6)', () => {
-  it('lists only publicly listed databases, by their own names, on the website and in the app', async () => {
+describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 removed)', () => {
+  it('the arm pages\' database sections list exactly the publicly listed databases, each once; no Explore menu is left', async () => {
     const ctx = await setup();
     const listed = Object.fromEntries(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => [d.id, d]));
+    const db = siteJson('arms/databases.json');
+    const bias = db.bias.items as { dataset: string; href: string }[];
+    const hub = (db.hub.groups as { title: string; items: { dataset: string; href: string }[] }[]);
+    // AI Bias arm: databases 1–4; Intelligence Hub: 5–11 in two headed groups
+    expect(bias.map((x) => x.dataset)).toEqual(['bias-registry', 'incident-map', 'evaluations', 'accountability']);
+    expect(hub.map((g) => [g.title, g.items.map((x) => x.dataset)])).toEqual([
+      ['Laws and enforcement', ['law-and-standards', 'enforcement', 'standards-implementation']],
+      ['Public-sector AI', ['algorithm-register', 'impact-assessments', 'procurement', 'governance-implementation']],
+    ]);
+    const all = [...bias, ...hub.flatMap((g) => g.items)];
+    expect(all.map((x) => x.dataset).sort()).toEqual([...PUBLIC].sort());   // exactly the public datasets, each once
+    for (const x of all) expect(listed[x.dataset].page_url, x.dataset).toBe(x.href);
+    for (const id of [...PLANNED, ...UNLISTED]) expect(all.some((i) => i.dataset === id)).toBe(false);
+    // header (desktop and mobile) shows the arms only: no Explore item; the app's More has no Explore group
     const nav = siteJson('navigation.json');
-    expect(nav.main.find((x: any) => x.id === 'explore').label).toBe('Explore');
-    const items = nav.exploreMenu.items as { label: string; href: string; dataset?: string }[];
-    for (const x of items.filter((i) => i.dataset)) {
-      expect(listed[x.dataset!], x.dataset).toBeTruthy();   // never a planned or unlisted observatory
-      expect(listed[x.dataset!].name).toBe(x.label);       // the database's own name, verbatim
-      expect(listed[x.dataset!].page_url).toBe(x.href);
-    }
-    for (const id of [...PLANNED, ...UNLISTED]) expect(items.some((i) => i.dataset === id)).toBe(false);
-    expect(items.at(-1)).toEqual({ label: siteJson('hub/coverage.json').title, href: '/intelligence-hub/coverage/' });
-    // the app's Explore group in More is the same list, in the same order
-    const app = siteJson('app.json').more.groups.find((g: any) => g.title === 'Explore');
-    expect(app.links.map(([label, href]: string[]) => ({ label, href }))).toEqual(items.map(({ label, href }) => ({ label, href })));
+    expect(nav.main.map((x: any) => x.id)).toEqual(['home', 'services', 'alignment', 'about', 'contact']);
+    expect(nav).not.toHaveProperty('exploreMenu');
+    expect(nav.servicesMenu.map((x: any) => x.href)).toEqual(['/registry/', '/research/', '/intelligence-hub/', '/advisory/']);
+    const header = fs.readFileSync(new URL('../../site/src/components/Header.astro', import.meta.url), 'utf8');
+    expect(header).not.toMatch(/exploreMenu|explore-menu/);
+    const app = siteJson('app.json');
+    expect(app.more.groups.map((g: any) => g.title)).not.toContain('Explore');
+    // database pages are reached from their arm's tab in the app, not from More
+    const more = (app.more.groups as any[]).flatMap((g) => g.links.map(([, href]: string[]) => href));
+    for (const x of all.filter((i) => !['/registry/', '/intelligence-hub/'].includes(i.href))) expect(more).not.toContain(x.href);
+    // the research assistant: one line on both arm pages (its title + "in build"), never in the header
+    const ra = db.researchAssistant;
+    expect(`${ra.label} ${ra.inBuild}`).toBe(siteJson('research-assistant.json').pageTitle.replace(/ — aipolicy$/, ''));
+    expect(JSON.stringify(nav)).not.toContain(ra.href);
   });
 });

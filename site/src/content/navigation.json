@@ -6,10 +6,6 @@
       "href": "/"
     },
     {
-      "id": "explore",
-      "label": "Explore"
-    },
-    {
       "id": "services",
       "label": "Services",
       "href": "/services/"
@@ -48,22 +44,6 @@
       "href": "/advisory/"
     }
   ],
-  "exploreMenu": {
-    "_note": "Explore menu (migration-plan M8.6; owner decision of 18 Nov 2026, night, item 10). Only databases that are listed publicly (ds_datasets.public; test/datasets.test.ts checks every `dataset` here against GET /v1/datasets). Names are the databases' own, verbatim. A planned or unlisted observatory is never added here.",
-    "items": [
-      { "label": "Global AI Law & Standards Database", "href": "/intelligence-hub/law-and-standards/", "dataset": "law-and-standards" },
-      { "label": "Global Algorithm Register", "href": "/intelligence-hub/algorithm-register/", "dataset": "algorithm-register" },
-      { "label": "AI Incident Map", "href": "/registry/incident-map/", "dataset": "incident-map" },
-      { "label": "AI Enforcement & Litigation Tracker", "href": "/enforcement/", "dataset": "enforcement" },
-      { "label": "AI Procurement & Vendor Database", "href": "/procurement/", "dataset": "procurement" },
-      { "label": "AI Impact Assessment Registry", "href": "/impact-assessments/", "dataset": "impact-assessments" },
-      { "label": "AI System Evaluation & Audit Observatory", "href": "/evaluations/", "dataset": "evaluations" },
-      { "label": "Standards Implementation Tracker", "href": "/standards-implementation/", "dataset": "standards-implementation" },
-      { "label": "AI Accountability & Remedy Observatory", "href": "/accountability/", "dataset": "accountability" },
-      { "label": "AI Governance Implementation Observatory", "href": "/governance-implementation/", "dataset": "governance-implementation" },
-      { "label": "Coverage by jurisdiction", "href": "/intelligence-hub/coverage/" }
-    ]
-  },
   "account": {
     "label": "Login / Sign up",
     "href": "/auth/"

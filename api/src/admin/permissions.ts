@@ -125,6 +125,7 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/monthly-update(\/|$)/, rw('automation')],          // the owner's "Run monthly update": Super Administrators and Administrators (start/cancel = automation:edit)
   [/^\/jobs(\/|$)/, rw('jobs')],                        // M4.2 automation control centre: controls = jobs:edit
   [/^\/audience$/, rw('audience')],
+  [/^\/readers$/, rw('audience')],                       // reader accounts: counts only, read-only (finishing package item 6, 24 Nov 2026)
   [/^\/news(\/|$)/, rw('news')],
   [/^\/newsletter(\/|$)/, rw('newsletter')],
   [/^\/(subscribers|subscribers\.csv)(\/|$)/, rw('subscribers')],

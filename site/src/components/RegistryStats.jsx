@@ -1,6 +1,8 @@
 // Live Registry statistics from GET /v1/registry/stats: totals and trends only, never a single report.
 // Renders nothing until the API says the statistics are live (enough reports may be published). The page no longer
 // carries sample shapes; `replace` (optional) still hides any element a page wants replaced by the real figures.
+// `stats` (optional): the answer of /v1/registry/stats already read by the page (the AI Bias arm page's "What reports
+// show" block, BiasDatabases.jsx), so it is not read twice; `embedded`: drawn inside that block (no eyebrow of its own).
 import { Component } from 'preact';
 import t from '../content/registry-stats.json';
 import { apiEnabled, API_BASE } from '../lib/api.js';
@@ -36,6 +38,7 @@ export default class RegistryStats extends Component {
   state = { s: null };
 
   async componentDidMount() {
+    if (this.props.stats !== undefined) return;
     if (!apiEnabled) return;
     try {
       const res = await fetch(`${API_BASE}/v1/registry/stats`, { credentials: 'omit', referrerPolicy: 'no-referrer' });
@@ -48,7 +51,7 @@ export default class RegistryStats extends Component {
   }
 
   render() {
-    const { s } = this.state;
+    const s = this.props.stats !== undefined ? (this.props.stats?.live ? this.props.stats : null) : this.state.s;
     if (!s) return null;
     const k = s.cellMin;
     const b = s.breakdowns;
@@ -60,10 +63,10 @@ export default class RegistryStats extends Component {
       const pct = parts.some((o) => o.pct == null) ? null : parts.reduce((a, o) => a + o.pct, 0);
       return { id, label: def.label, pct, answered: r.answered };
     });
-    const app = this.props.variant === 'app';
+    const app = this.props.variant === 'app', embedded = Boolean(this.props.embedded);
     return (
-      <section class={app ? 'ah-section rgs rgs--app' : 'rgs rgs--web'} aria-labelledby="rgs-title">
-        {!app && <div class="rgs-eyebrow">{t.eyebrow}</div>}
+      <section class={embedded ? 'rgs rgs--embedded' : app ? 'ah-section rgs rgs--app' : 'rgs rgs--web'} aria-labelledby="rgs-title">
+        {!app && !embedded && <div class="rgs-eyebrow">{t.eyebrow}</div>}
         <h2 id="rgs-title" class="rgs-title">{t.title}</h2>
         <p class="rgs-lede">{t.lede}</p>
         <div class="rgs-kpi"><strong>{fmt(s.total)}</strong> <span>{t.total} · {t.asOf} {new Date(s.asOf).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>

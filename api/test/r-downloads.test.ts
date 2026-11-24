@@ -314,6 +314,8 @@ describe('Download for R on every public dataset', () => {
     expect(pkg.report['counts.csv']!.classes.reports).toBe('integer');
     const all = JSON.stringify(pkg.files);
     for (const secret of ['Example Employer GmbH', 'CV screener', 'I applied for 40 roles']) expect(all).not.toContain(secret);   // never a report's text
+    expect(all).toContain('Creative Commons Attribution 4.0 International');   // README: the published aggregates' licence (migration 230)
+    expect(j.licence).toMatchObject({ id: 'CC-BY-4.0' });
     expect((await (await ctx.call('GET', '/v1/registry/dictionary.json')).json() as any).tables.map((t: any) => t.name)).toEqual(['counts', 'monthly', 'rights']);
     expect((await ctx.db.query<any>(`SELECT format FROM reader_downloads WHERE database = 'bias-registry' ORDER BY id`)).rows.map((r: any) => r.format)).toEqual(['json', 'csv', 'xlsx', 'r']);
   });
