@@ -161,7 +161,7 @@ export const ELSEWHERE: { what: string; where: string; key: string; changedBy: s
   { what: 'AI providers, models and order', where: 'Server environment', key: 'env: AI_PROVIDER_ORDER, OPENAI_MODEL, ANTHROPIC_MODEL, AI_ENABLED, AI_START_PAUSED', changedBy: 'Server administrator' },
   { what: 'Paused jobs and schedules', where: 'Settings → Automation', key: 'settings: jobs.paused, intel.monthly, newsletter.*', changedBy: 'Administrators' },
   { what: 'AI Policy News settings and prompts', where: 'AI Policy News → Settings, Prompts', key: 'settings: news.*', changedBy: 'Editors, Administrators' },
-  { what: 'aipolicy Weekly settings and prompts', where: 'aipolicy Weekly → Settings and prompts', key: 'settings: newsletter.*', changedBy: 'Editors, Administrators' },
+  { what: 'aipolicy Monthly settings and prompts', where: 'aipolicy Monthly → Settings and prompts', key: 'settings: newsletter.*', changedBy: 'Editors, Administrators' },
   { what: 'Incident Map settings', where: 'Bias Reports → Incident Map', key: 'settings: incidents.settings', changedBy: 'Administrators' },
   { what: 'Research Lab gates (ethics, translation, second review)', where: 'Research → Launch plan', key: 'settings: lab.gates', changedBy: 'Administrators' },
   { what: 'Database, keys and secrets for bootstrapping', where: 'Server environment (deploy/.env, root only)', key: 'env: DATABASE_URL, HASH_SECRET, REPORT_ENCRYPTION_KEYS, STAFF_TOTP_KEYS, CONFIG_SECRETS_KEY', changedBy: 'Server administrator', note: 'Never in the database or the panel.' },

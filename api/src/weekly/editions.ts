@@ -1,4 +1,6 @@
-// AIPolicy Weekly — the edition workflow and distribution.
+// aipolicy Monthly (formerly the Weekly) — the edition workflow and distribution. Editions made before 24 Nov 2026 keep
+// cadence 'weekly' and their published form in the archive; new editions are monthly (migration 245; monthly.ts drafts
+// one automatically after each monthly update run).
 //   prepare     DRAFT → DATA CHECK (collect, classify, scan) → selection → AI GENERATION → QUALITY + CONFIDENTIALITY
 //               REVIEW → AWAITING APPROVAL (or BLOCKED, with the reason) → PDF rendered → admins notified
 //   approve     an authorised admin approves one exact version (its content hash). Any later change makes a new version
@@ -18,6 +20,7 @@ import { generateEdition, type Edition } from './generate.js';
 import { renderContext, renderEmail, renderText, renderWeb, renderPdf } from './render.js';
 import { weeklySettings } from './settings.js';
 import { hmac } from '../crypto.js';
+import { log } from '../core/log.js';
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
 /** The reporting window ending the day before `now` (UTC). */
@@ -27,13 +30,30 @@ export function period(now = new Date(), days = 7) {
   return { start: ymd(start), end: ymd(end) };
 }
 
-export async function createEdition(db: Db, by: string, o: { start?: string; end?: string; targetPages?: number; language?: string; categories?: string[]; note?: string | null } = {}) {
+/**
+ * The period of a monthly edition ending on `end` (inclusive): from the day after the previous monthly edition's period
+ * (archived editions do not count), otherwise the calendar month of `end` — or, when `end` falls in the first seven days
+ * of a month, the previous calendar month up to `end`, so an update run early in the month covers the month before.
+ */
+export async function monthlyPeriod(db: Db, end: string, exceptId: string | null = null) {
+  const prev = (await db.query<{ d: string | null }>(`SELECT to_char(max(period_end), 'YYYY-MM-DD') AS d FROM newsletter_editions
+    WHERE cadence = 'monthly' AND status <> 'archived' AND period_end < $1::date AND ($2::uuid IS NULL OR id <> $2::uuid)`, [end, exceptId])).rows[0]?.d;
+  if (prev) { const d = new Date(`${prev}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); return { start: ymd(d), end }; }
+  const e = new Date(`${end}T00:00:00Z`);
+  const start = new Date(Date.UTC(e.getUTCFullYear(), e.getUTCMonth() - (e.getUTCDate() <= 7 ? 1 : 0), 1));
+  return { start: ymd(start), end };
+}
+
+export async function createEdition(db: Db, by: string, o: { start?: string; end?: string; targetPages?: number; language?: string; categories?: string[]; note?: string | null; cadence?: 'weekly' | 'monthly'; muRunId?: number | null } = {}) {
   const s = await weeklySettings(db);
-  const p = o.start && o.end ? { start: o.start, end: o.end } : period(new Date(), s.schedule.windowDays);
-  const r = await db.query<{ id: string }>(`INSERT INTO newsletter_editions (period_start, period_end, target_pages, language, categories, editorial_note, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`,
-    [p.start, p.end, o.targetPages ?? s.schedule.targetPages, o.language ?? s.schedule.language, o.categories ?? ['policy', 'research', 'society', 'watch'], o.note ?? null, by]);
+  const p = o.start && o.end ? { start: o.start, end: o.end } : await monthlyPeriod(db, period(new Date(), 1).end);
+  const r = await db.query<{ id: string }>(`INSERT INTO newsletter_editions (period_start, period_end, target_pages, language, categories, editorial_note, created_by, cadence, mu_run_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+    [p.start, p.end, o.targetPages ?? s.schedule.targetPages, o.language ?? s.schedule.language, o.categories ?? ['policy', 'research', 'society', 'watch'], o.note ?? null, by, o.cadence ?? 'monthly', o.muRunId ?? null]);
   return r.rows[0]!.id;
 }
+
+/** "aipolicy Monthly", or "aipolicy Weekly" for an edition of the Weekly archive. */
+export const publicationName = (cadence: string | null | undefined) => (cadence === 'weekly' ? 'aipolicy Weekly' : 'aipolicy Monthly');
 
 export async function current(db: Db, id: string) {
   const ed = (await db.query<any>(`SELECT * FROM newsletter_editions WHERE id = $1`, [id])).rows[0];
@@ -42,7 +62,7 @@ export async function current(db: Db, id: string) {
   return { ed, v, content: (v?.content ?? null) as Edition | null };
 }
 
-/** Steps 1–8 of the weekly preparation. Each step records its outcome on the edition; a failure says what to do. */
+/** Steps 1–8 of the preparation with AI writing (the AI path; with AI paused a monthly edition is drafted by monthly.ts). Each step records its outcome on the edition; a failure says what to do. */
 export async function prepare(db: Db, ai: Ai | null, id: string, cfg: Config, by: string, opts: { generate?: boolean } = {}) {
   const ed = (await db.query<any>(`SELECT * FROM newsletter_editions WHERE id = $1`, [id])).rows[0];
   if (!ed) throw new Error('not found');
@@ -55,7 +75,7 @@ export async function prepare(db: Db, ai: Ai | null, id: string, cfg: Config, by
   const selection = await selectForEdition(db, ai, id);
   if (opts.generate === false) { await db.query(`UPDATE newsletter_editions SET status = 'draft' WHERE id = $1`, [id]); return { collected, selection }; }
   if (!ai) { await db.query(`UPDATE newsletter_editions SET status = 'failed', block_reason = 'No AI provider is configured: the selection is ready, but the edition was not written.' WHERE id = $1`, [id]); return { collected, selection, written: false }; }
-  if (!selection.included) { await db.query(`UPDATE newsletter_editions SET status = 'blocked', block_reason = 'No eligible development was selected for this period. Nothing is invented to fill an edition: widen the period, include records, or skip this week.' WHERE id = $1`, [id]); return { collected, selection, written: false }; }
+  if (!selection.included) { await db.query(`UPDATE newsletter_editions SET status = 'blocked', block_reason = 'No eligible development was selected for this period. Nothing is invented to fill an edition: widen the period, include records, or skip this period.' WHERE id = $1`, [id]); return { collected, selection, written: false }; }
   try {
     const r = await generateEdition(db, ai, id, by);
     const pdf = await renderPdfFor(db, id, cfg);
@@ -105,7 +125,7 @@ export async function schedule(db: Db, id: string, at: Date, segment: 'all' | 't
   await db.query(`UPDATE newsletter_editions SET status = 'scheduled', scheduled_for = $2, segment = $3, updated_at = now() WHERE id = $1`, [id, at, segment]);
 }
 
-const recipientsSql = (segment: string) => `SELECT s.id, s.email FROM subscriptions s WHERE s.status = 'confirmed' AND s.frequency = 'weekly'
+const recipientsSql = (segment: string) => `SELECT s.id, s.email FROM subscriptions s WHERE s.status = 'confirmed' AND s.frequency IN ('monthly','weekly')
   AND NOT EXISTS (SELECT 1 FROM suppressions x WHERE x.email_hash = s.email_hash)
   ${segment === 'test' ? `AND 'test' = ANY(s.segments)` : segment === 'topics' ? `AND (cardinality(s.topics) = 0 OR s.topics && (SELECT categories FROM newsletter_editions WHERE id = $1))` : ''}
   AND NOT EXISTS (SELECT 1 FROM newsletter_deliveries d WHERE d.edition_id = $1 AND d.subscription_id = s.id AND d.kind = 'subscriber' AND (d.status = 'sent' OR d.attempts >= 3)) ORDER BY s.id`;
@@ -135,8 +155,8 @@ export async function sendEdition(db: Db, mail: Mailer, cfg: Config, id: string)
     const ctx = await renderContext(db, id, site, links, cfg.publicApiUrl);
     const oneClick = `${cfg.publicApiUrl}/v1/subscriptions/unsubscribe?token=${encodeURIComponent(token)}`;
     try {
-      await mail({ to: s.email, subject: `aipolicy Weekly No. ${ctx.number}: ${c.content!.headline}`, text: renderText(c.content!, ctx), html: renderEmail(c.content!, ctx),
-        headers: { 'List-Unsubscribe': `<${oneClick}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click', 'List-Id': 'aipolicy Weekly <weekly.aipolicy.ai>' } });
+      await mail({ to: s.email, subject: `${publicationName(c.ed.cadence)} No. ${ctx.number}: ${c.content!.headline}`, text: renderText(c.content!, ctx), html: renderEmail(c.content!, ctx),
+        headers: { 'List-Unsubscribe': `<${oneClick}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click', 'List-Id': c.ed.cadence === 'weekly' ? 'aipolicy Weekly <weekly.aipolicy.ai>' : 'aipolicy Monthly <monthly.aipolicy.ai>' } });
       await db.query(`INSERT INTO newsletter_deliveries (edition_id, subscription_id, version, status) VALUES ($1,$2,$3,'sent') ON CONFLICT (edition_id, subscription_id, kind) DO UPDATE SET status = 'sent', error = NULL, attempts = newsletter_deliveries.attempts + 1, at = now()`, [id, s.id, c.ed.current_version]);
       await db.query(`UPDATE subscriptions SET last_sent_at = now() WHERE id = $1`, [s.id]);
       sent++;
@@ -174,7 +194,7 @@ export async function testSend(db: Db, mail: Mailer, cfg: Config, id: string, st
   const out = [];
   for (const s of staff) {
     try {
-      await mail({ to: s.email, subject: `[Test] aipolicy Weekly No. ${ctx.number}: ${c.content!.headline}`, text: renderText(c.content!, ctx), html: renderEmail(c.content!, ctx) });
+      await mail({ to: s.email, subject: `[Test] ${publicationName(c.ed.cadence)} No. ${ctx.number}: ${c.content!.headline}`, text: renderText(c.content!, ctx), html: renderEmail(c.content!, ctx) });
       await db.query(`INSERT INTO newsletter_test_sends (edition_id, version, to_staff, sent_by, ok) VALUES ($1,$2,$3,$4,true)`, [id, c.ed.current_version, s.name, by]);
       out.push({ to: s.name, ok: true });
     } catch (e) {
@@ -209,13 +229,25 @@ export async function mailEvent(db: Db, cfg: Config, kind: 'bounce' | 'complaint
   await db.query(`INSERT INTO newsletter_events (email_hash, kind, detail) VALUES ($1,$2,$3)`, [h, kind === 'bounce' ? 'bounced' : 'complained', (detail ?? (permanent ? 'permanent' : 'temporary')).slice(0, 200)]);
 }
 
+/**
+ * Tell the admins (and the person who started the monthly update behind an automatic draft) that a draft is ready.
+ * In the admin panel the draft is always shown (newsletter centre, review list). E-mail only when an e-mail service is
+ * configured (SMTP_URL); otherwise one log line. Returns how many e-mails were sent.
+ */
 export async function notifyAdmins(db: Db, mail: Mailer, cfg: Config, id: string) {
   const c = await current(db, id);
   if (!c) return 0;
-  const admins = (await db.query<{ email: string }>(`SELECT email FROM staff_users WHERE role = 'admin' AND active`)).rows;
+  if (!cfg.mail?.smtpUrl && c.ed.cadence !== 'weekly') {
+    log('info', 'newsletter draft ready; e-mail notice not sent: no e-mail service configured (SMTP_URL)', { component: 'newsletter', edition: id, status: c.ed.status });
+    return 0;
+  }
+  const to = new Set((await db.query<{ email: string }>(`SELECT email FROM staff_users WHERE role IN ('super_admin','admin') AND active`)).rows.map((r) => r.email));
+  if (c.ed.mu_run_id) for (const r of (await db.query<{ email: string }>(`SELECT s.email FROM mu_runs r JOIN staff_users s ON s.id = r.requested_by_id WHERE r.id = $1 AND s.active`, [c.ed.mu_run_id])).rows) to.add(r.email);
   const link = `${cfg.publicApiUrl}/admin/#/newsletter/${id}`;
+  const name = publicationName(c.ed.cadence);
   const failed = (c.v?.checks?.items ?? []).filter((x: any) => !x.ok && x.severity !== 'info');
-  for (const a of admins) await mail({ to: a.email, subject: `aipolicy Weekly draft ready for review (${c.ed.status.replace(/_/g, ' ')})`,
-    text: `The aipolicy Weekly draft for ${String(c.ed.period_start).slice(0, 10)} to ${String(c.ed.period_end).slice(0, 10)} is ${c.ed.status.replace(/_/g, ' ')}.\n\n${c.ed.block_reason ? `Blocked: ${c.ed.block_reason}\n\n` : ''}${failed.length ? `Checks to look at:\n- ${failed.map((x: any) => `${x.label}${x.detail ? `: ${x.detail}` : ''}`).join('\n- ')}\n\n` : 'All checks passed.\n\n'}Nothing is sent without your approval: ${link}` });
-  return admins.length;
+  const from = c.ed.mu_run_id ? `It was drafted automatically after monthly update #${c.ed.mu_run_id} (${cfg.publicApiUrl}/admin/#/monthly-update/${c.ed.mu_run_id}).\n\n` : '';
+  for (const a of to) await mail({ to: a, subject: `${name} draft ready for review (${c.ed.status.replace(/_/g, ' ')})`,
+    text: `The ${name} draft for ${String(c.ed.period_start instanceof Date ? ymd(c.ed.period_start) : c.ed.period_start).slice(0, 10)} to ${String(c.ed.period_end instanceof Date ? ymd(c.ed.period_end) : c.ed.period_end).slice(0, 10)} is ${c.ed.status.replace(/_/g, ' ')}.\n\n${from}${c.ed.block_reason ? `Blocked: ${c.ed.block_reason}\n\n` : ''}${failed.length ? `Checks to look at:\n- ${failed.map((x: any) => `${x.label}${x.detail ? `: ${x.detail}` : ''}`).join('\n- ')}\n\n` : 'All checks passed.\n\n'}Nothing is sent without your approval: ${link}` });
+  return to.size;
 }

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Pager, Search, Icon, useDebounced, fmtDate, fmtDateTime, toast, errText, saveBlob } from '../ui.jsx';
 
 import { ED_STATUS as ISSUE } from './weekly/common.jsx';
-/** This week's issue, the totals and growth week by week. */
+/** The latest aipolicy Monthly edition, the totals and growth week by week. */
 function Overview() {
   const { data } = useLoad('/subscribers/overview');
   if (!data) return null;
@@ -10,12 +10,12 @@ function Overview() {
   const max = Math.max(1, ...data.weeks.map((w) => Math.max(w.joined, w.left)));
   return <div class="stack" style="margin-bottom:18px">
     <div class="card card__pad nl-next">
-      <div><p class="nr-kicker">Latest aipolicy Weekly edition</p>
+      <div><p class="nr-kicker">Latest aipolicy Monthly edition</p>
         {l ? <><p style="margin:2px 0 6px; font-size:18px; font-weight:700">{l.title || 'Not written yet'}</p>
-          <p style="margin:0" class="muted">Week of {fmtDate(l.week_start)} to {fmtDate(l.week_end)} · <span class={`pill pill--${ISSUE[l.status]?.[0]}`}>{ISSUE[l.status]?.[1]}</span>
+          <p style="margin:0" class="muted">Period {fmtDate(l.week_start)} to {fmtDate(l.week_end)} · <span class={`pill pill--${ISSUE[l.status]?.[0]}`}>{ISSUE[l.status]?.[1]}</span>
             {l.status === 'scheduled' && l.send_after ? ` · goes out ${fmtDateTime(l.send_after)}` : ''}{l.status === 'distributed' ? ` · ${l.recipients} recipients, ${fmtDateTime(l.sent_at)}` : ''}</p></>
-          : <p class="muted" style="margin:4px 0 0">No edition yet. The first one is prepared automatically on the configured weekday.</p>}
-        <p class="muted" style="margin:10px 0 0; font-size:13px">Each week the draft is prepared automatically, admins are e-mailed, and it is sent only after an admin approves the exact version. Nothing is sent without that approval.</p></div>
+          : <p class="muted" style="margin:4px 0 0">No edition yet. The first one is drafted automatically when a monthly update finishes.</p>}
+        <p class="muted" style="margin:10px 0 0; font-size:13px">Monthly: after each monthly update a draft is put together automatically and admins are told; it is sent only after an admin approves the exact version. Nothing is sent without that approval.</p></div>
       {l && <a class="btn btn--primary" href={`#/newsletter/${l.id}`}>Open the edition<Icon name="go" size={16} /></a>}
     </div>
     <div class="grid grid--4">
@@ -67,7 +67,7 @@ export default function Newsletter({ me }) {
 
   return (
     <div>
-      <PageHeader back={{ href: '#/newsletter', label: 'Newsletter centre' }} title="Subscribers" sub="Everyone who signed up for aipolicy Weekly on the website or in the app. Only people who confirmed through the link we e-mailed them receive it."
+      <PageHeader back={{ href: '#/newsletter', label: 'Newsletter centre' }} title="Subscribers" sub="Everyone who signed up for aipolicy Monthly (or for aipolicy Weekly before it) on the website or in the app. Only people who confirmed through the link we e-mailed them receive it."
         actions={<Button variant="primary" loading={busy} onClick={download}><Icon name="download" size={16} />Download confirmed list</Button>} />
       <Overview />
       <div class="toolbar">

@@ -103,6 +103,10 @@ fi
 val() { grep -m1 "^$1=" "$ENV_FILE" | cut -d= -f2- | sed -e "s/^'//" -e "s/'$//"; }
 API_DOMAIN=$(val API_DOMAIN); ADMIN_DOMAIN=$(val ADMIN_DOMAIN); SITE=$(val PUBLIC_SITE_URL); SITE=${SITE#https://}
 OPENAI_API_KEY=$(val OPENAI_API_KEY); SMTP_URL=$(val SMTP_URL)
+# IndexNow (owner decision D6, docs/SEO-ARCHITECTURE.md §2.8): the key is public by design (the website serves it as
+# https://aipolicy.ai/<key>.txt, site/public/). Added to settings that do not have it yet; empty it to switch IndexNow off.
+INDEXNOW_KEY_DEFAULT=1ddb49e274619b4f24c1dd7a4f2979e2
+if ! grep -q '^INDEXNOW_KEY=' "$ENV_FILE"; then printf 'INDEXNOW_KEY=%s\n' "$INDEXNOW_KEY_DEFAULT" >> "$ENV_FILE"; ok "IndexNow key added to deploy/.env"; fi
 
 say "3/6  HTTPS and firewall"
 {
@@ -125,12 +129,31 @@ say "3/6  HTTPS and firewall"
   echo "  }"
   echo "  reverse_proxy api:8787"
   echo "}"
+  # Search engines (docs/SEO-ARCHITECTURE.md §2.5, WP-3): no answer of the API or the admin panel is ever a search
+  # result (X-Robots-Tag: noindex). The API host stays crawlable, because the website's pages load their data from it
+  # in the browser and a search engine that renders a page must be able to fetch that data; the noindex header keeps the
+  # JSON itself out of the index. Exception: news photos, which illustrate indexed articles (og:image) and must be
+  # indexable. The admin host is closed to every crawler. The website's sitemaps are on aipolicy.ai (the News sitemap
+  # through a Netlify proxy). The website build reads /v1/seo/* directly: robots.txt and the header do not affect it.
+  echo "(aipolicy_noindex) {"
+  echo "  @noindex not path /v1/news/images/*"
+  echo "  header @noindex {"
+  echo "    X-Robots-Tag \"noindex, nofollow\""
+  echo "    defer"
+  echo "  }"
+  echo "  header /robots.txt Content-Type \"text/plain; charset=utf-8\""
+  echo "}"
   echo "$API_DOMAIN {"
-  echo "  encode gzip"
+  echo "  encode zstd gzip"
+  echo "  import aipolicy_noindex"
+  printf '%s\n' '  respond /robots.txt `User-agent: *' 'Disallow: /admin/' 'Disallow: /v1/account/' 'Disallow: /v1/seo/' 'Disallow: /v1/reports' 'Disallow: /v2/' 'Allow: /' '` 200'
   echo "  import aipolicy_api"
   echo "}"
   if [ -n "${ADMIN_DOMAIN:-}" ]; then
     echo "$ADMIN_DOMAIN {"
+    echo "  encode zstd gzip"
+    echo "  import aipolicy_noindex"
+    printf '%s\n' '  respond /robots.txt `User-agent: *' 'Disallow: /' '` 200'
     echo "  redir / /admin/ 302"
     echo "  import aipolicy_api"
     echo "}"

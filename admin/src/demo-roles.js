@@ -337,7 +337,7 @@ export const MATRIX = {
       "id": "editor",
       "label": "Editor",
       "brief": "Editor",
-      "help": "Law & Standards (Intelligence Hub), AI Policy News, aipolicy Weekly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries."
+      "help": "Law & Standards (Intelligence Hub), AI Policy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries."
     },
     {
       "id": "researcher",
@@ -355,7 +355,7 @@ export const MATRIX = {
       "id": "reviewer",
       "label": "Read-only reviewer",
       "brief": "Read-only reviewer",
-      "help": "Reads published and queued work in Law & Standards, the Incident Map, News, Weekly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries."
+      "help": "Reads published and queued work in Law & Standards, the Incident Map, News, aipolicy Monthly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries."
     }
   ],
   "capabilities": [
@@ -472,22 +472,22 @@ export const MATRIX = {
     {
       "id": "newsletter:view",
       "area": "newsletter",
-      "label": "aipolicy Weekly editions: view"
+      "label": "aipolicy Monthly editions: view"
     },
     {
       "id": "newsletter:edit",
       "area": "newsletter",
-      "label": "aipolicy Weekly editions: change"
+      "label": "aipolicy Monthly editions: change"
     },
     {
       "id": "subscribers:view",
       "area": "subscribers",
-      "label": "Weekly subscribers (e-mail addresses): view"
+      "label": "aipolicy Monthly subscribers (e-mail addresses): view"
     },
     {
       "id": "subscribers:edit",
       "area": "subscribers",
-      "label": "Weekly subscribers (e-mail addresses): change"
+      "label": "aipolicy Monthly subscribers (e-mail addresses): change"
     },
     {
       "id": "datasets:view",

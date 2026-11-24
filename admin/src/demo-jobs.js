@@ -5,7 +5,7 @@
 
 const ago = (min) => new Date(Date.now() - min * 60_000).toISOString();
 const ahead = (min) => new Date(Date.now() + min * 60_000).toISOString();
-const DATASET = { 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', news: 'AI Policy News', weekly: 'aipolicy Weekly' };
+const DATASET = { 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', news: 'AI Policy News', weekly: 'aipolicy Monthly' };
 const CODE_NOTE = 'This schedule is defined in the code (api/src/worker.ts) and changes only with a release. It can be paused here.';
 const QUEUE_NOTE = 'Jobs of this type are added to the queue by other jobs or by hand; there is no schedule of its own.';
 
@@ -26,7 +26,7 @@ const JOBS = [
     [run('algo_runs', { run_id: 41, at: ago(60 * 24 * 17), dur: 1260, status: 'partial', p: 9100, c: 37, u: 112, r: 4, e: 1, period: '2026-10', by: 'scheduler', error: 'Sample: one source answered HTTP 503' })]],
   ['worker', 'incidents-monthly', 'Bias Registry: AI Incident Map monthly check', 'incident-map', 'reports', 'Every minute (queues the check once on the monthly day and hour; no AI; never publishes)', 'setting', 60 * 24 * 12, 'A',
     [run('im_runs', { at: ago(60 * 24 * 17), dur: 840, p: 410, c: 6, u: 120, period: '2026-10', by: 'scheduler' })]],
-  ['worker', 'weekly', 'aipolicy Weekly: prepare, and send approved editions', 'weekly', 'newsletter', 'Every minute (the preparation runs on the configured weekday and time)', 'setting', 60 * 24 * 4, 'B',
+  ['worker', 'weekly', 'aipolicy Monthly: draft after each monthly update, and send approved editions', 'weekly', 'newsletter', 'Every minute (a draft after each finished monthly update; sending only after approval)', 'setting', 60 * 24 * 4, 'B',
     [run('newsletter_editions', { at: ago(60 * 24 * 3), status: 'waiting', by: 'schedule', period: '2026-11-09' })]],
   ['worker', 'sources-sync', 'Source registry: keep the central list of sources in step', null, 'sources', 'Every hour (no network, no AI)', 'code', 37, 'A',
     [run('job_runs', { at: ago(23), dur: null, status: 'failed', e: 1, error: 'Sample: connection to the database was reset' })]],
@@ -47,7 +47,7 @@ const dead = [{ id: 9001, type: 'crawl_source', dataset: 'law-and-standards', id
   attempts: 3, max_attempts: 3, error: 'Sample: HTTP 403 from the source (access refused)', last_error_class: 'http_4xx', dead_at: ago(300), requested_by: 'scheduler' }];
 const limits = [{ key: 'host:example.org', max_running: 2, configured: true, note: 'Sample limit', running: 0, queued: 1, dead: 0, updated_by: 'Valon Hasanaj', updated_at: ago(600) }];
 let monthly = { kind: 'monthly', enabled: true, day: 1, hour: 0, note: 'One schedule for the three monthly database updates (Law & Standards, Algorithm Register, Incident Map).' };
-let weekly = { kind: 'weekly', weekday: 1, prepareAt: '05:00', note: 'The aipolicy Weekly preparation day and time (UTC). Sending follows the approval of each edition.' };
+let weekly = { kind: 'newsletter', cadence: 'monthly', afterMonthlyUpdate: true, monthDay: null, prepareAt: '05:00', note: 'aipolicy Monthly: a draft after each monthly update (and, if set, on a day of the month at this time, UTC). Sending follows the approval of each edition.' };
 
 const shape = (j, canControl) => {
   const last = j.runs[0] ?? null;

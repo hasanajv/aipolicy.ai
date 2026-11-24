@@ -102,7 +102,7 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
     al: 'Algorithm Register', gov: 'AI Governance Implementation Observatory', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', hub: 'Intelligence Hub documents', news: 'AI Policy News',
-    weekly: 'aipolicy Weekly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations' };
+    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations' };
   return [
     // the API itself, datasets, dictionaries, snapshots
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
@@ -243,7 +243,7 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/news/feed.xml', tag: T.news, summary: 'RSS feed of published articles.', query: [q('category', 'Category.')], produces: 'application/rss+xml' },
     { method: 'get', path: '/v1/news/images/{sha}/{file}', tag: T.news, summary: 'An approved article image (AVIF, WebP or JPEG).', produces: 'image/*' },
     { method: 'get', path: '/v1/news/{id}', tag: T.news, summary: 'One published article by id.' },
-    { method: 'get', path: '/v1/newsletter/editions', tag: T.weekly, summary: 'Published editions of aipolicy Weekly.' },
+    { method: 'get', path: '/v1/newsletter/editions', tag: T.weekly, summary: 'Published editions of aipolicy Monthly (and of aipolicy Weekly before it).' },
     { method: 'get', path: '/v1/newsletter/editions/{file}', tag: T.weekly, summary: 'One published edition (web edition).', produces: 'text/html' },
     // M7.5 corrections and organisation responses (the request form itself is a site form: NOT_DESCRIBED)
     { method: 'get', path: '/v1/corrections/meta', tag: T.corr, summary: 'What can be asked (correction, organisation response), about which datasets, the limits and the personal-data rules, and the wording status.' },

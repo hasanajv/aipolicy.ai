@@ -30,10 +30,10 @@ export const ROLE_INFO: Record<Role, { label: string; brief: string; help: strin
   super_admin: { label: 'Super Administrator', brief: 'Super Administrator', help: 'Everything an Administrator can do, plus the system owner’s tools: assigning roles, write-only secrets, restricted settings, other Super Administrators’ accounts, every staff session, anchoring the activity log.' },
   admin: { label: 'Administrator', brief: 'Administrator', help: 'Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings).' },
   analyst: { label: 'Research Analyst', brief: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab, research outputs and research data, the independence register, sources and datasets, general enquiries.' },
-  editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), AI Policy News, aipolicy Weekly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
+  editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), AI Policy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
   researcher: { label: 'Researcher', brief: 'Researcher', help: 'Research Lab studies and their data, research outputs, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory.' },
   advisor: { label: 'Advisor', brief: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
-  reviewer: { label: 'Read-only reviewer', brief: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, Weekly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries.' },
+  reviewer: { label: 'Read-only reviewer', brief: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, aipolicy Monthly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries.' },
 };
 
 /** Areas of the admin panel. Each has a `view` and an `edit` capability (`<area>:view`, `<area>:edit`). */
@@ -44,7 +44,7 @@ export type Area = (typeof AREA_KEYS)[number];
 export const AREA_LABEL: Record<Area, string> = {
   dashboard: 'Home and the review list', audience: 'Audience', reports: 'Bias Registry cases (decrypted text, messages, coding)', incidents: 'AI Incident Map',
   experiments: 'Research Lab and research outputs', research: 'Registry research exports (k-anonymous)', firewall: 'Independence register (firewall)', hub: 'Law & Standards, Algorithm Register (Intelligence Hub)',
-  news: 'AI Policy News', advisory: 'Advisory engagements', enquiries: 'Contact enquiries', newsletter: 'aipolicy Weekly editions', subscribers: 'Weekly subscribers (e-mail addresses)',
+  news: 'AI Policy News', advisory: 'Advisory engagements', enquiries: 'Contact enquiries', newsletter: 'aipolicy Monthly editions', subscribers: 'aipolicy Monthly subscribers (e-mail addresses)',
   datasets: 'Dataset metadata and data quality', observatories: 'Observatories (Enforcement & Litigation, …)', sources: 'Source registry, entities, evidence',
   coverage: 'Coverage matrix and population report (M4.11)',
   team: 'Team (accounts, resets, sessions)', automation: 'AI & automation settings', jobs: 'Automation control centre (jobs)', health: 'System health and alerts (M6.8)', activity: 'Activity log (read, verify the chain)',

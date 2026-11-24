@@ -1,4 +1,6 @@
-// Admin: AIPolicy Weekly newsletter centre, mounted at /admin/api/newsletter (area "newsletter").
+// Admin: aipolicy Monthly newsletter centre (formerly the Weekly), mounted at /admin/api/newsletter (area "newsletter").
+// Monthly (migration 245): the automatic draft after each monthly update run, with the run it came from; "Draft again"
+// (request 'regenerate') builds the draft again from what is published now.
 // Approval, scheduling, sending, test sends, record approvals and money settings are admin-only. Long steps
 // (preparing, rewriting a section) are recorded as requests and run by the worker within a minute.
 import { Hono } from 'hono';
@@ -8,7 +10,7 @@ import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
 import { createEdition, current, approve, schedule, testSend, deliverability, renderPdfFor, approvalHolds } from '../weekly/editions.js';
-import { editionSchema, saveVersion, textOf, SECTION_IDS } from '../weekly/generate.js';
+import { contentSchema, saveVersion, textOf, SECTION_IDS } from '../weekly/generate.js';
 import { renderContext, renderEmail, renderWeb, renderText } from '../weekly/render.js';
 import { weeklySettings, setWeeklySetting, WEEKLY_DEFAULTS, type WeeklySettings } from '../weekly/settings.js';
 import { noMailService, NO_MAIL_MESSAGE } from '../weekly/run.js';
@@ -27,7 +29,7 @@ export function weeklyAdmin(deps: Deps) {
   const admin = (c: any) => c.get('staff').role === 'admin';
   const site = cfg.publicSiteUrl.replace(/\/$/, '');
   const one = async <T = any>(sql: string, p: unknown[] = []) => (await db.query<T>(sql, p)).rows[0]!;
-  const edOut = (e: any) => ({ ...e, pdf: undefined, has_pdf: !!e.pdf, period_start: day(e.period_start), period_end: day(e.period_end), created_at: iso(e.created_at), updated_at: iso(e.updated_at),
+  const edOut = (e: any) => ({ ...e, pdf: undefined, has_pdf: !!e.pdf, mu_run_id: e.mu_run_id == null ? null : Number(e.mu_run_id), run_link: e.mu_run_id == null ? null : `#/monthly-update/${Number(e.mu_run_id)}`, period_start: day(e.period_start), period_end: day(e.period_end), created_at: iso(e.created_at), updated_at: iso(e.updated_at),
     approved_at: iso(e.approved_at), scheduled_for: iso(e.scheduled_for), distributed_at: iso(e.distributed_at), requested_at: iso(e.requested_at) });
 
   // ---------------------------------------------------------------- 8.1 dashboard
@@ -42,10 +44,13 @@ export function weeklyAdmin(deps: Deps) {
     const open = (await db.query<any>(`SELECT * FROM newsletter_editions WHERE status NOT IN ('distributed','archived') ORDER BY created_at DESC LIMIT 1`)).rows[0];
     const cand = open ? await one(`SELECT count(*)::int AS total, count(*) FILTER (WHERE eligible)::int AS eligible, count(*) FILTER (WHERE NOT eligible)::int AS excluded, count(*) FILTER (WHERE included)::int AS included,
         count(*) FILTER (WHERE classification = 'public_with_approval' AND approved_by IS NULL)::int AS pending_records FROM newsletter_candidates WHERE edition_id = $1`, [open.id]) : null;
-    const history = (await db.query<any>(`SELECT id, number, status, period_start, period_end, distributed_at, recipients, failures, pages, created_at, (SELECT content->>'headline' FROM newsletter_versions v WHERE v.edition_id = e.id AND v.version = e.current_version) AS headline
+    const history = (await db.query<any>(`SELECT id, number, status, cadence, mu_run_id, period_start, period_end, distributed_at, recipients, failures, pages, created_at, (SELECT content->>'headline' FROM newsletter_versions v WHERE v.edition_id = e.id AND v.version = e.current_version) AS headline
       FROM newsletter_editions e ORDER BY created_at DESC LIMIT 30`)).rows.map(edOut);
     const s = await weeklySettings(db);
-    return c.json({ subscribers: { ...subs, ...ev, suppressed }, last: last ? edOut(last) : null, next: next ? edOut(next) : null, current: open ? { ...edOut(open), candidates: cand } : null, history, schedule: s.schedule });
+    // The latest monthly update runs the newsletter handled (or has still to handle), newest first.
+    const autoDrafts = (await db.query<any>(`SELECT r.id::int AS run_id, r.status AS run_status, r.finished_at, a.outcome, a.note, a.edition_id, a.at FROM mu_runs r LEFT JOIN newsletter_auto_drafts a ON a.run_id = r.id
+        WHERE r.status IN ('completed','partial') ORDER BY r.finished_at DESC NULLS LAST LIMIT 5`)).rows.map((r) => ({ ...r, finished_at: iso(r.finished_at), at: iso(r.at), run_link: `#/monthly-update/${r.run_id}`, pending: !r.outcome }));
+    return c.json({ publication: 'aipolicy Monthly', cadence: 'monthly', subscribers: { ...subs, ...ev, suppressed }, last: last ? edOut(last) : null, next: next ? edOut(next) : null, current: open ? { ...edOut(open), candidates: cand } : null, history, schedule: s.schedule, autoDrafts });
   });
 
   // ---------------------------------------------------------------- 8.2 editions
@@ -73,7 +78,8 @@ export function weeklyAdmin(deps: Deps) {
     const deliveries = await one(`SELECT count(*) FILTER (WHERE status = 'sent')::int AS sent, count(*) FILTER (WHERE status = 'failed')::int AS failed FROM newsletter_deliveries WHERE edition_id = $1 AND kind = 'subscriber'`, [id]);
     const tests = (await db.query<any>(`SELECT version, to_staff, sent_by, ok, error, at FROM newsletter_test_sends WHERE edition_id = $1 ORDER BY at DESC LIMIT 20`, [id])).rows.map((t) => ({ ...t, at: iso(t.at) }));
     const staff = admin(c) ? (await db.query<any>(`SELECT id, name, role FROM staff_users WHERE active ORDER BY name`)).rows : [];
-    return c.json({ edition: edOut(x.ed), content: x.content, version: x.v ? { version: x.v.version, source: x.v.source, words: x.v.words, checks: x.v.checks, gen: x.v.gen, hash: x.v.content_hash } : null,
+    const run = x.ed.mu_run_id ? (await db.query<any>(`SELECT id::int AS id, status, requested_by, finished_at FROM mu_runs WHERE id = $1`, [x.ed.mu_run_id])).rows[0] ?? null : null;
+    return c.json({ edition: edOut(x.ed), monthlyUpdate: run ? { ...run, finished_at: iso(run.finished_at), link: `#/monthly-update/${run.id}` } : null, content: x.content, version: x.v ? { version: x.v.version, source: x.v.source, words: x.v.words, checks: x.v.checks, gen: x.v.gen, hash: x.v.content_hash } : null,
       approvalHolds: await approvalHolds(db, id), versions, candidates, costs: { runs, totalUsd: runs.some((r) => r.cost_usd != null) ? runs.reduce((a, r) => a + (r.cost_usd ?? 0), 0) : null }, deliveries, tests, staff, sections: SECTION_IDS, classes: CLASSES });
   });
   app.put('/editions/:id/settings', async (c) => {
@@ -90,11 +96,13 @@ export function weeklyAdmin(deps: Deps) {
     await audit(deps, c.get('staff'), 'changed newsletter edition settings', x.ed.id, { fields: Object.keys(d) });
     return c.json({ ok: true, note: 'Run the selection again for the change to apply.' });
   });
-  app.post('/editions/:id/:what{prepare|select|section}', async (c) => {
+  app.post('/editions/:id/:what{prepare|select|section|regenerate}', async (c) => {
     const x = await load(c.req.param('id'));
     if (!x) return c.json({ error: 'not_found' }, 404);
     if (['sending', 'distributed', 'archived'].includes(x.ed.status)) return c.json({ error: 'wrong_status' }, 409);
     const what = c.req.param('what');
+    if (what === 'regenerate' && x.ed.cadence !== 'monthly') return c.json({ error: 'not_monthly', message: 'Only a monthly edition is drafted from the template.' }, 409);
+    if (what === 'regenerate' && ['approved', 'scheduled'].includes(x.ed.status)) return c.json({ error: 'wrong_status', message: 'The edition is approved. Drafting it again would remove the approval: withdraw the schedule first, or edit it.' }, 409);
     let arg: any = null;
     if (what === 'section') {
       const b = z.object({ section: z.enum(SECTION_IDS), instruction: z.string().trim().min(5).max(500) }).strict().safeParse(await readJson(c));
@@ -103,7 +111,7 @@ export function weeklyAdmin(deps: Deps) {
       arg = b.data;
     }
     await db.query(`UPDATE newsletter_editions SET request = $2, request_arg = $3::jsonb, request_by = $4, requested_at = now(), last_error = NULL WHERE id = $1`, [x.ed.id, what, arg ? JSON.stringify(arg) : null, by(c)]);
-    await audit(deps, c.get('staff'), `asked for a newsletter ${what === 'prepare' ? 'preparation' : what === 'select' ? 'selection' : 'section rewrite'}`, x.ed.id, arg);
+    await audit(deps, c.get('staff'), `asked for a newsletter ${what === 'prepare' ? 'preparation' : what === 'select' ? 'selection' : what === 'regenerate' ? 'new draft' : 'section rewrite'}`, x.ed.id, arg);
     return c.json({ queued: true, message: 'The worker picks this up within a minute.' });
   });
   // Candidates: an editor includes or excludes; an admin approves a "public with approval" record. Nothing here can
@@ -136,7 +144,7 @@ export function weeklyAdmin(deps: Deps) {
     const x = await load(c.req.param('id'));
     if (!x) return c.json({ error: 'not_found' }, 404);
     if (['sending', 'distributed', 'archived'].includes(x.ed.status)) return c.json({ error: 'wrong_status' }, 409);
-    const b = z.object({ content: editionSchema, note: z.string().trim().max(300).optional() }).strict().safeParse(await readJson(c));
+    const b = z.object({ content: contentSchema, note: z.string().trim().max(300).optional() }).strict().safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid', issues: b.error.issues.slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
     const r = await saveVersion(db, x.ed.id, b.data.content, 'editor', by(c), b.data.note ?? 'Edited');
     await renderPdfFor(db, x.ed.id, cfg).catch(() => null);
@@ -172,7 +180,7 @@ export function weeklyAdmin(deps: Deps) {
     if (!x?.content) return c.json({ error: 'not_found' }, 404);
     if (!x.ed.pdf || x.ed.pdf_version !== x.ed.current_version) { const r = await renderPdfFor(db, x.ed.id, cfg); if (!r) return c.json({ error: 'pdf_unavailable', message: 'No browser is available to render the PDF (set PDF_CHROMIUM_PATH or install Playwright).' }, 503); }
     const pdf = (await db.query<{ pdf: Uint8Array; pages: number }>(`SELECT pdf, pages FROM newsletter_editions WHERE id = $1`, [x.ed.id])).rows[0]!;
-    return c.body(Buffer.from(pdf.pdf), 200, { 'Content-Type': 'application/pdf', 'Content-Disposition': `inline; filename="aipolicy-weekly-draft.pdf"`, 'X-Pages': String(pdf.pages), 'Access-Control-Expose-Headers': 'X-Pages' });
+    return c.body(Buffer.from(pdf.pdf), 200, { 'Content-Type': 'application/pdf', 'Content-Disposition': `inline; filename="aipolicy-${x.ed.cadence === 'weekly' ? 'weekly' : 'monthly'}-draft.pdf"`, 'X-Pages': String(pdf.pages), 'Access-Control-Expose-Headers': 'X-Pages' });
   });
 
   // ---------------------------------------------------------------- 8.7 approval and distribution (admins)
@@ -215,7 +223,7 @@ export function weeklyAdmin(deps: Deps) {
   });
 
   // Research outputs moved to the Research area on 23 Nov 2026 (M7.3): /admin/api/research-outputs (admin/research-outputs.ts).
-  // The Weekly still draws on the outputs classified for it (weekly/collect.ts).
+  // The newsletter still draws on the outputs classified for it (weekly/collect.ts).
 
   // ---------------------------------------------------------------- subscribers: groups; deliverability
   app.put('/subscribers/:id/segments', async (c) => {
@@ -232,7 +240,7 @@ export function weeklyAdmin(deps: Deps) {
   app.get('/settings', async (c) => c.json({ settings: await weeklySettings(db), defaults: WEEKLY_DEFAULTS }));
   const sch: { [K in keyof WeeklySettings]: z.ZodType<WeeklySettings[K]> } = {
     weights: z.object({ global: z.number().min(0).max(100), policy: z.number().min(0).max(100), research: z.number().min(0).max(100), society: z.number().min(0).max(100), novelty: z.number().min(0).max(100), international: z.number().min(0).max(100), evidence: z.number().min(0).max(100) }),
-    schedule: z.object({ weekday: z.number().int().min(0).max(6), prepareAt: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), sendAt: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), windowDays: z.number().int().min(3).max(31), targetPages: z.number().int().min(2).max(6), language: z.string().regex(/^[a-z]{2}$/), notify: z.boolean() }),
+    schedule: z.object({ cadence: z.literal('monthly').default('monthly'), afterMonthlyUpdate: z.boolean(), monthDay: z.number().int().min(1).max(28).nullable(), prepareAt: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), sendAt: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), targetPages: z.number().int().min(2).max(6), language: z.string().regex(/^[a-z]{2}$/), notify: z.boolean() }),
     models: z.object({ select: z.string().max(80).nullable(), write: z.string().max(80).nullable(), complex: z.string().max(80).nullable(), maxCalls: z.number().int().min(1).max(30), maxOutputTokens: z.number().int().min(2000).max(64000), fallback: z.boolean() }),
     budget: z.object({ perEditionUsd: z.number().min(0).max(1000).nullable(), monthlyUsd: z.number().min(0).max(10000).nullable() }),
   };
@@ -243,7 +251,7 @@ export function weeklyAdmin(deps: Deps) {
     const b = sch[k].safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid', issues: b.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
     await setWeeklySetting(db, k, b.data as any, by(c));
-    await audit(deps, c.get('staff'), 'changed aipolicy Weekly settings', k, b.data);
+    await audit(deps, c.get('staff'), 'changed aipolicy Monthly settings', k, b.data);
     return c.json({ ok: true });
   });
   app.get('/prompts/:name', async (c) => {

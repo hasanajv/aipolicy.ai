@@ -30,7 +30,7 @@ import { interfaceStates, withInterfaces } from '../experiments/interface-store.
 import { EXPORT_FILES, dataFiles, packageFiles, replicationZip, sha256Hex, type PackageInput } from '../experiments/research-export.js';
 
 /** Recruitment links: each gets its own code, so you can see which channel brought respondents. */
-const SOURCES: [string, string][] = [['newsletter', 'Weekly Newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']];
+const SOURCES: [string, string][] = [['newsletter', 'aipolicy Monthly (newsletter)'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']];
 
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'experiment';

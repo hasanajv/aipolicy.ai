@@ -53,7 +53,7 @@ export type ScopeId = keyof typeof SCOPES;
 const TYPE_CAP: Record<string, Capability> = { record: 'hub:view', institution: 'hub:view', country: 'hub:view', algorithm: 'hub:view', incident: 'incidents:view',
   news: 'news:view', newsletter: 'newsletter:view', research: 'experiments:view', ...Object.fromEntries(OBSERVATORY_DEFS.map((d) => [d.dataset, `${d.area}:view` as Capability])) };
 const TYPE_LABEL: Record<string, string> = { record: 'Law & Standards record', institution: 'Institution', country: 'Country', algorithm: 'Algorithm Register entry', incident: 'Incident Map case',
-  news: 'News article', newsletter: 'Weekly edition', research: 'Research output', ...Object.fromEntries(OBSERVATORY_DEFS.map((d) => [d.dataset, d.label])) };
+  news: 'News article', newsletter: 'Newsletter edition', research: 'Research output', ...Object.fromEntries(OBSERVATORY_DEFS.map((d) => [d.dataset, d.label])) };
 const SLUG = new Map(OBSERVATORY_DEFS.map((d) => [d.dataset, d.slug]));
 /** Where the admin opens a published document. */
 const adminLink = (t: string, id: string) => ({ record: `#/hub/records/${id}`, institution: '#/hub/directory', country: `#/hub/countries?c=${id}`, algorithm: '#/hub/register',

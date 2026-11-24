@@ -47,8 +47,8 @@ export function subscriptionRoutes(deps: Deps) {
       try {
         await mail({
           to: email,
-          subject: 'Confirm your aipolicy Weekly Newsletter subscription',
-          text: `Please confirm your subscription to the aipolicy Weekly Newsletter (every Monday):\n${base}/newsletter/confirm/?token=${confirm}\n\nIf you did not ask for this, ignore this e-mail and nothing will happen.`,
+          subject: 'Confirm your aipolicy Monthly subscription',
+          text: `Please confirm your subscription to aipolicy Monthly, the monthly newsletter of aipolicy:\n${base}/newsletter/confirm/?token=${confirm}\n\nIf you did not ask for this, ignore this e-mail and nothing will happen.`,
         });
       } catch (e) {
         // A mail outage must not turn into a different answer for this address (or a 500), and the provider's error

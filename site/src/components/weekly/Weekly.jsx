@@ -1,4 +1,4 @@
-// AIPolicy Weekly on the website: the archive (GET /v1/newsletter/editions), one edition (GET /v1/newsletter/editions/:n)
+// aipolicy Monthly (and the aipolicy Weekly editions before it) on the website: the archive (GET /v1/newsletter/editions), one edition (GET /v1/newsletter/editions/:n)
 // and the e-mail preferences page (GET/POST /v1/newsletter/preferences?token=). Only editions already sent to
 // subscribers are public; drafts and approved-but-unsent editions are never served.
 import { useEffect, useState } from 'preact/hooks';
@@ -30,7 +30,7 @@ export function WeeklyArchive() {
     <ol class="wk-archive">
       {items.map((e) => (
         <li class="wk-archive__item">
-          <p class="wk-archive__meta"><span class="wk-num">{W.edition} {e.number}</span> · {day(e.publishedOn)} · {W.period} {day(e.periodStart)} – {day(e.periodEnd)}{e.pages ? ` · ${pagesText(e.pages)}` : ''}</p>
+          <p class="wk-archive__meta">{e.cadence === 'weekly' && <>{brandify(W.weeklyTitle)} · </>}<span class="wk-num">{W.edition} {e.number}</span> · {day(e.publishedOn)} · {W.period} {day(e.periodStart)} – {day(e.periodEnd)}{e.pages ? ` · ${pagesText(e.pages)}` : ''}</p>
           <h2 class="wk-archive__title"><a href={`/newsletter/edition/?n=${e.number}`}>{e.headline}</a></h2>
           {e.summary && <p class="wk-archive__summary">{e.summary}</p>}
           {e.categories?.length > 0 && <p class="wk-archive__sections"><span class="visually-hidden">{W.sectionsLabel}: </span>{e.categories.map((c) => W.sections[c] ?? c).join(' · ')}</p>}
@@ -55,7 +55,7 @@ export function WeeklyEdition() {
     if (!num) { setState('missing'); return; }
     setSaved(savedList().some((x) => x.n === num));
     getJson(`/v1/newsletter/editions/${num}`).then((r) => {
-      if (r.ok) { setE(r.data); setState('ok'); document.title = `${r.data.content.headline} — aipolicy Weekly No. ${num}`; } else setState(r.status === 404 ? 'missing' : 'failed');
+      if (r.ok) { setE(r.data); setState('ok'); document.title = `${r.data.content.headline} — ${r.data.cadence === 'weekly' ? W.weeklyTitle : W.archiveTitle} No. ${num}`; } else setState(r.status === 404 ? 'missing' : 'failed');
     });
   }, []);
   if (state === 'offline') return <p class="wk-muted">{W.archiveOffline}</p>;
@@ -63,6 +63,11 @@ export function WeeklyEdition() {
   if (state === 'missing') return <div class="wk-empty"><h1 class="wk-empty__title">{W.notFound}</h1><p><a href="/newsletter/">{W.allEditions} →</a></p></div>;
   if (state === 'failed') return <p class="wk-muted" role="alert">{W.archiveFailed}</p>;
   const c = e.content;
+  // An edition of the Weekly archive keeps its wording as published.
+  const wk = e.cadence === 'weekly';
+  const L = { name: wk ? W.weeklyName : W.name, tagline: wk ? W.weeklyTagline : W.tagline, glance: wk ? W.weeklyAtAGlance : W.atAGlance, watch: wk ? W.weeklyWatchNext : W.watchNext,
+    disclosure: wk ? W.weeklyDisclosure : c.drafting === 'template' ? W.disclosureTemplate : W.disclosure };
+  const linkOf = (cites = []) => { const s = cites.map((x) => e.sources[x]).find(Boolean); return s ? s.platformUrl || s.url : null; };
   // Numbered references in order of first citation, as in the e-mail.
   const order = [];
   const mark = (cites = []) => cites.filter((x) => e.sources[x]).map((x) => { if (!order.includes(x)) order.push(x); return order.indexOf(x) + 1; });
@@ -82,7 +87,7 @@ export function WeeklyEdition() {
       <h1 class="wk-h1">{c.headline}</h1>
       <p class="wk-intro">{c.intro}</p>
       {c.key_developments?.length > 0 && <aside class="wk-box"><h2 class="wk-boxh">{W.keyDevelopments}</h2><ul>{c.key_developments.map((k) => <li>{k.text}{sup(k.cites)}</li>)}</ul></aside>}
-      {c.at_a_glance?.length > 0 && <section class="wk-glance"><h2 class="wk-boxh">{W.atAGlance}</h2><dl>{c.at_a_glance.map((a) => <><dt>{a.label}</dt><dd>{a.text}{sup(a.cites)}</dd></>)}</dl></section>}
+      {c.at_a_glance?.length > 0 && <section class="wk-glance"><h2 class="wk-boxh">{L.glance}</h2><dl>{c.at_a_glance.map((a) => <><dt>{a.label}</dt><dd>{a.text}{sup(a.cites)}</dd></>)}</dl></section>}
       {c.editorial_note && <p class="wk-note"><strong>{W.editorsNote}</strong> {c.editorial_note}</p>}
       {c.sections.map((s) => (
         <section class="wk-sec" aria-labelledby={`sec-${s.id}`}>
@@ -100,15 +105,30 @@ export function WeeklyEdition() {
           ))}
         </section>
       ))}
+      {(c.datasets ?? []).map((d) => (
+        <section class="wk-sec" aria-labelledby={`ds-${d.id}`}>
+          <h2 class="wk-h2" id={`ds-${d.id}`}>{d.title}</h2>
+          {d.intro && <p class="wk-lead">{d.intro}</p>}
+          {d.items.map((i) => { const href = linkOf(i.cites); return (
+            <article class="wk-item">
+              {(i.label || i.date) && <p class="wk-meta">{[i.label, i.date ? day(i.date) : null].filter(Boolean).join(' · ')}</p>}
+              <h3 class="wk-h3">{href ? <a href={href}>{i.heading}</a> : i.heading}{sup(i.cites)}</h3>
+              {i.text && <p>{i.text}</p>}
+            </article>); })}
+        </section>
+      ))}
+      {c.news?.length > 0 && <section class="wk-sec" aria-labelledby="ds-news"><h2 class="wk-h2" id="ds-news">{W.newsThisMonth}</h2>
+        {c.news.map((n) => { const href = linkOf(n.cites); return (
+          <article class="wk-item">{n.date && <p class="wk-meta">{day(n.date)}</p>}<h3 class="wk-h3">{href ? <a href={href}>{n.headline}</a> : n.headline}{sup(n.cites)}</h3>{n.summary && <p>{n.summary}</p>}</article>); })}</section>}
       {c.platform?.length > 0 && <section class="wk-sec"><h2 class="wk-h2">{W.fromThePlatform}</h2>{c.platform.map((x) => <p>{x.text}{sup(x.cites)}</p>)}</section>}
-      {c.watch_next?.length > 0 && <section class="wk-sec"><h2 class="wk-h2">{W.watchNext}</h2><dl class="wk-watch">{c.watch_next.map((w) => <><dt>{w.date && /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? day(w.date) : W.comingUp}</dt><dd>{w.text}{sup(w.cites)}</dd></>)}</dl></section>}
+      {c.watch_next?.length > 0 && <section class="wk-sec"><h2 class="wk-h2">{L.watch}</h2><dl class="wk-watch">{c.watch_next.map((w) => <><dt>{w.date && /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? day(w.date) : W.comingUp}</dt><dd>{w.text}{sup(w.cites)}</dd></>)}</dl></section>}
     </>
   );
   return (
     <article class="wk-edition">
       <header class="wk-mast">
-        <p class="wk-mast__name">{W.name}</p>
-        <p class="wk-mast__tag">{W.tagline}</p>
+        <p class="wk-mast__name">{brandify(L.name)}</p>
+        <p class="wk-mast__tag">{L.tagline}</p>
         <p class="wk-mast__ed">{W.edition} {e.number} · {day(e.publishedOn)} · {W.period} {day(e.periodStart)} – {day(e.periodEnd)}</p>
       </header>
       <div class="wk-tools">
@@ -122,7 +142,7 @@ export function WeeklyEdition() {
         <section class="wk-sec"><h2 class="wk-h2">{W.sources}</h2>
           <ol class="wk-srcs">{order.map((id, k) => { const s = e.sources[id]; const href = s.url || s.platformUrl;
             return <li id={`ref-${k + 1}`}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{s.title}</a> : s.title}{s.platformUrl && s.platformUrl !== href && <> · <a href={s.platformUrl}>{brandify(W.onAipolicy)}</a></>}</li>; })}</ol></section>
-        <p class="wk-foot">{brandify(W.disclosure)} {W.corrections} <a href="/contact/">{W.contactPage}</a>.</p>
+        <p class="wk-foot">{brandify(L.disclosure)} {W.corrections} <a href="/contact/">{W.contactPage}</a>.</p>
         <p class="wk-pager"><a href="/newsletter/">{W.allEditions}</a>{e.number > 1 && <> · <a href={`/newsletter/edition/?n=${e.number - 1}`}>{W.previous}</a></>}</p>
       </div>
     </article>
@@ -146,7 +166,7 @@ export function WeeklyPreferences() {
   const save = async (ev) => {
     ev.preventDefault();
     setMsg('');
-    const r = await apiPost(`/v1/newsletter/preferences?token=${encodeURIComponent(token)}`, { topics, frequency: 'weekly', language: 'en' });
+    const r = await apiPost(`/v1/newsletter/preferences?token=${encodeURIComponent(token)}`, { topics, frequency: 'monthly', language: 'en' });
     setMsg(r.ok ? W.prefsSaved : r.status === 404 ? W.prefsInvalid : W.prefsFailed);
   };
   const unsubscribe = `/newsletter/unsubscribe/?token=${encodeURIComponent(token)}`;
@@ -159,7 +179,7 @@ export function WeeklyPreferences() {
         {TOPICS.map((k) => <label class="wk-check"><input type="checkbox" checked={topics.includes(k)} onChange={() => setTopics(topics.includes(k) ? topics.filter((x) => x !== k) : [...topics, k])} />{W.sections[k]}</label>)}
         <p class="wk-muted">{W.prefsTopicsNote}</p>
       </fieldset>
-      <fieldset><legend>{W.prefsFrequency}</legend><label class="wk-check"><input type="radio" checked readOnly />{W.prefsWeekly}</label></fieldset>
+      <fieldset><legend>{W.prefsFrequency}</legend><label class="wk-check"><input type="radio" checked readOnly />{W.prefsMonthly}</label></fieldset>
       <fieldset><legend>{W.prefsLanguage}</legend><label class="wk-check"><input type="radio" checked readOnly />{W.prefsEnglish}</label></fieldset>
       <button type="submit" class="np-btn np-btn--ink">{W.prefsSave}</button>
       {msg && <p class="wk-muted" role="status" style="margin-top:12px">{msg}</p>}

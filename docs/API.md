@@ -208,3 +208,75 @@ totals of 23 Nov 2026.
 - Usage retention (rows are counts only; no deletion job yet) and per-key usage alerts.
 - Listing and linking the `/api-docs/` page: wording approved; waits for the info@aipolicy.ai mailbox (C1), then
   `listing.listed: true` (footer, Methodology, sitemap, indexed) and a Changelog entry.
+
+## 10. SEO feed for the website build (`/v1/seo/*`, 24 Nov 2026)
+
+SEO programme WP-2 (`docs/SEO-ARCHITECTURE.md` §2.2, §2.4). Description version 1.6.0. Migrations 240 and 241 (242–244
+unused).
+
+**In plain words.** The website decides nothing about search engines by itself: the server says, per dataset, which
+published items may become an indexed page ("eligible"), which get a page that search engines are asked not to index
+("built noindex", with the reason), and which have no page at all. The website build reads that list and the records'
+public data from two addresses. Only published records appear; a Bias Registry report never does.
+
+| Part | Files |
+|---|---|
+| Rules | `api/src/modules/seo/eligibility.ts` (`buildManifest`, one function per dataset, `MIN` minimums); dataset constants passed in by `api/src/seo-context.ts` (module-boundary rule R4) |
+| Routes | `api/src/routes/seo.ts` (`DETAIL_PATH`), mounted in `app.ts` at `/v1/seo` |
+| Public keys | migration `240_seo_public_keys.sql`: `intel_records.public_key`, `seo_redirects`, trigger `intel_records_public_key_trg` |
+| Rebuild and IndexNow | `api/src/modules/publishing/rebuild.ts` (D3), `api/src/modules/seo/indexnow.ts` (D6), worker jobs `seo-rebuild`, `indexnow`; migration `241_seo_site_state.sql` |
+| Tests | `api/test/seo-eligibility.test.ts` (12 tests, both engines) |
+
+**`GET /v1/seo/manifest`** → `{version: 1, hash, generated_at, datasets: {<name>: {dataset, rule, path_template,
+query_template: {path, param} | null, eligible: [{id, key, lastmod}], noindex: [{id, key, lastmod, reasons}], merged:
+[{from_id, from_key, to_id, to_key}]}}, redirects: [{dataset, from_key, to_key}], news: {sections, regions}}`.
+Datasets: `incident-map`, `law-and-standards`, the six observatories (`enforcement`, `procurement`,
+`impact-assessments`, `evaluations`, `standards-implementation`, `accountability`), `governance-indicators`,
+`governance-jurisdictions`, `hub-institutions`, `hub-sectors`, `register-countries`, `register-systems` (Phase 1: none),
+`countries` (key = the country page slug), `news`, `research`, `bias-registry` (always empty). `hash` is a SHA-256 of
+everything except `generated_at`; it changes only when the published set, a date, a merge or a key redirect changes.
+
+Reason codes of built-noindex items: `missing_required_fields`, `short_text`, `short_summary`, `short_abstract`,
+`no_source_url`, `no_source`, `evidence_grade`, `no_subject_position`, `private_individual`, `held`, `not_verified`,
+`mostly_empty_fields`, `possible_duplicate_of:<id>` (same normalised title and country as an earlier eligible record:
+held back until a person decides), `draft`, `no_confirmed_observation`, `few_observations`, `few_records`,
+`no_description`, `no_published_record`.
+
+| Dataset | Eligible when (all: published, not deleted) |
+|---|---|
+| Incident Map | required fields (`REQUIRED_FIELDS` + harm types); summary + what the system did ≥ 300 characters; a source with an address; grade A–C; the subject's position when the status group is not established / not upheld; not a private individual; not held; not merged (merged → `merged`) |
+| Law & Standards | verification outcome `verified_primary` or `verified_multiple`; title, country, kind, status; `official_url` or an evidence address; summary ≥ 120; not held by the 24 Nov source audit (title + country; such a record is left out entirely); not merged |
+| Observatories | dataset `in_development`; title, country, date; summary ≥ 120; a source with an address; at least half of the dataset's public specific fields filled |
+| Governance | indicator: approved with ≥ 1 confirmed observation (draft → `draft`); jurisdiction: ≥ 3 confirmed observations (1–2 → noindex, 0 → no page) |
+| Hub institutions / sectors | institution: a mandate and ≥ 1 linked published record; sector: ≥ 3 published records (1–2 → noindex) |
+| Register countries | ≥ 1 listed system and its source register. Systems: never in Phase 1 (D8) |
+| Countries | ≥ 1 eligible Law & Standards record, or ≥ 3 eligible items (incidents, observatory records, listed Register systems counted up to 3, published developments and commitments) |
+| News | published with a slug (= `routes/news.ts` PUBLISHED); sections and regions indexable from 3 articles |
+| Research | the library rule (= `routes/research.ts` LIBRARY) and an abstract or summary ≥ 150 characters |
+| Bias Registry | never |
+
+**`GET /v1/seo/records/{dataset}?page=&pageSize=(≤ 50)&decision=eligible|noindex`** → `{dataset, manifest_hash, total,
+page, pageSize, pages, items: [{id, key, decision, lastmod, reasons?, status, record}]}`. `record` is **the answer of
+the public detail endpoint** (`DETAIL_PATH`: `/v1/incidents/cases/{id}`, `/v1/intel/records/{id}`,
+`<observatory>/records/{id}`, `/v1/governance-implementation/indicators/{id}` and `/jurisdictions/{code}`,
+`/v1/intel/institutions/{id}`, `/v1/intel/sectors/{code}`, `/v1/algorithms/countries/{code}`,
+`/v1/intel/countries/{slug}`, `/v1/news/article/{slug}`, `/v1/research/outputs/{slug}`), run in-process by the same
+route code, so a static page can never hold more than the live API gives (tested by deep equality). A record that
+stopped being public between the two reads has `record: null` and its status. `bias-registry`, `register-systems` and
+unknown names: 404. Both routes: 600 requests per 10 minutes per client, `Cache-Control: public, max-age=60`.
+
+**Law & Standards public key.** `intel_records.public_key` = the folded words of the title + the country code
+(`artificial-intelligence-act-eu`; `-2`, `-3` … when taken), given by the trigger when a record is first published,
+backfilled for published records in publication order, never removed (setting it to NULL keeps it). A change by hand
+must be lower-case words joined by hyphens; the old key goes into `seo_redirects` (earlier redirects are pointed at the
+new key, so there is one hop) and can never be given again. Also returned by `/v1/intel/records/{id}` (the route returns
+the record's columns).
+
+**Rebuild (D3).** Worker job `seo-rebuild`, every 15 minutes: with `SITE_REBUILD_HOOK` set, it calls the hook when at
+least 6 hours have passed since the last call and the manifest hash differs from the hash of that call; a failed call is
+not counted. News publication records its reason (`requestSiteRebuild`) instead of calling the hook every 10 minutes.
+
+**IndexNow (D6).** Worker job `indexnow`, every 30 minutes, with `INDEXNOW_KEY` set: reads the live
+`https://aipolicy.ai/sitemap-index.xml` and its files, compares them with the snapshot of its last notification and
+POSTs the added, changed (lastmod) and removed addresses to `api.indexnow.org` (at most 10,000 per request), after
+checking that `https://aipolicy.ai/<key>.txt` holds the key. The first run records a baseline only. No visitor data.

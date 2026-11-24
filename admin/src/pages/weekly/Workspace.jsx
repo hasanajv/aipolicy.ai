@@ -1,4 +1,4 @@
-// AIPolicy Weekly → one edition: status, requests to the worker, selection report, generation centre, editor,
+// aipolicy Monthly → one edition (also the aipolicy Weekly editions of the archive): status, requests to the worker, selection report, generation centre, editor,
 // previews of the real templates, versions, and (admins) approval and distribution.
 import { useEffect, useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, Tabs, fmtDateTime, ago, toast } from '../../ui.jsx';
@@ -28,15 +28,20 @@ export default function Workspace({ id, me }) {
   return (
     <div class="stack">
       <PageHeader back={{ href: href(), label: 'Newsletter centre' }} title={d.content?.headline || `Edition for ${period(e)}`}
-        sub={<>{e.number ? `No. ${e.number} · ` : ''}{period(e)} · {e.target_pages} pages target · {e.language === 'en' ? 'English' : e.language} · created by {e.created_by} {ago(e.created_at)}</>}
+        sub={<>{e.cadence === 'weekly' ? 'aipolicy Weekly' : 'aipolicy Monthly'} · {e.number ? `No. ${e.number} · ` : ''}{period(e)} · {e.target_pages} pages target · {e.language === 'en' ? 'English' : e.language} · created by {e.created_by} {ago(e.created_at)}</>}
         actions={<><Pill map={ED_STATUS} v={e.status} /><Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button></>} />
       <section class="card card__pad"><Pipeline status={e.status} reason={e.block_reason} />
+        {d.monthlyUpdate && <div class="notice notice--info" style="margin-top:10px"><Icon name="info" size={18} /><span>Drafted automatically after <a href={d.monthlyUpdate.link}>monthly update #{d.monthlyUpdate.id}</a> ({d.monthlyUpdate.status}{d.monthlyUpdate.finished_at ? `, finished ${fmtDateTime(d.monthlyUpdate.finished_at)}` : ''}). Nothing is sent until an admin approves one exact version.</span></div>}
         {e.request && <div class="notice notice--info" role="status" style="margin-top:10px"><Icon name="info" size={18} /><span><strong>Queued: {REQUEST[e.request]}.</strong> Requested by {e.request_by} {ago(e.requested_at)}. The worker picks it up within a minute; this page refreshes itself.</span></div>}
         {e.last_error && <div class="notice notice--red" role="alert" style="margin-top:10px"><Icon name="alert" size={18} /><span><strong>Last request failed:</strong> {e.last_error}</span></div>}
         {!locked && <div class="row" style="gap:8px; flex-wrap:wrap; margin-top:12px">
-          <Button variant="primary" disabled={!!e.request} onClick={() => request('prepare')}><Icon name="send" size={15} />{d.content ? 'Prepare again (new version)' : 'Prepare the edition'}</Button>
+          {e.cadence === 'monthly'
+            ? <Button variant="primary" disabled={!!e.request || ['approved', 'scheduled'].includes(e.status)} onClick={() => request('regenerate')}><Icon name="refresh" size={15} />{d.content ? 'Draft again (new version)' : 'Draft the edition'}</Button>
+            : <Button variant="primary" disabled={!!e.request} onClick={() => request('prepare')}><Icon name="send" size={15} />{d.content ? 'Prepare again (new version)' : 'Prepare the edition'}</Button>}
           <Button disabled={!!e.request} onClick={() => request('select')}>Run the selection only</Button>
-          <span class="muted" style="font-size:12.5px">Preparing collects the week’s records, applies the confidentiality rules, selects, writes with AI and checks. Writing creates a new version; it never approves or sends.</span>
+          <span class="muted" style="font-size:12.5px">{e.cadence === 'monthly'
+            ? 'Drafting collects what was published in the period, applies the confidentiality rules and the public check, builds the draft (while AI is paused: fixed templates and the records’ own published fields; with AI on: written with AI) and checks it. It creates a new version; it never approves or sends.'
+            : 'Preparing collects the period’s records, applies the confidentiality rules, selects, writes with AI and checks. Writing creates a new version; it never approves or sends.'}</span>
         </div>}
       </section>
       <Tabs value={tab} onChange={setTab} tabs={[['status', 'Generation and checks'], ['selection', `Selection (${d.candidates.filter((c) => c.included).length} of ${d.candidates.length})`], ['content', 'Edit'], ['preview', 'Previews'], ['send', admin ? 'Approve and send' : 'Approval'], ['versions', `Versions (${d.versions.length})`]].map(([id, label]) => ({ id, label }))} />

@@ -1,17 +1,26 @@
-// AIPolicy Weekly settings (settings table, keys "newsletter.*"), edited in the admin panel's newsletter centre.
+// aipolicy Monthly settings (settings table, keys "newsletter.*"), edited in the admin panel's newsletter centre.
+// The schedule is monthly (owner, 24 Nov 2026; migration 245): a draft after each monthly update run, optionally also a
+// preparation on a fixed day of the month. Editions made before the change stay weekly in the archive.
 import type { Db } from '../db.js';
 import { costOf } from '../ai/llm.js';
 import { aiPrices, BudgetExceeded } from '../news/config.js';
 
 export interface WeeklySettings {
   weights: Record<'global' | 'policy' | 'research' | 'society' | 'novelty' | 'international' | 'evidence', number>;
-  schedule: { weekday: number; prepareAt: string; sendAt: string; windowDays: number; targetPages: number; language: string; notify: boolean };
+  schedule: {
+    cadence: 'monthly';
+    /** Draft an edition automatically when a monthly update run finishes (default on). */
+    afterMonthlyUpdate: boolean;
+    /** Also prepare on this day of the month at prepareAt (UTC), for the period since the previous monthly edition; null = off. */
+    monthDay: number | null;
+    prepareAt: string; sendAt: string; targetPages: number; language: string; notify: boolean;
+  };
   models: { select: string | null; write: string | null; complex: string | null; maxCalls: number; maxOutputTokens: number; fallback: boolean };
   budget: { perEditionUsd: number | null; monthlyUsd: number | null };
 }
 export const WEEKLY_DEFAULTS: WeeklySettings = {
   weights: { global: 20, policy: 20, research: 15, society: 15, novelty: 10, international: 10, evidence: 10 },
-  schedule: { weekday: 1, prepareAt: '05:00', sendAt: '08:00', windowDays: 7, targetPages: 4, language: 'en', notify: true },
+  schedule: { cadence: 'monthly', afterMonthlyUpdate: true, monthDay: null, prepareAt: '05:00', sendAt: '08:00', targetPages: 4, language: 'en', notify: true },
   models: { select: 'gpt-5-mini', write: 'gpt-5-mini', complex: null, maxCalls: 6, maxOutputTokens: 14000, fallback: false },
   budget: { perEditionUsd: 2, monthlyUsd: 10 },
 };
@@ -21,6 +30,11 @@ export async function weeklySettings(db: Db): Promise<WeeklySettings> {
   const rows = (await db.query<{ key: string; value: any }>(`SELECT key, value FROM settings WHERE key = ANY($1::text[])`, [KEYS.map((k) => `newsletter.${k}`)])).rows;
   const out: any = {};
   for (const k of KEYS) out[k] = { ...(WEEKLY_DEFAULTS[k] as object), ...(rows.find((r) => r.key === `newsletter.${k}`)?.value ?? {}) };
+  // A schedule stored before the monthly change (weekday, windowDays) reads as the monthly default.
+  const sc = out.schedule;
+  out.schedule = { cadence: 'monthly', afterMonthlyUpdate: typeof sc.afterMonthlyUpdate === 'boolean' ? sc.afterMonthlyUpdate : true,
+    monthDay: Number.isInteger(sc.monthDay) && sc.monthDay >= 1 && sc.monthDay <= 28 ? sc.monthDay : null,
+    prepareAt: sc.prepareAt, sendAt: sc.sendAt, targetPages: sc.targetPages, language: sc.language, notify: sc.notify };
   return out;
 }
 export async function setWeeklySetting<K extends keyof WeeklySettings>(db: Db, key: K, value: WeeklySettings[K], by: string) {

@@ -1,4 +1,4 @@
-// AIPolicy Weekly — the unified weekly dataset. One query per module, using each module's own publication state;
+// aipolicy Monthly (formerly the Weekly) — the unified dataset of an edition's period. One query per module, using each module's own publication state;
 // nothing is crawled. Each record is classified by rule, scanned, and stored as a candidate of the edition with the
 // minimum fields the newsletter needs. Event date, publication date and discovery date are kept apart, so an old
 // development the crawler found this week is not presented as new.
@@ -13,6 +13,11 @@
 //                     Incident Map cases, observatory records, approved Governance indicators;
 //                     Algorithm Register entries grouped per register jurisdiction; correction
 //                     notes published in the period (corr_public_history; records still public)
+//   Monthly (245)     records published BEFORE the period whose public content changed in it (Law & Standards and
+//                     Incident Map: rec_versions while published; observatories: their public update date), and one
+//                     "figures" item per listed database: published records now and before the period, newly published,
+//                     updated, corrections, jurisdictions with published records and the first ones of the period.
+//                     Counted live under each database's own public rule; never a pipeline figure.
 // Every candidate then passes the public gate (public-gate.ts) before selection, at approval and before sending.
 import type { Db } from '../db.js';
 import { ADAPTERS, publicDatasets } from '../modules/intelligence/datasets.js';
@@ -97,9 +102,58 @@ async function gather(db: Db, start: string, end: string, site: string): Promise
         internal_url: `${site}/governance-implementation/indicator/?id=${encodeURIComponent(r.id)}`, classification: 'public', verification: 'codebook entry approved by a researcher', links: [] });
     }
   }
+  // ---------------------------------------------------------------- Monthly (migration 245): updated records and figures
+  const fresh = new Set(out.map((c) => c.ref));
+  const changed: Record<string, number> = {};
+  const nameOf = new Map((await publicDatasets(db)).map((d) => [d.id, d.name]));
+  for (const a of ADAPTERS) {
+    if (!listed.has(a.id) || a.id === 'algorithm-register') continue;
+    const versioned = a.recordType === 'im_cases' || a.recordType === 'intel_records';
+    for (const r of (await db.query<any>(versioned
+      ? `SELECT ${a.idExpr} AS id, ${a.titleExpr} AS title, ${a.countryExpr} AS country, max(v.at) AS at, to_jsonb(r)->>'summary' AS summary FROM ${a.from}
+           JOIN rec_versions v ON v.subject_type = '${a.recordType}' AND v.subject_id = ${a.idExpr} AND v.version > 1 AND v.pub_state = 'published' AND v.changes <> '{}'::jsonb
+             AND v.at >= $1::date AND v.at < $2::date + 1
+         WHERE ${a.where} AND ${a.publishedExpr} < $1::date GROUP BY 1, 2, 3, 5 ORDER BY 4 LIMIT 60`
+      : `SELECT ${a.idExpr} AS id, ${a.titleExpr} AS title, ${a.countryExpr} AS country, ${a.updatedExpr} AS at, to_jsonb(r)->>'summary' AS summary FROM ${a.from}
+         WHERE ${a.where} AND ${a.publishedExpr} < $1::date AND ${a.updatedExpr} >= $1::date AND ${a.updatedExpr} < $2::date + 1 ORDER BY 4 LIMIT 60`, range)).rows) {
+      const ref = a.id === 'law-and-standards' ? `hub_record:${r.id}` : `dataset:${a.id}:${r.id}`;
+      if (fresh.has(ref)) continue;
+      changed[a.id] = (changed[a.id] ?? 0) + 1;
+      out.push({ ref, module: a.id === 'law-and-standards' ? 'hub' : 'datasets', title: String(r.title ?? r.id), summary: r.summary || null, country: r.country, region: r.country ? regionOf(r.country) : null,
+        topic: a.id, dev_type: `${a.id}_changed`, status_label: 'published record, updated after review', event_date: null, published_date: d10(r.at), url: null, internal_url: `${site}${a.page(String(r.id))}`,
+        classification: 'public', verification: 'checked against its sources; the update was published by a person', links: [] });
+    }
+  }
+  const corrections = (await db.query<any>(`SELECT entry_id, dataset, subject_type, subject_id, kind, date, text, published_at FROM corr_public_history WHERE state = 'published' AND date >= $1::date AND date <= $2::date ORDER BY date LIMIT 40`, range)).rows;
+  const corrSubjects = new Map<string, Awaited<ReturnType<typeof resolveSubject>>>();
+  for (const e of corrections) corrSubjects.set(e.entry_id, await resolveSubject(db, e.dataset, e.subject_id, e.subject_type));
+  for (const a of ADAPTERS) {
+    if (!listed.has(a.id)) continue;
+    const reg = a.id === 'algorithm-register';
+    const pub = reg ? 'r.created_at' : a.publishedExpr;
+    const f = (await db.query<any>(`SELECT count(*)::int AS total, count(*) FILTER (WHERE ${pub} < $1::date)::int AS before,
+        count(*) FILTER (WHERE ${pub} >= $1::date AND ${pub} < $2::date + 1)::int AS fresh,
+        count(DISTINCT ${a.countryExpr})::int AS jur, count(DISTINCT ${a.countryExpr}) FILTER (WHERE ${pub} < $1::date)::int AS jur_before,
+        coalesce(array_agg(DISTINCT ${a.countryExpr}) FILTER (WHERE ${pub} >= $1::date AND ${pub} < $2::date + 1 AND ${a.countryExpr} IS NOT NULL), '{}') AS jur_period,
+        coalesce(array_agg(DISTINCT ${a.countryExpr}) FILTER (WHERE ${pub} < $1::date AND ${a.countryExpr} IS NOT NULL), '{}') AS jur_old
+      FROM ${a.from} WHERE ${a.where}`, range)).rows[0];
+    if (!f || !f.total) continue;
+    const upd = reg ? (await db.query<{ n: number }>(`SELECT count(DISTINCT v.subject_id)::int AS n FROM rec_versions v JOIN algo_systems r ON r.id = v.subject_id
+        WHERE v.subject_type = 'algo_systems' AND v.version > 1 AND v.changes <> '{}'::jsonb AND v.at >= $1::date AND v.at < $2::date + 1 AND r.hidden_at IS NULL AND r.withdrawn_at IS NULL AND r.created_at < $1::date`, range)).rows[0]!.n : (changed[a.id] ?? 0);
+    const corr = corrections.filter((e) => e.dataset === a.id && corrSubjects.get(e.entry_id)).length;
+    const old = new Set<string>(f.jur_old);
+    const first = (f.jur_period as string[]).filter((c) => !old.has(c)).sort();
+    const summary = [`Published records now: ${f.total}, in ${f.jur} jurisdictions.`, `Published before the period and still public: ${f.before}, in ${f.jur_before} jurisdictions.`,
+      `Newly published in the period: ${f.fresh}.`, `Updated in the period: ${upd}.`, `Corrections published in the period: ${corr}.`,
+      first.length ? `First published records for: ${first.join(', ')}.` : 'No jurisdiction received its first published record in the period.'].join(' ');
+    const name = nameOf.get(a.id) ?? a.id;
+    out.push({ ref: `figures:${a.id}`, module: 'datasets', title: `${name}: figures for the period`, summary, country: null, region: null, topic: a.id, dev_type: 'dataset_figures',
+      status_label: 'counted live from the published records', event_date: null, published_date: end, url: null, internal_url: `${site}${(await db.query<{ page_url: string | null }>(`SELECT page_url FROM ds_datasets WHERE id = $1`, [a.id])).rows[0]?.page_url ?? '/'}`,
+      classification: 'public', verification: 'counted under the database\'s own public rule', links: [] });
+  }
   // Correction notes published in the period, about records that are still public.
-  for (const e of (await db.query<any>(`SELECT entry_id, dataset, subject_type, subject_id, kind, date, text, published_at FROM corr_public_history WHERE state = 'published' AND date >= $1::date AND date <= $2::date ORDER BY date LIMIT 40`, range)).rows) {
-    const s = await resolveSubject(db, e.dataset, e.subject_id, e.subject_type);
+  for (const e of corrections) {
+    const s = corrSubjects.get(e.entry_id);
     if (!s) continue;
     out.push({ ref: `correction:${e.entry_id}`, module: 'datasets', title: `${e.kind === 'update' ? 'Update' : e.kind === 'clarification' ? 'Clarification' : 'Correction'}: ${s.title}`, summary: e.text, country: s.country,
       region: s.country ? regionOf(s.country) : null, topic: 'corrections', dev_type: 'correction', status_label: 'published correction note', event_date: null, published_date: d10(e.date), url: null,

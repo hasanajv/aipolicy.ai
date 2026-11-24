@@ -20,8 +20,9 @@
 //                                "intel.monthly") it reads official feeds for candidate cases, re-checks the source links of published
 //                                cases, flags pending cases whose status is old and stores a snapshot. No AI. It never publishes
 //                                anything. Its own lock and run record: its failure touches no other job (incidents/monthly.ts)
-//   weekly     every minute   AIPolicy Weekly: the weekly preparation (configured day and time), requests from the admin
-//                             panel, and sending editions an admin approved once their time comes (never without approval)
+//   weekly     every minute   aipolicy Monthly (formerly the Weekly; job name kept): the draft after each finished monthly
+//                             update run (and, if set, on a day of the month), requests from the admin panel, and sending
+//                             editions an admin approved once their time comes (never without approval)
 //   invite     every minute   e-mail invitations to newsletter subscribers for studies launched with that option
 //   reader-alerts every hour  reader accounts: the daily or weekly e-mail update for followed countries and topics (published items only)
 //   pulse      every other Monday 06:00  Registry pulse: headline figures for the report page and the app (aggregates only)
@@ -65,7 +66,7 @@
 // Configuration-centre switch "Run collectors only through the monthly update" (automation.collectors_only_via_monthly_update,
 // default ON, owner 24 Nov 2026): the jobs in COLLECTOR_JOBS do not start on their schedule, and hub-monthly, register-monthly
 // and incidents-monthly start no scheduled run (they still carry out runs a person asked for). Everything else keeps its
-// schedule: retention, system health, the activity-log anchor, the syncs, dedup, quality, coverage, News and Weekly. A job
+// schedule: retention, system health, the activity-log anchor, the syncs, dedup, quality, coverage, News and the newsletter (aipolicy Monthly). A job
 // started by hand (Run now, npm run job) is never held.
 //
 // Each job takes a database lock, so two workers never run the same job. A job can be paused in the admin panel
@@ -229,7 +230,7 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     run: ({ db, cfg, fetcher, now, manual, collectorsGated: held }) => incidentsJob(db, { fetcher, now, aiStartPaused: !!cfg.ai.startPaused }, { force: manual, schedule: !held }),
   },
   weekly: {
-    label: 'aipolicy Weekly: prepare, and send approved editions', schedule: 'Every minute (the preparation runs on the configured weekday and time)', due: every(1), minutes: 15,
+    label: 'aipolicy Monthly: draft after each monthly update, and send approved editions', schedule: 'Every minute (a draft after each finished monthly update; sending only after approval)', due: every(1), minutes: 15,
     run: ({ db, ai, mail, cfg }) => weeklyTick(db, ai, mail, cfg),
   },
   invite: {
@@ -386,7 +387,7 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
  * first is its own; job_runs is the worker tick), and the setting that holds its schedule (otherwise the schedule is in
  * this file and read-only in the admin).
  */
-type Meta = { area: string; dataset: string | null; runTables?: string[]; scheduleSetting?: 'monthly' | 'weekly'; class?: 'A' | 'B' | 'C' };
+type Meta = { area: string; dataset: string | null; runTables?: string[]; scheduleSetting?: 'monthly' | 'newsletter'; class?: 'A' | 'B' | 'C' };
 export const JOB_META: Record<string, Meta> = {
   news: { area: 'news', dataset: 'news', class: 'B' }, 'news-publish': { area: 'news', dataset: 'news' }, 'news-daily': { area: 'news', dataset: 'news', class: 'B' },
   'news-discover': { area: 'news', dataset: 'news' },
@@ -396,7 +397,7 @@ export const JOB_META: Record<string, Meta> = {
   'hub-monthly': { area: 'hub', dataset: 'law-and-standards', runTables: ['intel_verification_runs', 'job_runs'], scheduleSetting: 'monthly', class: 'B' },
   [REGISTER_JOB]: { area: 'hub', dataset: 'algorithm-register', runTables: ['algo_runs', 'job_runs'], scheduleSetting: 'monthly' },
   [INCIDENTS_JOB]: { area: 'reports', dataset: 'incident-map', runTables: ['im_runs', 'job_runs'], scheduleSetting: 'monthly' },
-  weekly: { area: 'newsletter', dataset: 'weekly', runTables: ['newsletter_editions', 'job_runs'], scheduleSetting: 'weekly', class: 'B' },
+  weekly: { area: 'newsletter', dataset: 'weekly', runTables: ['newsletter_editions', 'job_runs'], scheduleSetting: 'newsletter', class: 'B' },
   invite: { area: 'experiments', dataset: null }, 'reader-alerts': { area: 'automation', dataset: null }, pulse: { area: 'reports', dataset: 'bias-registry' },
   'sources-sync': { area: 'sources', dataset: null }, 'entities-sync': { area: 'sources', dataset: null }, 'evidence-sync': { area: 'sources', dataset: null },
   'audit-anchor': { area: 'automation', dataset: null }, queue: { area: 'automation', dataset: null }, retention: { area: 'automation', dataset: null },
@@ -474,10 +475,12 @@ export async function nextRunOf(db: Db, name: string, last: Date | null, now = n
   const meta = JOB_META[name];
   if ((COLLECTOR_JOBS.has(name) || meta?.scheduleSetting === 'monthly') && await collectorsGated(db)) return null;   // held: runs through the monthly update
   if (meta?.scheduleSetting === 'monthly') return nextScheduled(now, await monthlySettings(db));
-  if (meta?.scheduleSetting === 'weekly') {
+  if (meta?.scheduleSetting === 'newsletter') {
+    // aipolicy Monthly: drafted after each monthly update; a calendar preparation only when a day of the month is set.
     const s = (await weeklySettings(db)).schedule;
+    if (!s.monthDay) return null;
     const [h, m] = s.prepareAt.split(':').map(Number);
-    for (let d = 0; d < 8; d++) { const t = atUtc(new Date(now.getTime() + d * 864e5), h!, m!); if (t.getUTCDay() === s.weekday && t.getTime() >= now.getTime()) return t; }
+    for (let k = 0; k < 2; k++) { const t = atUtc(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + k, s.monthDay)), h!, m!); if (t.getTime() >= now.getTime()) return t; }
     return null;
   }
   return JOBS[name]?.due.next?.(now, last) ?? null;

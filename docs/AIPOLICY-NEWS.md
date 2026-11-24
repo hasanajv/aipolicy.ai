@@ -110,7 +110,8 @@ Approved images are downloaded once (deduplicated by SHA-256), stored as AVIF, W
 `/v1/news/feed.xml`, `/v1/news/images/:sha/:w.:fmt`, `/v1/news/push/*`. Only published articles are ever served.
 Most read appears only with at least 30 real page views in 7 days. The site builds `/news/<slug>/` pages with
 NewsArticle structured data, canonical URLs and Open Graph tags; `/news/article/?slug=` serves articles published after
-the last build until `SITE_REBUILD_HOOK` triggers a rebuild.
+the last build until `SITE_REBUILD_HOOK` triggers a rebuild (since 24 Nov 2026, owner decision D3: the worker job
+`seo-rebuild` calls it at most every 6 hours and only if the published set changed; `modules/publishing/rebuild.ts`).
 
 ## 7. Security and copyright
 

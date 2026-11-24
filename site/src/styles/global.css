@@ -178,12 +178,14 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 @media (max-width: 420px) { .tj { hyphenate-limit-chars: 6 3 2; } }
 
 /* Platform name in page text (owner brand rule, 24 Nov 2026; lib/brand.js, components/Brand.*, src/middleware.js):
-   "ai" in the brand red, "policy" in ink, always lower case. Red #B23B2E on paper/white/footer keeps at least 4.5:1.
-   In links "policy" keeps the link colour. On dark grounds "ai" takes the logo's light-variant red and "policy" the
-   surrounding light text; inside buttons and red fills both simply inherit (no red on red). */
-.brand { color:#161A22; text-transform:none; white-space:nowrap; }
-.brand-ai { color:#B23B2E; }
-a .brand { color:inherit; }
-:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .sf, .is-dark) .brand { color:inherit; }
-:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .sf, .is-dark) .brand-ai { color:#E8785A; }
-:is(button, [role="button"], [style*="background:#B23B2E"], [style*="background: #B23B2E"], [style*="background:#8E2E24"], [style*="background: #8E2E24"], [style*="background:#E8785A"], [style*="background: #E8785A"]) :is(.brand, .brand-ai) { color:inherit; }
+   "ai" in the brand red, "policy" in ink, always lower case, in the surrounding font. Red #B23B2E on paper/white/footer
+   keeps at least 4.5:1. In links "policy" keeps the link colour. On dark grounds "ai" takes the logo's light-variant
+   red and "policy" the surrounding light text; inside buttons and red fills both simply inherit (no red on red).
+   Doubled classes so that generic rules such as ".app-list a span" cannot restyle the name. */
+.brand.brand, .brand-ai.brand-ai { display:inline; margin:0; padding:0; border:0; background:none; font:inherit; letter-spacing:inherit; text-transform:none; }
+.brand.brand { color:#161A22; white-space:nowrap; }
+.brand-ai.brand-ai { color:#B23B2E; }
+a .brand.brand { color:inherit; }
+:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .sf, .ap, .he-living, .is-dark) .brand.brand { color:inherit; }
+:is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .sf, .ap, .he-living, .is-dark) .brand-ai.brand-ai { color:#E8785A; }
+:is(button, [role="button"], [style*="background:#B23B2E"], [style*="background: #B23B2E"], [style*="background:#8E2E24"], [style*="background: #8E2E24"], [style*="background:#E8785A"], [style*="background: #E8785A"]) :is(.brand, .brand-ai):is(.brand, .brand-ai) { color:inherit; }

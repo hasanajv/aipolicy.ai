@@ -3,7 +3,8 @@
 Owner's brief: `docs/architecture/SEO-BRIEF-2026-11-24.md`. Lead's boundaries: `docs/architecture/DECISIONS.md`
 ("SEO programme", 24 Nov). The content rules in `CLAUDE.md` stay binding.
 
-This document is read-only on code. Nothing in `site/`, `api/`, `admin/` or `deploy/` was changed while it was written.
+Parts 1 and 2 were written read-only on code. Implementation status per work package: **Part 4** (WP-1, WP-2 and WP-3
+built on 24 Nov 2026; WP-4 to WP-8 not started).
 Every title, description and H1 below is a **proposal**. Changing site copy needs the owner's approval
 ("Never change site copy without asking me first"), so Stage 4 turns the keyword map into an approval pack before
 any visible text changes. Every factual claim on a page keeps its source, and pre-launch tense ("in development",
@@ -463,3 +464,94 @@ fields) lands.**
 
 Order: WP-1, WP-2 and WP-3 run in parallel now. WP-4 follows (the code part now, copy after D2). WP-5 follows WP-2 and
 the dataset-fields work. WP-6 follows the navigation work. WP-7 runs alongside WP-5 and WP-6. WP-8 comes last.
+
+---
+
+## Part 4. Implementation status (24 November 2026)
+
+Owner decisions applied (DECISIONS.md "SEO decisions", 24 Nov): **D1** "aipolicy" lower case (no visible title changes in
+WP-1..3); **D3** rebuild after publication at most every 6 hours, only if something changed; **D4** search and AI search
+crawlers on public pages only; **D6** IndexNow; **D7** short 301 addresses. D2 (visible titles, descriptions, H1s) waits
+for the approval pack; D5 (GA4/GTM) not added; D8 (Register systems) later.
+
+| WP | Status | What exists |
+|---|---|---|
+| WP-1 Technical foundation | **Built** | see 4.1 |
+| WP-2 API eligibility and SEO feed | **Built** | see 4.2 (`docs/API.md` §10) |
+| WP-3 Edge and hosts | **Built** (Caddyfile not run through `caddy validate` here: no Caddy binary on this machine; check 9.4c of the launch checklist on the server) | see 4.3 |
+| WP-4 … WP-8 | Not started | — |
+
+### 4.1 WP-1 (site build only; the app build `build:app` is unchanged)
+- `site/astro.config.mjs`: `@astrojs/sitemap` integration and its regex list removed (the package stays in
+  `package.json` for now; removing it changes the lock file, left for a quiet moment).
+- `site/scripts/seo-lib.mjs` (shared readers), `seo-sitemaps.mjs`, `seo-redirects.mjs`, `seo-check.mjs`,
+  `seo-known-issues.json`; `site/package.json` `build`: `astro build → drop-app-pages → seo-sitemaps → seo-redirects →
+  og-images → security-headers → check-no-internal → seo-check → build:app → app-update`; `npm run seo:check`.
+- **Sitemaps** (`seo-sitemaps.mjs`): from the built HTML. A page is listed only with no noindex, a canonical equal to its
+  own address and not closed by robots.txt. `/sitemap-index.xml` → `/sitemaps/<group>.xml` (pages, countries, laws,
+  incidents, observatories, register, research, news; split into `<group>-N.xml` above 10,000 URLs; empty groups have no
+  file). Group: `<meta name="aip:sitemap">` (WP-4/5, from data) or the path. **lastmod**: `<meta name="aip:lastmod">`, else
+  JSON-LD `dateModified`/`datePublished`, else the build in which the page's visible text last changed
+  (`/sitemaps/fingerprints.json` of the live deploy, read on Netlify production builds; if it cannot be read, no lastmod
+  rather than a guessed one; on the first deploy, the build time).
+- **Redirects** (`seo-redirects.mjs` → `dist/_redirects`): D7 `/ai-bias/` → `/registry/`, `/ai-regulation/` →
+  `/intelligence-hub/law-and-standards/` (the real path), `/ai-incidents/` → `/registry/incident-map/`, `/countries` and
+  `/countries/*` → `/intelligence-hub/countries/:splat`; `/sitemap-0.xml` → `/sitemap-index.xml`. `/ai-governance/` is
+  not redirected: it becomes its own page once the DRAFT is approved. From `/v1/seo/manifest` when the API answers:
+  merged → surviving record, public-key changes, and per built record its `?id=` address → static page (WP-5; one rule
+  per id, never a wildcard). Every rule is checked against the build (target exists, no chain).
+- `netlify.toml`: `https://aipolicy.netlify.app/*` and `https://www.aipolicy.ai/*` → `https://aipolicy.ai/:splat` 301
+  (the Netlify site name must be confirmed at launch, checklist 5.2), `/news-sitemap.xml` → 200 proxy of
+  `https://api.aipolicy.ai/v1/news/sitemap.xml`.
+- `site/public/robots.txt` (D4): `User-agent: *`, `Allow: /`, `Disallow` for the private areas (`/auth/`, `/account/`,
+  newsletter confirm/unsubscribe/preferences, `/report-bias/status/`, `/registry/delete/`, `/news/bookmarks/`, `/app/`,
+  `/app-update/`), both sitemaps. AI search crawlers fall under `*` (public pages allowed); no crawler gets a group of its
+  own. **Trade-off to note:** the WP-1 plan was "noindex, not robots-block" for `/auth/`; D4 ("private/auth disallowed for
+  all") is applied, so `/auth/` is both noindex and closed. A closed page's noindex cannot be read, so Google may still
+  list the bare address if it is linked (the header links it). If that ever shows in Search Console, delete the
+  `Disallow: /auth/` line.
+- `noindex` (no visible change): `site/src/pages/auth.astro`, `site/src/pages/newsletter/edition.astro`.
+- IndexNow key file: `site/public/1ddb49e274619b4f24c1dd7a4f2979e2.txt` (public by design).
+- **`seo-check.mjs`** fails the build on: missing/duplicate titles and descriptions (indexable pages), H1 ≠ 1, missing,
+  multiple or mismatched canonical, thin data pages (< 120 words, pages that state their data group), a missing sharing
+  card, `<img>` without alt, invalid JSON-LD (parse, `@context`, `@type`, required properties per type), broken
+  internal links, links to a redirect, noindex/missing/canonical-elsewhere/robots-closed pages in a sitemap, a missing
+  sitemap file, robots.txt without the index, redirect chains and missing targets. Warnings: indexable pages in no
+  sitemap, indexable pages closed by robots.txt, resolved known items.
+- **Known items for the approval pack** (`seo-known-issues.json`, reported as warnings, everything else is an error):
+  1. `description-missing /alignment/` — no meta description (and a placeholder title). Needs the owner's wording.
+  The other existing duplicates were removed by WP-1 itself: `/newsletter/edition/` (0 H1s, the same title and
+  description as `/newsletter/`) is now noindex, so it no longer competes. The approval pack (D2) still covers the
+  §2.3 proposals (home H1, 84 descriptions outside 70–165 characters, 15 long titles, brand casing).
+- **Result on 24 Nov 2026** (build to a scratch folder, no API reachable): 326 pages, 285 indexable, 40 noindex;
+  285 sitemap URLs (pages 70, countries 199, news 16); 6 redirects; **0 errors, 1 warning** (the known item). The two
+  noindex pages the old filter leaked (`/intelligence-hub/algorithm-register/country/`, `/system/`) are out. Each error
+  rule was also checked on a deliberately broken copy. With `PUBLIC_APP=1` (app build, not gated): see
+  `implementation-status.md`.
+
+### 4.2 WP-2 (API; `docs/API.md` §10)
+- `api/src/modules/seo/eligibility.ts`: the rules of §2.2 per dataset (published + source audit + minimums; merged →
+  redirect pairs; duplicates held as noindex; Bias Registry never), `buildManifest`, hash. Dataset constants come from
+  `api/src/seo-context.ts` (module-boundary rule R4).
+- `api/src/routes/seo.ts`: `GET /v1/seo/manifest`, `GET /v1/seo/records/{dataset}` (payload = the public detail
+  endpoint's own answer, in-process). One mount line in `app.ts`. OpenAPI 1.6.0.
+- Migration **240** (`intel_records.public_key`, trigger, backfill, `seo_redirects`) and **241** (`seo_site_state`).
+  242–244 unused.
+- D3: `api/src/modules/publishing/rebuild.ts` + worker job `seo-rebuild`; News calls `requestSiteRebuild` instead of the
+  hook (the old 10-minute throttle is gone). D6: `api/src/modules/seo/indexnow.ts` + worker job `indexnow`.
+- `api/test/seo-eligibility.test.ts` (12 tests).
+- Deviation from §2.4 item 1: `merged_into` pairs are published only where the surviving record is public; Hub
+  institutions use their UUID as key (no slug yet).
+
+### 4.3 WP-3 (deploy only)
+- `deploy/setup.sh` writes the Caddyfile with `encode zstd gzip` on the API and admin hosts, `X-Robots-Tag: noindex,
+  nofollow` on every answer except `/v1/news/images/*` (photos of indexed articles must stay indexable), and a
+  `/robots.txt` route on each host. **Change from §2.5:** the API host's robots.txt does *not* close `/v1/`: the website's
+  client-rendered pages load their data from it, and a search engine that renders a page must be allowed to fetch that
+  data (a closed API would make every data page look empty to Google until WP-5). It closes `/admin/`, `/v1/account/`,
+  `/v1/seo/`, `/v1/reports`, `/v2/`; the noindex header keeps the JSON out of the index. The admin host is closed to
+  all crawlers (D4). `/v1/seo/*` needs no exception: the build is not a crawler. setup.sh also adds `INDEXNOW_KEY` to
+  `deploy/.env` when missing.
+- `docs/LAUNCH-CHECKLIST.md`: 5.2 primary domain + www alias + Netlify name, 5.3 checks, **5.4 reversed (D3: add the
+  build hook)**, 9.4 Search Console by DNS TXT + both sitemaps, 9.4a Bing (import from Search Console), 9.4b IndexNow,
+  9.4c header/robots/compression checks.

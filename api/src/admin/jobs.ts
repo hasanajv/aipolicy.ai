@@ -25,7 +25,7 @@ const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOStrin
 const CODE_NOTE = 'This schedule is defined in the code (api/src/worker.ts) and changes only with a release. It can be paused here.';
 const QUEUE_NOTE = 'Jobs of this type are added to the queue by other jobs or by hand; there is no schedule of its own.';
 const MANUAL_NOTE = 'Started by hand where the work is done (the study page in the Research Lab).';
-const DATASET_LABEL: Record<string, string> = { 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', news: 'AI Policy News', weekly: 'aipolicy Weekly' };
+const DATASET_LABEL: Record<string, string> = { 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', news: 'AI Policy News', weekly: 'aipolicy Monthly' };
 
 /** Links from a run into the admin pages of what it touched (where the run table records it). */
 async function runLinks(db: Deps['db'], run: RunRow): Promise<{ label: string; href: string }[]> {
@@ -116,7 +116,7 @@ export function jobsAdmin(deps: Deps) {
       table: e.runTables.includes(q.table ?? '') ? q.table : undefined });
     let schedule_setting: Record<string, unknown> | null = null;
     if (e.scheduleSource === 'setting') {
-      if (e.name === 'weekly') { const s = (await weeklySettings(db)).schedule; schedule_setting = { kind: 'weekly', weekday: s.weekday, prepareAt: s.prepareAt, note: 'The aipolicy Weekly preparation day and time (UTC). Sending follows the approval of each edition.' }; }
+      if (e.name === 'weekly') { const s = (await weeklySettings(db)).schedule; schedule_setting = { kind: 'newsletter', cadence: 'monthly', afterMonthlyUpdate: s.afterMonthlyUpdate, monthDay: s.monthDay, prepareAt: s.prepareAt, note: 'aipolicy Monthly: a draft after each monthly update (and, if set, on a day of the month at this time, UTC). Sending follows the approval of each edition.' }; }
       else { const s = await monthlySettings(db); schedule_setting = { kind: 'monthly', enabled: s.enabled, day: s.day, hour: s.hour, note: 'One schedule for the three monthly database updates (Law & Standards, Algorithm Register, Incident Map).' }; }
     }
     const dead = e.kind === 'queue' ? (await db.query<any>(`SELECT id::int AS id, idempotency_key, concurrency_key, payload, source_id, document_id, attempts, max_attempts, error, last_error_class, dead_at, requested_by
@@ -231,11 +231,12 @@ export function jobsAdmin(deps: Deps) {
     if (e.scheduleSource !== 'setting') return c.json({ error: 'code_defined', message: e.scheduleSource === 'code' ? CODE_NOTE : e.scheduleSource === 'queue' ? QUEUE_NOTE : MANUAL_NOTE }, 409);
     const raw = await readJson(c);
     if (e.name === 'weekly') {
-      const b = z.object({ weekday: z.number().int().min(0).max(6), prepareAt: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/) }).strict().safeParse(raw);
+      const b = z.object({ afterMonthlyUpdate: z.boolean().optional(), monthDay: z.number().int().min(1).max(28).nullable().optional(), prepareAt: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional() }).strict().safeParse(raw);
       if (!b.success) return c.json({ error: 'invalid' }, 400);
       const cur = (await weeklySettings(db)).schedule;
-      await setWeeklySetting(db, 'schedule', { ...cur, ...b.data }, by(c));
-      await audit(deps, c.get('staff'), 'changed the schedule of an automated job', e.label, { weekday: b.data.weekday, prepareAt: b.data.prepareAt });
+      const next = { ...cur, ...Object.fromEntries(Object.entries(b.data).filter(([, v]) => v !== undefined)) };
+      await setWeeklySetting(db, 'schedule', next, by(c));
+      await audit(deps, c.get('staff'), 'changed the schedule of an automated job', e.label, { afterMonthlyUpdate: next.afterMonthlyUpdate, monthDay: next.monthDay, prepareAt: next.prepareAt });
     } else {
       const b = z.object({ enabled: z.boolean().optional(), day: z.number().int().min(1).max(28).optional(), hour: z.number().int().min(0).max(23).optional() }).strict().safeParse(raw);
       if (!b.success) return c.json({ error: 'invalid' }, 400);

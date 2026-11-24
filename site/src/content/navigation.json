@@ -147,7 +147,7 @@
     ],
     "newsletter": {
       "title": "Newsletter",
-      "intro": "Weekly briefing on AI policy and AI bias, every Monday.",
+      "intro": "aipolicy Monthly: a monthly briefing on what aipolicy published and the month’s AI policy news.",
       "label": "Email address",
       "placeholder": "Email",
       "button": "Subscribe",

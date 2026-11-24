@@ -11,7 +11,6 @@ export const RUN_STATUS = {
 const SOURCE = { code: 'Set in the code', setting: 'A setting', queue: 'Queued by other jobs', manual: 'Started by hand' };
 const KIND = { worker: 'Scheduled job', queue: 'Queue job type', manual: 'Started by hand' };
 const TABLE = { job_runs: 'Worker run', intel_jobs: 'Queue job', intel_verification_runs: 'Verification run', algo_runs: 'Register refresh', im_runs: 'Incident Map check', newsletter_editions: 'Weekly edition', experiment_ai_runs: 'Benchmark run' };
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const n = (x) => (x == null ? '—' : Number(x).toLocaleString('en-GB'));
 const usd = (x) => (x ? `$${Number(x).toFixed(Number(x) < 1 ? 4 : 2)}` : '$0');
 const dur = (s) => (s == null ? '—' : s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`);
@@ -155,9 +154,10 @@ export default function Jobs() {
 
 function Schedule({ job, setting, reload }) {
   const [day, setDay] = useState(String(setting?.day ?? 1)), [hour, setHour] = useState(String(setting?.hour ?? 0)), [enabled, setEnabled] = useState(setting?.enabled ?? true);
-  const [weekday, setWeekday] = useState(String(setting?.weekday ?? 1)), [at, setAt] = useState(setting?.prepareAt ?? '05:00');
+  // aipolicy Monthly (kind 'newsletter'): drafted after each monthly update; optionally also on a day of the month.
+  const [after, setAfter] = useState(setting?.afterMonthlyUpdate ?? true), [monthDay, setMonthDay] = useState(setting?.monthDay == null ? '' : String(setting.monthDay)), [at, setAt] = useState(setting?.prepareAt ?? '05:00');
   const save = async () => {
-    const body = setting.kind === 'weekly' ? { weekday: Number(weekday), prepareAt: at } : { day: Number(day), hour: Number(hour), enabled };
+    const body = setting.kind === 'newsletter' ? { afterMonthlyUpdate: after, monthDay: monthDay === '' ? null : Number(monthDay), prepareAt: at } : { day: Number(day), hour: Number(hour), enabled };
     const r = await api('PUT', `/jobs/job/${job.kind}/${encodeURIComponent(job.name)}/schedule`, body);
     if (!r.ok) return toast(r.data?.message || errText(r), 'bad');
     toast('Schedule saved'); reload();
@@ -168,9 +168,10 @@ function Schedule({ job, setting, reload }) {
       <p class="muted" style="margin:0; font-size:13px">{job.paused ? 'Paused: it does not start until resumed.' : job.next_run ? `Next run: ${fmtDateTime(job.next_run)} (UTC times in the schedule).` : 'No next run is planned.'}</p>
       {job.schedule_note && <div class="notice"><Icon name="info" size={18} /><span>{job.schedule_note}</span></div>}
       {setting && <p class="muted" style="margin:0; font-size:13px">{setting.note}</p>}
-      {setting && job.schedule_editable && (setting.kind === 'weekly'
+      {setting && job.schedule_editable && (setting.kind === 'newsletter'
         ? <div class="row" style="gap:10px; align-items:flex-end; flex-wrap:wrap">
-          <label class="field" style="margin:0"><span>Weekday</span><select class="select" value={weekday} onChange={(e) => setWeekday(e.currentTarget.value)}>{DAYS.map((d, i) => <option value={i}>{d}</option>)}</select></label>
+          <label class="row" style="gap:6px"><input type="checkbox" checked={after} onChange={(e) => setAfter(e.currentTarget.checked)} /> Draft after each monthly update</label>
+          <label class="field" style="margin:0"><span>Also on day of the month (optional)</span><input class="input" type="number" min="1" max="28" value={monthDay} onInput={(e) => setMonthDay(e.currentTarget.value)} style="width:110px" /></label>
           <label class="field" style="margin:0"><span>Preparation time (UTC)</span><input class="input" type="time" value={at} onInput={(e) => setAt(e.currentTarget.value)} /></label>
           <Button onClick={save}>Save schedule</Button></div>
         : <div class="row" style="gap:10px; align-items:flex-end; flex-wrap:wrap">

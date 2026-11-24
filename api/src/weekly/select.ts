@@ -1,4 +1,4 @@
-// AIPolicy Weekly — editorial selection. Only eligible candidates are scored (one call to an economical model, minimal
+// aipolicy Monthly (formerly the Weekly) — editorial selection (the AI path). Only eligible candidates are scored (one call to an economical model, minimal
 // fields only); duplicates across modules are grouped first, so a development that appears as a Hub record, a news
 // article and a research note is covered once, with links to all three. Weights are applied in code.
 import { z } from 'zod';
@@ -44,7 +44,7 @@ export async function selectForEdition(db: Db, ai: Ai | null, editionId: string)
     gen = { model: r.model, usage: r.usage };
   }
   const W = s.weights, total = WDIMS.reduce((a, d) => a + (W[d] ?? 0), 0) || 1;
-  const fallbackSection = (p: any) => (p.dev_type === 'upcoming_milestone' ? 'watch' : p.module === 'datasets' && ['correction', 'register_entries', 'governance_indicator'].includes(p.dev_type) ? 'platform' : p.module === 'research' ? 'research' : p.module === 'registry' ? 'platform' : ['society', 'safety'].includes(p.topic) ? 'society' : ['technology', 'research', 'business'].includes(p.topic) ? 'research' : 'policy');
+  const fallbackSection = (p: any) => (p.dev_type === 'upcoming_milestone' ? 'watch' : p.module === 'datasets' && ['correction', 'register_entries', 'governance_indicator', 'dataset_figures'].includes(p.dev_type) ? 'platform' : p.module === 'research' ? 'research' : p.module === 'registry' ? 'platform' : ['society', 'safety'].includes(p.topic) ? 'society' : ['technology', 'research', 'business'].includes(p.topic) ? 'research' : 'policy');
   const rows = pool.map((p) => {
     const sc = scored.get(p.cite);
     const score = sc ? Math.round(WDIMS.reduce((a, d) => a + (sc.dims[d] ?? 0) * (W[d] ?? 0), 0) / total * 100) / 10 : null;

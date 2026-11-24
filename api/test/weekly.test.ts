@@ -7,6 +7,10 @@ import { clusters } from '../src/weekly/select.js';
 import { weeklyTick } from '../src/weekly/run.js';
 import { unsubscribeToken } from '../src/routes/subscriptions.js';
 import { totpAt } from '../src/admin/totp.js';
+import { writeAiControl } from '../src/ai/control.js';
+
+/** These tests cover the AI drafting path, which a monthly edition takes when the owner's AI switch is on. */
+const aiOn = (ctx: any) => writeAiControl(ctx.db, { paused: false, dailyUsd: null, monthlyUsd: null }, 'Test Admin');
 
 const W = { 'x-admin-request': '1' };
 const today = new Date();
@@ -64,7 +68,7 @@ async function seed(ctx: any) {
   await db.query(`INSERT INTO subscriptions (email, email_hash, status, unsub_token_hash, confirmed_at) VALUES ('reader@example.org','h1','confirmed','t1',now()), ('pending@example.org','h2','pending','t2',null)`);
 }
 
-describe('aipolicy Weekly: rules', () => {
+describe('aipolicy Monthly (formerly Weekly): rules', () => {
   it('scans for personal and internal details; only public (or approved) records are eligible', () => {
     expect(scan('Write to jane.doe@example.org')).toEqual(['email address']);
     expect(scan('Call +44 20 7946 0958 today')).toEqual(['phone number']);
@@ -83,12 +87,13 @@ describe('aipolicy Weekly: rules', () => {
   });
 });
 
-describe('aipolicy Weekly: workflow', () => {
+describe('aipolicy Monthly: workflow with AI drafting (AI switched on)', () => {
   it('collects, filters, selects, writes, checks, needs a version-bound approval, then sends and archives', async () => {
     const sent: any[] = [];
     const mail = async (m: any) => { sent.push(m); };
     const ctx = await setup({}, { ai, mail });
     await seed(ctx);
+    await aiOn(ctx);
     const editor = await staff(ctx, 'editor');
     const boss = await staff(ctx, 'admin');
     const { id } = await (await editor('POST', '/newsletter/editions', { start: ymd(7), end: ymd(0) })).json() as any;
@@ -125,13 +130,14 @@ describe('aipolicy Weekly: workflow', () => {
     const staffIds = d.staff.length ? d.staff : (await (await boss('GET', `/newsletter/editions/${id}`)).json() as any).staff;
     const t = await (await boss('POST', `/newsletter/editions/${id}/test`, { staff_ids: [staffIds.find((s: any) => s.role === 'admin').id] })).json() as any;
     expect(t.results).toEqual([{ to: 'Ada', ok: true }]);
-    expect(sent.at(-1).subject).toMatch(/^\[Test\] aipolicy Weekly No\. 1:/);
+    expect(sent.at(-1).subject).toMatch(/^\[Test\] aipolicy Monthly No\. 1:/);
     expect((await boss('POST', `/newsletter/editions/${id}/schedule`, { now: true })).status).toBe(200);
     sent.length = 0;
     await weeklyTick(ctx.db, ai, mail, ctx.cfg);
     expect(sent.map((m) => m.to)).toEqual(['reader@example.org']);                       // confirmed subscribers only
     expect(sent[0].headers['List-Unsubscribe']).toContain('/v1/subscriptions/unsubscribe?token=');
-    expect(sent[0].html).toContain('aipolicy WEEKLY');
+    expect(sent[0].html).toContain('aipolicy MONTHLY');
+    expect(sent[0].headers['List-Id']).toBe('aipolicy Monthly <monthly.aipolicy.ai>');
     expect(sent[0].html).toContain('AI-assisted editorial briefing');
     expect(sent[0].html).not.toContain('jane.doe@example.org');
     d = await (await boss('GET', `/newsletter/editions/${id}`)).json() as any;
@@ -149,6 +155,7 @@ describe('aipolicy Weekly: workflow', () => {
     misstate = true;
     const ctx = await setup({}, { ai });
     await seed(ctx);
+    await aiOn(ctx);
     const boss = await staff(ctx, 'admin');
     const { id } = await (await boss('POST', '/newsletter/editions', { start: ymd(7), end: ymd(0) })).json() as any;
     await boss('POST', `/newsletter/editions/${id}/prepare`, {});

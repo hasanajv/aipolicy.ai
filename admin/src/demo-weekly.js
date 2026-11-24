@@ -1,4 +1,4 @@
-// Demo backend for the AIPolicy Weekly newsletter centre (/newsletter/*). Every edition, record and figure here is
+// Demo backend for the aipolicy Monthly newsletter centre (/newsletter/*). Every edition, record and figure here is
 // invented and marked "Sample". The demo never collects data, never calls a model and never sends an e-mail:
 // actions change only this in-memory sample data, and say so.
 import EDITOR from '../../api/prompts/weekly-editor.md?raw';
@@ -55,7 +55,7 @@ function edition(o) {
   const id = uid();
   const c = content(o.headline);
   const versions = [{ version: 1, source: 'ai', editor: 'schedule', note: 'Generated', words: 640, content: c, content_hash: hash(c), checks: checksFor(o.ok ?? true), gen: { model: 'gpt-5-mini (sample)', input: 9400, output: 3100, cost: 0.0086, ms: 41000 }, at: ago(o.h ?? 2) }];
-  return { id, number: o.number ?? null, status: o.status, period_start: day(o.d + 6), period_end: day(o.d), language: 'en', target_pages: 4, categories: ['policy', 'research', 'society', 'watch'], editorial_note: null,
+  return { id, number: o.number ?? null, status: o.status, cadence: o.cadence ?? 'weekly', mu_run_id: null, period_start: day(o.d + 6), period_end: day(o.d), language: 'en', target_pages: 4, categories: ['policy', 'research', 'society', 'watch'], editorial_note: null,
     excluded_refs: [], forced_refs: [], current_version: 1, selection: selection(), checks: versions[0].checks, block_reason: o.ok === false ? 'Sample: Legal status matches the Intelligence Hub: "bill adopted" (H2 is under_review)' : null,
     approved_version: o.approved ? 1 : null, approved_hash: o.approved ? versions[0].content_hash : null, approved_by: o.approved ? 'Valon Hasanaj' : null, approved_at: o.approved ? ago(o.h ?? 2) : null,
     scheduled_for: o.scheduled ?? null, segment: 'all', distributed_at: o.distributed ? ago(o.h ?? 2) : null, recipients: o.distributed ? 41 : 0, failures: 0, pages: o.pages ?? 2, has_pdf: true,
@@ -67,7 +67,7 @@ const editions = [
   edition({ headline: 'Sample: Strategies move from paper to budgets', status: 'distributed', number: 2, approved: true, distributed: true, d: 8, h: 7 * 24 }),
   edition({ headline: 'Sample: A first look at the week in AI governance', status: 'distributed', number: 1, approved: true, distributed: true, d: 15, h: 14 * 24 }),
 ];
-let settings = { weights: { global: 20, policy: 20, research: 15, society: 15, novelty: 10, international: 10, evidence: 10 }, schedule: { weekday: 1, prepareAt: '05:00', sendAt: '08:00', windowDays: 7, targetPages: 4, language: 'en', notify: true },
+let settings = { weights: { global: 20, policy: 20, research: 15, society: 15, novelty: 10, international: 10, evidence: 10 }, schedule: { cadence: 'monthly', afterMonthlyUpdate: true, monthDay: null, prepareAt: '05:00', sendAt: '08:00', targetPages: 4, language: 'en', notify: true },
   models: { select: 'gpt-5-mini', write: 'gpt-5-mini', complex: null, maxCalls: 6, maxOutputTokens: 14000, fallback: false }, budget: { perEditionUsd: 2, monthlyUsd: 10 } };
 const prompts = { 'weekly-editor': { text: EDITOR, versions: [] }, 'weekly-selector': { text: SELECTOR, versions: [] } };
 export const outputs = [
@@ -78,8 +78,8 @@ export const outputs = [
 ];
 
 const SAMPLE_HTML = (c, kind) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#F4F1EB;font:16px/1.6 Georgia,serif;color:#33394A}.w{max-width:${kind === 'email' ? 600 : 760}px;margin:0 auto;background:#fff}.m{background:#14213D;color:#fff;padding:26px 30px}.m b{font:700 26px Arial,sans-serif;letter-spacing:.04em}.m i{display:block;color:#C9D1E3;margin-top:6px}.in{padding:6px 30px 26px}h1{font:700 26px/1.2 Arial,sans-serif;color:#1B2233}h2{font:700 19px Arial,sans-serif;color:#14213D;border-top:2px solid #14213D;padding-top:10px;margin-top:26px}.demo{background:#F7EED9;color:#8A5A00;font:700 12px Arial,sans-serif;padding:8px 30px}</style></head>
-<body><div class="w"><div class="demo">Demo: a sample rendering. In the real panel this is the server’s own template.</div><div class="m"><b>aipolicy WEEKLY</b><i>Your Weekly Briefing on Global Artificial Intelligence</i></div><div class="in"><h1>${c.headline}</h1><p>${c.intro}</p>${c.sections.map((s) => `<h2>${s.title}</h2>${s.items.map((i) => `<h3>${i.heading}</h3><p>${i.what}</p><p><b>Why it matters.</b> ${i.why}</p>`).join('')}`).join('')}
-<p style="font:12px Arial,sans-serif;color:#5F6575;border-top:1px solid #D9D4C9;padding-top:12px">aipolicy Weekly is an AI-assisted editorial briefing, approved by an editor before it is sent.</p></div></div></body></html>`;
+<body><div class="w"><div class="demo">Demo: a sample rendering. In the real panel this is the server’s own template.</div><div class="m"><b>aipolicy MONTHLY</b><i>Your Monthly Briefing on Global Artificial Intelligence</i></div><div class="in"><h1>${c.headline}</h1><p>${c.intro}</p>${c.sections.map((s) => `<h2>${s.title}</h2>${s.items.map((i) => `<h3>${i.heading}</h3><p>${i.what}</p><p><b>Why it matters.</b> ${i.why}</p>`).join('')}`).join('')}
+<p style="font:12px Arial,sans-serif;color:#5F6575;border-top:1px solid #D9D4C9;padding-top:12px">aipolicy Monthly is drafted from fixed templates and published records (AI paused), approved by an editor before it is sent.</p></div></div></body></html>`;
 const out = (e) => { const { versions, candidates: _c, tests: _t, deliveries: _d, ...rest } = e; return { ...rest, headline: versions.find((v) => v.version === e.current_version)?.content.headline }; };
 
 export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, subscribers }) {
@@ -99,7 +99,7 @@ export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, sub
     const last = editions.find((e) => e.status === 'distributed'), next = editions.find((e) => e.status === 'scheduled');
     const confirmed = subscribers.filter((s) => s.status === 'confirmed');
     return ok({ subscribers: { total: subscribers.length, active: confirmed.length, pending: subscribers.length - confirmed.length, new_30d: 9, test_group: subscribers.filter((s) => (s.segments ?? []).includes('test')).length, unsubscribed: 2, bounced: 1, complained: 0, suppressed: 3 },
-      last: last ? out(last) : null, next: next ? out(next) : null, schedule: settings.schedule,
+      publication: 'aipolicy Monthly', cadence: 'monthly', autoDrafts: [], last: last ? out(last) : null, next: next ? out(next) : null, schedule: settings.schedule,
       current: cur ? { ...out(cur), candidates: { total: 8, eligible: 5, excluded: 3, included: 3, pending_records: cur.candidates.filter((x) => x.classification === 'public_with_approval' && !x.approved_by).length } } : null,
       history: editions.map(out) });
   }

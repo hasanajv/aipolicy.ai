@@ -1,43 +1,43 @@
-// AIPolicy Weekly in the worker: the weekly preparation (on the configured day and time), the admin panel's queued
-// requests (prepare, select, rewrite a section), and sending approved editions whose time has come.
+// aipolicy Monthly in the worker (job "weekly", name kept so its pause and history stay): the automatic draft after each
+// finished monthly update run (monthly.ts), the optional preparation on a fixed day of the month, the admin panel's
+// queued requests (prepare, select, rewrite a section, draft again), and sending approved editions whose time has come.
+// Sending always needs the existing version-bound approval.
 import type { Db } from '../db.js';
 import type { Ai } from '../ai/llm.js';
 import type { Mailer } from '../mailer.js';
 import type { Config } from '../config.js';
-import { createEdition, prepare, sendEdition, approvalHolds, notifyAdmins, renderPdfFor, period } from './editions.js';
+import { createEdition, prepare, sendEdition, approvalHolds, notifyAdmins, renderPdfFor } from './editions.js';
 import { regenerateSection, SECTION_IDS } from './generate.js';
 import { weeklySettings } from './settings.js';
+import { autoDraftAfterRuns, draftMonthly, monthDayDue } from './monthly.js';
 
 /** True on the live server while no e-mail service is set up (SMTP_URL): the mailer then sends nothing. */
 export const noMailService = (cfg: Pick<Config, 'env' | 'mail'>) => cfg.env === 'production' && !cfg.mail.smtpUrl;
 export const NO_MAIL_MESSAGE = 'Not sent: no e-mail service is set up on the server yet (SMTP_URL, launch checklist phase 6). The edition stays approved; schedule it again once e-mail works.';
 
-/** Due on the configured weekday at or after the preparation time, once per reporting period. */
-async function weeklyPrepareDue(db: Db, now = new Date()) {
-  const s = await weeklySettings(db);
-  const [h, m] = s.schedule.prepareAt.split(':').map(Number);
-  if (now.getUTCDay() !== s.schedule.weekday || now.getUTCHours() * 60 + now.getUTCMinutes() < h! * 60 + m!) return null;
-  const p = period(now, s.schedule.windowDays);
-  const exists = (await db.query(`SELECT 1 FROM newsletter_editions WHERE period_start = $1 AND period_end = $2 AND status <> 'archived'`, [p.start, p.end])).rows.length;
-  return exists ? null : p;
-}
-
 export async function weeklyTick(db: Db, ai: Ai | null, mail: Mailer, cfg: Config, now = new Date()) {
   const out: Record<string, unknown> = {};
   const s = await weeklySettings(db);
-  // 1. The scheduled weekly preparation.
-  const p = await weeklyPrepareDue(db, now);
+  // 1. The automatic draft after a finished monthly update run.
+  const auto = await autoDraftAfterRuns(db);
+  if (auto) out.autoDraft = auto;
+  // 1b. The optional calendar preparation (a day of the month; off by default).
+  const p = await monthDayDue(db, now);
   if (p) {
-    const id = await createEdition(db, 'schedule', { start: p.start, end: p.end });
-    await db.query(`UPDATE newsletter_editions SET request = 'prepare', request_by = 'schedule', requested_at = now() WHERE id = $1`, [id]);
+    const id = await createEdition(db, 'schedule', { start: p.start, end: p.end, cadence: 'monthly' });
+    await db.query(`UPDATE newsletter_editions SET request = 'regenerate', request_by = 'schedule', requested_at = now() WHERE id = $1`, [id]);
     out.created = id;
   }
   // 2. Requests from the admin panel (and the one above), oldest first.
-  const reqs = (await db.query<any>(`SELECT id, request, request_arg, request_by FROM newsletter_editions WHERE request IS NOT NULL ORDER BY requested_at LIMIT 3`)).rows;
+  const reqs = (await db.query<any>(`SELECT id, request, request_arg, request_by, cadence FROM newsletter_editions WHERE request IS NOT NULL ORDER BY requested_at LIMIT 3`)).rows;
   for (const r of reqs) {
     await db.query(`UPDATE newsletter_editions SET request = NULL, last_error = NULL WHERE id = $1`, [r.id]);
     try {
-      if (r.request === 'prepare' || r.request === 'select') {
+      // A monthly edition is drafted by the template while AI is paused, by the AI path when AI is on (draftMonthly).
+      if (r.request === 'regenerate' || (r.request === 'prepare' && r.cadence === 'monthly')) {
+        out[r.id] = await draftMonthly(db, ai, r.id, cfg, r.request_by ?? 'schedule');
+        if (s.schedule.notify) await notifyAdmins(db, mail, cfg, r.id);
+      } else if (r.request === 'prepare' || r.request === 'select') {
         out[r.id] = await prepare(db, ai, r.id, cfg, r.request_by ?? 'schedule', { generate: r.request === 'prepare' });
         if (r.request === 'prepare' && s.schedule.notify) await notifyAdmins(db, mail, cfg, r.id);
       } else if (r.request === 'section' && ai && SECTION_IDS.includes(r.request_arg?.section)) {

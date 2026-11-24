@@ -254,7 +254,10 @@ describe('M7.7 Weekly', () => {
     const id = await createEdition(ctx.db, 'test', { start: today, end: today });
     await prepare(ctx.db, null, id, ctx.cfg, 'test', { generate: false });
     const cands = (await ctx.db.query<any>(`SELECT ref, module, eligible, cite FROM newsletter_candidates WHERE edition_id = $1 ORDER BY ref`, [id])).rows;
-    expect(cands.filter((c) => c.module === 'datasets').map((c) => c.ref)).toEqual(['dataset:enforcement:EN-00000001', 'dataset:incident-map:IM-AAAAA1']);
+    expect(cands.filter((c) => c.module === 'datasets' && !c.ref.startsWith('figures:')).map((c) => c.ref)).toEqual(['dataset:enforcement:EN-00000001', 'dataset:incident-map:IM-AAAAA1']);
+    // aipolicy Monthly (245): one figures item per listed database with published records, never for the Bias Registry
+    expect(cands.filter((c) => c.ref.startsWith('figures:')).map((c) => c.ref)).toEqual(expect.arrayContaining(['figures:enforcement', 'figures:incident-map', 'figures:law-and-standards']));
+    expect(cands.some((c) => c.ref === 'figures:bias-registry')).toBe(false);
     expect(cands.some((c) => c.module === 'registry')).toBe(false);
     expect(cands.find((c) => c.module === 'datasets').cite).toMatch(/^D\d+$/);
     expect(await stillPublic(ctx.db, 'registry:report:1')).toBe(false);

@@ -1,4 +1,4 @@
-// AIPolicy Weekly — the public gate, extended to every dataset (M7.7; docs/AIPOLICY-WEEKLY.md §3a).
+// aipolicy Monthly (formerly the Weekly) — the public gate, extended to every dataset (M7.7; docs/AIPOLICY-WEEKLY.md §3a).
 //
 // The confidentiality classes (confidential.ts) decide what may be considered. This gate checks, for every candidate,
 // that the record it stands for IS STILL PUBLIC in its own dataset, by that dataset's own public rule — at collection
@@ -12,7 +12,7 @@ import { resolveSubject } from '../modules/corrections/subjects.js';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const one = async (db: Db, sql: string, p: unknown[]) => (await db.query(sql, p)).rows.length > 0;
 
-/** Is the record behind a Weekly reference public right now? `period` serves the grouped Register references. */
+/** Is the record behind a newsletter reference public right now? `period` serves the grouped Register references. */
 export async function stillPublic(db: Db, ref: string, period?: { start: string; end: string }): Promise<boolean> {
   const [kind, ...rest] = ref.split(':');
   const id = rest.join(':');
@@ -27,6 +27,8 @@ export async function stillPublic(db: Db, ref: string, period?: { start: string;
       const m = /^pulse:(.+)$/.exec(id);
       return !!m && one(db, `SELECT 1 FROM registry_pulse WHERE id::text = $1 AND (data->>'live')::boolean IS TRUE`, [m[1]]);
     }
+    // Monthly (245): the figures of a database, counted live under its own public rule — public while the database is listed.
+    case 'figures': return /^[a-z-]{2,60}$/.test(id) && id !== 'bias-registry' && listed(db, id);
     case 'correction': return (await one(db, `SELECT 1 FROM corr_public_history WHERE entry_id = $1 AND state = 'published'`, [id]))
       && !!(await subjectOfEntry(db, id));
     case 'dataset': {

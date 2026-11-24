@@ -147,9 +147,11 @@ describe('automation control centre (M4.2)', () => {
     expect(code.body).toMatchObject({ error: 'code_defined' });
     expect((await admin('PUT', '/jobs/job/worker/incidents-monthly/schedule', { day: 3, hour: 4 })).status).toBe(200);
     expect(await monthlySettings(ctx.db)).toMatchObject({ day: 3, hour: 4 });
-    expect((await admin('PUT', '/jobs/job/worker/weekly/schedule', { weekday: 2, prepareAt: '06:30' })).status).toBe(200);
-    expect((await admin('GET', '/jobs/job/worker/weekly')).body.schedule_setting).toMatchObject({ weekday: 2, prepareAt: '06:30' });
-    expect((await admin('PUT', '/jobs/job/worker/weekly/schedule', { weekday: 9, prepareAt: '6' })).status).toBe(400);
+    // aipolicy Monthly (migration 245): drafted after each monthly update; optionally also on a day of the month.
+    expect((await admin('PUT', '/jobs/job/worker/weekly/schedule', { monthDay: 2, prepareAt: '06:30' })).status).toBe(200);
+    expect((await admin('GET', '/jobs/job/worker/weekly')).body.schedule_setting).toMatchObject({ kind: 'newsletter', cadence: 'monthly', afterMonthlyUpdate: true, monthDay: 2, prepareAt: '06:30' });
+    expect((await admin('PUT', '/jobs/job/worker/weekly/schedule', { monthDay: 31, prepareAt: '6' })).status).toBe(400);
+    expect((await admin('PUT', '/jobs/job/worker/weekly/schedule', { weekday: 2 })).status).toBe(400);
   });
 
   it('dead letter: retry failed, retry one, discard with a note; concurrency limits', async () => {

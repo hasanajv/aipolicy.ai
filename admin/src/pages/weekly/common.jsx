@@ -1,4 +1,4 @@
-// AIPolicy Weekly newsletter centre (#/newsletter/…): shared labels and small components.
+// aipolicy Monthly newsletter centre (#/newsletter/…): shared labels and small components.
 // Everything shown comes from /admin/api/newsletter; nothing is computed or estimated in the browser.
 import { ERRORS, Icon } from '../../ui.jsx';
 
@@ -17,20 +17,19 @@ export const ED_STATUS = {
 export const CLASS = {
   public: ['ok', 'Public'], public_with_approval: ['work', 'Public with approval'], internal: ['off', 'Internal'], confidential: ['bad', 'Confidential'], restricted: ['bad', 'Restricted'], unknown: ['off', 'Uncertain'],
 };
-export const MODULE = { news: 'AI Policy News', hub: 'Intelligence Hub', research: 'Research', registry: 'Bias Registry' };
+export const MODULE = { news: 'AI Policy News', hub: 'Intelligence Hub', research: 'Research', registry: 'Bias Registry', datasets: 'Databases' };
 export const SECTION = { policy: 'Global AI policy and regulation', research: 'Research, technology and innovation', society: 'AI and society', watch: 'What to watch and platform intelligence', platform: 'Platform intelligence' };
 export const DIMS = { global: 'Global significance', policy: 'Policy and regulatory importance', research: 'Research significance', society: 'Societal and economic implications', novelty: 'Novelty', international: 'International relevance', evidence: 'Evidence quality' };
 export const SEGMENT = { all: 'All confirmed subscribers', test: 'Test group only', topics: 'Subscribers whose topics match this edition' };
 const GROUP = { quality: 'Quality', confidentiality: 'Confidentiality', design: 'Design and length' };
-export const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-export const REQUEST = { prepare: 'Prepare the edition (collect, select, write, check)', select: 'Run the selection again', section: 'Rewrite a section' };
+export const REQUEST = { prepare: 'Prepare the edition (collect, select, write, check)', select: 'Run the selection again', section: 'Rewrite a section', regenerate: 'Draft again (collect what is published now, build the monthly draft, check)' };
 
 const MSG = {
   stale_version: 'That is not the current version. Reload and approve what you see.', checks_failed: 'Blocking checks have failed: fix them before approving.', records_pending: 'Some included records still need approval for publication.',
   not_approved: 'Only an approved edition can be scheduled, test-sent or sent — and only while the approved version is the current one.', not_approvable: 'This record cannot be approved for publication here.',
   not_eligible: 'Manual inclusion never overrides confidentiality.', no_version: 'There is no written version yet.', wrong_status: 'That step isn’t possible at this stage. Reload the page.',
   time_required: 'Choose a date and time.', invalid_period: 'The period must end on or after its start.', not_scheduled: 'The edition is not scheduled.', forbidden: 'Only admins can do this.',
-  version_required: 'Say which version you approve.', pdf_unavailable: 'No browser is available on the server to render the PDF.',
+  version_required: 'Say which version you approve.', not_monthly: 'Only a monthly edition is drafted from the template.', pdf_unavailable: 'No browser is available on the server to render the PDF.',
 };
 /** The message the API sent, or a plain one for its error code. */
 export const msg = (r) => r?.data?.message || MSG[r?.data?.error] || ERRORS[r?.data?.error] || ERRORS.error;

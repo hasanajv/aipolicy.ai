@@ -1,9 +1,9 @@
 {
   "pageTitle": "Search — aipolicy",
-  "description": "Search the published Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy Weekly editions and public research outputs.",
+  "description": "Search the published Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy Monthly editions and public research outputs.",
   "kicker": "Search",
   "title": "Search aipolicy",
-  "intro": "One search across what has been published so far: Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy Weekly editions and public research outputs. The platform is in build, so results cover only what is published today.",
+  "intro": "One search across what has been published so far: Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy Monthly editions and public research outputs. The platform is in build, so results cover only what is published today.",
   "label": "Search terms",
   "placeholder": "A country, a law, an institution or a topic",
   "button": "Search",
@@ -15,7 +15,7 @@
     "institution": { "name": "Institutions", "one": "Institution" },
     "country": { "name": "Countries", "one": "Country profile" },
     "news": { "name": "News articles", "one": "News article" },
-    "newsletter": { "name": "Weekly editions", "one": "Weekly edition" },
+    "newsletter": { "name": "Newsletter editions", "one": "Newsletter edition" },
     "research": { "name": "Research", "one": "Research output" },
     "incident": { "name": "AI Incident Map" },
     "algorithm": { "name": "Algorithm Register" }
@@ -31,7 +31,7 @@
     "institution": "Institution entries in the Intelligence Hub.",
     "country": "Country profiles in the Intelligence Hub.",
     "news": "Articles drafted with AI assistance from attributed sources and approved by an editor before publication.",
-    "newsletter": "Editions of aipolicy Weekly that have been sent to subscribers.",
+    "newsletter": "Editions of aipolicy Monthly (and of aipolicy Weekly before it) that have been sent to subscribers.",
     "research": "Research outputs aipolicy has made public."
   },
   "legend": "“Original record” marks entries in the Intelligence Hub. “AI-assisted article” marks AI Policy News articles, which are drafted with AI assistance and approved by an editor.",
@@ -59,7 +59,7 @@
   "browse": [
     { "label": "Intelligence Hub", "href": "/intelligence-hub/" },
     { "label": "AI Policy News", "href": "/news/" },
-    { "label": "aipolicy Weekly", "href": "/newsletter/" },
+    { "label": "aipolicy Monthly", "href": "/newsletter/" },
     { "label": "Research", "href": "/research/" }
   ]
 }

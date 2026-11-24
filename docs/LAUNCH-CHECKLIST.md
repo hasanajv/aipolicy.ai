@@ -121,10 +121,24 @@ A new database is empty: no Intelligence Hub entries and no studies.
   - Add the DNS records Netlify shows, for both aipolicy.ai and www.
   - HTTPS switches on by itself, within minutes to a few hours.
   - If aipolicy.ai shows another website today, this replaces it.
+  - **One address only (SEO, 24 Nov 2026):** in Domain management, set **`aipolicy.ai` as the primary domain** and keep
+    **`www.aipolicy.ai` as a domain alias** (Netlify then answers www with a single 301 to aipolicy.ai; `netlify.toml`
+    has the same rule as a safeguard).
+  - Look at the site's Netlify address (Site configuration → Site details, e.g. `aipolicy.netlify.app`). `netlify.toml`
+    sends `https://aipolicy.netlify.app/*` to aipolicy.ai with a 301. **If the name is different, tell the engineer**
+    (one line in `netlify.toml`), otherwise the Netlify address shows a full copy of the site to search engines.
 - [ ] **5.3 You:** open **https://aipolicy.ai**, then **/intelligence-hub/** and a country page. The Hub should show the entries loaded in phase 4.
   - **/news/** stays empty until the first article is approved (phase 6).
-  - The temporary netlify.app address cannot load live data. That is expected: only aipolicy.ai may talk to the server.
-- [ ] **5.4 Don't add** Netlify's "build hook" (`SITE_REBUILD_HOOK`). New articles appear without it, and every rebuild uses about 5 of Netlify's free build minutes.
+  - The netlify.app address now forwards to aipolicy.ai (one 301). Before the domain works, it cannot load live data either: only aipolicy.ai may talk to the server.
+  - Open **https://aipolicy.ai/robots.txt**, **/sitemap-index.xml** and **/news-sitemap.xml** (the last one is served from the server through Netlify; it lists the articles of the last 48 hours, so it is empty at first).
+- [ ] **5.4 You + engineer: the rebuild hook (owner decision D3, 24 Nov 2026; this reverses the earlier "don't add").**
+  Netlify → Site configuration → Build & deploy → **Build hooks → Add build hook** (name "aipolicy server", branch
+  `main`). Copy the address it shows into `deploy/.env` as `SITE_REBUILD_HOOK=<address>`, then run `bash deploy/update.sh`.
+  - The server asks for a rebuild **at most every 6 hours and only if something changed** (a record or article was
+    published, changed, merged or taken off): the worker job `seo-rebuild` compares the SEO manifest with the last
+    rebuild. That is at most 4 builds a day (about 20 build minutes), usually fewer.
+  - Until the next build, new articles and records are still reachable through their live pages.
+  - The build hook address is a secret-like link: keep it only in `deploy/.env` (never in the repository).
 
 ## Phase 6: first real use (1–2 days, in the admin panel)
 
@@ -186,7 +200,25 @@ Meta charges for these messages; check current prices.
 - [ ] **9.1 Engineer:** full check of the live site: every page type on a phone and a computer, no blocked scripts, forms reach the server. (This was done on a test copy on 17 November 2026 with no errors; it must be repeated on the real address.)
 - [ ] **9.2 Together:** run one backup by hand and look at the file (command in `deploy/README.md`, "Backups and restoring"). **First real test.**
 - [ ] **9.3 Together:** Admin → AIPolicy Weekly → open an edition's PDF. **First real test** of the PDF maker on the server.
-- [ ] **9.4 You:** Google Search Console → add aipolicy.ai → submit `https://aipolicy.ai/sitemap-index.xml`.
+- [ ] **9.4 You: Google Search Console (Domain property, DNS check).** Search Console → **Add property → Domain** →
+  `aipolicy.ai`. Google shows a **TXT record** (`google-site-verification=…`). Add it at your domain registrar (DNS,
+  type TXT, name `@`), wait until Google says "Verified" (minutes to a day). This covers aipolicy.ai and www; no code
+  change. Then **Sitemaps** → submit `https://aipolicy.ai/sitemap-index.xml` and `https://aipolicy.ai/news-sitemap.xml`.
+  - Only if DNS is not possible: choose "URL prefix" → "HTML tag" and give the engineer the code (it is a public token,
+    not a secret); the site will write it from `PUBLIC_GSC_VERIFICATION` (SEO WP-4).
+  - Google Analytics and Tag Manager are **not** added (the site promises no tracking cookies; owner decision D5).
+- [ ] **9.4a You: Bing Webmaster Tools.** bing.com/webmasters → sign in → **Import from Google Search Console** (it takes
+  the verified site and the sitemaps over; nothing else to verify). If you prefer not to import: add the site, choose
+  the DNS (CNAME) check, or give the engineer the `msvalidate.01` code (`PUBLIC_BING_VERIFICATION`).
+- [ ] **9.4b Engineer: IndexNow (owner decision D6).** Check that `https://aipolicy.ai/1ddb49e274619b4f24c1dd7a4f2979e2.txt`
+  shows the key and that `deploy/.env` has `INDEXNOW_KEY` with the same value (setup.sh adds it). Admin → Automation →
+  job `indexnow`: the first run says "baseline recorded"; later runs send only addresses that were added, changed or
+  removed on the live site. Nothing about visitors is sent.
+- [ ] **9.4c Engineer: API and admin hosts out of search.** After `bash deploy/setup.sh` (it rewrites the Caddyfile):
+  `curl -sI https://api.aipolicy.ai/v1/health | grep -i x-robots-tag` shows `noindex, nofollow`;
+  `curl -s https://api.aipolicy.ai/robots.txt` and `https://admin.aipolicy.ai/robots.txt` (if used) show the rules;
+  `curl -sI --compressed https://api.aipolicy.ai/v1/datasets | grep -i content-encoding` shows `zstd` or `gzip`.
+  (`deploy/update.sh` does not rewrite the Caddyfile; run `setup.sh` once and answer "keep" to the settings.)
 - [ ] **9.5 You:** on the 1st of the next month, open Admin → Intelligence Hub → **Monthly run** and check that the run started. **First real test** of the monthly update.
 - [ ] **9.6 You: uptime monitor (free account, any service you like).** Follow `docs/OPERATIONS.md` §4: one check of `https://api.aipolicy.ai/v1/ready` every 5 minutes (alert after 2 failures) and one of `https://aipolicy.ai/`, alerts to your e-mail. Write down here which service you chose: ________. No key or code change is needed.
 - [ ] **9.7 Engineer:** after any key change, follow the rehearsed procedure in `docs/OPERATIONS.md` §6 (copy the new `deploy/.env` to the password manager first). For the report key: add the new version, run `node dist/registry/rekey-reports.js` in the api container, and remove the old version only after `--verify` says "Older key versions in use: none" (§6.1).

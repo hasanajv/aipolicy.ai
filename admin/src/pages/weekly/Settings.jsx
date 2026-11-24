@@ -1,7 +1,7 @@
-// AIPolicy Weekly → Settings (ranking weights, schedule, models, budget), prompts, and sender deliverability.
+// aipolicy Monthly → Settings (ranking weights, schedule, models, budget), prompts, and sender deliverability.
 import { useEffect, useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Field, Icon, fmtDateTime, toast } from '../../ui.jsx';
-import { DIMS, WEEKDAY, msg } from './common.jsx';
+import { DIMS, msg } from './common.jsx';
 
 function Block({ title, sub, value, onSave, locked, children }) {
   return (
@@ -30,12 +30,13 @@ export function WeeklySettings({ me }) {
       <Block title="Ranking weights" sub={`How much each dimension counts when developments are ranked. They are normalised, so they need not add up to 100 (now ${total}).`} value={s.weights} onSave={save('weights')}>
         <div class="grid grid--2">{Object.entries(DIMS).map(([k, l]) => <Field label={l}><input class="input" type="number" min="0" max="100" value={s.weights[k]} onInput={(e) => upd('weights', k, Number(e.currentTarget.value))} /></Field>)}</div>
       </Block>
-      <Block title="Schedule" sub="The draft is prepared automatically on this day and time (UTC) and admins are e-mailed. It is sent only after an admin approves it." value={s.schedule} onSave={save('schedule')}>
+      <Block title="Schedule (monthly)" sub="aipolicy Monthly is drafted automatically when a monthly update finishes, and admins are told in the newsletter centre and the review list (and by e-mail once an e-mail service is set up). It is sent only after an admin approves it." value={s.schedule} onSave={save('schedule')}>
         <div class="grid grid--2">
-          <Field label="Preparation day"><select class="select" value={s.schedule.weekday} onChange={(e) => upd('schedule', 'weekday', Number(e.currentTarget.value))}>{WEEKDAY.map((d, i) => <option value={i}>{d}</option>)}</select></Field>
-          <Field label="Preparation time (UTC)"><input class="input" type="time" value={s.schedule.prepareAt} onInput={(e) => upd('schedule', 'prepareAt', e.currentTarget.value)} /></Field>
+          <Field label="Frequency"><input class="input" value="Monthly" disabled /></Field>
+          <Field label="Draft after each monthly update"><select class="select" value={String(s.schedule.afterMonthlyUpdate)} onChange={(e) => upd('schedule', 'afterMonthlyUpdate', e.currentTarget.value === 'true')}><option value="true">Yes</option><option value="false">No</option></select></Field>
+          <Field label="Also prepare on a day of the month" hint="Optional; for the period since the previous monthly edition."><select class="select" value={s.schedule.monthDay ?? ''} onChange={(e) => upd('schedule', 'monthDay', nn(e.currentTarget.value))}><option value="">No</option>{Array.from({ length: 28 }, (_, i) => <option value={i + 1}>Day {i + 1}</option>)}</select></Field>
+          <Field label="Preparation time on that day (UTC)"><input class="input" type="time" value={s.schedule.prepareAt} onInput={(e) => upd('schedule', 'prepareAt', e.currentTarget.value)} /></Field>
           <Field label="Usual send time (UTC)" hint="Suggested when you schedule an approved edition."><input class="input" type="time" value={s.schedule.sendAt} onInput={(e) => upd('schedule', 'sendAt', e.currentTarget.value)} /></Field>
-          <Field label="Reporting period (days)"><input class="input" type="number" min="3" max="31" value={s.schedule.windowDays} onInput={(e) => upd('schedule', 'windowDays', Number(e.currentTarget.value))} /></Field>
           <Field label="Target length (pages)"><input class="input" type="number" min="2" max="6" value={s.schedule.targetPages} onInput={(e) => upd('schedule', 'targetPages', Number(e.currentTarget.value))} /></Field>
           <Field label="E-mail admins when a draft is ready"><select class="select" value={String(s.schedule.notify)} onChange={(e) => upd('schedule', 'notify', e.currentTarget.value === 'true')}><option value="true">Yes</option><option value="false">No</option></select></Field>
         </div>
