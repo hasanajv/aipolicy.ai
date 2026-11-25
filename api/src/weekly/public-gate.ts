@@ -18,7 +18,7 @@ export async function stillPublic(db: Db, ref: string, period?: { start: string;
   const id = rest.join(':');
   switch (kind) {
     case 'news': return UUID.test(id) && one(db, `SELECT 1 FROM news_stories WHERE id::text = $1 AND status = 'published'`, [id]);
-    case 'hub_dev': return one(db, `SELECT 1 FROM intel_developments WHERE id::text = $1 AND state = 'published'`, [id]);
+    case 'hub_dev': return one(db, `SELECT 1 FROM intel_public_developments WHERE id::text = $1 AND state = 'published'`, [id]);
     case 'hub_record': return UUID.test(id) && one(db, `SELECT 1 FROM intel_records WHERE id::text = $1 AND state = 'published' AND deleted_at IS NULL AND merged_into IS NULL`, [id]);
     case 'milestone': return one(db, `SELECT 1 FROM intel_milestones m JOIN intel_records r ON r.id = m.record_id WHERE m.id::text = $1 AND m.state = 'published' AND r.state = 'published' AND r.deleted_at IS NULL`, [id]);
     case 'research': return one(db, `SELECT 1 FROM research_outputs WHERE id::text = $1 AND classification IN ('public','public_with_approval')`, [id]);

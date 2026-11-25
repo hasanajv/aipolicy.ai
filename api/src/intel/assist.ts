@@ -80,11 +80,11 @@ export async function generateBriefing(db: Db, ai: Ai, scope: 'country' | 'globa
     name = c.name;
     const ids = (await db.query<{ id: string }>(`SELECT r.id FROM intel_records r WHERE ${PUB} AND (r.country = $1 OR r.country = 'EU' AND EXISTS (SELECT 1 FROM intel_group_members g WHERE g.group_code = 'eu' AND g.country = $1)) ORDER BY r.updated_at DESC LIMIT 40`, [country])).rows.map((r) => r.id);
     recs = await recordsFor(db, ids);
-    devs = (await db.query<any>(`SELECT id, headline, category, event_on, summary, record_id FROM intel_developments WHERE state = 'published' AND country = $1 ORDER BY coalesce(event_on, published_on) DESC LIMIT 15`, [country])).rows;
+    devs = (await db.query<any>(`SELECT id, headline, category, event_on, summary, record_id FROM intel_public_developments WHERE state = 'published' AND country = $1 ORDER BY coalesce(event_on, published_on) DESC LIMIT 15`, [country])).rows;
     const inst = (await db.query<any>(`SELECT name, type, mandate FROM intel_institutions WHERE country = $1 AND state = 'published' AND deleted_at IS NULL`, [country])).rows;
     if (inst.length) recs.push(...inst.map((i: any) => ({ id: null, kind: 'institution', title: i.name, summary: i.mandate, subtype: i.type, evidence: [] })));
   } else {
-    devs = (await db.query<any>(`SELECT d.id, d.headline, d.category, d.event_on, d.summary, d.record_id, c.name AS country FROM intel_developments d LEFT JOIN countries c ON c.code = d.country
+    devs = (await db.query<any>(`SELECT d.id, d.headline, d.category, d.event_on, d.summary, d.record_id, c.name AS country FROM intel_public_developments d LEFT JOIN countries c ON c.code = d.country
       WHERE d.state = 'published' AND coalesce(d.event_on, d.published_on) >= to_char(now() - interval '30 days', 'YYYY-MM-DD') ORDER BY d.significance DESC, coalesce(d.event_on, d.published_on) DESC LIMIT 30`)).rows;
     recs = await recordsFor(db, [...new Set(devs.map((d) => d.record_id).filter(Boolean))]);
   }
@@ -128,7 +128,7 @@ export async function buildReport(db: Db, req: ReportRequest) {
   const refOf = (url: string, e: any) => { let r = refs.find((x) => x.url === url); if (!r) { r = { n: refs.length + 1, url, title: e?.source_title ?? null, publisher: e?.publisher ?? null, grade: e?.grade ?? null, published_on: e?.published_on ?? null, retrieved_at: e?.retrieved_at ? new Date(e.retrieved_at).toISOString().slice(0, 10) : null }; refs.push(r); } return r.n; };
   const countries = (await db.query<{ code: string; name: string; slug: string }>(`SELECT code, name, slug FROM countries WHERE code = ANY($1::text[]) ORDER BY name`, [list])).rows;
   const devParams: unknown[] = [list.length ? list : null, req.from ?? '0000', req.to ?? '9999'];
-  const developments = (await db.query<any>(`SELECT d.headline, d.country, d.category, d.event_on, d.summary, d.source_url FROM intel_developments d WHERE d.state = 'published'
+  const developments = (await db.query<any>(`SELECT d.headline, d.country, d.category, d.event_on, d.summary, d.source_url FROM intel_public_developments d WHERE d.state = 'published'
     AND ($1::text[] IS NULL OR d.country = ANY($1::text[])) AND coalesce(d.event_on, d.published_on) BETWEEN $2 AND $3 ORDER BY coalesce(d.event_on, d.published_on) DESC LIMIT 200`, devParams)).rows;
   const sections = countries.map((c) => ({
     country: c, records: recs.filter((r) => r.country === c.code).map((r) => ({

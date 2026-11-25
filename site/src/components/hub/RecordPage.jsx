@@ -227,7 +227,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
           <ul class="rp-facts">
             <li>{r.country ? <a href={countryHref(r.country_slug)}>{flagOf(r.country) && <span aria-hidden="true">{flagOf(r.country)} </span>}{r.country_name}</a> : C.international}</li>
             <li>{r.type_label}</li>
-            {r.binding != null && <li class={r.binding && !proposal ? 'rp-facts__strong' : undefined}>{r.binding ? (proposal ? P.wouldBind : P.binding) : P.nonBinding}</li>}
+            {(r.binding != null || r.binding_if_adopted) && <li class={r.binding ? 'rp-facts__strong' : undefined}>{r.binding_if_adopted ? P.wouldBind : r.binding ? P.binding : P.nonBinding}</li>}
             {r.ai_relation && <li>{C.aiRelation[r.ai_relation]}</li>}
           </ul>
           {r.original_title && r.original_title !== r.title && <p class="rp-orig"><span>{P.originalTitle}: </span><span lang={r.original_language || undefined}>{r.original_title}</span></p>}

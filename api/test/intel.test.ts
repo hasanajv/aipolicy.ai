@@ -584,16 +584,16 @@ describe('country index and profile: in force, pipeline, guidance, monitoring an
     const idx = (await get(ctx, '/v1/intel/countries')).data;
     expect(idx.summary.with_records).toBe(2);
     expect(idx.summary.jurisdictions).toBe(idx.items.length);
-    expect(Object.keys(idx.definitions).sort()).toEqual(['adopted_not_in_force', 'drafts', 'laws_in_force', 'official_sources', 'policies']);
+    expect(Object.keys(idx.definitions).sort()).toEqual(['adopted_not_in_force', 'drafts', 'guidance', 'laws_in_force', 'official_sources', 'policies']);
     const by = Object.fromEntries(idx.items.map((x: any) => [x.code, x]));
-    expect(by.XK).toMatchObject({ records: 9, laws_in_force: 2, adopted_not_in_force: 1, drafts: 1, policies: 4, official_sources: 1 });
-    expect(by.AL).toMatchObject({ records: 1, laws_in_force: 0, drafts: 0, policies: 1, official_sources: 0 });
+    expect(by.XK).toMatchObject({ records: 9, laws_in_force: 2, adopted_not_in_force: 1, drafts: 1, policies: 2, guidance: 4, official_sources: 1 });   // policies: the two strategies; guidance: with the standard and the non-binding charter
+    expect(by.AL).toMatchObject({ records: 1, laws_in_force: 0, drafts: 0, policies: 1, guidance: 1, official_sources: 0 });
     expect(by.RS).toMatchObject({ records: 0, laws_in_force: 0, adopted_not_in_force: 0, drafts: 0, policies: 0 });
     expect(idx.items.every((x: any) => !('score' in x) && !('rank' in x))).toBe(true);
 
     // --- profile: every record once, in exactly one table; counts equal the index
     const p = (await get(ctx, '/v1/intel/countries/kosovo')).data.profile;
-    expect(p.summary).toMatchObject({ in_force: by.XK.laws_in_force, adopted_not_in_force: 1, pipeline: by.XK.drafts, guidance: by.XK.policies, ended: 1, strategies: 2, last_checked: '2026-11-01T04:00:00.000Z' });
+    expect(p.summary).toMatchObject({ in_force: by.XK.laws_in_force, adopted_not_in_force: 1, pipeline: by.XK.drafts, guidance: by.XK.guidance, ended: 1, strategies: 2, last_checked: '2026-11-01T04:00:00.000Z' });
     expect(p.in_force.map((r: any) => r.id)).toEqual([newer, older]);   // newest in force first
     expect(p.adopted.map((r: any) => r.id)).toEqual([adopted]);
     expect(p.pipeline.map((r: any) => r.id)).toEqual([bill]);           // the bill has a planned in-force date and is still only a proposal

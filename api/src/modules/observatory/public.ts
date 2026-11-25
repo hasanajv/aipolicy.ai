@@ -23,6 +23,10 @@ export const vocabList = (m: VocabMap) => Object.entries(m).map(([code, e]) => (
 export const safeCell = (v: unknown) => { if (v == null) return ''; const s = String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' '); return /^\s*[=+\-@]/.test(s) && !/^\s*[+-]?[\d.,]+\s*$/.test(s) ? `'${s}` : s; };
 
 export const publicFields = (d: ObservatoryDef) => d.fields.filter(isPublicField);
+/** Whether the record's main date is public as its `date` and `year`. An observatory whose main date is a date of our
+ *  own work (the day a status was last confirmed) keeps it internal, for ordering only: it is not the date of the thing
+ *  recorded, and is never shown, exported, counted by year or offered as a year filter. */
+const datePublic = (d: ObservatoryDef) => publicFields(d).some((f) => f.name === 'date_key');
 /** The completeness rule of the observatory (modules/publishing/field-visibility.ts): what its public surfaces show. */
 export const visibilityOf = (db: Db, d: ObservatoryDef) => fieldVisibility(db, d.dataset, 'records');
 /** The public fields a surface shows: 'data' (records, lists, facets, downloads) or 'structure' (meta, codebook, dictionary). */
@@ -61,15 +65,15 @@ export function buildWhere(d: ObservatoryDef, q: Query, skip?: string, v?: Visib
     const vals = listOf(q[f.name], /^[a-z_]{2,60}$/).filter((v) => v in f.vocab!);
     if (vals.length && skip !== f.name) where.push(`${col(f)} = ANY(${p(vals)}::text[])`);
   }
-  if (q.year_from && /^\d{4}$/.test(q.year_from)) where.push(`o.year >= ${p(Number(q.year_from))}`);
-  if (q.year_to && /^\d{4}$/.test(q.year_to)) where.push(`o.year <= ${p(Number(q.year_to))}`);
+  if (datePublic(d) && q.year_from && /^\d{4}$/.test(q.year_from)) where.push(`o.year >= ${p(Number(q.year_from))}`);
+  if (datePublic(d) && q.year_to && /^\d{4}$/.test(q.year_to)) where.push(`o.year <= ${p(Number(q.year_to))}`);
   return { where: where.join(' AND '), params };
 }
 const FROM = (d: ObservatoryDef) => `obs_records o JOIN ${d.recordType} x ON x.id = o.id`;
 
 /** The short public shape of a record in a list. */
 export function listItem(d: ObservatoryDef, r: any, v?: Visibility | null) {
-  const out: Record<string, unknown> = { id: r.id, title: r.title, country: r.country, country_name: countryName(r.country), date: r.date_key, year: r.year, ...(!v || v.shows('summary') ? { summary: r.summary } : {}) };
+  const out: Record<string, unknown> = { id: r.id, title: r.title, country: r.country, country_name: countryName(r.country), ...(datePublic(d) ? { date: r.date_key, year: r.year } : {}), ...(!v || v.shows('summary') ? { summary: r.summary } : {}) };
   for (const f of shownFields(d, v).filter((x) => x.table === 'specific' && (x.kind === 'enum' || x.filter || x.name.endsWith('_name') || x.kind === 'number' || x.kind === 'currency' || x.kind === 'date'))) {
     out[f.name] = f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : r[f.name] ?? null;
     if (f.kind === 'enum') out[`${f.name}_label`] = labelOf(f.vocab, r[f.name]);
@@ -97,7 +101,7 @@ export async function listPublic(db: Db, d: ObservatoryDef, q: Query) {
   const cb = buildWhere(d, q, 'country', v);
   facets.country = (await db.query<any>(`SELECT o.country AS code, count(*)::int AS n FROM ${FROM(d)} WHERE ${cb.where} AND o.country IS NOT NULL GROUP BY 1 ORDER BY 2 DESC, 1`, cb.params)).rows
     .map((r) => ({ code: r.code, label: countryName(r.code) ?? r.code, n: r.n }));
-  facets.year = (await db.query<any>(`SELECT o.year::text AS code, count(*)::int AS n FROM ${FROM(d)} WHERE ${b.where} AND o.year IS NOT NULL GROUP BY 1 ORDER BY 1`, b.params)).rows.map((r) => ({ ...r, label: r.code }));
+  if (datePublic(d)) facets.year = (await db.query<any>(`SELECT o.year::text AS code, count(*)::int AS n FROM ${FROM(d)} WHERE ${b.where} AND o.year IS NOT NULL GROUP BY 1 ORDER BY 1`, b.params)).rows.map((r) => ({ ...r, label: r.code }));
   return { total, page, pageSize, pages: Math.ceil(total / pageSize), items: rows.map((r) => listItem(d, r, v)), facets };
 }
 
@@ -123,7 +127,7 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
   }
   return {
     id: r.id, dataset: d.dataset, title: r.title, ...(v.shows('summary') ? { summary: r.summary } : {}), country: r.country, country_name: countryName(r.country),
-    other_countries: (r.other_countries ?? []).map((c: string) => ({ code: c, name: countryName(c) })), jurisdiction: r.jurisdiction, date: r.date_key, year: r.year,
+    other_countries: (r.other_countries ?? []).map((c: string) => ({ code: c, name: countryName(c) })), jurisdiction: r.jurisdiction, ...(datePublic(d) ? { date: r.date_key, year: r.year } : {}),
     ...fields, labels, definitions,
     sources: sources.map((s, i) => ({ index: i, url: s.url, title: s.title, publisher: s.publisher, type: s.source_type, type_label: labelOf(d.sourceTypes, s.source_type), role: s.role, date: s.date,
       language: s.language, quote: s.quote, supports: s.supports, licence: s.licence, link_ok: s.ok, last_checked: iso(s.last_checked), official: d.officialSourceTypes.includes(s.source_type) })),
@@ -170,9 +174,10 @@ export async function exportRows(db: Db, d: ObservatoryDef, where: string, param
     FROM ${FROM(d)} WHERE ${where} ORDER BY o.country, o.date_key, o.id`, [...params, d.officialSourceTypes])).rows;
   const fields = exportFields(d).filter((f) => f.table === 'specific');
   // Per record, two licences: aipolicy's own work (CC BY 4.0) and the content of its sources (their own terms).
-  const head = ['id', 'title', 'summary', 'country', 'date', ...fields.map((f) => f.name), 'sources_count', 'official_source_url', 'licence', 'source_licence', 'published_at', 'updated_at', 'url'];
-  const labels = ['Identifier', 'Title', 'Summary', 'Country', 'Date', ...fields.map((f) => f.label), 'Number of sources', 'Official source', 'Licence of aipolicy\'s work', 'Licence of the source content', 'Published', 'Last updated', 'Record page'];
-  const data = rows.map((r) => [r.id, r.title, r.summary, r.country, r.date_key, ...fields.map((f) => (f.kind === 'enum' ? labelOf(f.vocab, r[f.name]) : Array.isArray(r[f.name]) ? r[f.name].join('; ') : f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : f.exportQuote ? shortQuote(r[f.name], f.exportQuote) : r[f.name] ?? null)),
+  const dated = datePublic(d) ? ['date'] : [];
+  const head = ['id', 'title', 'summary', 'country', ...dated, ...fields.map((f) => f.name), 'sources_count', 'official_source_url', 'licence', 'source_licence', 'published_at', 'updated_at', 'url'];
+  const labels = ['Identifier', 'Title', 'Summary', 'Country', ...dated.map(() => 'Date'), ...fields.map((f) => f.label), 'Number of sources', 'Official source', 'Licence of aipolicy\'s work', 'Licence of the source content', 'Published', 'Last updated', 'Record page'];
+  const data = rows.map((r) => [r.id, r.title, r.summary, r.country, ...dated.map(() => r.date_key), ...fields.map((f) => (f.kind === 'enum' ? labelOf(f.vocab, r[f.name]) : Array.isArray(r[f.name]) ? r[f.name].join('; ') : f.kind === 'number' && r[f.name] != null ? Number(r[f.name]) : f.exportQuote ? shortQuote(r[f.name], f.exportQuote) : r[f.name] ?? null)),
     r.sources_count, r.official_source_url, ownLicence, r.source_licence ?? null, iso(r.first_published_at)?.slice(0, 10) ?? null, iso(r.public_updated_at ?? r.published_at)?.slice(0, 10) ?? null, recordUrl(r.id)]);
   // The completeness rule: a download leaves out the columns the public does not see; the dictionary lists the structure.
   const v = await visibilityOf(db, d);

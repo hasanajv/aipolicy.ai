@@ -90,8 +90,10 @@ const RECORDS: Record<string, { sql: string; types: string[] } | null> = {
     SELECT ${jOf('f.country')}, NULL, NULL, 1, (k.state = 'new')::int, 0, 0, (k.state = 'new')::int, (k.state = 'dismissed')::int,
       (k.state = 'new' AND jsonb_array_length(k.possible_duplicates) > 0)::int, k.fetched_at
     FROM im_candidates k LEFT JOIN im_feeds f ON f.id = k.feed_id WHERE k.state <> 'promoted'` },
+  // A Law & Standards record without a country is an international instrument (intel/public-fields.ts): it counts in
+  // the "International" row, as its public page files it.
   'law-and-standards': { types: ['intel_records'], sql: `
-    SELECT ${jOf('r.country')} AS j, NULL::text AS sub, r.id::text AS sid, 1 AS collected, (r.state IN ('discovered','retrieved','processing','classified'))::int AS candidate,
+    SELECT ${jOf(`coalesce(r.country, 'INT')`)} AS j, NULL::text AS sub, r.id::text AS sid, 1 AS collected, (r.state IN ('discovered','retrieved','processing','classified'))::int AS candidate,
       (r.state NOT IN ('discovered','retrieved','processing','classified'))::int AS extracted, (r.state = 'published')::int AS published,
       (r.state = 'awaiting_verification' OR EXISTS (SELECT 1 FROM law_reviews lr WHERE lr.record_id = r.id AND lr.state <> 'reviewed' AND r.state = 'published'))::int AS awaiting,
       (r.state = 'rejected')::int AS rejected, (${DUP('intel_records', 'r.id::text')})::int AS dup, NULL::timestamptz AS collected_at

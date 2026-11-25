@@ -47,7 +47,7 @@ const COUNTERS: Record<string, Counter> = {
   'algorithm-register': async (db) => {
     const r = (await db.query<any>(`SELECT count(*)::int AS systems, count(DISTINCT jurisdiction)::int AS jurisdictions, count(DISTINCT source_id)::int AS sources_with_systems
       FROM algo_systems WHERE hidden_at IS NULL AND withdrawn_at IS NULL`)).rows[0];
-    const s = (await db.query<any>(`SELECT count(*)::int AS listed, count(*) FILTER (WHERE ingested)::int AS ingested FROM algo_sources`)).rows[0];
+    const s = (await db.query<any>(`SELECT count(*)::int AS listed, count(*) FILTER (WHERE ingested)::int AS ingested FROM algo_sources WHERE not_listed_reason IS NULL`)).rows[0];
     const snap = (await db.query<any>(`SELECT id, data_as_of FROM algo_snapshots ORDER BY data_as_of DESC, imported_at DESC LIMIT 1`)).rows[0];
     return { counts: { systems: r.systems, jurisdictions: r.jurisdictions, sources_listed: s.listed, sources_ingested: s.ingested }, version: snap?.id ?? null, data_as_of: iso(snap?.data_as_of) };
   },

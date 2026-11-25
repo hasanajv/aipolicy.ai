@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
 import { applyProposal, mergeRecords } from './records.js';
 import { SNAPSHOT_ID } from './snapshot.js';
+import { applyLawAudit } from '../jobs/accuracy-audit-2026-11-26.js';
 
 const ACTOR = `Snapshot ${SNAPSHOT_ID} publication`;
 const HELD_OUTCOMES = ['contradicted', 'outdated'];
@@ -87,6 +88,9 @@ export async function publishSnapshot(db: Db, opts: { log?: (line: string) => vo
   }
   const merged = await applySnapshotMerges(db);
   for (const m of merged) opts.log?.(`  merged · ${m.drop} → ${m.keep} (the same instrument; final audit 25 Nov 2026)`);
+  // The pre-publication accuracy audit of 26 November 2026: corrections, holds, labels, institutions, developments.
+  const audit = await applyLawAudit(db);
+  if (audit.changes.length) opts.log?.(`  accuracy audit 26 Nov 2026 · ${audit.changes.length} correction(s), ${audit.held.length} record(s) held for the owner`);
   opts.log?.(`Published ${out.published.records} record(s) and ${out.published.institutions} institution(s). Held for an editor: ${out.held.length}. Could not be applied: ${out.failed.length}.`);
   for (const h of out.held) opts.log?.(`  held · ${h.country ?? 'international'} · ${h.title} · ${h.reason}`);
   for (const f of out.failed) opts.log?.(`  failed · ${f.title} · ${f.error}`);

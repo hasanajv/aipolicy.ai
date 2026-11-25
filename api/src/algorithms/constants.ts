@@ -22,7 +22,9 @@ export const KINDS: Record<string, { label: string; workbook: string; definition
   official_survey: { label: 'Official survey', workbook: 'Official survey of court AI projects',
     definition: 'A project reported in an official survey (for example a national council\'s survey of AI projects in courts).' },
 };
-/** Kind by source id. Every source not listed is an official register. (build/build_workbook.py TIERS + build/tiers.json) */
+/** Kind by source id, for the sources whose entries are in the register: every such source not listed is an official
+ *  register (build/build_workbook.py TIERS + build/tiers.json). A source that is only listed, with no entry taken from
+ *  it, has no kind of record: the public list of sources gives none (routes/algorithms.ts sourceItem). */
 const SOURCE_KINDS: Record<string, string> = {
   'eu-jrc-pstw': 'research_compilation',
   'fr-odap-inventaire': 'non_official_open_database',

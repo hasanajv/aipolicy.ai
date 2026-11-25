@@ -214,7 +214,7 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
         <li><a class="cy-cell" href="#in-force">
           <span class="cy-cell__l">{N.band.inForce}</span>
           <span class="cy-cell__n" data-count="in_force">{num(sum.in_force)}</span>
-          <span class="cy-cell__s">{isEu && sum.eu_in_force > 0 ? one(sum.eu_in_force, N.band.inForceEu, N.band.inForceEu1) : sum.adopted_not_in_force > 0 ? fill(N.band.adoptedSub, { n: num(sum.adopted_not_in_force) }) : N.band.inForceSub}</span>
+          <span class="cy-cell__s">{isEu && sum.eu_regulations > 0 ? one(sum.eu_regulations, N.band.inForceEu, N.band.inForceEu1) : sum.adopted_not_in_force > 0 ? fill(N.band.adoptedSub, { n: num(sum.adopted_not_in_force) }) : N.band.inForceSub}</span>
         </a></li>
         <li><a class="cy-cell" href="#pipeline">
           <span class="cy-cell__l">{N.band.pipeline}</span>

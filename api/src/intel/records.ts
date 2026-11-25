@@ -55,7 +55,7 @@ function clean(patch: Record<string, unknown>) {
 }
 
 /** Versioned update of a record (editors and approvals). Returns the changes made. */
-export async function updateRecord(db: Db, id: string, patch: Record<string, unknown>, o: { actor: string; reason: string; proposalId?: string | null; evidenceIds?: number[]; verification?: 'human' | 'automatic' | null; editor?: boolean }) {
+export async function updateRecord(db: Db, id: string, patch: Record<string, unknown>, o: { actor: string; reason: string; proposalId?: string | null; evidenceIds?: number[]; verification?: 'human' | 'automatic' | null; editor?: boolean; correction?: boolean }) {
   const cur = await snapshot(db, id);
   if (!cur) throw Object.assign(new Error('not found'), { code: 'not_found' });
   const p = clean({ kind: cur.kind, ...patch });
@@ -70,12 +70,18 @@ export async function updateRecord(db: Db, id: string, patch: Record<string, unk
   if (o.verification) { params.push(o.actor, o.verification); sets.push(`last_verified_at = now(), verified_by = $${params.length - 1}, verification = $${params.length}`); }
   await db.query(`UPDATE intel_records SET ${[...sets, 'version = version + 1', 'updated_at = now()'].join(', ')} WHERE id = $1`, params);
   await writeVersion(db, id, changes, o);
-  // A change of legal status is itself a development.
+  // A change of legal status found in new evidence is itself a development, dated by the record's date for the new
+  // status. Our own correction of a record (an editor's edit, a restored version, a merge, a correction from the
+  // primary-source review) is not an event in the world: it is in the record's public history, never in the feed.
   const st = changes.find((c) => c.field === 'status');
-  if (st && cur.state === 'published') await addDevelopment(db, { ...cur, ...p, id }, { category: 'status_change', headline: `${cur.title}: ${labelOf(cur.kind, st.from as string)} → ${labelOf(cur.kind, st.to as string)}`, actor: o.actor });
+  if (st && cur.state === 'published' && !o.editor && !o.correction) { const rec = { ...cur, ...p, id }; await addDevelopment(db, rec, { category: 'status_change', headline: `${cur.title}: ${labelOf(cur.kind, st.from as string)} → ${labelOf(cur.kind, st.to as string)}`,
+    event_on: cur.kind === 'legal' ? rec[STATUS_DATE[st.to as string] ?? ''] ?? null : null, actor: o.actor }); }
   await enqueue(db, { type: 'embed', record_id: id, priority: 8 });
   return changes;
 }
+/** The date column that records when a legal instrument reached a status. */
+const STATUS_DATE: Record<string, string> = { announced: 'announced_on', introduced: 'introduced_on', adopted: 'adopted_on', published: 'published_on', in_force: 'in_force_on', partially_applicable: 'in_force_on',
+  fully_applicable: 'applicable_on', repealed: 'ends_on', withdrawn: 'ends_on', superseded: 'ends_on' };
 const labelOf = (kind: string, s: string | null) => (s ? (statusesFor(kind as Kind) as Record<string, string>)[s] ?? s : 'no status');
 
 async function addDevelopment(db: Db, rec: any, d: { category: string; headline: string; event_on?: string | null; summary?: string | null; significance?: number; actor: string; source_url?: string | null; document_id?: string | null; grade?: string | null }) {
@@ -160,7 +166,7 @@ export async function applyProposal(outer: Db, proposalId: string, o: { actor: s
   } else {
     targetId = p.target_id;
     const evIds = await storeEvidence(db, targetId, null, p.id, p.evidence, o.actor, !!o.automatic);
-    await updateRecord(db, targetId, fields, { actor: o.actor, reason: o.note || 'Update from new evidence', proposalId: p.id, evidenceIds: evIds, verification });
+    await updateRecord(db, targetId, fields, { actor: o.actor, reason: o.note || 'Update from new evidence', proposalId: p.id, evidenceIds: evIds, verification, correction: !!p.extras?.law_review });
     if (publish) await db.query(`UPDATE intel_records SET state = 'published', published_at = coalesce(published_at, now()) WHERE id = $1 AND state IN ('verified','awaiting_verification')`, [targetId]);
   }
   if (p.target_type === 'record') {

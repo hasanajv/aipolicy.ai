@@ -123,7 +123,7 @@ export async function searchAll(db: Db, ai: Ai | null, q: string, f: Filters = {
     WHERE i.state = 'published' AND i.deleted_at IS NULL AND i.search @@ to_tsquery('simple', $1) ORDER BY ts_rank(i.search, to_tsquery('simple', $1)) DESC LIMIT 10`, [ts])).rows : [];
   const like = `%${q.trim().slice(0, 80).replace(/[%_\\]/g, (m) => '\\' + m)}%`;
   const countries = q.trim().length >= 2 ? (await db.query<any>(`SELECT code, name, slug, region FROM countries WHERE name ILIKE $1 OR code = upper($2) ORDER BY name LIMIT 8`, [like, q.trim()])).rows : [];
-  const developments = q.trim().length >= 3 ? (await db.query<any>(`SELECT d.id, d.headline, d.country, d.category, d.event_on, d.record_id FROM intel_developments d
+  const developments = q.trim().length >= 3 ? (await db.query<any>(`SELECT d.id, d.headline, d.country, d.category, d.event_on, d.record_id FROM intel_public_developments d
     WHERE d.state = 'published' AND (d.headline ILIKE $1 OR d.summary ILIKE $1) ORDER BY coalesce(d.event_on, d.published_on) DESC LIMIT 10`, [like])).rows : [];
   return { records, institutions, countries, developments, semantic: !!ai?.embed };
 }

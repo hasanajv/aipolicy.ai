@@ -154,11 +154,12 @@ export async function observatoryEligibility(db: Db, d: ObservatoryDef): Promise
     path_template: `${root}record/{key}/`, query_template: { path: `${root}record/`, param: 'id' } };
   if (page?.status !== 'in_development') return { ...base, eligible: [], noindex: [], merged: [] };
   const fields = publicFields(d).filter((f) => f.table === 'specific' && f.kind !== 'entity');
+  const dated = publicFields(d).some((f) => f.name === 'date_key');   // an observatory whose records have no public date of their own does not need one
   const rows = (await db.query<any>(`SELECT o.*, x.*, (SELECT count(*)::int FROM obs_sources s WHERE s.record_id = o.id AND coalesce(trim(s.url), '') <> '') AS source_urls
     FROM obs_records o JOIN ${d.recordType} x ON x.id = o.id WHERE o.state = 'published' AND o.dataset = $1`, [d.dataset])).rows;
   const items = rows.map((r) => {
     const reasons: string[] = [];
-    if (![r.title, r.country, r.date_key].every(filled)) reasons.push('missing_required_fields');
+    if (![r.title, r.country, ...(dated ? [r.date_key] : [])].every(filled)) reasons.push('missing_required_fields');
     if (len(r.summary) < MIN.observatorySummary) reasons.push('short_summary');
     if (!r.source_urls) reasons.push('no_source_url');
     if (fields.length && fields.filter((f) => filled(r[f.name])).length / fields.length < MIN.observatoryFilledShare) reasons.push('mostly_empty_fields');
@@ -246,7 +247,7 @@ export async function countryEligibility(db: Db, law: SeoDataset, incidents: Seo
   for (const i of obsIds) add(obsC.get(i.id), 'items', i.lastmod);
   for (const r of (await db.query<any>(`SELECT s.jurisdiction AS code, max(s.updated_at) AS last, count(*)::int AS n FROM algo_systems s WHERE ${REGISTER_LIVE} GROUP BY 1`)).rows)
     for (let k = 0; k < Math.min(r.n, MIN.countryItems); k++) add(r.code, 'items', iso(r.last));
-  for (const r of (await db.query<any>(`SELECT country, coalesce(published_at, created_at) AS at FROM intel_developments WHERE state = 'published'`)).rows) add(r.country, 'items', iso(r.at));
+  for (const r of (await db.query<any>(`SELECT country, coalesce(published_at, created_at) AS at FROM intel_public_developments WHERE state = 'published'`)).rows) add(r.country, 'items', iso(r.at));
   for (const r of (await db.query<any>(`SELECT country, created_at AS at FROM intel_commitments WHERE state = 'published'`)).rows) add(r.country, 'items', iso(r.at));
   const items = countries.map((c) => {
     const t = tally.get(c.code);

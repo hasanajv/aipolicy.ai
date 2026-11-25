@@ -28,7 +28,7 @@ const COMPLETE = {
   summary: 'The sample authority decided that the sample company used an automated credit scoring system without the safeguards the law requires, and ordered it to change the process within three months.',
   authority_name: 'Sample authority', respondent_name: 'Sample company', alleged_violation: 'Automated decisions without human review (sample).', decided_on: '2026-05-04', opened_on: '2025-02',
   status_as_of: '2026-06-01', outcome: 'Order to comply and a fine (sample).', sanction_type: 'fine', sanction_amount: 250000, sanction_currency: 'EUR', appeal_status: 'none_known', final_status: 'final',
-  official_decision_url: 'https://authority.example/decisions/1',
+  official_decision_url: 'https://authority.example/decisions/1', case_reference: 'Decision 2026/17 (sample)',
 };
 const SOURCES = [{ url: 'https://authority.example/decisions/1', title: 'Decision 1 (sample)', publisher: 'Sample authority', source_type: 'official_decision', role: 'official_decision', quote: 'The company shall …', ok: true }];
 
@@ -96,6 +96,12 @@ describe('the publication rule: a person, never a system', () => {
     expect(body.review_note).toBeUndefined();
     expect(body.editor_notes).toBeUndefined();
     expect(body.legal_framework_entity_ids).toBeUndefined();
+    // Final audit, 26 Nov 2026: the date and year follow from the decision date, and the case number is public, once recorded.
+    expect(body).toMatchObject({ date: '2026-05-04', year: 2026, case_reference: 'Decision 2026/17 (sample)' });
+    // "Decision or judgment" means no pending appeal: an appeal recorded as lodged blocks publication under that status.
+    const withAppeal = checklist(ENFORCEMENT, { ...(await loadRecord(ctx.db, ENFORCEMENT, id))!, appeal_status: 'lodged' });
+    expect(withAppeal.find((x) => x.id === 'appeal_pending')).toMatchObject({ ok: false, blocking: true });
+    expect(checklist(ENFORCEMENT, { ...(await loadRecord(ctx.db, ENFORCEMENT, id))!, appeal_status: 'lodged', procedural_status: 'under_appeal' }).some((x) => x.id === 'appeal_pending')).toBe(false);
     const list = await (await ctx.call('GET', '/v1/enforcement/records?procedural_status=final_decision')).json() as any;
     expect(list.total).toBe(1);
     expect(list.facets.procedural_status.find((f: any) => f.code === 'final_decision').n).toBe(1);

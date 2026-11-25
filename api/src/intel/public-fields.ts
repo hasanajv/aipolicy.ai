@@ -32,7 +32,7 @@ export const LAW_RECORD_FIELDS = registerFieldSpec({
     id('status', 'Status', 'status', ['status_code', 'status_label']), id('official_url', 'Official text', 'link to the official text'),
     id('verification_outcome', 'Verification outcome', 'status of the verification', ['verification_at', 'verification_label', 'last_verified', 'verification', 'last_verified_at'], value('r.verification_outcome')),
     id('updated_at', 'Last change', 'date of record', ['version', 'published_at', 'created_at'], value('r.updated_at')),
-    field('ai_relation', 'Relation to AI'), field('binding', 'Binding', [], value('r.binding')), field('adopted_on', 'Adopted on'),
+    field('ai_relation', 'Relation to AI'), field('binding', 'Binding', ['binding_if_adopted'], value('r.binding')), field('adopted_on', 'Adopted on'),
     stage('in_force_on', 'In force on', [...group('applies'), ...group('adopted'), 'repealed'], 'adopted, in force, applicable, amended or repealed (legal instruments)'),
     stage('introduced_on', 'Introduced on', ['introduced', 'under_review'], 'introduced in or under review by a legislature (legal instruments)'),
     stage('announced_on', 'Announced on', ['announced', 'in_preparation'], 'announced or in preparation', false),
@@ -73,7 +73,7 @@ export const LAW_INSTITUTION_FIELDS = registerFieldSpec({
 });
 
 export const LAW_DEVELOPMENT_FIELDS = registerFieldSpec({
-  dataset: 'law-and-standards', table: 'developments', label: 'Developments', from: 'intel_developments d', published: `d.state = 'published'`,
+  dataset: 'law-and-standards', table: 'developments', label: 'Developments', from: 'intel_public_developments d', published: 'true', watch: ['intel_developments', 'intel_records'],
   fields: [
     { name: 'id', label: 'Identifier', class: 'identity', filled: value('d.id'), note: 'identifier' },
     { name: 'headline', label: 'Headline', class: 'identity', filled: text('d.headline'), note: 'title' },

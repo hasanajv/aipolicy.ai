@@ -1,15 +1,14 @@
 // Analytics computed from the database on every request (cached briefly by the API). Nothing here is hard-coded and
 // nothing counts unpublished material. Every rule is written out in METHODOLOGY, which the public methodology page shows.
 import type { Db } from '../db.js';
-import { LEGAL_STATUSES, GROUPS, THEMES, SECTORS, DIMENSIONS } from './taxonomy.js';
+import { GROUPS, THEMES, SECTORS, DIMENSIONS } from './taxonomy.js';
 import { computeVisibility } from '../modules/publishing/field-visibility.js';
 import { LAW_RECORD_FIELDS } from './public-fields.js';
+import { PUB, PRE, APPLIES, ADOPTED_ONLY, LAW_IN_FORCE, DRAFT, POLICY, legalStage, earliestYear, eventWithin, sqlIn as q } from './classify.js';
 
-const ADOPTED = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.order >= 6 && v.order <= 11).map(([k]) => k);
-const APPLIES = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'applies').map(([k]) => k);
-const PRE = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'pre').map(([k]) => k);
-const q = (a: string[]) => a.map((s) => `'${s}'`).join(',');
-const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
+const ADOPTED = [...ADOPTED_ONLY, ...APPLIES];
+/** Institution types the indicator "dedicated AI supervisory institution" counts. */
+const SUPERVISORY_TYPES = ['ai_regulator', 'national_ai_office'];
 
 /** The SQL behind each indicator: one place, also quoted on the methodology page. */
 const INDICATORS: Record<string, { label: string; rule: string; sql: string }> = {
@@ -55,8 +54,10 @@ export async function countryFeatures(db: Db) {
   const lawApplies = await rowsBy(db, `r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND r.subtype IN ('law','regulation','decree','executive_order') AND r.status IN (${q(APPLIES)})`);
   const provisions = await rowsBy(db, `r.kind = 'legal' AND r.ai_relation = 'ai_provisions' AND r.status IN (${q(ADOPTED)})`);
   const total = await rowsBy(db, 'true');
-  const inst = new Map((await db.query<{ country: string; n: number }>(`SELECT country, count(*)::int AS n FROM intel_institutions WHERE state = 'published' AND deleted_at IS NULL AND type IN ('ai_regulator','national_ai_office') GROUP BY country`)).rows.map((r) => [r.country, r.n]));
-  const recent = new Map((await db.query<{ country: string; n: number }>(`SELECT country, count(*)::int AS n FROM intel_developments WHERE state = 'published' AND country IS NOT NULL AND coalesce(event_on, published_on) >= to_char(now() - interval '90 days', 'YYYY-MM-DD') GROUP BY country`)).rows.map((r) => [r.country, r.n]));
+  const instRows = (await db.query<{ country: string; n: number; supervisory: number }>(`SELECT country, count(*)::int AS n, count(*) FILTER (WHERE type IN (${q(SUPERVISORY_TYPES)}))::int AS supervisory
+    FROM intel_institutions WHERE state = 'published' AND deleted_at IS NULL GROUP BY country`)).rows;
+  const institutions = new Map(instRows.map((r) => [r.country, r.n])), inst = new Map(instRows.map((r) => [r.country, r.supervisory]));
+  const recent = new Map((await db.query<{ country: string; n: number }>(`SELECT d.country, count(*)::int AS n FROM intel_public_developments d WHERE d.country IS NOT NULL AND ${eventWithin(90)} GROUP BY d.country`)).rows.map((r) => [r.country, r.n]));
   const updated = new Map((await db.query<{ country: string; at: string }>(`SELECT r.country, max(greatest(r.updated_at, coalesce(r.last_verified_at, r.updated_at))) AS at FROM intel_records r WHERE ${PUB} AND r.country IS NOT NULL GROUP BY r.country`)).rows.map((r) => [r.country, new Date(r.at).toISOString()]));
   const findings = (await db.query<{ country: string; dimension: string; finding: string }>(`SELECT country, dimension, finding FROM intel_findings`)).rows;
   const groups = (await db.query<{ group_code: string; country: string }>(`SELECT group_code, country FROM intel_group_members`)).rows;
@@ -65,14 +66,14 @@ export async function countryFeatures(db: Db) {
     if (lawApplies.get(c)) return 'ai_law_applicable';
     if (ind.ai_law!.get(c)) return 'ai_law_adopted';
     if (anyLegalPre.get(c)) return 'legislation_in_preparation';
-    if (total.get(c) || inst.get(c)) return 'strategy_or_guidance';
+    if (total.get(c) || institutions.get(c)) return 'strategy_or_guidance';   // any published record or institution: the page shows it
     return 'no_verified_information';
   };
   const euStage = stageOf('EU');
   return countries.map((c) => {
     const f: Record<string, any> = {
       code: c.code, name: c.name, slug: c.slug, region: c.region, subregion: c.subregion, kind: c.kind, priority: c.priority,
-      records: total.get(c.code) ?? 0, stage: stageOf(c.code), institution: inst.get(c.code) ?? 0, recent: recent.get(c.code) ?? 0, ai_provisions: provisions.get(c.code) ?? 0,
+      records: total.get(c.code) ?? 0, stage: stageOf(c.code), institution: inst.get(c.code) ?? 0, institutions: institutions.get(c.code) ?? 0, recent: recent.get(c.code) ?? 0, ai_provisions: provisions.get(c.code) ?? 0,
       updated_at: updated.get(c.code) ?? null, groups: groups.filter((g) => g.country === c.code).map((g) => g.group_code),
       eu_law: eu.includes(c.code) && ['ai_law_adopted', 'ai_law_applicable'].includes(euStage) ? euStage : null,
       findings: Object.fromEntries(findings.filter((x) => x.country === c.code).map((x) => [x.dimension, x.finding])),
@@ -82,29 +83,34 @@ export async function countryFeatures(db: Db) {
   });
 }
 
+/** "Dedicated AI supervisory institution" is counted from the institution type. While no published institution carries
+ *  one of the types it counts, a zero would only say that the types have not been coded: the figure is left out. */
+const supervisoryCoded = (feats: Record<string, any>[]) => feats.some((f) => f.institution > 0);
+
 export async function overview(db: Db) {
   const feats = await countryFeatures(db);
   const states = feats.filter((f) => f.kind === 'country');
   const count = (k: string) => states.filter((f) => f[k] > 0).length;
-  const devs = async (days: number) => (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_developments WHERE state = 'published' AND coalesce(event_on, published_on) >= to_char(now() - ($1 || ' days')::interval, 'YYYY-MM-DD')`, [String(days)])).rows[0]!.n;
+  const devs = async (days: number) => (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_public_developments d WHERE ${eventWithin(days)}`)).rows[0]!.n;
+  const coded = supervisoryCoded(feats);
   const totals = (await db.query<any>(`SELECT (SELECT count(*)::int FROM intel_records r WHERE ${PUB}) AS records, (SELECT count(*)::int FROM intel_institutions WHERE state = 'published' AND deleted_at IS NULL) AS institutions,
-      (SELECT count(*)::int FROM intel_developments WHERE state = 'published') AS developments, (SELECT count(*)::int FROM news_sources WHERE hub AND active AND deleted_at IS NULL) AS sources,
+      (SELECT count(*)::int FROM intel_public_developments) AS developments, (SELECT count(*)::int FROM news_sources WHERE hub AND active AND deleted_at IS NULL) AS sources,
       (SELECT max(last_success_at) FROM news_sources WHERE hub) AS last_crawl, (SELECT max(coalesce(last_verified_at, updated_at)) FROM intel_records r WHERE ${PUB}) AS last_verified`)).rows[0];
   return {
     indicators: {
       countries: { value: states.length, label: 'Countries in the database' },
-      with_information: { value: states.filter((f) => f.records > 0 || f.institution > 0).length, label: 'Countries with verified information' },
+      with_information: { value: states.filter((f) => f.records > 0 || f.institutions > 0).length, label: 'Countries with verified information' },
       ai_law: { value: count('ai_law'), label: INDICATORS.ai_law!.label }, strategy: { value: count('strategy'), label: INDICATORS.strategy!.label },
       framework: { value: count('framework'), label: INDICATORS.framework!.label }, proposals: { value: count('proposals'), label: INDICATORS.proposals!.label },
       guidelines: { value: count('guidelines'), label: INDICATORS.guidelines!.label }, sandbox: { value: count('sandbox'), label: INDICATORS.sandbox!.label },
-      institution: { value: states.filter((f) => f.institution > 0).length, label: 'Dedicated AI supervisory institution' }, enforcement: { value: count('enforcement'), label: INDICATORS.enforcement!.label },
+      ...(coded ? { institution: { value: states.filter((f) => f.institution > 0).length, label: 'Dedicated AI supervisory institution' } } : {}), enforcement: { value: count('enforcement'), label: INDICATORS.enforcement!.label },
       eu_law: { value: states.filter((f) => f.eu_law).length, label: 'Countries where EU AI law applies directly' },
     },
     developments: { d7: await devs(7), d30: await devs(30), d90: await devs(90) },
     totals: { ...totals, last_crawl: totals.last_crawl ? new Date(totals.last_crawl).toISOString() : null, last_verified: totals.last_verified ? new Date(totals.last_verified).toISOString() : null },
     stages: Object.entries(STAGES).map(([k, v]) => ({ code: k, label: v.label, count: states.filter((f) => f.stage === k).length })),
     recentlyUpdated: feats.filter((f) => f.updated_at).sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 8).map((f) => ({ code: f.code, name: f.name, slug: f.slug, updated_at: f.updated_at, stage: f.stage })),
-    map: feats.map(({ code, name, slug, stage, ai_law, strategy, framework, proposals, sandbox, institution, enforcement, recent, records, eu_law, groups }) => ({ code, name, slug, stage, ai_law, strategy, framework, proposals, sandbox, institution, enforcement, recent, records, eu_law, groups })),
+    map: feats.map(({ code, name, slug, stage, ai_law, strategy, framework, proposals, sandbox, institution, enforcement, recent, records, eu_law, groups }) => ({ code, name, slug, stage, ai_law, strategy, framework, proposals, sandbox, ...(coded ? { institution } : {}), enforcement, recent, records, eu_law, groups })),
   };
 }
 
@@ -116,7 +122,7 @@ export async function coverage(db: Db) {
       (SELECT count(*)::int FROM intel_documents d WHERE d.country = c.code) AS documents,
       (SELECT count(*)::int FROM intel_records r WHERE r.country = c.code AND ${PUB}) AS verified,
       (SELECT count(*)::int FROM intel_records r WHERE r.country = c.code AND ${PUB} AND r.kind = 'legal') AS legal,
-      (SELECT count(*)::int FROM intel_records r WHERE r.country = c.code AND ${PUB} AND r.kind = 'policy') AS policies,
+      (SELECT count(*)::int FROM intel_records r WHERE r.country = c.code AND ${PUB} AND ${POLICY}) AS policies,
       (SELECT count(*)::int FROM intel_institutions i WHERE i.country = c.code AND i.state = 'published' AND i.deleted_at IS NULL) AS institutions,
       (SELECT count(*)::int FROM intel_proposals p WHERE p.country = c.code AND p.status = 'pending') AS pending,
       (SELECT max(d.fetched_at) FROM intel_documents d WHERE d.country = c.code) AS last_document,
@@ -205,11 +211,10 @@ export const COMPARE_PROFILE_DEFINITIONS: Record<string, string> = {
 export async function compareProfiles(db: Db, codes: string[]) {
   const out: Record<string, any> = {};
   if (!codes.length) return out;
-  const LAW = `r.kind = 'legal' AND r.subtype NOT IN ('draft','bill','government_proposal','guidance','code_of_practice','standard')`;
   const counts = new Map((await db.query<any>(`SELECT r.country, count(*)::int AS records,
-      count(*) FILTER (WHERE ${LAW} AND r.status IN (${q(APPLIES)}))::int AS laws_in_force,
-      count(*) FILTER (WHERE r.kind = 'legal' AND r.status IN (${q(PRE)}))::int AS drafts,
-      count(*) FILTER (WHERE r.kind = 'policy')::int AS policies,
+      count(*) FILTER (WHERE ${LAW_IN_FORCE})::int AS laws_in_force,
+      count(*) FILTER (WHERE ${DRAFT})::int AS drafts,
+      count(*) FILTER (WHERE ${POLICY})::int AS policies,
       count(*) FILTER (WHERE r.verification_outcome = 'verified_primary')::int AS verified
     FROM intel_records r WHERE ${PUB} AND r.country = ANY($1::text[]) GROUP BY 1`, [codes])).rows.map((r) => [r.country, r]));
   const recs = (await db.query<any>(`SELECT r.id, r.country, r.kind, r.subtype, r.title, r.status, r.ai_relation, r.themes, r.adopted_on, r.in_force_on, r.verification_outcome
@@ -218,16 +223,15 @@ export async function compareProfiles(db: Db, codes: string[]) {
       (SELECT count(*)::int FROM intel_records r WHERE ${PUB} AND (r.institution_id = i.id OR EXISTS (SELECT 1 FROM intel_record_institutions x WHERE x.record_id = r.id AND x.institution_id = i.id))) AS records
     FROM intel_institutions i WHERE i.country = ANY($1::text[]) AND i.state = 'published' AND i.deleted_at IS NULL ORDER BY records DESC, i.name`, [codes])).rows;
   const devs = (await db.query<any>(`SELECT DISTINCT ON (d.country) d.country, d.headline, d.event_on, d.published_on, d.record_id, d.source_url
-    FROM intel_developments d WHERE d.state = 'published' AND d.country = ANY($1::text[]) ORDER BY d.country, coalesce(d.event_on, d.published_on) DESC NULLS LAST, d.created_at DESC`, [codes])).rows;
+    FROM intel_public_developments d WHERE d.country = ANY($1::text[]) ORDER BY d.country, coalesce(d.event_on, d.published_on) DESC NULLS LAST, d.created_at DESC`, [codes])).rows;
   const eu = new Set((await db.query<{ country: string }>(`SELECT country FROM intel_group_members WHERE group_code = 'eu' AND country = ANY($1::text[])`, [codes])).rows.map((r) => r.country));
-  const groupOf = (s: string | null) => (s ? LEGAL_STATUSES[s]?.group ?? null : null);
   for (const code of codes) {
     const mine = recs.filter((r) => r.country === code), k = counts.get(code);
     const legal = mine.filter((r) => r.kind === 'legal');
     const pipeline = { pre: 0, adopted: 0, applies: 0, ended: 0, not_recorded: 0 } as Record<string, number>;
-    for (const r of legal) pipeline[groupOf(r.status) ?? 'not_recorded']! += 1;
+    for (const r of legal) pipeline[legalStage(r.status)]! += 1;
     const laws = mine.filter((r) => r.kind === 'legal' && r.ai_relation === 'ai_specific' && ['law', 'regulation', 'decree', 'executive_order'].includes(r.subtype));
-    const has = (g: string) => laws.some((r) => groupOf(r.status) === g);
+    const has = (g: string) => laws.some((r) => legalStage(r.status) === g);
     const strategies = mine.filter((r) => r.kind === 'policy' && ['national_ai_strategy', 'action_plan'].includes(r.subtype));
     const dev = devs.find((d) => d.country === code);
     const myInst = insts.filter((i) => i.country === code);
@@ -236,7 +240,7 @@ export async function compareProfiles(db: Db, codes: string[]) {
       counts: { records: k?.records ?? 0, laws_in_force: k?.laws_in_force ?? 0, drafts: k?.drafts ?? 0, policies: k?.policies ?? 0, institutions: myInst.length, verified: k?.verified ?? 0 },
       // The furthest stage any AI-specific law of the jurisdiction has reached; an ended or proposed instrument is never called law in force.
       ai_law: { value: has('applies') ? 'in_force' : has('adopted') ? 'adopted' : has('pre') ? 'proposed' : laws.length ? 'ended' : mine.length ? 'none' : 'no_records',
-        records: laws.slice(0, 5).map((r) => ({ id: r.id, title: r.title, status: r.status, stage: groupOf(r.status), in_force_on: r.in_force_on ?? null, adopted_on: r.adopted_on ?? null })), total: laws.length },
+        records: laws.slice(0, 5).map((r) => ({ id: r.id, title: r.title, status: r.status, stage: legalStage(r.status), in_force_on: r.in_force_on ?? null, adopted_on: r.adopted_on ?? null })), total: laws.length },
       strategy: { value: strategies.some((r) => ['adopted', 'being_implemented', 'completed'].includes(r.status)) ? 'adopted' : strategies.some((r) => ['announced', 'in_preparation', 'under_consultation'].includes(r.status)) ? 'in_preparation' : strategies.length ? 'ended' : mine.length ? 'none' : 'no_records',
         records: strategies.slice(0, 4).map((r) => ({ id: r.id, title: r.title, status: r.status })), total: strategies.length },
       lead_institutions: { items: myInst.slice(0, 4).map((i) => ({ id: i.id, name: i.name, type: i.type, records: i.records })), total: myInst.length },
@@ -257,8 +261,8 @@ export async function compareRegions(db: Db, groupCodes: string[]) {
     const members = feats.filter((f) => f.groups.includes(g));
     const share = (fn: (f: any) => boolean) => ({ n: members.filter(fn).length, of: members.length });
     out.push({ code: g, name: def.name, definition: def.definition, members: members.length,
-      withInformation: share((f) => f.records > 0 || f.institution > 0), ai_law: share((f) => f.ai_law > 0), eu_law: share((f) => !!f.eu_law), strategy: share((f) => f.strategy > 0),
-      proposals: share((f) => f.proposals > 0), institution: share((f) => f.institution > 0), sandbox: share((f) => f.sandbox > 0), enforcement: share((f) => f.enforcement > 0),
+      withInformation: share((f) => f.records > 0 || f.institutions > 0), ai_law: share((f) => f.ai_law > 0), eu_law: share((f) => !!f.eu_law), strategy: share((f) => f.strategy > 0),
+      proposals: share((f) => f.proposals > 0), ...(supervisoryCoded(feats) ? { institution: share((f) => f.institution > 0) } : {}), sandbox: share((f) => f.sandbox > 0), enforcement: share((f) => f.enforcement > 0),
       stages: Object.keys(STAGES).map((s) => ({ stage: s, n: members.filter((f) => f.stage === s).length })) });
   }
   return { regions: out, note: 'Shares count member countries with at least one verified, published record meeting the indicator rule. Countries without verified information are counted in the denominator and shown separately.' };
@@ -297,7 +301,7 @@ export async function convergence(db: Db) {
 }
 
 export async function trends(db: Db) {
-  const year = `substr(coalesce(r.adopted_on, r.published_on, r.introduced_on, r.announced_on), 1, 4)`;
+  const year = earliestYear(['r.adopted_on', 'r.published_on', 'r.introduced_on', 'r.announced_on']);
   const byTheme = (await db.query<{ theme: string; year: string; n: number; countries: number }>(`SELECT t AS theme, ${year} AS year, count(*)::int AS n, count(DISTINCT r.country)::int AS countries
     FROM intel_records r, unnest(r.themes) t WHERE ${PUB} AND ${year} IS NOT NULL GROUP BY 1, 2 ORDER BY 1, 2`)).rows;
   const drivers = (await db.query<{ theme: string; country: string; n: number }>(`SELECT t AS theme, r.country, count(*)::int AS n FROM intel_records r, unnest(r.themes) t WHERE ${PUB} AND r.country IS NOT NULL GROUP BY 1, 2 ORDER BY 3 DESC`)).rows;

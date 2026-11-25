@@ -23,7 +23,7 @@ const REGIONS = ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania'];
 // Sorting is the reader's own sort of the table; nothing here is a ranking. Counts come from /v1/intel/countries.
 const XI = XC.index;
 const CI_PAGE = 50;
-const CI_COLS = [['name', XI.cols.name, 'text'], ['region', XI.cols.region, 'text'], ['laws_in_force', XI.cols.laws, 'num'], ['drafts', XI.cols.drafts, 'num'], ['policies', XI.cols.policies, 'num'], ['records', XI.cols.records, 'num'], ['updated_at', XI.cols.updated, 'date']];
+const CI_COLS = [['name', XI.cols.name, 'text'], ['region', XI.cols.region, 'text'], ['laws_in_force', XI.cols.laws, 'num'], ['drafts', XI.cols.drafts, 'num'], ['guidance', XI.cols.policies, 'num'], ['records', XI.cols.records, 'num'], ['updated_at', XI.cols.updated, 'date']];
 const ciValue = (c, key) => (key === 'region' ? `${c.region} ${c.subregion}` : c[key]);
 function ciSort(rows, key, dir) {
   const kind = CI_COLS.find((x) => x[0] === key)?.[2] ?? 'text', m = dir === 'asc' ? 1 : -1;
@@ -87,7 +87,7 @@ function Countries() {
             <tbody>{shown.map((c) => <tr key={c.code} data-code={c.code}>
               <th scope="row"><a href={countryHref(c.slug)}>{flagOf(c.code) && <span aria-hidden="true">{flagOf(c.code)} </span>}{c.name}</a>{c.eu_law && <span class="ci-eu">{XI.euApplies}</span>}{!c.records && <span class="ci-eu">{XI.noRecords}</span>}</th>
               <td class="t" data-th={XI.cols.region}>{c.subregion && c.subregion !== c.region ? `${c.subregion}, ${c.region}` : c.region}</td>
-              <Num v={c.laws_in_force} label={XI.cols.laws} /><Num v={c.drafts} label={XI.cols.drafts} /><Num v={c.policies} label={XI.cols.policies} /><Num v={c.records} label={XI.cols.records} />
+              <Num v={c.laws_in_force} label={XI.cols.laws} /><Num v={c.drafts} label={XI.cols.drafts} /><Num v={c.guidance} label={XI.cols.policies} /><Num v={c.records} label={XI.cols.records} />
               <td class={c.updated_at ? 'd' : 'd z'} data-th={XI.cols.updated}>{c.updated_at ? <time datetime={c.updated_at}>{fmtDate(c.updated_at.slice(0, 10))}</time> : <span class="cy-none">—</span>}</td></tr>)}</tbody>
           </table> : <p class="cy-line" data-ci-none>{XI.none} {only && <button type="button" class="cy-btn" style="margin-left:8px" onClick={() => setOnly(false)}>{XI.noneHint}</button>}</p>}
           <Pager page={page} total={rows.length} pageSize={CI_PAGE} onPage={(n) => { setPage(n); document.getElementById('ci-list-h')?.scrollIntoView(); }} />

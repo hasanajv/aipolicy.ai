@@ -299,6 +299,7 @@ describe('the publication rule and the public API (listed by migration 141)', ()
     expect((await analyst('POST', '/observatories/accountability/prepare', {})).status).toBe(403);   // admins only
     expect((await analyst('POST', `/observatories/accountability/records/${r.id}/submit`, {})).status).toBe(200);
     expect((await analyst('POST', `/observatories/accountability/records/${r.id}/publish`, { acknowledge: true })).status).toBe(200);
+    await ctx.db.query(`UPDATE obs_records SET date_key = '2026-11-20', year = 2026 WHERE id = $1`, [r.id]);   // as the 30 published mechanisms were stored
     const body = await (await ctx.call('GET', `/v1/accountability/records/${r.id}`)).json() as any;
     expect(body).toMatchObject({ id: r.id, institution_name: 'Sample authority', legal_basis_provision: 'Section 12', use_count: 1234, use_period_from: '2025-01-01',
       labels: { practical_status: 'Use documented by a source', legal_basis_status: 'Quoted from the official text', mechanism_type: 'Complaint to an authority' } });
@@ -308,6 +309,11 @@ describe('the publication rule and the public API (listed by migration 141)', ()
     const list = await (await ctx.call('GET', '/v1/accountability/records?practical_status=observed_in_use')).json() as any;
     expect(list.total).toBe(1);
     expect(list.facets.mechanism_type.find((x: any) => x.code === 'administrative_complaint').n).toBe(1);
+    // Final audit, 26 Nov 2026: the day the status was confirmed is "status as of", never the record's date or year.
+    expect(body.status_as_of).toBe('2026-11-20');
+    for (const o of [body, list.items[0]]) { expect(o).not.toHaveProperty('date'); expect(o).not.toHaveProperty('year'); }
+    expect(list.facets).not.toHaveProperty('year');
+    expect(((await (await ctx.call('GET', '/v1/accountability/records?year_from=2030')).json()) as any).total).toBe(1);   // no public year: the filter does nothing
     expect((await ctx.call('GET', '/v1/accountability/records?practical_status=works')).status).toBe(400);
     expect(((await (await ctx.call('GET', '/v1/accountability/meta')).json()) as any).wording).toBe('approved');   // owner's instruction of 18 Nov 2026, evening
     const m = JSON.stringify(await (await ctx.call('GET', '/v1/accountability/methodology')).json());
@@ -317,6 +323,7 @@ describe('the publication rule and the public API (listed by migration 141)', ()
     expect((await ctx.callAnon('GET', '/v1/accountability/export.csv')).status).toBe(401);
     const csv = await (await ctx.call('GET', '/v1/accountability/export.csv')).text();
     expect(csv).toContain(r.id);
+    expect(csv.split('\r\n')[0]).not.toMatch(/(^|,)Date(,|$)/);   // no date column either
     expect(csv).not.toContain(PAGE_TEXT);   // never the page's text beyond a short quotation
     const json = await (await ctx.call('GET', '/v1/accountability/export.json')).json() as any;   // licence and citation on top, two licences per record
     expect(json.licence).toBeTruthy();

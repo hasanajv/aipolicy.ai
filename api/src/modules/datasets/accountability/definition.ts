@@ -136,7 +136,10 @@ const FIELDS: FieldDef[] = [
   { name: 'country', label: 'Country or jurisdiction', kind: 'country', table: 'common', required: true, filter: true, help: 'The country (EU for an EU instrument, INT for a treaty).' },
   { name: 'other_countries', label: 'Other countries concerned', kind: 'countries', table: 'common' },
   { name: 'jurisdiction', label: 'Region or municipality', kind: 'text', table: 'common', max: 200 },
-  { name: 'date_key', label: 'Main date', kind: 'date', table: 'common', help: 'Set from the status date.' },
+  // Not public: a mechanism has no single date of its own, and the day its status was last confirmed ("status as of")
+  // is a date of our work. Whatever this column holds is never shown, exported or counted as the record's date or
+  // year (final audit, 26 Nov 2026).
+  { name: 'date_key', label: 'Main date', kind: 'date', table: 'common', public: false, help: 'The date of the instrument or mechanism, when a source gives it. Never the day the entry was checked.' },
   { name: 'mechanism_type', label: 'Kind of mechanism', kind: 'enum', table: 'specific', vocab: TYPE, required: true, filter: true, facet: true },
   { name: 'type_basis', label: 'Kind: basis', kind: 'enum', table: 'specific', vocab: BASIS, required: (r) => !!r.mechanism_type && r.mechanism_type !== 'not_stated' },
   { name: 'other_types', label: 'Other kinds', kind: 'list', table: 'specific', help: `Codes from the list: ${Object.keys(TYPE).filter((k) => !['other', 'not_stated'].includes(k)).join(', ')}.` },
@@ -230,7 +233,7 @@ function checklist(r: FullRecord): CheckItem[] {
 /** What follows by rule (applied before every write). Never fills a legal basis, a practical availability, a content item or a use. */
 function normalise(r: Record<string, any>): Record<string, any> {
   const out: Record<string, any> = {};
-  if (r.status_as_of) out.date_key = r.status_as_of;
+  // (the status date is the day the entry was last checked, not the date of the instrument: it is never the record's main date; accuracy audit 26 Nov 2026)
   for (const [k, v] of [['institution_status', 'not_stated'], ['legal_basis_status', 'not_checked'], ['formal_status', 'not_stated'], ['practical_status', 'not_assessed'], ['sector_scope', 'not_stated'], ['use_status', 'not_stated']] as const)
     if (!r[k]) out[k] = v;
   return out;

@@ -598,20 +598,44 @@ export async function publishByOwnerDecision(outer: Db, d: ObservatoryDef, id: s
  * check named in the trail; a person's edit uses updateRecord). Same cleaning, normalisation, trail, claims and version as
  * an edit. `fields`: values by field name; `sources`: the full new source list, when the check corrected a source.
  */
-export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: string, patch: { fields?: Record<string, unknown>; sources?: ObsSource[] }, by: string, note: string) {
+export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: string, patch: { fields?: Record<string, unknown>; sources?: ObsSource[] }, by: string, note: string, o: { allowPublished?: boolean } = {}) {
   const actor: Actor = { name: by, kind: 'system' };
   return outer.transaction(async (db) => {
     const cur = await loadRecord(db, d, id);
     if (!cur) throw new ObservatoryError('not_found', 404);
-    if (cur.state === 'published' || cur.state === 'archived') throw new ObservatoryError('wrong_state', 409, { state: cur.state });
+    // allowPublished: an independent audit of the PUBLISHED data corrects a record in place (the public change log gets a line)
+    if ((cur.state === 'published' && !o.allowPublished) || cur.state === 'archived') throw new ObservatoryError('wrong_state', 409, { state: cur.state });
     let values = cleanFields(d, patch.fields ?? {});
     if (d.normalise) values = { ...values, ...Object.fromEntries(Object.entries(d.normalise({ ...cur, ...values })).filter(([k]) => d.fields.some((f) => f.name === k))) };
     const diff: Diff[] = Object.entries(values).filter(([k, v]) => canon(cur[k] ?? (Array.isArray(v) ? [] : null)) !== canon(v ?? (Array.isArray(v) ? [] : null))).map(([field, to]) => ({ field, from: cur[field] ?? null, to }));
     await writeColumns(db, d, id, Object.fromEntries(diff.map((x) => [x.field, x.to])));
     if (patch.sources) await writeSources(db, d, id, patch.sources, actor);
     await checkQuotations(db, d, id);
+    if (cur.state === 'published' && (diff.length || patch.sources)) {
+      await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'updated',$2,$3)`, [id, note.slice(0, 600), by]);
+      await db.query(`UPDATE obs_records SET public_updated_at = now() WHERE id = $1`, [id]);
+    }
+    if (cur.state === 'published' && !diff.length && !patch.sources) return { changed: [], sources: false };
     await afterWrite(db, d, id, actor, 'corrected_by_check', patch.sources ? [...diff, { field: 'sources', from: cur.sources.length, to: patch.sources.length }] : diff, note.slice(0, 4000));
     return { changed: diff.map((x) => x.field), sources: !!patch.sources };
+  });
+}
+
+/**
+ * An independent audit takes a PUBLISHED record out of publication for the owner's decision: it goes back to review (the
+ * public change log lists it as withdrawn, with the reason); the caller records the hold (publishing/holds.ts). A system
+ * step, named in the trail. Returns false when the record is not published.
+ */
+export async function withdrawForAudit(outer: Db, d: ObservatoryDef, id: string, by: string, reason: string): Promise<boolean> {
+  const actor: Actor = { name: by, kind: 'system' };
+  return outer.transaction(async (db) => {
+    const s = await stateOf(db, d, id);
+    if (s.state !== 'published') return false;
+    await db.query(`UPDATE obs_records SET state = 'in_review', state_reason = $2, published_at = NULL, published_by = NULL, published_by_staff = NULL, approved_by_staff = NULL, approved_at = NULL,
+        approval_basis = 'person', approval_decision = NULL, updated_at = now() WHERE id = $1`, [id, reason.slice(0, 1000)]);
+    await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'withdrawn',$2,$3)`, [id, reason.slice(0, 600), by]);
+    await afterWrite(db, d, id, actor, 'unpublished', [{ field: 'state', from: 'published', to: 'in_review' }], reason.slice(0, 1000));
+    return true;
   });
 }
 

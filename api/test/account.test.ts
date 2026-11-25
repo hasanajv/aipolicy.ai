@@ -232,12 +232,12 @@ describe('reader accounts: e-mail updates', () => {
     expect(ctx.sent).toHaveLength(1);
     const { to, text, subject } = ctx.sent[0]!;
     expect(to).toBe('reader@example.org');
-    expect(subject).toContain('6 new items');
+    expect(subject).toContain('5 new items');
     for (const s of ['EU story published', 'https://aipolicy.ai/news/eu-story/', 'Safety story published', 'EU record published', `https://aipolicy.ai/intelligence-hub/record/?id=${rec}`,
-      'Theme record published', 'EU development published', 'EU development without record', 'https://aipolicy.ai/intelligence-hub/countries/european-union/',
-      'https://aipolicy.ai/account/', 'alerts_off=']) expect(text).toContain(s);
-    for (const s of ['DRAFT', 'SCHEDULED', 'REJECTED', 'UNVERIFIED', 'DELETED', 'PENDING', 'Unfollowed', 'Old EU story']) expect(text).not.toContain(s);
-    expect((await ctx.db.query('SELECT items FROM reader_alert_log')).rows).toEqual([{ items: 6 }]);
+      'Theme record published', 'EU development published', 'https://aipolicy.ai/account/', 'alerts_off=']) expect(text).toContain(s);
+    // a development without a published record is not public (final audit, 26 Nov 2026), so it is not in the digest
+    for (const s of ['DRAFT', 'SCHEDULED', 'REJECTED', 'UNVERIFIED', 'DELETED', 'PENDING', 'Unfollowed', 'Old EU story', 'without record']) expect(text).not.toContain(s);
+    expect((await ctx.db.query('SELECT items FROM reader_alert_log')).rows).toEqual([{ items: 5 }]);
 
     // Not sent again: not straight away, and not at the next due date when nothing new was published.
     await sendReaderAlerts(ctx.db, async (m) => { ctx.sent.push(m); }, ctx.cfg);

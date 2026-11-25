@@ -37,9 +37,10 @@ describe('Law & Standards: a fresh import and publication of the seed gives the 
     WHERE p.extras->'snapshot'->>'key' = $1`, [key])).rows[0];
   const evidence = async (id: string) => (await ctx.db.query<{ url: string; quote: string | null }>(`SELECT url, quote FROM intel_evidence WHERE record_id = $1`, [id])).rows;
 
-  it('publishes 290 records (291 less the duplicate merged on 25 Nov 2026) and 143 institutions; 98 records and 6 institutions wait for an editor', async () => {
-    expect(await n(ctx, `intel_records WHERE state = 'published'`)).toBe(290);
-    expect(await n(ctx, `intel_records WHERE state = 'archived' AND merged_into IS NOT NULL`)).toBe(1);
+  it('publishes 285 records (291 less three merged duplicates and three records held by the accuracy audit of 26 Nov 2026) and 143 institutions; 98 records and 6 institutions wait for an editor', async () => {
+    expect(await n(ctx, `intel_records WHERE state = 'published'`)).toBe(285);
+    expect(await n(ctx, `intel_records WHERE state = 'archived' AND merged_into IS NOT NULL`)).toBe(3);
+    expect(await n(ctx, `intel_records WHERE state = 'awaiting_verification'`)).toBe(3);
     expect(await n(ctx, `intel_institutions WHERE state = 'published'`)).toBe(143);
     expect(await n(ctx, `intel_proposals WHERE status = 'pending' AND target_type = 'record'`)).toBe(98);
     expect(await n(ctx, `intel_proposals WHERE status = 'pending' AND target_type = 'institution'`)).toBe(6);
@@ -115,6 +116,35 @@ describe('Law & Standards: a fresh import and publication of the seed gives the 
     expect(await n(ctx, `intel_record_versions WHERE reason ~ '\\((reports|docs)/'`)).toBe(0);
   });
 
+  it('applies the accuracy audit of 26 Nov 2026 (corrections, duplicates, holds, labels, institutions, developments)', async () => {
+    // data/snapshot-2026-11/verification/accuracy-audit-2026-11-26.json; scripts/final-audit-fixes-2026-11-26.mts does the same to a database built before it
+    const ie = await rec('2026-11/instrument/IE//regulation-of-artificial-intelligence-bill-2026');
+    expect(ie).toMatchObject({ title: 'Regulation of Artificial Intelligence Act 2026 (No. 31 of 2026)', subtype: 'law', status: 'adopted', adopted_on: '2026-07-21', official_url: 'https://data.oireachtas.ie/ie/oireachtas/act/2026/31/eng/enacted/a3126.pdf' });
+    expect(await rec('2026-11/instrument/MN//national-strategy-for-artificial-intelligence-and-big-data')).toMatchObject({ status: 'in_preparation', adopted_on: null, announced_on: '2025-09-24' });
+    expect((await rec('2026-11/instrument/FR//eu-law-adaptation-bill-ddadue-article-35-designation-of-national-authorities-for-the-ai-act')).official_url).toBe('https://www.senat.fr/dossier-legislatif/pjl25-118.html');
+    expect(await rec('2026-11/instrument/LK//ai-sri-lanka-2028-national-strategy-on-ai')).toMatchObject({ status: 'adopted', adopted_on: '2024-08-26' });
+    // duplicates forward to the kept record; the wrong-country record and the two unopened sources wait for the owner
+    const nist = await rec('2026-11/international/nist_ai_rmf'), us = await rec('2026-11/instrument/US//nist-ai-risk-management-framework-ai-rmf-1-0-and-generative-ai-profile');
+    expect(nist).toMatchObject({ state: 'archived', merged_into: us.id });
+    expect((await rec('2026-11/international/cen_cenelec_jtc21')).state).toBe('archived');
+    for (const k of ['2026-11/instrument/LA//draft-national-artificial-intelligence-strategy-2025-2030-version-5', '2026-11/instrument/NZ//algorithm-charter-for-aotearoa-new-zealand', '2026-11/instrument/AU//australia-s-ai-ethics-principles'])
+      expect((await rec(k)).state).toBe('awaiting_verification');
+    // every published record carries the label of the audit, in the existing vocabulary
+    expect((await ctx.db.query<any>(`SELECT verification_outcome AS o, count(*)::int AS n FROM intel_records WHERE state = 'published' GROUP BY 1 ORDER BY 1`)).rows)
+      .toEqual([{ o: 'partially_verified', n: 1 }, { o: 'secondary_only', n: 101 }, { o: 'verified_primary', n: 183 }]);
+    // institutions: successor bodies, accents, the abolished ministry
+    expect(await n(ctx, `intel_institutions WHERE country = 'BR' AND name = 'Ministério da Ciência, Tecnologia e Inovação'`)).toBe(1);
+    expect((await ctx.db.query<any>(`SELECT status FROM intel_institutions WHERE country = 'SI' AND name LIKE 'Ministry of Digital Transformation (abolished%'`)).rows).toEqual([{ status: 'abolished' }]);
+    expect((await ctx.db.query<any>(`SELECT website FROM intel_institutions WHERE country = 'FR' AND name = 'INESIA'`)).rows).toEqual([{ website: null }]);
+    // developments: one per published record, mirroring it; none of a record that is not published; no editorial status change
+    expect(await n(ctx, `intel_developments d JOIN intel_records r ON r.id = d.record_id WHERE d.state = 'published' AND (r.state <> 'published' OR r.merged_into IS NOT NULL)`)).toBe(0);
+    expect(await n(ctx, `intel_developments WHERE state = 'published'`)).toBe(285);
+    expect(await n(ctx, `intel_developments d JOIN intel_records r ON r.id = d.record_id WHERE d.state = 'published' AND (d.headline <> left(r.title, 300) OR d.summary IS DISTINCT FROM r.summary)`)).toBe(0);
+    // a second run changes nothing
+    const { applyLawAudit } = await import('../src/jobs/accuracy-audit-2026-11-26.js');
+    expect((await applyLawAudit(ctx.db)).changes).toEqual([]);
+  });
+
   it('keeps the held items held', async () => {
     for (const k of ['2026-11/instrument/RW//africa-declaration-on-artificial-intelligence', '2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act-house-substitute-bill',
       '2026-11/instrument/AE//federal-law-on-smart-health-applications-and-ai-in-the-health-sector', '2026-11/instrument/OM//royal-decree-50-2026-establishing-a-special-zone-for-artificial-intelligence-in-muscat'])
@@ -135,6 +165,18 @@ describe('Incident Map: a fresh preview import of the seed gives the audited set
     const raine = (await ctx.db.query<any>(`SELECT state, hold_reason FROM im_cases WHERE key = 'us-raine-v-openai-chatgpt-wrongful-death'`)).rows[0];
     expect(raine.state).toBe('in_review');
     expect(raine.hold_reason).toMatch(/^Source audit 24 Nov 2026/);
+  });
+
+  it('carries the corrections of the accuracy audit of 26 Nov 2026 in the snapshot', async () => {
+    const c = async (id: string) => (await ctx.db.query<any>(`SELECT * FROM im_cases WHERE id = $1`, [id])).rows[0];
+    expect((await c('IM-ACCBCA')).summary).toMatch(/^The Berlin data protection authority announced on 31 May 2023/);
+    expect(await n(ctx, `im_cases WHERE summary ~ '^Delete the last sentence'`)).toBe(0);
+    expect(await c('IM-3A3D65')).toMatchObject({ legal_status: 'regulator_decision_under_appeal', state: 'published' });
+    expect(await c('IM-582414')).toMatchObject({ legal_status: 'pending_litigation', status_source_url: 'https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and' });
+    expect(await c('IM-7F30D8')).toMatchObject({ date_key: '2024-06-20', status_as_of: '2024-07-09' });
+    expect((await c('IM-B0D083')).subject_position).toMatch(/^Earnest denies/);
+    expect(await c('IM-BDF619')).toMatchObject({ legal_status: 'court_ruling_under_appeal', state: 'published' });
+    expect(await n(ctx, `im_cases WHERE case_name ~ '(QUD451|BCSC 285|86/2024|23-A-04860|ZAGPPHC|W256 2235360)'`)).toBe(0);
   });
 
   it('cites the moved official addresses', async () => {
@@ -175,6 +217,15 @@ describe('Algorithm Register and source registry: a fresh import of the seed giv
     expect((await ctx.db.query<any>(`SELECT website FROM src_sources WHERE legacy_table = 'algo_sources' AND legacy_id = 'es-eticas-oasi'`)).rows[0]).toEqual({ website: null });
   });
 
+  it('applies the accuracy audit of 26 Nov 2026 to the register and its source list', async () => {
+    expect(await n(ctx, `algo_systems WHERE source_id = 'us-md-ai-inventory' AND status = 'not_stated'`)).toBe(68);
+    expect(await n(ctx, `algo_systems WHERE source_id = 'ca-qc-portrait-ia' AND name_original = 'Solution IA pour soutenir la prévention sur le décrochage scolaire' AND source_updated = '2026-11-24'`)).toBeGreaterThanOrEqual(42);
+    expect((await ctx.db.query<any>(`SELECT src_status, status FROM algo_systems WHERE id = 'AR-B4A7D5D74C'`)).rows).toEqual([{ src_status: 'En desuso', status: 'decommissioned' }]);
+    expect(await n(ctx, `algo_sources WHERE NOT ingested AND kind = 'official_register' AND id IN ('aiid-ai-incident-database', 'x-eff-atlas-of-surveillance', 'oecd-opsi-case-study-library', 'itu-un-ai-actions')`)).toBe(0);
+    expect((await ctx.db.query<any>(`SELECT url FROM algo_sources WHERE id IN ('no-ki-oversikt', 'x-tag-register-canada', 'x-onconcourse-demos', 'mx-cide-repositorio-algoritmos')`)).rows.every((r) => r.url === null)).toBe(true);
+    expect(await n(ctx, `algo_sources WHERE not_listed_reason IS NOT NULL`)).toBe(12);
+  });
+
   it('classes the listed-but-not-taken-in sources by their publisher', async () => {
     const row = async (id: string) => (await ctx.db.query<any>(`SELECT category, official, authority_tier, trusted FROM src_sources WHERE id = $1`, [id])).rows[0];
     expect(await row('x-onconcourse-demos')).toEqual({ category: 'other', official: false, authority_tier: 4, trusted: false });
@@ -204,8 +255,8 @@ describe('Observatories: a fresh import of the candidates and the verdicts gives
     // the public API (GET /v1/datasets) shows the same counts
     const list = await (await ctx.callAnon('GET', '/v1/datasets')).json() as { items: { id: string; records: Record<string, number> | null }[] };
     const rec = (id: string) => list.items.find((x) => x.id === id)?.records;
-    expect([rec('impact-assessments')?.records, rec('enforcement')?.records, rec('accountability')?.records, rec('standards-implementation')?.records, rec('evaluations')?.records]).toEqual([192, 76, 30, 40, 14]);
-    expect(rec('governance-implementation')).toMatchObject({ indicators_approved: 41, observations: 79 });
+    expect([rec('impact-assessments')?.records, rec('enforcement')?.records, rec('accountability')?.records, rec('standards-implementation')?.records, rec('evaluations')?.records]).toEqual([192, 75, 28, 40, 14]);   // after the accuracy audit of 26 Nov 2026: one duplicate and two unopened sources held
+    expect(rec('governance-implementation')).toMatchObject({ indicators_approved: 41, observations: 76 });
     expect(list.items.some((x) => x.id === 'procurement')).toBe(false);
   });
 
@@ -215,7 +266,7 @@ describe('Observatories: a fresh import of the candidates and the verdicts gives
     expect(await n(ctx, `gov_indicators WHERE status = 'approved' AND approval_basis = 'owner_decision' AND approved_by_staff IS NULL AND version = 2`)).toBe(41);
     expect(await n(ctx, `gov_indicators WHERE concat(name, concept, operational_definition, source_description, coding_rules, limitations) LIKE '%awaiting a researcher%'`)).toBe(0);
     expect(await n(ctx, `gov_observations WHERE review_state = 'confirmed' AND (confirmation_basis <> 'owner_decision' OR source_url LIKE 'https://aipolicy.ai/%')`)).toBe(0);
-    expect(await n(ctx, `gov_public_observations`)).toBe(79);
+    expect(await n(ctx, `gov_public_observations`)).toBe(76);   // three GOV-LEG-01 values withdrawn by the accuracy audit of 26 Nov 2026
     // every summary written by the template is marked as such in the record's provenance
     expect(await n(ctx, `obs_records WHERE state = 'published' AND (btrim(summary) = '' OR method_note NOT LIKE '%fixed sentence template%')`)).toBe(0);
   });
@@ -246,14 +297,33 @@ describe('Observatories: a fresh import of the candidates and the verdicts gives
     expect(await one(`SELECT status_as_of FROM ia_assessments WHERE id = 'IA-003E8E3C'`)).toEqual({ status_as_of: '2026-04-14' });
   });
 
+  it('applies the accuracy audit of 26 Nov 2026 to the observatories and Governance, and a second run changes nothing', async () => {
+    const one = async (sql: string, p: unknown[] = []) => (await ctx.db.query<any>(sql, p)).rows[0];
+    expect(await one(`SELECT o.title, a.authority_name FROM obs_records o JOIN ia_assessments a ON a.id = o.id WHERE o.id = 'IA-05AB2C4C'`))
+      .toEqual({ title: 'State of Connecticut — All — Algorithmic or AI impact assessment: Microsoft Office 365', authority_name: 'State of Connecticut — All' });
+    expect(await n(ctx, `obs_records WHERE dataset = 'impact-assessments' AND state = 'published' AND title = 'Small Business Administration — OCIO: Office of the Chief Information Officer — Algorithmic or AI impact assessment: Developer Code Assistant AI'`)).toBe(0);
+    expect(await one(`SELECT o.title, e.case_reference FROM obs_records o JOIN enf_actions e ON e.id = o.id WHERE o.id = 'EN-9B4AFD71'`)).toMatchObject({ case_reference: 'Case No. CGC-25-628528; JCCP No. 5431' });
+    expect(await one(`SELECT authority_name, decided_on FROM enf_actions WHERE id = 'EN-9F1D7A03'`)).toEqual({ authority_name: 'Indiana Supreme Court', decided_on: '2019-06-26' });
+    expect(await n(ctx, `enf_actions e JOIN obs_records o ON o.id = e.id WHERE o.state = 'published' AND e.authority_name ~* '(copy hosted by|via govinfo|via BAILII|RECAP copy)'`)).toBe(0);
+    expect(await one(`SELECT procedural_status FROM enf_actions WHERE id = 'EN-601259E2'`)).toEqual({ procedural_status: 'under_appeal' });
+    expect(await one(`SELECT state FROM obs_records WHERE id = 'EN-F33703AF'`)).toEqual({ state: 'in_review' });
+    expect(await n(ctx, `obs_records o JOIN acc_mechanisms m ON m.id = o.id WHERE o.date_key IS NOT NULL AND o.date_key = m.status_as_of`)).toBe(0);
+    expect(await one(`SELECT independence FROM evo_evaluations WHERE id = 'EV-C9C1BF08'`)).toEqual({ independence: 'independent_stated' });
+    expect(await one(`SELECT organisation_name FROM std_adoptions WHERE id = 'ST-905E1176'`)).toEqual({ organisation_name: 'Scottish Water' });
+    expect((await ctx.db.query<any>(`SELECT jurisdiction FROM gov_observations WHERE indicator_id = 'GOV-LEG-01' AND jurisdiction IN ('CY', 'US', 'IN') AND review_state = 'confirmed'`)).rows).toEqual([]);
+    expect(await n(ctx, `pub_holds WHERE check_name = 'Accuracy audit 26 Nov 2026' AND state = 'held'`)).toBe(6);
+    const { applyObservatoryAudit } = await import('../src/jobs/accuracy-audit-2026-11-26.js');
+    expect((await applyObservatoryAudit(ctx.db)).changes).toEqual([]);
+  });
+
   it('lists every held record in the Review list with the checker\'s reason, and a second run changes nothing', async () => {
-    expect(await n(ctx, `pub_holds WHERE state = 'held'`)).toBe(197);
-    expect(await n(ctx, `rev_tasks WHERE queue = 'publication_held' AND state <> 'resolved'`)).toBe(197);
+    expect(await n(ctx, `pub_holds WHERE state = 'held'`)).toBe(203);
+    expect(await n(ctx, `rev_tasks WHERE queue = 'publication_held' AND state <> 'resolved'`)).toBe(203);
     expect(await n(ctx, `rev_tasks WHERE queue LIKE 'observatory_%' AND state <> 'resolved'`)).toBe(0);
     const again = await publishInitialCollections(ctx.db);
     expect(again.observatories.map((o) => o.published.length + o.blocked.length)).toEqual([0, 0, 0, 0, 0]);
     expect(again.governance.observations.published).toHaveLength(0);
-    expect(await n(ctx, `pub_holds`)).toBe(197);
-    expect(await n(ctx, `obs_records WHERE state = 'published'`)).toBe(352);
+    expect(await n(ctx, `pub_holds`)).toBe(203);
+    expect(await n(ctx, `obs_records WHERE state = 'published'`)).toBe(349);
   });
 });

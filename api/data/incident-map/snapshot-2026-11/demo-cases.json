@@ -871,7 +871,7 @@
     "source": 0
    },
    {
-    "date": "2017-01-26",
+    "date": "2017-01",
     "event": "Seven beneficiaries file suit in Pulaski County Circuit Court.",
     "source": 0
    },
@@ -914,7 +914,7 @@
     "title": "Seven Individuals With Disabilities Continue the Legal Fight Against Secretive Medicaid Home Care Cuts",
     "publisher": "Legal Aid of Arkansas",
     "type": "ngo_report",
-    "date": "2017-01-30",
+    "date": "2017-01-27",
     "language": "en",
     "retrieved_at": "2026-11-17T21:59:39.000Z",
     "http_status": 200,
@@ -1310,7 +1310,7 @@
   "key": "at-ams-jobseeker-algorithm-amas",
   "collector": "core_and_genai",
   "title": "Austria: AMS labour-market chances algorithm (AMAS): regulator's ban annulled by court",
-  "case_name": "Datenschutzbehörde decision of 19 August 2020; BVwG W256 2235360-1 (2020 and 1 September 2025); VwGH Ro 2021/04/0010 (21 December 2023)",
+  "case_name": "Datenschutzbehörde decision of 19 August 2020; Bundesverwaltungsgericht decisions of 2020 and September 2025; Verwaltungsgerichtshof referral",
   "summary": "Austria's public employment service (AMS) developed an algorithm, AMAS, to sort jobseekers into three groups by predicted labour-market chances, using factors such as gender, age, care duties and origin; tested from 2018, it was due for nationwide use in 2021. In August 2020 the data protection authority prohibited it, citing a missing legal basis and profiling. According to Austrian press reports, the Federal Administrative Court set that decision aside in December 2020, the Supreme Administrative Court sent the case back in a ruling published in February 2024, and in September 2025 the Federal Administrative Court again annulled the authority's decision. AMS says the project is discontinued and its data deleted.",
   "what_the_system_did": "A statistical model calculated each jobseeker's labour-market integration chance and assigned one of three categories intended to guide counsellors' allocation of support measures; counsellors were to keep the final decision.",
   "country": "AT",
@@ -1319,7 +1319,7 @@
   "lat": null,
   "lon": null,
   "date_start": "2018",
-  "date_key": "2025-09-01",
+  "date_key": "2025-09",
   "sector": "employment",
   "system_name": "Arbeitsmarktchancen-Assistenzsystem (AMAS)",
   "system_type": "eligibility_or_entitlement_decision",

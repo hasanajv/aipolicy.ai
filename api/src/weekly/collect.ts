@@ -46,7 +46,7 @@ async function gather(db: Db, start: string, end: string, site: string): Promise
   }
   // ---------------------------------------------------------------- Intelligence Hub
   for (const r of (await db.query<any>(`SELECT d.id, d.headline, d.summary, d.country, d.category, d.status_after, d.event_on, d.published_at, d.source_url, d.record_id, d.grade, d.confidence, c.slug
-    FROM intel_developments d LEFT JOIN countries c ON c.code = d.country WHERE d.state = 'published' AND d.published_at >= $1::date AND d.published_at < $2::date + 1`, range)).rows) {
+    FROM intel_public_developments d LEFT JOIN countries c ON c.code = d.country WHERE d.state = 'published' AND d.published_at >= $1::date AND d.published_at < $2::date + 1`, range)).rows) {
     out.push({ ref: `hub_dev:${r.id}`, module: 'hub', title: r.headline, summary: r.summary, country: r.country, region: r.country ? regionOf(r.country) : null, topic: r.category, dev_type: r.category,
       status_label: r.status_after, event_date: d10(r.event_on), published_date: d10(r.published_at), url: r.source_url, internal_url: r.slug ? `${site}/intelligence-hub/countries/${r.slug}/` : null,
       classification: 'public', verification: `verified; source grade ${r.grade ?? '?'}`, links: r.record_id ? [`hub_record:${r.record_id}`] : [] });
