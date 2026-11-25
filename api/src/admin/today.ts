@@ -4,7 +4,7 @@
 // dashboard:view); every part is filtered by the person's capabilities inside, so a role sees only what it may open.
 //
 //   GET /dashboard/today     what needs you (counts linking straight to each queue), what changed in the last 7 days,
-//                            and what is scheduled next (the monthly update, the newsletter's automatic send)
+//                            and what is scheduled next (the monthly update, the newsletter's next edition)
 //   GET /dashboard/platform  every public feature (website pages, the app, the public API v1/v2, downloads, newsletter,
 //                            news, research library, experiments, advisory, corrections, data requests, accounts) with
 //                            the admin page that manages or monitors it, and a live figure
@@ -14,8 +14,7 @@ import type { AdminEnv } from './auth.js';
 import { can, type Capability } from './permissions.js';
 import { openRun } from '../jobs/monthly-update.js';
 import { approvalsOf } from '../jobs/monthly-update-approve.js';
-import { nextAutoSend } from '../weekly/auto-send.js';
-import { runsWaitingForApprovals } from '../weekly/monthly.js';
+import { draftReady, runsWaitingForApprovals } from '../weekly/monthly.js';
 
 type Db = Deps['db'];
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
@@ -63,7 +62,11 @@ export function todayAdmin(deps: Deps) {
         last: last ? { id: last.id, status: last.status, finished_at: iso(last.finished_at), datasets: last.options?.datasets ?? null, link: `#/monthly-update/${last.id}` } : null,
         decisions, next_due: last?.finished_at && !last.options?.datasets ? iso(new Date(new Date(last.finished_at).getTime() + 30 * 864e5)) : null };
     }
-    const newsletter = may('newsletter') ? { auto_send: await nextAutoSend(db), waiting_for_approvals: await runsWaitingForApprovals(db) } : null;
+    const newsletter = may('newsletter') ? { draft: await draftReady(db), waiting_for_approvals: await runsWaitingForApprovals(db) } : null;
+    // The automatic draft is ready: the owner reads, edits and publishes it (nothing is sent by itself; 25 Nov 2026).
+    const draft = newsletter?.draft;
+    if (draft && ['ready', 'approved', 'blocked'].includes(draft.state)) add({ key: 'newsletter_draft', group: 'News & Newsletter', urgent: true, n: 1, link: draft.link,
+      label: draft.state === 'blocked' ? 'aipolicy Monthly draft needs attention — open it' : draft.state === 'approved' ? 'aipolicy Monthly approved — publish it (send to subscribers)' : 'aipolicy Monthly draft ready — read, edit and publish' });
 
     // what changed in the last 7 days (published, from the databases' own public state)
     const changed: { label: string; n: number; link: string }[] = [];
@@ -80,9 +83,8 @@ export function todayAdmin(deps: Deps) {
     // what is scheduled next
     const scheduled: { label: string; at: string | null; text: string; link: string }[] = [];
     if (monthly) scheduled.push({ label: 'Monthly update of all databases', at: monthly.next_due, text: monthly.open ? `Running now (update #${monthly.open.id})` : monthly.next_due ? 'Due a month after the last one: start it when you are ready (Settings → Monthly update schedule).' : 'Start the first one in Settings → Monthly update schedule.', link: '#/monthly-update' });
-    if (newsletter?.auto_send) scheduled.push({ label: 'aipolicy Monthly: automatic send', at: newsletter.auto_send.state === 'waiting' ? newsletter.auto_send.due_at : null,
-      text: newsletter.auto_send.state === 'waiting' ? (newsletter.auto_send.auto_send_on ? 'Sent by itself at this time, unless you pause or cancel it.' : 'Automatic sending is off: approve and send it yourself.') : newsletter.auto_send.state === 'paused' ? 'Paused by you: resume it to send it automatically.' : newsletter.auto_send.note ?? 'Held: open the edition.',
-      link: `#/newsletter/${newsletter.auto_send.edition_id}` });
+    if (newsletter?.draft) scheduled.push({ label: 'aipolicy Monthly: next edition', at: null, link: newsletter.draft.link,
+      text: newsletter.draft.state === 'drafting' ? 'Being drafted from what was published. It is never sent by itself: you read, edit and publish it.' : 'Drafted and waiting for you. It is sent only when you publish it.' });
     else if (newsletter?.waiting_for_approvals.length) scheduled.push({ label: 'aipolicy Monthly: next edition', at: null, text: `Drafted by itself once you have decided the databases of update #${newsletter.waiting_for_approvals[0]}.`, link: `#/monthly-update/${newsletter.waiting_for_approvals[0]}` });
     return c.json({ generated_at: new Date().toISOString(), needs, monthly, newsletter, changed, activity, scheduled });
   });

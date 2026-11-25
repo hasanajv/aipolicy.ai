@@ -102,7 +102,7 @@ export const SECTIONS = {
   },
   newsletter: {
     label: 'aipolicy Monthly', icon: 'send', count: 'briefings', href: '#/newsletter/dashboard',
-    about: 'The monthly newsletter, fully automatic: after each monthly update (once you have decided its databases) the edition is drafted from what was published — records and the month’s AI Policy News articles — checked, and sent by itself after a review window in which you can open, edit, pause or cancel it.',
+    about: 'The monthly newsletter, drafted by itself and published by you: after each monthly update (once you have decided its databases) the edition is drafted from what was published — records and the month’s AI Policy News articles — and checked. You read it, edit it if needed and publish it; nothing is sent to subscribers until you do.',
     tabs: [t('#/newsletter/dashboard', 'Editions and sending', 'newsletter'), t('#/newsletter/subscribers', 'Subscribers', 'subscribers'), t('#/newsletter/settings', 'Settings', 'newsletter'), t('#/newsletter/deliverability', 'E-mail delivery', 'newsletter')],
     prefixes: ['newsletter', 'briefings'],
   },

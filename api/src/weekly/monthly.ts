@@ -38,6 +38,26 @@ export async function runsWaitingForApprovals(db: Db) {
   return out;
 }
 
+/**
+ * The automatically drafted edition that waits for the owner (Today and the top of the newsletter page): the newest open
+ * monthly edition drafted after a monthly update (or on the calendar day) and not yet sending or sent. `state`:
+ * drafting (the worker is still building it), ready (read, edit, publish), approved (one version approved: send it),
+ * blocked (a check stopped it: open it). Null when there is none. Nothing here sends anything (owner decision of
+ * 25 Nov 2026: every edition is published only by the owner, from the admin).
+ */
+export async function draftReady(db: Db) {
+  const e = (await db.query<any>(`SELECT e.id, e.number, e.status, e.block_reason, e.current_version, e.period_start, e.period_end, e.mu_run_id, e.request, e.created_at,
+      (SELECT max(a.at) FROM newsletter_auto_drafts a WHERE a.edition_id = e.id AND a.outcome IN ('drafted','updated')) AS drafted_at
+    FROM newsletter_editions e WHERE e.cadence = 'monthly' AND e.status NOT IN ('scheduled','sending','distributed','archived') AND (e.mu_run_id IS NOT NULL OR e.created_by = 'schedule')
+    ORDER BY e.created_at DESC LIMIT 1`)).rows[0];
+  if (!e) return null;
+  const state = e.request || !e.current_version || ['draft', 'data_check', 'generating', 'quality_review', 'confidentiality_review'].includes(e.status) ? 'drafting'
+    : e.status === 'approved' ? 'approved' : ['blocked', 'failed'].includes(e.status) ? 'blocked' : 'ready';
+  return { edition_id: e.id as string, state, status: e.status as string, block_reason: e.block_reason as string | null, version: e.current_version == null ? null : Number(e.current_version),
+    period_start: day10(e.period_start), period_end: day10(e.period_end), run_id: e.mu_run_id == null ? null : Number(e.mu_run_id),
+    drafted_at: new Date(e.drafted_at ?? e.created_at).toISOString(), link: `#/newsletter/${e.id}` };
+}
+
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
 const day10 = (v: unknown) => (v == null ? null : (v instanceof Date ? v.toISOString() : String(v)).slice(0, 10));
 const fmtDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
