@@ -724,3 +724,9 @@ that had no home). Everything else already had a screen; it is now found by arm.
   the window to confirmed subscribers, published items only, the footer; pause / resume / held when a cited record is
   unpublished / cancel; no e-mail service → held and the owner told; the switch). The click-through visits every new screen
   for every role at 1440 and 390 px and the demo build.
+- Results (25 Nov 2026): `tsc --noEmit --noUnusedLocals` and `check:boundaries` clean; `roles:sync-demo` run (no new
+  capability: the new routes use existing ones); full suites PGlite 96 files, 877 passed / 1 skipped, PostgreSQL 16 96 files,
+  877 passed / 1 skipped; admin builds normal (scratch) and demo (`admin/demo-dist`), ASCII-only, no "Weekly" in either
+  bundle; click-through 190 screens, every role at 1440 and 390 px plus the demo build, all checks passed (Super Administrator
+  and Administrator 190 permitted; Research Analyst 123 / 67 refused; Editor 145 / 45; Researcher 13 / 177; Advisor 8 / 182;
+  Read-only reviewer 153 / 37). Site: `astro build` to scratch; /get-app/ checked with and without a current version.
