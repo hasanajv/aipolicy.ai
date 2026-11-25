@@ -1,0 +1,248 @@
+{
+ "_note": "Trimmed copy of the dataset description (/api/views/<id>.json) as served on 25 Nov 2026: only the fields the adapter reads.",
+ "id": "2auv-ctwd",
+ "name": "Registre de sistemes d’intel·ligència artificial i altres algorismes de l’Administració de la Generalitat",
+ "rowsUpdatedAt": 1783498531,
+ "columns": [
+  {
+   "name": "Nom",
+   "fieldName": "nom",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Número de registre",
+   "fieldName": "numero_registre",
+   "dataTypeName": "number"
+  },
+  {
+   "name": "Estat",
+   "fieldName": "estat",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Descripció breu",
+   "fieldName": "descripcio",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Versió",
+   "fieldName": "versio",
+   "dataTypeName": "number"
+  },
+  {
+   "name": "Unitat responsable",
+   "fieldName": "unitat_responsable",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Fitxa informativa de la unitat  responsable",
+   "fieldName": "unitat_responsable_enllac",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Departament",
+   "fieldName": "departament",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Intervenció o vinculació del  sistema respecte a una política  pública",
+   "fieldName": "politica_publica",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Normativa",
+   "fieldName": "normativa_aplicable",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Tema",
+   "fieldName": "tema",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Etiquetes",
+   "fieldName": "etiquetes",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Funcionament",
+   "fieldName": "explicabilitat",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Tipus de sistema",
+   "fieldName": "tipus_sistema",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Característiques tècniques",
+   "fieldName": "caracteristiques_tecniques",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Dades d'entrenament",
+   "fieldName": "dades_entrenament",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Dades de funcionament",
+   "fieldName": "dades_funcionament",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Rendiment",
+   "fieldName": "rendiment",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Persones destinatàries",
+   "fieldName": "perfil_ciutadania_afectada",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Dades personals",
+   "fieldName": "dades_personals",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Beneficis",
+   "fieldName": "beneficis",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Nivell de risc",
+   "fieldName": "nivell_de_risc",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Riscos",
+   "fieldName": "riscos",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Equitat",
+   "fieldName": "equitat",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Dades sobre l'equip de desenvolupament",
+   "fieldName": "composicio_equip",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Actuació administrativa automatitzada",
+   "fieldName": "actuacio_administrativa_automatitzada",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Consum energètic",
+   "fieldName": "consum_energetic",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Data de l'última avaluació",
+   "fieldName": "data_ultima_avaluacio",
+   "dataTypeName": "calendar_date"
+  },
+  {
+   "name": "Data de la pròxima avaluació",
+   "fieldName": "periodicitat_proxima_avaluacio",
+   "dataTypeName": "calendar_date"
+  },
+  {
+   "name": "Intervenció o supervisió d'una  persona en els resultats",
+   "fieldName": "intervencio_supervisio_humana",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Procediment de queixa o recurs",
+   "fieldName": "procediment_objeccio",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Avaluació de l'execució",
+   "fieldName": "avaluacio_execucio_sistema",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Data de la posada en funcionament",
+   "fieldName": "data_posada_produccio",
+   "dataTypeName": "calendar_date"
+  },
+  {
+   "name": "Desenvolupador",
+   "fieldName": "desenvolupador",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Forma de desenvolupament",
+   "fieldName": "forma_adquisicio",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Fonts de finançament",
+   "fieldName": "font_financament",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Motiu de la modificació",
+   "fieldName": "motiu_modificacio",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Data de retirada",
+   "fieldName": "data_retirada",
+   "dataTypeName": "calendar_date"
+  },
+  {
+   "name": "Fitxer 1",
+   "fieldName": "fitxer_1",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 2",
+   "fieldName": "fitxer_2",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 3",
+   "fieldName": "fitxer_3",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 4",
+   "fieldName": "fitxer_4",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 5",
+   "fieldName": "fitxer_5",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 6",
+   "fieldName": "fitxer_6",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 7",
+   "fieldName": "fitxer_7",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 8",
+   "fieldName": "fitxer_8",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 9",
+   "fieldName": "fitxer_9",
+   "dataTypeName": "url"
+  },
+  {
+   "name": "Fitxer 10",
+   "fieldName": "fitxer_10",
+   "dataTypeName": "url"
+  }
+ ]
+}

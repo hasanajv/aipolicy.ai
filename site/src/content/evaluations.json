@@ -17,6 +17,8 @@
     "outcomeNote": "Shown as the report states it. It is never computed or inferred.",
     "notStatedScope": "Not stated in the report",
     "offline": "The observatory could not be loaded. Please try again later.",
+    "missing": "No record was requested, or it is no longer public. Choose a record from the list.",
+    "toList": "All records",
     "empty": "No evaluation has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {

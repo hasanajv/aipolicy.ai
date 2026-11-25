@@ -15,6 +15,8 @@
     "notCompletedNote": "Not stated as completed: the sources do not show a completed assessment.",
     "levelNote": "The level is shown as the document states it. It is never computed or inferred.",
     "offline": "The registry could not be loaded. Please try again later.",
+    "missing": "No record was requested, or it is no longer public. Choose a record from the list.",
+    "toList": "All records",
     "empty": "No assessment has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {

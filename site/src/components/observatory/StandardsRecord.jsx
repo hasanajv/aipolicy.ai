@@ -12,7 +12,9 @@ const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener nore
 export default function StandardsRecord({ id: given, initial } = {}) {
   const id = pageParam(given, 'id');
   const { data: r, error } = useApi(id ? `/v1/standards-implementation/records/${encodeURIComponent(id)}` : null, initial);
-  if (!id || error) return <p>{C.offline}</p>;
+  // No id, or the record is not public (404): a calm message with the way back; a network error keeps the retry message.
+  if (!id || [400, 404, 410].includes(error)) return <p class="hb-empty" data-empty data-not-found>{C.missing} <a href="/standards-implementation/">{C.toList} →</a></p>;
+  if (error) return <p role="alert">{C.offline}</p>;
   if (!r) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;
   const L = r.labels;

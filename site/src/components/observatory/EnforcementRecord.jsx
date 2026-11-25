@@ -9,7 +9,9 @@ const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.leng
 export default function EnforcementRecord({ id: given, initial } = {}) {
   const id = pageParam(given, 'id');
   const { data: r, error } = useApi(id ? `/v1/enforcement/records/${encodeURIComponent(id)}` : null, initial);
-  if (!id || error) return <p>{C.offline}</p>;
+  // No id, or the record is not public (404): a calm message with the way back; a network error keeps the retry message.
+  if (!id || [400, 404, 410].includes(error)) return <p class="hb-empty" data-empty data-not-found>{C.missing} <a href="/enforcement/">{C.toList} →</a></p>;
+  if (error) return <p role="alert">{C.offline}</p>;
   if (!r) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;
   const sanction = r.sanction_amount != null ? `${r.labels.sanction_type ?? ''} ${new Intl.NumberFormat('en', { maximumFractionDigits: 0 }).format(r.sanction_amount)} ${r.sanction_currency ?? ''}`.trim() : r.labels.sanction_type;

@@ -21,7 +21,7 @@ export default function NewsSignup({ compact = false }) {
   return (
     <section class={`np-signup${compact ? ' np-signup--compact' : ''}`} aria-labelledby="np-signup-h">
       <h2 id="np-signup-h" class="np-h3">{brandify(U.newsletterTitle)}</h2>
-      <p class="np-signup__intro">{U.newsletterIntro}</p>
+      <p class="np-signup__intro">{brandify(U.newsletterIntro)}</p>
       {state === 'done' ? <p class="np-signup__thanks" role="status">{U.newsletterThanks}</p> : (
         <form onSubmit={submit} class="np-signup__form">
           <label for={`np-email${compact ? '-c' : ''}`} class="visually-hidden">{U.newsletterLabel}</label>

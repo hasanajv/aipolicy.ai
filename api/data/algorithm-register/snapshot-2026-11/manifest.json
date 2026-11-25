@@ -175,8 +175,8 @@
    "sha256": "3ba6e5687b3cf4ace2c7611409645cb37d6c9e6c12ca6dc787f5f1ac69cfc5dd"
   },
   "sources.json": {
-   "bytes": 140210,
-   "sha256": "7a56bf6e6e0d633768dcc9bb061288b47b4d3f244e9521a9d80cccad10e58691"
+   "bytes": 140045,
+   "sha256": "bd522e7b5a54b6e656cd24ecbbea903c542e8d9bdd20f78f068fed04c4d78833"
   },
   "coverage.json": {
    "bytes": 71927,

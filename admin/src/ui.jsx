@@ -104,10 +104,10 @@ export const ROLE = {
   super_admin: { label: 'Super Administrator', short: 'Super admin', help: 'Everything an Administrator can do, plus the system owner’s tools: assigning roles, write-only secrets, restricted settings, other Super Administrators’ accounts, every staff session, anchoring the activity log.' },
   admin: { label: 'Administrator', help: 'Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings).' },
   analyst: { label: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab, research outputs and research data, the independence register, sources and datasets, general enquiries.' },
-  editor: { label: 'Editor', help: 'Law & Standards (Intelligence Hub), AI Policy News, aipolicy Weekly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
+  editor: { label: 'Editor', help: 'Law & Standards (Intelligence Hub), AI Policy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
   researcher: { label: 'Researcher', help: 'Research Lab studies and their data, research outputs, and the independence register. No Bias Registry cases, no Advisory.' },
   advisor: { label: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
-  reviewer: { label: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, Weekly, observatories, sources, datasets and jobs. Cannot change anything.' },
+  reviewer: { label: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, aipolicy Monthly, observatories, sources, datasets and jobs. Cannot change anything.' },
 };
 export const StatusPill = ({ s }) => <span class={`pill pill--${STATUS[s]?.tone ?? 'off'}`} title={STATUS[s]?.help}>{STATUS[s]?.label ?? s}</span>;
 export const Severity = ({ n }) => <span class="sev" role="img" aria-label={`Severity ${n} of 5`}>{[1, 2, 3, 4, 5].map((i) => <i class={i <= n ? 'on' : ''} />)}</span>;

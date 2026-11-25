@@ -1,0 +1,143 @@
+{
+ "_note": "Trimmed copy of the dataset description (/api/views/<id>.json) as served on 25 Nov 2026: only the fields the adapter reads.",
+ "id": "jaw4-yuem",
+ "name": "Algorithmic Tools Compliance Report",
+ "rowsUpdatedAt": 1775843834,
+ "columns": [
+  {
+   "name": "year",
+   "fieldName": "year",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "agency",
+   "fieldName": "agency",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "department",
+   "fieldName": "department",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "tool_name",
+   "fieldName": "tool_name",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "date_first_use",
+   "fieldName": "date_first_use",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "updated",
+   "fieldName": "updated",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "purpose_type",
+   "fieldName": "purpose_type",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "computation_type",
+   "fieldName": "computation_type",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "autonomy",
+   "fieldName": "autonomy",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "frequency",
+   "fieldName": "frequency",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "population_type",
+   "fieldName": "population_type",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "population_type_individual",
+   "fieldName": "population_type_individual",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "population_type_other",
+   "fieldName": "population_type_other",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "website",
+   "fieldName": "website",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "tool_desc",
+   "fieldName": "tool_desc",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "purpose_desc",
+   "fieldName": "purpose_desc",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "updated_desc",
+   "fieldName": "updated_desc",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "identifying_info",
+   "fieldName": "identifying_info",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "data_training",
+   "fieldName": "data_training",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "data_input",
+   "fieldName": "data_input",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "data_output",
+   "fieldName": "data_output",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "vendor_name",
+   "fieldName": "vendor_name",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "vendor_type",
+   "fieldName": "vendor_type",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "vendor_desc",
+   "fieldName": "vendor_desc",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "data_2022",
+   "fieldName": "data_2022",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "vendor_2022",
+   "fieldName": "vendor",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "analysis_type",
+   "fieldName": "analysis_type",
+   "dataTypeName": "text"
+  }
+ ]
+}

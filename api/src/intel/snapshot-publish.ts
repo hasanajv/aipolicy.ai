@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
-import { applyProposal } from './records.js';
+import { applyProposal, mergeRecords } from './records.js';
 import { SNAPSHOT_ID } from './snapshot.js';
 
 const ACTOR = `Snapshot ${SNAPSHOT_ID} publication`;
@@ -44,6 +44,30 @@ export function holdReason(p: { target_type: string; kind: string | null; countr
   return null;
 }
 
+/**
+ * Records the final audit of 25 November 2026 found published twice (data/snapshot-2026-11/verification/
+ * final-audit-2026-11-25.json, "merges"): after publication the second record is merged into the first by the Hub's
+ * own merge (records.ts mergeRecords: its sources and developments move, it is archived with a pointer, so its address
+ * forwards to the kept record). Never a deletion. Idempotent: a record already merged is left alone.
+ */
+export const FINAL_AUDIT_FILE = fileURLToPath(new URL('../../data/snapshot-2026-11/verification/final-audit-2026-11-25.json', import.meta.url));
+export interface SnapshotMerge { drop: string; keep: string; reason: string }
+export function snapshotMerges(file = FINAL_AUDIT_FILE): SnapshotMerge[] {
+  return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')).merges ?? []) : [];
+}
+export async function applySnapshotMerges(db: Db, actor = ACTOR, merges = snapshotMerges()): Promise<{ drop: string; keep: string; dropped_id: string; kept_id: string }[]> {
+  const done: { drop: string; keep: string; dropped_id: string; kept_id: string }[] = [];
+  const idOf = async (key: string) => (await db.query<{ id: string; state: string; merged_into: string | null }>(`SELECT r.id::text AS id, r.state, r.merged_into::text AS merged_into FROM intel_proposals p
+    JOIN intel_records r ON r.id::text = p.target_id::text WHERE p.extras->'snapshot'->>'key' = $1 AND p.status = 'approved' AND r.deleted_at IS NULL ORDER BY p.decided_at DESC NULLS LAST LIMIT 1`, [key])).rows[0];
+  for (const m of merges) {
+    const drop = await idOf(m.drop), keep = await idOf(m.keep);
+    if (!drop || !keep || drop.merged_into || keep.merged_into || keep.state !== 'published' || drop.id === keep.id) continue;
+    await db.transaction((tx) => mergeRecords(tx, keep.id, drop.id, actor, m.reason));
+    done.push({ drop: m.drop, keep: m.keep, dropped_id: drop.id, kept_id: keep.id });
+  }
+  return done;
+}
+
 export interface PublishResult { published: { records: number; institutions: number }; held: { title: string; country: string | null; reason: string }[]; failed: { title: string; error: string }[] }
 
 export async function publishSnapshot(db: Db, opts: { log?: (line: string) => void } = {}): Promise<PublishResult> {
@@ -61,6 +85,8 @@ export async function publishSnapshot(db: Db, opts: { log?: (line: string) => vo
       out.published[p.target_type === 'institution' ? 'institutions' : 'records']++;
     } catch (e) { out.failed.push({ title: p.title, error: (e as Error).message.slice(0, 200) }); }
   }
+  const merged = await applySnapshotMerges(db);
+  for (const m of merged) opts.log?.(`  merged · ${m.drop} → ${m.keep} (the same instrument; final audit 25 Nov 2026)`);
   opts.log?.(`Published ${out.published.records} record(s) and ${out.published.institutions} institution(s). Held for an editor: ${out.held.length}. Could not be applied: ${out.failed.length}.`);
   for (const h of out.held) opts.log?.(`  held · ${h.country ?? 'international'} · ${h.title} · ${h.reason}`);
   for (const f of out.failed) opts.log?.(`  failed · ${f.title} · ${f.error}`);

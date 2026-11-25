@@ -1,20 +1,66 @@
 // Inventories published as one CSV file on an open-data portal (Socrata): New York City, Connecticut, New York State,
 // San Francisco (research north_america/collect_nyc.py and collect_states_cities.py) and Catalonia
 // (europe/collect_es_cat.py). Each adapter downloads the portal's description of the dataset (for the date the rows
-// were last updated) and the CSV export.
+// were last updated and the column names) and the rows.
+//
+// Socrata retired the export address /api/views/<id>/rows.csv?accessType=DOWNLOAD in October 2026 (HTTP 410,
+// "feature_deprecated"; final data and link audit of 25 November 2026). The rows now come from the dataset's SODA
+// address /resource/<id>.csv. That file names each column by its API field name ("tool_name", "system_name",
+// "numero_registre") and writes calendar dates as ISO timestamps ("2024-12-01T00:00:00.000"); the old export used the
+// column's display name ("System Name", "Número de registre") and the portal's date form ("12/01/2024 12:00:00 AM",
+// "01/12/2024"). fromResource() maps the field names back to the display names with the dataset description's own
+// column list and writes the dates back in the old form, so the mappers below read exactly the columns and values they
+// read before and the monthly update gives the same records. The rows keep the portal's default order (the order of the
+// old export, which decides the suffix of a repeated San Francisco inventory id); "$order=:id" would change it.
 import type { Adapter, AdapterContext } from './types.js';
 import { Row, newRow, csvRecords, utf8, clean, clip, hid, cleanContactNA, codeDerivedNA, isoSeconds, strip, cp } from './common.js';
 import * as derive from '../derive.js';
 
 const py = (v: unknown) => (v == null ? 'None' : String(v));
 const lab = (pairs: [string, string | null][]) => pairs.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n') || null;
-async function socrata(ctx: AdapterContext, host: string, id: string) {
+
+/** At most this many rows are asked for; a file that reaches it is refused (it may be cut off). */
+export const SOCRATA_ROW_LIMIT = 50000;
+/** The SODA address of a dataset's rows (CSV), as the adapters request it. */
+export const socrataRowsUrl = (host: string, id: string) => `https://${host}/resource/${id}.csv?$limit=${SOCRATA_ROW_LIMIT}`;
+/** The form the retired export gave a calendar date: "us" = MM/DD/YYYY hh:mm:ss AM (Connecticut), "dmy" = DD/MM/YYYY (Catalonia). */
+export type LegacyDate = 'us' | 'dmy';
+const ISO_FLOATING = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?$/;
+/** An ISO floating timestamp of the SODA file in the old export's form; any other value unchanged. Pure. */
+export function legacyDate(v: string, style: LegacyDate): string {
+  const m = ISO_FLOATING.exec(v ?? '');
+  if (!m) return v;
+  const [, y, mo, d, hh, mi, ss] = m;
+  if (style === 'dmy') return `${d}/${mo}/${y}`;
+  const h = Number(hh), h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${mo}/${d}/${y} ${String(h12).padStart(2, '0')}:${mi}:${ss} ${h < 12 ? 'AM' : 'PM'}`;
+}
+/**
+ * The rows of a SODA file with the column names and date form of the retired export (see the header). `columns` is the
+ * dataset description's column list ({ name, fieldName, dataTypeName }). A file column the description does not list
+ * makes the run fail: the mapping can no longer be trusted. Pure.
+ */
+export function fromResource(rows: Record<string, string>[], columns: { name: string; fieldName: string; dataTypeName?: string }[], dates: LegacyDate): Record<string, string>[] {
+  const byField = new Map(columns.filter((c) => c && typeof c.fieldName === 'string' && !c.fieldName.startsWith(':')).map((c) => [c.fieldName, c]));
+  if (rows.length) {
+    const unknown = Object.keys(rows[0]!).filter((k) => !byField.has(k));
+    if (unknown.length) throw new Error(`the dataset description does not list the file column(s): ${unknown.join(', ')}`);
+  }
+  return rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => {
+    const c = byField.get(k)!;
+    return [c.name, c.dataTypeName === 'calendar_date' ? legacyDate(v, dates) : v];
+  })));
+}
+async function socrata(ctx: AdapterContext, host: string, id: string, o: { dates: LegacyDate; universalNewlines?: boolean }) {
   const meta = await ctx.get(`https://${host}/api/views/${id}.json`, { accept: 'application/json' });
-  const file = await ctx.get(`https://${host}/api/views/${id}/rows.csv?accessType=DOWNLOAD`, { accept: 'text/csv,text/plain' });
+  const file = await ctx.get(socrataRowsUrl(host, id), { accept: 'text/csv,text/plain' });
   const m = JSON.parse(meta.data.toString('utf8'));
   if (typeof m.rowsUpdatedAt !== 'number') throw new Error('the dataset description has no "rows updated" date');
-  return { m, updated: new Date(m.rowsUpdatedAt * 1000).toISOString().slice(0, 10), records: csvRecords(utf8(file.data)),
-    raw: [{ name: 'view_metadata.json', url: meta.url, data: meta.data }, { name: `${id}_rows.csv`, url: file.url, data: file.data }] };
+  if (!Array.isArray(m.columns)) throw new Error('the dataset description has no column list');
+  const rows = csvRecords(utf8(file.data), ',', o.universalNewlines ?? true);
+  if (rows.length >= SOCRATA_ROW_LIMIT) throw new Error(`the file has ${rows.length} rows, the most one request returns: it may be cut off`);
+  return { m, updated: new Date(m.rowsUpdatedAt * 1000).toISOString().slice(0, 10), records: fromResource(rows, m.columns, o.dates),
+    raw: [{ name: 'view_metadata.json', url: meta.url, data: meta.data }, { name: `${id}_resource.csv`, url: file.url, data: file.data }] };
 }
 const need = (records: Record<string, string>[], ...cols: string[]) => {
   if (!records.length) throw new Error('the file has no rows');
@@ -70,7 +116,7 @@ export const usNyc: Adapter = {
   name: 'NYC Algorithmic Tools Compliance Report', sources: ['us-nyc-algorithmic-tools'],
   rekeys: true,   // the record id starts with the reporting year: every yearly list gives every tool a new id
   async run(ctx) {
-    const s = await socrata(ctx, 'data.cityofnewyork.us', 'jaw4-yuem');
+    const s = await socrata(ctx, 'data.cityofnewyork.us', 'jaw4-yuem', { dates: 'us' });
     need(s.records, 'year', 'agency', 'tool_name');
     const m = mapNyc(s.records, s.updated, isoSeconds(ctx.now));
     return { rows: { 'us-nyc-algorithmic-tools': m.rows }, raw: s.raw, entriesInSource: { 'us-nyc-algorithmic-tools': s.records.length }, notes: [`latest reporting year in the file: ${m.latest} (only that year is taken)`] };
@@ -103,7 +149,7 @@ export const usCt: Adapter = {
   name: 'Connecticut AI system inventory', sources: ['us-ct-ai-inventory'],
   rekeys: true,   // the record id starts with the inventory year
   async run(ctx) {
-    const s = await socrata(ctx, 'data.ct.gov', '8kut-uzcx');
+    const s = await socrata(ctx, 'data.ct.gov', '8kut-uzcx', { dates: 'us' });
     need(s.records, 'Inventory Date', 'Agency', 'System Name', 'Primary Purpose');
     return { rows: { 'us-ct-ai-inventory': mapCt(s.records, s.updated, isoSeconds(ctx.now)) }, raw: s.raw, entriesInSource: { 'us-ct-ai-inventory': s.records.length } };
   },
@@ -128,7 +174,7 @@ function mapNys(all: Record<string, string>[], meta: any, updated: string, retri
 export const usNyState: Adapter = {
   name: 'New York State AI systems inventory', sources: ['us-ny-state-ai-inventory'],
   async run(ctx) {
-    const s = await socrata(ctx, 'data.ny.gov', 'fgvt-qr4i');
+    const s = await socrata(ctx, 'data.ny.gov', 'fgvt-qr4i', { dates: 'us' });
     need(s.records, 'State Entity/Agency Name', 'AI System Product Name');
     return { rows: { 'us-ny-state-ai-inventory': mapNys(s.records, s.m, s.updated, isoSeconds(ctx.now)) }, raw: s.raw, entriesInSource: { 'us-ny-state-ai-inventory': s.records.length } };
   },
@@ -164,7 +210,7 @@ function mapSf(all: Record<string, string>[], updated: string, retrieved: string
 export const usSf: Adapter = {
   name: 'San Francisco AI use inventory', sources: ['us-sf-ai-use-inventory'],
   async run(ctx) {
-    const s = await socrata(ctx, 'data.sf.gov', '9tj4-z32q');
+    const s = await socrata(ctx, 'data.sf.gov', '9tj4-z32q', { dates: 'us' });
     need(s.records, 'id', 'department');
     return { rows: { 'us-sf-ai-use-inventory': mapSf(s.records, s.updated, isoSeconds(ctx.now)) }, raw: s.raw, entriesInSource: { 'us-sf-ai-use-inventory': s.records.length } };
   },
@@ -229,9 +275,9 @@ function mapCatalonia(all: Record<string, string>[], retrieved: string): Row[] {
 export const esCatalonia: Adapter = {
   name: 'Catalonia register of AI systems and algorithms', sources: ['es-ct-registre-ia'],
   async run(ctx) {
-    const file = await ctx.get('https://analisi.transparenciacatalunya.cat/api/views/2auv-ctwd/rows.csv?accessType=DOWNLOAD', { accept: 'text/csv,text/plain' });
-    const records = csvRecords(utf8(file.data), ',', false);
-    need(records, 'Número de registre', 'Nom', 'Unitat responsable');
-    return { rows: { 'es-ct-registre-ia': mapCatalonia(records, isoSeconds(ctx.now)) }, raw: [{ name: 'cat_registre.csv', url: file.url, data: file.data }], entriesInSource: { 'es-ct-registre-ia': records.length } };
+    // The register gives no "rows updated" date of its own in the records (source_updated stays empty, as before).
+    const s = await socrata(ctx, 'analisi.transparenciacatalunya.cat', '2auv-ctwd', { dates: 'dmy', universalNewlines: false });
+    need(s.records, 'Número de registre', 'Nom', 'Unitat responsable');
+    return { rows: { 'es-ct-registre-ia': mapCatalonia(s.records, isoSeconds(ctx.now)) }, raw: s.raw, entriesInSource: { 'es-ct-registre-ia': s.records.length } };
   },
 };

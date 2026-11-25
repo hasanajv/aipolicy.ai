@@ -39,7 +39,8 @@ const attr = (tag, name) => { const m = new RegExp(`\\s${name}\\s*=\\s*("([^"]*)
 const tagsOf = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map((m) => m[0]);
 const metaNamed = (head, name) => { for (const t of tagsOf(head, 'meta')) if ((attr(t, 'name') ?? attr(t, 'property'))?.toLowerCase() === name) return attr(t, 'content'); return null; };
 /** Visible text of an HTML fragment (scripts, styles and tags removed, whitespace collapsed). */
-export const textOf = (html) => decode(html.replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+// The styled platform name (lib/brand.js BRAND_HTML) is read as the one word "aipolicy", not "ai policy".
+export const textOf = (html) => decode(html.replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<span class="brand"><span class="brand-ai">ai<\/span>policy<\/span>/g, 'aipolicy').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 export const wordsOf = (text) => text.split(' ').filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
 /** Every built HTML page: { file, path, ... } with path the URL path ('/a/b/' for a/b/index.html, '/404.html' for 404.html). */

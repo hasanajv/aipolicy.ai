@@ -37,11 +37,14 @@ export const OBSERVATORY_FILES: Record<string, string> = {
   'impact-assessments': 'verdicts-impact-assessments.json', enforcement: 'verdicts-enforcement.json', accountability: 'verdicts-accountability.json',
   'standards-implementation': 'verdicts-standards-implementation.json', evaluations: 'verdicts-evaluations.json',
 };
-const note = (dataset: string) => `Owner decision 24 Nov 2026: published after independent source check (${REPORTS[dataset]}).`;
+// Public wording of the decision: no internal file names (final audit of 25 Nov 2026, owner decision of 25 Nov 2026). The
+// reports stay named in the holds (admin Review list, REPORTS above) and in this file.
+export const OWNER_DECISION_TEXT = 'Owner decision of 24 November 2026, after an independent source check';
+const note = (_dataset: string) => `${OWNER_DECISION_TEXT}.`;
 export const decisionFor = (dataset: string): OwnerDecision => ({
   approver: 'Owner decision of 24 Nov 2026',
   publisher: 'Initial collections 2026-11-24 publication',
-  reference: `Owner decision of 24 Nov 2026 (docs/architecture/DECISIONS.md, "Publish the initial collections after checking"), after the independent source check (${REPORTS[dataset]})`,
+  reference: OWNER_DECISION_TEXT,
   note: note(dataset), checkedOn: CHECKED_ON, relaxRequired: DECISION_RELAXED_REQUIRED[dataset] ?? [], relaxItems: DECISION_RELAXED_ITEMS[dataset] ?? [],
 });
 const BY_CHECK = 'Independent source check 24 Nov 2026';
@@ -130,7 +133,7 @@ export async function applyObservatory(db: Db, dataset: string, verdicts: Verdic
     const fields = { ...p.fields, ...advisoryPatch(d, r) };
     if (Object.keys(fields).length || p.sources) {
       await applyCheckCorrections(db, d, id, { fields, sources: p.sources }, BY_CHECK,
-        `Corrections of the independent source check of 24 Nov 2026 (${REPORTS[dataset]}): ${[...p.applied, ...Object.keys(advisoryPatch(d, r)).map((k) => `${k} (advisory accepted by the owner)`)].join(', ')}.`);
+        `Corrections of the independent source check of 24 Nov 2026: ${[...p.applied, ...Object.keys(advisoryPatch(d, r)).map((k) => `${k} (advisory accepted by the owner)`)].join(', ')}.`);
       out.corrected++;
       r = (await loadRecord(db, d, id))!;
     }
@@ -190,7 +193,7 @@ export interface GovOutcome { indicators: { approved: string[]; reworded: string
 
 export async function applyGovernance(db: Db, indicatorVerdicts: Verdict[], observationVerdicts: Verdict[], log: (s: string) => void = () => {}): Promise<GovOutcome> {
   const out: GovOutcome = { indicators: { approved: [], reworded: [], already: 0 }, observations: { published: [], held: [], blocked: [], already: 0 } };
-  const dec = { name: 'Owner decision of 24 Nov 2026', reference: `Owner decision of 24 Nov 2026 (docs/architecture/DECISIONS.md, "Publish the initial collections after checking"), after the independent check of the definitions (${REPORTS['governance-implementation']})` };
+  const dec = { name: 'Owner decision of 24 Nov 2026', reference: OWNER_DECISION_TEXT };
   for (const v of indicatorVerdicts) {
     if (!['approve', 'approve_with_fixes'].includes(v.verdict)) throw new Error(`${v.id}: unknown verdict ${v.verdict}`);
     const cur = (await db.query<any>(`SELECT * FROM gov_indicators WHERE id = $1`, [v.id])).rows[0];
@@ -222,7 +225,7 @@ export async function applyGovernance(db: Db, indicatorVerdicts: Verdict[], obse
       { name: BY_CHECK, staffId: '', role: 'independent check' });
     if (Object.keys(v.fixes ?? {}).length) out.indicators.reworded.push(String(v.id));
     await approveIndicatorByOwnerDecision(db, String(v.id), { ...dec, version: r.indicator.version,
-      note: `Owner decision 24 Nov 2026: approved after independent check (${REPORTS['governance-implementation']}); not a researcher's individual approval.` });
+      note: `${OWNER_DECISION_TEXT}; not a researcher's individual approval.` });
     out.indicators.approved.push(String(v.id));
   }
   for (const v of observationVerdicts) {
@@ -255,8 +258,8 @@ export async function applyGovernance(db: Db, indicatorVerdicts: Verdict[], obse
     // A replaced address no longer has the title of our own record page; the checker gives none, so none is shown.
     if ('source_url' in patch && !('source_title' in patch)) patch.source_title = null;
     try {
-      if (Object.keys(patch).length) await correctObservation(db, id, patch, BY_CHECK, `independent source check of 24 Nov 2026 (${REPORTS['governance-implementation']})`);
-      await confirmObservationByOwnerDecision(db, id, { ...dec, note: `Owner decision 24 Nov 2026: published after independent source check (${REPORTS['governance-implementation']}).` });
+      if (Object.keys(patch).length) await correctObservation(db, id, patch, BY_CHECK, 'independent source check of 24 Nov 2026');
+      await confirmObservationByOwnerDecision(db, id, { ...dec, note: note('governance-implementation') });
       out.observations.published.push(id);
     } catch (e) {
       out.observations.blocked.push({ id, error: (e as Error).message });

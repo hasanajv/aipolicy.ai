@@ -122,7 +122,7 @@
       ],
       [
         "ask",
-        "Ask (in build)"
+        "Ask aipolicy (in build)"
       ],
       [
         "methodology",
@@ -182,7 +182,7 @@
       ],
       [
         "ask",
-        "Ask (in build)"
+        "Ask aipolicy (in build)"
       ],
       [
         "implementation",
@@ -798,7 +798,8 @@
     "pick": "Choose at least one country, region or sector."
   },
   "ask": {
-    "title": "Ask Intelligence Hub",
+    "title": "Ask aipolicy: research assistant",
+    "pageTitle": "Ask aipolicy: research assistant (in build) — aipolicy Intelligence Hub",
     "badge": "In build",
     "lede": "A research assistant, in build, designed to answer questions from the published records and the official documents behind them, with a citation for every factual statement.",
     "notice": "This assistant is in build. It is not part of any subscription. Check every answer against the sources it cites.",
@@ -948,7 +949,7 @@
     "aiParas": [
       "AI is used to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. Program code, not the model, then checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed.",
       "Summaries are labelled as AI-assisted wherever they appear, with whether an editor reviewed them. A summary is not the legal text. English titles of foreign-language documents may be machine translations and are marked; the original-language text is authoritative.",
-      "\"Ask aipolicy\" and real-time alerts are in build and are not offered as a service."
+      "Ask aipolicy: research assistant (in build) and real-time alerts (in build) are not offered as a service."
     ],
     "indicatorsText": "The dashboard and the comparison pages use the country-level indicators and groupings below. They are folded here to keep the page readable.",
     "indicatorsOpen": "Country-level indicators"
@@ -1024,7 +1025,7 @@
     "emptyTitle": "No verified records yet.",
     "emptyText": "The database holds no published records at the moment: records are still being checked against their primary sources. The figures below are therefore zero, not estimates.",
     "inBuildTitle": "In build.",
-    "inBuild": "Real-time alerts and the \"Ask aipolicy\" research assistant are in build. They are not available as a service and are not part of any subscription."
+    "inBuild": "Real-time alerts and Ask aipolicy: research assistant are in build. They are not available as a service and are not part of any subscription."
   },
   "explorer": {
     "tabsLabel": "Record kinds",

@@ -26,7 +26,8 @@ export function WeeklyArchive() {
   if (state === 'failed') return <p class="wk-muted" role="alert">{W.archiveFailed}</p>;
   if (state === 'loading') return <p class="wk-muted" aria-busy="true">{W.loading}</p>;
   if (!items.length) return <div class="wk-empty"><p class="wk-empty__title">{W.archiveEmpty}</p><p class="wk-muted">{W.archiveEmptyNote}</p></div>;
-  return (
+  return (<>
+    {items.some((e) => e.cadence === 'weekly') && <p class="wk-muted" data-weekly-note>{brandify(W.archiveWeeklyNote)}</p>}
     <ol class="wk-archive">
       {items.map((e) => (
         <li class="wk-archive__item">
@@ -38,7 +39,7 @@ export function WeeklyArchive() {
         </li>
       ))}
     </ol>
-  );
+  </>);
 }
 
 // ---------------------------------------------------------------- one edition

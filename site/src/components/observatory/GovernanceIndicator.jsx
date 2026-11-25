@@ -8,7 +8,9 @@ const I = T.indicator, C = T.common, F = T.codebook.fields;
 export default function GovernanceIndicator({ id: given, initial } = {}) {
   const id = pageParam(given, 'id');
   const { data, error } = useApi(id ? `/v1/governance-implementation/indicators/${encodeURIComponent(id)}` : null, initial);
-  if (!id || error) return <p>{C.offline}</p>;
+  // No id, or the indicator is not public (404): a calm message with the codebook; a network error keeps the retry message.
+  if (!id || [400, 404, 410].includes(error)) return <p class="hb-empty" data-empty data-not-found>{C.missingIndicator} <a href="/governance-implementation/codebook/">{C.codebookLink} →</a></p>;
+  if (error) return <p role="alert">{C.offline}</p>;
   if (!data) return <p aria-busy="true">…</p>;
   const i = data.indicator;
   if (typeof document !== 'undefined') document.title = `${i.name} — ${C.titleSuffix}`;

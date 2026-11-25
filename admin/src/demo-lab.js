@@ -438,7 +438,7 @@ export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, e
       if (seg[3] === 'preview') { e.preview_key = method === 'DELETE' ? null : Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 14); log(method === 'DELETE' ? 'switched off a preview link' : 'created a preview link for an experiment', e.title); }
       return ok({ previewUrl: e.preview_key ? `preview.html?k=${e.preview_key}` : null, publicUrl: `${site}/experiments/?s=${e.slug}`, protocolUrl: e.prereg_hash ? `${site}/experiments/protocol/?s=${e.slug}` : null,
         resultsUrl: e.results_public ? `${site}/experiments/results/?s=${e.slug}` : null,
-        links: [['email', 'Study invitation e-mail'], ['newsletter', 'Weekly Newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']].map(([s, l]) => ({ source: s, label: l, url: `${site}/experiments/?s=${e.slug}&src=${s}` })) });
+        links: [['email', 'Study invitation e-mail'], ['newsletter', 'Monthly newsletter'], ['app', 'aipolicy app'], ['social', 'Social media'], ['partner', 'Partner organisation'], ['press', 'Press and media'], ['qr', 'Printed QR code']].map(([s, l]) => ({ source: s, label: l, url: `${site}/experiments/?s=${e.slug}&src=${s}` })) });
     }
     case 'publish-results':
       if (e.status !== 'closed') return bad(409, 'wrong_status');

@@ -8,6 +8,7 @@
     "panelsLabel": "The databases of the Intelligence Hub",
     "observatoriesLabel": "Further databases",
     "open": "Open the database",
+    "cardNote": "It is not a complete list.",
     "switchTo": "Other database:",
     "figuresLabel": "Key figures, read from the database when this page opened",
     "figuresLoading": "Reading the figures…",
@@ -19,7 +20,6 @@
       "name": "Global AI Law & Standards Database",
       "short": "AI Law & Standards",
       "text": "AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text.",
-      "foot": "A living database, updated monthly, built to cover 110+ jurisdictions in scope.",
       "figures": {
         "jurisdictions": "Jurisdictions with published records",
         "records": "Instruments recorded",
@@ -35,7 +35,6 @@
       "name": "Global Algorithm Register",
       "short": "Algorithm Register",
       "text": "Algorithmic and AI systems that public bodies have declared in official registers and inventories. Each entry is shown as published, in its original language, with a link to the official source.",
-      "foot": "It shows what public bodies declare, not everything they use.",
       "figures": {
         "systems": "Systems declared",
         "countries": "Countries",
@@ -47,19 +46,25 @@
     },
     "living": {
       "title": "A living database",
-      "text": "The Intelligence Hub is a living database. It is updated periodically: both databases are built to refresh on the first day of every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.",
+      "text": "The Intelligence Hub is a living database. It is updated periodically: each of its six databases is built to be updated every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.",
       "asOf": "Data as of",
       "next": "Next update",
       "cadenceLabel": "Update schedule",
-      "cadence": "First day of every month",
+      "cadence": "Every month",
       "notScheduled": "Not scheduled yet",
       "unknown": "Not available",
-      "lawRow": "AI Law & Standards",
-      "registerRow": "Algorithm Register",
+      "rows": {
+        "law-and-standards": "AI Law & Standards",
+        "enforcement": "Enforcement & Litigation",
+        "algorithm-register": "Algorithm Register",
+        "impact-assessments": "Impact Assessments",
+        "standards-implementation": "Standards Implementation",
+        "governance-implementation": "Governance Implementation"
+      },
       "tableCaption": "Date of the data and next update, per database",
       "database": "Database"
     },
-    "devNote": "The Intelligence Hub is a living database, updated every month. Coverage in both databases is still being built and is uneven between countries."
+    "devNote": "The Intelligence Hub is a living database, updated every month. Coverage in its databases is still being built and is uneven between countries."
   },
   "lawDashboard": {
     "title": "Global AI Law & Standards Database",

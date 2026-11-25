@@ -105,9 +105,12 @@ describe('GET /v1/datasets', () => {
     const hub = siteJson('hub/ui-register.json').entrance;
     expect(by['law-and-standards'].name).toBe(hub.law.name);
     expect(by['law-and-standards'].description).toBe(hub.law.text);
-    expect(by['law-and-standards'].coverage).toBe(hub.law.foot);
+    // the scope sentence is on the database's own page; its Hub card carries the shared note (owner approval of 25 Nov 2026)
+    expect(siteJson('hub/ui.json').landing.lede).toContain(by['law-and-standards'].coverage);
+    expect(hub.cardNote).toBe('It is not a complete list.');
     expect(by['algorithm-register'].name).toBe(hub.register.name);
     expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
+    expect(by['algorithm-register'].update.policy).toBe(hub.living.text);   // migration 263
     const services = siteJson('services.json');
     expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
     // migrations 110, 125, 130, 136 and 141: the six observatories carry their approved page texts verbatim

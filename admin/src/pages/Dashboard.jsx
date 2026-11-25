@@ -58,7 +58,7 @@ export default function Dashboard({ me }) {
         {a && <Arm n="" name="Advisory" href="#/engagements" link="Engagements">
           <Stats items={[[a.pipeline, 'in the pipeline'], [a.active, 'in progress'], [a.due_soon, 'due in 14 days']]} />
         </Arm>}
-        {nl && <Arm n="" name="Weekly Newsletter" href="#/newsletter" link="Subscribers">
+        {nl && <Arm n="" name="aipolicy Monthly" href="#/newsletter" link="Subscribers">
           <Stats items={[[nl.confirmed, 'confirmed subscribers'], [`+${nl.new30}`, 'new in 30 days'], [nl.pending, 'waiting to confirm']]} />
         </Arm>}
         {data.activity && <section class="card">

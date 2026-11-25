@@ -1,4 +1,4 @@
-// Research tools: report builder (/reports, printable + Word), Ask Intelligence Hub (in build) and the methodology page.
+// Research tools: report builder (/reports, printable + Word), Ask aipolicy: research assistant (in build) and the methodology page.
 import { useState } from 'preact/hooks';
 import { T, useApi, useMeta, post, apiUrl, fmtDate, recordHref, countryHref, fill, apiEnabled } from './lib.js';
 import { State, Ext, VerifyBadge, ImplBadge, StatusBadge } from './ui.jsx';

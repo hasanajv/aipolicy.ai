@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Who we are",
     "title": "We follow AI bias from the first report to the final rule.",
-    "intro": "aipolicy is a Swiss-based research project in Bern, working for one thing: fair AI, for all."
+    "intro": "aipolicy is a global platform for AI governance, alignment and research, based in Bern, Switzerland, working for one thing: fair AI, for all."
   },
   "angles": [
     {
@@ -42,25 +42,25 @@
     {
       "kicker": "Individuals impacted",
       "title": "People affected by AI bias",
-      "desc": "Free, confidential advice and a verified place to report unequal treatment from any AI system.",
-      "detail": "Anyone who believes an algorithm treated them unfairly — in hiring, credit, healthcare, housing, policing or elsewhere — can submit a report to the aipolicy Registry anonymously, with no account or email required. Reporters who opt in can also be confidentially connected to legal aid, advocacy groups or academic researchers relevant to their case, entirely free of charge."
+      "desc": "A free, confidential place to report unequal treatment by any AI system is in development, with verification and free advice planned.",
+      "detail": "Anyone who believes an algorithm treated them unfairly — in hiring, credit, healthcare, housing, policing or elsewhere — will be able to submit a report to the aipolicy Registry anonymously, with no account or email required, once it is live. Reporters who opt in are planned to be confidentially connected to legal aid, advocacy groups or academic researchers relevant to their case, entirely free of charge."
     },
     {
       "kicker": "Private sector",
       "title": "Frontier AI labs & enterprise",
-      "desc": "Bias audits and regulatory readiness for companies building and deploying high-stakes models.",
-      "detail": "aipolicy Advisory runs independent bias and fairness audits, regulatory conformity assessments (EU AI Act, Swiss nDSG and beyond) and ongoing monitoring for companies deploying high-stakes AI systems — producing signed reports that hold up to regulators, courts and public scrutiny, without ever taking equity or ongoing commercial stakes in the vendors we assess."
+      "desc": "Bias audits and regulatory readiness for companies building and deploying high-stakes models (in development).",
+      "detail": "aipolicy Advisory is being built to run independent bias and fairness audits, regulatory conformity assessments (EU AI Act, Swiss nDSG and beyond) and ongoing monitoring for companies deploying high-stakes AI systems — designed to produce signed reports that hold up to regulators, courts and public scrutiny, without ever taking equity or ongoing commercial stakes in the vendors it assesses."
     },
     {
       "kicker": "Public sector",
       "title": "Regulators, courts & institutions",
-      "desc": "Expert review and methodology for institutions overseeing algorithmic systems.",
-      "detail": "Regulators, courts and public agencies rely on aipolicy for independent technical expertise: expert-witness support, regulatory intelligence via the Intelligence Hub, and audit methodologies designed from the outset to be defensible in formal proceedings."
+      "desc": "Expert review and methodology for institutions overseeing algorithmic systems (planned).",
+      "detail": "aipolicy is being built to give regulators, courts and public agencies independent technical expertise: expert-witness support (planned), regulatory intelligence via the Intelligence Hub, and audit methodologies designed from the outset to be defensible in formal proceedings."
     },
     {
       "kicker": "Academia",
       "title": "European universities & academics",
-      "desc": "Joint research programmes and shared infrastructure with academic partners.",
+      "desc": "Joint research programmes and shared infrastructure with academic partners (planned).",
       "detail": "aipolicy Research is being built to partner with European universities on studies submitted for peer review, to share registry data (anonymised) for academic analysis, and to co-host workshops and roundtables — extending, rather than duplicating, the existing academic literature on algorithmic bias."
     }
   ],
@@ -73,12 +73,12 @@
     {
       "num": "02",
       "title": "Methodological rigour",
-      "desc": "Every audit follows a documented, reproducible methodology — defensible to regulators, courts and peer review."
+      "desc": "Every audit is built to follow a documented, reproducible methodology — designed to be defensible to regulators, courts and peer review."
     },
     {
       "num": "03",
       "title": "Anonymity by design",
-      "desc": "The registry never logs reporter metadata. Sources are protected even from us."
+      "desc": "The registry, in development, is built never to log reporter metadata, so that sources are protected even from us."
     },
     {
       "num": "04",
@@ -93,7 +93,7 @@
     {
       "num": "06",
       "title": "Open methodology",
-      "desc": "Audit protocols, taxonomies and tooling are published openly — scrutinised, replicated and improved."
+      "desc": "Audit protocols, taxonomies and tooling are to be published openly, so that they can be scrutinised, replicated and improved."
     }
   ],
   "photos": {

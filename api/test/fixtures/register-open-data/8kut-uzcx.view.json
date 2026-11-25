@@ -1,0 +1,43 @@
+{
+ "_note": "Trimmed copy of the dataset description (/api/views/<id>.json) as served on 25 Nov 2026: only the fields the adapter reads.",
+ "id": "8kut-uzcx",
+ "name": "Executive Branch Artificial Intelligence System Inventory",
+ "rowsUpdatedAt": 1765204998,
+ "columns": [
+  {
+   "name": "System Name",
+   "fieldName": "system_name",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Vendor",
+   "fieldName": "vendor",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Agency",
+   "fieldName": "agency",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Primary Purpose",
+   "fieldName": "primary_purpose",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Decision Making",
+   "fieldName": "decision_making",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Impact Assessed",
+   "fieldName": "impact_assessed",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Inventory Date",
+   "fieldName": "inventory_date",
+   "dataTypeName": "calendar_date"
+  }
+ ]
+}

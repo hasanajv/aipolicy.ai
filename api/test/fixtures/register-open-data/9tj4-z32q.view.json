@@ -1,0 +1,138 @@
+{
+ "_note": "Trimmed copy of the dataset description (/api/views/<id>.json) as served on 25 Nov 2026: only the fields the adapter reads.",
+ "id": "9tj4-z32q",
+ "name": "San Francisco AI Use Inventory (Chapter 22J)",
+ "rowsUpdatedAt": 1786051611,
+ "columns": [
+  {
+   "name": "id",
+   "fieldName": "id",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "department",
+   "fieldName": "department",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q1_tool_vendor_name",
+   "fieldName": "q1_tool_vendor_name",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q2_ purpose",
+   "fieldName": "q2_purpose",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q3_intended_use",
+   "fieldName": "q3_intended_use",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q4_context",
+   "fieldName": "q4_context",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q5_ training_data",
+   "fieldName": "q5_training_data",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q6_how_it_works",
+   "fieldName": "q6_how_it_works",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q7_output_data",
+   "fieldName": "q7_output_data",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q8_optimization_accuracy",
+   "fieldName": "q8_optimization_accuracy",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q9_ optimal_conditions",
+   "fieldName": "q9_optimal_conditions",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q10_ performance_decrease_conditions",
+   "fieldName": "q10_performance_decrease",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q11_bias_testing",
+   "fieldName": "q11_bias_testing",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q12 _reported_issues",
+   "fieldName": "q12_reported_issues",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q13_testing_conditions",
+   "fieldName": "q13_testing_conditions",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q14_incident_monitoring",
+   "fieldName": "q14_incident_monitoring",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q15_human_oversight",
+   "fieldName": "q15_human_oversight",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q16_data_reuse_for_training",
+   "fieldName": "q16_data_reuse_for_training",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q17_users",
+   "fieldName": "q17_users",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q18_public_or_worker_impact",
+   "fieldName": "q18_public_or_worker_impact",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q19_accessibility",
+   "fieldName": "q19_accessibility",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q20_job_impact",
+   "fieldName": "q20_job_impact",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q21_why_the_city_needs_it",
+   "fieldName": "q21_why_the_city_needs_it",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "q22_risks_and_mitigations",
+   "fieldName": "q22_risks_and_mitigations",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "data_as_of",
+   "fieldName": "data_as_of",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "data_loaded_at",
+   "fieldName": "data_loaded_at",
+   "dataTypeName": "text"
+  }
+ ]
+}

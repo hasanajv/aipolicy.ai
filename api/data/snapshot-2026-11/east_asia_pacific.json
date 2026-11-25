@@ -94,12 +94,6 @@
      "date": "2025"
     },
     {
-     "url": "https://www.nippon.com/en/news/yjj2025122300289",
-     "title": "Japan Govt Adopts 1st Basic Plan on AI",
-     "publisher": "Nippon.com / Jiji Press",
-     "date": "2025-12-23"
-    },
-    {
      "url": "https://www.meti.go.jp/english/press/2026/pdf/0409_002a.pdf",
      "title": "AI Guidelines for Business Ver. 1.2 (English)",
      "publisher": "METI / MIC",
@@ -2250,7 +2244,7 @@
    ],
    "summary": "Statutory national AI plan under the AI Promotion Act, setting government-wide measures on AI adoption, development capacity, trustworthy AI governance (including strengthening the AI Safety Institute) and international leadership.",
    "official_url": "https://www8.cao.go.jp/cstp/ai/ai_plan/aiplan_eng_20260714.pdf",
-   "secondary_url": "https://www.nippon.com/en/news/yjj2025122300289",
+   "secondary_url": "",
    "notes": "[V:search]"
   },
   {

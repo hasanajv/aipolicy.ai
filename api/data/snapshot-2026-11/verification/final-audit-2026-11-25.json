@@ -1,0 +1,10 @@
+{
+ "audit": "Final data and link audit of 25 November 2026 (FINAL-DATA-LINK-AUDIT-2026-11-25), items approved by the owner on 25 November 2026. Read by hub:publish-snapshot (src/intel/snapshot-publish.ts) so that a fresh import gives the same state as scripts/final-audit-fixes-2026-11-25.mts gives an existing database.",
+ "merges": [
+  {
+   "drop": "2026-11/instrument/CN//global-ai-governance-action-plan",
+   "keep": "2026-11/international/china_global_ai_governance_action_plan",
+   "reason": "Final audit 25 Nov 2026, owner decision of 25 Nov 2026: the same instrument was published twice. The national record \"Global AI Governance Action Plan\" (China) and the international record \"China's Global AI Governance Initiative (2023), Shanghai Declaration (2024) and Global AI Governance Action Plan (2025)\" both describe the action plan of 26 July 2025 and cite the same official page (fmprc.gov.cn). The international record, which covers the plan with its sources, is kept; the national record points to it."
+  }
+ ]
+}

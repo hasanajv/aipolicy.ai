@@ -10,7 +10,7 @@
 // Observatory and the AI Accountability & Remedy Observatory belong to the AI Bias arm (/registry/, BiasDatabases.jsx),
 // which reuses the observatory panel exported here. Website and app show the same entrance.
 import { useApi, num } from './lib.js';
-import { U, ROOT, AR, useAr, longDate } from './register/lib.jsx';
+import { U, ROOT, AR, useAr } from './register/lib.jsx';
 import Motif from './Motif.jsx';   // one decorative motif per database, by panel id (owner's request of 24 Nov 2026)
 import DB from '../../content/arms/databases.json';   // which database is shown where (owner, 24 Nov 2026)
 import CV from '../../content/hub/coverage.json';   // the one link to the public coverage view (owner decision 18 Nov 2026, item 9)
@@ -37,7 +37,7 @@ function Panel({ id, t, href, figures, state, motif = id, level = 'h2' }) {
       <Motif kind={motif} />
       <H class="he-name" id={`he-${id}-name`}><a class="he-link" href={href} aria-describedby={`he-${id}-text`}>{t.name}</a></H>
       <p class="he-text" id={`he-${id}-text`}>{t.text}</p>
-      <p class="he-foot">{t.foot}</p>
+      <p class="he-foot">{E.cardNote}</p>
       <dl class="he-figs" data-figures={state} aria-label={E.figuresLabel}>
         {figures.map(([label, value]) => (
           <div class="he-fig"><dt class="he-fig__l">{label}</dt><dd class="he-fig__n" data-value={value ?? ''}>{value != null ? num(value) : <span class="he-fig__dash" aria-hidden="true">–</span>}</dd></div>
@@ -50,16 +50,16 @@ function Panel({ id, t, href, figures, state, motif = id, level = 'h2' }) {
 }
 const stateOf = (s) => (s.data ? 'ok' : s.error === 'offline' ? 'offline' : s.error ? 'error' : 'loading');
 
-/** The record observatories: name, explorer lede, the devNote's last sentence; "Records published" and "Countries"
+/** The record observatories: name, explorer lede, the shared card note (E.cardNote); "Records published" and "Countries"
  *  (owner's instruction of 18 Nov 2026, evening; Changelog v1.13.3–v1.13.7). Figures from each one's /meta, published
  *  records only, so 0 until a person publishes one. Each panel's motif is its own (Motif.jsx, kind = the panel id). */
-const recordPanel = (T, s) => ({ t: { tag: T.panel.tag, kicker: T.panel.kicker, name: T.common.name, text: T.explorer.lede, foot: T.common.devNote.split('. ').pop() },
+const recordPanel = (T, s) => ({ t: { tag: T.panel.tag, kicker: T.panel.kicker, name: T.common.name, text: T.explorer.lede },
   figures: [[T.panel.figures.records, s.data?.records?.records], [T.panel.figures.countries, s.data?.records?.countries]] });
 /** The AI Governance Implementation Observatory (migration 146) is an indicator framework, not a list of records: its
  *  figures are "Indicators approved" and "Jurisdictions with confirmed values" (counts of approved codebook entries and
- *  of jurisdictions with at least one value a person has confirmed — never a score), and the panel's foot is the last
- *  sentence of its standing note ("It is not a ranking, and it has no overall score or index."). */
-const governancePanel = (T, s) => ({ t: { tag: T.panel.tag, kicker: T.panel.kicker, name: T.common.name, text: T.home.lede, foot: T.common.standingNote.split('. ').pop() },
+ *  of jurisdictions with at least one value a person has confirmed — never a score); its foot is the shared card note, as
+ *  on every card (owner approval of 25 Nov 2026; "not a ranking" stays in the standing note on its own pages). */
+const governancePanel = (T, s) => ({ t: { tag: T.panel.tag, kicker: T.panel.kicker, name: T.common.name, text: T.home.lede },
   figures: [[T.panel.figures.indicators, s.data?.counts?.indicators_approved], [T.panel.figures.jurisdictions, s.data?.counts?.jurisdictions_with_confirmed_values]] });
 const OBS = { enforcement: { T: ENF }, procurement: { T: PROC }, 'impact-assessments': { T: IAR }, evaluations: { T: EVO }, 'standards-implementation': { T: STD },
   accountability: { T: ACC }, 'governance-implementation': { T: GOV, shape: governancePanel } };
@@ -70,8 +70,8 @@ export function ObservatoryPanel({ id, level = 'h2' }) {
   return <Panel id={id} t={t} href={`/${id}/`} state={stateOf(s)} figures={figures} level={level} />;
 }
 
-/** The Hub's two original databases, each with its own figures (read once by the entrance, which also needs them for
- *  the living-database table). */
+/** The Hub's two original databases, each with its own figures (read once by the entrance). The living-database table
+ *  reads every Hub database's date of the data and next update from GET /v1/datasets (owner approval of 25 Nov 2026). */
 function LawPanel({ level, law }) {
   const I = law.data?.indicators, F = E.law.figures;
   return <Panel id="law" t={E.law} href={`${ROOT}/law-and-standards/`} state={stateOf(law)} level={level}
@@ -89,8 +89,11 @@ const HubPanel = ({ dataset, level, law, reg }) => (dataset === 'law-and-standar
 export const ResearchAssistantLink = ({ class: cls }) => <p class={cls} data-research-assistant-link><a href={DB.researchAssistant.href}>{brandify(DB.researchAssistant.label)}</a> {DB.researchAssistant.inBuild}</p>;
 
 export default function HubEntrance({ app = false }) {
-  const law = useApi('/stats'), lawDash = useApi('/dashboard'), reg = useAr('/dashboard');
-  const sch = lawDash.data?.schedule;
+  const law = useApi('/stats'), reg = useAr('/dashboard'), ds = useObs('/v1/datasets');
+  // The living-database table: the six Hub databases in the order of the entrance (content/arms/databases.json), each
+  // with its date of the data and its next update as GET /v1/datasets publishes them (next_update null: not scheduled).
+  const byId = Object.fromEntries((ds.data?.items ?? []).map((d) => [d.id, d]));
+  const rows = DB.hub.groups.flatMap((g) => g.items);
   return (
     <div class={app ? 'he he--app' : 'he'}>
       {DB.hub.groups.map((g) => (
@@ -112,12 +115,10 @@ export default function HubEntrance({ app = false }) {
             <caption class="visually-hidden">{V.tableCaption}</caption>
             <thead><tr><th scope="col">{V.database}</th><th scope="col">{V.asOf}</th><th scope="col">{V.next}</th></tr></thead>
             <tbody>
-              <tr data-db="law"><th scope="row"><a href={`${ROOT}/law-and-standards/`}>{V.lawRow}</a></th>
-                <td data-as-of>{law.data?.generated_at ? day(law.data.generated_at) : law.loading ? '…' : V.unknown}</td>
-                <td data-next>{sch?.enabled && sch.next_run_at ? day(sch.next_run_at) : lawDash.loading ? '…' : sch ? V.notScheduled : V.unknown}</td></tr>
-              <tr data-db="register"><th scope="row"><a href={`${AR}/`}>{V.registerRow}</a></th>
-                <td data-as-of>{reg.data?.data_as_of ? longDate(reg.data.data_as_of) : reg.loading ? '…' : V.unknown}</td>
-                <td data-next>{reg.data?.next_update ? longDate(reg.data.next_update) : reg.loading ? '…' : reg.data ? V.notScheduled : V.unknown}</td></tr>
+              {rows.map((x) => { const d = byId[x.dataset]; return (
+              <tr data-db={x.dataset}><th scope="row"><a href={x.href}>{V.rows[x.dataset] ?? d?.short_name ?? x.dataset}</a></th>
+                <td data-as-of>{d?.data_as_of ? day(d.data_as_of) : ds.loading ? '…' : V.unknown}</td>
+                <td data-next>{d?.update?.next_update ? day(d.update.next_update) : ds.loading ? '…' : d ? V.notScheduled : V.unknown}</td></tr>); })}
             </tbody>
           </table>
           <p class="he-living__cad"><span>{V.cadenceLabel}</span> {V.cadence}</p>

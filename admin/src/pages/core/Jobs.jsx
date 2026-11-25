@@ -10,7 +10,7 @@ export const RUN_STATUS = {
 };
 const SOURCE = { code: 'Set in the code', setting: 'A setting', queue: 'Queued by other jobs', manual: 'Started by hand' };
 const KIND = { worker: 'Scheduled job', queue: 'Queue job type', manual: 'Started by hand' };
-const TABLE = { job_runs: 'Worker run', intel_jobs: 'Queue job', intel_verification_runs: 'Verification run', algo_runs: 'Register refresh', im_runs: 'Incident Map check', newsletter_editions: 'Weekly edition', experiment_ai_runs: 'Benchmark run' };
+const TABLE = { job_runs: 'Worker run', intel_jobs: 'Queue job', intel_verification_runs: 'Verification run', algo_runs: 'Register refresh', im_runs: 'Incident Map check', newsletter_editions: 'Newsletter edition', experiment_ai_runs: 'Benchmark run' };
 const n = (x) => (x == null ? '—' : Number(x).toLocaleString('en-GB'));
 const usd = (x) => (x ? `$${Number(x).toFixed(Number(x) < 1 ? 4 : 2)}` : '$0');
 const dur = (s) => (s == null ? '—' : s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`);

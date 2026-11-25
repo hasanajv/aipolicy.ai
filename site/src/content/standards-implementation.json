@@ -20,6 +20,8 @@
     "noTextNote": "The text of the standard is not reproduced here. Only its reference, version, title and publishing body are shown.",
     "recognitionNote": "Shown with the official reference. What follows from it in law is decided by the law and the courts.",
     "offline": "The tracker could not be loaded. Please try again later.",
+    "missing": "No record was requested, or it is no longer public. Choose a record from the list.",
+    "toList": "All records",
     "empty": "No record has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {

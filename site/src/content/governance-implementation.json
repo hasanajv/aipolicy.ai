@@ -16,6 +16,9 @@
     "devNote": "A living database: it is updated every month, and new values are added only for indicators a researcher has approved, and only after they have been checked against their sources. Jurisdictions in scope are not all covered.",
     "codebookLink": "The indicator codebook",
     "offline": "The observatory could not be loaded. Please try again later.",
+    "missingIndicator": "No indicator was requested, or it is no longer public. Choose an indicator from the codebook.",
+    "missingJurisdiction": "No jurisdiction was requested, or it has no public values. Choose a jurisdiction from the list.",
+    "toList": "All jurisdictions",
     "draftIndicator": "Draft — awaiting a researcher's approval",
     "approvedIndicator": "Approved by a researcher",
     "missingNote": "A missing value is shown as its state — not collected, not applicable, or no evidence found — never as 0 or \"no\"."

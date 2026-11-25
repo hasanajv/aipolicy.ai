@@ -1,0 +1,45 @@
+{
+ "_note": "Trimmed copy of the dataset description (/api/views/<id>.json) as served on 25 Nov 2026: only the fields the adapter reads.",
+ "id": "fgvt-qr4i",
+ "name": "NYS AI Systems Inventory: Beginning September 2025",
+ "rowsUpdatedAt": 1767136282,
+ "columns": [
+  {
+   "name": "State Entity/Agency Name",
+   "fieldName": "state_entity_agency_name",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "AI System Manufacturer Name",
+   "fieldName": "ai_system_manufacturer_name",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "AI System Product Name",
+   "fieldName": "ai_system_product_name",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Primary AI System Capability",
+   "fieldName": "primary_ai_system_capability",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "AI System Capability (if State Entity selected Other)",
+   "fieldName": "ai_system_capability_if_state_entity_selected_other",
+   "dataTypeName": "text"
+  },
+  {
+   "name": "Purpose and Uses of the AI System within the State Entity",
+   "fieldName": "purpose_and_uses_of_the_ai_system_within_the_state_entity",
+   "dataTypeName": "text"
+  }
+ ],
+ "metadata": {
+  "custom_fields": {
+   "Dataset Summary": {
+    "Contact Information": "its.sm.caio.ai@its.ny.gov"
+   }
+  }
+ }
+}

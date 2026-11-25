@@ -14,6 +14,8 @@
     "notAFinding": "Not decided. An investigation or a complaint is not a finding of wrongdoing.",
     "settledNote": "Settled. A settlement is not a finding of wrongdoing.",
     "offline": "The tracker could not be loaded. Please try again later.",
+    "missing": "No record was requested, or it is no longer public. Choose a record from the list.",
+    "toList": "All records",
     "empty": "No action has been published yet. Records appear here once they have been checked against their official sources."
   },
   "explorer": {

@@ -5,7 +5,7 @@
 // panel on the AI Bias arm page (/registry/, owner's database placement of 24 Nov 2026; before: the Intelligence Hub's
 // entrance and the Explore menu, now removed) (migration 141). Wording in
 // content/accountability.json. Every page carries the standing note (not legal advice; a right in law is not evidence of
-// practice; the official body is the place to ask) in its header. Drawn with the Hub's classes (hub.css), with the
+// practice; the official body is the place to ask) once: in its header, or on a record page in the record itself. Drawn with the Hub's classes (hub.css), with the
 // breadcrumb "AI Bias / …", so it reads as one family with the Hub databases.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../content/accountability.json';
@@ -28,7 +28,8 @@ const trail = [{ name: DB.bias.crumb.label, href: DB.bias.crumb.href }, { name: 
         <p class="hb-eyebrow hb-crumb"><a href={DB.bias.crumb.href}>{DB.bias.crumb.label}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/accountability/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
         <h1 class="hb-title">{title}</h1>
         {lede && <p class="hb-lede is-open">{lede}</p>}
-        <p class="hb-devnote" style="margin-top:12px" role="note" data-standing-note>{C.standingNote}</p>
+        {/* A record page shows the standing note once, in the record itself (owner approval of 25 Nov 2026). */}
+        {section !== 'record' && <p class="hb-devnote" style="margin-top:12px" role="note" data-standing-note>{C.standingNote}</p>}
       </div>
     </header>
     <div class="hb-wrap hb-body">

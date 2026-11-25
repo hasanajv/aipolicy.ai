@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AppPromo from '../components/AppPromo.astro';
 import promo from '../content/app-promo.json';
 ---
-<BaseLayout title={`${promo.download} — aipolicy`} description={promo.body} noindex>
+<BaseLayout title={`${promo.iosUrl || promo.androidUrl ? promo.download : promo.comingSoon} — aipolicy`} description={promo.body} noindex>
   <div id="get-app" data-ios={promo.iosUrl} data-android={promo.androidUrl}></div>
   <AppPromo level={1} />
 </BaseLayout>

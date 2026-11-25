@@ -8,11 +8,13 @@
     "devNote": "A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.",
     "methodologyLink": "How the observatory is built",
     "standingNote": "This observatory describes mechanisms as their sources state them. It is not legal advice and does not say what anyone is entitled to or should do. A right in law is not evidence that it is available or effective in practice. For a specific situation, the official body named on the record is the place to ask.",
-    "lawNotPractice": "A right in law is not evidence that it is available or effective in practice. The legal basis and the practical availability are shown separately, each with its own source.",
+    "lawNotPractice": "The legal basis and the practical availability are shown separately, each with its own source.",
     "notStated": "Not stated by the sources",
     "notAssessed": "Practical availability not assessed",
     "officialBody": "Official body",
     "offline": "The observatory could not be loaded. Please try again later.",
+    "missing": "No record was requested, or it is no longer public. Choose a record from the list.",
+    "toList": "All records",
     "empty": "No mechanism has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {
