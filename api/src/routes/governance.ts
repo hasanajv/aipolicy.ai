@@ -77,8 +77,9 @@ export function governanceRoutes(deps: Deps) {
     if (!i) return c.json({ error: 'not_found' }, 404);
     const versions = (await db.query<any>(`SELECT version, saved_at, change_note FROM gov_indicator_versions WHERE indicator_id = $1 ORDER BY version DESC`, [id])).rows
       .map((v) => ({ version: v.version, saved_on: new Date(v.saved_at).toISOString().slice(0, 10), change_note: v.change_note }));
-    const decisions = (await db.query<any>(`SELECT version, decision, decided_at, methodology_ref FROM gov_indicator_approvals WHERE indicator_id = $1 ORDER BY decided_at DESC, id DESC`, [id])).rows
-      .map((d) => ({ version: d.version, decision: d.decision, decided_on: new Date(d.decided_at).toISOString().slice(0, 10), methodology_ref: d.methodology_ref, by: 'a researcher' }));
+    const decisions = (await db.query<any>(`SELECT version, decision, decided_at, methodology_ref, basis FROM gov_indicator_approvals WHERE indicator_id = $1 ORDER BY decided_at DESC, id DESC`, [id])).rows
+      // Who decided, truthfully (migration 257): a researcher's own decision, or the owner's decision of 24 Nov 2026 after an independent source check.
+      .map((d) => ({ version: d.version, decision: d.decision, decided_on: new Date(d.decided_at).toISOString().slice(0, 10), methodology_ref: d.methodology_ref, by: d.basis === 'owner_decision' ? 'the owner, by decision after an independent source check' : 'a researcher' }));
     const obs = i.status === 'approved' ? (await publicObservations(db, { indicator: id })).map((o) => publicObservation(o, i)) : [];
     return c.json({ indicator: publicIndicator(i), versions, decisions, observations: obs,
       note: i.status === 'approved' ? 'Values are shown per jurisdiction, listed by name. Jurisdictions without an observation are "not collected".' : 'This indicator is a draft awaiting a researcher\'s approval: no values are shown.' });
