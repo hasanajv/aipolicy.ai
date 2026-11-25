@@ -278,9 +278,10 @@ const appStoreId = isApp ? '' : iosAppId();
       }
     </script>
     <script>
-      // Website ↔ installed app. On the website, the download buttons open the installed app (or its store page);
-      // in the app, an aipolicy.ai link tapped elsewhere (e-mail, chat, Safari's banner) opens the same page here.
-      import { appPathFor, downloadTarget } from '../lib/app-links.js';
+      // Website ↔ installed app: in the app, an aipolicy.ai link tapped elsewhere (e-mail, chat) opens the same page here.
+      // On the website the download buttons always lead to /get-app/, which offers the downloadable app (25 Nov 2026: no
+      // store versions; the page reads the current version from GET /v1/app/latest).
+      import { appPathFor } from '../lib/app-links.js';
       const cap = (window as any).Capacitor;
       if (document.documentElement.classList.contains('is-app')) {
         const App = cap?.Plugins?.App;
@@ -328,9 +329,6 @@ const appStoreId = isApp ? '' : iosAppId();
           if (!sessionStorage.getItem(KEY)) { sessionStorage.setItem(KEY, '1'); setTimeout(check, 4000); }
           App?.addListener('resume', () => { if (due()) check(); });
         }
-      } else {
-        const target = downloadTarget(navigator.userAgent, 'ontouchend' in document);
-        if (target) document.querySelectorAll<HTMLAnchorElement>('a[href="/get-app/"]').forEach((a) => { a.href = target; });
       }
     </script>
     <Beacon />

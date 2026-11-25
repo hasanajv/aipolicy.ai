@@ -122,7 +122,7 @@ export async function applyProposal(outer: Db, proposalId: string, o: { actor: s
   const verification = o.automatic ? 'automatic' : 'human';
   const publish = o.publish !== false;
   // A proposal a monthly run brought in is published only once the owner has approved Law & Standards for that run.
-  if (publish) await monthlyGate(db, 'law-and-standards', p.created_at);
+  if (publish) await monthlyGate(db, 'law-and-standards', p.created_at, p.id);
   const fields = { ...p.fields, ...(o.edits ?? {}) };
   let targetId: string;
   if (p.target_type === 'institution' && p.action === 'update' && p.target_id) {

@@ -452,18 +452,32 @@ export const stepsOf = async (db: Db, id: number) => (await db.query<StepRow>(`S
 /** The plan as the admin shows it before a run (and the AI steps that would wait). */
 export const plan = () => STEPS.map((s, i) => ({ seq: i + 1, key: s.key, phase: s.phase, phase_label: PHASES[s.phase]!, dataset: s.dataset, label: s.label, kind: s.kind, ai: s.ai ?? null }));
 
+/** The databases an update can be started for on its own (the Bias Registry collects nothing). */
+export const RUN_DATASETS = ['law-and-standards', 'algorithm-register', 'incident-map', 'enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation'] as const;
+/** Steps that collect for every database at once: not run by an update started for some databases only. */
+const ALL_DATASET_COLLECTORS = new Set(['registry-collect', 'discovery']);
+/** The databases of a run (null: all of them). */
+export const scopeOf = (run: Pick<RunRow, 'options'> | null | undefined): string[] | null => (Array.isArray(run?.options?.datasets) ? run!.options.datasets as string[] : null);
+
 /**
  * Starts a monthly update: one open run at a time (unique index). A second start while one is open returns the open
  * run (`created: false`). The plan is written at once, so the admin shows every step from the first second.
+ * `datasets` (owner, 25 Nov 2026: "update these datasets whenever I want"): an update for these databases only — the
+ * other databases' steps and the steps that collect for every database are skipped with the reason; the shared,
+ * rule-based steps (reconciliations, change detection, duplicates, quality, coverage, snapshots, report) still run.
  */
-export async function startRun(db: Db, o: { by: string; byId?: string | null; startPaused?: boolean }): Promise<{ run: RunRow; created: boolean }> {
+export async function startRun(db: Db, o: { by: string; byId?: string | null; startPaused?: boolean; datasets?: string[] | null }): Promise<{ run: RunRow; created: boolean }> {
   const existing = await openRun(db);
   if (existing) return { run: existing, created: false };
+  const scope = o.datasets?.length ? [...new Set(o.datasets)].filter((d) => (RUN_DATASETS as readonly string[]).includes(d)) : null;
+  if (o.datasets?.length && !scope?.length) throw Object.assign(new Error('no database of this list can be updated'), { code: 'invalid' });
   const aiPaused = (await readAiControl(db, o.startPaused ?? true, true)).paused;
   const baseline = await takeBaseline(db);
+  const names = new Map((await db.query<{ id: string; name: string }>(`SELECT id, name FROM ds_datasets`)).rows.map((x) => [x.id, x.name]));
+  const scopeLabel = scope?.map((d) => names.get(d) ?? d).join(', ');
   const created = await db.transaction(async (tx) => {
-    const r = (await tx.query<{ id: number }>(`INSERT INTO mu_runs (requested_by, requested_by_id, ai_paused, baseline) VALUES ($1, $2, $3, $4::jsonb) ON CONFLICT DO NOTHING RETURNING id::int AS id`,
-      [o.by.slice(0, 200), o.byId ?? null, aiPaused, JSON.stringify(baseline)])).rows[0];
+    const r = (await tx.query<{ id: number }>(`INSERT INTO mu_runs (requested_by, requested_by_id, ai_paused, baseline, options) VALUES ($1, $2, $3, $4::jsonb, $5::jsonb) ON CONFLICT DO NOTHING RETURNING id::int AS id`,
+      [o.by.slice(0, 200), o.byId ?? null, aiPaused, JSON.stringify(baseline), JSON.stringify(scope ? { datasets: scope } : {})])).rows[0];
     if (!r) return null;
     let seq = 0;
     // A retired dataset (e.g. Procurement, migration 256) is not collected: its step is skipped, its code kept.
@@ -471,9 +485,11 @@ export async function startRun(db: Db, o: { by: string; byId?: string | null; st
     for (const s of STEPS) {
       seq++;
       const off = s.kind !== 'ai' && !!s.dataset && retired.has(s.dataset);
-      const status: StepStatus = s.kind === 'ai' ? (aiPaused ? 'waiting_for_ai' : 'skipped') : off ? 'skipped' : 'pending';
+      const outOfScope = !!scope && s.kind !== 'ai' && ((!!s.dataset && !scope.includes(s.dataset)) || ALL_DATASET_COLLECTORS.has(s.key));
+      const status: StepStatus = s.kind === 'ai' ? (aiPaused ? 'waiting_for_ai' : 'skipped') : off || outOfScope ? 'skipped' : 'pending';
       const result: StepResult | Record<string, never> = s.kind === 'ai' ? { summary: aiPaused ? 'Waiting for the AI switch (AI is paused).' : 'AI is on, but a monthly update never runs AI steps: start them from their own screens.', notes: [s.ai!] }
-        : off ? { summary: 'Skipped: this database is retired (removed from the public platform); nothing is collected.' } : {};
+        : off ? { summary: 'Skipped: this database is retired (removed from the public platform); nothing is collected.' }
+          : outOfScope ? { summary: `Not part of this update: it was started for ${scopeLabel} only.` } : {};
       await tx.query(`INSERT INTO mu_steps (run_id, key, seq, phase, phase_label, dataset, label, kind, status, result, finished_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb, CASE WHEN $9 = 'pending' THEN NULL ELSE now() END)`,
         [r.id, s.key, seq, s.phase, PHASES[s.phase], s.dataset, s.label, s.kind, status, JSON.stringify(result)]);
     }

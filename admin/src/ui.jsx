@@ -266,3 +266,42 @@ export async function copy(text) {
 
 /** The query part of the address (#/page?key=value), for filters and tabs that links can open directly. */
 export const hashQuery = () => new URLSearchParams(location.hash.split('?')[1] ?? '');
+
+// ---------------------------------------------------------------- shared pieces of the owner's screens (25 Nov 2026)
+/** A coloured label: tone ok | work | new | bad | off. */
+export const Pill = ({ tone = 'off', children, title }) => <span class={`pill pill--${tone}`} title={title}>{children}</span>;
+
+/** "in 1 day 4 hours" / "2 hours ago": the time to (or since) a moment, in plain words. */
+export function until(at, now = Date.now()) {
+  if (!at) return '—';
+  const ms = new Date(at).getTime() - now, past = ms < 0, m = Math.round(Math.abs(ms) / 60000);
+  const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  const txt = d ? `${d} day${d === 1 ? '' : 's'}${h ? ` ${h} hour${h === 1 ? '' : 's'}` : ''}` : h ? `${h} hour${h === 1 ? '' : 's'}${mm ? ` ${mm} min` : ''}` : `${mm} min`;
+  return past ? `${txt} ago` : `in ${txt}`;
+}
+/** A live countdown to `at` (updates every 30 seconds). */
+export function Countdown({ at }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 30_000); return () => clearInterval(t); }, []);
+  return <time dateTime={at} title={at ? fmtDateTime(at) : ''}>{until(at, now)}</time>;
+}
+
+/**
+ * A confirmation before an action that changes something (publishing, rejecting, sending, starting an update): what
+ * will happen, an optional reason field, Cancel and the action. Esc and Cancel close it; nothing happens until confirmed.
+ */
+export function Confirm({ open, title, children, confirmLabel = 'Confirm', danger, busy, onConfirm, onClose, reason, reasonLabel = 'Reason (kept with the record)', reasonMin = 0 }) {
+  const [text, setText] = useState('');
+  useEffect(() => { if (open) setText(''); }, [open]);
+  const short = reason && text.trim().length < reasonMin;
+  return <Dialog open={open} title={title} onClose={onClose}
+    footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant={danger ? 'danger' : 'primary'} loading={busy} disabled={short} onClick={() => onConfirm(text.trim())}>{confirmLabel}</Button></>}>
+    <div class="stack" style="gap:10px">{children}
+      {reason && <Field label={reasonLabel} hint={reasonMin ? `At least ${reasonMin} characters.` : undefined}><textarea class="input" rows={3} value={text} onInput={(e) => setText(e.currentTarget.value)} /></Field>}</div>
+  </Dialog>;
+}
+
+/** A filter row of chips (one choice), with counts. */
+export function Chips({ items, value, onChange, label }) {
+  return <div class="chips" role="group" aria-label={label}>{items.map((x) => <button type="button" class="chip" aria-pressed={value === x.id} onClick={() => onChange(x.id)}>{x.label}{x.count != null && <span class="chip__n">{x.count}</span>}</button>)}</div>;
+}

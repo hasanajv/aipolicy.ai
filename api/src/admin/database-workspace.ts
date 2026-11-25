@@ -96,7 +96,14 @@ async function monthly(db: Db, id: string) {
   }
   const due = last?.finished_at ? new Date(new Date(last.finished_at).getTime() + 30 * 864e5).toISOString() : null;
   const s = await monthlySettings(db);
-  return { gated, gate_on: await collectorsGated(db), open_run: open ? { id: open.id, status: open.status, link: `#/monthly-update/${open.id}` } : null, last_run: lastOut, due_after: due,
+  let progress = null;
+  if (open) {
+    const st = (await db.query<{ status: string; label: string; dataset: string | null }>(`SELECT status, label, dataset FROM mu_steps WHERE run_id = $1 ORDER BY seq`, [open.id])).rows;
+    const done = st.filter((x) => ['succeeded', 'failed', 'skipped', 'waiting_for_ai', 'timed_out', 'cancelled'].includes(x.status)).length;
+    progress = { done, total: st.length, current: st.filter((x) => ['running', 'queued', 'waiting'].includes(x.status)).map((x) => x.label.split(':')[0]).slice(0, 3) };
+  }
+  const can_run = !['bias-registry'].includes(id) && !(await db.query(`SELECT 1 FROM ds_datasets WHERE id = $1 AND status = 'retired'`, [id])).rows.length;
+  return { gated, gate_on: await collectorsGated(db), can_run, open_run: open ? { id: open.id, status: open.status, datasets: open.options?.datasets ?? null, covers: !open.options?.datasets || open.options.datasets.includes(id), requested_by: open.requested_by, requested_at: iso(open.requested_at), progress, link: `#/monthly-update/${open.id}` } : null, last_run: lastOut, due_after: due,
     schedule: { enabled: s.enabled, next_scheduled: iso(nextScheduled(new Date(), s)) },
     explain: gated
       ? 'New items a monthly update finds in this database can be published only after you approve this database for that update (Monthly updates tab).'
@@ -138,7 +145,9 @@ export function databaseWorkspaceAdmin(deps: Deps) {
     const d = defOf(c);
     if (!d) return c.json({ error: 'not_found' }, 404);
     const gated = (GATED_DATASETS as readonly string[]).includes(d.id);
-    const runs = (await db.query<any>(`SELECT id::int AS id, status, requested_by, requested_at, finished_at, report FROM mu_runs ORDER BY id DESC LIMIT 12`)).rows;
+    // the recent updates that concerned this database (all-database updates and updates started for it)
+    const runs = (await db.query<any>(`SELECT id::int AS id, status, requested_by, requested_at, finished_at, report, options FROM mu_runs
+      WHERE options->'datasets' IS NULL OR (options->'datasets') @> to_jsonb($1::text) ORDER BY id DESC LIMIT 12`, [d.id])).rows;
     const items = [];
     for (const r of runs) {
       const rep = (r.report?.datasets ?? []).find((x: any) => x.id === d.id) ?? null;
@@ -146,10 +155,12 @@ export function databaseWorkspaceAdmin(deps: Deps) {
       const waiting = gated && TERMINAL_RUN.includes(r.status) && !a?.decision?.decision?.startsWith('approved') ? (await runItems(db, r.id, d.id)).slice(0, 50) : [];
       items.push({ id: r.id, status: r.status, requested_by: r.requested_by, requested_at: iso(r.requested_at), finished_at: iso(r.finished_at), finished: TERMINAL_RUN.includes(r.status),
         report: rep ? { summary: rep.summary, sources: { tried: rep.sources?.tried, succeeded: rep.sources?.succeeded, failed: rep.sources?.failed }, new_candidates: rep.new_candidates, proposed_changes: rep.proposed_changes,
-          duplicates: rep.duplicates, awaiting_review: rep.awaiting_review, published_now: rep.published_now, errors: rep.errors ?? [], links: rep.links ?? [] } : null,
-        approval: a ? { waiting: a.waiting, decision: a.decision, effect: a.effect } : null, waiting_ids: waiting, link: `#/monthly-update/${r.id}` });
+          duplicates: rep.duplicates, awaiting_review: rep.awaiting_review, published_now: rep.published_now, published_at_start: rep.published_at_start, errors: rep.errors ?? [], links: rep.links ?? [] } : null,
+        approval: a ? { waiting: a.waiting, decision: a.decision, effect: a.effect } : null, waiting_ids: waiting, link: `#/monthly-update/${r.id}`,
+        only_this: Array.isArray(r.options?.datasets), datasets: r.options?.datasets ?? null,
+        item_decisions: (await db.query<{ decision: string; n: number }>(`SELECT decision, count(*)::int AS n FROM mu_item_approvals WHERE run_id = $1 AND dataset = $2 GROUP BY 1`, [r.id, d.id])).rows });
     }
-    return c.json({ ...(await monthly(db, d.id)), dataset: d.id, gated, runs: items, can_approve: c.get('staff').accountRole === 'super_admin',
+    return c.json({ ...(await monthly(db, d.id)), dataset: d.id, gated, runs: items, can_approve: c.get('staff').accountRole === 'super_admin', can_start: can(c.get('staff').accountRole, 'automation:edit'),
       rules: ['Approve publishes this database’s new items of that update that pass the publication checklist, recorded as your approval; the rest stay in review with the reason.', 'Decline publishes nothing; you can approve later. An approval is final.', 'Law & Standards: approving lets the proposals be decided in “Proposals to verify”, one by one.'] });
   });
 

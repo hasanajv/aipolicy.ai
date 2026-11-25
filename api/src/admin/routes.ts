@@ -50,6 +50,9 @@ import { securityAdmin } from './security.js';
 import { observatoryAdmin } from './observatory.js';
 import { governanceAdmin } from './governance.js';
 import { heldAdmin } from './held.js';
+import { databaseApprovalsAdmin } from './database-approvals.js';
+import { todayAdmin } from './today.js';
+import { appReleasesAdmin } from './app-releases.js';
 import { configAdmin } from './config.js';
 import { apiAccessAdmin } from './api-access.js';
 import { snapshotsAdmin } from './snapshots.js';
@@ -158,6 +161,10 @@ export function adminApi(deps: Deps) {
 
   // M6.1: the prioritised action queue of Home (filtered by the viewer's capabilities).
   app.get('/dashboard/actions', async (c) => c.json(await actionQueue(deps, c)));
+  app.route('/dashboard', todayAdmin(deps));
+  app.use('/app-releases', requireArea('config'));
+  app.use('/app-releases/*', requireArea('config'));
+  app.route('/app-releases', appReleasesAdmin(deps));   // the downloadable aipolicy app: versions (owner and administrators)   // Home "Today" and the platform map (25 Nov 2026)
 
   app.get('/meta', (c) => c.json({ hubTypes: DOC_TYPES, hubStages: STAGES, frameworks: ['EU AI Act', 'GDPR', 'ISO/IEC 42001', 'NIST AI RMF', 'OECD AI Principles', 'Council of Europe AI Convention', 'UNESCO Recommendation'], services: SERVICES, steps: STEPS, statuses: STATUSES, needsReason: [...NEEDS_REASON], areas: AREAS, minPassword: MIN_PASSWORD, jurisdictions: Object.keys(JURISDICTIONS), topics: Object.keys(TOPICS) }));
 
@@ -233,6 +240,7 @@ export function adminApi(deps: Deps) {
   app.route('/system-health', healthAdmin(deps));   // M6.8 system health (administrators)
   // M6.3 dataset workspaces (datasets area; each dataset also needs its own area inside), M6.4 source health (sources
   // area), M6.5 universal admin search (every signed-in role; each scope filtered by capability inside).
+  app.route('/workspaces', databaseApprovalsAdmin(deps));   // Approvals, Rejected & withdrawn, "Run an update now" per database (25 Nov 2026)
   app.route('/workspaces', databaseWorkspaceAdmin(deps));   // the per-database workspace tabs (summary, monthly updates, texts, downloads), 25 Nov 2026
   app.route('/workspaces', workspacesAdmin(deps));
   app.route('/source-health', sourceHealthAdmin(deps));

@@ -67,6 +67,10 @@ export function registryAdmin(deps: Deps) {
     help: `r.status NOT IN ${CLOSED} AND r.want_help`,
     closed: `r.status IN ${CLOSED}`,
     all: 'true',
+    // the Bias Registry's own sections in the admin (25 Nov 2026): in review, approved for the public statistics, declined or closed
+    review: `r.status IN ('screening','triage','in_review','verifying')`,
+    approved: `r.status = 'published'`,
+    declined: `r.status IN ('held','merged','rejected')`,
   };
 
   function filters(q: Record<string, string>, staffId: string) {
@@ -114,7 +118,7 @@ export function registryAdmin(deps: Deps) {
     return c.json({
       open: await n(VIEWS.open!), triage: await n(VIEWS.triage!), high: await n(VIEWS.high!), unassigned: await n(VIEWS.unassigned!),
       mine: await n(`r.assignee_id = $1 AND r.status NOT IN ${CLOSED}`, [me]), waiting: await n(VIEWS.waiting!), help: await n(VIEWS.help!),
-      closed: await n(VIEWS.closed!), all: await n('true'),
+      closed: await n(VIEWS.closed!), all: await n('true'), review: await n(VIEWS.review!), approved: await n(VIEWS.approved!), declined: await n(VIEWS.declined!),
     });
   });
 

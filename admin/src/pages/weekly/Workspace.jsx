@@ -5,6 +5,7 @@ import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, 
 import { Pill, num, usd, dur, Ext, usePoll } from '../news/common.jsx';
 import { ED_STATUS, CLASS, MODULE, SECTION, DIMS, SEGMENT, REQUEST, Pipeline, Checks, href, period, msg, day } from './common.jsx';
 import { Editor } from './Editor.jsx';
+import { AutoSendPanel } from './Overview.jsx';
 import { DEMO } from 'backend';
 
 // The admin's content security policy also applies to srcdoc and blob: frames, so the real panel frames the API's
@@ -28,10 +29,11 @@ export default function Workspace({ id, me }) {
   return (
     <div class="stack">
       <PageHeader back={{ href: href(), label: 'Newsletter centre' }} title={d.content?.headline || `Edition for ${period(e)}`}
-        sub={<>{e.cadence === 'weekly' ? 'aipolicy Weekly' : 'aipolicy Monthly'} · {e.number ? `No. ${e.number} · ` : ''}{period(e)} · {e.target_pages} pages target · {e.language === 'en' ? 'English' : e.language} · created by {e.created_by} {ago(e.created_at)}</>}
+        sub={<>{e.cadence === 'weekly' ? 'Earlier format (before Nov 2026)' : 'aipolicy Monthly'} · {e.number ? `No. ${e.number} · ` : ''}{period(e)} · {e.target_pages} pages target · {e.language === 'en' ? 'English' : e.language} · created by {e.created_by} {ago(e.created_at)}</>}
         actions={<><Pill map={ED_STATUS} v={e.status} /><Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button></>} />
+      {d.autoSend && <AutoSendPanel a={d.autoSend} onChange={reload} />}
       <section class="card card__pad"><Pipeline status={e.status} reason={e.block_reason} />
-        {d.monthlyUpdate && <div class="notice notice--info" style="margin-top:10px"><Icon name="info" size={18} /><span>Drafted automatically after <a href={d.monthlyUpdate.link}>monthly update #{d.monthlyUpdate.id}</a> ({d.monthlyUpdate.status}{d.monthlyUpdate.finished_at ? `, finished ${fmtDateTime(d.monthlyUpdate.finished_at)}` : ''}). Nothing is sent until an admin approves one exact version.</span></div>}
+        {d.monthlyUpdate && <div class="notice notice--info" style="margin-top:10px"><Icon name="info" size={18} /><span>Drafted automatically after <a href={d.monthlyUpdate.link}>monthly update #{d.monthlyUpdate.id}</a> ({d.monthlyUpdate.status}{d.monthlyUpdate.finished_at ? `, finished ${fmtDateTime(d.monthlyUpdate.finished_at)}` : ''}). {d.autoSend ? 'It is sent automatically after the review window (see above), unless you pause or cancel it; you can also approve this exact version and send it yourself.' : 'It is sent once an admin approves one exact version.'}</span></div>}
         {e.request && <div class="notice notice--info" role="status" style="margin-top:10px"><Icon name="info" size={18} /><span><strong>Queued: {REQUEST[e.request]}.</strong> Requested by {e.request_by} {ago(e.requested_at)}. The worker picks it up within a minute; this page refreshes itself.</span></div>}
         {e.last_error && <div class="notice notice--red" role="alert" style="margin-top:10px"><Icon name="alert" size={18} /><span><strong>Last request failed:</strong> {e.last_error}</span></div>}
         {!locked && <div class="row" style="gap:8px; flex-wrap:wrap; margin-top:12px">

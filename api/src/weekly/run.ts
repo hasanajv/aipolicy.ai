@@ -1,7 +1,8 @@
 // aipolicy Monthly in the worker (job "weekly", name kept so its pause and history stay): the automatic draft after each
 // finished monthly update run (monthly.ts), the optional preparation on a fixed day of the month, the admin panel's
 // queued requests (prepare, select, rewrite a section, draft again), and sending approved editions whose time has come.
-// Sending always needs the existing version-bound approval.
+// Sending always needs the existing version-bound approval: given by a person, or — for an automatic draft whose review
+// window has passed — by the owner's standing decision of 25 Nov 2026 (auto-send.ts).
 import type { Db } from '../db.js';
 import type { Ai } from '../ai/llm.js';
 import type { Mailer } from '../mailer.js';
@@ -9,7 +10,8 @@ import type { Config } from '../config.js';
 import { createEdition, prepare, sendEdition, approvalHolds, notifyAdmins, renderPdfFor } from './editions.js';
 import { regenerateSection, SECTION_IDS } from './generate.js';
 import { weeklySettings } from './settings.js';
-import { autoDraftAfterRuns, draftMonthly, monthDayDue } from './monthly.js';
+import { autoDraftAfterRuns, draftMonthly, monthDayDue, runsWaitingForApprovals } from './monthly.js';
+import { autoSendTick, registerAutoSend } from './auto-send.js';
 
 /** True on the live server while no e-mail service is set up (SMTP_URL): the mailer then sends nothing. */
 export const noMailService = (cfg: Pick<Config, 'env' | 'mail'>) => cfg.env === 'production' && !cfg.mail.smtpUrl;
@@ -22,8 +24,9 @@ export async function weeklyTick(db: Db, ai: Ai | null, mail: Mailer, cfg: Confi
   const auto = await autoDraftAfterRuns(db);
   if (auto) out.autoDraft = auto;
   // 1b. The optional calendar preparation (a day of the month; off by default).
+  // (on the calendar day too, the draft waits while the owner still has databases of a finished update to decide)
   const p = await monthDayDue(db, now);
-  if (p) {
+  if (p && !(await runsWaitingForApprovals(db)).length) {
     const id = await createEdition(db, 'schedule', { start: p.start, end: p.end, cadence: 'monthly' });
     await db.query(`UPDATE newsletter_editions SET request = 'regenerate', request_by = 'schedule', requested_at = now() WHERE id = $1`, [id]);
     out.created = id;
@@ -36,6 +39,11 @@ export async function weeklyTick(db: Db, ai: Ai | null, mail: Mailer, cfg: Confi
       // A monthly edition is drafted by the template while AI is paused, by the AI path when AI is on (draftMonthly).
       if (r.request === 'regenerate' || (r.request === 'prepare' && r.cadence === 'monthly')) {
         out[r.id] = await draftMonthly(db, ai, r.id, cfg, r.request_by ?? 'schedule');
+        // An automatic draft (after a monthly update, or the calendar day) is sent automatically after its review window.
+        if (/^(monthly update #\d+|schedule)$/.test(r.request_by ?? 'schedule')) {
+          const run = (await db.query<{ mu_run_id: string | null }>(`SELECT mu_run_id FROM newsletter_editions WHERE id = $1`, [r.id])).rows[0]?.mu_run_id;
+          await registerAutoSend(db, r.id, run == null ? null : Number(run));
+        }
         if (s.schedule.notify) await notifyAdmins(db, mail, cfg, r.id);
       } else if (r.request === 'prepare' || r.request === 'select') {
         out[r.id] = await prepare(db, ai, r.id, cfg, r.request_by ?? 'schedule', { generate: r.request === 'prepare' });
@@ -65,5 +73,8 @@ export async function weeklyTick(db: Db, ai: Ai | null, mail: Mailer, cfg: Confi
     }
     out[`sent:${d.id}`] = await sendEdition(db, mail, cfg, d.id);
   }
+  // 4. The automatic send (owner decision of 25 Nov 2026), after the review window, at the configured send time.
+  const sentAuto = await autoSendTick(db, mail, cfg, now);
+  if (Object.keys(sentAuto).length) out.autoSend = sentAuto;
   return out;
 }

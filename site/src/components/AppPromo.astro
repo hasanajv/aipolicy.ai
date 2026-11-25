@@ -3,23 +3,26 @@
  * Website home: "Get the app" band, directly under the hero.
  * Concept: the app as a pocket radar. A live phone (real HTML, the same ScanFeed the app uses — it is
  * always in sync and never needs re-screenshotting) sits inside a radar sweep that lights up the
- * jurisdictions it passes. Download goes to /get-app/, which sends each phone to its store.
+ * jurisdictions it passes. Elsewhere the download button goes to /get-app/; on /get-app/ (`release`) it is the download
+ * itself: a small script reads the current version from GET /v1/app/latest and, when there is one, enables the button
+ * (GET /v1/app/download) and shows the version, size and release notes; with none, the download sign stays disabled with
+ * promo.noRelease. The QR code always encodes the absolute address of /get-app/ (generated at build, no outside service).
  */
 import QRCode from 'qrcode';
 import promo from '../content/app-promo.json';
 import home from '../content/home.json';
 import ScanFeed from './ScanFeed.jsx';
 import Logo from './Logo.astro';
+import { API_BASE, apiEnabled } from '../lib/api.js';
 
-interface Props { level?: 1 | 2 }
-const { level = 2 } = Astro.props;
+interface Props { level?: 1 | 2; release?: boolean }
+const { level = 2, release = false } = Astro.props;
 const Heading = level === 1 ? 'h1' : 'h2';
 const site = (Astro.site ?? new URL('https://aipolicy.ai')).origin;
 const qrSvg = await QRCode.toString(site + promo.downloadPath, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#161A22', light: '#0000' } });
 const P = home.page;
-// Pre-launch (owner approval of 25 Nov 2026): the download button and the QR code are shown only once a store link is set in
-// app-promo.json; until then one line says the app is coming. Nothing else changes, and they return by themselves.
-const hasStore = Boolean(promo.iosUrl || promo.androidUrl);
+// The API the download page reads (same rule as every form: PUBLIC_API_BASE at build time; without it, no release is found).
+const api = apiEnabled ? API_BASE : null;
 // Jurisdiction blips on the radar: [code, ring 1–3, angle in degrees]. Decorative.
 const blips: [string, number, number][] = [['EU', 2, 20], ['US', 3, 65], ['UK', 1, 110], ['CH', 2, 150], ['SG', 3, 200], ['BR', 1, 240], ['IN', 3, 285], ['JP', 2, 325], ['CA', 3, 350], ['AU', 2, 255]];
 const SWEEP = 8; // seconds per revolution
@@ -30,24 +33,34 @@ const SWEEP = 8; // seconds per revolution
       <p class="ap__eyebrow"><span class="ap__dot"></span>{promo.eyebrow}</p>
       <Heading id="ap-title" class="ap__title">{promo.titleLead} <span>{promo.titleAccent}</span></Heading>
       <p class="ap__body">{promo.body}</p>
-      {hasStore ? (
+      {release ? (
+      <div class="ap__release" data-app-release data-api={api ?? ''}>
+        <a class="ap__download is-off" aria-disabled="true" role="link" data-app-download>
+          <span class="ap__download-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+          </span>
+          <span>{promo.download}</span>
+        </a>
+        <p class="ap__meta" data-app-meta hidden></p>
+        <p class="ap__soon-note" data-app-none>{promo.noRelease}</p>
+        <div class="ap__notes" data-app-notes hidden></div>
+      </div>
+      ) : (
       <a class="ap__download" href={promo.downloadPath}>
         <span class="ap__download-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
         </span>
         <span>{promo.download}</span>
       </a>
-      ) : <p class="ap__soon" data-app-coming>{promo.comingSoon}</p>}
+      )}
       <p class="ap__benefit">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
         {promo.benefit}
       </p>
-      {hasStore && (
       <div class="ap__qr">
         <span class="ap__qr-code" set:html={qrSvg} aria-hidden="true"></span>
         <span class="ap__qr-label">{promo.qr}</span>
       </div>
-      )}
     </div>
 
     <div class="ap__stage" aria-hidden="true" inert>
@@ -88,6 +101,27 @@ const SWEEP = 8; // seconds per revolution
   <p class="visually-hidden">{promo.screenAlt}</p>
 </section>
 
+<script>
+  // /get-app/: the current version of the downloadable app (GET /v1/app/latest). Nothing is stored about the visitor.
+  const box = document.querySelector<HTMLElement>('[data-app-release]');
+  if (box) {
+    const api = box.dataset.api;
+    const size = (b: number | null) => (!b ? '' : b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+    if (api !== undefined) {
+      fetch(`${api}/v1/app/latest`, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then((r) => (r.ok ? r.json() : null)).then((v) => {
+        if (!v?.version) return;
+        const a = box.querySelector<HTMLAnchorElement>('[data-app-download]')!;
+        a.href = `${api}/v1/app/download`; a.classList.remove('is-off'); a.removeAttribute('aria-disabled'); a.removeAttribute('role'); a.setAttribute('download', '');
+        const meta = box.querySelector<HTMLElement>('[data-app-meta]')!;
+        meta.textContent = [`${v.version}`, v.platform, size(v.size)].filter(Boolean).join(' · ');
+        meta.hidden = false;
+        box.querySelector<HTMLElement>('[data-app-none]')!.hidden = true;
+        if (v.notes) { const n = box.querySelector<HTMLElement>('[data-app-notes]')!; n.textContent = v.notes; n.hidden = false; }
+      }).catch(() => {});
+    }
+  }
+</script>
+
 <style>
   .ap { position:relative; overflow:hidden; isolation:isolate; color:#F6F3EC;
     background:radial-gradient(1200px 600px at 78% 50%, #2A1A1C 0%, #161A22 55%), #161A22; }
@@ -108,6 +142,11 @@ const SWEEP = 8; // seconds per revolution
   .ap__download:hover { background:#C2442F; transform:translateY(-2px); box-shadow:0 24px 48px -14px rgba(178,59,46,.95), inset 0 1px 0 rgba(255,255,255,.15); color:#F6F3EC !important; }
   .ap__download:active { transform:translateY(0) scale(.98); }
   .ap__soon { font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1.35; color:#F6F3EC; margin:0; max-width:480px; }
+  .ap__download.is-off { background:rgba(246,243,236,.12); box-shadow:none; color:#A8A296 !important; cursor:not-allowed; pointer-events:none; }
+  .ap__download.is-off .ap__download-icon { background:rgba(246,243,236,.08); }
+  .ap__meta { font-size:14px; font-weight:600; color:#C9C4B8; margin:12px 0 0; }
+  .ap__soon-note { font-size:15px; line-height:1.55; color:#C9C4B8; margin:14px 0 0; max-width:480px; }
+  .ap__notes { font-size:14px; line-height:1.6; color:#C9C4B8; margin:14px 0 0; max-width:480px; white-space:pre-line; }
   .ap__download-icon { width:44px; height:44px; border-radius:12px; background:rgba(246,243,236,.16); display:flex; align-items:center; justify-content:center; }
   .ap__download:hover .ap__download-icon svg { animation:apDrop .6s ease; }
   @keyframes apDrop { 40% { transform:translateY(3px); } }

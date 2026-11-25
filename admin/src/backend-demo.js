@@ -31,6 +31,7 @@ import { controlDemo } from './demo-control.js';
 import { workspacesDemo } from './demo-workspaces.js';
 import { monthlyUpdateDemo } from './demo-monthly-update.js';
 import { dbWorkspaceDemo } from './demo-db-workspace.js';
+import { ownerDemo } from './demo-owner.js';
 
 // The seven-role matrix (M6.6) is generated from the API's permission table: demo-roles.js.
 const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
@@ -257,6 +258,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (cfgOut) return cfgOut;
   const apiOut = apiDemo({ method, p, seg, body, me, can, ok, bad, log });   // M8.4 public API keys and usage, M8.5 snapshots (sample data)
   if (apiOut) return apiOut;
+  const owOut = ownerDemo({ method, seg, q, body, me, can, ok, bad, log });   // Approvals, Updates, Rejected per database; Today; Platform map; Research Assistant data; App versions (sample data)
+  if (owOut) return owOut;
   const blOut = backlogDemo({ method, p, seg, body, me, can, ok, bad, log });   // M4.7 AI tasks, M2.5 legal status, M5.7 search synonyms (sample data)
   if (blOut) return blOut;
   const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)

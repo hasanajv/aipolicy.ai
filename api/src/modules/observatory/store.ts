@@ -507,7 +507,7 @@ export async function publishRecord(outer: Db, d: ObservatoryDef, id: string, ac
   return outer.transaction(async (db) => {
     const s = await stateOf(db, d, id);
     if (s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state, message: s.state === 'candidate' ? 'Send the record to review first.' : undefined });
-    await gate(db, d, s.created_at);
+    await gate(db, d, s.created_at, id);
     const r = (await loadRecord(db, d, id))!;
     // relaxRequired / relaxItems: only for a record held by the source check of 24 Nov 2026, approved by a person from the
     // held list (admin/held.ts) under the same documented rule as the collection it belongs to (template-summary.ts).
@@ -524,8 +524,8 @@ export async function publishRecord(outer: Db, d: ObservatoryDef, id: string, ac
   });
 }
 /** The owner's per-database approval of a monthly update (modules/publishing/monthly-gate.ts), in the observatory's words. */
-async function gate(db: Db, d: ObservatoryDef, createdAt: Date | string) {
-  try { await monthlyGate(db, d.dataset, createdAt); } catch (e) {
+async function gate(db: Db, d: ObservatoryDef, createdAt: Date | string, id?: string) {
+  try { await monthlyGate(db, d.dataset, createdAt, id); } catch (e) {
     if ((e as { code?: string }).code === 'monthly_approval_required') throw new ObservatoryError('monthly_approval_required', 409, { message: (e as Error).message, run: (e as { runId?: number }).runId });
     throw e;
   }
@@ -574,7 +574,7 @@ export async function publishByOwnerDecision(outer: Db, d: ObservatoryDef, id: s
   return outer.transaction(async (db) => {
     const s = await stateOf(db, d, id);
     if (s.state !== 'candidate' && s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state });
-    await gate(db, d, s.created_at);
+    await gate(db, d, s.created_at, id);
     const r = (await loadRecord(db, d, id))!;
     const { items, waived, blocking, warnings } = relaxedChecklist(d, r, o.relaxRequired, o.relaxItems);
     if (blocking.length) throw new ObservatoryError('checklist_open', 409, { open: blocking.map((x) => x.text), items: blocking });

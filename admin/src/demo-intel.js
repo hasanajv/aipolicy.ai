@@ -130,7 +130,7 @@ const briefings = [
   { ...weekOf(1), status: 'draft', created_by: 'Automation', created_at: hoursAgo(6), grounding: { ok: true, issues: [], words: 1412 } },
   { ...weekOf(2), status: 'sent', created_by: 'Automation', created_at: hoursAgo(24 * 7 + 6), approved_by: 'Valon Hasanaj', approved_at: hoursAgo(24 * 7 + 3), send_after: hoursAgo(24 * 6 + 14), sent_at: hoursAgo(24 * 6 + 14), recipients: 31, grounding: { ok: true, issues: [], words: 1530 } },
   { ...weekOf(3), status: 'sent', created_by: 'Automation', created_at: hoursAgo(24 * 14 + 6), approved_by: 'Valon Hasanaj', approved_at: hoursAgo(24 * 14 + 2), send_after: hoursAgo(24 * 13 + 14), sent_at: hoursAgo(24 * 13 + 14), recipients: 29, grounding: { ok: true, issues: [], words: 1388 } },
-].map((b, i) => ({ id: id(), week_start: b.start, week_end: b.end, title: i ? `Sample: Weekly Briefing, week of ${b.start}` : CONTENT.title, content: structuredClone(CONTENT), data_pack: { week: { start: b.start, end: b.end }, ...PACK },
+].map((b, i) => ({ id: id(), week_start: b.start, week_end: b.end, title: i ? `Sample: earlier briefing, week of ${b.start}` : CONTENT.title, content: structuredClone(CONTENT), data_pack: { week: { start: b.start, end: b.end }, ...PACK },
   ai_provider: 'openai', ai_model: 'sample-model', prompt_version: 'sample000000', recipients: 0, failures: 0, approved_by: null, approved_at: null, send_after: null, sent_at: null, edited_by: null, ...b }));
 for (const b of briefings.slice(1)) b.content.title = b.title;
 
@@ -139,8 +139,8 @@ const JOBS = [
   ['news', 'News: collect and draft', 'Every 30 minutes', 0.3, { collected: 41, clustered: 37, newStories: 6, drafted: 6, proposed: 4, rejected: 2 }],
   ['policy', 'Policy database: daily country pass', 'Daily, 02:15 UTC', 9, { collected: 388, countries: 57, proposals: 3, discarded: 5 }],
   ['reverify', 'Policy database: re-check official pages', 'Sundays, 04:15 UTC', 80, { checked: 14, unchanged: 13, changed: 1 }],
-  ['briefing', 'Weekly Briefing: draft', 'Mondays, 05:45 UTC', 6, { grounding_ok: true, notified: 1 }],
-  ['send', 'Weekly Briefing: send approved issues', 'Every minute (approved issues only)', 0.02, { sent: 0 }],
+  ['briefing', 'Earlier briefing: draft (retired)', 'Mondays, 05:45 UTC', 6, { grounding_ok: true, notified: 1 }],
+  ['send', 'Earlier briefing: send approved issues (retired)', 'Every minute (approved issues only)', 0.02, { sent: 0 }],
   ['pulse', 'Bias Registry pulse: fortnightly figures', 'Every other Monday, 06:00 UTC', 300, { live: false, total: 0 }],
   ['retention', 'Retention schedule', 'Daily, 03:30 UTC', 8, { reportsRedacted: 0, articleTextsDeleted: 212 }],
 ].map(([name, label, schedule, h, stats]) => ({ name, label, schedule, paused: false, last: { started_at: hoursAgo(h), finished_at: hoursAgo(h - 0.01), ok: true, stats, error: null } }));

@@ -32,7 +32,7 @@ function Weeks({ weeks }) {
       </div>
       <p class="au-legend"><i class="au-web" /> Website visitors <i class="au-app" /> App users</p>
     </div>
-    <div class="table-wrap" tabIndex={0} role="region" aria-label="Weekly figures — scroll sideways for more">
+    <div class="table-wrap" tabIndex={0} role="region" aria-label="Figures per week — scroll sideways for more">
       <table class="t"><thead><tr><th>Week of</th><th>Visitors</th><th>of which app</th><th>Page views</th><th>New subscribers</th><th>Bias reports</th><th>Study responses</th></tr></thead>
         <tbody>{weeks.slice().reverse().map((w) => <tr><td>{fmtDate(w.week)}</td><td>{n(w.visitors)}</td><td>{n(w.app_visitors)}</td><td>{n(w.views)}</td><td>{n(w.new_subscribers)}</td><td>{n(w.reports)}</td><td>{n(w.responses)}</td></tr>)}</tbody></table>
     </div>

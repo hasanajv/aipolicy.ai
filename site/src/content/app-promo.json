@@ -1,13 +1,13 @@
 {
-  "_status": "APPROVED — owner approval pack of 24 November 2026, item A3.1 (\"All recommended\": change): body and screenAlt changed to the recommended pre-launch wording, the other texts approved as they stand (Changelog v1.14.6). The band (components/AppPromo.astro) stays off the home page until the store links exist; it is shown only on /get-app/ (noindex), the target of the download button. Store links: fill iosUrl and androidUrl when the app is published; /get-app/ then sends each phone to the right store. Pre-launch wording (owner approval of 25 Nov 2026, Changelog v1.14.33): while both store links are empty the pages show comingSoon instead of download, and the band shows neither the download button nor the QR code; with a store link set, download, the button and qr come back by themselves. newsletter: button label requested by the owner (home hero, beside the download button). App links (website ↔ installed app): appleTeamId = the 10-character Team ID from developer.apple.com → Membership; androidCertSha256 = the SHA-256 app signing certificate fingerprint from Google Play Console → Setup → App signing. With these filled in, aipolicy.ai links open in the installed app and the download button opens the app when it is already installed.",
+  "_status": "APPROVED texts (owner approval pack of 24 Nov 2026, item A3.1; Changelog v1.14.6) and the downloadable-app wording of 25 Nov 2026 (Changelog v1.14.35). Mechanism since 25 Nov 2026 (owner: \"I am not planning to produce an IOS app or android … a simple downloadable app\"): there are no store links. Every download button reads `download` and leads to /get-app/ (noindex). That page reads the current version from the API (GET /v1/app/latest) and, when one exists, shows the download button with its download sign (GET /v1/app/download, counted, nothing personal stored), the version, size and release notes; while no version is current the download sign is shown disabled with `noRelease`. The QR code (`qr`) always encodes https://aipolicy.ai/get-app/ and is generated at build time (no outside service). Versions are uploaded, previewed, made current and retired in the admin panel: aipolicy App → App versions (owner and administrators). `comingSoon`, `iosUrl`, `androidUrl` are no longer read by the pages (kept for the app build's links); `appleTeamId` / `androidCertSha256` still enable the website ↔ installed-app links when set. newsletter: button label requested by the owner (home hero, beside the download button).",
   "eyebrow": "The aipolicy app",
   "titleLead": "Fair AI,",
   "titleAccent": "in your pocket.",
-  "body": "Everything on aipolicy.ai — the three-minute report, the registry, research and the Intelligence Hub — being rebuilt as an app for your phone (in development).",
-  "download": "Download the app for free",
-  "comingSoon": "The aipolicy app is coming to iOS and Android",
+  "body": "Everything on aipolicy.ai — the three-minute report, the registry, research and the Intelligence Hub — as a simple app you download and install from this page (in development).",
+  "download": "Download aipolicy app",
+  "comingSoon": "Download aipolicy app",
   "benefit": "Get up-to-date information for free",
-  "qr": "Scan to download",
+  "qr": "Scan to download aipolicy app",
   "downloadPath": "/get-app/",
   "iosUrl": "",
   "androidUrl": "",
@@ -15,5 +15,6 @@
   "newsletter": "Subscribe to aipolicy Monthly",
   "newsletterPath": "#newsletter",
   "appleTeamId": "",
-  "androidCertSha256": ""
+  "androidCertSha256": "",
+  "noRelease": "The first version of the aipolicy app is being prepared. The download will appear here as soon as it is released."
 }

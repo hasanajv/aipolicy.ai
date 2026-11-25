@@ -4,7 +4,7 @@ import { api, useLoad, PageHeader, Loading, Empty, Button, Search, Icon, fmtDate
 // AI & automation (admins): which AI models are set up, what they are used for, the prompts they follow,
 // the schedule, and whether each source is being read.
 const HEALTH = { ok: ['ok', 'Working'], unverified: ['work', 'Not yet checked'], failing: ['off', 'Failing'], off: ['off', 'Switched off'] };
-const TASK = { 'news.assess': 'News assessment', 'news.write': 'News articles', 'news.verify': 'News second review', 'news.daily': 'Daily Briefing', 'news.draft': 'News desk drafts (before v2)', 'policy.extract': 'Country database proposals', 'briefing.draft': 'Weekly Briefing drafts' };
+const TASK = { 'news.assess': 'News assessment', 'news.write': 'News articles', 'news.verify': 'News second review', 'news.daily': 'Daily Briefing', 'news.draft': 'News desk drafts (before v2)', 'policy.extract': 'Country database proposals', 'briefing.draft': 'Earlier briefing drafts (retired)' };
 const n = (x) => (x ?? 0).toLocaleString('en-GB');
 const statsText = (s) => (!s ? '' : Object.entries(s).filter(([, v]) => typeof v !== 'object').slice(0, 5).map(([k, v]) => `${k.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').toLowerCase()}: ${v}`).join(' · '));
 

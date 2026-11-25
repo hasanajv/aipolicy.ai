@@ -1,18 +1,12 @@
 ---
-// /get-app/ — target of the website's download button and QR code.
-// Phones are sent to their store as soon as the store links are filled in content/app-promo.json.
+// /get-app/ — target of the website's download button and QR code (owner, 25 Nov 2026: "a simple downloadable app … once
+// the new page pops up, you could have the download sign, and also a QR code for downloading"). No app stores: the page
+// reads the current version from the API (GET /v1/app/latest, managed in Admin → aipolicy App → App versions) and offers
+// its file (GET /v1/app/download); with no current version, the download sign is shown as not yet available (noRelease).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppPromo from '../components/AppPromo.astro';
 import promo from '../content/app-promo.json';
 ---
-<BaseLayout title={`${promo.iosUrl || promo.androidUrl ? promo.download : promo.comingSoon} — aipolicy`} description={promo.body} noindex>
-  <div id="get-app" data-ios={promo.iosUrl} data-android={promo.androidUrl}></div>
-  <AppPromo level={1} />
+<BaseLayout title={`${promo.download} — aipolicy`} description={promo.body} noindex>
+  <AppPromo level={1} release />
 </BaseLayout>
-<script>
-  const el = document.getElementById('get-app');
-  const ua = navigator.userAgent;
-  const target = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document) ? el?.dataset.ios
-    : /Android/i.test(ua) ? el?.dataset.android : '';
-  if (target) location.replace(target);
-</script>

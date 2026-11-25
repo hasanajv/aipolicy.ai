@@ -42,11 +42,13 @@ const OBS = ['enforcement', 'procurement', 'impact-assessments', 'evaluations', 
 const HUB = ['overview', 'verify', 'verification', 'law-review', 'legal-status', 'records', 'documents', 'crawler', 'monthly', 'register', 'register-codes', 'archive', 'sources', 'countries', 'external', 'directory', 'briefings', 'ai', 'analytics', 'audit'];
 const NEWS = ['dashboard', 'control', 'candidates', 'dataset-updates', 'articles', 'calendar', 'images', 'sources', 'prompts', 'costs', 'settings'];
 const both = (a: string, b: string): Need => (caps) => caps.includes(`${a}:view`) && caps.includes(`${b}:view`);
-const ALL_TABS = ['held', 'monthly', 'sources', 'fields', 'corrections', 'downloads', 'settings'];
-/** [database, its area, its workspace tabs besides Overview] — as admin/src/databases.js. */
+// 25 Nov 2026: every database has the same tabs, in this order (admin/src/databases.js); the Bias Registry its own sections.
+const ALL_TABS = ['approvals', 'updates', 'rejected', 'sources', 'fields', 'settings', 'downloads'];
+const REGISTRY_TABS = ['incoming', 'review', 'approved', 'closed', 'messages', 'public'];
+/** [database, its area, its tabs besides Overview] — as admin/src/databases.js. */
 const DBW: [string, string, string[]][] = [
   ['bias-registry', 'reports', ['downloads', 'settings']],
-  ['incident-map', 'incidents', ALL_TABS.filter((t) => t !== 'held')], ['law-and-standards', 'hub', ALL_TABS.filter((t) => t !== 'held')], ['algorithm-register', 'hub', ALL_TABS.filter((t) => t !== 'held')],
+  ['incident-map', 'incidents', ALL_TABS], ['law-and-standards', 'hub', ALL_TABS], ['algorithm-register', 'hub', ALL_TABS],
   ...OBS.map((o): [string, string, string[]] => [o, 'observatories', ALL_TABS]), ['governance-implementation', 'observatories', ALL_TABS],
 ];
 const SAMPLE_DRAFT = '5a1e0000-0000-4000-8000-000000000001';   // the demo's sample draft; the test server seeds one with the same id
@@ -68,10 +70,13 @@ export const ROUTES: [string, Need][] = [
   ['/duplicates', area('sources')], ['/relationships', area('sources')], ['/changes', area('sources')], ['/evidence', area('sources')], ['/source-suggestions', area('sources')],
   ['/datasets', area('datasets')], ['/data-quality', area('datasets')], ['/search-synonyms', area('datasets')], ['/coverage', area('coverage')],
   // 25 Nov 2026: one workspace per database (admin/src/databases.js) and Research drafts
-  ...DBW.flatMap(([id, a, tabs]): [string, Need][] => [[`/db/${id}`, both('datasets', a)], ...tabs.map((t): [string, Need] => [`/db/${id}/${t}`, both(t === 'held' ? 'observatories' : t === 'sources' ? 'sources' : t === 'corrections' ? 'dashboard' : 'datasets', a)])]),
+  ...DBW.flatMap(([id, a, tabs]): [string, Need][] => [[`/db/${id}`, both('datasets', a)], ...tabs.map((t): [string, Need] => [`/db/${id}/${t}`, both(t === 'sources' ? 'sources' : 'datasets', a)])]),
+  ...REGISTRY_TABS.map((t): [string, Need] => [`/db/bias-registry/${t}`, area('reports')]),
+  ['/platform', area('dashboard')], ['/app', area('config')],
   ['/research-drafts', area('experiments')], [`/research-drafts/${SAMPLE_DRAFT}`, area('experiments')], [`/research-drafts/${SAMPLE_DRAFT}/preview`, area('experiments')],
 ];
-const REDIRECTS: [string, string][] = [['/newsroom', '/aipolicy-news'], ['/desk', '/aipolicy-news'], ['/briefings', '/newsletter'], ['/workspaces/enforcement', '/db/enforcement']];
+const REDIRECTS: [string, string][] = [['/newsroom', '/aipolicy-news'], ['/desk', '/aipolicy-news'], ['/briefings', '/newsletter'], ['/workspaces/enforcement', '/db/enforcement'],
+  ['/db/enforcement/held', '/db/enforcement/approvals'], ['/db/enforcement/monthly', '/db/enforcement/updates'], ['/db/enforcement/corrections', '/db/enforcement/approvals']];
 const allowed = (need: Need, caps: string[]) => (typeof need === 'string' ? caps.includes(`${need}:view`) : need(caps));
 const routeOf = (hash: string) => ROUTES.find(([r]) => r === hash.split('?')[0]) ?? ROUTES.filter(([r]) => r !== '/' && hash.startsWith(r + '/')).sort((a, b) => b[0].length - a[0].length)[0];
 
@@ -169,7 +174,7 @@ async function sweepRole(role: Role, width: number) {
     if (!allowed(r[1], caps)) fail(`${role}: menu or tab link ${h} leads to a screen the role may not open`);
   }
   for (const [from, to] of crashed ? [] : REDIRECTS) {
-    if (!allowed(routeOf(to + '/dashboard')?.[1] ?? 'none', caps)) continue;
+    if (!allowed((ROUTES.find(([r]) => r === to) ?? routeOf(to + '/dashboard'))?.[1] ?? 'none', caps)) continue;
     const v = await visit(page, settle, from);
     if (!v.hash.startsWith('#' + to)) fail(`${role}: old address #${from} did not lead to #${to} (got ${v.hash})`);
   }
