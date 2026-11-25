@@ -1,7 +1,7 @@
 // Home: "Today" (owner, 25 Nov 2026: "super intuitive and user friendly UX because I will be working in the admin a lot";
 // docs/ADMIN-CONTROL-CENTRE.md §13). Three cards — what needs you (counts linking straight to each queue), what is
-// scheduled next (the monthly update, aipolicy Monthly's automatic send with its countdown), what changed in 7 days —
-// then the full prioritised list (GET /dashboard/actions) and each arm at a glance. GET /dashboard/today is filtered by role.
+// scheduled next (the monthly update, aipolicy Monthly's next edition: drafted by itself, published by you), what changed
+// in 7 days — then the full prioritised list (GET /dashboard/actions) and each arm at a glance. GET /dashboard/today is filtered by role.
 import { useLoad, Loading, Icon, ago, fmtDate, fmtDateTime, Countdown, Pill } from '../ui.jsx';
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
@@ -32,7 +32,7 @@ export default function Dashboard({ me }) {
   const needs = today?.needs ?? [];
   const waiting = tasks.length > 0 || needs.length > 0;
   const groups = [...new Set(needs.map((x) => x.group))];
-  const autoSend = today?.newsletter?.auto_send;
+  const draft = today?.newsletter?.draft;
 
   return (
     <div class="stack" style="gap:24px">
@@ -50,7 +50,7 @@ export default function Dashboard({ me }) {
             {!today.scheduled.length && <p class="muted" style="margin:0">Nothing is scheduled that your role follows.</p>}
             {today.scheduled.map((x) => <a class="today__next" href={x.link}><strong>{x.label}</strong>
               {x.at && <span class="today__when"><Countdown at={x.at} /> <small class="muted">({fmtDateTime(x.at)})</small></span>}<span class="muted" style="font-size:13px">{x.text}</span></a>)}
-            {autoSend && <p style="margin:0; font-size:13px">{autoSend.state === 'waiting' ? <Pill tone="new">Sends by itself</Pill> : autoSend.state === 'paused' ? <Pill tone="work">Paused</Pill> : <Pill tone="bad">Held</Pill>} <a href={`#/newsletter/${autoSend.edition_id}`}>Open, edit, pause or cancel</a></p>}
+            {draft && draft.state !== 'drafting' && <p style="margin:0; font-size:13px">{draft.state === 'blocked' ? <Pill tone="bad">Needs attention</Pill> : draft.state === 'approved' ? <Pill tone="ok">Approved, not sent</Pill> : <Pill tone="new">Draft ready</Pill>} <a href={draft.link}>Read, edit and publish aipolicy Monthly</a> <span class="muted">· sent only when you publish it</span></p>}
             {today.monthly?.open && <p style="margin:0; font-size:13px"><Pill tone="work">Running</Pill> Update #{today.monthly.open.id}{today.monthly.open.datasets ? ' (one database)' : ''}: {today.monthly.open.done} of {today.monthly.open.total} steps. <a href={today.monthly.open.link}>Progress</a></p>}
           </div>
         </section>

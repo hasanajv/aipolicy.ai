@@ -14,19 +14,13 @@ export interface WeeklySettings {
     /** Also prepare on this day of the month at prepareAt (UTC), for the period since the previous monthly edition; null = off. */
     monthDay: number | null;
     prepareAt: string; sendAt: string; targetPages: number; language: string; notify: boolean;
-    /** Send the automatically drafted edition by itself after the review window (owner decision of 25 Nov 2026: "100% automated"). */
-    autoSend: boolean;
-    /** Hours after the draft is ready during which the owner can open, edit, pause or cancel it (default 48). */
-    reviewHours: number;
-    /** Day of the month (1–28) on which it is sent at sendAt (UTC); null = the first sendAt after the review window. */
-    sendDay: number | null;
   };
   models: { select: string | null; write: string | null; complex: string | null; maxCalls: number; maxOutputTokens: number; fallback: boolean };
   budget: { perEditionUsd: number | null; monthlyUsd: number | null };
 }
 export const WEEKLY_DEFAULTS: WeeklySettings = {
   weights: { global: 20, policy: 20, research: 15, society: 15, novelty: 10, international: 10, evidence: 10 },
-  schedule: { cadence: 'monthly', afterMonthlyUpdate: true, monthDay: null, prepareAt: '05:00', sendAt: '08:00', targetPages: 4, language: 'en', notify: true, autoSend: true, reviewHours: 48, sendDay: null },
+  schedule: { cadence: 'monthly', afterMonthlyUpdate: true, monthDay: null, prepareAt: '05:00', sendAt: '08:00', targetPages: 4, language: 'en', notify: true },
   models: { select: 'gpt-5-mini', write: 'gpt-5-mini', complex: null, maxCalls: 6, maxOutputTokens: 14000, fallback: false },
   budget: { perEditionUsd: 2, monthlyUsd: 10 },
 };
@@ -40,10 +34,7 @@ export async function weeklySettings(db: Db): Promise<WeeklySettings> {
   const sc = out.schedule;
   out.schedule = { cadence: 'monthly', afterMonthlyUpdate: typeof sc.afterMonthlyUpdate === 'boolean' ? sc.afterMonthlyUpdate : true,
     monthDay: Number.isInteger(sc.monthDay) && sc.monthDay >= 1 && sc.monthDay <= 28 ? sc.monthDay : null,
-    prepareAt: sc.prepareAt, sendAt: /^\d{2}:\d{2}$/.test(sc.sendAt ?? '') ? sc.sendAt : '08:00', targetPages: sc.targetPages, language: sc.language, notify: sc.notify,
-    autoSend: typeof sc.autoSend === 'boolean' ? sc.autoSend : true,
-    reviewHours: Number.isFinite(Number(sc.reviewHours)) && Number(sc.reviewHours) >= 1 && Number(sc.reviewHours) <= 720 ? Math.round(Number(sc.reviewHours)) : 48,
-    sendDay: Number.isInteger(sc.sendDay) && sc.sendDay >= 1 && sc.sendDay <= 28 ? sc.sendDay : null };
+    prepareAt: sc.prepareAt, sendAt: /^\d{2}:\d{2}$/.test(sc.sendAt ?? '') ? sc.sendAt : '08:00', targetPages: sc.targetPages, language: sc.language, notify: sc.notify };
   return out;
 }
 export async function setWeeklySetting<K extends keyof WeeklySettings>(db: Db, key: K, value: WeeklySettings[K], by: string) {

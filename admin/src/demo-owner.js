@@ -3,6 +3,7 @@
 // SAMPLE DATA ONLY: every title below is invented and marked "(sample)"; nothing is fetched, saved, published or sent,
 // and reloading resets everything. No real person or organisation appears.
 import { monthlyRunsFor, MONTHLY_GATED } from './demo-monthly-update.js';
+import { draftReady } from './demo-weekly.js';
 
 const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
 const NAMES = { 'incident-map': 'AI Incident Map', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation', 'impact-assessments': 'Impact Assessments',
@@ -123,13 +124,16 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
     if (can('reports')) { add({ key: 'registry:new', group: 'AI Bias', label: 'Bias Registry: new reports to look at', n: 3, link: '#/db/bias-registry/incoming', urgent: true }); add({ key: 'registry:messages', group: 'AI Bias', label: 'Bias Registry: unread messages from reporters', n: 1, link: '#/db/bias-registry/messages', urgent: true }); }
     if (can('news')) add({ key: 'news', group: 'News & Newsletter', label: 'AI Policy News: articles waiting for an editor', n: 2, link: '#/aipolicy-news/articles' });
     if (can('automation') && owner) add({ key: 'monthly', group: 'Updates', label: 'Update #2: databases waiting for your decision', n: 7, link: '#/monthly-update/2', urgent: true });
-    const nlNext = new Date(Date.now() + 45 * 3600e3); nlNext.setUTCMinutes(0, 0, 0); nlNext.setUTCHours(8);
+    // aipolicy Monthly: drafted by itself, published by the owner (25 Nov 2026). The sample draft waits for "read, edit and publish".
+    const draft = can('newsletter') ? draftReady() : null;
+    if (draft) add({ key: 'newsletter_draft', group: 'News & Newsletter', urgent: true, n: 1, link: draft.link,
+      label: draft.state === 'blocked' ? 'aipolicy Monthly draft needs attention — open it' : draft.state === 'approved' ? 'aipolicy Monthly approved — publish it (send to subscribers)' : 'aipolicy Monthly draft ready — read, edit and publish' });
     const scheduled = [];
     if (can('automation')) scheduled.push({ label: 'Monthly update of all databases', at: new Date(Date.now() + 26 * 864e5).toISOString(), text: 'Due a month after the last one: start it when you are ready (sample, demo).', link: '#/monthly-update' });
-    if (can('newsletter')) scheduled.push({ label: 'aipolicy Monthly: automatic send', at: nlNext.toISOString(), text: 'Sent by itself at this time, unless you pause or cancel it (sample countdown: the demo never sends anything).', link: '#/newsletter/dashboard' });
+    if (draft) scheduled.push({ label: 'aipolicy Monthly: next edition', at: null, text: 'Drafted and waiting for you. It is sent only when you publish it (the demo never sends anything).', link: draft.link });
     return ok({ generated_at: new Date().toISOString(), needs,
       monthly: can('automation') ? { open: ownRun && !ownRun.finished_at ? { id: ownRun.id, status: 'running', datasets: [ownRun.dataset], done: ownRun.done, total: ownRun.total, link: '#/monthly-update' } : null, last: { id: 2, status: 'partial', finished_at: ago(5), datasets: null, link: '#/monthly-update/2' }, decisions: [], next_due: null } : null,
-      newsletter: can('newsletter') ? { auto_send: null, waiting_for_approvals: [] } : null,
+      newsletter: can('newsletter') ? { draft, waiting_for_approvals: [] } : null,
       changed: [...(can('observatories') ? [{ label: 'Enforcement & Litigation: published', n: 4, link: '#/db/enforcement' }, { label: 'Impact Assessments: published', n: 2, link: '#/db/impact-assessments' }] : []),
         ...(can('news') ? [{ label: 'AI Policy News: articles published', n: 9, link: '#/aipolicy-news/articles' }] : []), ...(can('reports') ? [{ label: 'Bias Registry: reports received', n: 5, link: '#/db/bias-registry/incoming' }] : [])],
       activity: can('activity') ? [{ actor_name: 'Valon Hasanaj', action: 'approved items in the Approvals list (demo)', target: 'enforcement', at: ago(2) }, { actor_name: 'Demo editor', action: 'published an article (demo)', target: null, at: ago(6) }] : [],

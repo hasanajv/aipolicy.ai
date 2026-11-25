@@ -3,8 +3,9 @@
 *Your Monthly Briefing on Global Artificial Intelligence.* Owner decision of 24 November 2026
 (`docs/architecture/DECISIONS.md`, "Monthly newsletter instead of the Weekly"): the newsletter is monthly. When a monthly
 update run finishes, a **draft** edition is produced automatically from what the run and the month's reviews actually
-**published** in each dataset and from the AI Policy News articles published in the month; it is checked, and — since 25 Nov
-2026 — sent automatically after a review window (§0.5), or after the existing version-bound approval. This page was `docs/AIPOLICY-WEEKLY.md`; §0 describes the monthly change,
+**published** in each dataset and from the AI Policy News articles published in the month; it is checked, and the owner
+reads it, edits it and publishes it from the admin (§0.5, owner decision of 25 Nov 2026). Nothing is ever sent by itself:
+sending always needs the existing version-bound approval. This page was `docs/AIPOLICY-WEEKLY.md`; §0 describes the monthly change,
 §1–§11 the workflow that stays (selection, writing with AI, checks, approval, sending, archive).
 
 ## 0. aipolicy Monthly (24 Nov 2026, migration `245_newsletter_monthly.sql`)
@@ -78,36 +79,45 @@ eligibility, numbers — the period's own dates count as known —, personal det
 for a template draft. The footer says how the edition was drafted ("drafted automatically from fixed templates … without
 AI-written text" or the AI-assisted disclosure).
 
-### 0.5 Sent automatically (owner decision of 25 Nov 2026: "100% automated"; migration 265)
+### 0.5 Drafted automatically, published by the owner (owner decision of 25 Nov 2026; migration 265)
 
-Code: `api/src/weekly/auto-send.ts`, `weekly/monthly.ts` (`approvalsDone`, `runsWaitingForApprovals`), `weekly/run.ts` (step 4
-of the tick), `weekly/render.ts` (footer), `admin/weekly.ts` (`/automation`, `/editions/:id/auto-send/:action`),
-`admin/src/pages/weekly/Overview.jsx` (`AutoSendPanel`). Test: `api/test/newsletter-auto-send.test.ts` (both engines).
+Owner, 25 Nov 2026: "newsletter can be produced automatically after the dataset updates, but I need to be able to read and
+edit and then publish it from admin". This replaces the automatic sending built earlier the same day (never deployed): there
+is no review window, no countdown, no pause or cancel, and no "Send automatically" setting.
+
+Code: `weekly/monthly.ts` (`approvalsDone`, `runsWaitingForApprovals`, `autoDraftAfterRuns`, `draftReady`), `weekly/run.ts`
+(the tick drafts; it sends only editions a person approved and scheduled), `admin/weekly.ts` (`/overview` → `draftReady`,
+`waitingForApprovals`; `/editions/:id` → `recipients`), `admin/today.ts` (Today), `admin/src/pages/weekly/Overview.jsx`
+(`DraftReady`), `admin/src/pages/weekly/Workspace.jsx` (`Flow`, `Approval`). Test: `api/test/newsletter-draft-publish.test.ts`
+(both engines).
 
 * **When it is drafted.** After a monthly update of all databases has finished (completed or partial) **and the owner has
   decided every database of it** that brought items in (approved or declined, whole or item by item). Until then the tick
-  reports `waiting_for_approvals` and the newsletter page and Today say so. On the optional calendar day (`monthDay`) the
-  draft also waits while a finished update has undecided databases. An update started for one database does not trigger a
-  draft. The draft is the template edition of §0.3 (AI is off): published records and published articles only.
-* **The review window.** When the automatic draft is ready, a row in `newsletter_auto_sends` starts the window
-  (`schedule.reviewHours`, default 48). The send time is the first `schedule.sendAt` (UTC) at or after the end of the
-  window, on `schedule.sendDay` when set (`dueAt`). During the window the owner can open and edit the edition (the version
-  current at the send time is the one sent), **pause** it, **resume** it, or **cancel** the automatic send (the manual,
-  version-bound approval stays available). Every change is in the activity log.
-* **Sending.** When the time comes and `schedule.autoSend` is on (default on), the tick approves the CURRENT version with the
-  existing `approve` (blocking checks, records needing approval, the public gate) on the owner's standing decision — the
-  approver is recorded as "Automatic send (owner decision of 25 Nov 2026)", never as a person — and sends it with the existing
-  `sendEdition` (the public gate again, confirmed subscribers only, unsubscribe headers). Any refusal holds the edition
-  (`held`, with the reason) and nothing is sent; "Send automatically again" retries after the cause is fixed.
-* **No e-mail service, no send.** Without `SMTP_URL` the edition is held with the note "no e-mail service is set up", a log line
-  is written, and the owner sees it on the newsletter page and Today. Nothing is recorded as sent.
-* **The footer of an automatically sent edition** says what happened: "… drafted automatically from fixed templates and the
-  published records and articles it lists, without AI-written text; it is checked automatically and sent automatically after
-  a review period in which an editor can change or stop it. It involves no original interviews." (proposed wording; an edition
-  approved by a person keeps the existing footer). This sentence is public newsletter copy: **for the owner's approval**.
-* **Settings** (Newsletter → Settings → Schedule and automatic sending): Send automatically (administrators), Review window
-  (hours), Send day, Send time (UTC). Stored in `newsletter.schedule` (`autoSend`, `reviewHours`, `sendDay`, `sendAt`).
-* The AI prompts `weekly-editor` and `weekly-selector` (used only when AI is on) now name the publication aipolicy Monthly
+  reports `waiting_for_approvals`, and the newsletter page and Today say which update it waits for. On the optional
+  calendar day (`monthDay`) the draft also waits while a finished update has undecided databases. An update started for one
+  database does not trigger a draft. The draft is the template edition of §0.3 (AI is off): published records and published
+  articles only. The record of automatic drafts is `newsletter_auto_drafts` (migration 245: run, edition, outcome, time).
+* **The owner is told.** Today → "What needs you": **"aipolicy Monthly draft ready — read, edit and publish"**, linking to
+  the edition (also "… approved — publish it" once a version is approved, and "… needs attention" when a check stopped it).
+  The newsletter page shows the same at the top, with the three steps. The administrators' e-mail notice (`notify`) is
+  unchanged and only goes out when an e-mail service is configured; never to subscribers.
+* **Read → Edit → Publish.** The edition's page opens on **1 · Read** (the e-mail, web and text previews of the real
+  templates), then **2 · Edit** (every save is a new version, checked again; an edit removes an earlier approval), then
+  **3 · Publish**: "Publish: send version N to subscribers" asks for a confirmation that names the version and the number of
+  confirmed subscribers, then approves exactly that version (`POST /editions/:id/approve`, the existing checks, records
+  needing approval and the public gate) and starts the send (`POST /editions/:id/schedule` with `now`). "Approve only (send
+  later)" and scheduling for a time stay available. Only administrators publish.
+* **Nothing is sent by itself.** The tick sends only editions that a person approved and scheduled, and only while the
+  approval covers the current version; the public gate runs again right before sending (anything no longer public blocks the
+  edition, with the reason). Without an e-mail service on the live server the send is refused, as before.
+* **Footer.** Every edition keeps the original footer ("… read and approved by an editor before it is sent"), which is true:
+  the owner approves each one. The proposed "sent automatically" footer was withdrawn.
+* **Migration 265** (`265_newsletter_draft_not_sent.sql`) replaces the earlier `265_newsletter_auto_send.sql`: it drops
+  `newsletter_auto_sends` if it exists, removes `autoSend`, `reviewHours` and `sendDay` from a stored `newsletter.schedule`,
+  and removes the earlier file's record from `schema_migrations`. A no-op on a database that never had the earlier file.
+* **Settings** (Newsletter → Settings → Schedule): draft after each monthly update, the optional calendar day, the usual
+  send time (for planning only), length, notice. Nothing about automatic sending.
+* The AI prompts `weekly-editor` and `weekly-selector` (used only when AI is on) name the publication aipolicy Monthly
   and a monthly edition; their file names stay.
 
 ### 0.4 Not done
@@ -232,6 +242,10 @@ nothing; scheduling and sending are refused without approval; "Draft again"; the
 back an approved send when a cited record is unpublished; after approval it goes to confirmed subscribers (also those
 carried over with the weekly value); an aipolicy Weekly edition of the archive keeps its masthead and footer.
 `api/test/weekly.test.ts` runs the AI path (AI switched on) unchanged.
+`api/test/newsletter-draft-publish.test.ts` (§0.5, both engines): the draft only after the owner decided every database of
+the run, from published records and news only, with Today's "draft ready — read, edit and publish"; nothing sent by itself
+even a year later, no automatic-send setting, table or endpoint; read → edit → approve the exact version → send goes to
+confirmed subscribers with the original footer; a record unpublished after approval stops the send.
 
 
 `api/test/weekly.test.ts`: the scan and eligibility rules, cross-module clustering, the full flow (internal record

@@ -1,11 +1,11 @@
 // aipolicy Monthly → one edition (also the aipolicy Weekly editions of the archive): status, requests to the worker, selection report, generation centre, editor,
-// previews of the real templates, versions, and (admins) approval and distribution.
+// previews of the real templates, versions, and (admins) approval and distribution. The owner's path is Read → Edit → Publish
+// (owner decision of 25 Nov 2026): the draft is automatic, but nothing is sent until an admin publishes it, after a confirmation.
 import { useEffect, useState } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, Tabs, fmtDateTime, ago, toast } from '../../ui.jsx';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, Tabs, fmtDateTime, ago, toast, hashQuery } from '../../ui.jsx';
 import { Pill, num, usd, dur, Ext, usePoll } from '../news/common.jsx';
 import { ED_STATUS, CLASS, MODULE, SECTION, DIMS, SEGMENT, REQUEST, Pipeline, Checks, href, period, msg, day } from './common.jsx';
 import { Editor } from './Editor.jsx';
-import { AutoSendPanel } from './Overview.jsx';
 import { DEMO } from 'backend';
 
 // The admin's content security policy also applies to srcdoc and blob: frames, so the real panel frames the API's
@@ -14,7 +14,9 @@ const API = '/admin/api';
 
 export default function Workspace({ id, me }) {
   const { data: d, loading, reload } = useLoad(`/newsletter/editions/${id}`);
-  const [tab, setTab] = useState('status');
+  const [tab, setTab] = useState(() => (STEP_TABS.includes(hashQuery().get('step')) ? hashQuery().get('step') : null));
+  // A draft ready for the owner opens on "Read"; any other edition on its status.
+  useEffect(() => { if (d && !tab) setTab(d.content && ['awaiting_approval', 'approved', 'scheduled'].includes(d.edition.status) ? 'preview' : 'status'); }, [d, tab]);
   const working = d && (d.edition.request || ['data_check', 'generating'].includes(d.edition.status));
   usePoll(() => { if (working) reload(); }, 5000);
   if (loading && !d) return <div class="card"><Loading rows={10} /></div>;
@@ -31,9 +33,9 @@ export default function Workspace({ id, me }) {
       <PageHeader back={{ href: href(), label: 'Newsletter centre' }} title={d.content?.headline || `Edition for ${period(e)}`}
         sub={<>{e.cadence === 'weekly' ? 'Earlier format (before Nov 2026)' : 'aipolicy Monthly'} · {e.number ? `No. ${e.number} · ` : ''}{period(e)} · {e.target_pages} pages target · {e.language === 'en' ? 'English' : e.language} · created by {e.created_by} {ago(e.created_at)}</>}
         actions={<><Pill map={ED_STATUS} v={e.status} /><Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button></>} />
-      {d.autoSend && <AutoSendPanel a={d.autoSend} onChange={reload} />}
+      {!locked && d.content && <Flow tab={tab} setTab={setTab} admin={admin} e={e} holds={d.approvalHolds} />}
       <section class="card card__pad"><Pipeline status={e.status} reason={e.block_reason} />
-        {d.monthlyUpdate && <div class="notice notice--info" style="margin-top:10px"><Icon name="info" size={18} /><span>Drafted automatically after <a href={d.monthlyUpdate.link}>monthly update #{d.monthlyUpdate.id}</a> ({d.monthlyUpdate.status}{d.monthlyUpdate.finished_at ? `, finished ${fmtDateTime(d.monthlyUpdate.finished_at)}` : ''}). {d.autoSend ? 'It is sent automatically after the review window (see above), unless you pause or cancel it; you can also approve this exact version and send it yourself.' : 'It is sent once an admin approves one exact version.'}</span></div>}
+        {d.monthlyUpdate && <div class="notice notice--info" style="margin-top:10px"><Icon name="info" size={18} /><span>Drafted automatically after <a href={d.monthlyUpdate.link}>monthly update #{d.monthlyUpdate.id}</a> ({d.monthlyUpdate.status}{d.monthlyUpdate.finished_at ? `, finished ${fmtDateTime(d.monthlyUpdate.finished_at)}` : ''}). It is never sent by itself: read it, edit it if needed, then publish it (approve this exact version and send it).</span></div>}
         {e.request && <div class="notice notice--info" role="status" style="margin-top:10px"><Icon name="info" size={18} /><span><strong>Queued: {REQUEST[e.request]}.</strong> Requested by {e.request_by} {ago(e.requested_at)}. The worker picks it up within a minute; this page refreshes itself.</span></div>}
         {e.last_error && <div class="notice notice--red" role="alert" style="margin-top:10px"><Icon name="alert" size={18} /><span><strong>Last request failed:</strong> {e.last_error}</span></div>}
         {!locked && <div class="row" style="gap:8px; flex-wrap:wrap; margin-top:12px">
@@ -46,7 +48,7 @@ export default function Workspace({ id, me }) {
             : 'Preparing collects the period’s records, applies the confidentiality rules, selects, writes with AI and checks. Writing creates a new version; it never approves or sends.'}</span>
         </div>}
       </section>
-      <Tabs value={tab} onChange={setTab} tabs={[['status', 'Generation and checks'], ['selection', `Selection (${d.candidates.filter((c) => c.included).length} of ${d.candidates.length})`], ['content', 'Edit'], ['preview', 'Previews'], ['send', admin ? 'Approve and send' : 'Approval'], ['versions', `Versions (${d.versions.length})`]].map(([id, label]) => ({ id, label }))} />
+      <Tabs value={tab} onChange={setTab} tabs={[['status', 'Generation and checks'], ['selection', `Selection (${d.candidates.filter((c) => c.included).length} of ${d.candidates.length})`], ['preview', '1 · Read'], ['content', '2 · Edit'], ['send', admin ? '3 · Publish' : '3 · Approval'], ['versions', `Versions (${d.versions.length})`]].map(([id, label]) => ({ id, label }))} />
       {tab === 'status' && <Generation d={d} />}
       {tab === 'selection' && <Selection d={d} id={id} admin={admin} reload={reload} locked={locked} />}
       {tab === 'content' && (d.content ? <Editor d={d} id={id} reload={reload} locked={locked} request={request} /> : <div class="card card__pad"><Empty icon="note" title="Nothing written yet" text="Prepare the edition first; then you can edit every part of it here." /></div>)}
@@ -55,6 +57,21 @@ export default function Workspace({ id, me }) {
       {tab === 'versions' && <Versions d={d} id={id} />}
     </div>
   );
+}
+
+// ---------------------------------------------------------------- read → edit → publish (owner decision of 25 Nov 2026)
+const STEP_TABS = ['status', 'selection', 'preview', 'content', 'send', 'versions'];
+function Flow({ tab, setTab, admin, e, holds }) {
+  const steps = [
+    ['preview', 'Read', 'Read it as subscribers will see it: e-mail, web page and plain text.'],
+    ['content', 'Edit', 'Change any part. Every save is a new version and is checked again.'],
+    ['send', 'Publish', admin ? (holds ? 'Approved: send it to subscribers now, or at a time you choose.' : 'Approve this exact version and send it to subscribers, after a confirmation.') : 'An admin approves this exact version and sends it.'],
+  ];
+  return <section class="card card__pad flow3-card" aria-label="Read, edit, publish">
+    <ol class="flow3 flow3--steps">{steps.map(([id, label, text], i) => <li><button type="button" class={tab === id ? 'is-on' : ''} aria-current={tab === id ? 'step' : undefined} onClick={() => setTab(id)}>
+      <b>{i + 1}</b><span><strong>{label}</strong><small>{text}</small></span></button></li>)}</ol>
+    <p class="muted" style="margin:8px 0 0; font-size:12.5px">{e.status === 'scheduled' ? `Scheduled for ${fmtDateTime(e.scheduled_for)}: it goes out then, unless you remove the schedule.` : 'Nothing is sent by itself. Subscribers receive this edition only when you publish it.'}</p>
+  </section>;
 }
 
 // ---------------------------------------------------------------- generation centre
@@ -192,6 +209,16 @@ function Approval({ d, id, admin, reload }) {
     if (!r.ok) return toast(msg(r), 'bad');
     toast(done(r.data)); reload();
   };
+  // Publish = the two existing steps, after one confirmation: approve this exact version, then send it now.
+  const publish = async () => {
+    setBusy(true);
+    const a = await api('POST', `/newsletter/editions/${id}/approve`, { version: v.version });
+    const r = a.ok ? await api('POST', `/newsletter/editions/${id}/schedule`, { now: true, segment }) : a;
+    setBusy(false); setConfirm(null);
+    if (!r.ok) { toast(a.ok ? `Approved, but not sent: ${msg(r)}` : msg(r), 'bad'); return reload(); }
+    toast('Published: sending to subscribers starts within a minute'); reload();
+  };
+  const to = d.recipients ? (segment === 'all' ? `${num(d.recipients.confirmed)} confirmed subscriber${d.recipients.confirmed === 1 ? '' : 's'}` : segment === 'test' ? `the test group (${num(d.recipients.test_group)})` : SEGMENT[segment].toLowerCase()) : SEGMENT[segment].toLowerCase();
   const holds = d.approvalHolds;
   const approvedOld = e.approved_version && e.approved_version !== e.current_version;
   return (
@@ -205,20 +232,23 @@ function Approval({ d, id, admin, reload }) {
       </section>
       {!admin ? <div class="notice notice--info"><Icon name="info" size={18} /><span>Only admins approve, schedule and send editions. You can edit, prepare and preview.</span></div> : <>
         {v && !holds && !['sending', 'distributed', 'archived'].includes(e.status) && <section class="card card__pad">
-          <h2 class="nr-h">Approve version {v.version}</h2>
+          <h2 class="nr-h">Publish version {v.version}</h2>
           {!v.checks?.ok ? <div class="notice notice--red"><Icon name="alert" size={18} /><span>A blocking check failed (see Generation and checks). This version cannot be approved.</span></div> :
-            <><p class="muted" style="margin:0 0 10px">You approve exactly what the previews show for version {v.version} ({num(v.words)} words). Read the previews and the selection report first.</p>
-              <Button variant="primary" loading={busy} onClick={() => setConfirm('approve')}><Icon name="check" size={15} />Approve version {v.version}</Button></>}
+            <><p class="muted" style="margin:0 0 10px">You publish exactly what the previews show for version {v.version} ({num(v.words)} words). Read it (1 · Read) and make your changes (2 · Edit) first.</p>
+              <div class="row" style="gap:8px; flex-wrap:wrap">
+                <Button variant="primary" loading={busy} onClick={() => setConfirm('publish')}><Icon name="send" size={15} />Publish: send version {v.version} to subscribers</Button>
+                <Button loading={busy} onClick={() => setConfirm('approve')}><Icon name="check" size={15} />Approve only (send later)</Button>
+              </div></>}
         </section>}
         {holds && ['approved', 'scheduled'].includes(e.status) && <section class="card card__pad">
-          <h2 class="nr-h">Send</h2>
+          <h2 class="nr-h">Publish: send to subscribers</h2>
           <div class="grid grid--2">
             <Field label="Who receives it"><select class="select" value={segment} onChange={(x) => setSegment(x.currentTarget.value)}>{Object.entries(SEGMENT).map(([k, l]) => <option value={k}>{l}</option>)}</select></Field>
             <Field label="When (your local time)"><input class="input" type="datetime-local" value={at} onInput={(x) => setAt(x.currentTarget.value)} /></Field>
           </div>
           <div class="row" style="gap:8px; flex-wrap:wrap">
             <Button variant="primary" loading={busy} disabled={!at} onClick={() => setConfirm('schedule')}>Schedule</Button>
-            <Button loading={busy} onClick={() => setConfirm('now')}>Send now</Button>
+            <Button loading={busy} onClick={() => setConfirm('now')}><Icon name="send" size={15} />Send to subscribers now</Button>
             {e.status === 'scheduled' && <Button variant="ghost" loading={busy} onClick={() => post('unschedule', {}, () => 'Schedule removed')}>Remove schedule</Button>}
           </div>
           <h3 class="nr-h" style="margin-top:18px; font-size:13.5px">Test send (staff only)</h3>
@@ -233,15 +263,20 @@ function Approval({ d, id, admin, reload }) {
         <p style="margin:0">{num(d.deliveries.sent)} sent · {num(d.deliveries.failed)} failed{e.distributed_at ? ` · distributed ${fmtDateTime(e.distributed_at)}` : ''}</p>
         {d.tests.length > 0 && <><h3 class="nr-h" style="margin-top:12px; font-size:13.5px">Test sends</h3><ul class="wk-list">{d.tests.map((t) => <li>v{t.version} to {t.to_staff} by {t.sent_by}, {fmtDateTime(t.at)} — {t.ok ? 'sent' : `failed: ${t.error}`}</li>)}</ul></>}
       </section>
-      <Dialog open={!!confirm} onClose={() => setConfirm(null)} title={{ approve: `Approve version ${v?.version}?`, schedule: 'Schedule this edition?', now: 'Send this edition now?', archive: 'Archive this edition?' }[confirm] ?? ''}
+      <Dialog open={!!confirm} onClose={() => setConfirm(null)} title={{ publish: `Publish version ${v?.version} and send it now?`, approve: `Approve version ${v?.version}?`, schedule: 'Schedule this edition?', now: 'Send this edition to subscribers now?', archive: 'Archive this edition?' }[confirm] ?? ''}
         footer={<><Button variant="ghost" onClick={() => setConfirm(null)}>Cancel</Button>
           <Button variant={confirm === 'archive' ? 'red' : 'primary'} loading={busy} onClick={() => {
+            if (confirm === 'publish') publish();
             if (confirm === 'approve') post('approve', { version: v.version }, () => `Version ${v.version} approved`);
             if (confirm === 'schedule') post('schedule', { at: new Date(at).toISOString(), segment }, (r) => `Scheduled for ${fmtDateTime(r.at)}`);
             if (confirm === 'now') post('schedule', { now: true, segment }, () => 'Sending starts within a minute');
             if (confirm === 'archive') post('archive', {}, () => 'Archived');
-          }}>{{ approve: 'Approve', schedule: 'Schedule', now: 'Send now', archive: 'Archive' }[confirm]}</Button></>}>
-        <p style="margin:0">{confirm === 'approve' ? `This approves exactly version ${v?.version}. Any later edit removes the approval.` : confirm === 'archive' ? 'It will not be sent.' : `To: ${SEGMENT[segment]}. Only the approved version ${e.approved_version} is sent.`}</p>
+          }}>{{ publish: 'Publish and send', approve: 'Approve', schedule: 'Schedule', now: 'Send now', archive: 'Archive' }[confirm]}</Button></>}>
+        {confirm === 'publish' ? <div class="stack" style="gap:8px">
+            <p style="margin:0">This approves exactly version {v?.version}, as the previews show it, and sends it to <strong>{to}</strong> within a minute. It cannot be called back once sent.</p>
+            <Field label="Who receives it"><select class="select" value={segment} onChange={(x) => setSegment(x.currentTarget.value)}>{Object.entries(SEGMENT).map(([k, l]) => <option value={k}>{l}</option>)}</select></Field>
+            <p class="muted" style="margin:0; font-size:12.5px">Every item is checked once more right before sending: anything no longer public stops the send.</p></div>
+          : <p style="margin:0">{confirm === 'approve' ? `This approves exactly version ${v?.version}. Nothing is sent yet: send it or schedule it next. Any later edit removes the approval.` : confirm === 'archive' ? 'It will not be sent.' : `To: ${to}. Only the approved version ${e.approved_version} is sent${confirm === 'now' ? ', within a minute. It cannot be called back once sent' : ''}.`}</p>}
       </Dialog>
     </div>
   );

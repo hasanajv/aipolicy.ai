@@ -585,8 +585,9 @@ Three cards, then the details:
 - **What needs you** — per database and feature, how many items wait, each a link straight to the queue (a database's
   Approvals tab, the Bias Registry's incoming reports and messages, articles waiting for an editor, editions to look at,
   studies to approve, the databases of a finished update still waiting for your decision). Red numbers are urgent.
-- **Scheduled next** — the next monthly update of all databases (due a month after the last one) and the **automatic send of
-  aipolicy Monthly with its countdown**; links to open, edit, pause or cancel it.
+- **Scheduled next** — the next monthly update of all databases (due a month after the last one) and **aipolicy Monthly's
+  next edition** (being drafted, or drafted and waiting for you; it is sent only when you publish it). When a draft is ready,
+  "What needs you" shows **"aipolicy Monthly draft ready — read, edit and publish"**, linking to the edition.
 - **What changed (7 days)** — what each database published, news articles published, editions sent, reports received, and
   the latest entries of the activity log.
 Below: **Everything waiting, most urgent first** (the prioritised list of every queue, security alerts and failed jobs) and
@@ -629,18 +630,20 @@ Overview · **Incoming reports** (the case queue with its views) · **In review*
 summary preview**; more tools: case statistics, research data export, downloads, texts & settings. These are the existing
 registry screens; a case still opens at `#/reports/<id>`. Reports are never published one by one: only aggregate figures.
 
-### 13.5 aipolicy Monthly, 100% automated
+### 13.5 aipolicy Monthly: drafted automatically, published by you
 
-After a monthly update of all databases has finished **and you have decided every database of it** (approve or decline,
-whole or item by item), the edition is drafted by itself from what was published — each database's new and updated records
-and the month's AI Policy News articles — with fixed sentences (AI is off), and checked (citations, the public check of every
-item). It is then **sent by itself** to confirmed subscribers on the send day and time once the **review window** (default 48
-hours) has passed. On the newsletter page, the edition and Today you see the countdown and can **open and edit**, **pause**,
-**resume** or **cancel** it. Settings → *Send automatically* (on), *Review window (hours)*, *Send day*, *Send time (UTC)*.
-Only published content can be in it: the check runs again right before sending and holds the edition back if anything was
-unpublished meanwhile. Without an e-mail service on the server nothing is sent: the edition is held and you are told on the
-newsletter page and Today. The manual path stays: approve one exact version, then schedule or send. An edition sent
-automatically says so in its footer (see `docs/AIPOLICY-MONTHLY.md` §0.5). No "Weekly" remains in the admin; editions of the
+Owner, 25 Nov 2026 (replacing the automatic sending planned earlier that day): "newsletter can be produced automatically after
+the dataset updates, but I need to be able to read and edit and then publish it from admin". After a monthly update of all
+databases has finished **and you have decided every database of it** (approve or decline, whole or item by item), the
+edition is drafted by itself from what was published — each database's new and updated records and the month's AI Policy
+News articles — with fixed sentences (AI is off), and checked (citations, the public check of every item). Today and the top
+of the newsletter page then say **"aipolicy Monthly draft ready — read, edit and publish"**. The edition's page leads you
+through three steps: **1 · Read** (the e-mail, web and text previews), **2 · Edit** (every save is a new version, checked
+again), **3 · Publish** ("Publish: send version N to subscribers" asks you to confirm, naming the version and how many
+confirmed subscribers receive it; you can also approve only and schedule a time). **Nothing is ever sent by itself.** Only
+published content can be in it: the check runs again right before sending and stops the send if anything was unpublished
+meanwhile. Without an e-mail service on the server sending is refused. Every edition keeps the original footer ("read and
+approved by an editor before it is sent"). No "Weekly" remains in the admin; editions of the
 earlier format are shown as "Earlier format (before Nov 2026)".
 
 ### 13.6 Research Assistant
@@ -678,7 +681,7 @@ The same table is live in the admin (**Platform map**, with a figure per feature
 | Enforcement · Algorithm Register · Impact Assessments · Standards Implementation · Governance Implementation | their pages, /v1/… | Intelligence Hub → each database |
 | Coverage, profiles, comparisons (intelligence layer) | /intelligence-hub/coverage/, /v1/coverage, /v1/intelligence | Settings → Sources & data quality → Coverage (monitored) |
 | AI Policy News: articles, sections, regions, search, saved articles, briefing | /news/…, /newsroom/, /v1/news | News & Newsletter → AI Policy News |
-| aipolicy Monthly: sign-up, confirmation, preferences, unsubscribe, archive | /newsletter/…, /v1/subscriptions, /v1/newsletter | News & Newsletter → aipolicy Monthly (editions, automatic send, subscribers, settings, e-mail delivery) |
+| aipolicy Monthly: sign-up, confirmation, preferences, unsubscribe, archive | /newsletter/…, /v1/subscriptions, /v1/newsletter | News & Newsletter → aipolicy Monthly (editions: read, edit, publish; subscribers, settings, e-mail delivery) |
 | Research Lab studies (experiments, protocol, results, preview) | /experiments/, /app/experiments/, /v1/experiments, /v1/collect | Research → Research Lab studies |
 | Research library | /research/, /research/library/, /research/output/, /v1/research | Research → Drafts & library |
 | Ask aipolicy research assistant (in build) | /research-assistant/, /v1/research-assistant | Research → Research Assistant (monitored; page switch) |
@@ -705,10 +708,10 @@ that had no home). Everything else already had a screen; it is now found by arm.
   (its own row: automation:edit) → `startRun({ datasets: [id] })`; `GET /dashboard/today`, `GET /dashboard/platform`
   (`admin/today.ts`, dashboard); `GET /automation/research-assistant/sources`; `GET|POST /app-releases`, `PUT /app-releases/:id`,
   `POST|GET /app-releases/:id/file`, `POST /app-releases/:id/publish|retire` (`admin/app-releases.ts`, config); newsletter:
-  `GET /newsletter/automation`, `POST /newsletter/editions/:id/auto-send/pause|resume|cancel`; registry queue views
+  `GET /newsletter/overview` (`draftReady`, `waitingForApprovals`), `GET /newsletter/editions/:id` (`recipients`); registry queue views
   `review`, `approved`, `declined`. Public: `GET /v1/app/latest`, `GET /v1/app/download` (`routes/app.ts`).
 - Migrations: `264_owner_item_approvals.sql` (`mu_item_approvals`: the owner's decision on single items of an update; the
-  monthly gate accepts the database approval or the item's), `265_newsletter_auto_send.sql` (`newsletter_auto_sends`),
+  monthly gate accepts the database approval or the item's), `265_newsletter_draft_not_sent.sql` (replaces the never deployed `265_newsletter_auto_send.sql`: drops `newsletter_auto_sends` where it ran),
   `266_app_releases.sql` (`app_releases`, at most one current). 267–269 not used.
 - The monthly gate (`modules/publishing/monthly-gate.ts`) now receives the item id (observatory `publishRecord` and
   `publishByOwnerDecision`, Governance `decideObservation` and `confirmObservationByOwnerDecision`, Law & Standards
@@ -716,13 +719,13 @@ that had no home). Everything else already had a screen; it is now found by arm.
 - Admin: `admin/src/sections.jsx` (menu, breadcrumbs), `databases.js` (tab order, Bias Registry sections, old tab
   redirects), `pages/core/DbOwner.jsx` (Approvals, Run now, Rejected), `DatabaseWorkspace.jsx`, `pages/Dashboard.jsx`
   (Today), `pages/core/Platform.jsx`, `pages/core/AppReleases.jsx`, `pages/core/ResearchAssistant.jsx`,
-  `pages/weekly/Overview.jsx` (`AutoSendPanel`), `pages/Reports.jsx` (`base`, `stage`), `ui.jsx` (`Confirm`, `Countdown`,
+  `pages/weekly/Overview.jsx` (`DraftReady`), `pages/weekly/Workspace.jsx` (`Flow`: Read → Edit → Publish), `pages/Reports.jsx` (`base`, `stage`), `ui.jsx` (`Confirm`, `Countdown`,
   `Chips`, `Pill`), `styles.css`. Demo: `demo-owner.js`, `demo-weekly.js`, `demo-registry.js`.
 - Tests: `api/test/owner-workflow.test.ts` (per-database run offline with a fixture fetcher, scoped report, approvals and
   gate; the Approvals list and its decisions with roles; Rejected & reopen; Today, platform map; Research Assistant data;
-  app versions and the public endpoints), `api/test/newsletter-auto-send.test.ts` (draft only after the approvals, sent after
-  the window to confirmed subscribers, published items only, the footer; pause / resume / held when a cited record is
-  unpublished / cancel; no e-mail service → held and the owner told; the switch). The click-through visits every new screen
+  app versions and the public endpoints), `api/test/newsletter-draft-publish.test.ts` (draft only after the approvals, published items
+  only, Today's "draft ready"; nothing sent by itself even a year later and no automatic-send setting; read → edit → approve
+  → send to confirmed subscribers with the original footer; a record unpublished after approval stops the send). The click-through visits every new screen
   for every role at 1440 and 390 px and the demo build.
 - Results (25 Nov 2026): `tsc --noEmit --noUnusedLocals` and `check:boundaries` clean; `roles:sync-demo` run (no new
   capability: the new routes use existing ones); full suites PGlite 96 files, 877 passed / 1 skipped, PostgreSQL 16 96 files,

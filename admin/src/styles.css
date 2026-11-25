@@ -784,11 +784,20 @@ label.row > select, label.row > input { min-width: 0; max-width: 100%; }
 .progress { height: 10px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
 .progress b { display: block; height: 100%; background: var(--info); border-radius: 999px; transition: width .4s; }
 .runnow { border-left: 4px solid var(--info); }
-.autosend { border-left: 4px solid var(--info); }
-.autosend--paused { border-left-color: var(--warn); }
-.autosend--held { border-left-color: var(--red); }
-.autosend--sent { border-left-color: var(--ok); }
-.autosend__count strong { font-size: 18px; color: var(--red-dark); }
+.draftready { border-left: 4px solid var(--info); }
+.draftready--ready, .draftready--approved { border-left-color: var(--ok); }
+.draftready--blocked { border-left-color: var(--red); }
+.flow3 { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px; padding: 0; list-style: none; font-size: 13.5px; }
+.flow3 li { display: flex; align-items: center; gap: 6px; }
+.flow3 b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; flex-shrink: 0; }
+.flow3--steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.flow3--steps li { display: block; min-width: 0; }
+.flow3--steps button { display: flex; gap: 10px; align-items: flex-start; width: 100%; height: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: inherit; font: inherit; cursor: pointer; }
+.flow3--steps button:hover { border-color: var(--ink-2); }
+.flow3--steps button.is-on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.flow3--steps button span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.flow3--steps small { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+@media (max-width: 640px) { .flow3--steps { grid-template-columns: 1fr; } }
 .app-preview__box { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); }
 .app-preview__icon { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 700; flex-shrink: 0; }
 @media (max-width: 640px) {
