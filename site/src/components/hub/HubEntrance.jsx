@@ -118,7 +118,7 @@ export default function HubEntrance({ app = false }) {
               {rows.map((x) => { const d = byId[x.dataset]; return (
               <tr data-db={x.dataset}><th scope="row"><a href={x.href}>{V.rows[x.dataset] ?? d?.short_name ?? x.dataset}</a></th>
                 <td data-as-of>{d?.data_as_of ? day(d.data_as_of) : ds.loading ? '…' : V.unknown}</td>
-                <td data-next>{d?.update?.next_update ? day(d.update.next_update) : ds.loading ? '…' : d ? V.notScheduled : V.unknown}</td></tr>); })}
+                <td data-next>{d?.update?.next_update ? day(d.update.next_update) : ds.loading ? '…' : V.notScheduled}</td></tr>); })}
             </tbody>
           </table>
           <p class="he-living__cad"><span>{V.cadenceLabel}</span> {V.cadence}</p>

@@ -50,9 +50,9 @@
       "asOf": "Data as of",
       "next": "Next update",
       "cadenceLabel": "Update schedule",
-      "cadence": "Every month",
-      "notScheduled": "Not scheduled yet",
-      "unknown": "Not available",
+      "cadence": "First week of every month",
+      "notScheduled": "First week of the month",
+      "unknown": "Living database",
       "rows": {
         "law-and-standards": "AI Law & Standards",
         "enforcement": "Enforcement & Litigation",

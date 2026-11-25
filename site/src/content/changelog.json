@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "v1.14.34",
+      "date": "2026-11-25",
+      "tag": "site · app · AI Bias",
+      "title": "Bias Registry panel after the observatories; Hub update table",
+      "desc": "Owner's decision of 25 November 2026: on the AI Bias page the Bias Registry panel, unchanged, now comes after the AI System Evaluation & Audit Observatory and the AI Accountability & Remedy Observatory; the AI Incident Map comes first. In the Intelligence Hub’s “A living database” table, a database without a date of data now reads “Living database” and its next update “First week of the month” (both read “Not available” or “Not scheduled yet”); the update schedule reads “First week of every month” (it read “Every month”).",
+      "bullets": []
+    },
+    {
       "version": "v1.14.33",
       "date": "2026-11-25",
       "tag": "site · app · admin · API",

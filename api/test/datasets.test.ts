@@ -212,7 +212,7 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     const bias = db.bias.items as { dataset: string; href: string }[];
     const hub = (db.hub.groups as { title: string; items: { dataset: string; href: string }[] }[]);
     // AI Bias arm: databases 1–4; Intelligence Hub: the other six in three headed pairs (owner, 25 Nov 2026: a 2-2-2 listing)
-    expect(bias.map((x) => x.dataset)).toEqual(['bias-registry', 'incident-map', 'evaluations', 'accountability']);
+    expect(bias.map((x) => x.dataset)).toEqual(['incident-map', 'evaluations', 'accountability', 'bias-registry']);   // owner, 25 Nov 2026: Bias Registry after the observatories
     expect(hub.map((g) => [g.title, g.items.map((x) => x.dataset)])).toEqual([
       ['Laws and enforcement', ['law-and-standards', 'enforcement']],
       ['Public-sector AI', ['algorithm-register', 'impact-assessments']],

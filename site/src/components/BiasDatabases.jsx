@@ -124,12 +124,13 @@ export default function BiasDatabases() {
       <section class="imp-wrap bdb" id="databases" aria-labelledby="bdb-h">
         <p class="imp-eyebrow" id="bdb-h">{DB.bias.title}</p>
         <div class="bdb-list">
-          <BiasRegistryPanel st={st} />
           <div id="incident-map"><IncidentPanel bare /></div>
           <div class="he-panels" role="group" aria-labelledby="bdb-h">
             <ObservatoryPanel id="evaluations" />
             <ObservatoryPanel id="accountability" />
           </div>
+          {/* Owner, 25 Nov 2026: the Bias Registry panel follows the Evaluation and Accountability databases. */}
+          <BiasRegistryPanel st={st} />
         </div>
         <ResearchAssistantLink class="bdb-ra" />
       </section>
