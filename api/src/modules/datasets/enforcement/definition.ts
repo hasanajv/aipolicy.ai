@@ -118,6 +118,9 @@ function checklist(r: FullRecord): CheckItem[] {
     { id: 'sanction', ok: r.sanction_amount == null || ['final_decision', 'under_appeal', 'settled'].includes(s ?? ''), blocking: true,
       text: r.sanction_amount == null || ['final_decision', 'under_appeal', 'settled'].includes(s ?? '') ? 'No sanction is shown for a matter that was not decided' : 'An amount is recorded although nothing was decided (a proposed or annulled amount belongs in the outcome text)' },
   ];
+  // "Decision or judgment" is defined as decided with no pending appeal: a lodged appeal means "under appeal".
+  if (s === 'final_decision' && r.appeal_status === 'lodged') items.push({ id: 'appeal_pending', ok: false, blocking: true, text: 'An appeal is recorded as lodged, but the status is "Decision or judgment" (no pending appeal)',
+    hint: 'Set the procedural status to "under appeal", or correct the appeal field.' });
   if (s && DECIDED.includes(s) && !r.official_decision_url) items.push({ id: 'official_decision', ok: false, warn: true, text: 'The address of the official decision is not recorded', hint: 'Add it when the decision is published; otherwise say in the outcome where it can be found.' });
   if (s && NOT_FINAL.includes(s) && s !== 'under_appeal' && FINDING_WORDS.test(`${r.title} ${r.summary}`) && !/\balleg/i.test(`${r.title} ${r.summary}`))
     items.push({ id: 'wording', ok: false, warn: true, text: 'The title or summary uses words that state a finding (e.g. "fined", "violated") although nothing has been decided', hint: 'Write the allegation as an allegation.' });

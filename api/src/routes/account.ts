@@ -3,8 +3,8 @@
 //   * No passwords and no payments. A reader asks for a link by e-mail, opens it, and is signed in; or, where
 //     WhatsApp sign-in is switched on (account/whatsapp.ts), asks for a six-digit code by WhatsApp and types it.
 //     Both lead into the same account system and the same sessions. An account has an address, a number, or both.
-//   * No cookies: the website (aipolicy.ai), the API (api.aipolicy.ai) and the phone app (https://localhost,
-//     capacitor://localhost) are different origins. The session token is returned once and sent back as
+//   * No cookies: the website (aipolicy.ai), the API (api.aipolicy.ai) and the app build (which may have an
+//     address of its own) are different origins. The session token is returned once and sent back as
 //     `Authorization: Bearer …`; only its keyed hash is stored.
 //   * Entirely separate from staff accounts (admin/auth.ts): different tables, different token, and the admin
 //     panel only ever reads its own cookie. A reader session can never open /admin.

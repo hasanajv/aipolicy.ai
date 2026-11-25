@@ -7,8 +7,8 @@ and quotations, separate verification checks, versions, a review queue, search, 
 with licence and citation, an admin workspace, a public API with downloads — and the rule that **nothing is public
 until a person approves it**. Instead of building that seven times, it is built once. A new observatory is now mostly a
 **definition** (its fields, vocabularies and the checks specific to it) plus one table for its own columns. The first
-observatory built this way is the AI Regulatory Enforcement & Litigation Tracker (`docs/ENFORCEMENT.md`); the second is
-the AI Procurement & Vendor Database (`docs/PROCUREMENT.md`, migration 075).
+observatory built this way is the AI Regulatory Enforcement & Litigation Tracker (`docs/ENFORCEMENT.md`). (The second
+was the AI Procurement & Vendor Database, migration 075, removed on 26 Nov 2026.)
 
 The publication rule is enforced by the database itself: a record can only be "published" together with the staff
 accounts of the person who approved it and the person who published it. Collectors, seed steps and AI have no staff

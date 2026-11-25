@@ -8,7 +8,7 @@ privacy impact assessments about AI systems, equality and human-rights assessmen
 conformity documentation, independent audits and accountability reports — who assessed which system, under which
 framework, whether a source states it was completed, whether the document is published, and what it covers. It is the
 third observatory on the shared scaffold (`docs/OBSERVATORY-SCAFFOLD.md`), built exactly like the Enforcement & Litigation
-Tracker and the Procurement & Vendor Database: one definition plus one table (`ia_assessments`, migration 105).
+Tracker: one definition plus one table (`ia_assessments`, migration 105).
 
 Four rules are built into the code, the screens and the database:
 
@@ -24,7 +24,7 @@ Four rules are built into the code, the screens and the database:
   monitoring: the text as published with its source, or "not stated in the document". Never inferred; the collectors
   never fill them.
 
-Links to Algorithm Register entries and to procurement records are **proposed** by rules that need **two signals** and
+Links to Algorithm Register entries are **proposed** by rules that need **two signals** and
 are shown only after a person confirms them (the scaffold refuses a system's confirmation; the database refuses a
 confirmed link without a person).
 
@@ -164,9 +164,6 @@ Proposed only, never confirmed automatically:
   notices) are never a signal. One signal alone proposes nothing; a record matching more than 20 entries is ambiguous and
   gets none. Seeded candidates carry the link to their own entry
   (basis "seed origin": the entry itself states the assessment and names the same public body).
-- **procurement → assessment** (`HAS_ASSESSMENT`, on the procurement record): the Procurement database's own rule
-  (`procurement/links.ts`, same authority entity + a shared document or the same AI system entity), run by its
-  "prepare" action; this registry writes the mentions it reads (roles `authority`, `ai_system`). Tested end to end.
 Public pages show only confirmed links to public records.
 
 ## 7. Public explorer and API — listed since 18 Nov 2026 (migration 125)

@@ -463,7 +463,7 @@ describe('Module 3: translations', () => {
       expect(new Set(x.profiles.filter((p) => p.origin === 'tr').map((p) => p.status)).size).toBe(1);
       expect(renderCase(x.cases[0]!, x.profiles[5]!).body).toContain('Ayşe Demir'); expect(renderCase(x.cases[0]!, x.profiles[4]!).body).toContain('Mehmet Yılmaz');
       expect(d.conditions[1]!.consent).toBe(t.texts['version.arm3a.consent']); expect(d.conditions[2]!.consent).toBe(t.texts['version.arm3b.consent']); expect(t.texts['version.arm3b.consent']).toBe(t.texts['version.arm3a.consent']);
-      expect(t.texts.thanks_text).toContain('anita.manatschal@unine.ch');
+      expect(t.texts.thanks_text).toContain('info@aipolicy.ai');
     }
   });
 });

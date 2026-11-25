@@ -26,7 +26,7 @@ services:
     volumes: [hub_storage:/app/storage]   # Intelligence Hub files (monthly archive, verification evidence); shared with the worker
     ports: ["8787:8787"]
     depends_on: { db: { condition: service_healthy } }
-  worker:   # collection, Intelligence Hub crawler and processing queue, AI drafting, Weekly Newsletter (nothing publishes without approval)
+  worker:   # collection, Intelligence Hub crawler and processing queue, AI drafting, the newsletter aipolicy Monthly (nothing publishes without approval)
     build: { context: .., dockerfile: api/Dockerfile }
     restart: unless-stopped
     command: ["node", "dist/worker.js"]

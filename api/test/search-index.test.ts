@@ -49,7 +49,7 @@ beforeAll(async () => {
   await db.query(`UPDATE algo_systems SET hidden_at = now(), hidden_reason = 'hiddenreasonwordzz' WHERE id = 'AR-S002'`);
   await db.query(`UPDATE algo_systems SET withdrawn_at = now() WHERE id = 'AR-S003'`);
   // A Bias Registry report whose free text carries a unique word: never searchable.
-  await ctx.call('POST', '/v1/reports', { ...validReport(), story: 'Registrystorywordzz happened to me.', org: 'Registryorgwordzz GmbH' });
+  await ctx.call('POST', '/v2/reports', validReport({ story: 'Registrystorywordzz happened to me, twice in a row.', org: 'Registryorgwordzz GmbH' }));
   // Entities (M1.7): the law's own entity with an abbreviation, a translation of Germany, the Register body's abbreviation.
   await db.query(`INSERT INTO ent_entities (id, type, name, origin, created_by, dataset_ref, notes) VALUES ('E-LAW-T1','LAW','Data Act','intel_records','t','legal:' || $1, 'entitynotewordzz'),
     ('E-CTRY-DE','CTRY','Germany','countries','t',NULL,NULL), ('E-AUTH-SBE','AUTH','State Board of Elections','algo_systems','t',NULL,NULL)`, [ids.act]);

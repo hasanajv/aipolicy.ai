@@ -17,7 +17,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AppTabBar from '../components/AppTabBar.astro';
 import { isApp } from '../lib/app-mode.js';
-import { iosAppId } from '../lib/app-links.js';
 import { breadcrumbList, graph, ldJson } from '../lib/seo/schema.js';
 
 interface Props {
@@ -57,8 +56,6 @@ const ld = graph([...(jsonLd ?? []), breadcrumbList(breadcrumbs ?? [], Astro.url
 // Search Console / Bing verification (docs/SEO-ARCHITECTURE.md §2.8): public tokens from the build environment, on the
 // home page only; nothing is written while they are empty. The preferred route is the DNS TXT record (no code).
 const verify = !isApp && Astro.url.pathname === '/' ? { google: import.meta.env.PUBLIC_GSC_VERIFICATION ?? '', bing: import.meta.env.PUBLIC_BING_VERIFICATION ?? '' } : { google: '', bing: '' };
-// Safari's own app banner ("Open" when the app is installed, "Get" when not), once the App Store link is set.
-const appStoreId = isApp ? '' : iosAppId();
 ---
 <!doctype html>
 <html lang="en" class:list={[{ 'is-app': isApp }]}>
@@ -94,7 +91,6 @@ const appStoreId = isApp ? '' : iosAppId();
     {/* No hreflang: every page exists in English only (SEO brief §7: hreflang only for real translations). */}
     {ld && <script type="application/ld+json" set:html={ldJson(ld)} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}, app-argument=${canonical}`} />}
     {isApp && <link rel="manifest" href="/manifest.webmanifest" />}
     {isApp && <meta name="apple-mobile-web-app-capable" content="yes" />}
     {isApp && <style is:inline set:html={'@view-transition{navigation:auto}::view-transition-old(root){animation:160ms ease both appFadeOut}::view-transition-new(root){animation:220ms cubic-bezier(.2,.7,.2,1) both appFadeIn}@keyframes appFadeOut{to{opacity:0}}@keyframes appFadeIn{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}'} />}
@@ -275,60 +271,6 @@ const appStoreId = isApp ? '' : iosAppId();
         };
         bar.querySelector('.aipolicy-cookie-accept')!.addEventListener('click', () => dismiss('accepted'));
         bar.querySelector('.aipolicy-cookie-reject')!.addEventListener('click', () => dismiss('rejected'));
-      }
-    </script>
-    <script>
-      // Website ↔ installed app: in the app, an aipolicy.ai link tapped elsewhere (e-mail, chat) opens the same page here.
-      // On the website the download buttons always lead to /get-app/, which offers the downloadable app (25 Nov 2026: no
-      // store versions; the page reads the current version from GET /v1/app/latest).
-      import { appPathFor } from '../lib/app-links.js';
-      const cap = (window as any).Capacitor;
-      if (document.documentElement.classList.contains('is-app')) {
-        const App = cap?.Plugins?.App;
-        const go = (url?: string) => {
-          const p = url && appPathFor(url);
-          if (p && p !== location.pathname + location.search + location.hash) location.href = p;
-        };
-        if (App && !(window as any).__aipolicyLinks) {
-          (window as any).__aipolicyLinks = true;
-          App.addListener('appUrlOpen', (e: { url: string }) => go(e.url));
-          // A cold start from a link: follow it once per launch.
-          if (!sessionStorage.getItem('aipolicy_launch_url_done')) {
-            sessionStorage.setItem('aipolicy_launch_url_done', '1');
-            App.getLaunchUrl?.().then((r: { url?: string } | undefined) => go(r?.url)).catch(() => {});
-          }
-        }
-        // Live updates: website changes reach installed apps without a store release. The new version downloads in the
-        // background and switches in only after the app was closed (or left for 30 minutes), never mid-survey.
-        const Up = cap?.Plugins?.CapacitorUpdater;
-        if (Up && !(window as any).__aipolicyUpdates) {
-          (window as any).__aipolicyUpdates = true;
-          Up.notifyAppReady().catch(() => {}); // this version started fine: keep it (otherwise the app rolls back)
-          const KEY = 'aipolicy_update_checked_at';
-          const check = async () => {
-            try { localStorage.setItem(KEY, String(Date.now())); } catch {}
-            try {
-              const [own, m, builtin] = await Promise.all([
-                fetch('/bundle.json').then((r) => r.json()),
-                fetch(`${import.meta.env.SITE}/app-update/manifest.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
-                Up.getBuiltinVersion(),
-              ]);
-              if (!m?.version || !m.url || m.version === own.version) return;  // already up to date
-              if (m.shell !== builtin.version) return;                          // needs a new app from the store first
-              const { bundles } = await Up.list();
-              // A version that already failed to start (and was rolled back) is never installed again: the next website
-              // release brings a new version. Failed bundles are kept (autoDeleteFailed: false) so this can be seen.
-              if (bundles.some((x: { version: string; status: string }) => x.version === m.version && x.status === 'error')) return;
-              const b = bundles.find((x: { version: string; status: string }) => x.version === m.version && (x.status === 'success' || x.status === 'pending'))
-                ?? await Up.download({ url: m.url, version: m.version, checksum: m.checksum });
-              await Up.setMultiDelay({ conditionMode: 'or', delayConditions: [{ kind: 'kill' }, { kind: 'background', value: '1800000' }] });
-              await Up.next({ id: b.id });
-            } catch { /* offline or server unreachable: try again later */ }
-          };
-          const due = () => { let t = 0; try { t = Number(localStorage.getItem(KEY)) || 0; } catch {} return Date.now() - t > 6 * 3600e3; };
-          if (!sessionStorage.getItem(KEY)) { sessionStorage.setItem(KEY, '1'); setTimeout(check, 4000); }
-          App?.addListener('resume', () => { if (due()) check(); });
-        }
       }
     </script>
     <Beacon />

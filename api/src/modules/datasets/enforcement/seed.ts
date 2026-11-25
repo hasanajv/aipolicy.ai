@@ -99,7 +99,7 @@ export async function seedFromLawDatabase(db: Db) {
   const rows = (await db.query<any>(`
       SELECT 'record' AS what, r.id::text AS id, r.title, r.country, r.official_url AS url, r.kind AS detail FROM intel_records r
         WHERE r.kind IN ('enforcement','court') AND r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL
-      UNION ALL SELECT 'development', d.id::text, d.headline, d.country, d.source_url, d.category FROM intel_developments d
+      UNION ALL SELECT 'development', d.id::text, d.headline, d.country, d.source_url, d.category FROM intel_public_developments d
         WHERE d.state = 'published' AND d.category IN ('enforcement','enforcement_action','enforcement_decision','court','court_decision','court_judgment')
       UNION ALL SELECT 'implementation', i.id::text, i.title, i.country, i.source_url, i.kind FROM intel_implementation i
         WHERE i.kind = 'enforcement' AND i.state = 'published'`)).rows;

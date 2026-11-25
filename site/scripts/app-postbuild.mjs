@@ -1,7 +1,6 @@
-// After `PUBLIC_APP=1 astro build --outDir app-dist`: icons, web app manifest, and bundle.json (the app's version).
+// After `PUBLIC_APP=1 astro build --outDir app-dist`: the icons and the web app manifest of the installable web app.
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 
@@ -41,17 +40,3 @@ fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
 }, null, 2));
 
 console.log('✓ app: icons and manifest written');
-
-// bundle.json: which app build this is (a fingerprint of every file) and which native app shell it needs.
-// The installed app compares it with https://aipolicy.ai/app-update/manifest.json to pick up website changes.
-{
-  const shell = JSON.parse(fs.readFileSync(new URL('../../app/capacitor.config.json', import.meta.url), 'utf8')).plugins?.CapacitorUpdater?.version ?? 'shell-1';
-  const all = [];
-  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const p = path.join(d, e.name); e.isDirectory() ? walk(p) : all.push(p); });
-  walk(out);
-  const h = crypto.createHash('sha256');
-  for (const f of all.filter((f) => !f.endsWith(`${path.sep}bundle.json`)).sort()) h.update(path.relative(out, f)).update('\0').update(fs.readFileSync(f)).update('\0');
-  const bundle = { version: h.digest('hex').slice(0, 16), shell }; // same files, same version: nothing to download
-  fs.writeFileSync(path.join(out, 'bundle.json'), JSON.stringify(bundle));
-  console.log(`✓ app bundle ${bundle.version} (needs native ${shell})`);
-}

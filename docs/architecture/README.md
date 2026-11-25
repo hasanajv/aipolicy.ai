@@ -3,8 +3,13 @@
 The architecture record of the aipolicy programme that started with the owner's brief of 18 November 2026. Each
 document begins with a plain-language summary for the owner, followed by the technical detail.
 
-- **[BRIEF-2026-11-18.md](BRIEF-2026-11-18.md)** — the owner's master brief, condensed but complete, including the
-  standing rules and the data-access rule (public data only, no paid sources). Binding for every engineer.
+**Read these as a dated record.** `current-state.md`, `target-architecture.md`, `migration-plan.md` and
+`implementation-status.md` were written between 18 and 25 November 2026 and describe the platform at that time. Since
+then (26 November 2026, `DECISIONS.md`, "Clean-up before publication") the iOS/Android shell `app/`, the AI Procurement
+& Vendor Database, the `/v1/hub/*` shims, the first report intake `POST /v1/reports` and the working papers (the owner's
+brief `BRIEF-2026-11-18.md`, the wording lists, dated reports, the design mock-ups `pages/`) were removed from the
+repository. Where these documents name them, they describe history. The owner's brief and the reports named
+`reports/…` are kept in the owner's archive, outside this repository. The decision log `DECISIONS.md` is current.
 
 - **[current-state.md](current-state.md)** — what exists today, module by module: website and app, API, all 120
   database tables with row counts from the preview database, sign-in and roles, every route group, the twenty worker

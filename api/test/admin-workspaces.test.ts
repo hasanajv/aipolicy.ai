@@ -96,7 +96,7 @@ describe('M6.4 source health dashboard', () => {
     await source(ctx, 'sh-overdue', { last_success_at: new Date(Date.now() - 10 * 86400e3).toISOString(), frequency_hours: 24 });
     await source(ctx, 'sh-paid', { access: 'not_collected_paid', enabled: false, collection: 'none', access_note: 'subscription only' });
     await source(ctx, 'sh-robots', { access: 'not_collected_robots', enabled: false, collection: 'none' });
-    await source(ctx, 'sh-key', { access: 'free_registration', connector_config: { secret: 'api_data_gov_key' }, datasets: ['procurement'] });
+    await source(ctx, 'sh-key', { access: 'free_registration', connector_config: { secret: 'api_data_gov_key' }, datasets: ['impact-assessments'] });
     for (const ok of [true, false, false, false]) await q(ctx, `INSERT INTO src_attempts (source_id, kind, ok, error_class) VALUES ('sh-failing','collection',$1,$2)`, [ok, ok ? null : 'http_5xx']);
     await q(ctx, `INSERT INTO src_attempts (source_id, kind, ok) VALUES ('sh-failing','test',true)`);   // a connectivity test is not a collection
 

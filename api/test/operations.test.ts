@@ -9,7 +9,7 @@ import { setup } from './helpers.js';
 import { redact, requestId } from '../src/core/log.js';
 import { extensions } from '../src/core/extensions.js';
 
-const lines = (spy: ReturnType<typeof vi.spyOn>) => spy.mock.calls.map((c) => String(c[0])).filter((l) => l.startsWith('{')).map((l) => JSON.parse(l));
+const lines = (spy: ReturnType<typeof vi.spyOn>): Record<string, any>[] => spy.mock.calls.map((c: unknown[]) => String(c[0])).filter((l: string) => l.startsWith('{')).map((l: string) => JSON.parse(l) as Record<string, any>);
 
 describe('GET /v1/ready', () => {
   it('is not ready until the worker has ticked, then ready; says nothing beyond three ok/fail checks', async () => {
@@ -60,7 +60,7 @@ describe('structured request logs', () => {
     out.mockRestore();
     expect(res.headers.get('x-request-id')).toBe('trace-12345678');
     expect(res2.headers.get('x-request-id')).toMatch(/^[0-9a-f-]{36}$/);
-    const l = got.find((x) => x.request_id === 'trace-12345678');
+    const l = got.find((x) => x.request_id === 'trace-12345678')!;
     expect(l).toMatchObject({ level: 'info', msg: 'request', method: 'GET', route: '/v1/enforcement/records/:id', status: res.status });
     expect(typeof l.duration_ms).toBe('number');
     expect(typeof l.t).toBe('string');

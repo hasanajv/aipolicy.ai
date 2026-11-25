@@ -1,12 +1,13 @@
 # Launch checklist: website, server, admin panel and app
 
-Every step, in order. Last checked against the code on 17 November 2026.
+Every step, in order. Last checked against the code on 26 November 2026 (the app is an installable web app: there is no
+App Store or Google Play version; the newsletter is aipolicy Monthly and is never sent by itself).
 
 - **You**: something only you can do (accounts, payments, DNS, approvals).
 - **Engineer**: the person (or the assistant in a chat session) who does the technical part.
 - **Together**: you type, the engineer guides you.
 
-**Read this first.** Nothing has been put online yet. The website and the app were built and tested on a test machine, and the server scripts were rehearsed against stand-ins, but the real server, the real database, real e-mail and the app stores have never been used with this project. The steps marked **first real test** are the moments where something new happens for the first time. Plan a quiet day for phases 2 to 5 and do not announce anything until phase 9 is done.
+**Read this first.** Nothing has been put online yet. The website and the app were built and tested on a test machine, and the server scripts were rehearsed against stand-ins, but the real server, the real database, and real e-mail have never been used with this project. The steps marked **first real test** are the moments where something new happens for the first time. Plan a quiet day for phases 2 to 5 and do not announce anything until phase 9 is done.
 
 Never paste a password, key or connection line into a chat or an e-mail. Type them only where this list says.
 
@@ -17,7 +18,7 @@ Never paste a password, key or connection line into a chat or an e-mail. Type th
 - [ ] **0.1 You:** say "push". **Engineer:** puts the latest code on GitHub.
 - [ ] **0.2 You:** have a password manager ready (1Password, Bitwarden or similar). You will save about ten secrets in it.
 
-## Phase 1: accounts (about 1 hour; start 1.8 and 1.9 first, they are the slowest)
+## Phase 1: accounts (about 1 hour)
 
 - [ ] **1.1 You: Supabase** (supabase.com), the database. Create an account and a project.
   - Region **Central EU (Frankfurt)**.
@@ -34,14 +35,8 @@ Never paste a password, key or connection line into a chat or an e-mail. Type th
   - Access to **hasanajv/aipolicy.ai** only, **Contents: Read-only**. Save it: the server asks for it at every update.
 - [ ] **1.6 You:** find the login for **where you bought aipolicy.ai** (the domain registrar). You will add DNS records there.
 - [ ] **1.7 You:** an e-mail sending service and a mailbox (details in phase 7; the accounts can wait until then).
-- [ ] **1.8 You: Apple Developer Program** ($99 a year).
-  - **As an organisation:** needs a free D-U-N-S number, which can take about 2 weeks.
-  - **As an individual:** faster, but your personal name is shown in the App Store.
-- [ ] **1.9 You: Google Play Console** ($25 once).
-  - **New personal accounts** must run a **closed test with 12 testers for 14 days** before the public launch.
-  - **Organisation accounts** skip that, but need a D-U-N-S number.
 
-**What to give the engineer:** nothing secret. Only the server's IP address, the domain name, and later the four store values in step 10.6. You type the secrets yourself in step 3.4.
+**What to give the engineer:** nothing secret. Only the server's IP address and the domain name. You type the secrets yourself in step 3.4.
 
 ## Phase 2: database (10 minutes)
 
@@ -82,15 +77,16 @@ The tables are created by the server itself the first time it starts. There is n
 
 A new database is empty: no Intelligence Hub entries and no studies.
 
-- [ ] **4.1 Together:** on the server, run `bash deploy/first-data.sh`. It does six things, in this order:
+- [ ] **4.1 Together:** on the server, run `bash deploy/first-data.sh`. It does seven things, in this order:
   1. loads the Intelligence Hub research snapshot of November 2026 (538 entries, as proposals);
   2. loads the source checks already done for those entries;
   3. publishes the entries whose check passed, and keeps the rest (23 today) for you to decide in the admin panel;
   4. loads the Global Algorithm Register, the Hub's second database (9,821 systems from 36 official sources, as collected in November 2026);
   5. loads the AI Incident Map of the Bias Registry (185 cases, as collected in November 2026). Every case arrives **in review**. None is public;
-  6. creates the two studies as **drafts**.
+  6. loads the initial collections of the observatories (Enforcement & Litigation, Impact Assessments, Evaluations, Standards Implementation, Accountability & Remedy, Governance Implementation) and publishes what passed the independent source check of 24 November 2026, by your decision of that day; the rest is **held** and waits for you in Admin → Review;
+  7. creates the two studies as **drafts**.
 
-  It sends no e-mail, calls no AI and launches no study. It is safe to run twice.
+  It sends no e-mail, calls no AI, fetches nothing from the web and launches no study. It is safe to run twice.
 - [ ] **4.2 You:** Admin → **Intelligence Hub**: look at the overview and the **Verification centre** (the held entries).
 - [ ] **4.2a You:** Admin → **Intelligence Hub → Algorithm Register**: it shows 9,821 systems and snapshot 2026-11.
   - 13 sources are marked **Automatic**: the worker downloads them again on the first day of each month, with the Hub's monthly run. The other 23 are **Manual**: they stay as collected until someone updates them by hand.
@@ -163,7 +159,7 @@ Until this phase is done the server sends **no e-mail at all**: no newsletter co
   - Add the sending domain **mail.aipolicy.ai**.
   - Add the DNS records it shows (SPF, DKIM, DMARC) at your registrar.
 - [ ] **7.3 Together:** on the server, `nano deploy/.env`, fill in `SMTP_URL=` with the service's SMTP details (and `MAIL_DKIM_SELECTOR=`), save, then run `bash deploy/update.sh`.
-- [ ] **7.4 Together:** Admin → **AIPolicy Weekly**: the e-mail records should show as OK. Send a test edition to yourself. Then subscribe on the website with your own address and confirm from the e-mail; sign in to a reader account at /auth/.
+- [ ] **7.4 Together:** Admin → News & Newsletter → **aipolicy Monthly** → Deliverability: the e-mail records should show as OK. Send a test edition to yourself. Then subscribe on the website with your own address and confirm from the e-mail; sign in to a reader account at /auth/.
 - [ ] **7.5 Engineer:** connect the sending service's bounce reports to the server.
 
 ## WhatsApp sign-in (optional)
@@ -190,7 +186,7 @@ Meta charges for these messages; check current prices.
   - **Engineer:** add Cloudflare Turnstile to the forms. **You:** free Cloudflare account → Turnstile → add aipolicy.ai, and enter the two keys where the engineer shows you.
   - Until that is done, leave `CAPTCHA_PROVIDER=none` on the server. Switching it on earlier makes every form fail.
 - [ ] **8.2 Engineer:** draft the privacy-page additions (reader accounts, sign-in by WhatsApp, download records, app updates, studies in the app). **You:** approve.
-- [ ] **8.3 You:** approve the draft wording lists (`docs/NEWS-WORDING.md`, `HUB-WORDING.md`, `REGISTRY-WORDING.md`, `RESEARCH-WORDING.md`, and the app wording). **Engineer:** Changelog entries.
+- [ ] **8.3 You:** approve any wording still marked DRAFT (the `_status` line at the top of each file in `site/src/content/`; `docs/NEWS-WORDING.md` for the news pages). **Engineer:** Changelog entries.
 - [ ] **8.4 You:** legal prerequisites before real bias reports are accepted: the data-protection impact assessment, the record of processing, and the final consent text.
 - [ ] **8.5 You:** e-mail **ai@oecd.org** to confirm you may reuse OECD.AI data in the Intelligence Hub.
 - [ ] **8.6 You:** decide which news sources' photos you may use. **Engineer:** records them.
@@ -199,7 +195,7 @@ Meta charges for these messages; check current prices.
 
 - [ ] **9.1 Engineer:** full check of the live site: every page type on a phone and a computer, no blocked scripts, forms reach the server. (This was done on a test copy on 17 November 2026 with no errors; it must be repeated on the real address.)
 - [ ] **9.2 Together:** run one backup by hand and look at the file (command in `deploy/README.md`, "Backups and restoring"). **First real test.**
-- [ ] **9.3 Together:** Admin → AIPolicy Weekly → open an edition's PDF. **First real test** of the PDF maker on the server.
+- [ ] **9.3 Together:** Admin → News & Newsletter → aipolicy Monthly → open an edition's PDF. **First real test** of the PDF maker on the server.
 - [ ] **9.4 You: Google Search Console (Domain property, DNS check).** Search Console → **Add property → Domain** →
   `aipolicy.ai`. Google shows a **TXT record** (`google-site-verification=…`). Add it at your domain registrar (DNS,
   type TXT, name `@`), wait until Google says "Verified" (minutes to a day). This covers aipolicy.ai and www; no code
@@ -225,21 +221,15 @@ Meta charges for these messages; check current prices.
 - [ ] **9.8 Engineer:** check the database user split once on the live server: `docker compose -f deploy/docker-compose.yml run --rm --no-deps -T api node dist/db-roles-cli.js check` shows only `ok` lines. **First real test.**
 - [ ] **9.9 Engineer:** the request limits are on by default (`docs/OPERATIONS.md` §5.5: 200 per second for all visitors together, 32 at once; the admin panel apart). If the uptime monitor or real visitors ever see "rate limited" without a flood, raise `RATE_LIMIT_GLOBAL_RPS` / `_CONCURRENCY` in `deploy/.env` and run `bash deploy/update.sh`. Optional: a per-address limit in Caddy (`deploy/README.md`, "Limits at the edge"; needs your go-ahead, it adds a plugin).
 
-## Phase 10: the app in the stores (1–3 weeks, mostly waiting) — first real test
+## Phase 10: the app (an installable web app; no app stores)
 
-The app has never been built into a real iPhone or Android app yet. Its screens were tested in a phone-sized browser.
+Owner decision of 25 November 2026: there is no iPhone or Android store version, so no Apple Developer account, no Google
+Play account, no Mac with Xcode and no Android Studio are needed. The app is the same website built a second time in
+"app mode" (`cd site && npm run build:app` → `site/app-dist/`, with its icons and web app manifest), offered from the
+page `/get-app/`.
 
-- [ ] **10.1 You:** a **Mac with Xcode** for the iPhone version (or a cloud build service such as Codemagic), and **Android Studio** (any computer) for Android.
-- [ ] **10.2 Together:** build the app (`app/README.md`, "Build") and run it on your own phone. Check: the five tabs, news, a full study, a bias report up to the reference ID, the Intelligence Hub, and that it still opens in flight mode.
-- [ ] **10.3 Together:** the things to fill in before a store build are listed in `app/README.md`, "Before a store build": your Apple team, the Android upload key (keep that file and its passwords safe forever), iPad yes or no.
-- [ ] **10.4 Engineer:** prepare the store texts, the screenshots, and the answers to Apple's privacy questions and Google's "Data safety" form. Privacy-policy link: https://aipolicy.ai/privacy/.
-- [ ] **10.5 You:** submit to Apple (review usually 1–3 days). On Google Play, run the closed test first if required (see 1.9), then submit. Have at least one study live or real news published first, so reviewers do not see empty screens.
-- [ ] **10.6 You:** once both are approved, send the engineer:
-  - the App Store link and the Google Play link;
-  - your Apple **Team ID** (developer.apple.com → Membership);
-  - the Android **SHA-256 app-signing fingerprint** (Play Console → Setup → App signing).
-- [ ] **10.7 Engineer:** switch on the download buttons and app links, then push.
-- [ ] **10.8 You:** on a phone with the app installed, tap a link to aipolicy.ai in an e-mail. It should open the app.
+- [ ] **10.1 Engineer:** finish the install flow on `/get-app/` and the admin page aipolicy App → App versions (in work on 26 November 2026; until a version is made current the page shows "The first version of the aipolicy app is being prepared").
+- [ ] **10.2 Together:** open `/get-app/` on your own phone and on a computer, install the app, and check: the five tabs, news, a full study, a bias report up to the reference ID and the Intelligence Hub. **First real test.**
 
 ---
 
@@ -251,7 +241,7 @@ All of this is done by the server's "worker". Admin → Settings → **AI & auto
 |---|---|---|---|
 | News is collected and drafted | all day, every 10 minutes | approve stories (about 10 minutes a day) | Admin → AIPolicy News |
 | Daily Briefing | every evening | nothing | Admin → AIPolicy News |
-| Weekly newsletter | prepared Monday morning | **approve it**; it is sent only after your approval | Admin → AIPolicy Weekly |
+| aipolicy Monthly (newsletter) | a draft is made after each monthly update, once you have decided its databases | **read it, edit it, publish it**; nothing is sent without your approval | Admin → News & Newsletter → aipolicy Monthly |
 | Intelligence Hub monthly update | the 1st of each month | review what it proposes | Admin → Intelligence Hub → Monthly run |
 | Hub sources are re-read | every Sunday | review proposed changes | Admin → Intelligence Hub |
 | Old data is deleted on schedule | every night | nothing | Admin → Settings → AI & automation |
@@ -318,18 +308,16 @@ kept without a time limit (your decision, 18 Nov 2026).
 | Hetzner server | about €5–8 a month | fixed |
 | Supabase | free, or $25 a month on Pro | Pro recommended from the public launch |
 | Netlify | free | 300 build minutes a month; one build is about 5 |
-| OpenAI | by use | news: capped at $3 a day / $60 a month by default (Admin → AIPolicy News → Settings); each Hub verification run: capped at $5 by default; "Ask Intelligence Hub" answers and the Weekly also use AI. Set a hard monthly limit in your OpenAI account as well. Spending is shown in Admin → Intelligence Hub → AI & costs |
+| OpenAI | by use | news: capped at $3 a day / $60 a month by default (Admin → AIPolicy News → Settings); each Hub verification run: capped at $5 by default; "Ask Intelligence Hub" answers and aipolicy Monthly also use AI. Set a hard monthly limit in your OpenAI account as well. Spending is shown in Admin → Intelligence Hub → AI & costs |
 | The AI-only benchmark of the inbox study | by use | only when someone starts it on purpose; it makes many AI calls |
 | E-mail sending service | free tier at first | grows with the number of subscribers |
 | WhatsApp sign-in codes (optional) | by use | Meta charges for these messages; check current prices |
 | Mailbox for info@aipolicy.ai | a few euros a month | |
 | Domain | yearly, as today | |
-| Apple Developer | $99 a year | |
-| Google Play | $25 once | |
 
 ## Known limits at launch
 
-- **Never run for real:** the server build, the nightly backup and a restore, e-mail sending, the monthly Hub run on its own schedule, the Weekly PDF on the server, and the iPhone/Android builds. Each is marked "first real test" above.
+- **Never run for real:** the server build, the nightly backup and a restore, e-mail sending, the monthly Hub run on its own schedule, the aipolicy Monthly PDF on the server, and installing the app from `/get-app/`. Each is marked "first real test" above.
 - **No spam protection on the forms** beyond rate limits (step 8.1).
 - **No e-mail until phase 7.** Reader accounts, newsletter confirmation and contact notifications depend on it.
 - **News articles are not listed for search engines one by one.** The news pages and every Hub country page are in the sitemap; single articles open through a shared link but are not in it.
@@ -337,7 +325,7 @@ kept without a time limit (your decision, 18 Nov 2026).
 - **The two studies are drafts.** One has no hypotheses yet; both need your approvals before launch.
 - **23 Hub entries from the snapshot are held back** because their source check did not pass. An editor decides in the admin panel.
 - **Intelligence Hub alerts and "Ask" stay labelled "in build"** on the website, as the content rules require.
-- **Push notifications in the app** are not built. They need new development (Firebase and Apple keys) and a new store version.
+- **Push notifications in the app** are not built.
 - **Saved drafts on the phone** (a half-finished report) stay on that phone only and are not backed up.
 - **One server.** If it is down, the website still opens, but live data (news, Hub, forms, studies) is unavailable until it is back; pages then say that the data could not be loaded.
 

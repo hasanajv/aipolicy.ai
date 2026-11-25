@@ -8,7 +8,7 @@ import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, Pager, toast, errText, fmtDateTime, ago } from '../../ui.jsx';
 import { Select, num } from '../intel/common.jsx';
 
-export const DATASET = { 'law-and-standards': 'Law & Standards', 'incident-map': 'Incident Map', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation', procurement: 'Procurement', entities: 'Canonical entities' };
+export const DATASET = { 'law-and-standards': 'Law & Standards', 'incident-map': 'Incident Map', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation', entities: 'Canonical entities' };
 const STATE = { open: 'Open', deferred: 'Later', same: 'Same record', different: 'Different', related: 'Related', superseded: 'Superseded' };
 const BAND = { high: 'High', medium: 'Medium', low: 'Low' };
 const tone = (s) => (s === 'same' || s === 'related' ? 'ok' : s === 'open' || s === 'deferred' ? 'work' : 'off');

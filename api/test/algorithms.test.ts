@@ -10,7 +10,10 @@ import { hashSecret } from '../src/crypto.js';
 import { buildSnapshot } from '../src/algorithms/build-snapshot.js';
 import { importSnapshot, readSnapshot, coverageResult } from '../src/algorithms/import.js';
 import { stableId, norm, scrubContact, guardFormula, validateEntry, possibleDuplicates } from '../src/algorithms/merge.js';
-import { runRefresh, registerJob, registerDue, queueRefresh, diffSource, REGISTER_JOB } from '../src/algorithms/refresh.js';
+import { runRefresh, registerJob as registerJobRaw, registerDue, queueRefresh, diffSource, REGISTER_JOB } from '../src/algorithms/refresh.js';
+import { ran } from './helpers.js';
+/** registerJob as these tests use it: the register is always imported first, so the job is never skipped. */
+const registerJob = async (...a: Parameters<typeof registerJobRaw>) => ran(await registerJobRaw(...a));
 import { ADAPTERS, automaticSourceIds } from '../src/algorithms/adapters/index.js';
 import type { Adapter } from '../src/algorithms/adapters/types.js';
 import { parseCsv, csvRecords, pyList, normDate, cleanContactNA, cleanContactEU, stripHtml, codeDerivedNA, newRow } from '../src/algorithms/adapters/common.js';
@@ -353,9 +356,25 @@ describe('algorithm register: public API', () => {
     expect(sources.totals).toEqual({ listed: 4, ingested: 3, not_ingested: 1, automatic: 1, manual: 2 });
     const notTaken = sources.items.find((s: any) => s.id === 'xx-not-taken');
     expect(notTaken).toMatchObject({ ingested: false, entries: 0, not_ingested_reason: 'licence unclear', refresh_mode: 'none', last_refreshed: null, last_refresh_status: null });
+    // Final audit, 26 Nov 2026: a source that is only listed has no "kind of record" (the stored default is "official register", which nobody decided)
+    expect(notTaken).toMatchObject({ kind: null, kind_label: null });
+    expect((await ctx.db.query<any>(`SELECT kind FROM algo_sources WHERE id = 'xx-not-taken'`)).rows[0].kind).toBe('official_register');
+    expect(sources.items.find((s: any) => s.id === 'eu-jrc-pstw')).toMatchObject({ kind: 'research_compilation', kind_label: 'Research compilation' });
     expect(sources.items.find((s: any) => s.id === 'xx-register')).toMatchObject({ entries: 3, kind: 'official_register', refresh_mode: 'manual', last_refreshed: '2026-11-17T10:00:00.000Z', last_refresh_status: 'baseline', automation_feasibility: 'high' });
     const one = (await ctx.get('/sources/xx-register')).body;
     expect(one.completeness.find((f: any) => f.field === 'start_date')).toMatchObject({ n: 2, pct: 66.7 });
+    // Accuracy audit, 26 Nov 2026 (migration 267): a source-list entry marked "not listed" (unconfirmed, or a duplicate)
+    // is in no public list, page or count; clearing the mark brings it back.
+    await ctx.db.query(`UPDATE algo_sources SET not_listed_reason = 'existence not confirmed' WHERE id = 'xx-not-taken'`);
+    const listed = (await ctx.get('/sources')).body;
+    expect(listed.totals).toEqual({ listed: 3, ingested: 3, not_ingested: 0, automatic: 1, manual: 2 });
+    expect(listed.items.map((s: any) => s.id)).not.toContain('xx-not-taken');
+    expect((await ctx.get('/sources/xx-not-taken')).status).toBe(404);
+    expect((await ctx.get('/dashboard')).body.totals.sources_listed).toBe(3);
+    const ds = (await (await ctx.call('GET', '/v1/datasets')).json() as any).items.find((d: any) => d.id === 'algorithm-register');
+    expect(JSON.stringify(ds)).toContain('"sources_listed":3');
+    await ctx.db.query(`UPDATE algo_sources SET not_listed_reason = NULL WHERE id = 'xx-not-taken'`);
+    expect((await ctx.get('/sources')).body.totals.listed).toBe(4);
     expect(one.countries).toEqual([{ code: 'NL', name: 'Netherlands', n: 3 }]);
     expect(one.extra).toEqual({ field_coverage: { rows: 3 } });
     expect((await ctx.get('/sources/nope')).status).toBe(404);

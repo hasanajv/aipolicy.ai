@@ -12,7 +12,6 @@ const DS = [
   ['law-and-standards', 'Global AI Law & Standards Database', 'hub', 'database', 120, 110, 14, 3, 2, 30, 0, 2, 0, 0, '#/hub/records'],
   ['algorithm-register', 'Global Algorithm Register', 'hub', 'database', 900, 900, 0, 0, 0, 12, 0, 0, 0, 3, '#/hub/register'],
   ['enforcement', 'AI Enforcement & Litigation Tracker', 'observatories', 'observatory', 25, 4, 21, 21, 0, 10, 0, 40, 0, 0, '#/observatory/enforcement'],
-  ['procurement', 'AI Procurement & Vendor Database', 'observatories', 'observatory', 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, '#/observatory/procurement'],
   ['impact-assessments', 'AI Impact Assessment Registry', 'observatories', 'observatory', 18, 0, 18, 18, 0, 5, 0, 30, 0, 0, '#/observatory/impact-assessments'],
   ['evaluations', 'AI System Evaluation & Audit Observatory', 'observatories', 'observatory', 6, 0, 6, 6, 0, 4, 0, 9, 0, 0, '#/observatory/evaluations'],
   ['standards-implementation', 'AI Standards Implementation Observatory', 'observatories', 'observatory', 3, 0, 3, 3, 0, 3, 0, 0, 0, 0, '#/observatory/standards-implementation'],
@@ -55,7 +54,7 @@ const NA = { state: 'not_applicable', label: 'No run-level breaker: each collect
 // [id, name, country, datasets, health, attempts, ok, consecutive, reason]
 const SOURCES = [
   ['sample-regulator-feed', 'Sample regulator feed (demo)', 'NL', ['incident-map', 'enforcement'], 'failing', 4, 1, 3, null],
-  ['sample-procurement-api', 'Sample key-protected tender API (demo)', 'US', ['procurement'], 'waiting_for_key', 0, 0, 0, 'Waiting for the sample portal key (Settings → Configuration → Secrets); nothing is requested until it is stored (demo).'],
+  ['sample-key-protected-api', 'Sample key-protected data API (demo)', 'US', ['enforcement'], 'waiting_for_key', 0, 0, 0, 'Waiting for the sample portal key (Settings → Configuration → Secrets); nothing is requested until it is stored (demo).'],
   ['sample-open-data-portal', 'Sample open-data portal (demo)', 'FR', ['algorithm-register'], 'ok', 4, 4, 0, null],
   ['sample-gazette', 'Sample official gazette (demo)', 'DE', ['law-and-standards'], 'never', 1, 0, 0, null],
   ['sample-paid-database', 'Sample commercial database (demo)', 'INT', ['enforcement'], 'not_collected', 0, 0, 0, 'Not collected: paid access (demo).'],

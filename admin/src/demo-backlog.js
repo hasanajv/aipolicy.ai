@@ -21,8 +21,18 @@ export function backlogDemo({ method, p, seg, body, me, can, ok, bad, log }) {
   if (seg[0] === 'automation' && seg[1] === 'research-assistant') {
     if (!can('automation')) return bad(403, 'not_allowed');
     if (seg[2] === 'page' && method === 'POST') { if (!body?.reason || body.reason.length < 3) return bad(400, 'invalid'); RA_PAGE.visible = !!body.visible; RA_PAGE.updated_by = me.name; RA_PAGE.updated_at = new Date().toISOString(); log(RA_PAGE.visible ? 'showed the research assistant page' : 'hid the research assistant page'); return ok({ ...RA_PAGE }); }
-    return ok({ page: { ...RA_PAGE, url: '/research-assistant/', in_build: true }, ai_mode: { available: false, state: 'paused', ai_paused: true, task: { task: 'ask_aipolicy', enabled: false }, changed_on: 'Settings → AI tasks (task ask_aipolicy) and AI & automation (master control)' },
-      usage: { days: 30, totals: [{ event: 'plan', n: 12 }, { event: 'results', n: 9 }, { event: 'export_csv', n: 2 }], by_day: [], by_dataset: [], saved_sessions: 1, readers_with_sessions: 1 },
+    return ok({ page: { ...RA_PAGE, url: '/research-assistant/', in_build: true }, ai_mode: { available: false, state: 'paused', ai_paused: true, task: { task: 'ask_aipolicy', enabled: false }, changed_on: 'Settings → AI tasks (task ask_aipolicy) and AI & automation (master control)',
+        built: { grounded_on: 'the guided answer only (published records, figures and tables)', tools: ['search_records', 'count_records', 'get_record'], max_tool_calls_per_answer: 3, records_given_to_the_model: 12, earlier_questions_kept: 4, grounding_check: true,
+          falls_back_to_guided_answer: true, streaming: true, usage_log: 'AI usage log, task ask_aipolicy, one reference per answer' } },
+      capabilities: { engine: 'guided: written rules over published records, no AI',
+        intents: [['list', 12], ['count', 9], ['which_countries', 24], ['compare', 13], ['trend', 33], ['distribution', 32], ['lookup', 16], ['profile', 20], ['definition', 55]].map(([intent, rule_words]) => ({ intent, rule_words })),
+        rules: { themes: 12, sectors: 22, structured_fields: 44, field_value_rules: 150, groups: 35, named_instruments: 11, languages_for_jurisdiction_names: 12 },
+        understands: ['kind of question', 'databases', 'jurisdictions, regions and groups', 'sectors', 'years and periods', 'amounts', 'values of structured fields', 'negation', 'named laws, cases and organisations', 'spelling', 'follow-up questions'],
+        answers_with: ['sentences from fixed templates', 'tables by jurisdiction, year and field', 'charts', 'the records behind every number', 'what the data cannot show', 'verification of the records', 'next questions', 'citation and methods note'],
+        rules_published_at: '/v1/research-assistant/meta' },
+      questions: { days: 30, asked: 21, answered: 16, by_intent: [{ intent: 'list', asked: 9, answered: 6 }, { intent: 'which_countries', asked: 5, answered: 5 }, { intent: 'trend', asked: 3, answered: 3 }, { intent: 'definition', asked: 2, answered: 2 }, { intent: 'compare', asked: 2, answered: 0 }],
+        unanswered: [{ intent: 'list', outcome: 'no_match', reason: 'no_record_matches', n: 2 }, { intent: 'compare', outcome: 'no_match', reason: 'words_in_no_record', n: 2 }, { intent: 'list', outcome: 'declined', reason: 'nothing_matched', n: 1 }] },
+      usage: { days: 30, totals: [{ event: 'ask', n: 21 }, { event: 'results', n: 9 }, { event: 'export_csv', n: 2 }], by_day: [], by_dataset: [], saved_sessions: 1, readers_with_sessions: 1 },
       notes: ['Sample counts (demo). Counts only: no question, filter, reader or address is recorded.'] });
   }
   if (seg[0] === 'automation' && seg[1] === 'ai') {

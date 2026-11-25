@@ -125,7 +125,11 @@ export async function importSnapshot(db: Db, o: { dir?: string; force?: boolean;
     return { snapshot: id, first_import: !existing, rows_in_snapshot: snap.rows.length, inserted: inserted.length, already_there: snap.rows.length - inserted.length, forced: !!o.force,
       systems_in_register: total, sources: snap.sources.length, coverage: snap.coverage.length, landscape: snap.landscape.length };
   });
-  return { ...result, coding_proposals: await applyCodingProposals(db) };
+  const coding_proposals = await applyCodingProposals(db);
+  // the record-level corrections of the accuracy audit of 26 November 2026 (idempotent)
+  const { applyRegisterAudit } = await import('../jobs/accuracy-audit-2026-11-26.js');
+  await applyRegisterAudit(db);
+  return { ...result, coding_proposals };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

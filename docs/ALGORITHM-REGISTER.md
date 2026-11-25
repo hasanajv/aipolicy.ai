@@ -386,7 +386,7 @@ before. **Technology is unchanged.** Stored rows are never edited; the admin see
   confirmation** (`confirmCoding`, recorded in the signed-in staff member's name and audit-logged); nothing automatic
   does.
 - **The 21 corrections of the source audit**, as revised by the independent re-check of the same day
-  (`reports/INDEPENDENT-RECHECK-HOME-REGISTER-2026-11-24.md`, Check 2: only what the register states; "Niet van
+  (`INDEPENDENT-RECHECK-HOME-REGISTER-2026-11-24.md` (owner\'s report archive, outside this repository), Check 2: only what the register states; "Niet van
   toepassing" / "No procede" → `not_stated`; Apeldoorn Copilot → `human_decides_with_support`; Rotterdam noise →
   `not_stated`; Swiss ground robotics → `defence`; full quotations), are in
   `api/data/algorithm-register/coding-proposals-2026-11-24.json`. **They are proposals, not confirmations** (24 Nov

@@ -142,11 +142,11 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
   if (seg[0] === 'dashboard' && seg[1] === 'platform') {
     const F = (group, feature, pub, admin, monitor, unit, how = 'managed') => ({ group, feature, public: pub, how, unit, monitor, admin: admin.map(([href, label, area]) => ({ href, label, allowed: can(area) })) });
     return ok({ note: 'Sample figures (demo). Website texts are kept in the website’s content files and change only with the owner’s approval; everything else has a page here.', features: [
-      F('AI Bias', 'Bias Registry (report form, status page, public aggregates)', '/registry/, /report-bias/, POST /v1/reports, /v2/reports', [['#/db/bias-registry', 'AI Bias → Bias Registry', 'reports']], 23, 'reports received'),
+      F('AI Bias', 'Bias Registry (report form, status page, public aggregates)', '/registry/, /report-bias/, POST /v2/reports, /v1/reports (status, messages, deletion)', [['#/db/bias-registry', 'AI Bias → Bias Registry', 'reports']], 23, 'reports received'),
       F('AI Bias', 'AI Incident Map', '/registry/incident-map/, /v1/incidents', [['#/db/incident-map', 'AI Bias → AI Incident Map', 'incidents']], 36, 'cases published'),
       F('AI Bias', 'Evaluations', '/evaluations/, /v1/evaluations', [['#/db/evaluations', 'AI Bias → Evaluations', 'observatories']], 3, 'records published'),
       F('AI Bias', 'Accountability & Remedy', '/accountability/, /v1/accountability', [['#/db/accountability', 'AI Bias → Accountability', 'observatories']], 5, 'records published'),
-      F('Intelligence Hub', 'Law & Standards', '/intelligence-hub/…, /v1/intel, /v1/hub', [['#/db/law-and-standards', 'Intelligence Hub → Law & Standards', 'hub']], 110, 'records published'),
+      F('Intelligence Hub', 'Law & Standards', '/intelligence-hub/…, /v1/intel', [['#/db/law-and-standards', 'Intelligence Hub → Law & Standards', 'hub']], 110, 'records published'),
       F('Intelligence Hub', 'Enforcement & Litigation', '/enforcement/, /v1/enforcement', [['#/db/enforcement', 'Intelligence Hub → Enforcement', 'observatories']], 4, 'records published'),
       F('Intelligence Hub', 'Algorithm Register', '/intelligence-hub/algorithm-register/, /v1/algorithms', [['#/db/algorithm-register', 'Intelligence Hub → Algorithm Register', 'hub']], 900, 'entries listed'),
       F('Intelligence Hub', 'Impact Assessments', '/impact-assessments/, /v1/impact-assessments', [['#/db/impact-assessments', 'Intelligence Hub → Impact Assessments', 'observatories']], 9, 'records published'),

@@ -12,9 +12,6 @@
 //       signal 1  the same organisation: deployer entity = the assessment's organisation entity, or the same folded name
 //                 in the same country;
 //       signal 2  a document both records cite (the same address, URL key), or the same system (entity or folded name).
-//   evaluation → procurement record (obs_records of 'procurement'; relation RELATES_TO)
-//       signal 1  the same organisation: deployer entity = the contracting authority or the procuring organisation entity;
-//       signal 2  a document both records cite, or the same system (entity or folded name).
 //
 // A person confirms or rejects every link in the record editor; nothing is confirmed automatically (store.ts refuses a
 // confirmation by a system actor, and the database refuses a confirmed link without the person, migration 075). One
@@ -70,17 +67,14 @@ export async function proposeRegisterLinks(db: Db) {
   return propose(db, rows, 'algo_systems', 'EVALUATES', 'Algorithm Register entry');
 }
 
-/** evaluation → impact assessment or procurement record (RELATES_TO), by the same organisation + a shared document or the same system. */
-async function proposeObservatoryLinks(db: Db, dataset: 'impact-assessments' | 'procurement') {
-  const target = dataset === 'impact-assessments'
-    ? `SELECT o.id, o.country, x.authority_entity_id AS auth, NULL::text AS auth2, aip_fold(btrim(x.authority_name)) AS auth_name, x.ai_system_entity_id AS sys, aip_fold(btrim(x.ai_system_name)) AS sys_name
-         FROM obs_records o JOIN ia_assessments x ON x.id = o.id WHERE o.dataset = 'impact-assessments' AND o.state NOT IN ('rejected','archived')`
-    : `SELECT o.id, o.country, x.authority_entity_id AS auth, x.procuring_org_entity_id AS auth2, aip_fold(btrim(x.authority_name)) AS auth_name, x.ai_system_entity_id AS sys, aip_fold(btrim(x.ai_system_name)) AS sys_name
-         FROM obs_records o JOIN pr_procurements x ON x.id = o.id WHERE o.dataset = 'procurement' AND o.state NOT IN ('rejected','archived')`;
+/** evaluation → impact assessment (RELATES_TO), by the same organisation + a shared document or the same system. */
+async function proposeAssessmentLinks(db: Db) {
+  const target = `SELECT o.id, o.country, x.authority_entity_id AS auth, aip_fold(btrim(x.authority_name)) AS auth_name, x.ai_system_entity_id AS sys, aip_fold(btrim(x.ai_system_name)) AS sys_name
+         FROM obs_records o JOIN ia_assessments x ON x.id = o.id WHERE o.dataset = 'impact-assessments' AND o.state NOT IN ('rejected','archived')`;
   const rows = (await db.query<Row>(`
     WITH r AS (${R}), t AS (${target}),
     pairs AS (
-      SELECT r.id AS record_id, t.id AS target_id, true AS by_entity FROM r JOIN t ON r.dep IS NOT NULL AND (t.auth = r.dep OR t.auth2 = r.dep)
+      SELECT r.id AS record_id, t.id AS target_id, true AS by_entity FROM r JOIN t ON r.dep IS NOT NULL AND t.auth = r.dep
       UNION SELECT r.id, t.id, false FROM r JOIN t ON t.country = r.country AND r.dep_name IS NOT NULL AND r.dep_name <> '' AND t.auth_name = r.dep_name)
     SELECT p.record_id, p.target_id, bool_or(p.by_entity) AS by_entity,
       EXISTS (SELECT 1 FROM obs_sources a JOIN obs_sources b ON aip_url_key(a.url) = aip_url_key(b.url) WHERE a.record_id = p.record_id AND b.record_id = p.target_id) AS by_doc,
@@ -89,9 +83,9 @@ async function proposeObservatoryLinks(db: Db, dataset: 'impact-assessments' | '
     FROM pairs p
     WHERE NOT EXISTS (SELECT 1 FROM obs_links l WHERE l.record_id = p.record_id AND l.target_type = 'obs_records' AND l.target_id = p.target_id)
     GROUP BY p.record_id, p.target_id`)).rows;
-  return propose(db, rows, 'obs_records', 'RELATES_TO', dataset === 'impact-assessments' ? 'impact assessment' : 'procurement record');
+  return propose(db, rows, 'obs_records', 'RELATES_TO', 'impact assessment');
 }
 
 export async function proposeAllLinks(db: Db) {
-  return { register: await proposeRegisterLinks(db), impact_assessments: await proposeObservatoryLinks(db, 'impact-assessments'), procurement: await proposeObservatoryLinks(db, 'procurement') };
+  return { register: await proposeRegisterLinks(db), impact_assessments: await proposeAssessmentLinks(db) };
 }

@@ -4,7 +4,7 @@
 // ink #161A22, the beige rules #DCD6C8 / #E4DFD2, white, the ochre #B8801F, and the law database's teal on its own
 // panel only. Decorative only (aria-hidden), no text, no data (except `incident`, which keeps the live markers of the
 // Incident Map: one per placed case), no motion. Kinds are the panel ids, so the motif moves with its panel:
-//   law · register · incident · bias · enforcement · procurement · impact-assessments · evaluations ·
+//   law · register · incident · bias · enforcement · impact-assessments · evaluations ·
 //   standards-implementation · accountability · governance-implementation
 import { useIm, useShapes, project } from '../incident/lib.jsx';
 
@@ -51,21 +51,6 @@ const ENF = [['seal', 'is-ink', [36, 28, 40]], ['num', '', [30, 40, 24]], ['seal
 const Enforcement = () => ENF.map(([k, c, ls], i) => { const x = i * 60 + 1; return [
   R(x, 1, 50, H - 2, 'm-card'), R(x - 1, 0, 52, 5, 'm-ink'), ls.map((w, j) => R(x + 6, 12 + j * 7, w, 3, j ? 'm-rule' : 'm-ink')),
   k === 'seal' ? seal(x + 26, 50, c) : [0, 1, 2, 3].map((j) => R(x + 6 + j * 8, 52, 5, 5, j === 3 ? 'm-gold' : 'm-ink'))]; });
-
-/** Procurement & Vendors: tender to award. A field of bids narrows through a shortlist to one award (ochre), which
- *  runs on as a contract line with its delivery milestones. */
-const BIDS = '0110101101101011';
-const chev = (x, y) => [0, 1, 2].map((i) => R(x + i * 5, y - Math.abs(1 - i) * 5, 4, 4, 'm-ink'));
-const Procurement = () => [
-  [...BIDS].map((b, i) => R((i % 4) * P, Math.floor(i / 4) * P, C, C, b === '1' ? 'm-ink' : 'm-rule')),
-  chev(4 * P - 1, 33.5),
-  [0, 1, 2, 3].map((i) => R(5 * P + 6 + (i % 2) * P, P + Math.floor(i / 2) * P, C, C, i === 1 ? 'm-gold' : i === 2 ? 'm-ink' : 'm-rule')),
-  chev(7 * P + 9, 33.5),
-  R(8 * P + 8, P, 2 * P - 5, 2 * P - 5, 'm-gold'),
-  R(10 * P + 8, 34, W - 10 * P - 8, 3, 'm-ink'),
-  [0, 1, 2, 3].map((i) => R(10 * P + 30 + i * 40, 30, 11, 11, i < 2 ? 'm-ink' : 'm-open')),
-  words(10 * P + 8, 50, 4, [60, 40, 52], 'm-rule'),
-];
 
 /** Impact Assessments: a two-column checklist. Boxes ticked, one in progress, some still open, each with its line. */
 const tick = (x, y, gold) => <path d={`M${x + 3} ${y + 7.5}L${x + 6} ${y + 10.5}L${x + 11.5} ${y + 4}`} class={`m-stroke m-stroke--tick${gold ? ' m-stroke--gold' : ''}`} />;
@@ -132,7 +117,7 @@ function Incident() {
   );
 }
 
-const KINDS = { law: Law, register: Register, bias: Bias, enforcement: Enforcement, procurement: Procurement, 'impact-assessments': Impact, evaluations: Evaluations, 'standards-implementation': Standards, accountability: Accountability, 'governance-implementation': Governance };
+const KINDS = { law: Law, register: Register, bias: Bias, enforcement: Enforcement, 'impact-assessments': Impact, evaluations: Evaluations, 'standards-implementation': Standards, accountability: Accountability, 'governance-implementation': Governance };
 
 export default function Motif({ kind }) {
   if (kind === 'incident') return <Incident />;

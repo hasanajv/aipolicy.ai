@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.7.0';
+export const API_DESCRIPTION_VERSION = '1.8.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -101,7 +101,7 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 // ------------------------------------------------------------------ the operations
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
-    al: 'Algorithm Register', gov: 'AI Governance Implementation Observatory', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', hub: 'Intelligence Hub documents', news: 'AI Policy News',
+    al: 'Algorithm Register', gov: 'AI Governance Implementation Observatory', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'AI Policy News',
     weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations' };
   return [
     // the API itself, datasets, dictionaries, snapshots
@@ -227,11 +227,6 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/research/outputs', tag: T.lib, summary: 'Published research outputs.', query: [q('kind', 'Kind of output.'), q('topic', 'Topic.'), COUNTRY_LIST, q('year', 'Year.'), q('institution', 'Institution.'), TEXT, q('limit', 'Items per page.', int(1)), PAGE] },
     { method: 'get', path: '/v1/research/outputs/{slug}', tag: T.lib, summary: 'One research output.' },
     { method: 'get', path: '/v1/research/codebook', tag: T.lib, summary: 'The Bias Registry instrument: questions, option codes, value labels and export columns.' },
-    // Intelligence Hub documents
-    { method: 'get', path: '/v1/hub/documents', tag: T.hub, summary: 'Published Hub documents.', query: [q('jurisdiction', 'Jurisdiction.'), q('type', 'Document type.'), q('stage', 'Stage.'), TEXT, PAGE] },
-    { method: 'get', path: '/v1/hub/countries', tag: T.hub, summary: 'Jurisdictions with Hub documents.' },
-    { method: 'get', path: '/v1/hub/countries/{code}', tag: T.hub, summary: 'Hub documents of one jurisdiction.' },
-    { method: 'get', path: '/v1/hub/stats', tag: T.hub, summary: 'Counts of Hub documents.' },
     // News and Weekly (published editions only)
     { method: 'get', path: '/v1/news/front', tag: T.news, summary: 'The News front page (published articles only).' },
     { method: 'get', path: '/v1/news', tag: T.news, summary: 'Published articles: filters and pagination.', query: [q('category', 'Category.'), q('tag', 'Tag.'), q('region', 'Region.'), COUNTRY_LIST, q('jurisdiction', 'Jurisdiction.'), q('from', 'From (date).'), q('to', 'To (date).'), TEXT, q('before', 'Cursor: published before.'), q('sort', 'date or relevance.', { type: 'string', enum: ['date', 'relevance'] }), q('limit', 'Items per page.', int(1)), PAGE] },

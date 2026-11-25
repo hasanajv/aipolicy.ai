@@ -19,7 +19,7 @@ import { syncVersions } from '../src/modules/publishing/versions.js';
 import { syncSearch } from '../src/modules/search/sync.js';
 
 const key = () => crypto.randomBytes(32).toString('base64');
-const lines = (spy: ReturnType<typeof vi.spyOn>) => spy.mock.calls.map((c) => String(c[0])).filter((l) => l.startsWith('{')).map((l) => JSON.parse(l));
+const lines = (spy: ReturnType<typeof vi.spyOn>): Record<string, any>[] => spy.mock.calls.map((c: unknown[]) => String(c[0])).filter((l: string) => l.startsWith('{')).map((l: string) => JSON.parse(l) as Record<string, any>);
 
 // ---------------------------------------------------------------- 1. Register sort keys (migration 180)
 async function register(db: { query: (s: string, p?: unknown[]) => Promise<unknown> }, names: [string, string][]) {
@@ -75,7 +75,7 @@ describe('Register stored sort keys', () => {
 
 // ---------------------------------------------------------------- 2. report-key re-encryption
 async function seedSealed(ctx: Awaited<ReturnType<typeof setup>>) {
-  const res = await ctx.call('POST', '/v1/reports', { ...validReport(), link: 'https://example.org/evidence', additionalNotes: 'More notes' });
+  const res = await ctx.call('POST', '/v2/reports', validReport({ link: 'https://example.org/evidence', additional_notes: 'More notes' }));
   const code = ((await res.json()) as any).referenceId as string;
   await ctx.call('POST', '/v1/reports/messages', { claimCode: code, body: 'A message from the reporter' });
   const id = (await ctx.pg.query<any>(`SELECT id FROM reports WHERE ref = $1`, [code.slice(0, 10)])).rows[0].id;
@@ -127,7 +127,7 @@ describe('registry:rekey-reports', () => {
     const app = createApp({ cfg: cfgOnly2, db: ctx.db, mail: async () => {}, captcha: async () => true });
     const admin2 = await staffCaller({ db: ctx.db, cfg: cfgOnly2, app }, 'admin');
     const detail: any = await (await admin2('GET', `/reports/${s.id}`)).json();
-    expect(detail.text).toMatchObject({ story: validReport().story, org: 'Example Employer GmbH', link: 'https://example.org/evidence', notes: 'More notes' });
+    expect(detail.text).toMatchObject({ story: validReport().text.story, org: 'Example Employer GmbH', link: 'https://example.org/evidence', notes: 'More notes' });
     expect(JSON.stringify(detail)).toContain('De-identified summary');
     expect(JSON.stringify(detail)).toContain('Internal note');
     const lookup: any = await (await app.request('/v1/reports/lookup', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai' }, body: JSON.stringify({ claimCode: s.code }) })).json();
@@ -318,7 +318,7 @@ describe.skipIf(testEngine !== 'postgres')('runtime database role (PostgreSQL)',
       expect((await req('GET', '/v1/health')).status).toBe(200);
       expect((await req('GET', '/v1/datasets')).status).toBe(200);
       expect((await req('GET', '/v1/algorithms/systems')).status).toBe(200);
-      expect((await req('POST', '/v1/reports', validReport())).status).toBe(201);
+      expect((await req('POST', '/v2/reports', validReport())).status).toBe(201);
       const admin = await staffCaller({ db: app, cfg, app: api }, 'admin');
       expect((await admin('GET', '/reports')).status).toBe(200);
       await app.query(`INSERT INTO admin_audit (actor_name, action) VALUES ('runtime role test', 'probe')`);

@@ -250,7 +250,7 @@ describe('M7.7 Weekly', () => {
     await seed(ctx);
     const today = new Date().toISOString().slice(0, 10);
     // the Bias Registry: a report never appears; only a live pulse would
-    await ctx.call('POST', '/v1/reports', (await import('./helpers.js')).validReport());
+    await ctx.call('POST', '/v2/reports', (await import('./helpers.js')).validReport());
     const id = await createEdition(ctx.db, 'test', { start: today, end: today });
     await prepare(ctx.db, null, id, ctx.cfg, 'test', { generate: false });
     const cands = (await ctx.db.query<any>(`SELECT ref, module, eligible, cite FROM newsletter_candidates WHERE edition_id = $1 ORDER BY ref`, [id])).rows;
@@ -273,7 +273,7 @@ describe('M7.7 Weekly', () => {
     await ctx.db.query(`UPDATE newsletter_candidates SET eligible = true, included = true WHERE edition_id = $1 AND ref = 'dataset:incident-map:IM-AAAAA1'`, [id]);
     await approve(ctx.db, id, 1, 'Ada Admin');
     await ctx.db.query(`UPDATE im_cases SET state = 'unpublished' WHERE id = 'IM-AAAAA1'`);
-    await expect(sendEdition(ctx.db, ctx.mail ?? (async () => {}), ctx.cfg, id)).rejects.toMatchObject({ code: 'no_longer_public' });
+    await expect(sendEdition(ctx.db, async () => {}, ctx.cfg, id)).rejects.toMatchObject({ code: 'no_longer_public' });
     expect((await ctx.db.query<any>(`SELECT status, block_reason FROM newsletter_editions WHERE id = $1`, [id])).rows[0]).toMatchObject({ status: 'blocked' });
     const gate = await publicGate(ctx.db, id, 'collection');
     expect(gate.checked).toBeGreaterThan(0);

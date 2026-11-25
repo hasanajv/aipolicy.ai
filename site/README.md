@@ -1,13 +1,17 @@
 # aipolicy.ai — site
 
-Astro build of the public site, recreated from the design references in `../pages/`.
-Read `../CLAUDE.md` (content rules) before changing any copy.
+The public website (Astro, Preact islands, static output) and its app build. The first pages were recreated from the
+design handoff of 12 November 2026 (comments such as "recreated from design reference pages/Home.dc.html" refer to it;
+the mock-ups are no longer in the repository). Read `../CLAUDE.md` (content rules) before changing any copy.
+Search-engine rules, sitemaps, redirects and the build checks: `../docs/SEO-ARCHITECTURE.md`.
 
 ```bash
 npm install
 npm run dev       # http://localhost:4321
-npm run build     # the production chain Netlify runs: website → dist/, sharing images, security headers, internal-leak check,
-                  # then the app variant → app-dist/ and the app's live update → dist/app-update/
+npm run build     # the production chain Netlify runs: website → dist/ (pages, thin-page guard, sitemaps, redirects,
+                  # sharing images, security headers, internal-leak check, SEO check), then the app build → app-dist/
+npm run build:app # the app build alone (PUBLIC_APP=1): the same pages in app mode with a tab bar, icons and a web app
+                  # manifest — the installable web app offered from /get-app/ (no store versions)
 npm run preview   # serve dist/
 ```
 
@@ -51,7 +55,10 @@ messages, are in `src/content/system-messages.json` and are a **draft awaiting a
   hashes for every inline script, HSTS, frame and permission restrictions. The API origin from `PUBLIC_API_BASE`
   is allowed automatically. An inline script added to a page needs no manual step: the hashes are recomputed on
   every build. Scripts injected at run time (not in the built HTML) would be blocked.
-- `sitemap-index.xml`, `robots.txt`, canonical URLs and `/.well-known/security.txt` are generated.
+- `sitemap-index.xml` and the dataset sitemaps (`scripts/seo-sitemaps.mjs`), `_redirects` (`scripts/seo-redirects.mjs`),
+  canonical URLs and the sharing images are generated; `robots.txt` and `/.well-known/security.txt` are in `public/`.
+  `scripts/seo-check.mjs` fails the build on a broken internal link, a redirect chain or a page that breaks the
+  indexing rules.
 
 ## internal/
 

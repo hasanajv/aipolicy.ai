@@ -3,7 +3,7 @@
  "built_at": "2026-11-24T05:08:06.956Z",
  "built_by": "npm run incidents:build-snapshot",
  "data_as_of": "2026-11-18T06:55:26.000Z",
- "cases_sha256_uncompressed": "a7607c7c21060f6972546d855599987215c4dbd04a357e4ae95522b47f673c63",
+ "cases_sha256_uncompressed": "86382783c1b556d8a4881850e60b776a98fa4c21e94f4170e5d2d1bd55491147",
  "counts": {
   "lines_read": 185,
   "cases": 185,
@@ -12,7 +12,7 @@
   "cases_with_warnings": 12,
   "possible_duplicates": 5,
   "countries": 35,
-  "sources": 492,
+  "sources": 501,
   "with_point": 90,
   "held_for_editorial_decision": 2,
   "hold_list_problems": 0,
@@ -24,25 +24,25 @@
    "core_and_genai": 44
   },
   "by_status_group": {
-   "established": 91,
-   "alleged_or_pending": 55,
-   "reported": 31,
-   "not_upheld": 8
+   "established": 90,
+   "alleged_or_pending": 56,
+   "reported": 32,
+   "not_upheld": 7
   },
   "by_legal_status": {
    "final_court_ruling": 35,
-   "regulator_decision": 35,
-   "reported_only": 24,
-   "settlement_no_admission": 22,
-   "pending_litigation": 17,
+   "regulator_decision": 34,
+   "reported_only": 25,
+   "settlement_no_admission": 20,
+   "pending_litigation": 19,
    "official_inquiry_finding": 11,
    "acknowledged_by_operator": 10,
-   "regulator_decision_under_appeal": 7,
+   "regulator_decision_under_appeal": 8,
+   "court_ruling_under_appeal": 7,
    "study_or_audit_finding": 7,
-   "claim_rejected_or_no_violation_found": 6,
-   "court_ruling_under_appeal": 6,
-   "regulator_investigation_open": 3,
-   "decision_annulled": 2
+   "claim_rejected_or_no_violation_found": 5,
+   "decision_annulled": 2,
+   "regulator_investigation_open": 2
   },
   "by_evidence_grade": {
    "A": 105,
@@ -148,8 +148,8 @@
  },
  "files": {
   "cases.json.gz": {
-   "bytes": 211368,
-   "sha256": "736a72aa6aa4c11a6a822c66ce652bc73905a85b52c49d8c40d3f46b8c4c2ae5"
+   "bytes": 212972,
+   "sha256": "b1d6c750720218b038c86a0e19cd5d65f39c755f7ca588975aac6fa9242c3ba3"
   },
   "validation-report.json": {
    "bytes": 4584,
@@ -161,11 +161,16 @@
   },
   "demo-cases.json": {
    "bytes": 79519,
-   "sha256": "281a60f95da84692478013d0c9dd59113ae7c0a9f43e1d2a9ae91a2fdb60b21c"
+   "sha256": "adfd9ef66906277af5153ae547616849a0faad413b46ae474b3bbb71abab2ae0"
   },
   "demo-meta.json": {
    "bytes": 23327,
    "sha256": "e4f316a1ea1902a4effa8a8b83090920d7506d8cab5ef30accd3ded2de4350e0"
   }
+ },
+ "accuracy_audit": {
+  "date": "2026-11-26",
+  "applied_by": "scripts/incident-audit-patches-2026-11-26.mjs",
+  "cases_changed": 34
  }
 }

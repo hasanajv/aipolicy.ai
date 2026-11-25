@@ -1,6 +1,9 @@
 // Local development and tests: an embedded PostgreSQL (PGlite) so the API runs without a database server.
 // DATABASE_URL=pglite://memory  (in-memory)   or   pglite://./.pgdata  (persisted to a folder)
 //
+// Development and tests ONLY: @electric-sql/pglite is a devDependency on purpose. The server image is built with
+// `npm prune --omit=dev` (api/Dockerfile), so it has no PGlite and a server always runs on PostgreSQL.
+//
 // Transactions are real (BEGIN / COMMIT / ROLLBACK), so a failure inside `transaction()` leaves nothing behind, as it
 // does on PostgreSQL. PGlite has one connection; to give the same isolation as a connection pool, work that is not
 // part of the open transaction waits until it ends (AsyncLocalStorage tells the two apart). A transaction opened
@@ -23,7 +26,9 @@ export async function pgliteExtensions() {
 
 /** Opens a PGlite instance (memory or folder) with the project's extensions. */
 export async function openPglite(target?: string): Promise<PGlite> {
-  const { PGlite } = await import('@electric-sql/pglite');
+  const { PGlite } = await import('@electric-sql/pglite').catch(() => {
+    throw new Error('DATABASE_URL=pglite://… needs the development packages (run `npm install` in api/). A server runs on PostgreSQL: set DATABASE_URL=postgres://…');
+  });
   return PGlite.create(target, { extensions: await pgliteExtensions() });
 }
 

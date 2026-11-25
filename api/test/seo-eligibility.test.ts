@@ -10,7 +10,6 @@ import { maybeRebuildSite, requestSiteRebuild } from '../src/modules/publishing/
 import { notifyIndexNow, sitemapDiff } from '../src/modules/seo/indexnow.js';
 import type { Db } from '../src/db.js';
 
-type Ctx = Awaited<ReturnType<typeof setup>>;
 const ctxOf = (holds: EligibilityContext['lawAuditHolds'] = []): EligibilityContext => ({ incidentRequired: REQUIRED_FIELDS, positionRequired: (g) => positionRequired(g), lawAuditHolds: holds });
 const LONG = (n: number, word = 'documented') => Array.from({ length: Math.ceil(n / (word.length + 1)) + 1 }, () => word).join(' ').slice(0, n);
 const ids = (m: SeoManifest, ds: string, which: 'eligible' | 'noindex') => m.datasets[ds]![which].map((i) => i.id).sort();

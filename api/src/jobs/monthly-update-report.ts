@@ -21,10 +21,9 @@ export const MU_DATASETS: { id: string; name: string; links: { label: string; hr
   { id: 'algorithm-register', name: 'Global Algorithm Register', links: [{ label: 'Apply the refresh (Databases: updates)', href: '#/databases' }, { label: 'Algorithm Register', href: '#/hub/register' }],
     note: 'Compared only: the register\'s changes become public when a refresh is applied, so the monthly update does not apply it. A person applies it in Settings → Databases: updates.' },
   { id: 'impact-assessments', name: 'AI Impact Assessment Registry', links: [{ label: 'Impact Assessments', href: '#/observatory/impact-assessments' }] },
-  { id: 'procurement', name: 'AI Procurement & Vendor Database', links: [{ label: 'Procurement & Vendors', href: '#/observatory/procurement' }] },
   { id: 'governance-implementation', name: 'AI Governance Implementation Observatory', links: [{ label: 'Governance Implementation (proposals)', href: '#/governance' }] },
 ];
-const OBS = ['enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
+const OBS = ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
 
 const n = async (db: Db, sql: string, p: unknown[] = []) => Number((await db.query<{ n: number }>(sql, p)).rows[0]?.n ?? 0);
 const plural = (k: number, one: string, many = `${one}s`) => `${k} ${k === 1 ? one : many}`;

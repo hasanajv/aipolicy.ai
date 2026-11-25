@@ -1,5 +1,5 @@
 // Directory-style Intelligence Hub pages: countries index, institutions, implementation tracker, international,
-// sectors, calendar, search results and the watchlist. Each default-exported page picks its view by `view`.
+// one sector, calendar, search results and the watchlist. Each default-exported page picks its view by `view`.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, fill, readQuery, patchQuery, useQuerySync, qs, useWatch, useSmall } from './lib.js';
 import { State, RecordRow, Select, Ext, Pager } from './ui.jsx';
@@ -23,7 +23,7 @@ const REGIONS = ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania'];
 // Sorting is the reader's own sort of the table; nothing here is a ranking. Counts come from /v1/intel/countries.
 const XI = XC.index;
 const CI_PAGE = 50;
-const CI_COLS = [['name', XI.cols.name, 'text'], ['region', XI.cols.region, 'text'], ['laws_in_force', XI.cols.laws, 'num'], ['drafts', XI.cols.drafts, 'num'], ['policies', XI.cols.policies, 'num'], ['records', XI.cols.records, 'num'], ['updated_at', XI.cols.updated, 'date']];
+const CI_COLS = [['name', XI.cols.name, 'text'], ['region', XI.cols.region, 'text'], ['laws_in_force', XI.cols.laws, 'num'], ['drafts', XI.cols.drafts, 'num'], ['guidance', XI.cols.policies, 'num'], ['records', XI.cols.records, 'num'], ['updated_at', XI.cols.updated, 'date']];
 const ciValue = (c, key) => (key === 'region' ? `${c.region} ${c.subregion}` : c[key]);
 function ciSort(rows, key, dir) {
   const kind = CI_COLS.find((x) => x[0] === key)?.[2] ?? 'text', m = dir === 'asc' ? 1 : -1;
@@ -87,7 +87,7 @@ function Countries() {
             <tbody>{shown.map((c) => <tr key={c.code} data-code={c.code}>
               <th scope="row"><a href={countryHref(c.slug)}>{flagOf(c.code) && <span aria-hidden="true">{flagOf(c.code)} </span>}{c.name}</a>{c.eu_law && <span class="ci-eu">{XI.euApplies}</span>}{!c.records && <span class="ci-eu">{XI.noRecords}</span>}</th>
               <td class="t" data-th={XI.cols.region}>{c.subregion && c.subregion !== c.region ? `${c.subregion}, ${c.region}` : c.region}</td>
-              <Num v={c.laws_in_force} label={XI.cols.laws} /><Num v={c.drafts} label={XI.cols.drafts} /><Num v={c.policies} label={XI.cols.policies} /><Num v={c.records} label={XI.cols.records} />
+              <Num v={c.laws_in_force} label={XI.cols.laws} /><Num v={c.drafts} label={XI.cols.drafts} /><Num v={c.guidance} label={XI.cols.policies} /><Num v={c.records} label={XI.cols.records} />
               <td class={c.updated_at ? 'd' : 'd z'} data-th={XI.cols.updated}>{c.updated_at ? <time datetime={c.updated_at}>{fmtDate(c.updated_at.slice(0, 10))}</time> : <span class="cy-none">—</span>}</td></tr>)}</tbody>
           </table> : <p class="cy-line" data-ci-none>{XI.none} {only && <button type="button" class="cy-btn" style="margin-left:8px" onClick={() => setOnly(false)}>{XI.noneHint}</button>}</p>}
           <Pager page={page} total={rows.length} pageSize={CI_PAGE} onPage={(n) => { setPage(n); document.getElementById('ci-list-h')?.scrollIntoView(); }} />
@@ -183,13 +183,6 @@ function International() {
   );
 }
 
-function Sectors() {
-  const s = useApi('/sectors');
-  const S = T.sectors;
-  // No sector while the completeness rule hides sectors (the API answers an empty list): the existing "not available" line.
-  if (s.data && !s.data.items.length) return <p class="hb-empty">{S.notFound}</p>;
-  return <State s={s}>{s.data && <div class="hb-grid hb-grid--3">{s.data.items.map((x) => <a class="hb-tile" href={`${HUB}/sector/?code=${x.code}`}><span style="font-weight:700;font-size:15px;color:#161A22">{x.name}</span><span>{fill(S.records, { n: x.records })} · {fill(S.countries, { n: x.countries })} · {fill(S.developments, { n: x.developments })}</span></a>)}</div>}</State>;
-}
 function Sector() {
   const [code, setCode] = useState(null);
   useEffect(() => setCode(new URLSearchParams(location.search).get('code')), []);
@@ -250,5 +243,5 @@ function Search() {
   );
 }
 
-const VIEWS = { countries: Countries, institutions: Institutions, institution: Institution, implementation: Implementation, international: International, sectors: Sectors, sector: Sector, calendar: Calendar, search: Search, watchlist: Watchlist };
+const VIEWS = { countries: Countries, institutions: Institutions, institution: Institution, implementation: Implementation, international: International, sector: Sector, calendar: Calendar, search: Search, watchlist: Watchlist };
 export default function Directory({ view }) { const V = VIEWS[view]; return V ? <V /> : null; }

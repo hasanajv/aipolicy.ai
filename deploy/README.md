@@ -4,12 +4,12 @@ The server (API, admin panel, automation worker, HTTPS, nightly backup) runs on 
 
 ```
 aipolicy.ai (Netlify) ──► api.aipolicy.ai (Hetzner: API + admin + worker + HTTPS) ──► Supabase (database)
-the app ─────────────────┘
+the app (the same website in app mode, installed from /get-app/) ─┘
 ```
 
 The owner's step-by-step list is [`docs/LAUNCH-CHECKLIST.md`](../docs/LAUNCH-CHECKLIST.md). This page is the engineer's reference.
 
-**Honest status (17 November 2026):** nothing here has run on a real server yet. `setup.sh`, `update.sh` and `first-data.sh` were checked with `bash -n` and shellcheck and run end to end against stand-in `docker`, `ufw` and `git` commands; the server image was not built (no Docker where this was prepared), but its file layout was reproduced by hand and the server, the worker and every command on this page were run from it. The first real `docker build` is therefore the first real test: see "First-day checks" below.
+**Honest status (written 17 November 2026; still true on 26 November 2026):** nothing here has run on a real server yet. `setup.sh`, `update.sh` and `first-data.sh` were checked with `bash -n` and shellcheck and run end to end against stand-in `docker`, `ufw` and `git` commands; the server image was not built (no Docker where this was prepared), but its file layout was reproduced by hand and the server, the worker and every command on this page were run from it. The first real `docker build` is therefore the first real test: see "First-day checks" below.
 
 ## 1. Supabase (about 10 minutes)
 
@@ -69,8 +69,10 @@ It runs these commands inside the `api` container, in this order (you can also r
 | 2 | `node dist/intel/verify-export.js import` | Loads the stored source checks for that snapshot (3 runs, 1,033 source checks, 611 decisions) with their original dates. No web requests, no AI. |
 | 3 | `node dist/intel/snapshot-publish.js` | Publishes the entries whose source check passed. The rest (23 at the time of writing) stay in the admin panel for an editor. |
 | 4 | `node dist/algorithms/import.js` | Loads the Global Algorithm Register, the Hub's second database, from `api/data/algorithm-register/snapshot-2026-11` (9,821 systems, 77 sources of which 36 hold systems) and writes its Excel export to the storage volume. No web requests, no AI. |
-| 5 | `node dist/experiments/import-study-cli.js data/studies/module-2-conjoint.json --by "Your Name"` | Creates the study "AI tools in welfare offices" as a **draft**. |
-| 6 | `node dist/experiments/import-study-cli.js data/studies/module-3-inbox.json --by "Your Name"` | Creates the study "Administrative decision-making in social assistance: an inbox task" as a **draft**. |
+| 5 | `node dist/incidents/import.js` | Loads the AI Incident Map of the Bias Registry from `api/data/incident-map/snapshot-2026-11`. Every case arrives **in review**; none is public until a person publishes it. No web requests, no AI. |
+| 6 | `node dist/jobs/initial-collections-cli.js` | Loads the initial collections of the observatories (Enforcement & Litigation, Impact Assessments, Evaluations, Standards Implementation, Accountability & Remedy, Governance Implementation) from `api/data/snapshot-2026-11/verification/observatories-2026-11-24/` (the candidates and the verdicts of the independent source check of 24 November 2026), publishes what passed (owner decision of 24 November 2026), holds the rest for the Review list, applies the corrections of the accuracy audit of 26 November 2026, and brings the review list, coverage, the search index and the dataset snapshots in step. No web requests, no AI. In development: `npm run observatories:publish-initial` in `api/`. |
+| 7 | `node dist/experiments/import-study-cli.js data/studies/module-2-conjoint.json --by "Your Name"` | Creates the study "AI tools in welfare offices" as a **draft**. |
+| 7 | `node dist/experiments/import-study-cli.js data/studies/module-3-inbox.json --by "Your Name"` | Creates the study "Administrative decision-making in social assistance: an inbox task" as a **draft**. |
 
 Every step can be repeated safely: what is already there is skipped. The studies are never launched from the command line. In the admin panel (Research → Experiments) each one needs its texts confirmed, a review by a second person and a launch. Module 2 has **no hypotheses** in its file: they must be written before it can be sent for review (`docs/STUDY-MODULE-2.md`).
 
@@ -88,7 +90,7 @@ The AI-only benchmark of the inbox study costs AI money and is started deliberat
 | Run one automation job now | `docker compose -f deploy/docker-compose.yml exec worker node dist/worker.js <job>` (names: `api/README.md`) |
 
 Settings that `setup.sh` writes to `deploy/.env`: the database addresses (`MIGRATION_DATABASE_URL`, the owner you pasted, used
-only for migrations and backups; `DATABASE_URL`, the runtime role `aipolicy_app` the server connects as), the domains, the allowed website and app origins, four generated secrets, `CAPTCHA_PROVIDER=none`, the e-mail sender, the AI keys and `OPENAI_MODEL`. Everything else has a default in the code; `api/.env.example` lists every setting with an explanation. Add a line to `deploy/.env` to change one.
+only for migrations and backups; `DATABASE_URL`, the runtime role `aipolicy_app` the server connects as), the domains, the allowed website origins, the generated secrets, `CAPTCHA_PROVIDER=none`, the e-mail sender, the AI keys and `OPENAI_MODEL`. Everything else has a default in the code; `api/.env.example` lists every setting with an explanation. Add a line to `deploy/.env` to change one.
 
 ## What runs by itself (the `worker` container)
 
@@ -101,7 +103,7 @@ only for migrations and backups; `DATABASE_URL`, the runtime role `aipolicy_app`
 | Hub re-check of published records (`hub-recheck`) | Sundays 04:15 | Admin → Intelligence Hub |
 | **Hub monthly run** (`hub-monthly`) | day 1 of the month, 00:00 | Admin → Intelligence Hub → Monthly run |
 | **Algorithm Register refresh** (`register-monthly`) | day 1 of the month, 00:00 (the Hub monthly run's schedule) | Admin → Intelligence Hub → Algorithm Register |
-| AIPolicy Weekly (`weekly`) | prepared Mondays 05:00, sent 08:00 **only if an admin approved it** | Admin → AIPolicy Weekly |
+| aipolicy Monthly, the newsletter (job `weekly`: the job keeps its old name) | checked every minute: a **draft** edition is made after each finished monthly update run; an edition is sent **only after a person approved and published it** — nothing is sent by itself | Admin → News & Newsletter → aipolicy Monthly |
 | Reader e-mail updates, study invitations | hourly / every minute | Admin → Audience |
 | Registry pulse | every other Monday 06:00 | Admin → Bias Reports |
 | Retention (deleting what must not be kept) | daily 03:30 | Admin → Settings → AI & automation |
@@ -209,7 +211,7 @@ Not switched on by default: it adds a build step and a third-party module to the
 3. `docker compose -f deploy/docker-compose.yml ps` shows api, worker, caddy and backup as running.
 4. Admin → Settings → AI & automation shows OpenAI as configured. If it says the model is not available on your account, change `OPENAI_MODEL` in `deploy/.env` and run `bash deploy/update.sh`.
 5. `bash deploy/first-data.sh`, then open the website's Intelligence Hub: countries show entries.
-6. The Weekly PDF: Admin → AIPolicy Weekly → open any edition's PDF. It needs the Chromium that the server image installs; if the panel says "No browser is available", tell the engineer (the edition itself still works without the PDF).
+6. The aipolicy Monthly PDF: Admin → News & Newsletter → aipolicy Monthly → open any edition's PDF. It needs the Chromium that the server image installs; if the panel says "No browser is available", tell the engineer (the edition itself still works without the PDF).
 7. A manual backup (above).
 
 ## Without Supabase

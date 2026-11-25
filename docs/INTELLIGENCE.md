@@ -49,7 +49,7 @@ request"), time, and the rules below. Only databases with `ds_datasets.public` a
 | Incident Map | `im_cases.state = published` | country of the incident | incident year | latest publication / public update | `sector` |
 | Law & Standards | published, not deleted or merged | jurisdiction of the instrument (no country → database total only) | first recorded date: adoption, else publication, introduction, announcement | latest change | `sectors[]` |
 | Algorithm Register | not hidden, not withdrawn | source register's jurisdiction | year introduced, as stated by the source | latest retrieval | `policy_area`, split **stated by the source / keyword rule** |
-| Six record observatories | `obs_records.state = published` (a person approved and published) | record's country | record's main date | latest publication / public update | `sector` (Procurement, Impact Assessments, Evaluations, Standards Implementation), `sectors[]` (Accountability); Enforcement none |
+| Five record observatories | `obs_records.state = published` (a person approved and published) | record's country | record's main date | latest publication / public update | `sector` (Impact Assessments, Evaluations, Standards Implementation), `sectors[]` (Accountability); Enforcement none |
 | Governance Implementation | `gov_public_observations` (confirmed, indicator approved) | observation's jurisdiction | — (not a record count) | — | — |
 | Bias Registry | aggregate only, the Registry's public rule (consent, not declined/merged/not credible; nothing below `REGISTRY_PUBLIC_MIN`; any country count below `REGISTRY_CELL_MIN` withheld) | report country | never | never | never |
 

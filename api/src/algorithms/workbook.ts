@@ -47,7 +47,7 @@ async function buildWorkbook(db: Db, snap: Snapshot, now = new Date(), vis?: Vis
   const v = vis ?? (await computeVisibility(db, REGISTER_FIELDS));
   const COLS = EXPORT_COLUMNS.filter(([f]) => v.shows(f));
   const rows = (await db.query<any>(REGISTER_SQL)).rows.map(withPublicCoding);
-  const sources = (await db.query<any>(`SELECT * FROM algo_sources ORDER BY ingested DESC, jurisdiction, name`)).rows;
+  const sources = (await db.query<any>(`SELECT * FROM algo_sources WHERE not_listed_reason IS NULL ORDER BY ingested DESC, jurisdiction, name`)).rows;
   const landscape = (await db.query<any>(`SELECT * FROM algo_landscape ORDER BY country, name`)).rows;
   const coverage = (await db.query<any>(`SELECT * FROM algo_coverage ORDER BY country, coalesce(unit, country)`)).rows;
   const live = rows.filter((r) => !r.withdrawn_at);

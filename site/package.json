@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/drop-app-pages.mjs && node scripts/seo-thin-guard.mjs && node scripts/seo-sitemaps.mjs && node scripts/seo-redirects.mjs && node scripts/og-images.mjs && node scripts/security-headers.mjs && node scripts/check-no-internal.mjs && node scripts/seo-check.mjs && npm run build:app && node scripts/app-update.mjs",
+    "build": "astro build && node scripts/drop-app-pages.mjs && node scripts/seo-thin-guard.mjs && node scripts/seo-sitemaps.mjs && node scripts/seo-redirects.mjs && node scripts/og-images.mjs && node scripts/security-headers.mjs && node scripts/check-no-internal.mjs && node scripts/seo-check.mjs && npm run build:app",
     "seo:check": "node scripts/seo-check.mjs",
     "seo:check:app": "node scripts/seo-check.mjs app-dist --app",
     "preview": "astro preview",
@@ -23,7 +23,6 @@
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "d3-geo": "^3.1.2",
-    "fflate": "^0.8.3",
     "i18n-iso-countries": "^7.14.0",
     "qrcode": "^1.5.4",
     "satori": "^0.63.2",
@@ -32,6 +31,6 @@
     "world-atlas": "^2.0.2"
   },
   "overrides": {
-    "fflate": "$fflate"
+    "fflate": "^0.8.3"
   }
 }

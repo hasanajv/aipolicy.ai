@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { setup, testEngine } from './helpers.js';
 import { extensions, fuzzyMatchSql } from '../src/core/extensions.js';
+// @ts-expect-error the script is plain JavaScript (no type declarations)
 import { check, datasetOf } from '../scripts/check-boundaries.mjs';
 
 describe('database adapter: real transactions (both engines)', () => {
@@ -106,7 +107,7 @@ describe('module boundaries (scripts/check-boundaries.mjs)', () => {
 
   it('classifies files into dataset modules', () => {
     expect(datasetOf('intel/records.ts')).toBe('intel');
-    expect(datasetOf('modules/datasets/procurement/store.ts')).toBe('modules/datasets/procurement');
+    expect(datasetOf('modules/datasets/enforcement/store.ts')).toBe('modules/datasets/enforcement');
     expect(datasetOf('modules/sources/registry.ts')).toBeNull();
     expect(datasetOf('core/extensions.ts')).toBeNull();
     expect(datasetOf('worker.ts')).toBeNull();

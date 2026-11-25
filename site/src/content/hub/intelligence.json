@@ -306,13 +306,6 @@
         "latest_update": "the latest publication or public update of a record",
         "sector": "the record's sector field, as coded by the observatory"
       },
-      "procurement": {
-        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
-        "jurisdiction": "the country recorded on the record",
-        "year": "the year of the record's main date as the observatory defines it",
-        "latest_update": "the latest publication or public update of a record",
-        "sector": "the record's sector field, as coded by the observatory"
-      },
       "evaluations": {
         "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
@@ -448,8 +441,6 @@
       "institution": "Institution",
       "issuing_institution": "Issuing institution",
       "institution_record": "Institution record",
-      "supplier": "Supplier",
-      "procuring_body": "Procuring body",
       "evaluator": "Evaluator",
       "adopting_body": "Adopting body",
       "organisation": "Organisation",

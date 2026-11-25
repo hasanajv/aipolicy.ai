@@ -56,13 +56,6 @@ const headers = `/*
 
 /report-bias/*
   Cache-Control: no-store
-
-/.well-known/apple-app-site-association
-  Content-Type: application/json
-
-/app-update/*
-  Access-Control-Allow-Origin: *
-  Cache-Control: no-cache
 `;
 fs.writeFileSync(path.join(dist, '_headers'), headers);
 console.log(`✓ _headers written (${hashes.size} inline script hashes)`);

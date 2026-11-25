@@ -1,6 +1,8 @@
 // Publication of the initial collections after the independent source check (owner decision of 24 Nov 2026;
 // docs/architecture/DECISIONS.md, "Publish the initial collections after checking"; reports/PUBLICATION-2026-11-24.md).
-// Run by api/scripts/publish-initial-collections-2026-11-24.mts; tested by test/seed-reproduces-audits.test.ts.
+// Run on a new server by deploy/first-data.sh through jobs/initial-collections-cli.ts (`npm run
+// observatories:publish-initial`; in the server image `node dist/jobs/initial-collections-cli.js`); tested by
+// test/seed-reproduces-audits.test.ts.
 //
 // Reads the verdict files of the check (one verdict per record: publish, publish_with_fixes, hold; for the Governance
 // indicators approve, approve_with_fixes) and applies them through the platform's own functions:
@@ -110,8 +112,8 @@ function advisoryPatch(d: ObservatoryDef, r: FullRecord): Record<string, unknown
   return {};
 }
 
-/** A hold of this check exists already (a second run leaves the record as the first one left it). */
-const isHeld = async (db: Db, type: string, id: string) => (await db.query(`SELECT 1 FROM pub_holds WHERE subject_type = $1 AND subject_id = $2 AND check_name = $3`, [type, id, CHECK_NAME])).rows.length > 0;
+/** A hold of this check exists already (a second run leaves the record as the first one left it), or a later check (the accuracy audit of 26 Nov 2026) holds the record for the owner. */
+const isHeld = async (db: Db, type: string, id: string) => (await db.query(`SELECT 1 FROM pub_holds WHERE subject_type = $1 AND subject_id = $2 AND (check_name = $3 OR state = 'held')`, [type, id, CHECK_NAME])).rows.length > 0;
 
 export interface DatasetOutcome { dataset: string; published: string[]; held: string[]; blocked: { id: string; open: string[] }[]; already: number; summaries: number; corrected: number }
 
@@ -281,6 +283,9 @@ export async function publishInitialCollections(db: Db, o: { dir?: string; log?:
     'published the initial collections after the independent source check', 'observatories',
     JSON.stringify({ observatories: observatories.map((x) => ({ dataset: x.dataset, published: x.published.length, held: x.held.length, refused: x.blocked.length })),
       governance: { indicators: governance.indicators.approved.length, observations: governance.observations.published.length, held: governance.observations.held.length } })]);
+  // the record-level corrections of the accuracy audit of 26 November 2026 (idempotent; src/jobs/accuracy-audit-2026-11-26.ts)
+  const audit = await (await import('./accuracy-audit-2026-11-26.js')).applyObservatoryAudit(db);
+  if (audit.changes.length) log(`accuracy audit 26 Nov 2026 · ${audit.changes.length} correction(s), ${audit.held.length} held for the owner`);
   return { observatories, governance };
 }
 

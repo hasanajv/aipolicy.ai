@@ -11,7 +11,6 @@ Disallow: /report-bias/status/
 Disallow: /registry/delete/
 Disallow: /news/bookmarks/
 Disallow: /app/
-Disallow: /app-update/
 
 Sitemap: https://aipolicy.ai/sitemap-index.xml
 Sitemap: https://aipolicy.ai/news-sitemap.xml

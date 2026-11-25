@@ -23,7 +23,7 @@ const DEFAULT_PATHS = [
   '/v1/intel/records', '/v1/intel/records?country=DE', '/v1/intel/countries', '/v1/intel/overview',
   '/v1/algorithms/systems', '/v1/algorithms/systems?country=NL', '/v1/algorithms/systems?q=police', '/v1/algorithms/systems?q=education', '/v1/algorithms/dashboard', '/v1/algorithms/map',
   '/v1/incidents/cases', '/v1/incidents/dashboard', '/v1/incidents/map',
-  '/v1/enforcement/records', '/v1/procurement/records', '/v1/impact-assessments/records', '/v1/evaluations/records', '/v1/standards-implementation/records', '/v1/accountability/records',
+  '/v1/enforcement/records', '/v1/impact-assessments/records', '/v1/evaluations/records', '/v1/standards-implementation/records', '/v1/accountability/records',
   '/v1/search?q=data%20protection', '/v1/search?q=facial%20recognition', '/v1/search?q=germany', '/v1/search?q=transparancy', '/v1/search?q=algorithm&country=NL', '/v1/search/suggest?q=data',
 ];
 const DETAILS = [['/v1/intel/records', '/v1/intel/records/'], ['/v1/algorithms/systems', '/v1/algorithms/systems/'], ['/v1/incidents/cases', '/v1/incidents/cases/'], ['/v1/enforcement/records', '/v1/enforcement/records/']];

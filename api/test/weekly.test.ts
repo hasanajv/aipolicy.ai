@@ -58,7 +58,9 @@ async function seed(ctx: any) {
   await db.query(`INSERT INTO news_sources (id, name, homepage, category, tier) VALUES ('ec','European Commission','https://ec.example','government',1)`);
   const sid = (await db.query(`INSERT INTO news_stories (status, slug, headline, dek, body, category, jurisdictions, published_at) VALUES ('published','ai-act-guidance','Commission consults on AI Act guidance','Providers are asked to comment.','The Commission opened a consultation.','policy','{EU}',$1) RETURNING id`, [daysAgo(2)])).rows[0].id;
   await db.query(`INSERT INTO news_items (id, source_id, title, url, published_at, story_id) VALUES ('n1','ec','Consultation on AI Act guidance','https://ec.example/consult',$1,$2)`, [daysAgo(2), sid]);
-  const dev = (await db.query(`INSERT INTO intel_developments (headline, country, category, event_on, summary, significance, status_after, source_url, state, published_at) VALUES ('Commission opens consultation on AI Act guidance','EU','consultation',$1,'Draft guidance for providers is open for comment.',3,'under_consultation','https://ec.example/consult','published',$2) RETURNING id`, [ymd(3), daysAgo(2)])).rows[0].id;
+  // a development is public only with its published record; the record itself is older than the week under test
+  const guidance = (await db.query(`INSERT INTO intel_records (kind, subtype, country, title, state, published_at) VALUES ('legal','guidance','EU','AI Act guidance for providers','published',$1) RETURNING id`, [daysAgo(60)])).rows[0].id;
+  const dev = (await db.query(`INSERT INTO intel_developments (headline, country, category, event_on, summary, significance, status_after, source_url, state, published_at, record_id) VALUES ('Commission opens consultation on AI Act guidance','EU','consultation',$1,'Draft guidance for providers is open for comment.',3,'under_consultation','https://ec.example/consult','published',$2,$3) RETURNING id`, [ymd(3), daysAgo(2), guidance])).rows[0].id;
   await db.query(`INSERT INTO news_story_links (story_id, kind, ref) VALUES ($1,'development',$2)`, [sid, dev]);
   await db.query(`INSERT INTO research_outputs (kind, title, summary, published_on, classification, status, peer_review, created_by) VALUES
     ('dataset','Open dataset of AI incident reports','A public dataset.', $1, 'public', 'published', 'not_applicable', 'x'),
@@ -106,7 +108,7 @@ describe('aipolicy Monthly: workflow with AI drafting (AI switched on)', () => {
     expect(internal).toMatchObject({ eligible: false, included: false, title: '(internal record)' });
     expect(d.candidates.find((x: any) => x.classification === 'public_with_approval')).toMatchObject({ eligible: false });
     expect(d.candidates.find((x: any) => x.title === 'Study with a contact')).toMatchObject({ eligible: false, pii: ['email address'] });
-    expect(d.candidates.filter((x: any) => x.included).map((x: any) => x.module).sort()).toEqual(['hub', 'research']);   // the news article is the same development as the Hub item
+    expect(d.candidates.filter((x: any) => x.included).map((x: any) => x.module).sort()).toEqual(['datasets', 'hub', 'research']);   // the news article is the same development as the Hub item; "datasets" is the Law & Standards figures line (the development's record is published)
     expect(by).toBeTruthy();
     expect(d.edition.selection.confidentialityExclusions.length).toBe(3);
     expect(d.edition.selection.duplicateClusters).toHaveLength(1);

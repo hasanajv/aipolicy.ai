@@ -59,7 +59,7 @@ a step that waits for its sources (retries, the Hub queue) does not hold the nex
 | 3 | 1 | Import the OECD.AI and STIP Compass indexes (internal reference) | Law & Standards | `import_external` job |
 | 4 | 1 | Download every official register again and **compare** | Algorithm Register | `runRefresh(…, { dryRun: true })`: nothing written |
 | 5 | 1 | Read the official feeds, re-check source links, flag old statuses, snapshot | Incident Map | an `im_runs` check (`queueRun` + `executeNextRun` under the Incident Map lock) |
-| 6–10 | 1 | Link sources, candidates from our own data, collect every linked source | Enforcement, Procurement, Impact Assessments, Evaluations, Standards Implementation | `prepare*` of the dataset, then one `*_collect_source` job per collectable linked source |
+| 6–10 | 1 | Link sources, candidates from our own data, collect every linked source | Enforcement, Impact Assessments, Evaluations, Standards Implementation | `prepare*` of the dataset, then one `*_collect_source` job per collectable linked source |
 | 11 | 1 | Candidates from institution pages, Law & Standards and the official legal texts; related records | Accountability & Remedy | `prepareAccountability(…, { legalTexts: true })` |
 | 12 | 1 | Collect every source added in the registry (generic connectors) | platform | one `collect_source` job per registry source |
 | 13 | 1 | Source discovery (rules, catalogues, each country's institutions) | platform | `runSourceDiscovery`, `scheduleDiscovery` (`discover_sources` jobs) |
@@ -157,8 +157,7 @@ one by one; nothing let the owner approve one database's changes as a whole. Now
   themselves (`api/src/modules/publishing/monthly-gate.ts`, called by `observatory/store.ts` `publishRecord` and
   `publishByOwnerDecision`, Governance `decideObservation` and `confirmObservationByOwnerDecision`, Law & Standards
   `intel/records.ts` `applyProposal`), so no screen, batch or automatic rule can go round it; the refusal names the run
-  (`monthly_approval_required`, HTTP 409). Gated databases: Law & Standards, the five observatories (and Procurement if it
-  returns) and the Governance Implementation Observatory.
+  (`monthly_approval_required`, HTTP 409). Gated databases: Law & Standards, the five observatories and the Governance Implementation Observatory.
 - **Approve** (Settings → Monthly update → the run → "Your approval, database by database"; `POST
   /admin/api/monthly-update/runs/:id/approvals/:dataset` `{ decision: 'approve', note }`). Super Administrator only, after
   the run has finished. The decision is stored first (`mu_dataset_approvals`: run, database, decision, person, role, note,
@@ -172,8 +171,9 @@ one by one; nothing let the owner approve one database's changes as a whole. Now
   approved later; an approval is final.
 - **Not gated**, listed for information: the Incident Map (intake candidates become cases only through a person), the
   Algorithm Register (its refresh is applied by hand in Databases: updates) and the Bias Registry (collects nothing).
-- **A retired database** (the AI Procurement & Vendor Database since migration 256) is not collected: its step is written
-  as "skipped" when the run is planned (`startRun`, `jobs/monthly-update.ts`; the code stays), it is not offered for approval,
+- **A retired database** (`ds_datasets.status = 'retired'`; none today: the AI Procurement & Vendor Database, retired by
+  migration 256, was removed with its code on 26 Nov 2026) is not collected: its step is written
+  as "skipped" when the run is planned (`startRun`, `jobs/monthly-update.ts`), it is not offered for approval,
   and its observatory review queue lists nothing (`modules/observatory/registry.ts`), so the admin Review list and Home
   count nothing for it.
 - Every decision is in the activity log. Code: `api/src/jobs/monthly-update-approve.ts`, `api/src/admin/monthly-update.ts`,
@@ -210,7 +210,7 @@ Configuration centre setting `automation.collectors_only_via_monthly_update` (gr
 
 | While on | Jobs |
 |---|---|
-| Held (do not start on their schedule) | `hub-schedule`, `hub-recheck`, `hub-oecd`, `hub-discovery`, `law-monitor`, `collect-sources`, `source-discovery`, `enforcement-collect`, `procurement-collect`, `impact-assessments-collect`, `evaluations-collect`, `standards-collect` (`COLLECTOR_JOBS` in `worker.ts`) |
+| Held (do not start on their schedule) | `hub-schedule`, `hub-recheck`, `hub-oecd`, `hub-discovery`, `law-monitor`, `collect-sources`, `source-discovery`, `enforcement-collect`, `impact-assessments-collect`, `evaluations-collect`, `standards-collect` (`COLLECTOR_JOBS` in `worker.ts`) |
 | Run, but start no scheduled run | `hub-monthly`, `register-monthly`, `incidents-monthly`: they still advance or carry out runs a person asked for (Run now, Start now) |
 | Unchanged | everything else: `retention`, `system-health`, `audit-anchor`, the syncs, `change-detect`, `dedup`, `relationships`, `quality-report`, `coverage`, `hub-coverage`, `review-sync`, the queues (`hub`, `queue`), News, the newsletter (job `weekly`: aipolicy Monthly), reader alerts, invitations, pulse, `monthly-update` |
 

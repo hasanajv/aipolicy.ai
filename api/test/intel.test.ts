@@ -53,7 +53,7 @@ function makeWeb(over: Record<string, string> = {}) {
 // The fake model: proposes the law with good and bad evidence, and an institution.
 const extraction = (text: string) => ({
   relevant: true, relevance: 0.95, ai_relation: 'ai_specific', relevance_tags: ['ai'], doc_class: 'legislation', language: 'en',
-  title_original: 'Artificial Intelligence Act of Ruritania', title_en: 'Artificial Intelligence Act of Ruritania', country: 'RU' === 'x' ? null : 'XK',
+  title_original: 'Artificial Intelligence Act of Ruritania', title_en: 'Artificial Intelligence Act of Ruritania', country: 'XK',
   records: [{
     match_id: null, kind: 'legal', subtype: 'law', title_en: 'Artificial Intelligence Act (Law No. 12/2026)', original_title: null,
     status: text.includes('entered into force') ? 'in_force' : 'published', ai_relation: 'ai_specific', binding: true,
@@ -199,7 +199,7 @@ describe('intelligence hub pipeline', () => {
     expect((await get(ctx, '/v1/intel/calendar?from=2026-01-01')).data.items[0].due_on).toBe('2026-06-01');
     const csv = await ctx.call('GET', '/v1/intel/export.csv?country=XK');
     expect(await csv.text()).toContain('Artificial Intelligence Act (Law No. 12/2026)');
-    expect((await get(ctx, '/v1/hub/documents?jurisdiction=XK')).data.total).toBe(1);   // the first hub page still works
+    expect((await ctx.call('GET', '/v1/hub/documents?jurisdiction=XK')).status).toBe(404);   // the first hub page's API was removed (26 Nov 2026)
 
     // The page changes: a new version of the document, an update proposal (status change → high impact).
     web['https://gov.example/en/ai-act'] = LAW_V2;
@@ -584,16 +584,16 @@ describe('country index and profile: in force, pipeline, guidance, monitoring an
     const idx = (await get(ctx, '/v1/intel/countries')).data;
     expect(idx.summary.with_records).toBe(2);
     expect(idx.summary.jurisdictions).toBe(idx.items.length);
-    expect(Object.keys(idx.definitions).sort()).toEqual(['adopted_not_in_force', 'drafts', 'laws_in_force', 'official_sources', 'policies']);
+    expect(Object.keys(idx.definitions).sort()).toEqual(['adopted_not_in_force', 'drafts', 'guidance', 'laws_in_force', 'official_sources', 'policies']);
     const by = Object.fromEntries(idx.items.map((x: any) => [x.code, x]));
-    expect(by.XK).toMatchObject({ records: 9, laws_in_force: 2, adopted_not_in_force: 1, drafts: 1, policies: 4, official_sources: 1 });
-    expect(by.AL).toMatchObject({ records: 1, laws_in_force: 0, drafts: 0, policies: 1, official_sources: 0 });
+    expect(by.XK).toMatchObject({ records: 9, laws_in_force: 2, adopted_not_in_force: 1, drafts: 1, policies: 2, guidance: 4, official_sources: 1 });   // policies: the two strategies; guidance: with the standard and the non-binding charter
+    expect(by.AL).toMatchObject({ records: 1, laws_in_force: 0, drafts: 0, policies: 1, guidance: 1, official_sources: 0 });
     expect(by.RS).toMatchObject({ records: 0, laws_in_force: 0, adopted_not_in_force: 0, drafts: 0, policies: 0 });
     expect(idx.items.every((x: any) => !('score' in x) && !('rank' in x))).toBe(true);
 
     // --- profile: every record once, in exactly one table; counts equal the index
     const p = (await get(ctx, '/v1/intel/countries/kosovo')).data.profile;
-    expect(p.summary).toMatchObject({ in_force: by.XK.laws_in_force, adopted_not_in_force: 1, pipeline: by.XK.drafts, guidance: by.XK.policies, ended: 1, strategies: 2, last_checked: '2026-11-01T04:00:00.000Z' });
+    expect(p.summary).toMatchObject({ in_force: by.XK.laws_in_force, adopted_not_in_force: 1, pipeline: by.XK.drafts, guidance: by.XK.guidance, ended: 1, strategies: 2, last_checked: '2026-11-01T04:00:00.000Z' });
     expect(p.in_force.map((r: any) => r.id)).toEqual([newer, older]);   // newest in force first
     expect(p.adopted.map((r: any) => r.id)).toEqual([adopted]);
     expect(p.pipeline.map((r: any) => r.id)).toEqual([bill]);           // the bill has a planned in-force date and is still only a proposal

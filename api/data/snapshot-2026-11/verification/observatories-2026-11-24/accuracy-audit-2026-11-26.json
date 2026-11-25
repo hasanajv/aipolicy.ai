@@ -1,0 +1,1069 @@
+{
+ "audit": "Pre-publication accuracy audit of 26 November 2026: observatories and Governance. Read by publishInitialCollections (src/jobs/accuracy-audit-2026-11-26.ts applyObservatoryAudit).",
+ "records": [
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-05AB2C4C",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — All"
+   },
+   "title_replace": [
+    [
+     "All — ",
+     "State of Connecticut — All — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-1698DDFF",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-2B26D49B",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — OEC"
+   },
+   "title_replace": [
+    [
+     "OEC — ",
+     "State of Connecticut — OEC — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-32AA1C3C",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — SDE"
+   },
+   "title_replace": [
+    [
+     "SDE — ",
+     "State of Connecticut — SDE — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-395AA402",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-3D293681",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-3D8941D6",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — DAS"
+   },
+   "title_replace": [
+    [
+     "DAS — ",
+     "State of Connecticut — DAS — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-45520DF5",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-4B71255E",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — CJIS"
+   },
+   "title_replace": [
+    [
+     "CJIS — ",
+     "State of Connecticut — CJIS — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-52AF0BA1",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services); the system name is a typing error in the source, whose vendor column says Adobe",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — DOI",
+    "ai_system_name": "Adobe Acrobat AI (listed in the inventory as \"AdoA2:A21be Acrobat AI\")"
+   },
+   "title_replace": [
+    [
+     "DOI — ",
+     "State of Connecticut — DOI — "
+    ],
+    [
+     "AdoA2:A21be Acrobat AI",
+     "Adobe Acrobat AI (listed in the inventory as \"AdoA2:A21be Acrobat AI\")"
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-52BAB2F6",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — DOL"
+   },
+   "title_replace": [
+    [
+     "DOL — ",
+     "State of Connecticut — DOL — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-60B2F087",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-636277F0",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services); the system name is a typing error in the source, whose vendor column says BMC",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple",
+    "ai_system_name": "BMC Helix DWP (listed in the inventory as \"BMW Helix DWP\")"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ],
+    [
+     "BMW Helix DWP",
+     "BMC Helix DWP (listed in the inventory as \"BMW Helix DWP\")"
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-68F68E69",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — CJIS"
+   },
+   "title_replace": [
+    [
+     "CJIS — ",
+     "State of Connecticut — CJIS — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-73BF3F8E",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-7A98CC02",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — All"
+   },
+   "title_replace": [
+    [
+     "All — ",
+     "State of Connecticut — All — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-96D6BAF0",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — OTT"
+   },
+   "title_replace": [
+    [
+     "OTT — ",
+     "State of Connecticut — OTT — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-992D3A60",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-9F04FDFB",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — SDE"
+   },
+   "title_replace": [
+    [
+     "SDE — ",
+     "State of Connecticut — SDE — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-A686A831",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — DCP"
+   },
+   "title_replace": [
+    [
+     "DCP — ",
+     "State of Connecticut — DCP — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-B638D0D8",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — SOTS"
+   },
+   "title_replace": [
+    [
+     "SOTS — ",
+     "State of Connecticut — SOTS — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-C2A18072",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-CBC4AD40",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — DOI"
+   },
+   "title_replace": [
+    [
+     "DOI — ",
+     "State of Connecticut — DOI — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-D73CFFC3",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — DOI"
+   },
+   "title_replace": [
+    [
+     "DOI — ",
+     "State of Connecticut — DOI — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-D797991E",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — OWS"
+   },
+   "title_replace": [
+    [
+     "OWS — ",
+     "State of Connecticut — OWS — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-F6AC284C",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — DDS"
+   },
+   "title_replace": [
+    [
+     "DDS — ",
+     "State of Connecticut — DDS — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-FB5E1B7E",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — DOH"
+   },
+   "title_replace": [
+    [
+     "DOH — ",
+     "State of Connecticut — DOH — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-FBCCF80F",
+   "why": "the body was shown as the bare code of the \"Agency\" column of the State of Connecticut's Executive Branch Artificial Intelligence System Inventory (Department of Administrative Services)",
+   "evidence": "https://data.ct.gov/api/views/8kut-uzcx.json",
+   "set": {
+    "authority_name": "State of Connecticut — Multiple"
+   },
+   "title_replace": [
+    [
+     "Multiple — ",
+     "State of Connecticut — Multiple — "
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-8252A4B5",
+   "why": "the date shown was the first publication of the dataset on the Open Government Portal; the linked file is \"AIA v2\", published on 22 August 2024",
+   "evidence": "https://open.canada.ca/data/api/3/action/package_show?id=061ee9d1-a04a-4590-a381-df8527390f68",
+   "set": {
+    "published_on": "2024-08-22"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-6CC9158E",
+   "why": "the date shown was the first publication of the dataset on the Open Government Portal; the linked file was replaced on 28 March 2025",
+   "evidence": "https://open.canada.ca/data/api/3/action/package_show?id=240f1dbc-a3b5-46b1-9b5f-d0d3cbec9378",
+   "set": {
+    "published_on": "2025-03-28"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-4A650970",
+   "why": "the date shown was the first publication of the dataset on the Open Government Portal; the linked file was replaced on 21 February 2025",
+   "evidence": "https://open.canada.ca/data/api/3/action/package_show?id=01396e33-2c69-47e5-9381-32e717943b96",
+   "set": {
+    "published_on": "2025-02-21"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-FC02258F",
+   "why": "the date shown was the first publication of the dataset on the Open Government Portal; the linked file was published on 25 April 2024",
+   "evidence": "https://open.canada.ca/data/api/3/action/package_show?id=daa9ca66-566f-4c2e-a285-d2e217c2a00f",
+   "set": {
+    "published_on": "2024-04-25"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-6A8912A8",
+   "why": "the date shown was the first publication of the dataset on the Open Government Portal; the linked file (the August 2026 assessment) was added to the portal on 29 September 2026",
+   "evidence": "https://open.canada.ca/data/api/3/action/package_show?id=f77faef4-27d8-4929-929e-bfb1371affde",
+   "set": {
+    "published_on": "2026-09-29"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-E7DC8BAA",
+   "why": "the date shown was the first publication of the dataset on the Open Government Portal; the linked file is the \"2022 Update - Results\" of 3 May 2022",
+   "evidence": "https://open.canada.ca/data/api/3/action/package_show?id=cea9985f-5e0f-425e-9b7e-e1d122272c56",
+   "set": {
+    "published_on": "2022-05-03"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-B220FDD6",
+   "why": "the register entry was changed on 24 November 2026 and gives a new address for the same DPIA",
+   "evidence": "https://algoritmes.overheid.nl/nl/algoritme/pv31/27383155/govchatnllaica",
+   "set": {
+    "status_as_of": "2026-11-24",
+    "document_url": "https://govchat-nl.github.io/assets/files/provincie-limburg-dpia-0d05b0bd7e60f26f660a1f4df33246f3.pdf"
+   },
+   "add_sources": [],
+   "source_set": [
+    [
+     "https://github.com/jeannotdamoiseaux/GovChat-NL/blob/main/docs/implementaties/provincie-limburg-dpia.pdf",
+     {
+      "url": "https://govchat-nl.github.io/assets/files/provincie-limburg-dpia-0d05b0bd7e60f26f660a1f4df33246f3.pdf"
+     }
+    ]
+   ],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-0933F055",
+   "why": "two inventory rows had the same title; this is row SBA-33, vendor Amazon Web Services",
+   "evidence": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+   "set": {},
+   "title_replace": [
+    [
+     "Developer Code Assistant AI",
+     "Developer Code Assistant AI (inventory row SBA-33, vendor Amazon Web Services)"
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "impact-assessments",
+   "id": "IA-A35B73A8",
+   "why": "two inventory rows had the same title; this is row SBA-34, vendor Microsoft/GitHub",
+   "evidence": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+   "set": {},
+   "title_replace": [
+    [
+     "Developer Code Assistant AI",
+     "Developer Code Assistant AI (inventory row SBA-34, vendor Microsoft/GitHub)"
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "evaluations",
+   "id": "EV-2899555E",
+   "why": "the register entry states the review was carried out independently by an external party; the report is dated June 2023",
+   "evidence": "https://algoritmes.overheid.nl/nl/algoritme/35672180",
+   "set": {
+    "independence": "independent_stated",
+    "independence_text": "Deze prestaties zijn inmiddels onafhankelijk getoetst door een externe partij, Verdonck, Klooster & Associates.",
+    "independence_source": "https://algoritmes.overheid.nl/nl/algoritme/35672180",
+    "published_on": "2023-06"
+   },
+   "add_sources": [
+    {
+     "url": "https://algoritmes.overheid.nl/nl/algoritme/35672180",
+     "title": "Algorithm Register entry (Gemeente Amsterdam): statement on the independent review",
+     "publisher": "Gemeente Amsterdam",
+     "like": 0
+    }
+   ],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "evaluations",
+   "id": "EV-67BCC701",
+   "why": "\"POL\" is the department code of the San Francisco Police Department; the title was a fragment of the register questionnaire, not the title of the study",
+   "evidence": "https://a.storyblok.com/f/198504/x/7a83779017/axon_marketing_draft-one_double-blind-study_fnl.pdf",
+   "set": {
+    "deployer_name": "San Francisco Police Department (SFPD)",
+    "report_title": "Comparing quality between Officer-only and Draft One report narratives",
+    "title": "San Francisco Police Department (SFPD) — Axon study \"Comparing quality between Officer-only and Draft One report narratives\" (Draft One)"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "evaluations",
+   "id": "EV-928BD76E",
+   "why": "the cited document is the executive summary of the Tiresias audit of 9 January 2024; the register row was last updated on 8 July 2026",
+   "evidence": "https://repositori.justicia.gencat.cat/bitstream/handle/20.500.14226/1321/auditoria-algorisme-riscanvi-resum-executiu.pdf",
+   "set": {
+    "report_title": "Informe Tiresias: Resum executiu. Auditoria de l'algorisme RisCanvi",
+    "title": "Secretaria de Mesures Penals, Reinserció i Atenció a la Víctima — Informe Tiresias: Resum executiu. Auditoria de l'algorisme RisCanvi",
+    "published_on": "2024-01-09",
+    "status_as_of": "2026-07-08"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "evaluations",
+   "id": "EV-C9C1BF08",
+   "why": "the cited summary calls the peer review independent",
+   "evidence": "https://open.canada.ca/data/dataset/c088f841-2d79-4c7e-9281-cc65cbae1b06/resource/acfe70cb-a602-495b-896e-7b51fbaf9e23/download/peer-review-assessment-report-summary_for-publication.pdf",
+   "set": {
+    "independence": "independent_stated",
+    "independence_text": "Shared Services Canada’s (SSC) Artificial Intelligence Centre of Excellence (AICoE) conducted an independent peer review of the PACT system.",
+    "independence_source": "https://open.canada.ca/data/dataset/c088f841-2d79-4c7e-9281-cc65cbae1b06/resource/acfe70cb-a602-495b-896e-7b51fbaf9e23/download/peer-review-assessment-report-summary_for-publication.pdf"
+   },
+   "add_sources": [
+    {
+     "url": "https://open.canada.ca/data/dataset/c088f841-2d79-4c7e-9281-cc65cbae1b06/resource/acfe70cb-a602-495b-896e-7b51fbaf9e23/download/peer-review-assessment-report-summary_for-publication.pdf",
+     "title": "Peer Review Assessment Report Summary",
+     "publisher": "Transport Canada",
+     "like": 0
+    }
+   ],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "evaluations",
+   "id": "EV-F6B1E2D8",
+   "why": "the cited review describes itself as a review by a third independent party, carried out in July 2018",
+   "evidence": "https://open.canada.ca/data/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0/resource/3ad57506-42ea-4916-8e5f-d06ea01e449b/download/peer-review-for-advanced-analytics-triage-of-overseas-temporary-resident-visa-applications-engli.pdf",
+   "set": {
+    "independence": "independent_stated",
+    "independence_text": "The rationale for conducting a scientific/methodological review by a third independent party is to ensure both the integrity, robustness and quality of the work",
+    "independence_source": "https://open.canada.ca/data/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0/resource/3ad57506-42ea-4916-8e5f-d06ea01e449b/download/peer-review-for-advanced-analytics-triage-of-overseas-temporary-resident-visa-applications-engli.pdf",
+    "published_on": "2018-07"
+   },
+   "add_sources": [
+    {
+     "url": "https://open.canada.ca/data/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0/resource/3ad57506-42ea-4916-8e5f-d06ea01e449b/download/peer-review-for-advanced-analytics-triage-of-overseas-temporary-resident-visa-applications-engli.pdf",
+     "title": "Peer Review for Advanced Analytics Triage of Overseas Temporary Resident Visa Applications",
+     "publisher": "Immigration, Refugees and Citizenship Canada",
+     "like": 0
+    }
+   ],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "standards-implementation",
+   "id": "ST-905E1176",
+   "why": "the system is Scottish Water's; \"Organisation: Scottish Government\" is the register account",
+   "evidence": "https://scottishairegister.com/systems/public-facing-chatbot-and-search-improvements/",
+   "set": {
+    "organisation_name": "Scottish Water"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "enforcement",
+   "id": "EN-9B4AFD71",
+   "why": "the case number of Raine v. OpenAI is CGC-25-628528 (CGC-25-630811 is another included action); the sentence on the answer is in the plaintiffs' memorandum, not in the order",
+   "evidence": "https://reason.com/wp-content/uploads/2026/06/chatgpt-product-liability-cases-coordination.pdf",
+   "set": {
+    "respondent_position": "The plaintiffs' memorandum in support of the coordination petition (received by the Judicial Council on 14 November 2025) states that no dispositive motion or answer had yet been filed; the coordination order of 3 February 2026 records that the defendants supported coordination. No public statement found in the sources consulted."
+   },
+   "title_replace": [
+    [
+     "Case No. CGC-25-630811",
+     "Case No. CGC-25-628528"
+    ]
+   ],
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "enforcement",
+   "id": "EN-4DF102F7",
+   "why": "Clearview challenged the provincial orders in court; the Alberta order was upheld by the Court of King's Bench and an appeal was heard on 9 October 2026 (decision reserved)",
+   "evidence": "https://oipc.ab.ca/decision/p2021-12-2/",
+   "set": {
+    "procedural_status": "under_appeal",
+    "appeal_status": "lodged",
+    "appeal_note": "Clearview challenged the provincial orders in court. The Alberta order was upheld by the Court of King's Bench; an appeal was heard on 9 October 2026 and the decision was reserved (Office of the Information and Privacy Commissioner of Alberta)."
+   },
+   "add_sources": [
+    {
+     "url": "https://oipc.ab.ca/decision/p2021-12-2/",
+     "title": "Order P2021-12 (Clearview AI): status of the court proceedings",
+     "publisher": "Office of the Information and Privacy Commissioner of Alberta",
+     "like": 0,
+     "role": "supporting",
+     "quote": "Appeal heard on October 9, 2026 (decision reserved)"
+    }
+   ],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "enforcement",
+   "id": "EN-601259E2",
+   "why": "the plaintiff appealed: Sixth Circuit No. 25-1788, appealed from E.D. Mich. 5:23-cv-11886, notice of appeal filed 30 August 2025 (docket archive opened 26 November 2026); no decision on the appeal appears there",
+   "evidence": "https://www.courtlistener.com/docket/71252521/porcha-woodruff-v-city-of-detroit-mi/",
+   "set": {
+    "procedural_status": "under_appeal",
+    "appeal_status": "lodged",
+    "appeal_note": "The plaintiff appealed to the US Court of Appeals for the Sixth Circuit (No. 25-1788; notice of appeal filed on 30 August 2025, docketed on 2 September 2025)."
+   },
+   "add_sources": [
+    {
+     "url": "https://www.courtlistener.com/docket/71252521/porcha-woodruff-v-city-of-detroit-mi/",
+     "title": "Porcha Woodruff v. City of Detroit, MI, No. 25-1788 (6th Cir.), docket",
+     "publisher": "US Court of Appeals for the Sixth Circuit (docket archive hosted by CourtListener / RECAP)",
+     "like": 0,
+     "role": "supporting",
+     "quote": "Appealed From: E.D. Michigan ( 5:23-cv-11886 )"
+    }
+   ],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "enforcement",
+   "id": "EN-6E9278B1",
+   "why": "the tribunal's own English translation of the decision names the company; no AlgorithmWatch source is cited",
+   "evidence": "https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_the_assessment_of_creditworthiness2.pdf",
+   "set": {
+    "respondent_name": "Svea Ekonomi AB, Filial i Finland"
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "enforcement",
+   "id": "EN-9F1D7A03",
+   "why": "the material-breach holding was made earlier; on 26 June 2019 the Supreme Court affirmed the judgment on remand and ruled on post-judgment interest; the Office of Court Services is the publisher of the summary, not the court",
+   "evidence": "https://caseclips.courts.in.gov/2019/07/01/ibm-v-state/",
+   "set": {
+    "authority_name": "Indiana Supreme Court",
+    "outcome": "The Indiana Supreme Court had previously determined that IBM materially breached the contract. On 26 June 2019 it affirmed the trial court's judgment on remand (damages of USD 128 million less offsets of USD 49,510,795, giving a judgment of USD 78,178,109 for the State against IBM) and ruled on post-judgment interest."
+   },
+   "add_sources": [],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "enforcement",
+   "id": "EN-9A0B509C",
+   "why": "the ACCC page could not be opened; a press report that opens confirms the penalty",
+   "evidence": "https://www.rnz.co.nz/news/world/465742/australian-court-fines-trivago-45m-for-misleading-customers-on-hotel-pricing-claims",
+   "set": {},
+   "add_sources": [
+    {
+     "url": "https://www.rnz.co.nz/news/world/465742/australian-court-fines-trivago-45m-for-misleading-customers-on-hotel-pricing-claims",
+     "title": "Australian court fines Trivago $45m for misleading customers on hotel pricing claims",
+     "publisher": "RNZ",
+     "type": "press",
+     "role": "supporting"
+    }
+   ],
+   "source_set": [],
+   "remove_sources": []
+  },
+  {
+   "dataset": "accountability",
+   "id": "AM-9E2DDD37",
+   "why": "the linked form only passes on a signal, to which the institute says it does not reply; the route that leads to a ruling is the request for an opinion (oordeel)",
+   "evidence": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/wat-kun-je-doen-als-je-je-gediscrimineerd-voelt",
+   "set": {},
+   "url_replace": [
+    "https://klachtenformulier.mensenrechten.nl/meldformulier",
+    "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/wat-kun-je-doen-als-je-je-gediscrimineerd-voelt"
+   ],
+   "add_sources": [],
+   "source_set": [
+    [
+     "https://klachtenformulier.mensenrechten.nl/meldformulier",
+     {
+      "url": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/wat-kun-je-doen-als-je-je-gediscrimineerd-voelt",
+      "title": "Wat kun je doen als je je gediscrimineerd voelt?"
+     }
+    ]
+   ],
+   "remove_sources": []
+  },
+  {
+   "dataset": "accountability",
+   "id": "AM-EDD3810E",
+   "why": "the Act itself is on Singapore Statutes Online; the Ministry of Law press release is kept as the source of the start date",
+   "evidence": "https://sso.agc.gov.sg/Act/OSRAA2025",
+   "set": {},
+   "url_replace": [
+    "https://www.mlaw.gov.sg/online-safety-commission-and-online-safety-relief-and-accountability-act-2025-to-start-on-29-june-2026/",
+    "https://sso.agc.gov.sg/Act/OSRAA2025"
+   ],
+   "add_sources": [
+    {
+     "url": "https://sso.agc.gov.sg/Act/OSRAA2025",
+     "title": "Online Safety (Relief and Accountability) Act 2025 (No. 23 of 2025)",
+     "publisher": "Singapore Statutes Online",
+     "like": 0,
+     "first": true
+    }
+   ],
+   "source_set": [
+    [
+     "https://www.mlaw.gov.sg/online-safety-commission-and-online-safety-relief-and-accountability-act-2025-to-start-on-29-june-2026/",
+     {
+      "title": "Ministry of Law press release: the Act starts on 29 June 2026",
+      "role": "supporting",
+      "publisher": "Ministry of Law, Singapore"
+     }
+    ]
+   ],
+   "remove_sources": []
+  }
+ ],
+ "enforcement_decided_on": {
+  "EN-0BDF9EB0": "2021-09-16",
+  "EN-0FA7A173": "2022-08-10",
+  "EN-13281669": "2025-02-27",
+  "EN-147DFD07": "2026-06-24",
+  "EN-2CCD9AFF": "2023-06-22",
+  "EN-3FA2D998": "2019-04-08",
+  "EN-58C4FD50": "2024-11-11",
+  "EN-590C2E7B": "2024-09-26",
+  "EN-67E3EA81": "2022-02-10",
+  "EN-814D7E0C": "2024-05-16",
+  "EN-A279A683": "2025-06-06",
+  "EN-B6987673": "2025-04-10",
+  "EN-C4988D5D": "2025-09-11",
+  "EN-CDB22D29": "2023-07-04",
+  "EN-DCB74577": "2025-12-23",
+  "EN-ECC1A6EF": "2024-11-02",
+  "EN-F9431C9A": "2020-12-31",
+  "EN-FE2593C3": "2018-06-06",
+  "EN-FE7437CB": "2021-06-10",
+  "EN-9F1D7A03": "2019-06-26",
+  "EN-601259E2": "2025-08-05",
+  "EN-143273E8": "2022-04-12"
+ },
+ "enforcement_case_reference": {
+  "EN-0BDF9EB0": "provv. n. 317 (doc. web 9703988)",
+  "EN-0FA7A173": "File No. 2022-CFPB-0007",
+  "EN-0FE66EE7": "PIPEDA Findings #2022-001",
+  "EN-13281669": "Case C-203/22",
+  "EN-147DFD07": "Ro 2025/04/0007",
+  "EN-268E0FE0": "Miscellaneous Cause No. 86 of 2022",
+  "EN-2A4534BD": "No. 1:22-cv-02565 (E.D.N.Y.)",
+  "EN-2CCD9AFF": "No. 22-cv-1461 (PKC) (S.D.N.Y.)",
+  "EN-359E0F36": "No. 1:20-cv-04699 (N.D. Ill.)",
+  "EN-3C1A5B8D": "No. 23-cv-3514 (D. Minn.)",
+  "EN-3FA2D998": "sentenza n. 2270 (8 April 2019)",
+  "EN-479B78F5": "No. 3:23-cv-00770-RFL (N.D. Cal.)",
+  "EN-4986C513": "No. 1:22-cv-10800 (D. Mass.)",
+  "EN-4D0283E0": "[2025] UKUT 319 (AAC); CA-2026-000226",
+  "EN-4DF102F7": "PIPEDA Findings #2021-001",
+  "EN-53E516EA": "No. 2:23-cv-01477 (E.D. Cal.)",
+  "EN-590C2E7B": "FCC 24-104; File No. EB-TCD-24-00036094",
+  "EN-5F541939": "No. 1:21-cv-00135 (N.D. Ill.)",
+  "EN-601259E2": "No. 5:23-cv-11886 (E.D. Mich.)",
+  "EN-67E3EA81": "doc. web 9751362",
+  "EN-697B8246": "No. 22 C 7014 (N.D. Ill.)",
+  "EN-730D02DF": "[2021] EWCA Crim 577",
+  "EN-76D0811A": "FTC File No. 192 3172",
+  "EN-783DD990": "NAIH-85-3/2022",
+  "EN-79B20D75": "[2026] EWHC 915 (Admin)",
+  "EN-7D9C3B9A": "ECLI:NL:GHAMS:2023:804",
+  "EN-7E004A4B": "No. 3:23-cv-00654 (W.D. Ky.)",
+  "EN-7FA45BAA": "Decision No 35/2022",
+  "EN-80D3C254": "Processo 1010667-97.2022.8.26.0053",
+  "EN-9B4AFD71": "Case No. CGC-25-628528; JCCP No. 5431",
+  "EN-9F1D7A03": "No. 49D01-1005-PL-21451",
+  "EN-A279A683": "[2025] EWHC 1383 (Admin)",
+  "EN-B45C6608": "Judicial Review Application E119 of 2023",
+  "EN-B4AA46BF": "PS/00120/2021",
+  "EN-B6987673": "doc. web 10130115",
+  "EN-B9C506D7": "[2020] EWCA Civ 1058",
+  "EN-C19C244A": "PIPEDA Findings #2020-004",
+  "EN-C4988D5D": "recurso de casación 7878/2024",
+  "EN-CDB22D29": "application no. 11519/20",
+  "EN-CED10B49": "No. 1:12-cv-00022-BLW (D. Idaho)",
+  "EN-D7E882B9": "doc. web 10174164",
+  "EN-DCB74577": "CNIL SAN-2023-021; Conseil d'État n° 492830",
+  "EN-DD66E265": "ECLI:NL:GHAMS:2023:793; ECLI:NL:GHAMS:2023:796",
+  "EN-DE241282": "No. 3:20-cv-00240 (M.D. Tenn.)",
+  "EN-EB0F15C0": "oordeel 2023-111",
+  "EN-ECC1A6EF": "provv. n. 755; Tribunale di Roma, sentenza n. 4153/2026",
+  "EN-F500A251": "ECLI:NL:RBDHA:2020:1878",
+  "EN-F83B24C1": "Recall 23V-838; EA22-002; RQ24-009",
+  "EN-F9431C9A": "R.G. 2949/2019",
+  "EN-FE2593C3": "K 53/16",
+  "EN-FE7437CB": "provv. n. 234 (doc. web 9675440); doc. web 10074601",
+  "EN-FFD571FD": "No. 3:15-cv-03747-JD (N.D. Cal.)"
+ },
+ "holds": [
+  {
+   "dataset": "enforcement",
+   "id": "EN-F33703AF",
+   "verdict": "duplicate",
+   "reason": "Accuracy audit 26 Nov 2026: the same decision is published twice. The fine of EUR 3.7 million of 12 April 2022 (Fraude Signalering Voorziening) is also reported in EN-143273E8, which is kept. No merge exists for this database, so this record is held for the owner (merge its content into EN-143273E8 or reject it).",
+   "evidence": "https://www.autoriteitpersoonsgegevens.nl/"
+  },
+  {
+   "dataset": "accountability",
+   "id": "AM-AC6B1A6A",
+   "verdict": "could_not_open",
+   "reason": "Accuracy audit 26 Nov 2026: source could not be opened during the pre-publication audit (leg.colorado.gov refuses the connection; the mechanism named could not be confirmed against the bill text).",
+   "evidence": "https://leg.colorado.gov/bills/sb26-189"
+  },
+  {
+   "dataset": "accountability",
+   "id": "AM-BA4E9555",
+   "verdict": "could_not_open",
+   "reason": "Accuracy audit 26 Nov 2026: source could not be opened during the pre-publication audit (leg.colorado.gov refuses the connection; the mechanism named could not be confirmed against the bill text).",
+   "evidence": "https://leg.colorado.gov/bills/sb26-189"
+  }
+ ],
+ "governance": {
+  "withdraw": [
+   {
+    "indicator": "GOV-LEG-01",
+    "jurisdiction": "CY",
+    "reason": "Accuracy audit 26 Nov 2026: withdrawn (not collected). The only instrument is an amendment to the Copyright and Related Rights Law; under the codebook rule an article or part of a general law is not coded yes.",
+    "evidence": "https://legalblogs.wolterskluwer.com/copyright-blog/identity-in-the-age-of-synthetic-doubles-cyprus-adopts-new-copyright-provisions-on-deepfakes/"
+   },
+   {
+    "indicator": "GOV-LEG-01",
+    "jurisdiction": "US",
+    "reason": "Accuracy audit 26 Nov 2026: withdrawn (not collected). The only instrument is the TAKE IT DOWN Act, whose subject is non-consensual intimate imagery; AI appears only in the definition of \"digital forgery\". Under the codebook rule a general law with incidental AI provisions is not coded yes.",
+    "evidence": "https://www.govinfo.gov/"
+   },
+   {
+    "indicator": "GOV-LEG-01",
+    "jurisdiction": "IN",
+    "reason": "Accuracy audit 26 Nov 2026: withdrawn (not collected). The only instrument amends the general IT (Intermediary Guidelines and Digital Media Ethics Code) Rules 2021; under the codebook rule a part of a general instrument is not coded yes.",
+    "evidence": "https://www.meity.gov.in/"
+   }
+  ],
+  "correct": [
+   {
+    "indicator": "GOV-LEG-01",
+    "jurisdiction": "UZ",
+    "why": "the instrument that carries the value is the AI ethics order (in force 17 June 2026), not the law amending general laws",
+    "evidence": "https://lex.uz/ru/docs/8083233",
+    "set": {
+     "source_url": "https://lex.uz/ru/docs/8083233",
+     "source_title": "Rules of Ethics for the Development, Implementation and Use of AI-Based Solutions (order registered by the Ministry of Justice under No. 3787)"
+    }
+   },
+   {
+    "indicator": "GOV-LEG-02",
+    "jurisdiction": "GB",
+    "why": "the Regulating for Growth Bill is a cross-economy regulatory-sandbox bill and is not mentioned in the cited source",
+    "evidence": "https://www.lewissilkin.com/insights/2026/09/14/ai-judgment-day-on-the-horizon-while-uk-lawmakers-play-catch-up",
+    "remove_ref_title": "Regulating for Growth Bill (regulatory sandbox powers)"
+   },
+   {
+    "indicator": "GOV-LEG-03",
+    "jurisdiction": "UY",
+    "why": "the cited article never names the strategy; the official publication page does",
+    "evidence": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/estrategia-nacional-inteligencia-artificial-2024-2030",
+    "set": {
+     "source_url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/estrategia-nacional-inteligencia-artificial-2024-2030",
+     "source_title": "Estrategia Nacional de Inteligencia Artificial 2024-2030",
+     "source_publisher": "Agesic"
+    }
+   },
+   {
+    "indicator": "GOV-REG-02",
+    "jurisdiction": "FR",
+    "why": "six registers are held but only five were listed as evidence",
+    "evidence": "https://opendata.paris.fr/",
+    "add_register_ref": "fr-paris"
+   }
+  ]
+ }
+}

@@ -142,10 +142,10 @@ export function newsRoutes(deps: Deps) {
     const records = recIds.length ? (await db.query<any>(`SELECT r.id, r.title, r.kind, r.subtype, r.status, r.country, c.name AS country_name, c.slug AS country_slug FROM intel_records r LEFT JOIN countries c ON c.code = r.country
       WHERE r.id = ANY($1::uuid[]) AND r.state = 'published'`, [recIds])).rows : [];
     const devIds = links.filter((l) => l.kind === 'development').map((l) => l.ref);
-    const devs = devIds.length ? (await db.query<any>(`SELECT id, headline, country, event_on, source_url FROM intel_developments WHERE id = ANY($1::uuid[]) AND state = 'published'`, [devIds])).rows : [];
+    const devs = devIds.length ? (await db.query<any>(`SELECT id, headline, country, event_on, source_url FROM intel_public_developments WHERE id = ANY($1::uuid[]) AND state = 'published'`, [devIds])).rows : [];
     const countries = (s.jurisdictions ?? []).map((k: string) => cn.get(k)).filter(Boolean).map((x: any) => ({ code: x.code, name: x.name, slug: x.slug, hubPath: x.slug ? `/intelligence-hub/countries/${x.slug}/` : null }));
     // Recent developments in the same countries, from the Hub (already verified there).
-    const more = (s.jurisdictions ?? []).length ? (await db.query<any>(`SELECT id, headline, country, event_on, source_url FROM intel_developments WHERE state = 'published' AND country = ANY($1::text[]) AND NOT (id = ANY($2::uuid[]))
+    const more = (s.jurisdictions ?? []).length ? (await db.query<any>(`SELECT id, headline, country, event_on, source_url FROM intel_public_developments WHERE state = 'published' AND country = ANY($1::text[]) AND NOT (id = ANY($2::uuid[]))
       ORDER BY coalesce(event_on, published_on) DESC NULLS LAST LIMIT 4`, [s.jurisdictions, devIds.length ? devIds : ['00000000-0000-0000-0000-000000000000']])).rows : [];
     const related = (await db.query<any>(`SELECT ${CARD} FROM news_stories s WHERE ${PUBLISHED} AND s.id <> $1 AND (s.category = $2 OR s.jurisdictions && $3::text[] OR s.tags && $4::text[])
       ORDER BY (CASE WHEN s.jurisdictions && $3::text[] THEN 2 ELSE 0 END + CASE WHEN s.tags && $4::text[] THEN 2 ELSE 0 END + CASE WHEN s.category = $2 THEN 1 ELSE 0 END) DESC, s.published_at DESC LIMIT 4`,

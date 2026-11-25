@@ -53,7 +53,7 @@ describe('aipolicy Monthly: automatic draft after a monthly update', () => {
     const sent: any[] = [];
     const mail = async (m: any) => { sent.push(m); };
     await seed(ctx);
-    await ctx.call('POST', '/v1/reports', validReport());   // a Bias Registry report: never in the newsletter
+    await ctx.call('POST', '/v2/reports', validReport());   // a Bias Registry report: never in the newsletter
     const boss = await staffCaller(ctx, 'admin', 'Owner Admin');
     const ownerId = (await ctx.db.query<any>(`SELECT id FROM staff_users WHERE name = 'Owner Admin'`)).rows[0].id;
     // Nothing to draft while no run has finished.

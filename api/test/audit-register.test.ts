@@ -10,7 +10,10 @@ import { hashSecret } from '../src/crypto.js';
 import { buildSnapshot } from '../src/algorithms/build-snapshot.js';
 import { importSnapshot } from '../src/algorithms/import.js';
 import { stableId, guardFormula } from '../src/algorithms/merge.js';
-import { runRefresh, registerJob, registerDue, diffSource } from '../src/algorithms/refresh.js';
+import { runRefresh, registerJob as registerJobRaw, registerDue, diffSource } from '../src/algorithms/refresh.js';
+import { ran } from './helpers.js';
+/** registerJob as these tests use it: the register is always imported first, so the job is never skipped. */
+const registerJob = async (...a: Parameters<typeof registerJobRaw>) => ran(await registerJobRaw(...a));
 import { createContext } from '../src/algorithms/http.js';
 import { ADAPTERS } from '../src/algorithms/adapters/index.js';
 import type { Adapter } from '../src/algorithms/adapters/types.js';

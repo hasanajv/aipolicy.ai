@@ -19,6 +19,7 @@ import { ORIGINAL_DIR, ORIGINAL_VERSION } from './archive.js';
 import { datasetTerms, type Licence } from '../modules/publishing/datasets.js';
 import { computeVisibility, type Visibility } from '../modules/publishing/field-visibility.js';
 import { LAW_DEVELOPMENT_FIELDS, LAW_INSTITUTION_FIELDS, LAW_RECORD_FIELDS } from './public-fields.js';
+import { publicBinding } from './classify.js';
 import { KINDS, SUBTYPES, LEGAL_STATUSES, POLICY_STATUSES, CONSULTATION_STATUSES, CASE_STATUSES, AGREEMENT_STATUSES, INSTITUTION_TYPES, DEVELOPMENT_CATEGORIES, FINDINGS, DIMENSIONS, GRADES,
   CRAWL_METHODS, SECTORS, THEMES, statusesFor, type Kind } from './taxonomy.js';
 
@@ -299,10 +300,12 @@ export async function buildDataset(db: Db, opts: { scope: Scope; run?: RunRef | 
     WHERE r.deleted_at IS NULL AND r.merged_into IS NULL AND ${internal ? `r.state NOT IN ('rejected')` : `r.state = 'published'`} ORDER BY r.country NULLS LAST, r.kind, r.title`)).rows;
   const props = internal ? (await db.query<any>(`SELECT * FROM intel_proposals WHERE status IN ('pending','needs_research') ORDER BY country NULLS LAST, kind, title`)).rows : [];
   const reasons = (p: any) => (p.review_reasons ?? []).join(' | ');
+  // The public workbook states "binding" as the record pages do: never for a draft or a withdrawn proposal (classify.ts).
+  const bindingOf = (r: any) => { const v = internal ? r.binding : publicBinding(r).binding; return v == null ? null : v ? 'yes' : 'no'; };
   const recordRows: Record<string, any>[] = recs.map((r) => ({
     id: r.id, row_type: 'record', publication_state: r.state === 'published' ? 'published' : r.state === 'awaiting_verification' ? AWAITING : r.state, country_code: r.country, country: names.get(r.country) ?? (r.country ? r.country : 'International'),
     kind: r.kind, type: typeLabel(r.kind, r.subtype), type_code: r.subtype, title: r.title, original_title: r.original_title, status: statusLabel(r.kind, r.status), status_code: r.status, ai_relation: r.ai_relation,
-    binding: r.binding == null ? null : r.binding ? 'yes' : 'no', announced_on: r.announced_on, introduced_on: r.introduced_on, adopted_on: r.adopted_on, published_on: r.published_on, in_force_on: r.in_force_on, applicable_on: r.applicable_on,
+    binding: bindingOf(r), announced_on: r.announced_on, introduced_on: r.introduced_on, adopted_on: r.adopted_on, published_on: r.published_on, in_force_on: r.in_force_on, applicable_on: r.applicable_on,
     institution: r.institution_name, scope: r.scope, summary: r.summary, sectors: r.sectors, themes: r.themes, tags: r.tags, official_url: r.official_url, evidence_grade: r.evidence_grade, confidence: r.confidence,
     verification_outcome: outcomeOf(r.id), last_verified: verifiedAt(r.id), version: r.version, updated_at: iso(r.updated_at), origin: r.origin, review_reasons: null, reviewer_notes: r.verified_by ? `Published by ${r.verified_by}` : null,
   }));
@@ -324,7 +327,7 @@ export async function buildDataset(db: Db, opts: { scope: Scope; run?: RunRef | 
 
   // ---- institutions and developments
   const insts = (await db.query<any>(`SELECT * FROM intel_institutions WHERE deleted_at IS NULL AND ${internal ? `state NOT IN ('rejected')` : `state = 'published'`} ORDER BY country NULLS LAST, name`)).rows;
-  const devs = (await db.query<any>(`SELECT * FROM intel_developments WHERE ${internal ? `state NOT IN ('rejected')` : `state = 'published'`} ORDER BY coalesce(event_on, published_on) DESC NULLS LAST, created_at DESC`)).rows;
+  const devs = (await db.query<any>(`SELECT * FROM ${internal ? `intel_developments WHERE state NOT IN ('rejected')` : 'intel_public_developments'} ORDER BY coalesce(event_on, published_on) DESC NULLS LAST, created_at DESC`)).rows;
   const pubState = (s: string) => (s === 'published' ? 'published' : s === 'awaiting_verification' ? AWAITING : s);
   const instRows: Record<string, any>[] = insts.map((i) => ({ id: i.id, row_type: 'institution', publication_state: pubState(i.state), country_code: i.country, country: names.get(i.country) ?? (i.country ?? 'International'), name: i.name,
     type: INSTITUTION_TYPES[i.type] ?? i.type, status: i.status, date: i.established_on, mandate: i.mandate, supervisory_powers: i.supervisory_powers, enforcement_powers: i.enforcement_powers, related_record_id: null, url: i.website,

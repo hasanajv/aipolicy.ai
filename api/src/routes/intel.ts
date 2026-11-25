@@ -24,15 +24,11 @@ import { buildDataset } from '../intel/export-workbook.js';
 import { fieldsFor } from './dictionary.js';
 import { computeVisibility, omitHidden, type Visibility } from '../modules/publishing/field-visibility.js';
 import { LAW_DEVELOPMENT_FIELDS, LAW_INSTITUTION_FIELDS, LAW_RECORD_FIELDS } from '../intel/public-fields.js';
+import { PUB, PRE, APPLIES, ADOPTED_ONLY, LAW_IN_FORCE, DRAFT, POLICY, recordClass, legalStage, publicBinding, earliestYear, eventWithin, isEuRegulation, sqlIn as inList } from '../intel/classify.js';
 
 const jsonCell = (v: unknown) => (v == null ? null : Array.isArray(v) ? v : v instanceof Date ? v.toISOString() : v);
-const PUB = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
 const PAGE = 25;
 const SECTION_CAP = 12;   // records per section on a country profile; the explorer lists the rest, page by page
-const inList = (a: string[]) => a.map((x) => `'${x}'`).join(',');
-const APPLIES = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'applies').map(([k]) => k);
-const ADOPTED_ONLY = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'adopted').map(([k]) => k);
-const PRE = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'pre').map(([k]) => k);
 
 // ---------------------------------------------------------------- verification: the public vocabulary
 // The latest decision of the verification engine is stored on each record (migration 028). These are the labels and
@@ -222,7 +218,7 @@ export function intelRoutes(deps: Deps) {
   app.use('*', async (_c, next) => { V = await lawVisibility(db); await next(); });
   const inst = (i: Record<string, any>) => omitHidden(V.institutions, i);
   const dev = (d: Record<string, any>) => omitHidden(V.developments, d);
-  const shape = (r: any): any => omitHidden(V.records, { ...r, last_verified_at: iso(r.last_verified_at), updated_at: iso(r.updated_at), verification_outcome: r.verification_outcome ?? null, verification_at: iso(r.verification_at), verification_label: outcomeLabel(r.verification_outcome), status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, type_label: (SUBTYPES as any)[r.kind]?.[r.subtype] ?? r.subtype } as Record<string, any>);
+  const shape = (r: any): any => omitHidden(V.records, { ...r, ...publicBinding(r), last_verified_at: iso(r.last_verified_at), updated_at: iso(r.updated_at), verification_outcome: r.verification_outcome ?? null, verification_at: iso(r.verification_at), verification_label: outcomeLabel(r.verification_outcome), status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, type_label: (SUBTYPES as any)[r.kind]?.[r.subtype] ?? r.subtype } as Record<string, any>);
 
   /** A source check as readers may see it: where, what kind of source, when, how, the result and the quoted passages
    *  that were found in the retrieved text. Reviewer notes, storage paths, engine details and proposal links stay internal. */
@@ -248,7 +244,7 @@ export function intelRoutes(deps: Deps) {
   app.get('/overview', async (c) => {
     const o = await overview(db);
     const devs = (await db.query<any>(`SELECT d.id, d.headline, d.country, c.name AS country_name, c.slug, d.category, d.event_on, d.published_on, d.summary, d.significance, d.status_after, d.record_id, d.source_url, d.institution_name, d.grade, d.confidence
-      FROM intel_developments d LEFT JOIN countries c ON c.code = d.country WHERE d.state = 'published' ORDER BY coalesce(d.event_on, d.published_on) DESC NULLS LAST, d.created_at DESC LIMIT 12`)).rows;
+      FROM intel_public_developments d LEFT JOIN countries c ON c.code = d.country ORDER BY coalesce(d.event_on, d.published_on) DESC NULLS LAST, d.created_at DESC LIMIT 12`)).rows;
     const upcoming = await calendar(db, { to: new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10) });
     cache(c, 120);
     return c.json({ ...o, latest: devs, upcoming: upcoming.slice(0, 10) });
@@ -257,13 +253,17 @@ export function intelRoutes(deps: Deps) {
   // Highlights: rule-based observations from the database, each linked to the records that support it.
   app.get('/highlights', async (c) => {
     const out: { text: string; kind: string; records: { id: string; title: string; country: string | null }[] }[] = [];
-    const recent = (await db.query<any>(`SELECT d.headline, d.category, d.record_id, d.country, r.title FROM intel_developments d LEFT JOIN intel_records r ON r.id = d.record_id
-      WHERE d.state = 'published' AND d.significance >= 2 AND coalesce(d.event_on, d.published_on) >= to_char(now() - interval '60 days', 'YYYY-MM-DD') ORDER BY d.significance DESC, coalesce(d.event_on, d.published_on) DESC LIMIT 30`)).rows;
-    const byCat = (cat: string[]) => recent.filter((d) => cat.includes(d.category) && d.record_id);
-    const law = byCat(['new_legislation', 'legislative_proposal', 'status_change']);
-    if (law.length) out.push({ kind: 'legislation', text: `${new Set(law.map((d) => d.country)).size} countr${new Set(law.map((d) => d.country)).size === 1 ? 'y' : 'ies'} with new or advancing AI legislation in the last 60 days.`, records: law.slice(0, 6).map((d) => ({ id: d.record_id, title: d.title, country: d.country })) });
-    const strat = byCat(['strategy']);
-    if (strat.length) out.push({ kind: 'strategy', text: `${strat.length} national AI strateg${strat.length === 1 ? 'y' : 'ies'} or action plans recorded in the last 60 days.`, records: strat.slice(0, 6).map((d) => ({ id: d.record_id, title: d.title, country: d.country })) });
+    // Each sentence counts what it names, on the date of the event: legislation is a legal instrument of a law type
+    // (not guidance or a standard), a strategy is a national AI strategy or action plan. A development recorded in the
+    // window whose event is older, or has no recorded date, is not counted.
+    const recent = (await db.query<any>(`SELECT d.category, d.record_id, d.country, r.title, r.kind, r.subtype FROM intel_public_developments d JOIN intel_records r ON r.id = d.record_id
+      WHERE d.significance >= 2 AND ${eventWithin(60)} ORDER BY d.significance DESC, d.event_on DESC`)).rows;
+    const records = (rows: any[]) => [...new Map(rows.map((d) => [d.record_id, { id: d.record_id, title: d.title, country: d.country }])).values()];
+    const law = recent.filter((d) => ['new_legislation', 'legislative_proposal', 'status_change'].includes(d.category) && d.kind === 'legal' && !['guidance', 'code_of_practice', 'standard'].includes(d.subtype));
+    const lawCountries = new Set(law.map((d) => d.country).filter(Boolean)).size;
+    if (lawCountries) out.push({ kind: 'legislation', text: `${lawCountries} countr${lawCountries === 1 ? 'y' : 'ies'} with new or advancing AI legislation in the last 60 days.`, records: records(law).slice(0, 6) });
+    const strat = records(recent.filter((d) => d.category === 'strategy' && d.kind === 'policy' && ['national_ai_strategy', 'action_plan'].includes(d.subtype)));
+    if (strat.length) out.push({ kind: 'strategy', text: `${strat.length} national AI strateg${strat.length === 1 ? 'y' : 'ies'} or action plans recorded in the last 60 days.`, records: strat.slice(0, 6) });
     const soon = (await calendar(db, { to: new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10) })).filter((m) => m.record_id);
     if (soon.length) out.push({ kind: 'deadline', text: `${soon.length} regulatory milestone${soon.length === 1 ? '' : 's'} due in the next 90 days.`, records: soon.slice(0, 6).map((m) => ({ id: m.record_id, title: `${m.due_on}: ${m.title}`, country: m.country })) });
     const overdue = (await db.query<any>(`SELECT m.record_id, m.title, m.due_on, m.country FROM intel_milestones m WHERE m.state = 'published' AND m.status = 'scheduled' AND m.due_on < to_char(now(), 'YYYY-MM-DD') AND m.record_id IS NOT NULL ORDER BY m.due_on DESC LIMIT 6`)).rows;
@@ -286,15 +286,14 @@ export function intelRoutes(deps: Deps) {
     return a ? { version: String(a.dataset_version), period: a.period ?? null, records: a.records ?? null, created_at: iso(a.created_at) } : null;
   };
   app.get('/stats', async (c) => {
-    const LAW = `r.kind = 'legal' AND r.subtype NOT IN ('draft','bill','government_proposal','guidance','code_of_practice','standard')`;
     const t = (await db.query<any>(`SELECT
         (SELECT count(*)::int FROM countries) AS jurisdictions_all,
         count(DISTINCT r.country)::int AS jurisdictions,
         count(*)::int AS records,
         count(*) FILTER (WHERE r.kind = 'legal')::int AS legal,
         count(*) FILTER (WHERE r.kind = 'policy' AND r.subtype IN ('national_ai_strategy','action_plan'))::int AS strategies,
-        count(*) FILTER (WHERE ${LAW} AND r.status IN (${inList(APPLIES)}))::int AS laws_in_force,
-        count(*) FILTER (WHERE r.kind = 'legal' AND r.status IN (${inList(PRE)}))::int AS drafts,
+        count(*) FILTER (WHERE ${LAW_IN_FORCE})::int AS laws_in_force,
+        count(*) FILTER (WHERE ${DRAFT})::int AS drafts,
         count(*) FILTER (WHERE r.updated_at >= date_trunc('month', now()))::int AS updated_this_month,
         count(*) FILTER (WHERE r.verification_outcome IN (${inList(PRIMARY)}))::int AS verified,
         count(DISTINCT r.country) FILTER (WHERE r.verification_outcome IN (${inList(UNRESOLVED)}))::int AS unresolved_jurisdictions,
@@ -322,29 +321,34 @@ export function intelRoutes(deps: Deps) {
   // The dashboard's trend figures: counts by year, legal stage, region, instrument type and policy theme, the most
   // documented jurisdictions and the monthly update schedule. Published records only; counts, never scores.
   app.get('/dashboard', async (c) => {
-    const LAW = `r.kind = 'legal' AND r.subtype NOT IN ('draft','bill','government_proposal','guidance','code_of_practice','standard')`;
-    const DATE = `coalesce(r.adopted_on, r.in_force_on, r.published_on, r.introduced_on, r.announced_on)`;
-    const GROUP = `CASE WHEN r.kind = 'legal' AND r.status IN (${inList(PRE)}) THEN 'draft' WHEN r.kind = 'legal' THEN 'law' WHEN r.kind = 'policy' THEN 'policy' ELSE 'other' END`;
+    // The year of the earliest milestone date, among the dates the public sees on the records (a date column the
+    // completeness rule hides is not counted on: the chart can be recounted from the published records).
+    const dates = ['adopted_on', 'in_force_on', 'published_on', 'introduced_on', 'announced_on'].filter((d) => V.records.shows(d));
+    const YEAR = dates.length ? earliestYear(dates.map((d) => `r.${d}`)) : 'NULL::text';
+    // A legal record without a recorded status is neither a law nor a draft.
+    const GROUP = `CASE WHEN ${DRAFT} THEN 'draft' WHEN r.kind = 'legal' AND r.status IS NOT NULL THEN 'law' WHEN ${POLICY} THEN 'policy' ELSE 'other' END`;
     const q = async <T,>(sql: string) => (await db.query<T>(sql)).rows;
-    const years = await q<{ y: string | null; g: string; n: number }>(`SELECT left(${DATE}, 4) AS y, ${GROUP} AS g, count(*)::int AS n FROM intel_records r WHERE ${PUB} GROUP BY 1, 2`);
+    const years = await q<{ y: string | null; g: string; n: number }>(`SELECT ${YEAR} AS y, ${GROUP} AS g, count(*)::int AS n FROM intel_records r WHERE ${PUB} GROUP BY 1, 2`);
     const statuses = await q<{ status: string; n: number }>(`SELECT r.status, count(*)::int AS n FROM intel_records r WHERE ${PUB} AND r.kind = 'legal' GROUP BY 1`);
     const regions = await q<any>(`SELECT c.region, count(DISTINCT c.code)::int AS jurisdictions, count(DISTINCT r.country)::int AS covered, count(r.id)::int AS records,
-        count(r.id) FILTER (WHERE ${LAW} AND r.status IN (${inList(APPLIES)}))::int AS laws_in_force, count(r.id) FILTER (WHERE r.kind = 'legal' AND r.status IN (${inList(PRE)}))::int AS drafts,
-        count(r.id) FILTER (WHERE r.kind = 'policy')::int AS policies
+        count(r.id) FILTER (WHERE ${LAW_IN_FORCE})::int AS laws_in_force, count(r.id) FILTER (WHERE ${DRAFT})::int AS drafts,
+        count(r.id) FILTER (WHERE ${POLICY})::int AS policies
       FROM countries c LEFT JOIN intel_records r ON r.country = c.code AND ${PUB} WHERE c.region IS NOT NULL GROUP BY 1 ORDER BY records DESC`);
     const types = await q<{ kind: Kind; subtype: string; n: number }>(`SELECT r.kind, r.subtype, count(*)::int AS n FROM intel_records r WHERE ${PUB} GROUP BY 1, 2 ORDER BY n DESC LIMIT 8`);
     const themes = await q<{ code: string; n: number; countries: number }>(`SELECT t AS code, count(*)::int AS n, count(DISTINCT r.country)::int AS countries FROM intel_records r, unnest(r.themes) t WHERE ${PUB} GROUP BY 1 ORDER BY n DESC LIMIT 10`);
-    const top = await q<any>(`SELECT r.country AS code, c.name, c.slug, c.region, count(*)::int AS records, count(*) FILTER (WHERE ${LAW} AND r.status IN (${inList(APPLIES)}))::int AS laws_in_force,
-        count(*) FILTER (WHERE r.kind = 'legal' AND r.status IN (${inList(PRE)}))::int AS drafts, count(*) FILTER (WHERE r.kind = 'policy')::int AS policies,
+    const top = await q<any>(`SELECT r.country AS code, c.name, c.slug, c.region, count(*)::int AS records, count(*) FILTER (WHERE ${LAW_IN_FORCE})::int AS laws_in_force,
+        count(*) FILTER (WHERE ${DRAFT})::int AS drafts, count(*) FILTER (WHERE ${POLICY})::int AS policies,
         count(*) FILTER (WHERE r.verification_outcome IN (${inList(PRIMARY)}))::int AS verified
       FROM intel_records r JOIN countries c ON c.code = r.country WHERE ${PUB} GROUP BY 1, 2, 3, 4 ORDER BY records DESC, c.name LIMIT 12`);
-    const binding = (await q<any>(`SELECT count(*) FILTER (WHERE r.binding IS TRUE)::int AS binding, count(*) FILTER (WHERE r.binding IS FALSE)::int AS non_binding, count(*) FILTER (WHERE r.binding IS NULL)::int AS not_recorded, count(*)::int AS total FROM intel_records r WHERE ${PUB}`))[0];
+    // Binding as the record pages state it: a draft or a withdrawn proposal is not counted as binding.
+    const binding = { binding: 0, non_binding: 0, not_recorded: 0, total: 0 };
+    for (const r of await q<any>(`SELECT r.kind, r.status, r.binding FROM intel_records r WHERE ${PUB}`)) { const b = publicBinding(r).binding; binding[b === true ? 'binding' : b === false ? 'non_binding' : 'not_recorded'] += 1; binding.total += 1; }
     const yr = new Map<string, Record<string, number>>(); let undated = 0;
     for (const r of years) { if (!r.y || !/^\d{4}$/.test(r.y)) { undated += r.n; continue; } const o = yr.get(r.y) ?? { law: 0, draft: 0, policy: 0, other: 0 }; o[r.g] = (o[r.g] ?? 0) + r.n; yr.set(r.y, o); }
     const first = Math.max(2017, Math.min(...[...yr.keys()].map(Number), new Date().getUTCFullYear()));
     const before = [...yr].filter(([y]) => Number(y) < first).reduce((n, [, o]) => n + o.law! + o.draft! + o.policy! + o.other!, 0);
-    const stage = { pre: 0, adopted: 0, applies: 0, ended: 0 } as Record<string, number>;
-    for (const s of statuses) stage[LEGAL_STATUSES[s.status]?.group ?? 'pre']! += s.n;
+    const stage = { pre: 0, adopted: 0, applies: 0, ended: 0, not_recorded: 0 } as Record<string, number>;
+    for (const s of statuses) stage[legalStage(s.status)]! += s.n;
     const settings = await monthlySettings(db);
     const next = nextScheduled(new Date(), settings);
     cache(c, 300);
@@ -353,7 +357,7 @@ export function intelRoutes(deps: Deps) {
       by_year: { from: first, before, undated, items: Array.from({ length: new Date().getUTCFullYear() - first + 1 }, (_, i) => String(first + i)).map((y) => ({ year: y, ...(yr.get(y) ?? { law: 0, draft: 0, policy: 0, other: 0 }) })),
         series: { law: 'Laws and regulations', draft: 'Drafts and bills', policy: 'Strategies and policies', other: 'Other instruments' },
         definition: 'Each published record is counted once, in the year of its earliest recorded milestone date (adoption, entry into force, publication, introduction or announcement). Records without a recorded date are left out and counted separately.' },
-      legal_pipeline: { total: statuses.reduce((n, s) => n + s.n, 0), stages: [
+      legal_pipeline: { total: statuses.reduce((n, s) => n + s.n, 0), not_recorded: stage.not_recorded, stages: [
         { code: 'pre', label: 'Proposed or in drafting', n: stage.pre, definition: 'Announced, under consultation, drafted, introduced or under legislative review. Not law.' },
         { code: 'adopted', label: 'Adopted, not yet in force', n: stage.adopted, definition: 'Finally approved or published, with entry into force still to come or not recorded.' },
         { code: 'applies', label: 'In force', n: stage.applies, definition: 'In force, partially or fully applicable, or in force as amended.' },
@@ -391,20 +395,9 @@ export function intelRoutes(deps: Deps) {
         verified: r.verified, monitoring: src.get(r.code) ?? 0 })) });
   });
 
-  // ---- country index and profile: one classification of a jurisdiction's published records, used for both so that the
-  // counts in the index always equal the tables on the profile. A draft or bill is only ever in "pipeline".
-  const SOFT_LEGAL = ['draft', 'bill', 'government_proposal', 'guidance', 'code_of_practice', 'standard'];
-  const ENDED = Object.entries(LEGAL_STATUSES).filter(([, v]) => v.group === 'ended').map(([k]) => k);
-  const profileGroup = (r: { kind: string; subtype: string | null; status: string | null; binding: boolean | null }): 'in_force' | 'adopted' | 'pipeline' | 'ended' | 'guidance' | 'other' => {
-    if (r.kind === 'policy' || r.kind === 'research') return 'guidance';
-    if (r.kind !== 'legal') return 'other';
-    if (PRE.includes(r.status ?? '')) return 'pipeline';
-    if (ENDED.includes(r.status ?? '')) return 'ended';
-    const hard = r.binding !== false && !SOFT_LEGAL.includes(r.subtype ?? '');
-    if (hard && APPLIES.includes(r.status ?? '')) return 'in_force';
-    if (hard && ADOPTED_ONLY.includes(r.status ?? '')) return 'adopted';
-    return 'guidance';   // non-binding instruments, standards, codes of practice, and anything without a recorded status
-  };
+  // ---- country index and profile: one classification of a jurisdiction's published records (intel/classify.ts), used
+  // for both so that the counts in the index always equal the tables on the profile. A draft or bill is only ever in
+  // "pipeline"; a legal record without a recorded status is in none of them ("not_recorded").
   /** Active official sources (source grade A) in the Hub's source registry, per jurisdiction: what is monitored, not what exists. */
   const officialSources = async () => new Map((await db.query<{ country: string; n: number }>(`SELECT x.country, count(DISTINCT x.id)::int AS n FROM (
       SELECT s.id, s.country FROM news_sources s WHERE s.hub AND s.active AND s.deleted_at IS NULL AND s.country IS NOT NULL AND coalesce(s.grade, CASE WHEN s.category IN ('government','regulator','parliament','court','gazette') THEN 'A' END) = 'A'
@@ -414,7 +407,7 @@ export function intelRoutes(deps: Deps) {
     const feats = await countryFeatures(db);
     const groups = new Map<string, Record<string, number>>();
     for (const r of (await db.query<any>(`SELECT r.country, r.kind, r.subtype, r.status, r.binding FROM intel_records r WHERE ${PUB} AND r.country IS NOT NULL`)).rows) {
-      const g = groups.get(r.country) ?? {}; const k = profileGroup(r); g[k] = (g[k] ?? 0) + 1; groups.set(r.country, g);
+      const g = groups.get(r.country) ?? {}; const k = recordClass(r); g[k] = (g[k] ?? 0) + 1; if (r.kind === 'policy') g.policy = (g.policy ?? 0) + 1; groups.set(r.country, g);
     }
     const src = await officialSources();
     cache(c);
@@ -424,10 +417,11 @@ export function intelRoutes(deps: Deps) {
         laws_in_force: 'Published binding laws, regulations, decrees and orders whose recorded legal status is in force, partially applicable, fully applicable or amended.',
         adopted_not_in_force: 'Published binding instruments recorded as adopted or published but not yet in force.',
         drafts: 'Published records of drafts, bills and proposals that have not been adopted. A draft is not law.',
-        policies: 'Published strategies, action plans, policies, guidance, standards and other non-binding instruments.',
+        policies: 'Published policy records: national AI strategies, action plans and other policy documents, at any recorded status.',
+        guidance: 'Published strategies, action plans, policies, guidance, standards and other non-binding instruments.',
         official_sources: 'Active official sources for the jurisdiction in the source registry. It describes our monitoring, not the jurisdiction.',
       },
-      items: feats.map((f) => { const g = groups.get(f.code) ?? {}; return { ...f, flag: flagOf(f.code), laws_in_force: g.in_force ?? 0, adopted_not_in_force: g.adopted ?? 0, drafts: g.pipeline ?? 0, policies: g.guidance ?? 0, official_sources: src.get(f.code) ?? 0 }; }),
+      items: feats.map((f) => { const g = groups.get(f.code) ?? {}; return { ...f, flag: flagOf(f.code), laws_in_force: g.in_force ?? 0, adopted_not_in_force: g.adopted ?? 0, drafts: g.pipeline ?? 0, policies: g.policy ?? 0, guidance: g.guidance ?? 0, official_sources: src.get(f.code) ?? 0 }; }),
     });
   });
 
@@ -452,8 +446,8 @@ export function intelRoutes(deps: Deps) {
       FROM intel_institutions i WHERE i.country = $1 AND i.state = 'published' AND i.deleted_at IS NULL ORDER BY i.name`, [code])).rows
       .map((i) => inst({ ...i, roles: i.roles ?? [], last_verified_at: iso(i.last_verified_at), verification_at: iso(i.verification_at), verification_label: outcomeLabel(i.verification_outcome) }));
     const commitments = (await db.query<any>(`SELECT framework, role, signed_on, ratified_on, status, note, source_url, agreement_id FROM intel_commitments WHERE country = $1 AND state = 'published' ORDER BY framework`, [code])).rows;
-    const developments = (await db.query<any>(`SELECT id, headline, category, event_on, published_on, summary, significance, status_after, record_id, source_url, sectors FROM intel_developments WHERE country = $1 AND state = 'published' ORDER BY coalesce(event_on, published_on) DESC NULLS LAST LIMIT ${PAGE}`, [code])).rows.map(dev);
-    const developmentsTotal = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_developments WHERE country = $1 AND state = 'published'`, [code])).rows[0]!.n;
+    const developments = (await db.query<any>(`SELECT id, headline, category, event_on, published_on, summary, significance, status_after, record_id, source_url, sectors FROM intel_public_developments WHERE country = $1 ORDER BY coalesce(event_on, published_on) DESC NULLS LAST LIMIT ${PAGE}`, [code])).rows.map(dev);
+    const developmentsTotal = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_public_developments WHERE country = $1`, [code])).rows[0]!.n;
     const briefing = (await db.query<any>(`SELECT id, title, content, data_cutoff, published_at, ai_model FROM intel_briefings WHERE scope = 'country' AND country = $1 AND status = 'published' ORDER BY published_at DESC LIMIT 1`, [code])).rows[0] ?? null;
     const cov = (await coverage(db)).find((x) => x.code === code);
     const findings = (await db.query<any>(`SELECT dimension, finding, note, source_url, decided_at FROM intel_findings WHERE country = $1`, [code])).rows;
@@ -484,10 +478,10 @@ export function intelRoutes(deps: Deps) {
       last_date: [r.announced_on, r.introduced_on, r.adopted_on, r.published_on, r.in_force_on].filter((x) => x && String(x) <= today).sort().pop() ?? null,
       verification_outcome: r.verification_outcome, verification_label: r.verification_label, verification_at: r.verification_at } as Record<string, any>) as any;
     const desc = (k: (r: any) => string | null) => (a: any, b: any) => String(k(b) ?? '').localeCompare(String(k(a) ?? '')) || String(a.title).localeCompare(String(b.title));
-    const grouped = (g: string) => recs.filter((r) => profileGroup(r) === g).map(lean);
+    const grouped = (g: string) => recs.filter((r) => recordClass(r) === g).map(lean);
     const pInForce = grouped('in_force').sort(desc((r) => r.in_force_on ?? r.adopted_on)), pAdopted = grouped('adopted').sort(desc((r) => r.adopted_on ?? r.published_on)),
-      pPipeline = grouped('pipeline').sort(desc((r) => r.last_date)), pGuidance = grouped('guidance').sort(desc((r) => r.last_date)), pEnded = grouped('ended').sort(desc((r) => r.last_date));
-    const euInForce = euRecs.filter((r) => profileGroup(r) === 'in_force').map(lean).sort(desc((r) => r.in_force_on ?? r.adopted_on));
+      pPipeline = grouped('pipeline').sort(desc((r) => r.last_date)), pGuidance = grouped('guidance').sort(desc((r) => r.last_date)), pEnded = grouped('ended').sort(desc((r) => r.last_date)), pNotRecorded = grouped('not_recorded');
+    const euInForce = euRecs.filter((r) => recordClass(r) === 'in_force').map(lean).sort(desc((r) => r.in_force_on ?? r.adopted_on));
     const liveStrategy = (r: any) => !['expired', 'superseded', 'withdrawn'].includes(r.status);
     const strategyPick = [...strategies].sort((a, b) => Number(liveStrategy(b)) - Number(liveStrategy(a)) || Number(b.subtype === 'national_ai_strategy') - Number(a.subtype === 'national_ai_strategy')
       || String(b.adopted_on ?? b.published_on ?? b.announced_on ?? '').localeCompare(String(a.adopted_on ?? a.published_on ?? a.announced_on ?? '')))[0] ?? null;
@@ -499,16 +493,18 @@ export function intelRoutes(deps: Deps) {
     cache(c);
     return c.json({
       profile: {
-        summary: { in_force: pInForce.length, adopted_not_in_force: pAdopted.length, pipeline: pPipeline.length, guidance: pGuidance.length, ended: pEnded.length, eu_in_force: euInForce.length,
+        summary: { in_force: pInForce.length, adopted_not_in_force: pAdopted.length, pipeline: pPipeline.length, guidance: pGuidance.length, ended: pEnded.length, not_recorded: pNotRecorded.length, eu_in_force: euInForce.length,
+          // of the EU instruments in force, those that apply directly in the member state: regulations (a directive does not)
+          eu_regulations: euInForce.filter(isEuRegulation).length,
           strategies: strategies.length, strategy: strategyPick && { id: strategyPick.id, title: strategyPick.title, subtype: strategyPick.subtype, type_label: strategyPick.type_label, status: strategyPick.status, status_label: strategyPick.status_label },
           // "designated": an AI office or regulator, or a body recorded as responsible for, supervising or enforcing an instrument. Otherwise the bodies on record, without calling them lead.
           lead_institutions: { basis: designated.length ? 'designated' : 'recorded', total: (designated.length ? designated : institutions).length, items: (designated.length ? designated : institutions).slice(0, 3).map(leadItem) },
           last_checked: recs.map((r) => r.verification_at ?? r.last_verified_at).filter(Boolean).sort().pop() ?? null },
-        in_force: pInForce, adopted: pAdopted, pipeline: pPipeline, guidance: pGuidance, ended: pEnded, eu_in_force: euInForce,
+        in_force: pInForce, adopted: pAdopted, pipeline: pPipeline, guidance: pGuidance, ended: pEnded, not_recorded: pNotRecorded, eu_in_force: euInForce,
         official_sources: srcCount, neighbours,
       },
       country: { ...country, flag: flagOf(code), groups }, features: feats,
-      counts: { legal: by((r) => r.kind === 'legal').length, policies: by((r) => r.kind === 'policy').length, proposals: by((r) => r.kind === 'legal' && LEGAL_STATUSES[r.status]?.group === 'pre').length,
+      counts: { legal: by((r) => r.kind === 'legal').length, policies: by((r) => r.kind === 'policy').length, proposals: by((r) => recordClass(r) === 'pipeline').length,
         institutions: institutions.length, consultations: by((r) => r.kind === 'consultation' && ['open', 'upcoming'].includes(r.status)).length, discussions: by((r) => r.kind === 'discussion').length },
       lastVerified: recs.map((r) => r.last_verified_at).filter(Boolean).sort().pop() ?? null,
       records: recs.length, sectionCap: SECTION_CAP,
@@ -577,7 +573,7 @@ export function intelRoutes(deps: Deps) {
     // Behind the configuration centre's publication switches (both off: the public wording is a DRAFT, M1.10 / M2.5).
     const dims = await publicVerification(db, 'intel_records', id);
     const brief = (await publicStatusBrief(db, [id])).get(id);
-    delete r.search; delete r.created_by; delete r.verified_by; // staff names stay internal
+    for (const k of ['search', 'created_by', 'verified_by', 'state', 'deleted_at', 'merged_into', 'origin']) delete r[k]; // staff names and workflow columns stay internal
     const evidence = (await db.query<any>(`SELECT e.id, e.field, e.claim, e.quote, e.url, e.source_title, e.publisher, e.grade, e.published_on, e.retrieved_at, e.page, e.section, e.doc_hash, e.quote_found, e.human_verified, e.document_id
       FROM intel_evidence e WHERE e.record_id = $1 ORDER BY e.grade NULLS LAST, e.field, e.id`, [id])).rows.map((e) => ({ ...e, retrieved_at: iso(e.retrieved_at) }));
     const versions = (await db.query<any>(`SELECT version, changes, reason, actor, verification, at FROM intel_record_versions WHERE record_id = $1 ORDER BY version DESC`, [id])).rows.map((v) => ({ ...v, actor: /automatic|pipeline/.test(v.actor) ? v.actor : 'aipolicy editor', at: iso(v.at) }));
@@ -587,7 +583,7 @@ export function intelRoutes(deps: Deps) {
     const targets = (await db.query<any>(`SELECT target, indicator, deadline, status, progress, source_url FROM intel_targets WHERE record_id = $1 ORDER BY deadline NULLS LAST`, [id])).rows;
     const milestones = (await db.query<any>(`SELECT kind, title, due_on, status, note, source_url FROM intel_milestones WHERE record_id = $1 AND state = 'published' ORDER BY due_on`, [id])).rows;
     const implementation = (await db.query<any>(`SELECT kind, title, happened_on, summary, source_url, related_record_id FROM intel_implementation WHERE record_id = $1 AND state = 'published' ORDER BY happened_on`, [id])).rows;
-    const developments = (await db.query<any>(`SELECT headline, category, event_on, summary, source_url FROM intel_developments WHERE record_id = $1 AND state = 'published' ORDER BY coalesce(event_on, published_on) DESC`, [id])).rows;
+    const developments = (await db.query<any>(`SELECT headline, category, event_on, summary, source_url FROM intel_public_developments WHERE record_id = $1 ORDER BY coalesce(event_on, published_on) DESC`, [id])).rows;
     const documents = (await db.query<any>(`SELECT DISTINCT d.id, d.url, d.title, d.title_en, d.language, d.mime, d.pages, d.published_on, d.fetched_at, d.grade, s.name AS publisher,
         (SELECT count(*)::int FROM intel_document_versions v WHERE v.document_id = d.id) AS versions FROM intel_documents d LEFT JOIN news_sources s ON s.id = d.source_id
       WHERE d.record_id = $1 OR d.id IN (SELECT document_id FROM intel_evidence WHERE record_id = $1)`, [id])).rows.map((d) => ({ ...d, fetched_at: iso(d.fetched_at) }));
@@ -748,19 +744,22 @@ export function intelRoutes(deps: Deps) {
   app.get('/institutions/:id', async (c) => {
     const id = c.req.param('id');
     if (!/^[0-9a-f-]{36}$/.test(id)) return c.json({ error: 'invalid' }, 400);
-    const i = (await db.query<any>(`SELECT i.*, c.name AS country_name, c.slug AS country_slug FROM intel_institutions i LEFT JOIN countries c ON c.code = i.country WHERE i.id = $1 AND i.state = 'published' AND i.deleted_at IS NULL`, [id])).rows[0];
+    // The public columns, named: workflow and staff columns (state, who created or verified it, confidence, the
+    // verification outcome the institution inherited at import) are not part of the answer.
+    const i = (await db.query<any>(`SELECT i.id, i.country, c.name AS country_name, c.slug AS country_slug, i.name, i.original_name, i.type, i.mandate, i.legal_basis, i.responsibilities, i.supervisory_powers, i.enforcement_powers, i.powers_note,
+        i.website, i.established_on, i.status, i.last_verified_at, i.published_at
+      FROM intel_institutions i LEFT JOIN countries c ON c.code = i.country WHERE i.id = $1 AND i.state = 'published' AND i.deleted_at IS NULL`, [id])).rows[0];
     if (!i) return c.json({ error: 'not_found' }, 404);
-    delete i.search;
     const records = (await db.query<any>(`SELECT ${LIST_COLS}, x.role FROM intel_record_institutions x JOIN intel_records r ON r.id = x.record_id LEFT JOIN countries c ON c.code = r.country LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE x.institution_id = $1 AND ${PUB}`, [id])).rows.map(shape);
     const evidence = (await db.query<any>(`SELECT field, quote, url, publisher, grade, retrieved_at FROM intel_evidence WHERE institution_id = $1`, [id])).rows;
     cache(c);
-    return c.json({ institution: inst({ ...i, type_label: INSTITUTION_TYPES[i.type] ?? i.type, last_verified_at: iso(i.last_verified_at) }), records, evidence: evidence.filter((e) => V.institutions.shows(e.field)) });
+    return c.json({ institution: inst({ ...i, type_label: INSTITUTION_TYPES[i.type] ?? i.type, last_verified_at: iso(i.last_verified_at), published_at: iso(i.published_at) }), records, evidence: evidence.filter((e) => V.institutions.shows(e.field)) });
   });
 
   app.get('/developments', async (c) => {
     const q = c.req.query();
     const params: unknown[] = [];
-    const w = [`d.state = 'published'`];
+    const w = ['true'];   // the view holds the public rule: published, and its record is published
     if (codes(q.country).length) { params.push(codes(q.country)); w.push(`d.country = ANY($${params.length}::text[])`); }
     if (q.group && /^[a-z_]+$/.test(q.group)) { params.push(q.group); w.push(`d.country IN (SELECT country FROM intel_group_members WHERE group_code = $${params.length})`); }
     if (q.region && /^[A-Za-z ]+$/.test(q.region)) { params.push(q.region); w.push(`d.country IN (SELECT code FROM countries WHERE region = $${params.length})`); }
@@ -771,16 +770,17 @@ export function intelRoutes(deps: Deps) {
     if (isDate(q.until)) { params.push(q.until); w.push(`coalesce(d.event_on, d.published_on) <= $${params.length}`); }
     if (q.q && q.q.trim().length >= 2) { params.push(`%${q.q.trim().slice(0, 80).replace(/[%_\\]/g, (m) => '\\' + m)}%`); w.push(`(d.headline ILIKE $${params.length} OR d.summary ILIKE $${params.length})`); }
     // verified=1: only developments whose record has a verified outcome: against a primary source, or by several
-    // independent sources (the main public feed). Each item carries its record's exact outcome.
-    const all = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_developments d WHERE ${w.join(' AND ')}`, params)).rows[0]!.n;
+    // independent sources (the main public feed). Each item carries its record's exact outcome, and `verified` says
+    // the same thing as that filter (it is the record's outcome, not the fact that an editor published the item).
+    const all = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_public_developments d WHERE ${w.join(' AND ')}`, params)).rows[0]!.n;
     if (q.verified === '1') w.push(`d.record_id IN (SELECT r.id FROM intel_records r WHERE ${PUB} AND r.verification_outcome IN (${inList(VERIFIED)}))`);
     const size = Math.max(1, Math.min(PAGE, Number(q.limit) || PAGE));
     const page = Math.max(1, Math.min(400, Number(q.page) || 1));
     const where = w.join(' AND ');
-    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_developments d WHERE ${where}`, params)).rows[0]!.n;
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_public_developments d WHERE ${where}`, params)).rows[0]!.n;
     const rows = (await db.query<any>(`SELECT d.id, d.headline, d.country, c.name AS country_name, c.slug AS country_slug, c.region, d.category, d.institution_name, ii.name AS institution, d.event_on, d.published_on, d.summary,
-        d.significance, d.status_after, d.record_id, r.title AS record_title, r.verification_outcome AS record_verification_outcome, r.verification_at AS record_verification_at, d.source_url, d.source_title, d.grade, d.confidence, d.verified_by IS NOT NULL AS verified, d.last_checked_at, d.sectors
-      FROM intel_developments d LEFT JOIN countries c ON c.code = d.country LEFT JOIN intel_records r ON r.id = d.record_id LEFT JOIN intel_institutions ii ON ii.id = d.institution_id
+        d.significance, d.status_after, d.record_id, r.title AS record_title, r.verification_outcome AS record_verification_outcome, r.verification_at AS record_verification_at, d.source_url, d.source_title, d.grade, d.confidence, coalesce(r.verification_outcome IN (${inList(VERIFIED)}), false) AS verified, d.last_checked_at, d.sectors
+      FROM intel_public_developments d LEFT JOIN countries c ON c.code = d.country JOIN intel_records r ON r.id = d.record_id LEFT JOIN intel_institutions ii ON ii.id = d.institution_id
       WHERE ${where} ORDER BY coalesce(d.event_on, d.published_on) DESC NULLS LAST, d.created_at DESC LIMIT ${size} OFFSET ${(page - 1) * size}`, params)).rows;
     cache(c, 120);
     return c.json({ items: rows.map((r) => dev({ ...r, last_checked_at: iso(r.last_checked_at), record_verification_at: iso(r.record_verification_at), record_verification_label: r.record_id ? outcomeLabel(r.record_verification_outcome) : null, category_label: DEVELOPMENT_CATEGORIES[r.category] ?? r.category })), total, totalUnfiltered: all, page, pageSize: size });
@@ -804,7 +804,7 @@ export function intelRoutes(deps: Deps) {
     if (!sectorsShown()) { cache(c); return c.json({ items: [] }); }
     const rows = (await db.query<any>(`SELECT s.code, s.name, (SELECT count(*)::int FROM intel_records r WHERE ${PUB} AND s.code = ANY(r.sectors)) AS records,
       (SELECT count(DISTINCT r.country)::int FROM intel_records r WHERE ${PUB} AND s.code = ANY(r.sectors)) AS countries,
-      (SELECT count(*)::int FROM intel_developments d WHERE d.state = 'published' AND s.code = ANY(d.sectors)) AS developments FROM intel_sectors s ORDER BY s.sort`)).rows;
+      (SELECT count(*)::int FROM intel_public_developments d WHERE d.state = 'published' AND s.code = ANY(d.sectors)) AS developments FROM intel_sectors s ORDER BY s.sort`)).rows;
     cache(c);
     return c.json({ items: rows });
   });
@@ -812,7 +812,7 @@ export function intelRoutes(deps: Deps) {
     const s = sectorsShown() ? (await db.query<any>(`SELECT code, name, description FROM intel_sectors WHERE code = $1`, [c.req.param('code')])).rows[0] : null;
     if (!s) return c.json({ error: 'not_found' }, 404);
     const records = (await db.query<any>(`SELECT ${LIST_COLS} FROM intel_records r LEFT JOIN countries c ON c.code = r.country LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE ${PUB} AND $1 = ANY(r.sectors) ORDER BY c.name NULLS FIRST, r.kind`, [s.code])).rows.map(shape);
-    const developments = (await db.query<any>(`SELECT d.id, d.headline, d.country, d.category, d.event_on, d.record_id FROM intel_developments d WHERE d.state = 'published' AND $1 = ANY(d.sectors) ORDER BY coalesce(d.event_on, d.published_on) DESC LIMIT 50`, [s.code])).rows;
+    const developments = (await db.query<any>(`SELECT d.id, d.headline, d.country, d.category, d.event_on, d.record_id FROM intel_public_developments d WHERE d.state = 'published' AND $1 = ANY(d.sectors) ORDER BY coalesce(d.event_on, d.published_on) DESC LIMIT 50`, [s.code])).rows;
     const institutions = (await db.query<any>(`SELECT DISTINCT i.id, i.name, i.type, i.country FROM intel_institutions i JOIN intel_record_institutions x ON x.institution_id = i.id JOIN intel_records r ON r.id = x.record_id WHERE ${PUB} AND $1 = ANY(r.sectors) AND i.state = 'published'`, [s.code])).rows;
     cache(c);
     return c.json({ sector: s, records, developments, institutions, controversies: records.filter((r) => ['court', 'enforcement'].includes(r.kind)) });
@@ -951,7 +951,7 @@ export function intelRoutes(deps: Deps) {
         r.official_url, r.sectors, r.themes, r.summary, r.analysis_origin, r.confidence, r.evidence_grade, r.verification, r.last_verified_at, r.verification_outcome, r.verification_at, ${IMPL} AS implementation_state,
         (SELECT array_agg(DISTINCT e.url) FROM intel_evidence e WHERE e.record_id = r.id) AS sources
       FROM intel_records r LEFT JOIN countries c ON c.code = r.country WHERE ${where} ORDER BY r.country, r.kind, r.title LIMIT 20000`, params)).rows
-      .map((r) => omitHidden(V.records, { ...r, last_verified_at: iso(r.last_verified_at), verification_at: iso(r.verification_at), verification_outcome: r.verification_outcome ?? 'not_verified', verification_label: outcomeLabel(r.verification_outcome) } as Record<string, any>));
+      .map((r) => omitHidden(V.records, { ...r, ...publicBinding(r), last_verified_at: iso(r.last_verified_at), verification_at: iso(r.verification_at), verification_outcome: r.verification_outcome ?? 'not_verified', verification_label: outcomeLabel(r.verification_outcome) } as Record<string, any>));
     const site = deps.cfg.publicSiteUrl.replace(/\/$/, '');
     const at = new Date().toISOString();
     const filters = Object.fromEntries(Object.entries(q).filter(([k, v]) => v && !['page', 'sort'].includes(k)).map(([k, v]) => [k, String(v).slice(0, 120)]));

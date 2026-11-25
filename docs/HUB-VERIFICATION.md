@@ -1,7 +1,7 @@
 # Intelligence Hub: source verification
 
-How the Hub checks that a source really says what a record claims. This file documents the method. The results of the
-first run are in [HUB-VERIFICATION-REPORT-2026-11.md](HUB-VERIFICATION-REPORT-2026-11.md).
+How the Hub checks that a source really says what a record claims. This file documents the method. (The dated report
+of the first run, November 2026, is kept in the owner's report archive, outside this repository.)
 
 ## What it is for
 
@@ -230,7 +230,7 @@ records a source check contradicted or showed to be outdated, plus reported inst
 Publishing is not verification: only records confirmed in an official primary source are labelled "verified against a
 primary source", and "last verified" is set only for those. On 17 Nov 2026: 366 records and 149 institutions published, 23 held.
 
-Since the source audit and the two source repairs of 24 Nov 2026 (`reports/SOURCE-AUDIT-LAW-2026-11-24.md`,
+Since the source audit and the two source repairs of 24 Nov 2026 (`SOURCE-AUDIT-LAW-2026-11-24.md` (owner\'s report archive, outside this repository),
 `SOURCE-REPAIR-LAW-2026-11-24.md`, `SOURCE-REPAIR-2-LAW-2026-11-24.md`) the publication also holds every row on
 `data/snapshot-2026-11/verification/source-audit-2026-11-24.json` (98 rows: exactly the items held in the audited
 database copy). A fresh import and publication gives the audited set: 291 records and 143 institutions published; 98

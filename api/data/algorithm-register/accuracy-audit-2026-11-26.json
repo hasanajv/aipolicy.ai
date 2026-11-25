@@ -1,0 +1,1278 @@
+{
+ "audit": "Pre-publication accuracy audit of 26 November 2026: Algorithm Register. Read by the register import and by scripts/final-audit-fixes-2026-11-26.mts (src/jobs/accuracy-audit-2026-11-26.ts applyRegisterAudit).",
+ "systems": [
+  {
+   "id": "AR-45634969B1",
+   "source": "au-nsw-ombudsman-adm-compendium",
+   "set": {
+    "name_original": "Automated E-Postcard Triage",
+    "name_en": "Automated E-Postcard Triage"
+   },
+   "why": "a line-break hyphen of the PDF left a stray space in the name",
+   "evidence": "https://cmsassets.ombo.nsw.gov.au/assets/Reports/Compendium-of-ADM-Systems.pdf#page=13"
+  },
+  {
+   "id": "AR-E947B6AF62",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-FDDC4FC92A",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-C410E1D415",
+   "source": "cl-goblab-algoritmos-publicos",
+   "set": {
+    "source_updated": "2026-10-19"
+   },
+   "why": "date copied in the source's own format",
+   "evidence": "https://algoritmospublicos.cl/repositorio/asistente-virtual-chile-travel"
+  },
+  {
+   "id": "AR-B4A7D5D74C",
+   "source": "es-pv-catalogo-algoritmos",
+   "set": {
+    "src_status": "En desuso",
+    "status": "decommissioned"
+   },
+   "why": "the catalogue now lists the system as \"En desuso\"",
+   "evidence": "https://opendata.euskadi.eus/contenidos/ds_registros/catalogo_algoritmos_ia/opendata/catalogo_algoritmos_ia.xlsx"
+  },
+  {
+   "id": "AR-56F62BEB43",
+   "source": "us-ca-high-risk-ads",
+   "set": {
+    "_cut_after": [
+     "notes",
+     "date of birth"
+    ]
+   },
+   "why": "the note ran on into the next section of the report",
+   "evidence": "https://www.cdt.ca.gov/wp-content/uploads/2026/06/High-Risk-ADS-Report-for-Program-Year-2025.pdf#CSU_–_Customized_GPT_for_Employment_Application_Review"
+  },
+  {
+   "id": "AR-281CE030B2",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#haa2ab61857ac"
+  },
+  {
+   "id": "AR-489D930187",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#he08b6b9280d7"
+  },
+  {
+   "id": "AR-BFEB77BA11",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hb91c071051dc"
+  },
+  {
+   "id": "AR-CC974680BB",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h9d1ec1e0d7a6"
+  },
+  {
+   "id": "AR-EFA8FBE3C0",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h67f853dd114a"
+  },
+  {
+   "id": "AR-0310DC0DD6",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-07551AEB24",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-079FD93DE2",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-0851EE29A6",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-0D2348E80C",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-117679040C",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-1D4E0764BE",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-1DF2E7D98C",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-1FE81B08F8",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-2AD300509F",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-2C1C378104",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-375A310E6D",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-37B850DB0D",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-40A20E08CA",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-4B2657598A",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-4BDD641765",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-55F2925DB0",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-5B9A4622BE",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-64320B4D3E",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-67A05A4E43",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-6CE403C52D",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-6F5195E775",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-7A19F2C300",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-852C83D110",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-892466BBCD",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-8C0EE27953",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-92F7FB8F44",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-99CE03BC57",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-A4D98646E7",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-A7163907D4",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-ACB6188A58",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-B16CFE2191",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-BDCABF61FB",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-BEEC592B5F",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-C1416735D5",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-D5B63201B1",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-DAD267C112",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-E09E5082F5",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-EAA4E1B3DC",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-FC5DA245B7",
+   "source": "ca-qc-portrait-ia",
+   "set": {
+    "name_original": "Solution IA pour soutenir la prévention sur le décrochage scolaire",
+    "source_updated": "2026-11-24"
+   },
+   "why": "the publisher changed the name in the file on 24 November 2026",
+   "evidence": "https://www.donneesquebec.ca/recherche/dataset/1c9131d2-ab2a-4513-9a46-945b2bc96e1b/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d/download/portrait_public_utilisations_ia_gouvernement_quebec_2026.csv"
+  },
+  {
+   "id": "AR-EB35878993",
+   "source": "nl-algoritmeregister",
+   "set": {
+    "_replace": [
+     "impact_assessment_detail",
+     "https://github.com/jeannotdamoiseaux/GovChat-NL/blob/main/docs/implementaties/provincie-limburg-dpia.pdf",
+     "https://govchat-nl.github.io/assets/files/provincie-limburg-dpia-0d05b0bd7e60f26f660a1f4df33246f3.pdf"
+    ]
+   },
+   "why": "the register entry gives a new address for the same DPIA",
+   "evidence": "https://algoritmes.overheid.nl/nl/algoritme/27383155"
+  },
+  {
+   "id": "AR-007BB483D6",
+   "source": "au-nsw-ombudsman-adm-compendium",
+   "set": {
+    "name_original": "S100 Co-payment claiming portal",
+    "name_en": "S100 Co-payment claiming portal"
+   },
+   "why": "a line-break hyphen of the PDF left a stray space in the name",
+   "evidence": "https://cmsassets.ombo.nsw.gov.au/assets/Reports/Compendium-of-ADM-Systems.pdf#page=28"
+  },
+  {
+   "id": "AR-FB5A9822A4",
+   "source": "au-nsw-ombudsman-adm-compendium",
+   "set": {
+    "name_original": "Request for Bacille Calmette-Guérin (BCG) vaccination",
+    "name_en": "Request for Bacille Calmette-Guérin (BCG) vaccination"
+   },
+   "why": "a line-break hyphen of the PDF left a stray space in the name",
+   "evidence": "https://cmsassets.ombo.nsw.gov.au/assets/Reports/Compendium-of-ADM-Systems.pdf#page=28"
+  },
+  {
+   "id": "AR-1D34ECF910",
+   "source": "cl-goblab-algoritmos-publicos",
+   "set": {
+    "source_updated": "2026-10-19"
+   },
+   "why": "date copied in the source's own format",
+   "evidence": "https://algoritmospublicos.cl/repositorio/asistente-virtual-municipalidad-estacion-central"
+  },
+  {
+   "id": "AR-4A088D525F",
+   "source": "cl-goblab-algoritmos-publicos",
+   "set": {
+    "source_updated": "2026-10-19"
+   },
+   "why": "date copied in the source's own format",
+   "evidence": "https://algoritmospublicos.cl/repositorio/vigia-plataforma-para-apoyar-fiscalizacion-licencias-medicas"
+  },
+  {
+   "id": "AR-68021D8328",
+   "source": "cl-goblab-algoritmos-publicos",
+   "set": {
+    "source_updated": "2026-10-19"
+   },
+   "why": "date copied in the source's own format",
+   "evidence": "https://algoritmospublicos.cl/repositorio/prefactibilidad-patentes-municipalidad-ñuñoa"
+  },
+  {
+   "id": "AR-A3CCFC09DD",
+   "source": "cl-goblab-algoritmos-publicos",
+   "set": {
+    "source_updated": "2026-10-19"
+   },
+   "why": "date copied in the source's own format",
+   "evidence": "https://algoritmospublicos.cl/repositorio/asistente-virtual-municipalidad-la-cruz"
+  },
+  {
+   "id": "AR-C8FBC0136F",
+   "source": "cl-goblab-algoritmos-publicos",
+   "set": {
+    "source_updated": "2026-10-19"
+   },
+   "why": "date copied in the source's own format",
+   "evidence": "https://algoritmospublicos.cl/repositorio/sara-asistente-virtual-muni-huechuraba"
+  },
+  {
+   "id": "AR-DFA3829EA9",
+   "source": "cl-goblab-algoritmos-publicos",
+   "set": {
+    "source_updated": "2026-10-19"
+   },
+   "why": "date copied in the source's own format",
+   "evidence": "https://algoritmospublicos.cl/repositorio/core-triage-ai"
+  },
+  {
+   "id": "AR-FCE68FD33A",
+   "source": "cl-goblab-algoritmos-publicos",
+   "set": {
+    "source_updated": "2026-10-19"
+   },
+   "why": "date copied in the source's own format",
+   "evidence": "https://algoritmospublicos.cl/repositorio/agente-inteligente-tgr"
+  },
+  {
+   "id": "AR-0239EF766E",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h2ce4a481f0c4"
+  },
+  {
+   "id": "AR-064AC5DA46",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h1cba27a803aa"
+  },
+  {
+   "id": "AR-0A33464FD8",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h9deb066683e9"
+  },
+  {
+   "id": "AR-0C56798490",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h930c349a1f54"
+  },
+  {
+   "id": "AR-0F5432667D",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h806c61a6afd2"
+  },
+  {
+   "id": "AR-0FDC0A2822",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hb4178eb558f5"
+  },
+  {
+   "id": "AR-1BEC54935C",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#heefd3d800c57"
+  },
+  {
+   "id": "AR-1CB87A4354",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h1e272ab218f6"
+  },
+  {
+   "id": "AR-202A9972F0",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h9079f5df7c38"
+  },
+  {
+   "id": "AR-26F5975A1C",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h5edcdcdc4082"
+  },
+  {
+   "id": "AR-2AF4D1ED2D",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h240bdfc725fc"
+  },
+  {
+   "id": "AR-2E067E4284",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h8b7d7c757d4f"
+  },
+  {
+   "id": "AR-3BB60452ED",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h156abde01f25"
+  },
+  {
+   "id": "AR-3C5E73E5BB",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h2730577c9c1a"
+  },
+  {
+   "id": "AR-408B091B95",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hc6c96d42b37c"
+  },
+  {
+   "id": "AR-426268340F",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hb4967eaa592f"
+  },
+  {
+   "id": "AR-44AA497673",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h1669686d1d0b"
+  },
+  {
+   "id": "AR-47214EDC79",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h69d90f8dbed1"
+  },
+  {
+   "id": "AR-4C6684D782",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h57f001484108"
+  },
+  {
+   "id": "AR-56B704DC4C",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h407eb9b795b6"
+  },
+  {
+   "id": "AR-5770426142",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hac21fc2b3a75"
+  },
+  {
+   "id": "AR-5827D362D4",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h33074b741fea"
+  },
+  {
+   "id": "AR-6C721CCD5D",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h86ab160fd617"
+  },
+  {
+   "id": "AR-6D6AE812A1",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h7f2e6f7876d5"
+  },
+  {
+   "id": "AR-72C601A514",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h9ac13bdfb525"
+  },
+  {
+   "id": "AR-7484BDB64B",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#heaea1b81677c"
+  },
+  {
+   "id": "AR-7D64E4B909",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#ha78284009979"
+  },
+  {
+   "id": "AR-85D757DBEC",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hf8511197dad5"
+  },
+  {
+   "id": "AR-87337D6EC7",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h0903eefa00df"
+  },
+  {
+   "id": "AR-8767FD35F3",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h9f2db883cb66"
+  },
+  {
+   "id": "AR-89D8E59135",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hf82cd9218814"
+  },
+  {
+   "id": "AR-8E0AAEBF57",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h0318b79319fc"
+  },
+  {
+   "id": "AR-8F3F04BD8C",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h928dd4d98f1b"
+  },
+  {
+   "id": "AR-9B75C99039",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h0e37d899e098"
+  },
+  {
+   "id": "AR-9C8FECDA3D",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h6d7b95668bdc"
+  },
+  {
+   "id": "AR-9E1E06E108",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hb02f90b9cf42"
+  },
+  {
+   "id": "AR-A1700A0FF5",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h916d1f31dc03"
+  },
+  {
+   "id": "AR-A21522556C",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hb2c67e4dd0dc"
+  },
+  {
+   "id": "AR-A315234A37",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h7d78ae7b549f"
+  },
+  {
+   "id": "AR-A51A02B7D3",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h62263082e44b"
+  },
+  {
+   "id": "AR-AC828CBA9C",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h330117634ba3"
+  },
+  {
+   "id": "AR-B22F7B5630",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h794a7da8c2a2"
+  },
+  {
+   "id": "AR-B2A14392C7",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h030fd0e8028a"
+  },
+  {
+   "id": "AR-B406E15BB4",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h7b7d7d2090f3"
+  },
+  {
+   "id": "AR-B48FAA2D1B",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hffc38b9bdd53"
+  },
+  {
+   "id": "AR-BA2EFE62FE",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#haa3298c6918d"
+  },
+  {
+   "id": "AR-BDB7EB22A9",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h4a02fb79fe21"
+  },
+  {
+   "id": "AR-C66148102B",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h914bec6f7dfd"
+  },
+  {
+   "id": "AR-CF3DCE485A",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h6d4f512a73b8"
+  },
+  {
+   "id": "AR-D359F4234E",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#ha82713ad2b30"
+  },
+  {
+   "id": "AR-D4FC7CC34B",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hb8b41c51c66d"
+  },
+  {
+   "id": "AR-D8EDCAA1D9",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h2e774d3db6f5"
+  },
+  {
+   "id": "AR-D91748A61E",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h3b4dea143c5b"
+  },
+  {
+   "id": "AR-DBA69FB3E1",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h8137e9bb684e"
+  },
+  {
+   "id": "AR-DE40005441",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h14c74ffbb6d4"
+  },
+  {
+   "id": "AR-DE63A4A338",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hab72dae731dc"
+  },
+  {
+   "id": "AR-E6607475A3",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hb0297fb20b21"
+  },
+  {
+   "id": "AR-E70A23C369",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hb5cf7f0b83d8"
+  },
+  {
+   "id": "AR-F39669BB6A",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hf349bf664c62"
+  },
+  {
+   "id": "AR-F55D3010C0",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#h500bdd49dba1"
+  },
+  {
+   "id": "AR-F95349FDC9",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#ha100fbc03bd5"
+  },
+  {
+   "id": "AR-FBDA69F555",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#haaed63d2f856"
+  },
+  {
+   "id": "AR-FDBB4161E0",
+   "source": "us-md-ai-inventory",
+   "set": {
+    "status": "not_stated"
+   },
+   "why": "the entry describes an intention (\"intends to use\"), not use; the status \"In use\" had been set by rule",
+   "evidence": "https://ai.maryland.gov/ai-inventory/maryland-ai-use-cases#hca001fb194dd"
+  }
+ ],
+ "source_kinds": [
+  {
+   "ids": [
+    "gb-plp-tag-register",
+    "x-madialder-federal-inventory-log",
+    "x-eff-atlas-of-surveillance",
+    "x-epic-government-ai",
+    "x-cdt-inventory-research",
+    "x-cfa-gov-ai-landscape",
+    "x-ainow-algorithmic-accountability",
+    "x-tag-register-canada",
+    "x-arxiv-2604-15514",
+    "x-onconcourse-demos",
+    "co-uniandes-sda-colombia",
+    "latam-uniandes-ia-alc",
+    "mx-cide-repositorio-algoritmos",
+    "algorithmwatch-automating-society",
+    "aiid-ai-incident-database",
+    "uk-plp-tag-register",
+    "us-algorithm-tips",
+    "es-eticas-oasi"
+   ],
+   "kind": "non_official_open_database",
+   "why": "an NGO, academic, private or press source, not an official register"
+  },
+  {
+   "ids": [
+    "oecd-opsi-case-study-library",
+    "idb-fairlac-observatorio",
+    "wb-govtech-dataset",
+    "itu-un-ai-actions"
+   ],
+   "kind": "research_compilation",
+   "why": "a compilation by an international organisation, not an official register of a public body"
+  }
+ ],
+ "source_links_removed": [
+  {
+   "id": "no-ki-oversikt",
+   "why": "the address is dead and no working official replacement was found"
+  },
+  {
+   "id": "x-tag-register-canada",
+   "why": "the address is dead and no working address was found"
+  },
+  {
+   "id": "x-onconcourse-demos",
+   "why": "the page presents itself as a State of New Mexico report but is not on a state domain; it is no longer linked"
+  },
+  {
+   "id": "mx-cide-repositorio-algoritmos",
+   "why": "the link was a press article about the repository; the repository itself was not located"
+  }
+ ],
+ "sources_not_listed": [
+  {
+   "id": "uk-plp-tag-register",
+   "why": "duplicate of gb-plp-tag-register (the same register of the Public Law Project); one entry is kept"
+  },
+  {
+   "id": "eu-ai-act-database",
+   "why": "its own entry says that its existence is not confirmed"
+  },
+  {
+   "id": "es-eticas-oasi",
+   "why": "its own entry says that its existence is not confirmed"
+  },
+  {
+   "id": "us-algorithm-tips",
+   "why": "its own entry says that its existence is not confirmed"
+  },
+  {
+   "id": "co-dashboard-marco-etico-ia",
+   "why": "its own entry says that its existence is not confirmed"
+  },
+  {
+   "id": "idb-fairlac-observatorio",
+   "why": "its own entry says that its existence is not confirmed"
+  },
+  {
+   "id": "de-maki",
+   "why": "the source could not be opened during the pre-publication audit, so its existence is not confirmed"
+  },
+  {
+   "id": "us-sanjose-ai-inventory",
+   "why": "the source could not be opened during the pre-publication audit, so its existence is not confirmed"
+  },
+  {
+   "id": "us-tx-dir-ads-ai-inventory",
+   "why": "the source could not be opened during the pre-publication audit, so its existence is not confirmed"
+  },
+  {
+   "id": "x-cdt-inventory-research",
+   "why": "the source could not be opened during the pre-publication audit, so its existence is not confirmed"
+  },
+  {
+   "id": "x-cfa-gov-ai-landscape",
+   "why": "the source could not be opened during the pre-publication audit, so its existence is not confirmed"
+  },
+  {
+   "id": "au-dta-ai-transparency-statements",
+   "why": "the source could not be opened during the pre-publication audit, so its existence is not confirmed"
+  }
+ ]
+}

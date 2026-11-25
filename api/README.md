@@ -1,12 +1,13 @@
 # aipolicy API
 
-One TypeScript service (Hono on Node 22) with PostgreSQL. It backs the website, the app and the admin panel: registry reports, AI Policy News
-and Weekly, the Intelligence Hub, the Research Lab, reader accounts, search and the contact form.
+One TypeScript service (Hono on Node 22) with PostgreSQL. It backs the website, the app and the admin panel: Bias Registry reports, AI Policy News,
+the monthly newsletter (aipolicy Monthly), the Intelligence Hub and its databases, the observatories, the Research Lab, reader accounts, search and the contact form.
 
 ```bash
 npm install
 cp .env.example .env              # fill in HASH_SECRET and REPORT_ENCRYPTION_KEYS
 npm run dev                       # http://localhost:8787  (set DATABASE_URL=pglite://memory to skip Postgres)
+npm run typecheck                 # the server code; `npm run typecheck:tests` also checks the tests and scripts
 npm test                          # all tests against an in-memory Postgres (PGlite)
 npm run test:pg                   # the same tests on a throw-away real PostgreSQL server (docs/TESTING.md)
 npm run check:boundaries          # module-boundary lint (also part of npm test)
@@ -17,14 +18,20 @@ npm run admin:create -- you@example.org "Your Name"   # first admin account; pri
 
 Production builds of the site call `https://api.aipolicy.ai` (`../site/.env.production`); set `PUBLIC_API_BASE` to point a
 build at another address (see `../site/README.md`). Production runs on Docker: see `../deploy/README.md`, including the
-one-time data load (Intelligence Hub snapshot, the two studies).
+one-time data load (`../deploy/first-data.sh`: Intelligence Hub snapshot, Algorithm Register, Incident Map, the initial
+collections of the observatories, the two studies).
+
+`DATABASE_URL=pglite://…` (the embedded database) is for development and tests only: `@electric-sql/pglite` is a
+development package and is not in the server image, which always runs on PostgreSQL.
+
+The public API is described at `GET /v1/openapi.json` (`../docs/API.md`). The table below lists the endpoints behind
+the website's own forms and accounts.
 
 ## Endpoints
 
 | Method & path | Purpose | Protection |
 | --- | --- | --- |
 | `POST /v2/reports` | The report form (codebook 3.0.0, coded answers). Returns the reference ID (claim code) **once**. Computes priority and flags. | captcha, 5/h per client, `Idempotency-Key` |
-| `POST /v1/reports` | Earlier form (labels instead of codes), kept for older app builds. | captcha, 5/h per client, `Idempotency-Key` |
 | `GET /v1/registry/pulse` | The fortnightly Registry pulse (headline figures for the report page and the app); `{ live: false }` until the threshold | cached 1 h |
 | `GET /v1/registry/stats` | Public Registry statistics: totals and trends only; small groups hidden; nothing until `REGISTRY_PUBLIC_MIN` reports qualify | cached 1 h |
 | `POST /v1/reports/lookup` | Status and message thread for the code holder | 10/h, constant-time miss |
@@ -83,26 +90,13 @@ The staff panel is served at `/admin` (UI in `../admin`, API under `/admin/api`)
 
 Legal prerequisites (DPIA, records of processing, DPO, consent text) come before real reports are accepted.
 
-## AI Policy News (newsroom)
+## AI Policy News
 
-Headlines for the website newsroom (`/newsroom/`) and the app's AI News tab.
-
-- **Sources:** seeded from `news-sources.json` and editable in the admin panel (*Policy monitor → Sources*). A source edited in the panel is no longer overwritten by the file. There are three kinds:
-  - `rss`: an official feed. Its items also go to the public newsroom.
-  - `gdelt`: a worldwide press search through the open GDELT index, in 65+ languages and with no key. Items go to the Hub review queue only.
-  - `federal_register`: a US Federal Register search for official rules and notices.
-
-  `gdelt-world` and `us-federal-register` work out of the box. The official feeds stay empty until someone adds their URL.
-- **Collector:** the worker runs it by itself (job `news`, every 10 minutes). `npm run news:ingest` runs it once by hand.
-  - Requests use the stored ETag / Last-Modified, a 15 s timeout, a 5 MB cap and an identifying User-Agent.
-  - Only headline, link, date, publisher and a short excerpt are stored; full articles are never fetched.
-  - Items from general sources are kept only when they mention AI.
-  - Duplicates across sources are removed by canonical URL (tracking parameters stripped).
-  - Each item is tagged by jurisdiction (EU, UK, US, CH, INT, …) and topic (legislation, enforcement, guidance, standards, rights) with transparent keyword rules in `src/news/classify.ts`.
-  - Headlines are kept for 18 months.
-- **API:** `GET /v1/news?jurisdiction=EU&topic=enforcement&q=…&limit=20&before=<cursor>`. It is public and cached for 5 minutes.
-- **Takedown:** `UPDATE news_items SET hidden = true WHERE id = …` removes an item from the feed without losing the record.
-- **Next step:** if you want summaries written by a model, add them as a separate, clearly labelled field. Do not overwrite the publisher's own excerpt.
+The news pages of the website (`/news/`) and the app's AI News tab. Sources, collection, selection, writing, checks,
+editorial workflow, costs and the public API (`/v1/news/*`): see [../docs/AIPOLICY-NEWS.md](../docs/AIPOLICY-NEWS.md) and
+`../docs/NEWS-SOURCES.md`. The worker collects by itself (job `news`, every 10 minutes); `npm run news:ingest` runs the
+collector once by hand. Nothing is public until an editor approves it, unless an administrator switches on automatic
+publication in the news settings (off by default).
 
 ## Research: the Experiments Lab
 
@@ -124,7 +118,7 @@ npm run register:refresh -- --dry-run                     # download the automat
 npm run register:refresh -- --source nl-algoritmeregister # refresh one source and record a new snapshot
 ```
 
-## Automation: news, country database, Weekly Briefing
+## Automation: news, the databases, aipolicy Monthly
 
 See `../docs/ARCHITECTURE.md` for the full picture. In short:
 
@@ -134,7 +128,7 @@ See `../docs/ARCHITECTURE.md` for the full picture. In short:
 - `npm run job -- hub-monthly` starts the Intelligence Hub monthly run for the previous month (if it does not exist) and advances it one step; the worker normally does this itself on day 1 at 00:00 UTC (settings `intel.monthly`). It is a worker job, not a system cron, and has not been exercised in production: see `../docs/HUB-MONTHLY.md`. `npm run hub:monthly -- status` shows the schedule and the latest runs.
 - `npm run job -- incidents-monthly` queues and carries out the monthly check of the AI Incident Map (Bias Registry) now: candidates from official feeds, link check of published cases, status review flags, snapshot. `npm run incidents:monthly -- --dry-run` reads and reports without writing. `npm run incidents:build-snapshot -- "<research folder>"` and `npm run incidents:import-snapshot` rebuild and load the cases (always in review). No AI; it never publishes. See `../docs/INCIDENT-MAP.md`.
 - `npm run job -- register-monthly` queues and carries out a refresh of the Global Algorithm Register now; the worker does this itself on the Hub's monthly day and hour. `npm run register:refresh -- --dry-run` downloads and compares without writing anything. No AI is used. See `../docs/ALGORITHM-REGISTER.md`.
-- Nothing is published or sent automatically: stories wait on the News desk, country-database changes on the Policy desk, and each Weekly Briefing needs an admin's approval.
+- Nothing is published or sent automatically: stories wait on the News desk, proposed changes to the databases wait for a person in their review lists, and aipolicy Monthly (worker job `weekly`: the job and the folder `src/weekly/` keep their old name) is drafted after each monthly update and sent only after an administrator has read, approved and published it (`../docs/AIPOLICY-MONTHLY.md`).
 
 ## Backups
 

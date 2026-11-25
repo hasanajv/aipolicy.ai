@@ -29,7 +29,7 @@ const fetcher = async (url: string) => {
   if (url === 'https://wire.example/rss') return new Response(feed([['EU fines Example Corp 35 million euros over hiring algorithm, AI Act', 'https://wire.example/a/1', 'Fine under the AI Act.']]));
   if (url === 'https://blog.example/rss') return new Response(feed([['10 prompts to boost your productivity with AI', 'https://blog.example/p/ten', 'Tips for AI chatbots.']]));
   if (url === 'https://ec.example/press/fine') return new Response(`<html><head><meta property="og:image" content="https://ec.example/img/fine.png"></head><body><p>${ARTICLE}</p></body></html>`);
-  if (url === 'https://ec.example/img/fine.png') return new Response(png, { headers: { 'content-type': 'image/png' } });
+  if (url === 'https://ec.example/img/fine.png') return new Response(png as BodyInit, { headers: { 'content-type': 'image/png' } });
   return new Response('<p>Nothing here.</p>');
 };
 

@@ -75,9 +75,9 @@ export const REGISTER: DatasetSource = {
   })),
 };
 
-/** Observatory record tables' identifier columns (read when the table has them; procurement and enforcement today). */
-const OBS_IDENTIFIERS = ['case_reference', 'procurement_id', 'notice_id', 'contract_id'];
-const OBS_ENTITIES = ['authority_entity_id', 'respondent_entity_id', 'procuring_org_entity_id', 'supplier_entity_id', 'ai_system_entity_id',
+/** Observatory record tables' identifier columns (read when the table has them; enforcement today). */
+const OBS_IDENTIFIERS = ['case_reference'];
+const OBS_ENTITIES = ['authority_entity_id', 'respondent_entity_id', 'ai_system_entity_id',
   'system_entity_id', 'deployer_entity_id', 'evaluator_entity_id',   // + Evaluations (M3.13)
   'adopting_body_entity_id', 'organisation_entity_id',   // + Standards Implementation (M3.17)
   'institution_entity_id'];   // + Accountability & Remedy (M3.21)

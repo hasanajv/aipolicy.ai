@@ -14,7 +14,7 @@ import { runQueue } from '../src/intel/runner.js';
 import { clearRobotsCache } from '../src/intel/fetch.js';
 import { applyProposal } from '../src/intel/records.js';
 import { JOBS, runJob, tick } from '../src/worker.js';
-import { startMonthlyRun, tickMonthly, monthlyJob, getRun, scheduledPeriod, nextScheduled, previousPeriod, normaliseSettings, setMonthlySettings, pauseRun, resumeRun, cancelRun, retryFailed, recheckCountries, generateArchive,
+import { startMonthlyRun, tickMonthly, getRun, scheduledPeriod, nextScheduled, previousPeriod, normaliseSettings, setMonthlySettings, pauseRun, resumeRun, cancelRun, retryFailed, recheckCountries,
   compareSnapshots, type MonthlyDeps, type VerifyStep } from '../src/intel/monthly.js';
 import { resolveStored, registerOriginals, storageRoot, sha256File, storeFile } from '../src/intel/archive.js';
 import { buildDataset, workbookBuffer, csvFiles, coverLines, NOT_ASSESSED, NOT_VERIFIED, AWAITING } from '../src/intel/export-workbook.js';
@@ -421,7 +421,7 @@ describe('workbook, archive and public dataset', () => {
     expect(csv.data.split('\r\n')[0]).toMatch(/^﻿id,row_type,publication_state,country_code/);
     expect(csv.data).toContain(published);
     // Compare two versions by id and content hash.
-    const later = { ...internal.snapshot, new: 'x' }; delete later[bill]; later[strategy] = 'changed';
+    const later: Record<string, string> = { ...internal.snapshot, new: 'x' }; delete later[bill]; later[strategy] = 'changed';
     expect(compareSnapshots(internal.snapshot, later)).toMatchObject({ added: ['new'], removed: [bill], changed: [strategy], unchanged: 2 });
   });
 

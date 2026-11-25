@@ -15,7 +15,7 @@ export default function NewsPush() {
   const [cfg, setCfg] = useState(null);
   const [topics, setTopics] = useState(['breaking']);
   const [state, setState] = useState('idle');      // idle | on | busy | denied | error | unsupported
-  const supported = typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !window.Capacitor;
+  const supported = typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   useEffect(() => {
     (async () => {
       const r = await getJson('/v1/news/push/key');

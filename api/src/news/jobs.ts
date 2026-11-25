@@ -93,7 +93,7 @@ export async function newsWrite(db: Db, ai: Ai | null, job: Job & { story_id?: s
 async function hubCandidates(db: Db) {
   await db.query(`INSERT INTO news_sources (id, name, homepage, kind, category, tier, purpose, active, language, grade, editorial_relevance)
     VALUES ('aipolicy-intelligence-hub', 'aipolicy Intelligence Hub', 'https://aipolicy.ai/intelligence-hub/', 'page', 'hub', 1, 'news', false, 'en', 'A', 5) ON CONFLICT (id) DO NOTHING`);
-  const devs = (await db.query<any>(`SELECT d.id, d.headline, d.summary, d.source_url, d.published_at, d.country FROM intel_developments d
+  const devs = (await db.query<any>(`SELECT d.id, d.headline, d.summary, d.source_url, d.published_at, d.country FROM intel_public_developments d
     WHERE d.state = 'published' AND d.significance >= 3 AND d.source_url IS NOT NULL AND d.published_at > now() - interval '3 days'
       AND NOT EXISTS (SELECT 1 FROM news_stories s WHERE s.hub_development_id = d.id) LIMIT 20`).catch(() => ({ rows: [] }))).rows;
   let n = 0;

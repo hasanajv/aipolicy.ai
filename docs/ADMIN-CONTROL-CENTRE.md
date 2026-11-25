@@ -318,7 +318,7 @@ section's tabs), `admin/src/main.jsx` (routes), `admin/src/pages/Readers.jsx`, `
 ### 11.2 Menu tree
 
 (25 Nov 2026: the database items now open a workspace with the same tabs for every database, and the screens listed
-below sit in their "More in this database" row; Procurement has no menu item while retired; Research Lab gained Drafts. See §12.)
+below sit in their "More in this database" row; Procurement was removed on 26 Nov 2026; Research Lab gained Drafts. See §12.)
 
 | Group | Menu item | Tabs (address) |
 |---|---|---|
@@ -438,7 +438,7 @@ database" row), `admin/src/pages/core/DatabaseWorkspace.jsx`, `admin/src/pages/l
 - **Open the database from the menu.** Under *AI Bias*: Bias Registry, Incident Map, Evaluations, Accountability &
   Remedy. Under *Intelligence Hub*: Law & Standards, Algorithm Register, Enforcement & Litigation, Impact Assessments,
   Standards Implementation, Governance Implementation. Each opens on its **Overview**. (The Procurement & Vendor
-  Database is retired and has no menu item; see 12.4.)
+  Database was removed on 26 Nov 2026 with all its screens.)
 - **The tabs are the same in every database** (only the ones that apply are shown):
   - **Overview** — what is published, what is held, candidates and records in review, open review tasks, open
     corrections, when the database last changed, and its monthly update (running now, the last one with your decision,
@@ -531,9 +531,8 @@ Home pinning: no pin or feature mechanism for home-page items exists, so none wa
   library path both screens use.
 - Tables: `research_drafts`, `research_draft_versions` (append-only by use), `research_draft_files` (bytea, removal
   recorded, never deleted by the panel), `ds_text_changes`. A peer-reviewed draft needs a DOI and a publisher (CHECK).
-- The Procurement & Vendor Database (retired, migration 256) has no menu item; its workspace and screens stay reachable
-  from Sources & data → All observatories. To bring it back: add `'procurement'` to the *Intelligence Hub* group of `NAV`
-  in `admin/src/sections.jsx`.
+- The Procurement & Vendor Database (retired by migration 256) was removed for good on 26 Nov 2026 (owner decision of 25 Nov 2026, `docs/architecture/DECISIONS.md`: code, tests and sources deleted; migration 273 drops its table); the
+  panel has no screen for it any more.
 - Demo build: every workspace tab with sample figures and sample texts, and one sample draft titled "SAMPLE DRAFT (demo)",
   marked Specimen, with a sample file; nothing is saved or published.
 - Tests: `api/test/database-workspace.test.ts` (summary counts and roles incl. the sealed Bias Registry, the monthly tab
@@ -654,6 +653,15 @@ records it can see now (counted live), the filters it can apply, the search inde
 refreshed — and its usage (counts only). It reads published records only: records in review, held, rejected or withdrawn,
 Bias Registry reports, drafts and reader data are never seen.
 
+Since 25 Nov 2026 (owner: "integrate it as a major feature in the Research arm. But only if you make it fully fullyyy smart")
+the page also shows: **What it understands** — the kinds of question (list, count, which jurisdictions, compare, over time,
+breakdown by a field, one record, overview, definition) and the number of written rules behind them, counted from the rules
+themselves; **What was asked** per kind of question (asked, answered); **What it could not answer** — counts per kind of
+question and fixed reason (no record matches, words in no record, a field that is not published, nothing matched …); the
+words of a question are never kept, so there is no list of the questions themselves; and **AI answers: built, switched off**
+— what the model would be given (the guided answer only), the look-ups it may ask for, the grounding check and the cost
+control. Nothing on this page switches AI on. See `docs/RESEARCH-ASSISTANT.md`.
+
 ### 13.7 aipolicy App
 
 aipolicy APP → **App versions**: **Upload a new version** (version number, platforms, release notes, the file — or the https
@@ -677,7 +685,7 @@ The same table is live in the admin (**Platform map**, with a figure per feature
 | Bias Registry: report form, status page, published aggregates | /registry/, /report-bias/, /report-bias/status/, POST /v1/reports, /v2/reports, /v1/registry | AI Bias → Bias Registry reports (managed) |
 | AI Incident Map | /registry/incident-map/, /v1/incidents | AI Bias → AI Incident Map |
 | Evaluations · Accountability & Remedy | /evaluations/, /accountability/, /v1/… | AI Bias → Evaluations, Accountability |
-| Law & Standards: records, countries, institutions, calendar, compare, atlas, developments, sectors, search, ask (in build) | /intelligence-hub/…, /v1/intel, /v1/hub | Intelligence Hub → Law & Standards (and its tools) |
+| Law & Standards: records, countries, institutions, calendar, compare, atlas, developments, sectors, search, ask (in build) | /intelligence-hub/…, /v1/intel | Intelligence Hub → Law & Standards (and its tools) |
 | Enforcement · Algorithm Register · Impact Assessments · Standards Implementation · Governance Implementation | their pages, /v1/… | Intelligence Hub → each database |
 | Coverage, profiles, comparisons (intelligence layer) | /intelligence-hub/coverage/, /v1/coverage, /v1/intelligence | Settings → Sources & data quality → Coverage (monitored) |
 | AI Policy News: articles, sections, regions, search, saved articles, briefing | /news/…, /newsroom/, /v1/news | News & Newsletter → AI Policy News |

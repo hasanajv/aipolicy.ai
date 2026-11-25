@@ -7,7 +7,7 @@ import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pager, Field, D
 import { Select, Ext, num, hashQuery } from '../intel/common.jsx';
 
 const DATASET_NAME = { news: 'AI Policy News', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'Incident Map', 'bias-registry': 'Bias Registry',
-  'impact-assessments': 'Impact Assessments', procurement: 'Procurement', evaluations: 'Evaluations', enforcement: 'Enforcement',
+  'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', enforcement: 'Enforcement',
   accountability: 'Accountability', 'governance-implementation': 'Governance Implementation', 'standards-implementation': 'Standards Implementation' };
 /** The dataset labels, with the dataset's actual status from the dataset registry (/sources/meta dataset_status):
  *  "(planned)" for a planned dataset, "(not listed publicly)" for a database in development whose pages are not listed;

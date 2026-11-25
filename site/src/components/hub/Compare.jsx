@@ -270,7 +270,7 @@ export default function Compare() {
         {!!gs.length && <State s={rg}>{rg.data?.regions?.length && <>
           <div class="hd-scroll" style="margin-top:14px"><table class="hd-grid"><caption class="visually-hidden">{K.regionsTitle}</caption>
             <thead><tr><th scope="col">{K.dimension}</th>{rg.data.regions.map((g) => <th scope="col" class="n">{g.name}</th>)}</tr></thead>
-            <tbody>{[['withInformation', K.withInfo], ['ai_law', T.map.layers.ai_law], ['eu_law', T.map.euApplies], ['strategy', T.map.layers.strategy], ['proposals', T.map.layers.proposals], ['institution', T.map.layers.institution], ['sandbox', T.map.layers.sandbox]].map(([k, l]) =>
+            <tbody>{[['withInformation', K.withInfo], ['ai_law', T.map.layers.ai_law], ['eu_law', T.map.euApplies], ['strategy', T.map.layers.strategy], ['proposals', T.map.layers.proposals], ['institution', T.map.layers.institution], ['sandbox', T.map.layers.sandbox]].filter(([k]) => rg.data.regions.every((g) => g[k])).map(([k, l]) =>
               <tr><th scope="row">{l}</th>{rg.data.regions.map((g) => <td class="n">{fill(K.share, { n: g[k].n, of: g[k].of })}</td>)}</tr>)}</tbody></table></div>
           <p class="hb-small hb-muted" style="margin:10px 0 0">{K.shareUnit} {rg.data.note}</p>
           <details class="hb-legendbox"><summary>{K.regionDefs}</summary>{rg.data.regions.map((g) => <p class="hb-small"><strong>{g.name}:</strong> {g.definition}</p>)}</details></>}</State>}

@@ -11,6 +11,7 @@ import { loadConfig } from '../src/config.js';
 import { createApp, type Deps } from '../src/app.js';
 import type { Mail } from '../src/mailer.js';
 import { DOWNLOADS } from '../src/account/downloads.js';
+import { instrument } from '../src/instrument.js';
 
 // Nothing a test stores may land in the real api/storage: every test process gets its own storage folder, unless the
 // test file (or the caller) has already chosen one.
@@ -105,24 +106,17 @@ export async function ticketFor(ctx: { callAnon: (m: string, p: string, b?: unkn
   return (await res.json() as { url: string }).url;
 }
 
-export const validReport = () => ({
-  sector: 'Hiring & HR / Recruitment',
-  decisionOutcome: 'Rejected or denied (application, claim, benefit)',
-  country: 'Austria',
-  timing: 'Within the last month',
-  aiInvolvement: 'I was told a system / algorithm made or supported the decision',
-  confidence: 'Fairly confident',
-  role: 'I was personally affected',
-  age: '45–54',
-  gender: 'Female',
-  org: 'Example Employer GmbH',
-  system: 'CV screener',
-  biasBasis: ['Age', 'Disability'],
-  severity: 4,
-  evidence: ['Emails / letters'],
-  desiredOutcomes: ['Correction of the decision'],
-  story: 'I applied for 40 roles and was rejected within minutes every time.',
-  consentResearch: true,
+/** A valid Report AI bias submission (POST /v2/reports, coded answers). `text` overrides the free-text fields. */
+export const validReport = (text: Record<string, string> = {}) => ({
+  instrument: instrument.instrument, instrumentVersion: instrument.version,
+  answers: {
+    sector: 'employment_recruitment', decision_outcome: 'denied', country: 'AT', timing: 'lt_1m', ai_involvement: 'told', confidence: '4',
+    role: 'self', age: '45_54', gender: 'female', bias_basis: ['age', 'disability'], severity: '4', evidence: ['correspondence'], desired_outcomes: ['correction'],
+  },
+  text: { story: 'I applied for 40 roles and was rejected within minutes every time.', org: 'Example Employer GmbH', system: 'CV screener', ...text },
+  consents: { research: true, publish: false, share: false, quote: false },
+  wantHelp: false,
+  meta: { channel: 'web', durationBucketSec: 210, revisits: 1 },
 });
 
 /** A signed-in staff caller for /admin/api (the session row is written directly; sign-in itself is tested in admin.test.ts). */
@@ -143,4 +137,11 @@ export async function staffCaller(ctx: { db: Db; cfg: ReturnType<typeof loadConf
  */
 export async function labGatesOff(db: { query: (sql: string) => Promise<unknown> }) {
   await db.query(`UPDATE settings SET value = value || '{"ethicsRequired": false, "ethicsApprover": "anyone"}'::jsonb WHERE key = 'lab.gates'`);
+}
+
+/** The answer of a job that reports `{ skipped }` when it has nothing to work on: the test fails if it was skipped. */
+export function ran<T extends object>(r: T): Exclude<T, { skipped: string }> {
+  const skipped = (r as { skipped?: unknown }).skipped;
+  if (typeof skipped === 'string') throw new Error(`the job was skipped: ${skipped}`);
+  return r as Exclude<T, { skipped: string }>;
 }

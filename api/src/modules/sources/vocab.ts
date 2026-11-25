@@ -57,7 +57,7 @@ export const TIERS = {
 export const COLLECTION = { automatic: 'Collected automatically', manual: 'Carried forward or collected by hand', none: 'Not collected' } as const;
 
 /** Dataset ids (ds_datasets) a source can feed. */
-export const SOURCE_DATASETS = ['news', 'law-and-standards', 'algorithm-register', 'incident-map', 'bias-registry', 'impact-assessments', 'procurement',
+export const SOURCE_DATASETS = ['news', 'law-and-standards', 'algorithm-register', 'incident-map', 'bias-registry', 'impact-assessments',
   'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'] as const;
 
 // ------------------------------------------------------------------ mappings from the native scales

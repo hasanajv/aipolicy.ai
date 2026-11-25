@@ -85,7 +85,6 @@ export const SECTIONS = {
   }),
   impact: obs('impact-assessments', 'Impact Assessments', `Published algorithmic and AI impact assessments. ${OBS_ABOUT}`),
   standards: obs('standards-implementation', 'Standards Implementation', `How AI standards are taken up in practice. ${OBS_ABOUT}`),
-  procurement: obs('procurement', 'Procurement & Vendors', 'Retired database (no records): kept dormant.'),
   governance: db('governance-implementation', {
     icon: 'shield',
     about: 'Indicators of how jurisdictions put AI governance into practice. A researcher approves each indicator and its methodology; values are confirmed one by one. It is not a ranking and has no overall score.',
@@ -206,7 +205,7 @@ export const SECTIONS = {
 export const NAV = [
   { group: null, items: ['home', 'review', 'platform'] },
   { group: 'AI Bias', items: ['registry', 'incidents', 'evaluations', 'accountability'] },
-  { group: 'Intelligence Hub', items: ['law', 'enforcement', 'register', 'impact', 'standards', 'governance'] },   // 'procurement' is retired (migration 256): add it back here when re-enabled
+  { group: 'Intelligence Hub', items: ['law', 'enforcement', 'register', 'impact', 'standards', 'governance'] },
   { group: 'News & Newsletter', items: ['news', 'newsletter'] },
   { group: 'Research', items: ['lab', 'library', 'assistant'] },
   { group: 'Advisory', items: ['advisory', 'enquiries'] },

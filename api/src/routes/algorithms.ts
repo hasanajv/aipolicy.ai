@@ -159,14 +159,20 @@ const listItem = (v: Visibility) => (r: any) => visible(v, {
 /** The label of a withheld value in counts (code null). */
 const WITHHELD_LABEL = BASES[NOT_CHECKED]!;
 const coded = (labels: Record<string, string>, rows: { code: string; n: number }[]) => rows.map((r) => ({ code: r.code, label: labelOf(labels, r.code) ?? r.code, n: r.n }));
+// "Kind" is the kind of record a source's entries are. It was decided for the sources in the register; for a source
+// that is only listed (not ingested) the stored value is the column default "official register", which is not a
+// finding about that source (several are NGO, academic or intergovernmental collections): no kind is given for it.
 const sourceItem = (s: any) => ({
-  id: s.id, name: s.name, owner: s.owner, country: s.jurisdiction, country_name: /^[A-Z]{2}$/.test(s.jurisdiction ?? '') ? countryName(s.jurisdiction) : s.jurisdiction, level: s.level, kind: s.kind, kind_label: kindLabel(s.kind),
+  id: s.id, name: s.name, owner: s.owner, country: s.jurisdiction, country_name: /^[A-Z]{2}$/.test(s.jurisdiction ?? '') ? countryName(s.jurisdiction) : s.jurisdiction, level: s.level,
+  kind: s.ingested ? s.kind : null, kind_label: s.ingested ? kindLabel(s.kind) : null,
   ingested: s.ingested, not_ingested_reason: s.not_ingested_reason, licence: s.licence, mandate: s.mandate, url: s.url, data_url: s.data_url, format: s.format, first_published: s.first_published,
   update_frequency_stated: s.update_frequency_stated, entries_in_source: s.entries_in_source, entries: s.n ?? 0, withdrawn: s.withdrawn ?? 0, machine_readable: s.machine_readable,
   automation_feasibility: s.automation_feasibility, refresh_mode: s.refresh_mode, last_refreshed: iso(s.last_refreshed), last_refresh_status: s.last_refresh_status, last_refresh_error: s.last_refresh_error,
   last_refresh_snapshot: s.last_refresh_snapshot, retrieved_at: iso(s.retrieved_at), fields_available: s.fields_available, notes: s.notes,
 });
-const SOURCES_SQL = `SELECT src.*, x.n, x.withdrawn FROM algo_sources src
+// The public list of sources: an entry whose existence could not be confirmed, or that duplicates another, is kept in
+// the table with its reason (migration 267) and is in no public list, page or count.
+const SOURCES_SQL = `SELECT src.*, x.n, x.withdrawn FROM (SELECT * FROM algo_sources WHERE not_listed_reason IS NULL) src
   LEFT JOIN (SELECT source_id, count(*) FILTER (WHERE withdrawn_at IS NULL)::int AS n, count(*) FILTER (WHERE withdrawn_at IS NOT NULL)::int AS withdrawn FROM algo_systems WHERE hidden_at IS NULL GROUP BY 1) x ON x.source_id = src.id`;
 const coverageItem = (r: any) => ({ country: /^[A-Z]{2}$/.test(r.country) ? countryName(r.country) : r.country, iso2: r.iso2, unit: r.unit, level: r.level, status: r.status, result: r.result, register_name: r.register_name, url: r.url,
   legal_mandate: r.legal_mandate, entries: r.entries, notes: r.notes, ...(r.extra ?? {}) });
@@ -295,7 +301,7 @@ export function algorithmRoutes(deps: Deps) {
     const totals = (await db.query<any>(`SELECT count(*)::int AS systems, count(*) FILTER (WHERE s.kind = 'official_register')::int AS official_entries, count(DISTINCT s.jurisdiction)::int AS countries,
       count(DISTINCT s.source_id)::int AS sources, count(DISTINCT (s.jurisdiction, s.body_norm))::int AS public_bodies, count(*) FILTER (WHERE s.possible_duplicate_of IS NOT NULL)::int AS possible_duplicates
       FROM algo_systems s WHERE ${scope}`, params)).rows[0];
-    const extra = (await db.query<any>(`SELECT (SELECT count(*)::int FROM algo_sources) AS sources_listed, (SELECT count(*)::int FROM algo_systems WHERE withdrawn_at IS NOT NULL AND hidden_at IS NULL) AS withdrawn`)).rows[0];
+    const extra = (await db.query<any>(`SELECT (SELECT count(*)::int FROM algo_sources WHERE not_listed_reason IS NULL) AS sources_listed, (SELECT count(*)::int FROM algo_systems WHERE withdrawn_at IS NOT NULL AND hidden_at IS NULL) AS withdrawn`)).rows[0];
     const topSources = (await db.query<any>(`SELECT src.id, src.name, src.kind, src.jurisdiction AS country, count(*)::int AS n FROM algo_systems s JOIN algo_sources src ON src.id = s.source_id WHERE ${scope}
       GROUP BY src.id, src.name, src.kind, src.jurisdiction ORDER BY 5 DESC, 1 LIMIT 12`, params)).rows.map((r) => ({ ...r, kind_label: kindLabel(r.kind) }));
     const v = await registerVisibility(db);

@@ -66,7 +66,7 @@ describe('discovery rules (deterministic, no AI)', () => {
     expect(officialHost('www.bundestag.de')).toEqual({ official: true, basis: 'host:parliament' });
     expect([countryOfHost('ico.org.uk'), countryOfHost('ted.europa.eu'), countryOfHost('example.com'), countryOfHost('agency.gov'), countryOfHost('x.nl')]).toEqual(['GB', 'EU', null, 'US', 'NL']);
     expect(classifyAddress('https://algoritmes.overheid.nl/')).toMatchObject({ category: 'register', datasets: ['algorithm-register'] });
-    expect(classifyAddress('https://ted.europa.eu/en/')).toMatchObject({ category: 'procurement_portal', datasets: ['procurement'] });
+    expect(classifyAddress('https://ted.europa.eu/en/')).toMatchObject({ category: 'procurement_portal', datasets: [] });   // a category of source; no dataset collects it (the Procurement database was removed)
     expect(classifyAddress('https://www.cnil.fr/')).toMatchObject({ category: 'regulator', rule: 'regulator:data_protection:host' });
     expect(classifyAddress('https://eur-lex.europa.eu/')).toMatchObject({ category: 'gazette', datasets: ['law-and-standards'] });
     expect(classifyAddress('https://www.iso.org/')).toMatchObject({ category: 'standards_body' });
@@ -104,7 +104,7 @@ describe('one suggestion list', () => {
     expect(b).toMatchObject({ created: false });
     await recordSuggestion(ctx.db, { url: 'https://tenders.example.ie', method: 'manual', evidence: { detail: 'by hand' } });   // the same finding again
     const row = (await ctx.db.query<any>(`SELECT found_by, seen, country, category, datasets, jsonb_array_length(evidence) AS ev, status FROM src_suggestions WHERE domain = 'tenders.example.ie'`)).rows[0];
-    expect(row).toEqual({ found_by: ['document_link', 'manual'], seen: 2, country: 'IE', category: 'procurement_portal', datasets: ['procurement'], ev: 2, status: 'pending' });
+    expect(row).toEqual({ found_by: ['document_link', 'manual'], seen: 2, country: 'IE', category: 'procurement_portal', datasets: [], ev: 2, status: 'pending' });
     expect(await recordSuggestion(ctx.db, { url: 'https://dpa.example.fr', method: 'manual' })).toEqual({ skipped: 'already_registered', source_id: 'fr-sample-dpa' });
     const feed = await recordSuggestion(ctx.db, { url: 'https://dpa.example.fr/rss.xml', kind: 'feed', method: 'rss_autodiscovery' });
     expect((await ctx.db.query<any>(`SELECT matched_source_id, match_kind FROM src_suggestions WHERE id = $1`, [(feed as any).id])).rows[0]).toEqual({ matched_source_id: 'fr-sample-dpa', match_kind: 'same_site' });
@@ -124,7 +124,7 @@ describe('one suggestion list', () => {
       'All systems are listed in the algorithm register at https://algoritmes.example.nl/register. Contracts: https://www.tenderned.nl/aankondigingen. Buy at https://shop.example.com/.')`);
     // A pending suggestion that refuses robots, and one whose terms page names a licence.
     await recordSuggestion(ctx.db, { url: 'https://closed.example.de/', method: 'manual', category: 'regulator', datasets: ['enforcement'] });
-    await recordSuggestion(ctx.db, { url: 'https://portal.example.ie/', method: 'manual', category: 'government', datasets: ['procurement'] });
+    await recordSuggestion(ctx.db, { url: 'https://portal.example.ie/', method: 'manual', category: 'government', datasets: ['impact-assessments'] });
     const before = await sources(ctx);
     const log: string[] = [];
     const r = await runDiscovery(ctx.db, { fetcher: web(log) as any });
@@ -152,7 +152,7 @@ describe('one suggestion list', () => {
     expect(Object.keys(by).some((u) => u.includes('bus-stops'))).toBe(false);
     expect(r.pending).toBe(Object.keys(by).length);
     // Second run: nothing new, the probes are not due, the catalogue is not due.
-    const again = await runDiscovery(ctx.db, { fetcher: web() as any });
+    const again = await runDiscovery(ctx.db, { fetcher: web() as any }) as { created?: number; catalogues_not_due?: number };
     expect(again.created ?? 0).toBe(0);
     expect(again.catalogues_not_due).toBe(1);
     // A decision taken in the Hub's older screen is mirrored.
@@ -167,7 +167,7 @@ describe('one suggestion list', () => {
 
   it('only administrators decide: accept registers a switched-off source, reject needs a reason, merge fills empty fields only', async () => {
     const ctx = await seeded();
-    const a = (await recordSuggestion(ctx.db, { url: 'https://www.tenders.example.ie/', name: 'Sample tender portal', method: 'document_link', datasets: ['procurement'], country: 'IE' })) as any;
+    const a = (await recordSuggestion(ctx.db, { url: 'https://www.tenders.example.ie/', name: 'Sample tender portal', method: 'document_link', datasets: ['impact-assessments'], country: 'IE' })) as any;
     const f = (await recordSuggestion(ctx.db, { url: 'https://dpa.example.fr/rss.xml', kind: 'feed', method: 'rss_autodiscovery', languages: ['fr'] })) as any;
     const x = (await recordSuggestion(ctx.db, { url: 'https://spam.example.com/', method: 'manual' })) as any;
     const editor = await staffCaller(ctx, 'editor'), advisor = await staffCaller(ctx, 'advisor'), admin = await staffCaller(ctx, 'admin');
@@ -183,7 +183,7 @@ describe('one suggestion list', () => {
     expect(acc.status).toBe(200);
     const { source_id } = await acc.json() as any;
     const src = (await ctx.db.query<any>(`SELECT enabled, trusted, category, country, datasets, origin, notes FROM src_sources WHERE id = $1`, [source_id])).rows[0];
-    expect(src).toMatchObject({ enabled: false, trusted: true, category: 'procurement_portal', country: 'IE', datasets: ['procurement'], origin: 'registry' });
+    expect(src).toMatchObject({ enabled: false, trusted: true, category: 'procurement_portal', country: 'IE', datasets: ['impact-assessments'], origin: 'registry' });
     expect(src.notes).toMatch(new RegExp(`source suggestion #${a.id}`));
     expect((await admin('POST', `/sources/suggestions/${a.id}/accept`, {})).status).toBe(409);
     expect((await admin('POST', `/sources/suggestions/${x.id}/reject`, {})).status).toBe(400);

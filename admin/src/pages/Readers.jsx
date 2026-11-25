@@ -5,7 +5,7 @@ import { useLoad, PageHeader, Loading, Empty, Icon, fmtDate } from '../ui.jsx';
 const n = (x) => (x ?? 0).toLocaleString('en-GB');
 const DB = {
   intel: 'Law & Standards', algorithms: 'Algorithm Register', incidents: 'Incident Map', 'bias-registry': 'Bias Registry (published tables)', 'governance-implementation': 'Governance Implementation',
-  enforcement: 'Enforcement & Litigation', procurement: 'Procurement & Vendors', 'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy',
+  enforcement: 'Enforcement & Litigation', 'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy',
 };
 const FREQ = { daily: 'Daily', weekly: 'Once a week', off: 'Off' };
 const SAVED = { news: 'News articles', record: 'Records', institution: 'Institutions', research: 'Research', edition: 'Monthly editions' };

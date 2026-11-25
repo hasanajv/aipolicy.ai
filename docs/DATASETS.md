@@ -51,7 +51,8 @@ single report; individual reports are never published under any licence).
 | `law-and-standards` | 3 | in development | yes | `intel_records` published, not deleted, not merged; published institutions; version from the latest public monthly workbook (`intel_archives`) |
 | `algorithm-register` | 4 | in development | yes | `algo_systems` not hidden, not withdrawn; `algo_sources`; version = latest `algo_snapshots.id` |
 | `news`, `weekly` | — | in development | no (publications; admin only) | published articles; distributed editions |
-| `procurement`, `enforcement` | 6, 8 | in development | yes since migration 110 | published `obs_records` (records, countries) |
+| `enforcement` | 8 | in development | yes since migration 110 | published `obs_records` (records, countries) |
+| `procurement` | 6 | **retired** (migration 256); removed for good on 26 Nov 2026 (owner decision of 25 Nov 2026, `docs/architecture/DECISIONS.md`: code, tests and sources deleted; migration 273 drops its table) | no | — |
 | `impact-assessments` | 5 | in development | yes since migration 125 | published `obs_records` (records, countries) |
 | `evaluations` | 7 | in development | yes since migration 130 | published `obs_records` (records, countries) |
 | `standards-implementation` | 11 | in development (migration 135) | yes since migration 136 | published `obs_records` (records, countries) |
@@ -80,13 +81,12 @@ owner approves its pages). Licence CC BY 4.0 (owner decision of 18 Nov 2026) and
 counts are read live from `obs_records` (published only) for every observatory on the scaffold
 (`docs/OBSERVATORY-SCAFFOLD.md`). Setting the status back to `planned` makes every `/v1/enforcement` route answer 404.
 
-## AI Procurement & Vendor Database (18 Nov 2026, migration 075)
+## AI Procurement & Vendor Database (18 Nov 2026 – 26 Nov 2026)
 
-`procurement` (dataset 6) moved from `planned` to `in_development`, still `public = false` (not listed by `/v1/datasets`;
-pages unlisted until the owner approves their wording, `docs/PROCUREMENT.md` §7). Licence CC BY 4.0 for aipolicy's own
-work (notices and contracts keep their publishers' terms), citation template, `record_unit = 'procurement'`,
-`update_frequency = 'weekly'`, page `/procurement/`, methodology `/procurement/methodology/`, API `/v1/procurement`.
-Counts are read live from published `obs_records`. Rollback: status back to `planned` → every `/v1/procurement` route 404.
+Built on 18 Nov 2026 (migration 075), retired on 24 Nov 2026 without a published record (migration 256) and removed for good on 26 Nov 2026 (owner decision of 25 Nov 2026, `docs/architecture/DECISIONS.md`: code, tests and sources deleted; migration 273 drops its table).
+Its row in `ds_datasets` stays (`status = 'retired'`, `public = false`); `/procurement/*` on the website redirects to
+`/intelligence-hub/`. Where the dated sections below list `procurement` among the datasets, they describe the state at
+that date.
 
 ## AI Impact Assessment Registry (18 Nov 2026, migration 105)
 
@@ -254,7 +254,7 @@ keeping every value). `test/r-downloads.test.ts` checks that every dataset has a
 | Law & Standards — institutions and developments | `/v1/intel/dataset/download?format=csv&table=institutions-developments` | in the workbook | **new** `/v1/intel/institutions/export.json` | in `/v1/intel/export.r.zip` (`institutions.csv`) |
 | Algorithm Register | `/v1/algorithms/export.csv` | `/v1/algorithms/dataset` | **new** `/v1/algorithms/export.json` | `/v1/algorithms/export.r.zip` |
 | AI Incident Map | `/v1/incidents/export.csv` | `/v1/incidents/dataset` | **new** `/v1/incidents/export.json` | `/v1/incidents/export.r.zip` |
-| Enforcement, Procurement, Impact Assessments, Evaluations, Standards Implementation, Accountability | `<api>/export.csv` | `<api>/export.xlsx` | `<api>/export.json` | `<api>/export.r.zip` |
+| Enforcement, Impact Assessments, Evaluations, Standards Implementation, Accountability | `<api>/export.csv` | `<api>/export.xlsx` | `<api>/export.json` | `<api>/export.r.zip` |
 | Governance Implementation — codebook / confirmed observations | `/codebook.csv`, `/observations.csv` | `.xlsx` | `.json` | `/codebook.r.zip`, `/observations.r.zip` |
 | Bias Registry — published aggregate tables only | **new** `/v1/registry/aggregates.csv?table=counts\|monthly\|rights` | **new** `/v1/registry/aggregates.xlsx` | **new** `/v1/registry/aggregates.json` | **new** `/v1/registry/aggregates.r.zip` |
 
@@ -293,7 +293,7 @@ mobile menu, the app's More → Explore) is removed. Every publicly listed datas
 |---|---|
 | AI Bias — `/registry/` (app: AI Bias) | 1 Bias Registry, 2 AI Incident Map, 3 AI System Evaluation & Audit Observatory, 4 AI Accountability & Remedy Observatory |
 | Intelligence Hub — `/intelligence-hub/` (app: AI Hub), "Laws and enforcement" | 5 Global AI Law & Standards Database, 6 AI Enforcement & Litigation Tracker, 7 Standards Implementation Tracker |
-| Intelligence Hub, "Public-sector AI" | 8 Global Algorithm Register, 9 AI Impact Assessment Registry, 10 AI Procurement & Vendor Database, 11 AI Governance Implementation Observatory |
+| Intelligence Hub, "Public-sector AI" | 8 Global Algorithm Register, 9 AI Impact Assessment Registry, 11 AI Governance Implementation Observatory (10, the AI Procurement & Vendor Database, was removed) |
 
 Coverage by jurisdiction and Profiles and comparisons stay linked from the Hub entrance; the research assistant
 (`/research-assistant/`, in build) is linked by one line from both arm pages. Research and Advisory hold no databases.
@@ -318,7 +318,7 @@ record, status, licence and citation) are always shown; a field that applies onl
 within that subset. A dataset with **no** published record is not judged: no field is removed, its dictionary and codebook
 keep every field, and its pages and downloads show no column that no published record has. Full per-field figures and the
 reading of "filled" (honest coded answers such as "not stated" count; the "unknown" defaults of Law & Standards' framework
-flags and institution powers do not): `reports/SPARSE-FIELDS-2026-11-24.md`.
+flags and institution powers do not): `SPARSE-FIELDS-2026-11-24.md` (owner\'s report archive, outside this repository).
 
 - **Mechanism.** `api/src/modules/publishing/field-visibility.ts` (the rule; one aggregate query over the published records,
   cached per connection while the watched tables are unchanged) with one spec per published table:
@@ -349,7 +349,7 @@ flags and institution powers do not): `reports/SPARSE-FIELDS-2026-11-24.md`.
 ## Initial collections of the observatories published (24 Nov 2026, migrations 257–258)
 
 Owner decision of 24 Nov 2026 (`docs/architecture/DECISIONS.md`, "Publish the initial collections after checking"); what
-is public and what is held: `reports/PUBLICATION-2026-11-24.md`. Applied by `api/scripts/publish-initial-collections-2026-11-24.mts`
+is public and what is held: `PUBLICATION-2026-11-24.md` (owner\'s report archive, outside this repository). Applied by `api/scripts/publish-initial-collections-2026-11-24.mts`
 (code `api/src/jobs/initial-collections-2026-11.ts`) from the verdict files of the independent source check, copied to
 `api/data/snapshot-2026-11/verification/observatories-2026-11-24/` together with `candidates.json`, the candidates as they
 stood before the check, so a fresh database reproduces the published state (`importCandidateSnapshot`, then

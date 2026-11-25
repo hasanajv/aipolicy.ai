@@ -6,7 +6,7 @@
 //
 // Rules, in this order:
 //   1. Short addresses (owner decision D7, 24 Nov 2026), permanent: /ai-bias/, /ai-regulation/, /ai-incidents/ and
-//      /countries/<x>/. /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
+//      /countries/<x>/; and the addresses of removed pages (/procurement/*, /newsroom/, /intelligence-hub/sectors/). /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
 //   2. The address of the sitemap that @astrojs/sitemap wrote (/sitemap-0.xml) → /sitemap-index.xml.
 //   3. From the API's SEO manifest (GET /v1/seo/manifest, WP-2), when it can be read:
 //        * a record merged into another (merged_into) → the record that survives;
@@ -31,6 +31,10 @@ export const SHORT_ADDRESSES = [
   { from: '/ai-governance/', to: '/ai-governance/', onlyWhenIndexable: true },   // the DRAFT pillar itself: no rule until approved
   // The AI Procurement & Vendor Database was removed (owner, 24 Nov 2026; migration 256): its old addresses go to the Hub.
   { from: '/procurement/*', to: '/intelligence-hub/' },
+  // Old addresses whose pages were removed (26 Nov 2026): the first newsroom address and the old Sectors tab of the Hub.
+  // (/newsroom/story/?id=… keeps its own page: it asks the API for the article's new address, which a rule cannot do.)
+  { from: '/newsroom/', to: '/news/' },
+  { from: '/intelligence-hub/sectors/', to: '/intelligence-hub/profiles/sectors/' },
 ];
 
 const lines = ['# Written by scripts/seo-redirects.mjs at build time. Do not edit: change the script.'];

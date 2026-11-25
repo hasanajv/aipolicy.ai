@@ -151,7 +151,7 @@ describe('admin: reports', () => {
   it('opens a report, logs the access, needs a reason to decline, and messages reach the reporter', async () => {
     const ctx = await setup();
     await staff(ctx, 'an@x.org', 'analyst');
-    const { referenceId } = await (await ctx.call('POST', '/v1/reports', validReport())).json() as { referenceId: string };
+    const { referenceId } = await (await ctx.call('POST', '/v2/reports', validReport())).json() as { referenceId: string };
     await ctx.call('POST', '/v1/reports/messages', { claimCode: referenceId, body: 'Here is more detail.' });
     const { call } = await signIn(ctx, 'an@x.org');
 
@@ -196,7 +196,7 @@ describe('admin: reports', () => {
   it('research export from the panel contains no narrative and is logged with the person', async () => {
     const ctx = await setup();
     await staff(ctx, 'an@x.org', 'analyst');
-    for (let i = 0; i < 3; i++) await ctx.call('POST', '/v1/reports', validReport());
+    for (let i = 0; i < 3; i++) await ctx.call('POST', '/v2/reports', validReport());
     const { call } = await signIn(ctx, 'an@x.org');
     expect((await call('POST', '/research/export', { scope: 'internal', k: 5, purpose: 'short' })).status).toBe(400);
     const res = await call('POST', '/research/export', { scope: 'internal', k: 3, purpose: 'Quarterly descriptive statistics' });

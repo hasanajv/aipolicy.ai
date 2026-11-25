@@ -39,21 +39,16 @@ async function alertItems(db: Db, cfg: Config, countries: string[], topics: stri
       WHERE r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL AND r.published_at > $3 AND r.published_at <= $4
         AND (r.country = ANY($1::text[]) OR r.themes && $2::text[])
       ORDER BY r.published_at DESC LIMIT $5`, args)).rows;
-  // A development links to its record when that record is public, otherwise to the country's page.
-  const developments = (await db.query<{ headline: string; record_id: string | null; slug: string | null }>(
-    `SELECT d.headline, r.id AS record_id, c.slug FROM intel_developments d
-       LEFT JOIN intel_records r ON r.id = d.record_id AND r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL
-       LEFT JOIN countries c ON c.code = d.country
-      WHERE d.state = 'published' AND d.published_at > $3 AND d.published_at <= $4
+  // A development is public only with its published record (intel_public_developments), and links to it.
+  const developments = (await db.query<{ headline: string; record_id: string }>(
+    `SELECT d.headline, d.record_id FROM intel_public_developments d JOIN intel_records r ON r.id = d.record_id
+      WHERE d.published_at > $3 AND d.published_at <= $4
         AND (d.country = ANY($1::text[]) OR r.themes && $2::text[])
       ORDER BY d.published_at DESC LIMIT $5`, args)).rows;
   return {
     news: news.map((n): Item => ({ title: n.headline, url: `${base}/news/${n.slug}/` })),
     records: records.map((r): Item => ({ title: r.title, url: `${base}/intelligence-hub/record/?id=${r.id}` })),
-    developments: developments.map((d): Item => ({
-      title: d.headline,
-      url: d.record_id ? `${base}/intelligence-hub/record/?id=${d.record_id}` : d.slug ? `${base}/intelligence-hub/countries/${d.slug}/` : `${base}/intelligence-hub/developments/`,
-    })),
+    developments: developments.map((d): Item => ({ title: d.headline, url: `${base}/intelligence-hub/record/?id=${d.record_id}` })),
   };
 }
 
