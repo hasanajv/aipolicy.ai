@@ -22,15 +22,20 @@ const PUB = {
   monthly: { name: 'aipolicy Monthly', mast: 'aipolicy MONTHLY', tagline: 'Your Monthly Briefing on Global Artificial Intelligence', glance: 'This month at a glance', watch: 'What to watch next month', watchKicker: 'Next month' },
 };
 const NEWS_TITLE = 'In the news this month';
+/** Who an automatically sent edition is approved by (weekly/auto-send.ts; owner decision of 25 Nov 2026). */
+export const AUTO_APPROVER = 'Automatic send (owner decision of 25 Nov 2026)';
 const DISCLOSURE = {
+  // An edition sent automatically (no person approved this version): drafted from templates, checked, sent after a review
+  // period in which an editor could change or stop it. Proposed wording, for the owner's approval (docs/AIPOLICY-MONTHLY.md §0.5).
+  auto: (n: string) => `${n} is drafted automatically from fixed templates and the published records and articles it lists, without AI-written text; it is checked automatically and sent automatically after a review period in which an editor can change or stop it. It involves no original interviews.`,
   ai: (n: string) => `${n} is an AI-assisted editorial briefing: it is written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews.`,
   template: (n: string) => `${n} is drafted automatically from fixed templates and the published records and articles it lists, without AI-written text; it is checked automatically, and read and approved by an editor before it is sent. It involves no original interviews.`,
 };
 /** The web edition's footer of the Weekly archive, verbatim as published. */
 const WEEKLY_WEB_FOOT = 'aipolicy Weekly is an AI-assisted editorial briefing: written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews.';
-const disclosure = (c: Edition, ctx: RenderCtx) => (c.drafting === 'template' ? DISCLOSURE.template : DISCLOSURE.ai)(PUB[ctx.cadence].name);
+const disclosure = (c: Edition, ctx: RenderCtx) => (c.drafting === 'template' ? (ctx.auto ? DISCLOSURE.auto : DISCLOSURE.template) : DISCLOSURE.ai)(PUB[ctx.cadence].name);
 
-interface RenderCtx { cadence: 'weekly' | 'monthly'; number: number | null; provisional: boolean; periodStart: string; periodEnd: string; publishedOn: string; site: string; unsubscribe: string | null; preferences: string | null; webUrl: string | null; pdfUrl: string | null;
+interface RenderCtx { cadence: 'weekly' | 'monthly'; auto?: boolean; number: number | null; provisional: boolean; periodStart: string; periodEnd: string; publishedOn: string; site: string; unsubscribe: string | null; preferences: string | null; webUrl: string | null; pdfUrl: string | null;
   sources: Map<string, { title: string; url: string | null; internal_url: string | null; module: string }> }
 
 export async function renderContext(db: Db, editionId: string, site: string, links: { unsubscribe?: string | null; preferences?: string | null } = {}, api?: string): Promise<RenderCtx> {
@@ -38,7 +43,7 @@ export async function renderContext(db: Db, editionId: string, site: string, lin
   const next = ((await db.query<{ n: number | null }>(`SELECT max(number) AS n FROM newsletter_editions`)).rows[0]?.n ?? 0) + 1;
   const cands = (await db.query<any>(`SELECT cite, title, url, internal_url, module FROM newsletter_candidates WHERE edition_id = $1 AND eligible`, [editionId])).rows;
   const day = (ed.distributed_at ?? ed.scheduled_for ?? new Date()) as Date;
-  return { cadence: ed.cadence === 'weekly' ? 'weekly' : 'monthly', number: ed.number ?? next, provisional: !ed.number, periodStart: String(ed.period_start instanceof Date ? ed.period_start.toISOString() : ed.period_start).slice(0, 10), periodEnd: String(ed.period_end instanceof Date ? ed.period_end.toISOString() : ed.period_end).slice(0, 10),
+  return { cadence: ed.cadence === 'weekly' ? 'weekly' : 'monthly', auto: ed.approved_by === AUTO_APPROVER, number: ed.number ?? next, provisional: !ed.number, periodStart: String(ed.period_start instanceof Date ? ed.period_start.toISOString() : ed.period_start).slice(0, 10), periodEnd: String(ed.period_end instanceof Date ? ed.period_end.toISOString() : ed.period_end).slice(0, 10),
     publishedOn: new Date(day).toISOString().slice(0, 10), site, unsubscribe: links.unsubscribe ?? null, preferences: links.preferences ?? null,
     webUrl: ed.number ? `${site}/newsletter/edition/?n=${ed.number}` : null, pdfUrl: ed.number && api ? `${api}/v1/newsletter/editions/${ed.number}.pdf` : null,
     sources: new Map(cands.map((x) => [x.cite, x])) };

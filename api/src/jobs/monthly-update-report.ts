@@ -57,7 +57,7 @@ interface DatasetReport {
 }
 export interface RunReport {
   run_id: number; status: 'completed' | 'partial' | 'failed' | 'cancelled'; generated_at: string; requested_by: string; started_at: string | null; finished_at: string | null;
-  published_by_this_run: 0; ai: { paused: boolean; waiting: { key: string; label: string; note: string }[] };
+  published_by_this_run: 0; scope: string[] | null; ai: { paused: boolean; waiting: { key: string; label: string; note: string }[] };
   totals: { sources_tried: number; sources_succeeded: number; sources_failed: number; new_candidates: number; proposed_changes: number; duplicates: number; awaiting_review: number; errors: number };
   datasets: DatasetReport[];
   platform: { steps: { key: string; label: string; status: string; summary: string }[]; source_suggestions: number; errors: string[] };
@@ -68,7 +68,7 @@ export interface RunReport {
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
 
 export async function buildReport(db: Db, runId: number): Promise<RunReport> {
-  const run = (await db.query<any>(`SELECT id::int AS id, status, requested_by, requested_at, started_at, finished_at, ai_paused, baseline FROM mu_runs WHERE id = $1`, [runId])).rows[0];
+  const run = (await db.query<any>(`SELECT id::int AS id, status, requested_by, requested_at, started_at, finished_at, ai_paused, baseline, options FROM mu_runs WHERE id = $1`, [runId])).rows[0];
   if (!run) throw new Error('monthly update run not found');
   const since = run.started_at ?? run.requested_at;
   const steps = (await db.query<any>(`SELECT seq, key, phase, phase_label, dataset, label, kind, status, result, started_at, finished_at, error FROM mu_steps WHERE run_id = $1 ORDER BY seq`, [runId])).rows;
@@ -91,7 +91,9 @@ export async function buildReport(db: Db, runId: number): Promise<RunReport> {
   const register = steps.find((s) => s.key === 'register-compare')?.result as StepResult | undefined;
 
   const shortStep = (s: any) => ({ key: s.key, label: s.label, status: s.status, summary: (s.result as StepResult)?.summary ?? '' });
-  const datasets: DatasetReport[] = MU_DATASETS.map((d) => {
+  // An update started for some databases only (migration 264) reports on those databases.
+  const scope: string[] | null = Array.isArray(run.options?.datasets) ? run.options.datasets : null;
+  const datasets: DatasetReport[] = MU_DATASETS.filter((d) => !scope || scope.includes(d.id)).map((d) => {
     const own = steps.filter((s) => s.dataset === d.id && s.kind !== 'ai');
     const rows: SourceRow[] = own.flatMap((s) => (s.result as StepResult)?.sources ?? []);
     const tally = own.reduce((t, s) => { const x = (s.result as StepResult)?.tally; if (x) { t.tried += x.tried; t.ok += x.ok; t.failed += x.failed; t.pending += x.pending; } return t; }, { tried: 0, ok: 0, failed: 0, pending: 0 });
@@ -133,7 +135,8 @@ export async function buildReport(db: Db, runId: number): Promise<RunReport> {
   const label = { completed: 'finished', partial: 'finished with problems', failed: 'failed', cancelled: 'was cancelled' }[status];
   const text = [
     `Monthly update #${runId}, started by ${run.requested_by}, ${label}.`,
-    `${plural(totals.sources_tried, 'source')} tried across the eleven datasets: ${totals.sources_succeeded} read, ${totals.sources_failed} failed. ${plural(totals.new_candidates, 'new candidate')} and ${plural(totals.proposed_changes, 'proposed change')} were found; ${plural(totals.duplicates, 'possible duplicate')} were proposed. ${plural(totals.awaiting_review, 'item')} now wait for review.`,
+    scope ? `This update was started for ${datasets.map((d) => d.name).join(', ')} only; the other databases were not read.` : '',
+    `${plural(totals.sources_tried, 'source')} tried ${scope ? 'in this update' : 'across the eleven datasets'}: ${totals.sources_succeeded} read, ${totals.sources_failed} failed. ${plural(totals.new_candidates, 'new candidate')} and ${plural(totals.proposed_changes, 'proposed change')} were found; ${plural(totals.duplicates, 'possible duplicate')} were proposed. ${plural(totals.awaiting_review, 'item')} now wait for review.`,
     'Nothing was published by this update. Every new or changed item waits in its review queue for a person; the Algorithm Register was compared, not refreshed.',
     aiWaiting.length ? (run.ai_paused ? `AI is paused, so ${plural(aiWaiting.length, 'AI step')} did not run (waiting for the AI switch): ${aiWaiting.map((a) => a.label).join('; ')}.` : `AI steps are never run by a monthly update: ${aiWaiting.map((a) => a.label).join('; ')}.`) : '',
     ...datasets.map((d) => `${d.name}: ${d.summary}`),
@@ -142,7 +145,7 @@ export async function buildReport(db: Db, runId: number): Promise<RunReport> {
   ].filter(Boolean);
   return {
     run_id: runId, status, generated_at: new Date().toISOString(), requested_by: run.requested_by, started_at: iso(run.started_at), finished_at: iso(run.finished_at),
-    published_by_this_run: 0, ai: { paused: !!run.ai_paused, waiting: aiWaiting }, totals, datasets,
+    published_by_this_run: 0, scope, ai: { paused: !!run.ai_paused, waiting: aiWaiting }, totals, datasets,
     platform: { steps: platformSteps.map(shortStep), source_suggestions: srcSuggestions, errors: platformErrors },
     steps: steps.map((s) => ({ seq: s.seq, key: s.key, phase: s.phase, phase_label: s.phase_label, dataset: s.dataset, label: s.label, status: s.status, summary: (s.result as StepResult)?.summary ?? '', started_at: iso(s.started_at), finished_at: iso(s.finished_at), error: s.error })),
     text,

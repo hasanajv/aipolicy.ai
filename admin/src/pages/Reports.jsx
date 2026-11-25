@@ -21,22 +21,30 @@ export const VERIFICATION = {
 export const Priority = ({ n }) => <span class={`prio prio--${n >= 7 ? 'high' : n >= 4 ? 'mid' : 'low'}`} title={`Priority ${n} of 10`} aria-label={`Priority ${n} of 10`}>{n}</span>;
 export const Verification = ({ v }) => <span class={`pill pill--${VERIFICATION[v]?.tone ?? 'off'}`}>{VERIFICATION[v]?.label ?? v}</span>;
 
+/** The Bias Registry's own sections (25 Nov 2026) show the queue limited to one stage: in review, approved, declined. */
+export const STAGE_VIEWS = {
+  review: { id: 'review', label: 'In review', title: 'In review', help: 'Reports someone is working on: screening, triage, review and verification. Open a case to move it on.' },
+  approved: { id: 'approved', label: 'Approved for public statistics', title: 'Approved for the public statistics', help: 'Reports approved for the published aggregate statistics. Individual reports are never published: only counts, with small groups withheld.' },
+  declined: { id: 'declined', label: 'Rejected / closed', title: 'Rejected or closed', help: 'Reports held, combined with another report, or declined, each with the reason recorded in the case. Open a case to reopen it.' },
+};
 const readQuery = () => Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || ''));
 const FIELDS = ['view', 'sector', 'country', 'basis', 'flag', 'verification', 'severity', 'sort'];
 
-export default function Reports() {
+/** `base`: the address the queue lives at (the old #/reports, or a Bias Registry section); `stage`: one fixed stage. */
+export default function Reports({ base = '#/reports', stage = null, title = 'Case queue' }) {
   const init = readQuery();
-  const [f, setF] = useState({ ...Object.fromEntries(FIELDS.map((k) => [k, init[k] || ''])), view: init.view || 'open', page: Number(init.page) || 1 });
+  const fixed = stage ? STAGE_VIEWS[stage] : null;
+  const [f, setF] = useState({ ...Object.fromEntries(FIELDS.map((k) => [k, init[k] || ''])), view: fixed?.id ?? (init.view || 'open'), page: Number(init.page) || 1 });
   const [q, setQ] = useState(init.q || '');
   const dq = useDebounced(q);
   const set = (patch) => setF((x) => ({ ...x, page: 1, ...patch }));
   const qs = new URLSearchParams(Object.entries({ ...f, q: dq }).filter(([k, v]) => v !== '' && v != null && !(k === 'page' && v === 1))).toString();
-  useEffect(() => { history.replaceState(null, '', '#/reports' + (qs ? '?' + qs : '')); }, [qs]);
+  useEffect(() => { history.replaceState(null, '', base + (qs ? '?' + qs : '')); }, [qs]);
   // Follow links to another view or filter while the queue is already open (menu, overview, dashboard).
   useEffect(() => {
     const on = () => {
       const n = readQuery();
-      setF({ ...Object.fromEntries(FIELDS.map((k) => [k, n[k] || ''])), view: n.view || 'open', page: Number(n.page) || 1 });
+      setF({ ...Object.fromEntries(FIELDS.map((k) => [k, n[k] || ''])), view: fixed?.id ?? (n.view || 'open'), page: Number(n.page) || 1 });
       setQ(n.q || '');
     };
     addEventListener('hashchange', on);
@@ -55,20 +63,20 @@ export default function Reports() {
     saveBlob(r); toast('Excel downloaded: every coded answer, handling and history (no reporter’s words, names or links)');
   };
   const filtersOn = f.sector || f.country || f.basis || f.flag || f.verification || f.severity || dq;
-  const view = QUEUE_VIEWS.find((v) => v.id === f.view) ?? QUEUE_VIEWS[6];
+  const view = fixed ?? QUEUE_VIEWS.find((v) => v.id === f.view) ?? QUEUE_VIEWS[6];
   return (
     <div>
-      <PageHeader title="Case queue" sub="Every report sent through the website or the app, most urgent first. The priority comes from the reporter’s coded answers (severity, ongoing harm, safety or legal trouble, evidence); it orders the queue and never decides a case."
+      <PageHeader title={fixed ? `${fixed.title}${counts?.[fixed.id] != null ? ` (${counts[fixed.id]})` : ''}` : title} sub={fixed ? fixed.help : 'Every report sent through the website or the app, most urgent first. The priority comes from the reporter’s coded answers (severity, ongoing harm, safety or legal trouble, evidence); it orders the queue and never decides a case.'}
         actions={<Button variant="primary" loading={xl} onClick={excel}><Icon name="download" size={16} />Download Excel</Button>} />
 
-      <div class="qviews" role="group" aria-label="Queue">
+      {!fixed && <div class="qviews" role="group" aria-label="Queue">
         {QUEUE_VIEWS.map((v) => (
           <button type="button" class="qview" aria-pressed={f.view === v.id} title={v.help} onClick={() => set({ view: v.id })}>
             <span>{v.label}</span><b>{counts?.[v.id] ?? '·'}</b>
           </button>
         ))}
-      </div>
-      <p class="muted" style="font-size:13px; margin:0 0 12px">{view.help}</p>
+      </div>}
+      {!fixed && <p class="muted" style="font-size:13px; margin:0 0 12px">{view.help}</p>}
 
       <div class="toolbar">
         <Search value={q} onInput={(v) => { setQ(v); set({}); }} placeholder="Reference, e.g. AIP-7KQ2" label="Find by reference" />

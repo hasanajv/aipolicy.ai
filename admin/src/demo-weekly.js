@@ -55,7 +55,7 @@ function edition(o) {
   const id = uid();
   const c = content(o.headline);
   const versions = [{ version: 1, source: 'ai', editor: 'schedule', note: 'Generated', words: 640, content: c, content_hash: hash(c), checks: checksFor(o.ok ?? true), gen: { model: 'gpt-5-mini (sample)', input: 9400, output: 3100, cost: 0.0086, ms: 41000 }, at: ago(o.h ?? 2) }];
-  return { id, number: o.number ?? null, status: o.status, cadence: o.cadence ?? 'weekly', mu_run_id: null, period_start: day(o.d + 6), period_end: day(o.d), language: 'en', target_pages: 4, categories: ['policy', 'research', 'society', 'watch'], editorial_note: null,
+  return { id, number: o.number ?? null, status: o.status, cadence: o.cadence ?? 'monthly', mu_run_id: o.run ?? null, period_start: day(o.d + 6), period_end: day(o.d), language: 'en', target_pages: 4, categories: ['policy', 'research', 'society', 'watch'], editorial_note: null,
     excluded_refs: [], forced_refs: [], current_version: 1, selection: selection(), checks: versions[0].checks, block_reason: o.ok === false ? 'Sample: Legal status matches the Intelligence Hub: "bill adopted" (H2 is under_review)' : null,
     approved_version: o.approved ? 1 : null, approved_hash: o.approved ? versions[0].content_hash : null, approved_by: o.approved ? 'Valon Hasanaj' : null, approved_at: o.approved ? ago(o.h ?? 2) : null,
     scheduled_for: o.scheduled ?? null, segment: 'all', distributed_at: o.distributed ? ago(o.h ?? 2) : null, recipients: o.distributed ? 41 : 0, failures: 0, pages: o.pages ?? 2, has_pdf: true,
@@ -63,11 +63,17 @@ function edition(o) {
     versions, candidates: candidates(), tests: [], deliveries: { sent: o.distributed ? 41 : 0, failed: 0 } };
 }
 const editions = [
-  edition({ headline: 'Sample: Brussels consults as implementation begins', status: 'awaiting_approval', d: 1, h: 3 }),
-  edition({ headline: 'Sample: Strategies move from paper to budgets', status: 'distributed', number: 2, approved: true, distributed: true, d: 8, h: 7 * 24 }),
-  edition({ headline: 'Sample: A first look at the week in AI governance', status: 'distributed', number: 1, approved: true, distributed: true, d: 15, h: 14 * 24 }),
+  edition({ headline: 'Sample: What was published, November 2026', status: 'awaiting_approval', d: 1, h: 3, run: 2 }),
+  edition({ headline: 'Sample: What was published, October 2026', status: 'distributed', number: 2, approved: true, distributed: true, d: 30, h: 30 * 24 }),
+  edition({ headline: 'Sample: An earlier-format edition', status: 'distributed', number: 1, approved: true, distributed: true, d: 45, h: 45 * 24, cadence: 'weekly' }),
 ];
-let settings = { weights: { global: 20, policy: 20, research: 15, society: 15, novelty: 10, international: 10, evidence: 10 }, schedule: { cadence: 'monthly', afterMonthlyUpdate: true, monthDay: null, prepareAt: '05:00', sendAt: '08:00', targetPages: 4, language: 'en', notify: true },
+// The automatic send of the current draft (owner decision of 25 Nov 2026): a sample countdown (demo; nothing is ever sent).
+const autoSends = { [editions[0].id]: { edition_id: editions[0].id, run_id: 2, state: 'waiting', drafted_at: new Date(Date.now() - 3 * 3600e3).toISOString(), note: null, changed_by: null, changed_at: null, sent_at: null, outcome: {}, edition_status: 'awaiting_approval', version: 1 } };
+const autoState = (id) => { const a = autoSends[id]; if (!a) return null; const sc = settings.schedule; const start = new Date(new Date(a.drafted_at).getTime() + (sc.reviewHours ?? 48) * 3600e3);
+  const [h, m] = (sc.sendAt || '08:00').split(':').map(Number); const d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate(), h, m)); if (d < start) d.setUTCDate(d.getUTCDate() + 1);
+  if (sc.sendDay) for (let i = 0; i < 62 && d.getUTCDate() !== sc.sendDay; i++) d.setUTCDate(d.getUTCDate() + 1);
+  return { ...a, review_until: start.toISOString(), due_at: d.toISOString(), auto_send_on: sc.autoSend !== false }; };
+let settings = { weights: { global: 20, policy: 20, research: 15, society: 15, novelty: 10, international: 10, evidence: 10 }, schedule: { cadence: 'monthly', afterMonthlyUpdate: true, monthDay: null, prepareAt: '05:00', sendAt: '08:00', targetPages: 4, language: 'en', notify: true, autoSend: true, reviewHours: 48, sendDay: null },
   models: { select: 'gpt-5-mini', write: 'gpt-5-mini', complex: null, maxCalls: 6, maxOutputTokens: 14000, fallback: false }, budget: { perEditionUsd: 2, monthlyUsd: 10 } };
 const prompts = { 'weekly-editor': { text: EDITOR, versions: [] }, 'weekly-selector': { text: SELECTOR, versions: [] } };
 export const outputs = [
@@ -94,6 +100,21 @@ export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, sub
       latest: { id: e.id, title: c.headline, status: e.status, week_start: e.period_start, week_end: e.period_end, send_after: e.scheduled_for, sent_at: e.distributed_at, recipients: e.recipients } });
   }
   const part = seg[1];
+  if (part === 'automation' && method === 'GET') {
+    const next = Object.keys(autoSends).map(autoState).find((a) => ['waiting', 'paused', 'held'].includes(a.state)) ?? null;
+    return ok({ settings: { autoSend: settings.schedule.autoSend, reviewHours: settings.schedule.reviewHours, sendDay: settings.schedule.sendDay, sendAt: settings.schedule.sendAt, afterMonthlyUpdate: true }, next, waiting_for_approvals: [],
+      mail_configured: false, can_change: admin, recent: Object.values(autoSends).map((a) => ({ edition_id: a.edition_id, state: a.state, note: a.note, drafted_at: a.drafted_at, sent_at: a.sent_at })),
+      rules: ['Sample (demo): the countdown shows when the draft would be sent by itself. Nothing is ever sent from the demo.'] });
+  }
+  if (part === 'editions' && seg[3] === 'auto-send' && method === 'POST') {
+    const a = autoSends[seg[2]];
+    if (!a) return bad(404, 'not_found', { message: 'This edition is not sent automatically.' });
+    const to = { pause: ['waiting', 'paused'], resume: [['paused', 'held'], 'waiting'], cancel: [['waiting', 'paused', 'held'], 'cancelled'] }[seg[4]];
+    const from = seg[4] === 'pause' ? ['waiting'] : to?.[0];
+    if (!to || !from.includes(a.state)) return bad(409, 'wrong_state', { message: `The automatic send is ${a.state}.` });
+    Object.assign(a, { state: seg[4] === 'pause' ? 'paused' : to[1], note: body?.note ?? null, changed_by: me.name, changed_at: new Date().toISOString() });
+    log(`${seg[4]}d the automatic send of aipolicy Monthly (demo)`); return ok({ ok: true, auto_send: autoState(a.edition_id) });
+  }
   if (part === 'overview') {
     const cur = editions.find((e) => !['distributed', 'archived'].includes(e.status));
     const last = editions.find((e) => e.status === 'distributed'), next = editions.find((e) => e.status === 'scheduled');
@@ -101,7 +122,7 @@ export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, sub
     return ok({ subscribers: { total: subscribers.length, active: confirmed.length, pending: subscribers.length - confirmed.length, new_30d: 9, test_group: subscribers.filter((s) => (s.segments ?? []).includes('test')).length, unsubscribed: 2, bounced: 1, complained: 0, suppressed: 3 },
       publication: 'aipolicy Monthly', cadence: 'monthly', autoDrafts: [], last: last ? out(last) : null, next: next ? out(next) : null, schedule: settings.schedule,
       current: cur ? { ...out(cur), candidates: { total: 8, eligible: 5, excluded: 3, included: 3, pending_records: cur.candidates.filter((x) => x.classification === 'public_with_approval' && !x.approved_by).length } } : null,
-      history: editions.map(out) });
+      history: editions.map(out), autoSend: Object.keys(autoSends).map(autoState).find((a) => ['waiting', 'paused', 'held'].includes(a.state)) ?? null });
   }
   if (part === 'editions' && !seg[2]) {
     if (method === 'POST') { const e = edition({ headline: 'Sample: new edition (not written yet)', status: 'draft', d: 0, h: 0 }); e.versions = []; e.current_version = 0; e.selection = null; e.candidates = []; e.checks = null; e.has_pdf = false; e.pages = null; editions.unshift(e); log('created a newsletter edition (demo)'); return ok({ id: e.id }, 201); }
@@ -113,7 +134,8 @@ export function weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, sub
     const v = e.versions.find((x) => x.version === e.current_version);
     const act = seg[3];
     if (!act && method === 'GET') return ok({ edition: out(e), content: v?.content ?? null, version: v ? { version: v.version, source: v.source, words: v.words, checks: v.checks, gen: v.gen, hash: v.content_hash } : null,
-      approvalHolds: !!(e.approved_version && e.approved_version === e.current_version && ['approved', 'scheduled', 'sending', 'distributed'].includes(e.status)),
+      approvalHolds: !!(e.approved_version && e.approved_version === e.current_version && ['approved', 'scheduled', 'sending', 'distributed'].includes(e.status)), autoSend: autoState(e.id),
+      monthlyUpdate: e.mu_run_id ? { id: e.mu_run_id, status: 'partial', requested_by: 'Valon Hasanaj', finished_at: new Date(Date.now() - 5 * 3600e3).toISOString(), link: `#/monthly-update/${e.mu_run_id}` } : null,
       versions: [...e.versions].reverse().map(({ content: _c, checks, ...x }) => ({ ...x, ok: checks.ok })), candidates: e.candidates,
       costs: { runs: v ? [{ task: 'weekly.select', model: 'gpt-5-mini (sample)', input_tokens: 2100, output_tokens: 900, cost_usd: 0.0012, ms: 8000, ok: true, at: e.created_at }, { task: 'weekly.write', model: v.gen.model, input_tokens: v.gen.input, output_tokens: v.gen.output, cost_usd: v.gen.cost, ms: v.gen.ms, ok: true, at: v.at }] : [], totalUsd: v ? 0.0098 : null },
       deliveries: e.deliveries, tests: e.tests, staff: admin ? [{ id: 'staff-1', name: 'Valon Hasanaj', role: 'admin' }, { id: 'staff-2', name: 'Demo editor', role: 'editor' }] : [], sections: ['policy', 'research', 'society', 'watch'] });

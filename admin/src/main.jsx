@@ -25,6 +25,9 @@ import Research from './pages/Research.jsx';
 import ResearchOutputs from './pages/lab/ResearchOutputs.jsx';
 import ResearchDrafts from './pages/lab/ResearchDrafts.jsx';
 import DatabaseWorkspace from './pages/core/DatabaseWorkspace.jsx';
+import Platform from './pages/core/Platform.jsx';
+import AppReleases from './pages/core/AppReleases.jsx';
+import { OLD_TABS } from './databases.js';
 import Team from './pages/Team.jsx';
 import Config from './pages/Config.jsx';
 import Activity from './pages/Activity.jsx';
@@ -85,7 +88,19 @@ function useRoute() {
 }
 
 // The menu: grouped like the public site (sections.jsx NAV). Each person sees the sections their role covers.
-const HOME = { key: 'home', href: '#/', icon: 'home', label: 'Home', about: 'Needs you now: everything waiting for a person, most urgent first.' };
+const HOME = { key: 'home', href: '#/', icon: 'home', label: 'Today', about: 'Today: what needs you, what changed and what is scheduled next.' };
+
+/** The search box at the top of every page: one search over every database you may open (#/search). */
+function GlobalSearch() {
+  const [q, setQ] = useState('');
+  const go = (e) => { e.preventDefault(); const v = q.trim(); location.hash = v ? `#/search?q=${encodeURIComponent(v)}` : '#/search'; setQ(''); };
+  return <form class="gsearch" role="search" onSubmit={go}>
+    <label class="sr" for="gsearch-q">Search the whole admin</label>
+    <Icon name="search" size={16} />
+    <input id="gsearch-q" class="input" type="search" placeholder="Search records, cases, sources, people…" value={q} onInput={(e) => setQ(e.currentTarget.value)} autocomplete="off" />
+    <button type="submit" class="btn btn--secondary btn--sm">Search</button>
+  </form>;
+}
 
 /** If one page fails, show a calm message for that page; the menu and the rest of the panel keep working. */
 class PageGuard extends Component {
@@ -124,7 +139,7 @@ function Shell({ me, onSignOut, children, route }) {
     const t = setTimeout(() => {
       const h = document.querySelector('#main h1')?.textContent?.trim();
       const sec = SECTIONS[sectionOf(route)]?.label;
-      document.title = `${route === '/' ? 'Home' : h || sec || 'aipolicy'} · aipolicy admin`;
+      document.title = `${route === '/' ? 'Today' : h || sec || 'aipolicy'} · aipolicy admin`;
       if (!first.current) document.getElementById('main')?.focus({ preventScroll: true });
       first.current = false;
     }, 350);
@@ -138,6 +153,7 @@ function Shell({ me, onSignOut, children, route }) {
           <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Icon name="menu" size={22} /></button>
           <strong>aipolicy admin</strong>
         </div>
+        <a class="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to the page</a>
       </header>
       <div class="shell">
         <aside class={`side${open ? ' is-open' : ''}`} aria-label="Main menu" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
@@ -160,7 +176,7 @@ function Shell({ me, onSignOut, children, route }) {
             <button type="button" onClick={onSignOut} aria-label="Sign out" title="Sign out"><Icon name="out" size={19} /></button>
           </div>
         </aside>
-        <main class="main" id="main" tabindex="-1">{children}</main>
+        <main class="main" id="main" tabindex="-1"><GlobalSearch />{children}</main>
       </div>
     </>
   );
@@ -335,7 +351,10 @@ function App() {
   else if (top === 'coverage') page = can('coverage') ? <Coverage /> : <NotAllowed />;
   else if (top === 'workspaces' && id) { location.replace(`#/db/${id}`); page = null; }   // older links: the M6.3 overview is now each database's workspace
   else if (top === 'workspaces') page = can('datasets') ? <Workspaces key="list" id={null} /> : <NotAllowed />;   // M6.3 the list of databases
-  else if (top === 'db') { const tab = route.split('/')[3] ?? 'overview'; page = <DatabaseWorkspace key={`${id}/${tab}`} id={id} tab={tab} me={me} />; }   // the workspace of one database (25 Nov 2026)
+  else if (top === 'db' && OLD_TABS[route.split('/')[3]]) { location.replace(`#/db/${id}/${OLD_TABS[route.split('/')[3]]}`); page = null; }   // older tab addresses (25 Nov 2026)
+  else if (top === 'db') { const tab = route.split('/')[3] ?? 'overview'; page = <DatabaseWorkspace key={`${id}/${tab}`} id={id} tab={tab} me={me} />; }   // one database: Overview · Approvals · Updates · …
+  else if (top === 'platform') page = <Platform me={me} />;   // every public feature and its admin page (25 Nov 2026)
+  else if (top === 'app') page = can('config') ? <AppReleases me={me} /> : <NotAllowed />;   // the downloadable aipolicy app (25 Nov 2026)   // the workspace of one database (25 Nov 2026)
   else if (top === 'source-health') page = can('sources') ? <SourceHealth /> : <NotAllowed />;   // M6.4
   else if (top === 'search') page = <SearchPage />;   // M6.5 (every role; parts filtered by the API)
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
@@ -345,7 +364,7 @@ function App() {
   else if (top === 'config') page = can('config') ? <Config me={me} /> : <NotAllowed />;
   else if (top === 'api-access') page = can('config') ? <ApiAccess me={me} /> : <NotAllowed />;   // M8.4
   else if (top === 'ai-tasks') page = can('automation') ? <AiTasks /> : <NotAllowed />;   // M4.7
-  else if (top === 'research-assistant') page = can('automation') ? <ResearchAssistant /> : <NotAllowed />;   // Ask aipolicy (in build)
+  else if (top === 'research-assistant') page = can('automation') ? <ResearchAssistant /> : <NotAllowed />;   // Research → Research Assistant (Ask aipolicy, in build)
   else if (top === 'search-synonyms') page = can('datasets') ? <SearchSynonyms /> : <NotAllowed />;   // M5.7
   else if (top === 'system-health') page = can('health') ? <Health /> : <NotAllowed />;
   else if (top === 'activity') page = can('activity') ? <Activity me={me} /> : <NotAllowed />;

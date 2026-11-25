@@ -24,6 +24,19 @@ import { selectForEdition } from './select.js';
 import { saveVersion, type Edition } from './generate.js';
 import { createEdition, monthlyPeriod, prepare, renderPdfFor } from './editions.js';
 import { weeklySettings } from './settings.js';
+import { approvalsOf } from '../jobs/monthly-update-approve.js';
+
+/** Whether the owner has decided every database of a run that brought something in (migration 258/264). */
+export async function approvalsDone(db: Db, runId: number) {
+  return (await approvalsOf(db, runId)).every((a) => a.waiting === 0 || !!a.decision);
+}
+/** Finished all-database runs of the last 35 days whose approvals are still open (the draft waits for them). */
+export async function runsWaitingForApprovals(db: Db) {
+  const runs = (await db.query<{ id: number }>(`SELECT id::int AS id FROM mu_runs WHERE status IN ('completed','partial') AND finished_at > now() - interval '35 days' AND options->'datasets' IS NULL ORDER BY id DESC LIMIT 6`)).rows;
+  const out: number[] = [];
+  for (const r of runs) if (!(await approvalsDone(db, r.id))) out.push(r.id);
+  return out;
+}
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
 const day10 = (v: unknown) => (v == null ? null : (v instanceof Date ? v.toISOString() : String(v)).slice(0, 10));
@@ -146,10 +159,13 @@ export async function draftMonthly(db: Db, ai: Ai | null, id: string, cfg: Confi
 export async function autoDraftAfterRuns(db: Db) {
   const s = await weeklySettings(db);
   if (!s.schedule.afterMonthlyUpdate) return null;
+  // Updates of the whole platform only (an update started for one database feeds the next edition through what it
+  // published). Since 25 Nov 2026 the draft waits until the owner has decided every database of the run.
   const runs = (await db.query<{ id: number; finished_at: Date }>(`SELECT r.id::int AS id, r.finished_at FROM mu_runs r WHERE r.status IN ('completed','partial') AND r.finished_at > now() - interval '35 days'
-    AND NOT EXISTS (SELECT 1 FROM newsletter_auto_drafts a WHERE a.run_id = r.id) ORDER BY r.finished_at, r.id`)).rows;
+    AND r.options->'datasets' IS NULL AND NOT EXISTS (SELECT 1 FROM newsletter_auto_drafts a WHERE a.run_id = r.id) ORDER BY r.finished_at, r.id`)).rows;
   if (!runs.length) return null;
   const latest = runs.at(-1)!;
+  if (!(await approvalsDone(db, latest.id))) return { run: latest.id, waiting_for_approvals: true };
   for (const r of runs.slice(0, -1)) await db.query(`INSERT INTO newsletter_auto_drafts (run_id, outcome, note) VALUES ($1, 'skipped', $2) ON CONFLICT DO NOTHING`, [r.id, `Superseded by monthly update #${latest.id}`]);
   // Claim the run first: a second worker finds the row and does nothing.
   if (!(await db.query(`INSERT INTO newsletter_auto_drafts (run_id, outcome) VALUES ($1, 'drafted') ON CONFLICT DO NOTHING RETURNING run_id`, [latest.id])).rows.length) return null;

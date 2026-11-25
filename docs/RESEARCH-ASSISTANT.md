@@ -32,7 +32,7 @@ described on the privacy page (reader accounts, "What we store."). The older `/i
 | Prompt | `api/prompts/ask-aipolicy.md` |
 | Website / app | `site/src/pages/research-assistant/index.astro`, `site/src/components/research-assistant/ResearchAssistant.jsx`; `site/src/lib/account.js` (`readerToken`, one export added) |
 | Wording | `site/src/content/research-assistant.json` (all new words of the page) |
-| Admin page | Settings → **Research assistant** (`#/research-assistant`): `admin/src/pages/core/ResearchAssistant.jsx`, `main.jsx`, `sections.jsx`, demo `demo-backlog.js` |
+| Admin page | Research → **Research Assistant** (`#/research-assistant`; until 25 Nov 2026 under Settings), with **Data it uses** (`GET /admin/api/automation/research-assistant/sources`: every database it reads, published records it can see, counted live; the search index's last refresh): `admin/src/pages/core/ResearchAssistant.jsx`, `main.jsx`, `sections.jsx`, demo `demo-backlog.js` |
 | Tests | `api/test/research-assistant.test.ts` (7 tests); `api/test/ai-tasks.test.ts` (seed assertion: `ask_aipolicy` is the one task seeded off) |
 
 ## 3. Guided mode: how a question is mapped (no AI)
@@ -106,7 +106,10 @@ On (reason required), optionally its own budget.
 
 ## 6. Admin and privacy
 
-Settings → **Research assistant** (administrators): page shown/hidden (switch with a required reason, activity log),
+Research → **Research Assistant** (administrators; owner, 25 Nov 2026: "make sure I see where the Research Assistant is and if
+he is feeding itself with platform databases, too"): where it is, its status (guided mode on, AI answers off), **Data it
+uses** — each database of the catalogue (`query.ts` `catalogue`) with the number of PUBLISHED records the assistant can see
+(the same public rule as each database's own route), its filters and limits, and the search index behind its word search —, page shown/hidden (switch with a required reason, activity log),
 the AI mode's state (read-only; changed on AI tasks / AI & automation), counts per event for the last 30 days, per
 database and per day, and the number of saved sessions and reader accounts holding them — **never their content**.
 

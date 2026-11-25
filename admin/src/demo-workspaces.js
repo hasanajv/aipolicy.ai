@@ -36,7 +36,7 @@ function detail(d, canCoverage) {
     collection: { sources_registered: d.registered, sources_enabled: Math.max(0, d.registered - 1), sources_not_collected: d.registered ? 1 : 0, sources_failing: d.failing, last_attempt_at: d.registered ? ago(5) : null,
       last_success_at: d.registered ? ago(30) : null, attempts_30d: d.registered * 4, attempts_ok_30d: d.registered * 4 - d.failing * 3, success_rate_30d: d.registered ? (d.registered * 4 - d.failing * 3) / (d.registered * 4) : null,
       last_collection_attempt_at: d.registered ? ago(5) : null, last_collection_ok_at: d.registered ? ago(30) : null },
-    jobs: [{ kind: 'worker', name: `${d.id}-collect`, label: `${d.name}: collect the linked sources (sample job)`, schedule: 'Weekly (sample)', last_status: 'succeeded', last_run_at: ago(30), last_success_at: ago(30), link: '#/jobs' }],
+    jobs: [{ kind: 'worker', name: `${d.id}-collect`, label: `${d.name}: collect the linked sources (sample job)`, schedule: 'Once a week (sample)', last_status: 'succeeded', last_run_at: ago(30), last_success_at: ago(30), link: '#/jobs' }],
     quality: { run: { id: 1, finished_at: ago(20) }, records_with_findings: Math.ceil((d.errors + d.warnings) / 3), errors: d.errors, warnings: d.warnings, info: 0,
       by_check: [...(d.errors ? [{ check_id: 'missing_required', severity: 'error', n: d.errors }] : []), ...(d.warnings ? [{ check_id: 'outdated', severity: 'warning', n: d.warnings }] : [])] },
     duplicates: { open_pairs: d.duplicates, high: d.duplicates ? 1 : 0, medium: Math.max(0, d.duplicates - 1), low: 0, register_flags: d.id === 'algorithm-register' ? 0 : null },

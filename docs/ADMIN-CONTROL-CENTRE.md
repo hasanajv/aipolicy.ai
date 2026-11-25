@@ -547,3 +547,180 @@ Home pinning: no pin or feature mechanism for home-page items exists, so none wa
   files, 858 passed / 1 skipped; admin builds normal and demo (ASCII-only); click-through 179 screens, every role at 1440
   and 390 px plus the demo build: all checks passed (Super Administrator and Administrator 179 permitted; Research Analyst
   115 / 64 refused; Editor 142 / 37; Researcher 12 / 167; Advisor 7 / 172; Read-only reviewer 149 / 30).
+
+## 13. Working in the admin panel — a tour (25 Nov 2026)
+
+Owner, 25 Nov 2026: "this has to be fully reshuffled. I mean, I really need the panel of Bias reports to show me separate
+sections for each dataset, approvals, updates, rejections, etc. Same for intelligence hub. I need to fully fully update these
+datasets whenever I want. make sure that this is super intuitive and user friendly UX because I will be working in the admin
+a lot. make sure that aipolicy weekly is done aipolicy monthly newsletter. make sure it is 100% automated with monthly updates
+that occur within the databases and news section in this platform. in the admin panel, make sure I see where the Research
+Assistant is and if he is feeding itself with platform databases, too. make sure that the admin panel is addressing in
+backscene all what the platform offers." Later the same day: "make sure that admin has a specific section which will help
+me manage the app version."
+
+### 13.1 The menu, by arm
+
+The left menu follows the platform's arms. Each item opens a section with the same header: **breadcrumbs** (Home › arm ›
+section › part), a one-line "what is this", and the section's **tabs**. A **search box** at the top of every page searches
+the whole admin (every database you may open, cases, sources, people and organisations, documents, news).
+
+| Group | Items |
+|---|---|
+| (top) | **Today** (Home) · **Everything to review** (all databases' review list, corrections, duplicates, links, changed documents, suggested sources) · **Platform map** |
+| AI BIAS | Bias Registry reports · AI Incident Map · Evaluations · Accountability |
+| INTELLIGENCE HUB | Law & Standards · Enforcement · Algorithm Register · Impact Assessments · Standards Implementation · Governance Implementation |
+| NEWS & NEWSLETTER | AI Policy News · aipolicy Monthly |
+| RESEARCH | Research Lab studies · Drafts & library (drafts, the Research library, research data export) · Research Assistant |
+| ADVISORY | Engagements (and the independence register) · Enquiries |
+| READERS & API | Audience · Reader accounts · Public API |
+| aipolicy APP | App versions |
+| SETTINGS | Team · Configuration · AI & automation · Monthly update schedule · Sources & data quality · System health · Activity log |
+
+You see only what your role may open (`permissions.ts`); a count on a menu item says how much waits there.
+
+### 13.2 Today (Home)
+
+Three cards, then the details:
+- **What needs you** — per database and feature, how many items wait, each a link straight to the queue (a database's
+  Approvals tab, the Bias Registry's incoming reports and messages, articles waiting for an editor, editions to look at,
+  studies to approve, the databases of a finished update still waiting for your decision). Red numbers are urgent.
+- **Scheduled next** — the next monthly update of all databases (due a month after the last one) and the **automatic send of
+  aipolicy Monthly with its countdown**; links to open, edit, pause or cancel it.
+- **What changed (7 days)** — what each database published, news articles published, editions sent, reports received, and
+  the latest entries of the activity log.
+Below: **Everything waiting, most urgent first** (the prioritised list of every queue, security alerts and failed jobs) and
+each arm at a glance.
+
+### 13.3 One database: the same tabs, always in the same order
+
+Every records database (Incident Map, Evaluations, Accountability, Law & Standards, Enforcement, Algorithm Register, Impact
+Assessments, Standards Implementation, Governance Implementation) has these tabs:
+
+1. **Overview** — published, waiting, held, in review, open corrections, when it last changed, its updates; its health.
+2. **Approvals** — ONE list of everything waiting for a person in this database:
+   - *From an update* — new records an update brought in. Only you (the owner) approve them; editors see them.
+   - *Held by the source check* — records the independent source check held back (the "Held" view opens the held-record
+     screen: approve and publish, edit then publish, keep held, reject).
+   - *Waiting for review* — records added or sent to review by a person or a rule.
+   - *Correction request* — from the public or an organisation (opens the correction).
+   Filter by kind or by words. For each item: **Approve** (published through the database's own checklist, as your
+   approval; an item the checklist refuses stays with the reason), **Edit, then approve** (opens the record), **Reject**
+   (a reason is required). Tick several and use **Approve selected** / **Reject selected**: a confirmation lists them first.
+   Law & Standards proposals are still decided one by one against the official text in "Proposals to verify" (approve here
+   only *releases* an update's proposal); Incident Map candidates and the Register's refresh open their own screens.
+3. **Updates** — **Run an update now**: updates THIS database on demand (its sources only, then the shared checks). It
+   publishes nothing: what it finds waits in Approvals. While it runs you see a progress bar (steps done, what is running);
+   the page refreshes itself. Below, the **history** of every update that concerned this database (all-database monthly
+   updates and its own), with what each read, found, published and its errors, and **Approve all of this update** /
+   **Decide one by one** / **Decline**. One update runs at a time.
+4. **Rejected & withdrawn** — everything rejected, taken off the public site, held then rejected, or declined (corrections),
+   with the reason and date. **Reopen** (with a reason) sends an observatory record back to review; nothing is published.
+5. **Records** — the database's own screen (search, filter, open, edit, add, publish, withdraw).
+6. **Sources** · 7. **Fields & visibility** · 8. **Texts & settings** · 9. **Downloads** — as described in §12.1.
+
+Old addresses keep working: `#/db/<id>/held` → Approvals (held), `#/db/<id>/monthly` → Updates, `#/db/<id>/corrections` →
+Approvals (corrections); every earlier screen address is unchanged.
+
+### 13.4 The Bias Registry (reports from people)
+
+Overview · **Incoming reports** (the case queue with its views) · **In review** (screening, triage, review, verification) ·
+**Approved for public statistics** · **Rejected / closed** (held, combined, declined) · **Messages with reporters** · **Public
+summary preview**; more tools: case statistics, research data export, downloads, texts & settings. These are the existing
+registry screens; a case still opens at `#/reports/<id>`. Reports are never published one by one: only aggregate figures.
+
+### 13.5 aipolicy Monthly, 100% automated
+
+After a monthly update of all databases has finished **and you have decided every database of it** (approve or decline,
+whole or item by item), the edition is drafted by itself from what was published — each database's new and updated records
+and the month's AI Policy News articles — with fixed sentences (AI is off), and checked (citations, the public check of every
+item). It is then **sent by itself** to confirmed subscribers on the send day and time once the **review window** (default 48
+hours) has passed. On the newsletter page, the edition and Today you see the countdown and can **open and edit**, **pause**,
+**resume** or **cancel** it. Settings → *Send automatically* (on), *Review window (hours)*, *Send day*, *Send time (UTC)*.
+Only published content can be in it: the check runs again right before sending and holds the edition back if anything was
+unpublished meanwhile. Without an e-mail service on the server nothing is sent: the edition is held and you are told on the
+newsletter page and Today. The manual path stays: approve one exact version, then schedule or send. An edition sent
+automatically says so in its footer (see `docs/AIPOLICY-MONTHLY.md` §0.5). No "Weekly" remains in the admin; editions of the
+earlier format are shown as "Earlier format (before Nov 2026)".
+
+### 13.6 Research Assistant
+
+Research → **Research Assistant**: what it is and where it is on the website (`/research-assistant/`, in build), its status
+(guided mode on; AI answers off and why), **Data it uses** — every platform database it reads with the number of published
+records it can see now (counted live), the filters it can apply, the search index behind its word search and when it was last
+refreshed — and its usage (counts only). It reads published records only: records in review, held, rejected or withdrawn,
+Bias Registry reports, drafts and reader data are never seen.
+
+### 13.7 aipolicy App
+
+aipolicy APP → **App versions**: **Upload a new version** (version number, platforms, release notes, the file — or the https
+address where it is hosted), **Preview** (as the download page shows it), **Make current** (with a confirmation; the previous
+version is retired), **Retire**, and the download count of each version (a number only). The page shows the QR code the
+website's download page uses: it opens `https://aipolicy.ai/get-app/`, so it never changes between versions. Files: ZIP,
+Windows installer (.exe, .msi), macOS disk image (.dmg), Linux AppImage or .tar.gz, up to `APP_RELEASE_MAX_MB` (200 MB); the
+type is read from the file itself; nothing uploaded is opened or run on the server. Owner and administrators only.
+
+### 13.8 Settings → Monthly update schedule
+
+The update of all databases at once (Settings → Monthly update schedule), unchanged (`docs/MONTHLY-UPDATE.md`); each
+database's Updates tab starts an update of that database only (§13.3).
+
+### 13.9 Backstage for everything: which admin page manages which public feature
+
+The same table is live in the admin (**Platform map**, with a figure per feature; `GET /admin/api/dashboard/platform`).
+
+| Public feature (website, app, API) | Where it is public | Managed or monitored in the admin |
+|---|---|---|
+| Bias Registry: report form, status page, published aggregates | /registry/, /report-bias/, /report-bias/status/, POST /v1/reports, /v2/reports, /v1/registry | AI Bias → Bias Registry reports (managed) |
+| AI Incident Map | /registry/incident-map/, /v1/incidents | AI Bias → AI Incident Map |
+| Evaluations · Accountability & Remedy | /evaluations/, /accountability/, /v1/… | AI Bias → Evaluations, Accountability |
+| Law & Standards: records, countries, institutions, calendar, compare, atlas, developments, sectors, search, ask (in build) | /intelligence-hub/…, /v1/intel, /v1/hub | Intelligence Hub → Law & Standards (and its tools) |
+| Enforcement · Algorithm Register · Impact Assessments · Standards Implementation · Governance Implementation | their pages, /v1/… | Intelligence Hub → each database |
+| Coverage, profiles, comparisons (intelligence layer) | /intelligence-hub/coverage/, /v1/coverage, /v1/intelligence | Settings → Sources & data quality → Coverage (monitored) |
+| AI Policy News: articles, sections, regions, search, saved articles, briefing | /news/…, /newsroom/, /v1/news | News & Newsletter → AI Policy News |
+| aipolicy Monthly: sign-up, confirmation, preferences, unsubscribe, archive | /newsletter/…, /v1/subscriptions, /v1/newsletter | News & Newsletter → aipolicy Monthly (editions, automatic send, subscribers, settings, e-mail delivery) |
+| Research Lab studies (experiments, protocol, results, preview) | /experiments/, /app/experiments/, /v1/experiments, /v1/collect | Research → Research Lab studies |
+| Research library | /research/, /research/library/, /research/output/, /v1/research | Research → Drafts & library |
+| Ask aipolicy research assistant (in build) | /research-assistant/, /v1/research-assistant | Research → Research Assistant (monitored; page switch) |
+| Advisory, services, contact | /advisory/, /services/, /contact/, /v1/contact | Advisory → Engagements, Enquiries |
+| Corrections: requests, organisation responses, public history | /corrections/, /v1/corrections | Everything to review → Corrections; each database's Approvals |
+| Data requests (GDPR / FADP) and report deletion | /data-request/ (by e-mail), /registry/delete/, DELETE /v1/reports | Outside the admin (e-mail to info@aipolicy.ai); deletions appear in Settings → Activity log and the case history |
+| Reader accounts: sign-in, follows, saved items, alerts, downloads | /account/, /auth/, /v1/account | Readers & API → Reader accounts (monitored, counts only) |
+| Downloads (CSV, Excel, JSON, R), snapshots, data dictionaries | every database page, /v1/datasets, /v1/…/dictionary.json | each database → Downloads; Settings → Sources & data quality → Datasets and snapshots |
+| Public API v1 and v2: description, keys, limits, usage | /api-docs/, /v1/openapi.json, /v1/…, /v2/reports | Readers & API → Public API |
+| Audience (visits, most read; no cookies) | every page | Readers & API → Audience (monitored) |
+| The aipolicy app (download page, versions, downloads) | /get-app/, /app/…, /v1/app/latest, /v1/app/download | aipolicy APP → App versions (**new**) |
+| Search engines (indexing feed), public search | /v1/seo, /search/, /v1/search | Settings → System health; Sources & data quality → Search synonyms (monitored) |
+| Dataset descriptions (texts read by /v1/datasets) | every database page, /v1/datasets | each database → Texts & settings |
+| Website pages (home, about, press, imprint, privacy, methodology, alignment, changelog, in the news, get-app texts) | / … | Outside the admin: content files, changed only with the owner's approval (CLAUDE.md working rule) |
+
+Added for this: the Platform map (read-only monitor of every feature with a live figure) and App versions (the one feature
+that had no home). Everything else already had a screen; it is now found by arm.
+
+### 13.10 Technical notes
+
+- API (all in the route table, `permissions.ts`): `GET /workspaces/:id/approvals`, `POST /workspaces/:id/approvals/decide`,
+  `GET /workspaces/:id/rejected`, `POST /workspaces/:id/rejected/reopen` (`admin/database-approvals.ts`, under the
+  `/workspaces` row: datasets:view / datasets:edit, then the database's own area inside); `POST /workspaces/:id/update-run`
+  (its own row: automation:edit) → `startRun({ datasets: [id] })`; `GET /dashboard/today`, `GET /dashboard/platform`
+  (`admin/today.ts`, dashboard); `GET /automation/research-assistant/sources`; `GET|POST /app-releases`, `PUT /app-releases/:id`,
+  `POST|GET /app-releases/:id/file`, `POST /app-releases/:id/publish|retire` (`admin/app-releases.ts`, config); newsletter:
+  `GET /newsletter/automation`, `POST /newsletter/editions/:id/auto-send/pause|resume|cancel`; registry queue views
+  `review`, `approved`, `declined`. Public: `GET /v1/app/latest`, `GET /v1/app/download` (`routes/app.ts`).
+- Migrations: `264_owner_item_approvals.sql` (`mu_item_approvals`: the owner's decision on single items of an update; the
+  monthly gate accepts the database approval or the item's), `265_newsletter_auto_send.sql` (`newsletter_auto_sends`),
+  `266_app_releases.sql` (`app_releases`, at most one current). 267–269 not used.
+- The monthly gate (`modules/publishing/monthly-gate.ts`) now receives the item id (observatory `publishRecord` and
+  `publishByOwnerDecision`, Governance `decideObservation` and `confirmObservationByOwnerDecision`, Law & Standards
+  `applyProposal`) and ignores runs started for other databases (`mu_runs.options.datasets`).
+- Admin: `admin/src/sections.jsx` (menu, breadcrumbs), `databases.js` (tab order, Bias Registry sections, old tab
+  redirects), `pages/core/DbOwner.jsx` (Approvals, Run now, Rejected), `DatabaseWorkspace.jsx`, `pages/Dashboard.jsx`
+  (Today), `pages/core/Platform.jsx`, `pages/core/AppReleases.jsx`, `pages/core/ResearchAssistant.jsx`,
+  `pages/weekly/Overview.jsx` (`AutoSendPanel`), `pages/Reports.jsx` (`base`, `stage`), `ui.jsx` (`Confirm`, `Countdown`,
+  `Chips`, `Pill`), `styles.css`. Demo: `demo-owner.js`, `demo-weekly.js`, `demo-registry.js`.
+- Tests: `api/test/owner-workflow.test.ts` (per-database run offline with a fixture fetcher, scoped report, approvals and
+  gate; the Approvals list and its decisions with roles; Rejected & reopen; Today, platform map; Research Assistant data;
+  app versions and the public endpoints), `api/test/newsletter-auto-send.test.ts` (draft only after the approvals, sent after
+  the window to confirmed subscribers, published items only, the footer; pause / resume / held when a cited record is
+  unpublished / cancel; no e-mail service → held and the owner told; the switch). The click-through visits every new screen
+  for every role at 1440 and 390 px and the demo build.

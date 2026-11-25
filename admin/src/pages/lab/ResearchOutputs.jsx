@@ -22,7 +22,7 @@ export default function ResearchOutputs({ me }) {
   const [edit, setEdit] = useState(null);
   return (
     <div class="stack">
-      <PageHeader title="Research outputs" sub="What Research has produced or is working on. The Research library on the website and the Weekly newsletter can only use an item classified Public (the newsletter also Public with approval, once an admin approves it). Everything starts as Internal. An output can be linked to records of the Evaluation observatory; a link counts only once a person confirms it."
+      <PageHeader title="Research outputs" sub="What Research has produced or is working on. The Research library on the website and aipolicy Monthly can only use an item classified Public (the newsletter also Public with approval, once an admin approves it). Everything starts as Internal. An output can be linked to records of the Evaluation observatory; a link counts only once a person confirms it."
         actions={<Button variant="primary" onClick={() => setEdit({ kind: 'publication', title: '', classification: 'internal', peer_review: 'not_applicable', status: 'planned' })}><Icon name="plus" size={15} />Add</Button>} />
       <section class="card">
         {loading && !data ? <Loading /> : !data?.items.length ? <Empty icon="flask" title="No research outputs recorded" text="Add publications, working papers, datasets or events here so the newsletter can draw on the ones cleared for publication." /> :

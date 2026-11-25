@@ -118,6 +118,7 @@ export function demoRegistry({ method, p, seg, q, body, ok, bad, log, reports, t
   const VIEWS = {
     open, triage: (r) => r.status === 'received', high: (r) => open(r) && r.priority >= 7, unassigned: (r) => open(r) && !r.assignee_id,
     mine: (r) => open(r) && r.assignee_id === me.id, waiting: (r) => unread(r) > 0, help: (r) => open(r) && r.want_help, closed: (r) => !open(r), all: () => true,
+    review: (r) => ['screening', 'triage', 'in_review', 'verifying'].includes(r.status), approved: (r) => r.status === 'published', declined: (r) => ['held', 'merged', 'rejected'].includes(r.status),
   };
   const verif = (r) => r.coding.verification;
   const filter = (list) => {

@@ -271,6 +271,7 @@ export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
   { route: /^(GET|POST) \/v1\/newsletter\/(preferences|mail-events)$/, reason: 'Subscriber preferences (by a personal token) and the mail provider\'s event hook.' },
   { route: /^(GET|POST) \/v1\/news\/push\//, reason: 'Browser push sign-up of the site and the app.' },
   { route: /^POST \/v1\/intel\/ask$/, reason: '"Ask aipolicy" is in build and AI is switched off.' },
+  { route: /^GET \/v1\/app\/(latest|download)$/, reason: 'The downloadable aipolicy app: the website\'s /get-app/ page reads the current version and offers its file; not data of the API.' },
   { route: /^(GET|POST|DELETE) \/v1\/research-assistant(\/|$)/, reason: '"Ask aipolicy" research assistant (in build): the site\'s guided research page, a reader\'s saved sessions and exports, and the AI answering mode (switched off). The data it reads is described under each database.' },
   { route: /^GET \/v1\/research\/export\.csv$/, reason: 'Registry research export: only with a token issued by staff (k-anonymous, per purpose); not open.' },
 ];

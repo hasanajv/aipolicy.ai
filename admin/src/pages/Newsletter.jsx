@@ -67,7 +67,7 @@ export default function Newsletter({ me }) {
 
   return (
     <div>
-      <PageHeader back={{ href: '#/newsletter', label: 'Newsletter centre' }} title="Subscribers" sub="Everyone who signed up for aipolicy Monthly (or for aipolicy Weekly before it) on the website or in the app. Only people who confirmed through the link we e-mailed them receive it."
+      <PageHeader back={{ href: '#/newsletter', label: 'Newsletter centre' }} title="Subscribers" sub="Everyone who signed up for aipolicy Monthly (including those who signed up for its earlier format) on the website or in the app. Only people who confirmed through the link we e-mailed them receive it."
         actions={<Button variant="primary" loading={busy} onClick={download}><Icon name="download" size={16} />Download confirmed list</Button>} />
       <Overview />
       <div class="toolbar">

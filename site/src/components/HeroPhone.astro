@@ -10,8 +10,8 @@ import home from '../content/home.json';
 import ScanFeed from './ScanFeed.jsx';
 import Logo from './Logo.astro';
 const E = home.page.engine;
-// Pre-launch (owner approval of 25 Nov 2026): until a store link is set in app-promo.json the button says the app is coming.
-const hasStore = Boolean(promo.iosUrl || promo.androidUrl);
+// The download button always reads promo.download and leads to /get-app/ (owner, 25 Nov 2026: a simple downloadable app,
+// no store versions; /get-app/ shows the current version or says that none is released yet).
 ---
 <div class="hp">
   <div class="hp__stage">
@@ -68,7 +68,7 @@ const hasStore = Boolean(promo.iosUrl || promo.androidUrl);
     </a>
     <a class="hp__dl" href={promo.downloadPath}>
       <span class="hp__dl-icon" aria-hidden="true"><b>a</b><i></i></span>
-      <span>{hasStore ? promo.download : promo.comingSoon}</span>
+      <span>{promo.download}</span>
       <svg class="hp__dl-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
     </a>
    </div>

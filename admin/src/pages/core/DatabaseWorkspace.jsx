@@ -1,25 +1,33 @@
-// One database's workspace (owner, 25 Nov 2026: "space to manage separately each feature, each database separately";
-// docs/ADMIN-CONTROL-CENTRE.md §12). #/db/<database>/<tab>. The tabs are in the section bar (sections.jsx, databases.js);
-// Records is the database's existing screen. The others are here and reuse the existing screens and endpoints:
-//   overview   GET /workspaces/:id/summary (counts, monthly update) and the M6.3 health page (/workspaces/:id)
-//   held       the owner queue of records held by a source check (core/Held.jsx, GET /held?dataset=)
-//   monthly    GET /workspaces/:id/monthly; approve or decline with POST /monthly-update/runs/:id/approvals/:dataset
+// One database (owner, 25 Nov 2026; docs/ADMIN-CONTROL-CENTRE.md §12–§13). #/db/<database>/<tab>. The tabs, ALWAYS in this
+// order: Overview · Approvals · Updates · Rejected & withdrawn · Records (the database's existing screen) · Sources ·
+// Fields & visibility · Texts & settings · Downloads (databases.js). The Bias Registry has its own sections instead:
+// Overview · Incoming reports · In review · Approved for public statistics · Rejected / closed · Messages with reporters ·
+// Public summary preview (the existing registry screens).
+//   overview   GET /workspaces/:id/summary and the M6.3 health page (/workspaces/:id)
+//   approvals  DbOwner.jsx Approvals (GET /workspaces/:id/approvals; held records: core/Held.jsx)
+//   updates    "Run an update now" (DbOwner.jsx RunNow) and the history: GET /workspaces/:id/monthly; approve or decline a
+//              whole update with POST /monthly-update/runs/:id/approvals/:dataset
+//   rejected   DbOwner.jsx Rejected (GET /workspaces/:id/rejected)
 //   sources    core/SourceHealth.jsx limited to the database (GET /source-health?dataset=)
 //   fields     the completeness rule for its fields (GET /datasets/fields?dataset=)
-//   corrections core/Corrections.jsx limited to the database (GET /corrections?dataset=)
 //   downloads  GET /workspaces/:id/downloads; snapshots with the existing POST /datasets/snapshots
 //   settings   the public texts kept in the database, preview and owner-only edit with a changelog note (/workspaces/:id/texts)
-// Every change goes through the existing publication paths; this page adds no way round them.
+// Old tab addresses (held, monthly, corrections) redirect (main.jsx, databases.js OLD_TABS). Every change goes through the
+// existing publication paths; this page adds no way round them.
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, toast, errText, ago, fmtDate, fmtDateTime } from '../../ui.jsx';
 import { num } from '../intel/common.jsx';
 import { databaseById } from '../../databases.js';
 import { Workspace as Health } from './Workspaces.jsx';
-import Held from './Held.jsx';
 import SourceHealth from './SourceHealth.jsx';
-import Corrections from './Corrections.jsx';
+import { Approvals, RunNow, Rejected } from './DbOwner.jsx';
+import Reports from '../Reports.jsx';
+import Inbox from '../Inbox.jsx';
+import RegistryPublic from '../RegistryPublic.jsx';
 
-const TITLES = { overview: 'Overview', held: 'Held for review', monthly: 'Monthly updates', sources: 'Sources', fields: 'Fields & visibility', corrections: 'Corrections', downloads: 'Downloads', settings: 'Texts & settings' };
+const TITLES = { overview: 'Overview', approvals: 'Approvals', updates: 'Updates', rejected: 'Rejected & withdrawn', sources: 'Sources', fields: 'Fields & visibility', downloads: 'Downloads', settings: 'Texts & settings' };
+/** The Bias Registry's own sections (reports from people, not a records database): the existing registry screens. */
+const REGISTRY = { incoming: true, review: true, approved: true, closed: true, messages: true, public: true };
 const Pill = ({ tone, children }) => <span class={`pill pill--${tone}`}>{children}</span>;
 const Stat = ({ label, value, href, hint, red }) => {
   const body = <><span>{label}</span><strong class={red ? 'is-red' : ''}>{value}</strong>{hint && <small class="muted">{hint}</small>}</>;
@@ -32,12 +40,22 @@ export default function DatabaseWorkspace({ id, tab = 'overview', me }) {
   const d = databaseById(id);
   if (!d) return <div class="card card__pad"><h1 style="font-size:20px">No such database</h1><p><a href="#/workspaces">All databases</a></p></div>;
   const can = (a) => me.areas.includes(a);
-  const allowed = tab === 'held' ? can('observatories') && d.held : tab === 'sources' ? can('sources') : tab === 'corrections' ? can('dashboard') : can('datasets');
-  if (!can(d.area) || !allowed || !TITLES[tab]) return <div class="card card__pad"><h1 style="font-size:20px; margin-bottom:6px">Not part of your role</h1><p class="muted" style="margin:0">This part of the {d.label} workspace is not part of your role. <a href="#/">Back to Home</a></p></div>;
-  if (tab === 'held') return <div class="stack"><PageHeader title={`${d.label}: held for review`} sub="Records the independent source check did not let through. Open the addresses, then approve and publish, edit then publish, keep held or reject: each through the database’s normal publication checklist, recorded as your own review." /><Held dataset={d.id} /></div>;
+  const notYours = <div class="card card__pad"><h1 style="font-size:20px; margin-bottom:6px">Not part of your role</h1><p class="muted" style="margin:0">This part of {d.label} is not part of your role. <a href="#/">Back to Today</a></p></div>;
+  if (d.kind === 'registry' && REGISTRY[tab]) {
+    if (!can('reports')) return notYours;
+    if (tab === 'incoming') return <Reports base={`#/db/${d.id}/incoming`} title="Incoming reports" />;
+    if (tab === 'review') return <Reports base={`#/db/${d.id}/review`} stage="review" />;
+    if (tab === 'approved') return <Reports base={`#/db/${d.id}/approved`} stage="approved" />;
+    if (tab === 'closed') return <Reports base={`#/db/${d.id}/closed`} stage="declined" />;
+    if (tab === 'messages') return <Inbox />;
+    return <RegistryPublic />;
+  }
+  const allowed = tab === 'sources' ? can('sources') : can('datasets');
+  if (!can(d.area) || !allowed || !TITLES[tab] || (d.kind === 'registry' && ['approvals', 'updates', 'rejected', 'sources', 'fields'].includes(tab))) return notYours;
+  if (tab === 'approvals') return <Approvals d={d} me={me} />;
+  if (tab === 'rejected') return <Rejected d={d} />;
   if (tab === 'sources') return <div class="stack"><SourceHealth dataset={d.id} embedded /><p class="muted" style="margin:0; font-size:13px">Every source of the registry with its settings: <a href={`#/sources?dataset=${d.id}`}>all sources of this database</a>.</p></div>;
-  if (tab === 'corrections') return <Corrections dataset={d.id} />;
-  if (tab === 'monthly') return <Monthly d={d} />;
+  if (tab === 'updates') return <Monthly d={d} />;
   if (tab === 'fields') return <Fields d={d} />;
   if (tab === 'downloads') return <Downloads d={d} me={me} />;
   if (tab === 'settings') return <Texts d={d} />;
@@ -55,25 +73,25 @@ function Overview({ d, me }) {
     <div class="stack">
       <PageHeader title={s.dataset.name}
         sub={<><Pill tone={s.dataset.public ? 'ok' : 'off'}>{s.dataset.public ? 'Listed publicly' : 'Not listed publicly'}</Pill>{s.dataset.status === 'retired' && <> <Pill tone="off">Retired</Pill></>} Last change {s.last_change_at ? ago(s.last_change_at) : 'not recorded'}. Counted from the database {ago(s.generated_at)}.</>}
-        actions={<><a class="btn btn--secondary" href={d.records}>Open the {d.recordsLabel.toLowerCase()}</a>{newRec && <a class="btn btn--primary" href={newRec}><Icon name="plus" size={15} />Add a record</a>}</>} />
+        actions={<>{d.kind !== 'registry' && <a class="btn btn--primary" href={`#/db/${d.id}/approvals`}>Approvals</a>}<a class="btn btn--secondary" href={d.kind === 'registry' ? `#/db/${d.id}/incoming` : d.records}>Open the {d.kind === 'registry' ? 'incoming reports' : d.recordsLabel.toLowerCase()}</a>{newRec && <a class="btn btn--secondary" href={newRec}><Icon name="plus" size={15} />Add a record</a>}</>} />
       <div class="grid grid--4">
-        <Stat label="Published" value={num(k.published)} href={d.kind === 'observatory' ? `${d.records}?state=published` : d.records} hint={`${num(k.total)} records in all`} />
-        {d.held && <Stat label="Held for review" value={num(k.held)} href={`#/db/${d.id}/held`} hint="held by the independent source check" red={k.held > 0} />}
-        <Stat label={d.kind === 'governance' ? 'Values proposed' : d.kind === 'registry' ? 'Cases received' : 'Candidates'} value={num(k.candidates)} href={d.kind === 'observatory' ? `${d.records}?state=candidate` : d.records} hint="not public" />
-        {d.kind !== 'governance' && <Stat label="In review" value={num(k.in_review)} href={d.kind === 'observatory' ? `${d.records}?state=in_review` : d.records} hint="not public" />}
+        <Stat label={d.kind === 'registry' ? 'Approved for public statistics' : 'Published'} value={num(k.published)} href={d.kind === 'observatory' ? `${d.records}?state=published` : d.kind === 'registry' ? `#/db/${d.id}/approved` : d.records} hint={`${num(k.total)} records in all`} />
+        {d.held && <Stat label="Held for review" value={num(k.held)} href={`#/db/${d.id}/approvals?kind=held`} hint="held by the independent source check" red={k.held > 0} />}
+        <Stat label={d.kind === 'governance' ? 'Values proposed' : d.kind === 'registry' ? 'Cases received' : 'Candidates'} value={num(k.candidates)} href={d.kind === 'observatory' ? `${d.records}?state=candidate` : d.kind === 'registry' ? `#/db/${d.id}/incoming` : `#/db/${d.id}/approvals`} hint="not public" />
+        {d.kind !== 'governance' && <Stat label="In review" value={num(k.in_review)} href={d.kind === 'observatory' ? `${d.records}?state=in_review` : d.kind === 'registry' ? `#/db/${d.id}/review` : `#/db/${d.id}/approvals`} hint="not public" />}
         <Stat label="Review tasks" value={num(k.review_tasks)} href={s.links.review} hint={`${num(k.review_high)} high risk`} />
-        {d.corrections && <Stat label="Open corrections" value={num(k.corrections_open)} href={`#/db/${d.id}/corrections`} hint="requests from the public and organisations" />}
+        {d.corrections && <Stat label="Open corrections" value={num(k.corrections_open)} href={`#/db/${d.id}/approvals?kind=correction`} hint="requests from the public and organisations" />}
       </div>
       {k.note && <p class="muted" style="margin:0; font-size:13px">{k.note}</p>}
       {k.extra?.length > 0 && <section class="card"><div class="card__pad"><ul class="activity">{k.extra.map((x) => <li><span><a href={x.href}><strong>{x.label}</strong></a></span><strong>{num(x.n)}</strong></li>)}</ul></div></section>}
 
-      <section class="card" aria-labelledby="ov-mu"><div class="card__head"><h2 id="ov-mu">Monthly update</h2>{d.monthly && <a class="btn btn--secondary btn--sm" href={`#/db/${d.id}/monthly`}>Monthly updates of this database</a>}</div>
+      <section class="card" aria-labelledby="ov-mu"><div class="card__head"><h2 id="ov-mu">Monthly update</h2>{d.monthly && <a class="btn btn--secondary btn--sm" href={`#/db/${d.id}/updates`}>Updates of this database</a>}</div>
         <div class="card__pad stack" style="gap:8px">
           <p style="margin:0">{m.explain}</p>
           <dl class="kv">
             <div><dt>Now</dt><dd>{m.open_run ? <a href={m.open_run.link}>Update #{m.open_run.id} is {m.open_run.status}</a> : 'No update is running.'}</dd></div>
             <div><dt>Last update</dt><dd>{m.last_run ? <><a href={m.last_run.link}>#{m.last_run.id}</a> · {m.last_run.status} · finished {fmtDateTime(m.last_run.finished_at)}{m.gated && <> · {m.last_run.decision ? `your decision: ${m.last_run.decision.decision}` : `${num(m.last_run.waiting)} items wait for your approval`}</>}</> : 'None yet.'}</dd></div>
-            <div><dt>Next update</dt><dd>{m.gate_on ? `When you start it (Settings → Monthly update)${m.due_after ? `; a month after the last one is ${fmtDate(m.due_after)}` : ''}. The collectors do not start on their own.` : m.schedule.enabled && m.schedule.next_scheduled ? `Scheduled ${fmtDateTime(m.schedule.next_scheduled)}` : 'Not scheduled: start it in Settings → Monthly update.'}</dd></div>
+            <div><dt>Next update</dt><dd>{m.gate_on ? `Whenever you start it: “Run an update now” on the Updates tab (this database), or Settings → Monthly update schedule (all databases)${m.due_after ? `; a month after the last one is ${fmtDate(m.due_after)}` : ''}. The collectors do not start on their own.` : m.schedule.enabled && m.schedule.next_scheduled ? `Scheduled ${fmtDateTime(m.schedule.next_scheduled)}` : 'Not scheduled: start it on the Updates tab.'}</dd></div>
           </dl>
         </div></section>
 
@@ -106,15 +124,18 @@ function Monthly({ d }) {
   };
   return (
     <div class="stack">
-      <PageHeader title={`${d.label}: monthly updates`} sub={data.explain} actions={<a class="btn btn--secondary" href="#/monthly-update">Settings → Monthly update</a>} />
-      {data.gated && <div class="notice notice--info"><Icon name="info" size={18} /><span>{data.rules.join(' ')}</span></div>}
-      {!data.runs.length ? <div class="card"><Empty icon="calendar" title="No monthly update yet" text="Start one in Settings → Monthly update. It publishes nothing by itself." /></div> :
-        data.runs.map((r) => <section class="card"><div class="card__head"><h2>Update #{r.id} · {r.status}</h2><a class="btn btn--ghost btn--sm" href={r.link}>The whole update</a></div>
+      <PageHeader title={`Updates: ${d.label}`} sub={data.explain} actions={<a class="btn btn--secondary" href="#/monthly-update">All databases at once</a>} />
+      <RunNow d={d} data={data} reload={reload} />
+      {data.gated && <details class="card card__pad"><summary style="cursor:pointer; font-weight:600">How approval of an update works</summary><p class="muted" style="margin:8px 0 0; font-size:13.5px">{data.rules.join(' ')} You can also approve or reject items one by one in Approvals.</p></details>}
+      <h2 style="font-size:17px; margin:4px 0 0">History of updates</h2>
+      {!data.runs.length ? <div class="card"><Empty icon="calendar" title="No update yet" text="Press “Run an update now” above. It publishes nothing by itself." /></div> :
+        data.runs.map((r) => <section class="card"><div class="card__head"><h2>Update #{r.id} · {r.status}{r.only_this ? ' · this database only' : ' · all databases'}</h2><a class="btn btn--ghost btn--sm" href={r.link}>Details</a></div>
           <div class="card__pad stack" style="gap:8px">
             <p class="muted" style="margin:0; font-size:13px">Started by {r.requested_by} {fmtDateTime(r.requested_at)}{r.finished_at ? ` · finished ${fmtDateTime(r.finished_at)}` : ''}</p>
             {r.report ? <>
               <p style="margin:0">{r.report.summary}</p>
               <p class="muted" style="margin:0; font-size:13px">Sources tried {num(r.report.sources.tried)} · read {num(r.report.sources.succeeded)} · failed {num(r.report.sources.failed)} · new candidates {num(r.report.new_candidates)} · proposed changes {num(r.report.proposed_changes)} · possible duplicates {num(r.report.duplicates)} · waiting for review {num(r.report.awaiting_review)}</p>
+              <p class="muted" style="margin:0; font-size:13px">Published at the start {num(r.report.published_at_start ?? 0)} · published now {num(r.report.published_now ?? 0)}{r.item_decisions?.length ? ` · decided one by one: ${r.item_decisions.map((x) => `${x.n} ${x.decision}`).join(', ')}` : ''}</p>
               {r.report.errors.length > 0 && <p class="err-text" style="margin:0; font-size:13px">{r.report.errors.join(' · ')}</p>}
             </> : <p class="muted" style="margin:0">{r.finished ? 'The report has no entry for this database.' : 'The report is written when the update has finished.'}</p>}
             {data.gated && r.finished && <div style="border-top:1px solid var(--rule); padding-top:8px">
@@ -124,7 +145,8 @@ function Monthly({ d }) {
               {r.waiting_ids.length > 0 && <details style="margin-top:6px"><summary>The items ({r.waiting_ids.length}{r.waiting_ids.length >= 50 ? '+' : ''})</summary>
                 <ul style="margin:6px 0 0; font-size:13px">{r.waiting_ids.map((x) => <li><a href={recordLink(d, x)}>{x}</a></li>)}</ul></details>}
               {data.can_approve && r.approval?.decision?.decision !== 'approved' && <div class="row" style="gap:6px; margin-top:8px; flex-wrap:wrap">
-                <Button size="sm" variant="primary" onClick={() => setDlg({ run: r, decision: 'approve', note: '' })}>Approve this database</Button>
+                <Button size="sm" variant="primary" onClick={() => setDlg({ run: r, decision: 'approve', note: '' })}>Approve all of this update</Button>
+                <a class="btn btn--secondary btn--sm" href={`#/db/${d.id}/approvals?kind=update`}>Decide one by one</a>
                 {!r.approval?.decision && <Button size="sm" onClick={() => setDlg({ run: r, decision: 'decline', note: '' })}>Decline</Button>}
               </div>}
               {!data.can_approve && !r.approval?.decision && <p class="muted" style="margin:6px 0 0; font-size:13px">Only the owner (Super Administrator) approves.</p>}

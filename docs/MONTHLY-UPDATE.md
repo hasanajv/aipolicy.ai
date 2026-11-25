@@ -181,6 +181,28 @@ one by one; nothing let the owner approve one database's changes as a whole. Now
   (a run's item refused before the approval, only the owner decides, another database's approval does not release it,
   decline keeps it in review, approve publishes it as the owner's approval; a Governance proposal of a run is gated too).
 
+## 4d. An update of one database, on demand, and the owner's decision item by item (25 Nov 2026, migration 264)
+
+Owner, 25 Nov 2026: "I need to fully fully update these datasets whenever I want." Each database's **Updates** tab has
+**Run an update now** (`POST /admin/api/workspaces/:id/update-run`, Super Administrators and Administrators: automation:edit).
+It is the same run as above (`startRun` in `jobs/monthly-update.ts`) with a dataset filter stored in `mu_runs.options.datasets`:
+- the plan is the same; the steps of the other databases and the two steps that collect for every database at once
+  (`registry-collect`, `discovery`) are written as **skipped** ("Not part of this update: it was started for … only"); the
+  shared, rule-based steps (reconciliations, change detection, duplicates, relationships, quality, coverage, snapshots,
+  report) still run; AI steps wait for the AI switch;
+- one run at a time, as before (a second start returns the open run);
+- the report lists that database only (`report.scope`); the approvals (§4c) concern that database only; the gate ignores a run
+  started for other databases (an item of another database created meanwhile is not held by it);
+- the newsletter's automatic draft follows only updates of all databases (a per-database update reaches the next edition
+  through what it published).
+
+**Item by item.** In a database's **Approvals** tab the owner can approve or reject single items of a finished update, or a
+selection (`POST /admin/api/workspaces/:id/approvals/decide`, `jobs/monthly-update-approve.ts` `decideItems`): the decision is
+recorded first in `mu_item_approvals` (run, database, item, decision, person, note), the gate then lets the item through,
+and it goes through the database's normal publication path (observatory submit + publish with the checklist; Governance
+confirm; Law & Standards: released for Verify). Reject requires a reason and uses the database's own reject function. Items
+decided one by one are no longer counted as waiting for the run's database approval. Test: `api/test/owner-workflow.test.ts`.
+
 ## 5. The switch "Run collectors only through the monthly update"
 
 Configuration centre setting `automation.collectors_only_via_monthly_update` (group Automation, boolean, default

@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "version": "v1.14.35",
+      "date": "2026-11-25",
+      "tag": "site · app",
+      "title": "Download aipolicy app",
+      "desc": "Owner's decision of 25 November 2026: aipolicy will offer a simple downloadable app from its own website, not apps in the iOS or Android stores. The button reads “Download aipolicy app” (it read “The aipolicy app is coming to iOS and Android”); the Get the app page shows a download button and a QR code for the current version, and says the first version is being prepared until one is released. App versions are managed in the admin panel.",
+      "bullets": [
+        "Button: “The aipolicy app is coming to iOS and Android” → “Download aipolicy app”",
+        "QR caption: “Scan to download” → “Scan to download aipolicy app”",
+        "App description: “… being rebuilt as an app for your phone (in development).” → “… as a simple app you download and install from this page (in development).”",
+        "New, shown while no version is released: “The first version of the aipolicy app is being prepared. The download will appear here as soon as it is released.”"
+      ]
+    },
+    {
       "version": "v1.14.34",
       "date": "2026-11-25",
       "tag": "site · app · AI Bias",

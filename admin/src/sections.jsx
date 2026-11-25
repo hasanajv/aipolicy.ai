@@ -1,119 +1,133 @@
-// The admin menu (finishing package item 6, 24 Nov 2026): grouped like the public site, so the owner finds each
-// database where the website shows it — AI Bias (Bias Registry, Incident Map, Evaluations, Accountability & Remedy)
-// and the Intelligence Hub (the seven others) —, then the work that runs across them (review, sources and data), the
-// publications, Research & Advisory, readers and the public API, and Settings. Each menu item is one SECTION: a short
-// plain-language explanation and tabs for its parts. Every address (hash route) that existed before still opens the same
-// screen; only where it sits in the menu changed. A section is found by the longest route prefix that matches
-// (`observatory/enforcement` before `observatory`, `hub/register` before `hub`).
-//
-// Database workspaces (owner, 25 Nov 2026: "space to manage separately each feature, each database separately"): every
-// database's menu item is ONE workspace — Overview, Records (the existing screen), Held for review, Monthly updates,
-// Sources, Fields & visibility, Corrections, Downloads, Texts & settings (databases.js says which apply) — and the
-// database's own specialised screens stay as a second row, "More in this database". Addresses #/db/<database>/<tab>.
+// The admin menu, by arm and owner-first (owner, 25 Nov 2026: "this has to be fully reshuffled … super intuitive and user
+// friendly UX because I will be working in the admin a lot"; docs/ADMIN-CONTROL-CENTRE.md §13). Groups, in order:
+//   Home (Today), Everything to review, Platform map
+//   AI BIAS            Bias Registry reports, AI Incident Map, Evaluations, Accountability
+//   INTELLIGENCE HUB   Law & Standards, Enforcement, Algorithm Register, Impact Assessments, Standards Implementation,
+//                      Governance Implementation
+//   NEWS & NEWSLETTER  AI Policy News, aipolicy Monthly
+//   RESEARCH           Research Lab studies, Research drafts & library, Research Assistant
+//   ADVISORY           Engagements (and the independence register), Enquiries
+//   READERS & API      Audience, Reader accounts, Public API
+//   aipolicy APP       App versions
+//   SETTINGS           Team, Configuration, AI & automation, Monthly update schedule, Sources & data, System health,
+//                      Activity log
+// Each menu item is one SECTION: a header with breadcrumbs, a plain-language "what is this", and its tabs. Every database
+// has the SAME tabs in the same order (databases.js). Every address (hash route) that existed before still opens its
+// screen (or is redirected, main.jsx); a section is found by the longest route prefix that matches.
 import { Icon } from './ui.jsx';
 import { databaseById, workspaceTabs } from './databases.js';
 
 /** A tab: its address, label, the area it needs, a special capability that also opens it, and further areas all required. */
 const t = (href, label, area, cap, need) => ({ href, label, area, ...(cap ? { cap } : {}), ...(need?.length ? { need } : {}) });
-/** A database's menu item: its workspace tabs, its own screens ("tools"), and every address that belongs to it. */
+/** A database's menu item: its tabs, its own specialised screens ("tools"), and every address that belongs to it. */
 const db = (id, { label, icon, count = null, about, tools = [], prefixes = [] }) => {
   const d = databaseById(id);
   return { label: label ?? d.label, icon, count, href: `#/db/${id}`, about, tabs: workspaceTabs(d, t), tools, prefixes: [`db/${id}`, ...prefixes], database: id };
 };
-/** One observatory: its workspace (its records screen has the Records and Sources tabs itself). */
-const obs = (slug, label, about) => db(slug, { label, icon: 'shield', about, prefixes: [`observatory/${slug}`] });
+/** One observatory database. */
+const obs = (slug, label, about, tools = []) => db(slug, { label, icon: 'shield', about, prefixes: [`observatory/${slug}`], tools });
+const OBS_ABOUT = 'A person completes each record from its official sources; new records from updates wait in Approvals until you approve them.';
 
 export const SECTIONS = {
   // ------------------------------------------------------------------ top
   search: {
     label: 'Search', icon: 'search', href: '#/search',
-    about: 'One search box over every database (published records and the ones not yet public), entities, sources, review tasks, change suggestions, documents and news. You only see the parts your role may open. Save searches you run often.',
+    about: 'One search box over every database (published records and the ones not yet public), entities, sources, review tasks, change suggestions, documents and news. You only see the parts your role may open.',
     tabs: [], prefixes: ['search'],
   },
   review: {
-    label: 'Review', icon: 'check', href: '#/review',
-    about: 'Everything waiting for a person’s decision, in one place. The review list collects the queues of every database you may open; the other tabs are the review lists that run across databases: corrections and organisation responses, possible duplicates, proposed links between records, documents whose content changed, and sources the discovery rules suggest. Nothing here is decided automatically.',
+    label: 'Everything to review', icon: 'check', href: '#/review',
+    about: 'Everything waiting for a person’s decision, across all databases, in one list — plus the lists that run across databases: corrections and organisation responses, possible duplicates, proposed links between records, changed documents and suggested sources. Each database also has its own Approvals tab.',
     tabs: [t('#/review', 'Review list', 'dashboard'), t('#/corrections', 'Corrections and responses', 'dashboard'), t('#/duplicates', 'Possible duplicates', 'sources'),
-      t('#/entity-review', 'Duplicate names (entities)', 'sources'), t('#/relationships', 'Links between records', 'sources'), t('#/changes', 'Change detection', 'sources'),
+      t('#/entity-review', 'Duplicate names', 'sources'), t('#/relationships', 'Links between records', 'sources'), t('#/changes', 'Changed documents', 'sources'),
       t('#/source-suggestions', 'Suggested sources', 'sources')],
     prefixes: ['review', 'corrections', 'duplicates', 'entity-review', 'relationships', 'changes', 'source-suggestions'],
   },
-  data: {
-    label: 'Sources & data', icon: 'list', href: '#/workspaces',
-    about: 'What the databases are built from and how healthy they are: one overview page per database, every source the platform reads (and why some are not collected), source health, the people, organisations and laws named across the databases, the evidence behind records, data quality, coverage per country, dataset descriptions with their versioned snapshots, and search synonyms.',
-    tabs: [t('#/workspaces', 'Database overviews', 'datasets'), t('#/sources', 'All sources', 'sources'), t('#/source-health', 'Source health', 'sources'),
-      t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/coverage', 'Coverage', 'coverage'),
-      t('#/datasets', 'Datasets and snapshots', 'datasets'), t('#/search-synonyms', 'Search synonyms', 'datasets'), t('#/observatory', 'All observatories', 'observatories')],
-    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
+  platform: {
+    label: 'Platform map', icon: 'globe', href: '#/platform',
+    about: 'Everything the public platform offers — website pages, the app, the public API, downloads, newsletter, news, research, advisory, corrections, data requests and reader accounts — with the admin page that manages or monitors each one, and a live figure.',
+    tabs: [t('#/platform', 'Platform map', 'dashboard')], prefixes: ['platform'],
   },
 
-  // ------------------------------------------------------------------ AI Bias (as on the website)
+  // ------------------------------------------------------------------ AI Bias
   registry: db('bias-registry', {
     icon: 'flag', count: 'reports',
-    about: 'Reports of unfair treatment by AI that people send anonymously through the website or the app. Each case moves from received to published (or is held, combined or declined) with a full history; the reporter’s own words stay encrypted and are shown only in the case file. Reporters can write to you with their reference ID.',
-    tools: [t('#/reports-overview', 'Case statistics', 'reports'), t('#/inbox', 'Messages from reporters', 'reports'), t('#/registry-public', 'Public summary', 'reports'), t('#/research', 'Research data export', 'research')],
+    about: 'Reports of unfair treatment by AI that people send anonymously through the website or the app. A report moves from incoming to in review to approved for the public statistics (or is held, combined or declined), with a full history. The reporter’s own words stay encrypted; only aggregate figures are ever published.',
+    tools: [t('#/reports-overview', 'Case statistics', 'reports'), t('#/research', 'Research data export', 'research'), t('#/db/bias-registry/downloads', 'Downloads', 'datasets', null, ['reports']), t('#/db/bias-registry/settings', 'Texts & settings', 'datasets', null, ['reports'])],
     prefixes: ['reports', 'reports-overview', 'inbox', 'registry-public'],
   }),
   incidents: db('incident-map', {
-    icon: 'map',
-    about: 'Documented cases in which an automated or AI system harmed people, from court rulings, regulator decisions, official inquiries and the press. Cases name real organisations, so nothing is public until a person publishes it here.',
-    tools: [t('#/incident-map', 'Incident Map overview', 'incidents'), t('#/incident-map/candidates', 'Candidates from feeds', 'incidents'), t('#/incident-map/feeds', 'Feeds and settings', 'incidents')],
+    icon: 'map', label: 'AI Incident Map',
+    about: 'Documented cases in which an automated or AI system harmed people, from court rulings, regulator decisions, official inquiries and the press. Cases name real organisations, so nothing is public until a person publishes it.',
+    tools: [t('#/incident-map', 'Map overview', 'incidents'), t('#/incident-map/candidates', 'Candidates from feeds', 'incidents'), t('#/incident-map/feeds', 'Feeds and settings', 'incidents')],
     prefixes: ['incident-map'],
   }),
-  evaluations: obs('evaluations', 'Evaluations', 'Published evaluations and audits of AI systems. A person completes each record from its official sources, sends it to review and publishes it.'),
-  accountability: obs('accountability', 'Accountability & Remedy', 'Mechanisms through which people can complain about, appeal or obtain a remedy for AI decisions. A person completes each record from its official sources, sends it to review and publishes it.'),
+  evaluations: obs('evaluations', 'Evaluations', `Published evaluations and audits of AI systems. ${OBS_ABOUT}`),
+  accountability: obs('accountability', 'Accountability', `Mechanisms through which people can complain about, appeal or obtain a remedy for AI decisions. ${OBS_ABOUT}`),
 
-  // ------------------------------------------------------------------ Intelligence Hub (as on the website)
+  // ------------------------------------------------------------------ Intelligence Hub
   law: db('law-and-standards', {
     icon: 'book', count: 'policy',
-    about: 'The global database of AI laws, regulations, strategies, standards and institutions. Proposals (from the crawler or the monthly run) wait for you under “Proposals to verify”; the primary-source review checks each record against the official text; legal status shows how each record’s status was derived. Every change is versioned and logged.',
+    about: 'The global database of AI laws, regulations, strategies, standards and institutions. Proposals from the crawler and the updates wait in Approvals and are checked one by one against the official text. Every change is versioned and logged.',
     tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/hub/legal-status', 'Legal status', 'hub'),
       t('#/hub/verification', 'Verification centre', 'hub'), t('#/hub/documents', 'Documents', 'hub'), t('#/hub/countries', 'Countries', 'hub'),
-      t('#/hub/directory', 'Institutions & more', 'hub'), t('#/hub/sources', 'Hub sources', 'hub'), t('#/hub/crawler', 'Crawler', 'hub'), t('#/hub/monthly', 'Monthly run', 'hub'),
-      t('#/hub/archive', 'Data & verification archive', 'hub'), t('#/hub/external', 'OECD index', 'hub'), t('#/hub/briefings', 'AI briefings', 'hub'), t('#/hub/ai', 'AI & costs', 'hub'),
+      t('#/hub/directory', 'Institutions & more', 'hub'), t('#/hub/sources', 'Hub sources', 'hub'), t('#/hub/crawler', 'Crawler', 'hub'), t('#/hub/monthly', 'Country cycle', 'hub'),
+      t('#/hub/archive', 'Data & verification archive', 'hub'), t('#/hub/external', 'OECD index', 'hub'), t('#/hub/briefings', 'Earlier AI briefings', 'hub'), t('#/hub/ai', 'AI & costs', 'hub'),
       t('#/hub/analytics', 'Analytics', 'hub'), t('#/hub/audit', 'Audit trail', 'hub')],
     prefixes: ['hub'],
   }),
+  enforcement: obs('enforcement', 'Enforcement', `Regulator actions and court cases about AI. An investigation is never a finding of wrongdoing. ${OBS_ABOUT}`),
   register: db('algorithm-register', {
     icon: 'list',
-    about: 'Algorithmic and AI systems that public bodies have declared in official registers. The monthly refresh downloads the official registers again and compares them (no AI). “Codes to check” lists the codes our keyword rules assigned, which stay off the public site until a person checks them; “Canonical systems” groups the same system across registers.',
-    tools: [t('#/hub/register-codes', 'Codes to check', 'hub'), t('#/register-systems', 'Canonical systems', 'hub')],
+    about: 'Algorithmic and AI systems that public bodies have declared in official registers. An update downloads the official registers again and compares them; you apply the refresh. Codes our keyword rules assigned stay off the public site until a person checks them.',
+    tools: [t('#/hub/register-codes', 'Codes to check', 'hub'), t('#/register-systems', 'Canonical systems', 'hub'), t('#/databases', 'Apply the refresh', 'automation')],
     prefixes: ['hub/register', 'hub/register-codes', 'register-systems'],
   }),
-  enforcement: obs('enforcement', 'Enforcement & Litigation', 'Regulator actions and court cases about AI. An investigation is never a finding of wrongdoing. A person completes each record from its official sources, sends it to review and publishes it.'),
-  procurement: obs('procurement', 'Procurement & Vendors', 'Public tenders and contracts for AI. A tender is not an award, an award is not a deployment, and a supplier is not the developer. A person completes each record from its official sources, sends it to review and publishes it.'),
-  impact: obs('impact-assessments', 'Impact Assessments', 'Published algorithmic and AI impact assessments. A person completes each record from its official sources, sends it to review and publishes it.'),
-  standards: obs('standards-implementation', 'Standards Implementation', 'How AI standards are taken up in practice. A person completes each record from its official sources, sends it to review and publishes it.'),
+  impact: obs('impact-assessments', 'Impact Assessments', `Published algorithmic and AI impact assessments. ${OBS_ABOUT}`),
+  standards: obs('standards-implementation', 'Standards Implementation', `How AI standards are taken up in practice. ${OBS_ABOUT}`),
+  procurement: obs('procurement', 'Procurement & Vendors', 'Retired database (no records): kept dormant.'),
   governance: db('governance-implementation', {
     icon: 'shield',
     about: 'Indicators of how jurisdictions put AI governance into practice. A researcher approves each indicator and its methodology; values are confirmed one by one. It is not a ranking and has no overall score.',
     prefixes: ['governance'],
   }),
 
-  // ------------------------------------------------------------------ publications
+  // ------------------------------------------------------------------ News & Newsletter
   news: {
     label: 'AI Policy News', icon: 'news', count: 'stories', href: '#/aipolicy-news/dashboard',
-    about: 'The newsroom. The crawler reads the news sources; rules drop weak items and duplicates; the strongest stories are written with every fact quoted from its sources and wait for an editor here. “Dataset updates” offers newly published database records as story ideas. AI is paused, so nothing is written automatically until AI is switched on.',
+    about: 'The newsroom. The crawler reads the news sources; rules drop weak items and duplicates; stories wait for an editor here. “Dataset updates” offers newly published database records as story ideas. AI is paused, so nothing is written automatically.',
     tabs: [['dashboard', 'Dashboard'], ['control', 'Control centre'], ['candidates', 'Story ideas'], ['dataset-updates', 'Dataset updates'], ['articles', 'Articles'], ['calendar', 'Calendar'], ['images', 'Images'], ['sources', 'News sources'], ['prompts', 'Prompts'], ['costs', 'AI costs'], ['settings', 'Settings']]
       .map(([k, label]) => t(`#/aipolicy-news/${k}`, label, 'news')),
     prefixes: ['aipolicy-news', 'newsroom', 'desk'],
   },
   newsletter: {
     label: 'aipolicy Monthly', icon: 'send', count: 'briefings', href: '#/newsletter/dashboard',
-    about: 'The monthly briefing for subscribers. Each edition is drafted from what the platform made public, with anything internal removed first. Nothing is sent until an administrator approves one exact version.',
-    tabs: [t('#/newsletter/dashboard', 'Editions', 'newsletter'), t('#/newsletter/subscribers', 'Subscribers', 'subscribers'), t('#/newsletter/settings', 'Settings and prompts', 'newsletter'), t('#/newsletter/deliverability', 'Deliverability', 'newsletter')],
+    about: 'The monthly newsletter, fully automatic: after each monthly update (once you have decided its databases) the edition is drafted from what was published — records and the month’s AI Policy News articles — checked, and sent by itself after a review window in which you can open, edit, pause or cancel it.',
+    tabs: [t('#/newsletter/dashboard', 'Editions and sending', 'newsletter'), t('#/newsletter/subscribers', 'Subscribers', 'subscribers'), t('#/newsletter/settings', 'Settings', 'newsletter'), t('#/newsletter/deliverability', 'E-mail delivery', 'newsletter')],
     prefixes: ['newsletter', 'briefings'],
   },
 
-  // ------------------------------------------------------------------ Research & Advisory
+  // ------------------------------------------------------------------ Research
   lab: {
-    label: 'Research Lab', icon: 'flask', count: 'toApprove', href: '#/experiments',
-    about: 'Studies the public takes part in (surveys, experiments, polls). Each study goes through protocol review, ethics approval (recorded by the Super Administrator under the current rule), a second person’s approval, a pilot and fieldwork before results are published. Research outputs are the publications, papers, datasets and events of the research library. Drafts are papers and reports you write or upload here: private until you approve one for the library. Research data export gives research partners anonymised Bias Registry data.',
-    tabs: [t('#/experiments', 'Studies', 'experiments'), t('#/research-outputs', 'Research outputs', 'experiments'), t('#/research-drafts', 'Drafts (papers and reports)', 'experiments'), t('#/research', 'Research data export', 'research')],
-    prefixes: ['experiments', 'research-outputs', 'research-drafts', 'research'],
+    label: 'Research Lab studies', icon: 'flask', count: 'toApprove', href: '#/experiments',
+    about: 'Studies the public takes part in (surveys, experiments, polls). Each study goes through protocol review, ethics approval, a second person’s approval, a pilot and fieldwork before results are published.',
+    tabs: [t('#/experiments', 'Studies', 'experiments')], prefixes: ['experiments'],
   },
+  library: {
+    label: 'Drafts & library', icon: 'book', href: '#/research-drafts',
+    about: 'Papers and reports you write or upload here (private until you approve one for the library), and the research outputs of the public Research library.',
+    tabs: [t('#/research-drafts', 'Drafts (papers and reports)', 'experiments'), t('#/research-outputs', 'Research library', 'experiments'), t('#/research', 'Research data export', 'research')],
+    prefixes: ['research-drafts', 'research-outputs', 'research'],
+  },
+  assistant: {
+    label: 'Research Assistant', icon: 'chat', href: '#/research-assistant',
+    about: '“Ask aipolicy”, the research assistant on the website (in build): it maps a question to the platform’s databases with written rules and answers from their PUBLISHED records only. Guided mode is on; AI answers are off.',
+    tabs: [t('#/research-assistant', 'Research Assistant', 'automation')], prefixes: ['research-assistant'],
+  },
+
+  // ------------------------------------------------------------------ Advisory
   advisory: {
-    label: 'Advisory', icon: 'briefcase', count: 'holds', href: '#/engagements',
+    label: 'Engagements', icon: 'briefcase', count: 'holds', href: '#/engagements',
     about: 'Paid work for organisations (audits, assessments, workshops). The independence register makes sure Advisory never works for an organisation whose systems our Research is examining.',
     tabs: [t('#/engagements', 'Engagements', 'advisory'), t('#/firewall', 'Independence register', 'firewall')], prefixes: ['engagements', 'firewall'],
   },
@@ -130,7 +144,7 @@ export const SECTIONS = {
   },
   readers: {
     label: 'Reader accounts', icon: 'users', href: '#/readers',
-    about: 'The free reader accounts of the website and the app (sign-in by e-mail link or phone code): how many there are, how they sign in, what they follow and download. Counts only: no address or name is shown here, and nobody can sign in as a reader.',
+    about: 'The free reader accounts of the website and the app: how many there are, how they sign in, what they follow and download. Counts only: no address or name is shown here.',
     tabs: [t('#/readers', 'Reader accounts', 'audience')], prefixes: ['readers'],
   },
   api: {
@@ -139,9 +153,16 @@ export const SECTIONS = {
     tabs: [t('#/api-access', 'Public API', 'config')], prefixes: ['api-access'],
   },
 
+  // ------------------------------------------------------------------ aipolicy App
+  app: {
+    label: 'App versions', icon: 'download', href: '#/app',
+    about: 'The downloadable aipolicy app offered on the website’s download page: upload a new version, preview it, make it the current one, retire old ones, and see how often each was downloaded.',
+    tabs: [t('#/app', 'App versions', 'config')], prefixes: ['app'],
+  },
+
   // ------------------------------------------------------------------ Settings
   team: {
-    label: 'Team & roles', icon: 'users', href: '#/team',
+    label: 'Team', icon: 'users', href: '#/team',
     about: 'Who has access and what each of the seven roles may do. Only the Super Administrator assigns roles; every change is written to the activity log.',
     tabs: [t('#/team', 'Team & roles', 'team')], prefixes: ['team'],
   },
@@ -152,14 +173,22 @@ export const SECTIONS = {
   },
   automation: {
     label: 'AI & automation', icon: 'refresh', count: 'failingJobs', href: '#/automation',
-    about: 'AI is paused: nothing is written, scored or translated by AI until the Super Administrator switches it on. Here are the AI switch and models, the AI tasks (each off until switched on), the research assistant (“Ask aipolicy”, in build), every automated job with its runs and failures, and the monthly schedule of the databases.',
-    tabs: [t('#/automation', 'AI & schedule', 'automation'), t('#/ai-tasks', 'AI tasks', 'automation'), t('#/research-assistant', 'Research assistant', 'automation'), t('#/jobs', 'Jobs', 'jobs'), t('#/databases', 'Database updates', 'automation')],
-    prefixes: ['automation', 'ai-tasks', 'research-assistant', 'jobs', 'databases'],
+    about: 'AI is paused: nothing is written, scored or translated by AI until the Super Administrator switches it on. Here are the AI switch and models, the AI tasks (each off until switched on), every automated job with its runs and failures, and the database refresh schedules.',
+    tabs: [t('#/automation', 'AI & schedule', 'automation'), t('#/ai-tasks', 'AI tasks', 'automation'), t('#/jobs', 'Jobs', 'jobs'), t('#/databases', 'Database refreshes', 'automation')],
+    prefixes: ['automation', 'ai-tasks', 'jobs', 'databases'],
   },
   monthly: {
-    label: 'Monthly update', icon: 'calendar', href: '#/monthly-update',
-    about: 'One button that updates all eleven databases for review — every collector, change detection, verification, duplicate check and coverage — and reports what is new. It publishes nothing: new and changed records wait in the review queues.',
+    label: 'Monthly update schedule', icon: 'calendar', href: '#/monthly-update',
+    about: 'The monthly update of all databases: one button that reads every source, checks for changes, duplicates and coverage, and puts what is new into each database’s Approvals. It publishes nothing by itself. Each database can also be updated on its own (its Updates tab).',
     tabs: [t('#/monthly-update', 'Monthly update', 'automation')], prefixes: ['monthly-update'],
+  },
+  data: {
+    label: 'Sources & data quality', icon: 'list', href: '#/workspaces',
+    about: 'What the databases are built from and how healthy they are: all databases side by side, every source the platform reads, source health, the people, organisations and laws named across the databases, evidence, data quality, coverage per country, dataset snapshots and search synonyms.',
+    tabs: [t('#/workspaces', 'All databases', 'datasets'), t('#/sources', 'All sources', 'sources'), t('#/source-health', 'Source health', 'sources'),
+      t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/coverage', 'Coverage', 'coverage'),
+      t('#/datasets', 'Datasets and snapshots', 'datasets'), t('#/search-synonyms', 'Search synonyms', 'datasets'), t('#/observatory', 'All observatories', 'observatories')],
+    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
   },
   health: {
     label: 'System health', icon: 'pulse', href: '#/system-health',
@@ -175,14 +204,18 @@ export const SECTIONS = {
 
 /** The menu groups, in order. `null` = no heading. */
 export const NAV = [
-  { group: null, items: ['home', 'search', 'review', 'data'] },
+  { group: null, items: ['home', 'review', 'platform'] },
   { group: 'AI Bias', items: ['registry', 'incidents', 'evaluations', 'accountability'] },
-  { group: 'Intelligence Hub', items: ['law', 'register', 'enforcement', 'impact', 'standards', 'governance'] },   // 'procurement' is retired (migration 256): add it back here when re-enabled
-  { group: 'News & Monthly', items: ['news', 'newsletter'] },
-  { group: 'Research & Advisory', items: ['lab', 'advisory', 'enquiries'] },
+  { group: 'Intelligence Hub', items: ['law', 'enforcement', 'register', 'impact', 'standards', 'governance'] },   // 'procurement' is retired (migration 256): add it back here when re-enabled
+  { group: 'News & Newsletter', items: ['news', 'newsletter'] },
+  { group: 'Research', items: ['lab', 'library', 'assistant'] },
+  { group: 'Advisory', items: ['advisory', 'enquiries'] },
   { group: 'Readers & API', items: ['audience', 'readers', 'api'] },
-  { group: 'Settings', items: ['team', 'config', 'automation', 'monthly', 'health', 'activity'] },
+  { group: 'aipolicy App', items: ['app'] },
+  { group: 'Settings', items: ['team', 'config', 'automation', 'monthly', 'data', 'health', 'activity'] },
 ];
+/** The menu group a section sits in (for the breadcrumbs). */
+export const groupOf = (key) => NAV.find((g) => g.items.includes(key))?.group ?? null;
 
 /** Whether a tab may be shown to this person: its area, or the special capability it names. */
 export const tabVisible = (tab, me) => (me.areas.includes(tab.area) && (tab.need ?? []).every((a) => me.areas.includes(a))) || (!!tab.cap && (me.capabilities ?? []).includes(tab.cap));
@@ -199,23 +232,37 @@ export function sectionOf(route) {
 export const sectionHref = (key, me) => [...SECTIONS[key].tabs, ...(SECTIONS[key].tools ?? [])].find((x) => tabVisible(x, me))?.href ?? SECTIONS[key].href;
 /** Whether the menu shows a section to this person. Search is for everybody (the API filters what it finds). */
 export const sectionVisible = (key, me) => key === 'search' || [...SECTIONS[key].tabs, ...(SECTIONS[key].tools ?? [])].some((x) => tabVisible(x, me));
+/** The tab (or tool) of a section that is the current one for a route: the longest address that is a prefix of it. */
+export function currentTab(section, route, me) {
+  const s = SECTIONS[section];
+  if (!s) return null;
+  const path = route.split('?')[0];
+  return [...s.tabs, ...(s.tools ?? [])].filter((x) => tabVisible(x, me)).filter((x) => { const h = x.href.slice(1).split('?')[0]; return path === h || path.startsWith(h + '/'); })
+    .sort((a, b) => b.href.length - a.href.length)[0] ?? null;
+}
 
-/** The bar at the top of every page in a section: what it is for, and its parts. */
+/** The header of every page in a section: breadcrumbs (group › section › part), what it is for, and its parts. */
 export function SectionBar({ section, route, me }) {
   const s = SECTIONS[section];
   if (!s) return null;
   const tabs = s.tabs.filter((x) => tabVisible(x, me));
   const tools = (s.tools ?? []).filter((x) => tabVisible(x, me));
-  const path = route.split('?')[0];
-  // The tab whose address is the longest prefix of the route is the current one (e.g. #/hub/register-codes, not #/hub).
-  const current = [...tabs, ...tools].map((x) => x.href.slice(1)).filter((h) => path === h || path.startsWith(h + '/')).sort((a, b) => b.length - a.length)[0];
+  const cur = currentTab(section, route, me);
+  const group = groupOf(section);
+  const first = sectionHref(section, me);
   return (
     <div class="sbar">
+      <nav class="crumbs" aria-label="You are here"><ol>
+        <li><a href="#/">Home</a></li>
+        {group && <li><span>{group}</span></li>}
+        <li>{cur && cur.href !== first ? <a href={first}>{s.label}</a> : <span aria-current={!cur || cur.href === first ? 'page' : undefined}>{s.label}</span>}</li>
+        {cur && cur.href !== first && <li><span aria-current="page">{cur.label}</span></li>}
+      </ol></nav>
       <div class="sbar__head"><Icon name={s.icon} size={18} /><strong>{s.label}</strong></div>
       <p class="sbar__about">{s.about}</p>
       <details class="sbar__more"><summary>What is this?</summary><p>{s.about}</p></details>
-      {tabs.length > 1 && <nav class="sbar__tabs" aria-label={`${s.label} sections`}>{tabs.map((x) => <a href={x.href} aria-current={x.href.slice(1) === current ? 'page' : undefined}>{x.label}</a>)}</nav>}
-      {tools.length > 0 && <nav class="sbar__tabs sbar__tools" aria-label={`More in ${s.label}`}><span class="sbar__toolslabel">More in this database:</span>{tools.map((x) => <a href={x.href} aria-current={x.href.slice(1) === current ? 'page' : undefined}>{x.label}</a>)}</nav>}
+      {tabs.length > 1 && <nav class="sbar__tabs" aria-label={`${s.label}: sections`}>{tabs.map((x) => <a href={x.href} aria-current={x === cur ? 'page' : undefined}>{x.label}</a>)}</nav>}
+      {tools.length > 0 && <nav class="sbar__tabs sbar__tools" aria-label={`More in ${s.label}`}><span class="sbar__toolslabel">More tools:</span>{tools.map((x) => <a href={x.href} aria-current={x === cur ? 'page' : undefined}>{x.label}</a>)}</nav>}
     </div>
   );
 }

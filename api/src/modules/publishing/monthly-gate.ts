@@ -17,19 +17,26 @@ export class MonthlyApprovalRequired extends Error {
   }
 }
 
-/** The run that brought in an item created at `createdAt`, when the owner has not approved `dataset` for it; else null. */
-export async function pendingMonthlyApproval(db: Db, dataset: string, createdAt: Date | string | null | undefined): Promise<number | null> {
+/** SQL: a run concerns `$1` (a run started for some databases only carries options.datasets; migration 264). */
+export const RUN_COVERS_SQL = `(r.options->'datasets' IS NULL OR jsonb_typeof(r.options->'datasets') <> 'array' OR (r.options->'datasets') @> to_jsonb($1::text))`;
+
+/**
+ * The run that brought in an item created at `createdAt`, when the owner has approved neither `dataset` for it nor this
+ * item (`itemId`, migration 264); else null. A run started for other databases only does not hold the item.
+ */
+export async function pendingMonthlyApproval(db: Db, dataset: string, createdAt: Date | string | null | undefined, itemId?: string | number | null): Promise<number | null> {
   if (!createdAt || !(GATED_DATASETS as readonly string[]).includes(dataset)) return null;
   if (!(await db.query<{ t: string | null }>(`SELECT to_regclass('mu_dataset_approvals')::text AS t`)).rows[0]?.t) return null;
   const r = (await db.query<{ id: number }>(`SELECT r.id::int AS id FROM mu_runs r
-      WHERE r.requested_at <= $2::timestamptz AND (r.finished_at IS NULL OR r.finished_at >= $2::timestamptz)
+      WHERE r.requested_at <= $2::timestamptz AND (r.finished_at IS NULL OR r.finished_at >= $2::timestamptz) AND ${RUN_COVERS_SQL}
         AND NOT EXISTS (SELECT 1 FROM mu_dataset_approvals a WHERE a.run_id = r.id AND a.dataset = $1 AND a.decision = 'approved')
-      ORDER BY r.requested_at DESC LIMIT 1`, [dataset, createdAt instanceof Date ? createdAt.toISOString() : createdAt])).rows[0];
+        AND NOT ($3::text IS NOT NULL AND EXISTS (SELECT 1 FROM mu_item_approvals i WHERE i.run_id = r.id AND i.dataset = $1 AND i.item_id = $3::text AND i.decision = 'approved'))
+      ORDER BY r.requested_at DESC LIMIT 1`, [dataset, createdAt instanceof Date ? createdAt.toISOString() : createdAt, itemId == null ? null : String(itemId)])).rows[0];
   return r?.id ?? null;
 }
 
-/** Throws MonthlyApprovalRequired when the item waits for the owner's approval of its database. */
-export async function monthlyGate(db: Db, dataset: string, createdAt: Date | string | null | undefined) {
-  const run = await pendingMonthlyApproval(db, dataset, createdAt);
+/** Throws MonthlyApprovalRequired when the item waits for the owner's approval of its database (or of itself). */
+export async function monthlyGate(db: Db, dataset: string, createdAt: Date | string | null | undefined, itemId?: string | number | null) {
+  const run = await pendingMonthlyApproval(db, dataset, createdAt, itemId);
   if (run != null) throw new MonthlyApprovalRequired(run, dataset);
 }

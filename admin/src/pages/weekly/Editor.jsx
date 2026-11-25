@@ -39,7 +39,7 @@ export function Editor({ d, id, reload, locked, request }) {
       {d.edition.approved_version && !locked && <div class="notice notice--warn" role="note"><Icon name="alert" size={18} /><span>This edition is approved (version {d.edition.approved_version}). Saving a change creates a new version and <strong>removes the approval</strong>; an admin must approve again before it can be sent.</span></div>}
       {locked && <div class="notice notice--info"><Icon name="lock" size={18} /><span>This edition can no longer be edited ({d.edition.status}).</span></div>}
       <section class="card card__pad stack">
-        <h2 class="nr-h">Page 1 — {d.edition.cadence === 'weekly' ? 'Weekly' : 'Monthly'} global AI briefing</h2>
+        <h2 class="nr-h">Page 1 — {d.edition.cadence === 'weekly' ? 'Earlier-format' : 'Monthly'} global AI briefing</h2>
         <T locked={locked} label="Main headline" rows={1} value={c.headline} onInput={(v) => upd((n) => { n.headline = v; })} />
         <T locked={locked} label="Executive introduction" rows={4} value={c.intro} onInput={(v) => upd((n) => { n.intro = v; })} />
         <T locked={locked} label={`Editor’s note: what made this ${d.edition.cadence === 'weekly' ? 'week' : 'month'} significant (optional)`} rows={3} value={c.editorial_note} onInput={(v) => upd((n) => { n.editorial_note = v; })} />
@@ -48,7 +48,7 @@ export function Editor({ d, id, reload, locked, request }) {
           <Cites known={known} locked={locked} value={k.cites} onInput={(v) => upd((n) => { n.key_developments[i].cites = v; })} />
           {!locked && <Button size="sm" variant="ghost" onClick={() => upd((n) => { n.key_developments.splice(i, 1); })}>Remove</Button>}</div>)}
         {!locked && c.key_developments.length < 5 && <Button size="sm" onClick={() => upd((n) => { n.key_developments.push({ text: '', cites: [] }); })}><Icon name="plus" size={14} />Add a key development</Button>}
-        <h3 class="nr-h" style="font-size:13.5px">{d.edition.cadence === 'weekly' ? 'This week at a glance' : 'This month at a glance'}</h3>
+        <h3 class="nr-h" style="font-size:13.5px">{d.edition.cadence === 'weekly' ? 'At a glance (earlier format)' : 'This month at a glance'}</h3>
         {c.at_a_glance.map((a, i) => <div class="wk-item grid grid--2"><T locked={locked} label="Label" rows={1} value={a.label} onInput={(v) => upd((n) => { n.at_a_glance[i].label = v; })} />
           <T locked={locked} label="Text" value={a.text} onInput={(v) => upd((n) => { n.at_a_glance[i].text = v; })} /><Cites known={known} locked={locked} value={a.cites} onInput={(v) => upd((n) => { n.at_a_glance[i].cites = v; })} />
           {!locked && <div><Button size="sm" variant="ghost" onClick={() => upd((n) => { n.at_a_glance.splice(i, 1); })}>Remove</Button></div>}</div>)}
@@ -100,7 +100,7 @@ export function Editor({ d, id, reload, locked, request }) {
         {c.platform.map((p, i) => <div class="wk-item"><T locked={locked} label={`Note ${i + 1}`} value={p.text} onInput={(v) => upd((n) => { n.platform[i].text = v; })} /><Cites known={known} locked={locked} value={p.cites} onInput={(v) => upd((n) => { n.platform[i].cites = v; })} />
           {!locked && <Button size="sm" variant="ghost" onClick={() => upd((n) => { n.platform.splice(i, 1); })}>Remove</Button>}</div>)}
         {!locked && c.platform.length < 6 && <Button size="sm" onClick={() => upd((n) => { n.platform.push({ text: '', cites: [] }); })}><Icon name="plus" size={14} />Add a note</Button>}
-        <h2 class="nr-h" style="margin-top:12px">{d.edition.cadence === 'weekly' ? 'What to watch next week (3–5)' : 'What to watch next month (up to 5)'}</h2>
+        <h2 class="nr-h" style="margin-top:12px">{d.edition.cadence === 'weekly' ? 'What to watch next (3–5)' : 'What to watch next month (up to 5)'}</h2>
         {c.watch_next.map((w, i) => <div class="wk-item grid grid--2"><Field label="Date (optional)"><input class="input" type="date" disabled={locked} value={w.date && w.date.length === 10 ? w.date : ''} onInput={(e) => upd((n) => { n.watch_next[i].date = e.currentTarget.value || null; })} /></Field>
           <T locked={locked} label="What to watch" value={w.text} onInput={(v) => upd((n) => { n.watch_next[i].text = v; })} /><Cites known={known} locked={locked} value={w.cites} onInput={(v) => upd((n) => { n.watch_next[i].cites = v; })} />
           {!locked && <div><Button size="sm" variant="ghost" onClick={() => upd((n) => { n.watch_next.splice(i, 1); })}>Remove</Button></div>}</div>)}

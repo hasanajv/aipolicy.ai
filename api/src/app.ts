@@ -36,6 +36,7 @@ import { coverageRoutes } from './routes/coverage.js';
 import { observatoryRoutes } from './routes/observatory.js';
 import { governanceRoutes } from './routes/governance.js';
 import { intelligenceRoutes } from './routes/intelligence.js';
+import { appRoutes } from './routes/app.js';
 import { researchAssistantRoutes } from './routes/research-assistant.js';
 import { seoRoutes } from './routes/seo.js';
 import { publicApiRoutes } from './routes/public-api.js';
@@ -134,7 +135,9 @@ export function createApp(deps: Deps) {
   // M2.3: a document uploaded to the Incident Map intake (admin/incidents.ts /candidates/upload), up to 10 MB as well.
   // Research drafts (admin/research-drafts.ts): an uploaded draft file up to 10 MB, and the text of a draft up to 1 MB.
   const draftText = bodyLimit({ maxSize: 1024 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
-  app.use('/admin/api/*', (c, next) => (c.req.method === 'POST' && (/^\/admin\/api\/experiments\/[0-9a-f-]{36}\/ethics\/\d+\/documents$/i.test(c.req.path) || c.req.path === '/admin/api/incidents/candidates/upload'
+  // The downloadable aipolicy app (admin/app-releases.ts): one version's file, up to APP_RELEASE_MAX_MB (default 200 MB).
+  const appUpload = bodyLimit({ maxSize: deps.cfg.appReleaseMaxBytes, onError: (c) => c.json({ error: 'payload_too_large', message: `The file is larger than ${Math.round(deps.cfg.appReleaseMaxBytes / 1048576)} MB.` }, 413) });
+  app.use('/admin/api/*', (c, next) => (c.req.method === 'POST' && /^\/admin\/api\/app-releases\/\d{1,12}\/file$/.test(c.req.path) ? appUpload : c.req.method === 'POST' && (/^\/admin\/api\/experiments\/[0-9a-f-]{36}\/ethics\/\d+\/documents$/i.test(c.req.path) || c.req.path === '/admin/api/incidents/candidates/upload'
     || /^\/admin\/api\/research-outputs\/drafts\/[0-9a-f-]{36}\/files$/i.test(c.req.path)) ? ethicsUpload
     : ['POST', 'PUT'].includes(c.req.method) && /^\/admin\/api\/research-outputs\/drafts(\/[0-9a-f-]{36})?$/i.test(c.req.path) ? draftText : adminBody)(c, next));
   app.route('/admin/api', adminApi(deps));
@@ -173,6 +176,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/governance-implementation', governanceRoutes(deps));
   app.route('/v1/intelligence', intelligenceRoutes(deps));   // Phase 5 intelligence layer: profiles, comparisons, time series, confirmed links (draft wording)
   app.route('/v1/research-assistant', researchAssistantRoutes(deps));   // "Ask aipolicy" (in build): guided research over published data; AI answering mode built, off
+  app.route('/v1/app', appRoutes(deps));   // the downloadable aipolicy app: latest version and its download (counted, nothing personal)
   app.route('/v1/seo', seoRoutes(deps));   // SEO feed for the website build: indexing eligibility, public payloads only (docs/SEO-ARCHITECTURE.md §2.4)
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));

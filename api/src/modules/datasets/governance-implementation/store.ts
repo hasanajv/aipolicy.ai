@@ -229,7 +229,7 @@ export async function decideObservation(outer: Db, id: number, input: { decision
     const o = (await db.query<any>(`SELECT * FROM gov_observations WHERE id = $1`, [id])).rows[0];
     if (!o) throw new GovError('not_found', 404);
     if (o.review_state !== 'proposed') throw new GovError('wrong_state', 409, { state: o.review_state });
-    if (decision === 'confirm') await gated(db, o.created_at);
+    if (decision === 'confirm') await gated(db, o.created_at, id);
     if (decision === 'reject') {
       await db.query(`UPDATE gov_observations SET review_state = 'rejected', decision_note = $2, confirmed_by_name = NULL WHERE id = $1`, [id, `${note} (${actor.name})`]);
     } else {
@@ -243,8 +243,8 @@ export async function decideObservation(outer: Db, id: number, input: { decision
 }
 
 /** The owner's per-database approval of a monthly update (modules/publishing/monthly-gate.ts). */
-async function gated(db: Db, createdAt: Date | string) {
-  try { await monthlyGate(db, 'governance-implementation', createdAt); } catch (e) {
+async function gated(db: Db, createdAt: Date | string, id?: number | string) {
+  try { await monthlyGate(db, 'governance-implementation', createdAt, id); } catch (e) {
     if ((e as { code?: string }).code === 'monthly_approval_required') throw new GovError('monthly_approval_required', 409, { message: (e as Error).message, run: (e as { runId?: number }).runId });
     throw e;
   }
@@ -311,7 +311,7 @@ export async function confirmObservationByOwnerDecision(outer: Db, id: number, o
     const ob = (await db.query<any>(`SELECT o.*, i.version AS current_version FROM gov_observations o JOIN gov_indicators i ON i.id = o.indicator_id WHERE o.id = $1`, [id])).rows[0];
     if (!ob) throw new GovError('not_found', 404);
     if (ob.review_state !== 'proposed') throw new GovError('wrong_state', 409, { state: ob.review_state });
-    await gated(db, ob.created_at);
+    await gated(db, ob.created_at, id);
     await db.query(`UPDATE gov_observations SET review_state = 'withdrawn', decision_note = $1 WHERE indicator_id = $2 AND jurisdiction = $3 AND period = $4 AND review_state = 'confirmed'`,
       [`Replaced by an observation confirmed by ${o.name}.`, ob.indicator_id, ob.jurisdiction, ob.period]);
     await db.query(`UPDATE gov_observations SET review_state = 'confirmed', indicator_version = $5, confirmation_basis = 'owner_decision', confirmation_decision = $2, confirmed_by_staff = NULL, confirmed_by_name = $3,

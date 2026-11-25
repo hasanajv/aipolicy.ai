@@ -106,8 +106,11 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/auth\/(login|login\/code|login\/recovery|logout)$/, 'public'],   // signing in (password, code, recovery code) and out
   [/^\/auth\//, 'session'],                             // own account (password, two-step, recovery codes, own sessions)
   [/^\/(dashboard|meta)$/, rw('dashboard')],
-  [/^\/dashboard\/actions$/, rw('dashboard')],          // M6.1 the prioritised action queue (each entry filtered by capability inside)
+  [/^\/dashboard\/actions$/, rw('dashboard')],
+  [/^\/dashboard\/(today|platform)$/, rw('dashboard')],   // Home "Today" and the platform map (25 Nov 2026): each part filtered by capability inside
+  [/^\/app-releases(\/|$)/, rw('config')],              // the downloadable aipolicy app: versions, upload, make current (owner and administrators)          // M6.1 the prioritised action queue (each entry filtered by capability inside)
   [/^\/system-health(\/|$)/, rw('health')],             // M6.8 system health; running the checks now = health:edit
+  [/^\/workspaces\/[^/]+\/update-run$/, { read: 'datasets:view', write: 'automation:edit' }],   // an update of ONE database on demand (25 Nov 2026): who may start updates
   [/^\/workspaces(\/|$)/, rw('datasets')],               // M6.3 dataset workspaces (read-only); each dataset also needs its own area's view inside
   [/^\/source-health(\/|$)/, rw('sources')],             // M6.4 source health dashboard (read-only)
   [/^\/search(\/|$)/, rw('dashboard')],                  // M6.5 universal admin search: scopes filtered by capability inside; saving a search = dashboard:edit

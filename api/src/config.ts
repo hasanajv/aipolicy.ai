@@ -39,6 +39,7 @@ export interface Config {
   registryCellMin: number;        // any public count below this is shown as "fewer than N"
   researchExportToken?: string;   // enables GET /v1/research/export.csv (32+ chars); unset = disabled
   adminUiDir?: string;            // folder with the built admin panel (admin/dist); served at /admin when set
+  appReleaseMaxBytes: number;     // the largest aipolicy app file the admin accepts (APP_RELEASE_MAX_MB, default 200 MB)
   /** Global request budget across all clients (core/global-limit.ts; RATE_LIMIT_GLOBAL_* / RATE_LIMIT_ADMIN_*). */
   globalLimit: GlobalLimitConfig;
   ai: AiConfig;
@@ -143,6 +144,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     registryPublicMin: Number(env.REGISTRY_PUBLIC_MIN ?? 50),
     registryCellMin: Number(env.REGISTRY_CELL_MIN ?? 10),
     adminUiDir: env.ADMIN_UI_DIR || undefined,
+    appReleaseMaxBytes: Math.max(1, Number(env.APP_RELEASE_MAX_MB ?? 200) || 200) * 1024 * 1024,
     globalLimit: globalLimitConfig(env, mode),
     ai: {
       enabled: env.AI_ENABLED !== '0',
