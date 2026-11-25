@@ -26,7 +26,7 @@ jobs:
 
   api:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60          # the full suite needs well over 15 minutes on a hosted runner
     defaults: { run: { working-directory: api } }
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +50,7 @@ jobs:
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
+      - run: npm ci --prefix ../api   # the demo build bundles the API's shared definitions (and their packages)
       - run: npm run build:demo
 
   site:
