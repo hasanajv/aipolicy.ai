@@ -1,7 +1,7 @@
 // "Ask aipolicy" AI answering mode — BUILT, SWITCHED OFF (docs/RESEARCH-ASSISTANT.md §5; brief §10).
 //
 //   question → retrieval over PUBLISHED records only (search_documents, record databases that are listed publicly; no
-//   news, no Weekly, no research outputs, never a Bias Registry report or an internal note: none of them is a record of
+//   news, no newsletter, no research outputs, never a Bias Registry report or an internal note: none of them is a record of
 //   these databases, and the index holds published rows only) → ai.json({ task: 'ask_aipolicy' }) → every statement must
 //   cite a retrieved record (an uncited statement is removed), numbers not found in the sources are reported → the answer
 //   distinguishes facts, allegations, findings and interpretation and states its limits.

@@ -272,7 +272,7 @@ dialog.dlg::backdrop { background: rgba(22,26,34,.5); }
 .side__who span { color: #B8BDC8; }
 .tabs .count { color: var(--muted); }
 
-/* Weekly Briefing preview: reads like the e-mail subscribers receive */
+/* Newsletter (aipolicy Monthly) preview: reads like the e-mail subscribers receive */
 .brief { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.6; max-width: 640px; }
 .brief h3 { font-family: inherit; font: 700 15px Sora, Arial, sans-serif; margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .brief p { margin: 0 0 12px; }
@@ -283,51 +283,11 @@ details > summary { cursor: pointer; font-weight: 600; }
 
 /* ---------------------------------------------------------------- AI Policy News */
 .nr-h { font-size:15px; margin:0 0 12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.nr-desk { display:grid; grid-template-columns:minmax(0, 380px) minmax(0, 1fr); gap:18px; align-items:start; }
-.nr-panel { min-width:0; scroll-margin-top:16px; }
-@media (max-width:1100px) { .nr-desk { grid-template-columns:minmax(0, 1fr); } }
-.nr-queue { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; max-height:calc(100vh - 230px); overflow-y:auto; padding-right:2px; }
-@media (max-width:1100px) { .nr-queue { max-height:none; } }
-.nr-row { width:100%; text-align:left; display:flex; flex-direction:column; gap:5px; padding:12px 14px; border-radius:12px; border:1px solid var(--rule); background:#fff; font:inherit; color:var(--ink); cursor:pointer; }
-.nr-row:hover { border-color:var(--ink-2); }
-.nr-row[aria-current="true"] { border-color:var(--ink); box-shadow:inset 3px 0 0 var(--red); }
-.nr-row strong { font-size:14px; line-height:1.35; }
-.nr-row__top { display:flex; align-items:center; gap:8px; font-size:12px; }
-.nr-flag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; }
-.nr-flag--ok { background:#E3F1E8; color:#1F6640; } .nr-flag--warn { background:#FBEBD2; color:#7A4F0E; }
-.nr-checks { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:6px 16px; font-size:13.5px; }
-.nr-checks li { display:flex; gap:8px; align-items:flex-start; }
-.nr-checks li.ok svg { color:#1F6640; } .nr-checks li.no { color:#7A4F0E; font-weight:600; }
-.nr-issues { margin:10px 0 0; padding-left:18px; font-size:13px; color:#7A4F0E; }
-.nr-quote { margin:4px 0; padding:6px 12px; border-left:3px solid var(--rule); color:var(--ink-2); font-size:13.5px; font-family:Georgia, 'Times New Roman', serif; }
-.nr-edition { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
 .nr-kicker { margin:0 0 4px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--red-dark); }
-.nr-big { margin:0 0 10px; font-size:18px; font-weight:600; } .nr-big b { font-size:40px; font-weight:800; letter-spacing:-.03em; margin-right:6px; font-variant-numeric:tabular-nums; }
-.nr-meter { display:flex; gap:4px; margin-bottom:10px; }
-.nr-meter i { width:26px; height:10px; border-radius:3px; background:var(--rule); position:relative; }
-.nr-meter i.on { background:var(--ink); }
-.nr-meter i.min::after { content:''; position:absolute; right:-3px; top:-4px; bottom:-4px; width:2px; background:var(--red); border-radius:1px; }
-.nr-status { margin:0; font-size:14px; font-weight:600; } .nr-status--ok { color:#1F6640; } .nr-status--work { color:#7A4F0E; }
-.nr-flow { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; }
-.nr-flow li { position:relative; background:var(--paper, #F6F3EC); border:1px solid var(--rule); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:2px; }
-.nr-flow li:not(:last-child)::after { content:'›'; position:absolute; right:-9px; top:50%; transform:translateY(-50%); color:var(--faint); font-weight:700; z-index:1; }
-.nr-flow b { font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; } .nr-flow b small { font-size:13px; color:var(--muted); font-weight:600; }
-.nr-flow span { font-size:12px; color:var(--muted); font-weight:600; }
-.nr-flow li.is-end { background:var(--ink); border-color:var(--ink); } .nr-flow li.is-end b, .nr-flow li.is-end span { color:#F6F3EC; }
-@media (max-width:900px) { .nr-flow { grid-template-columns:repeat(3, minmax(0, 1fr)); } .nr-flow li::after { display:none; } }
-.nr-order { list-style:none; margin:0; padding:0; }
-.nr-order li { display:flex; align-items:center; gap:12px; padding:12px 18px; border-top:1px solid var(--rule); }
-.nr-order__n { flex-shrink:0; width:38px; font-size:12px; font-weight:800; color:var(--red-dark); text-transform:uppercase; }
 .nr-bars { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
 .nr-bars li { display:grid; grid-template-columns:96px minmax(0, 1fr) 36px; align-items:center; gap:10px; font-size:13px; font-weight:600; }
 .nr-bars i { display:block; height:10px; width:var(--w); min-width:2px; background:var(--red-dark); border-radius:0 4px 4px 0; }
 .nr-bars b { text-align:right; font-variant-numeric:tabular-nums; }
-.nr-regions { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:10px; }
-@media (max-width:900px) { .nr-regions { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-.nr-region { text-align:left; font:inherit; color:var(--ink); cursor:pointer; display:flex; flex-direction:column; gap:2px; }
-.nr-region span { font-size:13px; font-weight:700; } .nr-region b { font-size:26px; font-weight:800; } .nr-region small { font-size:12px; color:var(--muted); }
-.nr-region[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 -3px 0 var(--red); }
-.nr-guide ul, .nr-guide ol { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:14px; line-height:1.55; }
 
 /* Reader preview: mirrors the website's newsroom card (site/src/styles/news.css) */
 .pv { border-radius:14px; overflow:hidden; border:1px solid var(--rule); }
@@ -344,8 +304,7 @@ details > summary { cursor: pointer; font-weight: 600; }
 .kv { display:grid; gap:10px; margin:0; } .kv > div { display:grid; grid-template-columns:150px minmax(0,1fr); gap:10px; font-size:14px; } .kv dt { color:var(--muted); font-weight:600; } .kv dd { margin:0; }
 @media (max-width:600px) { .kv > div { grid-template-columns:1fr; gap:2px; } }
 
-/* News pictures and the full story page preview */
-.nr-row__main { display:flex; gap:10px; align-items:flex-start; } .nr-row__main img { width:64px; height:43px; object-fit:cover; border-radius:6px; flex-shrink:0; }
+/* Report charts */
 .rp-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:14px; }
 .rp-bars li { grid-template-columns:minmax(0, 130px) minmax(0, 1fr) 32px; } .rp-bars li > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .rp-weeks { display:flex; align-items:flex-end; gap:4px; height:90px; border-bottom:1px solid var(--rule); }
@@ -366,7 +325,6 @@ details > summary { cursor: pointer; font-weight: 600; }
 .nl-weeks { display:flex; align-items:flex-end; gap:6px; height:110px; border-bottom:1px solid var(--rule); }
 .nl-weeks > div { flex:1; height:100%; display:flex; align-items:flex-end; gap:2px; }
 .nl-weeks i { flex:1; height:max(2px, var(--h)); border-radius:3px 3px 0 0; } .nl-weeks .j { background:var(--red-dark); } .nl-weeks .l { background:#161A22; }
-.nr-prompt { white-space:pre-wrap; font:13px/1.6 ui-monospace, 'SF Mono', monospace; background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:16px; margin:0; max-height:560px; overflow:auto; }
 /* Home: needs you now */
 .todo { list-style:none; margin:0; padding:0; }
 .todo li + li { border-top:1px solid var(--rule); }
@@ -627,7 +585,7 @@ kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--rule)
 .nw-actions { position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--rule-2); padding: 12px 0 4px; z-index: 5; }
 .nw-dense td:nth-child(2) { min-width: 380px; }
 
-/* ---------- AIPolicy Weekly newsletter centre (wk-) ---------- */
+/* ---------- aipolicy Monthly newsletter centre (wk-, named after the former Weekly) ---------- */
 .wk-pipe { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; counter-reset: wk; }
 .wk-pipe li { counter-increment: wk; font-size: 12.5px; padding: 5px 10px 5px 8px; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); background: var(--card); }
 .wk-pipe li::before { content: counter(wk); display: inline-block; width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 50%; background: var(--paper-2); margin-right: 6px; font-size: 11px; font-weight: 700; }
@@ -767,3 +725,19 @@ label.row > select, label.row > input { min-width: 0; max-width: 100%; }
   #main label.row { flex-wrap: wrap; }
   #main .t--mini { display: block; max-width: 100%; overflow-x: auto; }
 }
+
+/* Database workspaces (25 Nov 2026): the database's own screens as a second, quieter row of the section bar, and the
+   workspace pages (overview figures, the draft editor and its library preview). */
+.sbar__tools { flex-wrap: wrap; overflow-x: visible; margin-top: 2px; border-top: 1px solid var(--rule); padding-top: 4px; align-items: center; }
+.sbar__tools a { padding: 6px 10px; font-size: 13px; font-weight: 500; border-bottom-width: 2px; }
+.sbar__toolslabel { font-size: 12.5px; color: var(--muted); padding: 6px 6px 6px 6px; white-space: nowrap; }
+.dbw-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13.5px; margin: 0; }
+.dbw-diff { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 700px) { .dbw-diff { grid-template-columns: 1fr; } }
+.draft-body { width: 100%; min-height: 360px; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; }
+.lib-preview { max-width: 760px; }
+.lib-preview h1 { font-size: 26px; margin: 4px 0 8px; overflow-wrap: anywhere; }
+.lib-preview h2 { font-size: 18px; margin: 22px 0 6px; }
+.lib-preview .lib-eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lib-preview .lib-specimen { display: inline-block; font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 2px; }
+.lib-preview p, .lib-preview li { font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }

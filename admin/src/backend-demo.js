@@ -30,6 +30,7 @@ import { configDemo } from './demo-config.js';
 import { controlDemo } from './demo-control.js';
 import { workspacesDemo } from './demo-workspaces.js';
 import { monthlyUpdateDemo } from './demo-monthly-update.js';
+import { dbWorkspaceDemo } from './demo-db-workspace.js';
 
 // The seven-role matrix (M6.6) is generated from the API's permission table: demo-roles.js.
 const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
@@ -264,6 +265,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (muOut) return muOut;
   // Records held by the independent source check (admin/held.ts): none in the demo (sample data only).
   if (seg[0] === 'held') return can('observatories') ? (method === 'GET' && !seg[1] ? ok({ total: 0, groups: [] }) : bad(404, 'not_found')) : bad(403, 'not_allowed');
+  const dbwOut = dbWorkspaceDemo({ method, seg, q, body, me, can, ok, bad, log });   // per-database workspaces and Research drafts (sample data, incl. one sample draft)
+  if (dbwOut) return dbwOut;
   const wsOut = workspacesDemo({ method, seg, q, body, can, caps: ROLE_CAPABILITIES[me.accountRole] ?? [], ok, bad, log });   // M6.3–M6.5 (sample data)
   if (wsOut) return wsOut;
   // --- Databases: updates (sample state of the three databases; "Run now" only queues a sample run)

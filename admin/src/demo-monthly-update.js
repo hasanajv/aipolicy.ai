@@ -77,6 +77,21 @@ const shape = (r) => ({ id: r.id, status: r.status, requested_by: r.requested_by
   c.report = reportFor(c); runs.push(c);
 }
 
+/** One database's view of the sample runs (its database workspace, Monthly updates tab). */
+export function monthlyRunsFor(dataset) {
+  const gated = GATED.includes(dataset);
+  return [...runs].sort((a, b) => b.id - a.id).map((r) => {
+    const rep = r.report?.datasets.find((x) => x.id === dataset) ?? null;
+    const finished = ['partial', 'completed', 'cancelled', 'failed'].includes(r.status);
+    const a = gated ? approvalsOf(r).find((x) => x.dataset === dataset) : null;
+    return { id: r.id, status: r.status, requested_by: r.requested_by, requested_at: r.requested_at, finished_at: r.finished_at, finished,
+      report: rep ? { summary: rep.summary, sources: rep.sources, new_candidates: rep.new_candidates, proposed_changes: rep.proposed_changes, duplicates: rep.duplicates, awaiting_review: rep.awaiting_review, published_now: 0, errors: [], links: rep.links } : null,
+      approval: a ? { waiting: a.waiting, decision: a.decision, effect: a.effect } : null,
+      waiting_ids: gated && finished && a?.decision?.decision !== 'approved' ? Array.from({ length: Math.min(a.waiting, 5) }, (_, i) => `SAMPLE-${r.id}-${i + 1}`) : [], link: `#/monthly-update/${r.id}` };
+  });
+}
+export const MONTHLY_GATED = GATED;
+
 export function monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body }) {
   if (seg[0] !== 'monthly-update') return null;
   if (!can('automation')) return bad(403, 'not_allowed');

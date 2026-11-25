@@ -23,6 +23,7 @@ import { advisoryAdmin } from './advisory.js';
 import { newsAdmin } from './news.js';
 import { weeklyAdmin } from './weekly.js';
 import { researchOutputsAdmin } from './research-outputs.js';
+import { researchDraftsAdmin } from './research-drafts.js';
 import { monthlyUpdateAdmin } from './monthly-update.js';
 import { automationAdmin } from './automation.js';
 import { aiTasksAdmin } from './ai-tasks.js';
@@ -53,6 +54,7 @@ import { configAdmin } from './config.js';
 import { apiAccessAdmin } from './api-access.js';
 import { snapshotsAdmin } from './snapshots.js';
 import { workspacesAdmin } from './workspaces.js';
+import { databaseWorkspaceAdmin } from './database-workspace.js';
 import { sourceHealthAdmin } from './source-health.js';
 import { adminSearchApi } from './admin-search.js';
 import { correctionsAdmin } from './corrections.js';
@@ -166,6 +168,7 @@ export function adminApi(deps: Deps) {
   // M7.3 research outputs (moved from the Weekly area): the Research Lab's people (experiments area: admins, analysts, researchers).
   app.use('/research-outputs/*', requireArea('experiments'));
   app.use('/research-outputs', requireArea('experiments'));
+  app.route('/research-outputs/drafts', researchDraftsAdmin(deps));   // Research drafts (migration 261): private; the owner approves publication to the library
   app.route('/research-outputs', researchOutputsAdmin(deps));
   app.use('/intel/*', requireArea('hub'));
   app.route('/intel/monthly', intelMonthlyAdmin(deps));   // monthly run and archive (same hub guard as above)
@@ -230,6 +233,7 @@ export function adminApi(deps: Deps) {
   app.route('/system-health', healthAdmin(deps));   // M6.8 system health (administrators)
   // M6.3 dataset workspaces (datasets area; each dataset also needs its own area inside), M6.4 source health (sources
   // area), M6.5 universal admin search (every signed-in role; each scope filtered by capability inside).
+  app.route('/workspaces', databaseWorkspaceAdmin(deps));   // the per-database workspace tabs (summary, monthly updates, texts, downloads), 25 Nov 2026
   app.route('/workspaces', workspacesAdmin(deps));
   app.route('/source-health', sourceHealthAdmin(deps));
   app.route('/search', adminSearchApi(deps));

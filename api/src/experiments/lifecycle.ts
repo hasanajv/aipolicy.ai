@@ -22,7 +22,6 @@ export type LabStage = (typeof LAB_STAGES)[number][0];
  *  night, item 4; migration 115); 'anyone' = anyone in the Research area, naming the approving body (the M7.1 default). */
 export type EthicsApprover = 'super_admin' | 'anyone';
 export interface GateSettings { ethicsRequired: boolean; translationReviewRequired: boolean; secondReviewRequired: boolean; ethicsApprover: EthicsApprover }
-export const DEFAULT_GATES: GateSettings = { ethicsRequired: false, translationReviewRequired: false, secondReviewRequired: false, ethicsApprover: 'anyone' };
 export const parseGates = (v: unknown): GateSettings => {
   const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
   return { ethicsRequired: o.ethicsRequired === true, translationReviewRequired: o.translationReviewRequired === true, secondReviewRequired: o.secondReviewRequired === true,

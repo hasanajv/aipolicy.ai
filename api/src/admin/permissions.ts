@@ -175,11 +175,6 @@ export function enforceRouteCapabilities(prefix = '/admin/api'): MiddlewareHandl
   };
 }
 
-/** One capability on one route (used for rights finer than the route table, e.g. assigning roles). */
-export function requirePermission(cap: Capability): MiddlewareHandler<{ Variables: { staff: { accountRole: string } } }> {
-  return async (c, next) => (can(c.get('staff').accountRole, cap) ? next() : c.json({ error: 'not_allowed', capability: cap }, 403));
-}
-
 /** The matrix for the Team & roles page (read-only). */
 export function matrix() {
   return {

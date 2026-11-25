@@ -204,9 +204,6 @@ export function urlsInText(text: string, max = 400): { url: string; context: str
   return out;
 }
 
-/** Sitemaps declared in a robots.txt. */
-export const robotsSitemaps = (txt: string) => [...txt.matchAll(/^\s*sitemap\s*:\s*(\S+)/gim)].map((m) => m[1]!).filter((u) => /^https?:\/\//i.test(u)).slice(0, 5);
-
 // ------------------------------------------------------------------ open-data catalogues (free, no key)
 
 export interface Catalogue { id: string; name: string; kind: 'ckan' | 'socrata'; api: string; country: string | null; site: string }

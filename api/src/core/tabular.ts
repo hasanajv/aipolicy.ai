@@ -7,7 +7,7 @@
  */
 export function parseCsv(text: string, delimiter = ',', universalNewlines = true): string[][] {
   // Without universal newlines a line break inside a quoted field is kept as the file has it (\r\n stays \r\n).
-  const s = universalNewlines ? text.replace(/\r\n?/g, '\n') : text.replace(/("(?:[^"]|"")*")|\r\n?/g, (m, q) => q ?? '\n');
+  const s = universalNewlines ? text.replace(/\r\n?/g, '\n') : text.replace(/("(?:[^"]|"")*")|\r\n?/g, (_m, q) => q ?? '\n');
   const rows: string[][] = [];
   let row: string[] = [], cell = '', i = 0, quoted = false, started = false;
   while (i < s.length) {

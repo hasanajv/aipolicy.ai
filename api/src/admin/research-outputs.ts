@@ -50,8 +50,8 @@ export function researchOutputsAdmin(deps: Deps) {
     countries: z.array(z.string().regex(/^[A-Z]{2}$/)).max(40).optional(), topics: z.array(z.string().trim().toLowerCase().min(2).max(60)).max(12).optional(),
     related_record_ids: z.array(z.string().uuid()).max(20).optional(), ai_summary: z.boolean().optional(), updated_note: z.string().max(1000).nullable().optional() }).strict();
   /** On the website? The same rule as the public API (LIBRARY in routes/research.ts). */
-  const roLive = (r: any) => !!r.published_at && !!r.slug && r.classification === 'public' && ['published', 'completed'].includes(r.status);
-  const roScan = (r: any) => scan([r.title, r.abstract, r.summary, r.key_findings, r.updated_note].filter(Boolean).join(' '));
+  const roLive = isLive;
+  const roScan = outputScan;
   /** Linked Hub records must exist (a mistyped id would silently show nothing). */
   const unknownRecords = async (ids?: string[]) => {
     if (!ids?.length) return [];
@@ -100,35 +100,22 @@ export function researchOutputsAdmin(deps: Deps) {
     return c.json({ ok: true });
   });
   // Research library: an admin puts a Public, published/completed output on the website, or takes it off again.
-  // Publishing is the editorial review: it records who reviewed the entry (never shown publicly) and when.
-  const roSlug = async (title: string, id: string) => {
-    const base = title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80).replace(/-$/, '') || 'output';
-    for (let i = 0; ; i++) {
-      const slug = i ? `${base}-${i + 1}` : base;
-      if (!(await db.query(`SELECT 1 FROM research_outputs WHERE slug = $1 AND id <> $2`, [slug, id])).rows.length) return slug;
-    }
-  };
+  // Publishing is the editorial review: it records who reviewed the entry (never shown publicly) and when. The same
+  // path (publishOutput / unpublishOutput below) is used by Research drafts (admin/research-drafts.ts) after the owner's approval.
   app.post('/:id/publish', async (c) => {
     if (!admin(c)) return c.json({ error: 'forbidden', message: 'Only admins publish to the Research library.' }, 403);
     if (!uuid.test(c.req.param('id'))) return c.json({ error: 'invalid' }, 400);
-    const r = (await db.query<any>(`SELECT * FROM research_outputs WHERE id = $1`, [c.req.param('id')])).rows[0];
-    if (!r) return c.json({ error: 'not_found' }, 404);
-    if (r.classification !== 'public') return c.json({ error: 'not_public', message: 'Only an output classified Public can be shown on the website.' }, 409);
-    if (!['published', 'completed'].includes(r.status)) return c.json({ error: 'not_ready', message: 'Set the status to Published or Completed first.' }, 409);
-    const found = roScan(r);
-    if (found.length) return c.json({ error: 'scan', message: `The text contains personal or internal details (${found.join(', ')}). Fix the text first.` }, 409);
-    const slug = r.slug ?? await roSlug(r.title, r.id);
-    await db.query(`UPDATE research_outputs SET slug = $2, published_at = coalesce(published_at, now()), reviewed_by = $3, reviewed_at = now(), updated_at = now() WHERE id = $1`, [r.id, slug, by(c)]);
-    await audit(deps, c.get('staff'), 'published a research output to the library', r.id, { slug });
-    return c.json({ ok: true, slug, path: `/research/output/?slug=${slug}` });
+    const r = await publishOutput(db, c.req.param('id'), by(c));
+    if ('error' in r) return c.json({ error: r.error, ...(r.message ? { message: r.message } : {}) }, r.status);
+    await audit(deps, c.get('staff'), 'published a research output to the library', c.req.param('id'), { slug: r.slug });
+    return c.json({ ok: true, slug: r.slug, path: r.path });
   });
   app.post('/:id/unpublish', async (c) => {
     if (!admin(c)) return c.json({ error: 'forbidden', message: 'Only admins remove an output from the Research library.' }, 403);
     if (!uuid.test(c.req.param('id'))) return c.json({ error: 'invalid' }, 400);
-    // The slug is kept, so the address stays the same if the output is published again.
-    const r = await db.query<{ slug: string | null }>(`UPDATE research_outputs SET published_at = NULL, updated_at = now() WHERE id = $1 RETURNING slug`, [c.req.param('id')]);
-    if (!r.rows.length) return c.json({ error: 'not_found' }, 404);
-    await audit(deps, c.get('staff'), 'removed a research output from the library', c.req.param('id'), { slug: r.rows[0]!.slug });
+    const r = await unpublishOutput(db, c.req.param('id'));
+    if (!r) return c.json({ error: 'not_found' }, 404);
+    await audit(deps, c.get('staff'), 'removed a research output from the library', c.req.param('id'), { slug: r.slug });
     return c.json({ ok: true });
   });
 
@@ -214,3 +201,34 @@ export function researchOutputsAdmin(deps: Deps) {
 
   return app;
 }
+
+// ---------------------------------------------------------------- the library's publication path (shared with Research drafts)
+/** On the website? The same rule as the public API (LIBRARY in routes/research.ts). */
+const isLive = (r: any) => !!r.published_at && !!r.slug && r.classification === 'public' && ['published', 'completed'].includes(r.status);
+export const outputScan = (r: { title?: string | null; abstract?: string | null; summary?: string | null; key_findings?: string | null; updated_note?: string | null }) =>
+  scan([r.title, r.abstract, r.summary, r.key_findings, r.updated_note].filter(Boolean).join(' '));
+async function freeSlug(db: Deps['db'], title: string, id: string) {
+  const base = title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80).replace(/-$/, '') || 'output';
+  for (let i = 0; ; i++) {
+    const slug = i ? `${base}-${i + 1}` : base;
+    if (!(await db.query(`SELECT 1 FROM research_outputs WHERE slug = $1 AND id <> $2`, [slug, id])).rows.length) return slug;
+  }
+}
+/** Puts a Public, published/completed output in the library (the checks of the library rule and the confidentiality scan). */
+export async function publishOutput(db: Deps['db'], id: string, by: string): Promise<{ slug: string; path: string } | { error: string; status: 404 | 409; message?: string }> {
+  const r = (await db.query<any>(`SELECT * FROM research_outputs WHERE id = $1`, [id])).rows[0];
+  if (!r) return { error: 'not_found', status: 404 };
+  if (r.classification !== 'public') return { error: 'not_public', status: 409, message: 'Only an output classified Public can be shown on the website.' };
+  if (!['published', 'completed'].includes(r.status)) return { error: 'not_ready', status: 409, message: 'Set the status to Published or Completed first.' };
+  const found = outputScan(r);
+  if (found.length) return { error: 'scan', status: 409, message: `The text contains personal or internal details (${found.join(', ')}). Fix the text first.` };
+  const slug = r.slug ?? await freeSlug(db, r.title, r.id);
+  await db.query(`UPDATE research_outputs SET slug = $2, published_at = coalesce(published_at, now()), reviewed_by = $3, reviewed_at = now(), updated_at = now() WHERE id = $1`, [r.id, slug, by]);
+  return { slug, path: `/research/output/?slug=${slug}` };
+}
+/** Takes an output off the library. The slug is kept, so the address stays the same if it is published again. */
+export async function unpublishOutput(db: Deps['db'], id: string): Promise<{ slug: string | null } | null> {
+  const r = await db.query<{ slug: string | null }>(`UPDATE research_outputs SET published_at = NULL, updated_at = now() WHERE id = $1 RETURNING slug`, [id]);
+  return r.rows[0] ?? null;
+}
+export { isLive as outputLive };

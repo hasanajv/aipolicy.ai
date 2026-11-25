@@ -77,17 +77,5 @@ export async function decisionOf(dataset, id) {
   return null;
 }
 
-/** The static path of every built item of a dataset, by id: Map(id → '/…/<key>/'). Used for internal links (WP-6). */
-export const staticPaths = (dataset) => once(`paths:${dataset}`, async () => {
-  const d = (await seoManifest())?.datasets?.[dataset];
-  const items = await seoRecords(dataset);
-  return new Map(d?.path_template ? items.map((it) => [String(it.id), d.path_template.replace('{key}', encodeURIComponent(it.key))]) : []);
-});
-
-/** The item of a dataset with this key, or null. */
-export async function itemByKey(dataset, key) {
-  return (await seoRecords(dataset)).find((it) => it.key === key) ?? null;
-}
-
 /** robots value of a built page: eligible → indexable; anything else → "noindex, follow" (users can open it, links are followed). */
 export const robotsFor = (decision) => (decision === 'eligible' ? null : 'noindex, follow');

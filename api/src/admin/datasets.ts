@@ -28,7 +28,8 @@ export function datasetsAdmin(deps: Deps) {
   // with the fill rates of the records waiting for review where nothing is published yet (an indication only).
   app.get('/fields', async (c) => {
     const tables = [];
-    for (const s of fieldSpecs()) {
+    const only = c.req.query('dataset');   // one database's tables (its workspace, 25 Nov 2026)
+    for (const s of fieldSpecs().filter((x) => !only || x.dataset === only)) {
       const v = await computeVisibility(db, s);
       const cand = v.noData && s.candidates ? await fillCounts(db, s, 'candidates') : null;
       tables.push({ dataset: s.dataset, table: s.table, label: s.label, threshold_percent: Math.round(v.threshold * 100), published: v.published, judged: !v.noData,

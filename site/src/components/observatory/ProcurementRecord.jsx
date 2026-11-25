@@ -1,3 +1,4 @@
+// DORMANT (database removed 24 Nov 2026, migration 256; kept with the Procurement code, imported by no page).
 // AI Procurement & Vendor Database — one record — /procurement/record/?id=PR-…, published only.
 // What was bought, at which stage (a tender is not an award), from whom (the supplier is not necessarily the developer),
 // for how much (value with its kind), whether its use is evidenced (an award is not a deployment), the clauses the

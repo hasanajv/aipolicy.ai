@@ -132,7 +132,11 @@ export function createApp(deps: Deps) {
   const adminBody = bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
   const ethicsUpload = bodyLimit({ maxSize: 10 * 1024 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
   // M2.3: a document uploaded to the Incident Map intake (admin/incidents.ts /candidates/upload), up to 10 MB as well.
-  app.use('/admin/api/*', (c, next) => (c.req.method === 'POST' && (/^\/admin\/api\/experiments\/[0-9a-f-]{36}\/ethics\/\d+\/documents$/i.test(c.req.path) || c.req.path === '/admin/api/incidents/candidates/upload') ? ethicsUpload : adminBody)(c, next));
+  // Research drafts (admin/research-drafts.ts): an uploaded draft file up to 10 MB, and the text of a draft up to 1 MB.
+  const draftText = bodyLimit({ maxSize: 1024 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
+  app.use('/admin/api/*', (c, next) => (c.req.method === 'POST' && (/^\/admin\/api\/experiments\/[0-9a-f-]{36}\/ethics\/\d+\/documents$/i.test(c.req.path) || c.req.path === '/admin/api/incidents/candidates/upload'
+    || /^\/admin\/api\/research-outputs\/drafts\/[0-9a-f-]{36}\/files$/i.test(c.req.path)) ? ethicsUpload
+    : ['POST', 'PUT'].includes(c.req.method) && /^\/admin\/api\/research-outputs\/drafts(\/[0-9a-f-]{36})?$/i.test(c.req.path) ? draftText : adminBody)(c, next));
   app.route('/admin/api', adminApi(deps));
   if (deps.cfg.adminUiDir) app.route('/admin', adminUi(deps.cfg.adminUiDir));
 

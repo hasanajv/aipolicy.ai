@@ -22,12 +22,12 @@ function WorkspaceList() {
   if (!data) return <div class="card"><Empty title="The workspaces could not be loaded" /></div>;
   return (
     <div class="stack">
-      <PageHeader title="Database overviews" sub={`One overview per dataset you may open: records by state, the review backlog, collection, data quality and duplicates. Read from the database ${ago(data.generated_at)}.`} />
+      <PageHeader title="Database overviews" sub={`One overview per dataset you may open: records by state, the review backlog, collection, data quality and duplicates. Each name opens that database's workspace (also in the menu). Read from the database ${ago(data.generated_at)}.`} />
       {!data.items.length ? <div class="card"><Empty title="No dataset workspace is part of your role" /></div> :
         <div class="card"><div class="table-wrap" tabIndex={0} role="region" aria-label="Dataset workspaces">
           <table class="t"><thead><tr><th>Dataset</th><th>Records</th><th>Published</th><th>Review backlog</th><th>Sources</th><th>Last success</th><th>Quality findings</th><th>Possible duplicates</th></tr></thead>
             <tbody>{data.items.map((d) => <tr>
-              <td><a href={d.link}><strong>{d.name}</strong></a><div class="muted" style="font-size:12px">{STATUS[d.status]?.[1] ?? d.status} · {d.public ? 'listed publicly' : 'not listed publicly'}</div></td>
+              <td><a href={`#/db/${d.id}`}><strong>{d.name}</strong></a><div class="muted" style="font-size:12px">{STATUS[d.status]?.[1] ?? d.status} · {d.public ? 'listed publicly' : 'not listed publicly'}</div></td>
               <td>{num(d.records.total)}</td><td>{num(d.records.published)}</td>
               <td>{num(d.review.tasks)}{(d.review.high > 0 || d.review.overdue > 0) && <div class="muted" style="font-size:12px">{d.review.high} high risk · {d.review.overdue} past review time</div>}</td>
               <td>{num(d.sources.registered)}{d.sources.failing > 0 && <div class="err-text" style="font-size:12px">{d.sources.failing} failing</div>}</td>
@@ -39,7 +39,8 @@ function WorkspaceList() {
   );
 }
 
-function Workspace({ id }) {
+/** One dataset's health (M6.3). `embedded`: inside its database workspace's Overview (no page title, no quick links). */
+export function Workspace({ id, embedded = false }) {
   const { data: w, loading } = useLoad(`/workspaces/${encodeURIComponent(id)}`);
   if (loading && !w) return <div class="card"><Loading /></div>;
   if (!w) return <div class="card"><Empty title="This workspace is not part of your role, or the dataset does not exist"><a class="btn btn--secondary" href="#/workspaces">All workspaces</a></Empty></div>;
@@ -47,10 +48,10 @@ function Workspace({ id }) {
   const [tone, label] = STATUS[d.status] ?? ['off', d.status];
   return (
     <div class="stack">
-      <PageHeader back={{ href: '#/workspaces', label: 'All workspaces' }} title={d.name}
-        sub={<><Pill tone={tone}>{label}</Pill> <Pill tone={d.public ? 'ok' : 'off'}>{d.public ? 'Listed publicly' : 'Not listed publicly'}</Pill> Updates: {d.update_frequency ?? '—'}. Read from the database {ago(w.generated_at)}.</>} />
+      {!embedded && <PageHeader back={{ href: '#/workspaces', label: 'All workspaces' }} title={d.name}
+        sub={<><Pill tone={tone}>{label}</Pill> <Pill tone={d.public ? 'ok' : 'off'}>{d.public ? 'Listed publicly' : 'Not listed publicly'}</Pill> Updates: {d.update_frequency ?? '—'}. Read from the database {ago(w.generated_at)}.</>} />}
 
-      <nav class="card card__pad row" style="flex-wrap:wrap; gap:8px" aria-label="Quick links">
+      {!embedded && <nav class="card card__pad row" style="flex-wrap:wrap; gap:8px" aria-label="Quick links">
         <a class="btn btn--secondary btn--sm" href={L.queue}>Review queue</a>
         <a class="btn btn--secondary btn--sm" href={L.records}>Records</a>
         <a class="btn btn--secondary btn--sm" href={L.sources}>Sources</a>
@@ -60,7 +61,7 @@ function Workspace({ id }) {
         {L.coverage && <a class="btn btn--secondary btn--sm" href={L.coverage}>Coverage</a>}
         {L.methodology && <a class="btn btn--secondary btn--sm" href={L.methodology} target="_blank" rel="noopener noreferrer">Methodology (public page)</a>}
         {L.public_page && <a class="btn btn--secondary btn--sm" href={L.public_page} target="_blank" rel="noopener noreferrer">Public page</a>}
-      </nav>
+      </nav>}
 
       <div class="grid grid--4">
         <Stat label="Records" value={num(r.total)} href={L.records} hint={`${num(r.published)} published`} />

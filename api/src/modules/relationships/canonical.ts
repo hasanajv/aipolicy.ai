@@ -159,8 +159,3 @@ export async function canonicalSystem(db: Db, id: string) {
   return { system: { id: s.id, status: s.status, anchor_entry: s.anchor_entry, created_at: iso(s.created_at), updated_at: iso(s.updated_at) }, entries, links, history,
     note: 'Each entry is shown exactly as its official register publishes it; the platform never edits or hides an entry to form a system.' };
 }
-
-/** The system an entry belongs to (admin Register screens). */
-export async function systemOfEntry(db: Db, entryId: string) {
-  return (await db.query<{ system_id: string }>(`SELECT m.system_id FROM algo_canonical_members m JOIN algo_canonical_systems s ON s.id = m.system_id AND s.status = 'active' WHERE m.entry_id = $1`, [entryId])).rows[0]?.system_id ?? null;
-}

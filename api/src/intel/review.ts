@@ -36,7 +36,6 @@ export const CHECKLIST = [
   ['currency', 'Currency checked', 'No later amendment, repeal, replacement or lapse contradicts the recorded state.'],
   ['status', 'Legal status confirmed', 'The legal status is stated by the official text or mapped in a review note.'],
 ] as const;
-export type ChecklistStep = (typeof CHECKLIST)[number][0];
 export const CHECK_VALUES = { done: 'Done', not_applicable: 'Not applicable', problem: 'Problem found' } as const;
 export const DECISIONS = { supported: 'Supported', partly_supported: 'Partly supported', not_supported: 'Not supported', cannot_find: 'Cannot find in the text' } as const;
 export type Decision = keyof typeof DECISIONS;

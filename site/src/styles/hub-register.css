@@ -96,6 +96,20 @@
 .he-living__cad a { color: #E8785A; text-decoration-color: #E8785A; }
 .he-living__cad a:hover, .he-living__cad a:focus-visible { color: #F6F3EC; }
 @media (min-width: 901px) { .he-name { min-height: 2.24em; } .he-text { min-height: 6.4em; } }
+/* Panels side by side share their rows (subgrid), so the name, text, note, figures and "Open" bar of the two panels in a
+   pair line up even when one text runs longer than the min-heights above allow. Fixed rows: the figures-state line is
+   only there while figures load. Browsers without subgrid keep the min-height alignment. */
+@supports (grid-template-rows: subgrid) {
+  .he-panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; }
+  .he-panel > .he-top { grid-row: 1; }
+  .he-panel > .he-visual { grid-row: 2; }
+  .he-panel > .he-name { grid-row: 3; }
+  .he-panel > .he-text { grid-row: 4; }
+  .he-panel > .he-foot { grid-row: 5; }
+  .he-panel > .he-figs { grid-row: 6; align-self: start; }
+  .he-panel > .he-figs__state { grid-row: 7; }
+  .he-panel > .he-open { grid-row: 8; align-self: end; }
+}
 @media (max-width: 900px) {
   .he-panels { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .he-living { grid-template-columns: minmax(0, 1fr); }

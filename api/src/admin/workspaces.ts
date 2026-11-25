@@ -33,8 +33,8 @@ export interface WorkspaceDef {
   exports: { label: string; href: string; kind: 'public' | 'admin' }[];
 }
 
-/** The datasets that have a workspace, in the order of the dataset registry. Bias Registry (sealed), News and the
- *  Weekly (publications) have their own screens and no workspace. */
+/** The datasets that have a workspace, in the order of the dataset registry. Bias Registry (sealed), News and
+ *  aipolicy Monthly (publications) have their own screens and no workspace. */
 export function workspaceDefs(): WorkspaceDef[] {
   const pub = (path: string, label = 'Published records (CSV, reader account)') => ({ label, href: path, kind: 'public' as const });
   return [
@@ -51,7 +51,7 @@ export function workspaceDefs(): WorkspaceDef[] {
 const STATE_LABEL: Record<string, string> = PUB_STATES;
 
 /** Records by publication state (the shared vocabulary) and by the dataset's own state, from the view pub_states. */
-async function recordStates(db: Db, d: WorkspaceDef) {
+export async function recordStates(db: Db, d: WorkspaceDef) {
   if (d.kind === 'governance') {
     const ind = (await db.query<any>(`SELECT status AS native_state, count(*)::int AS n FROM gov_indicators GROUP BY 1 ORDER BY 1`)).rows;
     const obs = (await db.query<any>(`SELECT review_state AS native_state, count(*)::int AS n FROM gov_observations GROUP BY 1 ORDER BY 1`)).rows;
@@ -128,7 +128,7 @@ async function coverage(db: Db, id: string) {
   return { restricted: false, day: r.day, figures: Object.fromEntries(pick.map((k) => [k, x[k] ?? null])), known_gaps: Array.isArray(x.known_gaps) ? x.known_gaps : [] };
 }
 
-async function activity(db: Db, d: WorkspaceDef, limit = 12) {
+export async function activity(db: Db, d: WorkspaceDef, limit = 12) {
   if (d.kind === 'governance') {
     return (await db.query<any>(`SELECT * FROM (
         SELECT v.saved_at AS at, 'gov_indicators' AS subject_type, v.indicator_id AS subject_id, i.name AS title, 'saved version ' || v.version AS action, v.saved_by AS actor, v.change_note AS note

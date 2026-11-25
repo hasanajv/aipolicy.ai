@@ -4,7 +4,7 @@
 //   /:id                                               one source
 // Internal fields (notes, owner, terms and robots notes, rate limits, secret names, connector settings, errors) are
 // never returned; discovered sources not yet trusted, internal sources and sources of datasets that are not listed publicly
-// (planned, or in development but unlisted; ds_datasets.public) are not listed. News and the Weekly (publications) are.
+// (planned, or in development but unlisted; ds_datasets.public) are not listed. News and aipolicy Monthly (publications) are.
 import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { hit } from '../ratelimit.js';

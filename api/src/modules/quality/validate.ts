@@ -146,10 +146,6 @@ export function checkRecord(row: Record<string, unknown>, spec: RecordSpec): Iss
   return out;
 }
 
-/** Required fields among `spec` (for completeness). */
-export const requiredOf = (spec: RecordSpec) => Object.entries(spec).filter(([, r]) => r.required).map(([f]) => f);
-export const optionalOf = (spec: RecordSpec) => Object.entries(spec).filter(([, r]) => !r.required).map(([f]) => f);
-
 /** Completeness of one row: complete, missing a required field, or missing an optional one (field lists kept). */
 export function completeness(row: Record<string, unknown>, spec: RecordSpec): { value: 'complete' | 'missing_required' | 'missing_optional'; required: string[]; optional: string[] } {
   const active = Object.entries(spec).filter(([, r]) => !r.when || r.when(row));

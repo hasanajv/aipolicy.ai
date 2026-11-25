@@ -66,8 +66,3 @@ export async function syncSearch(outer: Db, _by = 'search-sync'): Promise<Search
     return { stats: { inserted, updated, deleted, unchanged: total - inserted - updated, by_type, ms: Date.now() - t0 }, reconciliation: rec };
   });
 }
-
-/** Counts per type and dataset (admin and reports). */
-export async function searchTotals(db: Db) {
-  return (await db.query<{ doc_type: string; dataset: string; n: number }>(`SELECT doc_type, dataset, count(*)::int AS n FROM search_documents GROUP BY 1, 2 ORDER BY 1`)).rows;
-}

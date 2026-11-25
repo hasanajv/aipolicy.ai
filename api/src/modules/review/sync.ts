@@ -21,7 +21,7 @@
 //   advisory_independence engagements whose independence check is held — administrators only   advisory  C
 //   lab_approval        experiments submitted for review (four-eyes)      Research Lab      experiments C (protocol approval)
 //   news_draft          news_stories awaiting verification               AIPolicy News     news        B (news drafting)
-//   weekly_edition      newsletter_editions awaiting approval / blocked   AIPolicy Weekly   newsletter  B
+//   weekly_edition      newsletter_editions awaiting approval / blocked   aipolicy Monthly  newsletter  B
 // The Algorithm Register has no request queue for hiding entries (hide/unhide is an immediate admin action), so there
 // is nothing to mirror for it.
 //

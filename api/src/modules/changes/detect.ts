@@ -43,7 +43,6 @@ export function subjectInfo(type: string): SubjectInfo | null {
   const o = observatories().find((d) => d.recordType === type);
   return o ? { type, dataset: o.dataset, area: o.area, base: 3, link: (id) => `#/observatory/${o.slug}/record/${id}`, table: o.recordType } : null;
 }
-export const AREA_OF_DATASET_SQL = `CASE s.dataset WHEN 'law-and-standards' THEN 'hub' WHEN 'algorithm-register' THEN 'hub' WHEN 'incident-map' THEN 'reports' ELSE 'observatories' END`;
 
 const HIGH = /^(status|binding|title|original_title|name|original_name|in_force_on|applicable_on|adopted_on|published_on|enforcement_on|ends_on|introduced_on|announced_on|procedural_status|finding|outcome|decision_date|deployment_status|retired|_current_status|_entry_into_force|_later_change|source|record)$/;
 const LOW = /^(policy_area|function|technology|automation_level|summary|summary_detail|key_provisions|implications|type|_document_kind|jurisdiction)$/;
@@ -414,7 +413,7 @@ export async function changeDetail(db: Db, id: number, datasets: string[]) {
   if (!c) return null;
   const suggestions = (await db.query<any>(`SELECT s.*, s.id::int AS id, ${TITLE_SQL} AS subject_title FROM chg_suggestions s WHERE s.change_id = $1 ORDER BY s.material DESC, s.priority, s.id`, [id])).rows;
   const visible = suggestions.filter((s) => datasets.includes(s.dataset)).map((s) => ({ ...s, link: subjectInfo(s.subject_type)?.link(s.subject_id) ?? null }));
-  const events = (await db.query<any>(`SELECT * FROM chg_legal_events WHERE change_id = $1 ORDER BY id`, [id])).rows.filter((e) => datasets.includes('law-and-standards'));
+  const events = datasets.includes('law-and-standards') ? (await db.query<any>(`SELECT * FROM chg_legal_events WHERE change_id = $1 ORDER BY id`, [id])).rows : [];
   return { change: c, suggestions: visible, hidden_suggestions: suggestions.length - visible.length, legal_events: events };
 }
 export async function listSuggestions(db: Db, q: { state?: string; dataset?: string; kind?: string; page?: string }, datasets: string[]) {

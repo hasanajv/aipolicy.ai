@@ -117,6 +117,9 @@
 .hb-kv { display: grid; grid-template-columns: minmax(120px, 220px) 1fr; gap: 8px 16px; margin: 0; font-size: 14px; }
 .hb-kv dt { font-weight: 600; color: #4A4F5C; }
 .hb-kv dd { margin: 0; line-height: 1.55; min-width: 0; overflow-wrap: anywhere; }
+/* A value followed by a long source address: justifying it (BaseLayout's .tj) stretched the line before the address
+   into wide gaps on phones ("Dribia      Data      Research"). Such values stay left-aligned. */
+.hb-kv dd:has(a[href^="http"]) { text-align: left; }
 .hb-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; padding: 0; list-style: none; }
 .hb-toc a { display: inline-block; font-size: 13px; padding: 6px 10px; border: 1px solid var(--hb-line); border-radius: 2px; text-decoration: none; color: #3A3F4B; background: #fff; }
 .hb-toc a:hover { border-color: #161A22; color: #161A22; }
@@ -125,6 +128,10 @@
 /* record page */
 .hb-block-ai { border-left: 4px solid #4A4F5C; background: #FBFAF6; }
 .hb-quote { margin: 6px 0 0; padding: 8px 12px; background: #FBFAF6; border-left: 3px solid #C9C2B2; font-size: 13.5px; line-height: 1.55; }
+/* Quoted source text on the observatory record pages (plain <blockquote> in components/observatory/*Record.jsx): drawn as
+   .hb-quote instead of the browser's default 40px indent on both sides, which left a narrow column on phones.
+   :where() keeps this below any blockquote style of its own (e.g. .rp-quotes blockquote). */
+:where(.hb-body) blockquote { margin: 6px 0 0; padding: 8px 12px; background: #FBFAF6; border-left: 3px solid #C9C2B2; font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
 .hb-diff { font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px solid var(--hb-line); border-radius: 2px; padding: 14px; max-height: 520px; overflow: auto; }
 .hb-diff ins { background: #E4EFEE; color: #1F4A4E; text-decoration: underline; text-decoration-color: #2F5D62; }
 .hb-diff del { background: #FBEDEA; color: #8E2E24; }

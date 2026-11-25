@@ -3,7 +3,7 @@
 // styles/global.css, which also adapt the colours on dark backgrounds and inside buttons). Plain text everywhere else
 // (<title>, meta, alt text, e-mails, files).
 //
-// Used at build time only: by the Brand components (Brand.astro, Brand.jsx), by Preact islands through brandify(),
+// Used at build time only: by the Brand component (Brand.jsx), by Preact islands through brandify(),
 // and by src/middleware.js for text that the .astro pages render from content json. No script walks the DOM in the
 // browser.
 

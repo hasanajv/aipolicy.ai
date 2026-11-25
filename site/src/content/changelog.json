@@ -1,6 +1,30 @@
 {
   "entries": [
     {
+      "version": "v1.14.32",
+      "date": "2026-11-25",
+      "tag": "site · home",
+      "title": "Home button: Explore Bias Registry",
+      "desc": "Owner's decision of 25 November 2026: the red button on the home page reads “Explore Bias Registry” (it read “Report AI Bias — 3 minutes”) and still opens the Bias Registry page. On that page the red button “Report AI bias — 3 minutes” keeps leading to the reporting form.",
+      "bullets": []
+    },
+    {
+      "version": "v1.14.31",
+      "date": "2026-11-25",
+      "tag": "site · app · API",
+      "title": "One scope figure everywhere: 110+",
+      "desc": "Owner's decision of 25 November 2026: every mention of the jurisdictions in scope now says 110+, the same figure as on the home page (it said 100+ on the About page, the Research arm, the Intelligence Hub and the Law & Standards pages, and in the public data description). 118 countries and the European Union already have published records.",
+      "bullets": []
+    },
+    {
+      "version": "v1.14.30",
+      "date": "2026-11-25",
+      "tag": "site · app · Intelligence Hub",
+      "title": "Intelligence Hub databases in three pairs",
+      "desc": "Owner's decision of 25 November 2026: the Intelligence Hub lists its six databases two by two. “Laws and enforcement” holds the Global AI Law & Standards Database and the AI Enforcement & Litigation Tracker; “Public-sector AI” holds the Global Algorithm Register and the AI Impact Assessment Registry; a new third heading, “Implementation in practice”, holds the Standards Implementation Tracker and the AI Governance Implementation Observatory. The first two cards now carry the same label as the others, “Living database · Updated monthly” (they read “Database A” and “Database B”).",
+      "bullets": []
+    },
+    {
       "version": "v1.14.29",
       "date": "2026-11-24",
       "tag": "databases · publication",

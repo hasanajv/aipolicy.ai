@@ -1,13 +1,13 @@
 // GET /v1/search — one search across everything the platform has published. Read-only, public and cacheable.
 //   /?q=&type=&dataset=&country=&limit=   results grouped by type: Law & Standards records, institutions, countries,
-//                                AIPolicy News articles, AIPolicy Weekly editions, public research outputs, published
+//                                AIPolicy News articles, newsletter editions (aipolicy Monthly and the Weekly archive), public research outputs, published
 //                                cases of the AI Incident Map and visible entries of the Algorithm Register; counts per
 //                                type, and (additions, M2.12) facets by dataset and by country
 //   /suggest?q=                  up to 8 title suggestions (countries, institutions, record titles)
 //
 // Since M2.12 every group reads ONE index, search_documents (migration 061, modules/search/sync.ts), which holds only
 // what each dataset's own public route serves: published, not deleted or merged Law & Standards records and
-// institutions; published news; distributed Weekly editions; research outputs classified public and published to the
+// institutions; published news; distributed newsletter editions; research outputs classified public and published to the
 // library; published Incident Map cases; Register entries neither hidden nor withdrawn. Bias Registry reports, internal
 // notes, unpublished cases and hidden entries are never in it. Research outputs are additionally scanned for personal or
 // internal detail before they are counted (the scan the newsletter uses).

@@ -1,4 +1,4 @@
-// AIPolicy Weekly newsletter centre: #/newsletter[/<part or edition id>]
+// aipolicy Monthly newsletter centre (formerly the Weekly): #/newsletter[/<part or edition id>]
 import WeeklyOverview from './Overview.jsx';
 import Workspace from './Workspace.jsx';
 import { WeeklySettings, Deliverability } from './Settings.jsx';

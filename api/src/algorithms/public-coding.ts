@@ -13,8 +13,6 @@ export const WITHHELD_FIELDS = [['policy_area', 'policy_area_basis'], ['function
 export const WITHHELD_FIELD_NAMES: string[] = WITHHELD_FIELDS.flat();
 /** The public basis of a withheld value. */
 export const NOT_CHECKED = 'not_checked';
-/** Bases under which a value of the three fields is shown. */
-export const SHOWN_BASES = ['source_field', 'extracted', 'human_confirmed', 'not_coded'] as const;
 
 /** Join of the public values; the systems table must be aliased `alias` (s by default). */
 export const publicJoin = (alias = 's') => `JOIN algo_public_coding pc ON pc.system_id = ${alias}.id`;

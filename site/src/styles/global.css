@@ -103,6 +103,9 @@ textarea { resize: vertical; min-height: 7em; }
 /* iOS zooms the page when a field under 16px gets focus */
 @media (max-width: 640px) {
   input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+  /* Contact form (components/ContactPage.jsx, padding set inline): 40px inside a 32px page gutter left 244px-wide
+     fields on a 390px phone. */
+  .contact-form { padding: 24px 20px !important; }
 }
 
 /* Buttons and button-like links */

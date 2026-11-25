@@ -81,6 +81,14 @@ describe('Law & Standards: a fresh import and publication of the seed gives the 
     expect(inesia).toEqual({ original_name: "Institut national pour l'évaluation et la sécurité de l'intelligence artificielle", state: 'published' });
   });
 
+  it('cites no address the final audit of 25 Nov 2026 found dead and moved (developments, institution sources)', async () => {
+    // reports/FINAL-DATA-LINK-AUDIT-2026-11-25.md; scripts/final-audit-fixes-2026-11-25.mts repairs a database built before it
+    const dead = '(gov\\.cn/zhengceku/202310/content_6908045|smartnation\\.gov\\.sg/nais/|pdpc\\.gov\\.sg/guidelines-and-consultation/2024/02/|srbija\\.gov\\.rs/tekst/en/151323/)';
+    expect(await n(ctx, `intel_developments WHERE state = 'published' AND source_url ~ $1`, [dead])).toBe(0);
+    expect(await n(ctx, `intel_evidence e JOIN intel_institutions i ON i.id = e.institution_id WHERE e.url ~ 'smartnation\\.gov\\.sg/nais/'`)).toBe(0);
+    expect(await n(ctx, `intel_evidence e JOIN intel_institutions i ON i.id = e.institution_id WHERE i.country = 'SG' AND e.url = 'https://www.smartnation.gov.sg/initiatives/national-ai-strategy/'`)).toBeGreaterThan(0);
+  });
+
   it('keeps the held items held', async () => {
     for (const k of ['2026-11/instrument/RW//africa-declaration-on-artificial-intelligence', '2026-11/instrument/PH//artificial-intelligence-development-and-regulation-act-house-substitute-bill',
       '2026-11/instrument/AE//federal-law-on-smart-health-applications-and-ai-in-the-health-sector', '2026-11/instrument/OM//royal-decree-50-2026-establishing-a-special-zone-for-artificial-intelligence-in-muscat'])

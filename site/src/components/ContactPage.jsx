@@ -85,7 +85,7 @@ export default class ContactPage extends Component {
       </div>{" "}
     </Fragment>)}{" "}
     {(v.contactNotSent) && (<Fragment>{" "}
-    <form style="border:1px solid #DCD6C8; padding:40px; display:flex; flex-direction:column; gap:18px; background:#EFEAE0;" onSubmit={v.submitContact}>{" "}
+    <form class="contact-form" style="border:1px solid #DCD6C8; padding:40px; display:flex; flex-direction:column; gap:18px; background:#EFEAE0;" onSubmit={v.submitContact}>{" "}
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap:18px;">{" "}
         <div>{" "}
           <label for="c-1" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Full name{" "}<span aria-hidden="true" style="color:#B23B2E;">*</span></label>{" "}

@@ -23,6 +23,8 @@ import Engagements, { EngagementDetail } from './pages/Engagements.jsx';
 import Firewall from './pages/Firewall.jsx';
 import Research from './pages/Research.jsx';
 import ResearchOutputs from './pages/lab/ResearchOutputs.jsx';
+import ResearchDrafts from './pages/lab/ResearchDrafts.jsx';
+import DatabaseWorkspace from './pages/core/DatabaseWorkspace.jsx';
 import Team from './pages/Team.jsx';
 import Config from './pages/Config.jsx';
 import Activity from './pages/Activity.jsx';
@@ -331,11 +333,14 @@ function App() {
   else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;
   else if (top === 'source-suggestions') page = !can('sources') ? <NotAllowed /> : id ? <SuggestionDetail key={id} id={decodeURIComponent(id)} /> : <Suggestions />;
   else if (top === 'coverage') page = can('coverage') ? <Coverage /> : <NotAllowed />;
-  else if (top === 'workspaces') page = can('datasets') ? <Workspaces key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // M6.3
+  else if (top === 'workspaces' && id) { location.replace(`#/db/${id}`); page = null; }   // older links: the M6.3 overview is now each database's workspace
+  else if (top === 'workspaces') page = can('datasets') ? <Workspaces key="list" id={null} /> : <NotAllowed />;   // M6.3 the list of databases
+  else if (top === 'db') { const tab = route.split('/')[3] ?? 'overview'; page = <DatabaseWorkspace key={`${id}/${tab}`} id={id} tab={tab} me={me} />; }   // the workspace of one database (25 Nov 2026)
   else if (top === 'source-health') page = can('sources') ? <SourceHealth /> : <NotAllowed />;   // M6.4
   else if (top === 'search') page = <SearchPage />;   // M6.5 (every role; parts filtered by the API)
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
   else if (top === 'research-outputs') page = can('experiments') ? <ResearchOutputs me={me} /> : <NotAllowed />;   // M7.3 (moved from the Weekly area)
+  else if (top === 'research-drafts') page = can('experiments') ? <ResearchDrafts key={`${id}/${route.split('/')[3]}`} id={id} sub={route.split('/')[3]} me={me} /> : <NotAllowed />;   // papers and reports written or uploaded here (25 Nov 2026)
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;
   else if (top === 'config') page = can('config') ? <Config me={me} /> : <NotAllowed />;
   else if (top === 'api-access') page = can('config') ? <ApiAccess me={me} /> : <NotAllowed />;   // M8.4

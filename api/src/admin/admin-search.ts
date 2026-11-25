@@ -8,7 +8,7 @@
 // Scopes, each shown only to holders of its capability (permissions.ts can(); nothing is counted for a scope or a
 // dataset the person cannot open):
 //   published   the public search index (search_documents, migration 061): every published record of every dataset,
-//               countries, news, Weekly editions, research outputs — same matching as /v1/search (word beginnings over
+//               countries, news, newsletter editions, research outputs — same matching as /v1/search (word beginnings over
 //               folded text, aliases, ids); each result type needs its dataset's area (hub, incidents, news, newsletter,
 //               observatories)
 //   records     records that are NOT public, read from each dataset's own table: Law & Standards records and

@@ -71,7 +71,6 @@ export function defineJob<S extends z.ZodTypeAny, D = unknown>(def: JobDef<S, D>
 }
 
 export const registeredJobs = () => [...REGISTRY.values()];
-export const registeredJob = (type: string) => REGISTRY.get(type);
 /** Writes every registered type to job_types (the worker does this at start; enqueue does it on first use). */
 export async function ensureRegisteredTypes(db: Db) { for (const d of REGISTRY.values()) await ensure(db, d); }
 

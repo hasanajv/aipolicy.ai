@@ -9,9 +9,10 @@ const TONE = { failing: 'new', waiting_for_key: 'work', never: 'work', overdue: 
 const pct = (r) => (r == null ? '—' : `${Math.round(r * 100)} %`);
 const STATE = { refused: 'refused', refused_last_attempt: 'refused (last attempt)', recorded: 'recorded', not_recorded: 'not recorded' };
 
-export default function SourceHealth() {
+/** `dataset`: shown inside a database workspace, limited to that database from the start. */
+export default function SourceHealth({ dataset, embedded } = {}) {
   const hq = hashQuery();
-  const [f, setF] = useState({ q: '', dataset: hq.get('dataset') ?? '', health: hq.get('health') ?? '', access: '', key: hq.get('key') ?? '', sort: '', page: 1 });
+  const [f, setF] = useState({ q: '', dataset: dataset ?? hq.get('dataset') ?? '', health: hq.get('health') ?? '', access: '', key: hq.get('key') ?? '', sort: '', page: 1 });
   const q = useDebounced(f.q);
   const qs = new URLSearchParams(Object.entries({ ...f, q }).filter(([, v]) => v !== '' && v !== 1)).toString();
   const { data, loading } = useLoad(`/source-health${qs ? `?${qs}` : ''}`);
@@ -19,7 +20,7 @@ export default function SourceHealth() {
   const datasets = Object.fromEntries((data?.datasets ?? []).map((d) => [d.dataset, d.name]));
   return (
     <div class="stack">
-      <PageHeader title="Source health" sub={`Every registered source with its last attempt, its success rate over 30 days and why it is or is not collected. Read from the source registry ${data ? ago(data.generated_at) : ''}. Nothing is estimated.`} />
+      <PageHeader title={embedded ? "Sources of this database and their health" : "Source health"} sub={`Every registered source with its last attempt, its success rate over 30 days and why it is or is not collected. Read from the source registry ${data ? ago(data.generated_at) : ''}. Nothing is estimated.`} />
       {data && <div class="grid grid--4">
         {['failing', 'waiting_for_key', 'never', 'ok'].map((k) => <a class="card card__pad stat stat--link" href="#/source-health" onClick={(e) => { e.preventDefault(); set({ health: f.health === k ? '' : k }); }}>
           <span>{data.states[k]}</span><strong class={k === 'failing' && data.summary[k] ? 'is-red' : ''}>{num(data.summary[k])}</strong></a>)}

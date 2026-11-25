@@ -5,7 +5,7 @@ import { log } from './core/log.js';
 export interface Mail { to: string; subject: string; text: string; html?: string; headers?: Record<string, string> }
 export type Mailer = (mail: Mail) => Promise<void>;
 
-// Never put report content in an e-mail. Used for newsletter confirmations, contact enquiries and the Weekly Briefing
+// Never put report content in an e-mail. Used for newsletter confirmations, contact enquiries and aipolicy Monthly
 // (which contains only published material).
 export function createMailer(cfg: Config['mail'], env: Config['env']): Mailer {
   if (!cfg.smtpUrl) {

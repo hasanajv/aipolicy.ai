@@ -1,4 +1,4 @@
-// AIPolicy Weekly — the information eligibility layer. It runs in code, before anything is sent to a model, and again
+// aipolicy Monthly (formerly the Weekly) — the information eligibility layer. It runs in code, before anything is sent to a model, and again
 // on the finished edition. It does not rely on the model to recognise confidential material.
 //
 //   classification   every record gets one of public, public_with_approval, internal, confidential, restricted,

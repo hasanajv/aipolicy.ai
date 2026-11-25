@@ -317,6 +317,9 @@ section's tabs), `admin/src/main.jsx` (routes), `admin/src/pages/Readers.jsx`, `
 
 ### 11.2 Menu tree
 
+(25 Nov 2026: the database items now open a workspace with the same tabs for every database, and the screens listed
+below sit in their "More in this database" row; Procurement has no menu item while retired; Research Lab gained Drafts. See §12.)
+
 | Group | Menu item | Tabs (address) |
 |---|---|---|
 | — | Home | Needs you now (`#/`) |
@@ -419,3 +422,128 @@ redirect — and then the demo build as Valon Hasanaj. Results of 24 Nov 2026: s
 - The Incident Map and observatory screens keep their own inner tabs (overview / cases / candidates / feeds; records /
   sources); they are not repeated in the section bar.
 - Section-bar texts and page titles were aligned in plain English for the admin only; no public site copy was changed.
+
+## 12. A workspace per database, feature workspaces and research drafts (25 Nov 2026)
+
+Owner, 25 Nov 2026: "make sure that you organize admin panel well, that I have space to manage separately each feature,
+each database separately, etc. Admin panel should give me a lot of freedom how to work with the platform. Also, the
+Research in the admin panel should give me the option to produce or upload a paper or report draft in the future."
+Code: `admin/src/databases.js` (which databases, which tabs), `admin/src/sections.jsx` (menu, tabs, the "More in this
+database" row), `admin/src/pages/core/DatabaseWorkspace.jsx`, `admin/src/pages/lab/ResearchDrafts.jsx`,
+`api/src/admin/database-workspace.ts`, `api/src/admin/research-drafts.ts`. Migrations `261_research_drafts.sql`,
+`262_dataset_text_changes.sql` (263 and 264 not used).
+
+### 12.1 Owner's guide: how to work in a database workspace
+
+- **Open the database from the menu.** Under *AI Bias*: Bias Registry, Incident Map, Evaluations, Accountability &
+  Remedy. Under *Intelligence Hub*: Law & Standards, Algorithm Register, Enforcement & Litigation, Impact Assessments,
+  Standards Implementation, Governance Implementation. Each opens on its **Overview**. (The Procurement & Vendor
+  Database is retired and has no menu item; see 12.4.)
+- **The tabs are the same in every database** (only the ones that apply are shown):
+  - **Overview** — what is published, what is held, candidates and records in review, open review tasks, open
+    corrections, when the database last changed, and its monthly update (running now, the last one with your decision,
+    when the next is due). Below: the health of the database (collection, data quality, duplicates, coverage, recent
+    activity). Buttons: *Open the records*, *Add a record* (where records are entered by hand).
+  - **Records** — the database's own list (unchanged): search, filter by any state, open a record, edit it, send it to
+    review, publish, unpublish or reject (always with a reason), and *New record*. For the Bias Registry this is the
+    case queue; for the Register, the entries and the refresh; for Governance, indicators and values.
+  - **Held for review** — the records the independent source check held back, only this database's. Approve and
+    publish, edit then publish, keep held, or reject; each goes through the database's normal checklist and is recorded
+    as your own review (observatories and Governance only: the other databases have no held records).
+  - **Monthly updates** — every recent monthly update as it concerns this database: what was read, what is new, what
+    waits. For the databases that need your approval, **Approve this database** (publishes the items that pass the
+    checklist, as your approval) or **Decline** (publishes nothing). It is the same approval as in Settings → Monthly
+    update, recorded the same way.
+  - **Sources** — this database's sources and their health (failing, waiting for a key, never succeeded, healthy).
+  - **Fields & visibility** — each public field, how many published records fill it, and whether the completeness rule
+    shows or hides it. The threshold is in Settings → Configuration.
+  - **Corrections** — correction requests and organisation responses about this database's records.
+  - **Downloads** — the public downloads, downloads by readers in the last 30 days (counts only), and snapshots (take one
+    here).
+  - **Texts & settings** — the database's public texts kept in the database: description, coverage note, how it is
+    updated, limitations, how to cite (what `GET /v1/datasets` and the website's dataset descriptions read). Edit, press
+    **Preview the change** (before/after and the public answer), write the **changelog note** (required), then **Save
+    and publish the texts**. Every change is kept with your note; mark it "written" once the dated entry is in the
+    website's Changelog (CLAUDE.md rule 7). Only you (Super Administrator) can save; others read.
+- **"More in this database"** (the second row of the bar) keeps each database's specialised screens: Law & Standards'
+  proposals, primary-source review, legal status, crawler, archive and the rest; the Register's codes to check and
+  canonical systems; the Incident Map's candidates and feeds; the Bias Registry's statistics, messages, public summary
+  and research export.
+- **Old addresses still work.** `#/workspaces/<database>` now opens `#/db/<database>`; every earlier screen address is
+  unchanged. *Sources & data → Database overviews* still lists all databases side by side.
+- **Nothing here goes round the rules.** Publishing still happens only through each database's publication functions
+  (checklist, monthly gate, history, activity log); the workspace links or embeds the existing screens.
+
+### 12.2 Owner's guide: how to write or upload a research draft
+
+- **Research Lab → Drafts (papers and reports)** → **New draft**: type (paper, working paper, report, brief, dataset
+  note), title, authors.
+- **Write** in the draft: institution, topics, countries, review status, DOI and publisher if any, a link to where the
+  final text is published (optional), abstract, key findings, and the text in Markdown — a line starting with `## `
+  starts a section (*Add a section* inserts one), `### ` a sub-heading, `- ` a list, `**bold**`, `*italic*`,
+  `[link](https://…)`. **Save a new version** keeps every earlier version (with an optional note); *Read* or *Restore*
+  any version. If a colleague saved in between, you are asked to reload first, so nothing is overwritten.
+- **Upload** a draft file (PDF or Word .docx, up to 10 MB) or attachments. The type is checked from the file itself (not
+  its name); files with macros, scripts, launch actions or embedded objects are refused. Files are stored privately in
+  the database (like the ethics documents of a study), only ever downloaded (never opened in the panel), and each
+  download is in the activity log.
+- **Preview as in the library** shows the entry with the website's own labels (type, review status), the abstract, key
+  findings and the sections. Tick **Specimen** for sample or illustrative content: every section is then labelled
+  "Specimen — section N", and a specimen is never published.
+- **Publish** (you only): *Approve for the Research library* lists the checks (title, authors, an abstract, not a
+  specimen, the review status supported, the confidentiality scan); tick "I have read version N and approve it", and
+  for a peer-reviewed text also "This is the peer-reviewed version" (only possible with its DOI and journal). The draft
+  becomes a research output through the library's existing publication path (classification Public, status Published,
+  the scan, the address); your approval is recorded with name, date and version. The library shows the entry (title,
+  authors, type, review status, abstract, key findings, link); the text you wrote stays in the admin. *Take off the
+  library…* (with a reason) removes the entry; approving again updates the same entry at the same address.
+- **Who:** the Research Lab's people (Super Administrators, Administrators, Research Analysts, Researchers) write and
+  upload; Advisors never see drafts (the firewall); only the Super Administrator approves publication. No AI: AI is off
+  and there is no AI step (the "Draft with AI" hook was not added: the AI task framework would need a new registered
+  task and its tests, which is not trivial).
+
+### 12.3 Feature workspaces (checked 25 Nov 2026)
+
+| Feature | Its own menu item(s) | Was anything important only elsewhere? |
+|---|---|---|
+| AI Policy News | AI Policy News (11 tabs) | no |
+| aipolicy Monthly | aipolicy Monthly (editions, subscribers, settings, deliverability) | no |
+| Research Lab | Research Lab: studies, research outputs, **drafts (new)**, research data export | drafts did not exist |
+| Advisory | Advisory (engagements, independence register), Enquiries | no |
+| Readers & API | Audience, Reader accounts, Public API | no |
+| Settings | Team & roles, Configuration, AI & automation, Monthly update, System health, Activity log | no |
+| Each database | its workspace (12.1) | held records (only in Review), the monthly approval (only in Settings → Monthly update), dataset texts (not editable anywhere), snapshots and field visibility (only in Sources & data): **now also in each database's workspace**; the cross-database screens stay |
+
+Home pinning: no pin or feature mechanism for home-page items exists, so none was added (no new public-site feature).
+
+### 12.4 Technical notes
+
+- Routes (all under the existing `/workspaces` row of `ROUTE_CAPABILITIES`, `datasets:view` / `datasets:edit`; inside,
+  the database's own area, else 404): `GET /workspaces/:id/summary`, `GET /workspaces/:id/monthly`,
+  `GET /workspaces/:id/texts`, `POST /workspaces/:id/texts/preview`, `PUT /workspaces/:id/texts` (Super Administrator),
+  `POST /workspaces/:id/texts/changes/:cid/changelog` (Super Administrator), `GET /workspaces/:id/downloads`;
+  `GET /datasets/fields?dataset=` (new filter). The Bias Registry has a summary (counts by status only, area `reports`).
+- Research drafts (under the existing `/research-outputs` row, `experiments:view` / `experiments:edit`):
+  `GET|POST /research-outputs/drafts`, `GET|PUT /research-outputs/drafts/:id`, `GET /:id/versions/:v`,
+  `POST /:id/versions/:v/restore`, `GET /:id/preview`, `POST /:id/files` (raw body; the 10 MB limit of the ethics
+  documents, `app.ts`), `GET|DELETE /:id/files/:fid`, `POST /:id/publish` and `POST /:id/withdraw` (Super Administrator).
+  Draft texts up to 1 MB per save. `research-outputs.ts` now exports `publishOutput` / `unpublishOutput`, the one
+  library path both screens use.
+- Tables: `research_drafts`, `research_draft_versions` (append-only by use), `research_draft_files` (bytea, removal
+  recorded, never deleted by the panel), `ds_text_changes`. A peer-reviewed draft needs a DOI and a publisher (CHECK).
+- The Procurement & Vendor Database (retired, migration 256) has no menu item; its workspace and screens stay reachable
+  from Sources & data → All observatories. To bring it back: add `'procurement'` to the *Intelligence Hub* group of `NAV`
+  in `admin/src/sections.jsx`.
+- Demo build: every workspace tab with sample figures and sample texts, and one sample draft titled "SAMPLE DRAFT (demo)",
+  marked Specimen, with a sample file; nothing is saved or published.
+- Tests: `api/test/database-workspace.test.ts` (summary counts and roles incl. the sealed Bias Registry, the monthly tab
+  and the owner's approval, texts preview / owner-only edit / changelog note / history / `GET /v1/datasets`, downloads,
+  fields filter) and `api/test/research-drafts.test.ts` (sections and file checks, create / versions / conflict / restore
+  / preview with Specimen labels, roles incl. the Advisor firewall, upload type / size / active content / private
+  download / removal, publication only by the owner of the exact version with every check, peer-review confirmation,
+  withdraw and re-approve to the same entry). The click-through script visits every new screen for every role.
+- Results (25 Nov 2026): `tsc --noEmit --noUnusedLocals` and `check:boundaries` clean; `roles:sync-demo` run (no new
+  capability: the new routes use existing rows); full suites PGlite 93 files, 858 passed / 1 skipped, PostgreSQL 16 93
+  files, 858 passed / 1 skipped; admin builds normal and demo (ASCII-only); click-through 179 screens, every role at 1440
+  and 390 px plus the demo build: all checks passed (Super Administrator and Administrator 179 permitted; Research Analyst
+  115 / 64 refused; Editor 142 / 37; Researcher 12 / 167; Advisor 7 / 172; Read-only reviewer 149 / 30).

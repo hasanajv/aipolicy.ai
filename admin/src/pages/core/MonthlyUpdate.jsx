@@ -42,9 +42,9 @@ export default function MonthlyUpdate({ id }) {
       {shown ? <RunView key={shown} id={shown} onChange={reload} /> : <section class="card"><div class="card__head"><h2>The steps of an update</h2></div><Plan plan={d.plan} /></section>}
 
       {d.runs.length > 0 && <section class="card"><div class="card__head"><h2>Earlier updates</h2></div>
-        <table class="t"><thead><tr><th scope="col">No.</th><th scope="col">Started by</th><th scope="col">Asked for</th><th scope="col">Finished</th><th scope="col">Result</th><th scope="col" style="text-align:right">New candidates</th><th scope="col" style="text-align:right">Waiting for review</th></tr></thead>
+        <div class="table-wrap"><table class="t"><thead><tr><th scope="col">No.</th><th scope="col">Started by</th><th scope="col">Asked for</th><th scope="col">Finished</th><th scope="col">Result</th><th scope="col" style="text-align:right">New candidates</th><th scope="col" style="text-align:right">Waiting for review</th></tr></thead>
           <tbody>{d.runs.map((r) => <tr><td><a href={`#/monthly-update/${r.id}`}>#{r.id}</a></td><td>{r.requested_by}</td><td>{fmtDateTime(r.requested_at)}</td><td>{fmtDateTime(r.finished_at)}</td><td><Pill map={RUN} s={r.status} /></td>
-            <td style="text-align:right">{num(r.totals?.new_candidates)}</td><td style="text-align:right">{num(r.totals?.awaiting_review)}</td></tr>)}</tbody></table></section>}
+            <td style="text-align:right">{num(r.totals?.new_candidates)}</td><td style="text-align:right">{num(r.totals?.awaiting_review)}</td></tr>)}</tbody></table></div></section>}
 
       <Dialog open={confirm} title="Run the monthly update now?" onClose={() => setConfirm(false)}
         footer={<><Button variant="ghost" onClick={() => setConfirm(false)}>Not now</Button><Button variant="primary" loading={busy} onClick={start}>Start the update</Button></>}>
@@ -99,14 +99,14 @@ function RunView({ id, onChange }) {
       {approvals && <Approvals id={id} approvals={approvals} canApprove={canApprove} finished={!OPEN.includes(run.status)} names={Object.fromEntries((report?.datasets ?? []).map((x) => [x.id, x.name]))} onDone={reload} />}
 
       <section class="card"><div class="card__head"><h2>Steps</h2><Button size="sm" variant="ghost" onClick={() => setShowSteps(!showSteps)}>{showSteps ? 'Hide details' : 'Show details'}</Button></div>
-        <table class="t"><thead><tr><th scope="col">No.</th><th scope="col">Step</th><th scope="col">Status</th><th scope="col">Result</th></tr></thead>
+        <div class="table-wrap"><table class="t"><thead><tr><th scope="col">No.</th><th scope="col">Step</th><th scope="col">Status</th><th scope="col">Result</th></tr></thead>
           <tbody>{steps.map((s, i) => <>
             {(i === 0 || steps[i - 1].phase !== s.phase) && <tr><td colSpan={4} style="background:var(--paper-2); font-weight:700; font-size:12.5px">{s.phase}. {s.phase_label}</td></tr>}
             <tr><td>{s.seq}</td><td>{s.label}</td><td><Pill map={STEP} s={s.status} /></td><td style="font-size:13px">{s.result?.summary ?? ''}{s.error && <div class="err-text">{s.error}</div>}
               {showSteps && s.result?.sources?.filter((x) => x.ok === false).length > 0 && <details><summary>{s.result.sources.filter((x) => x.ok === false).length} failed sources</summary>
                 <ul>{s.result.sources.filter((x) => x.ok === false).slice(0, 50).map((x) => <li><strong>{x.name}</strong>: {x.reason}</li>)}</ul></details>}
               {showSteps && s.result?.notes?.map((n) => <div class="muted">{n}</div>)}</td></tr>
-          </>)}</tbody></table></section>
+          </>)}</tbody></table></div></section>
     </>
   );
 }
@@ -129,7 +129,7 @@ function Approvals({ id, approvals, canApprove, finished, names, onDone }) {
   return (
     <section class="card"><div class="card__head"><h2>Your approval, database by database</h2></div>
       <div class="card__pad"><p class="muted" style="margin:0; font-size:13px">Nothing this update found can be published until you approve its database here. You can approve one database and leave the others. {canApprove ? '' : 'Only the owner (a Super Administrator) decides here.'}{finished ? '' : ' Decide when the update has finished.'}</p></div>
-      <table class="t"><thead><tr><th scope="col">Database</th><th scope="col" style="text-align:right">From this update, waiting</th><th scope="col">Decision</th><th scope="col"><span class="sr">Decide</span></th></tr></thead>
+      <div class="table-wrap"><table class="t"><thead><tr><th scope="col">Database</th><th scope="col" style="text-align:right">From this update, waiting</th><th scope="col">Decision</th><th scope="col"><span class="sr">Decide</span></th></tr></thead>
         <tbody>{approvals.map((a) => <tr>
           <td><strong>{names[a.dataset] ?? a.dataset}</strong><div class="muted" style="font-size:12.5px">{a.effect}</div></td>
           <td style="text-align:right">{num(a.waiting)}</td>
@@ -139,7 +139,7 @@ function Approvals({ id, approvals, canApprove, finished, names, onDone }) {
           <td style="white-space:nowrap">{canApprove && finished && a.decision?.decision !== 'approved' && <div class="row" style="gap:4px">
             <Button size="sm" variant="primary" loading={busy === a.dataset} onClick={() => decide(a, 'approve')}>Approve</Button>
             {!a.decision && <Button size="sm" variant="ghost" onClick={() => decide(a, 'decline')}>Decline</Button>}</div>}</td>
-        </tr>)}</tbody></table>
+        </tr>)}</tbody></table></div>
     </section>
   );
 }
@@ -156,7 +156,9 @@ function Report({ report: r }) {
           <div class="stat"><strong>{num(r.totals.awaiting_review)}</strong><span>waiting for review</span></div>
         </div>
       </div>
-      <table class="t"><thead><tr><th scope="col">Dataset</th><th scope="col" style="text-align:right">Sources read / tried</th><th scope="col" style="text-align:right">New candidates</th><th scope="col" style="text-align:right">Proposed changes</th>
+      {/* In a scroll wrapper (it ran past the card on narrow screens) and with room for the dataset summary, which was
+          squeezed into a narrow first column by the unbreakable column headings. */}
+      <div class="table-wrap"><table class="t"><thead><tr><th scope="col" style="min-width:260px">Dataset</th><th scope="col" style="text-align:right">Sources read / tried</th><th scope="col" style="text-align:right">New candidates</th><th scope="col" style="text-align:right">Proposed changes</th>
         <th scope="col" style="text-align:right">Possible duplicates</th><th scope="col" style="text-align:right">Waiting for review</th><th scope="col">Review lists</th></tr></thead>
         <tbody>{r.datasets.map((d) => <tr>
           <td><strong>{d.name}</strong><div class="muted" style="font-size:12.5px">{d.summary}</div>{d.note && <div class="muted" style="font-size:12.5px">{d.note}</div>}
@@ -167,7 +169,7 @@ function Report({ report: r }) {
           <td style="text-align:right">{num(d.new_candidates)}</td><td style="text-align:right">{num(d.proposed_changes)}</td><td style="text-align:right">{num(d.duplicates)}</td>
           <td style="text-align:right">{num(d.awaiting_review)}{d.awaiting_review_new ? <div class="muted" style="font-size:12px">{d.awaiting_review_new} new</div> : null}</td>
           <td style="font-size:13px">{d.links.map((l) => <div><a href={l.href}>{l.label}</a></div>)}</td>
-        </tr>)}</tbody></table>
+        </tr>)}</tbody></table></div>
       {r.ai.waiting.length > 0 && <div class="card__pad"><strong style="font-size:13.5px">{r.ai.paused ? 'Waiting for the AI switch' : 'AI steps (not run by an update)'}</strong>
         <ul style="margin:4px 0 0; font-size:13.5px">{r.ai.waiting.map((a) => <li>{a.label}</li>)}</ul></div>}
       {r.platform.errors.length > 0 && <div class="card__pad">{r.platform.errors.map((e) => <div class="err-text" style="font-size:13px">{e}</div>)}</div>}

@@ -1,3 +1,4 @@
+// DORMANT (database removed 24 Nov 2026, migration 256; kept with the Procurement code, imported by no page).
 // AI Procurement & Vendor Database — explorer. Reads /v1/procurement/records (published only):
 // search, filters (stage, technology, sector, use of the system, country), facets with counts, pagination. Every row
 // shows its stage in words; a tender carries "not an award", every row without evidence of use "not a deployment".

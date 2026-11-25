@@ -1,6 +1,6 @@
 // The owner's master control over AI spending, set in the admin panel (Settings → AI & automation):
 //   - paused: no AI call is made anywhere (news writing, Hub extraction and verification, Ask, briefings, images,
-//     embeddings, the Weekly, Lab summaries and benchmarks). Everything else keeps working: sources are still read,
+//     embeddings, aipolicy Monthly, Lab summaries and benchmarks). Everything else keeps working: sources are still read,
 //     reports, studies, the Hub and the site are unaffected, and the work that needs AI simply waits.
 //   - dailyUsd: one ceiling for ALL AI spending per day (UTC), on top of the per-area limits. null = no ceiling.
 //   - monthlyUsd: one ceiling for ALL AI spending in the current calendar month (UTC). null = no ceiling.

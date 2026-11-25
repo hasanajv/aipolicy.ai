@@ -177,8 +177,8 @@ export async function getSource(db: Db, id: string) {
   other dataset are removed, and a source that feeds no listed dataset is hidden. */
 export async function publicSources(db: Db, q: { id?: string; q?: string; dataset?: string; country?: string; category?: string; access?: string; page?: string }) {
   // Only datasets listed publicly (ds_datasets.public = true): the sources of a planned observatory, and of one that is in
-  // development but not yet listed (its pages unpublished), are not shown, nor its id in a source's list. News and the Weekly
-  // are publications, not listed datasets, but their sources are public (kind 'publication'). A source tied to no dataset
+  // development but not yet listed (its pages unpublished), are not shown, nor its id in a source's list. News and aipolicy
+  // Monthly are publications, not listed datasets, but their sources are public (kind 'publication'). A source tied to no dataset
   // was never listed and still is not.
   const pub = (await db.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE public OR (kind = 'publication' AND status <> 'planned')`)).rows.map((r) => r.id);
   const w = [`s.trusted`, `s.category <> 'internal'`, `s.legacy_missing_at IS NULL`, `s.datasets && $1::text[]`];

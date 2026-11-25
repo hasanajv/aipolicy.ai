@@ -25,7 +25,6 @@ export const VALUE_STATUSES = {
   not_applicable: { label: 'Not applicable', definition: 'The indicator does not apply to this jurisdiction, for the reason recorded (for example, no national level of government of that kind).' },
   no_evidence_found: { label: 'No evidence found', definition: 'A person searched the sources named in the coding rules on the date recorded and found no evidence. This is not a "no".' },
 } as const;
-export type ValueStatus = keyof typeof VALUE_STATUSES;
 
 export const UPDATE_FREQUENCIES = ['continuous', 'monthly', 'quarterly', 'annually', 'irregular'] as const;
 export const VALUE_TYPES = ['categorical', 'count', 'amount', 'date', 'text'] as const;

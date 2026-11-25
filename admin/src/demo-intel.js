@@ -1,4 +1,4 @@
-// Demo data for the News desk, Policy desk, Country database, Weekly Briefing and AI & automation.
+// Demo data for the News desk, Policy desk, Country database, aipolicy Monthly (formerly the Weekly Briefing) and AI & automation.
 // Every headline, instrument and briefing here is invented and labelled "Sample". Source names are the real
 // register (api/news-sources.json); in the demo none of them has been checked, so all show "Not yet checked".
 import REGISTER from '../../api/news-sources.json';
@@ -107,7 +107,7 @@ const proposals = [
     grounding: { ok: true, issues: [] }, needs_official_source: false, confidence: 'high' },
 ].map((p, i) => ({ id: id(), status: 'pending', ai_provider: 'openai', ai_model: 'sample-model', created_at: hoursAgo(5 + i * 7), country_name: nameOf(p.country), region: COUNTRIES.find((c) => c.code === p.country)?.region, ...p }));
 
-// ---------------------------------------------------------------- Weekly Briefing
+// ---------------------------------------------------------------- aipolicy Monthly (formerly the Weekly Briefing)
 const ymd = (d) => d.toISOString().slice(0, 10);
 const monday = (() => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d; })();
 const weekOf = (k) => { const s = new Date(monday); s.setUTCDate(s.getUTCDate() - 7 * k); const e = new Date(s); e.setUTCDate(e.getUTCDate() + 6); return { start: ymd(s), end: ymd(e) }; };

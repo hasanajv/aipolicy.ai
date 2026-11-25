@@ -850,7 +850,7 @@
     "statusTitle": "Status of the Hub",
     "statusText": [
       "The Intelligence Hub is a living database, updated every month. The pipeline, the verification engine and the public pages described here are built; the database is being filled and checked, and coverage is incomplete and uneven.",
-      "100+ jurisdictions are in scope. That is the scope of the programme. It is not a count of what has been recorded: the number of jurisdictions with published records, and the number of records verified against a primary source, are shown live on the Hub's front page with their denominators.",
+      "110+ jurisdictions are in scope. That is the scope of the programme. It is not a count of what has been recorded: the number of jurisdictions with published records, and the number of records verified against a primary source, are shown live on the Hub's front page with their denominators.",
       "The method has not been externally reviewed. It is built for peer review, and this page is written so that a reader can check each rule against the data."
     ],
     "discoveryTitle": "Discovery is not verification",
@@ -1019,8 +1019,8 @@
     "sourcesChecked1": "1 source checked"
   },
   "landing": {
-    "description": "A source-based living database of AI laws, strategies and institutions, updated monthly and built to cover 100+ jurisdictions in scope. Every record shows its sources and its verification status.",
-    "lede": "An open database of AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text. A living database, updated monthly, built to cover 100+ jurisdictions in scope.",
+    "description": "A source-based living database of AI laws, strategies and institutions, updated monthly and built to cover 110+ jurisdictions in scope. Every record shows its sources and its verification status.",
+    "lede": "An open database of AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text. A living database, updated monthly, built to cover 110+ jurisdictions in scope.",
     "emptyTitle": "No verified records yet.",
     "emptyText": "The database holds no published records at the moment: records are still being checked against their primary sources. The figures below are therefore zero, not estimates.",
     "inBuildTitle": "In build.",

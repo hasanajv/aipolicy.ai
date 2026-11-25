@@ -14,7 +14,7 @@
 //   * a screen the role may not open shows "Not part of your role" and the menu has no link to it;
 //   * every link in the menu leads to a screen the role may open (nothing is offered that would be refused);
 //   * no horizontal overflow at 1440 px (and, for the Super Administrator, at 1024 and 390 px).
-// Old addresses (#/newsroom, #/desk, #/briefings) must land on their new screens.
+// Old addresses (#/newsroom, #/desk, #/briefings, #/workspaces/<id>) must land on their new screens.
 // The demo build: signs in as the demo Super Administrator ("Valon Hasanaj"), checks the demo bar, visits every route.
 // Chrome: CHROME_PATH, else /usr/bin/google-chrome, else Playwright's own. Exit code 1 on any failure.
 import crypto from 'node:crypto';
@@ -41,6 +41,15 @@ const area = (a: string): Need => a;
 const OBS = ['enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
 const HUB = ['overview', 'verify', 'verification', 'law-review', 'legal-status', 'records', 'documents', 'crawler', 'monthly', 'register', 'register-codes', 'archive', 'sources', 'countries', 'external', 'directory', 'briefings', 'ai', 'analytics', 'audit'];
 const NEWS = ['dashboard', 'control', 'candidates', 'dataset-updates', 'articles', 'calendar', 'images', 'sources', 'prompts', 'costs', 'settings'];
+const both = (a: string, b: string): Need => (caps) => caps.includes(`${a}:view`) && caps.includes(`${b}:view`);
+const ALL_TABS = ['held', 'monthly', 'sources', 'fields', 'corrections', 'downloads', 'settings'];
+/** [database, its area, its workspace tabs besides Overview] — as admin/src/databases.js. */
+const DBW: [string, string, string[]][] = [
+  ['bias-registry', 'reports', ['downloads', 'settings']],
+  ['incident-map', 'incidents', ALL_TABS.filter((t) => t !== 'held')], ['law-and-standards', 'hub', ALL_TABS.filter((t) => t !== 'held')], ['algorithm-register', 'hub', ALL_TABS.filter((t) => t !== 'held')],
+  ...OBS.map((o): [string, string, string[]] => [o, 'observatories', ALL_TABS]), ['governance-implementation', 'observatories', ALL_TABS],
+];
+const SAMPLE_DRAFT = '5a1e0000-0000-4000-8000-000000000001';   // the demo's sample draft; the test server seeds one with the same id
 export const ROUTES: [string, Need][] = [
   ['/', area('dashboard')], ['/search', area('dashboard')], ['/review', area('dashboard')], ['/corrections', area('dashboard')], ['/account', area('dashboard')],
   ['/reports', area('reports')], ['/reports-overview', area('reports')], ['/inbox', area('reports')], ['/registry-public', area('reports')],
@@ -58,8 +67,11 @@ export const ROUTES: [string, Need][] = [
   ['/workspaces', area('datasets')], ['/sources', area('sources')], ['/source-health', area('sources')], ['/entities', area('sources')], ['/entity-review', area('sources')],
   ['/duplicates', area('sources')], ['/relationships', area('sources')], ['/changes', area('sources')], ['/evidence', area('sources')], ['/source-suggestions', area('sources')],
   ['/datasets', area('datasets')], ['/data-quality', area('datasets')], ['/search-synonyms', area('datasets')], ['/coverage', area('coverage')],
+  // 25 Nov 2026: one workspace per database (admin/src/databases.js) and Research drafts
+  ...DBW.flatMap(([id, a, tabs]): [string, Need][] => [[`/db/${id}`, both('datasets', a)], ...tabs.map((t): [string, Need] => [`/db/${id}/${t}`, both(t === 'held' ? 'observatories' : t === 'sources' ? 'sources' : t === 'corrections' ? 'dashboard' : 'datasets', a)])]),
+  ['/research-drafts', area('experiments')], [`/research-drafts/${SAMPLE_DRAFT}`, area('experiments')], [`/research-drafts/${SAMPLE_DRAFT}/preview`, area('experiments')],
 ];
-const REDIRECTS: [string, string][] = [['/newsroom', '/aipolicy-news'], ['/desk', '/aipolicy-news'], ['/briefings', '/newsletter']];
+const REDIRECTS: [string, string][] = [['/newsroom', '/aipolicy-news'], ['/desk', '/aipolicy-news'], ['/briefings', '/newsletter'], ['/workspaces/enforcement', '/db/enforcement']];
 const allowed = (need: Need, caps: string[]) => (typeof need === 'string' ? caps.includes(`${need}:view`) : need(caps));
 const routeOf = (hash: string) => ROUTES.find(([r]) => r === hash.split('?')[0]) ?? ROUTES.filter(([r]) => r !== '/' && hash.startsWith(r + '/')).sort((a, b) => b[0].length - a[0].length)[0];
 
@@ -81,6 +93,8 @@ for (const role of ROLES) {
 // A few rows so that lists show something (clearly test data).
 await db.query(`INSERT INTO contact_enquiries (name, email, interest, message) VALUES ('Test person', 'test@example.org', 'Research collaboration', 'Click-through test enquiry.')`).catch((e) => console.warn('seed enquiry:', e.message));
 await db.query(`INSERT INTO reader_users (email_hash, email_enc) VALUES ('click-test', '\\x00')`).catch((e) => console.warn('seed reader:', e.message));
+await db.query(`INSERT INTO research_drafts (id, kind, title, authors, abstract, body, specimen, created_by) VALUES ($1, 'report', 'Click-through test draft (test data)', 'Test author', 'Test abstract of the click-through draft, long enough for the checks of the library.', 'Intro.\n\n## Method\nTest text.', true, 'click-through')`, [SAMPLE_DRAFT])
+  .then(() => db.query(`INSERT INTO research_draft_versions (draft_id, version, snapshot, note, saved_by) VALUES ($1, 1, '{"title":"Click-through test draft (test data)","body":"Intro."}'::jsonb, 'Created', 'click-through')`, [SAMPLE_DRAFT])).catch((e) => console.warn('seed draft:', e.message));
 const server = serve({ fetch: app.fetch, port: 0, hostname: '127.0.0.1' });
 await new Promise((r) => server.once('listening', r));
 const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
@@ -172,7 +186,9 @@ for (const role of only ?? ROLES) {
   summary[role] = r;
   console.log(`${role.padEnd(12)} permitted ${r.ok}, refused ${r.denied}, menu/tab links ${r.menu}${r.refused.length ? `; 403 inside permitted pages: ${r.refused.join(', ')}` : ''}`);
 }
-for (const w of widths) { const r = await sweepRole('super_admin', w); console.log(`super_admin @${w}: permitted ${r.ok}`); }
+// --narrow-roles all (or a list): every role also at the narrow widths; default the Super Administrator only.
+const narrow = (arg('--narrow-roles') ?? 'super_admin') === 'all' ? ROLES : (arg('--narrow-roles') ?? 'super_admin').split(',') as Role[];
+for (const w of widths) for (const role of narrow) { const r = await sweepRole(role, w); console.log(`${role} @${w}: permitted ${r.ok}, refused ${r.denied}`); }
 
 // ------------------------------------------------------------------ the demo build
 if (demoDir) {

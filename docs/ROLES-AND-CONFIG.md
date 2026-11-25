@@ -62,7 +62,7 @@ The configuration centre gained `governance.scoring_enabled` (Super Administrato
 Why a table in code and not in the database: the rights are reviewed and tested with the code, and nobody can grant a
 role more rights with a database write that bypasses the activity log. Who holds which role is data
 (`staff_users.role`); what a role may do is code. (The migration plan's `perm_*` tables were replaced by this; the
-route × role sweep and `requirePermission` are as planned.)
+route × role sweep is as planned. Rights finer than the route table are checked with `can()` inside the handler.)
 
 ### The matrix
 

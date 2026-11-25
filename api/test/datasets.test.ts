@@ -208,11 +208,12 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     const db = siteJson('arms/databases.json');
     const bias = db.bias.items as { dataset: string; href: string }[];
     const hub = (db.hub.groups as { title: string; items: { dataset: string; href: string }[] }[]);
-    // AI Bias arm: databases 1–4; Intelligence Hub: the other six in two headed groups (Procurement removed, migration 256)
+    // AI Bias arm: databases 1–4; Intelligence Hub: the other six in three headed pairs (owner, 25 Nov 2026: a 2-2-2 listing)
     expect(bias.map((x) => x.dataset)).toEqual(['bias-registry', 'incident-map', 'evaluations', 'accountability']);
     expect(hub.map((g) => [g.title, g.items.map((x) => x.dataset)])).toEqual([
-      ['Laws and enforcement', ['law-and-standards', 'enforcement', 'standards-implementation']],
-      ['Public-sector AI', ['algorithm-register', 'impact-assessments', 'governance-implementation']],
+      ['Laws and enforcement', ['law-and-standards', 'enforcement']],
+      ['Public-sector AI', ['algorithm-register', 'impact-assessments']],
+      ['Implementation in practice', ['standards-implementation', 'governance-implementation']],
     ]);
     const all = [...bias, ...hub.flatMap((g) => g.items)];
     expect(all.map((x) => x.dataset).sort()).toEqual([...PUBLIC].sort());   // exactly the public datasets, each once

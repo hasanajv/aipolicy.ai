@@ -13,7 +13,6 @@ import type { Db } from '../../db.js';
 import { RELATION_LABELS } from './notes.js';
 
 export const RECORD_TYPES = ['im_cases', 'intel_records', 'algo_systems', 'obs_records'] as const;
-export type RecordType = typeof RECORD_TYPES[number];
 
 /** Origins of the unified layer that can hold cross-database links between public records. */
 const PUBLIC_ORIGINS = ['obs_links', 'rel_relationships'];

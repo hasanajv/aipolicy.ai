@@ -12,14 +12,15 @@ const TONE = { received: 'new', in_review: 'work', needs_information: 'warn', ac
 const ENTRY_TONE = { draft: 'info', published: 'ok', withdrawn: 'off' };
 const msg = (r) => r.data?.message ?? errText(r);
 
-export default function Corrections({ id }) {
-  return id ? <RequestDetail key={id} id={id} /> : <RequestList />;
+/** `dataset`: inside a database workspace, only that database's requests. */
+export default function Corrections({ id, dataset }) {
+  return id ? <RequestDetail key={id} id={id} /> : <RequestList dataset={dataset} />;
 }
 
-function RequestList() {
+function RequestList({ dataset }) {
   const [status, setStatus] = useState('open');
   const { data: meta, reload: reloadMeta } = useLoad('/corrections/meta');
-  const { data, loading } = useLoad(`/corrections?status=${status}`);
+  const { data, loading } = useLoad(`/corrections?status=${status}${dataset ? `&dataset=${encodeURIComponent(dataset)}` : ''}`);
   const switchIntake = async () => { const r = await api('PUT', '/corrections/settings/intake', { open: !meta.intake_open }); if (!r.ok) return toast(msg(r), 'bad'); toast(r.data.open ? 'Public form open' : 'Public form closed'); reloadMeta(); };
   return (
     <div class="stack">
