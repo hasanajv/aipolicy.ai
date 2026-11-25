@@ -16,7 +16,6 @@ import DB from '../../content/arms/databases.json';   // which database is shown
 import CV from '../../content/hub/coverage.json';   // the one link to the public coverage view (owner decision 18 Nov 2026, item 9)
 import { links as PFL } from '../../content/hub/intelligence.json';   // link to Profiles and comparisons (owner approval 24 Nov 2026, A1.2)
 import ENF from '../../content/enforcement.json';
-import PROC from '../../content/procurement.json';
 import IAR from '../../content/impact-assessments.json';
 import EVO from '../../content/evaluations.json';
 import STD from '../../content/standards-implementation.json';
@@ -61,7 +60,7 @@ const recordPanel = (T, s) => ({ t: { tag: T.panel.tag, kicker: T.panel.kicker, 
  *  on every card (owner approval of 25 Nov 2026; "not a ranking" stays in the standing note on its own pages). */
 const governancePanel = (T, s) => ({ t: { tag: T.panel.tag, kicker: T.panel.kicker, name: T.common.name, text: T.home.lede },
   figures: [[T.panel.figures.indicators, s.data?.counts?.indicators_approved], [T.panel.figures.jurisdictions, s.data?.counts?.jurisdictions_with_confirmed_values]] });
-const OBS = { enforcement: { T: ENF }, procurement: { T: PROC }, 'impact-assessments': { T: IAR }, evaluations: { T: EVO }, 'standards-implementation': { T: STD },
+const OBS = { enforcement: { T: ENF }, 'impact-assessments': { T: IAR }, evaluations: { T: EVO }, 'standards-implementation': { T: STD },
   accountability: { T: ACC }, 'governance-implementation': { T: GOV, shape: governancePanel } };
 
 /** One observatory's panel (Hub entrance and the AI Bias arm page). */

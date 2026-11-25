@@ -38,7 +38,7 @@ if (!adminDir || !fs.existsSync(path.join(adminDir, 'index.html'))) { console.er
 // ------------------------------------------------------------------ every screen, with the guard main.jsx applies
 type Need = string | ((caps: string[]) => boolean);
 const area = (a: string): Need => a;
-const OBS = ['enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
+const OBS = ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
 const HUB = ['overview', 'verify', 'verification', 'law-review', 'legal-status', 'records', 'documents', 'crawler', 'monthly', 'register', 'register-codes', 'archive', 'sources', 'countries', 'external', 'directory', 'briefings', 'ai', 'analytics', 'audit'];
 const NEWS = ['dashboard', 'control', 'candidates', 'dataset-updates', 'articles', 'calendar', 'images', 'sources', 'prompts', 'costs', 'settings'];
 const both = (a: string, b: string): Need => (caps) => caps.includes(`${a}:view`) && caps.includes(`${b}:view`);

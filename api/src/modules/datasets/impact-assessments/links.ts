@@ -12,9 +12,6 @@
 //                 than MAX_PER_RECORD entries is ambiguous: nothing is proposed for it.
 //       Candidates from the Register seed already carry this link (basis "seed origin": the entry itself states the
 //       assessment and names the same public body).
-//   procurement → assessment (relation HAS_ASSESSMENT, stored on the procurement record) is proposed by the procurement
-//       database's own rule (modules/datasets/procurement/links.ts: the same authority entity and a shared document or
-//       the same AI system entity); this registry writes the mentions that rule reads (roles 'authority', 'ai_system').
 //
 // A person confirms or rejects every link in the record editor; nothing is confirmed automatically (store.ts refuses a
 // confirmation by a system actor, and the database refuses a confirmed link without the person, migration 075). One

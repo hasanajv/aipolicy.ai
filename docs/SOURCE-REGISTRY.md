@@ -230,39 +230,13 @@ Litigation Tracker added 12 sources (one collected by configuration: the GOV.UK 
 recorded as "needs free account — owner creates"; commercial legal databases as "not collected: paid access") and
 linked 27 existing ones — see `ENFORCEMENT.md` §3.
 
-## AI Procurement & Vendor Database (M3.6, 18 Nov 2026)
+## AI Procurement & Vendor Database (M3.6, 18 Nov 2026 – 26 Nov 2026)
 
-Defined in `src/modules/sources/code-sources.ts` (section "AI Procurement & Vendor Database"), linked in
-`src/modules/datasets/procurement/sources.ts`; details in `docs/PROCUREMENT.md` §3. Free public sources only.
-
-- **Collected automatically (4)** by the database's own job through three dataset connectors
-  (`src/modules/datasets/procurement/connectors.ts`, chosen by `connector_config.adapter`): `eu-ted-search-api`
-  (`ted-search-v3`, POST, anonymous), `gb-contracts-finder-ocds` and `gb-find-a-tender-ocds` (`ocds-releases`, GET with a
-  date window, cursor pagination by `links.next`, only on the publisher's own host), `us-usaspending-awards-api`
-  (`usaspending-awards`, POST, no key). Origin `code`, so the generic `collect-sources` scheduler leaves them to
-  `procurement-collect`.
-- **SAM.gov (1), included (owner, 18 Nov 2026 evening):** `us-sam-opportunities-api` — access `free_registration`,
-  "included — switches on when the owner stores the api.data.gov key in the configuration centre". Connector
-  `sam-opportunities` (`connector_config.secret = 'api_data_gov_key'`); the procurement collector reads the key with
-  `resolveSecret()` (the `API_DATA_GOV_KEY` environment variable wins) and sends it in the `X-Api-Key` header. Without a
-  key nothing is requested: `collectForProcurement` refuses and `scheduleProcurementCollection` lists it in
-  `waiting_for_key`.
-- **Registered, read by a person (18):** `eu-ted-bulk-packages`, `int-ocp-data-registry` (discovery) and 16 national OCDS
-  publishers from the OCP Data Registry with their stated licences (CA-QC CC BY 4.0, BG CC0, BR CC BY 4.0, CL CC0,
-  DE-BMI CC0, NL TenderNed CC0, PE CC BY 4.0, ZA PDDL, GB-Scotland OGL, ZM CC BY 4.0, EC CC BY 3.0 EC, GT CC BY 4.0,
-  HN CC BY 4.0, GR Diavgeia CC BY 4.0, DO ODbL, UG ODC-BY).
-- **Included by the owner's decisions of 18 Nov 2026 evening (4), read by a person like the others:** `rw-rppa-ocds`
-  (licence `CC-BY-NC-SA-4.0`, kept per record and shown in downloads; our CC BY 4.0 does not apply),
-  `ua-prozorro-ocds`, `ke-ppra-ocds`, `hr-narodne-novine-ocds` (no licence stated: `terms_note` "Licence not stated by
-  the publisher …", shown per record and in downloads as "licence not stated by the publisher"). Access `public`,
-  collection `manual`. The per-record wording comes from `SOURCE_LICENCE_SQL` (`modules/observatory/public.ts`).
-- **Not collected (2):** `au-austender-ocds` (`not_collected_robots`: robots.txt of the API host answers 403),
-  `int-commercial-tender-databases` (**"not collected: paid access"**).
-
-Shared client change: `core/http.ts` `RequestOptions.method` accepts `POST` with a `body` (JSON by default) for public
-search endpoints that take their query as a body; a POST is never conditional (no ETag / Last-Modified headers).
-Robots.txt, the SSRF rules, per-host gaps and retries apply unchanged.
-
+The 30 procurement sources registered in code on 18 Nov 2026 (EU TED, UK Contracts Finder and Find a Tender,
+USAspending, SAM.gov, the OCDS publishers of the Open Contracting Partnership's Data Registry, commercial tender
+aggregators as "not collected: paid access") were removed from `code-sources.ts` with the database, removed for good on 26 Nov 2026 (owner decision of 25 Nov 2026, `docs/architecture/DECISIONS.md`: code, tests and sources deleted; migration 273 drops its table).
+The source category `procurement_portal` stays in the vocabulary: source discovery still recognises procurement portals,
+for no dataset. Counts of code sources given further down in this document were written before the removal.
 
 ## AI Impact Assessment Registry (M3.10, 18 Nov 2026)
 
@@ -422,7 +396,7 @@ short-quotation limit reads (`modules/observatory/licence.ts` `isOpenReuseLicenc
   was read; NULL = no check recorded) and `licence_basis` (`code: code-sources.ts`, `code: checked-licences.ts`, `person`,
   or NULL for a legacy value). Shown in the source detail (`GET /admin/api/sources/:id`).
 - **Code sources:** `code-sources.ts` `LICENCE_CHECKED_ON` gives each section's check date (18 Nov 2026: Enforcement,
-  Procurement, Impact Assessments, Evaluations; 23 Nov 2026: Standards, Accountability); 51 of the 85 code sources carry a
+  Impact Assessments, Evaluations; 23 Nov 2026: Standards, Accountability); 51 of the 85 code sources carry a
   date (38 of them with an open licence; 6 checked with no licence stated). The sync writes the licence and the date with
   `licence_basis = 'code: code-sources.ts'`.
 - **Sources registered from connector tables:** `modules/sources/checked-licences.ts` (5 rows, word for word as
@@ -465,7 +439,7 @@ Register licences stay owned by `algo_sources`. Tests: `test/research-exports.te
 
 ## 12. Source audit of 24 Nov 2026 (Register sources and the whole registry)
 
-Report: `reports/SOURCE-AUDIT-REGISTER-SOURCES-2026-11-24.md` (working folder, outside this repository). Changes made here:
+Report: `SOURCE-AUDIT-REGISTER-SOURCES-2026-11-24.md` (owner\'s report archive, outside this repository) (working folder, outside this repository). Changes made here:
 
 - **Listed-but-not-ingested Register sources** (`algo_sources.ingested = false`) carry the default kind `official_register`,
   so the sync classed every one of them as an official register (tier 1), including NGO and academic databases, an arXiv

@@ -1,5 +1,5 @@
 # Netlify reads this automatically when the site is connected to the GitHub repository: nothing to type in Netlify.
-# The build makes the website and the app's live update together (see app/README.md, "Live updates").
+# The build makes the website (site/dist) and, as a check, the app build of the same pages (site/app-dist).
 [build]
   base = "site"
   command = "npm run build"

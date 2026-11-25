@@ -75,8 +75,6 @@ describe('the completeness rule (sparse fields)', () => {
 
   it('a dataset with no published record keeps every field in its dictionary and shows no empty column in downloads', async () => {
     const ctx = await setup();
-    // Procurement is removed from the public platform (migration 256) but its code is kept dormant: switch it back on here.
-    await ctx.db.query(`UPDATE ds_datasets SET status = 'in_development', public = true WHERE id = 'procurement'`);
     for (const d of OBSERVATORY_DEFS) {
       const v = await computeVisibility(ctx.db, observatoryFieldSpec(d));
       expect(v.noData, d.dataset).toBe(true);

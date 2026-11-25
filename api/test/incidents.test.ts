@@ -100,7 +100,7 @@ describe('incident map: validation and snapshot', () => {
     expect(s.manifest.collectors_without_file).toEqual(['north_america', 'rest_of_world', 'core_and_genai']);
     const report = JSON.parse(fs.readFileSync(path.join(s.out, 'validation-report.json'), 'utf8'));
     expect(report.skipped.map((x: any) => x.errors[0])).toEqual(expect.arrayContaining([expect.stringMatching(/bad JSON/), expect.stringMatching(/is missing/)]));
-    for (const f of ['cases.json.gz', 'validation-report.json', 'demo-cases.json']) expect(s.manifest.files[f].sha256).toMatch(/^[0-9a-f]{64}$/);
+    for (const f of ['cases.json.gz', 'validation-report.json', 'demo-cases.json']) expect(s.manifest.files[f]!.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(new Set(s.rows.map((r) => r.id)).size).toBe(5);
     expect(s.rows.every((r) => /^IM-[0-9A-F]{6}$/.test(r.id))).toBe(true);
   });

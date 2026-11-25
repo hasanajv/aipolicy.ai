@@ -8,7 +8,7 @@
 import type { Db } from '../../db.js';
 
 /** The databases whose run items pass through the gate (the others publish nothing a run brought in by themselves). */
-export const GATED_DATASETS = ['law-and-standards', 'enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation'] as const;
+export const GATED_DATASETS = ['law-and-standards', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation'] as const;
 
 export class MonthlyApprovalRequired extends Error {
   readonly code = 'monthly_approval_required';

@@ -59,8 +59,6 @@ import { syncStatusBriefs } from '../intel/status-brief.js';
 import { runRefresh } from '../algorithms/refresh.js';
 import { queueRun as queueIncidentRun, executeNextRun as executeIncidentRun, INCIDENTS_JOB, INCIDENTS_LOCK_MINUTES } from '../incidents/monthly.js';
 import { prepareTracker, ENFORCEMENT_COLLECT } from '../modules/datasets/enforcement/index.js';
-import { prepareProcurement, PROCUREMENT_COLLECT } from '../modules/datasets/procurement/index.js';
-import { sourceKey } from '../modules/datasets/procurement/collect.js';
 import { prepareAssessments, ASSESSMENT_COLLECT } from '../modules/datasets/impact-assessments/index.js';
 import { prepareEvaluations, EVALUATION_COLLECT } from '../modules/datasets/evaluations/index.js';
 import { prepareStandards, STANDARDS_COLLECT } from '../modules/datasets/standards-implementation/index.js';
@@ -162,7 +160,6 @@ const stillOpen = (jobs: { status: string }[]) => jobs.filter((j) => ['queued', 
 interface ObsCollector { key: string; dataset: string; label: string; job: RegisteredJob<any, any>; prepare: (db: Db) => Promise<unknown>; prepareLabel: string }
 const OBSERVATORIES: ObsCollector[] = [
   { key: 'enforcement-collect', dataset: 'enforcement', label: 'Enforcement & Litigation Tracker: link sources, candidates from the Incident Map and Law & Standards, collect every linked source', job: ENFORCEMENT_COLLECT, prepare: prepareTracker, prepareLabel: 'candidates from our own data' },
-  { key: 'procurement-collect', dataset: 'procurement', label: 'AI Procurement & Vendor Database: link sources, propose related records, collect every linked source', job: PROCUREMENT_COLLECT, prepare: prepareProcurement, prepareLabel: 'related records proposed' },
   { key: 'impact-assessments-collect', dataset: 'impact-assessments', label: 'AI Impact Assessment Registry: link sources, candidates from the Algorithm Register, collect every linked source', job: ASSESSMENT_COLLECT, prepare: prepareAssessments, prepareLabel: 'candidates from our own data' },
   { key: 'evaluations-collect', dataset: 'evaluations', label: 'AI System Evaluation & Audit Observatory: link sources, candidates from the Algorithm Register, collect every linked source', job: EVALUATION_COLLECT, prepare: prepareEvaluations, prepareLabel: 'candidates from our own data' },
   { key: 'standards-collect', dataset: 'standards-implementation', label: 'Standards Implementation Tracker: link sources, write the catalogue, collect every linked source', job: STANDARDS_COLLECT, prepare: prepareStandards, prepareLabel: 'catalogue and candidates' },
@@ -182,9 +179,7 @@ function observatoryStep(o: ObsCollector): StepDef {
         WHERE l.dataset = $1 ORDER BY s.id`, [o.dataset])).rows;
       const notCollected: StepResult['not_collected'] = [];
       for (const s of linked) {
-        let why = notCollectedReason(s);
-        const secret = (s.connector_config as { secret?: string } | null)?.secret;
-        if (!why && secret && !(await sourceKey(c.db, secret, c.deps.cfg))) why = 'waiting for its free key (configuration centre)';
+        const why = notCollectedReason(s);
         if (why) { notCollected.push({ id: s.id, name: s.name, reason: why }); continue; }
         await enqueueTagged(c, o.job, { source_id: s.id }, s.id, s.id);
       }
@@ -453,7 +448,7 @@ export const stepsOf = async (db: Db, id: number) => (await db.query<StepRow>(`S
 export const plan = () => STEPS.map((s, i) => ({ seq: i + 1, key: s.key, phase: s.phase, phase_label: PHASES[s.phase]!, dataset: s.dataset, label: s.label, kind: s.kind, ai: s.ai ?? null }));
 
 /** The databases an update can be started for on its own (the Bias Registry collects nothing). */
-export const RUN_DATASETS = ['law-and-standards', 'algorithm-register', 'incident-map', 'enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation'] as const;
+export const RUN_DATASETS = ['law-and-standards', 'algorithm-register', 'incident-map', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation'] as const;
 /** Steps that collect for every database at once: not run by an update started for some databases only. */
 const ALL_DATASET_COLLECTORS = new Set(['registry-collect', 'discovery']);
 /** The databases of a run (null: all of them). */
@@ -480,7 +475,7 @@ export async function startRun(db: Db, o: { by: string; byId?: string | null; st
       [o.by.slice(0, 200), o.byId ?? null, aiPaused, JSON.stringify(baseline), JSON.stringify(scope ? { datasets: scope } : {})])).rows[0];
     if (!r) return null;
     let seq = 0;
-    // A retired dataset (e.g. Procurement, migration 256) is not collected: its step is skipped, its code kept.
+    // A retired dataset is not collected: its step is skipped.
     const retired = new Set((await tx.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE status = 'retired'`)).rows.map((x) => x.id));
     for (const s of STEPS) {
       seq++;

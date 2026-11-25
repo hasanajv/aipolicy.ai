@@ -65,7 +65,7 @@ describe('typed relationship layer (M5.1)', () => {
     await db.query(`INSERT INTO dd_links (subject_type, left_id, right_id, relation, note, created_by) VALUES ('im_cases','IM-AAAAAA','IM-ZZZZZZ','related','Same story','Test analyst')`);
     const rows = (await db.query<any>(`SELECT * FROM rel_all ORDER BY key`)).rows;
     const by = (o: string) => rows.filter((r) => r.origin === o);
-    for (const [origin, table] of [['obs_links', 'obs_links'], ['dd_links', 'dd_links'], ['intel_relationships', 'intel_relationships'], ['intel_record_institutions', 'intel_record_institutions'], ['research_output_links', 'research_output_links']])
+    for (const [origin, table] of [['obs_links', 'obs_links'], ['dd_links', 'dd_links'], ['intel_relationships', 'intel_relationships'], ['intel_record_institutions', 'intel_record_institutions'], ['research_output_links', 'research_output_links']] as const)
       expect(by(origin).length, origin).toBe((await db.query<any>(`SELECT count(*)::int AS n FROM ${table}`)).rows[0].n);
     // native values kept, mapped to the vocabulary
     expect(by('obs_links').map((r) => [r.native_relation, r.relation, r.basis, r.basis_detail, r.risk, r.status]).sort()).toEqual([
@@ -263,7 +263,7 @@ describe('canonical Register systems (M2.8)', () => {
     const ctx = await setup();
     await seed(ctx);
     const r = await runRelationshipsJob(ctx.db, 'test');
-    expect(r.rules.register_public_body.created).toBe(2);
+    expect(r.rules.register_public_body!.created).toBe(2);
     expect(r.systems.active).toBe(0);
   });
 });

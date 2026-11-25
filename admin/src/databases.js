@@ -6,8 +6,6 @@
 //   monthly  the monthly update reads it (approval per database for the gated ones, docs/MONTHLY-UPDATE.md §4c)
 //   fields   the completeness rule registers its fields (GET /datasets/fields)
 //   corrections  correction requests may concern its records (modules/corrections/subjects.ts)
-// The AI Procurement & Vendor Database is retired (migration 256): it has no menu item; its screens stay reachable from
-// Sources & data → All observatories, and it returns here when the owner re-enables it.
 const obs = (id, key, label, extra = {}) => ({ id, key, label, area: 'observatories', records: `#/observatory/${id}`, recordsLabel: 'Records', kind: 'observatory', held: true, monthly: true, fields: true, corrections: true, ...extra });
 
 export const DATABASES = [
@@ -18,7 +16,6 @@ export const DATABASES = [
   { id: 'law-and-standards', key: 'law', label: 'Law & Standards', area: 'hub', records: '#/hub/records', recordsLabel: 'Records', kind: 'native', held: false, monthly: true, fields: true, corrections: true },
   { id: 'algorithm-register', key: 'register', label: 'Algorithm Register', area: 'hub', records: '#/hub/register', recordsLabel: 'Entries and refresh', kind: 'native', held: false, monthly: true, fields: true, corrections: true },
   obs('enforcement', 'enforcement', 'Enforcement & Litigation'),
-  obs('procurement', 'procurement', 'Procurement & Vendors', { retired: true }),
   obs('impact-assessments', 'impact', 'Impact Assessments'),
   obs('standards-implementation', 'standards', 'Standards Implementation'),
   { id: 'governance-implementation', key: 'governance', label: 'Governance Implementation', area: 'observatories', records: '#/governance', recordsLabel: 'Indicators and values', kind: 'governance', held: true, monthly: true, fields: true, corrections: true },

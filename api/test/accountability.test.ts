@@ -250,7 +250,7 @@ describe('written rules (no AI): the official legal text, the Law & Standards su
     // a person confirms a link
     const p = await person(db);
     const rec = (await loadRecord(db, ACCOUNTABILITY, ico.id))!;
-    await updateRecord(db, ACCOUNTABILITY, ico.id, { links: rec.links.map((l) => ({ ...l, state: 'confirmed' })) }, p);
+    await updateRecord(db, ACCOUNTABILITY, ico.id, { fields: {}, links: rec.links.map((l) => ({ ...l, state: 'confirmed' })) }, p);
     expect((await db.query<any>(`SELECT DISTINCT state, confirmed_by FROM obs_links WHERE record_id = $1`, [ico.id])).rows).toEqual([{ state: 'confirmed', confirmed_by: 'Test person' }]);
   });
 

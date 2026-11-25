@@ -152,7 +152,7 @@ export const SECRETS: SecretDef[] = [
   { name: 'courtlistener_token', group: 'Free data-portal keys', label: 'CourtListener API token', envVar: 'COURTLISTENER_TOKEN', envSet: (_c, e) => !!e.COURTLISTENER_TOKEN, minLength: 10,
     usedBy: 'For the court-records connector (M3.2), which does not read it yet. Free account created by the owner.' },
   { name: 'api_data_gov_key', group: 'Free data-portal keys', label: 'api.data.gov key (SAM.gov, US Congress)', envVar: 'API_DATA_GOV_KEY', envSet: (_c, e) => !!e.API_DATA_GOV_KEY, minLength: 10,
-    usedBy: 'Read by the SAM.gov connector of the AI Procurement & Vendor Database (resolveSecret; the environment wins): storing it switches SAM.gov collection on. The US Congress connector does not read it yet. Free account created by the owner.' },
+    usedBy: 'For the SAM.gov and US Congress connectors, which do not read it yet. Free account created by the owner.' },
   { name: 'research_export_token', group: 'API access', label: 'Research export API token', envVar: 'RESEARCH_EXPORT_TOKEN', envSet: (c) => !!c.researchExportToken, minLength: 32, usedBy: ENV_ONLY },
 ];
 export const secretDef = (name: string) => SECRETS.find((s) => s.name === name);

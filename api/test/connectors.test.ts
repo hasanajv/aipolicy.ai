@@ -20,7 +20,7 @@ afterAll(() => { if (prevRoot === undefined) delete process.env.HUB_STORAGE_DIR;
 
 type Src = Partial<Record<string, unknown>> & { id: string; connector: string };
 async function addSource(db: Db, s: Src) {
-  const v = { name: `Source ${s.id}`, category: 'government', authority_tier: 1, authority_basis: 'manual', origin: 'registry', added_by: 'test', collection: 'automatic', access: 'public', enabled: true, datasets: ['procurement'], connector_config: {}, ...s };
+  const v = { name: `Source ${s.id}`, category: 'government', authority_tier: 1, authority_basis: 'manual', origin: 'registry', added_by: 'test', collection: 'automatic', access: 'public', enabled: true, datasets: ['enforcement'], connector_config: {}, ...s };
   const keys = Object.keys(v);
   await db.query(`INSERT INTO src_sources (${keys.join(', ')}) VALUES (${keys.map((k, i) => (k === 'connector_config' ? `$${i + 1}::jsonb` : `$${i + 1}`)).join(', ')})`,
     keys.map((k) => (k === 'connector_config' ? JSON.stringify((v as any)[k]) : (v as any)[k])));
@@ -183,7 +183,7 @@ describe('generic connectors: collected by configuration', () => {
       <a href="/files/report.pdf">Annual report on algorithms (PDF)</a><a href="https://other.example/x/y">An external link with a long enough text</a></body></html>`;
     const { fetcher } = web({
       'https://auth.example/decisions': () => new Response(listing, { headers: { 'content-type': 'text/html' } }),
-      'https://auth.example/files/report.pdf': () => new Response(minimalPdf('Annual report on the use of algorithms by public bodies in the year 2026.'), { headers: { 'content-type': 'application/pdf' } }),
+      'https://auth.example/files/report.pdf': () => new Response(minimalPdf('Annual report on the use of algorithms by public bodies in the year 2026.') as BodyInit, { headers: { 'content-type': 'application/pdf' } }),
       'https://closed.example/robots.txt': () => new Response('', { status: 403 }),
     });
     await addSource(db, { id: 'listing', connector: 'html_listing', website: 'https://auth.example/decisions' });
@@ -254,7 +254,7 @@ describe('queue, scheduler and admin', () => {
   it('the source registry accepts connector settings and raw-storage decisions, and switches on registry sources a generic connector can read', async () => {
     const ctx = await setup();
     const admin = await staffCaller(ctx, 'admin');
-    const created = await admin('POST', '/sources', { name: 'Example tender portal', country: 'FR', category: 'procurement_portal', datasets: ['procurement'], connector: 'csv',
+    const created = await admin('POST', '/sources', { name: 'Example tender portal', country: 'FR', category: 'procurement_portal', datasets: ['enforcement'], connector: 'csv',
       data_url: 'https://tenders.example/data.csv', licence: 'Licence Ouverte', raw_storage: 'auto', connector_config: { mapping: { title: 'objet' } } });
     expect(created.status).toBe(201);
     const { id } = await created.json() as any;

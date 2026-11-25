@@ -17,7 +17,7 @@ async function person(ctx: Ctx, email: string, role = 'analyst') {
   const res = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email, password: 'correct horse battery' }) });
   const cookie = (res.headers.get('set-cookie') ?? '').split(';')[0]!;
   const call = (method: string, p: string, body?: unknown) => ctx.app.request('/admin/api' + p, { method, headers: { 'content-type': 'application/json', cookie, ...W }, body: body === undefined ? undefined : JSON.stringify(body) });
-  const raw = (p: string, data: Uint8Array, type: string) => ctx.app.request('/admin/api' + p, { method: 'POST', headers: { 'content-type': type, cookie, ...W }, body: data });
+  const raw = (p: string, data: Uint8Array, type: string) => ctx.app.request('/admin/api' + p, { method: 'POST', headers: { 'content-type': type, cookie, ...W }, body: data as BodyInit });
   return Object.assign(call, { raw });
 }
 const j = async (r: Response | Promise<Response>) => (await r).json() as Promise<any>;

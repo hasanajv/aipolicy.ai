@@ -6,7 +6,7 @@
 // is labelled as such; our own words never say a system is safe or compliant (checklist + database trigger); contents
 // quoted or "not stated" — in code and in the database (migration 120). Nothing is public without a person; candidates
 // come from the Algorithm Register and two institutes' publication lists by written rules (no AI); links to register
-// entries, impact assessments and procurement records are proposed with two signals and confirmed only by a person.
+// entries and impact assessments are proposed with two signals and confirmed only by a person.
 // No network: the connectors read a trimmed real NIST page (public information) and a CONSTRUCTED sitemap (the site
 // states no licence) through a fake fetcher.
 import fs from 'node:fs';
@@ -15,7 +15,6 @@ import { setup, staffCaller } from './helpers.js';
 import type { Db } from '../src/db.js';
 import { EVALUATIONS, candidatesOf, collectForEvaluations, linkEvaluationSources, prepareEvaluations, proposeAllLinks, scheduleEvaluationCollection, typeByRule, categoryByRule, slugWords } from '../src/modules/datasets/evaluations/index.js';
 import { IMPACT_ASSESSMENTS } from '../src/modules/datasets/impact-assessments/index.js';
-import { PROCUREMENT } from '../src/modules/datasets/procurement/index.js';
 import { ENFORCEMENT } from '../src/modules/datasets/enforcement/index.js';
 import { createRecord, publishRecord, updateRecord, checklist, loadRecord, type Actor } from '../src/modules/observatory/store.js';
 import type { FullRecord } from '../src/modules/observatory/types.js';
@@ -266,7 +265,7 @@ describe('collection from institutes’ publication lists (generic connectors, s
 });
 
 describe('relationships: two signals, proposed, confirmed only by a person', () => {
-  it('proposes evaluation → register entry, → impact assessment and → procurement record only with the same organisation and a shared document or system', async () => {
+  it('proposes evaluation → register entry and → impact assessment only with the same organisation and a shared document or system', async () => {
     const { db } = await setup();
     const { auth } = await registerEntries(db);
     const p = await person(db);
@@ -276,19 +275,17 @@ describe('relationships: two signals, proposed, confirmed only by a person', () 
     const b = await mk('t:b', { title: 'Same body only (sample)', deployer_name: 'Sample Immigration Department', deployer_entity_id: auth, system_name: 'Unrelated tool' });
     const c = await mk('t:c', { title: 'Same system name, other body (sample)', deployer_name: 'Other body', system_name: 'Sample Visa Triage' });
     const ia = await createRecord(db, IMPACT_ASSESSMENTS, { key: 't:ia', fields: { title: 'Sample AIA (sample)', country: 'CA', authority_name: 'Sample Immigration Department', authority_entity_id: auth }, sources: [{ url: entry, source_type: 'official_register' }] }, p);
-    const pr = await createRecord(db, PROCUREMENT, { key: 't:pr', fields: { title: 'Sample contract (sample)', country: 'CA', procurement_stage: 'award', authority_name: 'Sample Immigration Department', authority_entity_id: auth, supplier_name: 'Sample vendor', ai_system_name: 'Unrelated tool' } }, p);
     const r = await proposeAllLinks(db);
     expect(r.register.proposed).toBe(1);
     expect(r.impact_assessments.proposed).toBe(1);
-    expect(r.procurement.proposed).toBe(1);
     const links = (await db.query<any>(`SELECT record_id, target_type, target_id, relation, basis, state, note FROM obs_links WHERE record_id IN ($1,$2,$3) ORDER BY record_id, target_type`, [a.id, b.id, c.id])).rows;
     expect(links.map((l) => [l.record_id, l.target_id, l.relation, l.basis]).sort()).toEqual([
-      [a.id, 'ALG-CA1', 'EVALUATES', 'shared_source_document'], [a.id, ia.id, 'RELATES_TO', 'shared_source_document'], [b.id, pr.id, 'RELATES_TO', 'shared_entity_and_name']].sort());
+      [a.id, 'ALG-CA1', 'EVALUATES', 'shared_source_document'], [a.id, ia.id, 'RELATES_TO', 'shared_source_document']].sort());
     expect(links.every((l) => l.state === 'proposed' && /two signals/.test(l.note))).toBe(true);
-    expect(links.some((l) => l.record_id === c.id)).toBe(false);   // one signal alone proposes nothing
+    expect(links.some((l) => l.record_id === b.id || l.record_id === c.id)).toBe(false);   // one signal alone proposes nothing
     expect((await proposeAllLinks(db)).register.proposed).toBe(0);   // idempotent
     const rec = (await loadRecord(db, EVALUATIONS, a.id))!;
-    await updateRecord(db, EVALUATIONS, a.id, { links: rec.links.map((l) => ({ ...l, state: 'confirmed' })) }, p);
+    await updateRecord(db, EVALUATIONS, a.id, { fields: {}, links: rec.links.map((l) => ({ ...l, state: 'confirmed' })) }, p);
     expect((await db.query<any>(`SELECT DISTINCT state, confirmed_by FROM obs_links WHERE record_id = $1`, [a.id])).rows).toEqual([{ state: 'confirmed', confirmed_by: 'Test person' }]);
   });
 });

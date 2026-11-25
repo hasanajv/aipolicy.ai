@@ -7,11 +7,8 @@
 .git
 .github
 internal
-pages
-assets
 docs
 site
-app
 admin/demo-dist
 api/storage
 api/test

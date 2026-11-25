@@ -235,7 +235,7 @@ describe('written rules (no AI): the catalogue, the register entries, the Offici
     // a person confirms a link
     const p = await person(db);
     const rec = (await loadRecord(db, STANDARDS_IMPLEMENTATION, oj.id))!;
-    await updateRecord(db, STANDARDS_IMPLEMENTATION, oj.id, { links: rec.links.map((l) => ({ ...l, state: 'confirmed' })) }, p);
+    await updateRecord(db, STANDARDS_IMPLEMENTATION, oj.id, { fields: {}, links: rec.links.map((l) => ({ ...l, state: 'confirmed' })) }, p);
     expect((await db.query<any>(`SELECT DISTINCT state, confirmed_by FROM obs_links WHERE record_id = $1`, [oj.id])).rows).toEqual([{ state: 'confirmed', confirmed_by: 'Test person' }]);
   });
 });

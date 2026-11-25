@@ -5,7 +5,7 @@
 // it); a planned or required assessment is not a completed one (no date, level or conclusion before completion; every
 // stated status with its source); contents quoted or "not stated", never inferred — in code and in the database
 // (migration 105). Nothing is public without a person; candidates come from the Algorithm Register and Canada's Open
-// Government Portal by written rules (no AI); links to register entries and procurement records are proposed with two
+// Government Portal by written rules (no AI); links to register entries are proposed with two
 // signals and confirmed only by a person. No network: the connector reads a saved, trimmed real response
 // (test/fixtures/impact-assessments, licence stated in the file) through a fake fetcher.
 import fs from 'node:fs';
@@ -13,7 +13,6 @@ import { describe, expect, it } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import type { Db } from '../src/db.js';
 import { IMPACT_ASSESSMENTS, candidatesOf, collectForAssessments, linkAssessmentSources, prepareAssessments, proposeRegisterLinks, publishedAssessment, scheduleAssessmentCollection, typeByRule } from '../src/modules/datasets/impact-assessments/index.js';
-import { PROCUREMENT, proposeAssessmentLinks } from '../src/modules/datasets/procurement/index.js';
 import { ENFORCEMENT } from '../src/modules/datasets/enforcement/index.js';
 import { createRecord, publishRecord, updateRecord, checklist, loadRecord, type Actor } from '../src/modules/observatory/store.js';
 import type { FullRecord } from '../src/modules/observatory/types.js';
@@ -269,7 +268,7 @@ describe('collection from Canada’s Open Government Portal (saved real response
 });
 
 describe('relationships: two signals, proposed, confirmed only by a person', () => {
-  it('proposes assessment → register entry with the same organisation and a shared document or system name; one signal proposes nothing; procurement → assessment by the procurement rule', async () => {
+  it('proposes assessment → register entry with the same organisation and a shared document or system name; one signal proposes nothing', async () => {
     const { db } = await setup();
     const { auth } = await registerEntries(db);
     const p = await person(db);
@@ -285,14 +284,9 @@ describe('relationships: two signals, proposed, confirmed only by a person', () 
     expect(links.every((l) => l.state === 'proposed' && /two signals/.test(l.note))).toBe(true);
     expect([b.id, c.id].some((id) => links.some((l) => l.record_id === id))).toBe(false);
     expect((await proposeRegisterLinks(db)).proposed).toBe(0);   // idempotent
-    // procurement → assessment: the procurement database's own rule (same authority entity + a document both cite)
-    const pr = await createRecord(db, PROCUREMENT, { key: 't:pr', fields: { title: 'Sample contract (sample)', country: 'CA', procurement_stage: 'award', authority_name: 'Sample Border Agency', authority_entity_id: auth, supplier_name: 'Sample vendor' },
-      sources: [{ url: 'https://open.canada.ca/data/en/dataset/aaaa1111-0000-4000-8000-000000000001', source_type: 'official_register', role: 'supporting' }], seedMatch: { authority_entity_id: 'same_name' } }, SYSTEM);
-    expect(await proposeAssessmentLinks(db)).toMatchObject({ proposed: 1 });
-    expect((await db.query<any>(`SELECT target_id, relation, state FROM obs_links WHERE record_id = $1`, [pr.id])).rows).toEqual([{ target_id: a.id, relation: 'HAS_ASSESSMENT', state: 'proposed' }]);
     // a person confirms in the editor
     const rec = (await loadRecord(db, IMPACT_ASSESSMENTS, a.id))!;
-    await updateRecord(db, IMPACT_ASSESSMENTS, a.id, { links: rec.links.map((l) => ({ ...l, state: 'confirmed' })) }, p);
+    await updateRecord(db, IMPACT_ASSESSMENTS, a.id, { fields: {}, links: rec.links.map((l) => ({ ...l, state: 'confirmed' })) }, p);
     expect((await db.query<any>(`SELECT state, confirmed_by FROM obs_links WHERE record_id = $1`, [a.id])).rows[0]).toEqual({ state: 'confirmed', confirmed_by: 'Test person' });
   });
 });

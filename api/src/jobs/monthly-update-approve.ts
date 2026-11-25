@@ -33,11 +33,6 @@ async function windowOf(db: Db, runId: number): Promise<Window | null> {
 }
 const W = (col: string) => `${col} >= $2::timestamptz AND ($3::timestamptz IS NULL OR ${col} <= $3::timestamptz)`;
 
-/** Whether a run concerns a database (an update started for some databases only does not concern the others). */
-export async function runCovers(db: Db, runId: number, dataset: string) {
-  const w = await windowOf(db, runId);
-  return !!w && (!w.scope || w.scope.includes(dataset));
-}
 /** SQL: the item ($id column) has no decision of its own for this run (migration 264). */
 const NO_ITEM_DECISION = (col: string) => `NOT EXISTS (SELECT 1 FROM mu_item_approvals ia WHERE ia.run_id = $4 AND ia.dataset = $1 AND ia.item_id = ${col})`;
 
@@ -60,7 +55,6 @@ export async function approvalsOf(db: Db, runId: number) {
   const out = [];
   for (const dataset of GATED_DATASETS) {
     if (w?.scope && !w.scope.includes(dataset)) continue;
-    if (dataset === 'procurement' && !(await db.query(`SELECT 1 FROM ds_datasets WHERE id = 'procurement' AND status = 'in_development'`)).rows.length) continue;
     const d = decisions.find((x) => x.dataset === dataset);
     out.push({ dataset, waiting: (await runItems(db, runId, dataset)).length, decision: d ? { ...d, decided_at: iso(d.decided_at) } : null,
       effect: dataset === 'law-and-standards' ? 'Approving lets the run\'s proposals be published; each is still decided in Verify.'

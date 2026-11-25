@@ -170,7 +170,7 @@ describe('Download for R on every public dataset', () => {
   it('has an R package for every dataset, each behind the reader gate, recorded as format "r"', async () => {
     expect(R_PATHS).toEqual(['/v1/accountability/export.r.zip', '/v1/algorithms/export.r.zip', '/v1/enforcement/export.r.zip', '/v1/evaluations/export.r.zip',
       '/v1/governance-implementation/codebook.r.zip', '/v1/governance-implementation/observations.r.zip', '/v1/impact-assessments/export.r.zip', '/v1/incidents/export.r.zip',
-      '/v1/intel/export.r.zip', '/v1/procurement/export.r.zip', '/v1/registry/aggregates.r.zip', '/v1/standards-implementation/export.r.zip']);
+      '/v1/intel/export.r.zip', '/v1/registry/aggregates.r.zip', '/v1/standards-implementation/export.r.zip']);
     // CSV, JSON and Excel exist for every dataset too.
     const formats: Record<string, Set<string>> = {};
     for (const s of Object.values(DOWNLOADS)) {
@@ -178,7 +178,7 @@ describe('Download for R on every public dataset', () => {
       for (const f of fs_) (formats[s.database] ??= new Set()).add(f);
     }
     for (const [db, f] of Object.entries(formats)) expect([...f].sort(), db).toEqual(['csv', 'json', 'r', 'xlsx']);
-    expect(Object.keys(formats).sort()).toEqual(['accountability', 'algorithms', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments', 'incidents', 'intel', 'procurement', 'standards-implementation']);
+    expect(Object.keys(formats).sort()).toEqual(['accountability', 'algorithms', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments', 'incidents', 'intel', 'standards-implementation']);
 
     const ctx = await setup();
     for (const p of R_PATHS) {
@@ -193,10 +193,6 @@ describe('Download for R on every public dataset', () => {
       if (p === '/v1/registry/aggregates.r.zip') {   // below the publication threshold: nothing to download
         expect(res.status).toBe(404);
         expect(await res.json()).toEqual({ error: 'not_published', threshold: ctx.cfg.registryPublicMin });
-        continue;
-      }
-      if (p === '/v1/procurement/export.r.zip') {   // removed from the public platform (migration 256): the dormant route answers 404
-        expect(res.status).toBe(404);
         continue;
       }
       expect(res.headers.get('cache-control'), p).toBe('private, no-store');
@@ -223,7 +219,7 @@ describe('Download for R on every public dataset', () => {
     const id = (await ctx.db.query<{ user_id: string }>(`SELECT user_id FROM reader_sessions LIMIT 1`)).rows[0]!.user_id;
     const ins = (database: string, format: string) => ctx.db.query(`INSERT INTO reader_downloads (user_id, database, format) VALUES ($1, $2, $3)`, [id, database, format]);
     for (const f of ['csv', 'json', 'xlsx', 'r']) await ins('intel', f);
-    for (const d of ['algorithms', 'incidents', 'enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation', 'bias-registry']) await ins(d, 'r');
+    for (const d of ['algorithms', 'incidents', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation', 'bias-registry']) await ins(d, 'r');
     await expect(ins('intel', 'sav')).rejects.toThrow();
     await expect(ins('nonsense', 'csv')).rejects.toThrow();
   });
@@ -303,7 +299,7 @@ describe('Download for R on every public dataset', () => {
   it('Bias Registry: only the published aggregate tables, only above the threshold, in all four formats', async () => {
     const ctx = await setup({ REGISTRY_PUBLIC_MIN: '1', REGISTRY_CELL_MIN: '1' });
     for (const f of ['csv', 'json', 'xlsx', 'r.zip']) expect((await ctx.call('GET', `/v1/registry/aggregates.${f}`)).status, f).toBe(404);
-    expect((await ctx.call('POST', '/v1/reports', validReport())).status).toBeLessThan(300);
+    expect((await ctx.call('POST', '/v2/reports', validReport())).status).toBeLessThan(300);
     await ctx.db.query(`UPDATE reports SET consent_publish = true`);
     const stats = await (await ctx.call('GET', '/v1/registry/stats')).json() as any;
     expect(stats.live).toBe(true);

@@ -5,7 +5,7 @@ import { parseClaimCode } from '../src/crypto.js';
 describe('reports', () => {
   it('accepts an anonymous report and returns a reference ID once', async () => {
     const { call } = await setup();
-    const res = await call('POST', '/v1/reports', validReport());
+    const res = await call('POST', '/v2/reports', validReport());
     expect(res.status).toBe(201);
     const { referenceId, status } = await res.json() as { referenceId: string; status: string };
     expect(status).toBe('received');
@@ -15,7 +15,7 @@ describe('reports', () => {
 
   it('never stores the claim secret or the narrative in plaintext', async () => {
     const { call, pg } = await setup();
-    const { referenceId } = await (await call('POST', '/v1/reports', validReport())).json() as { referenceId: string };
+    const { referenceId } = await (await call('POST', '/v2/reports', validReport())).json() as { referenceId: string };
     const dump = JSON.stringify((await pg.query('SELECT * FROM reports')).rows, (_k, v) =>
       v instanceof Uint8Array ? Buffer.from(v).toString('latin1') : v);
     expect(dump).not.toContain('rejected within minutes');
@@ -26,15 +26,16 @@ describe('reports', () => {
 
   it('rejects malformed reports and unknown fields', async () => {
     const { call } = await setup();
-    expect((await call('POST', '/v1/reports', { ...validReport(), severity: 9 })).status).toBe(400);
-    expect((await call('POST', '/v1/reports', { ...validReport(), story: '' })).status).toBe(400);
-    expect((await call('POST', '/v1/reports', { ...validReport(), biasBasis: [] })).status).toBe(400);
-    expect((await call('POST', '/v1/reports', { ...validReport(), ip: '1.2.3.4' })).status).toBe(400);
+    const v = validReport();
+    expect((await call('POST', '/v2/reports', { ...v, answers: { ...v.answers, severity: '9' } })).status).toBe(400);
+    expect((await call('POST', '/v2/reports', validReport({ story: '' }))).status).toBe(400);
+    expect((await call('POST', '/v2/reports', { ...v, answers: { ...v.answers, bias_basis: [] } })).status).toBe(400);
+    expect((await call('POST', '/v2/reports', { ...v, ip: '1.2.3.4' })).status).toBe(400);
   });
 
   it('lets the code holder read status, write messages and delete — and nobody else', async () => {
     const { call, db } = await setup();
-    const { referenceId } = await (await call('POST', '/v1/reports', validReport())).json() as { referenceId: string };
+    const { referenceId } = await (await call('POST', '/v2/reports', validReport())).json() as { referenceId: string };
 
     const wrong = referenceId.slice(0, -1) + (referenceId.endsWith('A') ? 'B' : 'A');
     expect((await call('POST', '/v1/reports/lookup', { claimCode: wrong })).status).toBe(404);
@@ -55,14 +56,14 @@ describe('reports', () => {
   it('rejects a replayed idempotency key', async () => {
     const { call } = await setup();
     const h = { 'idempotency-key': 'abc-123' };
-    expect((await call('POST', '/v1/reports', validReport(), h)).status).toBe(201);
-    expect((await call('POST', '/v1/reports', validReport(), h)).status).toBe(409);
+    expect((await call('POST', '/v2/reports', validReport(), h)).status).toBe(201);
+    expect((await call('POST', '/v2/reports', validReport(), h)).status).toBe(409);
   });
 
   it('rate-limits submissions per client without storing the client address', async () => {
     const { call, pg } = await setup();
     const codes = [];
-    for (let i = 0; i < 6; i++) codes.push((await call('POST', '/v1/reports', validReport())).status);
+    for (let i = 0; i < 6; i++) codes.push((await call('POST', '/v2/reports', validReport())).status);
     expect(codes).toEqual([201, 201, 201, 201, 201, 429]);
     const keys = JSON.stringify((await pg.query('SELECT * FROM rate_limits')).rows);
     expect(keys).not.toContain('unknown');
@@ -138,7 +139,7 @@ describe('platform', () => {
 
   it('refuses oversized bodies', async () => {
     const { call } = await setup();
-    const res = await call('POST', '/v1/reports', { ...validReport(), story: 'x'.repeat(70_000) });
+    const res = await call('POST', '/v2/reports', validReport({ story: 'x'.repeat(70_000) }));
     expect(res.status).toBe(413);
   });
 
@@ -146,7 +147,7 @@ describe('platform', () => {
     const { db, cfg } = await setup();
     const { createApp } = await import('../src/app.js');
     const app = createApp({ cfg, db, mail: async () => {}, captcha: async () => false });
-    const res = await app.request('/v1/reports', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(validReport()) });
+    const res = await app.request('/v2/reports', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(validReport()) });
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: 'captcha_failed' });
   });
@@ -155,7 +156,7 @@ describe('platform', () => {
 describe('retention', () => {
   it('redacts expired reports but keeps the coded fields', async () => {
     const { call, db } = await setup();
-    await call('POST', '/v1/reports', validReport());
+    await call('POST', '/v2/reports', validReport());
     await db.query(`UPDATE reports SET expires_on = current_date - 1`);
     const { runRetention } = await import('../src/jobs/retention.js');
     const out = await runRetention(db);

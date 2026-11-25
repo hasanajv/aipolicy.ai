@@ -24,7 +24,7 @@ services:
       timeout: 5s
       retries: 20
       start_period: 30s
-  worker:   # news, Intelligence Hub crawler, AI drafting, Weekly Newsletter (nothing publishes without approval)
+  worker:   # news, Intelligence Hub crawler, AI drafting, the newsletter aipolicy Monthly (nothing publishes without approval)
     build: { context: .., dockerfile: api/Dockerfile }
     restart: unless-stopped
     logging: *logging
@@ -32,7 +32,7 @@ services:
     env_file: .env
     environment: { HUB_STORAGE_DIR: /app/storage }
     volumes: [hub_storage:/app/storage]   # the worker writes the monthly archive here; the API reads it for downloads
-    shm_size: 256mb                       # room for Chromium (Weekly PDF, the Hub verifier's browser); Docker's default 64 MB is tight
+    shm_size: 256mb                       # room for Chromium (aipolicy Monthly PDF, the Hub verifier's browser); Docker's default 64 MB is tight
     depends_on: { api: { condition: service_healthy } }
   caddy:    # HTTPS for the API domain (and the optional admin domain); certificates renew by themselves
     image: caddy:2.8

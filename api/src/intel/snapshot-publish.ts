@@ -17,7 +17,7 @@ import { applyLawAudit } from '../jobs/accuracy-audit-2026-11-26.js';
 
 const ACTOR = `Snapshot ${SNAPSHOT_ID} publication`;
 const HELD_OUTCOMES = ['contradicted', 'outdated'];
-/** Reported instruments with no primary evidence (see docs/HUB-VERIFICATION-REPORT-2026-11.md): country + title pattern. */
+/** Reported instruments with no primary evidence (first verification run, November 2026; docs/HUB-VERIFICATION.md): country + title pattern. */
 const HOLD: { country: string; title: RegExp }[] = [{ country: 'IR', title: /law/i }];
 const VERIFIED = ['verified_primary', 'verified_multiple'];
 

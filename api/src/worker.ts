@@ -53,7 +53,6 @@
 //   change-detect daily 03:25  change detection (M4.8): new document versions → diff → affected records → suggestions/proposals for review
 //   law-monitor   every 6 h    Law & Standards change monitoring (M2.7): watched official sources, legislative listings → proposals (no AI)
 //   enforcement-collect  daily 05:10  Enforcement & Litigation Tracker: queue its linked sources (candidates only; M3.3)
-//   procurement-collect  daily 05:40  AI Procurement & Vendor Database: queue its collected sources that are due (weekly each; candidates only; M3.7)
 //   impact-assessments-collect  daily 05:55  AI Impact Assessment Registry: queue its collected sources that are due (weekly each; candidates only; M3.11)
 //   evaluations-collect  daily 06:05  AI System Evaluation & Audit Observatory: queue its collected sources that are due (weekly each; candidates only; M3.15)
 //   standards-collect  daily 06:15  Standards Implementation Tracker: queue its collected sources that are due (monthly each; candidates only; M3.19)
@@ -113,7 +112,6 @@ import { scheduleDueCollections } from './jobs/collect.js';
 import { runChangeDetection, runLawMonitor } from './jobs/change-detect.js';
 import { runSystemHealth } from './jobs/system-health.js';
 import { scheduleTrackerCollection } from './modules/datasets/enforcement/index.js';
-import { scheduleProcurementCollection } from './modules/datasets/procurement/index.js';
 import { scheduleAssessmentCollection } from './modules/datasets/impact-assessments/index.js';
 import { scheduleEvaluationCollection } from './modules/datasets/evaluations/index.js';
 import { scheduleStandardsCollection } from './modules/datasets/standards-implementation/index.js';
@@ -325,10 +323,6 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Enforcement & Litigation Tracker: queue the collection of its linked sources (candidates in review only)', schedule: 'Daily, 05:10 UTC (free public sources only; no AI; nothing is published)', due: dailyAt(5, 10), minutes: 5,
     run: ({ db }) => scheduleTrackerCollection(db),
   },
-  'procurement-collect': {
-    label: 'AI Procurement & Vendor Database: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 05:40 UTC (each source weekly; free public sources only; no AI; nothing is published)', due: dailyAt(5, 40), minutes: 5,
-    run: ({ db, cfg }) => scheduleProcurementCollection(db, { cfg }),
-  },
   'impact-assessments-collect': {
     label: 'AI Impact Assessment Registry: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 05:55 UTC (each source weekly; free public sources only; no AI; nothing is published)', due: dailyAt(5, 55), minutes: 5,
     run: ({ db }) => scheduleAssessmentCollection(db),
@@ -405,7 +399,6 @@ export const JOB_META: Record<string, Meta> = {
   'search-sync': { area: 'datasets', dataset: null }, 'collect-sources': { area: 'sources', dataset: null },
   'enforcement-collect': { area: 'observatories', dataset: 'enforcement' },
   'change-detect': { area: 'sources', dataset: null }, 'law-monitor': { area: 'hub', dataset: 'law-and-standards' },
-  'procurement-collect': { area: 'observatories', dataset: 'procurement' },
   'impact-assessments-collect': { area: 'observatories', dataset: 'impact-assessments' },
   'evaluations-collect': { area: 'observatories', dataset: 'evaluations' },
   'standards-collect': { area: 'observatories', dataset: 'standards-implementation' },
@@ -420,7 +413,7 @@ export const JOB_META: Record<string, Meta> = {
  * requested runs and only skips its scheduled start (WorkerDeps.collectorsGated).
  */
 export const COLLECTOR_JOBS = new Set(['hub-schedule', 'hub-recheck', 'hub-oecd', 'hub-discovery', 'law-monitor', 'collect-sources', 'source-discovery',
-  'enforcement-collect', 'procurement-collect', 'impact-assessments-collect', 'evaluations-collect', 'standards-collect']);
+  'enforcement-collect', 'impact-assessments-collect', 'evaluations-collect', 'standards-collect']);
 
 /** "Run now" from the automation centre: the job is queued and the worker runs it (never in the web request). */
 export const WORKER_RUN = defineJob<z.ZodObject<{ job: z.ZodString }>, WorkerDeps>({

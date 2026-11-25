@@ -66,7 +66,7 @@ async function staff(ctx: Ctx, role: string) {
   const res = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email, password: 'correct horse battery' }) });
   const cookie = (res.headers.get('set-cookie') ?? '').split(';')[0]!;
   return (method: string, p: string, body?: unknown, o: { raw?: Uint8Array; type?: string } = {}) => ctx.app.request('/admin/api/incidents' + p, { method,
-    headers: { 'content-type': o.type ?? 'application/json', cookie, ...W }, body: o.raw ?? (body === undefined ? undefined : JSON.stringify(body)) });
+    headers: { 'content-type': o.type ?? 'application/json', cookie, ...W }, body: (o.raw as BodyInit | undefined) ?? (body === undefined ? undefined : JSON.stringify(body)) });
 }
 const q = async (ctx: Ctx, sql: string, p: unknown[] = []) => (await ctx.db.query<any>(sql, p)).rows;
 const rss = (items: { title: string; link: string; date?: string }[]) => `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>${items.map((i) =>

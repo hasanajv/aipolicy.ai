@@ -16,8 +16,7 @@
 //   * Contents (methodology, benchmark, sample, population, task, groups, results, findings, limitations, statistical
 //     uncertainty, replication) are quoted with their source, or "not stated in the report". Results are never re-computed
 //     or compared across reports: incompatible metrics are never compared.
-//   * Links to Algorithm Register entries, procurement records and impact assessments are proposed (two signals) and
-//     confirmed by a person.
+//   * Links to Algorithm Register entries and impact assessments are proposed (two signals) and confirmed by a person.
 // The public texts are approved by the owner's instruction of 18 Nov 2026, evening (DECISIONS.md, Procurement decisions,
 // item 1); listed by migration 130 (methodology.wording = 'approved').
 import { defineObservatory } from '../../observatory/registry.js';

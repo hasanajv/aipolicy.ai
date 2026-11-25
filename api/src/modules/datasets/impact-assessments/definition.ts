@@ -12,7 +12,7 @@
 //     completion; every stated status has the source that states it.
 //   * The six contents (risks, affected groups, consultation, mitigation, human oversight, monitoring) are quoted with
 //     their source, or "not stated in the document". Never inferred; collectors never fill them.
-//   * Links to Algorithm Register entries and procurement records are proposed (two signals) and confirmed by a person.
+//   * Links to Algorithm Register entries are proposed (two signals) and confirmed by a person.
 // The texts that the public will read are DRAFTS until the owner approves them (methodology.wording = 'draft').
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';

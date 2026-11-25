@@ -139,18 +139,12 @@ history, AI untouched) and write-only secrets (refused without `CONFIG_SECRETS_K
 no response, history or log, AAD binding, environment wins, rotation to a new key version). Tests set
 `CONFIG_SECRETS_KEY` through `setup({ CONFIG_SECRETS_KEY: … })`; no real key is used.
 
-## AI Procurement & Vendor Database (M3.5–M3.8; 18 Nov 2026)
+## AI Procurement & Vendor Database (removed 26 Nov 2026)
 
-`test/procurement.test.ts`: the four rules in the database (`pr_*` constraints) and the checklist; the selection rules
-(strong terms alone, weak terms only with an IT/research code, capital abbreviations, several languages, TED query);
-sources (free public only; SAM.gov free account off; paid and unlicensed not collected); collection through the three
-dataset connectors with **saved real responses** (`test/fixtures/procurement/*.json`: TED, Contracts Finder, Find a
-Tender two pages with a cursor, USAspending — trimmed, contact points removed, licence stated in each file) and a fake
-fetcher that also checks the POST bodies; idempotent re-runs; review queue, versions, quality, search (candidates never
-indexed); proposed links to Algorithm Register entries (two signals required; never confirmed by a system; DB refuses a
-confirmed link without a person); the publication rule, public API, reader-gated export, unlisted dataset, rollback.
-Shared expectations updated: `datasets.test.ts` (procurement unlisted, five planned), `review-tasks.test.ts` (17 queues),
-`sources.test.ts` (five paid sources).
+`test/procurement.test.ts` and `test/fixtures/procurement/` were deleted with the database (removed for good on 26 Nov 2026 (owner decision of 25 Nov 2026, `docs/architecture/DECISIONS.md`: code, tests and sources deleted; migration 273 drops its table)).
+What remains is checked where it lives: the public addresses `/v1/procurement/*` answer 404 and the dataset is not listed
+(`datasets.test.ts`); a retired database has no review tasks and its monthly step is skipped
+(`publication-holds-approvals.test.ts`, with another database set to retired).
 
 ## Standards Implementation Tracker (M3.17–M3.20; 23 Nov 2026)
 

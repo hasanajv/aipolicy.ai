@@ -5,7 +5,7 @@ Owner's brief: `docs/architecture/SEO-BRIEF-2026-11-24.md`. Lead's boundaries: `
 
 Parts 1 and 2 were written read-only on code. Implementation status per work package: **Part 4** (WP-1, WP-2 and WP-3
 built on 24 Nov 2026; WP-4 to WP-8 built on 24 Nov 2026 without any visible text change: the wording items are in
-`reports/SEO-APPROVAL-PACK-2026-11-24.md`). Validation: **Part 5**.
+`SEO-APPROVAL-PACK-2026-11-24.md` (owner\'s report archive, outside this repository)). Validation: **Part 5**.
 Every title, description and H1 below is a **proposal**. Changing site copy needs the owner's approval
 ("Never change site copy without asking me first"), so Stage 4 turns the keyword map into an approval pack before
 any visible text changes. Every factual claim on a page keeps its source, and pre-launch tense ("in development",
@@ -31,7 +31,7 @@ any visible text changes. Every factual claim on a page keeps its source, and pr
 
 | Area | Finding |
 |---|---|
-| Framework | Astro 7 (static output, `trailingSlash: 'always'`), Preact islands (77 `client:load`, 22 `client:idle`, 2 `client:visible`). A second build with `PUBLIC_APP=1` makes the Capacitor app. |
+| Framework | Astro 7 (static output, `trailingSlash: 'always'`), Preact islands (77 `client:load`, 22 `client:idle`, 2 `client:visible`). A second build with `PUBLIC_APP=1` makes the app build (`site/app-dist`, the installable web app; the Capacitor shell was removed on 26 Nov 2026). |
 | Hosting | The website is on Netlify (`netlify.toml`, `_headers` written by `scripts/security-headers.mjs`, no `_redirects`). The API and admin panel run on Hetzner behind Caddy (`api.aipolicy.ai`, optional `admin.aipolicy.ai`). The database is Supabase. |
 | Rendering | Every page is SSG HTML. **Data, though, is CSR**: Intelligence Hub, Incident Map, observatory, Register and country pages ship a shell that says "Loading…", and the island fetches `/v1/...` in the browser. The exceptions are the news pages (`/news/`, sections, regions, `/news/<slug>/`), which use `buildFetch` to pull from the API at build time. |
 | Record pages | 14 templates take the record in the query string (`record/?id=`, `case/?id=`, `system/?id=`, `institution/?id=`, `sector/?code=`, `country/?code=`, `organisation/?id=`, `indicator/?id=`, `jurisdiction/?code=`, `output/?slug=`). All are `noindex`, and their canonical is the bare template path. **No dataset record can be indexed today.** |
@@ -156,7 +156,7 @@ so no migration chain is needed.
 
 **Record URL rule (all datasets).** The path URL is the existing template path plus a stable key:
 `/intelligence-hub/record/<key>/`, `/registry/incident-map/case/<id>/`, `/enforcement/record/<id>/` (and the same for
-procurement, impact-assessments, evaluations, standards-implementation and accountability),
+impact-assessments, evaluations, standards-implementation and accountability),
 `/governance-implementation/indicator/<id>/`, `/governance-implementation/jurisdiction/<code>/`,
 `/intelligence-hub/institution/<id>/`, `/intelligence-hub/sector/<code>/`, `/research/output/<slug>/`.
 
@@ -225,7 +225,7 @@ to 60 characters or fewer where possible, and descriptions to 140–160. Every t
 | `/enforcement/` | AI enforcement / AI litigation, AI court cases, AI fines | informational | AI Enforcement and Litigation Tracker \| AIPolicy | existing | AI enforcement and litigation |
 | `/accountability/` | AI accountability / AI remedies, right to explanation, contest automated decisions | informational | AI Accountability and Remedies Observatory \| AIPolicy | shortened from 273 characters | AI accountability and remedies |
 | `/evaluations/` | AI audits and evaluations / AI audit database | informational | AI Audits and Evaluations Observatory \| AIPolicy | existing | AI audits and evaluations |
-| `/procurement/` | AI procurement / government AI contracts, AI vendors | informational | AI Procurement and Vendor Database \| AIPolicy | existing | AI procurement and vendors |
+| `/procurement/` | — | — | removed (the database was removed; `/procurement/*` redirects to `/intelligence-hub/`) | — | — |
 | `/impact-assessments/` | AI impact assessments / algorithmic impact assessment | informational | AI Impact Assessment Registry \| AIPolicy | existing | AI impact assessments |
 | `/standards-implementation/` | AI standards implementation / ISO 42001, AI standards in law | informational | AI Standards Implementation Tracker \| AIPolicy | existing | AI standards implementation |
 | `/governance-implementation/` | AI governance implementation / AI governance indicators | informational | AI Governance Implementation Observatory \| AIPolicy | shortened from 288 characters | AI governance implementation |
@@ -422,14 +422,14 @@ visible text changes.
 - `site/src/layouts/NewsLayout.astro`, `site/src/pages/news/[slug].astro` (publisher logo).
 - Dataset JSON-LD on the dataset landing pages through their shells, using `buildFetch('/v1/datasets')`.
 - Visible titles, descriptions and H1s change **only after D2**. The approval pack goes in
-  `reports/SEO-COPY-APPROVALS-<date>.md`, and the approved texts are applied in the content JSON files with a Changelog
+  `SEO-COPY-APPROVALS-<date>.md` (owner\'s report archive, outside this repository), and the approved texts are applied in the content JSON files with a Changelog
   entry.
 - Conflicts: `BaseLayout` is shared with WP-6, so one engineer does both or they run one after the other.
 
 **WP-5 Programmatic record and country pages (Stage 5). Starts after WP-2 and after finishing-package item 3 (dataset
 fields) lands.**
 - new static routes: `site/src/pages/registry/incident-map/case/[id].astro`, `intelligence-hub/record/[key].astro`,
-  `{enforcement,procurement,impact-assessments,evaluations,standards-implementation,accountability}/record/[id].astro`
+  `{enforcement,impact-assessments,evaluations,standards-implementation,accountability}/record/[id].astro`
   (through one shared `components/observatory/StaticRecord.astro`), `governance-implementation/{indicator,jurisdiction}/[id].astro`,
   `intelligence-hub/{institution,sector}/[id].astro`, `intelligence-hub/algorithm-register/country/[code].astro`,
   `research/output/[slug].astro`.
@@ -491,7 +491,7 @@ for the approval pack; D5 (GA4/GTM) not added; D8 (Register systems) later.
   `package.json` for now; removing it changes the lock file, left for a quiet moment).
 - `site/scripts/seo-lib.mjs` (shared readers), `seo-sitemaps.mjs`, `seo-redirects.mjs`, `seo-check.mjs`,
   `seo-known-issues.json`; `site/package.json` `build`: `astro build → drop-app-pages → seo-sitemaps → seo-redirects →
-  og-images → security-headers → check-no-internal → seo-check → build:app → app-update`; `npm run seo:check`.
+  og-images → security-headers → check-no-internal → seo-check → build:app`; `npm run seo:check`.
 - **Sitemaps** (`seo-sitemaps.mjs`): from the built HTML. A page is listed only with no noindex, a canonical equal to its
   own address and not closed by robots.txt. `/sitemap-index.xml` → `/sitemaps/<group>.xml` (pages, countries, laws,
   incidents, observatories, register, research, news; split into `<group>-N.xml` above 10,000 URLs; empty groups have no
@@ -510,7 +510,7 @@ for the approval pack; D5 (GA4/GTM) not added; D8 (Register systems) later.
   `https://api.aipolicy.ai/v1/news/sitemap.xml`.
 - `site/public/robots.txt` (D4): `User-agent: *`, `Allow: /`, `Disallow` for the private areas (`/auth/`, `/account/`,
   newsletter confirm/unsubscribe/preferences, `/report-bias/status/`, `/registry/delete/`, `/news/bookmarks/`, `/app/`,
-  `/app-update/`), both sitemaps. AI search crawlers fall under `*` (public pages allowed); no crawler gets a group of its
+  `/app-update/` until 26 Nov 2026, when the app-update files were removed), both sitemaps. AI search crawlers fall under `*` (public pages allowed); no crawler gets a group of its
   own. **Trade-off to note:** the WP-1 plan was "noindex, not robots-block" for `/auth/`; D4 ("private/auth disallowed for
   all") is applied, so `/auth/` is both noindex and closed. A closed page's noindex cannot be read, so Google may still
   list the bare address if it is linked (the header links it). If that ever shows in Search Console, delete the
@@ -719,7 +719,7 @@ record, so the shared rules need no change).
 | Manual (after launch) | Rich Results Test and validator.schema.org on one page per type; Search Console coverage and sitemaps; Bing | owner / launch checklist 9.4 |
 
 ### 5.4 Open items
-1. Approval pack `reports/SEO-APPROVAL-PACK-2026-11-24.md` (S1–S36): apply approved texts with a Changelog entry, then
+1. Approval pack `SEO-APPROVAL-PACK-2026-11-24.md` (owner\'s report archive, outside this repository) (S1–S36): apply approved texts with a Changelog entry, then
    remove the matching known items/patterns from `seo-known-issues.json`.
 2. Hub institution and sector static pages (4.5).
 3. Island record links to path URLs (4.6).

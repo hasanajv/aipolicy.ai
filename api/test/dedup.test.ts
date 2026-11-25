@@ -191,7 +191,7 @@ describe('decisions (a person, never silent)', () => {
 
     // Register: both source-level entries stay as published; the pair is recorded as one system.
     const regKey = await key('algo_systems', 'AR-1', 'AR-2');
-    expect((await admin('GET', `/duplicates/${regKey}`).then((x) => x.json()) as any).subject.mode).toBe('link_only');
+    expect((await (await admin('GET', `/duplicates/${regKey}`)).json() as any).subject.mode).toBe('link_only');
     expect((await admin('POST', `/duplicates/${regKey}/decide`, { decision: 'same', keep: 'AR-1', reason: 'The same system in two registers', confirm: true })).status).toBe(200);
     expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM algo_systems WHERE hidden_at IS NULL AND withdrawn_at IS NULL`)).rows[0].n).toBe(3);
     expect((await ctx.db.query<any>(`SELECT relation FROM dd_links WHERE subject_type = 'algo_systems'`)).rows).toEqual([{ relation: 'same_system' }]);

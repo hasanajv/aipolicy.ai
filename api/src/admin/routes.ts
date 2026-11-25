@@ -10,7 +10,6 @@ import { readJson } from '../app.js';
 import { hashSecret } from '../crypto.js';
 import { JURISDICTIONS, TOPICS } from '../news/classify.js';
 import { exportCsv } from '../routes/research.js';
-import { DOC_TYPES, STAGES } from '../routes/hub.js';
 import { SERVICES, STEPS } from './advisory.js';
 import { experimentsAdmin } from './experiments.js';
 import { intelAdmin } from './intel.js';
@@ -166,7 +165,7 @@ export function adminApi(deps: Deps) {
   app.use('/app-releases/*', requireArea('config'));
   app.route('/app-releases', appReleasesAdmin(deps));   // the downloadable aipolicy app: versions (owner and administrators)   // Home "Today" and the platform map (25 Nov 2026)
 
-  app.get('/meta', (c) => c.json({ hubTypes: DOC_TYPES, hubStages: STAGES, frameworks: ['EU AI Act', 'GDPR', 'ISO/IEC 42001', 'NIST AI RMF', 'OECD AI Principles', 'Council of Europe AI Convention', 'UNESCO Recommendation'], services: SERVICES, steps: STEPS, statuses: STATUSES, needsReason: [...NEEDS_REASON], areas: AREAS, minPassword: MIN_PASSWORD, jurisdictions: Object.keys(JURISDICTIONS), topics: Object.keys(TOPICS) }));
+  app.get('/meta', (c) => c.json({ frameworks: ['EU AI Act', 'GDPR', 'ISO/IEC 42001', 'NIST AI RMF', 'OECD AI Principles', 'Council of Europe AI Convention', 'UNESCO Recommendation'], services: SERVICES, steps: STEPS, statuses: STATUSES, needsReason: [...NEEDS_REASON], areas: AREAS, minPassword: MIN_PASSWORD, jurisdictions: Object.keys(JURISDICTIONS), topics: Object.keys(TOPICS) }));
 
   // ---------------------------------------------------------------- the arms' own areas
   app.use('/experiments/*', requireArea('experiments'));

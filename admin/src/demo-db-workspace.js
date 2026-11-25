@@ -11,7 +11,6 @@ const DBS = [
   ['law-and-standards', 'Global AI Law & Standards Database', 'hub', 'native', 110, 0, 6, 4, 14, 2],
   ['algorithm-register', 'Global Algorithm Register', 'hub', 'native', 900, 0, 0, 0, 0, 0],
   ['enforcement', 'AI Enforcement & Litigation Tracker', 'observatories', 'observatory', 4, 3, 12, 6, 21, 1],
-  ['procurement', 'AI Procurement & Vendor Database', 'observatories', 'observatory', 0, 0, 0, 0, 0, 0],
   ['impact-assessments', 'AI Impact Assessment Registry', 'observatories', 'observatory', 9, 4, 5, 4, 18, 0],
   ['evaluations', 'AI System Evaluation & Audit Observatory', 'observatories', 'observatory', 3, 1, 2, 1, 6, 0],
   ['standards-implementation', 'Standards Implementation Tracker', 'observatories', 'observatory', 2, 1, 1, 0, 3, 0],
@@ -65,7 +64,7 @@ export function dbWorkspaceDemo({ method, seg, q, body, me, can, ok, bad, log })
     if (!can('datasets')) return bad(403, 'not_allowed');
     const d = DBS.find((x) => x.id === seg[1]);
     if (!d || !can(d.area)) return bad(404, 'not_found');
-    const ds = { id: d.id, name: d.name, kind: d.kind, status: d.id === 'procurement' ? 'retired' : 'in_development', public: d.id !== 'procurement', update_frequency: d.id === 'bias-registry' ? 'continuous' : 'monthly',
+    const ds = { id: d.id, name: d.name, kind: d.kind, status: 'in_development', public: true, update_frequency: d.id === 'bias-registry' ? 'continuous' : 'monthly',
       methodology_url: '/methodology/ (sample)', page_url: '/ (sample)', updated_at: ago(48), updated_by: 'migration (demo)' };
     if (seg[2] === 'summary') {
       const runs = monthlyRunsFor(d.id), last = runs.find((r) => r.finished);

@@ -1,6 +1,8 @@
 // Publication of the initial collections after the independent source check (owner decision of 24 Nov 2026;
 // docs/architecture/DECISIONS.md, "Publish the initial collections after checking"; reports/PUBLICATION-2026-11-24.md).
-// Run by api/scripts/publish-initial-collections-2026-11-24.mts; tested by test/seed-reproduces-audits.test.ts.
+// Run on a new server by deploy/first-data.sh through jobs/initial-collections-cli.ts (`npm run
+// observatories:publish-initial`; in the server image `node dist/jobs/initial-collections-cli.js`); tested by
+// test/seed-reproduces-audits.test.ts.
 //
 // Reads the verdict files of the check (one verdict per record: publish, publish_with_fixes, hold; for the Governance
 // indicators approve, approve_with_fixes) and applies them through the platform's own functions:

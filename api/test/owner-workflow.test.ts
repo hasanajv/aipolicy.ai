@@ -62,7 +62,7 @@ describe('an update of one database, on demand', () => {
       if (s.kind === 'ai') expect(s.status).toBe('waiting_for_ai');
       else if ((s.dataset && s.dataset !== 'enforcement') || ['registry-collect', 'discovery'].includes(s.key)) {
         expect(s.status, s.key).toBe('skipped');
-        if (s.dataset !== 'procurement') expect((s.result as any).summary, s.key).toMatch(/Not part of this update/);
+        expect((s.result as any).summary, s.key).toMatch(/Not part of this update/);
       } else expect(s.status, s.key).toBe('pending');
     }
     // the workspace shows it with its progress, only in the database it concerns

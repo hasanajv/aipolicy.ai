@@ -11,7 +11,10 @@ import { testResolver } from './setup.js';
 import { setHostResolver } from '../src/core/http.js';
 import { buildSnapshot } from '../src/algorithms/build-snapshot.js';
 import { importSnapshot } from '../src/algorithms/import.js';
-import { runRefresh, registerJob, queueRefresh, executeNextRun, adoptRetried } from '../src/algorithms/refresh.js';
+import { runRefresh, registerJob as registerJobRaw, queueRefresh, executeNextRun, adoptRetried } from '../src/algorithms/refresh.js';
+import { ran } from './helpers.js';
+/** registerJob as these tests use it: the register is always imported first, so the job is never skipped. */
+const registerJob = async (...a: Parameters<typeof registerJobRaw>) => ran(await registerJobRaw(...a));
 import { REGISTER_SOURCE, REGISTER_SOURCE_TYPE } from '../src/algorithms/refresh-jobs.js';
 import { runOwnJobs, runRegisteredQueue } from '../src/modules/jobs/registry.js';
 import { retryDead } from '../src/modules/jobs/queue.js';

@@ -15,7 +15,7 @@ describe('audience', () => {
     const pv = (await ctx.db.query(`SELECT * FROM page_views`)).rows;
     expect(pv).toHaveLength(4);
     expect(JSON.stringify(pv)).not.toMatch(/iPhone|127\.0|::1/);
-    expect(pv[0].referrer).toBe('example.org');
+    expect(pv[0]!.referrer).toBe('example.org');
     await ctx.db.query(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ('ed@x.org','Edith','editor',$1,false)`, [await hashSecret('correct horse battery')]);
     const res = await ctx.app.request('/admin/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', ...W }, body: JSON.stringify({ email: 'ed@x.org', password: 'correct horse battery' }) });
     const cookie = (res.headers.get('set-cookie') ?? '').split(';')[0]!;

@@ -36,7 +36,7 @@ export const SOURCE_LABELS: Record<string, Record<string, string>> = {
   },
 };
 
-const OBS = (c: string) => ({ 'impact-assessments': [c], procurement: [c], evaluations: [c], 'standards-implementation': [c], accountability: [c] });
+const OBS = (c: string) => ({ 'impact-assessments': [c], evaluations: [c], 'standards-implementation': [c], accountability: [c] });
 
 export const SECTORS: SectorDef[] = ([
   { code: 'health', label: 'Health', codes: { 'incident-map': ['health'], 'algorithm-register': ['health'], 'law-and-standards': ['healthcare'], ...OBS('health') } },

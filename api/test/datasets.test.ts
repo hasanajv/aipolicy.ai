@@ -11,7 +11,8 @@ import { citationFor } from '../src/modules/publishing/datasets.js';
 // Governance Implementation Observatory in the same way (ordered by position: impact-assessments 110, procurement 120,
 // evaluations 130, enforcement 140, accountability 150, governance-implementation 160, standards-implementation 170).
 // Migration 256 (owner, 24 Nov 2026): the Procurement & Vendor Database is removed from the public platform (retired, not
-// public; no records had been collected); its code and tables stay dormant.
+// public; no records had been collected). Its code and its table were removed on 26 Nov 2026 (migration 273); the
+// retired row of ds_datasets stays.
 const REMOVED = ['procurement'];
 const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'];
 // No observatory is planned any more (governance-implementation left 'planned' with migration 145).
@@ -169,9 +170,9 @@ describe('GET /v1/datasets', () => {
 
   it('fills a citation only when its version is known', () => {
     const t = 'X, dataset version {version}, extracted {date}.';
-    expect(citationFor(t, { counts: null, version: null, data_as_of: null })).toBeNull();
-    expect(citationFor(t, { counts: null, version: '2026-12', data_as_of: '2026-12-01T00:00:00.000Z' })).toBe('X, dataset version 2026-12, extracted 2026-12-01.');
-    expect(citationFor(null, { counts: null, version: '1', data_as_of: null })).toBeNull();
+    expect(citationFor(t, { version: null, data_as_of: null })).toBeNull();
+    expect(citationFor(t, { version: '2026-12', data_as_of: '2026-12-01T00:00:00.000Z' })).toBe('X, dataset version 2026-12, extracted 2026-12-01.');
+    expect(citationFor(null, { version: '1', data_as_of: null })).toBeNull();
   });
 });
 
@@ -192,7 +193,7 @@ describe('admin: dataset registry (read-only)', () => {
     const enf = items.find((x) => x.id === 'enforcement');
     expect(enf).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });
     expect(enf.records).toEqual({ records: 0, countries: 0 });   // published records only
-    expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'retired', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 256, removed (dormant)
+    expect(items.find((x) => x.id === 'procurement')).toMatchObject({ status: 'retired', public: false, licence: { id: 'CC-BY-4.0' } });   // migration 256: retired; code and table removed (migration 273)
     expect(items.find((x) => x.id === 'impact-assessments')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 125, listed
     expect(items.find((x) => x.id === 'evaluations')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 130, listed
     expect(items.find((x) => x.id === 'standards-implementation')).toMatchObject({ status: 'in_development', public: true, licence: { id: 'CC-BY-4.0' } });   // migration 136, listed
@@ -222,7 +223,8 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     expect(all.map((x) => x.dataset).sort()).toEqual([...PUBLIC].sort());   // exactly the public datasets, each once
     for (const x of all) expect(listed[x.dataset].page_url, x.dataset).toBe(x.href);
     for (const id of [...PLANNED, ...UNLISTED, ...REMOVED]) expect(all.some((i) => i.dataset === id)).toBe(false);
-    // no page of the removed database is built (migration 256; the components stay in the repository, unused)
+    // no page of the removed database is built (migration 256), and its table is gone (migration 273)
+    expect((await ctx.db.query<{ t: string | null }>(`SELECT to_regclass('pr_procurements')::text AS t`)).rows[0]!.t).toBeNull();
     expect(fs.existsSync(new URL('../../site/src/pages/procurement', import.meta.url))).toBe(false);
     // header (desktop and mobile) shows the arms only: no Explore item; the app's More has no Explore group
     const nav = siteJson('navigation.json');

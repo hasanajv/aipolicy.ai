@@ -34,8 +34,6 @@ import { dbWorkspaceDemo } from './demo-db-workspace.js';
 import { ownerDemo } from './demo-owner.js';
 
 // The seven-role matrix (M6.6) is generated from the API's permission table: demo-roles.js.
-const HUB_TYPES = ['Regulation', 'Draft legislation', 'Regulatory guidance', 'Standard', 'Enforcement action', 'Court decision', 'Policy statement'];
-const HUB_STAGES = ['Proposed', 'In negotiation', 'Published', 'Enacted', 'In force', 'Amended', 'Repealed', 'Withdrawn'];
 const FRAMEWORKS = ['EU AI Act', 'GDPR', 'ISO/IEC 42001', 'NIST AI RMF', 'OECD AI Principles', 'Council of Europe AI Convention', 'UNESCO Recommendation'];
 const SERVICES = ['Bias audit', 'EU AI Act conformity assessment', 'ISO/IEC 42001 readiness', 'Expert report', 'Workshop'];
 const STEPS = ['Scope', 'Data audit', 'Measure', 'Remediate', 'Report'];
@@ -358,7 +356,7 @@ export async function request(method, path, body, { file = false, text = false, 
   if (p === '/auth/sessions/revoke-others') { const l = sessionsFor(me); const n = l.filter((x) => !x.current).length; demoSessions.set(me.id, l.filter((x) => x.current)); log('signed out all other own sessions'); return ok({ ok: true, ended: n }); }
   if (seg[0] === 'auth' && seg[1] === 'sessions' && seg[3] === 'revoke') { const l = sessionsFor(me); const x = l.find((y) => y.id === seg[2]); if (!x) return bad(404, 'not_found'); demoSessions.set(me.id, l.filter((y) => y !== x)); log('signed out one own session', x.device); return ok({ ok: true, current: x.current }); }
 
-  if (p === '/meta') return ok({ hubTypes: HUB_TYPES, hubStages: HUB_STAGES, frameworks: FRAMEWORKS, services: SERVICES, steps: STEPS, statuses: STATUSES, needsReason: NEEDS_REASON, areas: AREAS, minPassword: 12, jurisdictions: JUR, topics: ['legislation', 'enforcement', 'guidance', 'standards', 'rights'] });
+  if (p === '/meta') return ok({ frameworks: FRAMEWORKS, services: SERVICES, steps: STEPS, statuses: STATUSES, needsReason: NEEDS_REASON, areas: AREAS, minPassword: 12, jurisdictions: JUR, topics: ['legislation', 'enforcement', 'guidance', 'standards', 'rights'] });
 
   // --- dashboard
   if (p === '/dashboard') {

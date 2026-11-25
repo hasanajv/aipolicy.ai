@@ -59,7 +59,7 @@ the population report, per dataset and jurisdiction.
 | Law & Standards | `intel_records` not deleted, not merged, not rejected | title, original title | gazette reference; CELEX and ELI in the official address | official address | issuing institution |
 | Incident Map | `im_cases` not rejected, not merged | title, case name | — | every source address | the deployer as written; the entities the case mentions (M1.7 mentions, merges followed) |
 | Algorithm Register | `algo_systems` listed (not hidden, not withdrawn) | original name, English name | — | entry address (with its `#record=`) | the public body as written; its entity |
-| Observatories (Enforcement, Procurement, any later one) | `obs_records` not rejected or archived | title | case reference, procurement id, notice id, contract id (when the observatory's table has them) | every source address | authority, respondent, procuring organisation, supplier, AI system entities |
+| Observatories (Enforcement and every later one) | `obs_records` not rejected or archived | title | case reference (when the observatory's table has it) | every source address | authority, respondent, AI system entities |
 | Canonical entities | `ent_entities` AUTH, INST, DEPT, ORG, CO not merged or rejected | every name, alias, translation, spelling, historical name | — (identifiers are unique per entity already) | websites (institution attribute, developer addresses of mentions) | — |
 
 Laws and standards are compared as Law & Standards records (each is its own entity since M1.7).

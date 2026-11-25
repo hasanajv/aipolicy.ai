@@ -188,7 +188,7 @@ if (!appMode) {
 
 // ------------------------------------------------------------------ WP-4..WP-8 rules
 /** The addresses of the static record pages (WP-5). */
-const STATIC_RECORD = /^\/(registry\/incident-map\/case|intelligence-hub\/record|intelligence-hub\/institution|intelligence-hub\/sector|intelligence-hub\/algorithm-register\/country|(enforcement|procurement|impact-assessments|evaluations|standards-implementation|accountability)\/record|governance-implementation\/(indicator|jurisdiction)|research\/output)\/[^/]+\/$/;
+const STATIC_RECORD = /^\/(registry\/incident-map\/case|intelligence-hub\/record|intelligence-hub\/institution|intelligence-hub\/sector|intelligence-hub\/algorithm-register\/country|(enforcement|impact-assessments|evaluations|standards-implementation|accountability)\/record|governance-implementation\/(indicator|jurisdiction)|research\/output)\/[^/]+\/$/;
 const ROBOTS_TOKENS = new Set(['index', 'noindex', 'follow', 'nofollow', 'none', 'noarchive', 'nosnippet', 'noimageindex', 'max-snippet:-1', 'max-image-preview:large', 'max-video-preview:-1']);
 for (const p of addressable) {
   const tokens = p.robots ? p.robots.split(',').map((t) => t.trim()).filter(Boolean) : [];

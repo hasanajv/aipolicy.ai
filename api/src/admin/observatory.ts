@@ -29,20 +29,19 @@ import { metaOf, publicRecord } from '../modules/observatory/public.js';
 import { recordHistory, versionSnapshot } from '../modules/publishing/versions.js';
 import { listEntities } from '../modules/entities/store.js';
 import { prepareTracker, scheduleTrackerCollection } from '../modules/datasets/enforcement/index.js';
-import { prepareProcurement, scheduleProcurementCollection } from '../modules/datasets/procurement/index.js';
 import { prepareAssessments, scheduleAssessmentCollection } from '../modules/datasets/impact-assessments/index.js';
 import { prepareEvaluations, scheduleEvaluationCollection } from '../modules/datasets/evaluations/index.js';
 import { prepareStandards, scheduleStandardsCollection } from '../modules/datasets/standards-implementation/index.js';
 import { prepareAccountability } from '../modules/datasets/accountability/index.js';
 
-const PREPARE: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => prepareTracker(deps.db), procurement: (deps) => prepareProcurement(deps.db),
+const PREPARE: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => prepareTracker(deps.db),
   'impact-assessments': (deps) => prepareAssessments(deps.db), evaluations: (deps) => prepareEvaluations(deps.db), 'standards-implementation': (deps) => prepareStandards(deps.db), accountability: (deps) => prepareAccountability(deps.db) };
-const PREPARE_LABEL: Record<string, string> = { enforcement: 'Link sources and create candidates from our data', procurement: 'Link sources and propose related records',
+const PREPARE_LABEL: Record<string, string> = { enforcement: 'Link sources and create candidates from our data',
   'impact-assessments': 'Link sources, create candidates from the Algorithm Register and propose related records',
   evaluations: 'Link sources, create candidates from the Algorithm Register and propose related records',
   'standards-implementation': 'Link sources, write the catalogue of standard versions, create candidates from Official Journal acts and the Algorithm Register and propose related records',
   accountability: 'Link sources, create candidates from official institution pages, the Law & Standards Database and official legal texts, and propose related records' };
-const COLLECT: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => scheduleTrackerCollection(deps.db), procurement: (deps) => scheduleProcurementCollection(deps.db, { all: true, cfg: deps.cfg }),
+const COLLECT: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => scheduleTrackerCollection(deps.db),
   'impact-assessments': (deps) => scheduleAssessmentCollection(deps.db, { all: true }), evaluations: (deps) => scheduleEvaluationCollection(deps.db, { all: true }), 'standards-implementation': (deps) => scheduleStandardsCollection(deps.db, { all: true }) };
 /** Constraint violations of the observatory tables, in words (the database is the last guard of the rules). */
 const CONSTRAINTS: Record<string, string> = {

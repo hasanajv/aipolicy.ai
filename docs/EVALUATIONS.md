@@ -26,7 +26,7 @@ Five rules are built into the code, the screens and the database:
 - **Our words never certify.** Our title and summary may not say a system "is safe / secure / compliant / lawful / fair /
   unbiased" (blocking checklist item and a database trigger); a report's own conclusion is quoted with its source.
 
-Links to Algorithm Register entries, Procurement records and Impact Assessments are **proposed** by rules that need
+Links to Algorithm Register entries and Impact Assessments are **proposed** by rules that need
 **two signals** and shown only after a person confirms them.
 
 **Nothing is public without a person.** Every candidate is checked, completed and published by a person. AI is off and not
@@ -145,8 +145,6 @@ Proposed only, never confirmed automatically, stored on the evaluation:
   system name.
 - **evaluation → impact assessment** (`RELATES_TO`, target `obs_records`): deployer = the assessment's organisation
   (entity, or folded name + country) + a document both cite (URL key) or the same system (entity or folded name).
-- **evaluation → procurement record** (`RELATES_TO`): deployer entity = contracting authority or procuring organisation
-  + a document both cite or the same system.
 One signal proposes nothing; more than 20 targets of one kind for a record = ambiguous, nothing proposed. Public pages show
 only confirmed links to public records.
 

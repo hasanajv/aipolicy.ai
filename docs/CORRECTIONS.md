@@ -51,7 +51,7 @@ dataset's own public route uses (the intelligence adapters). Unknown, unpublishe
 | incident-map | `im_cases` | `rec_versions` |
 | law-and-standards | `intel_records`, `intel_institutions` | `rec_versions` |
 | algorithm-register | `algo_systems` | `rec_versions` |
-| the six record observatories | their table (`enf_actions`, `pr_procurements`, …) | `rec_versions` |
+| the five record observatories | their table (`enf_actions`, `ia_assessments`, …) | `rec_versions` |
 | governance-implementation | `gov_indicators` (approved) | `gov_indicator_versions` |
 | news | `news_stories` (published; the public id is the slug) | `news_story_versions` |
 

@@ -41,7 +41,7 @@ flowchart LR
 | Search and embeddings | `api/src/intel/search.ts` |
 | Ask, briefings, reports | `api/src/intel/assist.ts`, prompts `intel-assistant.md`, `intel-briefing.md` |
 | Source registry seed | `api/news-sources.json` (official entries) + `api/hub-sources.json`, sync in `api/src/intel/sources.ts` |
-| Public API | `api/src/routes/intel.ts` (`/v1/intel/*`); compatibility `api/src/routes/hub.ts` (`/v1/hub/*`) |
+| Public API | `api/src/routes/intel.ts` (`/v1/intel/*`). The first Hub page's compatibility routes (`/v1/hub/*`) were removed on 26 Nov 2026 |
 | Admin API | `api/src/admin/intel.ts` (`/admin/api/intel/*`) |
 | Tests | `api/test/intel.test.ts` |
 

@@ -35,14 +35,13 @@ export interface Adapter {
 }
 
 const OBS_SECTOR: Record<string, { table: string; expr: string }> = {
-  procurement: { table: 'pr_procurements', expr: `CASE WHEN x.sector IS NULL THEN '{}'::text[] ELSE ARRAY[x.sector] END` },
   'impact-assessments': { table: 'ia_assessments', expr: `CASE WHEN x.sector IS NULL THEN '{}'::text[] ELSE ARRAY[x.sector] END` },
   evaluations: { table: 'evo_evaluations', expr: `CASE WHEN x.sector IS NULL THEN '{}'::text[] ELSE ARRAY[x.sector] END` },
   'standards-implementation': { table: 'std_adoptions', expr: `CASE WHEN x.sector IS NULL THEN '{}'::text[] ELSE ARRAY[x.sector] END` },
   accountability: { table: 'acc_mechanisms', expr: `coalesce(x.sectors, '{}'::text[])` },
 };
 /** The record-based observatories on the shared scaffold (test/intelligence.test.ts checks this against OBSERVATORY_DEFS). */
-export const RECORD_OBSERVATORIES = ['impact-assessments', 'procurement', 'evaluations', 'enforcement', 'accountability', 'standards-implementation'] as const;
+export const RECORD_OBSERVATORIES = ['impact-assessments', 'evaluations', 'enforcement', 'accountability', 'standards-implementation'] as const;
 export const OBSERVATORY_SECTOR_TABLES = OBS_SECTOR;
 /** Page addresses of the observatories (ds_datasets.page_url) — the record page is `<page>record/?id=…`. */
 const OBS_PAGE: Record<string, string> = Object.fromEntries(RECORD_OBSERVATORIES.map((d) => [d, `/${d}/`]));

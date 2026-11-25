@@ -52,7 +52,7 @@ const CLASSES: { rule: string; category: string; datasets: string[]; host?: RegE
   { rule: 'register:algorithm', category: 'register', datasets: ['algorithm-register'],
     host: /algorit|algorithm|ai-?register|airegister/, path: /algorit|ai[-_ ]?(register|inventory|use[-_ ]?cases?)|use[-_ ]case[-_ ]inventory|automated[-_ ]decision/,
     text: /algorithm(ic)? (register|transparency|inventory)|algoritme(register|s)|algorithmes publics|registro (de )?algoritmos|registre des algorithmes|AI (use case )?inventory|inventory of AI|AI register|automated decision(-making)? (register|systems)|KI-Register/i },
-  { rule: 'procurement:portal', category: 'procurement_portal', datasets: ['procurement'],
+  { rule: 'procurement:portal', category: 'procurement_portal', datasets: [],
     host: /(^|\.)(ted\.europa\.eu|contractsfinder|find-tender|sam\.gov|usaspending|tenders?|procurement|vergabe|aanbested|marches-?publics|boamp|contrataciondelestado|comprasnet|licitac|mercadopublico|hankinnat|upphandling|udbud|anskaffelser)/,
     path: /procurement|tender|contract(s)?[-_]?(finder|register)|vergabe|aanbested|marches-?publics|licitac|compras|upphandling|appalti|zamowienia|beschaffung/,
     text: /public procurement|procurement portal|tenders? (portal|notices)|contracts? finder|marchés publics|Vergabeplattform|aanbestedingen|licitaciones|contratación pública|appalti pubblici|upphandlingar/i },
@@ -225,8 +225,6 @@ export const CATALOGUE_QUERIES: { q: string; datasets: string[] }[] = [
   { q: 'artificial intelligence use case inventory', datasets: ['algorithm-register'] },
   { q: 'automated decision', datasets: ['algorithm-register', 'impact-assessments'] },
   { q: 'algorithmic impact assessment', datasets: ['impact-assessments'] },
-  { q: 'artificial intelligence procurement', datasets: ['procurement'] },
-  { q: 'artificial intelligence contracts', datasets: ['procurement'] },
 ];
 
 export interface CatalogueHit { url: string; name: string; publisher: string | null; licence: string | null; country: string | null; data_url: string | null; format: string | null; portal: string }

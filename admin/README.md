@@ -4,6 +4,11 @@ The staff panel for aipolicy.ai. It is served by the API at **`/admin`**, for ex
 
 ## Areas and roles
 
+> **Note (26 Nov 2026).** The table below is the first version of the panel (four roles). The panel now has seven roles
+> and a menu by arm and database: the current description is `../docs/ROLES-AND-CONFIG.md` (roles, permissions,
+> configuration) and `../docs/ADMIN-CONTROL-CENTRE.md` (every screen). The rules under "How the panel enforces the
+> website's promises", "First sign-in", "Security" and "Development" are current.
+
 The menu follows aipolicy's four arms. Each person only sees their own part of the work.
 
 | Arm | Area | What you do there | Admin | Analyst | Editor | Advisor |

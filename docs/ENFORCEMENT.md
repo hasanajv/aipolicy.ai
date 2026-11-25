@@ -22,7 +22,7 @@ Two rules are built into the code, the screens and the database:
 Status today (18 Nov 2026): **133 candidates** in review from our own Incident Map data, **0 published**, 39 sources
 linked (12 newly registered), public API built, public pages **listed** on the website and in the app since your
 instruction of 18 Nov 2026 evening (§5; migration 110, Changelog v1.13.0). The candidates are exported for you in
-`reports/Enforcement tracker candidates 2026-11-18.csv`.
+`Enforcement tracker candidates 2026-11-18.csv` (owner\'s report archive, outside this repository).
 
 ## 1. Record structure (brief §4.8)
 
@@ -132,7 +132,7 @@ tracker is listed like the existing databases, with its draft wording now approv
   Tracker" (citation follows). `methodology.wording` is `approved`.
 
 Owner's export of the current state (unpublished candidates, labelled as such, with source addresses and licences):
-`reports/Enforcement tracker candidates 2026-11-18.csv` (133 rows, from the copy `scratchpad/p3b-pg`).
+`Enforcement tracker candidates 2026-11-18.csv` (owner\'s report archive, outside this repository) (133 rows, from the copy `scratchpad/p3b-pg`).
 
 ## 6. Rollback
 

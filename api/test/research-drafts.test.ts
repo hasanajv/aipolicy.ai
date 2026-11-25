@@ -21,7 +21,7 @@ async function person(ctx: Ctx, role: string, name = `Test ${role}`) {
     return { status: r.status, body: await r.json().catch(() => null) as any };
   };
   const upload = async (path: string, type: string, data: Uint8Array) => {
-    const r = await ctx.app.request('/admin/api' + path, { method: 'POST', headers: { ...headers, 'content-type': type }, body: data });
+    const r = await ctx.app.request('/admin/api' + path, { method: 'POST', headers: { ...headers, 'content-type': type }, body: data as BodyInit });
     return { status: r.status, body: await r.json().catch(() => null) as any };
   };
   const raw = (path: string) => ctx.app.request('/admin/api' + path, { headers });

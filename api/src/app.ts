@@ -21,7 +21,6 @@ import { collectRoutes } from './routes/collect.js';
 import { newsRoutes } from './routes/news.js';
 import { newsletterRoutes } from './routes/newsletter.js';
 import { experimentRoutes } from './routes/experiments.js';
-import { hubRoutes } from './routes/hub.js';
 import { intelRoutes } from './routes/intel.js';
 import { hubDatasetRoutes } from './routes/hub-dataset.js';
 import { algorithmRoutes } from './routes/algorithms.js';
@@ -74,8 +73,8 @@ export function createApp(deps: Deps) {
     log(c.res.status >= 500 ? (route === '/v1/health' || route === '/v1/ready' ? 'warn' : 'error') : 'info', 'request', { request_id: id, method: c.req.method, route, status: c.res.status, duration_ms: Math.round(performance.now() - t0) });
   });
 
-  // News photos are also shown inside the phone app, whose pages come from another site (https://localhost or
-  // capacitor://localhost): allow them to be embedded cross-site. Registered first, so it runs after secureHeaders.
+  // News photos are also shown inside the app build, whose pages may come from another address than the website:
+  // allow them to be embedded cross-site. Registered first, so it runs after secureHeaders.
   app.use('/v1/news/images/*', async (c, next) => { await next(); c.res.headers.set('Cross-Origin-Resource-Policy', 'cross-origin'); });
   app.use('*', secureHeaders({ crossOriginResourcePolicy: 'same-site' }));
   // M8.9 headers review: API answers are data, never pages to render. A response that sets no Content-Security-Policy
@@ -157,7 +156,6 @@ export function createApp(deps: Deps) {
   app.route('/v1/newsletter', newsletterRoutes(deps));
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));
-  app.route('/v1/hub', hubRoutes(deps));
   // Bulk data files (CSV, JSON, Excel) need a free reader account; everything else below stays public.
   for (const path of Object.keys(DOWNLOADS)) app.use(path, requireReader(deps));
   app.route('/v1/intel/dataset', hubDatasetRoutes(deps));

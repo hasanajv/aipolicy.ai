@@ -16,17 +16,17 @@ async function signIn(ctx: Ctx, email: string) {
 }
 const GATED = ['/v1/intel/export.csv', '/v1/intel/export.json', '/v1/intel/dataset/download', '/v1/intel/dataset/download?format=csv',
   '/v1/algorithms/export.csv', '/v1/algorithms/dataset', '/v1/incidents/export.csv', '/v1/incidents/dataset',
-  '/v1/enforcement/export.csv', '/v1/enforcement/export.xlsx', '/v1/procurement/export.csv', '/v1/procurement/export.xlsx',
+  '/v1/enforcement/export.csv', '/v1/enforcement/export.xlsx',
   '/v1/impact-assessments/export.csv', '/v1/impact-assessments/export.xlsx',
-  '/v1/enforcement/export.json', '/v1/procurement/export.json', '/v1/impact-assessments/export.json',
+  '/v1/enforcement/export.json', '/v1/impact-assessments/export.json',
   '/v1/evaluations/export.csv', '/v1/evaluations/export.xlsx', '/v1/evaluations/export.json',
   '/v1/standards-implementation/export.csv', '/v1/standards-implementation/export.xlsx', '/v1/standards-implementation/export.json',
-  '/v1/accountability/export.csv', '/v1/accountability/export.xlsx', '/v1/accountability/export.json',   // M3.0 observatories (Enforcement, Procurement, Impact Assessments, Evaluations, Standards Implementation, Accountability): CSV, Excel, JSON
+  '/v1/accountability/export.csv', '/v1/accountability/export.xlsx', '/v1/accountability/export.json',   // M3.0 observatories (Enforcement, Impact Assessments, Evaluations, Standards Implementation, Accountability): CSV, Excel, JSON
   '/v1/governance-implementation/codebook.csv', '/v1/governance-implementation/codebook.xlsx', '/v1/governance-implementation/codebook.json',   // Governance Implementation (migration 146):
   '/v1/governance-implementation/observations.csv', '/v1/governance-implementation/observations.xlsx', '/v1/governance-implementation/observations.json',   // the codebook and the confirmed observations
   // Download for R (migration 215) on every dataset, JSON where it was missing, and the Bias Registry's aggregate tables
   '/v1/intel/export.r.zip', '/v1/intel/institutions/export.json', '/v1/algorithms/export.json', '/v1/algorithms/export.r.zip', '/v1/incidents/export.json', '/v1/incidents/export.r.zip',
-  ...['enforcement', 'procurement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'].map((d) => `/v1/${d}/export.r.zip`),
+  ...['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'].map((d) => `/v1/${d}/export.r.zip`),
   '/v1/governance-implementation/codebook.r.zip', '/v1/governance-implementation/observations.r.zip',
   '/v1/registry/aggregates.csv', '/v1/registry/aggregates.xlsx', '/v1/registry/aggregates.json', '/v1/registry/aggregates.r.zip'];
 

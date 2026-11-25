@@ -16,7 +16,6 @@ import { addHold } from '../src/modules/publishing/holds.js';
 import { syncReview } from '../src/modules/review/sync.js';
 import { seedCodebook, decideObservation } from '../src/modules/datasets/governance-implementation/index.js';
 import { approveIndicatorByOwnerDecision } from '../src/modules/datasets/governance-implementation/store.js';
-import { PROCUREMENT } from '../src/modules/datasets/procurement/index.js';
 import { startRun, stepsOf } from '../src/jobs/monthly-update.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
@@ -177,17 +176,17 @@ describe('the owner approves each monthly update per database', () => {
   });
 });
 
-describe('a retired database (Procurement, migration 256)', () => {
-  it('has no review tasks and its monthly collection step is skipped (code kept)', async () => {
+describe('a retired database', () => {
+  it('has no review tasks and its monthly collection step is skipped', async () => {
     const { db } = await setup();
-    expect((await db.query(`SELECT status FROM ds_datasets WHERE id = 'procurement'`)).rows[0]).toEqual({ status: 'retired' });
-    await createRecord(db, PROCUREMENT, { key: 'test:pr', fields: { title: 'Sample tender (sample)', country: 'FR' } }, SYSTEM);
+    await db.query(`UPDATE ds_datasets SET status = 'retired', public = false WHERE id = 'enforcement'`);
+    await createRecord(db, ENFORCEMENT, { key: 'test:retired', fields: { title: 'Sample authority — record of a retired database (sample)', country: 'FR' } }, SYSTEM);
     const r = await syncReview(db, 'test');
-    expect(r.stats.observatory_procurement!.open).toBe(0);
+    expect(r.stats.observatory_enforcement!.open).toBe(0);
     const run = await startRun(db, { by: 'Test Owner' });
-    const step = (await stepsOf(db, run.run.id)).find((s) => s.key === 'procurement-collect')!;
+    const step = (await stepsOf(db, run.run.id)).find((s) => s.key === 'enforcement-collect')!;
     expect(step.status).toBe('skipped');
     expect((step.result as { summary?: string }).summary).toMatch(/retired/);
-    expect((await stepsOf(db, run.run.id)).find((s) => s.key === 'enforcement-collect')!.status).toBe('pending');
+    expect((await stepsOf(db, run.run.id)).find((s) => s.key === 'impact-assessments-collect')!.status).toBe('pending');
   });
 });

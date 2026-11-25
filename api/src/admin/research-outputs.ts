@@ -231,4 +231,3 @@ export async function unpublishOutput(db: Deps['db'], id: string): Promise<{ slu
   const r = await db.query<{ slug: string | null }>(`UPDATE research_outputs SET published_at = NULL, updated_at = now() WHERE id = $1 RETURNING slug`, [id]);
   return r.rows[0] ?? null;
 }
-export { isLive as outputLive };

@@ -1,5 +1,5 @@
 // Directory-style Intelligence Hub pages: countries index, institutions, implementation tracker, international,
-// sectors, calendar, search results and the watchlist. Each default-exported page picks its view by `view`.
+// one sector, calendar, search results and the watchlist. Each default-exported page picks its view by `view`.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, fill, readQuery, patchQuery, useQuerySync, qs, useWatch, useSmall } from './lib.js';
 import { State, RecordRow, Select, Ext, Pager } from './ui.jsx';
@@ -183,13 +183,6 @@ function International() {
   );
 }
 
-function Sectors() {
-  const s = useApi('/sectors');
-  const S = T.sectors;
-  // No sector while the completeness rule hides sectors (the API answers an empty list): the existing "not available" line.
-  if (s.data && !s.data.items.length) return <p class="hb-empty">{S.notFound}</p>;
-  return <State s={s}>{s.data && <div class="hb-grid hb-grid--3">{s.data.items.map((x) => <a class="hb-tile" href={`${HUB}/sector/?code=${x.code}`}><span style="font-weight:700;font-size:15px;color:#161A22">{x.name}</span><span>{fill(S.records, { n: x.records })} · {fill(S.countries, { n: x.countries })} · {fill(S.developments, { n: x.developments })}</span></a>)}</div>}</State>;
-}
 function Sector() {
   const [code, setCode] = useState(null);
   useEffect(() => setCode(new URLSearchParams(location.search).get('code')), []);
@@ -250,5 +243,5 @@ function Search() {
   );
 }
 
-const VIEWS = { countries: Countries, institutions: Institutions, institution: Institution, implementation: Implementation, international: International, sectors: Sectors, sector: Sector, calendar: Calendar, search: Search, watchlist: Watchlist };
+const VIEWS = { countries: Countries, institutions: Institutions, institution: Institution, implementation: Implementation, international: International, sector: Sector, calendar: Calendar, search: Search, watchlist: Watchlist };
 export default function Directory({ view }) { const V = VIEWS[view]; return V ? <V /> : null; }

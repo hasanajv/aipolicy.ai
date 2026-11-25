@@ -283,8 +283,8 @@ describe('Experiments Lab', () => {
     await runJob(deps as never, 'invite'); await runJob(deps as never, 'invite');
     const invites = ctx.sent.filter((m: any) => m.subject?.startsWith('Take part'));
     expect(invites.map((m: any) => m.to)).toEqual(['s1@x.org']);
-    expect(invites[0].text).toContain(`/experiments/?s=${slug}&src=email`);
-    expect(invites[0].text).toContain('scope=studies');
+    expect(invites[0]!.text).toContain(`/experiments/?s=${slug}&src=email`);
+    expect(invites[0]!.text).toContain('scope=studies');
     expect(((await (await a('GET', `/experiments/${id}`)).json()) as any).invitation).toEqual(expect.objectContaining({ status: 'sent', recipients: 1 }));
 
     // After the full launch, answers count as real data and carry protocol version 2; results leave the pilot out.

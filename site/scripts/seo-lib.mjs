@@ -15,7 +15,7 @@ export const distOf = (arg) => path.resolve(siteDir, arg || 'dist');
 export const GROUPS = ['pages', 'countries', 'laws', 'incidents', 'observatories', 'register', 'research', 'news'];
 /** Groups of data-driven pages: the thin-page guard (≥ 120 words of record content) applies to them. */
 export const RECORD_GROUPS = new Set(['countries', 'laws', 'incidents', 'observatories', 'register', 'research']);
-const OBSERVATORIES = 'enforcement|procurement|impact-assessments|evaluations|standards-implementation|accountability';
+const OBSERVATORIES = 'enforcement|impact-assessments|evaluations|standards-implementation|accountability';
 /** The group of a URL path when the page does not state one. */
 export function groupOfPath(p) {
   if (/^\/news\//.test(p)) return 'news';

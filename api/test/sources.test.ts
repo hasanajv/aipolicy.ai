@@ -149,7 +149,7 @@ describe('source registry: backfill and sync', () => {
     expect(STIP_CSV_URL).toBe(STIP_URL);
     const { ctx } = await synced();
     const paid = (await ctx.db.query<any>(`SELECT id, enabled, collection, access_note FROM src_sources WHERE access = 'not_collected_paid' ORDER BY id`)).rows;
-    expect(paid.map((p) => p.id)).toEqual(['eu-cen-cenelec-standards-texts', 'int-commercial-ai-assessment-databases', 'int-commercial-ai-evaluation-services', 'int-commercial-legal-databases', 'int-commercial-tender-databases', 'int-iec-standards-texts', 'int-iso-standards-texts']);   // + M3.2 (Enforcement), M3.6 (Procurement), M3.10 (Impact Assessments), M3.14 (Evaluations)
+    expect(paid.map((p) => p.id)).toEqual(['eu-cen-cenelec-standards-texts', 'int-commercial-ai-assessment-databases', 'int-commercial-ai-evaluation-services', 'int-commercial-legal-databases', 'int-iec-standards-texts', 'int-iso-standards-texts']);   // + M3.2 (Enforcement), M3.10 (Impact Assessments), M3.14 (Evaluations)
     for (const p of paid) { expect(p.enabled).toBe(false); expect(p.collection).toBe('none'); expect(p.access_note).toMatch(/^not collected: paid access/); }
   });
 });
@@ -282,7 +282,7 @@ describe('admin: source registry', () => {
     expect(all.total).toBeGreaterThan(200);
     expect(all.items).toHaveLength(50);
     expect(all.facets.origin).toMatchObject({ news_sources: expect.any(Number), algo_sources: 6, im_feeds: FEED_SEEDS.length, code: CODE_SOURCES.length });
-    expect(all.summary.paid).toBe(7);   // + commercial evaluation services (M3.14)
+    expect(all.summary.paid).toBe(6);   // + commercial evaluation services (M3.14); the tender aggregators left with the Procurement database
     const q = await (await editor('GET', '/sources?q=algoritme')).json() as any;
     expect(q.items.map((s: any) => s.id)).toEqual(['nl-algoritmeregister', 'nl-rekenkamer-algoritmes']);   // + Netherlands Court of Audit (M3.14)
     const accent = await (await editor('GET', '/sources?q=sao%20jose')).json() as any;   // folded search: "San José"
@@ -370,7 +370,7 @@ describe('admin: source registry', () => {
     expect(feed.status).toBe(201);
     expect((await ctx.db.query(`SELECT url, kind, enabled FROM im_feeds WHERE id = 'at-example-dpa-decisions'`)).rows[0]).toEqual({ url: 'https://dpa.example.at/rss', kind: 'rss', enabled: true });
     expect((await admin('POST', '/sources', { name: 'Same feed again', category: 'regulator', datasets: ['incident-map'], connector: 'rss', feed_url: 'https://dpa.example.at/rss' })).status).toBe(409);
-    const tender = await admin('POST', '/sources', { name: 'Example tender portal', country: 'FR', category: 'procurement_portal', datasets: ['procurement'], connector: 'api_json',
+    const tender = await admin('POST', '/sources', { name: 'Example tender portal', country: 'FR', category: 'procurement_portal', datasets: ['enforcement'], connector: 'api_json',
       api_url: 'https://tenders.example.fr/api', terms_note: 'Open licence; checked 18 Nov 2026', access: 'free_registration', auth_secret_name: 'EXAMPLE_TENDERS_KEY' });
     expect(await tender.json()).toMatchObject({ origin: 'registry', enabled: false });
     const paid = await admin('POST', '/sources', { name: 'A legal database', category: 'company', datasets: ['law-and-standards'], connector: 'rss', website: 'https://legal.example.com', access: 'not_collected_paid' });

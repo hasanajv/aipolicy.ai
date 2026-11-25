@@ -53,7 +53,7 @@ function makeWeb(over: Record<string, string> = {}) {
 // The fake model: proposes the law with good and bad evidence, and an institution.
 const extraction = (text: string) => ({
   relevant: true, relevance: 0.95, ai_relation: 'ai_specific', relevance_tags: ['ai'], doc_class: 'legislation', language: 'en',
-  title_original: 'Artificial Intelligence Act of Ruritania', title_en: 'Artificial Intelligence Act of Ruritania', country: 'RU' === 'x' ? null : 'XK',
+  title_original: 'Artificial Intelligence Act of Ruritania', title_en: 'Artificial Intelligence Act of Ruritania', country: 'XK',
   records: [{
     match_id: null, kind: 'legal', subtype: 'law', title_en: 'Artificial Intelligence Act (Law No. 12/2026)', original_title: null,
     status: text.includes('entered into force') ? 'in_force' : 'published', ai_relation: 'ai_specific', binding: true,
@@ -199,7 +199,7 @@ describe('intelligence hub pipeline', () => {
     expect((await get(ctx, '/v1/intel/calendar?from=2026-01-01')).data.items[0].due_on).toBe('2026-06-01');
     const csv = await ctx.call('GET', '/v1/intel/export.csv?country=XK');
     expect(await csv.text()).toContain('Artificial Intelligence Act (Law No. 12/2026)');
-    expect((await get(ctx, '/v1/hub/documents?jurisdiction=XK')).data.total).toBe(1);   // the first hub page still works
+    expect((await ctx.call('GET', '/v1/hub/documents?jurisdiction=XK')).status).toBe(404);   // the first hub page's API was removed (26 Nov 2026)
 
     // The page changes: a new version of the document, an update proposal (status change → high impact).
     web['https://gov.example/en/ai-act'] = LAW_V2;

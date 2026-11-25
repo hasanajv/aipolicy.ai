@@ -1,6 +1,10 @@
 # aipolicy: architecture
 
-This document explains how the parts fit together: the website and app, the API, the admin panel, the automation worker, and the AI layer behind AI Policy News, the country database and the Weekly Briefing.
+This document explains how the parts fit together: the website and app, the API, the admin panel, the automation worker, and the AI layer behind AI Policy News, the Intelligence Hub and the monthly newsletter, aipolicy Monthly.
+
+This page is the overview. The current, detailed description of the platform is `docs/architecture/` (start with
+`current-state.md` and `DECISIONS.md`) and the document of each part (`docs/INTELLIGENCE-HUB.md`, `docs/DATASETS.md`,
+`docs/AIPOLICY-NEWS.md`, `docs/AIPOLICY-MONTHLY.md`, `docs/MONTHLY-UPDATE.md`, …).
 
 A plain-language guide to the admin panel and the schedule is published alongside this document (platform guide). Full source lists: `NEWS-SOURCES.md` and `POLICY-SOURCES.md`.
 
@@ -12,7 +16,7 @@ A plain-language guide to the admin panel and the schedule is published alongsid
 flowchart LR
   subgraph Public
     S[Website<br/>site/ · Astro + Preact]
-    A[App<br/>app/ · Capacitor wrapper of the same pages]
+    A[App<br/>site/ built in app mode · installable web app]
   end
   subgraph Team
     ADM[Admin panel<br/>admin/ · Preact SPA at /admin]
@@ -43,10 +47,10 @@ flowchart LR
 | Part | Folder | What it does |
 |---|---|---|
 | Website | `site/` | Static Astro build. Interactive parts (report form, newsroom, country database, experiments) are Preact islands that call the API only when `PUBLIC_API_BASE` is set. Without it, they show labelled specimens or nothing, never invented data. |
-| App | `app/` + `site/` (`PUBLIC_APP=1`) | The same pages, built for the app shell, with a tab bar (Home, AI Bias, AI News, AI Hub, More). |
+| App | `site/` (`PUBLIC_APP=1`, output `site/app-dist/`) | The same pages built a second time in app mode, with a tab bar (Home, AI Bias, AI News, AI Hub, More), icons and a web app manifest: an installable web app offered from `/get-app/`. There is no App Store or Google Play version (owner decision of 25 Nov 2026). |
 | API | `api/` | Public endpoints (`/v1/...`) and the admin API (`/admin/api/...`). Also serves the built admin panel at `/admin`. |
 | Admin panel | `admin/` | The team's workspace, organised by the four arms. Roles: admin, analyst, editor, advisor. |
-| Worker | `api/src/worker.ts` | Runs the schedule: collection, AI drafting, the daily country pass, re-checks, the Monday briefing draft, sending approved briefings, and retention. |
+| Worker | `api/src/worker.ts` | Runs the schedule: collection, AI drafting, the Hub's and the datasets' monthly runs, re-checks, the draft of aipolicy Monthly after each monthly update, sending editions a person approved, and retention. |
 | Database | PostgreSQL (PGlite for local development and tests) | One schema, migrations in `api/migrations/`. |
 
 ## 2. The four arms in the system
@@ -58,7 +62,7 @@ flowchart TB
   IH[Intelligence Hub<br/>news, intelligence database, briefing] --> HUB[(news_stories · intel_records · briefings)]
   ADV[Advisory<br/>engagements] --> ENG[(engagements)]
   FW{{Firewall register}} -. blocks .-> ADV
-  REP --> BR[Weekly Briefing data pack]
+  REP --> BR[aipolicy Monthly draft]
   EXP --> BR
   HUB --> BR
 ```
@@ -116,30 +120,30 @@ Replaced on 16 Nov 2026 by Intelligence Hub v2, documented in full in [INTELLIGE
 PostgreSQL job queue, a multi-method crawler with change detection, an evidence-checked AI extraction stage, a
 verification workspace, versioned records with restore and merge, and the public `/v1/intel` API behind the website's
 `/intelligence-hub/` pages. The earlier policy desk and document library were migrated into it (migration 017); the
-`/v1/hub/*` endpoints remain as compatibility shims over the new records.
+first Hub page's `/v1/hub/*` endpoints were removed on 26 Nov 2026 (the website had stopped calling them).
 
-## 6. The Weekly Briefing
+## 6. aipolicy Monthly (the newsletter)
+
+Formerly the Weekly Briefing; monthly since the owner decision of 24 Nov 2026. Full description:
+[AIPOLICY-MONTHLY.md](AIPOLICY-MONTHLY.md). The code keeps its old names (folder `api/src/weekly/`, worker job `weekly`).
 
 ```mermaid
 sequenceDiagram
   participant W as Worker
-  participant AI as AI model
-  participant E as Editor
-  participant A as Admin
+  participant O as Owner / administrator
   participant S as Subscribers
-  W->>W: Monday 05:00 UTC: build the data pack for last week
-  W->>AI: briefing-writer prompt + data pack
-  AI-->>W: title, summary, sections, coming-up, citations
-  W->>W: checks: every citation exists, every paragraph cited, every number in the pack, length
-  W->>A: e-mail: "awaits your approval"
-  E->>W: edits text (draft only)
-  A->>W: approves (default send time Monday 08:00 UTC, or at once if later)
+  W->>W: a monthly update of all databases has finished and the owner has decided each database
+  W->>W: draft the edition from what was published in the period (records, figures, the month's news)
+  W->>W: checks: every item is public, every link and number comes from the published data
+  W->>O: Today: "aipolicy Monthly draft ready — read, edit and publish" (e-mail notice only if e-mail is configured)
+  O->>W: reads, edits (each save is a new version, checked again)
+  O->>W: publishes: approves exactly that version and starts the send (or schedules it)
   W->>S: sends, one at a time, with one-click unsubscribe (RFC 8058)
 ```
 
-- **Data pack.** Only what aipolicy already published that week: accepted news stories (N), approved country-database changes and milestones due in the next 30 days (P), studies open to the public with response counts (R), published Registry statistics by sector (G), week-on-week trends in what we published and collected (T), and Intelligence Hub coverage (H). Nothing else.
-- **Length.** Two to three pages: 900 to 1,500 words. The checks flag anything under 800 or over 1,700 words.
-- **Approval.** Only an admin can approve, send a test to themselves, send, reopen or cancel. Approved issues are locked against edits.
+- **Content.** Only what aipolicy already published in the period: per database its figures and its new and updated published records, published corrections, research outputs, the AI Policy News articles of the month and the Hub milestones due next. With AI paused (the default) the draft is made from fixed sentences and the records' own published fields; no prose is generated.
+- **Nothing is sent by itself.** The worker drafts; it sends only an edition that a person approved and published or scheduled. There is no automatic sending, no countdown and no "send automatically" setting (owner decision of 25 Nov 2026; migration 265).
+- **Approval.** Only an administrator can approve, send a test to themselves, publish, reopen or cancel. An edit removes an earlier approval.
 - **Sending.** Confirmed subscribers only. Every copy carries a `List-Unsubscribe` header and a link to `/newsletter/unsubscribe/`. Sending is resumable: if it stops, pressing *Resume* sends only to those who have not received it.
 
 ## 7. The AI layer
@@ -174,7 +178,7 @@ The jobs below are the list in `api/src/worker.ts` (`JOBS`); the admin panel's A
 | `hub-monthly` | every minute | the Hub's monthly monitoring run: started once on the configured day and hour (settings `intel.monthly`, default day 1 00:00), then advanced step by step |
 | `register-monthly` | every minute | Global Algorithm Register: queues the refresh on the Hub's monthly day and hour and carries out refreshes asked for in the admin panel; no AI |
 | `incidents-monthly` | every minute | AI Incident Map: queues the monthly check on the Hub's monthly day and hour and carries out checks asked for in the admin panel; no AI, never publishes |
-| `weekly` | every minute | AIPolicy Weekly: the weekly preparation (configured day and time), requests from the admin panel, and sending editions an admin approved once their time comes |
+| `weekly` | every minute | aipolicy Monthly (the job keeps its old name): the draft after each finished monthly update run (and, if set, on a day of the month), requests from the admin panel, and sending editions a person approved (never without approval) |
 | `invite` | every minute | e-mail invitations for studies launched with that option |
 | `reader-alerts` | every hour | reader accounts: daily or weekly e-mail updates for followed countries and topics (published items only) |
 | `pulse` | every other Monday 06:00 | Registry pulse: headline figures (aggregates only) |

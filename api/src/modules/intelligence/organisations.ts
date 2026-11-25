@@ -16,10 +16,10 @@ export const ORG_TYPES = ['AUTH', 'DEPT', 'INST', 'ORG', 'CO'] as const;
 export const TYPE_LABELS: Record<string, string> = { AUTH: 'Public authority', DEPT: 'Department or unit of a public authority', INST: 'Institution', ORG: 'Organisation', CO: 'Company' };
 export const REGULATOR_TYPES = ['ai_regulator', 'data_protection_authority', 'digital_regulator'];
 /** Record types of the observatories whose entity fields write mentions (OBSERVATORY_DEFS recordType; checked by the test). */
-export const OBS_MENTION_TYPES = ['enf_actions', 'pr_procurements', 'ia_assessments', 'evo_evaluations', 'std_adoptions', 'acc_mechanisms'];
+export const OBS_MENTION_TYPES = ['enf_actions', 'ia_assessments', 'evo_evaluations', 'std_adoptions', 'acc_mechanisms'];
 export const ROLE_LABELS: Record<string, string> = {
   public_body: 'Public body', deployer: 'Deployer', developer: 'Developer or supplier', respondent: 'Respondent', authority: 'Authority', institution: 'Institution',
-  issuing_institution: 'Issuing institution', institution_record: 'Institution record', supplier: 'Supplier', procuring_body: 'Procuring body', evaluator: 'Evaluator',
+  issuing_institution: 'Issuing institution', institution_record: 'Institution record', evaluator: 'Evaluator',
   adopting_body: 'Adopting body', organisation: 'Organisation', system: 'System',
 };
 const PAGE_SIZE = 50;

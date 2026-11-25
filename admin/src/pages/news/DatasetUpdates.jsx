@@ -6,7 +6,7 @@ import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, fmtDat
 import { Pill } from './common.jsx';
 
 const STATE = { new: ['new', 'New'], offered: ['ok', 'Added to the stories'], dismissed: ['off', 'Set aside'], withdrawn: ['off', 'No longer public'] };
-const DATASET = { 'incident-map': 'Incident Map', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation', procurement: 'Procurement & Vendors',
+const DATASET = { 'incident-map': 'Incident Map', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation',
   'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy', 'governance-implementation': 'Governance Implementation' };
 
 export default function DatasetUpdates() {

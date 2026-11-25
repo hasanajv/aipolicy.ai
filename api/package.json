@@ -13,6 +13,7 @@
     "migrate": "tsx src/migrate.ts",
     "purge": "tsx src/jobs/retention.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:tests": "tsc -p tsconfig.test.json",
     "test": "vitest run",
     "sync-instrument": "node scripts/sync-instrument.mjs",
     "codebook": "node scripts/codebook.mjs",
@@ -64,7 +65,8 @@
     "coverage:compute": "tsx src/jobs/coverage.ts",
     "dedup:run": "tsx src/jobs/dedup.ts",
     "datasets:snapshot": "tsx src/jobs/dataset-snapshots.ts",
-    "relationships:run": "tsx src/jobs/relationships.ts"
+    "relationships:run": "tsx src/jobs/relationships.ts",
+    "observatories:publish-initial": "tsx src/jobs/initial-collections-cli.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
