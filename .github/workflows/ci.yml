@@ -33,6 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: api/package-lock.json }
       - run: npm ci
+      - run: npx playwright-core install --with-deps chromium   # the newsletter's PDF is printed with Chromium
       - run: npm run typecheck
       - run: npm run typecheck:tests
       - run: npm run check:boundaries
