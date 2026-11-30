@@ -1,42 +1,54 @@
 {
+  "_status": "Main menu, \"aipolicy\" menu and the footer's Initiative column: DRAFT (WP3.4, 30 Nov 2026; owner decision of 30 Nov 2026 on the five arms), listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval. The menu shows the five arms; the \"aipolicy\" menu holds About, Advisory and Contact (Advisory leaves the arms) and, from Phase 6, Pricing (shown only when content/arms/five-arms.json pricing.listed is true). Every other label is unchanged and approved.",
   "main": [
     {
-      "id": "home",
-      "label": "Home",
-      "href": "/"
+      "id": "databases",
+      "label": "Databases",
+      "href": "/databases/"
+    },
+    {
+      "id": "observatories",
+      "label": "Observatories",
+      "href": "/observatories/"
+    },
+    {
+      "id": "analysis",
+      "label": "Analysis",
+      "href": "/analysis/"
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "href": "/research/"
+    },
+    {
+      "id": "publications",
+      "label": "News & Publications",
+      "href": "/publications/"
     },
     {
       "id": "services",
       "label": "aipolicy",
       "href": "/services/"
-    },
-    {
-      "id": "about",
-      "label": "About",
-      "href": "/about/"
-    },
-    {
-      "id": "contact",
-      "label": "Contact",
-      "href": "/contact/"
     }
   ],
   "servicesMenu": [
     {
-      "nameRest": " Bias Registry",
-      "href": "/registry/"
+      "label": "About",
+      "href": "/about/"
     },
     {
-      "nameRest": " Research",
-      "href": "/research/"
-    },
-    {
-      "nameRest": " Intelligence Hub",
-      "href": "/intelligence-hub/"
-    },
-    {
-      "nameRest": " Advisory",
+      "label": "Advisory",
       "href": "/advisory/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/",
+      "when": "pricingListed"
     }
   ],
   "account": {
@@ -72,16 +84,24 @@
             "href": "/services/"
           },
           {
-            "label": "Bias Registry",
-            "href": "/registry/"
+            "label": "Databases",
+            "href": "/databases/"
+          },
+          {
+            "label": "Observatories",
+            "href": "/observatories/"
+          },
+          {
+            "label": "Analysis",
+            "href": "/analysis/"
           },
           {
             "label": "Research",
             "href": "/research/"
           },
           {
-            "label": "Intelligence Hub",
-            "href": "/intelligence-hub/"
+            "label": "News & Publications",
+            "href": "/publications/"
           },
           {
             "label": "Advisory",

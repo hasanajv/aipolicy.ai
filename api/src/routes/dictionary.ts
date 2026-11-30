@@ -37,11 +37,15 @@ export interface DictTable { name: string; label: string; downloads: string[]; f
 export interface Dictionary { dataset: string; api: string; tables: DictTable[] }
 
 /** The datasets with a dictionary: ds_datasets id → public API root. The Bias Registry: its published aggregate tables only. */
+/** Datasets on the scaffold that are not listed publicly yet, by design (owner's approval pending; docs/OBSERVATORIES.md §11). */
+export const UNLISTED_BY_DESIGN = ['ai-models', 'research-publications'];
 export const DICTIONARY_DATASETS: { dataset: string; api: string }[] = [
   { dataset: 'incident-map', api: '/v1/incidents' },
   { dataset: 'law-and-standards', api: '/v1/intel' },
   { dataset: 'algorithm-register', api: '/v1/algorithms' },
-  ...OBSERVATORY_DEFS.map((d) => ({ dataset: d.dataset, api: d.apiPath })),
+  // The two record datasets of the intelligence observatories (migration 290) get their dictionary when the owner lists
+  // them (a dictionary is served for listed datasets only): remove them from UNLISTED_BY_DESIGN in the same change.
+  ...OBSERVATORY_DEFS.filter((d) => !UNLISTED_BY_DESIGN.includes(d.dataset)).map((d) => ({ dataset: d.dataset, api: d.apiPath })),
   { dataset: 'governance-implementation', api: '/v1/governance-implementation' },
   { dataset: 'bias-registry', api: '/v1/registry' },
 ];

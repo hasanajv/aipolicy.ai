@@ -100,7 +100,7 @@ function Overview({ d, me }) {
         {s.links.methodology && <a class="btn btn--secondary btn--sm" href={s.links.methodology} target="_blank" rel="noopener noreferrer">Methodology (public page)</a>}
         {s.can.edit_texts && <a class="btn btn--secondary btn--sm" href={`#/db/${d.id}/settings`}>Edit the public texts</a>}
       </nav>}
-      {d.kind !== 'registry' && me.areas.includes('datasets') && <><h2 style="font-size:17px; margin:6px 0 0">Health of this database</h2><Health id={d.id} embedded /></>}
+      {!['registry', 'lens'].includes(d.kind) && me.areas.includes('datasets') && <><h2 style="font-size:17px; margin:6px 0 0">Health of this database</h2><Health id={d.id} embedded /></>}
     </div>
   );
 }

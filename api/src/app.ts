@@ -33,10 +33,12 @@ import { datasetRoutes } from './routes/datasets.js';
 import { sourceRoutes } from './routes/sources.js';
 import { coverageRoutes } from './routes/coverage.js';
 import { observatoryRoutes } from './routes/observatory.js';
+import { observatoriesRoutes } from './routes/observatories.js';
 import { governanceRoutes } from './routes/governance.js';
 import { intelligenceRoutes } from './routes/intelligence.js';
 import { recordRoutes } from './routes/records.js';
 import { graphRoutes } from './routes/graph.js';
+import { analysisRoutes } from './routes/analysis.js';
 import { appRoutes } from './routes/app.js';
 import { researchAssistantRoutes } from './routes/research-assistant.js';
 import { seoRoutes } from './routes/seo.js';
@@ -177,6 +179,8 @@ export function createApp(deps: Deps) {
   app.route('/v1/intelligence', intelligenceRoutes(deps));   // Phase 5 intelligence layer: profiles, comparisons, time series, confirmed links (draft wording)
   app.route('/v1/records', recordRoutes(deps));   // aipolicy 2.0 Knowledge Engine: common record fields and evidence classes (published records; draft wording)
   app.route('/v1/graph', graphRoutes(deps));       // aipolicy 2.0 Knowledge Engine: entities, records and their links with provenance (public, confirmed or stated only)
+  app.route('/v1/analysis', analysisRoutes(deps));   // aipolicy 2.0 Pillar 4: the Analysis engine (signals, indicators, benchmark dimensions, gap tables; published records, rules, no AI; draft wording)
+  app.route('/v1/observatories', observatoriesRoutes(deps));   // aipolicy 2.0 Pillar 2: the six intelligence observatories (views over published records; draft wording)
   app.route('/v1/research-assistant', researchAssistantRoutes(deps));   // "Ask aipolicy" (in build): guided research over published data; AI answering mode built, off
   app.route('/v1/app', appRoutes(deps));   // the downloadable aipolicy app: latest version and its download (counted, nothing personal)
   app.route('/v1/seo', seoRoutes(deps));   // SEO feed for the website build: indexing eligibility, public payloads only (docs/SEO-ARCHITECTURE.md §2.4)

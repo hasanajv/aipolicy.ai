@@ -68,6 +68,7 @@ import Health from './pages/core/Health.jsx';
 import Changes from './pages/core/Changes.jsx';
 import Quality from './pages/core/Quality.jsx';
 import KnowledgeEngine from './pages/core/KnowledgeEngine.jsx';
+import AnalysisEngine from './pages/core/AnalysisEngine.jsx';
 import Coverage from './pages/core/Coverage.jsx';
 import Duplicates from './pages/core/Duplicates.jsx';
 import Relationships, { RegisterSystems } from './pages/core/Relationships.jsx';
@@ -76,6 +77,7 @@ import Workspaces from './pages/core/Workspaces.jsx';
 import SourceHealth from './pages/core/SourceHealth.jsx';
 import SearchPage from './pages/core/Search.jsx';
 import ObservatoryArea from './pages/observatory/index.jsx';
+import IntelObservatory from './pages/observatory/Intel.jsx';
 import GovernanceArea from './pages/observatory/Governance.jsx';
 import { SECTIONS, NAV, SectionBar, sectionOf, sectionHref, sectionVisible } from './sections.jsx';
 import Readers from './pages/Readers.jsx';
@@ -350,7 +352,9 @@ function App() {
   else if (top === 'observatory') { const [, , slug, sub, item] = route.split('/'); page = can('observatories') ? <ObservatoryArea key={`${slug}/${sub}/${item}`} slug={slug} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'governance') { const [, , sub, item] = route.split('/'); page = can('observatories') || (me.capabilities ?? []).includes('observatories:approve_indicators') ? <GovernanceArea key={`${sub}/${item}`} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;
+  else if (top === 'intel-observatory') page = can('observatories') ? <IntelObservatory key={id} slug={id} /> : <NotAllowed />;   // aipolicy 2.0: one intelligence observatory's records (#/intel-observatory/<key>)
   else if (top === 'knowledge-engine') { const pair = id === 'cross' ? route.split('/')[3] ?? null : null; page = can('sources') ? <KnowledgeEngine key={pair ?? 'overview'} id={pair} /> : <NotAllowed />; }   // aipolicy 2.0 Knowledge Engine (#/knowledge-engine, #/knowledge-engine/cross/<pair>)
+  else if (top === 'analysis-engine') page = can('sources') ? <AnalysisEngine key={id ?? 'overview'} id={id ?? null} /> : <NotAllowed />;   // aipolicy 2.0 Analysis engine (#/analysis-engine, #/analysis-engine/<output>)
   else if (top === 'source-suggestions') page = !can('sources') ? <NotAllowed /> : id ? <SuggestionDetail key={id} id={decodeURIComponent(id)} /> : <Suggestions />;
   else if (top === 'coverage') page = can('coverage') ? <Coverage /> : <NotAllowed />;
   else if (top === 'workspaces' && id) { location.replace(`#/db/${id}`); page = null; }   // older links: the M6.3 overview is now each database's workspace

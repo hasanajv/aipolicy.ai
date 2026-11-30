@@ -154,6 +154,8 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/entities(\/|$)/, rw('sources')],
   [/^\/duplicates(\/|$)/, rw('sources')],                // M4.9 duplicate review: pairs limited to the person's datasets; deciding needs that dataset's edit right
   [/^\/relationships(\/|$)/, rw('sources')],            // M5.1 relationship review list: limited to records of the person's areas; deciding needs the edit right of both areas; batches low-risk only
+  [/^\/intel-observatories(\/|$)/, rw('observatories')],   // aipolicy 2.0 Pillar 2: the six intelligence observatories; risk-evidence decisions need observatories:edit
+  [/^\/analysis(\/|$)/, rw('sources')],                // aipolicy 2.0 Analysis engine: outputs and coverage; recompute and settings: administrators; switches and methodology approval: Super Administrator (checked in the route)
   [/^\/knowledge(\/|$)/, rw('sources')],               // aipolicy 2.0 Knowledge Engine: figures, cross-database duplicates (deciding needs the edit right of both databases), run now: administrators
   [/^\/register-systems(\/|$)/, rw('hub')],              // M2.8 canonical Register systems (admin only; recomputing now: administrators)
   [/^\/evidence(\/|$)/, rw('sources')],

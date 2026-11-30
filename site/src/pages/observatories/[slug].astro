@@ -1,0 +1,22 @@
+---
+// One of the six observatories (WP3.4 template; data from the observatories API, WP3.1). The page is built for every
+// observatory listed in content/arms/observatories.json; it reads its published records in the browser and shows the
+// empty state ("Collection starts with the first monthly update") until there are any. Kept noindex while it has no
+// published records to show (an empty page is not indexed; cf. the country-profile rule, WP-5): switch `noindex` off
+// per observatory once records are published and its wording is approved.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArmHero from '../../components/arms/ArmHero.astro';
+import { ObservatoryView } from '../../components/arms/Observatories.jsx';
+import O from '../../content/arms/observatories.json';
+import '../../styles/arms.css';
+export function getStaticPaths() {
+  return O.items.map((o) => ({ params: { slug: o.slug } }));
+}
+const o = O.items.find((x) => x.slug === Astro.params.slug)!;
+---
+<BaseLayout title={`${o.name} — ${O.pageTitleSuffix}`} description={`${o.name} (${O.badge.toLowerCase()}): ${o.short}`} active="observatories" noindex>
+  <div class="arm-wrap">
+    <ArmHero num={o.num} kicker={O.kicker} badge={O.badge} title={o.name} lede={o.short} crumb={{ label: O.back, href: '/observatories/' }} />
+    <ObservatoryView client:load slug={o.slug} />
+  </div>
+</BaseLayout>

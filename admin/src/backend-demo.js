@@ -20,6 +20,8 @@ import { changesDemo } from './demo-changes.js';
 import { duplicatesDemo } from './demo-duplicates.js';
 import { relationshipsDemo } from './demo-relationships.js';
 import { knowledgeDemo } from './demo-knowledge.js';
+import { analysisDemo } from './demo-analysis.js';
+import { intelObservatoriesDemo } from './demo-intel-observatories.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
 import { governanceDemo } from './demo-governance.js';
@@ -322,8 +324,12 @@ export async function request(method, path, body, { file = false, text = false, 
   if (dup) return dup;
   const rel = relationshipsDemo({ method, seg, q, body, me, can, ok, bad, log });   // relationships and canonical Register systems (sample data)
   if (rel) return rel;
+  const io = intelObservatoriesDemo({ method, seg, q, body, me, can, ok, bad, log });   // aipolicy 2.0: the six intelligence observatories (sample figures)
+  if (io) return io;
   const ke = knowledgeDemo({ method, seg, q, body, me, can, ok, bad, log });   // aipolicy 2.0 Knowledge Engine page (sample figures and pairs)
   if (ke) return ke;
+  const an = analysisDemo({ method, seg, q, body, me, can, ok, bad, log });   // aipolicy 2.0 Analysis engine page (sample figures only)
+  if (an) return an;
   const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
   if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });

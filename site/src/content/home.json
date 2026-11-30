@@ -1,4 +1,5 @@
 {
+  "_status": "Mostly APPROVED wording. DRAFT (WP3.4, 30 Nov 2026), listed in docs/WORDING-PACK-5-ARMS.md: page.hero.stats[1] (4 → 5 arms), page.arms.title, page.arms.flow and workCycle (the five arms). page.arms.servicesFlow keeps the approved four-arm sentence for the Services page until its own rewrite is approved.",
   "cases": [
     {
       "place": "United States · 2022–2023",
@@ -281,35 +282,43 @@
   "workCycle": [
     {
       "num": "1",
-      "name": "Bias Registry",
-      "desc": "Collects and analyses real-life reports of AI bias — anonymous by default, verified before publication.",
-      "href": "/registry/",
+      "name": "Databases",
+      "desc": "Ten open databases in two groups, AI Bias and the Intelligence Hub. Living databases, updated monthly.",
+      "href": "/databases/",
       "color": "#8E2E24",
-      "role": "Real-world cases"
+      "role": "Sourced records"
     },
     {
       "num": "2",
-      "name": "Research",
-      "desc": "Built to run experiments with respondents across the jurisdictions in scope, and to turn the evidence into studies with a stated method.",
-      "href": "/research/",
-      "color": "#7A5C3E",
-      "role": "Experiments"
+      "name": "Observatories",
+      "desc": "Six observatories, in build, on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "href": "/observatories/",
+      "color": "#2F5D62",
+      "role": "Six monitors"
     },
     {
       "num": "3",
-      "name": "Intelligence Hub",
-      "desc": "Tracks the latest AI regulation and policy measures — and the trends they form. Also holds a register of algorithms declared by public bodies.",
-      "href": "/intelligence-hub/",
-      "color": "#2F5D62",
-      "role": "Law & policy"
+      "name": "Analysis",
+      "desc": "Comparisons, trends, country profiles and governance indicators, counted from published records.",
+      "href": "/analysis/",
+      "color": "#7A5C3E",
+      "role": "Comparisons and trends"
     },
     {
       "num": "4",
-      "name": "Advisory",
-      "desc": "Applies what the other three arms publish — audits, conformity assessment and mandated research.",
-      "href": "/advisory/",
+      "name": "Research",
+      "desc": "Ask aipolicy (in build, for paying subscribers), the Research Lab and studies built for peer review.",
+      "href": "/research/",
+      "color": "#4A4F5C",
+      "role": "Ask aipolicy and studies"
+    },
+    {
+      "num": "5",
+      "name": "News & Publications",
+      "desc": "Daily AI policy news, aipolicy Monthly, and reports and briefs.",
+      "href": "/publications/",
       "color": "#B23B2E",
-      "role": "Applies all three"
+      "role": "News, Monthly, reports"
     }
   ],
   "sectorCaseCounts": [
@@ -345,8 +354,8 @@
           "label": "jurisdictions with published records"
         },
         {
-          "value": "4",
-          "countTo": 4,
+          "value": "5",
+          "countTo": 5,
           "label": "arms, one purpose"
         },
         {
@@ -366,13 +375,14 @@
     },
     "arms": {
       "eyebrow": "How aipolicy Works",
-      "title": "Four arms, one purpose: fair AI for all.",
+      "title": "Five arms, one purpose: fair AI for all.",
       "more": {
         "label": "See the full service portfolio →",
         "href": "/services/"
       },
-      "flow": "The Registry collects real-life reports of AI bias. Research is built to run experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form, and holds a register of algorithms declared by public bodies. Advisory draws on all three, which puts it in a unique position to advise.",
-      "open": "Open"
+      "flow": "The Databases hold sourced records on AI bias, AI law and public-sector AI. The Observatories, in build, follow six fields of AI as they develop. Analysis compares and charts what the records show. Research is built to answer questions from the evidence and to run studies with respondents. News & Publications brings daily news, aipolicy Monthly, and reports and briefs.",
+      "open": "Open",
+      "servicesFlow": "The Registry collects real-life reports of AI bias. Research is built to run experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form, and holds a register of algorithms declared by public bodies. Advisory draws on all three, which puts it in a unique position to advise."
     },
     "problem": {
       "eyebrow": "The Problem",

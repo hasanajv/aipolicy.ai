@@ -14,12 +14,15 @@ import { syncGraph, type Vocabulary } from '../modules/knowledge/graph.js';
 import { runCrossDuplicates } from '../modules/dedup/cross.js';
 import { HARM_TYPES } from '../incidents/constants.js';
 import { TECHNOLOGIES } from '../algorithms/constants.js';
+import { RISK_LABELS } from '../modules/observatories/taxonomy.js';
 
 /** The coding vocabularies that become entities, with each database's own labels. */
 export function knowledgeVocabularies(): Vocabulary[] {
   return [
     { key: 'im_cases.harm_types', type: 'RISK', labels: Object.fromEntries(Object.entries(HARM_TYPES).map(([k, v]) => [k, v.label])) },
     { key: 'algo_systems.technology', type: 'TECH', labels: { ...TECHNOLOGIES } },
+    // aipolicy 2.0 Phase 3: the risk categories of the AI Risk Intelligence Observatory (a model's stated risks, RISK_STATED)
+    { key: 'obsv.risk_category', type: 'RISK', labels: { ...RISK_LABELS } },
   ];
 }
 

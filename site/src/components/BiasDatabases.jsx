@@ -32,7 +32,7 @@ const B = DB.biasRegistry, S = DB.summaries;
 const fmt = (n) => Number(n).toLocaleString('en');
 
 /** GET /v1/registry/stats, once for the page: { state: loading | ok | offline | error, s }. */
-function useRegistryStats() {
+export function useRegistryStats() {
   const [r, set] = useState({ state: apiEnabled ? 'loading' : 'offline', s: null });
   useEffect(() => {
     if (!apiEnabled) return;
@@ -46,13 +46,14 @@ function useRegistryStats() {
   return r;
 }
 
-function BiasRegistryPanel({ st }) {
+/** Also on the Databases arm page (/databases/), where `href` points to the statistics on the AI Bias page. */
+export function BiasRegistryPanel({ st, href = '#what-reports-show' }) {
   const s = st.s, total = s?.live ? s.total : null;
   return (
     <article class="imp imp--bias" data-panel="bias-registry" aria-labelledby="bdb-bias-name">
       <div class="imp-main">
         <p class="imp-top"><span class="imp-tag" aria-hidden="true">{B.tag}</span><span class="imp-kicker">{B.kicker}</span></p>
-        <h2 class="imp-name" id="bdb-bias-name"><a class="imp-link" href="#what-reports-show" aria-describedby="bdb-bias-text">{B.name}</a></h2>
+        <h2 class="imp-name" id="bdb-bias-name"><a class="imp-link" href={href} aria-describedby="bdb-bias-text">{B.name}</a></h2>
         <p class="imp-text" id="bdb-bias-text">{B.text}</p>
         <p class="imp-foot">{B.foot}</p>
         <p class="bdb-report"><a class="bdb-report__btn" href={B.report.href} data-report>{B.report.label}</a></p>

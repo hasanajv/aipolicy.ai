@@ -1,0 +1,69 @@
+---
+// Arm 5: News & Publications (WP3.4; owner decision of 30 Nov 2026, owner: "arm 5 should be News & Publications").
+// Three sections: daily AI news (AI Policy News, /news/), aipolicy Monthly (latest edition, the archive at /newsletter/
+// and the free e-mail sign-up) and reports and briefs (Research library, Research reports). Addresses do not move.
+// Proposed address /publications/; /news-and-publications/ forwards here (seo-redirects.mjs SHORT_ADDRESSES).
+// Wording: content/arms/publications.json (DRAFT); approved labels reused from news/ui.json, weekly/ui.json and the
+// linked pages.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArmHero from '../components/arms/ArmHero.astro';
+import { LatestNews, LatestMonthly } from '../components/arms/Publications.jsx';
+import NewsSignup from '../components/news/NewsSignup.jsx';
+import P from '../content/arms/publications.json';
+import F from '../content/arms/five-arms.json';
+import NU from '../content/news/ui.json';
+import W from '../content/weekly/ui.json';
+import LIB from '../content/research/library-ui.json';
+import HUB from '../content/hub/ui.json';
+import '../styles/arms.css';
+import '../styles/news.css';
+const arm = F.arms[4];
+const reports = [
+  { title: LIB.library.title, text: LIB.library.lede, href: '/research/library/' },
+  { title: HUB.reports.title, text: HUB.reports.lede, href: '/intelligence-hub/reports/' },
+];
+---
+<BaseLayout title={P.pageTitle} description={P.description} active="publications">
+  <div class="arm-wrap">
+    <ArmHero num={arm.num} kicker={P.kicker} title={P.title} lede={P.lede} />
+
+    <section class="arm-section" aria-labelledby="pub-news" data-section="news">
+      <div class="arm-section__head"><h2 class="arm-h2" id="pub-news">{P.news.title}</h2><a class="arm-more" href="/news/">{P.news.open} <span aria-hidden="true">→</span></a></div>
+      <p class="arm-note">{NU.description}</p>
+      <div class="pub-grid">
+        <LatestNews client:visible />
+        <div class="pub-latest">
+          <p class="pub-latest__k">{NU.briefing}</p>
+          <p class="pub-muted">{NU.briefingIntro}</p>
+          <p class="pub-links"><a class="arm-more" href="/news/briefing/">{NU.briefingRead} <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="arm-section" aria-labelledby="pub-monthly" data-section="monthly" id="monthly">
+      <div class="arm-section__head"><h2 class="arm-h2" id="pub-monthly">{P.monthly.title}</h2><a class="arm-more" href="/newsletter/">{W.allEditions} <span aria-hidden="true">→</span></a></div>
+      <p class="arm-note">{W.archiveIntro}</p>
+      <div class="pub-grid">
+        <LatestMonthly client:visible />
+        <div>
+          <NewsSignup client:visible compact />
+          <p class="pub-muted" style="margin-top:8px">{P.monthly.free}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="arm-section" aria-labelledby="pub-reports" data-section="reports">
+      <h2 class="arm-h2" id="pub-reports" style="margin-bottom:18px">{P.reports.title}</h2>
+      <ul class="arm-cards">
+        {reports.map((r) => (
+          <li class="arm-card" style="--c:#B23B2E">
+            <h3 class="arm-card__name"><a href={r.href}>{r.title}</a></h3>
+            <p class="arm-card__text">{r.text}</p>
+            <p class="arm-card__foot"><span></span><span aria-hidden="true">→</span></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <div style="height:72px"></div>
+  </div>
+</BaseLayout>

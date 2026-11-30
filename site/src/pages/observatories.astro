@@ -1,0 +1,26 @@
+---
+// Arm 2: Observatories (WP3.4; owner decision of 30 Nov 2026). The six new observatories (Pillar 2), each a card with
+// the number of its published records, read from the observatories API (WP3.1), or the empty-state line until a person
+// has published one. "Observatory" is reserved for these six (owner, 30 Nov 2026). Ask aipolicy box below.
+// Wording: content/arms/observatories.json (DRAFT).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArmHero from '../components/arms/ArmHero.astro';
+import { ObservatoryCards } from '../components/arms/Observatories.jsx';
+import AskBox from '../components/arms/AskBox.jsx';
+import O from '../content/arms/observatories.json';
+import F from '../content/arms/five-arms.json';
+import { isApp } from '../lib/app-mode.js';
+import '../styles/arms.css';
+const arm = F.arms[1];
+---
+<BaseLayout title={O.pageTitle} description={O.description} active="observatories">
+  <div class="arm-wrap">
+    <ArmHero num={arm.num} kicker={O.kicker} badge={O.badge} title={O.title} lede={O.lede} />
+    <section class="arm-section" aria-labelledby="obs-list-h">
+      <h2 class="arm-h2" id="obs-list-h" style="margin-bottom:18px">{O.listTitle}</h2>
+      <ObservatoryCards client:load />
+    </section>
+    {!isApp && <AskBox client:visible arm="observatories" />}
+    <div style="height:72px"></div>
+  </div>
+</BaseLayout>

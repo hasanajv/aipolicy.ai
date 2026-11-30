@@ -1,5 +1,5 @@
 {
-  "_status": "APPROVED — owner approval pack of 24 November 2026, item A4.1 (\"All recommended\"; docs/architecture/DECISIONS.md, 24 November 2026): the corrections policy (docs/CORRECTIONS-POLICY-DRAFT.md, every Proposed choice) and this wording. Listed: /corrections/ is indexed, in the sitemap and linked from the footer; /corrections/record/ (address carries the record id) stays noindex like every record page; every listed record page and AIPolicy News article links the form and the record's correction history (components/CorrectionRoute.astro, labels history.requestLink and history.heading). The draft markers were removed (banner; \"Draft page:\" in metaDescription; \"· draft\" in the eyebrow); the texts are otherwise unchanged. The privacy sentence (privacyProposal) is on the privacy page, section 2. Changelog v1.14.1 and v1.14.5. Rules: CLAUDE.md (pre-launch tense; rule 7, corrections are public; no claim beyond what aipolicy does today).",
+  "_status": "DRAFT (WP3.4, 30 Nov 2026): the naming decision of 30 Nov 2026 (\"Observatory\" only for the six new observatories; the existing databases called \"…Observatory\" become \"… Database\" in public wording; addresses unchanged) changed 3 text(s) in this file: datasets.evaluations, datasets.accountability, datasets.governance-implementation. Listed old → new in docs/WORDING-PACK-5-ARMS.md; not published before the owner approves. Earlier status: APPROVED — owner approval pack of 24 November 2026, item A4.1 (\"All recommended\"; docs/architecture/DECISIONS.md, 24 November 2026): the corrections policy (docs/CORRECTIONS-POLICY-DRAFT.md, every Proposed choice) and this wording. Listed: /corrections/ is indexed, in the sitemap and linked from the footer; /corrections/record/ (address carries the record id) stays noindex like every record page; every listed record page and AIPolicy News article links the form and the record's correction history (components/CorrectionRoute.astro, labels history.requestLink and history.heading). The draft markers were removed (banner; \"Draft page:\" in metaDescription; \"· draft\" in the eyebrow); the texts are otherwise unchanged. The privacy sentence (privacyProposal) is on the privacy page, section 2. Changelog v1.14.1 and v1.14.5. Rules: CLAUDE.md (pre-launch tense; rule 7, corrections are public; no claim beyond what aipolicy does today).",
   "pageTitle": "Corrections and responses — aipolicy",
   "metaDescription": "Ask for a correction of a published record, or send the response of an organisation named in a record.",
   "eyebrow": "Corrections",
@@ -15,7 +15,10 @@
   },
   "form": {
     "kindLabel": "What would you like to do?",
-    "kinds": { "correction": "Ask for a correction", "organisation_response": "Send my organisation's response" },
+    "kinds": {
+      "correction": "Ask for a correction",
+      "organisation_response": "Send my organisation's response"
+    },
     "datasetLabel": "Database",
     "recordLabel": "Record id or address",
     "recordHint": "The id shown on the record page (for example IM-3FA9C2), or the article's address for AI Policy News.",
@@ -47,10 +50,10 @@
     "algorithm-register": "Global Algorithm Register",
     "enforcement": "Enforcement & Litigation Tracker",
     "impact-assessments": "AI Impact Assessment Registry",
-    "evaluations": "AI System Evaluation & Audit Observatory",
+    "evaluations": "AI System Evaluation & Audit Database",
     "standards-implementation": "Standards Implementation Tracker",
-    "accountability": "AI Accountability & Remedy Observatory",
-    "governance-implementation": "AI Governance Implementation Observatory",
+    "accountability": "AI Accountability & Remedy Database",
+    "governance-implementation": "AI Governance Implementation Database",
     "news": "AI Policy News"
   },
   "history": {
@@ -59,7 +62,11 @@
     "lede": "Corrections, clarifications and updates of this record, with their dates, as published by a person. A withdrawn entry stays listed with the reason.",
     "empty": "No correction has been published for this record.",
     "notFound": "This record is not public.",
-    "kinds": { "correction": "Correction", "clarification": "Clarification", "update": "Update" },
+    "kinds": {
+      "correction": "Correction",
+      "clarification": "Clarification",
+      "update": "Update"
+    },
     "partsChanged": "Parts changed",
     "withdrawn": "Withdrawn on {date}: {note}",
     "responsesHeading": "Responses of organisations named in this record",

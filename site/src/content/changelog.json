@@ -1,5 +1,24 @@
 {
+  "_status": "Entry v1.15.0 is DRAFT (WP3.4, 30 Nov 2026), awaiting the owner's approval; all other entries as published.",
   "entries": [
+    {
+      "_status": "DRAFT — not approved (WP3.4, 30 Nov 2026); listed in docs/WORDING-PACK-5-ARMS.md. Publish only with the five-arm structure, after the owner approves its wording; set the date then.",
+      "version": "v1.15.0",
+      "date": "2026-11-30",
+      "tag": "site · app",
+      "title": "Five arms: Databases, Observatories, Analysis, Research, News & Publications",
+      "desc": "Owner's decision of 30 November 2026: aipolicy is organised in five public arms, one for each part of the platform readers use. The menu now shows Databases, Observatories, Analysis, Research and News & Publications; About, Advisory and Contact are in the \"aipolicy\" menu. Advisory is no longer listed as an arm. Every existing page and record keeps its address.",
+      "bullets": [
+        "Databases (/databases/, new): the ten databases in two groups, AI Bias (AI Incident Map, AI System Evaluation & Audit Database, AI Accountability & Remedy Database, Bias Registry) and the Intelligence Hub (the same three groups of two as before), with the \"Report AI bias\" button at the top. The AI Bias page (/registry/) and the Intelligence Hub (/intelligence-hub/) are unchanged.",
+        "Observatories (/observatories/, new): six observatories in build — Frontier AI & Models, AI Safety & Alignment, AI Risk Intelligence, AI Geopolitics & Strategy, AI Socioeconomic Impact and AI Research Intelligence. They show only records a person has published; until the first monthly update they say that collection starts then.",
+        "Naming: \"Observatory\" is now used only for these six. Three existing databases are renamed: AI System Evaluation & Audit Observatory → AI System Evaluation & Audit Database; AI Accountability & Remedy Observatory → AI Accountability & Remedy Database; AI Governance Implementation Observatory → AI Governance Implementation Database. Their addresses do not change.",
+        "Analysis (/analysis/, new): the existing comparison, trend, map, calendar, country-profile, coverage and indicator pages in one place, and the planned analyses, listed without results.",
+        "Research (/research/): a question box for Ask aipolicy (in build; it will be available only to paying subscribers) at the top of the page; the same box on the Databases, Observatories and Analysis pages. Until Ask aipolicy opens it leads to the guided research page.",
+        "News & Publications (/publications/, new): daily AI news, aipolicy Monthly (latest edition, archive and free e-mail sign-up) and reports and briefs. /news-and-publications/ forwards to it.",
+        "Home: \"Four arms, one purpose\" → \"Five arms, one purpose\"; the arms section shows the five arms. \"Explore Bias Registry\" and the \"Report AI bias\" path are unchanged.",
+        "Footer: the Initiative column lists the five arms and Advisory. App: the tabs are Home, Databases, AI News, Research and More; Observatories, Analysis and Advisory are in More."
+      ]
+    },
     {
       "version": "v1.14.35",
       "date": "2026-11-25",

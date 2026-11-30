@@ -7,7 +7,7 @@ import { setup } from './helpers.js';
 import { hmac } from '../src/crypto.js';
 import { DOWNLOADS } from '../src/account/downloads.js';
 import { NOT_DESCRIBED, buildOpenApi, operations, toHonoPathPattern } from '../src/routes/openapi.js';
-import { DICTIONARY_DATASETS } from '../src/routes/dictionary.js';
+import { DICTIONARY_DATASETS, UNLISTED_BY_DESIGN } from '../src/routes/dictionary.js';
 import { OBSERVATORY_DEFS } from '../src/modules/datasets/index.js';
 import { exportRows, PUB } from '../src/modules/observatory/public.js';
 import { takeSnapshot } from '../src/modules/api/snapshots.js';
@@ -272,7 +272,9 @@ describe('data dictionaries and snapshots (M8.5)', () => {
     // Observatories: exactly the export's columns (as the structure: with nothing published the completeness rule keeps
     // every field in the dictionary, while a download leaves out the columns no published record has), with the
     // vocabularies of the definition.
-    for (const d of OBSERVATORY_DEFS) {
+    // (the two record datasets of the intelligence observatories are not listed yet, by design: they have no dictionary until then)
+    for (const d of OBSERVATORY_DEFS.filter((x) => !UNLISTED_BY_DESIGN.includes(x.dataset))) {
+      expect((await ctx.call('GET', `${d.apiPath}/dictionary.json`)).status, d.dataset).toBe(200);
       const j = await (await ctx.call('GET', `${d.apiPath}/dictionary.json`)).json() as any;
       const t = await exportRows(ctx.db, d, `${PUB} AND false`, [], () => null, null, 'structure');
       expect(j.tables[0].fields.map((f: any) => f.name)).toEqual(t.head);

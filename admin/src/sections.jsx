@@ -4,6 +4,7 @@
 //   AI BIAS            Bias Registry reports, AI Incident Map, Evaluations, Accountability
 //   INTELLIGENCE HUB   Law & Standards, Enforcement, Algorithm Register, Impact Assessments, Standards Implementation,
 //                      Governance Implementation
+//   OBSERVATORIES      the six intelligence observatories (views), AI Models, Research Publications (aipolicy 2.0)
 //   NEWS & NEWSLETTER  AI Policy News, aipolicy Monthly
 //   RESEARCH           Research Lab studies, Research drafts & library, Research Assistant
 //   ADVISORY           Engagements (and the independence register), Enquiries
@@ -90,6 +91,17 @@ export const SECTIONS = {
     about: 'Indicators of how jurisdictions put AI governance into practice. A researcher approves each indicator and its methodology; values are confirmed one by one. It is not a ranking and has no overall score.',
     prefixes: ['governance'],
   }),
+
+  // ------------------------------------------------------------------ Observatories (aipolicy 2.0 Pillar 2; docs/OBSERVATORIES.md)
+  ...Object.fromEntries([['obsvFrontier', 'frontier-ai-observatory', 'Frontier AI & model releases, capabilities and benchmarks as stated, developers, compute.'],
+    ['obsvSafety', 'ai-safety-observatory', 'Alignment and safety research, interpretability, evaluations, safety frameworks.'],
+    ['obsvRisk', 'ai-risk-observatory', 'AI risks and incidents; every record is a documented event, a potential risk or a speculative scenario — by written rules or your decision, never AI.'],
+    ['obsvGeo', 'ai-geopolitics-observatory', 'National AI strategies, international cooperation, export controls, compute and industrial policy.'],
+    ['obsvSocio', 'ai-socioeconomic-observatory', 'AI in employment, welfare, public administration and services; socioeconomic research.'],
+    ['obsvResearch', 'ai-research-observatory', 'Research publications with their bibliographic metadata, topics and institutions.']]
+    .map(([k, id, about]) => [k, db(id, { icon: 'globe', about: `${about} A view over the databases: its records are published by their own databases; new ones (AI models, publications) wait in AI Models and Research Publications. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] })])),
+  aiModels: obs('ai-models', 'AI Models', `AI models as their developers and other sources state them (capabilities and benchmark results only with their source; never ranked). ${OBS_ABOUT}`),
+  publications: obs('research-publications', 'Research Publications', `Research publications with their bibliographic metadata as published and a topic classification by written rules or a person. ${OBS_ABOUT}`),
 
   // ------------------------------------------------------------------ News & Newsletter
   news: {
@@ -190,9 +202,9 @@ export const SECTIONS = {
     label: 'Sources & data quality', icon: 'list', href: '#/workspaces',
     about: 'What the databases are built from and how healthy they are: all databases side by side, every source the platform reads, source health, the people, organisations and laws named across the databases, evidence, data quality, coverage per country, dataset snapshots and search synonyms.',
     tabs: [t('#/workspaces', 'All databases', 'datasets'), t('#/sources', 'All sources', 'sources'), t('#/source-health', 'Source health', 'sources'),
-      t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/knowledge-engine', 'Knowledge Engine', 'sources'), t('#/coverage', 'Coverage', 'coverage'),
+      t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/knowledge-engine', 'Knowledge Engine', 'sources'), t('#/analysis-engine', 'Analysis engine', 'sources'), t('#/coverage', 'Coverage', 'coverage'),
       t('#/datasets', 'Datasets and snapshots', 'datasets'), t('#/search-synonyms', 'Search synonyms', 'datasets'), t('#/observatory', 'All observatories', 'observatories')],
-    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'knowledge-engine', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
+    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'knowledge-engine', 'analysis-engine', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
   },
   health: {
     label: 'System health', icon: 'pulse', href: '#/system-health',
@@ -211,6 +223,7 @@ export const NAV = [
   { group: null, items: ['home', 'review', 'platform'] },
   { group: 'AI Bias', items: ['registry', 'incidents', 'evaluations', 'accountability'] },
   { group: 'Intelligence Hub', items: ['law', 'enforcement', 'register', 'impact', 'standards', 'governance'] },
+  { group: 'Observatories', items: ['obsvFrontier', 'obsvSafety', 'obsvRisk', 'obsvGeo', 'obsvSocio', 'obsvResearch', 'aiModels', 'publications'] },
   { group: 'News & Newsletter', items: ['news', 'newsletter'] },
   { group: 'Research', items: ['lab', 'library', 'assistant'] },
   { group: 'Advisory', items: ['advisory', 'enquiries'] },

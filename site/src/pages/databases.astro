@@ -1,0 +1,24 @@
+---
+// Arm 1: Databases (WP3.4; owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md). The ten databases in two
+// groups, AI Bias and Intelligence Hub, with the "Report AI bias" button at the top; the Ask aipolicy box below them.
+// App build: this page is the Databases tab and shows the databases only (owner: the database tabs show datasets only).
+// Wording: content/arms/five-arms.json (DRAFT); the panels keep their approved wording.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArmHero from '../components/arms/ArmHero.astro';
+import DatabasesArm from '../components/arms/DatabasesArm.jsx';
+import AskBox from '../components/arms/AskBox.jsx';
+import F from '../content/arms/five-arms.json';
+import DB from '../content/arms/databases.json';
+import { isApp } from '../lib/app-mode.js';
+import '../styles/arms.css';
+const D = F.databases, arm = F.arms[0];
+---
+<BaseLayout title={D.pageTitle} description={D.description} active="databases">
+  <div class="arm-wrap">
+    <ArmHero num={arm.num} kicker={D.kicker} title={isApp ? D.appTitle : D.title} lede={D.lede} app={isApp}
+      actions={[{ label: DB.biasRegistry.report.label, href: DB.biasRegistry.report.href, data: 'report' }]} />
+    <DatabasesArm client:load app={isApp} />
+    {!isApp && <AskBox client:visible arm="databases" />}
+    <div style="height:72px"></div>
+  </div>
+</BaseLayout>

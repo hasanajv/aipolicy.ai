@@ -52,6 +52,7 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "load-test": "node scripts/load-test.mjs",
     "sources:sync": "tsx src/jobs/sources-sync.ts",
+    "observatories:collect": "tsx src/jobs/observatories-collect.ts",
     "entities:sync": "tsx src/jobs/entities-sync.ts",
     "evidence:sync": "tsx src/jobs/evidence-sync.ts",
     "verification:sync": "tsx src/jobs/verification-sync.ts",
@@ -67,6 +68,7 @@
     "datasets:snapshot": "tsx src/jobs/dataset-snapshots.ts",
     "relationships:run": "tsx src/jobs/relationships.ts",
     "knowledge:sync": "tsx src/jobs/knowledge-sync.ts",
+    "analysis:refresh": "tsx src/jobs/analysis-refresh.ts",
     "observatories:publish-initial": "tsx src/jobs/initial-collections-cli.ts"
   },
   "dependencies": {

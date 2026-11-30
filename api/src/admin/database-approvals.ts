@@ -34,6 +34,8 @@ import { GATED_DATASETS } from '../modules/publishing/monthly-gate.js';
 import { decideItems, ApprovalError } from '../jobs/monthly-update-approve.js';
 import { rejectProposal } from '../intel/records.js';
 import { openRun, startRun, RUN_DATASETS } from '../jobs/monthly-update.js';
+import { intelObservatory } from '../modules/observatories/definitions.js';
+import { drawSql } from '../modules/observatories/draws.js';
 
 type Db = Deps['db'];
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
@@ -94,6 +96,16 @@ export function databaseApprovalsAdmin(deps: Deps) {
         push({ kind: h ? 'held' : run ? 'update' : 'review', id: r.id, title: `${r.name} — ${r.jurisdiction}, ${r.period}`, country: r.jurisdiction, state: 'proposed', created_at: iso(r.created_at), source: r.origin,
           run_id: run?.id ?? null, run_finished: run?.finished ?? null, hold_id: h?.id ?? null, reason: h ? `${h.check_name}: ${h.reason}` : null, link: `#/governance?observation=${r.id}`, edit_link: `#/governance?observation=${r.id}` });
       }
+    } else if (d.kind === 'lens') {
+      // An observatory publishes nothing itself: its new records wait in AI Models and Research Publications and are
+      // decided there (approve_in 'screen'); listed here when they fall within the observatory's draws.
+      const o = intelObservatory(d.id)!;
+      for (const dr of o.draws.filter((x) => x.dataset === 'ai-models' || x.dataset === 'research-publications')) {
+        for (const r of (await db.query<any>(`SELECT o.id, o.title, o.country, o.state, o.created_at, o.created_by FROM obs_records o JOIN (${drawSql(o.slug, dr.id)}) x ON x.subject_type = 'obs_records' AND x.record_id = o.id
+            WHERE o.state IN ('candidate','in_review') ORDER BY o.created_at DESC, o.id LIMIT ${LIMIT}`)).rows)
+          if (!items.some((i) => i.id === r.id)) push({ kind: 'review', id: r.id, title: r.title, country: r.country, state: r.state, created_at: iso(r.created_at), source: `${r.created_by} (${dr.dataset})`,
+            link: `#/observatory/${dr.dataset}/record/${r.id}`, edit_link: `#/observatory/${dr.dataset}/record/${r.id}`, approve_in: 'screen' });
+      }
     } else if (d.id === 'law-and-standards') {
       const rows = (await db.query<any>(`SELECT id::text AS id, title, country, action, status, created_at FROM intel_proposals WHERE status IN ('pending','needs_research') ORDER BY created_at DESC, id LIMIT ${LIMIT}`)).rows;
       for (const r of rows) {
@@ -120,7 +132,8 @@ export function databaseApprovalsAdmin(deps: Deps) {
       can: { decide: can(role, editCap), approve_updates: role === 'super_admin', held: can(role, 'observatories:edit') },
       explain: gated ? 'Items an update brought in wait for you (the owner). Approving publishes each item through the database’s own checklist, as your approval; rejecting needs a reason. Records held by the source check and records sent to review by hand are listed too.'
         : d.id === 'incident-map' ? 'New candidates from the feeds and cases in review. Open each one to decide: a case names real organisations, so it is published only by a person, case by case.'
-          : d.id === 'algorithm-register' ? 'The Register is updated by applying the refresh of the official registers, and its codes are checked one by one.' : 'What waits for a person in this database.' });
+          : d.id === 'algorithm-register' ? 'The Register is updated by applying the refresh of the official registers, and its codes are checked one by one.'
+            : d.kind === 'lens' ? 'New records of this observatory (AI models, research publications) waiting for a person. Open each one: it is decided in its own database (AI Models or Research Publications), where updates also wait for your approval.' : 'What waits for a person in this database.' });
   });
 
   const decideBody = z.object({ decision: z.enum(['approve', 'reject']), reason: z.string().trim().max(1000).optional(), note: z.string().trim().max(1000).optional(),
@@ -130,6 +143,7 @@ export function databaseApprovalsAdmin(deps: Deps) {
     if (!d) return c.json({ error: 'not_found' }, 404);
     const b = decideBody.safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid' }, 400);
+    if (d.kind === 'lens') return c.json({ error: 'decide_in_database', message: 'An observatory publishes nothing itself: decide each record in its own database (AI Models or Research Publications).' }, 400);
     const s = who(c);
     if (!can(s.role, `${d.area}:edit` as Capability)) return c.json({ error: 'not_allowed' }, 403);
     const reason = b.data.reason?.trim() || null;

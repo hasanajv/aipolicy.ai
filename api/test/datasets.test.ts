@@ -114,7 +114,7 @@ describe('GET /v1/datasets', () => {
     expect(by['algorithm-register'].update.policy).toBe(hub.living.text);   // migration 263
     const services = siteJson('services.json');
     expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
-    // migrations 110, 125, 130, 136 and 141: the six observatories carry their approved page texts verbatim
+    // migrations 110, 125, 130, 136 and 141 (renamed "… Database" by migration 293 where they were called "Observatory"): the five databases on the scaffold carry their approved page texts verbatim
     for (const id of ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability']) {
       const t = siteJson(`${id}.json`);
       expect(by[id].name).toBe(t.common.name);
@@ -182,8 +182,17 @@ describe('admin: dataset registry (read-only)', () => {
     const editor = await staffCaller(ctx, 'editor');
     const res = await editor('GET', '/datasets');
     expect(res.status).toBe(200);
-    const items = (await res.json() as any).items as any[];
-    expect(items).toHaveLength(13);
+    const body = await res.json() as any;
+    const items = body.items as any[];
+    // THE RULE (aipolicy 2.0, Phase 3): the dataset registry lists the databases and publications — the 13 of before plus
+    // the two record datasets of the observatories (ai-models, research-publications, migration 290; not listed publicly).
+    // The six intelligence observatories are views over the databases, not datasets: listed apart (`observatories`;
+    // GET /v1/observatories), never in `items`, and never in GET /v1/datasets while they are not public.
+    expect(items).toHaveLength(15);
+    expect(items.some((x) => x.kind === 'intelligence_observatory')).toBe(false);
+    expect(items.filter((x) => ['ai-models', 'research-publications'].includes(x.id)).map((x) => [x.id, x.status, x.public])).toEqual([['ai-models', 'in_development', false], ['research-publications', 'in_development', false]]);
+    expect(body.observatories.map((x: any) => x.id)).toEqual(['frontier-ai-observatory', 'ai-safety-observatory', 'ai-risk-observatory', 'ai-geopolitics-observatory', 'ai-socioeconomic-observatory', 'ai-research-observatory']);
+    expect(body.observatories.every((x: any) => x.public === false && x.status === 'in_development')).toBe(true);
     for (const id of PLANNED) {
       const d = items.find((x) => x.id === id);
       expect(d.status).toBe('planned');
@@ -230,9 +239,15 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     const nav = siteJson('navigation.json');
     // Alignment left the top menu (owner, 24 Nov 2026): it is a home-page section and a footer link
     expect(siteJson('home.json').page.alignment.more.href).toBe('/alignment/');
-    expect(nav.main.map((x: any) => x.id)).toEqual(['home', 'services', 'about', 'contact']);
+    // aipolicy 2.0 (owner, 30 Nov 2026): the menu shows the five arms (content/arms/five-arms.json) and the "aipolicy" menu;
+    // the "aipolicy" menu holds About · Advisory · Contact (Advisory left the arms), and Pricing only when it is listed
+    const arms = siteJson('arms/five-arms.json').arms as { id: string; href: string }[];
+    expect(arms.map((a) => a.id)).toEqual(['databases', 'observatories', 'analysis', 'research', 'publications']);
+    expect(nav.main.map((x: any) => x.id)).toEqual([...arms.map((a) => a.id), 'services']);
+    for (const a of arms) expect(nav.main.find((x: any) => x.id === a.id).href).toBe(a.href);
     expect(nav).not.toHaveProperty('exploreMenu');
-    expect(nav.servicesMenu.map((x: any) => x.href)).toEqual(['/registry/', '/research/', '/intelligence-hub/', '/advisory/']);
+    expect(nav.servicesMenu.filter((x: any) => !x.when).map((x: any) => [x.label, x.href])).toEqual([['About', '/about/'], ['Advisory', '/advisory/'], ['Contact', '/contact/']]);
+    expect(nav.servicesMenu.filter((x: any) => x.when).map((x: any) => [x.href, x.when])).toEqual([['/pricing/', 'pricingListed']]);
     const header = fs.readFileSync(new URL('../../site/src/components/Header.astro', import.meta.url), 'utf8');
     expect(header).not.toMatch(/exploreMenu|explore-menu/);
     const app = siteJson('app.json');

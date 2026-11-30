@@ -42,6 +42,8 @@ import { entitiesAdmin, evidenceAdmin } from './entities.js';
 import { dedupAdmin } from './dedup.js';
 import { relationshipsAdmin, registerSystemsAdmin } from './relationships.js';
 import { knowledgeAdmin } from './knowledge.js';
+import { analysisAdmin } from './analysis.js';
+import { intelObservatoriesAdmin } from './intel-observatories.js';
 import { recordInfoAdmin, qualityAdmin } from './records.js';
 import { reviewAdmin } from './review.js';
 import { actionQueue, healthAdmin } from './control.js';
@@ -233,6 +235,9 @@ export function adminApi(deps: Deps) {
   app.use('/observatories', requireArea('observatories'));
   app.use('/observatories/*', requireArea('observatories'));
   app.route('/observatories', observatoryAdmin(deps));   // M3.0 observatory workspaces (Enforcement & Litigation, …)
+  app.use('/intel-observatories', requireArea('observatories'));
+  app.use('/intel-observatories/*', requireArea('observatories'));
+  app.route('/intel-observatories', intelObservatoriesAdmin(deps));   // aipolicy 2.0 Pillar 2: the six intelligence observatories (views; risk-evidence decisions)
   app.route('/governance', governanceAdmin(deps));
   app.use('/held', requireArea('observatories'));
   app.use('/held/*', requireArea('observatories'));
@@ -271,6 +276,10 @@ export function adminApi(deps: Deps) {
   app.use('/knowledge', requireArea('sources'));
   app.use('/knowledge/*', requireArea('sources'));
   app.route('/knowledge', knowledgeAdmin(deps));
+  // aipolicy 2.0 Analysis engine (Phase 3, WP3.3): outputs, input hashes, coverage, switches, methodology approvals
+  app.use('/analysis', requireArea('sources'));
+  app.use('/analysis/*', requireArea('sources'));
+  app.route('/analysis', analysisAdmin(deps));
   app.use('/register-systems', requireArea('hub'));
   app.use('/register-systems/*', requireArea('hub'));
   app.route('/register-systems', registerSystemsAdmin(deps));

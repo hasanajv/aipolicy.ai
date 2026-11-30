@@ -170,13 +170,18 @@ CODE_SOURCES.push(
     access_note: 'not collected automatically: robots.txt answered HTTP 403 to an automated request on 18 Nov 2026 (the feed itself answered 200); the platform treats a refused robots.txt as "everything disallowed". A person may read GAO audits of agency AI use.',
     enabled: false, country: 'US', languages: ['en'] },
   { ...EV, id: 'int-arxiv-api', name: 'arXiv API (research papers: descriptive metadata)', category: 'research', official: false, tier: 4, basis: 'code:research',
-    website: 'https://arxiv.org', api_url: 'https://export.arxiv.org/api/query', connector: 'api_xml', collection: 'manual', access: 'public', licence: 'CC0-1.0',
+    datasets: ['evaluations', 'research-publications', 'ai-research-observatory'],
+    website: 'https://arxiv.org', api_url: 'https://export.arxiv.org/api/query', connector: 'api_xml', collection: 'none', access: 'not_collected_robots', licence: 'CC0-1.0',
     terms_note: '"You are free to use descriptive metadata about arXiv e-prints under the terms of the Creative Commons Universal (CC0 1.0) Public Domain Declaration" (API terms of use, 18 Nov 2026); papers keep their own licences; one request every three seconds.',
-    access_note: 'Discovery only: a person may cite a research evaluation found here. Not collected (official publishers first).', enabled: false, country: 'INT', languages: ['en'] },
-  { ...EV, id: 'int-openalex-api', name: 'OpenAlex API (research works)', category: 'research', official: false, tier: 4, basis: 'code:research',
-    website: 'https://openalex.org', api_url: 'https://api.openalex.org/works', connector: 'api_json', collection: 'none', access: 'free_registration', licence: 'CC0-1.0',
-    access_note: 'needs a free API key — the owner creates it (an unauthenticated request was refused on 18 Nov 2026: "This request has no API key"). Not collected until a key is configured.',
+    access_note: 'not collected automatically: robots.txt of export.arxiv.org says "Disallow: /" for every agent and arxiv.org disallows /api (checked 30 Nov 2026); the platform honours robots.txt. arXiv papers are collected through the arXiv listing feeds (int-arxiv-rss) and OpenAlex instead; a person may still cite a paper found here.',
     enabled: false, country: 'INT', languages: ['en'] },
+  { ...EV, id: 'int-openalex-api', name: 'OpenAlex API (research works: bibliographic metadata)', category: 'research', official: false, tier: 4, basis: 'code:research',
+    datasets: ['evaluations', 'research-publications', 'ai-research-observatory', 'ai-safety-observatory', 'ai-risk-observatory', 'ai-geopolitics-observatory', 'ai-socioeconomic-observatory', 'frontier-ai-observatory'],
+    website: 'https://openalex.org', api_url: 'https://api.openalex.org/works', connector: 'api_json', collection: 'automatic', access: 'public', licence: 'CC0-1.0',
+    terms_note: 'OpenAlex data is CC0. On 30 Nov 2026 the API answered without a key (HTTP 200) and robots.txt allows every path; each request is counted against a free daily allowance (response header x-ratelimit-cost-usd 0.001, no payment and no prepaid balance). The collector caps its requests per monthly cycle (modules/datasets/research-publications/sources.ts). Abstracts are kept only where the work\'s own licence is CC BY, CC BY-SA, CC0 or public domain.',
+    access_note: 'Collected once a month inside the monthly update (mode B) by the Research Publications collector: written topic queries per observatory, works published since the last collection, newest first. A free key (owner) would only raise the allowance.',
+    enabled: true, country: 'INT', languages: ['en'], frequency_hours: 24 * 30,
+    config: { per_page: 25, max_requests: 12 } },
   { id: 'int-commercial-ai-evaluation-services', name: 'Commercial AI evaluation, benchmark and audit services (subscription leaderboards and audit databases)', category: 'company', official: false, tier: 4, basis: 'code:company',
     website: null, datasets: ['evaluations'], connector: 'manual', collection: 'none', access: 'not_collected_paid',
     access_note: 'not collected: paid access. Subscription evaluation and audit databases are never bought or used; only free public publications are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
@@ -291,6 +296,101 @@ CODE_SOURCES.push(
   { ...ACC, id: 'int-coe-treaty-office', official: false, name: 'Council of Europe Treaty Office: Framework Convention on Artificial Intelligence (CETS No. 225)', category: 'igo', tier: 2, basis: 'code:igo',
     website: 'https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=225', connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
     access_note: 'not collected automatically: the treaty page and the text answered HTTP 403 to automated requests (23 Nov 2026). A person may read the convention (remedies, procedural safeguards).', enabled: false, country: 'INT', languages: ['en', 'fr'] },
+);
+
+// ------------------------------------------------------------------ The six intelligence observatories (aipolicy 2.0, WP3.2)
+// Free official and primary sources per observatory (docs/OBSERVATORIES.md §6). Each row lists the observatory datasets it
+// feeds (the lens ids, so each observatory's Sources tab shows it) and the record dataset it fills (ai-models,
+// research-publications). Collected sources are read ONLY inside the monthly cycle (mode B): their collectors are
+// registered job types (modules/datasets/ai-models/collect.ts, research-publications/collect.ts) that the monthly update
+// queues (jobs/observatories-collect.ts scheduleObservatoryCollection; wiring into the cycle: Phase 4, docs/OBSERVATORIES.md
+// §7). Everything else is read by a person. Never paid sources: paid ones are listed as "not collected: paid access".
+// Addresses and robots.txt checked with one request each on 30 Nov 2026 through the session proxy. Sources ALREADY in the
+// registry (the AI Office, the Japan AI Safety Institute, the OECD AI Incidents Monitor, research institutes, the developers'
+// newsrooms …) are not defined again: modules/observatories/sources.ts links them to the observatories.
+const OBSV = { ref: 'modules/observatories/sources.ts' };
+const LENS = { frontier: 'frontier-ai-observatory', safety: 'ai-safety-observatory', risk: 'ai-risk-observatory', geo: 'ai-geopolitics-observatory', socio: 'ai-socioeconomic-observatory', research: 'ai-research-observatory' } as const;
+CODE_SOURCES.push(
+  // collected (monthly): research
+  { ...OBSV, id: 'int-arxiv-rss', name: 'arXiv listing feeds (RSS) of new submissions: cs.AI, cs.CL, cs.LG, cs.CY', category: 'research', official: false, tier: 4, basis: 'code:research',
+    website: 'https://info.arxiv.org/help/rss.html', feed_url: 'https://rss.arxiv.org/rss/cs.AI', datasets: ['research-publications', LENS.research, LENS.safety, LENS.risk, LENS.frontier],
+    connector: 'rss', collection: 'automatic', access: 'public', licence: 'CC0-1.0',
+    terms_note: 'Descriptive metadata of arXiv e-prints (titles, authors, abstracts) is CC0 under the arXiv API terms of use (read 18 Nov 2026); each paper keeps its own licence (the feed\'s dc:rights). rss.arxiv.org has no robots.txt (HTTP 404, 30 Nov 2026): allowed.',
+    access_note: 'Collected once a month inside the monthly update: the day\'s announcements of four categories, filtered by the observatories\' written keyword rules; replacements of earlier versions are skipped. The arXiv API itself is not collected (robots.txt).',
+    enabled: true, country: 'INT', languages: ['en'], frequency_hours: 24 * 30,
+    config: { categories: ['cs.AI', 'cs.CL', 'cs.LG', 'cs.CY'], max_items: 1500 } },
+  // collected (monthly): AI models
+  { ...OBSV, id: 'int-huggingface-hub-models', name: 'Hugging Face Hub API: models of the official organisations of AI developers', category: 'other', official: false, tier: 4, basis: 'code:other',
+    website: 'https://huggingface.co', api_url: 'https://huggingface.co/api/models', datasets: ['ai-models', LENS.frontier],
+    connector: 'api_json', collection: 'automatic', access: 'public', licence: null,
+    terms_note: 'Public API, no key (HTTP 200, 30 Nov 2026); robots.txt "Allow: /"; rate limit 500 requests per 5 minutes. Only repository metadata is read (name, dates, task, licence tag); model cards keep their own licences and no text is copied.',
+    access_note: 'Collected once a month inside the monthly update: the newest models of a written list of developers\' OFFICIAL organisation accounts (modules/datasets/ai-models/sources.ts); quantised copies and adapters are skipped by written rules. A repository is the developer\'s own publication of open weights; a person checks each candidate against the model card.',
+    enabled: true, country: 'INT', languages: ['en'], frequency_hours: 24 * 30, config: { per_org: 5 } },
+  // registered, read by a person: safety and alignment
+  { ...OBSV, id: 'ca-caisi', name: 'Canadian AI Safety Institute (ISED)', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute', datasets: [LENS.safety], connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person; the page answered 200 on 30 Nov 2026 and robots.txt sets only crawl delays.', enabled: false, country: 'CA', languages: ['en', 'fr'] },
+  { ...OBSV, id: 'int-ai-safety-report', name: 'International AI Safety Report (the independent report commissioned after the Bletchley summit)', category: 'research', official: false, tier: 3, basis: 'code:research',
+    website: 'https://internationalaisafetyreport.org/', datasets: [LENS.safety, LENS.risk], connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'robots.txt allows general agents (30 Nov 2026). No licence statement read yet: linked and cited only.', access_note: 'Read by a person: the report and its interim updates (a research synthesis, not an official decision).',
+    enabled: false, country: 'INT', languages: ['en'] },
+  // risk
+  { ...OBSV, id: 'int-mitre-atlas', name: 'MITRE ATLAS: adversarial threat landscape for AI systems (case studies and techniques)', category: 'other', official: false, tier: 4, basis: 'code:other',
+    website: 'https://atlas.mitre.org/', datasets: [LENS.risk], connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'Page answered 200 and no robots.txt (404) on 30 Nov 2026. Licence of the site text not read yet: linked and cited only.',
+    access_note: 'Read by a person: a taxonomy of attacks on AI systems (cybersecurity risks); case studies are leads to their own sources.', enabled: false, country: 'US', languages: ['en'] },
+  { ...OBSV, id: 'us-cisa-ai', name: 'US Cybersecurity and Infrastructure Security Agency (CISA): artificial intelligence', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://www.cisa.gov/ai', datasets: [LENS.risk], connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
+    access_note: 'not collected automatically: robots.txt answered HTTP 403 to an automated request on 30 Nov 2026 (treated as "everything disallowed"). A person may read CISA guidance on AI and critical infrastructure.', enabled: false, country: 'US', languages: ['en'] },
+  { ...OBSV, id: 'eu-enisa', name: 'ENISA (EU Agency for Cybersecurity): publications on AI', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://www.enisa.europa.eu/publications', datasets: [LENS.risk], connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person; the earlier topic address answered 404 on 30 Nov 2026 (robots.txt allows the site).', enabled: false, country: 'EU', languages: ['en'] },
+  // geopolitics and strategy
+  { ...OBSV, id: 'us-federal-register-bis', name: 'US Federal Register API: rules of the Bureau of Industry and Security (export controls on advanced computing and AI)', category: 'gazette', official: true, tier: 1, basis: 'code:gazette',
+    website: 'https://www.federalregister.gov/agencies/industry-and-security-bureau', api_url: 'https://www.federalregister.gov/api/v1/documents.json', datasets: [LENS.geo], connector: 'api_json', collection: 'none', access: 'not_collected_robots', licence: 'US government work, public domain (17 U.S.C. 105)',
+    access_note: 'not collected automatically: robots.txt of www.federalregister.gov answered HTTP 403 to an automated request on 30 Nov 2026 (treated as "everything disallowed"). A person may read the rules; Law & Standards records cite them.', enabled: false, country: 'US', languages: ['en'] },
+  { ...OBSV, id: 'us-bis', name: 'US Bureau of Industry and Security: press releases and rules', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://www.bis.gov/', datasets: [LENS.geo], connector: 'manual', collection: 'manual', access: 'public', licence: 'US government work, public domain (17 U.S.C. 105)',
+    access_note: 'Read by a person; robots.txt allows the site (30 Nov 2026); the earlier news address answered 404, the listing address is to be set and tested before any automatic collection.', enabled: false, country: 'US', languages: ['en'] },
+  { ...OBSV, id: 'eu-chips-act', name: 'European Commission: European Chips Act', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://digital-strategy.ec.europa.eu/en/policies/european-chips-act', datasets: [LENS.geo], connector: 'manual', collection: 'manual', access: 'public', licence: 'CC-BY-4.0',
+    terms_note: 'Commission legal notice: EU-owned content under CC BY 4.0. Page answered 200 on 30 Nov 2026.', access_note: 'Read by a person: semiconductor and compute policy of the EU.', enabled: false, country: 'EU', languages: ['en'] },
+  { ...OBSV, id: 'un-ai-governance', name: 'United Nations: Global Digital Compact and the AI governance dialogue', category: 'igo', official: false, tier: 2, basis: 'code:igo',
+    website: 'https://www.un.org/global-digital-compact/en', datasets: [LENS.geo], connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
+    access_note: 'not collected automatically: the page answered HTTP 403 to an automated request on 30 Nov 2026. A person may read the UN texts on international AI governance.', enabled: false, country: 'INT', languages: ['en'] },
+  // socioeconomic impact
+  { ...OBSV, id: 'eu-eurostat-isoc-eb-ai', name: 'Eurostat: use of artificial intelligence in enterprises (dataset isoc_eb_ai, JSON-stat API)', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table', api_url: 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai', datasets: [LENS.socio], connector: 'manual', collection: 'manual', access: 'public', licence: 'CC-BY-4.0',
+    terms_note: 'Eurostat data are reusable under CC BY 4.0 (Commission reuse policy). The API answered 200 without a key on 30 Nov 2026.',
+    access_note: 'Read by a person until an indicator is approved by a researcher (Governance Implementation pattern: an official statistic becomes a value only with its methodology approved). Not a ranking.', enabled: false, country: 'EU', languages: ['en'] },
+  { ...OBSV, id: 'int-ilo-ai-work', name: 'International Labour Organization: research on AI and the world of work', category: 'igo', official: false, tier: 2, basis: 'code:igo',
+    website: 'https://www.ilo.org/artificial-intelligence', datasets: [LENS.socio], connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (the address redirects, HTTP 301, 30 Nov 2026; robots.txt allows the site): working papers and reports on AI and employment.', enabled: false, country: 'INT', languages: ['en'] },
+  // research
+  { ...OBSV, id: 'int-crossref-api', name: 'Crossref REST API (DOI metadata)', category: 'research', official: false, tier: 4, basis: 'code:research',
+    website: 'https://www.crossref.org/documentation/retrieve-metadata/rest-api/', api_url: 'https://api.crossref.org/works', datasets: ['research-publications', LENS.research], connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'Free, no key; no robots.txt (404) on 30 Nov 2026. The API answered 429 (rate limited) to one request: to be used gently, for DOI checks only.',
+    access_note: 'Read by a person (and planned as a DOI check of publication candidates): the DOI\'s registered metadata confirms a publication\'s venue and date.', enabled: false, country: 'INT', languages: ['en'] },
+  { ...OBSV, id: 'int-dblp', name: 'dblp computer science bibliography (search API)', category: 'research', official: false, tier: 4, basis: 'code:research',
+    website: 'https://dblp.org/', api_url: 'https://dblp.org/search/publ/api', datasets: ['research-publications', LENS.research], connector: 'manual', collection: 'manual', access: 'public', licence: 'CC0-1.0',
+    terms_note: 'dblp data is released under CC0 (dblp.org). The search API answered HTTP 500 to one request on 30 Nov 2026.', access_note: 'Read by a person: conference papers (venue and year) in computer science.',
+    enabled: false, country: 'DE', languages: ['en'] },
+  { ...OBSV, id: 'int-epoch-ai-data', name: 'Epoch AI: data on notable AI models (compilation)', category: 'research', official: false, tier: 3, basis: 'code:research',
+    website: 'https://epoch.ai/data', datasets: ['ai-models', LENS.frontier], connector: 'manual', collection: 'none', access: 'not_collected_scope', licence: null,
+    access_note: 'Listed for reference only: a third-party compilation. An AI model record cites the developer\'s own model card or announcement, so the compilation is a lead for a person, never a source of a record.', enabled: false, country: 'US', languages: ['en'] },
+  { ...OBSV, id: 'int-semantic-scholar-api', name: 'Semantic Scholar Academic Graph API', category: 'research', official: false, tier: 4, basis: 'code:research',
+    website: 'https://www.semanticscholar.org/product/api', api_url: 'https://api.semanticscholar.org/graph/v1/paper/search', datasets: ['research-publications', LENS.research], connector: 'manual', collection: 'none', access: 'not_collected_terms', licence: null,
+    access_note: 'not collected: use is under the API licence agreement, which has not been accepted by the owner; the API answered 429 to one unauthenticated request on 30 Nov 2026. OpenAlex (CC0) is used instead.', enabled: false, country: 'US', languages: ['en'] },
+  { ...OBSV, id: 'int-ssrn', name: 'SSRN working papers', category: 'research', official: false, tier: 4, basis: 'code:research',
+    website: 'https://www.ssrn.com/', datasets: [LENS.research, LENS.socio], connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
+    access_note: 'not collected automatically: the site answered HTTP 403 to an automated request on 30 Nov 2026. A person may cite a working paper found there; OpenAlex indexes many of them.', enabled: false, country: 'INT', languages: ['en'] },
+  // paid: never collected
+  { ...OBSV, id: 'int-commercial-model-intelligence', name: 'Commercial AI model intelligence and benchmark databases (subscription)', category: 'company', official: false, tier: 4, basis: 'code:company',
+    website: null, datasets: ['ai-models', LENS.frontier], connector: 'manual', collection: 'none', access: 'not_collected_paid',
+    access_note: 'not collected: paid access. Subscription model trackers and paid benchmark leaderboards are never bought or used; AI model records cite the developers\' own free publications.', enabled: false, country: 'INT' },
+  { ...OBSV, id: 'int-commercial-citation-indexes', name: 'Commercial citation indexes (subscription bibliographic databases)', category: 'company', official: false, tier: 4, basis: 'code:company',
+    website: null, datasets: ['research-publications', LENS.research], connector: 'manual', collection: 'none', access: 'not_collected_paid',
+    access_note: 'not collected: paid access. Subscription citation databases are never bought or used; OpenAlex (CC0) and arXiv (CC0 metadata) are used instead.', enabled: false, country: 'INT' },
 );
 
 // ------------------------------------------------------------------ when the licences above were checked

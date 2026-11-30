@@ -20,7 +20,9 @@ import crypto from 'node:crypto';
 import type { Db } from '../../db.js';
 import { newEntityId, type EntityType } from '../entities/vocab.js';
 
-export const GRAPH_RULES_VERSION = 1;
+// 2: aipolicy 2.0 Phase 3 (migration 290) — DEVELOPED_BY (AI model → developer), AFFILIATION (publication → institution by ROR
+//    identifier), RISK_STATED (AI model → risk its source states). docs/OBSERVATORIES.md §8.
+export const GRAPH_RULES_VERSION = 2;
 
 /** A coding vocabulary turned into entities (risks, technologies): its key (table.column), entity type and labels. */
 export interface Vocabulary { key: string; type: EntityType; labels: Record<string, string> }
@@ -40,9 +42,11 @@ export const MENTION_RULES: { subject: string; field: string; relation: string; 
   { subject: 'evo_evaluations', field: 'deployer_entity_id', relation: 'USES', from_entity: true },
   { subject: 'ia_assessments', field: 'authority_entity_id', relation: 'PUBLISHED', from_entity: true },
   { subject: 'std_adoptions', field: 'organisation_entity_id', relation: 'IMPLEMENTS', from_entity: true },
+  // aipolicy 2.0 Phase 3 (migration 290): an AI model's developer, as its record names it
+  { subject: 'aim_models', field: 'developer_entity_id', relation: 'DEVELOPED_BY', from_entity: false },
 ];
 /** Observatory record tables whose mentions belong to an obs_records record of the same id. */
-const OBS_TABLES = ['acc_mechanisms', 'enf_actions', 'evo_evaluations', 'ia_assessments', 'std_adoptions'];
+const OBS_TABLES = ['acc_mechanisms', 'enf_actions', 'evo_evaluations', 'ia_assessments', 'std_adoptions', 'aim_models', 'rp_publications'];
 
 /** Entity-id columns of the dataset tables that the mentions do not cover. */
 export const FIELD_RULES: { table: string; column: string; relation: string; from_entity: boolean; array?: boolean; record: 'obs_records' | 'im_cases' }[] = [
@@ -58,6 +62,9 @@ export const FIELD_RULES: { table: string; column: string; relation: string; fro
   { table: 'std_adoptions', column: 'adopting_body_entity_id', relation: 'IMPLEMENTS', from_entity: true, record: 'obs_records' },
   { table: 'std_adoptions', column: 'system_entity_id', relation: 'APPLIES_TO', from_entity: false, record: 'obs_records' },
   { table: 'im_cases', column: 'authority_entity_id', relation: 'INVESTIGATES', from_entity: true, record: 'im_cases' },
+  // aipolicy 2.0 Phase 3 (migration 290): the institutions a publication gives as its authors' affiliations (matched by
+  // their ROR identifier only, never by name)
+  { table: 'rp_publications', column: 'institution_entity_ids', relation: 'AFFILIATION', from_entity: false, array: true, record: 'obs_records' },
 ];
 
 /** The observatory origins whose origin_ref names the record a record was compiled from. */
@@ -121,6 +128,10 @@ function statedSql(): string {
   parts.push(`SELECT 'harm_type', 'DOCUMENTS_HARM', 'im_cases', x.id, 'ent_entities', e.id, 'im_cases', x.id, 'im_cases.harm_types', h, 'vocabulary_code', r.source_url
     FROM im_cases x CROSS JOIN LATERAL unnest(x.harm_types) h JOIN ent_entities e ON e.dataset_ref = 'vocab:im_cases.harm_types:' || h AND e.status NOT IN ('merged', 'rejected')
     JOIN rec r ON r.subject_type = 'im_cases' AND r.record_id = x.id`);
+  // 8. a risk an AI model's source states (aim_models.risks_stated, only with its source: constraint aim_stated_with_source)
+  parts.push(`SELECT 'stated_risk', 'RISK_STATED', 'obs_records', x.id, 'ent_entities', e.id, 'obs_records', x.id, 'aim_models.risks_stated', rk || ' (' || x.risks_source_url || ')', 'vocabulary_code', r.source_url
+    FROM aim_models x CROSS JOIN LATERAL unnest(x.risks_stated) rk JOIN ent_entities e ON e.dataset_ref = 'vocab:obsv.risk_category:' || rk AND e.status NOT IN ('merged', 'rejected')
+    JOIN rec r ON r.subject_type = 'obs_records' AND r.record_id = x.id WHERE x.risks_source_url IS NOT NULL`);
   parts.push(`SELECT 'technology', 'USES_TECHNOLOGY', 'algo_systems', x.id, 'ent_entities', e.id, 'algo_systems', x.id, 'algo_systems.technology', x.technology || ' (' || x.technology_basis || ')', 'vocabulary_code', r.source_url
     FROM algo_systems x JOIN ent_entities e ON e.dataset_ref = 'vocab:algo_systems.technology:' || x.technology AND e.status NOT IN ('merged', 'rejected')
     JOIN rec r ON r.subject_type = 'algo_systems' AND r.record_id = x.id

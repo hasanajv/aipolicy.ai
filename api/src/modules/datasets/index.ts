@@ -10,5 +10,10 @@ import './evaluations/collect.js';
 import { STANDARDS_IMPLEMENTATION } from './standards-implementation/definition.js';
 import './standards-implementation/collect.js';
 import { ACCOUNTABILITY } from './accountability/definition.js';
+// aipolicy 2.0 Phase 3: the two record types of the intelligence observatories (docs/OBSERVATORIES.md)
+import { AI_MODELS } from './ai-models/definition.js';
+import './ai-models/collect.js';
+import { RESEARCH_PUBLICATIONS } from './research-publications/definition.js';
+import './research-publications/collect.js';
 
-export const OBSERVATORY_DEFS = [ENFORCEMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY];
+export const OBSERVATORY_DEFS = [ENFORCEMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY, AI_MODELS, RESEARCH_PUBLICATIONS];

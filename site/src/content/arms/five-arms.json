@@ -1,0 +1,118 @@
+{
+  "_status": "DRAFT — not approved. New wording for the five public arms (owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md; WP3.4). Every sentence in this file is listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval and is not published before it. Pre-launch tense; Ask aipolicy carries \"in build\" and is for paying subscribers only (CLAUDE.md rule 4); scope, not coverage (rule 2).",
+  "arms": [
+    {
+      "id": "databases",
+      "num": "1",
+      "name": "Databases",
+      "href": "/databases/",
+      "role": "Sourced records",
+      "text": "Ten open databases in two groups, AI Bias and the Intelligence Hub. Living databases, updated monthly.",
+      "color": "#8E2E24"
+    },
+    {
+      "id": "observatories",
+      "num": "2",
+      "name": "Observatories",
+      "href": "/observatories/",
+      "role": "Six monitors",
+      "text": "Six observatories, in build, on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "color": "#2F5D62"
+    },
+    {
+      "id": "analysis",
+      "num": "3",
+      "name": "Analysis",
+      "href": "/analysis/",
+      "role": "Comparisons and trends",
+      "text": "Comparisons, trends, country profiles and governance indicators, counted from published records.",
+      "color": "#7A5C3E"
+    },
+    {
+      "id": "research",
+      "num": "4",
+      "name": "Research",
+      "href": "/research/",
+      "role": "Ask aipolicy and studies",
+      "text": "Ask aipolicy (in build, for paying subscribers), the Research Lab and studies built for peer review.",
+      "color": "#4A4F5C"
+    },
+    {
+      "id": "publications",
+      "num": "5",
+      "name": "News & Publications",
+      "href": "/publications/",
+      "role": "News, Monthly, reports",
+      "text": "Daily AI policy news, aipolicy Monthly, and reports and briefs.",
+      "color": "#B23B2E"
+    }
+  ],
+  "pricing": {
+    "_note": "Placeholder for Phase 6 (pricing is not built). The \"Pricing\" link in the aipolicy menu appears only when listed is true and the page exists.",
+    "listed": false,
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  "ask": {
+    "_note": "The Ask aipolicy question box (Research page, high; the same box on the Databases, Observatories and Analysis pages). The chat itself is built in Phase 5; until then the box leads to the existing guided page /research-assistant/. Access will be checked on the server (owner, 30 Nov 2026).",
+    "kicker": "Ask aipolicy",
+    "badge": "In build",
+    "title": "Ask a question of the aipolicy databases.",
+    "text": "Ask aipolicy is a research assistant in build. It is designed to answer from the published records, with a source for every statement, and will be available only to paying subscribers.",
+    "label": "Your question",
+    "placeholder": "Type a research question",
+    "examplesTitle": "Example questions",
+    "examples": {
+      "research": [
+        "Which jurisdictions in scope have an AI-specific law in force?",
+        "What enforcement decisions concern automated decision-making in hiring?",
+        "How do the EU AI Act and ISO/IEC 42001 compare on risk management?",
+        "Which public bodies have declared algorithms used in welfare decisions?"
+      ],
+      "databases": [
+        "Which public bodies have declared algorithms used in welfare decisions?",
+        "What enforcement decisions concern automated decision-making in hiring?"
+      ],
+      "observatories": [
+        "Which safety frameworks have AI developers published?",
+        "Which national AI strategies mention compute or semiconductors?"
+      ],
+      "analysis": [
+        "How do two jurisdictions compare on AI laws in force?",
+        "How has the number of published AI laws changed by year?"
+      ]
+    },
+    "submit": "Subscribe to ask",
+    "note": "Until Ask aipolicy opens, the button leads to the guided research page, which works from published records without AI.",
+    "href": "/research-assistant/",
+    "subscribeHref": "/research-assistant/"
+  },
+  "databases": {
+    "pageTitle": "AI Policy Databases: AI Bias and Intelligence Hub — aipolicy",
+    "description": "Ten open aipolicy databases in two groups: AI Bias (reports, documented cases, evaluations, remedies) and the Intelligence Hub (AI law, enforcement, public-sector AI). Updated monthly.",
+    "kicker": "Databases",
+    "title": "Ten open databases, in two groups.",
+    "lede": "The aipolicy databases in one place: AI Bias, built around people's reports and documented cases, and the Intelligence Hub, on AI law, enforcement and public-sector AI. Living databases, updated monthly; a record is published only after a person has approved it.",
+    "appTitle": "Databases",
+    "groups": {
+      "bias": {
+        "title": "AI Bias",
+        "note": "Reports of AI bias, documented cases, evaluations and audits, and routes to remedy.",
+        "open": "Open the AI Bias page",
+        "href": "/registry/"
+      },
+      "hub": {
+        "title": "Intelligence Hub",
+        "note": "AI law and standards, enforcement, public-sector algorithms, impact assessments and implementation.",
+        "open": "Open the Intelligence Hub",
+        "href": "/intelligence-hub/"
+      }
+    }
+  },
+  "research": {
+    "labEyebrow": "Research Lab"
+  },
+  "app": {
+    "moreGroupTitle": "The five arms"
+  }
+}
