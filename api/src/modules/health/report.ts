@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import type { Db } from '../../db.js';
 import type { Config } from '../../config.js';
 import { readAiControl, aiSpentToday, aiSpentThisMonth } from '../../ai/control.js';
+import { budgetAlerts } from '../../ai/budget.js';
 import { NETWORK_BREAKER_SHARE, NETWORK_BREAKER_MIN_HOSTS } from '../../net-health.js';
 import { storageRoot } from '../../core/storage.js';
 import { diskUsage } from '../documents/store.js';
@@ -22,7 +23,7 @@ export const AUDIT_VERIFY_MAX_HOURS = 48;
 export const QUEUE_LAG_WARN_MINUTES = 30;
 
 export type Severity = 'critical' | 'warning';
-export interface Check { key: string; category: 'jobs' | 'security' | 'platform'; severity: Severity; title: string; detail: string | null; link: string; capability: string }
+export interface Check { key: string; category: 'jobs' | 'security' | 'platform' | 'budget'; severity: Severity; title: string; detail: string | null; link: string; capability: string }
 
 async function one<T = any>(db: Db, sql: string, p: unknown[] = []): Promise<T> { return (await db.query<any>(sql, p)).rows[0] as T; }
 
@@ -173,6 +174,8 @@ export async function platformChecks(db: Db): Promise<Check[]> {
   }
   if (q.dead_letter > 0) out.push({ key: 'queue:dead_letter', category: 'jobs', severity: 'warning', title: `${q.dead_letter} job(s) in the dead letter`,
     detail: 'Failed after their last attempt; retry or discard them with a note in Settings → Automation.', link: '#/jobs', capability: 'jobs:view' });
+  // aipolicy 2.0 Phase 1: one alert per budget threshold reached this month (ai/budget.ts; docs/COST-CONTROLS.md §2).
+  for (const a of await budgetAlerts(db).catch(() => [])) out.push({ key: a.key, category: 'budget', severity: a.severity, title: a.title, detail: a.detail, link: '#/cost-control', capability: 'finance:view' });
   const n = await networkHealth(db);
   for (const r of n.runs) if (r.tripped_last_run) out.push({ key: `network:${r.table}`, category: 'platform', severity: 'warning', title: `Network outage stopped the last run: ${r.label}`,
     detail: r.error, link: '#/system-health', capability: 'health:view' });

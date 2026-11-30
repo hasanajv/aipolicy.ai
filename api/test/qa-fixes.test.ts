@@ -1,7 +1,7 @@
 // End-to-end QA of 18 November 2026: the findings fixed without a better home in another test file (F3 start-up guard
 // for the captcha, F12 empty and paused states, F15 health). Each test fails on the code as it was before the fix.
 import { describe, it, expect } from 'vitest';
-import { setup } from './helpers.js';
+import { setup, reader } from './helpers.js';
 import { createApp } from '../src/app.js';
 import { createAi } from '../src/ai/llm.js';
 import { clearAiControlCache, ensureAiControl } from '../src/ai/control.js';
@@ -19,7 +19,7 @@ describe('QA F12: empty and paused states are not errors', () => {
     expect((await ctx.call('GET', '/v1/news/briefing?day=2026-01-01')).status).toBe(200);
   });
 
-  it('POST /v1/intel/ask while AI is paused answers 503 "unavailable" with the reason, not 502', async () => {
+  it('POST /v1/intel/ask while AI is paused answers 503 "unavailable" with the reason, not 502 (to a paying subscriber; others get 401/403)', async () => {
     const ctx = await setup();
     await ctx.db.query(`INSERT INTO intel_records (kind, subtype, country, title, status, summary, adopted_on, state) VALUES ('legal','law','DE','Algorithmic Transparency Act','adopted','Public bodies publish a register of automated systems.','2026-03-03','published')`);
     clearAiControlCache();
@@ -27,7 +27,11 @@ describe('QA F12: empty and paused states are not errors', () => {
     const ai = createAi({ ...ctx.cfg.ai, enabled: true, openai: { apiKey: 'test', model: 'test-model', baseUrl: 'http://127.0.0.1:9/never' } }, ctx.db);
     const app = createApp({ cfg: ctx.cfg, db: ctx.db, mail: async () => {}, captcha: async () => true, ai });
     try {
-      const r = await app.request('/v1/intel/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai' }, body: JSON.stringify({ question: 'What does the Algorithmic Transparency Act require?' }) });
+      const body = JSON.stringify({ question: 'What does the Algorithmic Transparency Act require?' });
+      const anon = await app.request('/v1/intel/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai' }, body });
+      expect(anon.status).toBe(401);                                                           // Ask chats: paying subscribers only
+      const sub = await reader(ctx);
+      const r = await app.request('/v1/intel/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...sub.auth }, body });
       expect(r.status).toBe(503);
       expect(await r.json()).toEqual({ error: 'unavailable', reason: 'ai_paused' });
     } finally { clearAiControlCache(); }

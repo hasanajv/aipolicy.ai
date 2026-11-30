@@ -4,6 +4,7 @@
 import type { Db } from '../db.js';
 import { costOf } from '../ai/llm.js';
 import { aiPrices, BudgetExceeded } from '../news/config.js';
+import { readBudget } from '../ai/budget.js';
 
 export interface WeeklySettings {
   weights: Record<'global' | 'policy' | 'research' | 'society' | 'novelty' | 'international' | 'evidence', number>;
@@ -22,7 +23,8 @@ export const WEEKLY_DEFAULTS: WeeklySettings = {
   weights: { global: 20, policy: 20, research: 15, society: 15, novelty: 10, international: 10, evidence: 10 },
   schedule: { cadence: 'monthly', afterMonthlyUpdate: true, monthDay: null, prepareAt: '05:00', sendAt: '08:00', targetPages: 4, language: 'en', notify: true },
   models: { select: 'gpt-5-mini', write: 'gpt-5-mini', complex: null, maxCalls: 6, maxOutputTokens: 14000, fallback: false },
-  budget: { perEditionUsd: 2, monthlyUsd: 10 },
+  // A share of the ONE US$40 operational ledger (migration 279; ai/budget.ts shares.newsletter, default 1 a month).
+  budget: { perEditionUsd: 1, monthlyUsd: 1 },
 };
 const KEYS = Object.keys(WEEKLY_DEFAULTS) as (keyof WeeklySettings)[];
 
@@ -35,6 +37,9 @@ export async function weeklySettings(db: Db): Promise<WeeklySettings> {
   out.schedule = { cadence: 'monthly', afterMonthlyUpdate: typeof sc.afterMonthlyUpdate === 'boolean' ? sc.afterMonthlyUpdate : true,
     monthDay: Number.isInteger(sc.monthDay) && sc.monthDay >= 1 && sc.monthDay <= 28 ? sc.monthDay : null,
     prepareAt: sc.prepareAt, sendAt: /^\d{2}:\d{2}$/.test(sc.sendAt ?? '') ? sc.sendAt : '08:00', targetPages: sc.targetPages, language: sc.language, notify: sc.notify };
+  // The newsletter budget is a share of the operational ledger: never above the newsletter share.
+  const share = (await readBudget(db)).shares.newsletter;
+  out.budget = { ...out.budget, monthlyUsd: out.budget.monthlyUsd == null ? share : Math.min(out.budget.monthlyUsd, share) };
   return out;
 }
 export async function setWeeklySetting<K extends keyof WeeklySettings>(db: Db, key: K, value: WeeklySettings[K], by: string) {

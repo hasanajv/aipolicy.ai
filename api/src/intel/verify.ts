@@ -22,7 +22,8 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import type { Db } from '../db.js';
 import type { Fetcher } from '../news/ingest.js';
-import { loadPrompt, costOf, AiUnavailable, type Ai, type Prices } from '../ai/llm.js';
+import { loadPrompt, costOf, AiUnavailable, type Ai } from '../ai/llm.js';
+import { catalogPrices } from '../ai/catalogue.js';
 import { quoteIn, normalise } from '../ai/grounding.js';
 import { dateForms } from '../news/quality.js';
 import { canonical, domainOf } from './fetch.js';
@@ -38,8 +39,8 @@ import { DATE_SHAPE } from '../modules/quality/validate.js';
 //      caption of a numbered bill are notes for the reviewer, not contradictions.
 export const ENGINE = 'verify-engine 1.1';
 export const VERIFY_MODEL = () => process.env.HUB_VERIFY_MODEL || 'gpt-5-mini';
-/** List prices per million tokens, used only when no price is set in settings "ai.prices" (the cost is then an estimate). */
-const FALLBACK_PRICES: Prices = { 'gpt-5-mini': { input: 0.25, output: 2, cached: 0.025 }, 'gpt-5-nano': { input: 0.05, output: 0.4, cached: 0.005 } };
+// Prices come from the model catalogue only (ai/catalogue.ts; no price is hard-coded here). The gateway always records the
+// cost of a real call; the catalogue estimate is used only where a call has no recorded cost (a test stand-in).
 const PASSAGE_CHARS = 12_000;
 
 export type SourceOutcome = 'supports' | 'partly_supports' | 'does_not_support' | 'contradicts' | 'retrieved_not_assessed' | 'access_blocked' | 'broken_link' | 'error';
@@ -488,7 +489,7 @@ export async function runStats(db: Db, runId: string) {
   const ai = (await q(`SELECT count(*)::int AS calls, count(*) FILTER (WHERE NOT ok)::int AS failed, coalesce(sum(input_tokens),0)::int AS input_tokens, coalesce(sum(output_tokens),0)::int AS output_tokens, coalesce(sum(cached_tokens),0)::int AS cached_tokens,
     sum(cost_usd)::float AS cost_usd, max(model) AS model FROM ai_runs WHERE task = 'intel.verify' AND ref = $1::text`))[0];
   const estimated = ai.cost_usd == null && ai.calls > 0;
-  const cost = ai.cost_usd ?? costOf(FALLBACK_PRICES, VERIFY_MODEL(), ai.input_tokens, ai.output_tokens, ai.cached_tokens) ?? null;
+  const cost = ai.cost_usd ?? costOf(await catalogPrices(db), VERIFY_MODEL(), ai.input_tokens, ai.output_tokens, ai.cached_tokens) ?? null;
   const checks = (await q(`SELECT count(*)::int AS n, count(DISTINCT url)::int AS urls, count(*) FILTER (WHERE content_retrieved)::int AS retrieved FROM intel_source_checks WHERE run_id = $1`))[0];
   return {
     records: part('record'), institutions: part('institution'),
@@ -516,6 +517,7 @@ export async function runVerification(db: Db, ai: Ai | null, runId: string, opts
   const subjects = await loadSubjects(db, run.scope ?? {});
   const done = new Set((await db.query<any>(`SELECT coalesce(proposal_id, record_id, institution_id) AS id FROM intel_record_verifications WHERE run_id = $1`, [runId])).rows.map((r) => r.id));
   const failed: { subject: string; title: string; error: string }[] = [];
+  const catalogue = await catalogPrices(db);
   let spent = (await runStats(db, runId)).ai.cost_usd ?? 0, calls = 0, budgetHit = false, aiDown: string | null = null, processed = 0, stopped = false;
   // Hosts reached and hosts not reachable at all in this run: a network outage must not become "broken link" or
   // "access blocked" decisions on published records (QA F2). See net-health.ts.
@@ -551,9 +553,9 @@ export async function runVerification(db: Db, ai: Ai | null, runId: string, opts
     if (budgetHit || spent >= budget) { budgetHit = true; return { skipped: `The AI budget for this run (US$${budget}) was reached; only the deterministic text checks were made` }; }
     try {
       calls++;
-      const res = await ai.json({ task: 'intel.verify', prompt, schema: AiCheck, model: VERIFY_MODEL(), effort: 'low', maxTokens: 4000, ref: runId, providers: ['openai'], timeoutMs: 120_000,
+      const res = await ai.json({ task: 'intel.verify', prompt, schema: AiCheck, model: VERIFY_MODEL(), effort: 'low', maxTokens: 4000, ref: runId, timeoutMs: 120_000,
         input: { subject: s.target, claims: s.claims, source: { url: r.finalUrl, title: r.title, language: det.language }, passages: selectPassages(s, r.text) } });
-      spent += res.usage?.costUsd ?? costOf(FALLBACK_PRICES, res.model, res.usage?.input ?? 0, res.usage?.output ?? 0, res.usage?.cached ?? 0) ?? 0;
+      spent += res.usage?.costUsd ?? costOf(catalogue, res.model, res.usage?.input ?? 0, res.usage?.output ?? 0, res.usage?.cached ?? 0) ?? 0;
       return { a: assess(s, r.text, det, res.data), model: res.model };
     } catch (e) {
       if (e instanceof AiUnavailable) { aiDown = `AI unavailable (${e.message}); only the deterministic text checks were made`; return { skipped: aiDown }; }

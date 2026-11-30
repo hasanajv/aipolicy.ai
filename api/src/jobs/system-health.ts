@@ -32,14 +32,16 @@ export async function runSystemHealth(db: Db, cfg: Config, mail: Mailer | null) 
   const jobsOn = await getSetting<boolean>(db, 'notifications.failed_job_alerts').catch(() => false);
   const securityTo = await getSetting<string[]>(db, 'notifications.security_alert_recipients').catch(() => [] as string[]);
   const adminsTo = jobsOn ? (await db.query<{ email: string }>(`SELECT email FROM staff_users WHERE active AND role IN ('admin','super_admin') ORDER BY email`)).rows.map((r) => r.email) : [];
+  // Budget thresholds (aipolicy 2.0 Phase 1): always to the Super, Platform and Finance Administrators.
+  const financeTo = (await db.query<{ email: string }>(`SELECT email FROM staff_users WHERE active AND role IN ('admin','super_admin','finance_admin') ORDER BY email`)).rows.map((r) => r.email);
   let sent = 0;
-  for (const [group, to] of [['security', securityTo], ['other', adminsTo]] as const) {
-    const items = pending.filter((p) => (group === 'security' ? p.category === 'security' : p.category !== 'security'));
+  for (const [group, to] of [['security', securityTo], ['budget', financeTo], ['other', adminsTo]] as const) {
+    const items = pending.filter((p) => (group === 'security' || group === 'budget' ? p.category === group : p.category !== 'security' && p.category !== 'budget'));
     if (!items.length || !to.length || !mail) continue;
     const text = ['The aipolicy platform found the following new problem(s):', '', ...items.map((i) => `- [${i.severity}] ${i.title}`), '',
       'Details: the admin panel, Settings → System health.', '', 'You receive this because of the notification settings in Settings → Configuration.'].join('\n');
     let ok = 0;
-    for (const addr of to) { try { await mail({ to: addr, subject: `aipolicy: ${items.length} new ${group === 'security' ? 'security ' : ''}alert${items.length === 1 ? '' : 's'}`, text }); ok++; } catch { /* the next run tries again */ } }
+    for (const addr of to) { try { await mail({ to: addr, subject: `aipolicy: ${items.length} new ${group === 'security' ? 'security ' : group === 'budget' ? 'AI budget ' : ''}alert${items.length === 1 ? '' : 's'}`, text }); ok++; } catch { /* the next run tries again */ } }
     if (ok) { await db.query(`UPDATE sys_alerts SET notified_at = now(), notified_count = $2 WHERE key = ANY($1::text[])`, [items.map((i) => i.key), ok]); sent += ok; }
   }
   return { checks: checks.length, opened: opened.length, closed, open: (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM sys_alerts WHERE resolved_at IS NULL`)).rows[0]!.n, emails_sent: sent };

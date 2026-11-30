@@ -151,11 +151,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       // Paused unless explicitly switched on: only "0" or "false" starts a NEW server with AI on (QA F3). The value only
       // matters at the first start: it is then stored (ai/control.ts ensureAiControl) and the admin panel decides.
       startPaused: aiStartPaused(env.AI_START_PAUSED),
-      order: (env.AI_PROVIDER_ORDER ?? 'openai,anthropic').split(',').map((s) => s.trim()).filter((s): s is 'openai' | 'anthropic' => s === 'openai' || s === 'anthropic'),
+      order: (env.AI_PROVIDER_ORDER ?? 'anthropic,openai')   // Claude is the primary provider (owner, 30 Nov 2026)
+        .split(',').map((s) => s.trim()).filter((s): s is 'openai' | 'anthropic' => s === 'openai' || s === 'anthropic'),
       // A key without OPENAI_MODEL used to leave the provider "not configured", so nothing was ever drafted and the only
       // sign was a notice in the admin panel. With a key, the documented default model applies (see .env.example).
       openai: { apiKey: env.OPENAI_API_KEY || undefined, model: env.OPENAI_MODEL || (env.OPENAI_API_KEY ? DEFAULT_OPENAI_MODEL : undefined), baseUrl: env.OPENAI_BASE_URL || undefined, imageModel: env.OPENAI_IMAGE_MODEL || 'gpt-image-2', embedModel: env.OPENAI_EMBED_MODEL === 'off' ? undefined : env.OPENAI_EMBED_MODEL || 'text-embedding-3-small' },
-      anthropic: { apiKey: env.ANTHROPIC_API_KEY || undefined, model: env.ANTHROPIC_MODEL || 'claude-opus-5-5', baseUrl: env.ANTHROPIC_BASE_URL || undefined },
+      anthropic: { apiKey: env.ANTHROPIC_API_KEY || undefined, model: env.ANTHROPIC_MODEL || 'claude-haiku-5-5', baseUrl: env.ANTHROPIC_BASE_URL || undefined },
     },
     researchExportToken: env.RESEARCH_EXPORT_TOKEN && env.RESEARCH_EXPORT_TOKEN.length >= 32 ? env.RESEARCH_EXPORT_TOKEN : undefined,
   };

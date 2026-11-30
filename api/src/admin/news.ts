@@ -20,6 +20,7 @@ import { approve, archive, editStory, nextSlot, reject, saveVersion, unpublish }
 import { approveImage, rejectImage, searchOpenverse, storeImage } from '../news/images.js';
 import { getPrompt, promptHistory, savePrompt, activatePrompt } from '../ai/prompts.js';
 import { costOf } from '../ai/llm.js';
+import { readCatalogue, upsertModel } from '../ai/catalogue.js';
 import { notify, pushConfigured } from '../news/push.js';
 import { makeDailyBriefing } from '../news/daily.js';
 
@@ -650,7 +651,16 @@ export function newsAdmin(deps: Deps) {
     if (!isAdmin(c)) return c.json({ error: 'forbidden' }, 403);
     const b = z.record(z.string().regex(/^[a-z0-9._-]{2,80}$/i), z.object({ input: z.number().min(0).max(1000), output: z.number().min(0).max(1000), cached: z.number().min(0).max(1000).optional(), per_image: z.number().min(0).max(100).optional() })).safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid' }, 400);
-    await db.query(`INSERT INTO settings (key, value, updated_by, updated_at) VALUES ('ai.prices', $1::jsonb, $2, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()`, [JSON.stringify(b.data), by(c)]);
+    // The model catalogue is the single price source (ai/catalogue.ts, migration 276): the prices given are written there
+    // with today's "price last checked" date; a model left out of the list loses its availability (it was unpriced before).
+    const cur = await readCatalogue(db);
+    for (const [model, p] of Object.entries(b.data)) {
+      const was = cur.find((m) => m.model === model);
+      await upsertModel(db, model, { provider: was?.provider ?? (model.startsWith('claude') ? 'anthropic' : 'openai'), input_usd_per_mtok: p.input, output_usd_per_mtok: p.output, cached_usd_per_mtok: p.cached ?? null,
+        per_image_usd: p.per_image ?? null, context_limit: was?.context_limit ?? null, max_output_tokens: was?.max_output_tokens ?? null, capabilities: was?.capabilities ?? [], available: true,
+        status: was?.status === 'disabled' ? 'disabled' : was?.status ?? 'active', note: was?.note ?? null }, by(c));
+    }
+    await db.query(`UPDATE ai_models SET available = false, updated_by = $2, updated_at = now() WHERE available AND NOT (model = ANY($1::text[]))`, [Object.keys(b.data), by(c)]);
     await db.query(`UPDATE settings SET value = jsonb_build_object('text', 'Prices were last set by ' || $1 || ' on ' || to_char(now(), 'YYYY-MM-DD') || '.') WHERE key = 'ai.prices.note'`, [by(c)]);
     await audit(deps, c.get('staff'), 'changed AI prices', Object.keys(b.data).join(', '));
     return c.json({ ok: true });

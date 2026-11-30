@@ -15,9 +15,12 @@
 import type { Db } from '../db.js';
 
 export interface AiControl { paused: boolean; dailyUsd: number | null; monthlyUsd: number | null; askPerDay: number | null }
-/** Defaults recommended by the AI cost review of 18 Nov 2026 (reports/AI-COST-ESTIMATE-2026-11.md, section 7). */
+/** Defaults: the daily ceiling recommended by the AI cost review of 18 Nov 2026 (reports/AI-COST-ESTIMATE-2026-11.md,
+ *  section 7); the monthly ceiling is the owner's operational AI cap of 30 Nov 2026 (US$40, replacing 45). Since aipolicy
+ *  2.0 Phase 1 both apply to the OPERATIONAL ledger only: Ask aipolicy has its own ledger (ai/budget.ts) and is never
+ *  counted here. The monthly ceiling is the cap the operational ledger reserves against (docs/COST-CONTROLS.md). */
 export const DEFAULT_DAILY_USD = 1.5;
-export const DEFAULT_MONTHLY_USD = 45;
+export const DEFAULT_MONTHLY_USD = 40;
 
 let cache: { at: number; db: Db; value: AiControl } | null = null;
 export const clearAiControlCache = () => { cache = null; };
@@ -53,18 +56,19 @@ export async function ensureAiControl(db: Db, startPaused: boolean): Promise<AiC
 export async function writeAiControl(db: Db, value: Partial<AiControl> & { paused: boolean; dailyUsd: number | null }, by: string): Promise<AiControl> {
   const cur = await readAiControl(db, true, true);
   const clean: AiControl = { paused: !!value.paused, dailyUsd: money(value.dailyUsd, 1000),
-    monthlyUsd: 'monthlyUsd' in value ? money(value.monthlyUsd, 10_000) : cur.monthlyUsd, askPerDay: 'askPerDay' in value ? count(value.askPerDay) : cur.askPerDay };
+    // Never above the owner's operational cap (US$40): raising it needs a code change and a DECISIONS.md entry.
+    monthlyUsd: 'monthlyUsd' in value ? money(value.monthlyUsd, 40) : cur.monthlyUsd, askPerDay: 'askPerDay' in value ? count(value.askPerDay) : cur.askPerDay };
   await db.query(`INSERT INTO settings (key, value, updated_by, updated_at) VALUES ('ai.control', $1::jsonb, $2, now())
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()`, [JSON.stringify(clean), by]);
   clearAiControlCache();
   return clean;
 }
 
-/** All AI spending recorded today (UTC), in US dollars. */
+/** Operational AI spending recorded today (UTC), in US dollars (Ask aipolicy has its own ledger and is not counted). */
 export async function aiSpentToday(db: Db): Promise<number> {
-  return Number((await db.query<{ usd: string | null }>(`SELECT sum(cost_usd) AS usd FROM ai_runs WHERE at >= (date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC')`)).rows[0]?.usd ?? 0);
+  return Number((await db.query<{ usd: string | null }>(`SELECT sum(cost_usd) AS usd FROM ai_runs WHERE ledger = 'operational' AND at >= (date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC')`)).rows[0]?.usd ?? 0);
 }
-/** All AI spending recorded in the current calendar month (UTC), in US dollars. */
+/** Operational AI spending recorded in the current calendar month (UTC), in US dollars. */
 export async function aiSpentThisMonth(db: Db): Promise<number> {
-  return Number((await db.query<{ usd: string | null }>(`SELECT sum(cost_usd) AS usd FROM ai_runs WHERE at >= (date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC')`)).rows[0]?.usd ?? 0);
+  return Number((await db.query<{ usd: string | null }>(`SELECT sum(cost_usd) AS usd FROM ai_runs WHERE ledger = 'operational' AND at >= (date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC')`)).rows[0]?.usd ?? 0);
 }

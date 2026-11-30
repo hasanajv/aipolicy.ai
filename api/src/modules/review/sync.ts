@@ -16,6 +16,7 @@
 //   incident_candidate  im_candidates new (monthly intake, manual sources) Incident Map     reports     B
 //   entity_duplicate    ent_match_candidates open / deferred              Entities          sources     B (organisation matching)
 //   record_duplicate    dd_candidates open / deferred (M4.9)              per row           per row     B (possible duplicate records)
+//   cross_duplicate     ke_cross_candidates open / deferred (2.0 WP2.4)  per row (left)    sources     B (possible duplicates across databases)
 //   registry_reports    reports received / screening / triage — ONE COUNT-ONLY TASK; no content, reference or date copied   reports  C
 //   advisory_approval   engagements at the approval stage                 Advisory          advisory    C
 //   advisory_independence engagements whose independence check is held — administrators only   advisory  C
@@ -29,6 +30,7 @@
 // non-confidential fields (no client names, no report data).
 import crypto from 'node:crypto';
 import type { Db } from '../../db.js';
+import { CROSS_TITLE_SQL } from '../dedup/titles.js';
 
 export interface QueueDef {
   queue: string; label: string; dataset: string; area: string; legacy_table: string;
@@ -118,6 +120,16 @@ export const QUEUES: QueueDef[] = [
       CASE WHEN c.dataset IN ('law-and-standards','algorithm-register') THEN 'hub' WHEN c.dataset = 'incident-map' THEN 'incidents' ELSE 'observatories' END
       FROM dd_candidates c WHERE c.state IN ('open','deferred')`,
     native: `SELECT count(*)::int AS n FROM dd_candidates WHERE state IN ('open','deferred')` },
+  // aipolicy 2.0 WP2.4: possible duplicates ACROSS databases (one task per pair; side-by-side comparison and the decision
+  // in Settings → Sources & data quality → Knowledge Engine). Never merged: "same" records a confirmed relationship.
+  { queue: 'cross_duplicate', label: 'Possible duplicates across databases (Knowledge Engine)', dataset: 'records', area: 'sources', legacy_table: 'ke_cross_candidates', perRow: true,
+    select: `SELECT c.id::text, c.left_type, c.left_id, 'duplicate',
+      ${CROSS_TITLE_SQL('c.left_type', 'c.left_id')} || ' / ' || ${CROSS_TITLE_SQL('c.right_type', 'c.right_id')}, 1, 'B',
+      CASE c.band WHEN 'high' THEN 4 WHEN 'medium' THEN 5 ELSE 6 END, 'normal',
+      ARRAY(SELECT x->>'label' FROM jsonb_array_elements(c.reasons) x WHERE (x->>'weight')::float > 0 ORDER BY (x->>'weight')::float DESC LIMIT 4),
+      CASE WHEN c.state = 'deferred' THEN 'deferred' ELSE 'open' END, c.state, NULL::text, '#/knowledge-engine/cross/' || c.id, c.first_seen_at, false, c.left_dataset, 'sources'
+      FROM ke_cross_candidates c WHERE c.state IN ('open','deferred')`,
+    native: `SELECT count(*)::int AS n FROM ke_cross_candidates WHERE state IN ('open','deferred')` },
   // Count and link only: the number of reports waiting, nothing about any report.
   { queue: 'registry_reports', label: 'Bias Registry reports awaiting triage', dataset: 'bias-registry', area: 'reports', legacy_table: 'reports',
     select: `SELECT 'awaiting_triage', NULL::text, NULL::text, 'triage', 'Bias Registry reports awaiting triage', n, 'C', 2, 'high', '{}'::text[], 'open', 'received/screening/triage', NULL::text,

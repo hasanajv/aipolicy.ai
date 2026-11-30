@@ -123,7 +123,7 @@ export async function writeStory(db: Db, ai: Ai, storyId: string, fetcher: Fetch
   const t0 = Date.now();
   const r = await ai.json({
     task: 'news.write', prompt, schema: articleSchema(categories.map((c) => c.slug), tags.map((t) => t.slug)), model, effort: complex ? 'medium' : 'low',
-    maxTokens: s.generation.maxOutputTokens, timeoutMs: s.generation.timeoutMs, providers: s.models.fallback ? undefined : ['openai'], ref: storyId,
+    maxTokens: s.generation.maxOutputTokens, timeoutMs: s.generation.timeoutMs, ref: storyId,
     input: {
       today: new Date().toISOString().slice(0, 10), assessment: { headline: story.assessment?.headline_en ?? null, category: story.category, countries, tags: story.tags, why: story.assessment?.reason ?? null },
       editor_note: opts.reason ?? story.research_note ?? null, categories: categories.map((c) => ({ id: c.slug, name: c.name })), tags: tags.map((t) => t.slug),
@@ -149,7 +149,7 @@ export async function writeStory(db: Db, ai: Ai, storyId: string, fetcher: Fetch
     try {
       await budgetGate(db, s, s.models.verify);
       const v = await ai.json({ task: 'news.verify', prompt: await getPrompt(db, 'news-verifier'), schema: verifySchema, model: s.models.verify ?? undefined, effort: 'low', maxTokens: 2500,
-        providers: s.models.fallback ? undefined : ['openai'], ref: storyId, timeoutMs: s.generation.timeoutMs,
+        ref: storyId, timeoutMs: s.generation.timeoutMs,
         input: { draft: { headline: a.headline, subtitle: a.subtitle, body: a.paragraphs }, evidence: ev.map((e) => ({ index: e.index, publisher: e.publisher, text: e.text })) } });
       qa.checks.push({ id: 'ai_review', ok: v.data.unsupported.length === 0, severity: 'review', label: 'Second review: every statement is supported by the evidence',
         detail: v.data.unsupported.length ? v.data.unsupported.map((u) => `"${u.statement.slice(0, 100)}": ${u.problem}`).join(' · ') : undefined });

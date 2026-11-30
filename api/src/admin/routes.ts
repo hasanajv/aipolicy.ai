@@ -26,6 +26,7 @@ import { researchDraftsAdmin } from './research-drafts.js';
 import { monthlyUpdateAdmin } from './monthly-update.js';
 import { automationAdmin } from './automation.js';
 import { aiTasksAdmin } from './ai-tasks.js';
+import { costControlAdmin } from './cost-control.js';
 import { researchAssistantAdmin } from './research-assistant.js';
 import { legalStatusAdmin } from './legal-status.js';
 import { registerCodingAdmin } from './register-coding.js';
@@ -40,6 +41,7 @@ import { coverageAdmin } from './coverage.js';
 import { entitiesAdmin, evidenceAdmin } from './entities.js';
 import { dedupAdmin } from './dedup.js';
 import { relationshipsAdmin, registerSystemsAdmin } from './relationships.js';
+import { knowledgeAdmin } from './knowledge.js';
 import { recordInfoAdmin, qualityAdmin } from './records.js';
 import { reviewAdmin } from './review.js';
 import { actionQueue, healthAdmin } from './control.js';
@@ -199,6 +201,7 @@ export function adminApi(deps: Deps) {
   app.route('/automation', automationAdmin(deps));
   app.use('/monthly-update', requireArea('automation'));
   app.use('/monthly-update/*', requireArea('automation'));
+  app.route('/cost-control', costControlAdmin(deps));   // aipolicy 2.0 Cost Control Centre (finance area: Super, Platform and Finance Administrators)
   app.route('/monthly-update', monthlyUpdateAdmin(deps));   // the owner's "Run monthly update" (Super Administrators and Administrators)
   app.use('/jobs', requireArea('jobs'));
   app.use('/jobs/*', requireArea('jobs'));
@@ -264,6 +267,10 @@ export function adminApi(deps: Deps) {
   app.use('/relationships', requireArea('sources'));
   app.use('/relationships/*', requireArea('sources'));
   app.route('/relationships', relationshipsAdmin(deps));
+  // aipolicy 2.0 Knowledge Engine (Phase 2): common record layer figures, graph, cross-database duplicate review
+  app.use('/knowledge', requireArea('sources'));
+  app.use('/knowledge/*', requireArea('sources'));
+  app.route('/knowledge', knowledgeAdmin(deps));
   app.use('/register-systems', requireArea('hub'));
   app.use('/register-systems/*', requireArea('hub'));
   app.route('/register-systems', registerSystemsAdmin(deps));

@@ -49,12 +49,15 @@ export const ROLE_CAPABILITIES = {
     "activity:edit",
     "config:view",
     "config:edit",
+    "finance:view",
+    "finance:edit",
     "security:view",
     "security:edit",
     "team:assign_roles",
     "config:restricted",
     "config:secrets",
-    "observatories:approve_indicators"
+    "observatories:approve_indicators",
+    "ai:switch_on"
   ],
   "admin": [
     "dashboard:view",
@@ -102,7 +105,9 @@ export const ROLE_CAPABILITIES = {
     "activity:view",
     "activity:edit",
     "config:view",
-    "config:edit"
+    "config:edit",
+    "finance:view",
+    "finance:edit"
   ],
   "analyst": [
     "dashboard:view",
@@ -177,6 +182,13 @@ export const ROLE_CAPABILITIES = {
     "observatories:view",
     "sources:view",
     "jobs:view"
+  ],
+  "finance_admin": [
+    "dashboard:view",
+    "dashboard:edit",
+    "finance:view",
+    "finance:edit",
+    "health:view"
   ]
 };
 export const AREAS = {
@@ -187,7 +199,8 @@ export const AREAS = {
     "editor",
     "researcher",
     "advisor",
-    "reviewer"
+    "reviewer",
+    "finance_admin"
   ],
   "audience": [
     "super_admin",
@@ -299,7 +312,8 @@ export const AREAS = {
   ],
   "health": [
     "super_admin",
-    "admin"
+    "admin",
+    "finance_admin"
   ],
   "activity": [
     "super_admin",
@@ -311,6 +325,11 @@ export const AREAS = {
   "config": [
     "super_admin",
     "admin"
+  ],
+  "finance": [
+    "super_admin",
+    "admin",
+    "finance_admin"
   ]
 };
 export const MATRIX = {
@@ -324,7 +343,7 @@ export const MATRIX = {
     {
       "id": "admin",
       "label": "Administrator",
-      "brief": "Administrator",
+      "brief": "Platform Administrator",
       "help": "Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings)."
     },
     {
@@ -356,6 +375,12 @@ export const MATRIX = {
       "label": "Read-only reviewer",
       "brief": "Read-only reviewer",
       "help": "Reads published and queued work in Law & Standards, the Incident Map, News, aipolicy Monthly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries."
+    },
+    {
+      "id": "finance_admin",
+      "label": "Finance Administrator",
+      "brief": "Finance Administrator",
+      "help": "The Cost Control Centre: the AI cost ledgers, budgets and thresholds, the Ask aipolicy allowance, model prices and assignments, fixed platform costs and the global AI switches (every change in the activity log). System health, read-only. No records, cases or reader data."
     }
   ],
   "capabilities": [
@@ -600,6 +625,16 @@ export const MATRIX = {
       "label": "Configuration centre (typed settings): change"
     },
     {
+      "id": "finance:view",
+      "area": "finance",
+      "label": "Cost Control Centre (AI cost ledgers, budgets, model catalogue, fixed costs, global AI switches): view"
+    },
+    {
+      "id": "finance:edit",
+      "area": "finance",
+      "label": "Cost Control Centre (AI cost ledgers, budgets, model catalogue, fixed costs, global AI switches): change"
+    },
+    {
       "id": "team:assign_roles",
       "area": "team",
       "label": "Assign or change a role (any role), incl. adding a person with a role other than Read-only reviewer"
@@ -618,6 +653,11 @@ export const MATRIX = {
       "id": "observatories:approve_indicators",
       "area": "observatories",
       "label": "Approve or withdraw a Governance Implementation indicator (researchers): the decision is recorded with person, date and methodology reference"
+    },
+    {
+      "id": "ai:switch_on",
+      "area": "ai",
+      "label": "Switch AI on (unpause), typing \"switch AI on\" as confirmation; every Administrator can pause (owner, 30 Nov 2026)"
     }
   ],
   "grants": {
@@ -668,12 +708,15 @@ export const MATRIX = {
       "activity:edit",
       "config:view",
       "config:edit",
+      "finance:view",
+      "finance:edit",
       "security:view",
       "security:edit",
       "team:assign_roles",
       "config:restricted",
       "config:secrets",
-      "observatories:approve_indicators"
+      "observatories:approve_indicators",
+      "ai:switch_on"
     ],
     "admin": [
       "dashboard:view",
@@ -721,7 +764,9 @@ export const MATRIX = {
       "activity:view",
       "activity:edit",
       "config:view",
-      "config:edit"
+      "config:edit",
+      "finance:view",
+      "finance:edit"
     ],
     "analyst": [
       "dashboard:view",
@@ -796,6 +841,13 @@ export const MATRIX = {
       "observatories:view",
       "sources:view",
       "jobs:view"
+    ],
+    "finance_admin": [
+      "dashboard:view",
+      "dashboard:edit",
+      "finance:view",
+      "finance:edit",
+      "health:view"
     ]
   },
   "rules": [

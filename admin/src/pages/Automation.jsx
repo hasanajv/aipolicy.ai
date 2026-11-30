@@ -110,10 +110,16 @@ function AiControl({ control, reload }) {
   const [ask, setAsk] = useState(control.askPerDay == null ? '' : String(control.askPerDay));
   const [busy, setBusy] = useState(false);
   const save = async (next) => {
+    // Switching AI on: Super Administrator only, typing the owner's exact words (the server checks both).
+    if (control.paused && !next.paused) {
+      const typed = window.prompt('Only a Super Administrator can switch AI on. Type exactly: switch AI on');
+      if (typed == null) return;
+      next = { ...next, confirm: typed.trim() };
+    }
     setBusy(true);
     const r = await api('PUT', '/automation/ai-control', next);
     setBusy(false);
-    if (!r.ok) return toast('Could not save', 'bad');
+    if (!r.ok) return toast(r.data?.message || 'Could not save', 'bad');
     toast(next.paused ? 'AI is paused. Nothing will be spent.' : 'AI is on.');
     reload();
   };
@@ -132,13 +138,13 @@ function AiControl({ control, reload }) {
         <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap">
           <label class="field" style="margin:0"><span>Daily limit for all AI, in US dollars</span>
             <input type="number" min="0" max="1000" step="0.5" value={limit} onInput={(e) => setLimit(e.currentTarget.value)} placeholder="no limit" style="width:140px" /></label>
-          <label class="field" style="margin:0"><span>Monthly limit for all AI, in US dollars</span>
-            <input type="number" min="0" max="10000" step="1" value={month} onInput={(e) => setMonth(e.currentTarget.value)} placeholder="no limit" style="width:140px" /></label>
+          <label class="field" style="margin:0"><span>Monthly limit for operational AI, in US dollars (at most 40)</span>
+            <input type="number" min="0" max="40" step="1" value={month} onInput={(e) => setMonth(e.currentTarget.value)} placeholder="40" style="width:140px" /></label>
           <label class="field" style="margin:0"><span>Ask questions per day (all visitors)</span>
             <input type="number" min="0" max="100000" step="1" value={ask} onInput={(e) => setAsk(e.currentTarget.value)} placeholder={`server default (${control.askPerDayDefault ?? 300})`} style="width:170px" /></label>
           <Button variant="ghost" disabled={busy} onClick={() => save({ paused: control.paused, ...limits })}>Save limits</Button>
         </div>
-        <p class="muted" style="margin:0; font-size:13px">Spent today: ${Number(control.spentTodayUsd || 0).toFixed(2)}{control.dailyUsd != null ? ` of $${control.dailyUsd}` : ''}. Spent this month: ${Number(control.spentMonthUsd || 0).toFixed(2)}{control.monthlyUsd != null ? ` of $${control.monthlyUsd}` : ''}. When a limit is reached, AI stops until the next day or the next month (UTC). A model without a price is never called: add its price under AI Policy News, AI costs, Prices.</p>
+        <p class="muted" style="margin:0; font-size:13px">Spent today: ${Number(control.spentTodayUsd || 0).toFixed(2)}{control.dailyUsd != null ? ` of $${control.dailyUsd}` : ''}. Spent this month: ${Number(control.spentMonthUsd || 0).toFixed(2)}{control.monthlyUsd != null ? ` of $${control.monthlyUsd}` : ''}. When a limit is reached, AI stops until the next day or the next month (UTC). These are the operational AI limits; Ask aipolicy has its own ledger. Budgets, shares, thresholds and the model catalogue are in the <a href="#/cost-control">Cost Control Centre</a>. Only a Super Administrator can switch AI on.</p>
       </div>
     </section>
   );

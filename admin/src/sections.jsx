@@ -176,6 +176,11 @@ export const SECTIONS = {
     tabs: [t('#/automation', 'AI & schedule', 'automation'), t('#/ai-tasks', 'AI tasks', 'automation'), t('#/jobs', 'Jobs', 'jobs'), t('#/databases', 'Database refreshes', 'automation')],
     prefixes: ['automation', 'ai-tasks', 'jobs', 'databases'],
   },
+  finance: {
+    label: 'Cost Control Centre', icon: 'chart', href: '#/cost-control',
+    about: 'What AI and the platform cost against the owner\'s limits: US$40 a month for operational AI, US$3 per paying account for Ask aipolicy (funded by collected revenue), US$70 a month for the whole platform. Budgets, shares, thresholds, the model catalogue and the global AI switches; every change is in the activity log.',
+    tabs: [t('#/cost-control', 'Cost Control Centre', 'finance')], prefixes: ['cost-control'],
+  },
   monthly: {
     label: 'Monthly update schedule', icon: 'calendar', href: '#/monthly-update',
     about: 'The monthly update of all databases: one button that reads every source, checks for changes, duplicates and coverage, and puts what is new into each database’s Approvals. It publishes nothing by itself. Each database can also be updated on its own (its Updates tab).',
@@ -185,9 +190,9 @@ export const SECTIONS = {
     label: 'Sources & data quality', icon: 'list', href: '#/workspaces',
     about: 'What the databases are built from and how healthy they are: all databases side by side, every source the platform reads, source health, the people, organisations and laws named across the databases, evidence, data quality, coverage per country, dataset snapshots and search synonyms.',
     tabs: [t('#/workspaces', 'All databases', 'datasets'), t('#/sources', 'All sources', 'sources'), t('#/source-health', 'Source health', 'sources'),
-      t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/coverage', 'Coverage', 'coverage'),
+      t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/knowledge-engine', 'Knowledge Engine', 'sources'), t('#/coverage', 'Coverage', 'coverage'),
       t('#/datasets', 'Datasets and snapshots', 'datasets'), t('#/search-synonyms', 'Search synonyms', 'datasets'), t('#/observatory', 'All observatories', 'observatories')],
-    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
+    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'knowledge-engine', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
   },
   health: {
     label: 'System health', icon: 'pulse', href: '#/system-health',
@@ -211,7 +216,7 @@ export const NAV = [
   { group: 'Advisory', items: ['advisory', 'enquiries'] },
   { group: 'Readers & API', items: ['audience', 'readers', 'api'] },
   { group: 'aipolicy App', items: ['app'] },
-  { group: 'Settings', items: ['team', 'config', 'automation', 'monthly', 'data', 'health', 'activity'] },
+  { group: 'Settings', items: ['team', 'config', 'automation', 'finance', 'monthly', 'data', 'health', 'activity'] },
 ];
 /** The menu group a section sits in (for the breadcrumbs). */
 export const groupOf = (key) => NAV.find((g) => g.items.includes(key))?.group ?? null;

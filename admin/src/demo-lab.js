@@ -293,7 +293,7 @@ export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, e
       if (!iq) return ok({ available: false });
       if (seg[3] === 'run') return bad(409, 'refused', { message: 'The demo has no connection to any AI provider, so the benchmark cannot run here. On the real system this sends the calls and stores every result.' });
       if (seg[3] === 'settings') { e.arm2 = body; return ok({ ok: true }); }
-      const st = e.arm2 ?? { models: [], temperatures: [0, 0.7], maxCallsPerRun: 432, maxUsdPerRun: null }, prompts = arm2Prompts(e);
+      const st = e.arm2 ?? { models: [], temperatures: [0, 0.7], maxCallsPerRun: 432, maxUsdPerRun: 2 }, prompts = arm2Prompts(e);
       return ok({ available: true, question: iq.id, specModels: ARM2_SPEC_MODELS, providers: { enabled: false, providers: [] }, settings: st, estimate: arm2Estimate(prompts, st.models, st.temperatures, {}),
         example: { system: prompts[0].system, user: prompts[0].user, case: prompts[0].case, profile: prompts[0].profile }, running: [], runs: [], failures: [] });
     }

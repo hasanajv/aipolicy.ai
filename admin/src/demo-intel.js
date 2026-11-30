@@ -154,7 +154,7 @@ const PROMPTS = [['news-editor', 'Sample preview: the real prompt is in api/prom
 
 // ---------------------------------------------------------------- handler
 // Demo: AI starts paused, as a new server does. Nothing is spent in the demo either way.
-const AI_CONTROL = { paused: true, dailyUsd: 1.5, monthlyUsd: 45, askPerDay: null, askPerDayDefault: 300, spentTodayUsd: 0, spentMonthUsd: 0 };
+const AI_CONTROL = { paused: true, dailyUsd: 1.5, monthlyUsd: 40, askPerDay: null, askPerDayDefault: 300, spentTodayUsd: 0, spentMonthUsd: 0 };
 export function intelQueues(can) {
   return { stories: can('news') ? stories.filter((s) => s.status === 'proposed').length : null, policy: can('hub') ? proposals.filter((p) => p.status === 'pending').length : null,
     briefings: can('newsletter') ? briefings.filter((b) => b.status === 'draft').length : null, failing_jobs: can('automation') ? 0 : null };
@@ -164,7 +164,7 @@ export function intelDemo({ method, p, seg, q, body, me, can, ok, bad, log, subs
   const now = () => new Date().toISOString();
   if (seg[0] === 'automation') {
     if (!can('automation')) return bad(403, 'not_allowed');
-    if (p === '/automation/ai-control' && method === 'PUT') { Object.assign(AI_CONTROL, { paused: !!body?.paused, dailyUsd: body?.dailyUsd ?? null, ...('monthlyUsd' in (body ?? {}) ? { monthlyUsd: body.monthlyUsd } : {}), ...('askPerDay' in (body ?? {}) ? { askPerDay: body.askPerDay } : {}) }); log(AI_CONTROL.paused ? 'paused all AI (no AI spending)' : 'switched AI on'); return ok({ ...AI_CONTROL }); }
+    if (p === '/automation/ai-control' && method === 'PUT') { if (AI_CONTROL.paused && !body?.paused && body?.confirm !== 'switch AI on') return bad(400, 'confirmation_required'); Object.assign(AI_CONTROL, { paused: !!body?.paused, dailyUsd: body?.dailyUsd ?? null, ...('monthlyUsd' in (body ?? {}) ? { monthlyUsd: body.monthlyUsd } : {}), ...('askPerDay' in (body ?? {}) ? { askPerDay: body.askPerDay } : {}) }); log(AI_CONTROL.paused ? 'paused all AI (no AI spending)' : 'switched AI on'); return ok({ ...AI_CONTROL }); }
     if (p === '/automation') return ok({
       control: { ...AI_CONTROL },
       ai: { enabled: true, providers: [{ name: 'openai', model: 'sample-model (set OPENAI_MODEL)', configured: true }, { name: 'anthropic', model: 'claude-opus-5-5', configured: true }] },

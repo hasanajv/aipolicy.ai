@@ -19,6 +19,7 @@ import { lawReviewDemo } from './demo-law-review.js';
 import { changesDemo } from './demo-changes.js';
 import { duplicatesDemo } from './demo-duplicates.js';
 import { relationshipsDemo } from './demo-relationships.js';
+import { knowledgeDemo } from './demo-knowledge.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
 import { governanceDemo } from './demo-governance.js';
@@ -30,6 +31,7 @@ import { configDemo } from './demo-config.js';
 import { controlDemo } from './demo-control.js';
 import { workspacesDemo } from './demo-workspaces.js';
 import { monthlyUpdateDemo } from './demo-monthly-update.js';
+import { costControlDemo } from './demo-cost.js';
 import { dbWorkspaceDemo } from './demo-db-workspace.js';
 import { ownerDemo } from './demo-owner.js';
 
@@ -59,6 +61,7 @@ const team = [
   { id: uuid(), email: 'advisory@example.org', name: 'Demo advisor', role: 'advisor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(30).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
   { id: uuid(), email: 'researcher@example.org', name: 'Demo researcher', role: 'researcher', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(20).toISOString(), last_login_at: daysAgo(4).toISOString(), locked: false },
   { id: uuid(), email: 'reviewer@example.org', name: 'Demo read-only reviewer', role: 'reviewer', active: true, totp_enabled: false, must_change_password: false, created_at: daysAgo(10).toISOString(), last_login_at: daysAgo(6).toISOString(), locked: false },
+  { id: uuid(), email: 'finance@example.org', name: 'Demo finance administrator', role: 'finance_admin', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(5).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
   { id: uuid(), email: 'former@example.org', name: 'Former team member (demo)', role: 'editor', active: false, totp_enabled: false, must_change_password: false, created_at: daysAgo(200).toISOString(), last_login_at: daysAgo(95).toISOString(), locked: false },
 ];
 // The signed-in person: `role` is the permission level the demo modules compare with ('admin' for a super admin, as in
@@ -262,6 +265,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (blOut) return blOut;
   const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)
   if (ctlOut) return ctlOut;
+  const ccOut = costControlDemo({ method, seg, q, body, me, can, ok, bad, log });   // Settings → Cost Control Centre (sample data, labelled)
+  if (ccOut) return ccOut;
   const muOut = monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body });   // Settings → Monthly update (sample run and report)
   if (muOut) return muOut;
   // Records held by the independent source check (admin/held.ts): none in the demo (sample data only).
@@ -317,6 +322,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (dup) return dup;
   const rel = relationshipsDemo({ method, seg, q, body, me, can, ok, bad, log });   // relationships and canonical Register systems (sample data)
   if (rel) return rel;
+  const ke = knowledgeDemo({ method, seg, q, body, me, can, ok, bad, log });   // aipolicy 2.0 Knowledge Engine page (sample figures and pairs)
+  if (ke) return ke;
   const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
   if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });

@@ -58,6 +58,7 @@ import ApiAccess from './pages/core/ApiAccess.jsx';
 import { AiTasks, LegalStatus, SearchSynonyms } from './pages/core/Backlog23Nov.jsx';
 import ResearchAssistant from './pages/core/ResearchAssistant.jsx';
 import MonthlyUpdate from './pages/core/MonthlyUpdate.jsx';
+import CostControl from './pages/core/CostControl.jsx';
 import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
 import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
@@ -66,6 +67,7 @@ import Corrections from './pages/core/Corrections.jsx';
 import Health from './pages/core/Health.jsx';
 import Changes from './pages/core/Changes.jsx';
 import Quality from './pages/core/Quality.jsx';
+import KnowledgeEngine from './pages/core/KnowledgeEngine.jsx';
 import Coverage from './pages/core/Coverage.jsx';
 import Duplicates from './pages/core/Duplicates.jsx';
 import Relationships, { RegisterSystems } from './pages/core/Relationships.jsx';
@@ -327,6 +329,7 @@ function App() {
   else if (top === 'automation') page = can('automation') ? <Automation /> : <NotAllowed />;
   else if (top === 'jobs') { const [, , , a, b] = route.split('/'); page = !can('jobs') ? <NotAllowed /> : id === 'run' && a && b ? <AutomationRun key={b} table={a} id={decodeURIComponent(b)} /> : id && a ? <AutomationJob key={`${id}/${a}`} kind={id} name={decodeURIComponent(a)} /> : <Jobs />; }
   else if (top === 'databases') page = can('automation') ? <Databases /> : <NotAllowed />;
+  else if (top === 'cost-control') page = can('finance') ? <CostControl /> : <NotAllowed />;   // aipolicy 2.0 Cost Control Centre (Super, Platform and Finance Administrators)
   else if (top === 'monthly-update') page = can('automation') ? <MonthlyUpdate key={id ?? 'latest'} id={id ?? null} /> : <NotAllowed />;   // the owner's "Run monthly update"
   else if (top === 'incident-map') page = can('incidents') ? <IncidentArea sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;
   else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : <HubPage sub={id} item={route.split('/')[3]} me={me} />;
@@ -347,6 +350,7 @@ function App() {
   else if (top === 'observatory') { const [, , slug, sub, item] = route.split('/'); page = can('observatories') ? <ObservatoryArea key={`${slug}/${sub}/${item}`} slug={slug} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'governance') { const [, , sub, item] = route.split('/'); page = can('observatories') || (me.capabilities ?? []).includes('observatories:approve_indicators') ? <GovernanceArea key={`${sub}/${item}`} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;
+  else if (top === 'knowledge-engine') { const pair = id === 'cross' ? route.split('/')[3] ?? null : null; page = can('sources') ? <KnowledgeEngine key={pair ?? 'overview'} id={pair} /> : <NotAllowed />; }   // aipolicy 2.0 Knowledge Engine (#/knowledge-engine, #/knowledge-engine/cross/<pair>)
   else if (top === 'source-suggestions') page = !can('sources') ? <NotAllowed /> : id ? <SuggestionDetail key={id} id={decodeURIComponent(id)} /> : <Suggestions />;
   else if (top === 'coverage') page = can('coverage') ? <Coverage /> : <NotAllowed />;
   else if (top === 'workspaces' && id) { location.replace(`#/db/${id}`); page = null; }   // older links: the M6.3 overview is now each database's workspace

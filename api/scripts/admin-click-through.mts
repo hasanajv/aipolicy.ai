@@ -53,7 +53,7 @@ const DBW: [string, string, string[]][] = [
 ];
 const SAMPLE_DRAFT = '5a1e0000-0000-4000-8000-000000000001';   // the demo's sample draft; the test server seeds one with the same id
 export const ROUTES: [string, Need][] = [
-  ['/', area('dashboard')], ['/search', area('dashboard')], ['/review', area('dashboard')], ['/corrections', area('dashboard')], ['/account', area('dashboard')],
+  ['/', area('dashboard')], ['/cost-control', area('finance')], ['/search', area('dashboard')], ['/review', area('dashboard')], ['/corrections', area('dashboard')], ['/account', area('dashboard')],
   ['/reports', area('reports')], ['/reports-overview', area('reports')], ['/inbox', area('reports')], ['/registry-public', area('reports')],
   ['/incident-map', area('incidents')], ['/incident-map/cases', area('incidents')], ['/incident-map/candidates', area('incidents')], ['/incident-map/feeds', area('incidents')],
   ['/observatory', area('observatories')], ...OBS.flatMap((s): [string, Need][] => [[`/observatory/${s}`, area('observatories')], [`/observatory/${s}/sources`, area('observatories')]]),

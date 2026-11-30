@@ -10,6 +10,7 @@ import { audit, type AdminEnv } from './auth.js';
 import { readAiControl, aiSpentToday, aiSpentThisMonth } from '../ai/control.js';
 import { readAiTasks, taskUsage, writeAiTask } from '../ai/tasks.js';
 import { listAiOperations, decideAiOperation } from '../ai/operations.js';
+import { catalogPrices } from '../ai/catalogue.js';
 
 const money = (max: number) => z.number().min(0).max(max).nullable().optional();
 
@@ -39,7 +40,7 @@ export function aiTasksAdmin(deps: Deps) {
     if (!b.success) return c.json({ error: 'invalid', issues: b.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`) }, 400);
     const { reason, ...patch } = b.data;
     if (patch.openai_model) {
-      const prices = (await db.query<{ value: Record<string, unknown> }>(`SELECT value FROM settings WHERE key = 'ai.prices'`)).rows[0]?.value ?? {};
+      const prices = await catalogPrices(db, true);   // the model catalogue: priced and available models only
       const base = patch.openai_model.replace(/-\d{4}-\d{2}-\d{2}$/, '');
       if (!(patch.openai_model in prices) && !(base in prices)) return c.json({ error: 'unpriced', message: `No price is set for ${patch.openai_model}: add its price first (a model whose cost cannot be counted is refused).` }, 400);
     }

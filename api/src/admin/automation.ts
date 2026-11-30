@@ -9,6 +9,10 @@ import { z } from 'zod';
 import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
+import { can } from './permissions.js';
+
+/** The owner's exact words (30 Nov 2026) that switch AI on; typed by a Super Administrator as confirmation. */
+export const AI_SWITCH_ON_PHRASE = 'switch AI on';
 import { JOBS, pausedJobs, runJob } from '../worker.js';
 import { loadPrompt } from '../ai/llm.js';
 import { MONTHLY_JOB, monthlySettings, setMonthlySettings, nextScheduled, startMonthlyRun } from '../intel/monthly.js';
@@ -60,13 +64,25 @@ export function automationAdmin(deps: Deps) {
 
   // The owner's master switch and daily ceiling for all AI spending.
   app.put('/ai-control', async (c) => {
-    const body = z.object({ paused: z.boolean(), dailyUsd: z.number().min(0).max(1000).nullable(), monthlyUsd: z.number().min(0).max(10000).nullable().optional(),
-      askPerDay: z.number().int().min(0).max(100000).nullable().optional() }).strict().safeParse(await c.req.json().catch(() => null));
+    const body = z.object({ paused: z.boolean(), dailyUsd: z.number().min(0).max(1000).nullable(), monthlyUsd: z.number().min(0).max(40).nullable().optional(),   // the owner's operational cap (US$40) is the most
+      askPerDay: z.number().int().min(0).max(100000).nullable().optional(), confirm: z.string().max(40).optional() }).strict().safeParse(await c.req.json().catch(() => null));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
     const before = await readAiControl(db, !!deps.cfg.ai.startPaused, true);
+    // "AI stays off until the owner says 'switch AI on'" (owner, 30 Nov 2026): only a Super Administrator may unpause,
+    // with that exact phrase typed as confirmation; the attempt by anyone else is refused (and logged). Pausing stays open
+    // to every Administrator.
+    if (before.paused && !body.data.paused) {
+      const staff = c.get('staff');
+      if (!can(staff.accountRole, 'ai:switch_on')) {
+        await audit(deps, staff, 'tried to switch AI on (refused: Super Administrator only)');
+        return c.json({ error: 'not_allowed', capability: 'ai:switch_on', message: 'Only a Super Administrator can switch AI on.' }, 403);
+      }
+      if (body.data.confirm !== AI_SWITCH_ON_PHRASE) return c.json({ error: 'confirmation_required', message: `Type exactly "${AI_SWITCH_ON_PHRASE}" to switch AI on.` }, 400);
+    }
+    delete (body.data as { confirm?: string }).confirm;
     const saved = await writeAiControl(db, body.data, c.get('staff').name);
     const usd = (v: number | null) => (v == null ? 'none' : '$' + v);
-    await audit(deps, c.get('staff'), saved.paused === before.paused ? 'changed the AI limits' : saved.paused ? 'paused all AI (no AI spending)' : 'switched AI on',
+    await audit(deps, c.get('staff'), saved.paused === before.paused ? 'changed the AI limits' : saved.paused ? 'paused all AI (no AI spending)' : `switched AI on (typed "${AI_SWITCH_ON_PHRASE}")`,
       `daily limit ${usd(saved.dailyUsd)}, monthly limit ${usd(saved.monthlyUsd)}, Ask questions per day ${saved.askPerDay ?? 'server default'}`);
     return c.json({ ...saved, spentTodayUsd: await aiSpentToday(db), spentMonthUsd: await aiSpentThisMonth(db) });
   });

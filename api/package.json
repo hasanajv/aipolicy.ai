@@ -66,6 +66,7 @@
     "dedup:run": "tsx src/jobs/dedup.ts",
     "datasets:snapshot": "tsx src/jobs/dataset-snapshots.ts",
     "relationships:run": "tsx src/jobs/relationships.ts",
+    "knowledge:sync": "tsx src/jobs/knowledge-sync.ts",
     "observatories:publish-initial": "tsx src/jobs/initial-collections-cli.ts"
   },
   "dependencies": {

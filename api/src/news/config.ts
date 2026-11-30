@@ -2,6 +2,8 @@
 // them at run time, so a change applies from the next job. Defaults are the values of migration 021.
 import type { Db } from '../db.js';
 import { costOf, type Prices } from '../ai/llm.js';
+import { catalogPrices } from '../ai/catalogue.js';
+import { readBudget } from '../ai/budget.js';
 
 export const DIMENSIONS = ['global', 'policy', 'technology', 'society', 'novelty', 'credibility', 'audience'] as const;
 export type Dimension = (typeof DIMENSIONS)[number];
@@ -27,7 +29,8 @@ export const DEFAULTS: NewsSettings = {
   thresholds: { preScore: 4, minScore: 60, breakingScore: 88, minConfidence: 'medium', maxAgeHours: 72, assessBatch: 15, assessPerCycle: 45 },
   models: { assess: 'gpt-5-mini', write: 'gpt-5-mini', escalate: null, verify: 'gpt-5-mini', fallback: false },
   generation: { minWords: 200, maxWords: 300, maxInputTokens: 12000, maxOutputTokens: 6000, timeoutMs: 120000, maxAttempts: 2, evidenceCharsPerSource: 2500, aiReview: 'risky' },
-  budget: { dailyUsd: 3, monthlyUsd: 60, maxCallsPerDay: 400 },
+  // A share of the ONE US$40 operational ledger (migration 279; ai/budget.ts shares.dailyNews, default 20 a month).
+  budget: { dailyUsd: 0.7, monthlyUsd: 20, maxCallsPerDay: 400 },
   autopublish: { enabled: false, minScore: 75, maxTier: 2 },
   slots: { times: ['06:30', '09:30', '12:30', '15:30', '18:30'] },
   crawler: { paused: false },
@@ -38,6 +41,10 @@ export async function newsSettings(db: Db): Promise<NewsSettings> {
   const rows = (await db.query<{ key: string; value: any }>(`SELECT key, value FROM settings WHERE key = ANY($1::text[])`, [KEYS.map((k) => `news.${k}`)])).rows;
   const out: any = {};
   for (const k of KEYS) out[k] = { ...(DEFAULTS[k] as object), ...(rows.find((r) => r.key === `news.${k}`)?.value ?? {}) };
+  // The news budget is a share of the operational ledger: never above the daily-news share (Cost Control Centre), so the
+  // two can never disagree. The ledger itself enforces the share on every request as well.
+  const share = (await readBudget(db)).shares.dailyNews;
+  out.budget = { ...out.budget, monthlyUsd: out.budget.monthlyUsd == null ? share : Math.min(out.budget.monthlyUsd, share) };
   return out as NewsSettings;
 }
 export async function setNewsSetting<K extends keyof NewsSettings>(db: Db, key: K, value: NewsSettings[K], by: string) {
@@ -45,8 +52,9 @@ export async function setNewsSetting<K extends keyof NewsSettings>(db: Db, key: 
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()`, [`news.${key}`, JSON.stringify(value), by]);
 }
 
+/** Prices of the model catalogue (ai/catalogue.ts), the single price source since aipolicy 2.0 Phase 1. */
 export async function aiPrices(db: Db): Promise<Prices> {
-  return (await db.query<{ value: Prices }>(`SELECT value FROM settings WHERE key = 'ai.prices'`)).rows[0]?.value ?? {};
+  return catalogPrices(db);
 }
 
 // ------------------------------------------------------------------ cost controls (backend, before every call)

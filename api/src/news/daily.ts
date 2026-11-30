@@ -19,7 +19,7 @@ export async function makeDailyBriefing(db: Db, ai: Ai, day = new Date().toISOSt
   if (arts.length < 2) return { skipped: 'fewer than two articles published' };
   const s = await newsSettings(db);
   await budgetGate(db, s, s.models.write);
-  const r = await ai.json({ task: 'news.daily', prompt: await getPrompt(db, 'news-daily'), schema, model: s.models.write ?? undefined, effort: 'low', maxTokens: 2500, ref: `daily:${day}`, providers: s.models.fallback ? undefined : ['openai'],
+  const r = await ai.json({ task: 'news.daily', prompt: await getPrompt(db, 'news-daily'), schema, model: s.models.write ?? undefined, effort: 'low', maxTokens: 2500, ref: `daily:${day}`, 
     input: { day, articles: arts.map((a) => ({ id: a.id, headline: a.headline, subtitle: a.dek, category: a.category, countries: a.jurisdictions, first_paragraph: (a.body ?? '').split('\n\n')[0] })) } });
   const ids = new Set(arts.map((a) => a.id));
   // Ids belong in the id field only: remove any the model wrote into a sentence.

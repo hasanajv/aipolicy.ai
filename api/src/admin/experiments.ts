@@ -22,6 +22,7 @@ import { funnelScreens } from '../experiments/funnel.js';
 import { codebookRows } from '../experiments/codebook.js';
 import { ARM2_SPEC_MODELS, Arm2Refused, arm2Estimate, arm2Progress, arm2Prompts, arm2Rows, arm2Settings, arm2SettingsSchema, inboxQuestion, runArm2, summariseArm2 } from '../experiments/arm2.js';
 import type { Prices } from '../ai/llm.js';
+import { catalogPrices } from '../ai/catalogue.js';
 import { median } from '../experiments/stats.js';
 import { LANGS, UNREVIEWED, NOT_REVIEWED, builtInInterface, isLang, langName, flagStale, languageStatus, textItems, type Translations } from '../experiments/i18n.js';
 import { labGatesAdmin, gateState, launchRefusal, ethicsWarning } from './lab-gates.js';
@@ -892,7 +893,7 @@ export function experimentsAdmin(deps: Deps) {
     const q = inboxQuestion(e.design);
     if (!q) return c.json({ available: false });
     const s = await arm2Settings(db, deps.ai ?? undefined), prompts = arm2Prompts(e);
-    const prices = ((await db.query<{ value: Prices }>(`SELECT value FROM settings WHERE key = 'ai.prices'`)).rows[0]?.value ?? {}) as Prices;
+    const prices: Prices = await catalogPrices(db);
     const rows = await arm2Rows(db, e.id);
     return c.json({ available: true, question: q.id, specModels: ARM2_SPEC_MODELS, providers: deps.ai?.status() ?? { enabled: false, providers: [] }, settings: s, estimate: arm2Estimate(prompts, s.models, s.temperatures, prices),
       example: prompts[0] ? { system: prompts[0].system, user: prompts[0].user, case: prompts[0].case, profile: prompts[0].profile } : null,

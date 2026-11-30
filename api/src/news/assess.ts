@@ -75,7 +75,7 @@ export async function assessStories(db: Db, ai: Ai, s: NewsSettings, opts: { ids
     await budgetGate(db, s, s.models.assess);
     const r = await ai.json({
       task: 'news.assess', prompt, schema, model: s.models.assess ?? undefined, effort: 'low', maxTokens: 1200 + 450 * batch.length, timeoutMs: s.generation.timeoutMs,
-      providers: s.models.fallback ? undefined : ['openai'], ref: `assess:${batch.length}`,
+      ref: `assess:${batch.length}`,
       input: { today: new Date().toISOString().slice(0, 10), categories: categories.map((c) => ({ id: c.slug, name: c.name, covers: c.description })), tags: tags.map((x) => x.slug), candidates: packs.map((p) => p.candidate) },
     });
     calls++;

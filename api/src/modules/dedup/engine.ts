@@ -93,7 +93,11 @@ export function scorePair(a: Prepared, b: Prepared, keyCount: (k: string) => num
 export interface Pair { left: string; right: string; score: number; band: string; reasons: Reason[]; block: string }
 export interface GenStats { records: number; blocks: number; compared: number; proposed: number }
 
-export function generatePairs(records: DedupRecord[], o: { threshold?: number } = {}): { pairs: Pair[]; stats: GenStats } {
+/**
+ * Candidate pairs of a set of records. `cross` (aipolicy 2.0 WP2.4, modules/dedup/cross.ts): only pairs of records of two
+ * DIFFERENT datasets are counted and scored (the within-dataset pairs are the daily run's).
+ */
+export function generatePairs(records: DedupRecord[], o: { threshold?: number; cross?: boolean } = {}): { pairs: Pair[]; stats: GenStats } {
   const recs = records.map(prepare);
   const byId = new Map(recs.map((r) => [r.id, r]));
   const index = new Map<string, string[]>();
@@ -117,6 +121,7 @@ export function generatePairs(records: DedupRecord[], o: { threshold?: number } 
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
       const [l, r] = ids[i]! < ids[j]! ? [ids[i]!, ids[j]!] : [ids[j]!, ids[i]!];
       if (l === r) continue;
+      if (o.cross && byId.get(l)!.dataset === byId.get(r)!.dataset) continue;
       const key = `${l}\u0001${r}`;
       const s = shared.get(key) ?? { n: 0, strong: null };
       if (strong) s.strong = s.strong ?? k.split(':')[0]!; else s.n++;

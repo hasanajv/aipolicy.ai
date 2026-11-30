@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.8.0';
+export const API_DESCRIPTION_VERSION = '1.9.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -102,7 +102,8 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
     al: 'Algorithm Register', gov: 'AI Governance Implementation Observatory', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'AI Policy News',
-    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations' };
+    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations',
+    ke: 'Knowledge Engine (common records and graph)' };
   return [
     // the API itself, datasets, dictionaries, snapshots
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
@@ -134,6 +135,17 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/intelligence/organisations', tag: T.intel, summary: 'Organisations named by published records, by name.', query: [TEXT, q('type', 'Kind of organisation.'), COUNTRY_LIST, q('role', 'Role in the records.'), q('dataset', 'Dataset id.'), PAGE, PAGE_SIZE(100)] },
     { method: 'get', path: '/v1/intelligence/organisations/{id}', tag: T.intel, summary: 'One organisation: names used, records per database with roles, confirmed links (404 `merged` with `moved_to`).' },
     { method: 'get', path: '/v1/intelligence/related/{type}/{id}', tag: T.intel, summary: 'Confirmed cross-database links of one public record (both directions).', description: '`type` is one of im_cases, intel_records, algo_systems, obs_records.' },
+    // aipolicy 2.0 Knowledge Engine (draft wording): the common record layer and the knowledge graph, published data only
+    { method: 'get', path: '/v1/records/meta', tag: T.ke, summary: 'The six evidence classes (definitions and the rule of each), where each common field comes from in every database, and published records per database and evidence class (counts only).' },
+    { method: 'get', path: '/v1/records/{dataset}/{id}/meta', tag: T.ke, summary: 'One published record in the common shape: title, description, country and jurisdiction, responsible institution, organisation, dates, source address, type and authority, verification, evidence class with its basis, provenance, history (stored versions) and its graph node.',
+      description: '`dataset` is a dataset id (law-and-standards, incident-map, algorithm-register, an observatory, governance-implementation); never the Bias Registry. `id` is the record\'s identifier.' },
+    { method: 'get', path: '/v1/graph/meta', tag: T.ke, summary: 'Node categories and relation types with counts of public nodes and edges; the fixed rules that state an edge (no AI).' },
+    { method: 'get', path: '/v1/graph/entities', tag: T.ke, summary: 'Public entity nodes (countries, governments, regulators, organisations, companies, laws, risks, technologies …) by name.',
+      query: [q('category', 'Node category (see /v1/graph/meta).'), q('q', 'Text in the name (at least 2 characters).', { type: 'string', minLength: 2, maxLength: 120 }), q('country', 'ISO 3166-1 alpha-2 code.'), PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/graph/entities/{id}', tag: T.ke, summary: 'An entity and its public neighbours; every edge with its provenance (the record and field that state it, or the person\'s confirmation). 404 `merged` with `moved_to`.',
+      query: [q('relation', 'Only this relation type.'), PAGE, PAGE_SIZE(500)] },
+    { method: 'get', path: '/v1/graph/records/{type}/{id}', tag: T.ke, summary: 'A published record and its public neighbours, every edge with its provenance.',
+      description: '`type` is one of intel_records, intel_institutions, im_cases, algo_systems, obs_records, gov_observations.', query: [q('relation', 'Only this relation type.'), PAGE, PAGE_SIZE(500)] },
     // Incident Map
     { method: 'get', path: '/v1/incidents/meta', tag: T.im, summary: 'Vocabularies, status groups, field labels, counts and date of the data.' },
     { method: 'get', path: '/v1/incidents/dashboard', tag: T.im, summary: 'Figures of the map page (published cases only).' },

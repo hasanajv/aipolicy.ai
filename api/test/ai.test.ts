@@ -32,24 +32,44 @@ function mockProviders(opts: { openai: 'fail' | 'ok'; anthropic: 'ok' | 'refusal
 const cfgFor = (base: string): AiConfig => ({ enabled: true, order: ['openai', 'anthropic'],
   openai: { apiKey: 'test', model: 'your-openai-model', baseUrl: `${base}/oa` }, anthropic: { apiKey: 'test', model: 'claude-opus-5-5', baseUrl: `${base}/an` } });
 const schema = z.object({ answer: z.string() });
-/** The models of these tests get a price: a model with no price is refused by the gate (cost control). */
-const priced = (db: Awaited<ReturnType<typeof setup>>['db']) => db.query(`UPDATE settings SET value = value || '{"your-openai-model": {"input": 1, "output": 2}, "claude-opus-5-5": {"input": 4, "output": 20}, "gpt-4o": {"input": 2.5, "output": 10}}'::jsonb WHERE key = 'ai.prices'`);
+/** The models of these tests get a price in the model catalogue: a model with no price is refused by the gateway.
+ *  Test-only prices; the benchmark task (off by default since migration 268) is switched on in this throw-away database. */
+const priced = async (db: Awaited<ReturnType<typeof setup>>['db']) => {
+  await db.query(`INSERT INTO ai_models (model, provider, input_usd_per_mtok, output_usd_per_mtok, available, status, price_confirmed) VALUES
+    ('your-openai-model','openai',1,2,true,'active',true), ('claude-opus-5-5','anthropic',4,20,true,'active',true), ('claude-haiku-5-5','anthropic',1,2,true,'active',true),
+    ('gpt-4o','openai',2.5,10,true,'active',true), ('gpt-5-mini','openai',1,2,true,'active',true), ('cheap-claude','anthropic',0.5,1,true,'active',true)
+    ON CONFLICT (model) DO UPDATE SET input_usd_per_mtok = EXCLUDED.input_usd_per_mtok, output_usd_per_mtok = EXCLUDED.output_usd_per_mtok, available = true, price_confirmed = true`);
+  await db.query(`UPDATE ai_tasks SET enabled = true WHERE task = 'experiments.arm2'`);
+};
 
 describe('AI layer', () => {
-  it('falls back from the primary provider to Claude and logs both attempts', async () => {
+  it('no automatic escalation: after the primary model fails, a more expensive provider is never tried; only an assigned, equal-or-cheaper fallback is', async () => {
     const { db } = await setup(); await priced(db);
     const m = await mockProviders({ openai: 'fail', anthropic: 'ok' });
     try {
       const ai = createAi(cfgFor(m.base), db);
-      const r = await ai.json({ task: 'test.answer', prompt: loadPrompt('news-writer'), input: { q: 'x' }, schema });
-      expect(r).toEqual(expect.objectContaining({ data: { answer: 'from claude' }, provider: 'anthropic', model: 'claude-opus-5-5' }));
+      // 1. No fallback assigned: the failure is recorded and the request stops; Claude (dearer) is never called.
+      await expect(ai.json({ task: 'test.answer', prompt: loadPrompt('news-writer'), input: { q: 'x' }, schema })).rejects.toThrow(/no fallback model is assigned/);
+      expect(m.seen.filter((s) => s.path.startsWith('/an'))).toHaveLength(0);
+      expect((await db.query<any>(`SELECT provider, ok, ledger_entry_id IS NOT NULL AS metered FROM ai_runs ORDER BY id`)).rows).toEqual([{ provider: 'openai', ok: false, metered: true }]);
+      // The SDK makes no retry of its own (a 400 is not retried by the gateway either): one request reached the provider.
+      expect(m.seen.filter((s) => s.path.startsWith('/oa'))).toHaveLength(1);
+      // 2. A more expensive fallback cannot be used even if it is assigned in the catalogue.
+      await db.query(`UPDATE ai_models SET fallback_model = 'claude-opus-5-5' WHERE model = 'your-openai-model'`);
+      const ai2 = createAi(cfgFor(m.base), db);
+      await expect(ai2.json({ task: 'test.answer', prompt: loadPrompt('news-writer'), input: { q: 'x' }, schema })).rejects.toThrow(/no automatic escalation/);
+      expect(m.seen.filter((s) => s.path.startsWith('/an'))).toHaveLength(0);
+      // 3. An equal-or-cheaper fallback assigned by an administrator is used.
+      await db.query(`UPDATE ai_models SET fallback_model = 'cheap-claude' WHERE model = 'your-openai-model'`);
+      const ai3 = createAi({ ...cfgFor(m.base), anthropic: { apiKey: 'test', model: 'claude-opus-5-5', baseUrl: `${m.base}/an` } }, db);
+      const r = await ai3.json({ task: 'test.answer', prompt: loadPrompt('news-writer'), input: { q: 'x' }, schema });
+      expect(r).toEqual(expect.objectContaining({ data: { answer: 'from claude' }, provider: 'anthropic', model: 'cheap-claude' }));
       const sent = m.seen.find((s) => s.path.startsWith('/an'))!.body;
+      expect(sent.model).toBe('cheap-claude');
       expect(sent.output_config.format.type).toBe('json_schema');
-      expect(sent.fallbacks).toBe('default');
+      expect(sent).not.toHaveProperty('fallbacks');                     // no server-side switch to another model either
       const oa = m.seen.find((s) => s.path.startsWith('/oa'))!.body;
       expect(oa.text.format).toEqual(expect.objectContaining({ type: 'json_schema', strict: true }));
-      const runs = (await db.query<{ provider: string; ok: boolean }>('SELECT provider, ok FROM ai_runs ORDER BY id')).rows;
-      expect(runs).toEqual([{ provider: 'openai', ok: false }, { provider: 'anthropic', ok: true }]);
     } finally { m.close(); }
   });
 
