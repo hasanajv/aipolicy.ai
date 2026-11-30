@@ -4,7 +4,7 @@
 //   GET  /summary                                 every output: last computation, input hash, query version, coverage; runs;
 //                                                 configuration; switches; methodology parts with their status; the AI task
 //   GET  /outputs/:id                             the latest stored result of one output (as the public API serves it)
-//   GET  /benchmark/ranking-preview               INTERNAL preview of the ordering (never published while the switch is off)
+//   GET  /benchmark/ranking-preview               INTERNAL preview of the ordering for the staff of the area (never published while the switch is off)
 //   POST /recompute { force? }                    administrators: refresh now (recomputes only outputs whose inputs changed)
 //   PUT  /config { …settings }                    administrators: thresholds and minimums (validated ranges)
 //   PUT  /switches/:id { on }                     Super Administrator only; benchmark_ranking needs the approved methodology
@@ -50,7 +50,6 @@ export function analysisAdmin(deps: Deps) {
   });
 
   app.get('/benchmark/ranking-preview', async (c) => {
-    if (!isAdminRole(c.get('staff').role)) return c.json({ error: 'forbidden', message: 'Administrators only' }, 403);
     const l = await latestOutput(db, 'benchmark');
     return c.json({ published: await rankingPublished(db), preview_only: true, note: 'INTERNAL PREVIEW — not published. No ranking is published until the owner approves the benchmark methodology and switches the ranking on.',
       ranking: l ? benchmarkRanking(l.result, await getConfig(db)) : [] });

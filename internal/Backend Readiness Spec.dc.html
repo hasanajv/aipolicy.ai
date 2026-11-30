@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    doc-page:not(:defined) { visibility:hidden; }
+    body { margin:0; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }
+    doc-page { color:#161A22; font-size:10.5pt; line-height:1.6; }
+    doc-page * { font-family:'Sora', sans-serif; }
+    doc-page code, doc-page pre, doc-page pre * { font-family:'SF Mono','Roboto Mono',monospace; }
+    doc-page h1 { font-size:26pt; font-weight:800; letter-spacing:-0.02em; line-height:1.08; margin:0 0 6px; }
+    doc-page h2 { font-size:14pt; font-weight:700; letter-spacing:-0.01em; line-height:1.2; margin:30px 0 10px; padding-bottom:7px; border-bottom:2px solid #B23B2E; }
+    doc-page h3 { font-size:11.5pt; font-weight:700; line-height:1.3; margin:20px 0 6px; }
+    doc-page h4 { font-size:10pt; font-weight:700; line-height:1.3; margin:14px 0 4px; color:#B23B2E; }
+    doc-page p { margin:0 0 10px; text-wrap:pretty; }
+    doc-page ul, doc-page ol { margin:0 0 12px; padding-left:18px; }
+    doc-page li { margin-bottom:5px; }
+    doc-page table { width:100%; border-collapse:collapse; margin:10px 0 16px; font-size:8.8pt; line-height:1.45; }
+    doc-page th { text-align:left; font-weight:700; font-size:7.8pt; letter-spacing:0.06em; text-transform:uppercase; color:#4A4F5C; border-bottom:1.5px solid #161A22; padding:6px 9px 6px 0; vertical-align:bottom; }
+    doc-page td { border-bottom:1px solid #DCD6C8; padding:7px 9px 7px 0; vertical-align:top; }
+    doc-page code { font-family:'SF Mono','Roboto Mono',monospace; font-size:8.6pt; background:#EFEAE0; padding:1px 4px; border-radius:2px; }
+    doc-page pre { font-family:'SF Mono','Roboto Mono',monospace; font-size:8.4pt; line-height:1.5; background:#12151C; color:#EFEAE0; padding:12px 14px; border-radius:3px; white-space:pre-wrap; break-inside:avoid; margin:8px 0 14px; }
+    doc-page pre code { background:none; color:inherit; padding:0; font-size:inherit; }
+    doc-page .callout { break-inside:avoid; orphans:3; widows:3; }
+    doc-page a { color:#B23B2E; }
+  </style>
+  <script src="./doc-page.js"></script>
+</helmet>
+
+<doc-page margin="0.7in">
+
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:3px solid #161A22; padding-bottom:10px; margin-bottom:22px;">
+    <span style="font-family:'Sora'; font-size:13pt; font-weight:800; letter-spacing:-0.02em;">aipolicy</span>
+    <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:8pt; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">Internal — Engineering &amp; Legal</span>
+  </div>
+
+  <h1>Backend &amp; Data Readiness Specification</h1>
+  <p style="font-size:12pt; line-height:1.5; color:#4A4F5C; margin:0 0 6px;">What has to be true, built and legally sound before aipolicy.ai stops being a website and starts being an institution that holds other people's evidence.</p>
+  <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:8.5pt; color:#4A4F5C; margin:0 0 26px;">Version 1.0 · August 2026 · Prepared against the current 20-page front end</p>
+
+  <div class="callout" style="background:#EFEAE0; border-left:3px solid #B23B2E; padding:14px 18px; margin:0 0 24px;">
+    <p style="margin:0 0 8px; font-weight:700; font-size:10pt;">The one-paragraph version</p>
+    <p style="margin:0; font-size:9.5pt; line-height:1.55;">The Registry is not a contact form. It collects race, religion, disability and sexual orientation from people describing harm they have suffered — Article 9 special-category data under GDPR — while promising anonymity. That single fact determines the database schema, the hosting jurisdiction, the messaging architecture, the moderation pipeline and the launch sequence. Build the Registry's data path first and correctly; everything else on this site is comparatively ordinary web engineering.</p>
+  </div>
+
+  <h2>Part I — Correctness audit</h2>
+  <p>Claims currently rendered on the site, and whether they survive contact with a real backend. The risk is not that today's copy is dishonest — the homepage is explicitly labelled illustrative. The risk is that the labels get removed on launch day without the substance behind them arriving at the same time.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:26%;">Claim on site</th><th style="width:12%;">Status</th><th>What must exist before it can stand unqualified</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>"100+ countries tracked"</td><td>Needs proof</td><td>A jurisdiction table with ≥100 rows, each with at least one sourced instrument and a last-reviewed date. Publish the country list so the number is checkable.</td></tr>
+      <tr><td>"128,940 scanned" / "41,230 scanned"</td><td>Labelled illustrative</td><td>Either wire to a real counter with a stated definition of "scan", or keep frozen and labelled. Do not un-freeze without a definition a journalist could audit.</td></tr>
+      <tr><td>"Independent expert verification before publication"</td><td>Process required</td><td>A named verification protocol, a reviewer roster, and a published rejection rate. See Part VI.</td></tr>
+      <tr><td>"Anonymous by default, no account required"</td><td>Architecturally binding</td><td>No IP retention, no email requirement, claim-code follow-up rather than identity. This constrains the schema — Part IV.</td></tr>
+      <tr><td>"Optional routing to legal &amp; advocacy support"</td><td>Partners required</td><td>Named referral partners with a written data-sharing agreement each. Routing personal data to a third party without one is a transfer violation.</td></tr>
+      <tr><td>Monthly State of AI Bias briefing</td><td>Cadence promise</td><td>Twelve issues a year is a public commitment. Have three drafted before announcing the first.</td></tr>
+      <tr><td>"Expert-witness reports for courts &amp; regulators"</td><td>Credential-bound</td><td>Named individuals with admissible standing in at least one named jurisdiction. Otherwise soften to "expert reports".</td></tr>
+      <tr><td>Bern HQ + Vienna branch</td><td>Legal consequence</td><td>Vienna is an EU establishment. That likely makes the Austrian DSB your GDPR lead supervisory authority — a benefit, but it must be registered, not implied. See Part III.</td></tr>
+      <tr><td>Whistleblower option in the report form</td><td><strong>Correct now</strong></td><td>aipolicy is not a designated reporting channel under EU Directive 2019/1937, and Switzerland has no general private-sector whistleblower statute. The form must say so — see Part I.1.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>I.1 — Corrections to make now, before any backend work</h3>
+  <ol>
+    <li><strong>Whistleblower disclaimer.</strong> The report form offers "I'm an employee / whistleblower of the organisation" as a role. Someone selecting it may believe they are acquiring legal protection. Add, at that field: <em>"Reporting here does not give you whistleblower protection under EU Directive 2019/1937 or national law. If you are an employee reporting your own employer, seek legal advice before submitting — we can point you to a partner."</em> This is the highest-severity correctness item on the site.</li>
+    <li><strong>Eight dead newsletter forms.</strong> Every page's footer accepts an email address and silently discards it. Users believe they subscribed. Until the list exists, either wire all eight to the real endpoint at once or replace them with a link to a single subscribe page.</li>
+    <li><strong>Contact form discards messages.</strong> Same failure, higher stakes — this is the institutional-business channel. Until there is a backend, make it a <code>mailto:</code> link so nothing is lost.</li>
+    <li><strong>The eight-step report form has no draft persistence.</strong> A survivor of algorithmic harm gets eight steps in, closes the tab, loses everything. Save to <code>localStorage</code> per step with a visible "saved locally, clear draft" control — a privacy-relevant feature, so it must be disclosed and clearable.</li>
+    <li><strong>Justified text on Contact.</strong> Cosmetic, one line, same fix already applied to the homepage.</li>
+  </ol>
+
+  <h2>Part II — Data inventory</h2>
+  <p>Everything the current front end collects. This is the input to both the schema and the Records of Processing Activities you are legally required to keep.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:20%;">Surface</th><th style="width:32%;">Fields</th><th style="width:16%;">Sensitivity</th><th>Lawful basis</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Registry report (8 steps)</td><td>Sector, decision outcome, country, timing, AI involvement, role, age band, gender, bias basis (multi), severity 1–5, confidence, people affected, human review, evidence types, desired outcome, free-text story, notes, consent flags</td><td><strong style="color:#B23B2E;">Art. 9 special category</strong></td><td>Explicit consent, Art. 9(2)(a); research corpus additionally under Art. 9(2)(j) + Art. 89 safeguards</td></tr>
+      <tr><td>Evidence uploads</td><td>Screenshots, letters, decision documents, recordings</td><td><strong style="color:#B23B2E;">Highest — third-party PII</strong></td><td>Consent; requires envelope encryption and a redaction step</td></tr>
+      <tr><td>Contact form</td><td>Name, work email, organisation, country, service interest, message</td><td>Ordinary B2B</td><td>Legitimate interest / pre-contractual steps</td></tr>
+      <tr><td>Newsletter (8 footers)</td><td>Email</td><td>Ordinary</td><td>Consent, double opt-in</td></tr>
+      <tr><td>Account signup</td><td>Organisation, email, password</td><td>Credentials</td><td>Contract</td></tr>
+      <tr><td>DSAR form</td><td>Identity + request type</td><td>Identity documents</td><td>Legal obligation; delete verification docs at 30 days</td></tr>
+      <tr><td>Intelligence Hub search</td><td>Query strings</td><td>Behavioural</td><td>Do not log per-user. A regulator searching "Austria enforcement" is itself sensitive.</td></tr>
+      <tr><td>Admin console</td><td>Report month, access tier, teaser, registry entries</td><td>Editorial</td><td>Contract; full audit log required</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Part III — Legal architecture</h2>
+  <p>This is not a compliance appendix; it dictates the schema. Decide it before writing a migration.</p>
+
+  <h3>III.1 — Two regimes at once</h3>
+  <p>Bern HQ puts you under the revised Swiss Federal Act on Data Protection (revFADP, in force September 2023). The Vienna branch is an establishment in the EU, so GDPR applies directly rather than merely extraterritorially — and Austria's DSB is a plausible lead supervisory authority under the one-stop-shop. Register there deliberately: a single named lead authority is a significant operational advantage over fielding twenty-seven of them.</p>
+
+  <h3>III.2 — Mandatory instruments</h3>
+  <ul>
+    <li><strong>Data Protection Impact Assessment</strong> (GDPR Art. 35; revFADP Art. 22). Not optional — large-scale special-category processing triggers it automatically. Publishing a redacted version would be a genuine differentiator for an institute that audits others.</li>
+    <li><strong>Records of Processing Activities</strong> (Art. 30 / revFADP Art. 12).</li>
+    <li><strong>Data Protection Officer.</strong> Art. 37(1)(c) makes one mandatory for large-scale Art. 9 processing. Name them publicly on the Imprint.</li>
+    <li><strong>Processor agreements</strong> with every vendor touching report data, and a written data-sharing agreement per referral partner.</li>
+    <li><strong>Breach runbook</strong> — 72 hours to notify under GDPR. Write it before you need it.</li>
+  </ul>
+
+  <h3>III.3 — The anonymity paradox</h3>
+  <p>Two site promises are in direct tension: "anonymous by default, no account required" and the DSAR page's offer of access, rectification and erasure. If a report is genuinely anonymous, you cannot identify it as belonging to a requester — and true anonymisation removes it from GDPR's scope entirely, which is the outcome you want.</p>
+  <p>Resolve it with a <strong>claim code</strong>, not an account. At submission, generate a high-entropy code, display it exactly once, store only its Argon2id hash. The code is the sole handle for status checks, follow-up messages and erasure requests. Say plainly on the page: <em>"This code is the only way to reach your report. We cannot recover it."</em> This is the SecureDrop pattern and it is the correct one here.</p>
+
+  <h3>III.4 — Retention schedule</h3>
+  <table>
+    <thead><tr><th style="width:34%;">Data</th><th style="width:20%;">Retention</th><th>Then</th></tr></thead>
+    <tbody>
+      <tr><td>Raw report incl. free text</td><td>24 months</td><td>Irreversibly reduce to the coded fields; drop narrative and contact data</td></tr>
+      <tr><td>Evidence files</td><td>12 months post-verification</td><td>Destroy key material; retain only the analyst's written finding</td></tr>
+      <tr><td>Coded research record</td><td>Indefinite</td><td>Anonymised under Art. 89; out of GDPR scope</td></tr>
+      <tr><td>Claim-code hash</td><td>Life of raw report</td><td>Deleted with it, severing the last link</td></tr>
+      <tr><td>Contact enquiries</td><td>36 months</td><td>Delete</td></tr>
+      <tr><td>Newsletter</td><td>Until unsubscribe + 30 days</td><td>Retain a suppression hash only</td></tr>
+      <tr><td>Rate-limit keys</td><td>24 hours</td><td>Auto-expire; never a raw IP</td></tr>
+      <tr><td>Admin audit log</td><td>7 years</td><td>Append-only, no content</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Part IV — Data model</h2>
+  <p>PostgreSQL. The central move is separating the <strong>identifiable report</strong> from its <strong>anonymised research twin</strong> at write time, so that expiring the former never damages the latter.</p>
+
+  <pre><code>reports
+  id uuid pk · ref citext unique          -- human ref, e.g. AIP-2026-08-0417
+  claim_code_hash text                    -- argon2id; NEVER the code
+  status enum(received, screening, triage, in_review,
+              verifying, published, held, merged, rejected)
+  sector, country_iso2, decision_outcome, timing_bucket
+  ai_involvement, human_review, people_affected_bucket
+  severity smallint(1..5), confidence
+  reporter_role, age_bucket, gender          -- coarse by design
+  bias_basis text[]                          -- ART. 9 DATA
+  desired_outcome text[], evidence_types text[]
+  story_encrypted bytea, notes_encrypted bytea
+  consent_research bool, consent_publish bool, consent_contact bool
+  consent_captured_at timestamptz, consent_version text
+  submitted_at, expires_at, redacted_at
+
+report_evidence
+  id · report_id fk · object_key · sha256 · mime · size_bytes
+  dek_wrapped bytea       -- per-file key, wrapped by the KMS master
+  scan_status enum(pending, clean, infected, quarantined)
+  redaction_status enum(raw, redacted, destroyed)
+
+report_events            -- append-only; the verification audit trail
+  id · report_id · actor_id · action · from_status · to_status
+  rationale · occurred_at
+
+report_threads / report_messages
+  thread_id · report_id · direction enum(inbound, outbound)
+  body_encrypted · sent_at · read_at        -- claim-code inbox, no email
+
+registry_entries         -- the PUBLIC record; no fk to reports
+  id · published_ref · sector · country_iso2 · year
+  summary · pattern_tags text[] · verification_level
+  source_count int · published_at
+
+pattern_clusters         -- many reports -&gt; one Advisory lead
+  id · label · sector · method · member_count · opened_at
+
+jurisdictions            -- backs the "100+ countries" claim
+  iso2 pk · name · region · instrument_count · last_reviewed_at
+
+instruments              -- Intelligence Hub
+  id · jurisdiction · title · type · stage · in_force_on
+  source_url · source_hash · full_text_tsv · last_verified_at
+
+instrument_revisions     -- the stage history the Admin page promises
+  instrument_id · from_stage · to_stage · changed_at · editor_id · citation
+
+crosswalks               -- AI Act &lt;-&gt; ISO 42001 &lt;-&gt; NIST AI RMF
+  from_instrument · from_clause · to_instrument · to_clause
+  relation enum(equivalent, broader, narrower, related) · note
+
+organisations · users · memberships · api_keys
+subscriptions            -- email_hash · confirmed_at · source_page
+                         -- unsub_token · suppression_hash
+alert_rules              -- user_id · jurisdictions[] · sectors[] · cadence
+contact_enquiries · dsar_requests · admin_audit_log</code></pre>
+
+  <h4>Three schema decisions worth defending</h4>
+  <ul>
+    <li><code>registry_entries</code> holds <strong>no foreign key</strong> to <code>reports</code>. A published entry must not be re-linkable to its reporter, even by someone holding the database. Promotion is a one-way copy, performed by a human.</li>
+    <li>Free text is encrypted at the column level with a key the application holds and the database does not. A read-only DB compromise then yields coded fields, not survivor testimony.</li>
+    <li>Demographics are stored as <strong>buckets, never exact values</strong>. The form already does this. Preserve it in the schema: exact age plus country plus sector plus employer is often uniquely identifying.</li>
+  </ul>
+
+  <h2>Part V — API surface</h2>
+  <table>
+    <thead><tr><th style="width:38%;">Endpoint</th><th style="width:14%;">Auth</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>POST /v1/reports</code></td><td>None</td><td>Returns claim code once. Captcha + rate limit. Idempotency key.</td></tr>
+      <tr><td><code>POST /v1/reports/:ref/evidence</code></td><td>Claim code</td><td>Pre-signed direct-to-storage upload; AV scan before analyst access.</td></tr>
+      <tr><td><code>POST /v1/reports/lookup</code></td><td>Claim code</td><td>Status + thread. Constant-time compare; aggressive throttle.</td></tr>
+      <tr><td><code>POST /v1/reports/:ref/messages</code></td><td>Claim code</td><td>Reporter side of the anonymous inbox.</td></tr>
+      <tr><td><code>DELETE /v1/reports/:ref</code></td><td>Claim code</td><td>Self-service erasure — satisfies Art. 17 without identity proof.</td></tr>
+      <tr><td><code>GET /v1/registry</code></td><td>Public</td><td>Published entries only. Cacheable. Feeds the public registry page.</td></tr>
+      <tr><td><code>GET /v1/instruments</code></td><td>Public / tiered</td><td>Title, stage, jurisdiction free; full text and history gated, as the Hub page already states.</td></tr>
+      <tr><td><code>GET /v1/crosswalks</code></td><td>Tiered</td><td>The most commercially valuable endpoint you own.</td></tr>
+      <tr><td><code>POST /v1/subscriptions</code></td><td>None</td><td>Double opt-in; always returns the same response regardless of prior state.</td></tr>
+      <tr><td><code>POST /v1/contact</code></td><td>None</td><td>Captcha; routes by service interest to the right arm's queue.</td></tr>
+      <tr><td><code>POST /v1/dsar</code></td><td>Identity</td><td>30-day SLA timer starts on receipt.</td></tr>
+      <tr><td><code>/v1/admin/*</code></td><td>Staff + MFA</td><td>Every mutation writes to <code>admin_audit_log</code>. No exceptions.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Part VI — The report pipeline</h2>
+  <p>The Registry page promises "independent expert verification before publication". That sentence is a workflow, and it is what separates a registry from a complaints box.</p>
+  <ol>
+    <li><strong>Received</strong> — written, claim code issued, acknowledgement rendered on screen (never emailed unless contact consent was given).</li>
+    <li><strong>Automated screening</strong> — spam heuristics, near-duplicate detection against recent submissions, coordinated-campaign signals. Machine decisions here are advisory only. An institute that audits automated decision-making must not let an automated decision silently discard a person's account of harm; every auto-flag is queued for a human, and that policy should be published.</li>
+    <li><strong>Triage</strong> — analyst assigns plausibility, sector confirmation, and either a new or existing <code>pattern_cluster</code>.</li>
+    <li><strong>Verification</strong> — evidence examined, external corroboration sought, second reviewer required before publication. Record who, when and on what basis in <code>report_events</code>.</li>
+    <li><strong>Outcome</strong> — published (a fresh anonymised entry), merged into a cluster, held pending more evidence, or rejected with a reason visible to the reporter via their claim code.</li>
+    <li><strong>Escalation</strong> — a cluster crossing a defined threshold becomes an Advisory lead or a Research question. This is the compounding cycle the homepage describes; make the threshold explicit rather than editorial.</li>
+  </ol>
+  <p>Publish a <strong>verification level</strong> on every registry entry — self-reported, documented, corroborated, independently confirmed. Readers can then weight entries, and you are protected from having a single unverified account treated as an institutional finding.</p>
+
+  <h2>Part VII — Messaging</h2>
+  <p>Five distinct channels, routinely and incorrectly built as one.</p>
+
+  <h4>1. Anonymous reporter inbox — build this first</h4>
+  <p>Claim-code-gated, on-site, no email. The reporter returns, enters the code, sees status and a message thread with the analyst. This is the only mechanism that makes "anonymous by default" and "optional routing to support" coexist. Without it, follow-up forces an email address and the anonymity promise quietly dies.</p>
+
+  <h4>2. Transactional email</h4>
+  <p>Confirmations, password resets, DSAR acknowledgements, alert digests. Dedicated subdomain (<code>mail.aipolicy.ai</code>) with SPF, DKIM and DMARC at <code>p=reject</code> from day one — an institute whose domain can be spoofed has a credibility problem, not a deliverability problem. Never include report content in an email body.</p>
+
+  <h4>3. Newsletter</h4>
+  <p>Double opt-in, one-click unsubscribe (RFC 8058), suppression list, and per-source attribution so you learn which of the eight footers converts. Keep it on separate infrastructure from transactional mail so a marketing reputation problem can never block a password reset.</p>
+
+  <h4>4. Regulatory alerts</h4>
+  <p>The Hub's paid promise. Rules per jurisdiction and sector, evaluated on <code>instrument_revisions</code> writes, batched into digests. Cite the source and the change; never make the subscriber hunt for what moved.</p>
+
+  <h4>5. Internal routing</h4>
+  <p>Contact enquiries route by service interest to the owning arm with an SLA clock. High-severity reports (severity 4–5, or a whistleblower role) page a duty analyst. Notifications carry a link, never the content.</p>
+
+  <h2>Part VIII — Identity, accounts and tiers</h2>
+  <p>Three populations, deliberately unequal: <strong>anonymous reporters</strong> hold a claim code and no account; <strong>subscribers</strong> hold an org-scoped account for Hub access and alerts; <strong>staff</strong> hold MFA-mandatory accounts with role-based access. Argon2id password hashing, org-scoped roles (owner/editor/viewer), and a hard rule that staff roles are never granted through the same signup path as customer accounts.</p>
+  <p>Analyst access to report free text and evidence should be <strong>logged and reviewable</strong>, not merely permitted. If you audit others' access controls, yours must survive the same question.</p>
+
+  <h2>Part IX — Security &amp; threat model</h2>
+  <p>Name the adversaries explicitly; the architecture follows from them.</p>
+  <table>
+    <thead><tr><th style="width:26%;">Adversary</th><th style="width:30%;">Goal</th><th>Control</th></tr></thead>
+    <tbody>
+      <tr><td>A named employer</td><td>Identify which employee reported them</td><td>No IP retention, coarse demographics, encrypted narrative, no FK from public entries</td></tr>
+      <tr><td>Litigation discovery</td><td>Compel disclosure of reporter identity</td><td>Hold no identity to disclose. Publish a transparency report and a legal-request policy.</td></tr>
+      <tr><td>Coordinated brigading</td><td>Flood the registry to discredit a competitor or the institute</td><td>Privacy-preserving captcha, velocity limits, cluster detection, human verification gate before publication</td></tr>
+      <tr><td>Database exfiltration</td><td>Bulk survivor testimony</td><td>Column-level encryption with app-held keys; evidence encrypted per file</td></tr>
+      <tr><td>Insider</td><td>Curiosity or leak</td><td>Least privilege, access logging, periodic review, no bulk export without dual approval</td></tr>
+      <tr><td>Reputational attack</td><td>"Their own numbers are fake"</td><td>Every public figure derives from a query you can show. Part I exists for this.</td></tr>
+    </tbody>
+  </table>
+  <p>Baseline: TLS 1.3, HSTS preload, strict CSP, SRI on third-party scripts, no third-party analytics on the report flow at all, quarterly dependency audit, annual external penetration test with the summary published.</p>
+
+  <h2>Part X — Infrastructure</h2>
+  <p>Neutrality is the brand; hosting jurisdiction is part of the product, not an ops detail.</p>
+  <table>
+    <thead><tr><th style="width:24%;">Layer</th><th style="width:30%;">Recommendation</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Hosting</td><td>Swiss or EU provider (Exoscale, Infomaniak)</td><td>A US-owned cloud undercuts the neutrality narrative and complicates the CLOUD Act answer you will be asked</td></tr>
+      <tr><td>Database</td><td>PostgreSQL, managed, PITR backups</td><td>Full-text search, arrays, JSONB — no second datastore needed at this scale</td></tr>
+      <tr><td>API</td><td>One typed monolith (Node/TypeScript or Django)</td><td>Microservices at this size buy nothing and multiply the audit surface</td></tr>
+      <tr><td>Object storage</td><td>S3-compatible, CH/EU region, versioning off</td><td>Versioning defeats deletion guarantees</td></tr>
+      <tr><td>Secrets</td><td>Managed KMS or Vault</td><td>Envelope encryption for evidence keys</td></tr>
+      <tr><td>Email</td><td>EU transactional provider + self-hosted list tool</td><td>Residency, and separation of the two reputations</td></tr>
+      <tr><td>Analytics</td><td>Self-hosted Plausible or Matomo</td><td>Consistent with the cookie banner you already ship</td></tr>
+      <tr><td>Environments</td><td>dev / staging / prod, synthetic data only below prod</td><td>Never copy real reports into staging</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Part XI — Build sequence</h2>
+  <table>
+    <thead><tr><th style="width:20%;">Phase</th><th style="width:44%;">Scope</th><th>Gate to pass</th></tr></thead>
+    <tbody>
+      <tr><td><strong>0 — Honesty</strong></td><td>The five Part I.1 corrections. No backend.</td><td>Nothing on the site collects data it then discards</td></tr>
+      <tr><td><strong>1 — Legal</strong></td><td>DPIA, RoPA, DPO named, retention schedule signed off, consent text finalised and versioned</td><td>Counsel approves the consent screen</td></tr>
+      <tr><td><strong>2 — Registry core</strong></td><td>Report write path, claim codes, encrypted storage, evidence upload, triage console, anonymous inbox</td><td>An analyst processes a real report end to end</td></tr>
+      <tr><td><strong>3 — Comms</strong></td><td>Contact routing, newsletter with double opt-in, transactional mail and DMARC</td><td>First briefing sends cleanly</td></tr>
+      <tr><td><strong>4 — Hub</strong></td><td>Jurisdictions, instruments, revisions, crosswalks, accounts, tiers, alerts</td><td>100 jurisdictions genuinely populated</td></tr>
+      <tr><td><strong>5 — Publication</strong></td><td>Public registry entries, pattern clusters, transparency report, public API</td><td>External researcher reproduces a published finding</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Part XII — Front-end work worth doing in parallel</h2>
+  <ul>
+    <li><strong>A Methodology page.</strong> The single highest-value page you do not have. How reports are verified, how patterns are declared, what you will not claim. Every serious institute is judged on this.</li>
+    <li><strong>A funding and independence disclosure.</strong> Who pays for the institute, and what work you decline. An organisation selling audits while publishing a registry has an obvious conflict; naming it first is the only durable answer.</li>
+    <li><strong>A team page with real names.</strong> "Independent expert verification" is not credible from an anonymous organisation.</li>
+    <li><strong>Mobile navigation.</strong> The nav currently scrolls horizontally on phones; it needs a real menu.</li>
+    <li><strong>Accessibility to WCAG 2.2 AA, and an accessibility statement.</strong> You serve disabled people harmed by automated systems — disability is a field in your own form. Failing them at the form itself would be the sharpest possible criticism. Extend the reduced-motion, skip-link and keyboard fixes now on the homepage to all twenty pages.</li>
+    <li><strong>Localisation.</strong> You claim 100+ countries in English only. German, French and Spanish first; the report form matters far more than the marketing pages.</li>
+    <li><strong>A status page and a security.txt.</strong> Cheap, and both signal an operation that expects scrutiny.</li>
+  </ul>
+
+  <h2>Part XIII — Decisions needed from you</h2>
+  <ol>
+    <li>Is aipolicy an operating institute today, or a credible plan being presented? Phase 0 differs completely between the two.</li>
+    <li>Who builds this — in-house, agency, or me continuing to specify for a developer?</li>
+    <li>Is Swiss data residency a hard requirement? It rules some vendors out and is worth stating publicly if so.</li>
+    <li>Does the Registry publish individual entries, or only aggregate patterns? This changes the moderation burden by an order of magnitude.</li>
+    <li>Is the Intelligence Hub free, freemium or paid? The gating language exists on the page; the commercial model does not yet.</li>
+    <li>Do you have counsel engaged on the DPIA? If not, that is the first hire, ahead of any engineer.</li>
+  </ol>
+
+  <p style="margin-top:26px; padding-top:12px; border-top:1px solid #DCD6C8; font-size:8.5pt; color:#4A4F5C;">Prepared for aipolicy · Bern, Switzerland · Vienna, Austria. This document describes engineering and organisational requirements and is not legal advice; the instruments named in Part III should be produced with qualified counsel.</p>
+
+</doc-page>
+
+</x-dc>
+</body>
+</html>

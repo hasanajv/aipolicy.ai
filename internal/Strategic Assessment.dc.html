@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    doc-page:not(:defined) { visibility:hidden; }
+    body { margin:0; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }
+    doc-page { color:#161A22; font-size:10.5pt; line-height:1.6; }
+    doc-page * { font-family:'Sora', sans-serif; }
+    doc-page code { font-family:'SF Mono','Roboto Mono',monospace; font-size:8.8pt; background:#EFEAE0; padding:1px 4px; }
+    doc-page h1 { font-size:26pt; font-weight:800; letter-spacing:-0.02em; line-height:1.08; margin:0 0 6px; }
+    doc-page h2 { font-size:14pt; font-weight:700; letter-spacing:-0.01em; line-height:1.2; margin:30px 0 10px; padding-bottom:7px; border-bottom:2px solid #B23B2E; }
+    doc-page h3 { font-size:11.5pt; font-weight:700; line-height:1.3; margin:20px 0 6px; }
+    doc-page p { margin:0 0 10px; text-wrap:pretty; }
+    doc-page ul, doc-page ol { margin:0 0 12px; padding-left:18px; }
+    doc-page li { margin-bottom:5px; }
+    doc-page table { width:100%; border-collapse:collapse; margin:10px 0 16px; font-size:8.8pt; line-height:1.45; }
+    doc-page th { text-align:left; font-weight:700; font-size:7.8pt; letter-spacing:0.06em; text-transform:uppercase; color:#4A4F5C; border-bottom:1.5px solid #161A22; padding:6px 9px 6px 0; vertical-align:bottom; }
+    doc-page td { border-bottom:1px solid #DCD6C8; padding:7px 9px 7px 0; vertical-align:top; }
+    doc-page .callout { break-inside:avoid; orphans:3; widows:3; }
+    doc-page a { color:#B23B2E; }
+  </style>
+  <script src="./doc-page.js"></script>
+</helmet>
+
+<doc-page margin="0.7in">
+
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:3px solid #161A22; padding-bottom:10px; margin-bottom:22px;">
+    <span style="font-size:13pt; font-weight:800; letter-spacing:-0.02em;">aipolicy</span>
+    <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:8pt; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">Strategic assessment — candid</span>
+  </div>
+
+  <h1>Does this business make sense?</h1>
+  <p style="font-size:12pt; line-height:1.5; color:#4A4F5C; margin:0 0 6px;">An outside read of the aipolicy proposition from four seats: AI researcher, academic, entrepreneur, and the sceptical reader you have not met yet.</p>
+  <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:8.5pt; color:#4A4F5C; margin:0 0 24px;">August 2026 · Written against the site as it stands</p>
+
+  <div class="callout" style="background:#EFEAE0; border-left:3px solid #B23B2E; padding:16px 20px; margin:0 0 22px;">
+    <p style="margin:0 0 8px; font-weight:700; font-size:10.5pt;">Verdict</p>
+    <p style="margin:0 0 8px; font-size:9.8pt; line-height:1.55;">The thesis is sound and the timing is close to ideal. The presentation is well above the standard for this category — the site already reads like an institution rather than a startup, which is the hardest thing to fake and you have done it.</p>
+    <p style="margin:0; font-size:9.8pt; line-height:1.55;">Two things would stop a serious reader. First, selling audits to the same companies your registry investigates is the credit-rating agency's conflict, rebuilt deliberately — it is the most likely single cause of this institute failing, and it is fixable with structure, not words. Second, four arms is roughly three more than a new organisation can carry, and the "100+ countries" promise is the most expensive sentence on the site. Fix the conflict structurally, sequence the arms, and trade breadth for depth, and this becomes genuinely fundable.</p>
+  </div>
+
+  <h2>I. What is genuinely strong</h2>
+  <ul>
+    <li><strong>The timing is right and you are not early.</strong> EU AI Act obligations are phasing in, ISO/IEC 42001 has created a certification market that barely existed two years ago, and NIST's framework has given US institutions something to point at. Demand for credible third-party conformity work is arriving now, not hypothetically.</li>
+    <li><strong>"An institution, not a vendor" is the correct wedge.</strong> The incumbent options are a Big Four consultancy — competent, expensive, and structurally conflicted — or an AI-governance SaaS vendor selling dashboards. Neither can credibly say "independent". That gap is real and you are aimed at it.</li>
+    <li><strong>The domain literacy is visible.</strong> Citing Chouldechova on fairness-metric trade-offs, Obermeyer on cost-as-proxy-for-need, and acknowledging that fairness definitions conflict is not decoration — it signals to anyone from the FAccT community that you know the field's hard parts. Most entrants in this space do not.</li>
+    <li><strong>The case corpus is well chosen.</strong> Dutch childcare benefits, AMS Austria, SafeRent, Optum, COMPAS, Robert Williams — these are the canonical cases, correctly summarised and correctly sourced. An expert reading that list concludes you have done the reading.</li>
+    <li><strong>The Registry's premise is the one truly defensible asset here.</strong> More on this below, because I think you are undervaluing it.</li>
+  </ul>
+
+  <h2>II. The structural conflict — the thing that must be fixed</h2>
+  <p>You sell independent bias audits to institutions. You also run a public registry that detects patterns of harm across those same institutions and sectors. Read uncharitably — and someone will read it uncharitably — that is a business that finds problems and then sells the remedy.</p>
+  <p>This is not a hypothetical failure mode. It is the credit-rating agencies' issuer-pays conflict, which contributed to a global financial crisis, and it is the audit-plus-consulting conflict that regulators in the UK and EU have spent two decades forcing accounting firms to unwind. You are proposing to build, from scratch, the exact structure that other sectors are being compelled to dismantle.</p>
+  <p>The defence cannot be a principle on a page. It has to be structure:</p>
+  <ul>
+    <li><strong>Split the legal entities.</strong> Registry and Research into a Swiss foundation (Stiftung) with its own board and its own funding; Advisory and the Intelligence Hub into an operating company. Switzerland is unusually good ground for exactly this — the foundation form is well understood and carries real supervisory obligations, which is the point.</li>
+    <li><strong>Publish a recusal rule.</strong> "We do not accept advisory engagements from any organisation subject to an open registry investigation, and we do not disclose registry findings to advisory clients ahead of publication." Then put it on the site, not in a drawer.</li>
+    <li><strong>Disclose funding.</strong> Who pays for the Registry, and what proportion of revenue comes from your largest advisory client. Every credible institute publishes this. The absence of it is the first thing a journalist checks.</li>
+  </ul>
+  <p>Done properly this stops being a liability and becomes the differentiator — you would be the only actor in the category that can explain, structurally, why its findings are not for sale.</p>
+
+  <h2>III. Four arms is three too many, for now</h2>
+  <p>The four arms are not four departments. They are four different businesses with different buyers, cost structures, funding sources, hiring profiles and time horizons:</p>
+  <table>
+    <thead><tr><th style="width:17%;">Arm</th><th style="width:20%;">Economics</th><th style="width:22%;">Buyer</th><th>Hardest constraint</th></tr></thead>
+    <tbody>
+      <tr><td>Advisory</td><td>Project consulting, high margin, does not scale</td><td>Compliance / legal / risk</td><td>Senior expert time; every engagement needs a credible name attached</td></tr>
+      <tr><td>Research</td><td>Cost centre; grant or philanthropy funded</td><td>No one pays directly</td><td>18–24 month publication cycles; requires academic standing you do not yet have</td></tr>
+      <tr><td>Intelligence Hub</td><td>Recurring subscription, high fixed cost</td><td>Compliance officers with budget</td><td>Continuous maintenance of every jurisdiction claimed, forever</td></tr>
+      <tr><td>Registry</td><td>Pure cost; no revenue by design</td><td>Public good</td><td>Trust and safety staffing; moderation; legal exposure</td></tr>
+    </tbody>
+  </table>
+  <p>Launching all four simultaneously means being mediocre at four things while a focused competitor is excellent at one. The "compounding cycle" narrative is elegant, but be honest about the flywheel's speed: reports are sparse in year one, pattern detection needs volume, and research takes eighteen months to reach print. The cycle is real at year five. It is aspirational at year one, and the site currently presents it as operating.</p>
+
+  <h3>Which arm should lead?</h3>
+  <p>The instinctive answer is Advisory, because it produces cash soonest. I think that is the wrong answer, for the reason in Part II and because it is the least defensible — a Big Four firm can field twenty people against your three tomorrow.</p>
+  <p><strong>The Registry is the strategic asset, precisely because it makes no money.</strong> Anyone can read the EU AI Act. Almost no one holds a corpus of verified first-person accounts of algorithmic harm. That corpus is what makes your research non-obvious, your audits better informed than a consultancy's, and your Hub more than a legal database. It is the only thing here a competitor cannot buy or replicate quickly.</p>
+  <p>Sequenced: Registry first as the moat, Intelligence Hub second as the revenue engine, Advisory third once independence is structurally credible, Research continuously as the credibility layer. That is a different story from the one the site tells, and a stronger one.</p>
+
+  <h2>IV. You are not first to the registry idea — and that is fine, if you say why</h2>
+  <p>The AI Incident Database and the OECD's incident monitor already exist and are well regarded. A knowledgeable reader will know this immediately, and the site does not acknowledge either. That silence reads as either ignorance or evasion, and neither is a good look for an institute whose product is rigour.</p>
+  <p>Your actual differentiation is sharp and you should state it plainly: <strong>existing registries index incidents reported in the media. Yours collects first-person testimony from affected individuals.</strong> That is a categorically different dataset — it captures the harms that never reach a journalist, which is the overwhelming majority of them. It is also far harder to build, which is exactly why it is defensible.</p>
+  <p>Say this on the Registry page, cite the others by name, and explain the complementarity. Acknowledging strong neighbours makes you look more credible, not less.</p>
+
+  <h2>V. The academic problem</h2>
+  <p>"Peer-reviewed research" and "independent expert verification" are claims about people, and there are currently no people on this website. To an academic reader this is disqualifying — not doubted, simply not evaluable. The single highest-return investment available to you is not engineering; it is <strong>five to eight named scientific advisers with standing in algorithmic fairness, law and statistics.</strong> One recognised name changes how every other claim on the site is read.</p>
+  <p>Two further notes on framing. "Studies designed for FAccT / AIES submission" is a weak claim — anyone may submit; acceptance is what signals quality. And for a new institute, the credible opening research contribution is not novel fairness theory: it is a <strong>data descriptor paper</strong> on the registry corpus, plus replication and synthesis work. Those are publishable, genuinely useful, and play to the asset you actually have.</p>
+
+  <h2>VI. The story you are not telling</h2>
+  <p>The site currently narrates: bias is real and harmful → here are our four arms → here are the sectors → contact us. It is well built, but it answers <em>what</em> and skips the three questions a sceptical reader actually has.</p>
+  <h3>Why an institute, and not a company or an NGO?</h3>
+  <p>Because audits are worthless without independence and registries are worthless without trust, and neither a consultancy nor an advocacy group can hold both. That is a genuinely good answer. It is not on the site.</p>
+  <h3>Why Switzerland?</h3>
+  <p>The site asserts neutrality; it never argues it. The argument is strong and available: Switzerland sits outside both the EU and the US regulatory blocs while being credible to both, it has a serious data-protection regime, and it is the traditional home of neutral standards and humanitarian institutions — ISO, ITU, the IEC and the ICRC are all Swiss-based. That heritage is the point, and it is worth two sentences rather than a flag icon. A related question worth deciding deliberately: Bern is the political capital, but Geneva is the address the standards world recognises.</p>
+  <h3>Why now?</h3>
+  <p>Nowhere does the site say that AI Act obligations are landing on a published timetable, that ISO 42001 certification demand is new, or that the first enforcement actions are imminent. "Why now" is the most persuasive argument you have and it is entirely absent.</p>
+
+  <h2>VII. The commercial model is invisible</h2>
+  <p>There is no pricing, no funding disclosure, and — more fundamentally — no answer to whether aipolicy is a for-profit company or a non-profit institute. The language is non-profit throughout ("institute", "principles", "rules we never bend") while the offering is commercial. A funder, an investor and a regulator will each ask this within thirty seconds, and the ambiguity currently reads as unresolved rather than deliberate.</p>
+  <p>You have said the Intelligence Hub is paid. Say so on the site, with tiers. Ambiguous pricing suppresses enterprise enquiries far more than a high number does.</p>
+
+  <h2>VIII. The cycle, redrawn</h2>
+  <p>The homepage presents Report → Audit → Study → Track as a clean loop. Assessed honestly, the links have very different strengths:</p>
+  <table>
+    <thead><tr><th style="width:26%;">Link</th><th style="width:14%;">Strength</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Registry → Research</td><td><strong>Strong</strong></td><td>The corpus is a genuine research input. This is your best arrow.</td></tr>
+      <tr><td>Hub → Advisory</td><td><strong>Strong</strong></td><td>Continuous regulatory knowledge is exactly what conformity work consumes. Currently not drawn at all.</td></tr>
+      <tr><td>Research → Hub</td><td>Weak</td><td>Academic findings do not produce regulatory tracking. Different work, different people.</td></tr>
+      <tr><td>Registry → Advisory</td><td><strong>Conflicted</strong></td><td>The commercially attractive arrow and the one that must be firewalled. See Part II.</td></tr>
+    </tbody>
+  </table>
+  <p>A more honest and more persuasive diagram: Registry feeds Research; Research and the Hub together inform Advisory; Advisory's anonymised learnings return to Research. The Registry never points at Advisory. Drawing the firewall <em>into the diagram</em> would be a striking piece of institutional honesty and would pre-empt the criticism before anyone makes it.</p>
+
+  <h2>IX. Competitive position</h2>
+  <table>
+    <thead><tr><th style="width:26%;">Category</th><th style="width:30%;">Who</th><th>Where you win / lose</th></tr></thead>
+    <tbody>
+      <tr><td>Big Four assurance</td><td>Deloitte, PwC, EY, KPMG</td><td>Lose on scale and procurement familiarity; win on independence — if you are structurally independent</td></tr>
+      <tr><td>AI-governance software</td><td>Credo AI, Holistic AI, Fairly AI and peers</td><td>Lose on product maturity; win on the fact that a tool cannot issue an opinion</td></tr>
+      <tr><td>Regulatory intelligence</td><td>Established legal and telecom-regulatory data providers</td><td>Lose on coverage and infrastructure; win only by going deeper on AI specifically</td></tr>
+      <tr><td>Incident registries</td><td>AI Incident Database, OECD incident monitor</td><td>Win decisively on first-person testimony; must acknowledge them to be believed</td></tr>
+      <tr><td>Policy institutes</td><td>Ada Lovelace, AI Now, AlgorithmWatch</td><td>Lose on academic standing today; win by combining research with operational capability, which none of them offer</td></tr>
+    </tbody>
+  </table>
+  <p>The honest summary: you are not the strongest player in any single column, and your position depends entirely on the combination being credible. That makes the firewall in Part II not merely an ethical matter but the load-bearing element of the whole strategy.</p>
+
+  <h2>X. What I would do in the next ninety days</h2>
+  <ol>
+    <li><strong>Decide the legal structure</strong> — foundation plus operating company, or a single entity with a published firewall. Nothing else can be honestly written until this is settled.</li>
+    <li><strong>Recruit a scientific advisory board.</strong> Five to eight named people. This unlocks more credibility than any other action available.</li>
+    <li><strong>Narrow the jurisdiction claim</strong> from "100+ countries" to the number you can genuinely maintain — twelve done exhaustively beats a hundred done shallowly, and a compliance officer needs complete, not broad. Shallow coverage creates false confidence, which for an accountability institute is the worst possible product defect.</li>
+    <li><strong>Publish a Methodology page and a funding disclosure.</strong> These are the two pages serious readers look for and neither exists.</li>
+    <li><strong>Add "why now" and "why Switzerland" to the About page</strong> as arguments rather than assertions.</li>
+    <li><strong>Name the Registry's neighbours</strong> and state the first-person differentiator explicitly.</li>
+    <li><strong>State the commercial model</strong> — Hub tiers with prices, Advisory engagement shapes, and how the Registry is funded.</li>
+  </ol>
+
+  <h2>XI. Presentation — what to refine</h2>
+  <ul>
+    <li><strong>The arms are named after your org chart, not the reader's problem.</strong> "Advisory / Research / Intelligence Hub / Registry" tells a visitor what your departments are called. The homepage's new "Three ways in" band fixes this; the Services page still leads with the org chart and should be reframed around the reader's situation.</li>
+    <li><strong>"Trusted across four worlds"</strong> is a claim of reputation you have not yet earned. "Built for four worlds" is defensible today and costs nothing.</li>
+    <li><strong>Serving both the harmed individual and the deploying corporation</strong> is either an admirable bridge or a two-faced posture, depending entirely on who describes it first. Describe it first, and explain why the bridge is the point.</li>
+    <li><strong>"Six rules we never bend"</strong> is strong writing, but principles are cheap unless a consequence attaches. Add what each rule has cost you — even "we decline engagements where the client controls publication" turns a slogan into evidence.</li>
+    <li><strong>The illustrative homepage engine</strong> is the right call while pre-launch. Once real, replace it with something small and true rather than something large and simulated; a single verified number outperforms an animated dashboard with every audience that matters.</li>
+  </ul>
+
+  <div class="callout" style="background:#161A22; color:#F6F3EC; padding:18px 22px; margin:26px 0 0;">
+    <p style="margin:0 0 8px; font-weight:700; font-size:10.5pt; color:#F6F3EC;">The short answer</p>
+    <p style="margin:0; font-size:9.8pt; line-height:1.6; color:#C9CDD6;">Yes, the idea makes sense, and the execution on the page is better than most funded organisations in this category manage. The story does hold together — but it is currently a story about capabilities, when the persuasive version is a story about independence: why this work cannot be done by a consultancy, why it cannot be done by an advocacy group, why it can be done in Switzerland, and why it must be done now. Resolve the conflict structurally, sequence the arms, put real names on the research, and trade the hundred countries for twelve you can defend. Then it is not just credible — it is difficult to compete with.</p>
+  </div>
+
+</doc-page>
+
+</x-dc>
+</body>
+</html>

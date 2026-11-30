@@ -62,7 +62,7 @@ export function analysisDemo({ method, seg, body, me, can, ok, bad, log }) {
     state.ranking = !!body?.on; log?.(`switched the analysis switch benchmark_ranking ${state.ranking ? 'on' : 'off'} (demo)`);
     return ok({ switches: { benchmark_ranking: state.ranking }, ranking_published: state.ranking });
   }
-  if (seg[1] === 'benchmark' && seg[2] === 'ranking-preview') return admin ? ok({ published: false, preview_only: true, note: 'INTERNAL PREVIEW — not published. (Sample data.)', ranking: [] }) : bad(403, 'forbidden');
+  if (seg[1] === 'benchmark' && seg[2] === 'ranking-preview') return ok({ published: false, preview_only: true, note: 'INTERNAL PREVIEW — not published. (Sample data.)', ranking: [] });
   if (seg[1] === 'methodology' && seg[2]) {
     const m = state.methodology.find((x) => x.part === seg[2] && x.version === Number(seg[3]));
     if (!m) return bad(404, 'not_found');

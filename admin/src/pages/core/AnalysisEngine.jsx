@@ -98,7 +98,7 @@ function Overview() {
             <p style="margin:0 0 8px">Benchmark ranking: <Pill tone={s.switches.benchmark_ranking ? 'bad' : 'ok'}>{s.switches.benchmark_ranking ? 'ON' : 'OFF'}</Pill> {s.ranking_published ? <Pill tone="bad">published</Pill> : <Pill tone="off">not published</Pill>}</p>
             <p class="muted" style="font-size:13px; margin:0 0 8px">No overall ranking is published until the owner approves the benchmark methodology. Only a Super Administrator can switch it on, and only while the benchmark part of the current definitions is approved. The public API gives dimension values with coverage, not ranks.</p>
             <div class="toolbar" style="margin:0">{s.can_approve && <Button variant="secondary" onClick={() => setToggle(true)}>{s.switches.benchmark_ranking ? 'Switch off' : 'Switch on'}</Button>}
-              {s.can_recompute && <Button variant="ghost" onClick={loadPreview}>Internal preview of the ordering</Button>}</div>
+              {<Button variant="ghost" onClick={loadPreview}>Internal preview of the ordering</Button>}</div>
           </section>
           <section class="card card__pad"><h2 class="nr-h">AI task</h2>
             {s.ai_task ? <p style="margin:0"><strong>{s.ai_task.task}</strong> — {s.ai_task.label} <Pill tone={s.ai_task.enabled ? 'bad' : 'off'}>{s.ai_task.enabled ? 'on' : 'off'}</Pill> <span class="muted">mode {s.ai_task.mode}</span><br /><span class="muted" style="font-size:12px">{s.ai_task.note}</span></p> : <p class="muted">Not registered.</p>}

@@ -8,6 +8,7 @@
 // anywhere); and NO ranking, score or index in any response — lists ordered by name.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { UNLISTED_BY_DESIGN } from '../src/routes/dictionary.js';
 import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import type { Db } from '../src/db.js';
@@ -288,9 +289,12 @@ describe('intelligence layer (Phase 5, deterministic)', () => {
   });
 
   it('adapters match the observatory definitions; the approved wording is collected in the one content file', async () => {
-    expect([...RECORD_OBSERVATORIES].sort()).toEqual(OBSERVATORY_DEFS.map((d) => d.dataset).sort());
-    expect([...OBS_MENTION_TYPES].sort()).toEqual(OBSERVATORY_DEFS.map((d) => d.recordType).sort());
-    for (const d of OBSERVATORY_DEFS) {
+    // The two record datasets of the intelligence observatories (migration 290) join the intelligence layer when the owner
+    // lists them (UNLISTED_BY_DESIGN, routes/dictionary.ts); until then they are on the scaffold only.
+    const listed = OBSERVATORY_DEFS.filter((d) => !UNLISTED_BY_DESIGN.includes(d.dataset));
+    expect([...RECORD_OBSERVATORIES].sort()).toEqual(listed.map((d) => d.dataset).sort());
+    expect([...OBS_MENTION_TYPES].sort()).toEqual(listed.map((d) => d.recordType).sort());
+    for (const d of listed) {
       const f = d.fields.find((x) => x.name === 'sector' || x.name === 'sectors');
       if (f) expect(OBSERVATORY_SECTOR_TABLES[d.dataset], d.dataset).toMatchObject({ table: d.recordType });
       else expect(OBSERVATORY_SECTOR_TABLES[d.dataset], d.dataset).toBeUndefined();
