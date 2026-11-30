@@ -10,7 +10,8 @@ import type { Db } from '../../db.js';
 
 /** The platform's small-count rule for the Bias Registry (REGISTRY_CELL_MIN, default 10; config.ts registryCellMin). */
 export const biasCellMin = () => Number(process.env.REGISTRY_CELL_MIN ?? 10) || 10;
-/** Datasets of the matrix: every ds_datasets row except the two publications (News, Weekly). */
+/** Datasets of the matrix: every ds_datasets row except the two publications (News, Weekly) and the six intelligence
+ *  observatories (views over the databases, migration 290: their records are counted in their own databases). */
 export const EXCLUDED_DATASETS = ['news', 'weekly'];
 const NONE = '(none)';
 
@@ -144,7 +145,7 @@ export async function computeCoverage(outer: Db, by = 'coverage') {
     const result = await outer.transaction(async (db) => {
       const juris = await jurisdictions(db, runId);
       const kindOf = new Map(juris.map((j) => [j.code, j.kind]));
-      const datasets = (await db.query<{ id: string; status: string; name: string }>(`SELECT id, status, name FROM ds_datasets WHERE id <> ALL($1::text[]) ORDER BY number NULLS LAST, id`, [EXCLUDED_DATASETS])).rows;
+      const datasets = (await db.query<{ id: string; status: string; name: string }>(`SELECT id, status, name FROM ds_datasets WHERE id <> ALL($1::text[]) AND kind <> 'intelligence_observatory' ORDER BY number NULLS LAST, id`, [EXCLUDED_DATASETS])).rows;
       const cells = new Map<string, Cell>();
       const cell = (j: string, d: string) => {
         let c = cells.get(k(j, d));
