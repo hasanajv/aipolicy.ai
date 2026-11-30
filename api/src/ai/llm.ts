@@ -387,6 +387,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       checkInput(g, inTok, req.documents, req.records);
       const errors: string[] = [];
       const attempt = async (p: (typeof providers)[number], model: string, keySuffix: string): Promise<AiResult<T> | null> => {
+        const t0 = Date.now();
         const r = await metered<T>(g, req, { task: req.task, provider: p.name, model, version: req.prompt.version, inTok, outMax: want, perAttemptUsd: costOf(g.prices, model, inTok, want) ?? 0, keySuffix }, async (o) => {
           const out = await p.run!(req as AiRequest<unknown>, model, schema, user, o);
           let parsed: ReturnType<typeof req.schema.safeParse>;
@@ -404,7 +405,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
         }, req.timeoutMs).catch((e) => { if (e instanceof AiUnavailable) throw e; errors.push(`${p.name}: ${errText(e)}`); return null; });
         if (!r) return null;
         if (!r.out.ok) { errors.push(`${p.name}: ${r.out.error}`); return null; }
-        return { data: r.value as T, provider: p.name, model: r.out.model, promptVersion: req.prompt.version, usage: { input: r.out.inTok, output: r.out.outTok, cached: r.out.cached ?? 0, costUsd: r.cost, ms: 0 } };
+        return { data: r.value as T, provider: p.name, model: r.out.model, promptVersion: req.prompt.version, usage: { input: r.out.inTok, output: r.out.outTok, cached: r.out.cached ?? 0, costUsd: r.cost, ms: Date.now() - t0 } };
       };
       const first = await attempt(primary, primaryModel, '');
       if (first) return first;
